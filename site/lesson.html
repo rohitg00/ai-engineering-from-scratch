@@ -5860,7 +5860,8 @@
         var heading = document.querySelector('.lesson-article h1');
         var opening = window.AIFSPlayground.open(playground.body, lessonPath, {
           title: heading ? heading.textContent.trim() : '',
-          layout: 'dock'
+          layout: 'dock',
+          share: { url: new URL('playground?path=' + encodeURIComponent(lessonPath), window.location.href).href }
         });
         playground.opening = opening;
         opening.then(function (view) {

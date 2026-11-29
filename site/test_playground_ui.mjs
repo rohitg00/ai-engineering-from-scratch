@@ -5,6 +5,7 @@ import { BOLD, DIM, STDERR, createAnsiLog, lineRuns, lineText, styleColor } from
 import { createDraftStore, createPreferences, fingerprint } from './playground/src/ui/drafts.js';
 import { createFigureNames, figuresText, fitSize, isImageUrl, pngSize, sizeText } from './playground/src/ui/figures.js';
 import { fileCommand, languageName, localReason } from './playground/src/ui/reasons.js';
+import { MAX_SHARE_LENGTH, MAX_SHARE_TEXT, decodeShare, encodeShare } from './playground/src/ui/share.js';
 import { createSignals, parsePairs } from './playground/src/ui/signals.js';
 import { findLinks, resolveFile } from './playground/src/ui/traceback.js';
 
@@ -458,4 +459,44 @@ test('figures: plotted figures are numbered in the order they arrive and a file 
   assert.equal(names.next('Figure 9'), 'Figure 1');
   assert.equal(figuresText(1), '1 figure');
   assert.equal(figuresText(3), '3 figures');
+});
+
+test('share: code and file name survive the trip through a link', async () => {
+  const text = 'import math\n\nprint("π ≈", round(math.pi, 4))  # naïve\n'.repeat(40);
+  const fragment = await encodeShare('code/main.py', text);
+  assert.match(fragment, /^pg=1\.[A-Za-z0-9_-]+\.z[A-Za-z0-9_-]+$/);
+  assert.ok(fragment.length < text.length, 'repeated code is compressed');
+  assert.deepEqual(await decodeShare('#' + fragment), { name: 'code/main.py', text });
+  assert.deepEqual(await decodeShare(fragment), { name: 'code/main.py', text });
+});
+
+test('share: short code that does not shrink is stored as plain text', async () => {
+  const fragment = await encodeShare('main.py', 'x=1');
+  assert.match(fragment, /^pg=1\.[A-Za-z0-9_-]+\.u[A-Za-z0-9_-]+$/);
+  assert.deepEqual(await decodeShare(fragment), { name: 'main.py', text: 'x=1' });
+});
+
+test('share: a link that is damaged, foreign or too long gives nothing', async () => {
+  const fragment = await encodeShare('main.py', 'print(1)\n'.repeat(30));
+  for (const bad of ['', '#', '#top', 'pg=2.' + fragment.slice(5), fragment.slice(0, -6) + '!!!!!!', fragment.replace('.z', '.q'), fragment + '.x', 'pg=1.bWFpbi5weQ.z' + 'A'.repeat(40), 'pg=1.bWFpbi5weQ.u' + 'A'.repeat(MAX_SHARE_LENGTH)]) {
+    assert.equal(await decodeShare(bad), null, bad.slice(0, 40));
+  }
+});
+
+test('share: code that does not fit in a link is refused, not cut', async () => {
+  let noise = '';
+  let seed = 7;
+  while (noise.length < MAX_SHARE_LENGTH * 2) {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    noise += seed.toString(36);
+  }
+  assert.equal(await encodeShare('main.py', noise), null);
+  assert.equal(await encodeShare('main.py', 'a'.repeat(MAX_SHARE_TEXT + 1)), null);
+});
+
+test('share: a small link cannot unpack into a huge file', async () => {
+  const packed = new Uint8Array(await new Response(new Blob(['a'.repeat(MAX_SHARE_TEXT * 8)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+  const body = Buffer.from(packed).toString('base64url');
+  assert.ok(body.length < MAX_SHARE_LENGTH);
+  assert.equal(await decodeShare('pg=1.bWFpbi5weQ.z' + body), null);
 });

@@ -93,7 +93,18 @@
           return null;
         }
         document.title = loaded[1] + ' - Playground - AI Engineering from Scratch';
-        return playground.open(main, path, { title: loaded[1], layout: 'page', url: lessonUrl });
+        return playground.open(main, path, {
+          title: loaded[1],
+          layout: 'page',
+          url: lessonUrl,
+          share: {
+            url: window.location.origin + window.location.pathname + window.location.search,
+            hash: window.location.hash,
+            consumed: function () {
+              if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          }
+        });
       }).then(function (view) {
         if (view) view.focus();
       }, function () {

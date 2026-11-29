@@ -6,6 +6,7 @@ import { figuresText } from './ui/figures.js';
 import { createPlot } from './ui/plot.js';
 import { fileCommand, languageName, listNames, localReason } from './ui/reasons.js';
 import { createRepl } from './ui/repl.js';
+import { decodeShare, encodeShare } from './ui/share.js';
 import { createSignals } from './ui/signals.js';
 import { createSplit } from './ui/split.js';
 import { createTabs } from './ui/tabs.js';
@@ -61,7 +62,7 @@ function commandBlock(command) {
   return h('div.pg-cmd', null, h('code.pg-cmd-text', { text: command }), copyButton(() => command, 'Copy'));
 }
 
-export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock' }) {
+export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock', share = null }) {
   const needsJspi = Boolean(lesson.run.jspi && runtime && runtime.jspi === false);
   if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'jspi' } };
   const local = lesson.run.mode !== 'browser' || !runtime;
@@ -90,7 +91,11 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const edited = new Set();
   const unsaved = new Set();
   const upstream = new Set();
+  const arrivals = new Map();
   const saveTimers = new Map();
+  const shareUrl = share && share.url ? share.url : '';
+  const incoming = share && share.hash ? decodeShare(share.hash).catch(() => null) : Promise.resolve(null);
+  let shareTimer = 0;
 
   let destroyed = false;
   let mode = '';
@@ -135,7 +140,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const undoBox = h('span.pg-status-undo', { hidden: true }, h('span', { text: 'Reset to lesson code.' }), undoButton);
   const resetButton = h('button.pg-textbtn', { type: 'button', hidden: true, 'aria-label': 'Reset to lesson code', onclick: () => resetFile(activeFile) },
     h('span.pg-long', { text: 'Reset to lesson code' }), h('span.pg-short', { text: 'Reset' }));
-  const status = h('div.pg-status', null, statusText, hint, undoBox, resetButton);
+  const shareLabel = h('span', { text: 'Share' });
+  const shareButton = h('button.pg-textbtn.pg-share', { type: 'button', hidden: true, title: 'Copy a link to this code', onclick: () => shareFile(activeFile) }, shareLabel);
+  const status = h('div.pg-status', null, statusText, hint, undoBox, shareButton, resetButton);
   const codeHead = h('div.pg-codehead', null, fileTabs.element, runSlot);
   const codePane = h('section.pg-pane.pg-pane--code', { 'aria-label': 'Code' }, codeHead, notice, codeHost, status);
 
@@ -249,6 +256,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     let text = '';
     if (ready && !isEditable(file)) text = languageName(file.language) + ', read-only';
     else if (ready && !edited.has(file.name)) text = 'Python';
+    else if (ready && arrivals.has(file.name)) text = 'From a shared link, not saved';
     else if (ready && unsaved.has(file.name)) text = drafts.available ? 'Edited, not saved. Browser storage is full or blocked.' : 'Edited, not saved';
     else if (ready) text = 'Edited, saved in this browser';
     statusText.textContent = text;
@@ -256,12 +264,58 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     const showUndo = Boolean(undoState && undoState.name === activeFile);
     undoBox.hidden = !showUndo;
     resetButton.hidden = showUndo || !(ready && isEditable(file) && edited.has(file.name));
+    shareButton.hidden = !(shareUrl && ready && isEditable(file) && edited.has(file.name));
+  }
+
+  function consumeShare() {
+    if (share && typeof share.consumed === 'function') share.consumed();
+  }
+
+  async function shareFile(name) {
+    const fragment = await encodeShare(name, editor.text(name));
+    const copied = fragment ? await copyText(shareUrl + '#' + fragment) : false;
+    let message = 'Copy failed';
+    if (!fragment) message = 'Too long for a link';
+    else if (copied) message = 'Link copied';
+    shareLabel.textContent = message;
+    announce(copied ? 'Link copied. Anyone who opens it sees this code.' : message + '.');
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(() => {
+      shareLabel.textContent = 'Share';
+    }, FEEDBACK);
+  }
+
+  function keepShared(name) {
+    arrivals.delete(name);
+    save(name);
+    consumeShare();
+    renderNotice();
+    editor.focus();
+  }
+
+  function discardShared(name) {
+    const previous = arrivals.get(name);
+    arrivals.delete(name);
+    editor.replace(name, previous);
+    consumeShare();
+    renderNotice();
+    announce('Shared code removed.');
+    editor.focus();
   }
 
   function renderNotice() {
     const file = fileOf(activeFile);
     const nodes = [];
-    if (file && upstream.has(file.name)) {
+    if (file && arrivals.has(file.name)) {
+      nodes.push(
+        prose('This code came from a shared link, not from the lesson. Read it before you run it.', 'pg-notice-text'),
+        h('div.pg-notice-actions', null,
+          textButton('Compare with lesson code', () => selectView('compare')),
+          textButton('Keep this code', () => keepShared(file.name)),
+          textButton('Remove it', () => discardShared(file.name)),
+        ),
+      );
+    } else if (file && upstream.has(file.name)) {
       nodes.push(
         prose('The lesson code changed after you saved this draft.', 'pg-notice-text'),
         h('div.pg-notice-actions', null,
@@ -336,6 +390,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     clearTimeout(saveTimers.get(name));
     saveTimers.set(name, setTimeout(() => save(name), SAVE_DELAY));
     if (undoState) undoState = null;
+    if (arrivals.has(name)) consumeShare();
     if (hasRun && !running) root.dataset.stale = 'true';
     renderStatus();
     if (view === 'compare') scheduleCompare();
@@ -369,7 +424,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   function load(name) {
     if (loads.has(name)) return loads.get(name);
     loadState.set(name, 'loading');
-    const promise = Promise.resolve().then(() => loadFile(name)).then(text => {
+    const promise = Promise.all([Promise.resolve().then(() => loadFile(name)), incoming]).then(([text, sharedCode]) => {
       if (destroyed) return;
       const file = fileOf(name);
       original.set(name, text);
@@ -379,9 +434,13 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
         initial = draft.text;
         if (draft.upstreamChanged) upstream.add(name);
       }
+      if (sharedCode && sharedCode.name === name && isEditable(file) && sharedCode.text !== initial) {
+        arrivals.set(name, initial);
+        initial = sharedCode.text;
+      }
       editor.open({ name, text: initial, language: file.language, readOnly: !isEditable(file) });
       loadState.set(name, 'ready');
-      if (draft) setEdited(name, true);
+      setEdited(name, initial !== text);
       if (name !== activeFile) return;
       renderFile();
       if (focusWanted) focusEditor();
@@ -764,6 +823,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
 
   applyMode();
   if (activeFile) selectFile(activeFile);
+  incoming.then(code => {
+    if (!destroyed && code && code.name !== activeFile && fileOf(code.name)) selectFile(code.name);
+  });
   for (const name of pythonNames) load(name).catch(() => {});
 
   return {
@@ -775,6 +837,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       if (observer) observer.disconnect();
       stopClock();
       clearTimeout(compareTimer);
+      clearTimeout(shareTimer);
       if (plotFrame) cancelAnimationFrame(plotFrame);
       if (runtime) runtime.stop();
       if (compare) compare.destroy();

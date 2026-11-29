@@ -362,6 +362,7 @@
             runtime: shared,
             storage: options.storage !== undefined ? options.storage : storage(),
             layout: options.layout || 'dock',
+            share: options.share || null,
             links: linksFor(item, options)
           }));
           if (shared && !(item.jspi && shared.jspi === false)) shared.warm();
