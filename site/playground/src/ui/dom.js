@@ -65,10 +65,6 @@ export function isMac() {
   return /mac|iphone|ipad/i.test(platform);
 }
 
-export function prefersReducedMotion() {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
 export async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);

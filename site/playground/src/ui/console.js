@@ -219,7 +219,6 @@ export function createConsole({ files, onOpen, onLine }) {
 
   return {
     element,
-    scroller,
     write(stream, text) {
       log.write(stream, text);
       schedule();
@@ -260,9 +259,6 @@ export function createConsole({ files, onOpen, onLine }) {
     },
     get lineCount() {
       return log.lines.length + (log.current ? 1 : 0);
-    },
-    get renderedCount() {
-      return lines.childElementCount;
     },
     destroy() {
       if (frame) cancelAnimationFrame(frame);

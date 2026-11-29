@@ -85,6 +85,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   let clockTimer = 0;
   let undoState = null;
   let compare = null;
+  let compareModule = null;
   let compareLoading = null;
   let compareTimer = 0;
   let plotFrame = 0;
@@ -423,14 +424,12 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       renderCompareMessage(prose(file.name + ' matches the lesson code.'));
       return;
     }
-    if (!compare && !compareLoading) {
+    if (!compareModule) {
+      if (compareLoading) return;
       compareHost.replaceChildren(prose('Loading the compare view.', 'pg-prose.pg-prose--soft'));
       compareLoading = import('./ui/compare.js').then(module => {
-        compareLoading = null;
-        if (destroyed) return;
-        compareHost.replaceChildren();
-        compare = module.createCompare(compareHost);
-        if (view === 'compare') showCompare();
+        compareModule = module;
+        if (!destroyed && view === 'compare') showCompare();
       }, () => {
         compareLoading = null;
         if (destroyed) return;
@@ -438,7 +437,11 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       });
       return;
     }
-    if (compare) compare.update({ name: file.name, before: original.get(file.name), after: editor.text(file.name) });
+    if (!compare) {
+      compareHost.replaceChildren();
+      compare = compareModule.createCompare(compareHost);
+    }
+    compare.update({ name: file.name, before: original.get(file.name), after: editor.text(file.name) });
   }
 
   function scheduleCompare() {
@@ -482,7 +485,6 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     const next = getComputedStyle(work).getPropertyValue('--pg-mode').trim() || 'wide';
     if (next === mode) return;
     mode = next;
-    root.dataset.mode = mode;
     if (mode === 'tabs') top.append(viewTabs.element, runSlot);
     else {
       outHead.prepend(viewTabs.element);

@@ -217,9 +217,6 @@ export function createAnsiLog() {
     get revision() {
       return revision;
     },
-    get style() {
-      return style;
-    },
     clear() {
       lines.length = 0;
       current = null;

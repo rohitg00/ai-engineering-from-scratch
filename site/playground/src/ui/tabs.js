@@ -81,10 +81,6 @@ export function createTabs({ label, className, onSelect }) {
       item.button.hidden = !visible;
       place(true);
     },
-    isShown(id) {
-      const item = items.get(id);
-      return Boolean(item) && !item.button.hidden;
-    },
     mark(id, on, description) {
       const item = items.get(id);
       if (!item) return;
