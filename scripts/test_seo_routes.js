@@ -201,16 +201,20 @@ test('lesson structured data states the type, time, and objectives when the less
     return JSON.parse(response.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0];
   };
   const bare = read(makeAssets());
-  for (const field of ['learningResourceType', 'timeRequired', 'teaches', 'author']) assert.equal(field in bare, false, field);
+  for (const field of ['learningResourceType', 'timeRequired', 'teaches', 'dateModified', 'author']) assert.equal(field in bare, false, field);
   const assets = makeAssets();
   const entry = assets.lesson.manifest.lessons['phases/01-math/01-vectors'];
   entry.context.type = 'Learn';
   entry.learningResourceType = 'Build';
   entry.timeRequired = 'PT75M';
+  entry.dateModified = '2026-11-09';
   entry.teaches = ['Add two vectors.', 'Explain </script> safely.'];
   const full = read(assets);
   assert.equal(full.learningResourceType, 'Build');
   assert.equal(full.timeRequired, 'PT75M');
+  assert.equal(full.dateModified, '2026-11-09');
+  entry.dateModified = 'yesterday';
+  assert.equal('dateModified' in read(assets), false);
   assert.deepEqual(full.teaches, entry.teaches);
 });
 
@@ -726,7 +730,14 @@ test('sitemap lists ready manuals at their canonical URLs and every ready projec
     .sort();
   assert.ok(projectIds.length > 0);
   assert.deepEqual(sitemapProjects, projectIds);
-  assert.doesNotMatch(sitemap, /<lastmod>/);
+  const today = new Date().toISOString().slice(0, 10);
+  for (const entry of sitemap.split('<url>').slice(1)) {
+    const date = (entry.match(/<lastmod>([^<]*)<\/lastmod>/) || [])[1];
+    if (date === undefined) continue;
+    assert.match(entry, /<loc>https:\/\/aiengineeringfromscratch\.com\/(?:learn\/|lesson\?path=)/, 'only lesson URLs carry a last-modified date');
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(date <= today, date);
+  }
   assert.doesNotMatch(sitemap, /project\.html\?id=/);
 });
 

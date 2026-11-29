@@ -17,6 +17,7 @@ const { TRANSLATION_LANGUAGES, TRANSLATION_SOURCE, NATIVE_NAMES, isIndexedLangua
 const { socialCards } = require('../lib/og-cards');
 const { phaseHubPath, phaseLabel, glossaryLookupKey, lessonCleanPath } = require('../lib/hub-routes');
 const { writeHubs } = require('./build-hubs.js');
+const { lessonDates } = require('./build-dates.js');
 const { writeLandscape } = require('./build-landscape.js');
 const { writeCheatsheets, loadTopics, coverage } = require('./build-cheatsheets.js');
 const { writePractice } = require('./build-practice.js');
@@ -1333,6 +1334,13 @@ function readTranslationCoverage(file = TRANSLATION_COVERAGE_PATH) {
   }
 }
 
+function annotateDates(lessonManifest, dates = lessonDates()) {
+  for (const entry of Object.values(lessonManifest.lessons)) {
+    if (dates.has(entry.path)) entry.dateModified = dates.get(entry.path);
+  }
+  return lessonManifest;
+}
+
 function annotateTranslations(lessonManifest, coverage = readTranslationCoverage()) {
   const available = TRANSLATION_LANGUAGES.map(lang => [lang, new Set(Array.isArray(coverage[lang]) ? coverage[lang] : [])]);
   for (const entry of Object.values(lessonManifest.lessons)) {
@@ -1345,6 +1353,7 @@ function annotateTranslations(lessonManifest, coverage = readTranslationCoverage
 function writeSeoArtifacts(phases, certifications, learningPaths) {
   const manifests = buildSeoManifests(phases, certifications, learningPaths);
   annotateTranslations(manifests.lessonManifest);
+  annotateDates(manifests.lessonManifest);
   fs.writeFileSync(LESSON_SEO_OUTPUT_PATH, JSON.stringify(manifests.lessonManifest, null, 2) + '\n', 'utf8');
   fs.writeFileSync(CERTIFICATION_SEO_OUTPUT_PATH, JSON.stringify(manifests.certificationManifest, null, 2) + '\n', 'utf8');
   replaceGeneratedDiscovery(
@@ -2393,12 +2402,12 @@ function writeSitemap(lessonManifest, glossaryCount, certifications, projects, h
       urls.push({ loc: '/certification?id=' + encodeURIComponent(track.id), priority: '0.8', freq: 'monthly' });
     }
     for (const lesson of Object.values(certifications.lessonsByPath)) {
-      urls.push({ loc: '/lesson?path=' + encodeURIComponent(lesson.path), priority: '0.7', freq: 'monthly' });
+      urls.push({ loc: '/lesson?path=' + encodeURIComponent(lesson.path), priority: '0.7', freq: 'monthly', lastmod: (lessonManifest.lessons[lesson.path] || {}).dateModified });
     }
   }
   for (const lesson of Object.values(lessonManifest.lessons || {})) {
     if (lesson.context && lesson.context.kind === 'course') {
-      urls.push({ loc: lessonLocation(lesson.path), priority: '0.6', freq: 'monthly' });
+      urls.push({ loc: lessonLocation(lesson.path), priority: '0.6', freq: 'monthly', lastmod: lesson.dateModified });
     }
   }
   const manualIds = readyManualIds();
@@ -2418,6 +2427,7 @@ function writeSitemap(lessonManifest, glossaryCount, certifications, projects, h
 function urlsetXml(urls) {
   const body = urls.map(u =>
     `  <url>\n    <loc>${SITE_ORIGIN}${u.loc.replace(/&/g, '&amp;')}</loc>\n` +
+    (u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : '') +
     `    <changefreq>${u.freq}</changefreq>\n` +
     `    <priority>${u.priority}</priority>\n  </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -2632,6 +2642,8 @@ module.exports = {
   discoverUsedFigureIds,
   buildSeoManifests,
   annotateTranslations,
+  annotateDates,
+  urlsetXml,
   translationLlms,
   writeLanguageSitemaps,
   canonicalCertificationUrl,
