@@ -31,9 +31,9 @@ function markdownSections(markdown) {
   const sections = [{ section: '', lines: [] }];
   let fence = null;
   for (const line of String(markdown || '').split(/\r?\n/)) {
-    const open = /^\s*(`{3,}|~{3,})/.exec(line);
+    const open = /^\s*(`{3,}|~{3,})(.*)$/.exec(line);
     if (open && !fence) fence = open[1];
-    else if (open && fence && open[1][0] === fence[0] && open[1].length >= fence.length) fence = null;
+    else if (open && fence && open[1][0] === fence[0] && open[1].length >= fence.length && !open[2].trim()) fence = null;
     const heading = !fence && !open ? /^##\s+(.+?)\s*#*\s*$/.exec(line) : null;
     if (heading) sections.push({ section: heading[1], lines: [] });
     else sections[sections.length - 1].lines.push(line);

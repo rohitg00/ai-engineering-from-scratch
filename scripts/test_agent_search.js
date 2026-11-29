@@ -128,7 +128,7 @@ test('the handler returns problem details for bad input, methods, representation
 });
 
 test('lesson Markdown becomes prose passages per section, without code or skipped sections', () => {
-  const markdown = '# Title\n\nIntro paragraph that is long enough to keep as a passage.\n\n## The Concept\n\nBody text for the concept section, long enough to keep.\n\n```python\n## not a heading\nprint(1)\n```\n\n## Exercises\n\n1. Do the exercise that should not be indexed at all.\n';
+  const markdown = '# Title\n\nIntro paragraph that is long enough to keep as a passage.\n\n## The Concept\n\nBody text for the concept section, long enough to keep.\n\n````markdown\n```python\n## not a heading\nprint(1)\n```\n````\n\n```text\n```python\n## still code\n```\n\n## Exercises\n\n1. Do the exercise that should not be indexed at all.\n';
   assert.deepEqual(markdownSections(markdown).map(part => part.section), ['', 'The Concept', 'Exercises']);
   const built = collectPassages({ resources: [{ url: `${ORIGIN}/learn/a/b`, title: 'Title', kind: 'lesson', markdown }], markdownText });
   assert.deepEqual(built.map(passage => [passage.url, passage.section]), [['/learn/a/b', ''], ['/learn/a/b', 'The Concept']]);
