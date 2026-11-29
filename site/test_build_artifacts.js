@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
+const { lessonFacts } = require('../lib/lesson-document');
 const vm = require('node:vm');
 const zlib = require('node:zlib');
 
@@ -592,6 +593,8 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
     if ('timeRequired' in entry) assert.match(entry.timeRequired, /^PT(?=\d)(?:\d{1,3}H)?(?:\d{1,4}M)?$/);
     if ('teaches' in entry) assert.ok(entry.teaches.length >= 1 && entry.teaches.length <= 8 && entry.teaches.every(item => item && item.length <= 200));
     expectedKeys.push('context', 'previous', 'next');
+    const facts = lessonFacts(fs.readFileSync(path.join(__dirname, '..', lessonPath, 'docs', 'en.md'), 'utf8'));
+    for (const optional of ['learningResourceType', 'timeRequired', 'teaches']) assert.deepEqual(entry[optional], facts[optional], `${lessonPath} ${optional}`);
     if (entry.context.kind === 'certification') expectedKeys.push('navigationByTrack');
     expectedKeys.push('learningPathIds');
     expectedKeys.push('fromTrackIds');
