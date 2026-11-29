@@ -225,8 +225,7 @@ export function createConsole({ files, onOpen, onLine }) {
     },
     settle() {
       if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      sync(Infinity);
+      flush();
     },
     clear() {
       if (frame) cancelAnimationFrame(frame);
