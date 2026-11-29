@@ -79,6 +79,7 @@ export function createEngine({ load, runner, post, now = () => performance.now()
   let job = null;
   let dead = false;
   let ticks = 0;
+  let watch = () => {};
 
   const interruptHook = {
     get 0() {
@@ -98,6 +99,14 @@ export function createEngine({ load, runner, post, now = () => performance.now()
     let told = false;
     let deadline = 0;
     let interrupted = false;
+    let watching = false;
+
+    function rewatch() {
+      const needed = deadline > 0 || pending.length > 0;
+      if (needed === watching) return;
+      watching = needed;
+      watch(needed);
+    }
 
     function flush() {
       if (!pending.length && (told || !truncated)) return;
@@ -107,6 +116,7 @@ export function createEngine({ load, runner, post, now = () => performance.now()
       pending = [];
       size = 0;
       last = now();
+      rewatch();
     }
 
     function push(stream, text, always = false) {
@@ -125,6 +135,7 @@ export function createEngine({ load, runner, post, now = () => performance.now()
       else pending.push([stream, text]);
       size += text.length;
       if (size >= FLUSH_CHARS || now() - last >= FLUSH_MS) flush();
+      else rewatch();
     }
 
     return {
@@ -136,6 +147,7 @@ export function createEngine({ load, runner, post, now = () => performance.now()
       },
       start() {
         if (limitMs > 0) deadline = now() + limitMs;
+        rewatch();
       },
       tick() {
         const time = now();
@@ -148,6 +160,8 @@ export function createEngine({ load, runner, post, now = () => performance.now()
       finish() {
         push(1, decoders[1].decode());
         push(2, decoders[2].decode());
+        deadline = 0;
+        rewatch();
       },
       get truncated() {
         return truncated;
@@ -185,7 +199,7 @@ export function createEngine({ load, runner, post, now = () => performance.now()
         job.flush();
         post({ type: 'figure', id: job.id, mime, dataUrl, name });
       };
-      pyodide.setInterruptBuffer(interruptHook);
+      watch = on => pyodide.setInterruptBuffer(on ? interruptHook : undefined);
       if (packages.length) await pyodide.loadPackage(packages, { messageCallback() {}, errorCallback() {} }).catch(() => {});
       post({ type: 'status', phase: 'ready', ms: Math.round(now() - started) });
       return { pyodide, run: api.run, evaluate: api.evaluate };
