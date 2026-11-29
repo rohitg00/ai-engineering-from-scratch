@@ -89,6 +89,7 @@ test('QUERY reads the question from a text, JSON, or form-encoded body and is no
     [{ q: 'How does attention work?' }, 'application/json'],
     ['{"q":"How does attention work?"}', 'application/json'],
     [{ 'How does attention work?': '' }, 'application/x-www-form-urlencoded'],
+    [{ 'How does attention work?': '' }, 'application/x-www-form-urlencoded; charset=utf-8'],
     [Buffer.from('How does attention work?'), 'application/octet-stream'],
   ];
   for (const [body, type] of bodies) {
@@ -97,7 +98,7 @@ test('QUERY reads the question from a text, JSON, or form-encoded body and is no
     assert.equal(found.json.query, 'How does attention work?');
     assert.equal(found.headers['cache-control'], 'no-store');
   }
-  for (const body of [{ a: '1', b: '2' }, ['a'], '{bad', 42]) {
+  for (const body of [{ a: '1', b: '2' }, { query: '' }, ['a'], '{bad', 42]) {
     assert.equal((await invoke(run, { method: 'QUERY', headers: { 'content-type': 'application/json' }, body })).status, 400);
   }
 });
@@ -113,6 +114,9 @@ test('the handler returns problem details for bad input, methods, representation
   assert.equal(method.status, 405);
   assert.equal(method.headers.allow, 'GET, HEAD, QUERY');
   assert.equal((await invoke(run, { accept: 'image/png', query: { q: 'a' } })).status, 406);
+  assert.equal((await invoke(run, { accept: 'application/json;q=0, text/markdown;q=0', query: { q: 'a' } })).status, 406);
+  assert.equal((await invoke(run, { accept: 'application/*', query: { q: 'attention' } })).headers['content-type'], 'application/json; charset=utf-8');
+  assert.equal((await invoke(run, { accept: 'application/json;q=0.5, text/markdown', query: { q: 'attention' } })).headers['content-type'], 'text/markdown; charset=utf-8');
   const limit = createLimiter({ limit: 1, vercel: false });
   assert.equal((await invoke(run, { query: { q: 'attention' }, limit })).status, 200);
   const limited = await invoke(run, { query: { q: 'attention' }, limit });
@@ -132,7 +136,7 @@ test('lesson Markdown becomes prose passages per section, without code or skippe
 });
 
 test('HTML pages and interview records become passages, and long text is split', () => {
-  const page = { url: '/glossary/x', type: 'Glossary', content: '<main><h1>What is X?</h1><p>X is a thing that is defined right here in the lede.</p><h2 id="a">Why does X &amp; Y matter?</h2><p>Because it matters a great deal in practice.</p><script>var no = 1;</script></main>' };
+  const page = { url: '/glossary/x', type: 'Glossary', content: '<main><h1>What is X?</h1><p>X is a thing that is defined right here in the lede.</p><h2 id="a">Why does X &amp; Y matter?</h2><p>Because it matters a great deal in practice.</p><pre><code><span>var</span> no = 1;</code></pre><script>var no = 2;</script></main>' };
   assert.deepEqual(htmlSections(page.content).sections.map(part => part.section), ['', 'Why does X & Y matter?']);
   const record = { url: '/interviews/card/item', content: 'A question about gradients that is long enough to keep.', meta: { title: 'Gradients' } };
   const built = collectPassages({ resources: [], pages: [page], interviews: [record], markdownText });

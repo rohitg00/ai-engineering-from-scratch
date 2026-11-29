@@ -31,8 +31,9 @@ At most two passages come from one page. `q` is at most 300 characters.
 
 Ranking is BM25 over passage text, section headings, and page titles. Not every
 word has to match. Passages are plain text of at most 1400 characters and leave
-out code blocks; request the source URL with `Accept: text/markdown` to read
-the whole page with its code. The index is English only.
+out code blocks. Lesson, glossary, phase, practice, and interview URLs return
+the whole page as Markdown when requested with `Accept: text/markdown`. Manual,
+cheat sheet, and project URLs return HTML. The index is English only.
 
 The endpoint also accepts the HTTP `QUERY` method
 ([RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html)) with the question as

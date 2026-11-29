@@ -53,7 +53,7 @@ function build() {
   fs.mkdirSync(path.join(__dirname, 'agent-pages'), { recursive: true });
   for (const filename of new Set(Object.values(PAGES))) {
     const markdown = filename === 'developer.html'
-      ? fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8')
+      ? agentFrontMatter() + fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8')
       : pageMarkdown(fs.readFileSync(path.join(__dirname, filename), 'utf8'), filename);
     fs.writeFileSync(path.join(__dirname, 'agent-pages', filename.replace('.html', '.md')), markdown);
   }

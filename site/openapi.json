@@ -2158,7 +2158,7 @@
                 },
                 "text": {
                   "type": "string",
-                  "description": "Passage as plain text, at most 1400 characters. Code blocks are left out; read the source page for code."
+                  "description": "Passage as plain text, at most 1400 characters. Code blocks are left out."
                 },
                 "score": {
                   "type": "number",

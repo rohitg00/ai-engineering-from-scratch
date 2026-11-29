@@ -43,7 +43,7 @@ function markdownSections(markdown) {
 
 function htmlText(html) {
   return String(html || '')
-    .replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(script|style|svg|template|noscript|pre)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<\/(?:p|div|section|li|ul|ol|pre|tr|table|h[1-6]|header|dd|dt|blockquote)>|<br\s*\/?\s*>/gi, '\n')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39);/g, entity => ENTITIES[entity])
@@ -161,6 +161,10 @@ function injectAgentMeta(siteDir = SITE) {
 }
 
 function build() {
+  if (!fs.existsSync(path.join(ROOT, 'generated/agent-content.json'))) {
+    console.log('generated/agent-content.json is missing; skipped agent search. Run node site/build-agents.js first to build it.');
+    return;
+  }
   const passages = writeSearchIndex();
   const split = splitLlms();
   const pages = injectAgentMeta();

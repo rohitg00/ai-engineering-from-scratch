@@ -29,7 +29,7 @@ function bodyQuery(body, contentType) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new SearchInputError(BODY_SHAPE);
   if (typeof body.q === 'string') return body.q;
   const keys = Object.keys(body);
-  if (keys.length === 1 && body[keys[0]] === '') return keys[0];
+  if (/^application\/x-www-form-urlencoded\b/i.test(contentType || '') && keys.length === 1 && body[keys[0]] === '') return keys[0];
   throw new SearchInputError(BODY_SHAPE);
 }
 
@@ -43,8 +43,11 @@ function createHandler({ run = search, limit = createLimiter() } = {}) {
       return problem(req, res, 405, 'method_not_allowed', 'Use GET or HEAD with ?q=, or QUERY with the question in the body.');
     }
     const accept = req.headers?.accept;
-    const json = /(?:^|,)\s*application\/json\s*(?:;|,|$)/i.test(accept || '') && quality(accept, 'application/json') >= quality(accept, 'text/markdown');
-    if (!json && !quality(accept, 'text/markdown')) return problem(req, res, 406, 'representation_not_supported', 'Request text/markdown or application/json.');
+    const jsonQuality = quality(accept, 'application/json');
+    const markdownQuality = quality(accept, 'text/markdown');
+    if (!jsonQuality && !markdownQuality) return problem(req, res, 406, 'representation_not_supported', 'Request text/markdown or application/json.');
+    const namesJson = /(?:^|,)\s*application\/json\s*(?:;|,|$)/i.test(accept || '');
+    const json = jsonQuality > markdownQuality || (jsonQuality === markdownQuality && namesJson);
     try {
       const args = { ...req.query };
       if (method === 'QUERY') {
