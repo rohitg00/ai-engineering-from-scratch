@@ -87,6 +87,8 @@ function inventory(root, only = null) {
   return items;
 }
 
+const LOAD_FAILED = 'Python packages did not load, so the results are not valid.';
+
 function lockImports() {
   const lock = require('pyodide/pyodide-lock.json');
   const map = new Map();
@@ -108,7 +110,8 @@ async function scanImports(runtime, items) {
   for (const item of items) {
     const names = (imports[item.lesson] || []).filter(name => !stdlibNames.has(name) && !item.local.has(name));
     for (const name of names) if (available.has(name)) used.add(name);
-    item.packages = [...new Set(names.filter(name => available.has(name)).map(name => available.get(name)))].sort();
+    item.modules = names.filter(name => available.has(name));
+    item.packages = [...new Set(item.modules.map(name => available.get(name)))].sort();
     item.needs = names.filter(name => !available.has(name)).sort();
   }
   return [...used].sort();
@@ -150,6 +153,7 @@ export function classify(item, result = null, stderr = '') {
   if (LIMITS.has(error.reason)) return { entry: { ...base, status: 'error', reason: error.reason }, detail };
   if (error.type === 'ModuleNotFoundError' || error.type === 'ImportError') {
     const name = missingModule(error);
+    if ((item.modules || []).includes(name)) return { entry: { ...base, status: 'error', reason: 'error' }, detail, load: true };
     if (name && !item.local.has(name)) return { entry: { ...base, status: 'skip', reason: 'packages', needs: [name] }, detail };
     if (item.siblings.length || name) return { entry: { ...base, status: 'error', reason: 'files' }, detail };
   }
@@ -162,7 +166,10 @@ export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs 
   const runnable = items.filter(item => item.entry && !item.over);
   const scanner = createNodeRuntime();
   const modules = await scanImports(scanner, items);
-  if (modules.length) await scanner.evaluate('def download():\n' + modules.map(name => '    import ' + name).join('\n'));
+  if (modules.length) {
+    const downloaded = await scanner.evaluate('def download():\n' + modules.map(name => '    import ' + name).join('\n'));
+    if (downloaded.status !== 'ok') throw new Error(LOAD_FAILED);
+  }
   scanner.dispose();
   const outcomes = new Map();
   let next = 0;
@@ -244,7 +251,7 @@ async function main() {
   process.stderr.write('\n');
   console.log(summary(report));
   console.log('verified ' + report.length + ' lessons in ' + Math.round((Date.now() - started) / 1000) + ' s with pyodide ' + PYODIDE_VERSION);
-  if (report.some(row => row.load)) throw new Error('Python packages did not load, so the results are not valid.');
+  if (report.some(row => row.load)) throw new Error(LOAD_FAILED);
   const previous = fs.existsSync(options.out) ? JSON.parse(fs.readFileSync(options.out, 'utf8')) : null;
   const next = merge(previous, compat, options.only);
   if (options.write) {

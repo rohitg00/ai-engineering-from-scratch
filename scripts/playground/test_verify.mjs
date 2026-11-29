@@ -101,6 +101,9 @@ test('classify maps run results to reasons', () => {
   assert.equal(classify(item, error('RuntimeError', "can't start new thread", { reason: 'threads' })).entry.reason, 'threads');
   assert.equal(classify(item, { status: 'ok', exitCode: 1, ms: 1, blocked: ['process'] }).entry.reason, 'process');
   assert.deepEqual(classify(item, error('ModuleNotFoundError', "No module named 'tkinter'")).entry, { entry: 'main.py', status: 'skip', reason: 'packages', needs: ['tkinter'] });
+  const unloaded = classify({ ...item, modules: ['numpy'], packages: ['numpy'] }, error('ModuleNotFoundError', "No module named 'numpy'"));
+  assert.equal(unloaded.load, true);
+  assert.equal(unloaded.entry.status, 'error');
   assert.equal(classify(item, error('ModuleNotFoundError', "No module named 'helper'")).entry.reason, 'files');
   assert.equal(classify({ ...item, needs: ['torch'] }, error('AttributeError', 'x')).entry.reason, 'packages');
   assert.equal(classify(item, error('FileNotFoundError', 'missing')).entry.reason, 'files');
