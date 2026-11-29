@@ -37,7 +37,9 @@ class ErrorNote extends WidgetType {
     const node = document.createElement('div');
     node.className = 'pg-cm-errnote';
     node.setAttribute('role', 'note');
-    node.textContent = this.message;
+    const text = document.createElement('span');
+    text.textContent = this.message;
+    node.append(text);
     return node;
   }
 

@@ -233,6 +233,10 @@
   min-height: 0;
 }
 
+.pg-pane--code {
+  container: pgcode / inline-size;
+}
+
 .pg-pane--code,
 .pg-top {
   --pg-s-ink: var(--pg-ink);
@@ -702,9 +706,6 @@
 }
 
 .pg .cm-editor .pg-cm-errnote {
-  position: sticky;
-  left: 0;
-  max-width: min(100%, 76ch);
   padding: 1px 18px 4px 12px;
   background: var(--pg-danger-wash);
   box-shadow: inset 3px 0 0 var(--pg-danger);
@@ -712,6 +713,13 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 1.6;
+}
+
+.pg .cm-editor .pg-cm-errnote > span {
+  position: sticky;
+  left: 64px;
+  display: inline-block;
+  max-width: 72ch;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -922,7 +930,7 @@
 }
 
 .pg[data-stale] .pg-readout {
-  opacity: 0.5;
+  opacity: 0.62;
 }
 
 .pg-actions {
@@ -950,7 +958,7 @@
   background: var(--pg-term-accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 240ms var(--pg-ease), opacity var(--pg-quick) ease;
+  transition: transform 190ms var(--pg-ease), opacity var(--pg-quick) ease;
 }
 
 .pg[data-run="busy"] .pg-runline > span {
@@ -1468,17 +1476,21 @@
     justify-content: space-between;
     padding-left: 14px;
   }
+}
 
+@container pgcode (max-width: 640px) {
+  .pg-status-hint {
+    display: none;
+  }
+}
+
+@container pgcode (max-width: 430px) {
   .pg-long {
     display: none;
   }
 
   .pg-short {
     display: inline;
-  }
-
-  .pg-status-hint {
-    display: none;
   }
 }
 
@@ -1506,7 +1518,7 @@
   }
 
   .pg-divider::before {
-    inset: 0 -14px;
+    inset: -20px;
   }
 
   .pg-repl {

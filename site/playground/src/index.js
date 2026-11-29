@@ -15,6 +15,7 @@ const SAVE_DELAY = 300;
 const COMPARE_DELAY = 250;
 const STOP_GUARD = 250;
 const FEEDBACK = 1600;
+const PYTHON_SIZE = 'about 6 MB';
 
 function formatDuration(ms, ticking) {
   if (ms < 1000 && !ticking) return Math.round(ms) + ' ms';
@@ -197,11 +198,11 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   function idleNote() {
     const lines = [prose('Output appears here. Press ' + runKey + ' to run ' + entry + '.')];
     const extra = [];
-    if (runtime.state === 'booting' && !pythonSeen) extra.push('Python is downloading now. This happens once. After that it starts from the browser cache.');
-    else if (runtime.state === 'idle' && !pythonSeen) extra.push('Python downloads on the first run. After that it starts from the browser cache.');
+    if (runtime.state === 'booting' && !pythonSeen) extra.push('Python is downloading now, ' + PYTHON_SIZE + '. This happens once. After that it starts from the browser cache.');
+    else if (runtime.state === 'idle' && !pythonSeen) extra.push('Python downloads on the first run, ' + PYTHON_SIZE + '. After that it starts from the browser cache.');
     const packages = lesson.run.packages || [];
     if (packages.length) extra.push('This lesson also loads ' + listNames(packages) + '.');
-    if (lesson.run.seconds >= 5) extra.push('The program runs for about ' + Math.round(lesson.run.seconds) + ' seconds.');
+    if (lesson.run.seconds >= 5) extra.push('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds.');
     if (extra.length) lines.push(prose(extra.join(' '), 'pg-prose.pg-prose--soft'));
     return lines;
   }
@@ -236,7 +237,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
           textButton('Use lesson code', () => resetFile(file.name)),
         ),
       );
-    } else if (file && file.language !== 'python' && loadState.get(file.name) === 'ready') {
+    } else if (file && file.language !== 'python' && loadState.get(file.name) === 'ready' && (entry || file !== files[0])) {
       const command = fileCommand(lesson, file);
       nodes.push(prose(file.name + ' is ' + languageName(file.language) + '. It does not run in the browser.' + (command ? ' To run it on your computer:' : ''), 'pg-notice-text'));
       if (command) nodes.push(commandBlock(command));
@@ -580,7 +581,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (runtime.state === 'ready') setReadout('busy', 'Starting');
     else setReadout('busy', 'Loading Python');
     startClock();
-    if (runtime.state !== 'ready') log.setNote(prose(pythonSeen ? 'Python is starting.' : 'Python is downloading. This happens once. After that it starts from the browser cache.', 'pg-prose.pg-prose--soft'));
+    if (runtime.state !== 'ready') log.setNote(prose(pythonSeen ? 'Python is starting.' : 'Python is downloading, ' + PYTHON_SIZE + '. This happens once. After that it starts from the browser cache.', 'pg-prose.pg-prose--soft'));
     else log.setNote();
     announce('Running ' + entry + '.');
     try {
@@ -744,7 +745,8 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
         if (!running) return;
         setReadout('busy', 'Running');
         startClock();
-        log.setNote();
+        if (lesson.run.seconds >= 5) log.setNote(prose('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds. Output appears when the program prints it.', 'pg-prose.pg-prose--soft'));
+        else log.setNote();
       } else if (event.phase === 'failed') {
         if (running) loadFailed = true;
         else failRuntime(event.detail || '');

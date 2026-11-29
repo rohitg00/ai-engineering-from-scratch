@@ -6,13 +6,6 @@ const MAX_DRAWN = 1500;
 const MARKER_LIMIT = 48;
 const DASHES = ['', '6 3', '1.5 3.5', '8 3 1.5 3'];
 
-export function formatValue(value) {
-  if (!Number.isFinite(value)) return String(value);
-  const size = Math.abs(value);
-  if (size !== 0 && (size < 1e-4 || size >= 1e6)) return value.toExponential(2);
-  return String(Number(value.toPrecision(6)));
-}
-
 function strideFor(count) {
   return count > MAX_DRAWN ? Math.ceil(count / MAX_DRAWN) : 1;
 }
@@ -20,17 +13,17 @@ function strideFor(count) {
 function bounds(item) {
   let xMin = Infinity;
   let xMax = -Infinity;
-  let yMin = Infinity;
-  let yMax = -Infinity;
+  let low = null;
+  let high = null;
   for (const segment of item.segments) {
     for (const point of segment.points) {
       if (point.x < xMin) xMin = point.x;
       if (point.x > xMax) xMax = point.x;
-      if (point.value < yMin) yMin = point.value;
-      if (point.value > yMax) yMax = point.value;
+      if (!low || point.value < low.value) low = point;
+      if (!high || point.value > high.value) high = point;
     }
   }
-  return { xMin, xMax, yMin, yMax };
+  return { xMin, xMax, low, high };
 }
 
 function createPanel() {
@@ -69,12 +62,14 @@ export function createPlot() {
     const item = panel.item;
     const tail = item.segments[item.segments.length - 1];
     const shown = point || tail.points[tail.points.length - 1];
-    panel.last.textContent = (point ? axisName(item) + ' ' + formatValue(shown.x) + '  ' : '') + formatValue(shown.value) + item.unit;
+    panel.last.textContent = (point ? axisName(item) + ' ' + shown.x + '  ' : '') + shown.text + item.unit;
   }
 
   function draw(panel) {
     const item = panel.item;
-    const { xMin, xMax, yMin, yMax } = bounds(item);
+    const { xMin, xMax, low: lowPoint, high: highPoint } = bounds(item);
+    const yMin = lowPoint.value;
+    const yMax = highPoint.value;
     const spanX = xMax - xMin || 1;
     const spanY = yMax - yMin || Math.abs(yMax) || 1;
     const low = yMax === yMin ? yMin - spanY / 2 : yMin;
@@ -118,10 +113,10 @@ export function createPlot() {
 
     panel.key.textContent = item.key;
     panel.by.textContent = 'by ' + axisName(item);
-    panel.yMax.textContent = formatValue(yMax) + item.unit;
-    panel.yMin.textContent = yMax === yMin ? '' : formatValue(yMin) + item.unit;
-    panel.xMin.textContent = formatValue(xMin);
-    panel.xMax.textContent = formatValue(xMax);
+    panel.yMax.textContent = highPoint.text + item.unit;
+    panel.yMin.textContent = yMax === yMin ? '' : lowPoint.text + item.unit;
+    panel.xMin.textContent = String(xMin);
+    panel.xMax.textContent = String(xMax);
     panel.note.textContent = stride > 1 ? '1 of every ' + stride + ' printed values is drawn' : '';
     panel.art.setAttribute('aria-label', item.key + ' by ' + axisName(item) + '. ' + item.count + ' printed values in ' + item.segments.length + (item.segments.length === 1 ? ' run' : ' runs') + '. Arrow keys read the values.');
 

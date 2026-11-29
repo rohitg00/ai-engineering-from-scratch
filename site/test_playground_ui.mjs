@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { BOLD, DIM, STDERR, createAnsiLog, lineRuns, lineText, styleColor } from './playground/src/ui/ansi.js';
 import { createDraftStore, createPreferences, fingerprint } from './playground/src/ui/drafts.js';
+import { fileCommand, languageName, localReason } from './playground/src/ui/reasons.js';
 import { createSignals, parsePairs } from './playground/src/ui/signals.js';
 import { findLinks, resolveFile } from './playground/src/ui/traceback.js';
 
@@ -204,7 +205,7 @@ test('signals: a metric needs three lines before it is offered', () => {
   const [loss] = signals.series();
   assert.equal(loss.key, 'loss');
   assert.equal(loss.stepKey, 'epoch');
-  assert.deepEqual(loss.segments[0].points, [{ x: 1, value: 0.9 }, { x: 2, value: 0.7 }, { x: 3, value: 0.5 }]);
+  assert.deepEqual(loss.segments[0].points, [{ x: 1, value: 0.9, text: '0.9' }, { x: 2, value: 0.7, text: '0.7' }, { x: 3, value: 0.5, text: '0.5' }]);
 });
 
 test('signals: every plotted value is a value the program printed', () => {
@@ -277,7 +278,7 @@ test('signals: a header row and numeric rows make one series per column', () => 
   const loss = series[2];
   assert.equal(loss.stepKey, 'Step');
   assert.deepEqual(loss.segments.map(segment => segment.label), ['Gradient Descent', 'SGD + Momentum']);
-  assert.deepEqual(loss.segments[1].points, [{ x: 0, value: 4 }, { x: 500, value: 2.14652271 }, { x: 1000, value: 0.41065399 }]);
+  assert.deepEqual(loss.segments[1].points, [{ x: 0, value: 4, text: '4.00000000' }, { x: 500, value: 2.14652271, text: '2.14652271' }, { x: 1000, value: 0.41065399, text: '0.41065399' }]);
   assert.equal(series[1].count, 6);
 });
 
@@ -348,6 +349,40 @@ test('drafts: a full or blocked storage reports false and does not throw', () =>
   assert.equal(none.load('main.py', 'y'), null);
   const broken = createDraftStore({ getItem: () => '{not json', setItem() {}, removeItem() {} }, 'lesson');
   assert.equal(broken.load('main.py', 'y'), null);
+});
+
+test('reasons: every local reason has plain sentences and names the packages', () => {
+  const reasons = ['packages', 'no-python', 'no-entry', 'threads', 'process', 'network', 'async', 'files', 'timeout', 'error', 'unverified'];
+  const seen = new Set();
+  for (const reason of reasons) {
+    const text = localReason({ reason, needs: [] });
+    assert.match(text, /^This lesson .+\.$/);
+    assert.doesNotMatch(text, /[—–!]/);
+    seen.add(text);
+  }
+  assert.equal(seen.size, reasons.length);
+  assert.equal(localReason({ reason: 'packages', needs: ['torch'] }), 'This lesson needs torch. Python in the browser does not have this package.');
+  assert.equal(localReason({ reason: 'packages', needs: ['torch', 'torchvision', 'h5py'] }), 'This lesson needs torch, torchvision and h5py. Python in the browser does not have these packages.');
+  assert.equal(localReason({ reason: 'something-new' }), localReason({ reason: 'unverified' }));
+});
+
+test('reasons: each language gets its own local command', () => {
+  const lesson = { path: 'phases/01-math/08-optimization' };
+  assert.equal(fileCommand(lesson, { name: 'main.jl', language: 'julia' }), 'julia phases/01-math/08-optimization/code/main.jl');
+  assert.equal(fileCommand(lesson, { name: 'main.ts', language: 'typescript' }), 'npx tsx phases/01-math/08-optimization/code/main.ts');
+  assert.match(fileCommand(lesson, { name: 'main.rs', language: 'rust' }), /^rustc --edition 2021 phases\/01-math\/08-optimization\/code\/main\.rs /);
+  assert.equal(fileCommand(lesson, { name: 'notes.txt', language: 'text' }), '');
+  assert.equal(languageName('cpp'), 'C++');
+});
+
+test('signals: each point keeps the text the program printed', () => {
+  const signals = createSignals();
+  for (const line of ['step 1: loss 4.00000000 acc 12.50%', 'step 2: loss 1.61e-6 acc 50%', 'step 3: loss -0.50 acc 100.0%']) signals.push(line);
+  const [loss, acc] = signals.series();
+  assert.deepEqual(loss.segments[0].points.map(point => point.text), ['4.00000000', '1.61e-6', '-0.50']);
+  assert.deepEqual(loss.segments[0].points.map(point => point.value), [4, 0.00000161, -0.5]);
+  assert.deepEqual(acc.segments[0].points.map(point => point.text), ['12.50', '50', '100.0']);
+  assert.equal(acc.unit, '%');
 });
 
 test('drafts: fingerprint separates texts and preferences round-trip', () => {

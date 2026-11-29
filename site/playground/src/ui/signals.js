@@ -55,7 +55,7 @@ export function parsePairs(line) {
     let key = '';
     if (explicit) key = explicitKey(gap.slice(0, explicit.index));
     else if (/\s$/.test(gap)) key = spacedKey(gap);
-    if (key) pairs.push({ key, value: Number(match[0]), unit, total });
+    if (key) pairs.push({ key, value: Number(match[0]), text: match[0], unit, total });
     previousEnd = end;
     NUMBER.lastIndex = end;
   }
@@ -104,7 +104,7 @@ export function createSignals({ maxSeries = 8, maxLineLength = 400 } = {}) {
     return lastText && lineNumber - lastText.line <= LABEL_REACH ? lastText.text : '';
   }
 
-  function add(shape, key, unit, step, stepKey, value, label, forceSegment) {
+  function add(shape, key, unit, step, stepKey, text, label, forceSegment) {
     const id = key + '\u0000' + shape;
     let item = series.get(id);
     if (!item) {
@@ -119,7 +119,7 @@ export function createSignals({ maxSeries = 8, maxLineLength = 400 } = {}) {
       segment = { label, points: [] };
       item.segments.push(segment);
     }
-    segment.points.push({ x: step === null ? lineNumber : step, value });
+    segment.points.push({ x: step === null ? lineNumber : step, value: Number(text), text });
     item.count += 1;
     version += 1;
   }
@@ -133,7 +133,7 @@ export function createSignals({ maxSeries = 8, maxLineLength = 400 } = {}) {
     for (const pair of pairs) {
       if (pair === stepPair || seen.has(pair.key)) continue;
       seen.add(pair.key);
-      add(shape, pair.key, pair.unit, stepPair ? stepPair.value : null, stepPair ? stepPair.key : '', pair.value, labelNear(), false);
+      add(shape, pair.key, pair.unit, stepPair ? stepPair.value : null, stepPair ? stepPair.key : '', pair.text, labelNear(), false);
     }
     return true;
   }
@@ -146,7 +146,7 @@ export function createSignals({ maxSeries = 8, maxLineLength = 400 } = {}) {
       if (index === stepIndex) continue;
       const raw = values[index];
       const unit = raw.endsWith('%') ? '%' : '';
-      add(shape, keys[index], unit, step, stepIndex >= 0 ? keys[stepIndex] : '', Number(unit ? raw.slice(0, -1) : raw), table.label, table.rows === 0);
+      add(shape, keys[index], unit, step, stepIndex >= 0 ? keys[stepIndex] : '', unit ? raw.slice(0, -1) : raw, table.label, table.rows === 0);
     }
     table.rows += 1;
   }
