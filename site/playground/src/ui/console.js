@@ -1,5 +1,6 @@
 import { BOLD, DIM, ECHO, STDERR, createAnsiLog, lineRuns, lineText, styleColor } from './ansi.js';
 import { h, icon } from './dom.js';
+import { createFigure, createFigureNames, createViewer, isImageUrl } from './figures.js';
 import { findLinks } from './traceback.js';
 
 const TAIL = 3000;
@@ -8,6 +9,7 @@ const HARD = 12000;
 const PAGE = 2000;
 const FEED = 6000;
 const NEAR_END = 32;
+const MAX_FIGURES = 30;
 
 const classNames = new Map();
 
@@ -84,6 +86,11 @@ export function createConsole({ files, onOpen, onLine }) {
   const latest = h('button.pg-latest', { type: 'button', hidden: true }, icon('down'), h('span', { text: 'Latest' }));
   const element = h('div.pg-logwrap', null, scroller, latest);
 
+  const figuresAt = new Map();
+  const names = createFigureNames();
+  const kept = [];
+  let figureCount = 0;
+  let viewer = null;
   let first = 0;
   let rendered = 0;
   let fed = 0;
@@ -99,6 +106,21 @@ export function createConsole({ files, onOpen, onLine }) {
     const linked = files.length && head && !(head[1] & ECHO) ? findLinks(lineText(line), files) : null;
     fill(node, line.runs, linked);
     return node;
+  }
+
+  function renderRange(from, to) {
+    const fragment = document.createDocumentFragment();
+    for (let index = from; index < to; index += 1) {
+      placeFigures(fragment, index);
+      fragment.append(renderLine(log.lines[index]));
+    }
+    placeFigures(fragment, to);
+    return fragment;
+  }
+
+  function placeFigures(target, index) {
+    const list = figuresAt.get(index);
+    if (list) for (const figure of list) target.append(figure.view.element);
   }
 
   function feed(limit) {
@@ -117,11 +139,17 @@ export function createConsole({ files, onOpen, onLine }) {
   function trim() {
     const extra = rendered - first - TAIL;
     if (extra <= SLACK) return;
+    let node = lines.firstChild;
+    for (let count = 0; count < extra; node = node.nextSibling) if (node.nodeName !== 'FIGURE') count += 1;
     const range = document.createRange();
     range.setStartBefore(lines.firstChild);
-    range.setEndBefore(lines.children[extra]);
+    range.setEndBefore(node);
     range.deleteContents();
     first += extra;
+  }
+
+  function keepEnd() {
+    if (following) scroller.scrollTop = scroller.scrollHeight;
   }
 
   function sync(feedLimit) {
@@ -136,9 +164,7 @@ export function createConsole({ files, onOpen, onLine }) {
         openNode = null;
         first = from;
       }
-      const fragment = document.createDocumentFragment();
-      for (let index = from; index < total; index += 1) fragment.append(renderLine(log.lines[index]));
-      lines.insertBefore(fragment, openNode);
+      lines.insertBefore(renderRange(from, total), openNode);
       rendered = total;
       if (following) trim();
     }
@@ -158,7 +184,7 @@ export function createConsole({ files, onOpen, onLine }) {
       openNode.remove();
       openNode = null;
     }
-    note.hidden = total > 0 || Boolean(log.current);
+    note.hidden = total > 0 || Boolean(log.current) || figureCount > 0;
     earlier.hidden = first === 0;
     if (first > 0) earlier.textContent = 'Show ' + Math.min(PAGE, first).toLocaleString('en-US') + ' earlier lines';
     if (following) scroller.scrollTop = scroller.scrollHeight;
@@ -173,6 +199,11 @@ export function createConsole({ files, onOpen, onLine }) {
     if (fed < log.lines.length) schedule();
   }
 
+  function settle() {
+    if (frame) cancelAnimationFrame(frame);
+    flush();
+  }
+
   function schedule() {
     if (!frame) frame = requestAnimationFrame(flush);
   }
@@ -182,6 +213,11 @@ export function createConsole({ files, onOpen, onLine }) {
     latest.hidden = true;
     sync(FEED);
     if (fed < log.lines.length) schedule();
+  }
+
+  function openViewer(figure) {
+    if (!viewer) viewer = createViewer(element);
+    viewer.open(figure);
   }
 
   scroller.addEventListener('scroll', () => {
@@ -200,10 +236,8 @@ export function createConsole({ files, onOpen, onLine }) {
 
   earlier.addEventListener('click', () => {
     const from = Math.max(0, first - PAGE);
-    const fragment = document.createDocumentFragment();
-    for (let index = from; index < first; index += 1) fragment.append(renderLine(log.lines[index]));
     const height = scroller.scrollHeight;
-    lines.prepend(fragment);
+    lines.prepend(renderRange(from, first));
     first = from;
     following = false;
     earlier.hidden = first === 0;
@@ -223,16 +257,38 @@ export function createConsole({ files, onOpen, onLine }) {
       log.write(stream, text);
       schedule();
     },
-    settle() {
-      if (frame) cancelAnimationFrame(frame);
-      flush();
+    addFigure(figure) {
+      if (!figure || !isImageUrl(figure.dataUrl)) return;
+      log.seal();
+      settle();
+      figureCount += 1;
+      const at = log.lines.length;
+      const name = names.next(figure.name);
+      const entry = { name, view: createFigure({ dataUrl: figure.dataUrl, name }, { onOpen: openViewer, onLoad: keepEnd }) };
+      if (!figuresAt.has(at)) figuresAt.set(at, []);
+      figuresAt.get(at).push(entry);
+      kept.push(entry);
+      if (kept.length > MAX_FIGURES) {
+        const old = kept.shift();
+        old.view.release(old.name + ' was removed. The console keeps the newest ' + MAX_FIGURES + ' figures.');
+      }
+      if (rendered === at) lines.insertBefore(entry.view.element, openNode);
+      note.hidden = true;
+      keepEnd();
+      if (!following) latest.hidden = false;
     },
+    settle,
     clear() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
+      if (viewer) viewer.close();
       log.clear();
       lines.textContent = '';
       end.textContent = '';
+      figuresAt.clear();
+      kept.length = 0;
+      names.reset();
+      figureCount = 0;
       first = 0;
       rendered = 0;
       fed = 0;
@@ -248,7 +304,7 @@ export function createConsole({ files, onOpen, onLine }) {
     },
     setEnd(...nodes) {
       end.replaceChildren(...nodes);
-      if (following) scroller.scrollTop = scroller.scrollHeight;
+      keepEnd();
     },
     setWrap(on) {
       scroller.dataset.wrap = on ? 'on' : 'off';
@@ -259,8 +315,12 @@ export function createConsole({ files, onOpen, onLine }) {
     get lineCount() {
       return log.lines.length + (log.current ? 1 : 0);
     },
+    get figureCount() {
+      return figureCount;
+    },
     destroy() {
       if (frame) cancelAnimationFrame(frame);
+      if (viewer) viewer.destroy();
     },
   };
 }

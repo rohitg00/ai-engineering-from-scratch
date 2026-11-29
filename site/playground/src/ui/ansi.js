@@ -217,6 +217,12 @@ export function createAnsiLog() {
     get revision() {
       return revision;
     },
+    seal() {
+      if (!current) return;
+      if (current.length) close(true);
+      else current = null;
+      revision += 1;
+    },
     clear() {
       lines.length = 0;
       current = null;

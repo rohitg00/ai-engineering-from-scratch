@@ -2,6 +2,7 @@ import { createConsole } from './ui/console.js';
 import { copyText, h, icon, isMac, uid } from './ui/dom.js';
 import { createDraftStore, createPreferences } from './ui/drafts.js';
 import { createEditor } from './ui/editor.js';
+import { figuresText } from './ui/figures.js';
 import { createPlot } from './ui/plot.js';
 import { fileCommand, languageName, listNames, localReason } from './ui/reasons.js';
 import { createRepl } from './ui/repl.js';
@@ -181,6 +182,15 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
 
   function announce(text) {
     live.textContent = text;
+  }
+
+  function hasOutput() {
+    return log.lineCount > 0 || log.figureCount > 0;
+  }
+
+  function outputSummary() {
+    const lines = log.lineCount === 1 ? '1 line of output' : log.lineCount + ' lines of output';
+    return (log.figureCount ? lines + ' and ' + figuresText(log.figureCount) : lines) + '.';
   }
 
   function prose(text, className = 'pg-prose') {
@@ -523,7 +533,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (!log) return;
     const nodes = [prose('Python did not load. Check your connection, then press Run to try again.')];
     if (detail) nodes.push(h('p.pg-detail', { text: detail }));
-    if (log.lineCount) log.setEnd(...nodes);
+    if (hasOutput()) log.setEnd(...nodes);
     else log.setNote(...nodes);
     announce('Python did not load.');
   }
@@ -542,14 +552,14 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (result.status === 'ok') {
       setReadout('ok', 'Exit ' + result.exitCode, time);
       root.dataset.run = 'ok';
-      spoken = 'Finished. Exit code ' + result.exitCode + ' in ' + spokenDuration(ms) + '. ' + log.lineCount + ' lines of output.';
-      if (!log.lineCount) log.setNote(prose('The program ended with no output.'));
+      spoken = 'Finished. Exit code ' + result.exitCode + ' in ' + spokenDuration(ms) + '. ' + outputSummary();
+      if (!hasOutput()) log.setNote(prose('The program ended with no output.'));
     } else if (result.status === 'stopped') {
       setReadout('warn', 'Stopped', time);
       root.dataset.run = 'stopped';
       spoken = 'Stopped after ' + spokenDuration(ms) + '.';
       const text = 'Stopped. Python starts again on the next run.';
-      if (log.lineCount) endNotes.push(prose(text, 'pg-prose.pg-prose--soft'));
+      if (hasOutput()) endNotes.push(prose(text, 'pg-prose.pg-prose--soft'));
       else log.setNote(prose(text));
     } else if (result.status === 'timeout') {
       setReadout('error', 'Timed out', time);
@@ -617,7 +627,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     const sources = pythonNames.map(name => ({ path: name, text: editor.text(name) })).concat(supportNames.map((name, index) => ({ path: name, text: supportTexts[index] })));
     let result;
     try {
-      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), limitMs: RUN_LIMIT_MS });
+      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), onFigure: figure => log.addFigure(figure), limitMs: RUN_LIMIT_MS });
       if (result && result.error && result.error.hint) log.write('stderr', result.error.hint + '\n');
     } catch (failure) {
       result = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'RuntimeError', message: String(failure && failure.message || failure), file: '', line: 0, traceback: '' } };
@@ -640,6 +650,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
           printed = true;
           log.write(stream, text);
         },
+        onFigure: figure => log.addFigure(figure),
       });
       const error = result && result.error;
       if (error && !printed) log.write('stderr', (error.traceback || (error.type ? error.type + ': ' : '') + error.message) + '\n');
