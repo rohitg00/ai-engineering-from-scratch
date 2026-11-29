@@ -29,7 +29,7 @@ def scan(sources):
 print(json.dumps({"stdlib": sorted(sys.stdlib_module_names), "imports": scan(json.loads(SOURCES))}))
 `;
 
-export function parseArgs(argv) {
+function parseArgs(argv) {
   const options = { write: false, check: false, only: null, pool: Math.min(8, os.availableParallelism()), limitMs: 120_000, root: REPO_ROOT, out: COMPAT };
   for (let index = 0; index < argv.length; index++) {
     const flag = argv[index];
@@ -45,7 +45,7 @@ export function parseArgs(argv) {
   return options;
 }
 
-export function sortKeys(value) {
+function sortKeys(value) {
   if (Array.isArray(value)) return value.map(sortKeys);
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortKeys(value[key])]));
@@ -72,7 +72,7 @@ function walk(dir, found = []) {
   return found;
 }
 
-export function inventory(root, only = null) {
+function inventory(root, only = null) {
   const lessons = lessonDirs(root);
   const slugs = new Set(lessons.map(lesson => lesson.split('/').pop()));
   const items = [];
@@ -101,7 +101,7 @@ function lockImports() {
   return map;
 }
 
-export async function scanImports(runtime, items) {
+async function scanImports(runtime, items) {
   const sources = Object.fromEntries(items.map(item => [item.lesson, item.sources]));
   let output = '';
   const result = await runtime.evaluate('SOURCES = ' + JSON.stringify(JSON.stringify(sources)) + '\n' + SCAN, { onOutput: (stream, text) => { if (stream === 'stdout') output += text; } });
@@ -194,7 +194,7 @@ export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs 
   return { compat: { pyodide: PYODIDE_VERSION, lessons }, report };
 }
 
-export function withoutSeconds(compat) {
+function withoutSeconds(compat) {
   const lessons = {};
   for (const [lesson, entry] of Object.entries(compat.lessons)) {
     const { seconds, ...rest } = entry;
@@ -203,7 +203,7 @@ export function withoutSeconds(compat) {
   return { ...compat, lessons };
 }
 
-export function merge(previous, next, only) {
+function merge(previous, next, only) {
   if (!only || !previous) return next;
   const lessons = Object.fromEntries(Object.entries(previous.lessons).filter(([lesson]) => !only.test(lesson)));
   return { ...next, lessons: { ...lessons, ...next.lessons } };

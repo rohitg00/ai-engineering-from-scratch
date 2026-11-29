@@ -257,7 +257,7 @@ def _reason(error):
         files = [frame.filename for frame in traceback.extract_tb(item.__traceback__)]
         if isinstance(item, RuntimeError) and "start new thread" in message:
             return "threads"
-        if "stack switching" in message or "stack switch" in message:
+        if "stack switch" in message:
             return "async"
         if "does not support processes" in message or any(part in name for name in files for part in PROCESS_FILES):
             return "process"
