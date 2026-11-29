@@ -1,162 +1,271 @@
-import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+#!/usr/bin/env node
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { createNodeRuntime, PYODIDE_VERSION, REPO_ROOT } from './node-runtime.mjs';
 
-const ROOT = process.env.LAB_ROOT || '/tmp/aiefs-landscape';
-const LIMIT_MS = Number(process.env.LAB_LIMIT_MS || 30000);
-const POOL = Number(process.env.LAB_POOL || 6);
+const require = createRequire(import.meta.url);
+const { lessonDirs, codeFiles, entryOf } = require('../../site/build-playground.js');
+const { PYODIDE_VERSION: SITE_PYODIDE_VERSION } = require('../../site/build-practice.js');
 
-const RUNNER = `
-import sys, os, runpy
-def __lab_run(directory, entry):
-    old_cwd = os.getcwd()
-    old_path = list(sys.path)
-    old_argv = list(sys.argv)
-    before = set(sys.modules)
-    os.chdir(directory)
-    sys.path.insert(0, directory)
-    sys.argv = [entry]
-    try:
-        runpy.run_path(entry, run_name="__main__")
-        return "ok"
-    except SystemExit as error:
-        return "ok" if error.code in (None, 0) else "exit:" + str(error.code)
-    finally:
-        os.chdir(old_cwd)
-        sys.path[:] = old_path
-        sys.argv[:] = old_argv
-        for name in set(sys.modules) - before:
-            module = sys.modules.get(name)
-            origin = getattr(module, "__file__", None) or ""
-            if origin.startswith(directory):
-                del sys.modules[name]
+export const COMPAT = path.join(REPO_ROOT, 'scripts', 'playground', 'compat.json');
+const SECOND_STEPS = [5, 10, 30, 60, 120, 300];
+const LIMITS = new Set(['threads', 'process', 'network', 'async', 'input']);
+const FILE_ERRORS = new Set(['FileNotFoundError', 'IsADirectoryError', 'NotADirectoryError', 'PermissionError']);
+const ASYNC_CALL = /\basyncio\.run\(|\.run_until_complete\(|\basyncio\.Runner\(/;
+const SCAN = `
+import json, sys
+from pyodide.code import find_imports
+def scan(sources):
+    found = {}
+    for name, text in sources.items():
+        try:
+            found[name] = sorted({module.split(".")[0] for module in find_imports(text)})
+        except SyntaxError:
+            found[name] = []
+    return found
+print(json.dumps({"stdlib": sorted(sys.stdlib_module_names), "imports": scan(json.loads(SOURCES))}))
 `;
 
-if (!isMainThread) {
-  const { loadPyodide } = await import('pyodide');
-  let out = '';
-  let bytes = 0;
-  const sink = text => {
-    bytes += text.length + 1;
-    if (out.length < 4000) out += text + '\n';
-  };
-  const pyodide = await loadPyodide({ stdout: sink, stderr: sink });
-  pyodide.setStdin({ error: true });
-  pyodide.runPython(RUNNER);
-  let serial = 0;
-  parentPort.postMessage({ type: 'ready' });
-  parentPort.on('message', async job => {
-    out = '';
-    bytes = 0;
-    const dir = `/lab/${++serial}`;
-    const started = Date.now();
-    let status = 'ok';
-    let error = '';
-    let loadMs = 0;
-    try {
-      pyodide.FS.mkdirTree(dir);
-      let sources = '';
-      for (const file of job.files) {
-        const target = `${dir}/${file.name}`;
-        pyodide.FS.mkdirTree(path.posix.dirname(target));
-        const data = fs.readFileSync(file.abs);
-        pyodide.FS.writeFile(target, data);
-        if (file.name.endsWith('.py')) sources += data.toString('utf8') + '\n';
-      }
-      const loadStarted = Date.now();
-      await pyodide.loadPackagesFromImports(sources, { messageCallback() {}, errorCallback() {} });
-      loadMs = Date.now() - loadStarted;
-      parentPort.postMessage({ type: 'exec', id: job.id });
-      const run = pyodide.globals.get('__lab_run');
-      status = run(dir, job.entry);
-      run.destroy();
-    } catch (failure) {
-      status = 'error';
-      const text = String(failure && failure.message || failure).trim().split('\n');
-      error = text[text.length - 1].slice(0, 300);
+export function parseArgs(argv) {
+  const options = { write: false, check: false, only: null, pool: Math.min(8, os.availableParallelism()), limitMs: 120_000, root: REPO_ROOT, out: COMPAT };
+  for (let index = 0; index < argv.length; index++) {
+    const flag = argv[index];
+    if (flag === '--write') options.write = true;
+    else if (flag === '--check') options.check = true;
+    else if (flag === '--only') options.only = new RegExp(argv[++index]);
+    else if (flag === '--pool') options.pool = Math.max(1, Number(argv[++index]));
+    else if (flag === '--limit') options.limitMs = Number(argv[++index]) * 1000;
+    else if (flag === '--root') options.root = path.resolve(argv[++index]);
+    else if (flag === '--out') options.out = path.resolve(argv[++index]);
+    else throw new Error('Unknown flag ' + flag + '. Use --write, --check, --only <regex>, --pool <n>, --limit <seconds>, --root <dir> or --out <file>.');
+  }
+  return options;
+}
+
+export function sortKeys(value) {
+  if (Array.isArray(value)) return value.map(sortKeys);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortKeys(value[key])]));
+}
+
+export function format(compat) {
+  return JSON.stringify(sortKeys(compat), null, 1) + '\n';
+}
+
+export function roundSeconds(ms) {
+  if (ms < 2000) return undefined;
+  const seconds = ms / 1000;
+  return SECOND_STEPS.find(step => seconds <= step) || Math.ceil(seconds / 300) * 300;
+}
+
+function walk(dir, found = []) {
+  for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, item.name);
+    if (item.isDirectory()) {
+      found.push(full);
+      walk(full, found);
+    } else if (item.isFile()) found.push(full);
+  }
+  return found;
+}
+
+export function inventory(root, only = null) {
+  const lessons = lessonDirs(root);
+  const slugs = new Set(lessons.map(lesson => lesson.split('/').pop()));
+  const items = [];
+  for (const lesson of lessons) {
+    if (only && !only.test(lesson)) continue;
+    const files = codeFiles(root, lesson);
+    if (!files.length) continue;
+    const own = lesson.split('/').pop();
+    const python = files.filter(name => name.endsWith('.py'));
+    const code = path.join(root, lesson, 'code');
+    const payload = python.map(name => ({ path: name, text: fs.readFileSync(path.join(code, name), 'utf8') }));
+    const sources = payload.map(file => file.text).join('\n');
+    const local = new Set(walk(code).map(full => path.basename(full, '.py')));
+    const siblings = [...new Set([...sources.matchAll(/["'](\d\d-[a-z0-9-]+)["']/g)].map(match => match[1]))].filter(slug => slug !== own && slugs.has(slug));
+    items.push({ lesson, files, entry: entryOf(files), payload, sources, local, siblings });
+  }
+  return items;
+}
+
+function lockImports() {
+  const lock = require('pyodide/pyodide-lock.json');
+  const map = new Map();
+  for (const [name, info] of Object.entries(lock.packages)) {
+    for (const module of info.imports || []) if (!map.has(module)) map.set(module, name);
+  }
+  return map;
+}
+
+export async function scanImports(runtime, items) {
+  const sources = Object.fromEntries(items.map(item => [item.lesson, item.sources]));
+  let output = '';
+  const result = await runtime.evaluate('SOURCES = ' + JSON.stringify(JSON.stringify(sources)) + '\n' + SCAN, { onOutput: (stream, text) => { if (stream === 'stdout') output += text; } });
+  if (result.status !== 'ok') throw new Error('The import scan failed: ' + (result.error && result.error.message));
+  const { stdlib, imports } = JSON.parse(output);
+  const stdlibNames = new Set(stdlib);
+  const available = lockImports();
+  const used = new Set();
+  for (const item of items) {
+    const names = (imports[item.lesson] || []).filter(name => !stdlibNames.has(name) && !item.local.has(name));
+    for (const name of names) if (available.has(name)) used.add(name);
+    item.packages = [...new Set(names.filter(name => available.has(name)).map(name => available.get(name)))].sort();
+    item.needs = names.filter(name => !available.has(name)).sort();
+  }
+  return [...used].sort();
+}
+
+function lastLine(text) {
+  const lines = String(text || '').trim().split('\n').filter(Boolean);
+  return (lines[lines.length - 1] || '').slice(0, 240);
+}
+
+function missingModule(error) {
+  const match = /No module named '([^'.]+)/.exec(error.message || '');
+  return match ? match[1] : '';
+}
+
+export function classify(item, result = null, stderr = '') {
+  if (!item.files.some(name => name.endsWith('.py'))) return { entry: { status: 'skip', reason: 'no-python' } };
+  if (!item.entry) return { entry: { status: 'skip', reason: 'no-entry' } };
+  const base = { entry: item.entry };
+  const error = result.error || {};
+  const detail = error.type ? lastLine(error.type + ': ' + error.message) : lastLine(stderr);
+  if (result.status === 'ok' && result.exitCode === 0) {
+    const entry = { ...base, status: 'ok' };
+    if (item.packages.length) entry.packages = item.packages;
+    const seconds = roundSeconds(result.ms);
+    if (seconds) entry.seconds = seconds;
+    if (ASYNC_CALL.test(item.sources)) entry.jspi = true;
+    return { entry };
+  }
+  if (error.type === 'LoadError') return { entry: { ...base, status: 'error', reason: 'error' }, detail, load: true };
+  if (item.needs.length) return { entry: { ...base, status: 'skip', reason: 'packages', needs: item.needs }, detail };
+  if (result.status === 'timeout') return { entry: { ...base, status: 'error', reason: 'timeout' }, detail: error.message };
+  if (result.status === 'ok') {
+    const reason = LIMITS.has((result.blocked || [])[0]) ? result.blocked[0] : 'error';
+    return { entry: { ...base, status: 'error', reason }, detail: 'exit code ' + result.exitCode + (detail ? ': ' + detail : '') };
+  }
+  if (LIMITS.has(error.reason)) return { entry: { ...base, status: 'error', reason: error.reason }, detail };
+  if (error.type === 'ModuleNotFoundError' || error.type === 'ImportError') {
+    const name = missingModule(error);
+    if (name && !item.local.has(name)) return { entry: { ...base, status: 'skip', reason: 'packages', needs: [name] }, detail };
+    if (item.siblings.length || name) return { entry: { ...base, status: 'error', reason: 'files' }, detail };
+  }
+  if (FILE_ERRORS.has(error.type)) return { entry: { ...base, status: 'error', reason: 'files' }, detail };
+  return { entry: { ...base, status: 'error', reason: 'error' }, detail };
+}
+
+export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs = 120_000, onProgress = () => {} } = {}) {
+  const items = inventory(root, only);
+  const runnable = items.filter(item => item.entry);
+  const scanner = await createNodeRuntime();
+  const modules = await scanImports(scanner, items);
+  if (modules.length) await scanner.evaluate('def download():\n' + modules.map(name => '    import ' + name).join('\n'));
+  scanner.dispose();
+  const outcomes = new Map();
+  let next = 0;
+  const workers = Array.from({ length: Math.min(pool, runnable.length) }, async () => {
+    const runtime = await createNodeRuntime();
+    while (next < runnable.length) {
+      const item = runnable[next++];
+      let stderr = '';
+      const result = await runtime.run(
+        { lessonPath: item.lesson, files: item.payload, entry: item.entry },
+        { limitMs, outputLimit: 200_000, onOutput: (stream, text) => { if (stream === 'stderr') stderr = (stderr + text).slice(-4000); } },
+      );
+      outcomes.set(item.lesson, classify(item, result, stderr));
+      onProgress(outcomes.size, runnable.length, item.lesson);
     }
-    parentPort.postMessage({ type: 'done', id: job.id, status, error, ms: Date.now() - started - loadMs, loadMs, bytes, tail: out.slice(-600) });
+    runtime.dispose();
   });
-} else {
-  const inventory = JSON.parse(fs.readFileSync(process.env.LAB_INV || '/tmp/claude/inv2.json', 'utf8'));
-  const only = process.env.LAB_ONLY ? new RegExp(process.env.LAB_ONLY) : null;
-  const jobs = [];
-  for (const lesson of inventory) {
-    if (lesson.tier !== 'py-stdlib' && lesson.tier !== 'py-pyodide') continue;
-    const id = `${lesson.phase}/${lesson.lesson}`;
-    if (only && !only.test(id)) continue;
-    const codeDir = path.join(ROOT, 'phases', lesson.phase, lesson.lesson, 'code');
-    const pys = lesson.files.filter(name => name.endsWith('.py') && !name.includes('/'));
-    const entry = pys.includes('main.py') ? 'main.py' : pys.length === 1 ? pys[0] : null;
-    if (!entry) {
-      jobs.push({ id, skip: 'no-entry' });
-      continue;
-    }
-    const files = lesson.files
-      .map(name => ({ name: name.split(path.sep).join('/'), abs: path.join(codeDir, name) }))
-      .filter(file => fs.statSync(file.abs).size < 2_000_000);
-    jobs.push({ id, entry, files, tier: lesson.tier });
+  await Promise.all(workers);
+  const lessons = {};
+  const report = [];
+  for (const item of items) {
+    const outcome = outcomes.get(item.lesson) || classify(item);
+    lessons[item.lesson] = outcome.entry;
+    report.push({ lesson: item.lesson, ...outcome });
   }
-  const results = [];
-  const queue = jobs.filter(job => !job.skip);
-  for (const job of jobs) if (job.skip) results.push({ id: job.id, status: 'skip', error: job.skip });
-  let active = 0;
-  const self = fileURLToPath(import.meta.url);
+  return { compat: { pyodide: PYODIDE_VERSION, lessons }, report };
+}
 
-  function spawn() {
-    const worker = new Worker(self, { workerData: {} });
-    let current = null;
-    let timer = null;
-    const next = () => {
-      current = queue.shift();
-      if (!current) {
-        worker.terminate();
-        active -= 1;
-        if (!active) finish();
-        return;
-      }
-      timer = setTimeout(() => {
-        results.push({ id: current.id, tier: current.tier, status: 'timeout', ms: LIMIT_MS });
-        worker.terminate();
-        active -= 1;
-        active += 1;
-        spawn();
-      }, LIMIT_MS + 60000);
-      worker.postMessage(current);
-    };
-    worker.on('message', message => {
-      if (message.type === 'ready') next();
-      else if (message.type === 'exec') {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          results.push({ id: current.id, tier: current.tier, status: 'timeout', ms: LIMIT_MS });
-          worker.terminate();
-          spawn();
-        }, LIMIT_MS);
-      } else if (message.type === 'done') {
-        clearTimeout(timer);
-        results.push({ ...message, tier: current.tier, type: undefined });
-        if (results.length % 40 === 0) process.stderr.write(`${results.length}/${jobs.length}\n`);
-        next();
-      }
-    });
-    worker.on('error', failure => {
-      clearTimeout(timer);
-      if (current) results.push({ id: current.id, tier: current.tier, status: 'crash', error: String(failure.message).slice(0, 200) });
-      spawn();
-    });
+export function withoutSeconds(compat) {
+  const lessons = {};
+  for (const [lesson, entry] of Object.entries(compat.lessons)) {
+    const { seconds, ...rest } = entry;
+    lessons[lesson] = rest;
   }
+  return { ...compat, lessons };
+}
 
-  function finish() {
-    results.sort((a, b) => a.id.localeCompare(b.id));
-    fs.writeFileSync(process.env.LAB_OUT || '/tmp/claude/labspike/results.json', JSON.stringify(results, null, 1));
-    const count = {};
-    for (const result of results) count[result.status.split(':')[0]] = (count[result.status.split(':')[0]] || 0) + 1;
-    console.log(JSON.stringify({ total: results.length, count }));
-    process.exit(0);
+export function merge(previous, next, only) {
+  if (!only || !previous) return next;
+  const lessons = Object.fromEntries(Object.entries(previous.lessons).filter(([lesson]) => !only.test(lesson)));
+  return { ...next, lessons: { ...lessons, ...next.lessons } };
+}
+
+export function differences(previous, next, only = null) {
+  const before = withoutSeconds(previous).lessons;
+  const after = withoutSeconds(next).lessons;
+  const names = new Set([...Object.keys(before), ...Object.keys(after)].filter(lesson => !only || only.test(lesson)));
+  const changed = [...names].filter(lesson => format(before[lesson] || null) !== format(after[lesson] || null)).sort();
+  if (previous.pyodide !== next.pyodide) changed.unshift('pyodide ' + previous.pyodide + ' -> ' + next.pyodide);
+  return changed;
+}
+
+function summary(report) {
+  const counts = {};
+  for (const row of report) {
+    const key = row.entry.reason || row.entry.status;
+    counts[key] = (counts[key] || 0) + 1;
   }
+  const lines = Object.entries(counts).sort().map(([key, count]) => key.padEnd(12) + count);
+  lines.push('total'.padEnd(12) + report.length);
+  for (const row of report) {
+    if (row.entry.status === 'ok' || row.entry.reason === 'packages' || !row.entry.entry) continue;
+    lines.push('  ' + row.entry.reason.padEnd(9) + row.lesson + '  ' + (row.detail || ''));
+  }
+  return lines.join('\n');
+}
 
-  active = Math.min(POOL, queue.length);
-  for (let i = 0; i < active; i++) spawn();
+async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  if (PYODIDE_VERSION !== SITE_PYODIDE_VERSION) throw new Error('node_modules has pyodide ' + PYODIDE_VERSION + ' but the site loads ' + SITE_PYODIDE_VERSION + '. Run npm install.');
+  if (!(typeof WebAssembly === 'object' && 'Suspending' in WebAssembly)) throw new Error('This Node.js cannot switch WebAssembly stacks, so asyncio lessons would fail here and pass in Chrome. Use Node.js 24 or later.');
+  const started = Date.now();
+  const { compat, report } = await verify({
+    ...options,
+    onProgress: (done, total) => {
+      if (process.stderr.isTTY || done % 50 === 0 || done === total) process.stderr.write('\r' + done + '/' + total);
+    },
+  });
+  process.stderr.write('\n');
+  console.log(summary(report));
+  console.log('verified ' + report.length + ' lessons in ' + Math.round((Date.now() - started) / 1000) + ' s with pyodide ' + PYODIDE_VERSION);
+  if (report.some(row => row.load)) throw new Error('Python packages did not load, so the results are not valid.');
+  const previous = fs.existsSync(options.out) ? JSON.parse(fs.readFileSync(options.out, 'utf8')) : null;
+  const next = merge(previous, compat, options.only);
+  if (options.write) {
+    fs.writeFileSync(options.out, format(next));
+    console.log('wrote ' + path.relative(process.cwd(), options.out));
+  }
+  if (options.check) {
+    const changed = previous ? differences(previous, next, options.only) : ['the file is missing'];
+    if (changed.length) {
+      console.log(path.relative(process.cwd(), options.out) + ' is stale. Run node scripts/playground/verify.mjs --write. Changed:\n  ' + changed.join('\n  '));
+      process.exitCode = 1;
+    } else if (format(previous) !== format(next)) console.log('Only run times changed. The file is current.');
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
+  main().catch(error => {
+    console.error(error.message || error);
+    process.exit(2);
+  });
 }

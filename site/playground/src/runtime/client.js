@@ -23,6 +23,7 @@ export function createRuntime({
   createWorker = url => new Worker(url, { type: 'module' }),
   spare = enoughMemory(),
   idle = idleCallback,
+  graceMs = GRACE_MS,
   now = () => performance.now(),
 }) {
   let state = 'idle';
@@ -59,7 +60,7 @@ export function createRuntime({
     if (phase === 'running') {
       if (!active || message.id !== active.id) return;
       active.started = now();
-      if (active.limitMs > 0) active.timer = setTimeout(() => kill('timeout'), active.limitMs + GRACE_MS);
+      if (active.limitMs > 0) active.timer = setTimeout(() => kill('timeout'), active.limitMs + graceMs);
       emit('running', event);
     } else if (phase === 'ready') {
       if (active) return;

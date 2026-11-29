@@ -27,9 +27,9 @@ export function resolveFile(directory, path) {
 }
 
 export function secondsText(ms) {
-  const seconds = ms / 1000;
-  const shown = Number.isInteger(seconds) ? String(seconds) : seconds.toFixed(1);
-  return shown + (seconds === 1 ? ' second' : ' seconds');
+  if (ms < 1000) return Math.round(ms) + ' milliseconds';
+  const seconds = Math.round(ms / 100) / 10;
+  return seconds + (seconds === 1 ? ' second' : ' seconds');
 }
 
 export function timeoutError(limitMs, file = '', line = 0, traceback = '') {

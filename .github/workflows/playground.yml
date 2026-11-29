@@ -1,0 +1,43 @@
+name: Playground runtime
+
+on:
+  pull_request:
+    paths:
+      - 'phases/**/code/**'
+      - 'site/playground/**'
+      - 'site/build-playground.js'
+      - 'site/build-practice.js'
+      - 'site/test_playground_runtime*.mjs'
+      - 'scripts/playground/**'
+      - 'package.json'
+      - '.github/workflows/playground.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playground-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the pinned Pyodide
+        run: npm install --no-save --no-package-lock --ignore-scripts
+      - name: Cache Pyodide packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pyodide-packages
+          key: pyodide-packages-${{ hashFiles('package.json') }}
+      - name: Runtime client, Python runner and verifier
+        run: node --test site/test_playground_runtime_client.mjs site/test_playground_runtime.mjs scripts/playground/test_verify.mjs
+      - name: Every lesson runs as compat.json says
+        run: node scripts/playground/verify.mjs --check
