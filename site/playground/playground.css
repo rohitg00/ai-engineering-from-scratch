@@ -905,7 +905,7 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: opacity var(--pg-quick) ease;
+  transition: color var(--pg-quick) ease;
 }
 
 .pg-readout[data-kind="busy"] {
@@ -931,7 +931,7 @@
 
 .pg-readout-time {
   flex: none;
-  opacity: 0.74;
+  opacity: 0.86;
 }
 
 .pg-readout-time:empty {
@@ -939,7 +939,11 @@
 }
 
 .pg[data-stale] .pg-readout {
-  opacity: 0.62;
+  color: var(--pg-term-mute);
+}
+
+.pg[data-stale] .pg-readout-time {
+  opacity: 1;
 }
 
 .pg-actions {
@@ -1699,8 +1703,15 @@
     align-items: center;
   }
 
-  .pg-repl-input {
+  .pg-repl-input,
+  .pg .cm-editor,
+  .pg .cm-editor .cm-search .cm-textfield {
     font-size: 16px;
+  }
+
+  .pg .cm-editor .cm-lineNumbers .cm-gutterElement {
+    min-width: 40px;
+    padding: 0 8px;
   }
 
   .pg-viewer {

@@ -353,7 +353,7 @@ test('drafts: a full or blocked storage reports false and does not throw', () =>
 });
 
 test('reasons: every local reason has plain sentences and names the packages', () => {
-  const reasons = ['packages', 'no-python', 'no-entry', 'threads', 'process', 'network', 'async', 'files', 'timeout', 'error', 'unverified'];
+  const reasons = ['packages', 'no-python', 'no-entry', 'threads', 'process', 'network', 'async', 'jspi', 'input', 'files', 'timeout', 'error', 'unverified'];
   const seen = new Set();
   for (const reason of reasons) {
     const text = localReason({ reason, needs: [] });

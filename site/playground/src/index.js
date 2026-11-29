@@ -55,7 +55,7 @@ function commandBlock(command) {
 
 export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock' }) {
   const needsJspi = Boolean(lesson.run.jspi && runtime && runtime.jspi === false);
-  if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'async' } };
+  if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'jspi' } };
   const local = lesson.run.mode !== 'browser' || !runtime;
   const supportNames = lesson.support || [];
   const supportLoads = new Map();
@@ -104,6 +104,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   let plotFrame = 0;
   let plotVersion = -1;
   let pythonSeen = preferences.get('python', false);
+  let focusWanted = false;
 
   const ids = { code: uid('code'), log: uid('log'), plot: uid('plot'), compare: uid('compare'), local: uid('local'), hint: uid('hint') };
 
@@ -372,7 +373,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       editor.open({ name, text: initial, language: file.language, readOnly: !isEditable(file) });
       loadState.set(name, 'ready');
       if (draft) setEdited(name, true);
-      if (name === activeFile) renderFile();
+      if (name !== activeFile) return;
+      renderFile();
+      if (focusWanted) focusEditor();
     }, error => {
       if (destroyed) return;
       loads.delete(name);
@@ -382,6 +385,12 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     });
     loads.set(name, promise);
     return promise;
+  }
+
+  function focusEditor() {
+    focusWanted = false;
+    const active = document.activeElement;
+    if (!active || active === document.body || active.contains(root)) editor.focus();
   }
 
   function selectFile(name, fromTab = false) {
@@ -479,6 +488,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   function selectView(id, { instant = false, fromTab = false } = {}) {
+    const focused = root.contains(document.activeElement) ? document.activeElement : null;
     if (id === 'code') face = 'code';
     else {
       face = 'out';
@@ -501,6 +511,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       updateCompareTab();
       updateRepl();
     }
+    if (focused && !focused.getClientRects().length) viewTabs.select(viewTabs.selected, { instant: true, focus: true });
   }
 
   function applyMode() {
@@ -716,6 +727,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && codeHost.contains(event.target)) {
+      event.stopPropagation();
+      return;
+    }
     if (event.defaultPrevented || event.key !== 'Enter' || !(event.metaKey || event.ctrlKey)) return;
     event.preventDefault();
     run();
@@ -750,7 +765,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       root.remove();
     },
     focus() {
-      editor.focus();
+      if (matchMedia('(pointer: coarse)').matches) return;
+      if (loadState.get(activeFile) === 'ready') editor.focus();
+      else focusWanted = true;
     },
     status(event) {
       if (destroyed || local || !event) return;
