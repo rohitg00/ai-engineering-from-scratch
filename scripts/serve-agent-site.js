@@ -5,7 +5,7 @@ const config = require('../vercel.json');
 const SITE = path.join(__dirname, '../site');
 const handlers = {
   '/api/markdown': require('../api/markdown'), '/api/v1/markdown': require('../api/v1/markdown'),
-  '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/resource': require('../api/v1/resource'),
+  '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/search': require('../api/v1/search'), '/api/v1/resource': require('../api/v1/resource'),
   '/api/mcp': require('../api/mcp'), '/api/not-found': require('../api/not-found'),
   '/api/lesson': require('../api/lesson'), '/api/certification': require('../api/certification'),
   '/api/og': require('../api/og'),
