@@ -54,9 +54,9 @@ test('the dock has a close control, Escape, focus return, a full screen link and
 
 test('a browser run with exit code 0 marks Run through the progress API and the learner can unmark it', () => {
   assert.match(lesson, /detail\.exitCode !== 0/);
-  assert.match(lesson, /window\.AIFSProgress\.setCheckpoint\(lessonPath, 'ran', true\);/);
+  assert.match(lesson, /window\.AIFSProgress\.setCheckpoint\(lessonPath, 'ran', true, 'browser'\);/);
   assert.match(lesson, /'Ran in the browser\. Select to unmark\.'/);
-  assert.match(lesson, /if \(!checkpoints\.ranAt\) playground\.ranInBrowser = false;/);
+  assert.match(lesson, /var ranInBrowser = !!checkpoints\.ranAt && !!progress\.checkpointSources && progress\.checkpointSources\.ran === 'browser';/);
   assert.match(lesson, /window\.AIFSProgress\.toggleCheckpoint\(lessonPath, button\.getAttribute\('data-checkpoint'\)\)/);
 });
 
@@ -186,7 +186,7 @@ test('the full screen page uses the loader, stays out of search and links back t
   assert.doesNotMatch(page, /playground\/dist|import\(|type="module"/);
   assert.match(page, /playground\.open\(main, path, \{ title: loaded\[1\], layout: 'page', url: lessonUrl \}\)/);
   assert.match(page, /'\?path=' \+ encodeURIComponent\(path\) \+ '&playground=1'/);
-  assert.match(page, /window\.AIFSProgress\.setCheckpoint\(path, 'ran', true\)/);
+  assert.match(page, /window\.AIFSProgress\.setCheckpoint\(path, 'ran', true, 'browser'\)/);
   assert.match(fs.readFileSync(path.join(__dirname, 'header.js'), 'utf8'), /\|highlights\|playground\|/);
 });
 

@@ -4483,9 +4483,9 @@
           completeButton.setAttribute('aria-pressed', complete ? 'true' : 'false');
         }
         if (complete) doneCount++;
-        if (!checkpoints.ranAt) playground.ranInBrowser = false;
+        var ranInBrowser = !!checkpoints.ranAt && !!progress.checkpointSources && progress.checkpointSources.ran === 'browser';
         var ranCopy = panel.querySelector('[data-checkpoint="ran"] .lesson-action-step-copy');
-        if (ranCopy) ranCopy.textContent = playground.ranInBrowser ? 'Ran in the browser. Select to unmark.' : 'Execute the relevant program or exercise.';
+        if (ranCopy) ranCopy.textContent = ranInBrowser ? 'Ran in the browser. Select to unmark.' : 'Execute the relevant program or exercise.';
         var status = panel.querySelector('.lesson-action-status');
         if (status) status.textContent = doneCount + ' of 5 checkpoints · Quiz ' + (progress && progress.quizPassedAt ? 'passed' : 'not yet passed');
       }
@@ -5694,7 +5694,7 @@
 
       var playgroundRestore = params.get('playground') === '1';
       var playgroundFullScreen = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
-      var playground = { dock: null, body: null, state: null, view: null, opening: null, trigger: null, ranInBrowser: false };
+      var playground = { dock: null, body: null, state: null, view: null, opening: null, trigger: null };
 
       function lookupPlayground() {
         if (certificationLesson || !window.AIFSPlayground) return Promise.resolve(null);
@@ -5883,8 +5883,7 @@
       function recordPlaygroundRun(event) {
         var detail = event.detail || {};
         if (detail.path !== lessonPath || detail.exitCode !== 0 || !window.AIFSProgress) return;
-        playground.ranInBrowser = true;
-        window.AIFSProgress.setCheckpoint(lessonPath, 'ran', true);
+        window.AIFSProgress.setCheckpoint(lessonPath, 'ran', true, 'browser');
         syncLessonActionProgress();
       }
 
