@@ -98,6 +98,7 @@ site/sitemap-lessons-*.xml
 site/translation-coverage.json
 site/releases.json
 site/llms.txt
+site/llms-full.txt
 site/build-meta.js
 site/certification-data.js
 site/figure-manifest.js
@@ -121,6 +122,7 @@ site/projects-data.js
 site/project-content/
 
 generated/agent-content.json
+generated/agent-search.json
 site/agent-pages/
 site/hubs/
 site/lesson-terms.json

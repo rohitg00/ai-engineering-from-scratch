@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AI Engineering from Scratch public resources",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "Read-only, public machine-readable resources for the AI Engineering from Scratch curriculum. Lesson source remains canonical in the GitHub repository. No authentication is required. REST uses /api/v1/ and X-API-Version: 1. Additive changes preserve v1; breaking changes require a new major path. Retirement requires a migration guide and RFC 9745 Deprecation and RFC 8594 Sunset headers with at least 90 days notice. See /docs for quotas and MCP transport details. Platform errors may be non-JSON and omit application headers; honor Retry-After when present.",
     "contact": {
       "name": "AI Engineering from Scratch maintainers",
@@ -1020,6 +1020,371 @@
         }
       }
     },
+    "/.well-known/search": {
+      "parameters": [
+        {
+          "name": "q",
+          "in": "query",
+          "required": true,
+          "description": "Keywords or a natural-language question. Ranked with BM25 over passage text, section headings, and page titles; not every word has to match.",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Keywords or a natural-language question."
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "description": "Maximum number of passages. At most two come from one page.",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8,
+            "description": "Maximum number of passages."
+          }
+        }
+      ],
+      "get": {
+        "operationId": "searchSiteV1",
+        "summary": "Search the full text of the course and get ranked passages",
+        "description": "Search lessons, projects, glossary terms, cheat sheets, practice tasks, manuals, and interview questions. Returns retrieved passages with their source URLs, not a generated answer. Markdown is the default; send Accept: application/json for typed results. The same handler answers /api/v1/search. It also accepts the HTTP QUERY method (RFC 10008) with the question as a text/plain body or as JSON {\"q\": \"...\"}; QUERY responses are not cached.",
+        "responses": {
+          "200": {
+            "description": "Ranked passages",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "Cache-Control": {
+                "description": "public, max-age=300, s-maxage=86400. Content changes only on deploy.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string",
+                  "description": "A heading per passage with its score, then Source, Kind, and the passage text."
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed; use GET, HEAD, or QUERY",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "GET, HEAD, QUERY"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request text/markdown or application/json",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Client quota or instance tracking capacity exhausted",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Content temporarily unavailable",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "headSearchSiteV1",
+        "summary": "Read response metadata without a body",
+        "description": "Same status and headers as GET, without content. Consumes the same client IP quota on this instance.",
+        "responses": {
+          "200": {
+            "description": "Ranked passages",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "Cache-Control": {
+                "description": "public, max-age=300, s-maxage=86400. Content changes only on deploy.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed; use GET, HEAD, or QUERY",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "GET, HEAD, QUERY"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Request text/markdown or application/json",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              }
+            }
+          },
+          "429": {
+            "description": "Client quota or instance tracking capacity exhausted",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Content temporarily unavailable",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "RateLimit-Policy": {
+                "description": "Enforced per-client-IP fixed window on this function instance, using draft-ietf-httpapi-ratelimit-headers-10. Clients sharing an IP share the quota.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";q=120;w=60"
+              },
+              "RateLimit": {
+                "description": "Remaining requests for this client IP on this instance and seconds until reset. Cold starts and scaled instances have independent windows. Tracking capacity exhaustion also reports zero.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"client-instance\";r=119;t=60"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/resource": {
       "parameters": [
         {
@@ -1734,6 +2099,75 @@
               "null"
             ],
             "minimum": 0
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query",
+          "results"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The query with whitespace collapsed."
+          },
+          "results": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "title",
+                "section",
+                "kind",
+                "text",
+                "score"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Canonical page that holds the passage."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Page title."
+                },
+                "section": {
+                  "type": "string",
+                  "description": "Section heading inside the page; empty for the page introduction."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "lesson",
+                    "project",
+                    "glossary",
+                    "cheatsheet",
+                    "practice",
+                    "phase",
+                    "manual",
+                    "interview",
+                    "page"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Passage as plain text, at most 1400 characters. Code blocks are left out; read the source page for code."
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Relevance relative to the best passage, which scores 1."
+                }
+              }
+            }
           }
         }
       }

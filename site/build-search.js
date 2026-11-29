@@ -210,6 +210,7 @@ async function buildSearchIndex({ siteDir = SITE, records = [] } = {}) {
 }
 
 async function main() {
+  require('./build-discovery').build();
   const interviews = require('./build-interviews').interviewSearchRecords();
   const lessons = lessonSearchRecords();
   const result = await buildSearchIndex({ records: interviews.concat(lessons) });

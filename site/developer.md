@@ -13,6 +13,40 @@ There are no write endpoints or webhooks. Browser progress stays in the browser.
 Do not send credentials or learner data. Contact the maintainers through the
 [public contact page](https://aiengineeringfromscratch.com/contact.html).
 
+## Search
+
+`GET /.well-known/search?q=<keywords or a question>` searches the full text of
+lessons, projects, glossary terms, cheat sheets, practice tasks, manuals, and
+interview questions. It returns retrieved passages, not a generated answer.
+
+```bash
+curl 'https://aiengineeringfromscratch.com/.well-known/search?q=how+does+attention+work'
+```
+
+The response is Markdown: one `##` heading per passage with a score from 0 to 1,
+then `Source:` with the page URL, `Kind:`, and the passage text. Send
+`Accept: application/json` for `{ "query", "results": [{ "url", "title",
+"section", "kind", "text", "score" }] }`. `limit` is 1 to 20 and defaults to 8.
+At most two passages come from one page. `q` is at most 300 characters.
+
+Ranking is BM25 over passage text, section headings, and page titles. Not every
+word has to match. Passages are plain text of at most 1400 characters and leave
+out code blocks; request the source URL with `Accept: text/markdown` to read
+the whole page with its code. The index is English only.
+
+The endpoint also accepts the HTTP `QUERY` method
+([RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html)) with the question as
+a plain-text body or as JSON `{"q": "..."}`. `QUERY` responses are not cached.
+`/api/v1/search` is the same handler.
+
+Every HTML page names this endpoint in `agent:instructions`, `agent:endpoint`,
+`agent:method`, and `agent:documentation` meta tags. The Markdown form of the
+navigation pages carries the same four fields in YAML front matter under `agent`.
+
+[`/llms.txt`](https://aiengineeringfromscratch.com/llms.txt) is a short index of
+the site. [`/llms-full.txt`](https://aiengineeringfromscratch.com/llms-full.txt)
+lists every lesson, practice task, interview question, and manual section.
+
 ## REST API v1
 
 - [OpenAPI 3.1](https://aiengineeringfromscratch.com/openapi.json)
@@ -43,7 +77,7 @@ Platform-level failures may occur before the application runs.
 
 ## Rate limits
 
-Catalog, resource, and MCP handlers each enforce 120 requests per client per
+Search, catalog, resource, and MCP handlers each enforce 120 requests per client per
 60-second fixed window on each running function instance. A client is one IPv4
 address or one IPv6 /64 prefix. One client's requests do not consume another
 client's allowance. Clients sharing a public IPv4 address or an IPv6 /64 share a
@@ -55,7 +89,7 @@ These structured fields follow
 [draft-ietf-httpapi-ratelimit-headers-10](https://www.ietf.org/archive/id/draft-ietf-httpapi-ratelimit-headers-10.html),
 an Internet-Draft, not a published RFC.
 
-Successful catalog and resource responses are public and cacheable
+Successful GET search, catalog, and resource responses are public and cacheable
 (`Cache-Control: public, max-age=300, s-maxage=86400`). The CDN can answer a repeated
 request without running the function, so these responses omit the per-instance
 `RateLimit` fields. Content changes only when the site deploys, and each deploy
