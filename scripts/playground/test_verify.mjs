@@ -91,12 +91,17 @@ test('differences ignore run times and report changed lessons', () => {
   const after = { pyodide: '1', lessons: { a: { status: 'ok', seconds: 10 }, b: { status: 'error', reason: 'error' }, c: { status: 'ok' } } };
   assert.deepEqual(differences(before, after), ['b', 'c']);
   assert.deepEqual(differences(before, after, /^a$/), []);
+  const slow = { pyodide: '1', lessons: { a: { entry: 'main.py', status: 'error', reason: 'timeout' }, b: { entry: 'main.py', status: 'ok' } } };
+  assert.deepEqual(differences(slow, { pyodide: '1', lessons: { a: { entry: 'main.py', status: 'ok', seconds: 300 }, b: { entry: 'main.py', status: 'ok' } } }), []);
+  assert.deepEqual(differences(slow, { pyodide: '1', lessons: { a: { entry: 'main.py', status: 'error', reason: 'error' }, b: { entry: 'main.py', status: 'error', reason: 'timeout' } } }), ['a', 'b']);
 });
 
 test('classify maps run results to reasons', () => {
   const item = { files: ['main.py'], entry: 'main.py', packages: [], needs: [], local: new Set(['main', 'helper']), siblings: [], sources: '' };
   const error = (type, message, extra = {}) => ({ status: 'error', exitCode: 1, ms: 1, error: { type, message, reason: null, ...extra } });
   assert.deepEqual(classify(item, { status: 'ok', exitCode: 0, ms: 2500 }).entry, { entry: 'main.py', status: 'ok', seconds: 5 });
+  assert.equal(classify(item, { status: 'ok', exitCode: 0, ms: 61_000 }).entry.reason, 'timeout');
+  assert.equal(classify(item, { status: 'ok', exitCode: 0, ms: 61_000 }, '', Infinity).entry.status, 'ok');
   assert.equal(classify({ ...item, sources: 'asyncio.run(main())' }, { status: 'ok', exitCode: 0, ms: 1 }).entry.jspi, true);
   assert.equal(classify(item, error('RuntimeError', "can't start new thread", { reason: 'threads' })).entry.reason, 'threads');
   assert.equal(classify(item, { status: 'ok', exitCode: 1, ms: 1, blocked: ['process'] }).entry.reason, 'process');

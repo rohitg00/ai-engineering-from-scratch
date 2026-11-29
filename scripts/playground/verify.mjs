@@ -34,7 +34,7 @@ print(json.dumps({"stdlib": sorted(sys.stdlib_module_names), "imports": scan(jso
 `;
 
 function parseArgs(argv) {
-  const options = { write: false, check: false, only: null, pool: Math.min(8, os.availableParallelism()), limitMs: 120_000, root: REPO_ROOT, out: COMPAT };
+  const options = { write: false, check: false, only: null, pool: Math.min(8, os.availableParallelism()), limitMs: 0, root: REPO_ROOT, out: COMPAT };
   for (let index = 0; index < argv.length; index++) {
     const flag = argv[index];
     if (flag === '--write') options.write = true;
@@ -87,6 +87,9 @@ function inventory(root, only = null) {
   return items;
 }
 
+const SLOW_MS = 60_000;
+const RUN_LIMIT_MS = 120_000;
+const CHECK_LIMIT_MS = 600_000;
 const LOAD_FAILED = 'Python packages did not load, so the results are not valid.';
 
 function lockImports() {
@@ -127,13 +130,16 @@ function missingModule(error) {
   return match ? match[1] : '';
 }
 
-export function classify(item, result = null, stderr = '') {
+export function classify(item, result = null, stderr = '', slowMs = SLOW_MS) {
   if (!item.files.some(name => name.endsWith('.py'))) return { entry: { status: 'skip', reason: 'no-python' } };
   if (!item.entry) return { entry: { status: 'skip', reason: 'no-entry' } };
   const base = { entry: item.entry };
   if (item.over) return { entry: { ...base, status: 'skip', reason: 'large' }, detail: item.over };
   const error = result.error || {};
   const detail = error.type ? lastLine(error.type + ': ' + error.message) : lastLine(stderr);
+  if (result.status === 'ok' && result.exitCode === 0 && result.ms > slowMs) {
+    return { entry: { ...base, status: 'error', reason: 'timeout' }, detail: 'ran for ' + Math.round(result.ms / 1000) + ' s here, too close to the ' + RUN_LIMIT_MS / 1000 + ' s limit of the browser' };
+  }
   if (result.status === 'ok' && result.exitCode === 0) {
     const entry = { ...base, status: 'ok' };
     if (item.packages.length) entry.packages = item.packages;
@@ -161,7 +167,7 @@ export function classify(item, result = null, stderr = '') {
   return { entry: { ...base, status: 'error', reason: 'error' }, detail };
 }
 
-export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs = 120_000, onProgress = () => {} } = {}) {
+export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs = RUN_LIMIT_MS, slowMs = SLOW_MS, onProgress = () => {} } = {}) {
   const items = inventory(root, only);
   const runnable = items.filter(item => item.entry && !item.over);
   const scanner = createNodeRuntime();
@@ -182,7 +188,7 @@ export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs 
         { lessonPath: item.lesson, files: item.payload, entry: item.entry },
         { limitMs, outputLimit: 200_000, onOutput: (stream, text) => { if (stream === 'stderr') stderr = (stderr + text).slice(-4000); } },
       );
-      outcomes.set(item.lesson, classify(item, result, stderr));
+      outcomes.set(item.lesson, classify(item, result, stderr, slowMs));
       onProgress(outcomes.size, runnable.length, item.lesson);
     }
     runtime.dispose();
@@ -217,7 +223,9 @@ export function differences(previous, next, only = null) {
   const before = withoutSeconds(previous).lessons;
   const after = withoutSeconds(next).lessons;
   const names = new Set([...Object.keys(before), ...Object.keys(after)].filter(lesson => !only || only.test(lesson)));
-  const changed = [...names].filter(lesson => format(before[lesson] || null) !== format(after[lesson] || null)).sort();
+  const tooSlow = entry => !!entry && entry.reason === 'timeout';
+  const same = (was, now) => format(was || null) === format(now || null) || (tooSlow(was) && !!now && (now.status === 'ok' || tooSlow(now)));
+  const changed = [...names].filter(lesson => !same(before[lesson], after[lesson])).sort();
   if (previous.pyodide !== next.pyodide) changed.unshift('pyodide ' + previous.pyodide + ' -> ' + next.pyodide);
   return changed;
 }
@@ -242,8 +250,11 @@ async function main() {
   if (PYODIDE_VERSION !== SITE_PYODIDE_VERSION) throw new Error('node_modules has pyodide ' + PYODIDE_VERSION + ' but the site loads ' + SITE_PYODIDE_VERSION + '. Run npm install.');
   if (!(typeof WebAssembly === 'object' && 'Suspending' in WebAssembly)) throw new Error('This Node.js cannot switch WebAssembly stacks, so asyncio lessons would fail here and pass in Chrome. Use Node.js 24 or later.');
   const started = Date.now();
+  const checkOnly = options.check && !options.write;
   const { compat, report } = await verify({
     ...options,
+    limitMs: options.limitMs || (checkOnly ? CHECK_LIMIT_MS : RUN_LIMIT_MS),
+    slowMs: checkOnly ? Infinity : SLOW_MS,
     onProgress: (done, total) => {
       if (process.stderr.isTTY || done % 50 === 0 || done === total) process.stderr.write('\r' + done + '/' + total);
     },

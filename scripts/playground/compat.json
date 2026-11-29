@@ -24,7 +24,7 @@
     "numpy",
     "pandas"
    ],
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "b1d749f89ce6d66e"
   },
@@ -124,7 +124,7 @@
     "numpy",
     "scikit-learn"
    ],
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "2fd5d9e81266a6bc"
   },
@@ -157,7 +157,7 @@
    "packages": [
     "matplotlib"
    ],
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "6184aaff46f85902"
   },
@@ -199,7 +199,7 @@
    "packages": [
     "numpy"
    ],
-   "seconds": 30,
+   "seconds": 10,
    "status": "ok",
    "supportHash": "5089fa5165d91bdc"
   },
@@ -233,7 +233,7 @@
   },
   "phases/02-ml-fundamentals/04-decision-trees": {
    "entry": "trees.py",
-   "seconds": 30,
+   "seconds": 10,
    "status": "ok",
    "supportHash": "54fb9a75564976b8"
   },
@@ -245,7 +245,7 @@
   },
   "phases/02-ml-fundamentals/06-knn-and-distances": {
    "entry": "knn.py",
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "743a2c2640fc9047"
   },
@@ -270,7 +270,7 @@
    "packages": [
     "numpy"
    ],
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "b6b08ec2364fee79"
   },
@@ -373,7 +373,6 @@
   },
   "phases/03-deep-learning-core/04-activation-functions": {
    "entry": "main.py",
-   "seconds": 5,
    "status": "ok",
    "supportHash": "96c6c006084dfb64"
   },
@@ -402,13 +401,13 @@
   },
   "phases/03-deep-learning-core/09-learning-rate-schedules": {
    "entry": "main.py",
-   "seconds": 30,
+   "seconds": 10,
    "status": "ok",
    "supportHash": "afbf0b96d3549d8c"
   },
   "phases/03-deep-learning-core/10-mini-framework": {
    "entry": "main.py",
-   "seconds": 120,
+   "seconds": 60,
    "status": "ok",
    "supportHash": "073f3ffa7c507cf5"
   },
@@ -656,7 +655,6 @@
     "numpy",
     "scipy"
    ],
-   "seconds": 5,
    "status": "ok",
    "supportHash": "bc76d5a38ac5f1d6"
   },
@@ -1001,13 +999,13 @@
   },
   "phases/08-generative-ai/03-gans-generator-discriminator": {
    "entry": "main.py",
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "1a890c0af70a5860"
   },
   "phases/08-generative-ai/04-conditional-gans-pix2pix": {
    "entry": "main.py",
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "b4c3a3c06960b57c"
   },
@@ -1018,7 +1016,7 @@
   },
   "phases/08-generative-ai/06-diffusion-ddpm-from-scratch": {
    "entry": "main.py",
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "8b37d781d0b06fc5"
   },
@@ -1030,19 +1028,18 @@
   },
   "phases/08-generative-ai/08-controlnet-lora-conditioning": {
    "entry": "main.py",
-   "seconds": 5,
    "status": "ok",
    "supportHash": "bad0a588660b55c8"
   },
   "phases/08-generative-ai/09-inpainting-outpainting-editing": {
    "entry": "main.py",
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "55d267e770886459"
   },
   "phases/08-generative-ai/10-video-generation": {
    "entry": "main.py",
-   "seconds": 30,
+   "seconds": 10,
    "status": "ok",
    "supportHash": "119c9365b78e1f9b"
   },
@@ -1058,7 +1055,7 @@
   },
   "phases/08-generative-ai/13-flow-matching-rectified-flows": {
    "entry": "main.py",
-   "seconds": 10,
+   "seconds": 5,
    "status": "ok",
    "supportHash": "01302bf54b520d4e"
   },
@@ -1087,7 +1084,6 @@
   },
   "phases/09-reinforcement-learning/03-monte-carlo-methods": {
    "entry": "main.py",
-   "seconds": 5,
    "status": "ok",
    "supportHash": "651727f1ff92bed2"
   },
@@ -1098,7 +1094,7 @@
   },
   "phases/09-reinforcement-learning/05-dqn": {
    "entry": "main.py",
-   "seconds": 60,
+   "seconds": 30,
    "status": "ok",
    "supportHash": "565cfff404f13814"
   },
@@ -1193,7 +1189,7 @@
    "packages": [
     "numpy"
    ],
-   "seconds": 120,
+   "seconds": 60,
    "status": "ok",
    "supportHash": "1c59acb31784fa88"
   },
@@ -2315,7 +2311,6 @@
   },
   "phases/17-infrastructure-and-production/13-llm-observability": {
    "entry": "main.py",
-   "seconds": 5,
    "status": "ok",
    "supportHash": "26b1a7b7a0a45644"
   },
@@ -2406,7 +2401,7 @@
   },
   "phases/18-ethics-safety-alignment/02-reward-hacking-goodhart": {
    "entry": "main.py",
-   "seconds": 30,
+   "seconds": 10,
    "status": "ok",
    "supportHash": "bd3f78eb76e43da6"
   },
