@@ -75,7 +75,10 @@ export function createRuntime({
 
   function receive(slot, message) {
     if (message.type === 'status') {
-      if (message.phase === 'ready') slot.ready = true;
+      if (message.phase === 'ready') {
+        slot.ready = true;
+        slot.failed = false;
+      }
       if (message.phase === 'failed') slot.failed = true;
       if (slot === current) status(message);
       return;
@@ -92,11 +95,11 @@ export function createRuntime({
     } else if (message.type === 'figure') {
       active.onFigure({ mime: message.mime, dataUrl: message.dataUrl });
     } else if (message.type === 'done') {
-      if (message.packages) packages = message.packages;
+      if (message.packages && message.packages.length) packages = message.packages;
       const job = settle();
       if (slot.dead) {
         replace('failed');
-      } else {
+      } else if (!slot.failed) {
         emit('ready', { phase: 'ready' });
         scheduleSpare();
       }

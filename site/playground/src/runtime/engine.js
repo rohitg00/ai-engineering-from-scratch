@@ -187,7 +187,7 @@ export function createEngine({ load, runner, post, now = () => performance.now()
       };
       pyodide.setInterruptBuffer(interruptHook);
       if (packages.length) await pyodide.loadPackage(packages, { messageCallback() {}, errorCallback() {} }).catch(() => {});
-      post({ type: 'status', phase: 'ready', ms: Math.round(now() - started), jspi: jspiSupported });
+      post({ type: 'status', phase: 'ready', ms: Math.round(now() - started) });
       return { pyodide, run: api.run, evaluate: api.evaluate };
     })();
     booting.catch(() => {
@@ -198,13 +198,21 @@ export function createEngine({ load, runner, post, now = () => performance.now()
 
   async function loadImports(pyodide, sources) {
     if (!sources.trim()) return;
-    await pyodide.loadPackagesFromImports(sources, {
-      messageCallback(text) {
-        const match = /^Loading (.+)$/.exec(text);
-        if (match) post({ type: 'status', phase: 'packages', detail: match[1] });
-      },
-      errorCallback() {},
-    });
+    try {
+      await pyodide.loadPackagesFromImports(sources, {
+        messageCallback(text) {
+          const match = /^Loading (.+)$/.exec(text);
+          if (match) post({ type: 'status', phase: 'packages', detail: match[1] });
+        },
+        errorCallback() {},
+      });
+    } catch (error) {
+      throw staged('LoadError', 'A Python package did not download. Check the network connection and try again.', error);
+    }
+  }
+
+  function staged(type, text, error) {
+    return { staged: failure(type, text + ' ' + errorText(error)) };
   }
 
   function call(fn, ...args) {
@@ -242,16 +250,6 @@ export function createEngine({ load, runner, post, now = () => performance.now()
     return result;
   }
 
-  function staged(type, text, error) {
-    return { staged: failure(type, text + ' ' + errorText(error)) };
-  }
-
-  async function imports(runtime, sources) {
-    await loadImports(runtime.pyodide, sources).catch(error => {
-      throw staged('LoadError', 'A Python package did not download. Check the network connection and try again.', error);
-    });
-  }
-
   async function run(message) {
     const runtime = await boot();
     const directory = lessonDirectory(message.lessonPath);
@@ -261,13 +259,13 @@ export function createEngine({ load, runner, post, now = () => performance.now()
     } catch (error) {
       throw staged('FileError', 'The lesson files could not be written.', error);
     }
-    await imports(runtime, files.filter(file => file.path.endsWith('.py') && typeof file.text === 'string').map(file => file.text).join('\n'));
+    await loadImports(runtime.pyodide, files.filter(file => file.path.endsWith('.py') && typeof file.text === 'string').map(file => file.text).join('\n'));
     return execute(message, () => call(runtime.run, directory, message.entry));
   }
 
   async function evaluate(message) {
     const runtime = await boot();
-    await imports(runtime, message.source);
+    await loadImports(runtime.pyodide, message.source);
     return execute(message, () => call(runtime.evaluate, message.source));
   }
 

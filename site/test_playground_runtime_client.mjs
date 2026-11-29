@@ -241,6 +241,20 @@ test('a failed boot goes back to idle and the next warm retries in the same work
   assert.equal(workers[0].messages.filter(message => message.type === 'boot').length, 2);
 });
 
+test('a run whose boot fails resolves the load error and leaves the runtime idle', async () => {
+  const { runtime, workers } = harness();
+  const pending = runtime.run({ lessonPath: 'p/a', files: [], entry: 'main.py' });
+  const id = workers[0].last('run').id;
+  workers[0].send({ type: 'status', phase: 'failed', detail: 'offline' });
+  const failed = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'LoadError', message: 'offline' } };
+  workers[0].send({ type: 'done', id, result: failed, packages: [] });
+  assert.deepEqual(await pending, failed);
+  assert.equal(runtime.state, 'idle');
+  runtime.run({ lessonPath: 'p/a', files: [], entry: 'main.py' });
+  assert.equal(runtime.state, 'booting');
+  assert.equal(workers.length, 1);
+});
+
 test('dispose ends everything and resolves the pending run as stopped', async () => {
   const { runtime, workers } = harness({ spare: true });
   const pending = runtime.run({ lessonPath: 'p/a', files: [], entry: 'main.py' });
