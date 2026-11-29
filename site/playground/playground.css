@@ -1261,7 +1261,6 @@
   font-size: 22px;
   line-height: 1;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1282,19 +1281,25 @@
 
 .pg-chart-body {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 8px;
+  grid-template-columns: minmax(24px, max-content) minmax(0, 1fr);
+  gap: 5px 8px;
 }
 
 .pg-chart-y {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
   color: var(--pg-term-mute);
   font-size: 10.5px;
   line-height: 1.3;
   text-align: right;
+}
+
+.pg-chart-tick {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .pg-chart-svg {
@@ -1343,7 +1348,6 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin: 5px 0 0 52px;
   color: var(--pg-term-mute);
   font-size: 10.5px;
 }

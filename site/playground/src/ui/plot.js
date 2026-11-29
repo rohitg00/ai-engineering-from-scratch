@@ -40,8 +40,7 @@ function createPanel() {
   const element = h('figure.pg-chart', null,
     h('figcaption.pg-chart-head', null, key, by, last),
     legend,
-    h('div.pg-chart-body', null, h('div.pg-chart-y', null, yMax, yMin), art),
-    h('div.pg-chart-x', null, xMin, note, xMax),
+    h('div.pg-chart-body', null, h('div.pg-chart-y', null, yMax, yMin), art, h('span'), h('div.pg-chart-x', null, xMin, note, xMax)),
   );
   return { element, key, by, last, legend, yMax, yMin, xMin, xMax, note, art, item: null, scale: null, flat: [], cursor: -1 };
 }
