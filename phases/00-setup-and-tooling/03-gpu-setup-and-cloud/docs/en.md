@@ -94,7 +94,7 @@ python -c "import torch; print(torch.cuda.get_device_name(0))"
 
 ### No GPU? No problem.
 
-Most lessons work on CPU. The ones that need GPU will say so — run their code on a free Colab GPU by pasting it into a notebook cell with a GPU runtime.
+Most lessons work on CPU. When a lesson says a run needs a GPU, paste its code into a Colab notebook with a GPU runtime.
 
 ```python
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
