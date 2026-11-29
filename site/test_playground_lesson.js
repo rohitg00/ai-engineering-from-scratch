@@ -19,7 +19,7 @@ test('the lesson page loads the loader and no playground asset at start', () => 
   assert.match(lesson, /<script src="playground-loader\.js\?v=[0-9a-z]+"><\/script>/);
   assert.ok(lesson.indexOf('playground-loader.js') < lesson.indexOf('<script id="learningPathProgressRuntime">'));
   assert.doesNotMatch(lesson, /playground\/dist|playground-map\.json|modulepreload|pyodide/i);
-  assert.equal(lesson.match(/preloadPlayground/g).length, 3);
+  assert.equal(lesson.match(/preloadPlayground/g).length, 4);
   assert.match(lesson, /button\.addEventListener\('pointerenter', preloadPlayground\);/);
   assert.match(lesson, /button\.addEventListener\('focus', preloadPlayground\);/);
 });
@@ -244,9 +244,9 @@ test('a lesson that needs JSPI gets no Run in browser button in a browser withou
   const engine = fs.readFileSync(path.join(__dirname, 'playground', 'src', 'runtime', 'engine.js'), 'utf8');
   const rule = "/iPad|iPhone|iPod/.test(navigator.userAgent || '')";
   assert.ok(engine.includes(rule) && body.includes(rule), 'the lesson page and the runtime use one rule for iOS');
-  assert.match(fs.readFileSync(path.join(__dirname, 'playground-loader.js'), 'utf8'), /if \(shared && !\(item\.jspi && shared\.jspi === false\)\) shared\.warm\(\);/);
-  assert.match(lesson, /if \(!playgroundRuns\(item\)\) \{/);
-  assert.match(lesson, /if \(playgroundRuns\(item\)\) openPlayground\(null, false\);\n\s+else setPlaygroundParam\(false\);/);
+  assert.match(fs.readFileSync(path.join(__dirname, 'playground-loader.js'), 'utf8'), /var shared = sharedRuntime\(bundle, map\);[\s\S]*shared\.warm\(\);/);
+  assert.match(lesson, /var runs = playgroundRuns\(item\);/);
+  assert.match(lesson, /if \(item && !runs\) \{/);
   assert.match(fs.readFileSync(path.join(__dirname, 'playground', 'src', 'index.js'), 'utf8'), /mode: 'local', reason: 'jspi'/);
 });
 
@@ -293,5 +293,14 @@ test('the dock has a resize grip that keeps its size and works from the keyboard
 });
 
 test('mapped lessons still list every file in the code folder', () => {
-  assert.match(lesson, /if \(item\) renderPlaygroundAction\(panel, item\);\n\s+repositoryDirectoryFetch\(lessonPath \+ '\/code'/);
+  assert.match(lesson, /renderPlaygroundAction\(panel, item\);\n\s+repositoryDirectoryFetch\(lessonPath \+ '\/code'/);
+});
+
+test('every lesson can open the Playground and run its Python blocks', () => {
+  assert.match(lesson, /<button class="lesson-action-playground" type="button" data-playground-open>Playground<\/button>/);
+  assert.match(lesson, /data-playground-open>Open Playground<\/button>/);
+  assert.match(lesson, /article\.querySelectorAll\('\.cb\[data-lang="python"\]'\)/);
+  assert.match(lesson, /blocks\.slice\(0, index \+ 1\)/);
+  assert.match(lesson, /if \(view && playground\.view === view && view\.tryCode\) view\.tryCode\(code\);/);
+  assert.match(lesson, /if \(window\.AIFSPlayground\) openPlayground\(null, false\);/);
 });

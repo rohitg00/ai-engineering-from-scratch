@@ -20,6 +20,8 @@ const STOP_GUARD = 250;
 const RUN_LIMIT_MS = 120000;
 const FEEDBACK = 1600;
 const PYTHON_SIZE = 'about 6 MB';
+const SCRATCH = 'scratch.py';
+const SCRATCH_TEXT = '# Your own Python for this lesson. It is not part of the lesson code.\n# Paste a snippet from the lesson, change it, and press Run.\n\nprint("Hello from the Playground")\n';
 
 function formatDuration(ms, ticking) {
   if (ms < 1000 && !ticking) return Math.round(ms) + ' ms';
@@ -66,7 +68,9 @@ function commandBlock(command) {
 export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock', share = null, links = [] }) {
   const needsJspi = Boolean(lesson.run.jspi && runtime && runtime.jspi === false);
   if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'jspi' } };
-  const local = lesson.run.mode !== 'browser' || !runtime;
+  const local = !runtime;
+  const lessonRuns = !local && lesson.run.mode === 'browser';
+  const howTo = local || (!lessonRuns && lesson.files.length > 0);
   const supportNames = lesson.support || [];
   const supportLoads = new Map();
   const loadSupport = name => {
@@ -76,11 +80,14 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     }));
     return supportLoads.get(name);
   };
-  const entry = lesson.entry || '';
-  const files = lesson.files.slice().sort((a, b) => Number(b.name === entry) - Number(a.name === entry));
+  const lessonEntry = lessonRuns ? lesson.entry || '' : '';
+  const files = lesson.files.slice().sort((a, b) => Number(b.name === lesson.entry) - Number(a.name === lesson.entry));
+  if (!local) files.push({ name: SCRATCH, language: 'python' });
   const fileOf = name => files.find(file => file.name === name);
-  const isEditable = file => !local && file.language === 'python';
+  const isEditable = file => !local && file.language === 'python' && (lessonRuns || file.name === SCRATCH);
   const pythonNames = files.filter(file => file.language === 'python').map(file => file.name);
+  const runNames = lessonRuns ? pythonNames : pythonNames.filter(name => name === SCRATCH);
+  const readFile = name => (name === SCRATCH ? SCRATCH_TEXT : loadFile(name));
   const drafts = createDraftStore(storage, lesson.path);
   const preferences = createPreferences(storage);
   const runKey = isMac() ? 'Cmd+Enter' : 'Ctrl+Enter';
@@ -102,7 +109,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   let mode = '';
   let face = 'code';
   let view = local ? 'local' : 'output';
+  let runTarget = '';
+  let localPanel = null;
   let activeFile = files[0] ? files[0].name : '';
+  if (!lessonRuns && !local) activeFile = SCRATCH;
   let running = false;
   let runStarted = 0;
   let hasRun = false;
@@ -129,7 +139,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const fileTabs = createTabs({ label: 'Files', className: 'pg-files', onSelect: name => selectFile(name, true) });
   const viewTabs = createTabs({ label: 'Views', className: 'pg-views', onSelect: (id, { keyboard }) => selectView(id, { instant: keyboard, fromTab: true }) });
 
-  const runButton = h('button.pg-run', { type: 'button', 'data-tip': 'Run ' + entry + ' (' + runKey + ')' }, h('span.pg-run-face', null, icon('play'), h('span', { text: 'Run' })));
+  const runButton = h('button.pg-run', { type: 'button' }, h('span.pg-run-face', null, icon('play'), h('span', { text: 'Run' })));
   const stopButton = h('button.pg-run.pg-run--stop', { type: 'button', hidden: true, 'data-tip': 'Stop the program' }, h('span.pg-run-face', null, icon('stop'), h('span', { text: 'Stop' })));
   const runSlot = h('div.pg-runslot', { hidden: local }, runButton, stopButton);
 
@@ -238,13 +248,14 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   function idleNote() {
-    const lines = [prose('Output appears here. Press ' + runKey + ' to run ' + entry + '.')];
+    const lines = [prose('Output appears here. Press ' + runKey + ' to run ' + target() + '.')];
     const extra = [];
     if (runtime.state === 'booting' && !pythonSeen) extra.push('Python is downloading now, ' + PYTHON_SIZE + '. This happens once. After that it starts from the browser cache.');
     else if (runtime.state === 'idle' && !pythonSeen) extra.push('Python downloads on the first run, ' + PYTHON_SIZE + '. After that it starts from the browser cache.');
-    const packages = lesson.run.packages || [];
+    const lessonTarget = target() === lessonEntry;
+    const packages = lessonTarget ? lesson.run.packages || [] : [];
     if (packages.length) extra.push('This lesson also loads ' + listNames(packages) + '.');
-    if (lesson.run.seconds >= 5) extra.push('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds.');
+    if (lessonTarget && lesson.run.seconds >= 5) extra.push('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds.');
     if (extra.length) lines.push(prose(extra.join(' '), 'pg-prose.pg-prose--soft'));
     return lines.concat(practiceLinks());
   }
@@ -331,7 +342,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
           textButton('Use lesson code', () => resetFile(file.name)),
         ),
       );
-    } else if (file && file.language !== 'python' && loadState.get(file.name) === 'ready' && (entry || file !== files[0])) {
+    } else if (file && !local && file.language === 'python' && !isEditable(file) && loadState.get(file.name) === 'ready') {
+      nodes.push(prose(localReason(lesson.run) + ' This file is read-only here. Your own code runs in ' + SCRATCH + '.', 'pg-notice-text'));
+      if (lesson.command) nodes.push(commandBlock(lesson.command));
+    } else if (file && file.language !== 'python' && loadState.get(file.name) === 'ready' && (lesson.entry || file !== files[0])) {
       const command = fileCommand(lesson, file);
       nodes.push(prose(file.name + ' is ' + languageName(file.language) + '. It does not run in the browser.' + (command ? ' To run it on your computer:' : ''), 'pg-notice-text'));
       if (command) nodes.push(commandBlock(command));
@@ -431,7 +445,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   function load(name) {
     if (loads.has(name)) return loads.get(name);
     loadState.set(name, 'loading');
-    const promise = Promise.all([Promise.resolve().then(() => loadFile(name)), incoming]).then(([text, sharedCode]) => {
+    const promise = Promise.all([Promise.resolve().then(() => readFile(name)), incoming]).then(([text, sharedCode]) => {
       if (destroyed) return;
       const file = fileOf(name);
       original.set(name, text);
@@ -468,9 +482,24 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (!active || active === document.body || active.contains(root)) editor.focus();
   }
 
+  function target() {
+    return activeFile === SCRATCH || !lessonEntry ? SCRATCH : lessonEntry;
+  }
+
+  function fileTip(name) {
+    if (name === SCRATCH) return 'Your own code. Press Run while this file is open to run it.';
+    return name === lessonEntry ? 'Runs when you press Run' : null;
+  }
+
+  function updateRunTip() {
+    runButton.dataset.tip = 'Run ' + target() + ' (' + runKey + ')';
+  }
+
   function selectFile(name, fromTab = false) {
     if (!fileOf(name)) return;
     activeFile = name;
+    updateRunTip();
+    showIdleNote();
     if (!fromTab) fileTabs.select(name, { instant: true });
     codeHost.setAttribute('aria-labelledby', tabIds.get(name));
     if (!loads.has(name)) load(name).catch(() => {});
@@ -579,6 +608,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     root.dataset.face = face;
     root.dataset.view = view;
     if (!fromTab) viewTabs.select(mode === 'tabs' && face === 'code' ? 'code' : view, { instant });
+    if (localPanel) localPanel.hidden = view !== 'local';
     if (!local) {
       log.element.hidden = view !== 'output';
       plot.element.hidden = view !== 'plot';
@@ -663,7 +693,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       setReadout('error', 'Timed out', time);
       root.dataset.run = 'error';
       spoken = 'The program passed the time limit and was stopped.';
-      endNotes.push(prose('The program passed the time limit of the browser and was stopped. To run all of it, use your computer:', 'pg-prose.pg-prose--soft'), commandBlock(lesson.command));
+      const stopped = 'The program passed the time limit of the browser and was stopped.';
+      if (runTarget === lessonEntry && lesson.command) endNotes.push(prose(stopped + ' To run all of it, use your computer:', 'pg-prose.pg-prose--soft'), commandBlock(lesson.command));
+      else endNotes.push(prose(stopped, 'pg-prose.pg-prose--soft'));
     } else if (loadFailed || (result.error && result.error.type === 'LoadError')) {
       failRuntime(result.error ? result.error.message : '');
     } else {
@@ -707,11 +739,12 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     startClock();
     if (runtime.state !== 'ready') log.setNote(prose(pythonSeen ? 'Python is starting.' : 'Python is downloading, ' + PYTHON_SIZE + '. This happens once. After that it starts from the browser cache.', 'pg-prose.pg-prose--soft'));
     else log.setNote();
-    announce('Running ' + entry + '.');
+    runTarget = target();
+    announce('Running ' + runTarget + '.');
     let supportTexts = [];
     try {
       const named = (name, loader) => loader(name).catch(() => Promise.reject(name));
-      await Promise.all(pythonNames.map(name => named(name, load)));
+      await Promise.all(runNames.map(name => named(name, load)));
       supportTexts = await Promise.all(supportNames.map(name => named(name, loadSupport)));
     } catch (failed) {
       const what = typeof failed === 'string' ? failed.split('/').pop() : 'A lesson file';
@@ -724,10 +757,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       return;
     }
     if (destroyed || !running) return;
-    const sources = pythonNames.map(name => ({ path: name, text: editor.text(name) })).concat(supportNames.map((name, index) => ({ path: name, text: supportTexts[index] })));
+    const sources = runNames.map(name => ({ path: name, text: editor.text(name) })).concat(supportNames.map((name, index) => ({ path: name, text: supportTexts[index] })));
     let result;
     try {
-      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), onFigure: log.addFigure, limitMs: RUN_LIMIT_MS });
+      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry: runTarget }, { onOutput: (stream, text) => log.write(stream, text), onFigure: log.addFigure, limitMs: RUN_LIMIT_MS });
       if (result && result.error && result.error.hint) log.write('stderr', result.error.hint + '\n');
     } catch (failure) {
       result = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'RuntimeError', message: failureMessage(failure), file: '', line: 0, traceback: '' } };
@@ -776,12 +809,13 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   function buildLocalPanel() {
-    const command = entry ? lesson.command : fileCommand(lesson, files[0] || { language: '', name: '' });
+    const command = lesson.entry ? lesson.command : fileCommand(lesson, files[0] || { language: '', name: '' });
     return h('div.pg-local', { id: ids.local, role: 'tabpanel', tabindex: '0' },
       prose(localReason(lesson.run)),
       command ? prose('To run it, open a terminal in your copy of the repository and use this command:') : null,
       command ? commandBlock(command) : null,
       lesson.sourceUrl ? h('p.pg-prose', null, h('a.pg-link', { href: lesson.sourceUrl, target: '_blank', rel: 'noopener' }, h('span', { text: 'Open the code folder on GitHub' }), icon('out'))) : null,
+      local ? null : prose('Your own Python still runs here. Open ' + SCRATCH + ' and press Run.'),
       practiceLinks(),
     );
   }
@@ -790,15 +824,18 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   for (const file of files) {
     const tabId = uid('file');
     tabIds.set(file.name, tabId);
-    fileTabs.add(file.name, { text: file.name, tabId, controls: ids.code, tip: file.name === entry ? 'Runs when you press Run' : null });
+    fileTabs.add(file.name, { text: file.name, tabId, controls: ids.code, tip: fileTip(file.name) });
   }
-  const viewTabIds = { code: uid('view'), main: uid('view'), plot: uid('view'), compare: uid('view') };
+  const viewTabIds = { code: uid('view'), main: uid('view'), plot: uid('view'), compare: uid('view'), local: uid('view') };
   viewTabs.add('code', { text: 'Code', tabId: viewTabIds.code, controls: ids.code });
+  function addLocalPanel(tabId) {
+    viewTabs.add('local', { text: 'How to run', tabId, controls: ids.local });
+    localPanel = buildLocalPanel();
+    localPanel.setAttribute('aria-labelledby', tabId);
+    outBody.append(localPanel);
+  }
   if (local) {
-    viewTabs.add('local', { text: 'How to run', tabId: viewTabIds.main, controls: ids.local });
-    const panel = buildLocalPanel();
-    panel.setAttribute('aria-labelledby', viewTabIds.main);
-    outBody.append(panel);
+    addLocalPanel(viewTabIds.main);
     setReadout('quiet', 'Runs on your computer');
   } else {
     viewTabs.add('output', { text: 'Output', tabId: viewTabIds.main, controls: ids.log });
@@ -815,6 +852,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     plot.element.hidden = true;
     compareHost.setAttribute('aria-labelledby', viewTabIds.compare);
     outBody.append(log.element, plot.element, compareHost);
+    if (howTo) {
+      addLocalPanel(viewTabIds.local);
+      localPanel.hidden = true;
+    }
     if (repl) outPane.append(repl.element);
     setWrap(preferences.get('wrap', false));
     let readyLabel = '';
@@ -852,7 +893,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   incoming.then(code => {
     if (!destroyed && code && code.name !== activeFile && fileOf(code.name)) selectFile(code.name);
   });
-  for (const name of pythonNames) load(name).catch(() => {});
+  for (const name of runNames) load(name).catch(() => {});
 
   return {
     destroy() {
@@ -874,6 +915,15 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       viewTabs.destroy();
       editor.destroy();
       root.remove();
+    },
+    tryCode(text) {
+      if (local || destroyed) return;
+      selectFile(SCRATCH);
+      load(SCRATCH).then(() => {
+        if (destroyed) return;
+        editor.replace(SCRATCH, text);
+        if (!running && !evaluating) run();
+      }, () => {});
     },
     focus() {
       if (matchMedia('(pointer: coarse)').matches) return;
@@ -904,7 +954,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
         if (!running) return;
         setReadout('busy', 'Running');
         startClock();
-        if (lesson.run.seconds >= 5) log.setNote(prose('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds. Output appears when the program prints it.', 'pg-prose.pg-prose--soft'));
+        if (runTarget === lessonEntry && lesson.run.seconds >= 5) log.setNote(prose('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds. Output appears when the program prints it.', 'pg-prose.pg-prose--soft'));
         else log.setNote();
       } else if (event.phase === 'failed') {
         if (running) loadFailed = true;

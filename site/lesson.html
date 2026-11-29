@@ -801,9 +801,16 @@
 
     .lesson-action-panel.is-collapsed .lesson-action-head > div:first-child { display: none; }
 
-    .lesson-action-panel.is-collapsed .lesson-action-status { flex: 1; }
+    .lesson-action-panel.is-collapsed .lesson-action-status { flex: 1 1 240px; }
 
     .lesson-action-details[hidden] { display: none; }
+
+    .lesson-action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
     .lesson-action-google {
       display: inline-flex;
@@ -829,6 +836,87 @@
     }
 
     .lesson-action-google:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+
+    .lesson-action-playground {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--blueprint);
+      background: var(--blueprint);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+    }
+
+    .lesson-action-playground:active { transform: scale(0.97); }
+
+    .lesson-action-playground:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+
+    .lesson-article .cb-try {
+      position: relative;
+      align-self: stretch;
+      min-width: 64px;
+      min-height: 34px;
+      margin-left: auto;
+      padding: 0 12px;
+      border: 0;
+      border-left: 1px solid var(--cb-edge);
+      background: transparent;
+      color: var(--cb-accent);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+
+    .lesson-article .cb-try + .cb-copy { margin-left: 0; }
+
+    .lesson-article .cb-try:hover,
+    .lesson-article .cb-try:focus-visible { background: color-mix(in srgb, var(--cb-accent) 12%, transparent); }
+
+    .lesson-article .cb-try:focus-visible { outline: 2px solid var(--cb-accent); outline-offset: -2px; }
+
+    .lesson-article .cb-try::after {
+      content: attr(data-tip);
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 6px);
+      z-index: 5;
+      padding: 5px 8px;
+      border: 1px solid var(--rule-soft);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 11px;
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.97);
+      transform-origin: 100% 100%;
+      transition: opacity 125ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform 125ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+    }
+
+    @media (hover: hover) {
+      .lesson-article .cb-try:hover::after {
+        opacity: 1;
+        transform: scale(1);
+        transition-delay: 500ms;
+      }
+    }
+
+    .lesson-article .cb-try:focus-visible::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lesson-article .cb-try::after { transition-duration: 0.01ms; }
+    }
 
     .lesson-action-toggle {
       flex-shrink: 0;
@@ -2630,6 +2718,7 @@
         flex-direction: column;
         padding: 16px;
       }
+      .lesson-action-panel.is-collapsed .lesson-action-status { flex: none; }
       .lesson-action-loop {
         grid-template-columns: 1fr;
       }
@@ -4329,6 +4418,7 @@
 
         var article = el.querySelector('.lesson-article');
         renderLessonActionPanel(article);
+        addPlaygroundRunButtons(article);
         renderSectionGuides(article);
         renderMermaidBlocks(article);
         renderMathBlocks(article);
@@ -4471,8 +4561,9 @@
           '<div class="lesson-action-head"><div><h2 class="lesson-action-title" id="lessonActionTitle">Act on this lesson</h2>' +
           '<p class="lesson-action-intro">Use this loop to turn reading into evidence. Each checkpoint is yours to mark and stays separate from quiz correctness.</p></div>' +
           '<div class="lesson-action-status" role="status" aria-live="polite">0 of 5 checkpoints</div>' +
-          '<a class="lesson-action-google" href="https://www.google.com/preferences/source?q=aiengineeringfromscratch.com" target="_blank" rel="noopener" title="Show this course first in Google results"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.05l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Prefer us on Google</span></a>' +
-          '<button class="lesson-action-toggle" type="button" aria-expanded="false" aria-controls="lessonActionDetails">Show checklist</button></div>' +
+          '<div class="lesson-action-buttons"><a class="lesson-action-google" href="https://www.google.com/preferences/source?q=aiengineeringfromscratch.com" target="_blank" rel="noopener" title="Show this course first in Google results"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.05l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Prefer us on Google</span></a>' +
+          (window.AIFSPlayground ? '<button class="lesson-action-playground" type="button" data-playground-open>Playground</button>' : '') +
+          '<button class="lesson-action-toggle" type="button" aria-expanded="false" aria-controls="lessonActionDetails">Show checklist</button></div></div>' +
           '<div class="lesson-action-details" id="lessonActionDetails" hidden>' +
           '<div class="lesson-action-loop" aria-label="Lesson workflow checkpoints">' +
           '<button class="lesson-action-step" type="button" data-checkpoint="read"><span class="lesson-action-step-num">01</span><span class="lesson-action-step-title">Read</span><span class="lesson-action-step-copy">Understand the claim and constraints.</span></button>' +
@@ -4486,6 +4577,8 @@
           '<p class="lesson-action-note">The page is checking the lesson code directory for a standalone entry point.</p></div>' +
           lessonActionPathHtml() + '</div></div>';
 
+        var playgroundButton = panel.querySelector('.lesson-action-playground');
+        if (playgroundButton) bindPlaygroundButton(playgroundButton);
         var actionToggle = panel.querySelector('.lesson-action-toggle');
         var actionDetails = panel.querySelector('.lesson-action-details');
         function setLessonActionOpen(open) {
@@ -5748,7 +5841,7 @@
         lookupPlayground().then(function (item) {
           if (!codeEl.isConnected) return;
           restorePlayground(item);
-          if (item) renderPlaygroundAction(panel, item);
+          renderPlaygroundAction(panel, item);
           repositoryDirectoryFetch(lessonPath + '/code', function (err, data) {
             if (!codeEl || !codeEl.parentNode) return;
             if (err || !data || !Array.isArray(data) || data.length === 0) {
@@ -5793,25 +5886,72 @@
 
       function renderPlaygroundAction(panel, item) {
         var subtitle = panel.querySelector('.ai-panel-subtitle');
-        if (!subtitle) return;
-        if (!playgroundRuns(item)) {
+        if (!subtitle || !window.AIFSPlayground) return;
+        var runs = playgroundRuns(item);
+        var row = document.createElement('div');
+        row.className = 'lesson-code-run';
+        if (runs) {
+          subtitle.textContent = 'Runs in your browser with nothing to install. To run it on your computer, copy a command and run it from the repository root, the directory containing README.md and phases/.';
+          row.innerHTML = '<button class="btn btn-primary" type="button" data-playground-open>Run in browser</button>' +
+            '<span class="lesson-code-run-file">' + escapeHtml(item.entry) + '</span>';
+        } else {
+          row.innerHTML = '<button class="btn" type="button" data-playground-open>Open Playground</button>' +
+            '<span class="lesson-code-run-file">Run your own Python in scratch.py</span>';
+        }
+        subtitle.parentNode.insertBefore(row, subtitle.nextSibling);
+        if (item && !runs) {
           var reason = document.createElement('p');
           reason.className = 'lesson-code-reason';
           reason.textContent = item.run === 'browser' ? PLAYGROUND_NEEDS_UPDATE : window.AIFSPlayground.reasonText(item);
-          subtitle.parentNode.insertBefore(reason, subtitle.nextSibling);
-          return;
+          row.parentNode.insertBefore(reason, row);
         }
-        subtitle.textContent = 'Runs in your browser with nothing to install. To run it on your computer, copy a command and run it from the repository root, the directory containing README.md and phases/.';
-        var row = document.createElement('div');
-        row.className = 'lesson-code-run';
-        row.innerHTML = '<button class="btn btn-primary" type="button" data-playground-open>Run in browser</button>' +
-          '<span class="lesson-code-run-file">' + escapeHtml(item.entry) + '</span>';
-        subtitle.parentNode.insertBefore(row, subtitle.nextSibling);
-        var button = row.querySelector('[data-playground-open]');
+        bindPlaygroundButton(row.querySelector('[data-playground-open]'));
+      }
+
+      function bindPlaygroundButton(button) {
         if (playground.dock && !playground.dock.hidden) syncPlaygroundTriggers(true);
         button.addEventListener('pointerenter', preloadPlayground);
         button.addEventListener('focus', preloadPlayground);
         button.addEventListener('click', function () { openPlayground(button, true); });
+      }
+
+      function addPlaygroundRunButtons(article) {
+        if (!article || !window.AIFSPlayground) return;
+        var blocks = Array.prototype.slice.call(article.querySelectorAll('.cb[data-lang="python"]'));
+        blocks.forEach(function (block, index) {
+          var head = block.querySelector('.cb-head');
+          if (!head) return;
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'cb-try';
+          button.textContent = 'Run';
+          button.setAttribute('data-tip', playgroundRunTip(index));
+          button.setAttribute('aria-label', 'Run this code in the Playground' + (index ? ', together with the Python blocks above it' : ''));
+          head.insertBefore(button, head.querySelector('.cb-copy'));
+          button.addEventListener('pointerenter', preloadPlayground);
+          button.addEventListener('click', function () {
+            var code = blocks.slice(0, index + 1).map(function (item) {
+              var node = item.querySelector('code');
+              return node ? node.textContent.replace(/\s+$/, '') : '';
+            }).join('\n\n') + '\n';
+            tryInPlayground(button, code);
+          });
+        });
+      }
+
+      function playgroundRunTip(index) {
+        if (index === 0) return 'Runs this block in the Playground';
+        if (index === 1) return 'Runs this block after the 1 Python block above it';
+        return 'Runs this block after the ' + index + ' Python blocks above it';
+      }
+
+      function tryInPlayground(button, code) {
+        openPlayground(button, false);
+        var ready = playground.view ? Promise.resolve(playground.view) : playground.opening;
+        if (!ready) return;
+        ready.then(function (view) {
+          if (view && playground.view === view && view.tryCode) view.tryCode(code);
+        }, function () {});
       }
 
       function preloadPlayground() {
@@ -6069,7 +6209,7 @@
       function restorePlayground(item) {
         if (!playgroundRestore) return;
         playgroundRestore = false;
-        if (playgroundRuns(item)) openPlayground(null, false);
+        if (window.AIFSPlayground) openPlayground(null, false);
         else setPlaygroundParam(false);
       }
 

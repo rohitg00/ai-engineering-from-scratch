@@ -351,11 +351,10 @@
     function open(container, lessonPath, options) {
       options = options || {};
       return loadMap().then(function (map) {
-        var item = itemFor(map, lessonPath);
-        if (!item) throw new Error('This lesson has no code to open.');
+        var item = itemFor(map, lessonPath) || { files: [], run: 'browser', entry: '' };
         return Promise.all([loadBundle(map), loadStyle(map)]).then(function (loaded) {
           var bundle = loaded[0];
-          var shared = item.run === 'browser' ? sharedRuntime(bundle, map) : null;
+          var shared = sharedRuntime(bundle, map);
           var view = track(bundle.mount(container, {
             lesson: lessonFor(map, lessonPath, item, options),
             loadFile: function (name) { return loadFile(lessonPath, item, name); },
@@ -365,7 +364,7 @@
             share: options.share || null,
             links: linksFor(item, options)
           }));
-          if (shared && !(item.jspi && shared.jspi === false)) shared.warm();
+          shared.warm();
           return view;
         });
       });

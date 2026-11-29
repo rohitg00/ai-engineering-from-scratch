@@ -174,14 +174,16 @@ test('the lesson object carries the title, files, run facts, command, branch sou
   assert.equal(untitled.options.storage, null);
 });
 
-test('a local-only lesson mounts without a runtime', async () => {
+test('a local-only lesson and a lesson with no code still get a runtime for scratch code', async () => {
   const { api, calls } = setup();
   const view = await api.open({}, LOCAL);
-  assert.equal(view.options.runtime, null);
+  assert.ok(view.options.runtime);
   assert.equal(view.options.lesson.run.mode, 'local');
   assert.deepEqual(view.options.lesson.run.needs, ['torch']);
-  assert.equal(calls.runtimes.length, 0);
-  await assert.rejects(api.open({}, 'phases/9/none'), /no code to open/);
+  const empty = await api.open({}, 'phases/9/none');
+  assert.deepEqual(empty.options.lesson.files, []);
+  assert.equal(empty.options.lesson.run.mode, 'browser');
+  assert.equal(calls.runtimes.length, 1);
 });
 
 test('loadFile reads the local revision first, falls back to raw GitHub and reads each file once', async () => {
