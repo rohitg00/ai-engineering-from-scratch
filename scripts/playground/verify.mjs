@@ -7,7 +7,8 @@ import { pathToFileURL } from 'node:url';
 import { createNodeRuntime, PYODIDE_VERSION, REPO_ROOT } from './node-runtime.mjs';
 
 const require = createRequire(import.meta.url);
-const { lessonDirs, codeFiles, entryOf } = require('../../site/build-playground.js');
+const { lessonDirs, runFiles, supportHash, entryOf } = require('../../site/build-playground.js');
+const { fileContent } = require('../../site/playground-loader.js');
 const { PYODIDE_VERSION: SITE_PYODIDE_VERSION } = require('../../site/build-practice.js');
 
 export const COMPAT = path.join(REPO_ROOT, 'scripts', 'playground', 'compat.json');
@@ -20,11 +21,14 @@ import json, sys
 from pyodide.code import find_imports
 def scan(sources):
     found = {}
-    for name, text in sources.items():
-        try:
-            found[name] = sorted({module.split(".")[0] for module in find_imports(text)})
-        except SyntaxError:
-            found[name] = []
+    for name, texts in sources.items():
+        modules = set()
+        for text in texts:
+            try:
+                modules.update(module.split(".")[0] for module in find_imports(text))
+            except SyntaxError:
+                pass
+        found[name] = sorted(modules)
     return found
 print(json.dumps({"stdlib": sorted(sys.stdlib_module_names), "imports": scan(json.loads(SOURCES))}))
 `;
@@ -61,33 +65,24 @@ export function roundSeconds(ms) {
   return SECOND_STEPS.find(step => seconds <= step) || Math.ceil(seconds / 300) * 300;
 }
 
-function walk(dir, found = []) {
-  for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, item.name);
-    if (item.isDirectory()) {
-      found.push(full);
-      walk(full, found);
-    } else if (item.isFile()) found.push(full);
-  }
-  return found;
+export function runPayload(root, lesson) {
+  const run = runFiles(root, lesson);
+  const code = path.join(root, lesson, 'code');
+  const shown = run.files.filter(file => file.name.endsWith('.py')).map(file => ({ path: file.name, text: fs.readFileSync(path.join(code, file.name), 'utf8') }));
+  const support = run.support.map(name => ({ path: name, text: fileContent(new Uint8Array(fs.readFileSync(path.join(code, name)))) }));
+  return { run, payload: shown.concat(support) };
 }
 
 function inventory(root, only = null) {
-  const lessons = lessonDirs(root);
-  const slugs = new Set(lessons.map(lesson => lesson.split('/').pop()));
   const items = [];
-  for (const lesson of lessons) {
+  for (const lesson of lessonDirs(root)) {
     if (only && !only.test(lesson)) continue;
-    const files = codeFiles(root, lesson).map(file => file.name);
+    const { run, payload } = runPayload(root, lesson);
+    const files = run.files.map(file => file.name);
     if (!files.length) continue;
-    const own = lesson.split('/').pop();
-    const python = files.filter(name => name.endsWith('.py'));
-    const code = path.join(root, lesson, 'code');
-    const payload = python.map(name => ({ path: name, text: fs.readFileSync(path.join(code, name), 'utf8') }));
-    const sources = payload.map(file => file.text).join('\n');
-    const local = new Set(walk(code).map(full => path.basename(full, '.py')));
-    const siblings = [...new Set([...sources.matchAll(/["'](\d\d-[a-z0-9-]+)["']/g)].map(match => match[1]))].filter(slug => slug !== own && slugs.has(slug));
-    items.push({ lesson, files, entry: entryOf(files.map(name => ({ name }))), payload, sources, local, siblings });
+    const python = payload.filter(file => file.path.endsWith('.py') && typeof file.text === 'string').map(file => file.text);
+    const local = new Set(payload.flatMap(file => file.path.replace(/\.py$/, '').split('/')));
+    items.push({ lesson, files, entry: entryOf(run.files), payload, python, sources: python.join('\n'), local, siblings: run.siblings, over: run.over, supportHash: supportHash(run.support) });
   }
   return items;
 }
@@ -102,7 +97,7 @@ function lockImports() {
 }
 
 async function scanImports(runtime, items) {
-  const sources = Object.fromEntries(items.map(item => [item.lesson, item.sources]));
+  const sources = Object.fromEntries(items.map(item => [item.lesson, item.python]));
   let output = '';
   const result = await runtime.evaluate('SOURCES = ' + JSON.stringify(JSON.stringify(sources)) + '\n' + SCAN, { onOutput: (stream, text) => { if (stream === 'stdout') output += text; } });
   if (result.status !== 'ok') throw new Error('The import scan failed: ' + (result.error && result.error.message));
@@ -133,11 +128,13 @@ export function classify(item, result = null, stderr = '') {
   if (!item.files.some(name => name.endsWith('.py'))) return { entry: { status: 'skip', reason: 'no-python' } };
   if (!item.entry) return { entry: { status: 'skip', reason: 'no-entry' } };
   const base = { entry: item.entry };
+  if (item.over) return { entry: { ...base, status: 'skip', reason: 'large' }, detail: item.over };
   const error = result.error || {};
   const detail = error.type ? lastLine(error.type + ': ' + error.message) : lastLine(stderr);
   if (result.status === 'ok' && result.exitCode === 0) {
     const entry = { ...base, status: 'ok' };
     if (item.packages.length) entry.packages = item.packages;
+    if (item.supportHash) entry.supportHash = item.supportHash;
     const seconds = roundSeconds(result.ms);
     if (seconds) entry.seconds = seconds;
     if (ASYNC_CALL.test(item.sources)) entry.jspi = true;
@@ -162,7 +159,7 @@ export function classify(item, result = null, stderr = '') {
 
 export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs = 120_000, onProgress = () => {} } = {}) {
   const items = inventory(root, only);
-  const runnable = items.filter(item => item.entry);
+  const runnable = items.filter(item => item.entry && !item.over);
   const scanner = createNodeRuntime();
   const modules = await scanImports(scanner, items);
   if (modules.length) await scanner.evaluate('def download():\n' + modules.map(name => '    import ' + name).join('\n'));

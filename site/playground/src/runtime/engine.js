@@ -202,7 +202,7 @@ export function createEngine({ load, runner, post, now = () => performance.now()
       watch = on => pyodide.setInterruptBuffer(on ? interruptHook : undefined);
       if (packages.length) await pyodide.loadPackage(packages, { messageCallback() {}, errorCallback() {} }).catch(() => {});
       post({ type: 'status', phase: 'ready', ms: Math.round(now() - started) });
-      return { pyodide, run: api.run, evaluate: api.evaluate };
+      return { pyodide, run: api.run, evaluate: api.evaluate, findImports: pyodide.pyimport('pyodide.code').find_imports };
     })();
     booting.catch(() => {
       booting = null;
@@ -210,10 +210,23 @@ export function createEngine({ load, runner, post, now = () => performance.now()
     return booting;
   }
 
-  async function loadImports(pyodide, sources) {
-    if (!sources.trim()) return;
+  function importsOf(runtime, source) {
+    let found = null;
     try {
-      await pyodide.loadPackagesFromImports(sources, {
+      found = runtime.findImports(source);
+      return found.toJs();
+    } catch (_) {
+      return [];
+    } finally {
+      if (found) found.destroy();
+    }
+  }
+
+  async function loadImports(runtime, sources) {
+    const names = [...new Set(sources.flatMap(source => importsOf(runtime, source)))];
+    if (!names.length) return;
+    try {
+      await runtime.pyodide.loadPackagesFromImports(names.map(name => 'import ' + name).join('\n'), {
         messageCallback(text) {
           const match = /^Loading (.+)$/.exec(text);
           if (match) post({ type: 'status', phase: 'packages', detail: match[1] });
@@ -273,13 +286,13 @@ export function createEngine({ load, runner, post, now = () => performance.now()
     } catch (error) {
       throw staged('FileError', 'The lesson files could not be written.', error);
     }
-    await loadImports(runtime.pyodide, files.filter(file => file.path.endsWith('.py') && typeof file.text === 'string').map(file => file.text).join('\n'));
+    await loadImports(runtime, files.filter(file => file.path.endsWith('.py') && typeof file.text === 'string').map(file => file.text));
     return execute(message, () => call(runtime.run, directory, message.entry));
   }
 
   async function evaluate(message) {
     const runtime = await boot();
-    await loadImports(runtime.pyodide, message.source);
+    await loadImports(runtime, [message.source]);
     return execute(message, () => call(runtime.evaluate, message.source));
   }
 

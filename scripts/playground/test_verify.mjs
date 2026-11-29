@@ -5,9 +5,10 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { PYODIDE_VERSION, REPO_ROOT } from './node-runtime.mjs';
-import { COMPAT, classify, differences, format, roundSeconds, verify } from './verify.mjs';
+import { COMPAT, classify, differences, format, roundSeconds, runPayload, verify } from './verify.mjs';
 
 const require = createRequire(import.meta.url);
+const { buildMap, runFiles, supportHash } = require('../../site/build-playground.js');
 
 const FIXTURES = {
   '01-ok': { 'main.py': 'print("hello")\n' },
@@ -24,14 +25,42 @@ const FIXTURES = {
   '12-numpy': { 'main.py': 'import numpy as np\nprint(np.arange(3).sum())\n' },
 };
 
+const SUPPORT_MAIN = [
+  'import importlib.util, json, os',
+  'here = os.path.dirname(os.path.abspath(__file__))',
+  'spec = importlib.util.spec_from_file_location("helper", os.path.join(here, "..", "..", "14-helper", "code", "main.py"))',
+  'helper = importlib.util.module_from_spec(spec)',
+  'spec.loader.exec_module(helper)',
+  'points = json.load(open("data/points.json"))',
+  'report = open("../outputs/report.txt").read().strip()',
+  'blob = open("blob.bin", "rb").read()',
+  'assert blob == bytes(range(256)), blob[:8]',
+  'print(len(points), report, helper.VALUE)',
+  '',
+].join('\n');
+
+const TREES = {
+  '13-support': {
+    'code/main.py': SUPPORT_MAIN,
+    'code/data/points.json': '[1, 2, 3]\n',
+    'code/blob.bin': Buffer.from(Array.from({ length: 256 }, (_, index) => index)),
+    'outputs/report.txt': 'report ready\n',
+  },
+  '14-helper': { 'code/main.py': 'VALUE = 42\nif __name__ == "__main__":\n    print(VALUE)\n' },
+  '15-large': { 'code/main.py': 'print("too big")\n', 'code/big.bin': Buffer.alloc(1_000_001) },
+};
+
 function fixtureRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'playground-verify-'));
-  for (const [lesson, files] of Object.entries(FIXTURES)) {
+  const trees = Object.fromEntries(Object.entries(FIXTURES).map(([lesson, files]) => [lesson, Object.fromEntries(Object.entries(files).map(([name, text]) => ['code/' + name, text]))]));
+  for (const [lesson, files] of Object.entries({ ...trees, ...TREES })) {
     const dir = path.join(root, 'phases', '01-fixtures', lesson);
     fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'docs', 'en.md'), '# ' + lesson + '\n');
-    fs.mkdirSync(path.join(dir, 'code'));
-    for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, 'code', name), text);
+    for (const [name, text] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+      fs.writeFileSync(path.join(dir, name), text);
+    }
   }
   return root;
 }
@@ -99,5 +128,27 @@ test('verify classifies fixture lessons in one pass', { timeout: 180_000 }, asyn
   assert.equal(entry('11-exit').reason, 'error');
   assert.deepEqual(entry('12-numpy'), { entry: 'main.py', status: 'ok', packages: ['numpy'] });
   assert.match(report.find(row => row.lesson.endsWith('08-error')).detail, /ValueError: lesson bug/);
+  const support = runFiles(root, 'phases/01-fixtures/13-support').support;
+  assert.deepEqual(support, ['../../14-helper/code/main.py', '../outputs/report.txt', 'blob.bin', 'data/points.json']);
+  assert.deepEqual(entry('13-support'), { entry: 'main.py', status: 'ok', supportHash: supportHash(support) });
+  assert.deepEqual(entry('14-helper'), { entry: 'main.py', status: 'ok' });
+  assert.deepEqual(entry('15-large'), { entry: 'main.py', status: 'skip', reason: 'large' });
+  assert.equal(report.find(row => row.lesson.endsWith('15-large')).detail, 'big.bin has 1000001 bytes, over the limit of 1000000 for one file');
   fs.rmSync(root, { recursive: true, force: true });
+});
+
+test('the verifier sends each browser lesson exactly the files that the map gives the browser', () => {
+  const { map } = buildMap(REPO_ROOT, { practice: {} });
+  let binary = 0;
+  for (const [lesson, item] of Object.entries(map.lessons)) {
+    if (item.run !== 'browser') continue;
+    const { payload } = runPayload(REPO_ROOT, lesson);
+    const shown = item.files.map(file => file.name).filter(name => name.endsWith('.py'));
+    assert.deepEqual(payload.map(file => file.path), shown.concat(item.support || []), lesson);
+    for (const file of payload) {
+      if (typeof file.text !== 'string') binary += 1;
+      assert.ok(typeof file.text === 'string' || (file.text instanceof Uint8Array && !shown.includes(file.path)), lesson + ': ' + file.path);
+    }
+  }
+  assert.ok(binary > 0, 'no browser lesson receives a binary file');
 });

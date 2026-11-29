@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
@@ -12,7 +13,8 @@ const DIST = 'playground/dist';
 const MAP_FILE = 'playground-map.json';
 const COMPAT = path.join('scripts', 'playground', 'compat.json');
 const BUDGET_KB = 250;
-const SUPPORT_LIMIT = 2_000_000;
+const RUN_LIMITS = Object.freeze({ fileBytes: 1_000_000, totalBytes: 3_000_000, files: 150 });
+const LESSON_NAME = /(?<![\w-])\d\d-[a-z0-9-]*[a-z0-9](?![\w-])/g;
 const LANGUAGES = { '.py': 'python', '.ts': 'typescript', '.js': 'javascript', '.rs': 'rust', '.jl': 'julia', '.go': 'go', '.sh': 'shell', '.c': 'c', '.cpp': 'cpp', '.java': 'java' };
 const ENTRIES = [
   { asset: 'script', in: path.join(PLAYGROUND, 'src', 'index.js'), out: 'playground', ext: '.js' },
@@ -68,23 +70,77 @@ function codeFiles(root, lesson) {
   return fs.readdirSync(dir, { withFileTypes: true })
     .filter(entry => entry.isFile() && LANGUAGES[path.extname(entry.name)])
     .map(entry => ({ name: entry.name, size: fs.statSync(path.join(dir, entry.name)).size }))
-    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    .sort(byName);
 }
 
-function supportFiles(root, lesson, files) {
-  const dir = path.join(root, lesson, 'code');
-  const shown = new Set(files.map(file => file.name));
+function byName(a, b) {
+  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+}
+
+function treeFiles(dir, prefix, skipTests) {
   const found = [];
+  if (!fs.existsSync(dir)) return found;
   const walk = relative => {
     for (const entry of fs.readdirSync(path.join(dir, relative), { withFileTypes: true })) {
       const name = relative ? `${relative}/${entry.name}` : entry.name;
-      if (entry.name.startsWith('.') || entry.name === '__pycache__' || name === 'tests') continue;
+      if (entry.name.startsWith('.') || entry.name === '__pycache__' || (skipTests && name === 'tests')) continue;
       if (entry.isDirectory()) walk(name);
-      else if (entry.isFile() && !shown.has(name) && fs.statSync(path.join(dir, name)).size <= SUPPORT_LIMIT) found.push(name);
+      else if (entry.isFile()) found.push({ name: prefix + name, file: path.join(dir, name) });
     }
   };
   walk('');
-  return found.sort();
+  return found;
+}
+
+function phaseLessons(root, phase) {
+  const dir = path.join(root, 'phases', phase);
+  return new Set(fs.readdirSync(dir).filter(name => fs.existsSync(path.join(dir, name, 'docs', 'en.md'))));
+}
+
+function namedLessons(text, lessons) {
+  return [...new Set(text.match(LESSON_NAME) || [])].filter(name => lessons.has(name));
+}
+
+function overLimit(support, bytes, limits) {
+  const big = support.find(item => item.size > limits.fileBytes);
+  if (big) return `${big.name} has ${big.size} bytes, over the limit of ${limits.fileBytes} for one file`;
+  if (support.length > limits.files) return `${support.length} files, over the limit of ${limits.files}`;
+  if (bytes > limits.totalBytes) return `${bytes} bytes of files, over the limit of ${limits.totalBytes}`;
+  return '';
+}
+
+function runFiles(root, lesson, limits = RUN_LIMITS) {
+  const files = codeFiles(root, lesson);
+  if (!files.length) return { files, support: [], siblings: [], bytes: 0, over: '' };
+  const [, phase, own] = lesson.split('/');
+  const lessons = phaseLessons(root, phase);
+  const shown = new Set(files.map(file => file.name));
+  const found = [];
+  const siblings = [];
+  const queue = [own];
+  const seen = new Set(queue);
+  while (queue.length) {
+    const name = queue.shift();
+    const base = path.join(root, 'phases', phase, name);
+    const up = name === own ? '../' : `../../${name}/`;
+    const items = treeFiles(path.join(base, 'code'), name === own ? '' : `${up}code/`, true).concat(treeFiles(path.join(base, 'outputs'), `${up}outputs/`, false));
+    const python = items.filter(item => item.name.endsWith('.py')).map(item => fs.readFileSync(item.file, 'utf8')).join('\n');
+    for (const next of namedLessons(python, lessons)) {
+      if (seen.has(next)) continue;
+      seen.add(next);
+      queue.push(next);
+      siblings.push(next);
+    }
+    found.push(...items.filter(item => !shown.has(item.name)));
+  }
+  const support = found.map(item => ({ name: item.name, size: fs.statSync(item.file).size })).sort(byName);
+  const bytes = support.reduce((sum, item) => sum + item.size, 0);
+  const over = overLimit(support, bytes, limits);
+  return { files, support: over ? [] : support.map(item => item.name), siblings: siblings.sort(), bytes, over };
+}
+
+function supportHash(support) {
+  return support.length ? crypto.createHash('sha256').update(support.join('\n')).digest('hex').slice(0, 16) : '';
 }
 
 function entryOf(files) {
@@ -115,7 +171,8 @@ function buildMap(root = REPO_ROOT, { practice = {} } = {}) {
   const warnings = [];
   const dirs = lessonDirs(root);
   for (const lesson of dirs) {
-    const files = codeFiles(root, lesson);
+    const run = runFiles(root, lesson);
+    const files = run.files;
     if (!files.length) continue;
     const known = Object.prototype.hasOwnProperty.call(compat.lessons, lesson) ? compat.lessons[lesson] : {};
     const names = files.map(file => file.name);
@@ -125,16 +182,19 @@ function buildMap(root = REPO_ROOT, { practice = {} } = {}) {
       entry = '';
     }
     const item = { entry, files };
-    if (known.status === 'ok' && entry) {
+    const verified = Boolean(known.status === 'ok' && entry);
+    const stale = verified && !run.over && (known.supportHash || '') !== supportHash(run.support);
+    if (verified && run.over) warnings.push(`${lesson}: ${run.over}`);
+    if (stale) warnings.push(`${lesson}: the files a run receives changed after ${COMPAT} was written`);
+    if (verified && !run.over && !stale) {
       item.run = 'browser';
       if (known.packages && known.packages.length) item.packages = known.packages;
       if (known.seconds) item.seconds = known.seconds;
       if (known.jspi) item.jspi = true;
-      const support = supportFiles(root, lesson, files);
-      if (support.length) item.support = support;
+      if (run.support.length) item.support = run.support;
     } else {
       item.run = 'local';
-      item.reason = known.status === 'ok' ? 'unverified' : known.reason || (entry ? 'unverified' : names.some(name => name.endsWith('.py')) ? 'no-entry' : 'no-python');
+      item.reason = verified && run.over ? 'large' : verified ? 'unverified' : known.reason || (entry ? 'unverified' : names.some(name => name.endsWith('.py')) ? 'no-entry' : 'no-python');
       if (known.needs && known.needs.length) item.needs = known.needs;
     }
     const links = practiceLinks(practice[lesson]);
@@ -249,7 +309,9 @@ function writePlayground({ root = REPO_ROOT, siteDir = __dirname, practice = nul
   for (const line of reportLines(report, budgetKb)) log(`playground: ${line}`);
   checkBudget(report, budgetKb);
   map.assets = report.assets;
-  fs.writeFileSync(mapFile, `${JSON.stringify(map)}\n`, 'utf8');
+  const text = `${JSON.stringify(map)}\n`;
+  fs.writeFileSync(mapFile, text, 'utf8');
+  log(`playground: ${MAP_FILE} ${kb(Buffer.byteLength(text))}, ${kb(zlib.gzipSync(text, { level: 9 }).length)} gzip`);
   return { ...counts, skipped: false, map, report, warnings };
 }
 
@@ -279,6 +341,7 @@ module.exports = {
   LANGUAGES,
   DIST,
   MAP_FILE,
+  RUN_LIMITS,
   buildMap,
   bundle,
   budgetFrom,
@@ -287,7 +350,8 @@ module.exports = {
   entryOf,
   lessonDirs,
   reportLines,
+  runFiles,
   sizeReport,
-  supportFiles,
+  supportHash,
   writePlayground,
 };

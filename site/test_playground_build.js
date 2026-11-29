@@ -69,14 +69,123 @@ test('every lesson with code lists its files with sizes, and a local lesson says
   }
 });
 
-test('support files stay inside the code folder and leave out the tests', () => {
+function writeTree(t, tree) {
+  const dir = tempSite(t);
+  for (const [name, text] of Object.entries(tree)) {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.writeFileSync(path.join(dir, name), text);
+  }
+  return dir;
+}
+
+const LESSON_TREE = {
+  'phases/01-p/01-a/docs/en.md': '# A\n',
+  'phases/01-p/01-a/code/main.py': 'import os\nHELPER = os.path.join("..", "..", "02-b", "code")\nNOT_LESSONS = ["01-a", "04-none", "x02-b", "02-bb", "07-other-phase"]\n',
+  'phases/01-p/01-a/code/helper.py': 'VALUE = 1\n',
+  'phases/01-p/01-a/code/main.ts': 'console.log(1);\n',
+  'phases/01-p/01-a/code/data/points.json': '[1, 2]\n',
+  'phases/01-p/01-a/code/data/deep/blob.o': Buffer.from([0x7f, 0x45, 0x4c, 0x46, 0xff]),
+  'phases/01-p/01-a/code/tests/test_main.py': 'import unittest\n',
+  'phases/01-p/01-a/code/data/tests/kept.txt': 'only the top-level tests folder is left out\n',
+  'phases/01-p/01-a/code/__pycache__/main.cpython-313.pyc': 'x',
+  'phases/01-p/01-a/code/.hidden': 'x',
+  'phases/01-p/01-a/outputs/report.json': '{}\n',
+  'phases/01-p/01-a/outputs/nested/notes.md': '# notes\n',
+  'phases/01-p/02-b/docs/en.md': '# B\n',
+  'phases/01-p/02-b/code/main.py': 'TAXONOMY = HERE.parent.parent / "03-c" / "outputs" / "taxonomy.json"\n',
+  'phases/01-p/02-b/code/tests/test_main.py': 'import unittest\n',
+  'phases/01-p/02-b/outputs/b.json': '{}\n',
+  'phases/01-p/03-c/docs/en.md': '# C\n',
+  'phases/01-p/03-c/code/main.ts': 'console.log("01-a");\n',
+  'phases/01-p/03-c/outputs/taxonomy.json': '{"fixtures": []}\n',
+  'phases/01-p/04-d/docs/en.md': '# D\n',
+  'phases/01-p/04-d/code/main.py': 'print("no other lesson is named here")\n',
+  'phases/01-p/05-no-docs/code/main.py': 'print("not a lesson folder")\n',
+  'phases/02-q/07-other-phase/docs/en.md': '# Other\n',
+  'phases/02-q/07-other-phase/code/main.py': 'print("02-b is a folder in another phase")\n',
+};
+
+test('runFiles sends subfolders, the own outputs and every sibling lesson the Python names, also through a sibling', t => {
+  const dir = writeTree(t, LESSON_TREE);
+  const run = playground.runFiles(dir, 'phases/01-p/01-a');
+  assert.deepEqual(run.files.map(file => file.name), ['helper.py', 'main.py', 'main.ts']);
+  assert.deepEqual(run.support, [
+    '../../02-b/code/main.py',
+    '../../02-b/outputs/b.json',
+    '../../03-c/code/main.ts',
+    '../../03-c/outputs/taxonomy.json',
+    '../outputs/nested/notes.md',
+    '../outputs/report.json',
+    'data/deep/blob.o',
+    'data/points.json',
+    'data/tests/kept.txt',
+  ]);
+  assert.deepEqual(run.siblings, ['02-b', '03-c']);
+  assert.equal(run.over, '');
+  assert.equal(run.bytes, run.support.reduce((sum, name) => sum + fs.statSync(path.join(dir, 'phases/01-p/01-a/code', name)).size, 0));
+  const other = playground.runFiles(dir, 'phases/02-q/07-other-phase');
+  assert.deepEqual([other.support, other.siblings], [[], []]);
+  assert.deepEqual(playground.runFiles(dir, 'phases/01-p/03-c').support, ['../outputs/taxonomy.json']);
+});
+
+test('runFiles gives everything or nothing, and says which limit a lesson is over', t => {
+  const dir = writeTree(t, LESSON_TREE);
+  const lesson = 'phases/01-p/01-a';
+  const all = playground.runFiles(dir, lesson);
+  const limits = playground.RUN_LIMITS;
+  assert.deepEqual(playground.RUN_LIMITS, { fileBytes: 1_000_000, totalBytes: 3_000_000, files: 150 });
+  assert.deepEqual(playground.runFiles(dir, lesson, { ...limits, files: all.support.length }).support, all.support);
+  const count = playground.runFiles(dir, lesson, { ...limits, files: 8 });
+  assert.deepEqual([count.support, count.over], [[], '9 files, over the limit of 8']);
+  const bytes = playground.runFiles(dir, lesson, { ...limits, totalBytes: all.bytes - 1 });
+  assert.deepEqual([bytes.support, bytes.over], [[], `${all.bytes} bytes of files, over the limit of ${all.bytes - 1}`]);
+  const size = Buffer.byteLength(LESSON_TREE['phases/01-p/02-b/code/main.py']);
+  const file = playground.runFiles(dir, lesson, { ...limits, fileBytes: size - 1 });
+  assert.deepEqual([file.support, file.over], [[], `../../02-b/code/main.py has ${size} bytes, over the limit of ${size - 1} for one file`]);
+});
+
+test('the map gives a lesson its support list only when compat.json verified that exact list', t => {
+  const dir = writeTree(t, LESSON_TREE);
+  const support = playground.runFiles(dir, 'phases/01-p/01-a').support;
+  const write = lessons => {
+    fs.mkdirSync(path.join(dir, 'scripts', 'playground'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'scripts', 'playground', 'compat.json'), JSON.stringify({ lessons }));
+  };
+  write({ 'phases/01-p/01-a': { entry: 'main.py', status: 'ok', supportHash: playground.supportHash(support) }, 'phases/01-p/04-d': { entry: 'main.py', status: 'ok' } });
+  const current = playground.buildMap(dir, { practice: {} });
+  assert.deepEqual(current.warnings, []);
+  assert.equal(current.map.lessons['phases/01-p/01-a'].run, 'browser');
+  assert.deepEqual(current.map.lessons['phases/01-p/01-a'].support, support);
+  assert.equal(current.map.lessons['phases/01-p/04-d'].support, undefined);
+  fs.writeFileSync(path.join(dir, 'phases/01-p/02-b/outputs/new.json'), '{}');
+  const stale = playground.buildMap(dir, { practice: {} });
+  assert.deepEqual([stale.map.lessons['phases/01-p/01-a'].run, stale.map.lessons['phases/01-p/01-a'].reason, stale.map.lessons['phases/01-p/01-a'].support], ['local', 'unverified', undefined]);
+  assert.deepEqual(stale.warnings, ['phases/01-p/01-a: the files a run receives changed after scripts/playground/compat.json was written']);
+  fs.writeFileSync(path.join(dir, 'phases/01-p/04-d/code/big.bin'), Buffer.alloc(playground.RUN_LIMITS.fileBytes + 1));
+  const large = playground.buildMap(dir, { practice: {} });
+  assert.deepEqual([large.map.lessons['phases/01-p/04-d'].run, large.map.lessons['phases/01-p/04-d'].reason], ['local', 'large']);
+  assert.match(large.warnings.join('\n'), /phases\/01-p\/04-d: big\.bin has 1000001 bytes, over the limit of 1000000 for one file/);
+});
+
+test('every support path in the map is a file in the repository under the lesson phase', () => {
+  let tracked = null;
+  try {
+    tracked = new Set(require('node:child_process').execFileSync('git', ['ls-files', '-z', 'phases'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\0'));
+  } catch (_) {
+    tracked = null;
+  }
   for (const [lesson, item] of Object.entries(map.lessons)) {
     if (!item.support) continue;
     assert.equal(item.run, 'browser', lesson);
+    const phase = lesson.split('/').slice(0, 2).join('/');
     for (const name of item.support) {
-      assert.ok(!name.startsWith('tests/') && !name.split('/').includes('..'), `${lesson}: ${name}`);
-      assert.ok(!item.files.some(file => file.name === name), `${lesson}: ${name} is listed twice`);
-      assert.ok(fs.statSync(path.join(root, lesson, 'code', name)).isFile(), `${lesson}: ${name}`);
+      const file = path.posix.normalize(`${lesson}/code/${name}`);
+      assert.ok(file.startsWith(`${phase}/`), `${lesson}: ${name}`);
+      assert.ok(!file.startsWith(`${lesson}/code/tests/`), `${lesson}: ${name}`);
+      assert.match(file.slice(phase.length + 1), /^[^/]+\/(?:code|outputs)\//, `${lesson}: ${name}`);
+      assert.ok(!item.files.some(entry => entry.name === name), `${lesson}: ${name} is listed twice`);
+      assert.ok(fs.statSync(path.join(root, file)).isFile(), `${lesson}: ${name}`);
+      if (tracked) assert.ok(tracked.has(file), `${lesson}: ${name} is not committed`);
     }
   }
 });

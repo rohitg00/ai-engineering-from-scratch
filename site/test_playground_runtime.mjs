@@ -106,6 +106,38 @@ test('the outputs folder beside code exists and files from the last run are gone
   assert.equal(second.stdout, "['main.py'] []\n");
 });
 
+test('support files land in subfolders, the outputs folder and sibling lessons, and bytes stay bytes', async () => {
+  const code = [
+    'import importlib.util, json',
+    'spec = importlib.util.spec_from_file_location("helper", "../../02-other/code/helper.py")',
+    'helper = importlib.util.module_from_spec(spec)',
+    'spec.loader.exec_module(helper)',
+    'print(json.load(open("data/deep/points.json")), open("../outputs/report.txt").read().strip(), helper.VALUE)',
+    'print(list(open("fixtures/blob.o", "rb").read()))',
+    'print(open("../../02-other/outputs/taxonomy.json").read())',
+    '',
+  ].join('\n');
+  const { result, stdout } = await run({
+    'main.py': code,
+    'data/deep/points.json': '[1, 2]',
+    '../outputs/report.txt': 'ready\n',
+    '../../02-other/code/helper.py': 'VALUE = 42\n',
+    '../../02-other/outputs/taxonomy.json': '{"fixtures": []}',
+    'fixtures/blob.o': new Uint8Array([0x7f, 0x45, 0x4c, 0x46, 0xff, 0x00, 0x80]),
+  });
+  assert.equal(result.status, 'ok', stdout);
+  assert.equal(stdout, '[1, 2] ready 42\n[127, 69, 76, 70, 255, 0, 128]\n{"fixtures": []}\n');
+  const escaped = await run({ 'main.py': 'print(1)\n', '../../../../../escape.txt': 'x' });
+  assert.equal(escaped.result.error.type, 'FileError');
+  assert.match(escaped.result.error.message, /The file \.\.\/\.\.\/\.\.\/\.\.\/\.\.\/escape\.txt is outside the lesson folder\./);
+});
+
+test('a support Python file that does not parse does not stop the packages of the lesson from loading', async () => {
+  const { result, stdout } = await run({ 'main.py': 'import numpy\nprint(int(numpy.arange(3).sum()))\n', 'fixtures/broken.py': 'def broken(:\n' });
+  assert.equal(result.status, 'ok', stdout);
+  assert.equal(stdout, '3\n');
+});
+
 test('input() stops the program with a plain message', async () => {
   const { result, stdout, stderr } = await run({ 'main.py': 'name = input("Name: ")\nprint("hello", name)\n' });
   assert.equal(result.status, 'error');
