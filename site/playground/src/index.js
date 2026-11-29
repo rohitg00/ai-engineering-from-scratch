@@ -638,7 +638,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     const sources = pythonNames.map(name => ({ path: name, text: editor.text(name) })).concat(supportNames.map((name, index) => ({ path: name, text: supportTexts[index] })));
     let result;
     try {
-      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), onFigure: figure => log.addFigure(figure), limitMs: RUN_LIMIT_MS });
+      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), onFigure: log.addFigure, limitMs: RUN_LIMIT_MS });
       if (result && result.error && result.error.hint) log.write('stderr', result.error.hint + '\n');
     } catch (failure) {
       result = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'RuntimeError', message: String(failure && failure.message || failure), file: '', line: 0, traceback: '' } };
@@ -661,7 +661,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
           printed = true;
           log.write(stream, text);
         },
-        onFigure: figure => log.addFigure(figure),
+        onFigure: log.addFigure,
       });
       const error = result && result.error;
       if (error && !printed) log.write('stderr', (error.traceback || (error.type ? error.type + ': ' : '') + error.message) + '\n');

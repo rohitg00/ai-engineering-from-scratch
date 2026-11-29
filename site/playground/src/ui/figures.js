@@ -117,11 +117,15 @@ export function createViewer(host) {
     else stage.removeAttribute('tabindex');
   }
 
+  function setZoomable(on) {
+    zoom.hidden = !on;
+    dialog.toggleAttribute('data-zoomable', on);
+  }
+
   function measure() {
     if (actual() || !image.naturalWidth) return;
     const larger = image.naturalWidth > image.clientWidth + 1 || image.naturalHeight > image.clientHeight + 1;
-    zoom.hidden = !larger;
-    dialog.toggleAttribute('data-zoomable', larger);
+    setZoomable(larger);
     if (fresh && larger && image.clientWidth <= shown * GAIN) setZoom(true);
     fresh = false;
   }
@@ -156,7 +160,7 @@ export function createViewer(host) {
       sizeLabel.textContent = sizeText(figure.size);
       image.alt = figure.name;
       setZoom(false);
-      zoom.hidden = true;
+      setZoomable(false);
       image.src = figure.dataUrl;
       if (!dialog.open) dialog.showModal();
       close.focus();

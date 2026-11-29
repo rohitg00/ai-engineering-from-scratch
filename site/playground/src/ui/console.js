@@ -140,7 +140,11 @@ export function createConsole({ files, onOpen, onLine }) {
     const extra = rendered - first - TAIL;
     if (extra <= SLACK) return;
     let node = lines.firstChild;
-    for (let count = 0; count < extra; node = node.nextSibling) if (node.nodeName !== 'FIGURE') count += 1;
+    let count = 0;
+    while (count < extra) {
+      if (node.nodeName !== 'FIGURE') count += 1;
+      node = node.nextSibling;
+    }
     const range = document.createRange();
     range.setStartBefore(lines.firstChild);
     range.setEndBefore(node);
