@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const loader = require('./playground-loader');
 
 const BROWSER = 'phases/01-math/08-optimization';
+const SIBLING = 'phases/01-math/09-momentum';
 const LOCAL = 'phases/03-deep/01-torch';
 const MAP = {
   version: 2,
@@ -25,12 +26,26 @@ const MAP = {
       packages: ['numpy'],
       seconds: 2,
       support: ['data/points.json'],
-    url: '',
       practice: [{ title: 'Momentum step', href: '/practice/momentum' }],
+    },
+    [SIBLING]: {
+      entry: 'main.py',
+      files: [{ name: 'main.py', size: 10 }],
+      run: 'browser',
+      support: ['../../08-optimization/code/data/points.json', '../outputs/blob.bin', '../outputs/bom.txt', 'fixtures/a.o'],
     },
     [LOCAL]: { entry: 'main.py', files: [{ name: 'main.py', size: 5 }], run: 'local', reason: 'packages', needs: ['torch'] },
   },
 };
+
+function body(value) {
+  const bytes = typeof value === 'string' ? new TextEncoder().encode(value) : value;
+  return {
+    ok: true,
+    text: () => Promise.resolve(new TextDecoder().decode(bytes)),
+    arrayBuffer: () => Promise.resolve(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)),
+  };
+}
 
 function element(tag) {
   return {
@@ -41,7 +56,7 @@ function element(tag) {
   };
 }
 
-function setup({ mapFailures = 0, files = {}, window = {} } = {}) {
+function setup({ mapFailures = 0, files = {}, window = {}, respond = null } = {}) {
   const calls = { fetch: [], imports: [], mounts: [], runtimes: [] };
   const added = [];
   let mapReads = 0;
@@ -71,8 +86,8 @@ function setup({ mapFailures = 0, files = {}, window = {} } = {}) {
         if (mapReads <= mapFailures) return Promise.resolve({ ok: false, json: () => Promise.reject(new Error('no')) });
         return Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(MAP))) });
       }
-      const body = files[url];
-      return Promise.resolve(body === undefined ? { ok: false, text: () => Promise.resolve('') } : { ok: true, text: () => Promise.resolve(body) });
+      if (respond) return respond(url);
+      return Promise.resolve(files[url] === undefined ? { ok: false } : body(files[url]));
     },
     importModule(url) {
       calls.imports.push(url);
@@ -187,6 +202,102 @@ test('loadFile reads the local revision first, falls back to raw GitHub and read
   assert.deepEqual(reads.slice(0, 2).map(call => call.url), [`../${BROWSER}/code/optimizers.py`, `https://raw.test/main/${BROWSER}/code/optimizers.py`]);
   assert.equal(reads.filter(call => call.url.endsWith('optimizers.py')).length, 2);
   assert.deepEqual(reads[0].options, { cache: 'no-store' });
+});
+
+test('a file path resolves inside phases/ and anything that leaves it is refused', () => {
+  const cases = [
+    ['main.py', 'phases/01-math/09-momentum/code/main.py'],
+    ['data/points.json', 'phases/01-math/09-momentum/code/data/points.json'],
+    ['./data//points.json', 'phases/01-math/09-momentum/code/data/points.json'],
+    ['../outputs/report.json', 'phases/01-math/09-momentum/outputs/report.json'],
+    ['../../08-optimization/code/main.py', 'phases/01-math/08-optimization/code/main.py'],
+    ['../../../02-other/01-x/outputs/a.json', 'phases/02-other/01-x/outputs/a.json'],
+    ['../../../../site/data.js', ''],
+    ['../../../../../etc/passwd', ''],
+    ['/etc/passwd', ''],
+    ['data\\points.json', ''],
+    ['bad\nname', ''],
+    ['', ''],
+  ];
+  for (const [name, expected] of cases) assert.equal(loader.repoPath(SIBLING, name), expected, name);
+});
+
+test('a support file comes back as text when it is valid UTF-8 and as bytes when it is not', () => {
+  const binary = new Uint8Array([0x7f, 0x45, 0x4c, 0x46, 0xff, 0x00, 0x80]);
+  assert.deepEqual(loader.fileContent(binary), binary);
+  assert.equal(loader.fileContent(new TextEncoder().encode('naïve, 東京\r\n')), 'naïve, 東京\r\n');
+  assert.equal(loader.fileContent(new Uint8Array([0xef, 0xbb, 0xbf, 0x61])), '﻿a');
+  assert.equal(loader.fileContent(new Uint8Array([])), '');
+});
+
+test('loadFile resolves sibling and outputs paths, keeps shown files as text and reads each file once per page', async () => {
+  const binary = new Uint8Array([0xcf, 0xfa, 0xed, 0xfe, 0x00, 0xff]);
+  const files = {
+    [`https://raw.test/main/${SIBLING}/code/main.py`]: new Uint8Array([0x70, 0xff, 0x0a]),
+    [`https://raw.test/main/${BROWSER}/code/data/points.json`]: '[1, 2]',
+    [`https://raw.test/main/${SIBLING}/outputs/blob.bin`]: binary,
+    [`https://raw.test/main/${SIBLING}/outputs/bom.txt`]: new Uint8Array([0xef, 0xbb, 0xbf, 0x6f, 0x6b]),
+  };
+  const { api, calls } = setup({ files });
+  const view = await api.open({}, SIBLING);
+  const other = await api.open({}, BROWSER);
+  assert.equal(await view.options.loadFile('main.py'), 'p�\n');
+  assert.equal(await view.options.loadFile('../../08-optimization/code/data/points.json'), '[1, 2]');
+  assert.equal(await other.options.loadFile('data/points.json'), '[1, 2]');
+  assert.deepEqual(await view.options.loadFile('../outputs/blob.bin'), binary);
+  assert.equal(await view.options.loadFile('../outputs/bom.txt'), '﻿ok');
+  await assert.rejects(view.options.loadFile('../../../../site/data.js'), /^Error: Could not load \.\.\/\.\.\/\.\.\/\.\.\/site\/data\.js\. The path leaves the lesson folders\.$/);
+  const reads = calls.fetch.map(call => call.url).filter(url => !url.endsWith('playground-map.json'));
+  assert.deepEqual(reads, [
+    `https://raw.test/main/${SIBLING}/code/main.py`,
+    `https://raw.test/main/${BROWSER}/code/data/points.json`,
+    `https://raw.test/main/${SIBLING}/outputs/blob.bin`,
+    `https://raw.test/main/${SIBLING}/outputs/bom.txt`,
+  ]);
+});
+
+test('the local preview reads files beside the site with the dot segments resolved', async () => {
+  const urls = [];
+  const { api } = setup({
+    window: { AIFSContentSource: { isLocal: () => true, repoUrl: file => `../${file.replace(/\.\.\//g, '')}`, rawRepoUrl: file => `https://raw.test/main/${file}` } },
+    respond: url => {
+      urls.push(url);
+      return Promise.resolve(body('x'));
+    },
+  });
+  const view = await api.open({}, SIBLING);
+  await view.options.loadFile('../../08-optimization/code/data/points.json');
+  await view.options.loadFile('../outputs/a b#c.txt');
+  assert.deepEqual(urls, [
+    '../phases/01-math/08-optimization/code/data/points.json',
+    '../phases/01-math/09-momentum/outputs/a%20b%23c.txt',
+  ]);
+});
+
+test('support files load at most six at a time, and one failed file fails with its name', async () => {
+  const pending = [];
+  let open = 0;
+  let most = 0;
+  const { api } = setup({
+    respond: url => {
+      open += 1;
+      most = Math.max(most, open);
+      return new Promise(resolve => pending.push(() => {
+        open -= 1;
+        resolve(url.endsWith('missing.json') ? { ok: false } : body('ok'));
+      }));
+    },
+  });
+  const view = await api.open({}, SIBLING);
+  const names = Array.from({ length: 11 }, (_, index) => `fixtures/f${index}.txt`).concat('../outputs/missing.json');
+  const all = Promise.all(names.map(name => view.options.loadFile(name))).then(() => null, error => error);
+  for (let round = 0; round < 4; round++) {
+    await tick();
+    pending.splice(0).forEach(release => release());
+  }
+  assert.equal(String(await all), 'Error: Could not load ../outputs/missing.json.');
+  assert.equal(most, 6);
+  assert.equal(open, 0);
 });
 
 test('runtime status reaches every open view until the view is destroyed', async () => {

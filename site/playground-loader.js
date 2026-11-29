@@ -3,6 +3,7 @@
 
   var MAP_NAME = 'playground-map.json';
   var STYLE_WAIT_MS = 5000;
+  var FETCH_LIMIT = 6;
   var PACKAGE_NAMES = {
     torch: 'PyTorch',
     torchvision: 'torchvision',
@@ -26,6 +27,7 @@
     threads: 'This lesson starts threads, which Python in the browser cannot do.',
     process: 'This lesson starts other programs, which Python in the browser cannot do.',
     files: 'This lesson uses files that are not available in the browser.',
+    large: 'This lesson needs more files than the browser can load for one run.',
     error: 'This lesson stopped with an error when it was tested in the browser.',
     'no-python': 'This lesson has no Python program to run in the browser.',
     'no-entry': 'This lesson has more than one Python file and no main.py, so it runs on your computer only.'
@@ -85,6 +87,27 @@
     return Object.prototype.hasOwnProperty.call(object, key);
   }
 
+  function repoPath(lessonPath, name) {
+    var text = String(name || '');
+    if (!text || text.charAt(0) === '/' || /[\\\u0000-\u001f]/.test(text)) return '';
+    var parts = [];
+    var segments = (String(lessonPath).replace(/^\/+|\/+$/g, '') + '/code/' + text).split('/');
+    for (var i = 0; i < segments.length; i++) {
+      if (!segments[i] || segments[i] === '.') continue;
+      if (segments[i] !== '..') parts.push(segments[i]);
+      else if (!parts.pop()) return '';
+    }
+    return parts[0] === 'phases' && parts.length > 1 ? parts.join('/') : '';
+  }
+
+  function fileContent(bytes) {
+    try {
+      return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    } catch (_) {
+      return bytes;
+    }
+  }
+
   function create(env) {
     var doc = env.document;
     var win = env.window;
@@ -95,6 +118,8 @@
     var preloaded = false;
     var views = [];
     var files = Object.create(null);
+    var waiting = [];
+    var fetching = 0;
 
     function mapUrl() {
       return new URL(MAP_NAME, env.base).href;
@@ -191,7 +216,7 @@
       return runtime;
     }
 
-    function fetchText(relativePath) {
+    function fetchRepo(relativePath, read) {
       var source = win.AIFSContentSource;
       var primary = source && source.repoUrl ? source.repoUrl(relativePath) : relativePath;
       var fallback = source && source.rawRepoUrl ? source.rawRepoUrl(relativePath) : '';
@@ -199,7 +224,7 @@
       function get(url) {
         return env.fetch(url, options).then(function (response) {
           if (!response.ok) throw new Error('fetch-failed');
-          return response.text();
+          return response[read]();
         });
       }
       return get(primary).catch(function (error) {
@@ -208,19 +233,50 @@
       });
     }
 
-    function loadFile(lessonPath, name) {
-      var key = lessonPath + '/code/' + name;
+    function nextFetch() {
+      while (fetching < FETCH_LIMIT && waiting.length) waiting.shift()();
+    }
+
+    function limited(task) {
+      return new Promise(function (resolve, reject) {
+        waiting.push(function () {
+          fetching += 1;
+          Promise.resolve().then(task).then(resolve, reject).then(function () {
+            fetching -= 1;
+            nextFetch();
+          });
+        });
+        nextFetch();
+      });
+    }
+
+    function fileBytes(key) {
       if (!files[key]) {
-        files[key] = fetchText(key).catch(function () {
-          delete files[key];
-          throw new Error('Could not load ' + name + '.');
+        var pending = limited(function () {
+          return fetchRepo(key.split('/').map(encodeURIComponent).join('/'), 'arrayBuffer');
+        });
+        files[key] = pending;
+        pending.catch(function () {
+          if (files[key] === pending) delete files[key];
         });
       }
       return files[key];
     }
 
+    function loadFile(lessonPath, item, name) {
+      var key = repoPath(lessonPath, name);
+      if (!key) return Promise.reject(new Error('Could not load ' + name + '. The path leaves the lesson folders.'));
+      var shown = item.files.some(function (file) { return file.name === name; });
+      return fileBytes(key).then(function (buffer) {
+        var bytes = new Uint8Array(buffer);
+        return shown ? new TextDecoder().decode(bytes) : fileContent(bytes);
+      }, function () {
+        throw new Error('Could not load ' + name + '.');
+      });
+    }
+
     function lessonTitle(lessonPath) {
-      return fetchText(lessonPath + '/docs/en.md').then(function (markdown) {
+      return fetchRepo(lessonPath + '/docs/en.md', 'text').then(function (markdown) {
         var match = /^# (.+)$/m.exec(markdown);
         return match ? match[1].trim() : slugTitle(lessonPath);
       }, function () {
@@ -300,7 +356,7 @@
           var shared = item.run === 'browser' ? sharedRuntime(bundle, map) : null;
           var view = track(bundle.mount(container, {
             lesson: lessonFor(map, lessonPath, item, options),
-            loadFile: function (name) { return loadFile(lessonPath, name); },
+            loadFile: function (name) { return loadFile(lessonPath, item, name); },
             runtime: shared,
             storage: options.storage !== undefined ? options.storage : storage(),
             layout: options.layout || 'dock',
@@ -322,7 +378,7 @@
     };
   }
 
-  var api = { create: create, repoRootCommand: repoRootCommand, reasonText: reasonText };
+  var api = { create: create, repoRootCommand: repoRootCommand, reasonText: reasonText, repoPath: repoPath, fileContent: fileContent };
 
   if (typeof module === 'object' && module.exports) {
     module.exports = api;
