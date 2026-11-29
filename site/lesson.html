@@ -2887,7 +2887,7 @@
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 640px), (max-width: 1279px) and (max-height: 560px) {
       .lesson-playground {
         top: 0;
         height: auto;
@@ -5706,7 +5706,7 @@
       }
 
       var playgroundRestore = params.get('playground') === '1';
-      var playgroundFullScreen = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+      var playgroundFullScreen = window.matchMedia ? window.matchMedia('(max-width: 640px), (max-width: 1279px) and (max-height: 560px)') : null;
       var playground = { dock: null, body: null, state: null, view: null, opening: null, trigger: null };
       var PLAYGROUND_NEEDS_UPDATE = 'This lesson uses async code that this browser cannot run. Use a current desktop browser, or run the lesson on your computer.';
 

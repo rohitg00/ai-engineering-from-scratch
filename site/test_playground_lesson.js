@@ -60,7 +60,7 @@ test('a browser run with exit code 0 marks Run through the progress API and the 
   assert.match(lesson, /window\.AIFSProgress\.toggleCheckpoint\(lessonPath, button\.getAttribute\('data-checkpoint'\)\)/);
 });
 
-test('the dock is a column on wide screens, a bottom sheet below 1280 px and full screen on phones', () => {
+test('the dock is a column on wide screens, a bottom sheet below 1280 px and full screen on phones and short screens', () => {
   const sheet = Number(style.match(/--pg-sheet-h: clamp\((\d+)px, 70vh/)[1]);
   const column = Number(style.match(/--pg-dock-w: clamp\((\d+)px, 36vw, (\d+)px\)/)[1]);
   const bar = Number(cssRule('.lesson-playground-bar').match(/min-height: (\d+)px/)[1]);
@@ -70,7 +70,8 @@ test('the dock is a column on wide screens, a bottom sheet below 1280 px and ful
   assert.match(wide, /width: var\(--pg-dock-w\);/);
   assert.match(wide, /body\.lesson-pg-open \.toc-sidebar \{ display: none; \}/);
   assert.match(wide, /body\.lesson-pg-open \.lesson-main \{ padding-right: calc\(var\(--pg-dock-w\) \+ 32px\); \}/);
-  assert.match(style, /@media \(max-width: 640px\) \{\n {6}\.lesson-playground \{\n {8}top: 0;/);
+  assert.match(style, /@media \(max-width: 640px\), \(max-width: 1279px\) and \(max-height: 560px\) \{\n {6}\.lesson-playground \{\n {8}top: 0;/);
+  assert.match(lesson, /window\.matchMedia\('\(max-width: 640px\), \(max-width: 1279px\) and \(max-height: 560px\)'\)/);
   assert.match(cssRule('.lesson-playground-body'), /container-type: size;/);
 });
 
