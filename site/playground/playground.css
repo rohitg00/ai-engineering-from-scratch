@@ -1607,7 +1607,7 @@
   max-width: 52ch;
 }
 
-@container pg (max-width: 759px) {
+@container pg (max-width: 899px) {
   .pg-work {
     --pg-mode: stack;
     grid-template-columns: minmax(0, 1fr);
@@ -1627,7 +1627,7 @@
   }
 }
 
-@container pg (max-width: 559px) or ((max-width: 759px) and (max-height: 619px)) {
+@container pg (max-width: 559px) or ((max-width: 899px) and (max-height: 619px)) {
   .pg-work {
     --pg-mode: tabs;
     grid-template-rows: auto minmax(0, 1fr);
