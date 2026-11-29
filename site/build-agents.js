@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ORIGIN, PAGES } = require('../lib/agent-content');
+const { agentFrontMatter } = require('../lib/agent-search');
 
 const ROOT = path.join(__dirname, '..');
 const REPO = 'https://github.com/rohitg00/ai-engineering-from-scratch';
@@ -16,7 +17,7 @@ function pageMarkdown(html, filename) {
     .replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '')
     .replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, entity => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&nbsp;': ' ' })[entity])
     .replace(/[ \t]+/g, ' ').replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-  return `# ${title}\n\nCanonical page: ${ORIGIN}/${filename === 'index.html' ? '' : filename}\n\n${text}\n\n[Curriculum index](${ORIGIN}/llms.txt) | [API and MCP docs](${ORIGIN}/docs)\n`;
+  return `${agentFrontMatter()}# ${title}\n\nCanonical page: ${ORIGIN}/${filename === 'index.html' ? '' : filename}\n\n${text}\n\n[Curriculum index](${ORIGIN}/llms.txt) | [API and MCP docs](${ORIGIN}/docs)\n`;
 }
 
 const DISCOVERY_HEADING = '## API and MCP';
@@ -52,7 +53,7 @@ function build() {
   fs.mkdirSync(path.join(__dirname, 'agent-pages'), { recursive: true });
   for (const filename of new Set(Object.values(PAGES))) {
     const markdown = filename === 'developer.html'
-      ? fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8')
+      ? agentFrontMatter() + fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8')
       : pageMarkdown(fs.readFileSync(path.join(__dirname, filename), 'utf8'), filename);
     fs.writeFileSync(path.join(__dirname, 'agent-pages', filename.replace('.html', '.md')), markdown);
   }

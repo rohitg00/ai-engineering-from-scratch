@@ -445,6 +445,10 @@
       "destination": "/server.json"
     },
     {
+      "source": "/.well-known/search",
+      "destination": "/api/v1/search"
+    },
+    {
       "source": "/api/openapi.json",
       "destination": "/openapi.json"
     },
@@ -748,6 +752,23 @@
       ]
     },
     {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/developer.md",
       "headers": [
         {
@@ -834,6 +855,10 @@
     "api/v1/catalog.js": {
       "maxDuration": 10,
       "includeFiles": "generated/agent-content.json"
+    },
+    "api/v1/search.js": {
+      "maxDuration": 10,
+      "includeFiles": "generated/agent-search.json"
     },
     "api/v1/resource.js": {
       "maxDuration": 10,

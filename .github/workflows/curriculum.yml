@@ -58,6 +58,7 @@ on:
       - "lib/**"
       - "scripts/test_agent_api.js"
       - "scripts/test_agent_wire.js"
+      - "scripts/test_agent_search.js"
       - "scripts/test_api_state.js"
       - "scripts/serve-agent-site.js"
       - "vercel.json"
@@ -120,6 +121,7 @@ on:
       - "lib/**"
       - "scripts/test_agent_api.js"
       - "scripts/test_agent_wire.js"
+      - "scripts/test_agent_search.js"
       - "scripts/test_api_state.js"
       - "scripts/serve-agent-site.js"
       - "vercel.json"
@@ -210,6 +212,8 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/function-trace/node_modules" node --test scripts/test_function_bundles.js
       - name: public API and MCP contracts
         run: node --test scripts/test_agent_api.js scripts/test_agent_wire.js scripts/test_api_state.js
+      - name: agent search endpoint, index, and discovery files
+        run: node --test scripts/test_agent_search.js
       - name: dynamic lesson and certification routes preserve their public contracts
         run: node --test scripts/test_seo_routes.js
       - name: agent-facing discovery surfaces stay complete
