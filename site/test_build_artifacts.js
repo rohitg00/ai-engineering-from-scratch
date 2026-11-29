@@ -587,7 +587,11 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
 
   for (const [lessonPath, entry] of Object.entries(lessonManifest.lessons)) {
     assert.equal(entry.path, lessonPath);
-    const expectedKeys = ['path', 'title', 'seoTitle', 'description', 'excerpt', 'context', 'previous', 'next'];
+    const expectedKeys = ['path', 'title', 'seoTitle', 'description', 'excerpt'];
+    for (const optional of ['learningResourceType', 'timeRequired', 'teaches']) if (optional in entry) expectedKeys.push(optional);
+    if ('timeRequired' in entry) assert.match(entry.timeRequired, /^PT(?=\d)(?:\d{1,3}H)?(?:\d{1,4}M)?$/);
+    if ('teaches' in entry) assert.ok(entry.teaches.length >= 1 && entry.teaches.length <= 8 && entry.teaches.every(item => item && item.length <= 200));
+    expectedKeys.push('context', 'previous', 'next');
     if (entry.context.kind === 'certification') expectedKeys.push('navigationByTrack');
     expectedKeys.push('learningPathIds');
     expectedKeys.push('fromTrackIds');

@@ -242,6 +242,27 @@ test('MCP accepts 2025-06-18 and parses each request body once', async () => {
   assert.equal((await rpc(handler, JSON.stringify(JSON.stringify(message)))).json.error.code, -32600);
 });
 
+test('lesson documents expose the stated time and learning objectives', () => {
+  const lesson = '# T\n\n> Hook.\n\n**Type:** Build\n**Time:** ~75 minutes\n\n## Learning Objectives\n\n- Name the `five` [patterns](https://example.com).\n- Explain **why**.\n\n## The Problem\n\n- Not an objective.\n';
+  const facts = lessonDocumentSeo(lesson, 'Fallback');
+  assert.equal(facts.learningResourceType, 'Build');
+  assert.equal(facts.timeRequired, 'PT75M');
+  assert.equal(lessonDocumentSeo('# T\n\n**Time:** 1 hour 30 minutes\n', 'F').timeRequired, 'PT1H30M');
+  assert.equal(lessonDocumentSeo('# T\n\n**Time:** ~4 hours across one simulated workweek\n', 'F').timeRequired, 'PT4H');
+  for (const time of ['~8 to 12 hours', '2 hours or 3 hours', '1 hour and 30 more', 'a while']) assert.equal('timeRequired' in lessonDocumentSeo(`# T\n\n**Time:** ${time}\n`, 'F'), false, time);
+  assert.deepEqual(lessonDocumentSeo('# T\n\n## Learning Objectives\n\n- Read `stop_reason` and __init__ **now**.\n', 'F').teaches, ['Read stop_reason and init now.']);
+  const fenced = lessonDocumentSeo('# T\n\n```markdown\n**Type:** Learn\n**Time:** 15 minutes\n\n## Learning Objectives\n\n- Example only.\n```python\n```\n\n**Time:** ~45 minutes\n', 'F');
+  assert.equal(fenced.timeRequired, 'PT45M');
+  assert.equal('teaches' in fenced, false);
+  assert.equal('learningResourceType' in fenced, false);
+  assert.deepEqual(facts.teaches, ['Name the five patterns.', 'Explain why.']);
+  assert.equal(lessonDocumentSeo('# T\n\n**Time:** 30 hours\n', 'F').timeRequired, 'PT30H');
+  assert.equal(lessonDocumentSeo('# T\n\n**Time:** ~90 min\n', 'F').timeRequired, 'PT90M');
+  const bare = lessonDocumentSeo('# T\n\n**Time:** a while\n\n## Learning Objectives\n\nNone listed.\n', 'F');
+  assert.equal('timeRequired' in bare, false);
+  assert.equal('teaches' in bare, false);
+});
+
 test('lesson documents keep the first H1 as the title', () => {
   assert.equal(lessonDocumentSeo('# First Title\n\n> Hook.\n\n## Part\n\nBody text.\n\n# Second Title\n', 'Fallback').title, 'First Title');
 });

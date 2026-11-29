@@ -193,6 +193,27 @@ async function invokeAsync(handler, req) {
   return response;
 }
 
+test('lesson structured data states the type, time, and objectives when the lesson has them', function () {
+  const read = function (assets) {
+    const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+    const response = invoke(handler, { method: 'GET', url: '/learn/math/vectors', query: {} });
+    assert.equal(response.statusCode, 200);
+    return JSON.parse(response.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+  };
+  const bare = read(makeAssets());
+  for (const field of ['learningResourceType', 'timeRequired', 'teaches', 'author']) assert.equal(field in bare, false, field);
+  const assets = makeAssets();
+  const entry = assets.lesson.manifest.lessons['phases/01-math/01-vectors'];
+  entry.context.type = 'Learn';
+  entry.learningResourceType = 'Build';
+  entry.timeRequired = 'PT75M';
+  entry.teaches = ['Add two vectors.', 'Explain </script> safely.'];
+  const full = read(assets);
+  assert.equal(full.learningResourceType, 'Build');
+  assert.equal(full.timeRequired, 'PT75M');
+  assert.deepEqual(full.teaches, entry.teaches);
+});
+
 test('lesson route renders unique crawlable HTML with a path-only canonical', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
