@@ -337,6 +337,10 @@
   background: var(--pg-s-accent, var(--pg-accent));
 }
 
+.pg-views .pg-tab-mark {
+  background: var(--pg-danger);
+}
+
 .pg-tabs-line {
   position: absolute;
   left: 0;
@@ -1473,6 +1477,11 @@
   .pg-divider,
   .pg[data-face="code"] .pg-pane--out,
   .pg[data-face="out"] .pg-pane--code {
+    display: none;
+  }
+
+  .pg[data-view="compare"] .pg-outhead,
+  .pg[data-view="compare"] .pg-runline {
     display: none;
   }
 

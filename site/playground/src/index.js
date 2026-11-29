@@ -554,6 +554,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       if (error && error.file && error.line && fileOf(error.file) && loadState.get(error.file) === 'ready') {
         selectFile(error.file);
         editor.setError(error.file, error.line, summary);
+        viewTabs.mark('code', true, 'an error line is marked');
         spoken += ' Line ' + error.line + ' of ' + error.file + ' is marked.';
       }
       log.settle();
@@ -574,6 +575,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     delete root.dataset.stale;
     root.dataset.run = 'busy';
     editor.clearErrors();
+    viewTabs.mark('code', false);
     log.clear();
     signals.reset();
     refreshPlot();

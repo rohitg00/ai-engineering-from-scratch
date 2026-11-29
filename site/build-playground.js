@@ -62,6 +62,17 @@ function buildMap(root) {
   return { version: 1, pyodide: PYODIDE_BASE, pyodideVersion: PYODIDE_VERSION, languages: LANGUAGES, lessons };
 }
 
+const COMPARE_STUBS = path.join(SOURCE, 'ui', 'compare');
+const UNBUNDLED = /^(?:shiki\/wasm|shiki\/engine\/oniguruma|@pierre\/highlights|@pierre\/highlights\/themes\/loader|@pierre\/theming\/themes|@pierre\/patches)$/;
+
+const compareStubs = {
+  name: 'compare-stubs',
+  setup(build) {
+    build.onResolve({ filter: /^shiki\/langs$/ }, () => ({ path: path.join(COMPARE_STUBS, 'langs.js') }));
+    build.onResolve({ filter: UNBUNDLED }, () => ({ path: path.join(COMPARE_STUBS, 'unbundled.js') }));
+  },
+};
+
 async function bundle() {
   const esbuild = require('esbuild');
   fs.rmSync(DIST, { recursive: true, force: true });
@@ -73,6 +84,7 @@ async function bundle() {
     splitting: true,
     chunkNames: 'chunks/[name]-[hash]',
     metafile: true,
+    plugins: [compareStubs],
   });
   fs.copyFileSync(path.join(__dirname, 'playground', 'playground.css'), path.join(DIST, 'playground.css'));
   return result.metafile;
