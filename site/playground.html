@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>Playground - AI Engineering from Scratch</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,28 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="code.css">
   <link rel="stylesheet" href="playground/dist/playground.css">
+  <style>
+    html,
+    body.pg-body {
+      height: 100%;
+      overflow: hidden;
+      background-image: none;
+    }
+
+    .pg-page {
+      height: 100vh;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .pg-page-message {
+      max-width: 52ch;
+      margin: 0;
+      padding: 24px;
+    }
+  </style>
 </head>
-<body>
+<body class="pg-body">
   <main id="main" class="pg-page"></main>
   <script src="build-meta.js"></script>
   <script src="content-source.js"></script>
@@ -22,39 +42,63 @@
     const base = new URL('.', location.href);
     const params = new URLSearchParams(location.search);
     const path = params.get('path') || 'phases/01-math-foundations/08-optimization';
-    const [{ mount, createRuntime }, map] = await Promise.all([
-      import(new URL('playground/dist/playground.js', base).href),
-      fetch(new URL('playground-map.json', base)).then(response => response.json()),
-    ]);
-    const item = map.lessons[path];
     const main = document.getElementById('main');
-    if (!item) {
-      main.textContent = 'This lesson has no code files.';
-    } else {
-      let view = null;
-      const runtime = item.run === 'browser'
-        ? createRuntime({ workerUrl: new URL('playground/dist/py.worker.js', base).href, pyodideUrl: map.pyodide, onStatus: event => view && view.status(event) })
-        : null;
-      const extension = name => name.slice(name.lastIndexOf('.'));
-      view = mount(main, {
-        lesson: {
-          path,
-          title: path.split('/').pop(),
-          files: item.files.map(name => ({ name, language: map.languages[extension(name)] || 'text' })),
-          entry: item.entry,
-          run: { mode: item.run, reason: item.reason || '', packages: item.packages || [], seconds: item.seconds || 0, needs: item.needs || [] },
-          command: 'python3 ' + path + '/code/' + (item.entry || 'main.py'),
-          sourceUrl: 'https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/' + path + '/code',
-        },
-        loadFile: name => fetch(window.AIFSContentSource.repoUrl(path + '/code/' + name)).then(response => {
-          if (!response.ok) throw new Error('Could not load ' + name);
-          return response.text();
-        }),
-        runtime,
-        storage: window.localStorage,
-        layout: 'page',
-      });
-      if (runtime) runtime.warm();
+    const say = text => {
+      const message = document.createElement('p');
+      message.className = 'pg-page-message';
+      message.textContent = text;
+      main.replaceChildren(message);
+    };
+    const storage = (() => {
+      try {
+        return window.localStorage;
+      } catch (_) {
+        return null;
+      }
+    })();
+    const titleOf = slug => {
+      const words = slug.replace(/^\d+-/, '').replace(/-/g, ' ');
+      return words.charAt(0).toUpperCase() + words.slice(1);
+    };
+    try {
+      const [{ mount, createRuntime }, map] = await Promise.all([
+        import(new URL('playground/dist/playground.js', base).href),
+        fetch(new URL('playground-map.json', base)).then(response => response.json()),
+      ]);
+      const item = map.lessons[path];
+      if (!item) {
+        say('This lesson has no code files.');
+      } else {
+        let view = null;
+        const runtime = item.run === 'browser'
+          ? createRuntime({ workerUrl: new URL('playground/dist/py.worker.js', base).href, pyodideUrl: map.pyodide, onStatus: event => view && view.status(event) })
+          : null;
+        const extension = name => name.slice(name.lastIndexOf('.'));
+        const title = titleOf(path.split('/').pop());
+        document.title = title + ' - Playground - AI Engineering from Scratch';
+        view = mount(main, {
+          lesson: {
+            path,
+            title,
+            url: 'lesson.html?path=' + encodeURIComponent(path),
+            files: item.files.map(name => ({ name, language: map.languages[extension(name)] || 'text' })),
+            entry: item.entry,
+            run: { mode: item.run, reason: item.reason || '', packages: item.packages || [], seconds: item.seconds || 0, needs: item.needs || [] },
+            command: 'python3 ' + path + '/code/' + (item.entry || 'main.py'),
+            sourceUrl: 'https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/' + path + '/code',
+          },
+          loadFile: name => fetch(window.AIFSContentSource.repoUrl(path + '/code/' + name)).then(response => {
+            if (!response.ok) throw new Error('Could not load ' + name);
+            return response.text();
+          }),
+          runtime,
+          storage,
+          layout: 'page',
+        });
+        if (runtime) runtime.warm();
+      }
+    } catch (_) {
+      say('The playground did not load. Check your connection, then load the page again.');
     }
   </script>
 </body>

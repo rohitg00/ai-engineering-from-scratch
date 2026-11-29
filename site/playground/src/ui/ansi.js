@@ -6,7 +6,9 @@ const MAX_LINE = 4000;
 export const BOLD = 32;
 export const DIM = 64;
 export const STDERR = 128;
+export const ECHO = 256;
 const COLOR = 31;
+const STREAM_FLAGS = { stderr: STDERR, echo: ECHO };
 
 export function styleColor(style) {
   return style & COLOR;
@@ -17,7 +19,7 @@ function applySgr(style, params) {
   let next = style;
   for (let index = 0; index < codes.length; index += 1) {
     const code = codes[index];
-    if (code === 0) next &= STDERR;
+    if (code === 0) next = 0;
     else if (code === 1) next |= BOLD;
     else if (code === 2) next |= DIM;
     else if (code === 22) next &= ~(BOLD | DIM);
@@ -172,7 +174,7 @@ export function createAnsiLog() {
   }
 
   function write(stream, chunk) {
-    const flag = stream === 'stderr' ? STDERR : 0;
+    const flag = STREAM_FLAGS[stream] || 0;
     const text = carry + chunk;
     carry = '';
     if (!text) return;

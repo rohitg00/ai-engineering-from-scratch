@@ -48,9 +48,6 @@ export function createDraftStore(storage, lessonPath, now = () => Date.now()) {
       if (text === lessonText) return write(storage, key(name), null);
       return write(storage, key(name), { t: text, b: fingerprint(lessonText), s: now() });
     },
-    rebase(name, text, lessonText) {
-      return this.save(name, text, lessonText);
-    },
     remove(name) {
       return write(storage, key(name), null);
     },
