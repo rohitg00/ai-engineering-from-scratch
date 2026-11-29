@@ -43,7 +43,10 @@ export function failure(type, message) {
 
 const CRASHED = 'The Python runtime stopped working. The next run starts a new one.';
 
-export const jspiSupported = typeof WebAssembly === 'object' && ('Suspending' in WebAssembly || 'Suspender' in WebAssembly);
+// Pyodide calls through a JavaScript trampoline on iOS, and JSPI cannot suspend across one.
+const IOS = typeof navigator === 'object' && /iPad|iPhone|iPod/.test(navigator.userAgent || '');
+
+export const jspiSupported = !IOS && typeof WebAssembly === 'object' && ('Suspending' in WebAssembly || 'Suspender' in WebAssembly);
 
 function removeTree(fs, path) {
   if (!fs.analyzePath(path).exists) return;
