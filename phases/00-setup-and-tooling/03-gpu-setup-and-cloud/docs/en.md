@@ -79,7 +79,7 @@ if torch.cuda.is_available():
 2. Runtime > Change runtime type > T4 GPU
 3. Run `!nvidia-smi` to verify
 
-Upload notebooks from this course directly to Colab.
+This course ships runnable code as `.py` files, not notebooks. To run a lesson here, paste its code into a Colab code cell — for example `code/notebook_tips.py` from the Jupyter notebooks lesson.
 
 ### Option 3: Cloud GPU
 
@@ -94,7 +94,7 @@ python -c "import torch; print(torch.cuda.get_device_name(0))"
 
 ### No GPU? No problem.
 
-Most lessons work on CPU. The ones that need GPU will say so and include Colab links.
+Most lessons work on CPU. The ones that need GPU will say so — run their code on a free Colab GPU by pasting it into a notebook cell with a GPU runtime.
 
 ```python
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

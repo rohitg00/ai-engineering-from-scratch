@@ -189,7 +189,7 @@ display(Image(filename="architecture.png"))
 Colab is a free Jupyter notebook in the cloud. It gives you a GPU, pre-installed libraries, and Google Drive integration. No setup required.
 
 1. Go to [colab.research.google.com](https://colab.research.google.com)
-2. Upload any `.ipynb` file from this course
+2. Create a new notebook (File > New notebook) and paste in code from this course — lessons ship as `.py` files, such as `code/notebook_tips.py` from this lesson
 3. Runtime > Change runtime type > T4 GPU (free)
 
 Colab differences from local Jupyter:
