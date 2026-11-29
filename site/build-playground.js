@@ -11,6 +11,9 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const PLAYGROUND = path.join(__dirname, 'playground');
 const DIST = 'playground/dist';
 const MAP_FILE = 'playground-map.json';
+const LICENSES_FILE = 'playground-licenses.txt';
+const LICENSE_NAME = /^(?:licen[cs]e|notice|copying)/i;
+const MODULES = 'node_modules/';
 const COMPAT = path.join('scripts', 'playground', 'compat.json');
 const BUDGET_KB = 250;
 const RUN_LIMITS = Object.freeze({ fileBytes: 1_000_000, totalBytes: 3_000_000, files: 150 });
@@ -49,6 +52,7 @@ const ESBUILD_OPTIONS = {
   chunkNames: 'chunks/[name]-[hash]',
   assetNames: 'assets/[name]-[hash]',
   metafile: true,
+  banner: { js: `/*! Bundled third-party code and its licenses: /${LICENSES_FILE} */` },
 };
 
 function lessonDirs(root) {
@@ -229,6 +233,29 @@ function bundle(esbuild, siteDir) {
   }).metafile;
 }
 
+function bundledPackages(metafile) {
+  const dirs = new Set();
+  for (const output of Object.values(metafile.outputs)) {
+    for (const input of Object.keys(output.inputs || {})) {
+      const at = input.lastIndexOf(MODULES);
+      const name = at < 0 ? null : /^(?:@[^/]+\/)?[^/]+/.exec(input.slice(at + MODULES.length));
+      if (name) dirs.add(path.resolve(REPO_ROOT, input.slice(0, at + MODULES.length), name[0]));
+    }
+  }
+  return Array.from(dirs, dir => {
+    const info = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    const texts = fs.readdirSync(dir).filter(name => LICENSE_NAME.test(name)).sort().map(name => fs.readFileSync(path.join(dir, name), 'utf8').trim());
+    if (!texts.length) throw new Error(`${info.name} is bundled into the playground but ships no license file. Add its license text before bundling it.`);
+    return { id: `${info.name}@${info.version}`, license: typeof info.license === 'string' ? info.license : 'see the text below', texts };
+  }).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+function licensesText(packages) {
+  const rule = '-'.repeat(72);
+  const head = 'The playground bundle in /playground/dist/ contains code from the packages below. Each keeps its own license.';
+  return [head, ...packages.map(item => [rule, `${item.id} (${item.license})`, rule, ...item.texts].join('\n'))].join('\n\n') + '\n';
+}
+
 function sizeOf(file) {
   const bytes = fs.readFileSync(file);
   return { bytes: bytes.length, gzip: zlib.gzipSync(bytes, { level: 9 }).length };
@@ -295,7 +322,9 @@ function writePlayground({ root = REPO_ROOT, siteDir = __dirname, practice = nul
   const { map, warnings } = buildMap(root, { practice: practice || readPractice(root, siteDir) });
   const counts = { lessons: Object.keys(map.lessons).length, browser: Object.values(map.lessons).filter(item => item.run === 'browser').length };
   const mapFile = path.join(siteDir, MAP_FILE);
+  const licensesFile = path.join(siteDir, LICENSES_FILE);
   fs.rmSync(mapFile, { force: true });
+  fs.rmSync(licensesFile, { force: true });
   fs.rmSync(path.join(siteDir, DIST), { recursive: true, force: true });
   log(`playground: ${counts.lessons} lessons with code, ${counts.browser} run in the browser`);
   for (const warning of warnings) log(`playground: warning: ${warning}`);
@@ -305,14 +334,18 @@ function writePlayground({ root = REPO_ROOT, siteDir = __dirname, practice = nul
     log('playground: skipped the bundle and the map because esbuild is not installed');
     return { ...counts, skipped: true, map, warnings };
   }
-  const report = sizeReport(bundle(esbuild, siteDir), siteDir);
+  const metafile = bundle(esbuild, siteDir);
+  const packages = bundledPackages(metafile);
+  const report = sizeReport(metafile, siteDir);
   for (const line of reportLines(report, budgetKb)) log(`playground: ${line}`);
   checkBudget(report, budgetKb);
+  fs.writeFileSync(licensesFile, licensesText(packages), 'utf8');
+  log(`playground: ${LICENSES_FILE} lists ${packages.length} bundled packages`);
   map.assets = report.assets;
   const text = `${JSON.stringify(map)}\n`;
   fs.writeFileSync(mapFile, text, 'utf8');
   log(`playground: ${MAP_FILE} ${kb(Buffer.byteLength(text))}, ${kb(zlib.gzipSync(text, { level: 9 }).length)} gzip`);
-  return { ...counts, skipped: false, map, report, warnings };
+  return { ...counts, skipped: false, map, report, warnings, packages };
 }
 
 function readPractice(root, siteDir) {
@@ -341,6 +374,8 @@ module.exports = {
   LANGUAGES,
   DIST,
   MAP_FILE,
+  LICENSES_FILE,
+  bundledPackages,
   RUN_LIMITS,
   buildMap,
   bundle,

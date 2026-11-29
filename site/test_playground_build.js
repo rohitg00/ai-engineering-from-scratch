@@ -231,6 +231,17 @@ test('the bundle gets hashed names that the map points to, and two builds give t
   assert.ok(log.some(line => /run in the browser$/.test(line)));
   assert.ok(log.some(line => /^playground: main chunk [\d.]+ KB gzip of a 250 KB budget/.test(line)));
   assert.ok(log.some(line => /^playground: playground\/dist\/py\.worker-[A-Z0-9]{8}\.js [\d.]+ KB, [\d.]+ KB gzip$/.test(line)));
+  const licenses = fs.readFileSync(path.join(first, playground.LICENSES_FILE), 'utf8');
+  assert.equal(licenses, fs.readFileSync(path.join(second, playground.LICENSES_FILE), 'utf8'));
+  assert.ok(result.packages.length > 10);
+  for (const item of result.packages) {
+    assert.ok(licenses.includes(`${item.id} (${item.license})`), item.id);
+    for (const text of item.texts) assert.ok(text.length > 100 && licenses.includes(text), item.id);
+  }
+  for (const name of ['@codemirror/state', '@pierre/diffs', 'diff']) assert.ok(result.packages.some(item => item.id.startsWith(`${name}@`)), name);
+  for (const name of filesUnder(dist).filter(file => file.endsWith('.js'))) {
+    assert.ok(fs.readFileSync(path.join(dist, name), 'utf8').startsWith(`/*! Bundled third-party code and its licenses: /${playground.LICENSES_FILE} */`), name);
+  }
 });
 
 test('a main chunk over the budget stops the build and leaves no map behind', { skip: esbuildMissing }, t => {
@@ -298,6 +309,7 @@ test('hashed bundle files are cached for a year while the map and the loader rev
   }
   assert.equal(responseHeaders('/playground-map.json')['cache-control'], 'public, max-age=0, must-revalidate');
   assert.equal(responseHeaders('/playground-map.json')['x-robots-tag'], 'noindex');
+  assert.equal(responseHeaders('/playground-licenses.txt')['cache-control'], 'public, max-age=0, must-revalidate');
   assert.equal(responseHeaders('/playground-loader.js?v=0123456789abcdef')['cache-control'], 'public, max-age=0, must-revalidate');
   for (const url of ['/playground', '/playground.html']) assert.equal(responseHeaders(url)['x-robots-tag'], 'noindex', url);
   assert.ok(config.rewrites.some(rule => rule.source === '/playground' && rule.destination === '/playground.html'));

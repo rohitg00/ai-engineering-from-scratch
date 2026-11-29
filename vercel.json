@@ -570,7 +570,7 @@
       ]
     },
     {
-      "source": "/playground-map.json",
+      "source": "/playground-(map\\.json|licenses\\.txt)",
       "headers": [
         {
           "key": "Cache-Control",

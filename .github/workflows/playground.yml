@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'phases/**/code/**'
+      - 'phases/**/outputs/**'
       - 'site/playground/**'
       - 'site/build-playground.js'
       - 'site/build-practice.js'
@@ -16,6 +17,7 @@ on:
     branches: [main]
     paths:
       - 'phases/**/code/**'
+      - 'phases/**/outputs/**'
       - 'site/playground/**'
       - 'site/build-playground.js'
       - 'site/build-practice.js'
