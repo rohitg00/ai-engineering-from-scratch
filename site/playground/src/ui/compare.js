@@ -56,6 +56,14 @@ const CSS = `
 [data-expand-line] {
   border-radius: 0;
 }
+[data-no-newline] > span {
+  color: var(--pg-soft, #4a4a4a);
+  opacity: 1;
+}
+[data-expand-button]:focus-visible {
+  outline: 2px solid var(--pg-accent, #3553ff);
+  outline-offset: -2px;
+}
 `;
 
 registerCustomTheme(THEME, async () => ({
@@ -69,6 +77,20 @@ function fileOf(name, contents, lang) {
   return { name, contents: contents ?? '', lang };
 }
 
+function nameButtons(root) {
+  for (const button of root.querySelectorAll('[data-expand-button]:not([tabindex])')) {
+    button.tabIndex = 0;
+    if (!button.textContent.trim()) button.setAttribute('aria-label', 'Show unchanged lines');
+  }
+}
+
+function pressButton(event) {
+  const button = event.target.closest && event.target.closest('[data-expand-button]');
+  if (!button || (event.key !== 'Enter' && event.key !== ' ')) return;
+  event.preventDefault();
+  button.click();
+}
+
 export function createCompare(host) {
   let diff = new FileDiff({
     theme: THEME,
@@ -78,14 +100,30 @@ export function createCompare(host) {
     lineDiffType: 'word-alt',
     unsafeCSS: CSS,
   });
+  let watched = null;
+  const observer = new MutationObserver(() => nameButtons(watched));
+
+  function watch() {
+    const container = host.querySelector('diffs-container');
+    const root = container && container.shadowRoot;
+    if (!root || root === watched) return;
+    observer.disconnect();
+    watched = root;
+    root.addEventListener('keydown', pressButton);
+    observer.observe(root, { childList: true, subtree: true });
+    nameButtons(root);
+  }
+
   return {
     update({ name, before, after }) {
       if (!diff) return;
       const lang = PYTHON.test(name) ? 'python' : 'text';
       diff.render({ oldFile: fileOf(name, before, lang), newFile: fileOf(name, after, lang), containerWrapper: host });
+      watch();
     },
     destroy() {
       if (!diff) return;
+      observer.disconnect();
       diff.cleanUp();
       diff = null;
     },

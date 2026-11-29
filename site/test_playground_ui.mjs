@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { BOLD, DIM, STDERR, createAnsiLog, lineRuns, lineText, styleColor } from './playground/src/ui/ansi.js';
 import { createDraftStore, createPreferences, fingerprint } from './playground/src/ui/drafts.js';
+import { createFigureNames, figuresText, fitSize, isImageUrl, pngSize, sizeText } from './playground/src/ui/figures.js';
 import { fileCommand, languageName, localReason } from './playground/src/ui/reasons.js';
 import { createSignals, parsePairs } from './playground/src/ui/signals.js';
 import { findLinks, resolveFile } from './playground/src/ui/traceback.js';
@@ -352,7 +353,7 @@ test('drafts: a full or blocked storage reports false and does not throw', () =>
 });
 
 test('reasons: every local reason has plain sentences and names the packages', () => {
-  const reasons = ['packages', 'no-python', 'no-entry', 'threads', 'process', 'network', 'async', 'files', 'timeout', 'error', 'unverified'];
+  const reasons = ['packages', 'no-python', 'no-entry', 'threads', 'process', 'network', 'async', 'jspi', 'input', 'files', 'timeout', 'error', 'unverified'];
   const seen = new Set();
   for (const reason of reasons) {
     const text = localReason({ reason, needs: [] });
@@ -394,4 +395,67 @@ test('drafts: fingerprint separates texts and preferences round-trip', () => {
   preferences.set('split', 0.62);
   assert.equal(preferences.get('split', 0.5), 0.62);
   assert.equal(createPreferences(null).get('wrap', false), false);
+});
+
+function pngUrl(width, height) {
+  const bytes = Buffer.alloc(33);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]).copy(bytes);
+  bytes.write('IHDR', 12, 'latin1');
+  bytes.writeUInt32BE(width, 16);
+  bytes.writeUInt32BE(height, 20);
+  return 'data:image/png;base64,' + bytes.toString('base64');
+}
+
+test('ansi: seal ends an open line so a figure can follow, and the copied text has no break', () => {
+  const log = createAnsiLog();
+  log.write('stdout', 'before\nbetween');
+  log.seal();
+  assert.deepEqual(texts(log), ['before', 'between']);
+  assert.equal(log.current, null);
+  log.write('stdout', ' and after\n');
+  assert.deepEqual(texts(log), ['before', 'between', ' and after']);
+  assert.equal(log.text(), 'before\nbetween and after\n');
+});
+
+test('ansi: seal with no open line changes nothing', () => {
+  const log = createAnsiLog();
+  log.seal();
+  log.write('stdout', 'one\n');
+  const revision = log.revision;
+  log.seal();
+  assert.deepEqual(texts(log), ['one']);
+  assert.equal(log.revision, revision);
+  assert.equal(log.text(), 'one\n');
+});
+
+test('figures: only image data URLs of the four known types are shown', () => {
+  for (const type of ['png', 'jpeg', 'gif', 'svg+xml']) assert.equal(isImageUrl('data:image/' + type + ';base64,AAAA'), true, type);
+  for (const value of ['', null, undefined, 42, 'https://example.com/a.png', 'javascript:alert(1)', 'data:text/html;base64,AAAA', 'data:image/png,AAAA', 'blob:x']) assert.equal(isImageUrl(value), false, String(value));
+});
+
+test('figures: a PNG gives its pixel size before the browser decodes it', () => {
+  assert.deepEqual(pngSize(pngUrl(1200, 400)), { width: 1200, height: 400 });
+  assert.deepEqual(pngSize(pngUrl(2700, 2400)), { width: 2700, height: 2400 });
+  assert.equal(sizeText(pngSize(pngUrl(640, 480))), '640 × 480 px');
+  assert.equal(sizeText(null), '');
+  for (const value of [pngUrl(0, 10), 'data:image/png;base64,AAAA', 'data:image/png;base64,%%%', 'data:image/jpeg;base64,' + pngUrl(4, 4).slice(22), '', null]) assert.equal(pngSize(value), null, String(value));
+});
+
+test('figures: a tall figure is scaled to the height limit, keeps its ratio and a small one keeps its size', () => {
+  assert.deepEqual(fitSize({ width: 2700, height: 2400 }, 420), { width: 472, height: 420 });
+  assert.deepEqual(fitSize({ width: 1200, height: 400 }, 420), { width: 1200, height: 400 });
+  assert.deepEqual(fitSize({ width: 640, height: 480 }, 420), { width: 560, height: 420 });
+  assert.deepEqual(fitSize({ width: 3, height: 9000 }, 420), { width: 1, height: 420 });
+  assert.equal(fitSize(null), null);
+  assert.equal(fitSize({ width: 0, height: 10 }), null);
+});
+
+test('figures: plotted figures are numbered in the order they arrive and a file keeps its name', () => {
+  const names = createFigureNames();
+  assert.deepEqual(['Figure 1', 'Figure 1', 'notebook_plot.png', 'Figure 7', '', undefined, ' ../outputs/loss.svg '].map(name => names.next(name)),
+    ['Figure 1', 'Figure 2', 'notebook_plot.png', 'Figure 3', 'Figure 4', 'Figure 5', '../outputs/loss.svg']);
+  names.reset();
+  assert.equal(names.next('Figure 9'), 'Figure 1');
+  assert.equal(figuresText(1), '1 figure');
+  assert.equal(figuresText(3), '3 figures');
 });

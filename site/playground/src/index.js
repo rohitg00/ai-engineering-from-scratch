@@ -2,6 +2,7 @@ import { createConsole } from './ui/console.js';
 import { copyText, h, icon, isMac, uid } from './ui/dom.js';
 import { createDraftStore, createPreferences } from './ui/drafts.js';
 import { createEditor } from './ui/editor.js';
+import { figuresText } from './ui/figures.js';
 import { createPlot } from './ui/plot.js';
 import { fileCommand, languageName, listNames, localReason } from './ui/reasons.js';
 import { createRepl } from './ui/repl.js';
@@ -54,7 +55,7 @@ function commandBlock(command) {
 
 export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock' }) {
   const needsJspi = Boolean(lesson.run.jspi && runtime && runtime.jspi === false);
-  if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'async' } };
+  if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'jspi' } };
   const local = lesson.run.mode !== 'browser' || !runtime;
   const supportNames = lesson.support || [];
   const supportLoads = new Map();
@@ -103,6 +104,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   let plotFrame = 0;
   let plotVersion = -1;
   let pythonSeen = preferences.get('python', false);
+  let focusWanted = false;
 
   const ids = { code: uid('code'), log: uid('log'), plot: uid('plot'), compare: uid('compare'), local: uid('local'), hint: uid('hint') };
 
@@ -183,6 +185,15 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     live.textContent = text;
   }
 
+  function hasOutput() {
+    return log.lineCount > 0 || log.figureCount > 0;
+  }
+
+  function outputSummary() {
+    const lines = log.lineCount === 1 ? '1 line of output' : log.lineCount + ' lines of output';
+    return (log.figureCount ? lines + ' and ' + figuresText(log.figureCount) : lines) + '.';
+  }
+
   function prose(text, className = 'pg-prose') {
     return h('p.' + className, { text });
   }
@@ -233,6 +244,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     else if (ready && unsaved.has(file.name)) text = drafts.available ? 'Edited, not saved. Browser storage is full or blocked.' : 'Edited, not saved';
     else if (ready) text = 'Edited, saved in this browser';
     statusText.textContent = text;
+    hint.hidden = !(ready && isEditable(file));
     const showUndo = Boolean(undoState && undoState.name === activeFile);
     undoBox.hidden = !showUndo;
     resetButton.hidden = showUndo || !(ready && isEditable(file) && edited.has(file.name));
@@ -362,7 +374,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       editor.open({ name, text: initial, language: file.language, readOnly: !isEditable(file) });
       loadState.set(name, 'ready');
       if (draft) setEdited(name, true);
-      if (name === activeFile) renderFile();
+      if (name !== activeFile) return;
+      renderFile();
+      if (focusWanted) focusEditor();
     }, error => {
       if (destroyed) return;
       loads.delete(name);
@@ -372,6 +386,12 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     });
     loads.set(name, promise);
     return promise;
+  }
+
+  function focusEditor() {
+    focusWanted = false;
+    const active = document.activeElement;
+    if (!active || active === document.body || active.contains(root)) editor.focus();
   }
 
   function selectFile(name, fromTab = false) {
@@ -469,6 +489,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   function selectView(id, { instant = false, fromTab = false } = {}) {
+    const focused = root.contains(document.activeElement) ? document.activeElement : null;
     if (id === 'code') face = 'code';
     else {
       face = 'out';
@@ -491,6 +512,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       updateCompareTab();
       updateRepl();
     }
+    if (focused && !focused.getClientRects().length) viewTabs.select(viewTabs.selected, { instant: true, focus: true });
   }
 
   function applyMode() {
@@ -523,7 +545,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (!log) return;
     const nodes = [prose('Python did not load. Check your connection, then press Run to try again.')];
     if (detail) nodes.push(h('p.pg-detail', { text: detail }));
-    if (log.lineCount) log.setEnd(...nodes);
+    if (hasOutput()) log.setEnd(...nodes);
     else log.setNote(...nodes);
     announce('Python did not load.');
   }
@@ -542,14 +564,14 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (result.status === 'ok') {
       setReadout('ok', 'Exit ' + result.exitCode, time);
       root.dataset.run = 'ok';
-      spoken = 'Finished. Exit code ' + result.exitCode + ' in ' + spokenDuration(ms) + '. ' + log.lineCount + ' lines of output.';
-      if (!log.lineCount) log.setNote(prose('The program ended with no output.'));
+      spoken = 'Finished. Exit code ' + result.exitCode + ' in ' + spokenDuration(ms) + '. ' + outputSummary();
+      if (!hasOutput()) log.setNote(prose('The program ended with no output.'));
     } else if (result.status === 'stopped') {
       setReadout('warn', 'Stopped', time);
       root.dataset.run = 'stopped';
       spoken = 'Stopped after ' + spokenDuration(ms) + '.';
       const text = 'Stopped. Python starts again on the next run.';
-      if (log.lineCount) endNotes.push(prose(text, 'pg-prose.pg-prose--soft'));
+      if (hasOutput()) endNotes.push(prose(text, 'pg-prose.pg-prose--soft'));
       else log.setNote(prose(text));
     } else if (result.status === 'timeout') {
       setReadout('error', 'Timed out', time);
@@ -617,7 +639,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     const sources = pythonNames.map(name => ({ path: name, text: editor.text(name) })).concat(supportNames.map((name, index) => ({ path: name, text: supportTexts[index] })));
     let result;
     try {
-      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), limitMs: RUN_LIMIT_MS });
+      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), onFigure: log.addFigure, limitMs: RUN_LIMIT_MS });
       if (result && result.error && result.error.hint) log.write('stderr', result.error.hint + '\n');
     } catch (failure) {
       result = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'RuntimeError', message: String(failure && failure.message || failure), file: '', line: 0, traceback: '' } };
@@ -640,6 +662,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
           printed = true;
           log.write(stream, text);
         },
+        onFigure: log.addFigure,
       });
       const error = result && result.error;
       if (error && !printed) log.write('stderr', (error.traceback || (error.type ? error.type + ': ' : '') + error.message) + '\n');
@@ -705,6 +728,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && codeHost.contains(event.target)) {
+      event.stopPropagation();
+      return;
+    }
     if (event.defaultPrevented || event.key !== 'Enter' || !(event.metaKey || event.ctrlKey)) return;
     event.preventDefault();
     run();
@@ -739,7 +766,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       root.remove();
     },
     focus() {
-      editor.focus();
+      if (matchMedia('(pointer: coarse)').matches) return;
+      if (loadState.get(activeFile) === 'ready') editor.focus();
+      else focusWanted = true;
     },
     status(event) {
       if (destroyed || local || !event) return;

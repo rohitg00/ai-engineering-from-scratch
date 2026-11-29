@@ -126,7 +126,7 @@ export function createEditor({ parent, tooltipParent, onRun, onChange, described
         shared,
         languageSlot.of(language === 'python' ? python() : []),
         EditorState.readOnly.of(Boolean(readOnly)),
-        EditorView.contentAttributes.of({ 'aria-label': label, 'aria-describedby': describedBy, ...(readOnly ? { 'aria-readonly': 'true' } : {}) }),
+        EditorView.contentAttributes.of({ tabindex: '0', 'aria-label': label, ...(readOnly ? { 'aria-readonly': 'true' } : { 'aria-describedby': describedBy }) }),
       ],
     });
   }
