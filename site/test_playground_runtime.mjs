@@ -231,10 +231,11 @@ test('asyncio.run works when the engine can switch stacks', { skip: !jspiSupport
 
 test('shown, open and saved matplotlib figures come back as PNG images in order', async () => {
   const code = 'import matplotlib.pyplot as plt\nplt.plot([1, 2, 3])\nprint("before show")\nplt.show()\nprint("after show")\nplt.figure()\nplt.plot([3, 2, 1])\nplt.savefig("../outputs/saved.png")\n';
-  const { result, stdout, figures } = await run({ 'main.py': code });
+  const { result, stdout, stderr, figures } = await run({ 'main.py': code });
   assert.equal(result.status, 'ok');
   assert.equal(stdout, 'before show\nafter show\n');
-  assert.deepEqual(figures.map(figure => figure.name), ['Figure 1', 'Figure 1', '../outputs/saved.png']);
+  assert.equal(stderr, '');
+  assert.deepEqual(figures.map(figure => figure.name), ['Figure 1', '../outputs/saved.png']);
   for (const figure of figures) {
     assert.equal(figure.mime, 'image/png');
     assert.ok(figure.dataUrl.startsWith('data:image/png;base64,iVBOR'));

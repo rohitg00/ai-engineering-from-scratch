@@ -28,6 +28,16 @@ NETWORK_FILES = ("/socket.py", "/ssl.py", "/urllib/request.py", "/http/client.py
 PROCESS_FILES = ("/subprocess.py", "/multiprocessing/", "/concurrent/futures/process.py")
 IMAGES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml"}
 IMAGE_LIMIT = 5_000_000
+AGG_NOISE = r"The [xy] parameter as float was deprecated in Matplotlib"
+CANVAS = """from matplotlib.backends.backend_agg import FigureCanvasAgg
+from {runner} import mark_saved, show
+
+
+class FigureCanvas(FigureCanvasAgg):
+    def print_figure(self, filename, *args, **kwargs):
+        mark_saved(self.figure, filename)
+        return super().print_figure(filename, *args, **kwargs)
+"""
 
 figure_sink = None
 _base = {}
@@ -75,6 +85,14 @@ def show(*args, **kwargs):
     _send_figures()
 
 
+def mark_saved(figure, target):
+    if not isinstance(target, (str, os.PathLike)):
+        return
+    path = os.path.abspath(target)
+    if _is_lesson_file(path) and os.path.splitext(path)[1].lower() in IMAGES:
+        figure._playground_saved = True
+
+
 def _send_image(mime, data, name):
     _flush()
     if figure_sink is not None:
@@ -86,8 +104,11 @@ def _send_figures():
     if pyplot is None:
         return
     for number in pyplot.get_fignums():
+        figure = pyplot.figure(number)
+        if getattr(figure, "_playground_saved", False):
+            continue
         buffer = io.BytesIO()
-        pyplot.figure(number).savefig(buffer, format="png")
+        figure.savefig(buffer, format="png")
         _send_image("image/png", buffer.getvalue(), f"Figure {number}")
     pyplot.close("all")
 
@@ -140,8 +161,9 @@ def _install():
 def _snapshot():
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, BACKEND + ".py"), "w") as handle:
-        handle.write(f"from matplotlib.backends.backend_agg import FigureCanvasAgg as FigureCanvas\nfrom {__name__} import show\n")
+        handle.write(CANVAS.format(runner=__name__))
     os.environ["MPLBACKEND"] = "module://" + BACKEND
+    warnings.filterwarnings("ignore", message=AGG_NOISE)
     _base.update(
         cwd=os.getcwd(),
         path=list(sys.path),

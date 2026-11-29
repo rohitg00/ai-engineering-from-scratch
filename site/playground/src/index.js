@@ -624,14 +624,16 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     announce('Running ' + entry + '.');
     let supportTexts = [];
     try {
-      await Promise.all(pythonNames.map(load));
-      supportTexts = await Promise.all(supportNames.map(loadSupport));
-    } catch (_) {
+      const named = (name, loader) => loader(name).catch(() => Promise.reject(name));
+      await Promise.all(pythonNames.map(name => named(name, load)));
+      supportTexts = await Promise.all(supportNames.map(name => named(name, loadSupport)));
+    } catch (failed) {
+      const what = typeof failed === 'string' ? failed.split('/').pop() : 'A lesson file';
       stopClock();
       setRunning(false);
       root.dataset.run = 'error';
       setReadout('error', 'Files did not load');
-      log.setNote(prose('The lesson files did not load, so there is nothing to run. Check your connection, then press Run.'));
+      log.setNote(prose(what + ' did not load, so the program cannot run. Check your connection, then press Run.'));
       announce('The lesson files did not load.');
       return;
     }

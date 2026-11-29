@@ -28,6 +28,8 @@
     process: 'This lesson starts other programs, which Python in the browser cannot do.',
     files: 'This lesson uses files that are not available in the browser.',
     large: 'This lesson needs more files than the browser can load for one run.',
+    input: 'This lesson waits for typed input, which the browser playground cannot give it.',
+    timeout: 'This lesson runs longer than the time limit of the browser.',
     error: 'This lesson stopped with an error when it was tested in the browser.',
     'no-python': 'This lesson has no Python program to run in the browser.',
     'no-entry': 'This lesson has more than one Python file and no main.py, so it runs on your computer only.'
