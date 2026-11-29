@@ -1238,6 +1238,12 @@
   white-space: nowrap;
 }
 
+.pg-viewer .pg-textbtn[aria-pressed="true"] {
+  border-color: var(--pg-term-ink);
+  background: var(--pg-term-ink);
+  color: var(--pg-term);
+}
+
 .pg-viewer-stage {
   flex: 1;
   min-height: 0;
