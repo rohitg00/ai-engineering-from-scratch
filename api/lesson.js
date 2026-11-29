@@ -285,7 +285,7 @@ function lessonHead(entry, page) {
         inLanguage: page.lang,
         ...(page.original ? { translationOfWork: { '@type': 'LearningResource', url: page.original } } : {}),
         isAccessibleForFree: true,
-        ...(entry.context && entry.context.type ? { learningResourceType: entry.context.type } : {}),
+        ...(entry.learningResourceType ? { learningResourceType: entry.learningResourceType } : {}),
         ...(entry.timeRequired ? { timeRequired: entry.timeRequired } : {}),
         ...(entry.teaches && page.lang === 'en' ? { teaches: entry.teaches } : {}),
         isPartOf: {

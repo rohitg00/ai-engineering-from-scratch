@@ -204,7 +204,8 @@ test('lesson structured data states the type, time, and objectives when the less
   for (const field of ['learningResourceType', 'timeRequired', 'teaches', 'author']) assert.equal(field in bare, false, field);
   const assets = makeAssets();
   const entry = assets.lesson.manifest.lessons['phases/01-math/01-vectors'];
-  entry.context.type = 'Build';
+  entry.context.type = 'Learn';
+  entry.learningResourceType = 'Build';
   entry.timeRequired = 'PT75M';
   entry.teaches = ['Add two vectors.', 'Explain </script> safely.'];
   const full = read(assets);
