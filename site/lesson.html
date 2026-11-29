@@ -2757,6 +2757,137 @@
         text-align: center;
       }
     }
+
+    :root {
+      --pg-sheet-h: clamp(464px, 70vh, calc(100vh - 40px));
+      --pg-dock-w: clamp(440px, 36vw, 720px);
+    }
+
+    .lesson-code-run {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin: 0 0 16px;
+    }
+
+    .lesson-code-run-file {
+      min-width: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      overflow-wrap: anywhere;
+    }
+
+    .lesson-code-reason {
+      margin: -4px 0 16px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .lesson-playground {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 895;
+      display: flex;
+      flex-direction: column;
+      height: var(--pg-sheet-h);
+      background: var(--bg);
+      border-top: 1px solid var(--rule);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.22);
+      overscroll-behavior: contain;
+    }
+
+    .lesson-playground[hidden] { display: none; }
+
+    .lesson-playground-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 5px 8px 5px 14px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .lesson-playground-title,
+    .lesson-playground-state {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .lesson-playground-title { color: var(--blueprint); }
+
+    .lesson-playground-state {
+      flex: 1;
+      min-width: 0;
+      color: var(--ink-soft);
+    }
+
+    .lesson-playground-body {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      container-type: size;
+      container-name: playground;
+    }
+
+    .lesson-playground-body:focus { outline: none; }
+
+    .lesson-playground-error {
+      padding: 20px;
+      font-family: var(--font-body);
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 1279px) {
+      body.lesson-pg-open .lesson-main { padding-bottom: calc(var(--pg-sheet-h) + 24px); }
+    }
+
+    @media (min-width: 1280px) {
+      .lesson-playground {
+        top: calc(64px + var(--site-banner-offset, 0px));
+        left: auto;
+        width: var(--pg-dock-w);
+        height: auto;
+        z-index: 45;
+        border-top: 0;
+        border-left: 1px solid var(--rule);
+        box-shadow: none;
+      }
+      body.lesson-pg-open { --aifs-hl-launch-right: calc(var(--pg-dock-w) + 16px); }
+      body.lesson-pg-open .toc-sidebar { display: none; }
+      body.lesson-pg-open .lesson-main { padding-right: calc(var(--pg-dock-w) + 32px); }
+      body.lesson-pg-open .wt-dock {
+        top: auto;
+        bottom: 16px;
+        right: calc(var(--pg-dock-w) + 16px);
+        width: min(520px, calc(100vw - var(--pg-dock-w) - var(--lesson-sidebar-w, 240px) - 48px));
+        box-shadow: var(--shadow-hard-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .lesson-playground {
+        top: 0;
+        height: auto;
+        border-top: 0;
+        box-shadow: none;
+      }
+      .lesson-playground-full,
+      body.lesson-pg-open .scroll-progress { display: none; }
+    }
+
+    @media print {
+      .lesson-playground { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -2859,12 +2990,13 @@
     }());
   </script>
   <script src="content-source.js?v=20260821a"></script>
+  <script src="playground-loader.js?v=20261129a"></script>
   <script src="lesson-markdown.js?v=20261104a"></script>
   <script src="progress.js?v=20260822a"></script>
   <script src="highlights-anchor.js?v=20261018a"></script>
   <script src="highlights-store.js?v=20261018a"></script>
   <script src="highlights.js?v=20261023a"></script>
-  <script src="lesson-walkthrough.js?v=20261021b"></script>
+  <script src="lesson-walkthrough.js?v=20261129a"></script>
   <script id="learningPathProgressRuntime">
     (function (root) {
       'use strict';
@@ -3072,6 +3204,7 @@
       var SOURCE_OWNER = /^[A-Za-z0-9-]+$/.test(SOURCE_CONFIG.owner || '') ? SOURCE_CONFIG.owner : 'rohitg00';
       var SOURCE_REPO = /^[A-Za-z0-9_.-]+$/.test(SOURCE_CONFIG.repo || '') ? SOURCE_CONFIG.repo : 'ai-engineering-from-scratch';
       var REPO_TREE = 'https://github.com/' + SOURCE_OWNER + '/' + SOURCE_REPO + '/tree/' + encodeURIComponent(ACTIVE_REF) + '/';
+      var REPO_BLOB = 'https://github.com/' + SOURCE_OWNER + '/' + SOURCE_REPO + '/blob/' + encodeURIComponent(ACTIVE_REF) + '/';
       var embeddedLesson = readEmbeddedLesson();
       var certificationTrack = null;
       var certificationOriginTrack = null;
@@ -4237,8 +4370,14 @@
           setLessonActionRun(panel, certificationLesson.files.code || []);
           return;
         }
-        repositoryDirectoryFetch(lessonPath + '/code', function (err, files) {
-          setLessonActionRun(panel, err ? [] : files);
+        lookupPlayground().then(function (item) {
+          if (item) {
+            setLessonActionRun(panel, playgroundCodeFiles(item));
+            return;
+          }
+          repositoryDirectoryFetch(lessonPath + '/code', function (err, files) {
+            setLessonActionRun(panel, err ? [] : files);
+          });
         });
       }
 
@@ -4344,6 +4483,9 @@
           completeButton.setAttribute('aria-pressed', complete ? 'true' : 'false');
         }
         if (complete) doneCount++;
+        if (!checkpoints.ranAt) playground.ranInBrowser = false;
+        var ranCopy = panel.querySelector('[data-checkpoint="ran"] .lesson-action-step-copy');
+        if (ranCopy) ranCopy.textContent = playground.ranInBrowser ? 'Ran in the browser. Select to unmark.' : 'Execute the relevant program or exercise.';
         var status = panel.querySelector('.lesson-action-status');
         if (status) status.textContent = doneCount + ' of 5 checkpoints · Quiz ' + (progress && progress.quizPassedAt ? 'passed' : 'not yet passed');
       }
@@ -5527,17 +5669,223 @@
         var codeEl = panel.querySelector('#codeContent');
         if (certificationLesson && certificationLesson.files) {
           renderCodeFiles(codeEl, certificationLesson.files.code || []);
+          restorePlayground(null);
           return;
         }
 
-        repositoryDirectoryFetch(lessonPath + '/code', function (err, data) {
-          if (!codeEl || !codeEl.parentNode) return;
-          if (err || !data || !Array.isArray(data) || data.length === 0) {
-            renderPanelFallback(codeEl, 'No separate runnable files were found for this lesson.', REPO_TREE + lessonPath, 'View lesson source');
+        lookupPlayground().then(function (item) {
+          if (!codeEl.isConnected) return;
+          restorePlayground(item);
+          if (item) {
+            renderPlaygroundAction(panel, item);
+            renderCodeFiles(codeEl, playgroundCodeFiles(item));
             return;
           }
-          renderCodeFiles(codeEl, data);
+          repositoryDirectoryFetch(lessonPath + '/code', function (err, data) {
+            if (!codeEl || !codeEl.parentNode) return;
+            if (err || !data || !Array.isArray(data) || data.length === 0) {
+              renderPanelFallback(codeEl, 'No separate runnable files were found for this lesson.', REPO_TREE + lessonPath, 'View lesson source');
+              return;
+            }
+            renderCodeFiles(codeEl, data);
+          });
         });
+      }
+
+      var playgroundRestore = params.get('playground') === '1';
+      var playgroundFullScreen = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+      var playground = { dock: null, body: null, state: null, view: null, opening: null, trigger: null, ranInBrowser: false };
+
+      function lookupPlayground() {
+        if (certificationLesson || !window.AIFSPlayground) return Promise.resolve(null);
+        return window.AIFSPlayground.lookup(lessonPath);
+      }
+
+      function playgroundCodeFiles(item) {
+        var local = !!(window.AIFSContentSource && window.AIFSContentSource.isLocal());
+        return item.files.map(function (file) {
+          var filePath = lessonPath + '/code/' + file.name;
+          var entry = { name: file.name, size: file.size, path: filePath };
+          if (!local) entry.html_url = REPO_BLOB + filePath;
+          return entry;
+        });
+      }
+
+      function renderPlaygroundAction(panel, item) {
+        var subtitle = panel.querySelector('.ai-panel-subtitle');
+        if (!subtitle) return;
+        if (item.run !== 'browser') {
+          var reason = document.createElement('p');
+          reason.className = 'lesson-code-reason';
+          reason.textContent = window.AIFSPlayground.reasonText(item);
+          subtitle.parentNode.insertBefore(reason, subtitle.nextSibling);
+          return;
+        }
+        subtitle.textContent = 'Runs in your browser with nothing to install. To run it on your computer, copy a command and run it from the repository root, the directory containing README.md and phases/.';
+        var row = document.createElement('div');
+        row.className = 'lesson-code-run';
+        row.innerHTML = '<button class="btn btn-primary" type="button" data-playground-open>Run in browser</button>' +
+          '<span class="lesson-code-run-file">' + escapeHtml(item.entry) + '</span>';
+        subtitle.parentNode.insertBefore(row, subtitle.nextSibling);
+        var button = row.querySelector('[data-playground-open]');
+        if (playground.dock && !playground.dock.hidden) syncPlaygroundTriggers(true);
+        button.addEventListener('pointerenter', preloadPlayground);
+        button.addEventListener('focus', preloadPlayground);
+        button.addEventListener('click', function () { openPlayground(button, true); });
+      }
+
+      function preloadPlayground() {
+        if (window.AIFSPlayground) window.AIFSPlayground.preload();
+      }
+
+      function playgroundTriggers() {
+        return Array.prototype.slice.call(document.querySelectorAll('[data-playground-open]'));
+      }
+
+      function syncPlaygroundTriggers(open) {
+        playgroundTriggers().forEach(function (button) {
+          button.setAttribute('aria-controls', 'lessonPlayground');
+          button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      function playgroundDock() {
+        if (playground.dock) return playground.dock;
+        var dock = document.createElement('section');
+        dock.className = 'lesson-playground';
+        dock.id = 'lessonPlayground';
+        dock.setAttribute('aria-label', 'Playground');
+        dock.hidden = true;
+        dock.innerHTML = '<div class="lesson-playground-bar"><span class="lesson-playground-title">Playground</span>' +
+          '<span class="lesson-playground-state" role="status" aria-live="polite"></span>' +
+          '<a class="code-card-btn lesson-playground-full" href="playground?path=' + encodeURIComponent(lessonPath) + '">Open full screen</a>' +
+          '<button class="code-card-btn" type="button" data-playground-close>Close</button></div>' +
+          '<div class="lesson-playground-body" tabindex="-1"></div>';
+        document.body.appendChild(dock);
+        dock.querySelector('[data-playground-close]').addEventListener('click', closePlayground);
+        dock.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape' || e.defaultPrevented) return;
+          e.preventDefault();
+          closePlayground();
+        });
+        dock.addEventListener('playground:run', recordPlaygroundRun);
+        if (playgroundFullScreen && playgroundFullScreen.addEventListener) playgroundFullScreen.addEventListener('change', syncPlaygroundInert);
+        playground.dock = dock;
+        playground.body = dock.querySelector('.lesson-playground-body');
+        playground.state = dock.querySelector('.lesson-playground-state');
+        return dock;
+      }
+
+      function playgroundAnchor() {
+        var article = document.querySelector('.lesson-article');
+        if (!article) return null;
+        var line = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-offset')) || 92;
+        var nodes = article.querySelectorAll('h1, h2, h3, h4, p, li, pre, table, figure, blockquote, .lesson-figure, .ai-panel');
+        for (var i = 0; i < nodes.length; i++) {
+          var rect = nodes[i].getBoundingClientRect();
+          if (rect.height > 0 && rect.top >= line) return { node: nodes[i], top: rect.top };
+        }
+        return null;
+      }
+
+      function keepPlaygroundAnchor(anchor) {
+        if (!anchor || !anchor.node.isConnected) return;
+        var shift = anchor.node.getBoundingClientRect().top - anchor.top;
+        if (Math.abs(shift) >= 1) window.scrollTo({ top: window.scrollY + shift, behavior: 'instant' });
+      }
+
+      function setPlaygroundParam(open) {
+        if (!window.history || !window.history.replaceState) return;
+        var url = new URL(window.location.href);
+        if (open) url.searchParams.set('playground', '1');
+        else url.searchParams.delete('playground');
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      }
+
+      function syncPlaygroundInert() {
+        var modal = !!(playground.dock && !playground.dock.hidden && playgroundFullScreen && playgroundFullScreen.matches);
+        ['.site-header', '.lesson-layout', '.lesson-sidebar-toggle'].forEach(function (selector) {
+          var node = document.querySelector(selector);
+          if (node) node.inert = modal;
+        });
+      }
+
+      function setPlaygroundOpen(open) {
+        var dock = playgroundDock();
+        var anchor = playgroundAnchor();
+        dock.hidden = !open;
+        document.body.classList.toggle('lesson-pg-open', open);
+        keepPlaygroundAnchor(anchor);
+        syncPlaygroundTriggers(open);
+        syncPlaygroundInert();
+        setPlaygroundParam(open);
+        if (window.AIFSWalkthrough && window.AIFSWalkthrough.pauseSplit) window.AIFSWalkthrough.pauseSplit(open);
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () { keepPlaygroundAnchor(anchor); });
+        });
+      }
+
+      function openPlayground(trigger, moveFocus) {
+        if (!window.AIFSPlayground) return;
+        if (trigger) playground.trigger = trigger;
+        if (playground.view || playground.opening) {
+          if (moveFocus && playground.view) playground.view.focus();
+          return;
+        }
+        setPlaygroundOpen(true);
+        playground.body.textContent = '';
+        playground.state.textContent = 'Loading';
+        if (moveFocus) playground.body.focus({ preventScroll: true });
+        var heading = document.querySelector('.lesson-article h1');
+        var opening = window.AIFSPlayground.open(playground.body, lessonPath, {
+          title: heading ? heading.textContent.trim() : '',
+          layout: 'dock'
+        });
+        playground.opening = opening;
+        opening.then(function (view) {
+          if (playground.opening !== opening) {
+            view.destroy();
+            return;
+          }
+          playground.opening = null;
+          playground.view = view;
+          playground.state.textContent = '';
+          if (moveFocus && playground.dock.contains(document.activeElement)) view.focus();
+        }, function () {
+          if (playground.opening !== opening) return;
+          playground.opening = null;
+          playground.state.textContent = '';
+          playground.body.innerHTML = '<p class="lesson-playground-error">The playground did not load. Check your connection, close this panel, and try again.</p>';
+        });
+      }
+
+      function closePlayground() {
+        if (!playground.dock || playground.dock.hidden) return;
+        var returnFocus = playground.dock.contains(document.activeElement);
+        var view = playground.view;
+        playground.view = null;
+        playground.opening = null;
+        if (view) view.destroy();
+        playground.body.textContent = '';
+        playground.state.textContent = '';
+        setPlaygroundOpen(false);
+        var trigger = playground.trigger && playground.trigger.isConnected ? playground.trigger : playgroundTriggers()[0];
+        if (returnFocus && trigger) trigger.focus({ preventScroll: true });
+      }
+
+      function restorePlayground(item) {
+        if (!playgroundRestore) return;
+        playgroundRestore = false;
+        if (item && item.run === 'browser') openPlayground(null, false);
+        else setPlaygroundParam(false);
+      }
+
+      function recordPlaygroundRun(event) {
+        var detail = event.detail || {};
+        if (detail.path !== lessonPath || detail.exitCode !== 0 || !window.AIFSProgress) return;
+        playground.ranInBrowser = true;
+        window.AIFSProgress.setCheckpoint(lessonPath, 'ran', true);
+        syncLessonActionProgress();
       }
 
       function getQuizQuestions() {

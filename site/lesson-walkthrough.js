@@ -91,6 +91,8 @@
   var doc = root.document;
   var reduced = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var cleanups = [];
+  var splitPaused = false;
+  var refreshSplit = null;
 
   function make(tag, className, text) {
     var el = doc.createElement(tag);
@@ -284,7 +286,7 @@
     function update() {
       frame = 0;
       var line = scrollTop() + readingLine();
-      var split = root.innerWidth >= SPLIT_MIN_WIDTH;
+      var split = !splitPaused && root.innerWidth >= SPLIT_MIN_WIDTH;
       var top = headerOffset();
       var candidates = [];
       syncs.forEach(function (sync) {
@@ -310,6 +312,7 @@
     }
 
     function schedule() { if (!frame) frame = root.requestAnimationFrame(update); }
+    refreshSplit = schedule;
 
     on(article, 'lf:sync-ready', function (e) {
       var host = e.target;
@@ -332,6 +335,7 @@
     on(root, 'scroll', schedule, { passive: true });
     on(root, 'resize', schedule);
     cleanups.push(function () {
+      refreshSplit = null;
       if (frame) root.cancelAnimationFrame(frame);
       syncs.forEach(function (sync) { sync.steps.forEach(function (h) { h.classList.remove('wt-step-current'); }); });
     });
@@ -440,5 +444,10 @@
     mountRevisit(article, options.path || '');
   }
 
-  root.AIFSWalkthrough = { mount: mount, unmount: unmount };
+  function pauseSplit(paused) {
+    splitPaused = Boolean(paused);
+    if (refreshSplit) refreshSplit();
+  }
+
+  root.AIFSWalkthrough = { mount: mount, unmount: unmount, pauseSplit: pauseSplit };
 })(typeof window !== 'undefined' ? window : this);
