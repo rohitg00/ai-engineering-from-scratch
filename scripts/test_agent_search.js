@@ -98,7 +98,7 @@ test('QUERY reads the question from a text, JSON, or form-encoded body and is no
     assert.equal(found.json.query, 'How does attention work?');
     assert.equal(found.headers['cache-control'], 'no-store');
   }
-  for (const body of [{ a: '1', b: '2' }, { query: '' }, ['a'], '{bad', 42]) {
+  for (const body of [{ a: '1', b: '2' }, { query: '' }, ['a'], '{bad', 42, { q: 'attention', pad: 'x'.repeat(5000) }, 'x'.repeat(5000), Buffer.alloc(5000, 97)]) {
     assert.equal((await invoke(run, { method: 'QUERY', headers: { 'content-type': 'application/json' }, body })).status, 400);
   }
 });

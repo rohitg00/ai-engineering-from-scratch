@@ -22,6 +22,8 @@ function readStream(req) {
 
 function bodyQuery(body, contentType) {
   if (Buffer.isBuffer(body)) body = body.toString('utf8');
+  const size = typeof body === 'string' ? Buffer.byteLength(body) : Buffer.byteLength(JSON.stringify(body) || '');
+  if (size > MAX_BODY) throw new SearchInputError(`The request body must be at most ${MAX_BODY} bytes.`);
   if (typeof body === 'string') {
     if (!/^application\/json\b/i.test(contentType || '')) return body;
     try { body = JSON.parse(body); } catch { throw new SearchInputError('The JSON body must be an object with a string q.'); }
