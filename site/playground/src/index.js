@@ -244,6 +244,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     else if (ready && unsaved.has(file.name)) text = drafts.available ? 'Edited, not saved. Browser storage is full or blocked.' : 'Edited, not saved';
     else if (ready) text = 'Edited, saved in this browser';
     statusText.textContent = text;
+    hint.hidden = !(ready && isEditable(file));
     const showUndo = Boolean(undoState && undoState.name === activeFile);
     undoBox.hidden = !showUndo;
     resetButton.hidden = showUndo || !(ready && isEditable(file) && edited.has(file.name));
