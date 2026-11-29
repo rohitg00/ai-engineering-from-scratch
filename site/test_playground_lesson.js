@@ -30,7 +30,7 @@ test('a browser lesson gets Run in browser beside Open file and Copy command, an
   assert.match(lesson, /setLessonActionRun\(panel, playgroundCodeFiles\(item\)\)/);
   assert.match(lesson, />Open file<\/a>/);
   assert.match(lesson, /code-card-copy" data-command=/);
-  assert.match(lesson, /reason\.textContent = window\.AIFSPlayground\.reasonText\(item\)/);
+  assert.match(lesson, /reason\.textContent = item\.run === 'browser' \? PLAYGROUND_NEEDS_UPDATE : window\.AIFSPlayground\.reasonText\(item\);/);
   assert.match(lesson, /subtitle\.textContent = 'Runs in your browser with nothing to install\./);
   assert.match(lesson, /class="btn btn-primary" type="button" data-playground-open/);
 });
@@ -169,6 +169,90 @@ function invoke(url, query) {
   handler({ method: 'GET', url, query, headers: { accept: 'text/html' } }, res);
   return response;
 }
+
+function themeScript(source) {
+  const match = source.slice(0, source.indexOf('</head>')).match(/<script>([\s\S]*?prefers-color-scheme[\s\S]*?)<\/script>/);
+  assert.ok(match, 'the head sets the theme before the first paint');
+  return match[1];
+}
+
+function runTheme(script, saved, systemDark) {
+  const listeners = {};
+  const root = { theme: '', setAttribute(name, value) { if (name === 'data-theme') this.theme = value; } };
+  const query = { matches: systemDark, addEventListener(type, fn) { listeners.system = fn; } };
+  const store = { value: saved };
+  const context = {
+    document: { documentElement: root },
+    localStorage: { getItem: () => store.value },
+    window: { matchMedia: () => query, addEventListener(type, fn) { listeners[type] = fn; } },
+  };
+  vm.runInNewContext(script, context);
+  return { root, query, store, listeners };
+}
+
+test('both pages use the saved theme when it is light or dark, and the system setting for anything else', () => {
+  for (const source of [lesson, page]) {
+    const script = themeScript(source);
+    assert.ok(source.indexOf(script) < source.indexOf('rel="stylesheet" href="style.css'), 'the theme is set before the stylesheet loads');
+    for (const systemDark of [false, true]) {
+      const system = systemDark ? 'dark' : 'light';
+      assert.equal(runTheme(script, null, systemDark).root.theme, system);
+      assert.equal(runTheme(script, '', systemDark).root.theme, system);
+      assert.equal(runTheme(script, 'system', systemDark).root.theme, system);
+      assert.equal(runTheme(script, 'light', systemDark).root.theme, 'light');
+      assert.equal(runTheme(script, 'dark', systemDark).root.theme, 'dark');
+    }
+  }
+  assert.match(lesson, /if \(stored === 'light' \|\| stored === 'dark'\) \{\n\s+root\.setAttribute\('data-theme', stored\);/);
+});
+
+test('the full screen page follows a system change and a theme saved in another tab', () => {
+  const run = runTheme(themeScript(page), null, false);
+  assert.equal(run.root.theme, 'light');
+  run.query.matches = true;
+  run.listeners.system();
+  assert.equal(run.root.theme, 'dark');
+  run.store.value = 'light';
+  run.listeners.storage({ key: 'theme' });
+  assert.equal(run.root.theme, 'light');
+  run.store.value = null;
+  run.listeners.storage({ key: 'aifs:progress:v2' });
+  assert.equal(run.root.theme, 'light');
+  run.listeners.storage({ key: null });
+  assert.equal(run.root.theme, 'dark');
+});
+
+test('a lesson that needs JSPI gets no Run in browser button in a browser without it, and the same reason as the Playground', () => {
+  const reasons = fs.readFileSync(path.join(__dirname, 'playground', 'src', 'ui', 'reasons.js'), 'utf8');
+  const sentence = lesson.match(/var PLAYGROUND_NEEDS_UPDATE = '([^']+)';/)[1];
+  assert.ok(reasons.includes("jspi: '" + sentence + "'"), 'one sentence in both places');
+  const body = lesson.slice(lesson.indexOf('function playgroundRuns(item) {'), lesson.indexOf('function playgroundCodeFiles(item) {'));
+  const runs = (WebAssembly, userAgent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15') => vm.runInNewContext('(' + body.trim() + ')', { WebAssembly, navigator: { userAgent } });
+  const jspiLesson = { run: 'browser', jspi: true };
+  assert.equal(runs({ Suspending() {} })(jspiLesson), true);
+  assert.equal(runs({ Suspender() {} })(jspiLesson), true);
+  assert.equal(runs({})(jspiLesson), false);
+  assert.equal(runs({})({ run: 'browser' }), true);
+  assert.equal(runs({ Suspending() {} })({ run: 'local', jspi: true }), false);
+  assert.equal(runs({})(null), false);
+  for (const device of ['iPhone', 'iPad', 'iPod']) {
+    const agent = 'Mozilla/5.0 (' + device + '; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
+    assert.equal(runs({ Suspending() {} }, agent)(jspiLesson), false, device);
+    assert.equal(runs({ Suspending() {} }, agent)({ run: 'browser' }), true, device);
+  }
+  const engine = fs.readFileSync(path.join(__dirname, 'playground', 'src', 'runtime', 'engine.js'), 'utf8');
+  const rule = "/iPad|iPhone|iPod/.test(navigator.userAgent || '')";
+  assert.ok(engine.includes(rule) && body.includes(rule), 'the lesson page and the runtime use one rule for iOS');
+  assert.match(fs.readFileSync(path.join(__dirname, 'playground-loader.js'), 'utf8'), /if \(shared && !\(item\.jspi && shared\.jspi === false\)\) shared\.warm\(\);/);
+  assert.match(lesson, /if \(!playgroundRuns\(item\)\) \{/);
+  assert.match(lesson, /if \(playgroundRuns\(item\)\) openPlayground\(null, false\);\n\s+else setPlaygroundParam\(false\);/);
+  assert.match(fs.readFileSync(path.join(__dirname, 'playground', 'src', 'index.js'), 'utf8'), /mode: 'local', reason: 'jspi'/);
+});
+
+test('closing returns focus when the browser left it on the page body, and a done step keeps full contrast', () => {
+  assert.match(lesson, /var returnFocus = !active \|\| active === document\.body \|\| playground\.dock\.contains\(active\);/);
+  assert.match(style, /\.lesson-action-step\.is-done \.lesson-action-step-num,\n\s+\.lesson-action-step\.is-done \.lesson-action-step-copy \{\n\s+opacity: 1;/);
+});
 
 test('the lesson route keeps playground=1 so a link can open the playground, and drops any other value', () => {
   assert.equal(invoke('/learn/math/vectors?playground=1', { cleanPhase: 'math', cleanLesson: 'vectors', playground: '1' }).status, 200);

@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var saved = '';
+      try { saved = localStorage.getItem('theme') || ''; } catch (_) {}
+      var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : system);
+    }());
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -907,6 +915,11 @@
       line-height: 1.35;
       color: inherit;
       opacity: 0.82;
+    }
+
+    .lesson-action-step.is-done .lesson-action-step-num,
+    .lesson-action-step.is-done .lesson-action-step-copy {
+      opacity: 1;
     }
 
     .lesson-action-body {
@@ -3106,7 +3119,7 @@
       var root = document.documentElement;
       var stored = '';
       try { stored = localStorage.getItem('theme') || ''; } catch (_) {}
-      if (stored) {
+      if (stored === 'light' || stored === 'dark') {
         root.setAttribute('data-theme', stored);
       } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         root.setAttribute('data-theme', 'dark');
@@ -5695,10 +5708,18 @@
       var playgroundRestore = params.get('playground') === '1';
       var playgroundFullScreen = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
       var playground = { dock: null, body: null, state: null, view: null, opening: null, trigger: null };
+      var PLAYGROUND_NEEDS_UPDATE = 'This lesson uses async code that this browser cannot run. Update your browser, or run the lesson on your computer.';
 
       function lookupPlayground() {
         if (certificationLesson || !window.AIFSPlayground) return Promise.resolve(null);
         return window.AIFSPlayground.lookup(lessonPath);
+      }
+
+      function playgroundRuns(item) {
+        if (!item || item.run !== 'browser') return false;
+        if (!item.jspi) return true;
+        var ios = /iPad|iPhone|iPod/.test(navigator.userAgent || '');
+        return !ios && typeof WebAssembly === 'object' && ('Suspending' in WebAssembly || 'Suspender' in WebAssembly);
       }
 
       function playgroundCodeFiles(item) {
@@ -5714,10 +5735,10 @@
       function renderPlaygroundAction(panel, item) {
         var subtitle = panel.querySelector('.ai-panel-subtitle');
         if (!subtitle) return;
-        if (item.run !== 'browser') {
+        if (!playgroundRuns(item)) {
           var reason = document.createElement('p');
           reason.className = 'lesson-code-reason';
-          reason.textContent = window.AIFSPlayground.reasonText(item);
+          reason.textContent = item.run === 'browser' ? PLAYGROUND_NEEDS_UPDATE : window.AIFSPlayground.reasonText(item);
           subtitle.parentNode.insertBefore(reason, subtitle.nextSibling);
           return;
         }
@@ -5861,7 +5882,8 @@
 
       function closePlayground() {
         if (!playground.dock || playground.dock.hidden) return;
-        var returnFocus = playground.dock.contains(document.activeElement);
+        var active = document.activeElement;
+        var returnFocus = !active || active === document.body || playground.dock.contains(active);
         var view = playground.view;
         playground.view = null;
         playground.opening = null;
@@ -5876,7 +5898,7 @@
       function restorePlayground(item) {
         if (!playgroundRestore) return;
         playgroundRestore = false;
-        if (item && item.run === 'browser') openPlayground(null, false);
+        if (playgroundRuns(item)) openPlayground(null, false);
         else setPlaygroundParam(false);
       }
 
