@@ -68,4 +68,7 @@ test('the build fetches history before any page is built', () => {
   assert.match(steps, /const STEPS = \['deepen-history\.js', /);
   const source = fs.readFileSync(path.join(__dirname, 'deepen-history.js'), 'utf8');
   assert.match(source, /'--unshallow', '--filter=blob:none'/);
+  const { publicRemote } = require('./deepen-history');
+  assert.equal(publicRemote({ VERCEL_GIT_PROVIDER: 'github', VERCEL_GIT_REPO_OWNER: 'rohitg00', VERCEL_GIT_REPO_SLUG: 'ai-engineering-from-scratch' }), 'https://github.com/rohitg00/ai-engineering-from-scratch.git');
+  for (const env of [{}, { VERCEL_GIT_PROVIDER: 'gitlab', VERCEL_GIT_REPO_OWNER: 'a', VERCEL_GIT_REPO_SLUG: 'b' }, { VERCEL_GIT_PROVIDER: 'github', VERCEL_GIT_REPO_OWNER: 'a/b', VERCEL_GIT_REPO_SLUG: 'c' }, { VERCEL_GIT_PROVIDER: 'github', VERCEL_GIT_REPO_OWNER: 'a', VERCEL_GIT_REPO_SLUG: '--upload-pack=x' }]) assert.equal(publicRemote(env), '');
 });
