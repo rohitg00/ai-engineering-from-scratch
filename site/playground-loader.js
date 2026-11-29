@@ -306,7 +306,7 @@
             layout: options.layout || 'dock',
             links: linksFor(item, options)
           }));
-          if (shared) shared.warm();
+          if (shared && !(item.jspi && shared.jspi === false)) shared.warm();
           return view;
         });
       });
