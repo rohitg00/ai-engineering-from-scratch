@@ -25,6 +25,7 @@ const MAP = {
       packages: ['numpy'],
       seconds: 2,
       support: ['data/points.json'],
+    url: '',
       practice: [{ title: 'Momentum step', href: '/practice/momentum' }],
     },
     [LOCAL]: { entry: 'main.py', files: [{ name: 'main.py', size: 5 }], run: 'local', reason: 'packages', needs: ['torch'] },
@@ -145,8 +146,9 @@ test('the lesson object carries the title, files, run facts, command, branch sou
     title: 'Optimization',
     files: [{ name: 'main.jl', language: 'julia' }, { name: 'optimizers.py', language: 'python' }],
     support: ['data/points.json'],
+    url: '',
     entry: 'optimizers.py',
-    run: { mode: 'browser', reason: '', packages: ['numpy'], seconds: 2, needs: [] },
+    run: { mode: 'browser', reason: '', packages: ['numpy'], seconds: 2, needs: [], jspi: false },
     command: 'python3 phases/01-math/08-optimization/code/optimizers.py',
     sourceUrl: 'https://github.com/learner/aiefs-fork/tree/feat%2Frun/phases/01-math/08-optimization/code',
   });

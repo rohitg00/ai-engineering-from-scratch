@@ -1,81 +1,776 @@
+import { createConsole } from './ui/console.js';
+import { copyText, h, icon, isMac, uid } from './ui/dom.js';
+import { createDraftStore, createPreferences } from './ui/drafts.js';
+import { createEditor } from './ui/editor.js';
+import { createPlot } from './ui/plot.js';
+import { fileCommand, languageName, listNames, localReason } from './ui/reasons.js';
+import { createRepl } from './ui/repl.js';
+import { createSignals } from './ui/signals.js';
+import { createSplit } from './ui/split.js';
+import { createTabs } from './ui/tabs.js';
+
 export { createRuntime } from './runtime/client.js';
 
+const SAVE_DELAY = 300;
+const COMPARE_DELAY = 250;
+const STOP_GUARD = 250;
+const RUN_LIMIT_MS = 120000;
+const TEXT_SUPPORT = /\.(?:py|json|jsonl|txt|md|csv|tsv|ya?ml|toml|ini|cfg|xml|html|sql)$/i;
+const FEEDBACK = 1600;
+const PYTHON_SIZE = 'about 6 MB';
+
+function formatDuration(ms, ticking) {
+  if (ms < 1000 && !ticking) return Math.round(ms) + ' ms';
+  const seconds = ms / 1000;
+  if (seconds < 60) return seconds.toFixed(ticking || seconds >= 10 ? 1 : 2) + ' s';
+  return Math.floor(seconds / 60) + ' min ' + String(Math.floor(seconds % 60)).padStart(2, '0') + ' s';
+}
+
+function spokenDuration(ms) {
+  return ms < 1000 ? Math.round(ms) + ' milliseconds' : (ms / 1000).toFixed(1) + ' seconds';
+}
+
+function textButton(label, onClick, className = 'pg-textbtn') {
+  return h('button.' + className, { type: 'button', onclick: onClick, text: label });
+}
+
+function copyButton(getText, label) {
+  const text = h('span', { text: label });
+  const button = h('button.pg-textbtn.pg-copy', { type: 'button' }, icon('copy'), text);
+  let timer = 0;
+  button.addEventListener('click', async () => {
+    const done = await copyText(getText());
+    text.textContent = done ? 'Copied' : 'Copy failed';
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      text.textContent = label;
+    }, FEEDBACK);
+  });
+  return button;
+}
+
+function commandBlock(command) {
+  return h('div.pg-cmd', null, h('code.pg-cmd-text', { text: command }), copyButton(() => command, 'Copy'));
+}
+
 export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock' }) {
-  const root = document.createElement('section');
-  root.className = 'pg';
-  root.dataset.layout = layout;
-  root.innerHTML =
-    '<header class="pg-bar"><span class="pg-file"></span><span class="pg-status" role="status"></span>' +
-    '<button type="button" class="pg-run">Run</button><button type="button" class="pg-stop" hidden>Stop</button></header>' +
-    '<textarea class="pg-editor" spellcheck="false" aria-label="Code"></textarea>' +
-    '<pre class="pg-console" aria-label="Output" tabindex="0"></pre>';
+  const needsJspi = Boolean(lesson.run.jspi && runtime && runtime.jspi === false);
+  if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'async' } };
+  const local = lesson.run.mode !== 'browser' || !runtime;
+  const supportNames = (lesson.support || []).filter(name => TEXT_SUPPORT.test(name));
+  const supportLoads = new Map();
+  const loadSupport = name => {
+    if (!supportLoads.has(name)) supportLoads.set(name, Promise.resolve().then(() => loadFile(name)).catch(failure => {
+      supportLoads.delete(name);
+      throw failure;
+    }));
+    return supportLoads.get(name);
+  };
+  const entry = lesson.entry || '';
+  const files = lesson.files.slice().sort((a, b) => Number(b.name === entry) - Number(a.name === entry));
+  const fileOf = name => files.find(file => file.name === name);
+  const isEditable = file => !local && file.language === 'python';
+  const pythonNames = files.filter(file => file.language === 'python').map(file => file.name);
+  const drafts = createDraftStore(storage, lesson.path);
+  const preferences = createPreferences(storage);
+  const runKey = isMac() ? 'Cmd+Enter' : 'Ctrl+Enter';
+  const canEvaluate = !local && typeof runtime.evaluate === 'function';
+
+  const original = new Map();
+  const loads = new Map();
+  const loadState = new Map();
+  const edited = new Set();
+  const unsaved = new Set();
+  const upstream = new Set();
+  const saveTimers = new Map();
+
+  let destroyed = false;
+  let mode = '';
+  let face = 'code';
+  let view = local ? 'local' : 'output';
+  let activeFile = files[0] ? files[0].name : '';
+  let running = false;
+  let runStarted = 0;
+  let hasRun = false;
+  let namespaceLive = false;
+  let loadFailed = false;
+  let clock = null;
+  let clockTimer = 0;
+  let undoState = null;
+  let compare = null;
+  let compareModule = null;
+  let compareLoading = null;
+  let compareTimer = 0;
+  let plotFrame = 0;
+  let plotVersion = -1;
+  let pythonSeen = preferences.get('python', false);
+
+  const ids = { code: uid('code'), log: uid('log'), plot: uid('plot'), compare: uid('compare'), local: uid('local'), hint: uid('hint') };
+
+  const root = h('section.pg', { 'data-layout': layout, 'data-run': 'idle', 'aria-label': 'Playground for ' + lesson.title });
+  const live = h('span.pg-sr', { role: 'status' });
+
+  const fileTabs = createTabs({ label: 'Files', className: 'pg-files', onSelect: name => selectFile(name, true) });
+  const viewTabs = createTabs({ label: 'Views', className: 'pg-views', onSelect: (id, { keyboard }) => selectView(id, { instant: keyboard, fromTab: true }) });
+
+  const runButton = h('button.pg-run', { type: 'button', title: 'Run ' + entry + ' (' + runKey + ')' }, h('span.pg-run-face', null, icon('play'), h('span', { text: 'Run' })));
+  const stopButton = h('button.pg-run.pg-run--stop', { type: 'button', hidden: true, title: 'Stop the program' }, h('span.pg-run-face', null, icon('stop'), h('span', { text: 'Stop' })));
+  const runSlot = h('div.pg-runslot', { hidden: local }, runButton, stopButton);
+
+  const notice = h('div.pg-notice', { hidden: true });
+  const codeState = h('div.pg-code-state');
+  const codeHost = h('div.pg-code', { id: ids.code, role: 'tabpanel' }, codeState);
+  const statusText = h('span.pg-status-text');
+  const hint = h('span.pg-status-hint', { id: ids.hint, text: 'Esc then Tab leaves the editor' });
+  const undoButton = textButton('Undo', () => undoReset());
+  const undoBox = h('span.pg-status-undo', { hidden: true }, h('span', { text: 'Reset to lesson code.' }), undoButton);
+  const resetButton = h('button.pg-textbtn', { type: 'button', hidden: true, 'aria-label': 'Reset to lesson code', onclick: () => resetFile(activeFile) },
+    h('span.pg-long', { text: 'Reset to lesson code' }), h('span.pg-short', { text: 'Reset' }));
+  const status = h('div.pg-status', null, statusText, hint, undoBox, resetButton);
+  const codeHead = h('div.pg-codehead', null, fileTabs.element, runSlot);
+  const codePane = h('section.pg-pane.pg-pane--code', { 'aria-label': 'Code' }, codeHead, notice, codeHost, status);
+
+  const readoutLabel = h('span.pg-readout-label');
+  const readoutTime = h('span.pg-readout-time');
+  const readout = h('div.pg-readout', { 'aria-hidden': 'true', 'data-kind': 'quiet' }, readoutLabel, readoutTime);
+  const wrapButton = h('button.pg-iconbtn', { type: 'button', 'aria-pressed': 'false', 'aria-label': 'Wrap long lines', title: 'Wrap long lines', onclick: () => setWrap(wrapButton.getAttribute('aria-pressed') !== 'true') }, icon('wrap'));
+  const copyOutput = h('button.pg-iconbtn', { type: 'button', 'aria-label': 'Copy all output', title: 'Copy all output' }, icon('copy'));
+  const clearOutput = h('button.pg-iconbtn', { type: 'button', 'aria-label': 'Clear output', title: 'Clear output', onclick: () => clearLog() }, icon('clear'));
+  const actions = h('div.pg-actions', { hidden: local }, wrapButton, copyOutput, clearOutput);
+  const meta = h('div.pg-meta', null, actions, readout);
+  const outHead = h('div.pg-outhead', null, viewTabs.element, meta);
+  const runline = h('div.pg-runline', { 'aria-hidden': 'true' }, h('span'));
+  const outBody = h('div.pg-out');
+  const outPane = h('section.pg-pane.pg-pane--out', { 'aria-label': local ? 'How to run this lesson' : 'Output' }, outHead, runline, outBody);
+
+  const divider = h('div.pg-divider', { role: 'separator', tabindex: '0', 'aria-label': 'Resize code and output', 'aria-controls': ids.code, 'aria-valuemin': '0', 'aria-valuemax': '100' });
+  const top = h('div.pg-top');
+  const work = h('div.pg-work', null, top, codePane, divider, outPane);
+
+  if (layout === 'page') {
+    root.append(h('header.pg-head', null,
+      lesson.url ? h('a.pg-back', { href: lesson.url }, icon('back'), h('span', { text: 'Lesson' })) : null,
+      h('h1.pg-title', { text: lesson.title }),
+      lesson.sourceUrl ? h('a.pg-source', { href: lesson.sourceUrl, target: '_blank', rel: 'noopener' }, h('span', { text: 'Source' }), icon('out')) : null,
+    ));
+  }
+  root.append(work, live);
   container.appendChild(root);
 
-  const editor = root.querySelector('.pg-editor');
-  const output = root.querySelector('.pg-console');
-  const status = root.querySelector('.pg-status');
-  const runButton = root.querySelector('.pg-run');
-  const stopButton = root.querySelector('.pg-stop');
-  const texts = new Map();
-  let destroyed = false;
+  const signals = createSignals();
+  const plot = local ? null : createPlot();
+  const log = local ? null : createConsole({
+    files: pythonNames,
+    onOpen: (name, line) => openAt(name, line),
+    onLine(text) {
+      signals.push(text);
+      schedulePlot();
+    },
+  });
+  const repl = canEvaluate ? createRepl({ onSubmit: source => evaluate(source) }) : null;
+  const compareHost = h('div.pg-compare', { id: ids.compare, role: 'tabpanel', tabindex: '0', hidden: true });
 
-  root.querySelector('.pg-file').textContent = lesson.entry || '';
-
-  function setStatus(text) {
-    status.textContent = text;
-  }
-
-  function append(stream, text) {
-    const node = document.createElement('span');
-    if (stream === 'stderr') node.className = 'pg-err';
-    node.textContent = text;
-    output.appendChild(node);
-    output.scrollTop = output.scrollHeight;
-  }
-
-  const ready = Promise.all(lesson.files.filter(file => file.language === 'python').map(file =>
-    loadFile(file.name).then(text => texts.set(file.name, text)),
-  )).then(() => {
-    if (destroyed) return;
-    editor.value = texts.get(lesson.entry) || '';
-    if (lesson.run.mode !== 'browser') {
-      runButton.disabled = true;
-      setStatus('Runs on your computer: ' + lesson.command);
-    }
+  const editor = createEditor({
+    parent: codeHost,
+    tooltipParent: root,
+    describedBy: ids.hint,
+    onRun: () => run(),
+    onChange: (name, text) => handleChange(name, text),
   });
 
-  async function run() {
-    if (!runtime || lesson.run.mode !== 'browser') return;
-    await ready;
-    texts.set(lesson.entry, editor.value);
-    output.textContent = '';
-    runButton.hidden = true;
-    stopButton.hidden = false;
-    const files = Array.from(texts, ([path, text]) => ({ path, text }));
-    const result = await runtime.run({ lessonPath: lesson.path, files, entry: lesson.entry }, { onOutput: append });
-    runButton.hidden = false;
-    stopButton.hidden = true;
-    setStatus(result.status === 'ok' ? 'Exit ' + result.exitCode + ' in ' + result.ms + ' ms' : result.status);
+  const split = createSplit({ divider, work, preferences, defaults: { wide: local ? 0.6 : 0.5, stack: 0.55 } });
+
+  function announce(text) {
+    live.textContent = text;
+  }
+
+  function prose(text, className = 'pg-prose') {
+    return h('p.' + className, { text });
+  }
+
+  function setReadout(kind, label, time = '') {
+    readout.dataset.kind = kind;
+    readoutLabel.textContent = label;
+    readoutTime.textContent = time;
+  }
+
+  function startClock() {
+    stopClock();
+    clock = performance.now();
+    readoutTime.textContent = formatDuration(0, true);
+    clockTimer = setInterval(() => {
+      readoutTime.textContent = formatDuration(performance.now() - clock, true);
+    }, 100);
+  }
+
+  function stopClock() {
+    clearInterval(clockTimer);
+    clockTimer = 0;
+    return clock === null ? 0 : performance.now() - clock;
+  }
+
+  function idleNote() {
+    const lines = [prose('Output appears here. Press ' + runKey + ' to run ' + entry + '.')];
+    const extra = [];
+    if (runtime.state === 'booting' && !pythonSeen) extra.push('Python is downloading now, ' + PYTHON_SIZE + '. This happens once. After that it starts from the browser cache.');
+    else if (runtime.state === 'idle' && !pythonSeen) extra.push('Python downloads on the first run, ' + PYTHON_SIZE + '. After that it starts from the browser cache.');
+    const packages = lesson.run.packages || [];
+    if (packages.length) extra.push('This lesson also loads ' + listNames(packages) + '.');
+    if (lesson.run.seconds >= 5) extra.push('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds.');
+    if (extra.length) lines.push(prose(extra.join(' '), 'pg-prose.pg-prose--soft'));
+    return lines;
+  }
+
+  function showIdleNote() {
+    if (log && !hasRun && !running) log.setNote(...idleNote());
+  }
+
+  function renderStatus() {
+    const file = fileOf(activeFile);
+    const ready = file && loadState.get(file.name) === 'ready';
+    let text = '';
+    if (ready && !isEditable(file)) text = languageName(file.language) + ', read-only';
+    else if (ready && !edited.has(file.name)) text = 'Python';
+    else if (ready && unsaved.has(file.name)) text = drafts.available ? 'Edited, not saved. Browser storage is full or blocked.' : 'Edited, not saved';
+    else if (ready) text = 'Edited, saved in this browser';
+    statusText.textContent = text;
+    const showUndo = Boolean(undoState && undoState.name === activeFile);
+    undoBox.hidden = !showUndo;
+    resetButton.hidden = showUndo || !(ready && isEditable(file) && edited.has(file.name));
+  }
+
+  function renderNotice() {
+    const file = fileOf(activeFile);
+    const nodes = [];
+    if (file && upstream.has(file.name)) {
+      nodes.push(
+        prose('The lesson code changed after you saved this draft.', 'pg-notice-text'),
+        h('div.pg-notice-actions', null,
+          textButton('Compare with lesson code', () => selectView('compare')),
+          textButton('Keep my draft', () => keepDraft(file.name)),
+          textButton('Use lesson code', () => resetFile(file.name)),
+        ),
+      );
+    } else if (file && file.language !== 'python' && loadState.get(file.name) === 'ready' && (entry || file !== files[0])) {
+      const command = fileCommand(lesson, file);
+      nodes.push(prose(file.name + ' is ' + languageName(file.language) + '. It does not run in the browser.' + (command ? ' To run it on your computer:' : ''), 'pg-notice-text'));
+      if (command) nodes.push(commandBlock(command));
+    }
+    notice.replaceChildren(...nodes);
+    notice.hidden = !nodes.length;
+  }
+
+  function renderCodeState() {
+    const name = activeFile;
+    const state = loadState.get(name);
+    codeState.hidden = state === 'ready';
+    if (state === 'ready') return;
+    if (state === 'failed') {
+      codeState.replaceChildren(
+        prose('Could not load ' + name + '. Check your connection, then try again.'),
+        textButton('Try again', () => {
+          load(name).catch(() => {});
+          renderCodeState();
+        }, 'pg-textbtn.pg-textbtn--solid'),
+      );
+    } else codeState.replaceChildren(prose('Loading ' + name, 'pg-code-loading'));
+  }
+
+  function renderFile() {
+    if (loadState.get(activeFile) === 'ready') editor.show(activeFile);
+    renderCodeState();
+    renderStatus();
+    renderNotice();
+  }
+
+  function updateCompareTab() {
+    if (local) return;
+    viewTabs.show('compare', edited.size > 0 || view === 'compare');
+  }
+
+  function setEdited(name, on) {
+    if (on === edited.has(name)) return;
+    if (on) edited.add(name);
+    else edited.delete(name);
+    fileTabs.mark(name, on, 'edited');
+    updateCompareTab();
+  }
+
+  function save(name) {
+    clearTimeout(saveTimers.get(name));
+    saveTimers.delete(name);
+    if (!original.has(name)) return;
+    const stored = drafts.save(name, editor.text(name), original.get(name));
+    const failed = !stored && edited.has(name);
+    if (failed === unsaved.has(name)) return;
+    if (failed) unsaved.add(name);
+    else unsaved.delete(name);
+    if (name === activeFile) renderStatus();
+  }
+
+  function flushSaves() {
+    for (const name of Array.from(saveTimers.keys())) save(name);
+  }
+
+  function handleChange(name, text) {
+    setEdited(name, text !== original.get(name));
+    clearTimeout(saveTimers.get(name));
+    saveTimers.set(name, setTimeout(() => save(name), SAVE_DELAY));
+    if (undoState) undoState = null;
+    if (hasRun && !running) root.dataset.stale = 'true';
+    renderStatus();
+    if (view === 'compare') scheduleCompare();
+  }
+
+  function resetFile(name) {
+    const previous = editor.text(name);
+    editor.replace(name, original.get(name));
+    if (upstream.delete(name)) renderNotice();
+    undoState = { name, text: previous };
+    renderStatus();
+    announce('Reset to lesson code.');
+    undoButton.focus();
+  }
+
+  function undoReset() {
+    if (!undoState) return;
+    const { name, text } = undoState;
+    editor.replace(name, text);
+    editor.focus();
+    announce('Your code is back.');
+  }
+
+  function keepDraft(name) {
+    upstream.delete(name);
+    save(name);
+    renderNotice();
+    editor.focus();
+  }
+
+  function load(name) {
+    if (loads.has(name)) return loads.get(name);
+    loadState.set(name, 'loading');
+    const promise = Promise.resolve().then(() => loadFile(name)).then(text => {
+      if (destroyed) return;
+      const file = fileOf(name);
+      original.set(name, text);
+      let initial = text;
+      const draft = isEditable(file) ? drafts.load(name, text) : null;
+      if (draft) {
+        initial = draft.text;
+        if (draft.upstreamChanged) upstream.add(name);
+      }
+      editor.open({ name, text: initial, language: file.language, readOnly: !isEditable(file) });
+      loadState.set(name, 'ready');
+      if (draft) setEdited(name, true);
+      if (name === activeFile) renderFile();
+    }, error => {
+      if (destroyed) return;
+      loads.delete(name);
+      loadState.set(name, 'failed');
+      if (name === activeFile) renderFile();
+      throw error;
+    });
+    loads.set(name, promise);
+    return promise;
+  }
+
+  function selectFile(name, fromTab = false) {
+    if (!fileOf(name)) return;
+    activeFile = name;
+    if (!fromTab) fileTabs.select(name, { instant: true });
+    codeHost.setAttribute('aria-labelledby', tabIds.get(name));
+    if (!loads.has(name)) load(name).catch(() => {});
+    renderFile();
+    if (view === 'compare') showCompare();
+  }
+
+  function openAt(name, line) {
+    if (!fileOf(name)) return;
+    if (mode === 'tabs') selectView('code', { instant: true });
+    selectFile(name);
+    load(name).then(() => editor.reveal(name, line), () => {});
+  }
+
+  function setWrap(on) {
+    wrapButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+    log.setWrap(on);
+    preferences.set('wrap', on);
+  }
+
+  function clearLog() {
+    log.clear();
+    signals.reset();
+    refreshPlot();
+    log.setNote(prose('Output cleared.'));
+    announce('Output cleared.');
+  }
+
+  function refreshPlot() {
+    plotFrame = 0;
+    if (!plot || plotVersion === signals.version) return;
+    plotVersion = signals.version;
+    const series = signals.series();
+    viewTabs.show('plot', series.length > 0 || view === 'plot');
+    if (view === 'plot') plot.update(series);
+  }
+
+  function schedulePlot() {
+    if (!plotFrame) plotFrame = requestAnimationFrame(refreshPlot);
+  }
+
+  function renderCompareMessage(...nodes) {
+    if (compare) {
+      compare.destroy();
+      compare = null;
+    }
+    compareHost.replaceChildren(...nodes);
+  }
+
+  function showCompare() {
+    const file = fileOf(activeFile);
+    if (!file || !isEditable(file)) {
+      renderCompareMessage(prose(activeFile + ' is read-only. Open a Python file to compare your edits.'));
+      return;
+    }
+    if (!edited.has(file.name)) {
+      renderCompareMessage(prose(file.name + ' matches the lesson code.'));
+      return;
+    }
+    if (!compareModule) {
+      if (compareLoading) return;
+      compareHost.replaceChildren(prose('Loading the compare view.', 'pg-prose.pg-prose--soft'));
+      compareLoading = import('./ui/compare.js').then(module => {
+        compareModule = module;
+        if (!destroyed && view === 'compare') showCompare();
+      }, () => {
+        compareLoading = null;
+        if (destroyed) return;
+        compareHost.replaceChildren(prose('The compare view did not load. Check your connection, then try again.'), textButton('Try again', () => showCompare(), 'pg-textbtn.pg-textbtn--solid'));
+      });
+      return;
+    }
+    if (!compare) {
+      compareHost.replaceChildren();
+      compare = compareModule.createCompare(compareHost);
+    }
+    compare.update({ name: file.name, before: original.get(file.name), after: editor.text(file.name) });
+  }
+
+  function scheduleCompare() {
+    clearTimeout(compareTimer);
+    compareTimer = setTimeout(showCompare, COMPARE_DELAY);
+  }
+
+  function updateRepl() {
+    if (!repl) return;
+    repl.show(view === 'output');
+    const usable = namespaceLive && !running;
+    repl.setState(usable, usable ? 'Type Python. Enter runs it.' : running ? 'This prompt is ready when the run ends.' : hasRun ? 'Run the file again to use this prompt.' : 'Run the file. Then type Python here.');
+  }
+
+  function selectView(id, { instant = false, fromTab = false } = {}) {
+    if (id === 'code') face = 'code';
+    else {
+      face = 'out';
+      view = id;
+    }
+    root.dataset.face = face;
+    root.dataset.view = view;
+    if (!fromTab) viewTabs.select(mode === 'tabs' && face === 'code' ? 'code' : view, { instant });
+    if (!local) {
+      log.element.hidden = view !== 'output';
+      plot.element.hidden = view !== 'plot';
+      compareHost.hidden = view !== 'compare';
+      actions.dataset.idle = view === 'output' ? 'false' : 'true';
+      if (view === 'plot') {
+        plotVersion = -1;
+        refreshPlot();
+      }
+      if (view === 'compare') showCompare();
+      viewTabs.show('plot', signals.series().length > 0 || view === 'plot');
+      updateCompareTab();
+      updateRepl();
+    }
+  }
+
+  function applyMode() {
+    const next = getComputedStyle(work).getPropertyValue('--pg-mode').trim() || 'wide';
+    if (next === mode) return;
+    mode = next;
+    if (mode === 'tabs') top.append(viewTabs.element, runSlot);
+    else {
+      outHead.prepend(viewTabs.element);
+      codeHead.append(runSlot);
+    }
+    viewTabs.show('code', mode === 'tabs');
+    split.orient(mode);
+    selectView(mode === 'tabs' && face === 'code' ? 'code' : view, { instant: true });
+    fileTabs.place(true);
+  }
+
+  function setRunning(on) {
+    running = on;
+    runButton.hidden = on;
+    stopButton.hidden = !on;
+    updateRepl();
+  }
+
+  function failRuntime(detail) {
+    loadFailed = true;
+    stopClock();
+    setReadout('error', 'Python did not load');
+    root.dataset.run = 'error';
+    if (!log) return;
+    const nodes = [prose('Python did not load. Check your connection, then press Run to try again.')];
+    if (detail) nodes.push(h('p.pg-detail', { text: detail }));
+    if (log.lineCount) log.setEnd(...nodes);
+    else log.setNote(...nodes);
+    announce('Python did not load.');
+  }
+
+  function finish(result) {
+    log.settle();
+    refreshPlot();
+    const measured = stopClock();
+    const ms = result.ms || measured;
+    setRunning(false);
+    hasRun = true;
+    namespaceLive = runtime.state === 'ready' && result.status !== 'stopped';
+    const time = formatDuration(ms, false);
+    const endNotes = [];
+    let spoken = '';
+    if (result.status === 'ok') {
+      setReadout('ok', 'Exit ' + result.exitCode, time);
+      root.dataset.run = 'ok';
+      spoken = 'Finished. Exit code ' + result.exitCode + ' in ' + spokenDuration(ms) + '. ' + log.lineCount + ' lines of output.';
+      if (!log.lineCount) log.setNote(prose('The program ended with no output.'));
+    } else if (result.status === 'stopped') {
+      setReadout('warn', 'Stopped', time);
+      root.dataset.run = 'stopped';
+      spoken = 'Stopped after ' + spokenDuration(ms) + '.';
+      const text = 'Stopped. Python starts again on the next run.';
+      if (log.lineCount) endNotes.push(prose(text, 'pg-prose.pg-prose--soft'));
+      else log.setNote(prose(text));
+    } else if (result.status === 'timeout') {
+      setReadout('error', 'Timed out', time);
+      root.dataset.run = 'error';
+      spoken = 'The program passed the time limit and was stopped.';
+      endNotes.push(prose('The program passed the time limit of the browser and was stopped. To run all of it, use your computer:', 'pg-prose.pg-prose--soft'), commandBlock(lesson.command));
+    } else if (loadFailed || (result.error && result.error.type === 'LoadError')) {
+      failRuntime(result.error ? result.error.message : '');
+    } else {
+      const error = result.error;
+      setReadout('error', 'Exit ' + result.exitCode, time);
+      root.dataset.run = 'error';
+      if (error && !error.traceback && error.message) log.write('stderr', (error.type ? error.type + ': ' : '') + error.message + '\n');
+      const summary = error ? (error.type ? error.type + ': ' : '') + error.message : 'The program stopped with an error.';
+      spoken = 'The program stopped with an error. ' + summary;
+      if (error && error.file && error.line && fileOf(error.file) && loadState.get(error.file) === 'ready') {
+        selectFile(error.file);
+        editor.setError(error.file, error.line, summary);
+        viewTabs.mark('code', true, 'an error line is marked');
+        spoken += ' Line ' + error.line + ' of ' + error.file + ' is marked.';
+      }
+      log.settle();
+    }
+    if (result.truncated) endNotes.push(prose('The output was cut here. The program printed more than the console keeps.', 'pg-prose.pg-prose--soft'));
+    if (endNotes.length) log.setEnd(...endNotes);
+    if (spoken) announce(spoken);
+    updateRepl();
     root.dispatchEvent(new CustomEvent('playground:run', { bubbles: true, detail: { path: lesson.path, status: result.status, exitCode: result.exitCode, ms: result.ms } }));
   }
 
-  runButton.addEventListener('click', run);
-  stopButton.addEventListener('click', () => runtime && runtime.stop());
+  async function run() {
+    if (local || running || destroyed) return;
+    setRunning(true);
+    runStarted = performance.now();
+    loadFailed = false;
+    namespaceLive = false;
+    delete root.dataset.stale;
+    root.dataset.run = 'busy';
+    editor.clearErrors();
+    viewTabs.mark('code', false);
+    log.clear();
+    signals.reset();
+    refreshPlot();
+    if (view === 'compare' || (mode === 'tabs' && face === 'code')) selectView(view === 'compare' ? 'output' : view, { instant: true });
+    if (runtime.state === 'ready') setReadout('busy', 'Starting');
+    else setReadout('busy', 'Loading Python');
+    startClock();
+    if (runtime.state !== 'ready') log.setNote(prose(pythonSeen ? 'Python is starting.' : 'Python is downloading, ' + PYTHON_SIZE + '. This happens once. After that it starts from the browser cache.', 'pg-prose.pg-prose--soft'));
+    else log.setNote();
+    announce('Running ' + entry + '.');
+    let supportTexts = [];
+    try {
+      await Promise.all(pythonNames.map(load));
+      supportTexts = await Promise.all(supportNames.map(loadSupport));
+    } catch (_) {
+      stopClock();
+      setRunning(false);
+      root.dataset.run = 'error';
+      setReadout('error', 'Files did not load');
+      log.setNote(prose('The lesson files did not load, so there is nothing to run. Check your connection, then press Run.'));
+      announce('The lesson files did not load.');
+      return;
+    }
+    if (destroyed || !running) return;
+    const sources = pythonNames.map(name => ({ path: name, text: editor.text(name) })).concat(supportNames.map((name, index) => ({ path: name, text: supportTexts[index] })));
+    let result;
+    try {
+      result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), limitMs: RUN_LIMIT_MS });
+      if (result && result.error && result.error.hint) log.write('stderr', result.error.hint + '\n');
+    } catch (failure) {
+      result = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'RuntimeError', message: String(failure && failure.message || failure), file: '', line: 0, traceback: '' } };
+    }
+    if (!destroyed) finish(result);
+  }
+
+  function stop() {
+    if (!running || performance.now() - runStarted < STOP_GUARD) return;
+    runtime.stop();
+  }
+
+  async function evaluate(source) {
+    log.setEnd();
+    log.write('echo', source.split('\n').map((line, index) => (index ? '... ' : '>>> ') + line).join('\n') + '\n');
+    let printed = false;
+    try {
+      const result = await runtime.evaluate(source, {
+        onOutput(stream, text) {
+          printed = true;
+          log.write(stream, text);
+        },
+      });
+      const error = result && result.error;
+      if (error && !printed) log.write('stderr', (error.traceback || (error.type ? error.type + ': ' : '') + error.message) + '\n');
+    } catch (failure) {
+      log.write('stderr', String(failure && failure.message || failure) + '\n');
+    }
+    namespaceLive = runtime.state === 'ready';
+    updateRepl();
+    schedulePlot();
+  }
+
+  function buildLocalPanel() {
+    const command = entry ? lesson.command : fileCommand(lesson, files[0] || { language: '', name: '' });
+    return h('div.pg-local', { id: ids.local, role: 'tabpanel', tabindex: '0' },
+      prose(localReason(lesson.run)),
+      command ? prose('To run it, open a terminal in your copy of the repository and use this command:') : null,
+      command ? commandBlock(command) : null,
+      lesson.sourceUrl ? h('p.pg-prose', null, h('a.pg-link', { href: lesson.sourceUrl, target: '_blank', rel: 'noopener' }, h('span', { text: 'Open the code folder on GitHub' }), icon('out'))) : null,
+    );
+  }
+
+  const tabIds = new Map();
+  for (const file of files) {
+    const tabId = uid('file');
+    tabIds.set(file.name, tabId);
+    fileTabs.add(file.name, { text: file.name, tabId, controls: ids.code, title: file.name === entry ? file.name + ' runs when you press Run' : file.name });
+  }
+  const viewTabIds = { code: uid('view'), main: uid('view'), plot: uid('view'), compare: uid('view') };
+  viewTabs.add('code', { text: 'Code', tabId: viewTabIds.code, controls: ids.code });
+  if (local) {
+    viewTabs.add('local', { text: 'How to run', tabId: viewTabIds.main, controls: ids.local });
+    const panel = buildLocalPanel();
+    panel.setAttribute('aria-labelledby', viewTabIds.main);
+    outBody.append(panel);
+    setReadout('quiet', 'Runs on your computer');
+  } else {
+    viewTabs.add('output', { text: 'Output', tabId: viewTabIds.main, controls: ids.log });
+    viewTabs.add('plot', { text: 'Plot', tabId: viewTabIds.plot, controls: ids.plot, title: 'Plot the numbers the program prints' });
+    viewTabs.add('compare', { text: 'Compare', tabId: viewTabIds.compare, controls: ids.compare, title: 'Compare with lesson code' });
+    viewTabs.show('plot', false);
+    viewTabs.show('compare', false);
+    log.element.id = ids.log;
+    log.element.setAttribute('role', 'tabpanel');
+    log.element.setAttribute('aria-labelledby', viewTabIds.main);
+    plot.element.id = ids.plot;
+    plot.element.setAttribute('role', 'tabpanel');
+    plot.element.setAttribute('aria-labelledby', viewTabIds.plot);
+    plot.element.hidden = true;
+    compareHost.setAttribute('aria-labelledby', viewTabIds.compare);
+    outBody.append(log.element, plot.element, compareHost);
+    if (repl) outPane.append(repl.element);
+    setWrap(preferences.get('wrap', false));
+    setReadout('quiet', runtime.state === 'ready' ? 'Ready' : runtime.state === 'booting' ? 'Loading Python' : '');
+    showIdleNote();
+    runButton.addEventListener('click', run);
+    stopButton.addEventListener('click', stop);
+    copyOutput.addEventListener('click', async () => {
+      const done = await copyText(log.text());
+      copyOutput.replaceChildren(icon(done ? 'check' : 'copy'));
+      announce(done ? 'Output copied.' : 'The output was not copied.');
+      setTimeout(() => copyOutput.replaceChildren(icon('copy')), FEEDBACK);
+    });
+  }
+
+  root.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.key !== 'Enter' || !(event.metaKey || event.ctrlKey)) return;
+    event.preventDefault();
+    run();
+  });
+
+  const onPageHide = () => flushSaves();
+  window.addEventListener('pagehide', onPageHide);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(applyMode) : null;
+  if (observer) observer.observe(root);
+
+  applyMode();
+  if (activeFile) selectFile(activeFile);
+  for (const name of pythonNames) load(name).catch(() => {});
 
   return {
     destroy() {
+      if (destroyed) return;
+      flushSaves();
       destroyed = true;
+      window.removeEventListener('pagehide', onPageHide);
+      if (observer) observer.disconnect();
+      stopClock();
+      clearTimeout(compareTimer);
+      if (plotFrame) cancelAnimationFrame(plotFrame);
       if (runtime) runtime.stop();
+      if (compare) compare.destroy();
+      if (log) log.destroy();
+      if (plot) plot.destroy();
+      fileTabs.destroy();
+      viewTabs.destroy();
+      editor.destroy();
       root.remove();
     },
     focus() {
       editor.focus();
     },
     status(event) {
-      if (event.phase === 'runtime') setStatus('Loading Python');
-      else if (event.phase === 'packages') setStatus('Loading ' + event.detail);
-      else if (event.phase === 'running') setStatus('Running');
-      else if (event.phase === 'failed') setStatus(event.detail || 'The runtime did not load');
+      if (destroyed || local || !event) return;
+      if (event.phase === 'ready') {
+        if (!pythonSeen) {
+          pythonSeen = true;
+          preferences.set('python', true);
+        }
+        if (!running) {
+          if (!hasRun) setReadout('quiet', 'Ready');
+          showIdleNote();
+        }
+      } else if (event.phase === 'runtime') {
+        if (running) setReadout('busy', 'Loading Python', readoutTime.textContent);
+        else if (!hasRun) setReadout('quiet', 'Loading Python');
+        showIdleNote();
+      } else if (event.phase === 'packages') {
+        if (!running) return;
+        setReadout('busy', 'Loading ' + (event.detail || 'packages'), readoutTime.textContent);
+        log.setNote(prose('Loading ' + (event.detail || 'packages') + '.', 'pg-prose.pg-prose--soft'));
+      } else if (event.phase === 'running') {
+        if (!running) return;
+        setReadout('busy', 'Running');
+        startClock();
+        if (lesson.run.seconds >= 5) log.setNote(prose('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds. Output appears when the program prints it.', 'pg-prose.pg-prose--soft'));
+        else log.setNote();
+      } else if (event.phase === 'failed') {
+        if (running) loadFailed = true;
+        else failRuntime(event.detail || '');
+      }
     },
   };
 }

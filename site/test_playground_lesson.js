@@ -184,7 +184,7 @@ test('the full screen page uses the loader, stays out of search and links back t
   assert.match(page, /<meta name="robots" content="noindex">/);
   assert.match(page, /<script src="playground-loader\.js\?v=[0-9a-z]+"><\/script>/);
   assert.doesNotMatch(page, /playground\/dist|import\(|type="module"/);
-  assert.match(page, /playground\.open\(main, path, \{ title: loaded\[1\], layout: 'page' \}\)/);
+  assert.match(page, /playground\.open\(main, path, \{ title: loaded\[1\], layout: 'page', url: lessonUrl \}\)/);
   assert.match(page, /'\?path=' \+ encodeURIComponent\(path\) \+ '&playground=1'/);
   assert.match(page, /window\.AIFSProgress\.setCheckpoint\(path, 'ran', true\)/);
   assert.match(fs.readFileSync(path.join(__dirname, 'header.js'), 'utf8'), /\|highlights\|playground\|/);

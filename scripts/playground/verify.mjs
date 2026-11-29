@@ -78,7 +78,7 @@ function inventory(root, only = null) {
   const items = [];
   for (const lesson of lessons) {
     if (only && !only.test(lesson)) continue;
-    const files = codeFiles(root, lesson);
+    const files = codeFiles(root, lesson).map(file => file.name);
     if (!files.length) continue;
     const own = lesson.split('/').pop();
     const python = files.filter(name => name.endsWith('.py'));
@@ -87,7 +87,7 @@ function inventory(root, only = null) {
     const sources = payload.map(file => file.text).join('\n');
     const local = new Set(walk(code).map(full => path.basename(full, '.py')));
     const siblings = [...new Set([...sources.matchAll(/["'](\d\d-[a-z0-9-]+)["']/g)].map(match => match[1]))].filter(slug => slug !== own && slugs.has(slug));
-    items.push({ lesson, files, entry: entryOf(files), payload, sources, local, siblings });
+    items.push({ lesson, files, entry: entryOf(files.map(name => ({ name }))), payload, sources, local, siblings });
   }
   return items;
 }

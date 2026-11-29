@@ -250,13 +250,15 @@
           return { name: entry.name, language: languageOf(map, entry.name) };
         }),
         support: item.support || [],
+        url: options.url || '',
         entry: item.entry || '',
         run: {
           mode: item.run,
           reason: item.reason || '',
           packages: item.packages || [],
           seconds: item.seconds || 0,
-          needs: item.needs || []
+          needs: item.needs || [],
+          jspi: !!item.jspi
         },
         command: options.command || (file ? repoRootCommand(file, lessonPath + '/code/' + file) : ''),
         sourceUrl: options.sourceUrl || sourceUrl(lessonPath)

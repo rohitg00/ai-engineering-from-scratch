@@ -20,6 +20,18 @@ const ENTRIES = [
   { asset: 'style', in: path.join(PLAYGROUND, 'playground.css'), out: 'playground', ext: '.css' },
 ];
 
+const COMPARE_STUBS = path.join(PLAYGROUND, 'src', 'ui', 'compare');
+const UNBUNDLED = path.join(COMPARE_STUBS, 'unbundled.js');
+const COMPARE_ALIAS = {
+  'shiki/langs': path.join(COMPARE_STUBS, 'langs.js'),
+  'shiki/wasm': UNBUNDLED,
+  'shiki/engine/oniguruma': UNBUNDLED,
+  '@pierre/highlights': UNBUNDLED,
+  '@pierre/highlights/themes/loader': UNBUNDLED,
+  '@pierre/theming/themes': UNBUNDLED,
+  '@pierre/patches': UNBUNDLED,
+};
+
 const ESBUILD_OPTIONS = {
   bundle: true,
   format: 'esm',
@@ -30,7 +42,7 @@ const ESBUILD_OPTIONS = {
   sourcemap: false,
   logLevel: 'warning',
   loader: { '.py': 'text' },
-  alias: {},
+  alias: COMPARE_ALIAS,
   entryNames: '[name]-[hash]',
   chunkNames: 'chunks/[name]-[hash]',
   assetNames: 'assets/[name]-[hash]',
@@ -117,6 +129,7 @@ function buildMap(root = REPO_ROOT, { practice = {} } = {}) {
       item.run = 'browser';
       if (known.packages && known.packages.length) item.packages = known.packages;
       if (known.seconds) item.seconds = known.seconds;
+      if (known.jspi) item.jspi = true;
       const support = supportFiles(root, lesson, files);
       if (support.length) item.support = support;
     } else {
