@@ -163,14 +163,14 @@ export function classify(item, result = null, stderr = '') {
 export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs = 120_000, onProgress = () => {} } = {}) {
   const items = inventory(root, only);
   const runnable = items.filter(item => item.entry);
-  const scanner = await createNodeRuntime();
+  const scanner = createNodeRuntime();
   const modules = await scanImports(scanner, items);
   if (modules.length) await scanner.evaluate('def download():\n' + modules.map(name => '    import ' + name).join('\n'));
   scanner.dispose();
   const outcomes = new Map();
   let next = 0;
   const workers = Array.from({ length: Math.min(pool, runnable.length) }, async () => {
-    const runtime = await createNodeRuntime();
+    const runtime = createNodeRuntime();
     while (next < runnable.length) {
       const item = runnable[next++];
       let stderr = '';

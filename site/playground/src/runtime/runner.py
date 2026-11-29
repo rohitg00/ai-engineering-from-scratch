@@ -10,6 +10,7 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 import traceback
 import types
 import warnings
@@ -25,6 +26,8 @@ HINTS = {
 }
 NETWORK_FILES = ("/socket.py", "/ssl.py", "/urllib/request.py", "/http/client.py", "/urllib3/", "/requests/", "/httpx/", "/httpcore/", "/aiohttp/", "/pyodide/http")
 PROCESS_FILES = ("/subprocess.py", "/multiprocessing/", "/concurrent/futures/process.py")
+IMAGES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml"}
+IMAGE_LIMIT = 5_000_000
 
 figure_sink = None
 _base = {}
@@ -72,6 +75,12 @@ def show(*args, **kwargs):
     _send_figures()
 
 
+def _send_image(mime, data, name):
+    _flush()
+    if figure_sink is not None:
+        figure_sink(mime, f"data:{mime};base64," + base64.b64encode(data).decode("ascii"), name)
+
+
 def _send_figures():
     pyplot = sys.modules.get("matplotlib.pyplot")
     if pyplot is None:
@@ -79,10 +88,21 @@ def _send_figures():
     for number in pyplot.get_fignums():
         buffer = io.BytesIO()
         pyplot.figure(number).savefig(buffer, format="png")
-        _flush()
-        if figure_sink is not None:
-            figure_sink("image/png", "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii"))
+        _send_image("image/png", buffer.getvalue(), f"Figure {number}")
     pyplot.close("all")
+
+
+def _send_saved_images(directory, since):
+    if not _is_lesson_file(directory):
+        return
+    for folder in (directory, os.path.join(os.path.dirname(directory), "outputs")):
+        for root, _, names in os.walk(folder):
+            for name in sorted(names):
+                path = os.path.join(root, name)
+                mime = IMAGES.get(os.path.splitext(name)[1].lower())
+                if mime and os.path.getmtime(path) >= since and os.path.getsize(path) <= IMAGE_LIMIT:
+                    with open(path, "rb") as handle:
+                        _send_image(mime, handle.read(), os.path.relpath(path, directory))
 
 
 def _flush():
@@ -304,6 +324,7 @@ def _blocked(result):
 
 def _execute(code, namespace, directory):
     _session["blocked"] = set()
+    started = time.time()
     try:
         exec(code(), namespace)
         result = {"status": "ok", "exitCode": 0, "error": None}
@@ -315,6 +336,7 @@ def _execute(code, namespace, directory):
     _flush()
     try:
         _send_figures()
+        _send_saved_images(directory, started)
     except Exception as error:
         print(f"The figures could not be drawn: {error}", file=sys.stderr)
         _flush()

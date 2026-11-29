@@ -180,10 +180,10 @@ export function createEngine({ load, runner, post, now = () => performance.now()
       pyodide.FS.writeFile(HOME + '/playground_runner.py', runner);
       pyodide.runPython('import sys\nsys.path.insert(0, "' + HOME + '")\nimport playground_runner');
       const api = pyodide.pyimport('playground_runner');
-      api.figure_sink = (mime, dataUrl) => {
+      api.figure_sink = (mime, dataUrl, name) => {
         if (!job) return;
         job.flush();
-        post({ type: 'figure', id: job.id, mime, dataUrl });
+        post({ type: 'figure', id: job.id, mime, dataUrl, name });
       };
       pyodide.setInterruptBuffer(interruptHook);
       if (packages.length) await pyodide.loadPackage(packages, { messageCallback() {}, errorCallback() {} }).catch(() => {});

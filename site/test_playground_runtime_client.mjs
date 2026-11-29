@@ -185,11 +185,11 @@ test('evaluate sends the source, and figures and truncation reach the caller', a
   assert.equal(message.outputLimit, 10);
   boot(workers[0]);
   workers[0].send({ type: 'status', phase: 'running', id: message.id });
-  workers[0].send({ type: 'figure', id: message.id, mime: 'image/png', dataUrl: 'data:image/png;base64,AA' });
+  workers[0].send({ type: 'figure', id: message.id, mime: 'image/png', dataUrl: 'data:image/png;base64,AA', name: 'Figure 1' });
   workers[0].send({ type: 'out', id: message.id, chunks: [], truncated: true });
   workers[0].send({ type: 'done', id: message.id, result: ok({ truncated: true }) });
   assert.equal((await pending).truncated, true);
-  assert.deepEqual(figures, [{ mime: 'image/png', dataUrl: 'data:image/png;base64,AA' }]);
+  assert.deepEqual(figures, [{ mime: 'image/png', dataUrl: 'data:image/png;base64,AA', name: 'Figure 1' }]);
 });
 
 test('a new run stops the active one first', async () => {

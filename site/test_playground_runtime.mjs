@@ -6,7 +6,7 @@ import { jspiSupported } from './playground/src/runtime/engine.js';
 let runtime;
 
 before(async () => {
-  runtime = await createNodeRuntime();
+  runtime = createNodeRuntime();
 });
 
 after(() => runtime.dispose());
@@ -197,14 +197,16 @@ test('asyncio.run works when the engine can switch stacks', { skip: !jspiSupport
   assert.equal(stdout, '42\n');
 });
 
-test('open matplotlib figures come back as PNG images in order', async () => {
-  const code = 'import matplotlib.pyplot as plt\nplt.plot([1, 2, 3])\nprint("before show")\nplt.show()\nprint("after show")\nplt.figure()\nplt.plot([3, 2, 1])\n';
+test('shown, open and saved matplotlib figures come back as PNG images in order', async () => {
+  const code = 'import matplotlib.pyplot as plt\nplt.plot([1, 2, 3])\nprint("before show")\nplt.show()\nprint("after show")\nplt.figure()\nplt.plot([3, 2, 1])\nplt.savefig("../outputs/saved.png")\n';
   const { result, stdout, figures } = await run({ 'main.py': code });
   assert.equal(result.status, 'ok');
   assert.equal(stdout, 'before show\nafter show\n');
-  assert.equal(figures.length, 2);
+  assert.deepEqual(figures.map(figure => figure.name), ['Figure 1', 'Figure 1', '../outputs/saved.png']);
   for (const figure of figures) {
     assert.equal(figure.mime, 'image/png');
     assert.ok(figure.dataUrl.startsWith('data:image/png;base64,iVBOR'));
   }
+  const again = await run({ 'main.py': 'import matplotlib\nmatplotlib.use("Agg")\nimport matplotlib.pyplot as plt\nplt.plot([1])\nplt.savefig("plot.png")\nplt.close()\n' });
+  assert.deepEqual(again.figures.map(figure => figure.name), ['plot.png']);
 });

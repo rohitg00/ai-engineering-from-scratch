@@ -93,7 +93,7 @@ export function createRuntime({
       if (message.truncated) active.truncated = true;
       for (const [stream, text] of message.chunks) active.onOutput(stream === 2 ? 'stderr' : 'stdout', text);
     } else if (message.type === 'figure') {
-      active.onFigure({ mime: message.mime, dataUrl: message.dataUrl });
+      active.onFigure({ mime: message.mime, dataUrl: message.dataUrl, name: message.name });
     } else if (message.type === 'done') {
       if (message.packages && message.packages.length) packages = message.packages;
       const job = settle();
@@ -146,9 +146,10 @@ export function createRuntime({
     if (slot === standby) standby = null;
     if (slot !== current) return;
     const job = active ? settle() : null;
+    const failed = { phase: 'failed', detail: 'The Python runtime stopped.' };
     current = null;
-    if (promote()) emit(current.ready ? 'ready' : 'booting', { phase: 'failed', detail: 'The Python runtime stopped.' });
-    else emit('idle', { phase: 'failed', detail: 'The Python runtime stopped.' });
+    if (!promote()) emit('idle', failed);
+    else emit(current.ready ? 'ready' : 'booting', failed);
     if (job) job.resolve(failure('RuntimeError', 'The Python runtime stopped. Run the program again.'));
   }
 
