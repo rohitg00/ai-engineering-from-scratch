@@ -61,7 +61,7 @@ export function createFigure({ dataUrl, name }, { onOpen, onLoad }) {
   const sizeLabel = h('span.pg-fig-size');
   const open = h('button.pg-textbtn.pg-fig-open', { type: 'button', 'aria-label': 'Open ' + name + ' at full size', text: 'Full size' });
   const plate = h('div.pg-fig-plate', null, image);
-  const element = h('figure.pg-fig', null, plate, h('figcaption.pg-fig-cap', null, h('span.pg-fig-name', { text: name }), sizeLabel, open));
+  const element = h('figure.pg-fig', { 'aria-label': name }, plate, h('figcaption.pg-fig-cap', null, h('span.pg-fig-name', { text: name }), sizeLabel, open));
 
   function apply() {
     const fit = fitSize(natural);
