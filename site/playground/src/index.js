@@ -15,7 +15,6 @@ const SAVE_DELAY = 300;
 const COMPARE_DELAY = 250;
 const STOP_GUARD = 250;
 const RUN_LIMIT_MS = 120000;
-const TEXT_SUPPORT = /\.(?:py|json|jsonl|txt|md|csv|tsv|ya?ml|toml|ini|cfg|xml|html|sql)$/i;
 const FEEDBACK = 1600;
 const PYTHON_SIZE = 'about 6 MB';
 
@@ -57,7 +56,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const needsJspi = Boolean(lesson.run.jspi && runtime && runtime.jspi === false);
   if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'async' } };
   const local = lesson.run.mode !== 'browser' || !runtime;
-  const supportNames = (lesson.support || []).filter(name => TEXT_SUPPORT.test(name));
+  const supportNames = lesson.support || [];
   const supportLoads = new Map();
   const loadSupport = name => {
     if (!supportLoads.has(name)) supportLoads.set(name, Promise.resolve().then(() => loadFile(name)).catch(failure => {
