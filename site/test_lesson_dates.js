@@ -33,6 +33,8 @@ function repo() {
   commit('2026-06-01T12:00:00Z', 'code only');
   write('phases/01-math/03-late/docs/en.md', '# Late\n');
   commit('2026-07-01T00:30:00+05:30', 'committed just after midnight in a zone ahead of UTC');
+  write('phases/01-math/04-future/docs/en.md', '# Future\n');
+  commit('2099-01-01T12:00:00Z', 'a commit with a clock set far ahead');
   return root;
 }
 
@@ -46,6 +48,7 @@ test('dates are read from a full clone and left out of a shallow one', () => {
   ]);
   const shallow = fs.mkdtempSync(path.join(os.tmpdir(), 'lesson-dates-shallow-'));
   execFileSync('git', ['clone', '-q', '--depth', '1', `file://${root}`, shallow], { stdio: 'ignore' });
+  assert.equal(lessonDates(root).has('phases/01-math/04-future'), false);
   assert.equal(lessonDates(shallow).size, 0);
   assert.equal(lessonDates(os.tmpdir()).size, 0);
 });

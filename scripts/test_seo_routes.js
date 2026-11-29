@@ -996,6 +996,25 @@ function alternateLinks(html) {
 
 const PERCEPTRON_URL = 'https://aiengineeringfromscratch.com' + PERCEPTRON_CLEAN;
 
+test('a lesson date is stated on the English page and left off its translation', async function () {
+  const assets = withTranslations(['hi']);
+  assets.manifest.lessons[PERCEPTRON].dateModified = '2026-11-09';
+  const handler = lessonApi.createHandler({
+    loadAssets: function () { return assets; },
+    readTranslation: function () { return Promise.resolve(HINDI); },
+  });
+  const resource = function (response) {
+    assert.equal(response.statusCode, 200);
+    return JSON.parse(response.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+  };
+  const english = resource(await invokeAsync(handler, { method: 'GET', url: PERCEPTRON_CLEAN }));
+  assert.equal(english.inLanguage, 'en');
+  assert.equal(english.dateModified, '2026-11-09');
+  const hindi = resource(await invokeAsync(handler, { method: 'GET', url: `${PERCEPTRON_CLEAN}?lang=hi` }));
+  assert.equal(hindi.inLanguage, 'hi');
+  assert.equal('dateModified' in hindi, false);
+});
+
 test('translated lesson pages render the translation with a self canonical, hreflang, lang, and dir', async function () {
   const reads = [];
   const handler = lessonApi.createHandler({
