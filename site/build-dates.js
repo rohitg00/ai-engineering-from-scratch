@@ -6,27 +6,21 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const LESSON_DOCS = ['phases/*/*/docs/en.md', 'certifications/*/lessons/*/docs/en.md'];
 
-function parseLog(log) {
+function lessonDates(root = ROOT) {
+  const git = args => execFileSync('git', args, {
+    cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024, env: { ...process.env, TZ: 'UTC' },
+  }).trim();
   const dates = new Map();
-  for (const record of String(log || '').split('\0')) {
-    const [date, ...files] = record.split('\n').map(line => line.trim()).filter(Boolean);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) continue;
-    for (const file of files) {
-      const lesson = file.replace(/\/docs\/en\.md$/, '');
-      if (lesson !== file && !dates.has(lesson)) dates.set(lesson, date);
+  try {
+    if (git(['rev-parse', '--is-shallow-repository']) !== 'false') return dates;
+    for (const file of git(['ls-files', '--', ...LESSON_DOCS]).split('\n').filter(Boolean)) {
+      const date = git(['log', '-1', '--date=format-local:%Y-%m-%d', '--format=%cd', '--', file]);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date)) dates.set(file.replace(/\/docs\/en\.md$/, ''), date);
     }
+  } catch {
+    return new Map();
   }
   return dates;
 }
 
-function lessonDates(root = ROOT) {
-  const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
-  try {
-    if (git(['rev-parse', '--is-shallow-repository']).trim() !== 'false') return new Map();
-    return parseLog(git(['log', '--format=%x00%cs', '--name-only', '--', ...LESSON_DOCS]));
-  } catch {
-    return new Map();
-  }
-}
-
-module.exports = { parseLog, lessonDates };
+module.exports = { lessonDates };

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
-const { parseLog, lessonDates } = require('./build-dates');
+const { lessonDates } = require('./build-dates');
 const { annotateDates, urlsetXml } = require('./build');
 
 function repo() {
@@ -31,14 +31,10 @@ function repo() {
   commit('2026-03-09T12:00:00Z', 'second');
   write('phases/01-math/02-calculus/code/main.py', 'print(2)\n');
   commit('2026-06-01T12:00:00Z', 'code only');
+  write('phases/01-math/03-late/docs/en.md', '# Late\n');
+  commit('2026-07-01T00:30:00+05:30', 'committed just after midnight in a zone ahead of UTC');
   return root;
 }
-
-test('the newest commit that touched a lesson document gives its date', () => {
-  const dates = parseLog('\u00002026-03-09\n\nphases/a/b/docs/en.md\n\u00002026-01-05\n\nphases/a/b/docs/en.md\ncertifications/x/lessons/y/docs/en.md\nREADME.md\n\u0000not-a-date\n\nphases/a/c/docs/en.md\n');
-  assert.deepEqual([...dates], [['phases/a/b', '2026-03-09'], ['certifications/x/lessons/y', '2026-01-05']]);
-  assert.equal(parseLog('').size, 0);
-});
 
 test('dates are read from a full clone and left out of a shallow one', () => {
   const root = repo();
@@ -46,6 +42,7 @@ test('dates are read from a full clone and left out of a shallow one', () => {
     ['certifications/claude/lessons/00-strategy', '2026-01-05'],
     ['phases/01-math/01-vectors', '2026-03-09'],
     ['phases/01-math/02-calculus', '2026-01-05'],
+    ['phases/01-math/03-late', '2026-06-30'],
   ]);
   const shallow = fs.mkdtempSync(path.join(os.tmpdir(), 'lesson-dates-shallow-'));
   execFileSync('git', ['clone', '-q', '--depth', '1', `file://${root}`, shallow], { stdio: 'ignore' });

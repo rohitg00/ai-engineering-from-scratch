@@ -287,7 +287,7 @@ function lessonHead(entry, page) {
         isAccessibleForFree: true,
         ...(entry.learningResourceType ? { learningResourceType: entry.learningResourceType } : {}),
         ...(entry.timeRequired ? { timeRequired: entry.timeRequired } : {}),
-        ...(/^\d{4}-\d{2}-\d{2}$/.test(entry.dateModified || '') ? { dateModified: entry.dateModified } : {}),
+        ...(page.lang === 'en' && /^\d{4}-\d{2}-\d{2}$/.test(entry.dateModified || '') ? { dateModified: entry.dateModified } : {}),
         ...(entry.teaches && page.lang === 'en' ? { teaches: entry.teaches } : {}),
         isPartOf: {
           '@type': 'Course',
