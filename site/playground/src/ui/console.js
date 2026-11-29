@@ -173,11 +173,12 @@ export function createConsole({ files, onOpen, onLine }) {
         openNode = null;
         first = from;
       }
-      lines.insertBefore(renderRange(from, total), openNode);
-      rendered = total;
+      const end = following ? total : Math.min(total, first + HARD);
+      lines.insertBefore(renderRange(from, end), openNode);
+      rendered = end;
       if (following) trim();
     }
-    const current = paused ? null : log.current;
+    const current = paused || rendered < total ? null : log.current;
     if (current) {
       if (!openNode) {
         openNode = h('div.pg-line');

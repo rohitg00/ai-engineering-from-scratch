@@ -102,6 +102,8 @@ test('classify maps run results to reasons', () => {
   assert.deepEqual(classify(item, { status: 'ok', exitCode: 0, ms: 2500 }).entry, { entry: 'main.py', status: 'ok', seconds: 5 });
   assert.equal(classify(item, { status: 'ok', exitCode: 0, ms: 61_000 }).entry.reason, 'timeout');
   assert.equal(classify(item, { status: 'ok', exitCode: 0, ms: 61_000 }, '', Infinity).entry.status, 'ok');
+  assert.equal(classify(item, { status: 'ok', exitCode: 0, ms: 61_000 }, '', 120_000).entry.status, 'ok');
+  assert.equal(classify(item, { status: 'ok', exitCode: 0, ms: 121_000 }, '', 120_000).entry.reason, 'timeout');
   assert.equal(classify({ ...item, sources: 'asyncio.run(main())' }, { status: 'ok', exitCode: 0, ms: 1 }).entry.jspi, true);
   assert.equal(classify(item, error('RuntimeError', "can't start new thread", { reason: 'threads' })).entry.reason, 'threads');
   assert.equal(classify(item, { status: 'ok', exitCode: 1, ms: 1, blocked: ['process'] }).entry.reason, 'process');

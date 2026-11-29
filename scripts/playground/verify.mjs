@@ -254,7 +254,7 @@ async function main() {
   const { compat, report } = await verify({
     ...options,
     limitMs: options.limitMs || (checkOnly ? CHECK_LIMIT_MS : RUN_LIMIT_MS),
-    slowMs: checkOnly ? Infinity : SLOW_MS,
+    slowMs: checkOnly ? RUN_LIMIT_MS : SLOW_MS,
     onProgress: (done, total) => {
       if (process.stderr.isTTY || done % 50 === 0 || done === total) process.stderr.write('\r' + done + '/' + total);
     },

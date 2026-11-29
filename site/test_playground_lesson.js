@@ -272,7 +272,7 @@ test('the full screen page uses the loader, stays out of search and links back t
   assert.match(page, /playground\.open\(main, path, \{\n\s+title: loaded\[1\],\n\s+layout: 'page',\n\s+url: lessonUrl,\n\s+share: \{/);
   assert.match(page, /hash: window\.location\.hash,/);
   assert.match(page, /window\.history\.replaceState\(null, '', window\.location\.pathname \+ window\.location\.search\)/);
-  assert.match(lesson, /share: \{ url: new URL\('playground\?path=' \+ encodeURIComponent\(lessonPath\), window\.location\.href\)\.href \}/);
+  assert.match(lesson, /share: \{ url: new URL\('playground\?path=' \+ encodeURIComponent\(lessonPath\), document\.baseURI\)\.href \}/);
   assert.match(page, /'\?path=' \+ encodeURIComponent\(path\) \+ '&playground=1'/);
   assert.match(page, /window\.AIFSProgress\.setCheckpoint\(path, 'ran', true, 'browser'\)/);
   assert.match(fs.readFileSync(path.join(__dirname, 'header.js'), 'utf8'), /\|highlights\|playground\|/);
@@ -283,4 +283,15 @@ test('CI runs the playground tests next to the practice tests', () => {
   const practice = workflow.indexOf('site/test_practice.js');
   const playground = workflow.indexOf('node --test site/test_playground_build.js site/test_playground_loader.js site/test_playground_lesson.js');
   assert.ok(practice > 0 && playground > practice && playground - practice < 400);
+});
+
+test('the dock has a resize grip that keeps its size and works from the keyboard', () => {
+  assert.match(lesson, /<div class="lesson-playground-grip" role="separator" tabindex="0" aria-label="Resize the playground"><\/div>/);
+  assert.match(lesson, /var PLAYGROUND_SIZE_KEY = 'aifs:playground-size';/);
+  assert.match(lesson, /var grow = side \? 'ArrowLeft' : 'ArrowUp';/);
+  assert.match(style, /\.lesson-playground-grip \{ display: none; \}/);
+});
+
+test('mapped lessons still list every file in the code folder', () => {
+  assert.match(lesson, /if \(item\) renderPlaygroundAction\(panel, item\);\n\s+repositoryDirectoryFetch\(lessonPath \+ '\/code'/);
 });

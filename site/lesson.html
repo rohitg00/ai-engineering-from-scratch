@@ -2898,6 +2898,65 @@
       body.lesson-pg-open .scroll-progress { display: none; }
     }
 
+    .lesson-playground-grip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -8px;
+      height: 16px;
+      z-index: 2;
+      cursor: ns-resize;
+      touch-action: none;
+    }
+
+    .lesson-playground-grip::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      width: 44px;
+      height: 4px;
+      margin-left: -22px;
+      border-radius: 2px;
+      background: var(--rule);
+    }
+
+    .lesson-playground-grip:hover::after,
+    .lesson-playground-grip:focus-visible::after,
+    body.lesson-pg-resizing .lesson-playground-grip::after { background: var(--blueprint); }
+
+    .lesson-playground-grip:focus-visible { outline: 2px solid var(--blueprint); outline-offset: -2px; }
+
+    body.lesson-pg-resizing {
+      cursor: ns-resize;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (min-width: 1280px) {
+      .lesson-playground-grip {
+        top: 0;
+        bottom: 0;
+        left: -6px;
+        right: auto;
+        width: 12px;
+        height: auto;
+        cursor: ew-resize;
+      }
+      .lesson-playground-grip::after {
+        left: 4px;
+        top: 50%;
+        width: 4px;
+        height: 44px;
+        margin: -22px 0 0;
+      }
+      body.lesson-pg-resizing { cursor: ew-resize; }
+    }
+
+    @media (max-width: 640px), (max-width: 1279px) and (max-height: 560px) {
+      .lesson-playground-grip { display: none; }
+    }
+
     @media print {
       .lesson-playground { display: none !important; }
     }
@@ -5689,14 +5748,14 @@
         lookupPlayground().then(function (item) {
           if (!codeEl.isConnected) return;
           restorePlayground(item);
-          if (item) {
-            renderPlaygroundAction(panel, item);
-            renderCodeFiles(codeEl, playgroundCodeFiles(item));
-            return;
-          }
+          if (item) renderPlaygroundAction(panel, item);
           repositoryDirectoryFetch(lessonPath + '/code', function (err, data) {
             if (!codeEl || !codeEl.parentNode) return;
             if (err || !data || !Array.isArray(data) || data.length === 0) {
+              if (item) {
+                renderCodeFiles(codeEl, playgroundCodeFiles(item));
+                return;
+              }
               renderPanelFallback(codeEl, 'No separate runnable files were found for this lesson.', REPO_TREE + lessonPath, 'View lesson source');
               return;
             }
@@ -5777,7 +5836,8 @@
         dock.id = 'lessonPlayground';
         dock.setAttribute('aria-label', 'Playground');
         dock.hidden = true;
-        dock.innerHTML = '<div class="lesson-playground-bar"><span class="lesson-playground-title">Playground</span>' +
+        dock.innerHTML = '<div class="lesson-playground-grip" role="separator" tabindex="0" aria-label="Resize the playground"></div>' +
+          '<div class="lesson-playground-bar"><span class="lesson-playground-title">Playground</span>' +
           '<span class="lesson-playground-state" role="status" aria-live="polite"></span>' +
           '<a class="code-card-btn lesson-playground-full" href="playground?path=' + encodeURIComponent(lessonPath) + '">Open full screen</a>' +
           '<button class="code-card-btn" type="button" data-playground-close>Close</button></div>' +
@@ -5792,9 +5852,118 @@
         dock.addEventListener('playground:run', recordPlaygroundRun);
         if (playgroundFullScreen && playgroundFullScreen.addEventListener) playgroundFullScreen.addEventListener('change', syncPlaygroundInert);
         playground.dock = dock;
+        bindPlaygroundGrip(dock.querySelector('.lesson-playground-grip'));
+        window.addEventListener('resize', applyPlaygroundSize);
+        applyPlaygroundSize();
         playground.body = dock.querySelector('.lesson-playground-body');
         playground.state = dock.querySelector('.lesson-playground-state');
         return dock;
+      }
+
+      var PLAYGROUND_SIZE_KEY = 'aifs:playground-size';
+      var playgroundSide = window.matchMedia ? window.matchMedia('(min-width: 1280px)') : null;
+
+      function playgroundOnSide() {
+        return !!(playgroundSide && playgroundSide.matches);
+      }
+
+      function playgroundLimits(side) {
+        if (side) return { min: 360, max: Math.max(360, window.innerWidth - 520) };
+        return { min: 240, max: Math.max(240, window.innerHeight - 64) };
+      }
+
+      function savedPlaygroundSize() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(PLAYGROUND_SIZE_KEY) || '{}');
+          return saved && typeof saved === 'object' ? saved : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function clampPlaygroundSize(side, value) {
+        var limits = playgroundLimits(side);
+        return Math.round(Math.min(limits.max, Math.max(limits.min, value)));
+      }
+
+      function applyPlaygroundAxis(saved, side) {
+        var value = saved[side ? 'w' : 'h'];
+        var property = side ? '--pg-dock-w' : '--pg-sheet-h';
+        var style = document.documentElement.style;
+        if (typeof value === 'number') style.setProperty(property, clampPlaygroundSize(side, value) + 'px');
+        else style.removeProperty(property);
+      }
+
+      function applyPlaygroundSize() {
+        var saved = savedPlaygroundSize();
+        applyPlaygroundAxis(saved, true);
+        applyPlaygroundAxis(saved, false);
+        syncPlaygroundGrip();
+      }
+
+      function setPlaygroundSize(side, value) {
+        var saved = savedPlaygroundSize();
+        var key = side ? 'w' : 'h';
+        if (value === null) delete saved[key];
+        else saved[key] = clampPlaygroundSize(side, value);
+        try { localStorage.setItem(PLAYGROUND_SIZE_KEY, JSON.stringify(saved)); } catch (_) {}
+        applyPlaygroundSize();
+      }
+
+      function playgroundSize(side) {
+        var rect = playground.dock.getBoundingClientRect();
+        return side ? rect.width : rect.height;
+      }
+
+      function syncPlaygroundGrip() {
+        var grip = playground.dock && playground.dock.querySelector('.lesson-playground-grip');
+        if (!grip || playground.dock.hidden) return;
+        var side = playgroundOnSide();
+        var limits = playgroundLimits(side);
+        grip.setAttribute('aria-orientation', side ? 'vertical' : 'horizontal');
+        grip.setAttribute('aria-valuemin', String(limits.min));
+        grip.setAttribute('aria-valuemax', String(limits.max));
+        grip.setAttribute('aria-valuenow', String(Math.round(playgroundSize(side))));
+      }
+
+      function bindPlaygroundGrip(grip) {
+        var drag = null;
+        grip.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0) return;
+          var side = playgroundOnSide();
+          drag = { id: e.pointerId, side: side, start: side ? e.clientX : e.clientY, size: playgroundSize(side) };
+          grip.setPointerCapture(e.pointerId);
+          document.body.classList.add('lesson-pg-resizing');
+          e.preventDefault();
+        });
+        grip.addEventListener('pointermove', function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var moved = drag.start - (drag.side ? e.clientX : e.clientY);
+          setPlaygroundSize(drag.side, drag.size + moved);
+        });
+        function end(e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          drag = null;
+          document.body.classList.remove('lesson-pg-resizing');
+        }
+        grip.addEventListener('pointerup', end);
+        grip.addEventListener('pointercancel', end);
+        grip.addEventListener('dblclick', function () { setPlaygroundSize(playgroundOnSide(), null); });
+        grip.addEventListener('keydown', function (e) {
+          var side = playgroundOnSide();
+          var grow = side ? 'ArrowLeft' : 'ArrowUp';
+          var shrink = side ? 'ArrowRight' : 'ArrowDown';
+          var limits = playgroundLimits(side);
+          var size = playgroundSize(side);
+          var next = null;
+          if (e.key === grow) next = size + 32;
+          else if (e.key === shrink) next = size - 32;
+          else if (e.key === 'Home') next = limits.min;
+          else if (e.key === 'End') next = limits.max;
+          else return;
+          e.preventDefault();
+          setPlaygroundSize(side, next);
+        });
       }
 
       function playgroundAnchor() {
@@ -5839,6 +6008,7 @@
         keepPlaygroundAnchor(anchor);
         syncPlaygroundTriggers(open);
         syncPlaygroundInert();
+        syncPlaygroundGrip();
         setPlaygroundParam(open);
         if (window.AIFSWalkthrough && window.AIFSWalkthrough.pauseSplit) window.AIFSWalkthrough.pauseSplit(open);
         window.requestAnimationFrame(function () {
@@ -5861,7 +6031,7 @@
         var opening = window.AIFSPlayground.open(playground.body, lessonPath, {
           title: heading ? heading.textContent.trim() : '',
           layout: 'dock',
-          share: { url: new URL('playground?path=' + encodeURIComponent(lessonPath), window.location.href).href }
+          share: { url: new URL('playground?path=' + encodeURIComponent(lessonPath), document.baseURI).href }
         });
         playground.opening = opening;
         opening.then(function (view) {

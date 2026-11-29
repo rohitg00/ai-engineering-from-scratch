@@ -62,10 +62,10 @@ export function createTabs({ label, className, onSelect }) {
     get selected() {
       return selected;
     },
-    add(id, { text, tabId, controls, title }) {
+    add(id, { text, tabId, controls, tip }) {
       const name = h('span.pg-tab-name', { text });
       const mark = h('span.pg-tab-mark', { hidden: true, 'aria-hidden': 'true' });
-      const button = h('button.pg-tab', { type: 'button', role: 'tab', id: tabId, 'aria-controls': controls, 'aria-selected': 'false', tabindex: '-1', title }, name, mark);
+      const button = h('button.pg-tab', { type: 'button', role: 'tab', id: tabId, 'aria-controls': controls, 'aria-selected': 'false', tabindex: '-1', 'data-tip': tip }, name, mark);
       button.addEventListener('click', () => {
         if (id === selected) return;
         select(id);

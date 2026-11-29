@@ -1,6 +1,7 @@
 import { createConsole } from './ui/console.js';
 import { copyText, h, icon, isMac, uid } from './ui/dom.js';
 import { createDraftStore, createPreferences } from './ui/drafts.js';
+import { createTooltip } from './ui/tooltip.js';
 import { createEditor } from './ui/editor.js';
 import { figuresText } from './ui/figures.js';
 import { createPlot } from './ui/plot.js';
@@ -62,7 +63,7 @@ function commandBlock(command) {
   return h('div.pg-cmd', null, h('code.pg-cmd-text', { text: command }), copyButton(() => command, 'Copy'));
 }
 
-export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock', share = null }) {
+export function mount(container, { lesson, loadFile, runtime, storage = null, layout = 'dock', share = null, links = [] }) {
   const needsJspi = Boolean(lesson.run.jspi && runtime && runtime.jspi === false);
   if (needsJspi) lesson = { ...lesson, run: { ...lesson.run, mode: 'local', reason: 'jspi' } };
   const local = lesson.run.mode !== 'browser' || !runtime;
@@ -118,6 +119,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   let plotVersion = -1;
   let pythonSeen = preferences.get('python', false);
   let focusWanted = false;
+  let evaluating = false;
 
   const ids = { code: uid('code'), log: uid('log'), plot: uid('plot'), compare: uid('compare'), local: uid('local'), hint: uid('hint') };
 
@@ -127,8 +129,8 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const fileTabs = createTabs({ label: 'Files', className: 'pg-files', onSelect: name => selectFile(name, true) });
   const viewTabs = createTabs({ label: 'Views', className: 'pg-views', onSelect: (id, { keyboard }) => selectView(id, { instant: keyboard, fromTab: true }) });
 
-  const runButton = h('button.pg-run', { type: 'button', title: 'Run ' + entry + ' (' + runKey + ')' }, h('span.pg-run-face', null, icon('play'), h('span', { text: 'Run' })));
-  const stopButton = h('button.pg-run.pg-run--stop', { type: 'button', hidden: true, title: 'Stop the program' }, h('span.pg-run-face', null, icon('stop'), h('span', { text: 'Stop' })));
+  const runButton = h('button.pg-run', { type: 'button', 'data-tip': 'Run ' + entry + ' (' + runKey + ')' }, h('span.pg-run-face', null, icon('play'), h('span', { text: 'Run' })));
+  const stopButton = h('button.pg-run.pg-run--stop', { type: 'button', hidden: true, 'data-tip': 'Stop the program' }, h('span.pg-run-face', null, icon('stop'), h('span', { text: 'Stop' })));
   const runSlot = h('div.pg-runslot', { hidden: local }, runButton, stopButton);
 
   const notice = h('div.pg-notice', { hidden: true });
@@ -141,7 +143,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const resetButton = h('button.pg-textbtn', { type: 'button', hidden: true, 'aria-label': 'Reset to lesson code', onclick: () => resetFile(activeFile) },
     h('span.pg-long', { text: 'Reset to lesson code' }), h('span.pg-short', { text: 'Reset' }));
   const shareLabel = h('span', { text: 'Share' });
-  const shareButton = h('button.pg-textbtn.pg-share', { type: 'button', hidden: true, title: 'Copy a link to this code', onclick: () => shareFile(activeFile) }, shareLabel);
+  const shareButton = h('button.pg-textbtn.pg-share', { type: 'button', hidden: true, 'data-tip': 'Copy a link to this code', onclick: () => shareFile(activeFile) }, shareLabel);
   const status = h('div.pg-status', null, statusText, hint, undoBox, shareButton, resetButton);
   const codeHead = h('div.pg-codehead', null, fileTabs.element, runSlot);
   const codePane = h('section.pg-pane.pg-pane--code', { 'aria-label': 'Code' }, codeHead, notice, codeHost, status);
@@ -149,9 +151,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const readoutLabel = h('span.pg-readout-label');
   const readoutTime = h('span.pg-readout-time');
   const readout = h('div.pg-readout', { 'aria-hidden': 'true', 'data-kind': 'quiet' }, readoutLabel, readoutTime);
-  const wrapButton = h('button.pg-iconbtn', { type: 'button', 'aria-pressed': 'false', 'aria-label': 'Wrap long lines', title: 'Wrap long lines', onclick: () => setWrap(wrapButton.getAttribute('aria-pressed') !== 'true') }, icon('wrap'));
-  const copyOutput = h('button.pg-iconbtn', { type: 'button', 'aria-label': 'Copy all output', title: 'Copy all output' }, icon('copy'));
-  const clearOutput = h('button.pg-iconbtn', { type: 'button', 'aria-label': 'Clear output', title: 'Clear output', onclick: () => clearLog() }, icon('clear'));
+  const wrapButton = h('button.pg-iconbtn', { type: 'button', 'aria-pressed': 'false', 'aria-label': 'Wrap long lines', 'data-tip': 'Wrap long lines', onclick: () => setWrap(wrapButton.getAttribute('aria-pressed') !== 'true') }, icon('wrap'));
+  const copyOutput = h('button.pg-iconbtn', { type: 'button', 'aria-label': 'Copy all output', 'data-tip': 'Copy all output' }, icon('copy'));
+  const clearOutput = h('button.pg-iconbtn', { type: 'button', 'aria-label': 'Clear output', 'data-tip': 'Clear output', onclick: () => clearLog() }, icon('clear'));
   const actions = h('div.pg-actions', { hidden: local }, wrapButton, copyOutput, clearOutput);
   const meta = h('div.pg-meta', null, actions, readout);
   const outHead = h('div.pg-outhead', null, viewTabs.element, meta);
@@ -172,6 +174,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
   root.append(work, live);
   container.appendChild(root);
+  const tooltip = createTooltip(root);
 
   const signals = createSignals();
   const plot = local ? null : createPlot();
@@ -243,7 +246,11 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (packages.length) extra.push('This lesson also loads ' + listNames(packages) + '.');
     if (lesson.run.seconds >= 5) extra.push('This program runs for about ' + Math.round(lesson.run.seconds) + ' seconds.');
     if (extra.length) lines.push(prose(extra.join(' '), 'pg-prose.pg-prose--soft'));
-    return lines;
+    return lines.concat(practiceLinks());
+  }
+
+  function practiceLinks() {
+    return links.map(link => h('p.pg-prose.pg-prose--soft', null, h('a.pg-link', { href: link.href }, h('span', { text: link.label }))));
   }
 
   function showIdleNote() {
@@ -372,7 +379,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   function save(name) {
     clearTimeout(saveTimers.get(name));
     saveTimers.delete(name);
-    if (!original.has(name)) return;
+    if (!original.has(name) || arrivals.has(name)) return;
     const stored = drafts.save(name, editor.text(name), original.get(name));
     const failed = !stored && edited.has(name);
     if (failed === unsaved.has(name)) return;
@@ -604,10 +611,14 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     fileTabs.place(true);
   }
 
-  function setRunning(on) {
-    running = on;
+  function showStop(on) {
     runButton.hidden = on;
     stopButton.hidden = !on;
+  }
+
+  function setRunning(on) {
+    running = on;
+    showStop(on);
     updateRepl();
   }
 
@@ -640,6 +651,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       root.dataset.run = 'ok';
       spoken = 'Finished. Exit code ' + result.exitCode + ' in ' + spokenDuration(ms) + '. ' + outputSummary();
       if (!hasOutput()) log.setNote(prose('The program ended with no output.'));
+      endNotes.push(...practiceLinks());
     } else if (result.status === 'stopped') {
       setReadout('warn', 'Stopped', time);
       root.dataset.run = 'stopped';
@@ -677,7 +689,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   async function run() {
-    if (local || running || destroyed) return;
+    if (local || running || evaluating || destroyed) return;
     setRunning(true);
     runStarted = performance.now();
     loadFailed = false;
@@ -724,6 +736,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   function stop() {
+    if (evaluating) {
+      runtime.stop();
+      return;
+    }
     if (!running || performance.now() - runStarted < STOP_GUARD) return;
     runtime.stop();
   }
@@ -732,6 +748,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     log.setEnd();
     log.write('echo', source.split('\n').map((line, index) => (index ? '... ' : '>>> ') + line).join('\n') + '\n');
     let printed = false;
+    let stopped = false;
+    evaluating = true;
+    showStop(true);
     try {
       const result = await runtime.evaluate(source, {
         onOutput(stream, text) {
@@ -739,13 +758,19 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
           log.write(stream, text);
         },
         onFigure: log.addFigure,
+        limitMs: RUN_LIMIT_MS,
       });
+      stopped = Boolean(result && result.status === 'stopped');
       const error = result && result.error;
-      if (error && !printed) log.write('stderr', (error.traceback || errorLabel(error)) + '\n');
+      if (stopped) log.write('stderr', 'Stopped. Run the program again to use this prompt.\n');
+      else if (error && !printed) log.write('stderr', (error.traceback || errorLabel(error)) + '\n');
     } catch (failure) {
       log.write('stderr', failureMessage(failure) + '\n');
     }
-    namespaceLive = runtime.state === 'ready';
+    evaluating = false;
+    if (destroyed) return;
+    if (!running) showStop(false);
+    namespaceLive = runtime.state === 'ready' && !stopped;
     updateRepl();
     schedulePlot();
   }
@@ -757,6 +782,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       command ? prose('To run it, open a terminal in your copy of the repository and use this command:') : null,
       command ? commandBlock(command) : null,
       lesson.sourceUrl ? h('p.pg-prose', null, h('a.pg-link', { href: lesson.sourceUrl, target: '_blank', rel: 'noopener' }, h('span', { text: 'Open the code folder on GitHub' }), icon('out'))) : null,
+      practiceLinks(),
     );
   }
 
@@ -764,7 +790,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   for (const file of files) {
     const tabId = uid('file');
     tabIds.set(file.name, tabId);
-    fileTabs.add(file.name, { text: file.name, tabId, controls: ids.code, title: file.name === entry ? file.name + ' runs when you press Run' : file.name });
+    fileTabs.add(file.name, { text: file.name, tabId, controls: ids.code, tip: file.name === entry ? 'Runs when you press Run' : null });
   }
   const viewTabIds = { code: uid('view'), main: uid('view'), plot: uid('view'), compare: uid('view') };
   viewTabs.add('code', { text: 'Code', tabId: viewTabIds.code, controls: ids.code });
@@ -776,8 +802,8 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     setReadout('quiet', 'Runs on your computer');
   } else {
     viewTabs.add('output', { text: 'Output', tabId: viewTabIds.main, controls: ids.log });
-    viewTabs.add('plot', { text: 'Plot', tabId: viewTabIds.plot, controls: ids.plot, title: 'Plot the numbers the program prints' });
-    viewTabs.add('compare', { text: 'Compare', tabId: viewTabIds.compare, controls: ids.compare, title: 'Compare with lesson code' });
+    viewTabs.add('plot', { text: 'Plot', tabId: viewTabIds.plot, controls: ids.plot, tip: 'Plot the numbers the program prints' });
+    viewTabs.add('compare', { text: 'Compare', tabId: viewTabIds.compare, controls: ids.compare, tip: 'Compare with lesson code' });
     viewTabs.show('plot', false);
     viewTabs.show('compare', false);
     log.element.id = ids.log;
@@ -841,6 +867,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       if (plotFrame) cancelAnimationFrame(plotFrame);
       if (runtime) runtime.stop();
       if (compare) compare.destroy();
+      tooltip.destroy();
       if (log) log.destroy();
       if (plot) plot.destroy();
       fileTabs.destroy();

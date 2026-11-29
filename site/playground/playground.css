@@ -1725,8 +1725,42 @@
   }
 }
 
+.pg-tip {
+  position: absolute;
+  z-index: 40;
+  max-width: 240px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--pg-mute);
+  background: var(--pg-ink);
+  color: var(--pg-paper);
+  font-family: var(--pg-font-label);
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.97);
+  transform-origin: var(--pg-tip-x, 50%) 100%;
+  transition: opacity 125ms var(--pg-ease), transform 125ms var(--pg-ease);
+}
+
+.pg-tip[data-side="bottom"] {
+  transform-origin: var(--pg-tip-x, 50%) 0;
+}
+
+.pg-tip[data-open="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pg-tip[data-instant="true"] {
+  transition-duration: 0ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pg-tabs-line,
+  .pg-tip,
   .pg-run-face,
   .pg-textbtn,
   .pg-iconbtn,
