@@ -31,7 +31,7 @@ const REASONS = {
   process: 'This lesson starts other programs. A browser page cannot start a program.',
   network: 'This lesson opens network connections that a browser page cannot open.',
   async: 'This lesson uses async code that Python in the browser cannot run.',
-  jspi: 'This lesson uses async code that this browser cannot run. Update your browser, or run the lesson on your computer.',
+  jspi: 'This lesson uses async code that this browser cannot run. Use a current desktop browser, or run the lesson on your computer.',
   input: 'This lesson waits for typed input. The browser has no place to type it.',
   files: 'This lesson reads files from other folders of the repository. The browser has only the code of this lesson.',
   timeout: 'This lesson runs longer than the time limit of the browser.',

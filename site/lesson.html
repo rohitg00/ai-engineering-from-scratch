@@ -5708,7 +5708,7 @@
       var playgroundRestore = params.get('playground') === '1';
       var playgroundFullScreen = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
       var playground = { dock: null, body: null, state: null, view: null, opening: null, trigger: null };
-      var PLAYGROUND_NEEDS_UPDATE = 'This lesson uses async code that this browser cannot run. Update your browser, or run the lesson on your computer.';
+      var PLAYGROUND_NEEDS_UPDATE = 'This lesson uses async code that this browser cannot run. Use a current desktop browser, or run the lesson on your computer.';
 
       function lookupPlayground() {
         if (certificationLesson || !window.AIFSPlayground) return Promise.resolve(null);

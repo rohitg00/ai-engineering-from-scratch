@@ -56,6 +56,10 @@ const CSS = `
 [data-expand-line] {
   border-radius: 0;
 }
+[data-no-newline] > span {
+  color: var(--pg-soft, #4a4a4a);
+  opacity: 1;
+}
 [data-expand-button]:focus-visible {
   outline: 2px solid var(--pg-accent, #3553ff);
   outline-offset: -2px;
