@@ -1,0 +1,51 @@
+.pg {
+  display: grid;
+  grid-template-rows: auto minmax(200px, 1fr) minmax(140px, 0.6fr);
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  min-height: 520px;
+}
+
+.pg-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.pg-status {
+  flex: 1;
+  color: var(--ink-soft);
+}
+
+.pg-editor {
+  border: 0;
+  padding: 12px;
+  resize: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.pg-console {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border-top: 1px solid var(--rule);
+  background: #14140f;
+  color: #e8e6dc;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.pg-err {
+  color: #ff8a7a;
+}
