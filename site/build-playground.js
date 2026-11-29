@@ -77,8 +77,14 @@ function codeFiles(root, lesson) {
     .sort(byName);
 }
 
+function compareText(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
 function byName(a, b) {
-  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+  return compareText(a.name, b.name);
 }
 
 function treeFiles(dir, prefix, skipTests) {
@@ -165,6 +171,14 @@ function readCompat(root) {
   return compat;
 }
 
+function localRunReason(known, { verified, over, entry, names }) {
+  if (verified && over) return 'large';
+  if (verified) return 'unverified';
+  if (known.reason) return known.reason;
+  if (entry) return 'unverified';
+  return names.some(name => name.endsWith('.py')) ? 'no-entry' : 'no-python';
+}
+
 function practiceLinks(problems) {
   return (problems || []).map(problem => ({ title: problem.title, href: problem.href }));
 }
@@ -198,7 +212,7 @@ function buildMap(root = REPO_ROOT, { practice = {} } = {}) {
       if (run.support.length) item.support = run.support;
     } else {
       item.run = 'local';
-      item.reason = verified && run.over ? 'large' : verified ? 'unverified' : known.reason || (entry ? 'unverified' : names.some(name => name.endsWith('.py')) ? 'no-entry' : 'no-python');
+      item.reason = localRunReason(known, { verified, over: run.over, entry, names });
       if (known.needs && known.needs.length) item.needs = known.needs;
     }
     const links = practiceLinks(practice[lesson]);
@@ -247,7 +261,7 @@ function bundledPackages(metafile) {
     const texts = fs.readdirSync(dir).filter(name => LICENSE_NAME.test(name)).sort().map(name => fs.readFileSync(path.join(dir, name), 'utf8').trim());
     if (!texts.length) throw new Error(`${info.name} is bundled into the playground but ships no license file. Add its license text before bundling it.`);
     return { id: `${info.name}@${info.version}`, license: typeof info.license === 'string' ? info.license : 'see the text below', texts };
-  }).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }).sort((a, b) => compareText(a.id, b.id));
 }
 
 function licensesText(packages) {

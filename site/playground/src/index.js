@@ -30,6 +30,14 @@ function spokenDuration(ms) {
   return ms < 1000 ? Math.round(ms) + ' milliseconds' : (ms / 1000).toFixed(1) + ' seconds';
 }
 
+function errorLabel(error) {
+  return (error.type ? error.type + ': ' : '') + error.message;
+}
+
+function failureMessage(failure) {
+  return String(failure && failure.message || failure);
+}
+
 function textButton(label, onClick, className = 'pg-textbtn') {
   return h('button.' + className, { type: 'button', onclick: onClick, text: label });
 }
@@ -481,11 +489,18 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     compareTimer = setTimeout(showCompare, COMPARE_DELAY);
   }
 
+  function replPlaceholder(usable) {
+    if (usable) return 'Type Python. Enter runs it.';
+    if (running) return 'This prompt is ready when the run ends.';
+    if (hasRun) return 'Run the file again to use this prompt.';
+    return 'Run the file. Then type Python here.';
+  }
+
   function updateRepl() {
     if (!repl) return;
     repl.show(view === 'output');
     const usable = namespaceLive && !running;
-    repl.setState(usable, usable ? 'Type Python. Enter runs it.' : running ? 'This prompt is ready when the run ends.' : hasRun ? 'Run the file again to use this prompt.' : 'Run the file. Then type Python here.');
+    repl.setState(usable, replPlaceholder(usable));
   }
 
   function selectView(id, { instant = false, fromTab = false } = {}) {
@@ -584,8 +599,8 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       const error = result.error;
       setReadout('error', 'Exit ' + result.exitCode, time);
       root.dataset.run = 'error';
-      if (error && !error.traceback && error.message) log.write('stderr', (error.type ? error.type + ': ' : '') + error.message + '\n');
-      const summary = error ? (error.type ? error.type + ': ' : '') + error.message : 'The program stopped with an error.';
+      if (error && !error.traceback && error.message) log.write('stderr', errorLabel(error) + '\n');
+      const summary = error ? errorLabel(error) : 'The program stopped with an error.';
       spoken = 'The program stopped with an error. ' + summary;
       if (error && error.file && error.line && fileOf(error.file) && loadState.get(error.file) === 'ready') {
         selectFile(error.file);
@@ -644,7 +659,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       result = await runtime.run({ lessonPath: lesson.path, files: sources, entry }, { onOutput: (stream, text) => log.write(stream, text), onFigure: log.addFigure, limitMs: RUN_LIMIT_MS });
       if (result && result.error && result.error.hint) log.write('stderr', result.error.hint + '\n');
     } catch (failure) {
-      result = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'RuntimeError', message: String(failure && failure.message || failure), file: '', line: 0, traceback: '' } };
+      result = { status: 'error', exitCode: 1, ms: 0, truncated: false, error: { type: 'RuntimeError', message: failureMessage(failure), file: '', line: 0, traceback: '' } };
     }
     if (!destroyed) finish(result);
   }
@@ -667,9 +682,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
         onFigure: log.addFigure,
       });
       const error = result && result.error;
-      if (error && !printed) log.write('stderr', (error.traceback || (error.type ? error.type + ': ' : '') + error.message) + '\n');
+      if (error && !printed) log.write('stderr', (error.traceback || errorLabel(error)) + '\n');
     } catch (failure) {
-      log.write('stderr', String(failure && failure.message || failure) + '\n');
+      log.write('stderr', failureMessage(failure) + '\n');
     }
     namespaceLive = runtime.state === 'ready';
     updateRepl();
@@ -717,7 +732,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     outBody.append(log.element, plot.element, compareHost);
     if (repl) outPane.append(repl.element);
     setWrap(preferences.get('wrap', false));
-    setReadout('quiet', runtime.state === 'ready' ? 'Ready' : runtime.state === 'booting' ? 'Loading Python' : '');
+    let readyLabel = '';
+    if (runtime.state === 'ready') readyLabel = 'Ready';
+    else if (runtime.state === 'booting') readyLabel = 'Loading Python';
+    setReadout('quiet', readyLabel);
     showIdleNote();
     runButton.addEventListener('click', run);
     stopButton.addEventListener('click', stop);
@@ -789,8 +807,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
         showIdleNote();
       } else if (event.phase === 'packages') {
         if (!running) return;
-        setReadout('busy', 'Loading ' + (event.detail || 'packages'), readoutTime.textContent);
-        log.setNote(prose('Loading ' + (event.detail || 'packages') + '.', 'pg-prose.pg-prose--soft'));
+        const loading = 'Loading ' + (event.detail || 'packages');
+        setReadout('busy', loading, readoutTime.textContent);
+        log.setNote(prose(loading + '.', 'pg-prose.pg-prose--soft'));
       } else if (event.phase === 'running') {
         if (!running) return;
         setReadout('busy', 'Running');

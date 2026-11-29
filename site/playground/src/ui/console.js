@@ -156,6 +156,11 @@ export function createConsole({ files, onOpen, onLine }) {
     if (following) scroller.scrollTop = scroller.scrollHeight;
   }
 
+  function updateEarlier() {
+    earlier.hidden = first === 0;
+    if (first > 0) earlier.textContent = 'Show ' + Math.min(PAGE, first).toLocaleString('en-US') + ' earlier lines';
+  }
+
   function sync(feedLimit) {
     feed(feedLimit);
     const total = log.lines.length;
@@ -189,8 +194,7 @@ export function createConsole({ files, onOpen, onLine }) {
       openNode = null;
     }
     note.hidden = total > 0 || Boolean(log.current) || figureCount > 0;
-    earlier.hidden = first === 0;
-    if (first > 0) earlier.textContent = 'Show ' + Math.min(PAGE, first).toLocaleString('en-US') + ' earlier lines';
+    updateEarlier();
     if (following) scroller.scrollTop = scroller.scrollHeight;
     else if (rendered < total || paused) latest.hidden = false;
   }
@@ -244,8 +248,7 @@ export function createConsole({ files, onOpen, onLine }) {
     lines.prepend(renderRange(from, first));
     first = from;
     following = false;
-    earlier.hidden = first === 0;
-    if (first > 0) earlier.textContent = 'Show ' + Math.min(PAGE, first).toLocaleString('en-US') + ' earlier lines';
+    updateEarlier();
     scroller.scrollTop += scroller.scrollHeight - height;
     if (first === 0) scroller.focus();
   });

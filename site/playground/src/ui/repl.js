@@ -84,8 +84,5 @@ export function createRepl({ onSubmit }) {
     show(visible) {
       element.hidden = !visible;
     },
-    focus() {
-      input.focus();
-    },
   };
 }

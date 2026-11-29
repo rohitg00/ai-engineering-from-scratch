@@ -6,6 +6,10 @@ const MAX_DRAWN = 1500;
 const MARKER_LIMIT = 48;
 const DASHES = ['', '6 3', '1.5 3.5', '8 3 1.5 3'];
 
+function dashFor(order) {
+  return DASHES[order % DASHES.length] || 'none';
+}
+
 function strideFor(count) {
   return count > MAX_DRAWN ? Math.ceil(count / MAX_DRAWN) : 1;
 }
@@ -95,8 +99,7 @@ export function createPlot() {
         path += (path ? ' ' : '') + px(point.x).toFixed(1) + ',' + py(point.value).toFixed(1);
         panel.flat.push(point);
       }
-      const dash = DASHES[order % DASHES.length];
-      if (count > 1) nodes.push(svg('polyline', { class: 'pg-chart-line', points: path, 'stroke-dasharray': dash || 'none' }));
+      if (count > 1) nodes.push(svg('polyline', { class: 'pg-chart-line', points: path, 'stroke-dasharray': dashFor(order) }));
       if (count <= MARKER_LIMIT) {
         for (const point of segment.points) nodes.push(svg('rect', { class: 'pg-chart-dot', x: (px(point.x) - 2).toFixed(1), y: (py(point.value) - 2).toFixed(1), width: 4, height: 4 }));
       }
@@ -124,7 +127,7 @@ export function createPlot() {
     if (many) {
       panel.legend.replaceChildren(...item.segments.map((segment, order) => h('span.pg-chart-run', null,
         svg('svg', { class: 'pg-chart-swatch', viewBox: '0 0 26 8', width: 26, height: 8, 'aria-hidden': 'true' },
-          svg('line', { class: 'pg-chart-line', x1: 0, x2: 26, y1: 4, y2: 4, 'stroke-dasharray': DASHES[order % DASHES.length] || 'none' })),
+          svg('line', { class: 'pg-chart-line', x1: 0, x2: 26, y1: 4, y2: 4, 'stroke-dasharray': dashFor(order) })),
         h('span', { text: segment.label || 'run ' + (order + 1) }),
       )));
     }

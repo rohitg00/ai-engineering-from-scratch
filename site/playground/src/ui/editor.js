@@ -23,6 +23,10 @@ const highlight = HighlightStyle.define([
 
 const setError = StateEffect.define();
 
+function lineAt(doc, number) {
+  return doc.line(Math.min(Math.max(number, 1), doc.lines));
+}
+
 class ErrorNote extends WidgetType {
   constructor(message) {
     super();
@@ -70,8 +74,7 @@ const errorField = StateField.define({
         next = { marks: Decoration.none, gutter: RangeSet.empty };
         continue;
       }
-      const doc = transaction.state.doc;
-      const line = doc.line(Math.min(Math.max(effect.value.line, 1), doc.lines));
+      const line = lineAt(transaction.state.doc, effect.value.line);
       next = {
         marks: Decoration.set([
           Decoration.line({ class: 'pg-cm-errline' }).range(line.from),
@@ -145,12 +148,6 @@ export function createEditor({ parent, tooltipParent, onRun, onChange, described
   }
 
   return {
-    get active() {
-      return active;
-    },
-    has(name) {
-      return states.has(name);
-    },
     open(file) {
       states.set(file.name, stateFor(file));
       if (file.language === 'python') return;
@@ -178,7 +175,7 @@ export function createEditor({ parent, tooltipParent, onRun, onChange, described
     setError(name, line, message) {
       const state = current(name);
       if (!state) return;
-      const target = state.doc.line(Math.min(Math.max(line, 1), state.doc.lines));
+      const target = lineAt(state.doc, line);
       apply(name, { effects: [setError.of({ line, message }), EditorView.scrollIntoView(target.from, { y: 'center' })], selection: { anchor: target.from } });
     },
     clearErrors() {
@@ -187,7 +184,7 @@ export function createEditor({ parent, tooltipParent, onRun, onChange, described
     reveal(name, line) {
       this.show(name);
       if (!view) return;
-      const target = view.state.doc.line(Math.min(Math.max(line, 1), view.state.doc.lines));
+      const target = lineAt(view.state.doc, line);
       view.dispatch({ selection: { anchor: target.from }, effects: EditorView.scrollIntoView(target.from, { y: 'center' }) });
       view.focus();
     },
