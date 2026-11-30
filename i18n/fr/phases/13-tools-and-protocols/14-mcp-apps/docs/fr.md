@@ -3,7 +3,7 @@
 > Un résultat interactif est toujours un outil MCP et un échange de ressources. Le noyau 2026-07-28 rend cet échange autonome, tandis que l'extension Apps ajoute la surface du navigateur sandboxé.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 13 · 07 (MCP server), Phase 13 · 10 (resources)
 **Time:** ~75 minutes
 
@@ -265,6 +265,7 @@ Le modèle reçoit déjà des corps analysés et des en-têtes de routage.`Conte
 ```bash
 cd phases/13-tools-and-protocols/14-mcp-apps
 python3 code/main.py
+npx tsx code/main.ts
 python3 -m unittest discover code/tests -v
 ```
 

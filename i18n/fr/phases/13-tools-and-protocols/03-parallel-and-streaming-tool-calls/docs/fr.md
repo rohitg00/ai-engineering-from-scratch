@@ -3,7 +3,7 @@
 > Trois recherches météorologiques indépendantes sont sérialisées. Exécutez-les en parallèle et le temps total s'effondre au plus lent appel unique. Chaque fournisseur frontalier émet maintenant plusieurs appels d'outils en un seul tour. Le paiement est réel; la plomberie est subtile. Cette leçon marche les deux faces: le ventilateur parallèle et le réassemblage des arguments en streaming, en mettant l'accent sur le piège de corrélation id.
 
 **Type:** Build
-**Languages:** Python (stdlib, thread pool + streaming harness)
+**Languages:** Python, TypeScript (stdlib, thread pool + streaming harness)
 **Prerequisites:** Phase 13 · 02 (function calling deep dive)
 **Time:** ~75 minutes
 

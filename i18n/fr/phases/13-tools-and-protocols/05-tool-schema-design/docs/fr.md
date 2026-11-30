@@ -3,7 +3,7 @@
 > Un outil correct échoue silencieusement lorsque le modèle ne sait pas quand l'utiliser. Le nom, les descriptions et les formes de paramètres entraînent des fluctuations de 10 à 20 points de pourcentage dans la précision de sélection des outils sur des repères tels que StableToolBench et MCPToolBench+.
 
 **Type:** Learn
-**Languages:** Python (stdlib, tool schema linter)
+**Languages:** Python, TypeScript (stdlib, tool schema linter)
 **Prerequisites:** Phase 13 · 01 (the tool interface), Phase 13 · 04 (structured output)
 **Time:** ~45 minutes
 

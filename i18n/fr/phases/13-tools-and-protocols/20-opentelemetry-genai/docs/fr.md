@@ -3,7 +3,7 @@
 > Un agent appelle cinq outils, trois serveurs MCP et deux sous-agents. Il vous faut une trace de tout ça. Les conventions sémantiques OpenTelemetry GenAI (attributs stables dans v1.37 et plus) sont la norme 2026, nativement prise en charge par Datadog, Langfuse, Arize Phoenix, OpenLLMetry et AgentOps. Cette leçon nomme les attributs requis, traverse la hiérarchie de span (outil agent → LLM →), et envoie un émetteur stdlib span que vous pouvez brancher sur n'importe quel exportateur OTel.
 
 **Type:** Build
-**Languages:** Python (stdlib, OTel span emitter)
+**Languages:** Python (stdlib, OTel span emitter), TypeScript
 **Prerequisites:** Phase 13 · 07 (MCP server), Phase 13 · 08 (MCP client)
 **Time:** ~75 minutes
 

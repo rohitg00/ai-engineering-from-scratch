@@ -3,7 +3,7 @@
 > Les trois fournisseurs frontaliers ont convergé sur la même boucle d'appels d'outils en 2024 et ont ensuite divergé sur tout le reste.`tools`et `tool_calls`Utilisation anthropologique`tool_use`et `tool_result`Les Gémeaux utilisent`functionDeclarations`Cette leçon différencie les trois côtés de sorte que le code qui est envoyé sur un fournisseur ne se rompt pas lorsque vous le portez.
 
 **Type:** Build
-**Languages:** Python (stdlib, schema translators)
+**Languages:** Python, TypeScript (stdlib, schema translators)
 **Prerequisites:** Phase 13 · 01 (the tool interface)
 **Time:** ~75 minutes
 
