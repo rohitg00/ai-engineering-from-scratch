@@ -872,7 +872,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     setReadout('quiet', 'Runs on your computer');
   } else {
     viewTabs.add('output', { text: 'Output', tabId: viewTabIds.main, controls: ids.log });
-    viewTabs.add('plot', { text: 'Plot', tabId: viewTabIds.plot, controls: ids.plot, tip: 'Plot the numbers the program prints' });
+    viewTabs.add('plot', { text: 'Plot', tabId: viewTabIds.plot, controls: ids.plot, tip: 'Curves of the values the program prints for each epoch or step' });
     viewTabs.add('compare', { text: 'Compare', tabId: viewTabIds.compare, controls: ids.compare, tip: 'Compare with lesson code' });
     viewTabs.show('plot', false);
     viewTabs.show('compare', false);
