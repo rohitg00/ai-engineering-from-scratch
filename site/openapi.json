@@ -1026,7 +1026,7 @@
           "name": "q",
           "in": "query",
           "required": true,
-          "description": "Keywords or a natural-language question. Ranked with BM25 over passage text, section headings, and page titles; not every word has to match.",
+          "description": "Keywords or a natural-language question. Ranked with BM25 over passage text, section headings, and page titles; not every word has to match. When scores are close, a lesson passage ranks above other kinds.",
           "schema": {
             "type": "string",
             "minLength": 1,

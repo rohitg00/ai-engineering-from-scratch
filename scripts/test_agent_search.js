@@ -54,6 +54,23 @@ test('a question ranks the page that answers it first and returns at most two pa
   assert.deepEqual(searchIndex(index, { q: 'zzqqxx' }).results, []);
 });
 
+test('a lesson passage ranks above another kind when their text scores are equal', () => {
+  const text = 'Gradient clipping caps the norm of the gradient before the update.';
+  const tied = createIndex([
+    { url: '/glossary/gradient-clipping', title: 'Gradient Clipping', section: '', kind: 'glossary', text },
+    { url: '/learn/c/gradient-clipping', title: 'Gradient Clipping', section: '', kind: 'lesson', text },
+  ]);
+  const found = searchIndex(tied, { q: 'gradient clipping' }).results;
+  assert.deepEqual(found.map(result => result.kind), ['lesson', 'glossary']);
+  assert.equal(found[0].score, 1);
+  assert.equal(found[1].score, 0.909);
+  const strong = createIndex([
+    { url: '/glossary/kv-cache', title: 'KV Cache', section: '', kind: 'glossary', text: 'A KV cache stores key and value tensors of earlier tokens.' },
+    { url: '/learn/c/serving', title: 'Serving', section: 'Batching', kind: 'lesson', text: 'Batching groups requests. A cache of any kind helps throughput.' },
+  ]);
+  assert.equal(searchIndex(strong, { q: 'kv cache' }).results[0].kind, 'glossary');
+});
+
 test('invalid search arguments are rejected', () => {
   for (const args of [{}, { q: '' }, { q: '   ' }, { q: ['a'] }, { q: 'a'.repeat(301) }, { q: 'a', limit: 0 }, { q: 'a', limit: 21 }, { q: 'a', limit: 1.5 }, { q: 'a', kind: 'lesson' }, null]) {
     assert.throws(() => searchIndex(index, args), SearchInputError);
