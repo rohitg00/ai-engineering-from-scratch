@@ -498,6 +498,46 @@ test('clean lesson route accepts every request shape the host rewrite can produc
   assert.equal(spoofed.statusCode, 404);
 });
 
+test('the playground query survives both rewrite shapes and every redirect ends on a page', function () {
+  const assets = makeAssets();
+  const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+  const request = function (location, destination) {
+    const url = new URL(location, 'https://aiengineeringfromscratch.com');
+    const clean = /^\/learn\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(url.pathname);
+    const params = new URLSearchParams(url.search);
+    if (clean) {
+      params.append('cleanPhase', clean[1]);
+      params.append('cleanLesson', clean[2]);
+    }
+    const query = {};
+    for (const name of new Set(params.keys())) {
+      const values = params.getAll(name);
+      query[name] = values.length === 1 ? values[0] : values;
+    }
+    return { method: 'GET', url: clean && destination ? `/api/lesson?${params}` : location, query };
+  };
+  const land = function (location, destination) {
+    const hops = [];
+    let response = invoke(handler, request(location, destination));
+    while (response.statusCode === 308 && hops.length < 3) {
+      hops.push(response.headers.location);
+      response = invoke(handler, request(response.headers.location, destination));
+    }
+    return { status: response.statusCode, hops };
+  };
+  for (const destination of [false, true]) {
+    assert.deepEqual(land('/learn/math/vectors?playground=1', destination), { status: 200, hops: [] });
+    assert.deepEqual(land('/learn/math/vectors?learningPath=math&playground=1', destination), { status: 200, hops: [] });
+    assert.deepEqual(land('/learn/math/vectors?playground=1&learningPath=math', destination), { status: 200, hops: ['/learn/math/vectors?learningPath=math&playground=1'] });
+    assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1', destination), { status: 200, hops: ['/learn/math/vectors?playground=1'] });
+    assert.deepEqual(land('/api/lesson?legacy=1&path=phases%2F01-math%2F01-vectors&playground=1', destination), { status: 200, hops: ['/learn/math/vectors?playground=1'] });
+    assert.deepEqual(land('/learn/math/vectors?playground=1&utm_source=feed', destination), { status: 200, hops: ['/learn/math/vectors?playground=1'] });
+    for (const value of ['yes', '', '0', '1&playground=1']) {
+      assert.deepEqual(land(`/learn/math/vectors?playground=${value}`, destination), { status: 200, hops: ['/learn/math/vectors'] }, value);
+    }
+  }
+});
+
 test('lesson route supports HEAD and rejects unsupported methods', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });

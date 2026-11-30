@@ -17,6 +17,7 @@
  *           ranAt: number | null,
  *           evidenceAt: number | null
  *         },
+ *         checkpointSources: { "<checkpoint>": string },
  *         completedAt: number | null,
  *         completionSource: string,
  *         visitedAt: number
@@ -36,6 +37,7 @@
     ran: 'ranAt',
     evidence: 'evidenceAt'
   };
+  var SOURCE_LIMIT = 40;
   var listeners = [];
 
   function emptyCheckpoints() {
@@ -47,6 +49,7 @@
       answers: {},
       quizPassedAt: null,
       checkpoints: emptyCheckpoints(),
+      checkpointSources: {},
       completedAt: null,
       completionSource: '',
       visitedAt: 0
@@ -59,6 +62,20 @@
 
   function timestamp(value) {
     return Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : null;
+  }
+
+  function cleanSource(value) {
+    return typeof value === 'string' ? value.trim().slice(0, SOURCE_LIMIT) : '';
+  }
+
+  function normalizeSources(raw, checkpoints) {
+    var sources = {};
+    if (!raw || typeof raw !== 'object') return sources;
+    for (var name in CHECKPOINT_FIELDS) {
+      var source = cleanSource(raw[name]);
+      if (source && checkpoints[CHECKPOINT_FIELDS[name]]) sources[name] = source;
+    }
+    return sources;
   }
 
   function normalizeLesson(raw, fromLegacy) {
@@ -80,6 +97,7 @@
       completionSource: String(raw.completionSource || (fromLegacy && legacyCompletion ? 'migrated-v1' : '')),
       visitedAt: timestamp(raw.visitedAt) || 0
     };
+    lesson.checkpointSources = normalizeSources(raw.checkpointSources, lesson.checkpoints);
     if (raw.quizVersion !== undefined) lesson.quizVersion = raw.quizVersion;
     return lesson;
   }
@@ -171,14 +189,20 @@
     write(state);
   }
 
-  function setCheckpoint(path, checkpoint, complete) {
+  function setCheckpoint(path, checkpoint, complete, source) {
     var field = CHECKPOINT_FIELDS[checkpoint];
     if (!path || !field) return;
     var state = read();
     var lesson = ensureLesson(state, path);
-    var next = complete === false ? null : Date.now();
-    if (!!lesson.checkpoints[field] === !!next) return;
-    lesson.checkpoints[field] = next;
+    var done = complete !== false;
+    var wasDone = !!lesson.checkpoints[field];
+    var previous = lesson.checkpointSources[checkpoint] || '';
+    var next = '';
+    if (done) next = source === undefined && wasDone ? previous : cleanSource(source);
+    if (done === wasDone && next === previous) return;
+    if (done !== wasDone) lesson.checkpoints[field] = done ? Date.now() : null;
+    if (next) lesson.checkpointSources[checkpoint] = next;
+    else delete lesson.checkpointSources[checkpoint];
     write(state);
   }
 

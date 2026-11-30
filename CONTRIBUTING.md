@@ -272,6 +272,31 @@ runs: code blocks fall back to the regex highlighter and the search index is
 skipped. Do not commit `package-lock.json`. `node site/build-search.js` writes
 the search index to `site/pagefind/` after the manuals build.
 
+`site/build.js` also bundles the Playground with esbuild. The sources in
+`site/playground/` become `site/playground/dist/`, with a content hash in
+every file name, and `site/playground-map.json` lists the code files of each
+lesson, whether it runs in the browser (from `scripts/playground/compat.json`),
+and the bundle file names. A lesson page reads the map and loads the bundle
+only when the learner selects Run in browser. Without esbuild the build skips
+both, and lesson pages show the local commands only.
+`node site/build-playground.js --budget-kb=250` builds the Playground alone and
+fails when its main chunk is over the gzip budget.
+
+A pull request that changes lesson code also runs the Playground runtime check
+in `.github/workflows/playground.yml`. It runs every lesson in Pyodide on
+Node.js and compares each result with `scripts/playground/compat.json`. When
+the check says that the file is stale, run the lessons you changed on Node.js
+24 or later, write the new result, and commit `compat.json`:
+
+```bash
+npm install --no-audit --no-fund
+node scripts/playground/verify.mjs --check --only 'phases/03-deep-learning-core/06-optimizers'
+node scripts/playground/verify.mjs --write --only 'phases/03-deep-learning-core/06-optimizers'
+```
+
+The verifier downloads the Python packages that a lesson imports from
+cdn.jsdelivr.net and keeps them in `~/.cache/pyodide-packages`.
+
 `site/build.js` writes `site/data.js` and many other generated files
 (sitemaps, `site/langs.js`, the agent pages, hubs, and more; `.gitignore`
 lists them). Never commit `site/data.js`; CI rebuilds it on every push to

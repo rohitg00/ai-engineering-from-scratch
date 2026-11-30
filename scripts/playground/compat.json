@@ -1,0 +1,3090 @@
+{
+ "lessons": {
+  "phases/00-setup-and-tooling/01-dev-environment": {
+   "entry": "verify.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/00-setup-and-tooling/03-gpu-setup-and-cloud": {
+   "entry": "gpu_check.py",
+   "status": "ok"
+  },
+  "phases/00-setup-and-tooling/04-apis-and-keys": {
+   "entry": "first_api_call.py",
+   "status": "ok",
+   "supportHash": "bf05c594651efa4a"
+  },
+  "phases/00-setup-and-tooling/05-jupyter-notebooks": {
+   "entry": "notebook_tips.py",
+   "packages": [
+    "matplotlib",
+    "numpy",
+    "pandas"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "b1d749f89ce6d66e"
+  },
+  "phases/00-setup-and-tooling/06-python-environments": {
+   "reason": "no-python",
+   "status": "skip"
+  },
+  "phases/00-setup-and-tooling/09-data-management": {
+   "entry": "data_utils.py",
+   "needs": [
+    "datasets",
+    "huggingface_hub"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/00-setup-and-tooling/10-terminal-and-shell": {
+   "reason": "no-python",
+   "status": "skip"
+  },
+  "phases/00-setup-and-tooling/12-debugging-and-profiling": {
+   "entry": "debug_tools.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/00-setup-and-tooling/13-python-for-ai-engineering": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "362e14ed2a3ca2df"
+  },
+  "phases/01-math-foundations/01-linear-algebra-intuition": {
+   "entry": "vectors.py",
+   "status": "ok",
+   "supportHash": "acc4638b9676eaac"
+  },
+  "phases/01-math-foundations/02-vectors-matrices-operations": {
+   "entry": "matrices.py",
+   "status": "ok",
+   "supportHash": "53e3fd365763c964"
+  },
+  "phases/01-math-foundations/03-matrix-transformations": {
+   "entry": "transformations.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "ca449857302674ae"
+  },
+  "phases/01-math-foundations/04-calculus-for-ml": {
+   "entry": "derivatives.py",
+   "status": "ok",
+   "supportHash": "886e3fcbe45cc5c8"
+  },
+  "phases/01-math-foundations/05-chain-rule-and-autodiff": {
+   "entry": "autodiff.py",
+   "status": "ok",
+   "supportHash": "ab28f505f0b72e0d"
+  },
+  "phases/01-math-foundations/06-probability-and-distributions": {
+   "entry": "probability.py",
+   "packages": [
+    "matplotlib"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "16c1607fb309283e"
+  },
+  "phases/01-math-foundations/07-bayes-theorem": {
+   "entry": "bayes.py",
+   "status": "ok",
+   "supportHash": "66adaa84308c0e3d"
+  },
+  "phases/01-math-foundations/08-optimization": {
+   "entry": "optimizers.py",
+   "status": "ok",
+   "supportHash": "0e53e01a32e911c9"
+  },
+  "phases/01-math-foundations/09-information-theory": {
+   "entry": "information_theory.py",
+   "status": "ok",
+   "supportHash": "ae2f9a4d90f0ce44"
+  },
+  "phases/01-math-foundations/10-dimensionality-reduction": {
+   "entry": "dim_reduction.py",
+   "needs": [
+    "umap"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/01-math-foundations/11-singular-value-decomposition": {
+   "entry": "svd.py",
+   "packages": [
+    "numpy",
+    "scikit-learn"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "2fd5d9e81266a6bc"
+  },
+  "phases/01-math-foundations/12-tensor-operations": {
+   "entry": "tensors.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "f536bd2357831030"
+  },
+  "phases/01-math-foundations/13-numerical-stability": {
+   "entry": "numerical.py",
+   "status": "ok",
+   "supportHash": "1d2dfe6599136268"
+  },
+  "phases/01-math-foundations/14-norms-and-distances": {
+   "entry": "distances.py",
+   "status": "ok",
+   "supportHash": "f5a4c4b60860eb59"
+  },
+  "phases/01-math-foundations/15-statistics-for-ml": {
+   "entry": "statistics.py",
+   "status": "ok",
+   "supportHash": "ea7bf404c4d9aa52"
+  },
+  "phases/01-math-foundations/16-sampling-methods": {
+   "entry": "sampling.py",
+   "packages": [
+    "matplotlib"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "6184aaff46f85902"
+  },
+  "phases/01-math-foundations/17-linear-systems": {
+   "entry": "linear_systems.py",
+   "packages": [
+    "numpy",
+    "scikit-learn"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "ec38af57658339da"
+  },
+  "phases/01-math-foundations/18-convex-optimization": {
+   "entry": "convex.py",
+   "status": "ok",
+   "supportHash": "ef4ac5e65b9b3346"
+  },
+  "phases/01-math-foundations/19-complex-numbers": {
+   "entry": "complex_numbers.py",
+   "status": "ok",
+   "supportHash": "0d67d48c941bd99d"
+  },
+  "phases/01-math-foundations/20-fourier-transform": {
+   "entry": "fourier.py",
+   "status": "ok",
+   "supportHash": "31830ffc303bd1b9"
+  },
+  "phases/01-math-foundations/21-graph-theory": {
+   "entry": "graph_theory.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "9c8527289ee50db9"
+  },
+  "phases/01-math-foundations/22-stochastic-processes": {
+   "entry": "stochastic.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "5089fa5165d91bdc"
+  },
+  "phases/02-ml-fundamentals/01-what-is-machine-learning": {
+   "entry": "ml_intro.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "ca511943a6697875"
+  },
+  "phases/02-ml-fundamentals/02-linear-regression": {
+   "entry": "linear_regression.py",
+   "packages": [
+    "numpy",
+    "scikit-learn"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "458f61c3ec4b7e9b"
+  },
+  "phases/02-ml-fundamentals/03-logistic-regression": {
+   "entry": "logistic_regression.py",
+   "packages": [
+    "numpy",
+    "scikit-learn"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "3ca11d77f17ebf71"
+  },
+  "phases/02-ml-fundamentals/04-decision-trees": {
+   "entry": "trees.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "54fb9a75564976b8"
+  },
+  "phases/02-ml-fundamentals/05-support-vector-machines": {
+   "entry": "svm.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "309ae46e3ee638fe"
+  },
+  "phases/02-ml-fundamentals/06-knn-and-distances": {
+   "entry": "knn.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "743a2c2640fc9047"
+  },
+  "phases/02-ml-fundamentals/07-unsupervised-learning": {
+   "entry": "clustering.py",
+   "status": "ok",
+   "supportHash": "6d4678ddbef02cea"
+  },
+  "phases/02-ml-fundamentals/08-feature-engineering": {
+   "entry": "features.py",
+   "status": "ok",
+   "supportHash": "be02ca246a8bfa17"
+  },
+  "phases/02-ml-fundamentals/09-model-evaluation": {
+   "entry": "evaluation.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "e8f27322949cbf53"
+  },
+  "phases/02-ml-fundamentals/10-bias-variance": {
+   "entry": "bias_variance.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "b6b08ec2364fee79"
+  },
+  "phases/02-ml-fundamentals/11-ensemble-methods": {
+   "entry": "ensembles.py",
+   "reason": "error",
+   "status": "error"
+  },
+  "phases/02-ml-fundamentals/12-hyperparameter-tuning": {
+   "entry": "tuning.py",
+   "needs": [
+    "optuna"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/02-ml-fundamentals/13-ml-pipelines": {
+   "entry": "pipeline.py",
+   "packages": [
+    "numpy",
+    "pandas",
+    "scikit-learn"
+   ],
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "c6e5222e06e99cec"
+  },
+  "phases/02-ml-fundamentals/14-naive-bayes": {
+   "entry": "naive_bayes.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "7b6df06b214882ce"
+  },
+  "phases/02-ml-fundamentals/15-time-series": {
+   "entry": "time_series.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "efdbdc40adb8e024"
+  },
+  "phases/02-ml-fundamentals/16-anomaly-detection": {
+   "entry": "anomaly_detection.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "12251c6527b38f3c"
+  },
+  "phases/02-ml-fundamentals/17-imbalanced-data": {
+   "entry": "imbalanced.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "1139889214a6319c"
+  },
+  "phases/02-ml-fundamentals/18-feature-selection": {
+   "entry": "feature_selection.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "38c25ee5b72753c7"
+  },
+  "phases/02-ml-fundamentals/19-ml-system-design": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "8c3538bbc0555e60"
+  },
+  "phases/02-ml-fundamentals/20-model-monitoring-and-drift": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "30f5826a85579ee5"
+  },
+  "phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "97c5c1dba3ac6b5d"
+  },
+  "phases/03-deep-learning-core/01-the-perceptron": {
+   "entry": "perceptron.py",
+   "status": "ok",
+   "supportHash": "c4aa0a7aa3a8a844"
+  },
+  "phases/03-deep-learning-core/02-multi-layer-networks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "6946d6e8764452ce"
+  },
+  "phases/03-deep-learning-core/03-backpropagation": {
+   "entry": "main.py",
+   "seconds": 60,
+   "status": "ok",
+   "supportHash": "3d5a40cbcc212eb6"
+  },
+  "phases/03-deep-learning-core/04-activation-functions": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "96c6c006084dfb64"
+  },
+  "phases/03-deep-learning-core/05-loss-functions": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "30d21ef8c7c426ab"
+  },
+  "phases/03-deep-learning-core/06-optimizers": {
+   "entry": "main.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "e17a04e33d1836d2"
+  },
+  "phases/03-deep-learning-core/07-regularization": {
+   "entry": "main.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "8226e7d4f1d3a807"
+  },
+  "phases/03-deep-learning-core/08-weight-initialization": {
+   "entry": "main.py",
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "72efc852a4880c73"
+  },
+  "phases/03-deep-learning-core/09-learning-rate-schedules": {
+   "entry": "main.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "afbf0b96d3549d8c"
+  },
+  "phases/03-deep-learning-core/10-mini-framework": {
+   "entry": "main.py",
+   "seconds": 60,
+   "status": "ok",
+   "supportHash": "073f3ffa7c507cf5"
+  },
+  "phases/03-deep-learning-core/11-intro-to-pytorch": {
+   "entry": "pytorch_intro.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/03-deep-learning-core/12-intro-to-jax": {
+   "entry": "jax_intro.py",
+   "needs": [
+    "jax",
+    "optax"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/03-deep-learning-core/13-debugging-neural-networks": {
+   "entry": "debug_neural_nets.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/01-image-fundamentals": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "0de132ee47610e8c"
+  },
+  "phases/04-computer-vision/02-convolutions-from-scratch": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "7eca250b22afe48c"
+  },
+  "phases/04-computer-vision/03-cnns-lenet-to-resnet": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/04-image-classification": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/05-transfer-learning": {
+   "entry": "main.py",
+   "needs": [
+    "torch",
+    "torchvision"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/06-object-detection-yolo": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/07-semantic-segmentation-unet": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/08-instance-segmentation-mask-rcnn": {
+   "entry": "main.py",
+   "needs": [
+    "torch",
+    "torchvision"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/09-image-generation-gans": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/10-image-generation-diffusion": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/11-stable-diffusion": {
+   "entry": "main.py",
+   "needs": [
+    "diffusers",
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/12-video-understanding": {
+   "entry": "main.py",
+   "needs": [
+    "torch",
+    "torchvision"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/13-3d-vision-nerf": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/14-vision-transformers": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/15-real-time-edge": {
+   "entry": "main.py",
+   "needs": [
+    "torch",
+    "torchvision"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/16-vision-pipeline-capstone": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/17-self-supervised-vision": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/18-open-vocab-clip": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/19-ocr-document-understanding": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/20-image-retrieval-metric": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/21-keypoint-pose": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/22-3d-gaussian-splatting": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/23-diffusion-transformers-rectified-flow": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/24-sam3-open-vocab-segmentation": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "e9c52430291a7e1c"
+  },
+  "phases/04-computer-vision/25-vision-language-models": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/26-monocular-depth": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/04-computer-vision/27-multi-object-tracking": {
+   "entry": "main.py",
+   "packages": [
+    "numpy",
+    "scipy"
+   ],
+   "status": "ok",
+   "supportHash": "bc76d5a38ac5f1d6"
+  },
+  "phases/04-computer-vision/28-world-models-video-diffusion": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/05-nlp-foundations-to-advanced/01-text-processing": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f2c07eebb41d90aa"
+  },
+  "phases/05-nlp-foundations-to-advanced/02-bag-of-words-tfidf": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8c5c184024279e5d"
+  },
+  "phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "eea6234124754ad1"
+  },
+  "phases/05-nlp-foundations-to-advanced/04-glove-fasttext-subword": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7a657a309bc0316d"
+  },
+  "phases/05-nlp-foundations-to-advanced/05-sentiment-analysis": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "19eb02be87d66098"
+  },
+  "phases/05-nlp-foundations-to-advanced/06-named-entity-recognition": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "02383ac7eefa7dc1"
+  },
+  "phases/05-nlp-foundations-to-advanced/07-pos-tagging-parsing": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ba321886d6364552"
+  },
+  "phases/05-nlp-foundations-to-advanced/08-cnns-rnns-for-text": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5b9c26aa82b36457"
+  },
+  "phases/05-nlp-foundations-to-advanced/09-sequence-to-sequence": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3f62183a4f5d018f"
+  },
+  "phases/05-nlp-foundations-to-advanced/10-attention-mechanism": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e14cf8a5f0719cd5"
+  },
+  "phases/05-nlp-foundations-to-advanced/11-machine-translation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c6ade61e2624ec3f"
+  },
+  "phases/05-nlp-foundations-to-advanced/12-text-summarization": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ea34890b8733b6fe"
+  },
+  "phases/05-nlp-foundations-to-advanced/13-question-answering": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7ad510f32b25fe73"
+  },
+  "phases/05-nlp-foundations-to-advanced/14-information-retrieval-search": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "79720e0a8e8dc03a"
+  },
+  "phases/05-nlp-foundations-to-advanced/15-topic-modeling": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "50b3e7f74e2d6efe"
+  },
+  "phases/05-nlp-foundations-to-advanced/16-text-generation-pre-transformer": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d8452e682777d5cd"
+  },
+  "phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "45050c2f181a1a94"
+  },
+  "phases/05-nlp-foundations-to-advanced/18-multilingual-nlp": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "55fb8bab71d5e1d0"
+  },
+  "phases/05-nlp-foundations-to-advanced/19-subword-tokenization": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c5e48ce635e9119d"
+  },
+  "phases/05-nlp-foundations-to-advanced/20-structured-outputs-constrained-decoding": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b6f56802a3de4f66"
+  },
+  "phases/05-nlp-foundations-to-advanced/21-nli-textual-entailment": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "61a46461fa176ad9"
+  },
+  "phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "6edfdb479f6824ee"
+  },
+  "phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c2ab4a6e998231d1"
+  },
+  "phases/05-nlp-foundations-to-advanced/24-coreference-resolution": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "069b738342478c4a"
+  },
+  "phases/05-nlp-foundations-to-advanced/25-entity-linking": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "03a353763275a3cd"
+  },
+  "phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e286f57d2c0c08b3"
+  },
+  "phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e96968a42d425495"
+  },
+  "phases/05-nlp-foundations-to-advanced/28-long-context-evaluation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a7f7f01dc390b7f7"
+  },
+  "phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d749adefb0e0d1e6"
+  },
+  "phases/06-speech-and-audio/01-audio-fundamentals": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "219c1b4ddd729090"
+  },
+  "phases/06-speech-and-audio/02-spectrograms-mel-features": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8862ab235fad535d"
+  },
+  "phases/06-speech-and-audio/03-audio-classification": {
+   "entry": "main.py",
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "7d1b8533a311f1c2"
+  },
+  "phases/06-speech-and-audio/04-speech-recognition-asr": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "2f805f2544481deb"
+  },
+  "phases/06-speech-and-audio/05-whisper-architecture-finetuning": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "28f7736060c5e06e"
+  },
+  "phases/06-speech-and-audio/06-speaker-recognition-verification": {
+   "entry": "main.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "c89d38eb6f050841"
+  },
+  "phases/06-speech-and-audio/07-text-to-speech": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7dda840c38c6ad19"
+  },
+  "phases/06-speech-and-audio/08-voice-cloning-conversion": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "97dd837803d228f0"
+  },
+  "phases/06-speech-and-audio/09-music-generation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "16538a4334caa354"
+  },
+  "phases/06-speech-and-audio/10-audio-language-models": {
+   "entry": "main.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "10972497e773ae0d"
+  },
+  "phases/06-speech-and-audio/11-real-time-audio-processing": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c047a4e59b116c54"
+  },
+  "phases/06-speech-and-audio/12-voice-assistant-pipeline": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "2a368f54d5b25e1e"
+  },
+  "phases/06-speech-and-audio/13-neural-audio-codecs": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3d36970f0b8a7bb8"
+  },
+  "phases/06-speech-and-audio/14-voice-activity-detection-turn-taking": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "559516c487201277"
+  },
+  "phases/06-speech-and-audio/15-streaming-speech-to-speech-moshi-hibiki": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "dcd7222b6bd1352b"
+  },
+  "phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking": {
+   "entry": "main.py",
+   "seconds": 60,
+   "status": "ok",
+   "supportHash": "b28d4720b4dbe029"
+  },
+  "phases/06-speech-and-audio/17-audio-evaluation-metrics": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b0dfbaa0d63d41d9"
+  },
+  "phases/07-transformers-deep-dive/01-why-transformers": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "efa4d772b22153b0"
+  },
+  "phases/07-transformers-deep-dive/02-self-attention-from-scratch": {
+   "entry": "self_attention.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "efc0f1708c26fd4f"
+  },
+  "phases/07-transformers-deep-dive/03-multi-head-attention": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4581b2f915533c77"
+  },
+  "phases/07-transformers-deep-dive/04-positional-encoding": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f2cd604354e1e969"
+  },
+  "phases/07-transformers-deep-dive/05-full-transformer": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "229743d8da9b7116"
+  },
+  "phases/07-transformers-deep-dive/06-bert-masked-language-modeling": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "222ae8cc5548940c"
+  },
+  "phases/07-transformers-deep-dive/07-gpt-causal-language-modeling": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4d2d021a911c9d09"
+  },
+  "phases/07-transformers-deep-dive/08-t5-bart-encoder-decoder": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b7ed13d11794bed3"
+  },
+  "phases/07-transformers-deep-dive/09-vision-transformers": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "aa80485ee067e032"
+  },
+  "phases/07-transformers-deep-dive/10-audio-transformers-whisper": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "da5a764623cfc381"
+  },
+  "phases/07-transformers-deep-dive/11-mixture-of-experts": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "289cabcf511c3ce4"
+  },
+  "phases/07-transformers-deep-dive/12-kv-cache-flash-attention": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "49f940ee052d46d7"
+  },
+  "phases/07-transformers-deep-dive/13-scaling-laws": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4b1d616172a5ed4a"
+  },
+  "phases/07-transformers-deep-dive/14-build-a-transformer-capstone": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "1af234cda9fce5c7"
+  },
+  "phases/07-transformers-deep-dive/15-attention-variants": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0f81d01d74eb4019"
+  },
+  "phases/07-transformers-deep-dive/16-speculative-decoding": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0ee0ca0545a060c8"
+  },
+  "phases/08-generative-ai/01-generative-models-taxonomy-history": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "adbda533ef492ff7"
+  },
+  "phases/08-generative-ai/02-autoencoders-vae": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a60076749718f8f0"
+  },
+  "phases/08-generative-ai/03-gans-generator-discriminator": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "1a890c0af70a5860"
+  },
+  "phases/08-generative-ai/04-conditional-gans-pix2pix": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "b4c3a3c06960b57c"
+  },
+  "phases/08-generative-ai/05-stylegan": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cd263f01ff7af71b"
+  },
+  "phases/08-generative-ai/06-diffusion-ddpm-from-scratch": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "8b37d781d0b06fc5"
+  },
+  "phases/08-generative-ai/07-latent-diffusion-stable-diffusion": {
+   "entry": "main.py",
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "fd5dc3e391ac4e65"
+  },
+  "phases/08-generative-ai/08-controlnet-lora-conditioning": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "bad0a588660b55c8"
+  },
+  "phases/08-generative-ai/09-inpainting-outpainting-editing": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "55d267e770886459"
+  },
+  "phases/08-generative-ai/10-video-generation": {
+   "entry": "main.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "119c9365b78e1f9b"
+  },
+  "phases/08-generative-ai/11-audio-generation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e4cca7216b851bdf"
+  },
+  "phases/08-generative-ai/12-3d-generation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f78baa35d99561d8"
+  },
+  "phases/08-generative-ai/13-flow-matching-rectified-flows": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "01302bf54b520d4e"
+  },
+  "phases/08-generative-ai/14-evaluation-fid-clip-score": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "102fa1dc6a4672b7"
+  },
+  "phases/08-generative-ai/19-visual-autoregressive-var": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "ddffbfe5746c1955"
+  },
+  "phases/09-reinforcement-learning/01-mdps-states-actions-rewards": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "554c15414fb1e031"
+  },
+  "phases/09-reinforcement-learning/02-dynamic-programming": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3bb234d957d67424"
+  },
+  "phases/09-reinforcement-learning/03-monte-carlo-methods": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "651727f1ff92bed2"
+  },
+  "phases/09-reinforcement-learning/04-q-learning-sarsa": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cc4753be81d8b3b0"
+  },
+  "phases/09-reinforcement-learning/05-dqn": {
+   "entry": "main.py",
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "565cfff404f13814"
+  },
+  "phases/09-reinforcement-learning/06-policy-gradients-reinforce": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "969814b9757f0eaf"
+  },
+  "phases/09-reinforcement-learning/07-actor-critic-a2c-a3c": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "2352146a487b6d58"
+  },
+  "phases/09-reinforcement-learning/08-ppo": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5896810d86471c5b"
+  },
+  "phases/09-reinforcement-learning/09-reward-modeling-rlhf": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "349c92c9b36ec339"
+  },
+  "phases/09-reinforcement-learning/10-multi-agent-rl": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9566d8661b9580cc"
+  },
+  "phases/09-reinforcement-learning/11-sim-to-real-transfer": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cc528898706ded89"
+  },
+  "phases/09-reinforcement-learning/12-rl-for-games": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e12f8bdac6b7e91d"
+  },
+  "phases/10-llms-from-scratch/01-tokenizers": {
+   "entry": "main.py",
+   "reason": "network",
+   "status": "error"
+  },
+  "phases/10-llms-from-scratch/02-building-a-tokenizer": {
+   "entry": "main.py",
+   "reason": "network",
+   "status": "error"
+  },
+  "phases/10-llms-from-scratch/03-data-pipelines": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e7786ff1b4d2003a"
+  },
+  "phases/10-llms-from-scratch/04-pre-training-mini-gpt": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 60,
+   "status": "ok",
+   "supportHash": "a71436550df14636"
+  },
+  "phases/10-llms-from-scratch/05-scaling-distributed": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "f597797a0e059750"
+  },
+  "phases/10-llms-from-scratch/06-instruction-tuning-sft": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "e211adda6f314b8d"
+  },
+  "phases/10-llms-from-scratch/07-rlhf": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 60,
+   "status": "ok",
+   "supportHash": "88e0ec39a88f7b77"
+  },
+  "phases/10-llms-from-scratch/08-dpo": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 60,
+   "status": "ok",
+   "supportHash": "1c59acb31784fa88"
+  },
+  "phases/10-llms-from-scratch/09-constitutional-ai-self-improvement": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "1a84a01d7e355ee3"
+  },
+  "phases/10-llms-from-scratch/10-evaluation": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "884b96a060919fa2"
+  },
+  "phases/10-llms-from-scratch/11-quantization": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "68a20f9e8f1f7dcf"
+  },
+  "phases/10-llms-from-scratch/12-inference-optimization": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "688c74f148bf971b"
+  },
+  "phases/10-llms-from-scratch/13-building-complete-llm-pipeline": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c3d0ba7e403bb8c4"
+  },
+  "phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5720eb223324395f"
+  },
+  "phases/10-llms-from-scratch/15-speculative-decoding-eagle3": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "834c246c0fd9e680"
+  },
+  "phases/10-llms-from-scratch/16-differential-attention-v2": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "078a00ff8b8449d8"
+  },
+  "phases/10-llms-from-scratch/17-native-sparse-attention": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "637d22f44887403a"
+  },
+  "phases/10-llms-from-scratch/18-multi-token-prediction": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ed5582685161ada5"
+  },
+  "phases/10-llms-from-scratch/19-dualpipe-parallelism": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "70e1b8bc08e1858f"
+  },
+  "phases/10-llms-from-scratch/20-deepseek-v3-walkthrough": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4545b588309f9a0d"
+  },
+  "phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7dc72637e1dab18b"
+  },
+  "phases/10-llms-from-scratch/22-async-hogwild-inference": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "13f65f3b0ff1a014"
+  },
+  "phases/10-llms-from-scratch/25-speculative-decoding": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "88198e3cd0b6a354"
+  },
+  "phases/10-llms-from-scratch/34-gradient-checkpointing": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "865ad4bb895f1c4c"
+  },
+  "phases/11-llm-engineering/01-prompt-engineering": {
+   "entry": "prompt_engineering.py",
+   "status": "ok",
+   "supportHash": "2e10a2923d6ce792"
+  },
+  "phases/11-llm-engineering/02-few-shot-cot": {
+   "entry": "advanced_prompting.py",
+   "reason": "network",
+   "status": "error"
+  },
+  "phases/11-llm-engineering/03-structured-outputs": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4c109a764f8d8a4b"
+  },
+  "phases/11-llm-engineering/04-embeddings": {
+   "entry": "embeddings.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "11c6663a0f8fe490"
+  },
+  "phases/11-llm-engineering/05-context-engineering": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "7f815bf22b20dc05"
+  },
+  "phases/11-llm-engineering/06-rag": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "01140fb987551e45"
+  },
+  "phases/11-llm-engineering/07-advanced-rag": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7d193489a24cd759"
+  },
+  "phases/11-llm-engineering/08-fine-tuning-lora": {
+   "entry": "lora.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/11-llm-engineering/09-function-calling": {
+   "entry": "function_calling.py",
+   "status": "ok",
+   "supportHash": "ff2b250a6514dcd7"
+  },
+  "phases/11-llm-engineering/10-evaluation": {
+   "entry": "eval_framework.py",
+   "status": "ok",
+   "supportHash": "b02bf367f9d18981"
+  },
+  "phases/11-llm-engineering/11-caching-cost": {
+   "entry": "caching_cost.py",
+   "status": "ok",
+   "supportHash": "90fd1551de361367"
+  },
+  "phases/11-llm-engineering/12-guardrails": {
+   "entry": "guardrails.py",
+   "status": "ok",
+   "supportHash": "d4317e8e30f8cfbc"
+  },
+  "phases/11-llm-engineering/13-production-app": {
+   "entry": "production_app.py",
+   "jspi": true,
+   "seconds": 30,
+   "status": "ok",
+   "supportHash": "fc00a19d3063accb"
+  },
+  "phases/11-llm-engineering/14-model-context-protocol": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "69a7d9473bcc29b7"
+  },
+  "phases/11-llm-engineering/15-prompt-caching": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a2c983101caae3b1"
+  },
+  "phases/11-llm-engineering/16-langgraph-state-machines": {
+   "entry": "main.py",
+   "needs": [
+    "langchain_anthropic",
+    "langchain_core",
+    "langgraph"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/11-llm-engineering/17-agent-framework-tradeoffs": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "98b67e50f67e1b64"
+  },
+  "phases/12-multimodal-ai/01-vision-transformer-patch-tokens": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "884ea6057839eb98"
+  },
+  "phases/12-multimodal-ai/02-clip-contrastive-pretraining": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "afeb832acac687a9"
+  },
+  "phases/12-multimodal-ai/03-blip2-qformer-bridge": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d64b9abe34d3f31a"
+  },
+  "phases/12-multimodal-ai/04-flamingo-gated-cross-attention": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e6dcb32f2b26ab54"
+  },
+  "phases/12-multimodal-ai/05-llava-visual-instruction-tuning": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0975f76b8874df38"
+  },
+  "phases/12-multimodal-ai/06-any-resolution-patch-n-pack": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "baf095156f95679e"
+  },
+  "phases/12-multimodal-ai/07-open-weight-vlm-recipes": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e99a5791681bee4a"
+  },
+  "phases/12-multimodal-ai/08-llava-onevision-single-multi-video": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0a98ce9b33468d7b"
+  },
+  "phases/12-multimodal-ai/09-qwen-vl-family-dynamic-fps": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0cf642fbf4a196ac"
+  },
+  "phases/12-multimodal-ai/10-internvl3-native-multimodal": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f5ccc9735370a661"
+  },
+  "phases/12-multimodal-ai/11-chameleon-early-fusion-tokens": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "6ae55914a715b40c"
+  },
+  "phases/12-multimodal-ai/12-emu3-next-token-for-generation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4849c0e7be6864b4"
+  },
+  "phases/12-multimodal-ai/13-transfusion-autoregressive-diffusion": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e2c6d3f34be243ea"
+  },
+  "phases/12-multimodal-ai/14-show-o-discrete-diffusion-unified": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7093fe952a58c84d"
+  },
+  "phases/12-multimodal-ai/15-janus-pro-decoupled-encoders": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d2b1498b53da9865"
+  },
+  "phases/12-multimodal-ai/16-mio-any-to-any-streaming": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "bdf83c3018521317"
+  },
+  "phases/12-multimodal-ai/17-video-language-temporal-grounding": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4d8447bd79a68d69"
+  },
+  "phases/12-multimodal-ai/18-long-video-million-token": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "dbf4b72ea3257cf5"
+  },
+  "phases/12-multimodal-ai/19-audio-language-whisper-to-af3": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5b8bf81c00aec1f4"
+  },
+  "phases/12-multimodal-ai/20-omni-models-thinker-talker": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ef330fb33ae1cd46"
+  },
+  "phases/12-multimodal-ai/21-embodied-vlas-openvla-pi0-groot": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8ca6fc926c5a6224"
+  },
+  "phases/12-multimodal-ai/22-document-diagram-understanding": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "736e0e196e33edfb"
+  },
+  "phases/12-multimodal-ai/23-colpali-vision-native-rag": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "034d18c3d958f9e2"
+  },
+  "phases/12-multimodal-ai/24-multimodal-rag-cross-modal": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "674a754b864d1ffc"
+  },
+  "phases/12-multimodal-ai/25-multimodal-agents-computer-use": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e46dd3f3aaa0a730"
+  },
+  "phases/13-tools-and-protocols/01-the-tool-interface": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a26576827262d106"
+  },
+  "phases/13-tools-and-protocols/02-function-calling-deep-dive": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "890e144c7432067f"
+  },
+  "phases/13-tools-and-protocols/03-parallel-and-streaming-tool-calls": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/13-tools-and-protocols/04-structured-output": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8bb1310d4c71d25f"
+  },
+  "phases/13-tools-and-protocols/05-tool-schema-design": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7711e0a79cfdc8f6"
+  },
+  "phases/13-tools-and-protocols/06-mcp-fundamentals": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "79e6cc3170319613"
+  },
+  "phases/13-tools-and-protocols/07-building-an-mcp-server": {
+   "entry": "main.py",
+   "reason": "input",
+   "status": "error"
+  },
+  "phases/13-tools-and-protocols/08-building-an-mcp-client": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e81da0c8e22d8ef7"
+  },
+  "phases/13-tools-and-protocols/09-mcp-transports": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/13-tools-and-protocols/10-mcp-resources-and-prompts": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "54833ad39383862e"
+  },
+  "phases/13-tools-and-protocols/11-mcp-sampling": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4c36a360d9bb3a3a"
+  },
+  "phases/13-tools-and-protocols/12-mcp-roots-and-elicitation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fcb945a5672e48d1"
+  },
+  "phases/13-tools-and-protocols/13-mcp-async-tasks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f073421864899ab7"
+  },
+  "phases/13-tools-and-protocols/14-mcp-apps": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4e53b9d0262d3789"
+  },
+  "phases/13-tools-and-protocols/15-mcp-security-tool-poisoning": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c1bb67ebfe1199f6"
+  },
+  "phases/13-tools-and-protocols/16-mcp-security-oauth-2-1": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "2e263ff7f805fb4d"
+  },
+  "phases/13-tools-and-protocols/17-mcp-gateways-and-registries": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9e58b1e36f83aef2"
+  },
+  "phases/13-tools-and-protocols/18-mcp-auth-production": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "dc476da943227c68"
+  },
+  "phases/13-tools-and-protocols/19-a2a-protocol": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f2bf6011b901d53f"
+  },
+  "phases/13-tools-and-protocols/20-opentelemetry-genai": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9c731614f26d84c0"
+  },
+  "phases/13-tools-and-protocols/21-llm-routing-layer": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c76b6888b6bd8a80"
+  },
+  "phases/13-tools-and-protocols/22-skills-and-agent-sdks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4baefb61b4e5203e"
+  },
+  "phases/13-tools-and-protocols/23-capstone-tool-ecosystem": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "1c7f2b66285b865b"
+  },
+  "phases/13-tools-and-protocols/24-skill-discovery-and-progressive-disclosure": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "47de0d64c74f7022"
+  },
+  "phases/13-tools-and-protocols/25-skill-invocation-and-routing": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "441b1887cdc7e2e8"
+  },
+  "phases/13-tools-and-protocols/26-skill-permissions-sandboxes-and-trust": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "978c103d95ca3d37"
+  },
+  "phases/13-tools-and-protocols/27-skill-evals-packaging-and-portability": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "604000bc49bc6cba"
+  },
+  "phases/13-tools-and-protocols/28-mcp-tool-contracts-and-content": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a6af21cfdcad715d"
+  },
+  "phases/13-tools-and-protocols/29-mcp-reliability-cancellation-and-flow-control": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f007ed2be8cbc09f"
+  },
+  "phases/13-tools-and-protocols/30-mcp-registry-supply-chain-and-drift": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "478eb237f5a8e9e9"
+  },
+  "phases/13-tools-and-protocols/31-mcp-conformance-versioning-and-operations": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d35943a7e3d21633"
+  },
+  "phases/13-tools-and-protocols/32-program-anatomy-elf-from-scratch": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "39771620edba1fab"
+  },
+  "phases/13-tools-and-protocols/33-disassembly-and-control-flow": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fd07d19ad7292870"
+  },
+  "phases/13-tools-and-protocols/34-lifting-to-pseudocode": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5968f4f58b8806c9"
+  },
+  "phases/13-tools-and-protocols/35-evidence-confidence-and-unknowns": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e1424aa1be855024"
+  },
+  "phases/13-tools-and-protocols/36-rebuild-and-prove-equal": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "02b436d0b4e466c7"
+  },
+  "phases/13-tools-and-protocols/37-the-reverse-engineering-landscape": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4e868dfa49dd1d74"
+  },
+  "phases/13-tools-and-protocols/38-calling-conventions-and-stack-frames": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "697a5f9af0de5454"
+  },
+  "phases/13-tools-and-protocols/39-compiler-idioms-and-optimization": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b62d3eb5361c7a77"
+  },
+  "phases/13-tools-and-protocols/40-linking-loading-and-stripped-binaries": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5144cb04273b7d19"
+  },
+  "phases/13-tools-and-protocols/41-recovering-data-and-types": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cd5ccb6ebbcaaf76"
+  },
+  "phases/13-tools-and-protocols/42-dynamic-analysis-of-your-own-program": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7946a6dbe59aa7ab"
+  },
+  "phases/13-tools-and-protocols/43-bytecode-and-managed-formats": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4c6933fa9e7900b2"
+  },
+  "phases/13-tools-and-protocols/44-binary-diffing-and-symbolic-execution": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ad2a24f9b02a149e"
+  },
+  "phases/13-tools-and-protocols/45-ai-assisted-reverse-engineering": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9dac8eaa4c0af9b1"
+  },
+  "phases/14-agent-engineering/01-the-agent-loop": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a348f7e026a16a74"
+  },
+  "phases/14-agent-engineering/02-rewoo-plan-and-execute": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "bcdffc53abaceaca"
+  },
+  "phases/14-agent-engineering/03-reflexion-verbal-rl": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cee5a10ea41efafc"
+  },
+  "phases/14-agent-engineering/04-tree-of-thoughts-lats": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0e6d7e57c6770aa4"
+  },
+  "phases/14-agent-engineering/05-self-refine-and-critic": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7caa5d7ba2d33a4c"
+  },
+  "phases/14-agent-engineering/06-tool-use-and-function-calling": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8f954f1c95b44789"
+  },
+  "phases/14-agent-engineering/07-memory-virtual-context-memgpt": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "44b72d9162d23e95"
+  },
+  "phases/14-agent-engineering/08-memory-blocks-sleep-time-compute": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e196c64c137c5e9f"
+  },
+  "phases/14-agent-engineering/09-hybrid-memory-mem0": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "12ec4913491a0093"
+  },
+  "phases/14-agent-engineering/10-skill-libraries-voyager": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9e2115d753ba5350"
+  },
+  "phases/14-agent-engineering/11-planning-htn-and-evolutionary": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f5e1f90321ae9db3"
+  },
+  "phases/14-agent-engineering/12-anthropic-workflow-patterns": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "563c768c4e004f70"
+  },
+  "phases/14-agent-engineering/13-langgraph-stateful-graphs": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a6a3fb77cbfa1a13"
+  },
+  "phases/14-agent-engineering/14-autogen-actor-model": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "48f2fb624f94af53"
+  },
+  "phases/14-agent-engineering/15-crewai-role-based-crews": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "7256faf4f28118ee"
+  },
+  "phases/14-agent-engineering/16-openai-agents-sdk": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b5c1a8d2da22e05d"
+  },
+  "phases/14-agent-engineering/17-claude-agent-sdk": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "02549c423b8e52ea"
+  },
+  "phases/14-agent-engineering/18-agno-and-mastra-runtimes": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "41f7c8ad16d1e5ed"
+  },
+  "phases/14-agent-engineering/19-benchmarks-swebench-gaia": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8bd9d1f55fa3451a"
+  },
+  "phases/14-agent-engineering/20-benchmarks-webarena-osworld": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d243195d776ec5e4"
+  },
+  "phases/14-agent-engineering/21-computer-use-agents": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "55001777a780ade6"
+  },
+  "phases/14-agent-engineering/22-voice-agents-pipecat-livekit": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "eb747807ae4c2bdf"
+  },
+  "phases/14-agent-engineering/23-otel-genai-conventions": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a8c4ad8c0c7da578"
+  },
+  "phases/14-agent-engineering/24-agent-observability-platforms": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d7cf1be93b910a6a"
+  },
+  "phases/14-agent-engineering/25-multi-agent-debate": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e343328a1c03aee9"
+  },
+  "phases/14-agent-engineering/26-failure-modes-agentic": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fb162f86eff5d508"
+  },
+  "phases/14-agent-engineering/27-prompt-injection-defense": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fe81b32f2566c4db"
+  },
+  "phases/14-agent-engineering/28-orchestration-patterns": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "133cedac04cc2c6a"
+  },
+  "phases/14-agent-engineering/29-production-runtimes": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f0c34e6e22867fa5"
+  },
+  "phases/14-agent-engineering/30-eval-driven-agent-development": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "757738c2bea9ddae"
+  },
+  "phases/14-agent-engineering/31-agent-workbench-why-models-fail": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b87090c96abe5f33"
+  },
+  "phases/14-agent-engineering/32-minimal-agent-workbench": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9a9cb9a3a27636f9"
+  },
+  "phases/14-agent-engineering/33-instructions-as-executable-constraints": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ed2401ceb9d08b0e"
+  },
+  "phases/14-agent-engineering/34-repo-memory-and-state": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "82b737f7e21157ab"
+  },
+  "phases/14-agent-engineering/35-initialization-scripts": {
+   "entry": "main.py",
+   "reason": "error",
+   "status": "error"
+  },
+  "phases/14-agent-engineering/36-scope-contracts": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d18b751af6d1a713"
+  },
+  "phases/14-agent-engineering/37-runtime-feedback-loops": {
+   "entry": "main.py",
+   "reason": "process",
+   "status": "error"
+  },
+  "phases/14-agent-engineering/38-verification-gates": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8a2b12727fc0c014"
+  },
+  "phases/14-agent-engineering/39-reviewer-agent": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a71ec88de6ed582b"
+  },
+  "phases/14-agent-engineering/40-multi-session-handoff": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "936dc11a6facd517"
+  },
+  "phases/14-agent-engineering/41-workbench-for-real-repos": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7d20cf60fce62884"
+  },
+  "phases/14-agent-engineering/42-agent-workbench-capstone": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "6add4be9d043953e"
+  },
+  "phases/14-agent-engineering/43-frame-the-task-before-code": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cd9b14bd2f411fdd"
+  },
+  "phases/14-agent-engineering/44-plan-from-evidence": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "10c2693aeb33911e"
+  },
+  "phases/14-agent-engineering/45-delegate-with-isolation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "dff5ed564af4e93f"
+  },
+  "phases/14-agent-engineering/46-turn-feedback-into-system": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "28ec16c6ae741f2c"
+  },
+  "phases/14-agent-engineering/47-outcomes-before-output": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4d4ab730b6c5d351"
+  },
+  "phases/14-agent-engineering/48-discover-the-real-workflow": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ba26a96a7d16514f"
+  },
+  "phases/14-agent-engineering/49-map-assumptions-and-risk": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3cc52c105e740b7c"
+  },
+  "phases/14-agent-engineering/50-choose-the-smallest-testable-slice": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "169d866701fa6ced"
+  },
+  "phases/14-agent-engineering/51-write-specifications-that-preserve-judgment": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "38c986620d7b4e59"
+  },
+  "phases/14-agent-engineering/52-design-success-metrics": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9f28ab56f7b3beb8"
+  },
+  "phases/14-agent-engineering/53-prototype-pilot-or-production": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7956e5999a1ea67e"
+  },
+  "phases/14-agent-engineering/54-build-the-feedback-ratchet": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "10c1d2ac781135ff"
+  },
+  "phases/15-autonomous-systems/01-long-horizon-agents": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4d65d3df4a598a85"
+  },
+  "phases/15-autonomous-systems/02-star-family-reasoning": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0ffb3e17bef46039"
+  },
+  "phases/15-autonomous-systems/03-alphaevolve-evolutionary-coding": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "32b07a19c8352b58"
+  },
+  "phases/15-autonomous-systems/04-darwin-godel-machine": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a1ef593a8d7c02ba"
+  },
+  "phases/15-autonomous-systems/05-ai-scientist-v2": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ac0e98105c56b884"
+  },
+  "phases/15-autonomous-systems/06-automated-alignment-research": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "1f52fe9d3449c6ee"
+  },
+  "phases/15-autonomous-systems/07-recursive-self-improvement": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "58be6bba5ef2267c"
+  },
+  "phases/15-autonomous-systems/08-bounded-self-improvement": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d09aa7ca1a749654"
+  },
+  "phases/15-autonomous-systems/09-coding-agent-landscape": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "46c40fdae0f9f60d"
+  },
+  "phases/15-autonomous-systems/10-claude-code-permission-modes": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ee17c4d1a56a6e0b"
+  },
+  "phases/15-autonomous-systems/11-browser-agents": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c31ac5aab6533770"
+  },
+  "phases/15-autonomous-systems/12-durable-execution": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ff4ba8e1052a2ba0"
+  },
+  "phases/15-autonomous-systems/13-cost-governors": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3cb2fea583610ad6"
+  },
+  "phases/15-autonomous-systems/14-kill-switches-canaries": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "47c0113ec6fad0ef"
+  },
+  "phases/15-autonomous-systems/15-propose-then-commit": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8310c79512dfb759"
+  },
+  "phases/15-autonomous-systems/16-checkpoints-rollback": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "29bd936a2d86f345"
+  },
+  "phases/15-autonomous-systems/17-constitutional-ai": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f879017368f3c539"
+  },
+  "phases/15-autonomous-systems/18-llama-guard": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d122ae9bc5e14a2a"
+  },
+  "phases/15-autonomous-systems/19-anthropic-rsp": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "6fa65cf440ee8ca1"
+  },
+  "phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a93e754d9288acd5"
+  },
+  "phases/15-autonomous-systems/21-metr-external-evaluation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e14958dd53e55e96"
+  },
+  "phases/15-autonomous-systems/22-cais-caisi-societal-risk": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "db32035cc236d755"
+  },
+  "phases/16-multi-agent-and-swarms/01-why-multi-agent": {
+   "reason": "no-python",
+   "status": "skip"
+  },
+  "phases/16-multi-agent-and-swarms/02-fipa-acl-heritage": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "68c2395c0a3d8dda"
+  },
+  "phases/16-multi-agent-and-swarms/03-communication-protocols": {
+   "reason": "no-python",
+   "status": "skip"
+  },
+  "phases/16-multi-agent-and-swarms/04-primitive-model": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f05382431ccaaaa7"
+  },
+  "phases/16-multi-agent-and-swarms/05-supervisor-orchestrator-pattern": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/16-multi-agent-and-swarms/06-hierarchical-architecture": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "870672f7a6067573"
+  },
+  "phases/16-multi-agent-and-swarms/07-society-of-mind-debate": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9f975c22621b90a5"
+  },
+  "phases/16-multi-agent-and-swarms/08-role-specialization": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "061d6951822923f7"
+  },
+  "phases/16-multi-agent-and-swarms/09-parallel-swarm-networks": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/16-multi-agent-and-swarms/10-group-chat-speaker-selection": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "01d55214db18ea16"
+  },
+  "phases/16-multi-agent-and-swarms/11-handoffs-and-routines": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "29e485759f4653ce"
+  },
+  "phases/16-multi-agent-and-swarms/12-a2a-protocol": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/16-multi-agent-and-swarms/13-shared-memory-blackboard": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7b34eb540f6f9479"
+  },
+  "phases/16-multi-agent-and-swarms/14-consensus-and-bft": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9145295333e01f7e"
+  },
+  "phases/16-multi-agent-and-swarms/15-voting-debate-topology": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "427278c37f998f55"
+  },
+  "phases/16-multi-agent-and-swarms/16-negotiation-bargaining": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a3807ed66d52d7fb"
+  },
+  "phases/16-multi-agent-and-swarms/17-generative-agents-simulation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "4b2d7f0ff462a0a2"
+  },
+  "phases/16-multi-agent-and-swarms/18-theory-of-mind-coordination": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ca5225a50ecd2d49"
+  },
+  "phases/16-multi-agent-and-swarms/19-swarm-optimization-pso-aco": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b8329ec8be3fe97f"
+  },
+  "phases/16-multi-agent-and-swarms/20-marl-maddpg-qmix-mappo": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c8d54a5d21fa5b75"
+  },
+  "phases/16-multi-agent-and-swarms/21-agent-economies": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "1c49bd6d27d4e443"
+  },
+  "phases/16-multi-agent-and-swarms/22-production-scaling-queues-checkpoints": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5188ce70027da303"
+  },
+  "phases/16-multi-agent-and-swarms/24-evaluation-coordination-benchmarks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a954d8daa8544e07"
+  },
+  "phases/16-multi-agent-and-swarms/25-case-studies-2026-sota": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "0d55e462c3bab6b3"
+  },
+  "phases/17-infrastructure-and-production/01-managed-llm-platforms": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "692f75a89f9ce532"
+  },
+  "phases/17-infrastructure-and-production/02-inference-platform-economics": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "045550e82f2b56a9"
+  },
+  "phases/17-infrastructure-and-production/03-gpu-autoscaling-kubernetes": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "2213a45da2eb8999"
+  },
+  "phases/17-infrastructure-and-production/04-vllm-serving-internals": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "86bb47ab7700a2b0"
+  },
+  "phases/17-infrastructure-and-production/05-eagle3-speculative-decoding": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "caa3f07516e239b3"
+  },
+  "phases/17-infrastructure-and-production/06-sglang-radixattention": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "97626bb8655c73e9"
+  },
+  "phases/17-infrastructure-and-production/07-tensorrt-llm-blackwell": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cee1f732db4528a2"
+  },
+  "phases/17-infrastructure-and-production/08-inference-metrics-goodput": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a031f4c810c080cb"
+  },
+  "phases/17-infrastructure-and-production/09-production-quantization": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3471108cb090ef82"
+  },
+  "phases/17-infrastructure-and-production/10-cold-start-mitigation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "d3b60a8050a7bbd2"
+  },
+  "phases/17-infrastructure-and-production/11-multi-region-kv-locality": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "16f723a606a467ea"
+  },
+  "phases/17-infrastructure-and-production/12-edge-inference": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "089dc251fa4f9624"
+  },
+  "phases/17-infrastructure-and-production/13-llm-observability": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "26b1a7b7a0a45644"
+  },
+  "phases/17-infrastructure-and-production/14-prompt-semantic-caching": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f60fa4c91a6964ff"
+  },
+  "phases/17-infrastructure-and-production/15-batch-apis": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3f2a86f276342233"
+  },
+  "phases/17-infrastructure-and-production/16-model-routing": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "44e6b9eefc3c1a0a"
+  },
+  "phases/17-infrastructure-and-production/17-disaggregated-prefill-decode": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3524e2268c73d1dd"
+  },
+  "phases/17-infrastructure-and-production/18-vllm-production-stack-lmcache": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "6d5982ba6cbc3a33"
+  },
+  "phases/17-infrastructure-and-production/19-ai-gateways": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "14330ccd7a21a1d7"
+  },
+  "phases/17-infrastructure-and-production/20-shadow-canary-progressive": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fdf791ba4ff9dbd4"
+  },
+  "phases/17-infrastructure-and-production/21-ab-testing-llm-features": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "adc3979f733905f4"
+  },
+  "phases/17-infrastructure-and-production/22-load-testing-llm-apis": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "90fd3f3377ce5ff2"
+  },
+  "phases/17-infrastructure-and-production/23-sre-for-ai": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c4423a49a1d85923"
+  },
+  "phases/17-infrastructure-and-production/24-chaos-engineering-llm": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e7ab01eb4759c225"
+  },
+  "phases/17-infrastructure-and-production/25-security-secrets-audit": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e89e0153bbbda356"
+  },
+  "phases/17-infrastructure-and-production/26-compliance-frameworks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "70206cc7459bb440"
+  },
+  "phases/17-infrastructure-and-production/27-finops-llms": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "21eb079952de76fb"
+  },
+  "phases/17-infrastructure-and-production/28-self-hosted-serving-selection": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ee8c395743c9a16e"
+  },
+  "phases/17-infrastructure-and-production/29-model-demo-interfaces": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/18-ethics-safety-alignment/01-instruction-following-alignment-signal": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e806c1dfcf17ce13"
+  },
+  "phases/18-ethics-safety-alignment/02-reward-hacking-goodhart": {
+   "entry": "main.py",
+   "seconds": 10,
+   "status": "ok",
+   "supportHash": "bd3f78eb76e43da6"
+  },
+  "phases/18-ethics-safety-alignment/03-direct-preference-optimization-family": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "a2bd075771c675cd"
+  },
+  "phases/18-ethics-safety-alignment/04-sycophancy-rlhf-amplification": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "01546aff8e14feb7"
+  },
+  "phases/18-ethics-safety-alignment/05-constitutional-ai-rlaif": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "dd485f9737f7a694"
+  },
+  "phases/18-ethics-safety-alignment/06-mesa-optimization-deceptive-alignment": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "268fe61b08971adb"
+  },
+  "phases/18-ethics-safety-alignment/07-sleeper-agents-persistent-deception": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "63541920a95878c2"
+  },
+  "phases/18-ethics-safety-alignment/08-in-context-scheming-frontier-models": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "796e7985132d80a0"
+  },
+  "phases/18-ethics-safety-alignment/09-alignment-faking": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "08d03e81df10af24"
+  },
+  "phases/18-ethics-safety-alignment/10-ai-control-subversion": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fecbca01c5601ff1"
+  },
+  "phases/18-ethics-safety-alignment/11-scalable-oversight-weak-to-strong": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "df4a28b912a40e9d"
+  },
+  "phases/18-ethics-safety-alignment/12-red-teaming-pair-automated-attacks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "078d733cade84048"
+  },
+  "phases/18-ethics-safety-alignment/13-many-shot-jailbreaking": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b44783fb98d1e55b"
+  },
+  "phases/18-ethics-safety-alignment/14-ascii-art-visual-jailbreaks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "59c258bef3995895"
+  },
+  "phases/18-ethics-safety-alignment/15-indirect-prompt-injection": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "9b04a803741c7a1f"
+  },
+  "phases/18-ethics-safety-alignment/16-red-team-tooling-garak-llamaguard-pyrit": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5811ccb03f9555aa"
+  },
+  "phases/18-ethics-safety-alignment/17-wmdp-dual-use-evaluation": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fe461040c5bb873d"
+  },
+  "phases/18-ethics-safety-alignment/18-frontier-safety-frameworks-rsp-pf-fsf": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "edc7f5d642fa817d"
+  },
+  "phases/18-ethics-safety-alignment/19-model-welfare-research": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "bed78aa969dd7121"
+  },
+  "phases/18-ethics-safety-alignment/20-bias-representational-harm": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "964d0f651e18e9fb"
+  },
+  "phases/18-ethics-safety-alignment/21-fairness-criteria-group-individual-counterfactual": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b87142e9c65ef2f9"
+  },
+  "phases/18-ethics-safety-alignment/22-differential-privacy-for-llms": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "b271a30cdbefa301"
+  },
+  "phases/18-ethics-safety-alignment/23-watermarking-synthid-stable-signature-c2pa": {
+   "entry": "main.py",
+   "seconds": 5,
+   "status": "ok",
+   "supportHash": "c1ae25cee519a5c9"
+  },
+  "phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "29df11b6af17e7ff"
+  },
+  "phases/18-ethics-safety-alignment/25-echoleak-cves-for-ai": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "3aab2e51ad435427"
+  },
+  "phases/18-ethics-safety-alignment/26-model-system-dataset-cards": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "554e8b1a0628fdb7"
+  },
+  "phases/18-ethics-safety-alignment/27-data-provenance-training-governance": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c2cc5270de469cda"
+  },
+  "phases/18-ethics-safety-alignment/28-alignment-research-ecosystem": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7f432d9f6b480620"
+  },
+  "phases/18-ethics-safety-alignment/29-moderation-systems-openai-perspective-llamaguard": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "1af978524840d48d"
+  },
+  "phases/18-ethics-safety-alignment/30-dual-use-risk-cyber-bio-chem-nuclear": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "2a30111bd99325c1"
+  },
+  "phases/19-capstone-projects/01-terminal-native-coding-agent": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "dc78c54ee5b02c35"
+  },
+  "phases/19-capstone-projects/02-rag-over-codebase": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "f82e360476d53286"
+  },
+  "phases/19-capstone-projects/03-realtime-voice-assistant": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8789580ed6264952"
+  },
+  "phases/19-capstone-projects/04-multimodal-document-qa": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "fcbf40be12407bf5"
+  },
+  "phases/19-capstone-projects/05-autonomous-research-agent": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8d0b8f406cd11e79"
+  },
+  "phases/19-capstone-projects/06-devops-troubleshooting-agent": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "23e31bab52270db2"
+  },
+  "phases/19-capstone-projects/07-end-to-end-fine-tuning-pipeline": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "7a756f2d7132389d"
+  },
+  "phases/19-capstone-projects/08-production-rag-chatbot": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "236455f90b5a1636"
+  },
+  "phases/19-capstone-projects/09-code-migration-agent": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "1187d28f562b7ce8"
+  },
+  "phases/19-capstone-projects/10-multi-agent-software-team": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "54657ca5df1c3d50"
+  },
+  "phases/19-capstone-projects/11-llm-observability-dashboard": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "ee7734f9ed07a660"
+  },
+  "phases/19-capstone-projects/12-video-understanding-pipeline": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "af983b66e12bce5d"
+  },
+  "phases/19-capstone-projects/13-mcp-server-with-registry": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "c0aadd9c6b8cd7fd"
+  },
+  "phases/19-capstone-projects/14-speculative-decoding-server": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "e6d68a3e08002c70"
+  },
+  "phases/19-capstone-projects/15-constitutional-safety-harness": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5fce5a4e22944224"
+  },
+  "phases/19-capstone-projects/16-github-issue-to-pr-agent": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "85221eb7793f93bd"
+  },
+  "phases/19-capstone-projects/17-personal-ai-tutor": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "5dd2f2ae0977dd6b"
+  },
+  "phases/19-capstone-projects/20-agent-harness-loop-contract": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/21-tool-registry-schema-validation": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/22-jsonrpc-stdio-transport": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/23-function-call-dispatcher": {
+   "entry": "main.py",
+   "jspi": true,
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/24-plan-execute-control-flow": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/25-verification-gates-observation-budget": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/26-sandbox-runner-denylist": {
+   "entry": "main.py",
+   "reason": "process",
+   "status": "error"
+  },
+  "phases/19-capstone-projects/27-eval-harness-fixture-tasks": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "86232a60bbc68861"
+  },
+  "phases/19-capstone-projects/28-observability-otel-traces": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/29-end-to-end-coding-task-demo": {
+   "entry": "main.py",
+   "reason": "process",
+   "status": "error"
+  },
+  "phases/19-capstone-projects/30-bpe-tokenizer-from-scratch": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/31-tokenized-dataset-sliding-window": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/32-token-positional-embeddings": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/33-multihead-self-attention": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/34-transformer-block": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/35-gpt-model-assembly": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/36-training-loop-eval": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/37-loading-pretrained-weights": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/38-classifier-finetuning": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/39-instruction-tuning-sft": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/40-dpo-from-scratch": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/41-eval-pipeline": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/42-large-corpus-downloader": {
+   "entry": "main.py",
+   "packages": [
+    "zstandard"
+   ],
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/43-hdf5-tokenized-corpus": {
+   "entry": "main.py",
+   "packages": [
+    "h5py",
+    "numpy"
+   ],
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/44-cosine-lr-warmup": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/45-gradient-clipping-amp": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/46-gradient-accumulation": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/47-checkpoint-save-resume": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/48-distributed-fsdp-ddp": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/49-lm-eval-harness": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "8e817a6db281e155"
+  },
+  "phases/19-capstone-projects/50-hypothesis-generator": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/51-literature-retrieval": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/52-experiment-runner": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "547f58bd0ea0aa65"
+  },
+  "phases/19-capstone-projects/53-result-evaluator": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/54-paper-writer": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/55-critic-loop": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/56-iteration-scheduler": {
+   "entry": "main.py",
+   "jspi": true,
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/57-end-to-end-research-demo": {
+   "entry": "main.py",
+   "jspi": true,
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "bbc95ecf9bde0582"
+  },
+  "phases/19-capstone-projects/58-vision-encoder-patches": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/59-vit-transformer": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/60-projection-layer-modality-align": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/61-cross-attention-fusion": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/62-vision-language-pretraining": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/63-multimodal-eval": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/64-chunking-strategies-advanced": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/65-hybrid-retrieval-bm25-dense": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/66-reranker-cross-encoder": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/67-query-rewriting-hyde": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/68-rag-eval-precision-recall": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/69-end-to-end-rag-system": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/70-task-spec-format": {
+   "entry": "main.py",
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/71-classical-metrics": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/72-code-exec-metric": {
+   "entry": "main.py",
+   "reason": "process",
+   "status": "error"
+  },
+  "phases/19-capstone-projects/73-perplexity-calibration": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/74-leaderboard-aggregation": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok"
+  },
+  "phases/19-capstone-projects/75-end-to-end-eval-runner": {
+   "entry": "main.py",
+   "reason": "threads",
+   "status": "error"
+  },
+  "phases/19-capstone-projects/76-collective-ops-from-scratch": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/77-data-parallel-ddp": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/78-zero-parameter-sharding": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/79-pipeline-parallel": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/80-checkpoint-sharded-resume": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/81-end-to-end-distributed-train": {
+   "entry": "main.py",
+   "needs": [
+    "torch"
+   ],
+   "reason": "packages",
+   "status": "skip"
+  },
+  "phases/19-capstone-projects/82-jailbreak-taxonomy": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "8f32361d4bbae926"
+  },
+  "phases/19-capstone-projects/83-prompt-injection-detector": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "a1558ec15d18f8cd"
+  },
+  "phases/19-capstone-projects/84-refusal-evaluation": {
+   "entry": "main.py",
+   "packages": [
+    "numpy"
+   ],
+   "status": "ok",
+   "supportHash": "bd087d937fae6103"
+  },
+  "phases/19-capstone-projects/85-content-classifier-integration": {
+   "entry": "main.py",
+   "status": "ok",
+   "supportHash": "cce1a5f3d31265de"
+  },
+  "phases/19-capstone-projects/86-constitutional-rules-engine": {
+   "entry": "main.py",
+   "packages": [
+    "pyyaml"
+   ],
+   "status": "ok",
+   "supportHash": "98ccd2a96912286b"
+  },
+  "phases/19-capstone-projects/87-end-to-end-safety-gate": {
+   "entry": "main.py",
+   "packages": [
+    "numpy",
+    "pyyaml"
+   ],
+   "status": "ok",
+   "supportHash": "7d06d78c37e56588"
+  }
+ },
+ "pyodide": "314.0.7"
+}

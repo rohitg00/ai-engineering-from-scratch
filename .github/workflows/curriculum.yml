@@ -196,6 +196,8 @@ jobs:
         run: node --test site/test_highlights_page.js
       - name: practice pages hide the solution and progress survives storage faults
         run: node --test site/test_practice.js site/test_practice_store.js site/test_projects_state.js
+      - name: the playground build stays hashed and small and lessons load it only on intent
+        run: node --test site/test_playground_build.js site/test_playground_loader.js site/test_playground_lesson.js site/test_playground_progress.js site/test_playground_ui.mjs
       - name: the interview bank follows its contract and its pages fold the answers
         run: node scripts/interviews/validate.js && node --test scripts/interviews/test_validate.js site/test_interviews.js && node site/build-interviews.js --check
       - name: code blocks render by kind and copy commands only

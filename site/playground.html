@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Playground - AI Engineering from Scratch</title>
+  <meta name="description" content="Edit and run lesson code in your browser with nothing to install.">
+  <meta property="og:title" content="Playground · AI Engineering from Scratch">
+  <meta property="og:description" content="Edit and run lesson code in your browser with nothing to install.">
+  <meta property="og:image" content="https://aiengineeringfromscratch.com/og/page/playground.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Playground - AI Engineering from Scratch">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aiengineeringfromscratch.com/og/page/playground.png">
+  <meta name="twitter:image:alt" content="Playground - AI Engineering from Scratch">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function apply() {
+        var saved = '';
+        try { saved = localStorage.getItem('theme') || ''; } catch (_) {}
+        var system = query && query.matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : system);
+      }
+
+      apply();
+      if (query && query.addEventListener) query.addEventListener('change', apply);
+      window.addEventListener('storage', function (event) {
+        if (event.key === 'theme' || event.key === null) apply();
+      });
+    }());
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="code.css">
+  <style>
+    html,
+    body.pg-body {
+      height: 100%;
+      overflow: hidden;
+      background-image: none;
+    }
+
+    .pg-page {
+      height: 100vh;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .pg-page-note {
+      max-width: 52ch;
+      margin: 0;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body class="pg-body">
+  <main id="main" class="pg-page"></main>
+  <script src="build-meta.js"></script>
+  <script src="content-source.js?v=20260821a"></script>
+  <script src="progress.js?v=20260822a"></script>
+  <script src="playground-loader.js?v=20261129a"></script>
+  <script>
+    (function () {
+      'use strict';
+      var main = document.getElementById('main');
+      var path = new URLSearchParams(window.location.search).get('path') || '';
+      var playground = window.AIFSPlayground;
+
+      function say(text) {
+        var note = document.createElement('p');
+        note.className = 'pg-page-note';
+        note.textContent = text;
+        main.textContent = '';
+        main.appendChild(note);
+      }
+
+      if (!/^phases\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/.test(path)) {
+        say('Open this page from a lesson. Its address needs a lesson path, for example playground?path=phases/01-math-foundations/08-optimization.');
+        return;
+      }
+
+      var local = !!(window.AIFSContentSource && window.AIFSContentSource.isLocal());
+      var lessonUrl = (local ? 'lesson.html' : 'lesson') + '?path=' + encodeURIComponent(path) + '&playground=1';
+
+      main.addEventListener('playground:run', function (event) {
+        var detail = event.detail || {};
+        if (detail.path === path && detail.lesson && detail.exitCode === 0 && window.AIFSProgress) window.AIFSProgress.setCheckpoint(path, 'ran', true, 'browser');
+      });
+
+      Promise.all([playground.lookup(path), playground.lessonTitle(path), playground.available(), playground.lessonExists(path)]).then(function (loaded) {
+        if (!loaded[2]) throw new Error('The playground did not load.');
+        if (!loaded[0] && !loaded[3]) {
+          say('There is no playground for this lesson. Check the lesson path, then reload the page.');
+          return null;
+        }
+        document.title = loaded[1] + ' - Playground - AI Engineering from Scratch';
+        return playground.open(main, path, {
+          title: loaded[1],
+          layout: 'page',
+          url: lessonUrl,
+          share: {
+            url: window.location.origin + window.location.pathname + window.location.search,
+            hash: window.location.hash,
+            consumed: function () {
+              if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          }
+        });
+      }).then(function (view) {
+        if (view) view.focus();
+      }, function () {
+        say('The playground did not load. Check your connection, then reload the page.');
+      });
+    }());
+  </script>
+</body>
+</html>

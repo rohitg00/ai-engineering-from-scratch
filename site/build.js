@@ -21,6 +21,7 @@ const { lessonDates } = require('./build-dates.js');
 const { writeLandscape } = require('./build-landscape.js');
 const { writeCheatsheets, loadTopics, coverage } = require('./build-cheatsheets.js');
 const { writePractice } = require('./build-practice.js');
+const { writePlayground } = require('./build-playground.js');
 const { writeLessonCode } = require('./build-lessons.js');
 const { writeInterviews } = require('./build-interviews.js');
 const { lessonNumber } = require('./catalog.js');
@@ -2266,6 +2267,8 @@ function build() {
   hubs.practicePages = practice.pages;
   hubs.practice = practice;
   console.log(`   wrote ${practice.problems.length} practice problems in ${practice.tracks.length} tracks`);
+  console.log('Writing the playground map and bundle...');
+  hubs.playground = writePlayground({ siteDir: __dirname, practice: practice.map.lessons, optional: true, log: line => console.log(`   ${line}`) });
   console.log('Writing pre-rendered lesson code...');
   const lessonCode = writeLessonCode({ siteDir: __dirname });
   console.log(lessonCode.skipped ? '   skipped: Shiki is not installed' : `   wrote ${lessonCode.blocks} code blocks for ${lessonCode.files.size} lessons`);
@@ -2524,6 +2527,9 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, lessonM
   out += `- [Privacy](${SITE_ORIGIN}/privacy.html) — data and analytics policy\n\n`;
   out += translationLlms(lessonManifest);
   out += `Lesson routes include crawler-readable titles, summaries, navigation, and canonical URLs. Each raw markdown link below is the complete source text. Lesson directories may also include code/ (runnable implementation) and quiz.json.\n\n`;
+  if (hubs.playground && !hubs.playground.skipped) {
+    out += `${hubs.playground.browser} of the ${hubs.playground.lessons} lessons with code run their Python in the browser with Pyodide: the lesson page has a Run in browser button that opens the code in an editor and runs it. [Runnable lesson map](${SITE_ORIGIN}/playground-map.json) lists each lesson's code files and whether it runs in the browser.\n\n`;
+  }
   for (const phase of phases) {
     out += `## Phase ${phase.id}: ${phase.name}\n`;
     if (phase.desc) out += `${phase.desc}\n`;

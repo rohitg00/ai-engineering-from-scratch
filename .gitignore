@@ -156,3 +156,6 @@ projects/*/solution/demo-output/
 
 site/landscape-data.js
 site/landscape-logos-*.bin
+site/playground/dist/
+site/playground-map.json
+site/playground-licenses.txt

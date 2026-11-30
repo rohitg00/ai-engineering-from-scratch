@@ -15,7 +15,7 @@ const FALLBACK_START = '<!-- AIFS:LESSON-FALLBACK:START -->';
 const FALLBACK_END = '<!-- AIFS:LESSON-FALLBACK:END -->';
 const HUBS_START = '<!-- AIFS:LESSON-HUBS:START -->';
 const HUBS_END = '<!-- AIFS:LESSON-HUBS:END -->';
-const LESSON_QUERY_NAMES = new Set(['path', 'track', 'fromTrack', 'learningPath', 'lang', 'ttsTest', 'legacy']);
+const LESSON_QUERY_NAMES = new Set(['path', 'track', 'fromTrack', 'learningPath', 'lang', 'playground', 'ttsTest', 'legacy']);
 const CLEAN_QUERY_NAMES = ['cleanPhase', 'cleanLesson'];
 const CLEAN_SEGMENT = /^[a-z0-9][a-z0-9-]*$/;
 const cleanLessonIndexes = new WeakMap();
@@ -518,6 +518,11 @@ function normalizedLessonLocation(req, lessonPath, entry, assets, cleanRequest) 
     } else {
       needsRedirect = true;
     }
+  }
+
+  if (hasQuery(req, 'playground')) {
+    if (queryValue(req, 'playground') === '1') params.set('playground', '1');
+    else needsRedirect = true;
   }
 
   if (hasQuery(req, 'ttsTest')) {

@@ -1,0 +1,59 @@
+name: Playground runtime
+
+on:
+  pull_request:
+    paths:
+      - 'phases/**/code/**'
+      - 'phases/**/outputs/**'
+      - 'site/playground/**'
+      - 'site/build-playground.js'
+      - 'site/build-practice.js'
+      - 'site/test_playground_build.js'
+      - 'site/test_playground_runtime*.mjs'
+      - 'scripts/playground/**'
+      - 'package.json'
+      - '.github/workflows/playground.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'phases/**/code/**'
+      - 'phases/**/outputs/**'
+      - 'site/playground/**'
+      - 'site/build-playground.js'
+      - 'site/build-practice.js'
+      - 'scripts/playground/**'
+      - 'package.json'
+      - '.github/workflows/playground.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playground-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: '24'
+      - name: Install the pinned esbuild, editor packages and Pyodide
+        run: npm install --no-save --no-package-lock --ignore-scripts
+      - name: The bundle builds to the same bytes twice and its main chunk stays under the budget
+        run: node --test site/test_playground_build.js && node site/build-playground.js
+      - name: Cache Pyodide packages
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: ~/.cache/pyodide-packages
+          key: pyodide-packages-${{ hashFiles('package.json', 'scripts/playground/compat.json') }}
+          restore-keys: pyodide-packages-
+      - name: Runtime client, Python runner and verifier
+        run: node --test site/test_playground_runtime_client.mjs site/test_playground_runtime.mjs scripts/playground/test_verify.mjs
+      - name: Every lesson runs as compat.json says
+        run: node scripts/playground/verify.mjs --check
