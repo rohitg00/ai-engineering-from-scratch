@@ -30,7 +30,8 @@ then `Source:` with the page URL, `Kind:`, and the passage text. Send
 At most two passages come from one page. `q` is at most 300 characters.
 
 Ranking is BM25 over passage text, section headings, and page titles. Not every
-word has to match. Passages are plain text of at most 1400 characters and leave
+word has to match. When scores are close, a lesson passage ranks above other
+kinds. Passages are plain text of at most 1400 characters and leave
 out code blocks. Lesson, glossary term, phase, practice task, practice track,
 and interview URLs return the whole page as Markdown when requested with
 `Accept: text/markdown`. Manual, cheat sheet, project, and practice index URLs
