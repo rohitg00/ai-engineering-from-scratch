@@ -228,16 +228,17 @@ test('signals: every plotted value is a value the program printed', () => {
   assert.deepEqual(series[0].segments[0].points.slice(0, 3).map(point => point.x), [0, 10, 20]);
 });
 
-test('signals: without a step the x value is the output line number', () => {
+test('signals: numbers printed without an epoch or step are not plotted', () => {
   const signals = createSignals();
   signals.push('warming up');
   signals.push('loss: 0.9');
   signals.push('');
   signals.push('loss: 0.8');
   signals.push('loss: 0.7');
-  const [loss] = signals.series();
-  assert.equal(loss.stepKey, '');
-  assert.deepEqual(loss.segments[0].points.map(point => point.x), [2, 4, 5]);
+  signals.push('K=1 accuracy=0.97');
+  signals.push('K=5 accuracy=0.95');
+  signals.push('K=9 accuracy=0.93');
+  assert.deepEqual(signals.series(), []);
 });
 
 test('signals: a step that starts again opens a new segment with the title printed above it', () => {
