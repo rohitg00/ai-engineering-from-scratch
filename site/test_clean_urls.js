@@ -226,3 +226,38 @@ test('robots.txt lets search and answer crawlers in and lists every sitemap', ()
     assert.match(robots, new RegExp(`^Sitemap: https://aiengineeringfromscratch\\.com/${map.replace('.', '\\.')}$`, 'm'));
   }
 });
+
+test('links to course lessons use the canonical lesson URL, so a crawler follows no redirect', t => {
+  const { cleanLessonHref, lessonCanonicals } = require('./clean-urls');
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'lesson-links-'));
+  t.after(() => fs.rmSync(site, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(site, 'lesson-seo.json'), JSON.stringify({ lessons: {
+    'phases/01-math/01-vectors': { path: 'phases/01-math/01-vectors', canonicalUrl: 'https://aiengineeringfromscratch.com/learn/math/vectors' },
+    'certifications/claude/lessons/00-strategy': { path: 'certifications/claude/lessons/00-strategy', canonicalUrl: 'https://aiengineeringfromscratch.com/lesson?path=certifications%2Fclaude%2Flessons%2F00-strategy' },
+  } }));
+  const lessons = lessonCanonicals(site);
+  assert.deepEqual([...lessons], [['phases/01-math/01-vectors', '/learn/math/vectors']]);
+  for (const [from, to] of [
+    ['lesson?path=phases%2F01-math%2F01-vectors', '/learn/math/vectors'],
+    ['lesson?path=phases/01-math/01-vectors', '/learn/math/vectors'],
+    ['./lesson.html?path=phases/01-math/01-vectors/', '/learn/math/vectors'],
+    ['/lesson?path=phases%2F01-math%2F01-vectors&amp;learningPath=math#build-it', '/learn/math/vectors?learningPath=math#build-it'],
+    ['https://aiengineeringfromscratch.com/lesson?path=phases%2F01-math%2F01-vectors', 'https://aiengineeringfromscratch.com/learn/math/vectors'],
+  ]) assert.equal(cleanLessonHref(from, lessons), to, from);
+  for (const kept of [
+    'lesson?path=certifications%2Fclaude%2Flessons%2F00-strategy',
+    'lesson?path=phases%2F09-unknown%2F01-missing',
+    'lesson?path=%E0%A4%A',
+    'https://example.com/lesson?path=phases%2F01-math%2F01-vectors',
+    'lesson',
+    '/learn/math/vectors',
+  ]) assert.equal(cleanLessonHref(kept, lessons), kept, kept);
+  assert.equal(cleanLessonHref('lesson?path=phases%2F01-math%2F01-vectors', new Map()), 'lesson?path=phases%2F01-math%2F01-vectors');
+
+  fs.writeFileSync(path.join(site, 'catalog.html'), '<html><head></head><body><a href="lesson?path=phases%2F01-math%2F01-vectors">Vectors</a><a href="lesson?path=certifications%2Fclaude%2Flessons%2F00-strategy">Strategy</a><script>var link = \'<a href="lesson?path=\' + encodeURIComponent(p) + \'">\';</script></body></html>');
+  cleanSite(site);
+  const html = fs.readFileSync(path.join(site, 'catalog.html'), 'utf8');
+  assert.ok(html.includes('<a href="/learn/math/vectors">Vectors</a>'));
+  assert.ok(html.includes('<a href="lesson?path=certifications%2Fclaude%2Flessons%2F00-strategy">Strategy</a>'));
+  assert.ok(html.includes('<a href="lesson?path=\' + encodeURIComponent(p) + \'">'));
+});
