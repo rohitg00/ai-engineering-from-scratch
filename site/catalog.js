@@ -49,7 +49,38 @@
     else progress.unmarkLessonComplete(path);
   }
 
+  function languagesOf(lang) {
+    return String(lang || '').split(',').map(function (part) {
+      return part.trim();
+    }).filter(function (part) {
+      return part && part !== '—' && part !== '-';
+    });
+  }
+
+  function languageOptions(rows) {
+    var seen = Object.create(null);
+    var list = [];
+    for (var i = 0; i < rows.length; i++) {
+      var langs = languagesOf(rows[i].lang);
+      for (var j = 0; j < langs.length; j++) {
+        if (seen[langs[j]]) continue;
+        seen[langs[j]] = true;
+        list.push(langs[j]);
+      }
+    }
+    return list.sort(function (a, b) { return a.localeCompare(b); });
+  }
+
+  function runsWhere(map, path) {
+    var lessons = map && map.lessons;
+    if (!lessons || !path || !Object.prototype.hasOwnProperty.call(lessons, path)) return '';
+    return lessons[path] && lessons[path].run === 'browser' ? 'browser' : 'local';
+  }
+
   var api = {
+    languagesOf: languagesOf,
+    languageOptions: languageOptions,
+    runsWhere: runsWhere,
     lessonPathFromUrl: lessonPathFromUrl,
     lessonNumber: lessonNumber,
     compareLessonNumbers: compareLessonNumbers,
