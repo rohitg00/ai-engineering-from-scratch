@@ -171,7 +171,12 @@
   function showDoor(level, persist) {
     setAttr('data-lp-door', level);
     syncDoors();
-    if (persist && Start) Start.setLevel(level);
+    if (!persist) return;
+    if (Start) Start.setLevel(level);
+    var door = doorFromHash(window.location.hash);
+    if (door && door !== level && window.history && window.history.replaceState) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
   }
 
   function revealCareerGuide(hash, moveFocus) {

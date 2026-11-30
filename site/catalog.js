@@ -71,16 +71,26 @@
     return list.sort(function (a, b) { return a.localeCompare(b); });
   }
 
-  function runsWhere(map, path) {
+  function jspiSupported(env) {
+    var nav = env && env.navigator;
+    var wasm = env && env.WebAssembly;
+    if (/iPad|iPhone|iPod/.test(nav && nav.userAgent || '')) return false;
+    return typeof wasm === 'object' && wasm !== null && ('Suspending' in wasm || 'Suspender' in wasm);
+  }
+
+  function runsWhere(map, path, jspi) {
     var lessons = map && map.lessons;
     if (!lessons || !path || !Object.prototype.hasOwnProperty.call(lessons, path)) return '';
-    return lessons[path] && lessons[path].run === 'browser' ? 'browser' : 'local';
+    var item = lessons[path];
+    if (!item || item.run !== 'browser') return 'local';
+    return item.jspi && !jspi ? 'local' : 'browser';
   }
 
   var api = {
     languagesOf: languagesOf,
     languageOptions: languageOptions,
     runsWhere: runsWhere,
+    jspiSupported: jspiSupported,
     lessonPathFromUrl: lessonPathFromUrl,
     lessonNumber: lessonNumber,
     compareLessonNumbers: compareLessonNumbers,

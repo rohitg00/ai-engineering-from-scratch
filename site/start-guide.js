@@ -155,7 +155,12 @@
 
   function setLevel(level) {
     if (level !== null && LEVELS.indexOf(level) < 0) return false;
-    return writeJson(LEVEL_KEY, level === null ? null : { level: level, at: Date.now() });
+    if (level === null) return writeJson(LEVEL_KEY, null);
+    var saved = readJson(LEVEL_KEY);
+    if (saved && saved.level === level) return true;
+    var record = { level: level, at: Date.now() };
+    if (saved && saved.goal) record.goal = saved.goal;
+    return writeJson(LEVEL_KEY, record);
   }
 
   function getGoal() {
@@ -167,7 +172,10 @@
     var saved = readJson(LEVEL_KEY) || { level: 'builder', at: Date.now() };
     if (id !== null && !goalById(id)) return false;
     saved.goal = id;
-    if (!saved.level) saved.level = 'builder';
+    if (id !== null && saved.level !== 'builder') {
+      saved.level = 'builder';
+      saved.at = Date.now();
+    }
     return writeJson(LEVEL_KEY, saved);
   }
 
@@ -227,7 +235,7 @@
       return { level: level, path: null, reason: 'Pick a goal or take the 10-minute placement check.' };
     }
     if (level === 'advanced') {
-      var recent = progress && progress.lastVisited ? progress.lastVisited() : null;
+      var recent = progress && progress.lastVisited ? progress.lastVisited('phases/') : null;
       if (recent) return { level: level, path: recent, reason: 'Where you left off.' };
       return { level: level, path: null, href: 'catalog', reason: 'Search every lesson.' };
     }

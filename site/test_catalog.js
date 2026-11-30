@@ -108,6 +108,18 @@ test('catalog language and run helpers split languages and read the playground m
   assert.equal(catalog.runsWhere(null, 'a'), '');
 });
 
+test('lessons that need JSPI count as browser lessons only where JSPI works', () => {
+  const map = { lessons: { a: { run: 'browser', jspi: true }, b: { run: 'browser' } } };
+  assert.equal(catalog.runsWhere(map, 'a', true), 'browser');
+  assert.equal(catalog.runsWhere(map, 'a', false), 'local');
+  assert.equal(catalog.runsWhere(map, 'b', false), 'browser');
+  const wasm = { Suspending: function () {} };
+  assert.equal(catalog.jspiSupported({ navigator: { userAgent: 'Mozilla/5.0 (Macintosh)' }, WebAssembly: wasm }), true);
+  assert.equal(catalog.jspiSupported({ navigator: { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)' }, WebAssembly: wasm }), false);
+  assert.equal(catalog.jspiSupported({ navigator: { userAgent: 'Mozilla/5.0 (Macintosh)' }, WebAssembly: {} }), false);
+  assert.match(fs.readFileSync(path.join(__dirname, 'catalog.html'), 'utf8'), /catalog\.runsWhere\(runMap, r\.path, canJspi\)/);
+});
+
 test('catalog page offers language and where-it-runs filters kept in the URL', () => {
   const html = fs.readFileSync(path.join(__dirname, 'catalog.html'), 'utf8');
   assert.match(html, /id="catalogLang"/);

@@ -166,14 +166,23 @@
     var result = draw(el, opts);
     if (!el._nextStepBound) {
       el._nextStepBound = true;
-      var redraw = function () { draw(el, opts); if (opts.onRender) opts.onRender(); };
-      if (root.AIFSProgress && root.AIFSProgress.onChange) root.AIFSProgress.onChange(redraw);
-      if (root.addEventListener) {
-        root.addEventListener('storage', function (event) {
-          var start = startApi();
-          if (start && (event.key === start.LEVEL_KEY || event.key === start.PLACEMENT_KEY)) redraw();
-        });
-      }
+      var stopProgress = null;
+      var onStorage = function (event) {
+        var start = startApi();
+        if (start && (event.key === start.LEVEL_KEY || event.key === start.PLACEMENT_KEY)) redraw();
+      };
+      var redraw = function () {
+        if (el.isConnected === false) {
+          if (stopProgress) stopProgress();
+          if (root.removeEventListener) root.removeEventListener('storage', onStorage);
+          el._nextStepBound = false;
+          return;
+        }
+        draw(el, opts);
+        if (opts.onRender) opts.onRender();
+      };
+      if (root.AIFSProgress && root.AIFSProgress.onChange) stopProgress = root.AIFSProgress.onChange(redraw);
+      if (root.addEventListener) root.addEventListener('storage', onStorage);
     }
     return result;
   }

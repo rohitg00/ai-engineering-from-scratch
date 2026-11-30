@@ -364,7 +364,8 @@ test('hero asks one question with three door buttons built from the shared start
 
 test('door choice is applied before first paint and persisted through the shared start guide', () => {
   assert.match(learningPathsJs, /root\.setAttribute\('data-lp-js', ''\);\s*setAttr\('data-lp-door', doorFromHash\(window\.location\.hash\) \|\| savedLevel\(\)\);/);
-  assert.match(learningPathsJs, /if \(persist && Start\) Start\.setLevel\(level\)/);
+  assert.match(learningPathsJs, /if \(!persist\) return;\s*if \(Start\) Start\.setLevel\(level\);/);
+  assert.match(learningPathsJs, /if \(door && door !== level && window\.history && window\.history\.replaceState\)/);
   assert.match(learningPathsJs, /showDoor\(null, true\)/);
   assert.match(learningPathsJs, /Start\.setGoal\(goal\.id\)/);
   assert.match(learningPathsJs, /var keyboard = event\.detail === 0;/);

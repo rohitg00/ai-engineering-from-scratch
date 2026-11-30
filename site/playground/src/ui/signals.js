@@ -102,6 +102,7 @@ export function createSignals({ maxSeries = 8, maxLineLength = 400 } = {}) {
   }
 
   function add(shape, key, unit, step, stepKey, text, label, forceSegment) {
+    if (step === null) return;
     const id = key + '\u0000' + shape;
     let item = series.get(id);
     if (!item) {

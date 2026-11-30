@@ -287,6 +287,7 @@
         state.index = 0;
         state.answers = {};
         renderQuestion();
+        focusFirst('.placement-option');
       }, function () {
         state.loading = false;
         renderFailed();
@@ -423,7 +424,7 @@
     function finish() {
       var result = Start.placementFrom(state.answers);
       if (Start.setPlacement) Start.setPlacement(result);
-      if (Start.getLevel && Start.setLevel && !Start.getLevel()) Start.setLevel('builder');
+      if (Start.setLevel) Start.setLevel('builder');
       try {
         root.document.dispatchEvent(new root.CustomEvent('aifs:placement', { detail: result }));
       } catch (_) {}

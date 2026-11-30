@@ -228,6 +228,27 @@ test('signals: every plotted value is a value the program printed', () => {
   assert.deepEqual(series[0].segments[0].points.slice(0, 3).map(point => point.x), [0, 10, 20]);
 });
 
+test('signals: an invalid first step does not hide later epoch rows', () => {
+  const signals = createSignals();
+  signals.push('epoch loss');
+  signals.push('-1 0.9');
+  signals.push('1 0.8');
+  signals.push('2 0.7');
+  signals.push('3 0.6');
+  const [loss] = signals.series();
+  assert.equal(loss.stepKey, 'epoch');
+  assert.deepEqual(loss.segments.flatMap(segment => segment.points.map(point => point.x)), [1, 2, 3]);
+});
+
+test('signals: output without a step does not use up chart slots', () => {
+  const signals = createSignals();
+  for (let index = 0; index < 100; index += 1) signals.push(`metric_${index}: ${index}`);
+  for (let epoch = 1; epoch <= 3; epoch += 1) signals.push(`epoch ${epoch} loss ${1 / epoch}`);
+  const series = signals.series();
+  assert.equal(series.length, 1);
+  assert.equal(series[0].key, 'loss');
+});
+
 test('signals: numbers printed without an epoch or step are not plotted', () => {
   const signals = createSignals();
   signals.push('warming up');

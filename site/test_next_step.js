@@ -106,3 +106,61 @@ test('home and lesson pages load the next-step runtime with cache keys', () => {
   assert.match(read('index.html'), /id="homeNextStep"/);
   assert.match(read('lesson.html'), /This lesson needs your own computer\. First time\? Set it up with /);
 });
+
+test('choosing the same level again keeps the saved goal', () => {
+  const { start, next } = load();
+  start.setLevel('builder');
+  start.setGoal('rag');
+  start.setLevel('builder');
+  assert.equal(start.getGoal(), 'rag');
+  assert.equal(next.step().path, start.goalById('rag').lessons[0]);
+});
+
+test('a builder goal or a finished placement makes the learner a builder', () => {
+  for (const level of ['new', 'advanced']) {
+    const { start, next } = load();
+    start.setLevel(level);
+    start.setGoal('agent');
+    assert.equal(start.getLevel(), 'builder');
+    assert.equal(next.step().path, start.goalById('agent').lessons[0]);
+  }
+  assert.match(read('placement.js'), /if \(Start\.setLevel\) Start\.setLevel\('builder'\);/);
+});
+
+test('advanced resume only offers phase lessons', () => {
+  const { progress, start, next } = load();
+  start.setLevel('advanced');
+  progress.recordVisit('phases/02-ml-fundamentals/02-linear-regression');
+  progress.recordVisit('certifications/claude/lessons/01-certification-strategy');
+  assert.equal(progress.lastVisited(), 'certifications/claude/lessons/01-certification-strategy');
+  assert.equal(next.step().path, 'phases/02-ml-fundamentals/02-linear-regression');
+});
+
+test('a card removed from the page stops listening for progress changes', () => {
+  const { progress, start, next } = load();
+  start.setLevel('new');
+  let draws = 0;
+  const doc = { createElement: () => fake() };
+  function fake() {
+    return {
+      ownerDocument: doc,
+      isConnected: true,
+      hidden: false,
+      className: '',
+      textContent: '',
+      classList: { add() {}, remove() {}, toggle() {} },
+      appendChild(child) { return child; },
+      setAttribute() {},
+      removeAttribute() {},
+    };
+  }
+  const el = fake();
+  next.render(el, { onRender() { draws += 1; } });
+  progress.recordVisit('phases/02-ml-fundamentals/01-what-is-machine-learning');
+  const before = draws;
+  assert.ok(before > 0);
+  el.isConnected = false;
+  progress.recordVisit('phases/02-ml-fundamentals/02-linear-regression');
+  progress.recordVisit('phases/02-ml-fundamentals/03-logistic-regression');
+  assert.equal(draws, before);
+});

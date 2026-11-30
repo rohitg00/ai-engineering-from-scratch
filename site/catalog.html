@@ -1164,6 +1164,7 @@
         var runMap = null;
         var progress = window.AIFSProgress || null;
         var catalog = window.AIFSCatalog;
+        var canJspi = catalog.jspiSupported(window);
         var donePaths = Object.create(null);
         var bodyEl = document.getElementById('catalogBody');
         var countEl = document.getElementById('catalogCount');
@@ -1295,7 +1296,7 @@
             if (phaseFilter && String(r.phase) !== phaseFilter) return false;
             if (statusFilter && r.status !== statusFilter) return false;
             if (langFilter && r.langs.indexOf(langFilter) === -1) return false;
-            if (runsFilter && catalog.runsWhere(runMap, r.path) !== runsFilter) return false;
+            if (runsFilter && catalog.runsWhere(runMap, r.path, canJspi) !== runsFilter) return false;
             if (progressFilter === 'done' && !isDone(r)) return false;
             if (progressFilter === 'todo' && isDone(r)) return false;
             if (query) {
