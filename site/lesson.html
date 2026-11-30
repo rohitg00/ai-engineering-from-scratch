@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="highlights.css?v=20261023a">
   <link rel="stylesheet" href="lesson-walkthrough.css?v=20261021b">
   <link rel="stylesheet" href="code.css?v=20261103a">
+  <link rel="stylesheet" href="next-step.css?v=20261130a">
   <style>
     .scroll-progress {
       position: fixed;
@@ -2882,6 +2883,18 @@
       overflow-wrap: anywhere;
     }
 
+    .lesson-setup-note {
+      margin: -4px 0 16px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .lesson-setup-note a { color: var(--blueprint); }
+
+    .lesson-next-step { margin: 32px 0 0; }
+
     .lesson-code-reason {
       margin: -4px 0 16px;
       font-family: var(--font-body);
@@ -3155,6 +3168,8 @@
   <script src="playground-loader.js?v=20261129a"></script>
   <script src="lesson-markdown.js?v=20261104a"></script>
   <script src="progress.js?v=20260822a"></script>
+  <script src="start-guide.js?v=20261130a"></script>
+  <script src="next-step.js?v=20261130a"></script>
   <script src="highlights-anchor.js?v=20261018a"></script>
   <script src="highlights-store.js?v=20261018a"></script>
   <script src="highlights.js?v=20261023a"></script>
@@ -4419,6 +4434,7 @@
 
         var article = el.querySelector('.lesson-article');
         renderLessonActionPanel(article);
+        renderLessonNextStep(article);
         addPlaygroundRunButtons(article);
         renderSectionGuides(article);
         renderMermaidBlocks(article);
@@ -4542,6 +4558,35 @@
             setLessonActionRun(panel, err ? [] : files);
           });
         });
+      }
+
+      function renderLessonNextStep(article) {
+        if (!article || certificationMode || learningPathMode || !window.AIFSNextStep) return;
+        var mount = document.createElement('div');
+        mount.className = 'next-step next-step--compact lesson-next-step';
+        mount.hidden = true;
+        var nav = article.querySelector('.lesson-nav-bottom');
+        if (nav) article.insertBefore(mount, nav);
+        else article.appendChild(mount);
+        window.AIFSNextStep.render(mount, { current: lessonPath });
+      }
+
+      function renderSetupNote(panel, item) {
+        var start = window.AIFSStart;
+        if (!start || !item || item.run === 'browser' || certificationLesson) return;
+        if (start.getLevel() && start.getLevel() !== 'new') return;
+        if (!start.SETUP || lessonPath === start.SETUP.path) return;
+        var subtitle = panel.querySelector('.ai-panel-subtitle');
+        if (!subtitle || panel.querySelector('.lesson-setup-note')) return;
+        var note = document.createElement('p');
+        note.className = 'lesson-setup-note';
+        note.appendChild(document.createTextNode('This lesson needs your own computer. First time? Set it up with '));
+        var setupLink = document.createElement('a');
+        setupLink.href = start.lessonUrl(start.SETUP.path);
+        setupLink.textContent = start.SETUP.title + ' (' + start.SETUP.minutes + ' min)';
+        note.appendChild(setupLink);
+        note.appendChild(document.createTextNode('.'));
+        subtitle.parentNode.insertBefore(note, subtitle.nextSibling);
       }
 
       function renderLessonActionPanel(article) {
@@ -5847,6 +5892,7 @@
           if (!codeEl.isConnected) return;
           restorePlayground(found[1]);
           if (found[1]) renderPlaygroundAction(panel, item);
+          renderSetupNote(panel, item);
           repositoryDirectoryFetch(lessonPath + '/code', function (err, data) {
             if (!codeEl || !codeEl.parentNode) return;
             if (Array.isArray(data)) data = data.filter(function (file) { return !file.type || file.type === 'file'; });

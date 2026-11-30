@@ -99,6 +99,10 @@
       appearance: none;
     }
 
+    .catalog-filter--pending {
+      visibility: hidden;
+    }
+
     .catalog-count {
       font-family: var(--font-mono);
       font-size: 0.85rem;
@@ -494,6 +498,14 @@
           <option value="">All progress</option>
           <option value="done">Done</option>
           <option value="todo">Not done</option>
+        </select>
+        <select class="catalog-filter" id="catalogLang" aria-label="Filter by language">
+          <option value="">All languages</option>
+        </select>
+        <select class="catalog-filter catalog-filter--pending" id="catalogRuns" aria-label="Where it runs" disabled>
+          <option value="">Where it runs</option>
+          <option value="browser">In the browser</option>
+          <option value="local">On your computer</option>
         </select>
       </div>
       <div class="catalog-count" id="catalogCount" role="status" aria-live="polite" tabindex="-1">Loading lesson index...</div>
@@ -1106,7 +1118,7 @@
 
   <script src="data.js?v=20260821c"></script>
   <script src="progress.js?v=20260822a"></script>
-  <script src="catalog.js?v=20261023a"></script>
+  <script src="catalog.js?v=20261130a"></script>
   <script src="header.js?v=20261118a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
   <script>
@@ -1147,8 +1159,12 @@
         var phaseSelect = document.getElementById('catalogPhase');
         var statusSelect = document.getElementById('catalogStatus');
         var progressSelect = document.getElementById('catalogProgress');
+        var langSelect = document.getElementById('catalogLang');
+        var runsSelect = document.getElementById('catalogRuns');
+        var runMap = null;
         var progress = window.AIFSProgress || null;
         var catalog = window.AIFSCatalog;
+        var canJspi = catalog.jspiSupported(window);
         var donePaths = Object.create(null);
         var bodyEl = document.getElementById('catalogBody');
         var countEl = document.getElementById('catalogCount');
@@ -1205,6 +1221,13 @@
           addOption(statusSelect, status, STATUS_LABELS[status] || status);
         });
 
+        allRows.forEach(function (row) {
+          row.langs = catalog.languagesOf(row.lang);
+        });
+        catalog.languageOptions(allRows).forEach(function (lang) {
+          addOption(langSelect, lang, lang);
+        });
+
         if (progress) {
           donePaths = catalog.readCompletedPaths(progress);
         } else {
@@ -1230,6 +1253,10 @@
             else url.searchParams.delete('status');
             if (progressSelect.value) url.searchParams.set('progress', progressSelect.value);
             else url.searchParams.delete('progress');
+            if (langSelect.value) url.searchParams.set('language', langSelect.value);
+            else url.searchParams.delete('language');
+            if (runsSelect.value) url.searchParams.set('runs', runsSelect.value);
+            else url.searchParams.delete('runs');
             if (sortCol !== 'number' || sortDir !== 1) {
               url.searchParams.set('sort', sortCol);
               url.searchParams.set('dir', sortDir === 1 ? 'asc' : 'desc');
@@ -1262,10 +1289,14 @@
           var phaseFilter = phaseSelect.value;
           var statusFilter = statusSelect.value;
           var progressFilter = progress ? progressSelect.value : '';
+          var langFilter = langSelect.value;
+          var runsFilter = runMap ? runsSelect.value : '';
 
           var rows = allRows.filter(function (r) {
             if (phaseFilter && String(r.phase) !== phaseFilter) return false;
             if (statusFilter && r.status !== statusFilter) return false;
+            if (langFilter && r.langs.indexOf(langFilter) === -1) return false;
+            if (runsFilter && catalog.runsWhere(runMap, r.path, canJspi) !== runsFilter) return false;
             if (progressFilter === 'done' && !isDone(r)) return false;
             if (progressFilter === 'todo' && isDone(r)) return false;
             if (query) {
@@ -1373,6 +1404,10 @@
           phaseSelect.value = Array.prototype.some.call(phaseSelect.options, function (option) { return option.value === urlPhase; }) ? urlPhase : '';
           statusSelect.value = Array.prototype.some.call(statusSelect.options, function (option) { return option.value === urlStatus; }) ? urlStatus : '';
           progressSelect.value = urlProgress === 'done' || urlProgress === 'todo' ? urlProgress : '';
+          var urlLang = params.get('language') || '';
+          var urlRuns = params.get('runs') || '';
+          langSelect.value = Array.prototype.some.call(langSelect.options, function (option) { return option.value === urlLang; }) ? urlLang : '';
+          runsSelect.value = urlRuns === 'browser' || urlRuns === 'local' ? urlRuns : '';
           sortCol = ['number', 'name', 'type', 'lang', 'status'].indexOf(urlSort) !== -1 ? urlSort : 'number';
           sortDir = urlDir === 'desc' ? -1 : 1;
           visibleLimit = PAGE_SIZE;
@@ -1402,11 +1437,30 @@
           syncUrl('push');
           render();
         });
-        progressSelect.addEventListener('change', function () {
-          visibleLimit = PAGE_SIZE;
-          syncUrl('push');
-          render();
+        [progressSelect, langSelect, runsSelect].forEach(function (select) {
+          select.addEventListener('change', function () {
+            visibleLimit = PAGE_SIZE;
+            syncUrl('push');
+            render();
+          });
         });
+
+        if (window.fetch) {
+          window.fetch('playground-map.json').then(function (response) {
+            if (!response.ok) throw new Error('map');
+            return response.json();
+          }).then(function (map) {
+            if (!map || !map.lessons) throw new Error('map');
+            runMap = map;
+            runsSelect.disabled = false;
+            runsSelect.classList.remove('catalog-filter--pending');
+            if (runsSelect.value) render();
+          }).catch(function () {
+            runsSelect.hidden = true;
+          });
+        } else {
+          runsSelect.hidden = true;
+        }
 
         function refreshProgress(state) {
           var active = document.activeElement;

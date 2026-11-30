@@ -38,6 +38,11 @@ on:
       - "scripts/translate_ui_strings.py"
       - "scripts/test_translate_ui_strings.py"
       - "site/test_learning_paths.js"
+      - "site/start-guide.js"
+      - "site/placement.js"
+      - "site/next-step.js"
+      - "site/test_placement.js"
+      - "site/test_next_step.js"
       - "languages.json"
       - "README.md"
       - "i18n/*/README.md"
@@ -101,6 +106,11 @@ on:
       - "scripts/translate_ui_strings.py"
       - "scripts/test_translate_ui_strings.py"
       - "site/test_learning_paths.js"
+      - "site/start-guide.js"
+      - "site/placement.js"
+      - "site/next-step.js"
+      - "site/test_placement.js"
+      - "site/test_next_step.js"
       - "languages.json"
       - "README.md"
       - "i18n/*/README.md"
@@ -230,6 +240,8 @@ jobs:
         run: node --test site/test_portfolio_sync.js site/test_writing_mirror.js site/test_portfolio_cache.js site/test_writing_seo.js
       - name: learning paths links and routes stay valid
         run: node --test site/test_learning_paths.js
+      - name: start paths, placement check, and next step stay consistent
+        run: node --test site/test_placement.js site/test_next_step.js
       - name: sponsor placement preserves approved artwork and ownership
         run: node --test site/test_sponsors.js
       - name: site chrome translations cover every CI language and match the pages

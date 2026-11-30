@@ -10,16 +10,6 @@
   margin-inline: auto;
 }
 
-.learning-paths-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
-  gap: clamp(32px, 6vw, 84px);
-  align-items: end;
-  padding-top: clamp(36px, 5vw, 64px);
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--rule);
-}
-
 .learning-paths-eyebrow,
 .learning-paths-domain-number,
 .learning-paths-node-index,
@@ -31,138 +21,523 @@
   color: var(--blueprint);
 }
 
-.learning-paths-hero h1 {
-  max-width: 18ch;
-  margin: 12px 0 0;
+.lp-hero {
+  padding-top: clamp(32px, 4.5vw, 56px);
+  padding-bottom: 32px;
+}
+
+.lp-hero h1 {
+  margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(min(3.2rem, 16vw), 6.2vw, 6.3rem);
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
-.learning-paths-lede {
-  margin: 0;
+.lp-question {
+  margin: 22px 0 14px;
   font-family: var(--font-body);
-  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
-  line-height: 1.65;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.lp-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lp-door {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 18px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.lp-door-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+
+.lp-door-question {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lp-door-promise {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 
-.learning-paths-intro {
-  display: grid;
-  gap: 20px;
+.lp-door[aria-pressed="true"],
+[data-lp-door="new"] .lp-door[data-door="new"],
+[data-lp-door="builder"] .lp-door[data-door="builder"],
+[data-lp-door="advanced"] .lp-door[data-door="advanced"] {
+  border-color: var(--blueprint);
+  background: var(--blueprint-tint);
+  box-shadow: inset 0 0 0 1px var(--blueprint);
 }
 
-.learning-paths-entry-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.lp-search {
+  display: flex;
+  align-items: center;
   gap: 10px;
-}
-
-.learning-paths-entry-nav a {
-  display: grid;
-  min-width: 0;
-  gap: 5px;
-  padding: 13px 14px;
-  border: 1px solid var(--rule);
+  width: min(100%, 520px);
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-soft);
   background: var(--bg);
-  color: var(--ink);
+  color: var(--ink-mute);
   text-decoration: none;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
-.learning-paths-entry-nav span {
+.lp-search span {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+}
+
+.lp-search kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--rule-soft);
   font-family: var(--font-mono);
-  font-size: 0.61rem;
-  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+}
+
+.lp-nojs {
+  margin: 16px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.lp-nojs a {
+  color: var(--blueprint);
+}
+
+[data-lp-js] .lp-nojs {
+  display: none;
+}
+
+html:not([data-lp-js]) .lp-doors,
+html:not([data-lp-js]) .lp-question,
+html:not([data-lp-js]) #door-new,
+html:not([data-lp-js]) #door-advanced,
+html:not([data-lp-js]) .lp-panel-bar,
+html:not([data-lp-js]) .lp-placement,
+html:not([data-lp-js]) [data-door-render] {
+  display: none;
+}
+
+.lp-door-panel {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-surface);
+}
+
+[data-lp-js] .lp-door-panel {
+  display: none;
+}
+
+[data-lp-door="new"] #door-new,
+[data-lp-door="builder"] #door-builder,
+[data-lp-door="advanced"] #door-advanced {
+  display: block;
+}
+
+.lp-door-panel.lp-enter .lp-panel-inner {
+  animation: lp-enter 220ms var(--ease-out);
+}
+
+@keyframes lp-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lp-panel-inner {
+  padding-top: 28px;
+  padding-bottom: 36px;
+}
+
+.lp-panel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.lp-panel-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-mute);
 }
 
-.learning-paths-entry-nav strong {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 400;
-  line-height: 1;
+.lp-change {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule-soft);
+  background: transparent;
+  color: var(--blueprint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
-.learning-paths-entry-nav a:hover,
-.learning-paths-entry-nav a:focus-visible {
-  border-color: var(--blueprint);
-  background: var(--blueprint-tint);
+.lp-door-panel h2,
+.learning-paths-overview-head h2,
+.career-routes-header h2,
+.skills-domain-header h2 {
+  margin: 10px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.lp-door-panel h2:focus,
+.skills-domain-header h2:focus {
+  outline: none;
+}
+
+.lp-panel-body {
+  margin-top: 18px;
+}
+
+.lp-panel-body h3,
+.lp-placement h3 {
+  margin: 28px 0 10px;
+  text-transform: none;
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.lp-first {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.lp-primary {
+  display: inline-grid;
+  gap: 4px;
+  min-height: 56px;
+  padding: 14px 22px;
+  border: 2px solid var(--blueprint);
+  background: var(--blueprint);
+  color: var(--bg);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.lp-primary-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.lp-primary strong {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.lp-first-note,
+.lp-aside {
+  max-width: 70ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.lp-aside {
+  margin-top: 14px;
+}
+
+.lp-aside a,
+.lp-placement a {
   color: var(--blueprint);
 }
 
-.learning-paths-entry-nav a:active {
-  transform: scale(0.985);
+.lp-aside code {
+  font-size: 0.86em;
 }
 
-.learning-paths-entry-nav a:focus-visible {
+.lp-week {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-soft);
+  list-style: none;
+  counter-reset: lp-week;
+}
+
+.lp-week li {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  column-gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  counter-increment: lp-week;
+}
+
+.lp-week li::before {
+  content: counter(lp-week, decimal-leading-zero);
+  grid-row: span 2;
+  padding-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--blueprint);
+}
+
+.lp-week a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lp-week-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.lp-week-min {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+}
+
+.lp-week p {
+  margin: 3px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.lp-goals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lp-goal {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.lp-goal strong {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.lp-goal-outcome {
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.lp-goal-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+
+.lp-goal[aria-expanded="true"] {
+  border-color: var(--blueprint);
+  background: var(--blueprint-tint);
+  box-shadow: inset 0 0 0 1px var(--blueprint);
+}
+
+.lp-goal-plan {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid var(--blueprint);
+  background: var(--bg);
+}
+
+.lp-goal-plan[hidden] {
+  display: none;
+}
+
+.lp-goal-steps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.lp-goal-steps a {
+  color: var(--ink);
+}
+
+.lp-goal-steps li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--blueprint);
+}
+
+.lp-goal-plan .lp-aside {
+  margin-top: 0;
+}
+
+.lp-placement {
+  margin-top: 30px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.lp-placement p {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+
+.lp-placement #placementCheck {
+  max-width: 760px;
+}
+
+.lp-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lp-link {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.lp-link strong {
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.lp-link span {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.lp-door:focus-visible,
+.lp-goal:focus-visible,
+.lp-link:focus-visible,
+.lp-primary:focus-visible,
+.lp-change:focus-visible,
+.lp-search:focus-visible,
+.lp-week a:focus-visible,
+.skills-domain-more > summary:focus-visible,
+.career-practice-more > summary:focus-visible,
+.career-truth-note > summary:focus-visible {
   outline: 2px solid var(--blueprint);
   outline-offset: 3px;
 }
 
+.lp-door:active,
+.lp-goal:active,
+.lp-link:active,
+.lp-primary:active,
+.lp-change:active,
+.lp-search:active,
+.skills-domain-more > summary:active {
+  transform: scale(0.97);
+}
+
 .learning-paths-overview {
+  scroll-margin-top: 92px;
   padding-top: 40px;
   padding-bottom: 48px;
-  border-bottom: 1px solid var(--rule);
 }
 
 .learning-paths-overview-head {
   display: grid;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 22px;
 }
 
-.learning-paths-overview-head h2,
-.career-routes-header h2,
-.skills-domain-header h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
 .learning-paths-overview-head h2 {
-  font-size: clamp(min(2rem, 10vw), 4vw, 3.4rem);
+  margin-top: 0;
 }
 
 .learning-paths-overview-head p {
   max-width: 70ch;
   margin: 0;
   color: var(--ink-soft);
-}
-
-.learning-paths-overview-copy {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-}
-
-.learning-paths-overview-copy a {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  text-transform: uppercase;
-  color: var(--blueprint);
-}
-
-.learning-paths-overview-copy a:hover,
-.learning-paths-overview-copy a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.learning-paths-overview-copy a:focus-visible {
-  outline: 2px solid var(--blueprint);
-  outline-offset: 3px;
 }
 
 .learning-paths-domain-nav {
@@ -226,7 +601,7 @@
   color: var(--ink);
   text-align: center;
   text-decoration: none;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .learning-paths-domain-link::before {
@@ -239,11 +614,10 @@
 }
 
 .learning-paths-domain-link strong {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+  font-weight: 650;
+  line-height: 1.25;
 }
 
 .learning-paths-domain-link span {
@@ -253,11 +627,18 @@
   color: var(--ink-mute);
 }
 
-.learning-paths-domain-link:hover,
+.learning-paths-domain-link[aria-expanded="true"],
+[data-lp-domain="building-and-deploying"] .learning-paths-domain-link[aria-controls="building-and-deploying"],
+[data-lp-domain="software-fundamentals"] .learning-paths-domain-link[aria-controls="software-fundamentals"],
+[data-lp-domain="coding-agents"] .learning-paths-domain-link[aria-controls="coding-agents"],
+[data-lp-domain="shaping-the-build"] .learning-paths-domain-link[aria-controls="shaping-the-build"] {
+  border-color: var(--blueprint);
+  background: var(--blueprint-tint);
+  color: var(--blueprint);
+}
+
 .learning-paths-domain-link:focus-visible,
-.skills-node:hover,
 .skills-node:focus-visible,
-.skills-domain-root-link:hover,
 .skills-domain-root-link:focus-visible {
   border-color: var(--blueprint);
   background: var(--blueprint-tint);
@@ -267,7 +648,7 @@
 .learning-paths-domain-link:active,
 .skills-node:active,
 .skills-domain-root-link:active {
-  transform: scale(0.985);
+  transform: scale(0.97);
 }
 
 .learning-paths-domain-link:focus-visible,
@@ -278,66 +659,40 @@
   outline-offset: 3px;
 }
 
+.lp-domain-region {
+  min-width: 0;
+}
+
 .career-routes {
   scroll-margin-top: 92px;
-  padding-top: 48px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--rule);
+  padding-top: 8px;
+  padding-bottom: 40px;
 }
 
 .career-routes-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
-  gap: clamp(24px, 5vw, 72px);
+  gap: clamp(20px, 4vw, 56px);
   align-items: end;
-  margin-bottom: 22px;
-}
-
-.career-routes-header h2 {
-  max-width: 19ch;
-  margin-top: 8px;
-  font-size: clamp(min(2.4rem, 12vw), 4.5vw, 4.4rem);
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-soft);
+  margin-bottom: 18px;
 }
 
 .career-routes-header p {
   margin: 0;
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--ink-soft);
-}
-
-.career-truth-note {
-  display: grid;
-  grid-template-columns: minmax(130px, 180px) minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-  padding: 16px 18px;
-  border: 1px solid var(--blueprint);
-  background: var(--blueprint-tint);
-}
-
-.career-truth-note strong {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--blueprint);
-}
-
-.career-truth-note p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--ink);
 }
 
 .career-foundation-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
   border: 1px solid var(--rule);
+  background: var(--bg);
   list-style: none;
 }
 
@@ -361,20 +716,24 @@
   color: var(--blueprint);
 }
 
-.career-foundation-strip a {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1;
-  text-transform: uppercase;
+.career-foundation-strip div > a {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.25;
   color: var(--ink);
   text-decoration: none;
 }
 
 .career-foundation-strip p {
-  margin: 7px 0 0;
-  font-size: 1rem;
+  margin: 6px 0 0;
+  font-size: 0.98rem;
   line-height: 1.45;
   color: var(--ink-soft);
+}
+
+.career-foundation-strip p a {
+  color: var(--blueprint);
 }
 
 .career-chooser {
@@ -384,64 +743,28 @@
 
 .career-chooser > header {
   display: grid;
-  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
-  gap: 18px;
-  align-items: baseline;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 10px;
 }
 
 .career-chooser h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(min(1.7rem, 8.5vw), 3vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
+  text-transform: none;
+  font-family: var(--font-body);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 650;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.career-choice-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--rule);
-  border-left: 1px solid var(--rule);
-}
-
-.career-choice-grid a {
-  display: grid;
-  min-width: 0;
-  min-height: 118px;
-  align-content: space-between;
-  gap: 13px;
-  padding: 15px 16px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  background: var(--bg);
-  color: var(--ink);
-  text-decoration: none;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 120ms var(--ease-out);
-}
-
-.career-choice-grid a[aria-current="location"] {
-  background: var(--blueprint-tint);
-  color: var(--blueprint);
-}
-
-.career-choice-grid a span {
+.career-chooser > p {
+  max-width: 70ch;
+  margin: 0;
   font-size: 1rem;
-  line-height: 1.42;
+  line-height: 1.55;
   color: var(--ink-soft);
 }
 
-.career-choice-grid a strong {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.career-choice-grid a:focus-visible,
 .career-guide > summary:focus-visible,
 .career-guide-cta:focus-visible {
   position: relative;
@@ -453,7 +776,7 @@
 .career-guides {
   display: grid;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 16px;
 }
 
 .career-guide {
@@ -469,13 +792,16 @@
   gap: 16px;
   align-items: center;
   min-width: 0;
-  padding: 15px 18px;
+  padding: 14px 18px;
   cursor: pointer;
   list-style: none;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 
-.career-guide > summary::-webkit-details-marker {
+.career-guide > summary::-webkit-details-marker,
+.skills-domain-more > summary::-webkit-details-marker,
+.career-practice-more > summary::-webkit-details-marker,
+.career-truth-note > summary::-webkit-details-marker {
   display: none;
 }
 
@@ -489,31 +815,37 @@
 .career-guide-heading {
   display: grid;
   min-width: 0;
-  gap: 4px;
+  gap: 3px;
 }
 
-.career-guide-heading > span {
+.career-guide-heading > span:first-child {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-mute);
 }
 
 .career-guide-heading strong {
-  font-family: var(--font-display);
-  font-size: clamp(min(1.5rem, 7.5vw), 2.4vw, 2.05rem);
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 650;
+  line-height: 1.25;
   color: var(--ink);
+}
+
+.career-guide-line {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
 }
 
 .career-guide-heading small {
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   line-height: 1.45;
+  white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--ink-mute);
 }
@@ -597,6 +929,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
+  background: var(--bg);
 }
 
 .career-guide-grid section {
@@ -674,6 +1007,10 @@
   color: var(--ink-soft);
 }
 
+.career-guide-footer p a {
+  color: var(--blueprint);
+}
+
 .career-guide-cta {
   display: inline-flex;
   flex: 0 0 auto;
@@ -688,11 +1025,87 @@
   text-transform: uppercase;
   color: var(--blueprint);
   text-decoration: none;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .career-guide-cta:active {
   transform: scale(0.97);
+}
+
+.career-truth-note {
+  margin-top: 12px;
+}
+
+.career-truth-note > summary {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  max-width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-mute);
+  cursor: pointer;
+  list-style: none;
+}
+
+.career-truth-note > summary::after {
+  content: "Read more";
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+
+.career-truth-note[open] > summary::after {
+  content: "Show less";
+}
+
+.career-truth-note p {
+  max-width: 78ch;
+  margin: 8px 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.career-practice-more > summary,
+.skills-domain-more > summary {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule-soft);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.career-practice-more > summary::after,
+.skills-domain-more > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.career-practice-more[open] > summary::after,
+.skills-domain-more[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.career-practice-more[open] > summary {
+  margin-bottom: 12px;
 }
 
 .career-routes-footer {
@@ -708,36 +1121,30 @@
   color: var(--ink-mute);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .career-foundation-strip a:hover,
-  .career-choice-grid a:hover,
-  .career-guide-cta:hover {
-    color: var(--blueprint);
-  }
+[data-lp-js] .skills-domain {
+  display: none;
+}
 
-  .career-choice-grid a:hover,
-  .career-guide > summary:hover,
-  .career-guide-cta:hover {
-    background: var(--blueprint-tint);
-  }
+[data-lp-domain="building-and-deploying"] #building-and-deploying,
+[data-lp-domain="software-fundamentals"] #software-fundamentals,
+[data-lp-domain="coding-agents"] #coding-agents,
+[data-lp-domain="shaping-the-build"] #shaping-the-build {
+  display: block;
 }
 
 .skills-domain {
   scroll-margin-top: 92px;
-  padding-top: 48px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--rule);
+  padding-top: 28px;
 }
 
 .skills-domain-header {
   display: grid;
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .skills-domain-header h2 {
-  margin-top: 8px;
-  font-size: clamp(min(2.4rem, 12vw), 4.5vw, 4.4rem);
+  margin-top: 6px;
 }
 
 .skills-domain-header p {
@@ -768,11 +1175,10 @@
 
 .skills-domain-root strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.25;
   color: var(--ink);
 }
 
@@ -784,24 +1190,43 @@
 
 .skills-domain-root-link {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  padding: 9px 13px;
-  border: 1px solid var(--blueprint);
-  color: var(--blueprint);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
+  padding: 10px 16px;
+  border: 2px solid var(--blueprint);
+  background: var(--blueprint);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 650;
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.skills-domain-more {
+  padding: 18px 20px 0;
+  text-align: center;
+}
+
+.skills-domain-more[open] {
+  text-align: left;
+}
+
+.skills-domain-more > summary {
+  margin-inline: auto;
+}
+
+.skills-domain-more[open] > summary {
+  display: flex;
+  width: max-content;
 }
 
 .skills-domain-scroller {
   min-width: 0;
   overflow: visible;
-  padding: 0 20px 24px;
+  padding: 0 0 24px;
 }
 
 .skills-domain-children {
@@ -845,7 +1270,7 @@
   background: var(--bg);
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .skills-node::before {
@@ -865,17 +1290,16 @@
 .skills-node strong {
   display: block;
   margin-top: 9px;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.25;
 }
 
 .skills-node p {
   flex: 1;
   margin: 9px 0 12px;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   line-height: 1.48;
   color: var(--ink-soft);
 }
@@ -894,6 +1318,7 @@
   gap: 20px;
   align-items: center;
   padding: 12px 28px;
+  margin-top: 18px;
   border-top: 1px solid var(--rule-soft);
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -906,22 +1331,68 @@
   text-decoration: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .lp-door:hover,
+  .lp-goal:hover,
+  .lp-link:hover {
+    border-color: var(--blueprint);
+  }
+
+  .lp-link:hover,
+  .lp-week a:hover .lp-week-title,
+  .lp-goal-steps a:hover {
+    color: var(--blueprint);
+  }
+
+  .lp-search:hover,
+  .lp-change:hover,
+  .career-practice-more > summary:hover,
+  .skills-domain-more > summary:hover {
+    border-color: var(--blueprint);
+    color: var(--blueprint);
+  }
+
+  .lp-primary:hover,
+  .skills-domain-root-link:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+  }
+
+  .learning-paths-domain-link:hover,
+  .skills-node:hover {
+    border-color: var(--blueprint);
+    background: var(--blueprint-tint);
+    color: var(--blueprint);
+  }
+
+  .career-foundation-strip div > a:hover,
+  .career-guide-cta:hover {
+    color: var(--blueprint);
+  }
+
+  .career-guide > summary:hover,
+  .career-guide-cta:hover {
+    background: var(--blueprint-tint);
+  }
+
+  .career-truth-note > summary:hover {
+    color: var(--ink-soft);
+  }
+}
+
+@media (max-width: 1100px) {
+  .lp-goals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .learning-paths-container {
     width: min(100% - 40px, 1440px);
   }
 
-  .learning-paths-hero {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .learning-paths-hero h1 {
-    max-width: 18ch;
-  }
-
-  .learning-paths-overview-head {
-    display: grid;
+  .lp-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .learning-paths-domain-links {
@@ -933,8 +1404,6 @@
   }
 
   .career-routes-header,
-  .career-truth-note,
-  .career-chooser > header,
   .career-guide-overview {
     grid-template-columns: 1fr;
   }
@@ -950,10 +1419,6 @@
 
   .career-foundation-strip li:last-child {
     border-bottom: 0;
-  }
-
-  .career-choice-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .career-guide-grid {
@@ -1007,40 +1472,60 @@
   }
 }
 
-@media (max-width: 600px) {
-  .learning-paths-page {
-    padding-top: 64px;
+@media (max-width: 760px) {
+  .lp-doors {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
+  .lp-door {
+    padding: 14px 16px 16px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px) {
   .learning-paths-container {
     width: calc(100% - 32px);
   }
 
-  .learning-paths-hero {
-    padding-top: 42px;
-    padding-bottom: 34px;
+  .lp-hero {
+    padding-top: 28px;
+    padding-bottom: 28px;
   }
 
-  .learning-paths-hero h1 {
-    font-size: min(17vw, 4.7rem);
+  .lp-hero h1 {
+    font-size: min(13vw, 3.4rem);
   }
 
-  .learning-paths-entry-nav {
+  .lp-question {
+    margin-top: 16px;
+  }
+
+  .lp-search {
+    width: 100%;
+  }
+
+  .lp-goals,
+  .lp-links {
     grid-template-columns: 1fr;
   }
 
-  .learning-paths-overview {
-    padding-top: 36px;
-    padding-bottom: 44px;
+  .lp-primary {
+    width: 100%;
   }
 
-  .career-routes {
-    padding-top: 48px;
-    padding-bottom: 48px;
+  .lp-goal-plan {
+    padding: 14px;
+  }
+
+  .learning-paths-overview {
+    padding-top: 32px;
+    padding-bottom: 40px;
   }
 
   .learning-paths-domain-nav {
-    padding: 24px 18px;
+    padding: 22px 16px;
   }
 
   .learning-paths-overview-root {
@@ -1050,8 +1535,8 @@
   .learning-paths-domain-links {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding-top: 28px;
+    gap: 10px;
+    padding-top: 24px;
     padding-left: 24px;
   }
 
@@ -1066,7 +1551,8 @@
   }
 
   .learning-paths-domain-link {
-    min-height: 112px;
+    min-height: 0;
+    padding: 14px;
     text-align: left;
   }
 
@@ -1081,18 +1567,14 @@
     border-top: 2px solid var(--blueprint);
   }
 
-  .career-choice-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .career-choice-grid a {
-    min-height: 0;
-  }
-
   .career-guide > summary {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px;
     padding: 14px;
+  }
+
+  .career-guide-heading small {
+    white-space: normal;
   }
 
   .career-guide-disclosure {
@@ -1123,11 +1605,6 @@
     flex-direction: column;
   }
 
-  .skills-domain {
-    padding-top: 48px;
-    padding-bottom: 48px;
-  }
-
   .skills-domain-root {
     grid-template-columns: 1fr;
     width: calc(100% - 32px);
@@ -1138,8 +1615,8 @@
     width: 100%;
   }
 
-  .skills-domain-scroller {
-    padding: 0 16px 24px;
+  .skills-domain-more {
+    padding: 16px 16px 0;
   }
 
   .skills-domain-children {
@@ -1187,17 +1664,33 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .learning-paths-entry-nav a,
+  .lp-door,
+  .lp-goal,
+  .lp-link,
+  .lp-primary,
+  .lp-change,
+  .lp-search,
   .learning-paths-domain-link,
-  .career-choice-grid a,
   .career-guide > summary,
   .career-guide-cta,
+  .career-practice-more > summary,
+  .skills-domain-more > summary,
   .skills-node,
   .skills-domain-root-link {
     transition: none;
   }
 
-  .learning-paths-entry-nav a:active,
+  .lp-door-panel.lp-enter .lp-panel-inner {
+    animation: none;
+  }
+
+  .lp-door:active,
+  .lp-goal:active,
+  .lp-link:active,
+  .lp-primary:active,
+  .lp-change:active,
+  .lp-search:active,
+  .skills-domain-more > summary:active,
   .learning-paths-domain-link:active,
   .career-guide-cta:active,
   .skills-node:active,

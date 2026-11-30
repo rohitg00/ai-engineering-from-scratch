@@ -95,3 +95,36 @@ test('catalog page loads the shared progress runtime before the catalog helpers'
   assert.match(html, /id="catalogProgress"/);
   assert.doesNotMatch(html, /aifs:progress/);
 });
+
+test('catalog language and run helpers split languages and read the playground map', () => {
+  assert.deepEqual(catalog.languagesOf('Python, TypeScript, Rust'), ['Python', 'TypeScript', 'Rust']);
+  assert.deepEqual(catalog.languagesOf('—'), []);
+  assert.deepEqual(catalog.languagesOf(''), []);
+  assert.deepEqual(catalog.languageOptions([{ lang: 'Rust, Python' }, { lang: 'Python' }, { lang: '—' }]), ['Python', 'Rust']);
+  const map = { lessons: { a: { run: 'browser' }, b: { run: 'local' } } };
+  assert.equal(catalog.runsWhere(map, 'a'), 'browser');
+  assert.equal(catalog.runsWhere(map, 'b'), 'local');
+  assert.equal(catalog.runsWhere(map, 'c'), '');
+  assert.equal(catalog.runsWhere(null, 'a'), '');
+});
+
+test('lessons that need JSPI count as browser lessons only where JSPI works', () => {
+  const map = { lessons: { a: { run: 'browser', jspi: true }, b: { run: 'browser' } } };
+  assert.equal(catalog.runsWhere(map, 'a', true), 'browser');
+  assert.equal(catalog.runsWhere(map, 'a', false), 'local');
+  assert.equal(catalog.runsWhere(map, 'b', false), 'browser');
+  const wasm = { Suspending: function () {} };
+  assert.equal(catalog.jspiSupported({ navigator: { userAgent: 'Mozilla/5.0 (Macintosh)' }, WebAssembly: wasm }), true);
+  assert.equal(catalog.jspiSupported({ navigator: { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)' }, WebAssembly: wasm }), false);
+  assert.equal(catalog.jspiSupported({ navigator: { userAgent: 'Mozilla/5.0 (Macintosh)' }, WebAssembly: {} }), false);
+  assert.match(fs.readFileSync(path.join(__dirname, 'catalog.html'), 'utf8'), /catalog\.runsWhere\(runMap, r\.path, canJspi\)/);
+});
+
+test('catalog page offers language and where-it-runs filters kept in the URL', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'catalog.html'), 'utf8');
+  assert.match(html, /id="catalogLang"/);
+  assert.match(html, /id="catalogRuns"[^>]*>\s*<option value="">Where it runs<\/option>\s*<option value="browser">In the browser<\/option>\s*<option value="local">On your computer<\/option>/);
+  assert.match(html, /fetch\('playground-map\.json'\)/);
+  assert.match(html, /searchParams\.set\('language'/);
+  assert.match(html, /searchParams\.set\('runs'/);
+});

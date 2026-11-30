@@ -58,7 +58,7 @@ export function createPlot() {
   let list = [];
 
   function axisName(item) {
-    return item.stepKey || 'line';
+    return item.stepKey;
   }
 
   function describe(panel, point) {

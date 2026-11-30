@@ -86,10 +86,7 @@ function numericRow(line, width) {
 }
 
 function isSignal(item) {
-  if (!item.segments.some(segment => segment.points.length >= 3)) return false;
-  if (item.stepKey) return true;
-  const first = item.segments[0].points[0].value;
-  return item.segments.some(segment => segment.points.some(point => point.value !== first));
+  return Boolean(item.stepKey) && item.segments.some(segment => segment.points.length >= 3);
 }
 
 export function createSignals({ maxSeries = 8, maxLineLength = 400 } = {}) {
@@ -105,6 +102,7 @@ export function createSignals({ maxSeries = 8, maxLineLength = 400 } = {}) {
   }
 
   function add(shape, key, unit, step, stepKey, text, label, forceSegment) {
+    if (step === null) return;
     const id = key + '\u0000' + shape;
     let item = series.get(id);
     if (!item) {
