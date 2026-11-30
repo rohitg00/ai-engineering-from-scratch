@@ -100,6 +100,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   const unsaved = new Set();
   const upstream = new Set();
   const arrivals = new Map();
+  const examples = new Map();
   const saveTimers = new Map();
   const shareUrl = share && share.url ? share.url : '';
   const incoming = share && share.hash ? decodeShare(share.hash).catch(() => null) : Promise.resolve(null);
@@ -275,6 +276,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (ready && !isEditable(file)) text = languageName(file.language) + ', read-only';
     else if (ready && !edited.has(file.name)) text = 'Python';
     else if (ready && arrivals.has(file.name)) text = 'From a shared link, not saved';
+    else if (ready && examples.has(file.name)) text = 'Lesson example, not saved';
     else if (ready && unsaved.has(file.name)) text = drafts.available ? 'Edited, not saved. Browser storage is full or blocked.' : 'Edited, not saved';
     else if (ready) text = 'Edited, saved in this browser';
     statusText.textContent = text;
@@ -321,10 +323,24 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     editor.focus();
   }
 
+  function restoreDraft(name) {
+    const { previous } = examples.get(name);
+    examples.delete(name);
+    editor.replace(name, previous);
+    renderNotice();
+    announce('Your code is back.');
+    editor.focus();
+  }
+
   function renderNotice() {
     const file = fileOf(activeFile);
     const nodes = [];
-    if (file && arrivals.has(file.name)) {
+    if (file && examples.has(file.name)) {
+      nodes.push(
+        prose('This is code from the lesson. Your own ' + file.name + ' is kept until you edit this code.', 'pg-notice-text'),
+        h('div.pg-notice-actions', null, textButton('Restore my code', () => restoreDraft(file.name))),
+      );
+    } else if (file && arrivals.has(file.name)) {
       nodes.push(
         prose('This code came from a shared link, not from the lesson. Read it before you run it.', 'pg-notice-text'),
         h('div.pg-notice-actions', null,
@@ -393,7 +409,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   function save(name) {
     clearTimeout(saveTimers.get(name));
     saveTimers.delete(name);
-    if (!original.has(name) || arrivals.has(name)) return;
+    if (!original.has(name) || arrivals.has(name) || examples.has(name)) return;
     const stored = drafts.save(name, editor.text(name), original.get(name));
     const failed = !stored && edited.has(name);
     if (failed === unsaved.has(name)) return;
@@ -407,6 +423,10 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
   }
 
   function handleChange(name, text) {
+    if (examples.has(name) && examples.get(name).text !== text) {
+      examples.delete(name);
+      renderNotice();
+    }
     setEdited(name, text !== original.get(name));
     clearTimeout(saveTimers.get(name));
     saveTimers.set(name, setTimeout(() => save(name), SAVE_DELAY));
@@ -717,7 +737,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     if (endNotes.length) log.setEnd(...endNotes);
     if (spoken) announce(spoken);
     updateRepl();
-    root.dispatchEvent(new CustomEvent('playground:run', { bubbles: true, detail: { path: lesson.path, status: result.status, exitCode: result.exitCode, ms: result.ms } }));
+    root.dispatchEvent(new CustomEvent('playground:run', { bubbles: true, detail: { path: lesson.path, lesson: Boolean(lessonEntry) && runTarget === lessonEntry, status: result.status, exitCode: result.exitCode, ms: result.ms } }));
   }
 
   async function run() {
@@ -741,11 +761,22 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
     else log.setNote();
     runTarget = target();
     announce('Running ' + runTarget + '.');
+    let names = runNames;
+    let supports = supportNames;
     let supportTexts = [];
     try {
       const named = (name, loader) => loader(name).catch(() => Promise.reject(name));
-      await Promise.all(runNames.map(name => named(name, load)));
-      supportTexts = await Promise.all(supportNames.map(name => named(name, loadSupport)));
+      if (runTarget === SCRATCH) {
+        await named(SCRATCH, load);
+        const loaded = await Promise.allSettled(runNames.map(name => load(name)));
+        names = runNames.filter((name, index) => loaded[index].status === 'fulfilled');
+        const extra = await Promise.allSettled(supportNames.map(name => loadSupport(name)));
+        supports = supportNames.filter((name, index) => extra[index].status === 'fulfilled');
+        supportTexts = extra.filter(item => item.status === 'fulfilled').map(item => item.value);
+      } else {
+        await Promise.all(runNames.map(name => named(name, load)));
+        supportTexts = await Promise.all(supportNames.map(name => named(name, loadSupport)));
+      }
     } catch (failed) {
       const what = typeof failed === 'string' ? failed.split('/').pop() : 'A lesson file';
       stopClock();
@@ -757,7 +788,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       return;
     }
     if (destroyed || !running) return;
-    const sources = runNames.map(name => ({ path: name, text: editor.text(name) })).concat(supportNames.map((name, index) => ({ path: name, text: supportTexts[index] })));
+    const sources = names.map(name => ({ path: name, text: editor.text(name) })).concat(supports.map((name, index) => ({ path: name, text: supportTexts[index] })));
     let result;
     try {
       result = await runtime.run({ lessonPath: lesson.path, files: sources, entry: runTarget }, { onOutput: (stream, text) => log.write(stream, text), onFigure: log.addFigure, limitMs: RUN_LIMIT_MS });
@@ -793,9 +824,11 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
         onFigure: log.addFigure,
         limitMs: RUN_LIMIT_MS,
       });
-      stopped = Boolean(result && result.status === 'stopped');
+      const timedOut = Boolean(result && result.status === 'timeout');
+      stopped = timedOut || Boolean(result && result.status === 'stopped');
       const error = result && result.error;
-      if (stopped) log.write('stderr', 'Stopped. Run the program again to use this prompt.\n');
+      if (timedOut) log.write('stderr', 'This code passed the time limit of the browser and was stopped. Run the program again to use this prompt.\n');
+      else if (stopped) log.write('stderr', 'Stopped. Run the program again to use this prompt.\n');
       else if (error && !printed) log.write('stderr', (error.traceback || errorLabel(error)) + '\n');
     } catch (failure) {
       log.write('stderr', failureMessage(failure) + '\n');
@@ -906,7 +939,7 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       clearTimeout(compareTimer);
       clearTimeout(shareTimer);
       if (plotFrame) cancelAnimationFrame(plotFrame);
-      if (runtime) runtime.stop();
+      if (runtime && (running || evaluating)) runtime.stop();
       if (compare) compare.destroy();
       tooltip.destroy();
       if (log) log.destroy();
@@ -921,7 +954,12 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
       selectFile(SCRATCH);
       load(SCRATCH).then(() => {
         if (destroyed) return;
+        flushSaves();
+        const previous = examples.has(SCRATCH) ? examples.get(SCRATCH).previous : editor.text(SCRATCH);
+        examples.set(SCRATCH, { previous, text });
         editor.replace(SCRATCH, text);
+        renderNotice();
+        renderStatus();
         if (!running && !evaluating) run();
       }, () => {});
     },

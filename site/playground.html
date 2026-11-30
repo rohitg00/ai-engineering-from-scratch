@@ -95,11 +95,12 @@
 
       main.addEventListener('playground:run', function (event) {
         var detail = event.detail || {};
-        if (detail.path === path && detail.exitCode === 0 && window.AIFSProgress) window.AIFSProgress.setCheckpoint(path, 'ran', true, 'browser');
+        if (detail.path === path && detail.lesson && detail.exitCode === 0 && window.AIFSProgress) window.AIFSProgress.setCheckpoint(path, 'ran', true, 'browser');
       });
 
-      Promise.all([playground.lookup(path), playground.lessonTitle(path)]).then(function (loaded) {
-        if (!loaded[0]) {
+      Promise.all([playground.lookup(path), playground.lessonTitle(path), playground.available(), playground.lessonExists(path)]).then(function (loaded) {
+        if (!loaded[2]) throw new Error('The playground did not load.');
+        if (!loaded[0] && !loaded[3]) {
           say('There is no playground for this lesson. Check the lesson path, then reload the page.');
           return null;
         }

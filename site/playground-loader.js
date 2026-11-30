@@ -151,6 +151,14 @@
       return has(map.lessons, lessonPath) ? map.lessons[lessonPath] : null;
     }
 
+    function available() {
+      return loadMap().then(function () { return true; }, function () { return false; });
+    }
+
+    function lessonExists(lessonPath) {
+      return fetchRepo(lessonPath + '/docs/en.md', 'text').then(function () { return true; }, function () { return false; });
+    }
+
     function lookup(lessonPath) {
       return loadMap().then(function (map) {
         return itemFor(map, lessonPath);
@@ -372,6 +380,8 @@
 
     return {
       lookup: lookup,
+      available: available,
+      lessonExists: lessonExists,
       preload: preload,
       open: open,
       lessonTitle: lessonTitle,

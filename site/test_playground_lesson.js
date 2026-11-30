@@ -297,10 +297,17 @@ test('mapped lessons still list every file in the code folder', () => {
 });
 
 test('every lesson can open the Playground and run its Python blocks', () => {
-  assert.match(lesson, /<button class="lesson-action-playground" type="button" data-playground-open>Playground<\/button>/);
+  assert.match(lesson, /<button class="lesson-action-playground" type="button" data-playground-open hidden>Playground<\/button>/);
+  assert.match(lesson, /playgroundAvailable\(\)\.then\(function \(ok\) \{ playgroundButton\.hidden = !ok; \}\);/);
   assert.match(lesson, /data-playground-open>Open Playground<\/button>/);
   assert.match(lesson, /article\.querySelectorAll\('\.cb\[data-lang="python"\]'\)/);
   assert.match(lesson, /blocks\.slice\(0, index \+ 1\)/);
   assert.match(lesson, /if \(view && playground\.view === view && view\.tryCode\) view\.tryCode\(code\);/);
-  assert.match(lesson, /if \(window\.AIFSPlayground\) openPlayground\(null, false\);/);
+  assert.match(lesson, /if \(available\) openPlayground\(null, false\);/);
+  assert.match(lesson, /tryInPlayground\(button, playgroundScript\(blocks\.slice\(0, index \+ 1\)\)\);/);
+  assert.match(lesson, /from\\s\+__future__/);
+  assert.match(lesson, /return !\/\^\\s\*\[%!\]\/\.test\(line\);/);
+  assert.match(lesson, /return !file\.type \|\| file\.type === 'file';/);
+  assert.match(lesson, /!detail\.lesson/);
+  assert.match(lesson, /min: Math\.min\(max, PLAYGROUND_MIN_HEIGHT \+ chrome\)/);
 });

@@ -80,7 +80,9 @@ export function createTooltip(root) {
   root.addEventListener('focusout', hide);
   root.addEventListener('pointerdown', hide);
   root.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && target) hide();
+    if (event.key !== 'Escape' || !target || event.defaultPrevented) return;
+    event.preventDefault();
+    hide();
   });
   root.addEventListener('scroll', event => {
     if (target && event.target instanceof Node && event.target.contains(target)) place(target);

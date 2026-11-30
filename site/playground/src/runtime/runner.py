@@ -29,14 +29,8 @@ PROCESS_FILES = ("/subprocess.py", "/multiprocessing/", "/concurrent/futures/pro
 IMAGES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml"}
 IMAGE_LIMIT = 5_000_000
 AGG_NOISE = r"The [xy] parameter as float was deprecated in Matplotlib"
-CANVAS = """from matplotlib.backends.backend_agg import FigureCanvasAgg
-from {runner} import mark_saved, show
-
-
-class FigureCanvas(FigureCanvasAgg):
-    def print_figure(self, filename, *args, **kwargs):
-        mark_saved(self.figure, filename)
-        return super().print_figure(filename, *args, **kwargs)
+CANVAS = """from matplotlib.backends.backend_agg import FigureCanvasAgg as FigureCanvas
+from {runner} import show
 """
 
 figure_sink = None
@@ -91,6 +85,40 @@ def mark_saved(figure, target):
     path = os.path.abspath(target)
     if _is_lesson_file(path) and os.path.splitext(path)[1].lower() in IMAGES:
         figure._playground_saved = True
+
+
+def _patch_savefig(module):
+    original = module.Figure.savefig
+    if getattr(original, "_playground", False):
+        return
+
+    def savefig(self, fname, *args, **kwargs):
+        mark_saved(self, fname)
+        return original(self, fname, *args, **kwargs)
+
+    savefig._playground = True
+    module.Figure.savefig = savefig
+
+
+class _SavefigHook:
+    def find_spec(self, name, path=None, target=None):
+        if name != "matplotlib.figure":
+            return None
+        for finder in sys.meta_path:
+            find = getattr(finder, "find_spec", None) if finder is not self else None
+            spec = find(name, path, target) if find else None
+            if spec is not None and spec.loader is not None:
+                break
+        else:
+            return None
+        load = spec.loader.exec_module
+
+        def exec_module(module):
+            load(module)
+            _patch_savefig(module)
+
+        spec.loader.exec_module = exec_module
+        return spec
 
 
 def _send_image(mime, data, name):
@@ -163,6 +191,10 @@ def _snapshot():
     with open(os.path.join(here, BACKEND + ".py"), "w") as handle:
         handle.write(CANVAS.format(runner=__name__))
     os.environ["MPLBACKEND"] = "module://" + BACKEND
+    if "matplotlib.figure" in sys.modules:
+        _patch_savefig(sys.modules["matplotlib.figure"])
+    else:
+        sys.meta_path.insert(0, _SavefigHook())
     warnings.filterwarnings("ignore", message=AGG_NOISE)
     _base.update(
         cwd=os.getcwd(),

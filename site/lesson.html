@@ -853,6 +853,7 @@
     }
 
     .lesson-action-playground:active { transform: scale(0.97); }
+    .lesson-action-playground[hidden] { display: none; }
 
     .lesson-action-playground:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
 
@@ -4562,7 +4563,7 @@
           '<p class="lesson-action-intro">Use this loop to turn reading into evidence. Each checkpoint is yours to mark and stays separate from quiz correctness.</p></div>' +
           '<div class="lesson-action-status" role="status" aria-live="polite">0 of 5 checkpoints</div>' +
           '<div class="lesson-action-buttons"><a class="lesson-action-google" href="https://www.google.com/preferences/source?q=aiengineeringfromscratch.com" target="_blank" rel="noopener" title="Show this course first in Google results"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.05l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Prefer us on Google</span></a>' +
-          (window.AIFSPlayground ? '<button class="lesson-action-playground" type="button" data-playground-open>Playground</button>' : '') +
+          (window.AIFSPlayground ? '<button class="lesson-action-playground" type="button" data-playground-open hidden>Playground</button>' : '') +
           '<button class="lesson-action-toggle" type="button" aria-expanded="false" aria-controls="lessonActionDetails">Show checklist</button></div></div>' +
           '<div class="lesson-action-details" id="lessonActionDetails" hidden>' +
           '<div class="lesson-action-loop" aria-label="Lesson workflow checkpoints">' +
@@ -4578,7 +4579,10 @@
           lessonActionPathHtml() + '</div></div>';
 
         var playgroundButton = panel.querySelector('.lesson-action-playground');
-        if (playgroundButton) bindPlaygroundButton(playgroundButton);
+        if (playgroundButton) {
+          bindPlaygroundButton(playgroundButton);
+          playgroundAvailable().then(function (ok) { playgroundButton.hidden = !ok; });
+        }
         var actionToggle = panel.querySelector('.lesson-action-toggle');
         var actionDetails = panel.querySelector('.lesson-action-details');
         function setLessonActionOpen(open) {
@@ -5834,16 +5838,18 @@
         var codeEl = panel.querySelector('#codeContent');
         if (certificationLesson && certificationLesson.files) {
           renderCodeFiles(codeEl, certificationLesson.files.code || []);
-          restorePlayground(null);
+          playgroundAvailable().then(restorePlayground);
           return;
         }
 
-        lookupPlayground().then(function (item) {
+        Promise.all([lookupPlayground(), playgroundAvailable()]).then(function (found) {
+          var item = found[0];
           if (!codeEl.isConnected) return;
-          restorePlayground(item);
-          renderPlaygroundAction(panel, item);
+          restorePlayground(found[1]);
+          if (found[1]) renderPlaygroundAction(panel, item);
           repositoryDirectoryFetch(lessonPath + '/code', function (err, data) {
             if (!codeEl || !codeEl.parentNode) return;
+            if (Array.isArray(data)) data = data.filter(function (file) { return !file.type || file.type === 'file'; });
             if (err || !data || !Array.isArray(data) || data.length === 0) {
               if (item) {
                 renderCodeFiles(codeEl, playgroundCodeFiles(item));
@@ -5861,6 +5867,14 @@
       var playgroundFullScreen = window.matchMedia ? window.matchMedia('(max-width: 640px), (max-width: 1279px) and (max-height: 560px)') : null;
       var playground = { dock: null, body: null, state: null, view: null, opening: null, trigger: null };
       var PLAYGROUND_NEEDS_UPDATE = 'This lesson uses async code that this browser cannot run. Use a current desktop browser, or run the lesson on your computer.';
+
+      var playgroundCheck = null;
+
+      function playgroundAvailable() {
+        if (!window.AIFSPlayground) return Promise.resolve(false);
+        if (!playgroundCheck) playgroundCheck = window.AIFSPlayground.available();
+        return playgroundCheck;
+      }
 
       function lookupPlayground() {
         if (certificationLesson || !window.AIFSPlayground) return Promise.resolve(null);
@@ -5917,6 +5931,28 @@
 
       function addPlaygroundRunButtons(article) {
         if (!article || !window.AIFSPlayground) return;
+        playgroundAvailable().then(function (ok) {
+          if (ok) placePlaygroundRunButtons(article);
+        });
+      }
+
+      function playgroundScript(blocks) {
+        var future = [];
+        var body = blocks.map(function (item) {
+          var node = item.querySelector('code');
+          var lines = (node ? node.textContent : '').split('\n').filter(function (line) {
+            if (/^from\s+__future__\s+import\b/.test(line)) {
+              if (future.indexOf(line.trim()) < 0) future.push(line.trim());
+              return false;
+            }
+            return !/^\s*[%!]/.test(line);
+          });
+          return lines.join('\n').replace(/\s+$/, '');
+        }).join('\n\n') + '\n';
+        return future.length ? future.join('\n') + '\n\n' + body : body;
+      }
+
+      function placePlaygroundRunButtons(article) {
         var blocks = Array.prototype.slice.call(article.querySelectorAll('.cb[data-lang="python"]'));
         blocks.forEach(function (block, index) {
           var head = block.querySelector('.cb-head');
@@ -5930,11 +5966,7 @@
           head.insertBefore(button, head.querySelector('.cb-copy'));
           button.addEventListener('pointerenter', preloadPlayground);
           button.addEventListener('click', function () {
-            var code = blocks.slice(0, index + 1).map(function (item) {
-              var node = item.querySelector('code');
-              return node ? node.textContent.replace(/\s+$/, '') : '';
-            }).join('\n\n') + '\n';
-            tryInPlayground(button, code);
+            tryInPlayground(button, playgroundScript(blocks.slice(0, index + 1)));
           });
         });
       }
@@ -6007,18 +6039,27 @@
         return !!(playgroundSide && playgroundSide.matches);
       }
 
+      var PLAYGROUND_MIN_HEIGHT = 420;
+      var playgroundSizes = null;
+
       function playgroundLimits(side) {
         if (side) return { min: 360, max: Math.max(360, window.innerWidth - 520) };
-        return { min: 240, max: Math.max(240, window.innerHeight - 64) };
+        var bar = playground.dock && playground.dock.querySelector('.lesson-playground-bar');
+        var grip = playground.dock && playground.dock.querySelector('.lesson-playground-grip');
+        var chrome = (bar && bar.offsetHeight || 48) + (grip && grip.offsetHeight || 16);
+        var max = Math.max(240, window.innerHeight - 64);
+        return { min: Math.min(max, PLAYGROUND_MIN_HEIGHT + chrome), max: max };
       }
 
       function savedPlaygroundSize() {
+        if (playgroundSizes) return playgroundSizes;
         try {
           var saved = JSON.parse(localStorage.getItem(PLAYGROUND_SIZE_KEY) || '{}');
-          return saved && typeof saved === 'object' ? saved : {};
+          playgroundSizes = saved && typeof saved === 'object' ? saved : {};
         } catch (_) {
-          return {};
+          playgroundSizes = {};
         }
+        return playgroundSizes;
       }
 
       function clampPlaygroundSize(side, value) {
@@ -6206,16 +6247,16 @@
         if (returnFocus && trigger) trigger.focus({ preventScroll: true });
       }
 
-      function restorePlayground(item) {
+      function restorePlayground(available) {
         if (!playgroundRestore) return;
         playgroundRestore = false;
-        if (window.AIFSPlayground) openPlayground(null, false);
+        if (available) openPlayground(null, false);
         else setPlaygroundParam(false);
       }
 
       function recordPlaygroundRun(event) {
         var detail = event.detail || {};
-        if (detail.path !== lessonPath || detail.exitCode !== 0 || !window.AIFSProgress) return;
+        if (detail.path !== lessonPath || !detail.lesson || detail.exitCode !== 0 || !window.AIFSProgress) return;
         window.AIFSProgress.setCheckpoint(lessonPath, 'ran', true, 'browser');
         syncLessonActionProgress();
       }
