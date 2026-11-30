@@ -125,3 +125,17 @@ test('the lesson page and the full screen page write the source and the lesson p
   assert.match(lesson, /progress\.checkpointSources\.ran === 'browser'/);
   assert.doesNotMatch(lesson, /ranInBrowser = true/);
 });
+
+test('lastVisited returns the lesson with the newest visit, or null before any visit', () => {
+  const { api, clock } = loadProgress();
+  assert.equal(api.lastVisited(), null);
+  api.recordVisit('phases/01-math-foundations/01-linear-algebra-intuition');
+  clock.now = 3000;
+  api.recordVisit(LESSON);
+  clock.now = 4000;
+  api.markLessonComplete('phases/03-deep-learning-core/01-the-perceptron');
+  assert.equal(api.lastVisited(), LESSON);
+  clock.now = 5000;
+  api.recordVisit('phases/01-math-foundations/01-linear-algebra-intuition');
+  assert.equal(api.lastVisited(), 'phases/01-math-foundations/01-linear-algebra-intuition');
+});

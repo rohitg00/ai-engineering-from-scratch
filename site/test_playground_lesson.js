@@ -293,7 +293,7 @@ test('the dock has a resize grip that keeps its size and works from the keyboard
 });
 
 test('mapped lessons still list every file in the code folder', () => {
-  assert.match(lesson, /renderPlaygroundAction\(panel, item\);\n\s+repositoryDirectoryFetch\(lessonPath \+ '\/code'/);
+  assert.match(lesson, /renderPlaygroundAction\(panel, item\);\n\s+renderSetupNote\(panel, item\);\n\s+repositoryDirectoryFetch\(lessonPath \+ '\/code'/);
 });
 
 test('every lesson can open the Playground and run its Python blocks', () => {

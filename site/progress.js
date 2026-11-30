@@ -282,6 +282,21 @@
     return paths;
   }
 
+  function lastVisited() {
+    var state = read();
+    var last = null;
+    var at = 0;
+    for (var path in state.lessons) {
+      if (!Object.prototype.hasOwnProperty.call(state.lessons, path)) continue;
+      var visited = state.lessons[path].visitedAt || 0;
+      if (visited > at) {
+        at = visited;
+        last = path;
+      }
+    }
+    return last;
+  }
+
   function totalCompleted() {
     var state = read();
     var n = 0;
@@ -329,6 +344,7 @@
     extractPath: extractPath,
     totalCompleted: totalCompleted,
     completedLessonPaths: completedLessonPaths,
+    lastVisited: lastVisited,
     reset: reset,
     onChange: onChange
   };
