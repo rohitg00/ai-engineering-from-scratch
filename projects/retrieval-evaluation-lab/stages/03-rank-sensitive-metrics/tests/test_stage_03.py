@@ -32,3 +32,6 @@ class Discount(unittest.TestCase):
 
     def test_ideal_truncated_to_k(self):
         self.assertAlmostEqual(rank_metrics(["a"], {"a": 1, "b": 3}, 1)["ndcg"], 1 / 7)
+
+    def test_retrieved_cut_at_k(self):
+        self.assertAlmostEqual(rank_metrics(["b", "a"], {"a": 3, "b": 1}, 1)["ndcg"], 1 / 7)
