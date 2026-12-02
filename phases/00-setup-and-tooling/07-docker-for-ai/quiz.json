@@ -10,14 +10,14 @@
     {
       "stage": "pre",
       "question": "What is a Dockerfile?",
-      "options": ["A configuration file for the Docker daemon", "A set of instructions for building a Docker image layer by layer", "A file that lists running containers", "A log file that records container activity"],
+      "options": ["A configuration file for the Docker daemon that sets global runtime defaults", "A set of instructions for building a Docker image layer by layer", "A file that lists running containers", "A log file that records container activity"],
       "correct": 1,
       "explanation": "A Dockerfile contains sequential instructions (FROM, RUN, COPY, etc.) that Docker executes to build an image. Each instruction creates a cached layer."
     },
     {
       "stage": "post",
       "question": "Why are volume mounts critical for AI development with Docker?",
-      "options": ["Volumes allow multiple containers to share the same GPU", "Volumes make containers run faster by using host disk speed", "Volumes are required for Python packages to install correctly", "Volumes persist data (models, datasets, code) across container rebuilds so you don't re-download gigabytes each time"],
+      "options": ["Volumes allow multiple containers to share the same GPU by mapping the device into each namespace", "Volumes make containers run faster by using host disk speed", "Volumes are required for Python packages to install correctly because pip cannot write into a container's filesystem without one", "Volumes persist data (models, datasets, code) across container rebuilds so you don't re-download gigabytes each time"],
       "correct": 3,
       "explanation": "Without volumes, everything inside a container is lost when it stops. Volume mounts map host directories into the container, so model weights (14+ GB) and datasets survive rebuilds."
     },
@@ -31,7 +31,7 @@
     {
       "stage": "post",
       "question": "In a Docker Compose file for AI, how does the 'ai-dev' service reach the 'qdrant' vector database?",
-      "options": ["By mounting a shared volume between the two containers", "By using the service name 'qdrant' as the hostname, since Compose creates a shared network", "By configuring a VPN between the containers", "By using the host machine's IP address and port"],
+      "options": ["By mounting a shared volume between the two containers", "By using the service name 'qdrant' as the hostname, since Compose creates a shared network", "By configuring a VPN between the containers so each service resolves the other by its public hostname", "By using the host machine's IP address and port"],
       "correct": 1,
       "explanation": "Docker Compose automatically creates a shared network where services can reach each other by name. The ai-dev container connects to 'http://qdrant:6333' using the service name as hostname."
     }
