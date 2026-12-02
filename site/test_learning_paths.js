@@ -393,6 +393,40 @@ test('the truth note sits under the route list as one line with the full text fo
   assert.doesNotMatch(source, /Read this first/);
 });
 
+test('builders can choose a focused tools and MCP goal in curriculum order', () => {
+  assert.deepEqual(startGuide.GOALS.map(goal => goal.id), ['rag', 'agent', 'llm', 'production', 'tools-mcp']);
+  const goal = startGuide.goalById('tools-mcp');
+  assert.equal(goal.title, 'Connect tools with MCP');
+  assert.equal(goal.lessons.length, 8);
+  assert.equal(new Set(goal.lessons).size, goal.lessons.length);
+  assert.deepEqual(goal.lessons.map(lesson => path.basename(lesson)), [
+    '02-function-calling-deep-dive',
+    '05-tool-schema-design',
+    '06-mcp-fundamentals',
+    '07-building-an-mcp-server',
+    '08-building-an-mcp-client',
+    '09-mcp-transports',
+    '15-mcp-security-tool-poisoning',
+    '16-mcp-security-oauth-2-1',
+  ]);
+  for (const lessonPath of goal.lessons) {
+    assert.ok(lessonPath.startsWith('phases/13-tools-and-protocols/'));
+  }
+  assert.equal(goal.project, 'phases/19-capstone-projects/21-tool-registry-schema-validation');
+  for (const lessonPath of goal.lessons.concat(goal.project)) {
+    const title = learningPathsJs.match(new RegExp(`'${lessonPath}': '([^']+)'`));
+    assert.ok(title, `${lessonPath} needs a title`);
+    const heading = fs.readFileSync(path.join(root, lessonPath, 'docs', 'en.md'), 'utf8').split('\n')[0];
+    assert.equal(title[1], heading.replace(/^# /, ''), `${lessonPath} title must match its H1 exactly`);
+  }
+});
+
+test('five goal cards use five desktop columns and stack on smaller screens', () => {
+  assert.match(learningPathsCss, /\.lp-goals\s*\{[^}]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/);
+  assert.match(learningPathsCss, /@media \(max-width: 1100px\)\s*\{\s*\.lp-goals\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+  assert.match(learningPathsCss, /@media \(max-width: 600px\)[\s\S]*?\.lp-goals,\s*\.lp-links\s*\{\s*grid-template-columns: 1fr;/);
+});
+
 test('every goal lesson has a readable title that matches its lesson heading', () => {
   for (const goal of startGuide.GOALS) {
     for (const lessonPath of goal.lessons.concat(goal.project)) {
