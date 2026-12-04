@@ -1,6 +1,6 @@
 # स्व-होस्टिंग सर्विसिंग चयन  हार्डवेयर और स्केल के लिए मशीन मिलान
 
-> इंजन चयन हार्डवेयर, पैमाने और पारिस्थितिकी तंत्र का एक कार्य है  एक रैंकिंग बोर्ड रीड नहीं है। 2026 में चार इंजन स्व-होस्ट किए गए निष्कर्ष पर हावी हैंः llama.cpp, Ollama, vLLM, SGLang, रखरखाव मोड में TGI पीछे रह रहा है। **llama.cpp**सबसे तेज CPU पर  सबसे व्यापक मॉडल समर्थन, मात्रा और थ्रेडिंग पर पूर्ण नियंत्रण। **Ollama**एक कमांड स्थापना है, ~15-30% llama.cpp (गो + CGo + HTTP क्रमबद्धता), 3x आउटपुट अंतर के तहत प्रूड-जैसे लोड। **TGI entered maintenance mode December 11, 2025** केवल बग फिक्स, vLLM की तुलना में ~10% धीमा कच्चा आउटपुट लेकिन ऐतिहासिक रूप से शीर्ष अवलोकन और HF पारिस्थितिकी तंत्र के एकीकरण। यह रखरखाव स्थिति इसे एक जोखिम भरा दीर्घकालिक शर्त बनाती है  नई परियोजनाओं के लिए SGLang या vLLM अधिक सुरक्षित डिफ़ॉल्ट हैं। **vLLM**सामान्य प्रयोजन उत्पादन डिफ़ॉल्ट है  v0.15.1 (फरवरी 2026) PyTorch 2.10, RTX ब्लैकवेल SM120, H200 अनुकूलन जोड़ता है। **SGLang**यह एजेंसी मल्टी-टर्न / प्रीफिक्स-हेवी विशेषज्ञ है  400,000+ GPUs उत्पादन में (xAI, LinkedIn, Cursor, Oracle, GCP, Azure, AWS) । हार्डवेयर प्रतिबंधः सीपीयू-पहले → llama.cpp. AMD / non-NVIDIA → vLLM सबसे मजबूत समर्थित पथ है (TRT-LLM NVIDIA- लॉक है) । 2026 पाइपलाइन पैटर्नः dev = Ollama, staging = llama.cpp, prod = vLLM या SGLang. इंजन अलग-अलग वजन प्रारूप लेते हैं  llama.cpp परिवार के लिए GGUF, GPU इंजन के लिए HF सेफेटेंसर  इसलिए एक प्रारूप रूपांतरण चरणों के बीच बैठ सकता है।
+> इंजन चयन हार्डवेयर, पैमाने और पारिस्थितिकी तंत्र का एक कार्य है  एक रैंकिंग बोर्ड रीड नहीं है। 2026 में चार इंजन स्व-होस्ट किए गए निष्कर्ष पर हावी हैंः llama.cpp, Ollama, vLLM, SGLang, रखरखाव मोड में TGI पीछे रह रहा है। **llama.cpp**सबसे तेज CPU पर  सबसे व्यापक मॉडल समर्थन, मात्रा और थ्रेडिंग पर पूर्ण नियंत्रण। **Ollama**यह डेव-लैपटॉप एक कमांड इंस्टॉल है; इसे अपने हार्डवेयर पर llama.cpp और vLLM के खिलाफ बेंचमार्क करें इससे पहले कि इसे प्रोड-जैसे लोड पर डाल दिया जाए। **TGI entered maintenance mode December 11, 2025** केवल बग फिक्स, vLLM की तुलना में ~10% धीमा कच्चा आउटपुट लेकिन ऐतिहासिक रूप से शीर्ष अवलोकन और HF पारिस्थितिकी तंत्र के एकीकरण। यह रखरखाव स्थिति इसे एक जोखिम भरा दीर्घकालिक शर्त बनाती है  नई परियोजनाओं के लिए SGLang या vLLM अधिक सुरक्षित डिफ़ॉल्ट हैं। **vLLM**यह सामान्य प्रयोजन उत्पादन डिफ़ॉल्ट है  यह अक्सर जारी करता हैः v0.15.1 (फरवरी 2026) RTX ब्लैकवेल (SM120) फिक्स के साथ एक पैच रिलीज था, और v0.34.0 नवंबर 2026 में अनुसरण किया गया था। **SGLang**यह एजेंसी मल्टी-टर्न / प्रीफिक्स-हेवी विशेषज्ञ है  400,000+ GPUs उत्पादन में (xAI, LinkedIn, Cursor, Oracle, GCP, Azure, AWS) । हार्डवेयर प्रतिबंधः सीपीयू-पहले → llama.cpp. AMD / non-NVIDIA → vLLM सबसे मजबूत समर्थित पथ है (TRT-LLM NVIDIA- लॉक है) । 2026 पाइपलाइन पैटर्नः dev = Ollama, staging = llama.cpp, prod = vLLM या SGLang. इंजन अलग-अलग वजन प्रारूप लेते हैं  llama.cpp परिवार के लिए GGUF, GPU इंजन के लिए HF सेफेटेंसर  इसलिए एक प्रारूप रूपांतरण चरणों के बीच बैठ सकता है।
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, engine-decision tree walker)
@@ -27,9 +27,9 @@
 | Engine | Best for | Notes |
 |--------|----------|-------|
 | **llama.cpp** | CPU / edge / minimal deps / widest model support | Fastest on CPU, full control |
-| **Ollama** | Dev laptops, single user, one-command install | 15-30% slower than llama.cpp; 3x prod throughput gap |
+| **Ollama** | Dev laptops, single user, one-command install | Built for one machine; benchmark before prod-like load |
 | **TGI** | HF ecosystem, regulated industries | **Maintenance mode Dec 11, 2025** |
-| **vLLM** | General-purpose production, 100+ users | Broad production default; v0.15.1 Feb 2026 |
+| **vLLM** | General-purpose production, 100+ users | Broad production default; v0.34.0 Nov 2026 |
 | **SGLang** | Agentic multi-turn, prefix-heavy workloads | 400,000+ GPUs in production |
 
 ### हार्डवेयर-पहला निर्णय
@@ -42,7 +42,7 @@
 
 **NVIDIA Blackwell (B200 / GB200)**→ TRT-LLM आउटपुट लीडर है (चरण 17 · 07) । vLLM और SGLang निकटता से अनुसरण करते हैं।
 
-**Apple Silicon (M-series)**ओल्मा इसे लपेटता है।
+**Apple Silicon (M-series)**ओल्मा इसे लपेटता है। vLLM के त्वरित प्रारंभ में भी vLLM-Metal के माध्यम से macOS पथ की सूची है।
 
 ### स्केल-सेकंड निर्णय
 
@@ -87,9 +87,9 @@ Hugging Face TGI 11 दिसंबर, 2025 को रखरखाव मोड
 ### संख्याओं को याद रखना चाहिए
 
 - TGI रखरखाव मोडः 11 दिसंबर, 2025
-- vLLM v0.15.1: फरवरी 2026; PyTorch 2.10; ब्लैकवेल SM120 समर्थन।
+- vLLM v0.15.1: फरवरी 2026, RTX ब्लैकवेल (SM120) फिक्स. v0.34.0: नवंबर 2026.
 - SGLang उत्पादन पदचिह्नः 400,000+ GPUs।
-- ओल्मा आउटपुट गैप बनाम llama.cpp: 15-30% धीमा; 3x प्रोड लोड से नीचे।
+- llama.cpp या vLLM के खिलाफ Ollama throughput: कोई प्राथमिक स्रोत आंकड़ा नहीं; इसे अपने हार्डवेयर पर मापें।
 
 ```figure
 data-parallel

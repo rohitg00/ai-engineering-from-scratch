@@ -2,9 +2,9 @@
   "phases/17-infrastructure-and-production/01-managed-llm-platforms/docs/en.md": "d0b39be710390d62d63b2ae2f0b82be90141f676ffea1d262039207ead89e0ae",
   "phases/17-infrastructure-and-production/02-inference-platform-economics/docs/en.md": "6407712a7379117237763d03daccbaf5fbe878c41edd81dce9730ac636229762",
   "phases/17-infrastructure-and-production/03-gpu-autoscaling-kubernetes/docs/en.md": "da9d90dceb164d1781123c2b9d8ff1f2c01824c4731c1ad705884ac69468a8cb",
-  "phases/17-infrastructure-and-production/04-vllm-serving-internals/docs/en.md": "65401a1e53624415ecbcaaae0291f8e2df403937b60b6316b46e6a0dfcf676fc",
+  "phases/17-infrastructure-and-production/04-vllm-serving-internals/docs/en.md": "4b9f3c34d66d4dc33bbb2095d69d0b9c844e3e90a6a8b3f7c3aa7db06cdd3a6d",
   "phases/17-infrastructure-and-production/05-eagle3-speculative-decoding/docs/en.md": "d13b8002b16986401920b4b761c53f60b13b42f5a79bb3bdad53e913fa5bee36",
-  "phases/17-infrastructure-and-production/06-sglang-radixattention/docs/en.md": "2110c54d955c0bbe9b8166597c8b38e9951d36eac0ef70214f1026714a8c7dcb",
+  "phases/17-infrastructure-and-production/06-sglang-radixattention/docs/en.md": "388cc640ca1c9f539544e7b2bc53d4b5640e432203c3cf75875d6d1298792d25",
   "phases/17-infrastructure-and-production/07-tensorrt-llm-blackwell/docs/en.md": "4b92710269e72bd204f4c39c314ab244e5f7880243e99738bcabacb825dc16d1",
   "phases/17-infrastructure-and-production/08-inference-metrics-goodput/docs/en.md": "c8f52c0a95ddea1f4f04add7a820e65f08d0a3838a7dceb3bad135d29cf1797e",
   "phases/17-infrastructure-and-production/09-production-quantization/docs/en.md": "08a47936e912f70f55674fb719aa21d3dd91f6caee2236a352f90b0650214f25",
@@ -26,6 +26,6 @@
   "phases/17-infrastructure-and-production/25-security-secrets-audit/docs/en.md": "c649b4c394f04daa9b26279ea55aa695a44c09e36e3bd4f6913c84f9f5bd4f1b",
   "phases/17-infrastructure-and-production/26-compliance-frameworks/docs/en.md": "bee93ab4fffc30868366ac3472f571a29aca11c777360fb4ba339dca8a7685b8",
   "phases/17-infrastructure-and-production/27-finops-llms/docs/en.md": "5e9ed0279918d556de2fbb7a01f106b081b6d9bfc2c85eb3dd3394efde9b36b2",
-  "phases/17-infrastructure-and-production/28-self-hosted-serving-selection/docs/en.md": "012bfaa2cdad6f507ae1b7ef80d7678559785df99ece51f767a9305bb7a1ed7a",
+  "phases/17-infrastructure-and-production/28-self-hosted-serving-selection/docs/en.md": "51982748e694e547dc7e9d7e546debc0b55fdb594adfdd8add06fce43a299eab",
   "phases/17-infrastructure-and-production/29-model-demo-interfaces/docs/en.md": "7ac37457ebfedbe187822db52b841a011004ee625bc52280b69b0db77838eb8d"
 }
