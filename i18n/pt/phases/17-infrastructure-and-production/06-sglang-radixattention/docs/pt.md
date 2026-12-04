@@ -1,6 +1,6 @@
 # Prefixo-Cache Servindo  RadixAttenção e KV Reutilização
 
-> Trate o cache KV como um recurso reutilizável de primeira classe armazenado em uma árvore de radix e muda a programação com ele: em vez de FCFS (primeiro-chegado, primeiro servido) como agendas vLLM, um cronista consciente do cache priorizará solicitações com prefixos compartilhados mais longos  efetivamente uma profundidade-primeira travessia de radix para que os ramos quentes permaneçam residentes no HBM. O SGLang é o motor que construiu a ideia. No Llama 3.1 8B com as instruções de 1K parecidas com o ShareGPT, o SGLang chega a ~ 16.200 tok/s para ~ 12.500 do vLLM, uma vantagem de ~ 29%. Nas cargas de trabalho RAG de prefixo pesado, a vantagem atinge 6,4x. Nas cargas de trabalho em forma de clonagem de voz, a taxa de acessos no cache foi limpa em 86%. Implementado em mais de 400.000 GPUs em 2026 em xAI, LinkedIn, Cursor, Oracle, GCP, Azure, AWS. O problema é que o número 6.4x evapora quando o prefixo de ordem é inconsistente.
+> Trate o cache KV como um recurso reutilizável de primeira classe armazenado em uma árvore de radix e muda a programação com ele: em vez de FCFS (primeiro-chegado, primeiro servido), a política padrão do vLLM, um cronista consciente do cache priorizou solicitações com prefixos compartilhados mais longos  efetivamente uma profundidade-primeira travessia de radix para que os ramos quentes permaneçam residentes no HBM. O SGLang é o motor que construiu a ideia. O seu artigo relata até 6,4 vezes mais alta capacidade do que os sistemas de referência de 2023 em suas tarefas de referência, com taxas de cache de 50% a 99%. A documentação da SGLang diz que funciona em mais de 400.000 GPUs. O problema é que o ganho evapora quando a ordem de prefixos é inconsistente.
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, toy radix-tree cache + cache-aware scheduler)
@@ -16,7 +16,7 @@
 
 ## O problema
 
-O serviço clássico trata o prompt de cada solicitação como opaco. Mesmo quando 5.000 solicitações RAG começam com o mesmo prompt de sistema de 2.000 tokens mais o mesmo preâmbulo de recuperação, vLLM preenche o prefixo de 2.000 tokens 5.000 vezes.
+Um motor de serviço sem cache de prefixos trata o prompt de cada solicitação como opaco. Mesmo quando 5.000 solicitações RAG todas começam com o mesmo sistema de 2.000 tokens, mais o mesmo preâmbulo de recuperação, preenche o preâmbulo de 2.000 tokens 5.000 vezes. A GPU faz o mesmo trabalho repetidamente. Esse foi o estado do serviço de código aberto quando o SGLang foi publicado em 2023. O vLLM tem Caching Automático de Prefixos desde v0.4.0 (março de 2024), e o vLLM atual o ativa por padrão para modelos que o suportam.
 
 A observação: as instruções em cargas de trabalho agencias e RAG compartilham quase sempre prefixos longos. Pronto de sistema, esquemas de ferramentas, exemplos de poucas fotos, cabeçalhos de recuperação, histórico de conversação  todas repetem-se em todas as solicitações. Se você armazenou o cache KV para esse prefixo uma vez e o reutilizou, você não o preencheria novamente.
 
@@ -52,19 +52,23 @@ Um pedido de compartilhamento de 2.000 tokens fica atrás de um pedido de compar
 
 ### Números de referência que você deve memorizar
 
-- Llama 3.1 8B, H100, ShareGPT 1K: SGLang ~ 16.200 tok/s vs vLLM ~ 12.500 (~ 29% vantagem).
-- RAG com prefixo pesado (seme sistema + mesmo documento, pergunta variada): até 6,4x no SGLang.
-- Cargas de trabalho de clonagem de voz: taxa de acessos de prefixos em cache de 86,4%.
-- Taxas de impacto da produção em todos os clientes da SGLang: 50-99% dependendo da disciplina imediata.
-- Deployado em 400.000+ GPUs em 2026.
+Todos, exceto os últimos, vêm do documento SGLang (arXiv:2312.07104), que mediu em relação aos sistemas de referência de 2023.
+
+- Até 6,4 vezes maior capacidade de transmissão em todas as tarefas do papel: controle de agente, raciocínio lógico, referências de poucas fotografias, decodificação JSON, canalizações RAG e bate-papo multi-turn.
+- Taxa de hits de cache nesses indicadores de referência: 50% a 99%.
+- Um mês servindo Chatbot Arena: 52,4% taxa de hits para LLaVA-NeXT-34B e 74,1% para Vicuna-33B, que cortaram a latência de primeiro token da Vicuna-33B em 1,7 vezes em média.
+- Em relação ao vLLM atual não há uma figura de fonte primária para memorizar. Ambos os motores cachem prefixos agora, então medir com seu próprio tráfego.
+- Mais de 400.000 GPUs executam SGLang, de acordo com sua documentação (leia dezembro de 2026).
 
 ### O pedido te apanhou.
 
-O número 6.4x depende de um pedido consistente de modelo de pedido.`[system, tools, context, history, question]`em alguns pedidos e `[system, context, tools, history, question]`O que parece um prefixo compartilhado para um ser humano são duas sequências distintas para a árvore radíx.
+Um ganho desse tamanho depende de uma ordem consistente de templates de pedido.`[system, tools, context, history, question]`em alguns pedidos e `[system, context, tools, history, question]`O que parece um prefixo compartilhado para um ser humano são duas sequências distintas para a árvore radíx.
 
 Lever do engenheiro: seu modelo de pedido é uma chave de cache. Fique a ordem. Coloque tudo imutável (sistema, ferramentas, esquemas) em primeiro lugar. Coloque o contexto de recuperação em segundo lugar. Coloque a pergunta do usuário em último lugar. Não deixe conteúdo dinâmico no prefixo.
 
-Caso real da pesquisa: o movimento de conteúdo dinâmico para fora do prefixo cacheável levou uma implantação de 7% para 74% taxa de hits de cache em uma mudança.
+A ablação do artigo mostra por que isso importa: uma taxa de hits de cache mais elevada leva a um tamanho de lote maior, maior rendimento e menor latência (Fig. 8).
+
+Um estudo de caso relatado: ProjectDiscovery escreveu que o movimento de conteúdo dinâmico do prefixo cacheável levou sua implantação de 7% para uma taxa de acessos de caché de 74% em uma única mudança.
 
 ### Onde a RadixAttention ganha e perde
 
@@ -74,17 +78,17 @@ Ganhos:
 - Chat com o sistema de alargamento.
 - Cargas de trabalho de voz/visão com preámbulos repetidos.
 
-Perdas (retorna à capacidade de transmissão a nível vLLM):
+Perdas (sem prefixo compartilhado para reutilização):
 - Geração de um só momento com instruções únicas (completo de código, chat aberto sem instrução do sistema).
 - Instruções dinâmicas onde cada solicitação interliga conteúdo único no prefixo.
 
 ### Por que é um problema de cronograma, não apenas um problema de núcleo
 
-Você pode implementar a reutilização de KV como um truque do kernel. A visão da SGLang é que a reutilização só paga se o cronógrafo mantém o ramo quente residente. Uma política ingênua de "reutilização se disponível" vai fazer o cache sob carga mista. O cronógrafo indexado por árvore radix é o que transforma o truque do kernel em uma vantagem de produção de 29%.
+Você pode implementar a reutilização de KV como um truque do kernel. A visão da SGLang é que a reutilização só paga se o cronógrafo mantém o ramo quente residente. Uma política ingênua de "reutilização se disponível" vai fazer com que o cache seja carregado com carga mista. O cronógrafo indexado por árvore radix é o que transforma o truque do kernel em um ganho de produção.
 
 ### Interação com o vLLM
 
-Os dois sistemas não são concorrentes estritais.`--enable-prefix-caching`O espaço foi fechado, mas não desapareceu completamente. A pilha inteira do SGLang é radix-first; o vLLM o enxertou. Para cargas de trabalho dominadas pela reutilização de prefixos, o SGLang permanece o padrão. Para serviços de finalidade geral sem padrões de prefixos fortes, o vLLM permanece igual ou melhor.
+Os dois sistemas não são concorrentes estritos, e ambos prefixos de cache. vLLM adicionou Automatic Prefix Caching em v0.4.0 (março 2024) atrás `--enable-prefix-caching`; no vLLM atual, está ligado por padrão para os modelos que o suportam (controlado contra v0.34.0, novembro 2026; `--no-enable-prefix-caching`O vLLM hashes cada bloco KV junto com tudo o que está antes dele e reutiliza a série mais longa de blocos completos no início de um prompt; seu cronógrafo padrão é primeiro-come, primeiro-servido.`--schedule-policy`É também`fcfs`(verificado em relação a v0.5.23, novembro 2026); `--schedule-policy lpm`Para cargas de trabalho dominadas por reutilização de prefixos, teste SGLang com `--schedule-policy lpm`Primeiro: para a distribuição de finalidade geral sem padrões de prefixos fortes, vLLM é o padrão habitual.
 
 ```figure
 roofline
@@ -92,7 +96,7 @@ roofline
 
 ## Usá-lo
 
-`code/main.py`Implementa um cache KV de brinquedo radix-tree mais um cronógrafo com duas políticas: FCFS e cache-consciente. Executa a mesma carga de trabalho através de ambos, relata taxa de acidente de prefixo-cache e delta de throughput.
+`code/main.py`Implementa um cache KV de brinquedo radix-tree mais um cronógrafo com duas políticas: FCFS e cache-consciente. Executa a mesma carga de trabalho através de ambos, relata taxa de acidente e delta de throughput do prefixo-cache.
 
 O [Inside an LLM Serving GPU](https://aiengineeringfromscratch.com/inside-an-llm-serving-gpu?workload=shared&shared=4096)A máquina mostra o cache de radix em uma execução real L4. quatro grupos cada um têm seu próprio prompt de sistema de tokens 4.096. A primeira solicitação de um grupo calcula seu prompt. Enquanto esse prompt permanece no cache, solicitações posteriores do grupo computam apenas a pergunta de 128 tokens. Desligue o cache de radix para ver a média do primeiro token ir de 479 ms para 14.706 ms.
 
@@ -127,4 +131,4 @@ Esta lição produz`outputs/skill-radix-scheduler-advisor.md`. Dada uma descriç
 - [SGLang documentation](https://sgl-project.github.io/) RadixAttenção e detalhes de programação.
 - [SGLang paper — Efficiently Programming Large Language Models (arXiv:2312.07104)](https://arxiv.org/abs/2312.07104) a referência do projecto.
 - [LMSYS blog — SGLang with RadixAttention](https://www.lmsys.org/blog/2024-01-17-sglang/) Números de referência e raciocínio do agendador.
-- [vLLM — Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/) A própria implementação radix-like do vLLM, para comparação.
+- [vLLM — Automatic Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/) Implementação baseada em hash do vLLM (um hash por bloco KV, encadeado ao seu prefixo), para comparação.
