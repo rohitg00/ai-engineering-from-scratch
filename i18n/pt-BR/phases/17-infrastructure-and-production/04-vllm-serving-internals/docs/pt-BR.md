@@ -28,9 +28,9 @@ O padrão de produção 2026 está todos os três ligados. Você precisa entende
 
 Um cache KV é `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`Para Llama 3.3 70B em 8192 tokens, que é aproximadamente 1,25 GB por sequência em BF16. Se você reservar 8192 slots para cada solicitação, mas a solicitação média usa apenas 1500 tokens, você desperdiça cerca de 82% do HBM reservado.
 
-PagedAttention empresta a ideia da memória virtual do sistema operacional. O cache KV não é contiguo por sequência. É alocado em blocos de tamanho fixo (tokens 16 por defeito). Cada sequência tem uma tabela de blocos que mapeia suas posições lógicas de token para IDs de blocos físicos. Quando uma sequência cresce além dos blocos alocados, mais um bloco é adicionado. Quando termina, seus blocos retornam ao pool.
+PagedAttention empresta a ideia da memória virtual do sistema operacional. O cache KV não é contiguo por sequência. É alocado em blocos de tamanho fixo (tokens 64 por defeito no vLLM v0.34.0). Cada sequência tem uma tabela de blocos que mapeia suas posições lógicas de token para IDs de blocos físicos. Quando uma sequência cresce além dos blocos alocados, mais um bloco é adicionado. Quando termina, seus blocos retornam ao pool.
 
-A fragmentação cai de 60-80% (clássico) para menos de 4% (Attenção Pagada).`--gpu-memory-utilization`(padrão 0.9), que indica à vLLM quanto HBM deve reservar para blocos KV após pesos de carga e ativas.
+A fragmentação cai de 60-80% (clássico) para menos de 4% (Attenção Pagada).`--gpu-memory-utilization`, que diz à vLLM quanto HBM deve reservar para blocos de KV após carregamento de pesos e ativações. Na vLLM v0.34.0 ele é definido como 1.0 com o cache KV extensivel, que está ligado por padrão no CUDA e ROCm e dimensionar o cache a partir da memória livre medida, e para 0,92 com o tamanho baseado em estimativas mais antigas. Deixe-o desdefinido no caso normal de cache extensivel.
 
 ### Batchamento contínuo no nível de iteração
 
