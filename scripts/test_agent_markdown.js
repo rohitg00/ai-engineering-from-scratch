@@ -154,10 +154,13 @@ test('landscape and release listings are filled in before the page becomes Markd
   const landscape = fs.readFileSync(path.join(SITE, 'landscape.html'), 'utf8');
   const data = {
     categories: [{ id: 'evals', group: 'Quality', name: 'Evaluation', summary: 'Tools that score outputs.' }],
-    entries: [{ name: 'Acme Evals', url: 'https://acme.dev/', categories: ['evals'], description: 'Runs evaluation suites.', open_source: true }],
+    entries: [
+      { slug: 'acme-evals', name: 'Acme Evals', url: 'https://acme.dev/', repo: 'https://github.com/acme/evals', categories: ['evals'], description: 'Runs evaluation suites.', open_source: true },
+      { slug: 'closed-judge', name: 'Closed Judge', url: 'https://judge.example/', categories: ['evals'], description: 'Hosted grading.', open_source: false },
+    ],
   };
   const tools = pageMarkdown(withListings(landscape, 'landscape.html', { landscape: () => data }), 'landscape.html');
-  assert.match(tools, /## Quality\n\n### Evaluation\n\nTools that score outputs\.\n\n- \[Acme Evals\]\(https:\/\/acme\.dev\/\) \(open source\): Runs evaluation suites\./);
+  assert.ok(tools.includes(`## Quality\n\n### Evaluation\n\nTools that score outputs.\n\n- [Acme Evals](${ORIGIN}/landscape#tool=acme-evals) (open source): Runs evaluation suites. [Website](https://acme.dev/) · [Source](https://github.com/acme/evals)\n- [Closed Judge](${ORIGIN}/landscape#tool=closed-judge) (closed source): Hosted grading. [Website](https://judge.example/)\n`));
   const whatsNew = fs.readFileSync(path.join(SITE, 'whats-new.html'), 'utf8');
   const release = { url: 'https://github.com/rohitg00/ai-engineering-from-scratch/releases/tag/v9', title: 'Edition 9', date: '2026-11-01', summary: 'Adds a phase.' };
   const listed = pageMarkdown(withListings(whatsNew, 'whats-new.html', { releases: () => [release] }), 'whats-new.html');

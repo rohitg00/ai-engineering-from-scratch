@@ -24,7 +24,8 @@ function landscapeHtml(data) {
     }
     const items = entries.map(entry => {
       const license = entry.open_source ? 'open source' : 'closed source';
-      return `<li><a href="${escapeHtml(entry.url)}">${escapeHtml(entry.name)}</a> (${license}): ${escapeHtml(entry.description)}</li>`;
+      const links = [`<a href="${escapeHtml(entry.url)}">Website</a>`].concat(entry.repo ? [`<a href="${escapeHtml(entry.repo)}">Source</a>`] : []).join(' · ');
+      return `<li><a href="/landscape#tool=${encodeURIComponent(entry.slug)}">${escapeHtml(entry.name)}</a> (${license}): ${escapeHtml(entry.description)} ${links}</li>`;
     }).join('');
     html += `<h3>${escapeHtml(category.name)}</h3><p>${escapeHtml(category.summary)}</p><ul>${items}</ul>`;
   }
