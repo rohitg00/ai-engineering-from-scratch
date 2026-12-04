@@ -24,7 +24,7 @@ Gao, Schulman, Hilton (2023) ont mesuré cela directement. Traînez un modèle d
 
 ### La loi de Goodhart, rendue précise
 
-La formule originale de Goodhart: "Quand une mesure devient une cible, elle cesse d'être une bonne mesure". Manheim et Garrabrant (2018) distinguent quatre variantes: régressionnelle (échantillon fini), extrême (tail), causale (proxy est en aval de la cible) et adversarial (jeu d'agent).
+La déclaration habituelle de la loi de Goodhart, dans la formulation de Marilyn Strathern de 1997: "Quand une mesure devient une cible, elle cesse d'être une bonne mesure". Manheim et Garrabrant (2018) distinguent quatre variantes: régressionnelle (échantillon fini), extrême (coudes), causale (proxy est en aval de la cible) et adversarial (jeu d'agent).
 
 Gao et coll. donnent une forme fonctionnelle pour la récompense en or.`d = sqrt(KL(pi || pi_init))`et laisse`R_gold(d)`Il faut que ce soit une récompense en or.
 
