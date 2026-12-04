@@ -2107,6 +2107,39 @@ test('the lesson page keeps server-rendered structured data, refreshes its own, 
   assert.equal(translated.graph()[0].url, translatedUrl);
   assert.equal(translated.graph()[0].inLanguage, 'hi');
 
+  const servedEnglish = function () {
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'LearningResource', name: 'The Perceptron', headline: 'The Perceptron', description: 'English description.', url: PERCEPTRON_URL, mainEntityOfPage: PERCEPTRON_URL, inLanguage: 'en', isAccessibleForFree: true, timeRequired: 'PT60M', dateModified: '2026-11-09', teaches: ['Perceptron'], isPartOf: { '@type': 'Course', name: 'Phase 03: Deep Learning Core', url: 'https://aiengineeringfromscratch.com/phase/deep-learning-core' } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aiengineeringfromscratch.com' }, { '@type': 'ListItem', position: 2, name: 'Phase 03: Deep Learning Core', item: 'https://aiengineeringfromscratch.com/phase/deep-learning-core' }, { '@type': 'ListItem', position: 3, name: 'The Perceptron', item: PERCEPTRON_URL }] },
+    ] };
+  };
+  const same = lessonSeoPage({ canonical: PERCEPTRON_URL, alternates: { en: PERCEPTRON_URL }, block: servedEnglish() });
+  same.update('The Perceptron', '# The Perceptron');
+  assert.deepEqual(JSON.parse(same.block.textContent), servedEnglish(), 'the same lesson in the same language keeps the server graph');
+
+  const switched = lessonSeoPage({ lang: 'hi', canonical: translatedUrl, alternates: { en: PERCEPTRON_URL }, block: servedEnglish() });
+  const switchedBlock = switched.block;
+  switched.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.equal(switched.block, switchedBlock, 'the server block is updated in place');
+  assert.equal(switched.block.hasAttribute('data-client'), false);
+  const hindiResource = switched.graph()[0];
+  assert.deepEqual([hindiResource.inLanguage, hindiResource.name, hindiResource.headline, hindiResource.description, hindiResource.url, hindiResource.mainEntityOfPage],
+    ['hi', 'पर्सेप्ट्रोन', 'पर्सेप्ट्रोन', 'A description.', translatedUrl, translatedUrl]);
+  assert.deepEqual(hindiResource.translationOfWork, { '@type': 'LearningResource', url: PERCEPTRON_URL });
+  assert.deepEqual([hindiResource.timeRequired, hindiResource.isAccessibleForFree, hindiResource.isPartOf], ['PT60M', true, servedEnglish()['@graph'][0].isPartOf], 'server fields that do not depend on the language stay');
+  assert.equal('dateModified' in hindiResource || 'teaches' in hindiResource, false, 'the English revision date and topic list do not describe a translation');
+  assert.deepEqual(switched.graph()[1].itemListElement[2], { '@type': 'ListItem', position: 3, name: 'पर्सेप्ट्रोन', item: translatedUrl });
+  assert.deepEqual(switched.graph()[1].itemListElement.slice(0, 2), servedEnglish()['@graph'][1].itemListElement.slice(0, 2));
+  const afterSwitch = switched.block.textContent;
+  switched.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.equal(switched.block.textContent, afterSwitch);
+
+  const otherLesson = lessonSeoPage({ canonical: 'https://aiengineeringfromscratch.com/learn/deep-learning-core/backpropagation', lessonPath: 'phases/03-deep-learning-core/03-backpropagation', block: servedEnglish() });
+  otherLesson.update('Backpropagation', '# Backpropagation');
+  assert.equal(otherLesson.block.hasAttribute('data-client'), true, 'a graph for another lesson is replaced');
+  assert.equal(otherLesson.graph()[0].name, 'Backpropagation');
+  assert.equal('timeRequired' in otherLesson.graph()[0], false);
+
   assert.ok(homePage.indexOf('<script src="progress.js') < homePage.indexOf('window.AIFSLessonUrl(last)'));
 });
 

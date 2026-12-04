@@ -441,7 +441,7 @@ function buildPractice({ root = REPO_ROOT, siteDir = __dirname, dates = () => ''
     pages.push({ file: `tracks/${track.id}.html`, href: track.href, html: shell({ title: fitTitle([`${track.title} Practice Track: ${track.problems.length} Python Problems`, `${track.title} Practice Track`]), description: `${track.summary} ${track.problems.length} practice problems that run in your browser.`, href: track.href, main: trackMain(track, built), bodyClass: 'pr-body' }, assets) });
   }
   for (const problem of built.problems) {
-    pages.push({ file: `${problem.id}.html`, href: problem.href, html: shell({ title: problemTitle(problem), description: problemDescription(problem), href: problem.href, main: problemMain(problem, built, assets), bodyClass: 'pr-body pr-body-problem', jsonLd: problemJsonLd(problem), trail: [{ name: 'Practice', href: BASE }, { name: `Phase ${String(problem.phase.number).padStart(2, '0')}`, href: `/phase/${problem.phase.slug}` }, { name: problem.meta.title, href: problem.href }] }, assets) });
+    pages.push({ file: `${problem.id}.html`, href: problem.href, updated: problem.updated, html: shell({ title: problemTitle(problem), description: problemDescription(problem), href: problem.href, main: problemMain(problem, built, assets), bodyClass: 'pr-body pr-body-problem', jsonLd: problemJsonLd(problem), trail: [{ name: 'Practice', href: BASE }, { name: `Phase ${String(problem.phase.number).padStart(2, '0')}`, href: `/phase/${problem.phase.slug}` }, { name: problem.meta.title, href: problem.href }] }, assets) });
   }
   const files = new Map(pages.map(page => [page.file, page.html]));
   files.set('practice_check.py', harness);

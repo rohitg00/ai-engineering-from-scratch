@@ -97,6 +97,15 @@ test('each ready project gets a static page with its own title, description, can
   assert.equal((html.match(/<span class="pj-step-n" aria-hidden="true">/g) || []).length, 4);
   assert.match(html, /<a href="\/projects">All projects<\/a>/);
   assert.doesNotMatch(html, /href="projects?\.html/);
+  const skip = html.match(/<a href="\/projects\/sample-project#main" class="skip-link" onclick="([^"]+)">/);
+  assert.ok(skip, 'the skip link keeps a static target and takes the current URL when it is used');
+  const skipTarget = search => {
+    const link = { href: '/projects/sample-project#main' };
+    new Function('location', skip[1]).call(link, { pathname: '/projects/sample-project', search });
+    return link.href;
+  };
+  assert.equal(skipTarget('?stage=02-stage'), '/projects/sample-project?stage=02-stage#main');
+  assert.equal(skipTarget(''), '/projects/sample-project#main');
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   assert.equal(graph[0].name, 'Evidence Index');
   assert.equal(graph[0].hasPart.length, 4);

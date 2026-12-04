@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const practice = require('./build-practice');
+const { writeHubSitemaps } = require('./build');
 const { lessonCleanPath } = require('../lib/hub-routes');
 
 const root = path.resolve(__dirname, '..');
@@ -402,4 +403,35 @@ test('a practice page shows its git date only when the build has one', () => {
   assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]).dateModified, '2026-10-02');
   assert.doesNotMatch(dated.pages.find(item => item.href === '/practice/rope').html, /Last updated/);
   assert.match(dated.markdown.get('bm25.md'), /\nLast updated: 2026-10-02\n/);
+});
+
+function practiceSitemap(t, hubs, latest) {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'aiefs-practice-sitemap-'));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  assert.deepEqual(writeHubSitemaps({ phasePages: [], termPages: [], ...hubs }, temp, latest), ['sitemap-practice.xml']);
+  return fs.readFileSync(path.join(temp, 'sitemap-practice.xml'), 'utf8');
+}
+
+test('the sitemap gives a problem page the date the page shows, counting practice/pages.json', t => {
+  const id = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'practice', 'pages.json'), 'utf8')))[0];
+  const dated = practice.buildPractice({ dates: (...paths) => (paths.includes('practice/pages.json') ? '2026-11-30' : '2026-10-02') });
+  const record = dated.pages.find(item => item.href === `/practice/${id}`);
+  assert.match(record.html, /<time datetime="2026-11-30">/);
+  assert.equal(record.updated, '2026-11-30');
+  const xml = practiceSitemap(t, { practicePages: [record], practice: dated }, () => '2026-10-02');
+  assert.match(xml, new RegExp(`<loc>https://aiengineeringfromscratch\\.com/practice/${id}</loc>\\s*<lastmod>2026-11-30</lastmod>`));
+  assert.equal(page('/practice/bm25').updated, '', 'a build without git dates leaves the date empty');
+  assert.doesNotMatch(practiceSitemap(t, { practicePages: [page('/practice/bm25')], practice: built }), /<lastmod>/);
+});
+
+test('the sitemap dates a track page from the collections file and from each member problem', t => {
+  const track = built.tracks.find(item => item.problems.length > 1);
+  const members = track.problems.map(problem => `practice/${problem.id}/meta.json`);
+  const asked = [];
+  const xml = practiceSitemap(t, { practicePages: [page(track.href)], practice: built }, (...paths) => {
+    asked.push(paths.flat());
+    return paths.flat().includes(members[members.length - 1]) ? '2026-11-20' : '';
+  });
+  assert.deepEqual(asked, [['practice/collections.json'].concat(members)]);
+  assert.match(xml, /<lastmod>2026-11-20<\/lastmod>/);
 });

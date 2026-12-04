@@ -374,7 +374,7 @@ function projectPage(project, data, template, options = {}) {
   html = replaceOnce(html, /<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <base href="/">', 'viewport tag');
   html = replaceOnce(html, /<title>[\s\S]*?<meta name="twitter:image:alt"[^>]*>/, head, 'head block');
   html = replaceOnce(html, /<body data-projects-page="project">/, `<body data-projects-page="project" data-project-id="${project.id}">`, 'body tag');
-  html = replaceOnce(html, /<a href="#main" class="skip-link">/, `<a href="${href}#main" class="skip-link">`, 'skip link');
+  html = replaceOnce(html, /<a href="#main" class="skip-link">/, `<a href="${href}#main" class="skip-link" onclick="this.href=location.pathname+location.search+'#main'">`, 'skip link');
   html = replaceOnce(html, /<div class="pj-container pj-breadcrumb">[\s\S]*?<\/div>/, `<nav class="pj-container pj-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects">Projects</a><span>/</span><span id="pjCrumb" aria-current="page">${escapeHtml(project.title)}</span></nav>`, 'breadcrumb');
   html = replaceOnce(html, /<section class="pj-container pj-project-hero" id="pjProjectHero"[^>]*>[\s\S]*?<\/section>/, `<section class="pj-container pj-project-hero" id="pjProjectHero">${heroHtml(project, level, lessons)}</section>`, 'hero');
   html = replaceOnce(html, /(?=<section class="pj-container pj-section pj-certificate")/, `${outlineHtml(project, lessons, related, data.repo)}\n    `, 'certificate section');

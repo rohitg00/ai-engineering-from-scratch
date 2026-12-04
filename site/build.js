@@ -2393,7 +2393,9 @@ function hubPageSources(kind, page, hubs) {
   if (kind === 'cheatsheets') return id === 'index' ? ['cheatsheets'] : [`cheatsheets/${id}.md`, `cheatsheets/evidence/${id}.md`];
   if (kind === 'practice') {
     if (id === 'index') return ['practice'];
-    return id.startsWith('tracks/') ? ['practice/collections.json'] : [`practice/${id}`];
+    if (!id.startsWith('tracks/')) return [`practice/${id}`];
+    const track = ((hubs.practice && hubs.practice.tracks) || []).find(item => `tracks/${item.id}` === id);
+    return ['practice/collections.json'].concat(track ? track.problems.map(problem => `practice/${problem.id}/meta.json`) : []);
   }
   if (kind === 'interviews') {
     if (id === 'index') return ['interviews'];

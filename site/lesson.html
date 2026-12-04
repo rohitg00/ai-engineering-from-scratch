@@ -4341,7 +4341,32 @@
         var prev = document.getElementById('lessonJsonLd');
         if (prev) {
           try {
-            if (!prev.hasAttribute('data-client') && JSON.parse(prev.textContent)['@graph']) return;
+            var served = prev.hasAttribute('data-client') ? null : JSON.parse(prev.textContent);
+            var resource = served && served['@graph'] && served['@graph'][0];
+            var pageOf = function (value) { return String(value).split(/[?#]/)[0]; };
+            if (resource && pageOf(resource.url || url) === pageOf(url)) {
+              if ((resource.inLanguage || 'en') === pageLang) return;
+              var english = document.querySelector('link[rel="alternate"][hreflang="en"]');
+              resource.name = title;
+              if ('headline' in resource) resource.headline = title;
+              resource.description = desc;
+              resource.url = url;
+              if ('mainEntityOfPage' in resource) resource.mainEntityOfPage = url;
+              resource.inLanguage = pageLang;
+              delete resource.translationOfWork;
+              if (pageLang !== 'en') {
+                resource.translationOfWork = { '@type': 'LearningResource', url: english ? english.href : new URL(window.AIFSLessonUrl(path), ORIGIN + '/').href };
+                delete resource.dateModified;
+                delete resource.teaches;
+              }
+              var trail = (served['@graph'][1] || {}).itemListElement;
+              if (trail && trail.length) {
+                trail[trail.length - 1].name = title;
+                trail[trail.length - 1].item = url;
+              }
+              prev.textContent = JSON.stringify(served);
+              return;
+            }
           } catch (_) {}
           prev.remove();
         }

@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { once } = require('node:events');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -6,6 +7,7 @@ const test = require('node:test');
 const { versionHtml, versionSite } = require('./version-assets');
 const { cardTags, cardVersion, pageCard } = require('../lib/og-cards');
 const config = require('../vercel.json');
+const { createServer } = require('../scripts/serve-agent-site');
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aiefs-assets-'));
@@ -130,6 +132,26 @@ test('HTML and mutable scripts/styles must revalidate, including old query strin
   assert.match(responseHeaders('/poster.png')['cache-control'], /max-age=86400/);
   assert.match(responseHeaders('/font.woff2')['cache-control'], /max-age=86400/);
   assert.ok(config.buildCommand.endsWith('node site/version-assets.js'));
+});
+
+test('a served asset is immutable only with a content version, and projects-data.js never is', async t => {
+  const server = createServer().listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const served = async url => {
+    const policy = (await fetch(base + url, { method: 'HEAD' })).headers.get('cache-control');
+    assert.equal(policy, responseHeaders(url)['cache-control'], url);
+    return policy;
+  };
+  for (const url of ['/header.js?v=fd2ba459fcb454dc', '/header.js?v=9824550782f0', '/style.css?theme=dark&v=63f1969f44fdb190']) {
+    assert.equal(await served(url), 'public, max-age=31536000, immutable', url);
+  }
+  for (const url of ['/header.js', '/header.js?v=', '/header.js?v=20260927a', '/header.js?v=fd2ba459fcb454d', '/header.js?v=FD2BA459FCB454DC', '/header.js?v=fd2ba459fcb454dc00', '/header.js?version=fd2ba459fcb454dc']) {
+    assert.equal(await served(url), 'public, max-age=0, must-revalidate', url);
+  }
+  assert.equal(await served('/projects-data.js?v=60ac8a7dc1c98e16'), 'no-cache, must-revalidate');
+  assert.equal(await served('/projects-data.js'), 'no-cache, must-revalidate');
 });
 
 function invoke(handler, query, accept = 'text/html') {
