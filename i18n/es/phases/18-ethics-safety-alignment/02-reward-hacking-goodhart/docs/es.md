@@ -24,7 +24,7 @@ Gao, Schulman, Hilton (2023) midieron esto directamente. Entrenar un modelo de r
 
 ### La Ley de Goodhart, hecha precisa
 
-La formulación original de Goodhart: "Cuando una medida se convierte en un objetivo, deja de ser una buena medida". Manheim y Garrabrant (2018) distinguen cuatro variantes: regresiva (muestra finita), extrema (cola), causal (proxy es aguas abajo del objetivo) y adversarial (juego de agente).
+La declaración habitual de la Ley de Goodhart, en la redacción de Marilyn Strathern de 1997: "Cuando una medida se convierte en un objetivo, deja de ser una buena medida". Manheim y Garrabrant (2018) distinguen cuatro variantes: regresiva (muestra finita), extrema (colgas), causal (proxy es aguas abajo del objetivo) y adversarial (juegos de agente).
 
 Gao et al. dan una forma funcional para la recompensa de oro.`d = sqrt(KL(pi || pi_init))`y dejar que`R_gold(d)`No es una recompensa de oro.
 
