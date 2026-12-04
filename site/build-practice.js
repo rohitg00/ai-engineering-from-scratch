@@ -8,9 +8,9 @@ const code = require('./lib/code');
 const { phaseSlug, lessonCleanPath } = require('../lib/hub-routes');
 const { SITE_HEADER, breadcrumbJsonLd, fitTitle, longDate } = require('./build-hubs');
 const { versionHtml } = require('./version-assets');
+const { htmlToMarkdown } = require('../lib/html-markdown');
 
 const ORIGIN = 'https://aiengineeringfromscratch.com';
-const { htmlToMarkdown } = require('../lib/html-markdown');
 const REPO = 'https://github.com/rohitg00/ai-engineering-from-scratch';
 const REPO_ROOT = path.resolve(__dirname, '..');
 const SOURCE_DIR = 'practice';

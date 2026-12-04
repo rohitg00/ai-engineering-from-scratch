@@ -130,4 +130,4 @@ function parity(html, markdown, { math = true } = {}) {
   return { segments: segments.length, missing, share: missing.length / segments.length };
 }
 
-module.exports = { parity, htmlText, markdownText, normalize };
+module.exports = { parity };

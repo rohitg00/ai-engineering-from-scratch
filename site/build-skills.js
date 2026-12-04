@@ -400,7 +400,6 @@ function writeAgentSkill(siteDir = __dirname) {
   fs.writeFileSync(path.join(siteDir, 'skill.md'), bytes);
   fs.writeFileSync(path.join(dir, 'index.json'), json({ $schema: DISCOVERY_SCHEMA, skills: [{ name, type: 'skill-md', description, url: `/.well-known/agent-skills/${name}/SKILL.md`, digest }] }));
   fs.writeFileSync(path.join(dir, 'legacy-index.json'), json({ skills: [{ name, description, files: ['SKILL.md'] }] }));
-  return { name, description, digest };
 }
 
 function markdown(meta, artifacts) {
@@ -420,4 +419,4 @@ if (require.main === module) {
   console.log(`Wrote skills.html and skills.md: ${result.total} skills, ${result.artifacts.skills} lesson skills, ${result.artifacts.prompts} prompts.`);
 }
 
-module.exports = { GROUPS, LOADER, build, loadSkills, loaderData, writeAgentSkill, skillFrontMatter, SITE_SKILL };
+module.exports = { GROUPS, LOADER, build, loadSkills, loaderData };

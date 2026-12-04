@@ -52,7 +52,7 @@ function compile(source) {
   let pattern = '';
   let last = 0;
   for (const match of source.matchAll(/:(\w+)(?:\(((?:[^()]|\([^()]*\))+)\))?(\*)?/g)) {
-    let before = literal(source.slice(last, match.index));
+    const before = literal(source.slice(last, match.index));
     names.push(match[1]);
     if (match[2]) pattern += `${before}(${match[2]})`;
     else if (match[3] && before.endsWith('/')) pattern += `${before.slice(0, -1)}(?:/(.*))?`;
