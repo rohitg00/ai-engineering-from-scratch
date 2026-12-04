@@ -87,7 +87,7 @@ Hình ảnh cho thấy lần chạy đầu tiên thất bại ở cổng của c
 
 ## Sử dụng nó
 
-- **LangGraph** tài liệu tham chiếu, sẵn sàng sản xuất.`create_react_agent`- `create_supervisor`, hoặc xây dựng biểu đồ của riêng bạn.
+- **LangGraph** tài liệu tham chiếu, sẵn sàng sản xuất.`create_react_agent`(được giảm từ LangGraph 1.0 để `langchain.agents.create_agent`), `create_supervisor`, hoặc xây dựng biểu đồ của riêng bạn.
 - **AutoGen v0.4**(Dạy 14)  mô hình diễn viên thay thế cho các kịch bản cạnh tranh cao.
 - **Claude Agent SDK**(Dạy 17)  quản lý vòng xoáy với cửa hàng phiên tích hợp.
 - **Custom** khi bạn cần kiểm soát chính xác hình dạng trạng thái hoặc backend điểm kiểm tra.

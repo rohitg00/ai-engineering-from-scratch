@@ -1,6 +1,6 @@
 # Các đặc vụ Loop: quan sát, suy nghĩ, hành động
 
-> Mỗi đại lý vào năm 2026 là một biến thể của vòng lặp ReAct từ năm 2022  Claude Code, Cursor, Devin, Operator bao gồm. Các token lý luận liên lạc với các cuộc gọi công cụ và quan sát cho đến khi một điều kiện dừng cháy. Tìm hiểu vòng lặp này lạnh trước khi chạm vào bất kỳ khung nào.
+> Các vòng lặp đại lý là chu kỳ mỗi đại lý AI chạy: mô hình đọc ngữ cảnh của nó, chọn bước tiếp theo, gọi một công cụ, quan sát kết quả, và lặp lại cho đến khi một điều kiện dừng cháy. Mỗi đại lý vào năm 2026 là một biến thể của vòng lặp ReAct này từ năm 2022, bao gồm Claude Code, Cursor, Devin và Operator.
 
 **Type:** Build
 **Languages:** Python (stdlib)
