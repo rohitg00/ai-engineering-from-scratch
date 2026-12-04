@@ -1,6 +1,6 @@
 # Ajan Çelişki: Gözlem, Düşünme, Yapar
 
-> 2026'daki her ajan, 2022'den ReAct döngüsünün bir çeşitidir. Claude Code, Cursor, Devin, Operator dahil. Akıl yürütme tokenleri bir durma koşulunun ateşlenmesine kadar araç çağrıları ve gözlemlerle aralar.
+> Ajan döngüsü, her AI ajansı yürüten döngüdür: model bağlamını okuyor, bir sonraki adım seçer, bir aracı çağırır, sonucu gözlemler ve bir durma koşuluna kadar tekrarlar. 2026'daki her ajans, 2022'den bu ReAct döngüsünün bir varianıdır, Claude Code, Cursor, Devin ve Operator dahil.
 
 **Type:** Build
 **Languages:** Python (stdlib)

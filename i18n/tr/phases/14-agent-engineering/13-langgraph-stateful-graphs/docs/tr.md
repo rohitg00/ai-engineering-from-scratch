@@ -87,7 +87,7 @@ python3 code/main.py
 
 ## Kullan
 
-- **LangGraph** Referans, üretim hazır. Kullanım `create_react_agent`- Evet .`create_supervisor`Ya da kendi grafikini yap.
+- **LangGraph** Referans, üretim hazır. Kullanım `create_react_agent`(LangGraph 1.0'dan sonra `langchain.agents.create_agent`), `create_supervisor`Ya da kendi grafikini yap.
 - **AutoGen v0.4**(Düşünme 14)  Yüksek rekabet senaryoları için oyuncu model alternatif.
 - **Claude Agent SDK**(Deneyim 17)  İçinde yerleştirilmiş seans mağazası ile yönetilen harness.
 - **Custom** durum şekli veya kontrol noktası arka uç üzerinde tam kontrol gerektirdiğinde.
