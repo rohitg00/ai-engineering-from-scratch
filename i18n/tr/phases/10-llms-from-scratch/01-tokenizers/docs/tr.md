@@ -1,6 +1,6 @@
 # Tokenizers: BPE, WordPiece, SentencePiece
 
-> LLM'nin İngilizce okumayı, tam sayıları okumayı ve bu tam sayıları kullanıp kullanmayacağını belirlemesini sağlar.
+> Bir işaretlemeci, metni bir dil modeli okuyan tam sayılar haline getirir ve bu tam sayıların anlam taşıyor olup olmadığını veya boşa harcamadığını belirler. Bir BPE tokenizer tek karakter veya baytlardan başlar ve kelime birikimi hedef boyutuna ulaşana kadar en sık bitişik çiftleri tekrar tekrar birleştirir. Bu derste BPE'yi sıfırdan uygulayacaksınız, WordPiece birleşme kuralını bir egzersiz olarak yazacaksınız ve Unigram tokenizasyonunun birleşme yerine bir kelime birikimini nasıl biçtiğini öğreneceksiniz.
 
 **Type:** Build
 **Languages:** Python

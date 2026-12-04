@@ -68,7 +68,7 @@ EAGLE-2 ağaç arayışı için, injeneri zor ama hesaplama standart bir flaş d
 | Medusa | Extra LM heads on verifier | 0.65-0.75 | 2-3× | ~1B SFT tokens |
 | EAGLE-1 | 1-layer transformer on hidden states | 0.70-0.80 | 2.5-3× | ~60B tokens |
 | EAGLE-2 | EAGLE-1 + dynamic draft tree | 0.80-0.88 | 3-4× | ~60B tokens |
-| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.5-6.5× | ~60-200B tokens |
+| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.0-6.5× | ~60-200B tokens |
 | Lookahead | No draft (Jacobi iteration) | N/A | 1.3-1.6× | None |
 
 - Evet .`α`sütun, kabul edilen yol boyunca, sohbet referansları üzerinde, sohbet verilerine eşleşen bir taslakla birlikte, kabul edilen yol boyunca bir token oranıdır. Bu üst banddır. 10 · 25 aşaması farklı bir kurulumdan EAGLE-3 için 0.82 alıntı yapar ve 17 · 05 aşaması genel sohbette 0.6 ila 0.8 ile üretim dağıtımlarını planlar.`α`Seçmeden önce kendi trafikte.`N`- Evet .

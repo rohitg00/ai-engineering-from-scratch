@@ -1,6 +1,6 @@
 # Aralıklı Kontrol Noktası ve Aktifleştirme Yeniden Hesaplama
 
-> Backprop, her geçici etkinleştirmeyi tutar. 70B parametreleri ve 128K bağlamında bu, her sıra başına 3 TB etkinleştirme demektir. Kontrol noktası hafıza için FLOPs işlemleri: kaydetmek yerine yeniden hesaplamak. Sorun hangisi bölgeleri düşürmek ve cevap "bütünü" değil.
+> Gradyent kontrol noktası, ileri geçiş sırasında sadece bazı orta aktivasyonları tutarak ve geri yayılma sırasında geri kalanı yeniden hesaplayarak hafıza tasarrufu yapan bir eğitim tekniğidir. Bu derste onu NumPy'de bir maliyet modeli ve hafıza tahmincisi ile inşa eder ve hangi bölümlerin yeniden hesaplanmaya değer olduğunu bulursunuz. Arka destek, her orta aktivasyonu korur. 70B parametreleri ve 128K bağlamda bu, her rütbeye 3 TB aktivasyon. Kontrol noktası işlemleri hafıza için FLOP: kaydetmek yerine yeniden hesaplayın. Sorun hangisini bırakmak ve cevap "her birini" değil.
 
 **Type:** Build
 **Languages:** Python (with numpy, optional torch)
