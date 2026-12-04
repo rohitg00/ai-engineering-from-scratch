@@ -1,6 +1,6 @@
 # Spectrogrammes, échelle de mélange et caractéristiques audio
 
-> Les réseaux neuraux ne consomment pas bien les formes d'onde brutes. Ils consomment des spectrogrammes. Ils consomment encore mieux les spectrogrammes mel. Chaque classifiateur ASR, TTS et audio en 2026 vit ou meurt par ce seul choix de préprocessage.
+> Un spectrogramme mel est une image du son: le temps sur un axe, la fréquence sur l'autre, avec les poubelles de fréquences espacées sur l'échelle mel pour correspondre à la façon dont les gens entendent le ton. Les spectrogrammes log-mail sont le front-end fixe le plus courant pour les modèles de parole et audio, bien que certains modèles apprennent à partir de la forme d'onde brute, de sorte que le front-end doit correspondre au modèle que vous nourrissez. Dans cette leçon, vous construisez le STFT, le filtrage de mél, les fonctionnalités log-mel et les MFCC à partir de zéro.
 
 **Type:** Build
 **Languages:** Python, TypeScript
