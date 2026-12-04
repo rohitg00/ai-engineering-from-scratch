@@ -1,6 +1,6 @@
 # Le modèle d'évaluation de la langue
 
-> Un modèle qui réussit bien dans une tâche que vous ne pouvez pas définir est un modèle qui réussit bien par hasard.
+> Un harnais d'évaluation de modèle de langage est le code qui exécute un modèle contre un ensemble fixe de tâches et rapporte des scores comparables: la définition de tâche, la métrique, le coureur et le tableau de classement dans une forme courte et échangeable. Dans cette leçon, vous construisez un petit harnais d'évaluation de l'IM à partir de zéro, la même forme que l'harnais d'évaluation de l'IM d'EleutherAI. Un modèle qui réussit bien dans une tâche que vous ne pouvez pas définir est un modèle qui réussit par accident.
 
 **Type:** Build
 **Languages:** Python, TypeScript
