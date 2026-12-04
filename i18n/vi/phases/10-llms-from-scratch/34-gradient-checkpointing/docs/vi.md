@@ -1,6 +1,6 @@
 # Định hướng kiểm soát và tính toán lại kích hoạt
 
-> Backprop giữ mọi kích hoạt trung gian. ở các tham số 70B và ngữ cảnh 128K đó là 3 TB kích hoạt mỗi cấp bậc. Checkpoint giao dịch FLOPs cho bộ nhớ: tính lại thay vì lưu. Câu hỏi là những phân đoạn nào để thả, và câu trả lời không phải là "tất cả chúng".
+> Đánh dấu độ phân là một kỹ thuật đào tạo tiết kiệm trí nhớ bằng cách giữ chỉ một số hoạt động trung gian trong quá trình đi trước và tính lại phần còn lại trong quá trình lan rộng ngược. Trong bài học này bạn xây dựng nó trong NumPy, với một mô hình chi phí và một ước tính bộ nhớ, và tìm ra những phân đoạn nào đáng tính lại. Lưng giữ mọi hoạt động trung gian. Ở các tham số 70B và bối cảnh 128K đó là 3 TB kích hoạt mỗi cấp. Checkpointing giao dịch FLOPs cho bộ nhớ: tính lại thay vì lưu. Câu hỏi là phải bỏ ra những phần nào, và câu trả lời không phải là "tất cả chúng".
 
 **Type:** Build
 **Languages:** Python (with numpy, optional torch)

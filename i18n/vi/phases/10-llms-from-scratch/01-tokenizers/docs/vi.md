@@ -1,6 +1,6 @@
 # Các token: BPE, WordPiece, SentencePiece
 
-> LLM của bạn không đọc tiếng Anh. Nó đọc số nguyên. Tokenizer quyết định liệu số nguyên có ý nghĩa hay lãng phí nó.
+> Một tokeniser biến văn bản thành số nguyên mà mô hình ngôn ngữ đọc, và nó quyết định liệu số nguyên đó có mang ý nghĩa hay lãng phí nó. Một token BPE bắt đầu từ các ký tự hoặc byte đơn lẻ và liên tục hợp nhất cặp lân cận thường xuyên nhất cho đến khi từ vựng đạt đến kích thước mục tiêu của nó. Trong bài học này bạn sẽ thực hiện BPE từ đầu, viết quy tắc hợp nhất WordPiece như một bài tập, và học cách mã hóa Unigram cắt một từ vựng thay vì hợp nhất.
 
 **Type:** Build
 **Languages:** Python
