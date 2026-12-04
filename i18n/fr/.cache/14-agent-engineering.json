@@ -1,5 +1,5 @@
 {
-  "phases/14-agent-engineering/01-the-agent-loop/docs/en.md": "5f40298b9c1cbabd41a85ede8679c80c55b9a6c9ed92ac661ecd1f9aba18b83e",
+  "phases/14-agent-engineering/01-the-agent-loop/docs/en.md": "bedde2d42a1bdfdba1e8fc12964d4ec2bc70a848e2ac8e8473d11850a9220f42",
   "phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/en.md": "77bae11694f6830852c5f3f96eeab8ba6ad7b7c471eee95abbbd7f1325f764f0",
   "phases/14-agent-engineering/03-reflexion-verbal-rl/docs/en.md": "d5ca27d862b04ec0b95c8d6a5b9dba71ba5bebdfaa5507d0045bb328bde1c6c1",
   "phases/14-agent-engineering/04-tree-of-thoughts-lats/docs/en.md": "49d991ecd7ed41e4f9bf9592ca3846dd24891a58d7751da8dc3fe89f56051717",
@@ -11,7 +11,7 @@
   "phases/14-agent-engineering/10-skill-libraries-voyager/docs/en.md": "74b6f8b3a99d8618121e1a7eb69bdeccbccf6b0fdf6ff68f52e4660e095fb1c0",
   "phases/14-agent-engineering/11-planning-htn-and-evolutionary/docs/en.md": "87b298fffee4e9b4acc2e87f974d45547fab759d95be8179756017d9989d04f5",
   "phases/14-agent-engineering/12-anthropic-workflow-patterns/docs/en.md": "5358e210da6cb1daae5bd231571cf5fe620e07807c4d6a775cbada6f7dec1417",
-  "phases/14-agent-engineering/13-langgraph-stateful-graphs/docs/en.md": "eff89296945c389b50c9491488940eebee8dc61756ea274a2b1a094709fb4951",
+  "phases/14-agent-engineering/13-langgraph-stateful-graphs/docs/en.md": "5184eaf6768ad51488ead88a1dacc65b7ca7a95f73344da7ae5784eba0aca8ca",
   "phases/14-agent-engineering/14-autogen-actor-model/docs/en.md": "95008ec6465e365824fc4400b3869f5d86d18e7744fa7c7752e6e113da55d71d",
   "phases/14-agent-engineering/15-crewai-role-based-crews/docs/en.md": "7d4074c3393e128d5d2107662f6bb32ad3941daff1d8dbd2878a9d640441aeba",
   "phases/14-agent-engineering/16-openai-agents-sdk/docs/en.md": "717928a83b334c3b579d3c084bbca05d05be8ccb51ff7ffca1afbb22b60a5184",

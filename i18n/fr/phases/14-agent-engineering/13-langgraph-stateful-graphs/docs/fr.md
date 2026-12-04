@@ -87,7 +87,7 @@ La trace montre la première course échouant à la porte humaine, persistance, 
 
 ## Utilisez-le
 
-- **LangGraph** la référence, prête à la production.`create_react_agent`- Je suis là .`create_supervisor`, ou construire votre propre graphique.
+- **LangGraph** la référence, prête à la production.`create_react_agent`(déprécié depuis LangGraph 1.0 en faveur de `langchain.agents.create_agent`), `create_supervisor`, ou construire votre propre graphique.
 - **AutoGen v0.4**(Létion 14)  Modèle de l'acteur alternative pour les scénarios à forte concurrence.
 - **Claude Agent SDK**(Léction 17)  Harness géré avec magasin de session intégré.
 - **Custom** lorsque vous avez besoin d'un contrôle exact sur la forme de l'état ou le backend du point de contrôle.

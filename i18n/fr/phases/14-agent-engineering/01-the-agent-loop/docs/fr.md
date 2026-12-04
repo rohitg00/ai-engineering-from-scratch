@@ -1,6 +1,6 @@
 # L'agent de la boucle: observez, pensez, agissez
 
-> Chaque agent en 2026 est une variante de la boucle ReAct à partir de 2022  Claude Code, Cursor, Devin, opérateur inclus. Les jetons de raisonnement interviennent avec les appels d'outils et les observations jusqu'à ce qu'une condition d'arrêt brûle. Apprenez cette boucle à froid avant de toucher à un cadre.
+> Le cycle d'agent est le cycle que chaque agent d'IA exécute: le modèle lit son contexte, choisit une étape suivante, appelle un outil, observe le résultat et le répète jusqu'à ce qu'une condition d'arrêt s'allume. Chaque agent en 2026 est une variante de ce cycle de ReAct de 2022, Claude Code, Cursor, Devin et Operateur inclus.
 
 **Type:** Build
 **Languages:** Python (stdlib)
