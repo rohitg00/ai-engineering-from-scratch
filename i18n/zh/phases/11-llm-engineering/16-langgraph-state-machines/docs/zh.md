@@ -31,7 +31,7 @@
 
 **Checkpointing.**每个节点过渡都会将新状态写入一个存储器 (在内存中进行测试,Postgres/Redis/SQLite为 prod).再重复,再用相同的方式调用图表.`thread_id`图表从停留的地方恢复.
 
-**Interrupts.**标记一个节点`interrupt_before=["human_review"]`您的API会以"等待批准"回复用户. 随后请求相同的`thread_id`随着`Command(resume=...)`恢复执行.
+**Interrupts.**标记一个节点`interrupt_before=["human_review"]`您的API会以"等待批准"回复用户. 随后请求相同的`thread_id`随着`Command(resume=...)`现在的LangGraph文件也描述了一个动态`interrupt()`打电话放在节点内,并写内存储器为 `InMemorySaver`其他`MemorySaver`后面使用的,是以其旧名称相同的类型.
 
 **Streaming.** `graph.stream(state, mode="updates")`随着这些事件,`mode="messages"`通过模特节点中流动LLM代币. `mode="values"`您可以选择在用户界面中出现什么.
 
