@@ -10,9 +10,11 @@ const { SITE_HEADER, breadcrumbJsonLd, fitTitle, MAX_LESSON_LINKS } = require('.
 const { versionHtml } = require('./version-assets');
 const { lessonCleanPath } = require('../lib/hub-routes');
 
+const { htmlToMarkdown } = require('../lib/html-markdown');
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 const REPO = 'https://github.com/rohitg00/ai-engineering-from-scratch';
 const REPO_ROOT = path.resolve(__dirname, '..');
+const HOW_TO_USE = `<ol><li>Read the prompt and answer it aloud or on paper before you open anything.</li><li>Open the short answer, then the full answer. Compare the reasoning, not only the result.</li><li>Answer the follow-ups one at a time. They rise in level.</li><li>Read the wrong answers. Each one is a mistake that sounds right.</li><li>In a scenario, read the evidence one listing at a time and commit to a cause before you open the resolution.</li></ol><p>To practise with a coding agent, clone the repository: the files are in <a href="${REPO}/tree/main/interviews">interviews/</a>.</p>`;
 const OUTPUT_DIR = 'interviews';
 const BASE = '/interviews';
 const CARD = 'page/interviews';
@@ -107,7 +109,7 @@ function firstSentence(text) {
 }
 
 function levelChip(level) {
-  return `<span class="iv-level" data-level="${level}"><span class="iv-level-n">L${level}</span>${escapeHtml(LEVELS[level])}</span>`;
+  return `<span class="iv-level" data-level="${level}" data-markdown-ignore><span class="iv-level-n">L${level}</span>${escapeHtml(LEVELS[level])}</span>`;
 }
 
 function kindChip(kind) {
@@ -198,7 +200,7 @@ function cardTile(card, built) {
   const count = items.length;
   const name = count ? `<a href="${BASE}/${card.id}">${escapeHtml(card.title)}</a>` : escapeHtml(card.title);
   const state = count ? `${count} ${count === 1 ? 'item' : 'items'}` : 'Coming soon';
-  return `<li class="iv-card${count ? '' : ' iv-card-empty'}" data-card="${card.id}" data-group="${card.group}" data-roles="${escapeHtml(roles)}" data-search="${escapeHtml(search)}"><div class="iv-card-top"><span class="iv-kicker">${escapeHtml(group.title)}</span><span class="iv-card-count">${state}</span></div><h3 class="iv-card-name">${name}</h3><p class="iv-card-sum">${escapeHtml(card.summary)}</p>${levelMix(items)}<div class="iv-card-foot"><span class="iv-plan"><span class="iv-plan-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((count / card.planned) * 100))}%"></span></span>${count} of ${card.planned} planned</span></div></li>`;
+  return `<li class="iv-card${count ? '' : ' iv-card-empty'}" data-card="${card.id}" data-group="${card.group}" data-roles="${escapeHtml(roles)}" data-search="${escapeHtml(search)}"><div class="iv-card-top" data-markdown-ignore><span class="iv-kicker">${escapeHtml(group.title)}</span><span class="iv-card-count">${state}</span></div><h3 class="iv-card-name">${name}</h3><p class="iv-card-sum">${escapeHtml(card.summary)}</p>${levelMix(items)}<div class="iv-card-foot"><span class="iv-plan"><span class="iv-plan-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((count / card.planned) * 100))}%"></span></span>${count} of ${card.planned} planned</span></div></li>`;
 }
 
 function roleChips(built) {
@@ -215,13 +217,13 @@ function indexMain(built) {
   const total = built.items.length;
   const stats = [[String(built.questions.length), built.questions.length === 1 ? 'question' : 'questions'], [String(built.scenarios.length), built.scenarios.length === 1 ? 'scenario' : 'scenarios'], [String(built.cards.length), 'cards'], [String(built.roles.length), 'role views']];
   const head = `<header class="iv-hero"><div class="iv-hero-copy"><p class="iv-kicker">AI Engineering from Scratch</p><h1>Interviews</h1><p class="iv-lede">Questions and measured incidents for AI engineering interviews. Try each question first, then open the answer. Every answer links to the lesson that teaches it, and every number comes from a run that you can read in the repository.</p></div><dl class="iv-stats">${stats.map(([value, label]) => `<div><dt>${escapeHtml(label)}</dt><dd>${value}</dd></div>`).join('')}</dl></header>`;
-  const controls = `<form class="iv-controls" role="search" data-filters onsubmit="return false"><label class="iv-search"><span class="iv-visually-hidden">Search the bank</span><input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search: prefix cache, goodput, kv pool"></label>${levelChips()}${roleChips(built)}<p class="iv-count" aria-live="polite" data-count>${total} items in ${built.cards.length} cards</p></form>`;
+  const controls = `<form class="iv-controls" role="search" data-filters onsubmit="return false" data-markdown-ignore><label class="iv-search"><span class="iv-visually-hidden">Search the bank</span><input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search: prefix cache, goodput, kv pool"></label>${levelChips()}${roleChips(built)}<p class="iv-count" aria-live="polite" data-count>${total} items in ${built.cards.length} cards</p></form>`;
   const groups = built.groups.map(group => {
     const cards = built.cards.filter(card => card.group === group.id);
     return `<section class="iv-group" data-group-section="${group.id}" data-group="${group.id}" aria-labelledby="g-${group.id}"><div class="iv-group-head"><h2 id="g-${group.id}">${escapeHtml(group.title)}</h2><p>${escapeHtml(group.summary)}</p></div><ul class="iv-grid">${cards.map(card => cardTile(card, built)).join('')}</ul></section>`;
   }).join('');
   const list = `<section class="iv-all" aria-labelledby="all-items"><div class="iv-group-head"><h2 id="all-items">All items</h2><p>Each item has a prompt, a short answer, a full answer, follow-ups and the wrong answers that interviewers hear most.</p></div><ol class="iv-list" data-list>${built.items.map(item => itemRow(item, built, true)).join('')}</ol><p class="iv-empty" data-empty hidden>No item matches these filters.</p></section>`;
-  const how = `<section class="iv-how" aria-labelledby="how"><h2 id="how">How to use the bank</h2><ol><li>Read the prompt and answer it aloud or on paper before you open anything.</li><li>Open the short answer, then the full answer. Compare the reasoning, not only the result.</li><li>Answer the follow-ups one at a time. They rise in level.</li><li>Read the wrong answers. Each one is a mistake that sounds right.</li><li>In a scenario, read the evidence one listing at a time and commit to a cause before you open the resolution.</li></ol><p>To practise with a coding agent, clone the repository: the files are in <a href="${REPO}/tree/main/interviews">interviews/</a>.</p></section>`;
+  const how = `<section class="iv-how" aria-labelledby="how"><h2 id="how">How to use the bank</h2>${HOW_TO_USE}</section>`;
   return `<main id="main" class="iv-page iv-index" data-interviews-index>${head}${controls}<div data-groups>${groups}</div>${list}${how}</main>`;
 }
 
@@ -242,7 +244,7 @@ function cardMain(card, built) {
 }
 
 function followUpHtml(item, root) {
-  return `<ol class="iv-follow">${item.followUps.map(entry => `<li data-level="${entry.level}"><p class="iv-follow-q">${levelChip(entry.level)}<span>${inline(entry.question, item.file, root)}</span></p><details class="iv-answer iv-answer-small"><summary>Show expected answer</summary><div class="iv-answer-body"><p>${inline(entry.expected, item.file, root)}</p></div></details></li>`).join('')}</ol>`;
+  return `<ol class="iv-follow">${item.followUps.map(entry => `<li data-level="${entry.level}"><p class="iv-follow-q">${levelChip(entry.level)}<span>${inline(entry.question, item.file, root)}</span></p><details class="iv-answer iv-answer-small"><summary data-markdown-ignore>Show expected answer</summary><div class="iv-answer-body"><p>${inline(entry.expected, item.file, root)}</p></div></details></li>`).join('')}</ol>`;
 }
 
 function wrongHtml(entries, item, root) {
@@ -285,10 +287,10 @@ function questionMain(item, built) {
   const card = built.cardMap.get(item.card);
   const s = item.sections;
   const head = `<header class="iv-q-head" data-group="${card.group}">${crumbs([[BASE, 'Interviews'], [`${BASE}/${card.id}`, card.title], [itemHref(item), item.data.title]])}<h1>${escapeHtml(item.data.title)}</h1>${metaRow(item)}${rolesLine(item, built)}</header>`;
-  const prompt = `<section class="iv-prompt" aria-labelledby="prompt"><h2 id="prompt" class="iv-label">The question</h2><div class="iv-prompt-body">${renderMarkdown(item.parsed.preamble, item.file, root)}</div><p class="iv-try">Answer it first, aloud or on paper. Then open the answer.</p></section>`;
+  const prompt = `<section class="iv-prompt" aria-labelledby="prompt"><h2 id="prompt" class="iv-label">The question</h2><div class="iv-prompt-body">${renderMarkdown(item.parsed.preamble, item.file, root)}</div><p class="iv-try" data-markdown-ignore>Answer it first, aloud or on paper. Then open the answer.</p></section>`;
   const answer = `<section class="iv-answers" aria-labelledby="answer"><h2 id="answer" class="iv-label">The answer</h2><details class="iv-answer" data-answer="short"><summary>Show short answer</summary><div class="iv-answer-body">${renderMarkdown(s['Short answer'], item.file, root)}</div></details><details class="iv-answer" data-answer="full"><summary>Show full answer</summary><div class="iv-answer-body iv-prose">${renderMarkdown(s['Full answer'], item.file, root)}</div></details></section>`;
   const follow = `<section class="iv-section" aria-labelledby="follow-ups"><h2 id="follow-ups" class="iv-label">Follow-ups</h2>${followUpHtml(item, root)}</section>`;
-  const wrong = `<section class="iv-section" aria-labelledby="wrong"><h2 id="wrong" class="iv-label">Wrong answers</h2><details class="iv-answer"><summary>Show the wrong answers that interviewers hear</summary><div class="iv-answer-body">${wrongHtml(item.wrong, item, root)}</div></details></section>`;
+  const wrong = `<section class="iv-section" aria-labelledby="wrong"><h2 id="wrong" class="iv-label">Wrong answers</h2><details class="iv-answer"><summary data-markdown-ignore>Show the wrong answers that interviewers hear</summary><div class="iv-answer-body">${wrongHtml(item.wrong, item, root)}</div></details></section>`;
   const taught = `<section class="iv-taught" aria-labelledby="taught"><h2 id="taught" class="iv-label">Taught in</h2><div>${renderMarkdown(s['Taught in'], item.file, root)}</div></section>`;
   return `<main id="main" class="iv-page iv-question" data-interviews-item="${item.card}/${item.id}"><article class="iv-article">${head}${prompt}${answer}${follow}${wrong}${taught}${relatedHtml(item, built)}</article>${pager(item, built)}</main>`;
 }
@@ -313,9 +315,9 @@ function scenarioMain(item, built) {
   const spec = `<dl class="iv-spec"><div><dt>Engine</dt><dd>${escapeHtml(sys.version)}</dd></div><div><dt>Model</dt><dd>${escapeHtml(sys.model)}</dd></div><div><dt>Hardware</dt><dd>${escapeHtml(sys.hardware)}</dd></div></dl>`;
   const head = `<header class="iv-q-head" data-group="${card.group}">${crumbs([[BASE, 'Interviews'], [`${BASE}/${card.id}`, card.title], [itemHref(item), item.data.title]])}<p class="iv-kicker">Scenario</p><h1>${escapeHtml(item.data.title)}</h1>${metaRow(item)}${rolesLine(item, built)}${spec}</header>`;
   const situation = `<section class="iv-prompt" aria-labelledby="situation"><h2 id="situation" class="iv-label">Situation</h2><div class="iv-prompt-body">${renderMarkdown(s.Situation, item.file, root)}</div></section>`;
-  const questions = `<section class="iv-section" aria-labelledby="questions"><h2 id="questions" class="iv-label">Questions</h2><ol class="iv-questions">${item.questions.map(question => `<li>${inline(question, item.file, root)}</li>`).join('')}</ol><p class="iv-try">Commit to a cause after each listing. Write it down before you read the next one.</p></section>`;
+  const questions = `<section class="iv-section" aria-labelledby="questions"><h2 id="questions" class="iv-label">Questions</h2><ol class="iv-questions">${item.questions.map(question => `<li>${inline(question, item.file, root)}</li>`).join('')}</ol><p class="iv-try" data-markdown-ignore>Commit to a cause after each listing. Write it down before you read the next one.</p></section>`;
   const evidence = `<section class="iv-section iv-evidence" aria-labelledby="evidence" data-evidence><h2 id="evidence" class="iv-label">Evidence</h2>${evidenceHtml(item, built)}</section>`;
-  const fold = (id, label, body) => `<details class="iv-answer" data-answer="${id}"><summary>${label}</summary><div class="iv-answer-body iv-prose">${body}</div></details>`;
+  const fold = (id, label, body) => `<details class="iv-answer" data-answer="${id}"><summary data-markdown-ignore>${label}</summary><div class="iv-answer-body iv-prose">${body}</div></details>`;
   const answers = `<section class="iv-answers" aria-labelledby="answer"><h2 id="answer" class="iv-label">The answer</h2>${fold('walkthrough', 'Show the walkthrough', renderMarkdown(s.Walkthrough, item.file, root))}${fold('resolution', 'Show the resolution', renderMarkdown(s.Resolution, item.file, root))}${fold('wrong', 'Show the wrong turns', wrongHtml(item.wrong, item, root))}${fold('generalize', 'Show the general rule', renderMarkdown(s.Generalize, item.file, root))}</section>`;
   const taught = `<section class="iv-taught" aria-labelledby="taught"><h2 id="taught" class="iv-label">Taught in</h2><div>${renderMarkdown(s['Taught in'], item.file, root)}</div></section>`;
   return `<main id="main" class="iv-page iv-question iv-scenario" data-interviews-item="${item.card}/${item.id}"><article class="iv-article">${head}${situation}${questions}${evidence}${answers}${taught}${relatedHtml(item, built)}</article>${pager(item, built)}</main>`;
@@ -356,7 +358,8 @@ function itemMarkdown(item, built) {
         lines.push('## Evidence', '');
         item.evidenceOrder.forEach((entry, index) => {
           const evidence = item.evidence.find(file => file.name === entry.name);
-          lines.push(`### ${index + 1}. ${entry.label}`, '', `${evidence.header.note} Source: ${evidence.header.source}${evidence.header.lines ? `, lines ${evidence.header.lines}` : ''}.`, '', `\`\`\`${evidence.header.lang}`, evidence.listing, '```', '');
+          const fence = '`'.repeat(Math.max(3, ...(evidence.listing.match(/`+/g) || []).map(run => run.length + 1)));
+          lines.push(`### ${index + 1}. ${entry.label}`, '', `${evidence.header.note} Source: ${evidence.header.source}${evidence.header.lines ? `, lines ${evidence.header.lines}` : ''}.`, '', `File: evidence/${entry.name}`, '', `${fence}${evidence.header.lang}`, evidence.listing, fence, '');
         });
         continue;
       }
@@ -366,6 +369,15 @@ function itemMarkdown(item, built) {
     lines.push(abs(item.parsed.preamble), '');
     for (const title of bankLib.QUESTION_SECTIONS) lines.push(`## ${title}`, '', abs(s[title]), '');
   }
+  const related = [];
+  for (const ref of item.data.related) {
+    const [cardId, id] = ref.split('/');
+    const target = built.items.find(entry => entry.card === cardId && entry.id === id);
+    if (target) related.push(`- [${target.data.title}](${ORIGIN}${itemHref(target)})`);
+  }
+  for (const id of item.data.practice) related.push(`- [Practice task: ${id.replace(/-/g, ' ')}](${ORIGIN}/practice/${id})`);
+  for (const id of item.data.cheatsheet) related.push(`- [Cheat sheet: ${id.replace(/-/g, ' ')}](${ORIGIN}/cheatsheets/${id})`);
+  if (related.length) lines.push('## Related', '', ...related, '');
   lines.push(`[All interview cards](${ORIGIN}${BASE}) | [Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }
@@ -389,6 +401,7 @@ function indexMarkdown(built) {
   }
   lines.push('', '## Roles', '');
   for (const role of built.roles) lines.push(`- ${role.title}: ${role.cards.map(id => built.cardMap.get(id).title).join(', ')}.`);
+  lines.push('', '## How to use the bank', '', htmlToMarkdown(HOW_TO_USE, { container: null }).body);
   lines.push('', `[Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }

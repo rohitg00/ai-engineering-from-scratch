@@ -234,7 +234,7 @@
               break;
             }
           }
-          out += '<div class="learning-objectives"><div class="learning-objectives-title">&#127919; Learning Objectives</div><ul>';
+          out += '<div class="learning-objectives"><div class="learning-objectives-title"><span aria-hidden="true" data-markdown-ignore>&#127919;</span> Learning Objectives</div><ul>';
           for (var oi = 0; oi < objItems.length; oi++) {
             out += '<li>' + inlineFormat(objItems[oi]) + '</li>';
           }

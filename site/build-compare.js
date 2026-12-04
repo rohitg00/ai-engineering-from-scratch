@@ -598,11 +598,17 @@ function compareMap(entries, terms = []) {
 function entryMarkdown(entry, context) {
   const { data, kind } = entry;
   const faq = ['## Frequently asked questions'].concat(data.faq.flatMap(item => ['', `### ${item.q}`, '', item.a])).join('\n');
-  const body = absoluteLinks(outsideFences(entry.body.trim(), line => (FAQ_MARK.test(line.trim()) ? faq : line)));
+  let learning = false;
+  const body = absoluteLinks(outsideFences(entry.body.trim(), line => {
+    if (FAQ_MARK.test(line.trim())) return faq;
+    if (line.startsWith('## ')) learning = line.trim() === `## ${LEARN_HEADING}`;
+    if (!learning) return line;
+    return line.replace(/\[[^\]]*\]\((\/learn\/[a-z0-9-]+\/[a-z0-9-]+)\)/g, (whole, href) => (context.cleanLessons.has(href) ? `[${context.cleanLessons.get(href).title}](${href})` : whole));
+  }));
   const lines = [`# ${data.title}`, '', `Canonical page: ${ORIGIN}${entry.href}`, `Last updated: ${data.updated}`, '', body];
   if (!proseLines(entry.body).some(line => line.trim() === `## ${LEARN_HEADING}`)) {
-    lines.push('', `## ${LEARN_HEADING}`, '');
-    for (const lesson of data.lessons.map(item => context.lessons.get(item))) lines.push(`- [${lesson.title}](${ORIGIN}${lesson.href})`);
+    lines.push('', `## ${LEARN_HEADING}`, '', 'These free lessons teach each step from scratch:', '');
+    for (const lesson of data.lessons.map(item => context.lessons.get(item))) lines.push(`- [${lesson.title}](${ORIGIN}${lesson.href})\n  Phase ${String(lesson.phase).padStart(2, '0')} · Lesson ${lesson.number}`);
   }
   if (data.sources.length) {
     lines.push('', '## Sources', '');
@@ -617,8 +623,10 @@ function indexMarkdown(kind, entries) {
   const lines = [`# ${kind.indexHeading.charAt(0).toUpperCase()}${kind.indexHeading.slice(1)}`, '', `Canonical page: ${ORIGIN}${kind.base}`, '', kind.indexLede, ''];
   sections.forEach((section, index) => {
     if (sections.length > 1) lines.push(...(index ? [''] : []), `## ${section.heading}`, '');
-    for (const entry of section.members) lines.push(`- [${entry.data.title}](${ORIGIN}${entry.href}): ${entry.data.description} Updated ${entry.data.updated}.`);
+    for (const entry of section.members) lines.push(`- [${entry.data.title}](${ORIGIN}${entry.href}): ${entry.data.description} Updated ${longDate(entry.data.updated)}.`);
   });
+  const others = Object.values(KINDS).filter(other => other !== kind && entries.some(entry => entry.kind === other));
+  lines.push('', '## Keep going', '', others.map(other => `[${other.all}](${ORIGIN}${other.base})`).concat([`[Course catalog](${ORIGIN}/catalog)`, `[Glossary](${ORIGIN}/glossary)`]).join(' · '));
   lines.push('', `[Course catalog](${ORIGIN}/catalog) | [Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }
