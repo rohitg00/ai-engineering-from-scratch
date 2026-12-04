@@ -1,6 +1,6 @@
 # Chú ý bản thân từ đầu
 
-> Sự chú ý là một bảng tìm kiếm nơi mỗi từ hỏi "Ai quan trọng với tôi?" - và học được câu trả lời.
+> Sự chú ý tự trị cho phép mỗi biểu tượng trong một chuỗi nhìn vào mỗi biểu tượng khác và quyết định mỗi biểu tượng có ý nghĩa như thế nào: mỗi từ hỏi "Ai quan trọng với tôi?" và học được câu trả lời. Trong bài học này bạn xây dựng sự chú ý tự trị điểm-sản phẩm và đa đầu từ đầu trong NumPy, với câu hỏi, khóa, và dự đoán giá trị và một mặt nạ nguyên nhân.
 
 **Type:** Build
 **Languages:** Python
