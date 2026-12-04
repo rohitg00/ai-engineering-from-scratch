@@ -31,7 +31,7 @@ Grafi oluşturur. Topolojiyi bağlar, bir kontrol noktasını bağlar (özel ama
 
 **Checkpointing.**Her düğüm geçimi yeni durumu bir depoya yazar (testler için hafıza, prod için Postgres/Redis/SQLite).`thread_id`Grafik durduğu yerden devam ediyor.
 
-**Interrupts.**Bir düğüm ile işaretleyin `interrupt_before=["human_review"]`Bu durum devam eder. API'niz kullanıcıya "ilkelme bekliyor" cevabını verir.`thread_id`- Evet .`Command(resume=...)`İdamı yeniden başlatıyor.
+**Interrupts.**Bir düğüm ile işaretleyin `interrupt_before=["human_review"]`Bu durum devam eder. API'niz kullanıcıya "ilkelme bekliyor" cevabını verir.`thread_id`- Evet .`Command(resume=...)`Güncel LangGraph belgeleri aynı zamanda dinamik bir`interrupt()`Bir düğümün içine yerleştirilen arama ve hafıza kurtarıcısını  olarak yazın.`InMemorySaver`- ...`MemorySaver`Aşağıda kullanılan , eski adı altında aynı sınıf.
 
 **Streaming.** `graph.stream(state, mode="updates")`Bu durumlar, Delta eyaletlerini de etkiledi.`mode="messages"`LLM tokenlerini model düğümler içinde akıtır. `mode="values"`Uygulama alanında neyi açacaklarını seçersiniz.
 
