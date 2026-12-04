@@ -56,7 +56,13 @@ async function smoke(name, root) {
       const markdown = await invoke(handler, url, { accept: 'text/markdown' });
       assert.equal(markdown.statusCode, 200);
       assert.match(markdown.headers['content-type'], /^text\/markdown/);
-      assert.equal(markdown.body.toString(), fs.readFileSync(path.join(ROOT, entry.path, 'docs', 'en.md'), 'utf8'));
+      const served = markdown.body.toString().split('\n');
+      const source = fs.readFileSync(path.join(ROOT, entry.path, 'docs', 'en.md'), 'utf8').split('\n');
+      assert.match(served[2], /^> For AI agents: the index of this site is \[\/llms\.txt\]/);
+      assert.match(served[5], /^Canonical page: https:\/\/aiengineeringfromscratch\.com\//);
+      const body = served.slice(0, 2).concat(served.slice(7));
+      assert.equal(body.length, source.length);
+      body.forEach((line, at) => assert.ok(line === source[at] || source[at].includes(']('), `line ${at + 1}`));
     }
   } else {
     const lesson = Object.keys(manifest(root, 'lesson-seo').lessons)[0];

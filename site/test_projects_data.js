@@ -94,7 +94,7 @@ test('each ready project gets a static page with its own title, description, can
   assert.match(html, /<li><a href="\/learn\/math\/vectors">Vectors<\/a><\/li><li><a href="\/learn\/math\/norms">Norms<\/a><\/li><li>Python 3\.10\+<\/li>/);
   assert.doesNotMatch(html, /99-missing|no-such-project/);
   assert.match(html, /<h2 id="pjOutlineTitle">Evidence Index in 4 stages<\/h2>/);
-  assert.equal((html.match(/<span class="pj-step-n" aria-hidden="true">/g) || []).length, 4);
+  assert.equal((html.match(/<span class="pj-step-n" aria-hidden="true" data-markdown-ignore>/g) || []).length, 4);
   assert.match(html, /<a href="\/projects">All projects<\/a>/);
   assert.doesNotMatch(html, /href="projects?\.html/);
   const skip = html.match(/<a href="\/projects\/sample-project#main" class="skip-link" onclick="([^"]+)">/);
