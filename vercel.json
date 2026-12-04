@@ -61,6 +61,39 @@
         }
       ],
       "dest": "/agent-pages/index.md"
+    },
+    {
+      "src": "/practice",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "dest": "/agent-pages/practice/index.md"
+    },
+    {
+      "src": "/interviews",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "dest": "/agent-pages/interviews/index.md"
+    },
+    {
+      "src": "/cheatsheets",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "dest": "/agent-pages/cheatsheets/index.md"
     }
   ],
   "rewrites": [
@@ -97,7 +130,29 @@
     },
     {
       "source": "/inside-an-ai-agent",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/inside-an-ai-agent.md"
+    },
+    {
+      "source": "/inside-an-ai-agent",
       "destination": "/inside-an-ai-agent.html"
+    },
+    {
+      "source": "/inside-a-decompiler",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/inside-a-decompiler.md"
     },
     {
       "source": "/inside-a-decompiler",
@@ -105,7 +160,29 @@
     },
     {
       "source": "/inside-an-llm-serving-gpu",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/inside-an-llm-serving-gpu.md"
+    },
+    {
+      "source": "/inside-an-llm-serving-gpu",
       "destination": "/inside-an-llm-serving-gpu.html"
+    },
+    {
+      "source": "/skills",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/skills.md"
     },
     {
       "source": "/skills",
@@ -113,7 +190,29 @@
     },
     {
       "source": "/how-to-learn",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/how-to-learn.md"
+    },
+    {
+      "source": "/how-to-learn",
       "destination": "/how-to-learn.html"
+    },
+    {
+      "source": "/whats-new",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/whats-new.md"
     },
     {
       "source": "/whats-new",
@@ -190,6 +289,17 @@
     {
       "source": "/cheatsheets",
       "destination": "/cheatsheets/index.html"
+    },
+    {
+      "source": "/cheatsheets/:topic([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/cheatsheets/:topic.md"
     },
     {
       "source": "/cheatsheets/:topic([a-z0-9-]+)",
@@ -355,6 +465,17 @@
     },
     {
       "source": "/landscape",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/landscape.md"
+    },
+    {
+      "source": "/landscape",
       "destination": "/landscape.html"
     },
     {
@@ -405,6 +526,17 @@
     {
       "source": "/projects",
       "destination": "/projects.html"
+    },
+    {
+      "source": "/projects/:id([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/projects/:id.md"
     },
     {
       "source": "/projects/:id([a-z0-9-]+)",
@@ -513,6 +645,22 @@
       "destination": "/api/v1/search"
     },
     {
+      "source": "/.well-known/agent-skills/index.json",
+      "destination": "/agent-skills/index.json"
+    },
+    {
+      "source": "/.well-known/agent-skills/:name/SKILL.md",
+      "destination": "/agent-skills/:name/SKILL.md"
+    },
+    {
+      "source": "/.well-known/skills/index.json",
+      "destination": "/agent-skills/legacy-index.json"
+    },
+    {
+      "source": "/.well-known/skills/:name(ai-engineering-from-scratch|default)/:file(SKILL.md|skill.md)",
+      "destination": "/agent-skills/ai-engineering-from-scratch/SKILL.md"
+    },
+    {
       "source": "/api/openapi.json",
       "destination": "/openapi.json"
     },
@@ -522,11 +670,81 @@
     },
     {
       "source": "/:manual(manual-[a-z0-9-]+)/:section([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/manual/:manual/:section.md"
+    },
+    {
+      "source": "/:manual(manual-[a-z0-9-]+)/:section([a-z0-9-]+)",
       "destination": "/manual/:manual/:section.html"
     },
     {
       "source": "/:page(manuals|manual-[a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/:page.md"
+    },
+    {
+      "source": "/:page(manuals|manual-[a-z0-9-]+)",
       "destination": "/:page.html"
+    },
+    {
+      "source": "/index.md",
+      "destination": "/agent-pages/index.md"
+    },
+    {
+      "source": "/:alias(docs|developers|api).md",
+      "destination": "/agent-pages/developer.md"
+    },
+    {
+      "source": "/learn/:cleanPhase([a-z0-9-]+)/:cleanLesson([a-z0-9-]+).md",
+      "destination": "/api/lesson?cleanPhase=:cleanPhase&cleanLesson=:cleanLesson&format=md"
+    },
+    {
+      "source": "/lesson.md",
+      "destination": "/api/lesson?format=md"
+    },
+    {
+      "source": "/certification.md",
+      "destination": "/api/certification?format=md"
+    },
+    {
+      "source": "/blogs.md",
+      "destination": "/api/blogs?format=md"
+    },
+    {
+      "source": "/:index(practice|interviews|cheatsheets|compare|how-to).md",
+      "destination": "/agent-pages/:index/index.md"
+    },
+    {
+      "source": "/practice/tracks/:page([a-z0-9-]+).md",
+      "destination": "/agent-pages/practice/tracks/:page.md"
+    },
+    {
+      "source": "/interviews/:card([a-z0-9-]+)/:page([a-z0-9-]+).md",
+      "destination": "/agent-pages/interviews/:card/:page.md"
+    },
+    {
+      "source": "/:family(glossary|phase|practice|interviews|cheatsheets|projects|compare|how-to)/:page([a-z0-9-]+).md",
+      "destination": "/agent-pages/:family/:page.md"
+    },
+    {
+      "source": "/:manual(manual-[a-z0-9-]+)/:section([a-z0-9-]+).md",
+      "destination": "/agent-pages/manual/:manual/:section.md"
+    },
+    {
+      "source": "/:page([a-z0-9-]+).md",
+      "destination": "/agent-pages/:page.md"
     },
     {
       "source": "/api/:missing*",
@@ -711,6 +929,19 @@
       ]
     },
     {
+      "source": "/(skills|how-to-learn|whats-new|inside-an-ai-agent|inside-a-decompiler|inside-an-llm-serving-gpu)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
+        }
+      ]
+    },
+    {
       "source": "/:manual(manual-[a-z0-9-]+)/:section([a-z0-9-]+)",
       "headers": [
         {
@@ -729,6 +960,10 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
         }
       ]
     },
@@ -954,6 +1189,73 @@
         {
           "key": "Content-Type",
           "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/:page((?!skill\\.md|lesson\\.md|certification\\.md)[a-z0-9-]+).md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://aiengineeringfromscratch.com/:page>; rel=\"alternate\"; type=\"text/html\""
+        }
+      ]
+    },
+    {
+      "source": "/:family(glossary|phase|practice|interviews|cheatsheets|projects|compare|how-to|learn|manual-[a-z0-9-]+)/:page([a-z0-9-]+).md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://aiengineeringfromscratch.com/:family/:page>; rel=\"alternate\"; type=\"text/html\""
+        }
+      ]
+    },
+    {
+      "source": "/:family(practice|interviews)/:group([a-z0-9-]+)/:page([a-z0-9-]+).md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://aiengineeringfromscratch.com/:family/:group/:page>; rel=\"alternate\"; type=\"text/html\""
+        }
+      ]
+    },
+    {
+      "source": "/index.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://aiengineeringfromscratch.com/>; rel=\"alternate\"; type=\"text/html\""
+        }
+      ]
+    },
+    {
+      "source": "/skill.md",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/(agent-skills|skills)/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
         },
         {
           "key": "Cache-Control",
