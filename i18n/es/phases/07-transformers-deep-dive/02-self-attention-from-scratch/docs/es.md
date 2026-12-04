@@ -1,6 +1,6 @@
 # La autoatención desde cero
 
-> La atención es una tabla de búsqueda donde cada palabra pregunta "¿quién es importante para mí?" - y aprende la respuesta.
+> La autoatención permite que cada token en una secuencia mire cada otro token y decida cuánto importa cada uno: cada palabra pregunta "¿quién importa para mí?" y aprende la respuesta. En esta lección construye autoatención a escala de producto de puntos y múltiples cabezas desde cero en NumPy, con proyecciones de consulta, clave y valor y una máscara causal.
 
 **Type:** Build
 **Languages:** Python
