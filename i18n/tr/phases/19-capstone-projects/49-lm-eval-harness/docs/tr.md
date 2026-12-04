@@ -1,6 +1,6 @@
 # Dil Değerlendirme Model Harness
 
-> Bir görevde iyi bir performans gösteren bir model, tesadüfen iyi bir performans gösteren bir modeldir.
+> Dil modeli değerlendirme harness, bir modeli sabit bir görev kümesine karşı çalıştırır ve karşılaştırılabilir puanlar bildirir: görev tanımı, metrik, koşucusu ve sıralama tablosu tek kısa, değiştirilebilir bir şekilde. Bu derste EleutherAI'nin lm değerlendirme harnesinin şekliyle aynı olan küçük bir LM değerlendirme harnesini sıfırdan inşa ediyorsunuz. Tanımadığınız bir görevde başarılı olan bir model, kazara başarılı olan bir modeldir.
 
 **Type:** Build
 **Languages:** Python, TypeScript
