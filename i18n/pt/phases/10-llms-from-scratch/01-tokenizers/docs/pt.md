@@ -1,6 +1,6 @@
 # Tokenizers: BPE, WordPiece, SentencePiece
 
-> O teu LLM não lê inglês, lê números inteiros. O tokenizer decide se esses números inteiros têm significado ou desperdiçam.
+> Um tokenizer transforma o texto em números inteiros que um modelo de linguagem lê, e decide se esses números inteiros têm significado ou desperdiçam. Um tokenizer BPE começa a partir de caracteres ou bytes individuais e reiteradamente funde o par adjacente mais frequente até que o vocabulário atinja seu tamanho-alvo. Nesta lição, você implementa BPE do zero, escreve a regra de fusão do WordPiece como um exercício e aprende como a tokenização Unigram poda um vocabulário em vez de fusão.
 
 **Type:** Build
 **Languages:** Python

@@ -68,7 +68,7 @@ Para a pesquisa de árvores EAGLE-2, o verificador corre a atenção com uma má
 | Medusa | Extra LM heads on verifier | 0.65-0.75 | 2-3× | ~1B SFT tokens |
 | EAGLE-1 | 1-layer transformer on hidden states | 0.70-0.80 | 2.5-3× | ~60B tokens |
 | EAGLE-2 | EAGLE-1 + dynamic draft tree | 0.80-0.88 | 3-4× | ~60B tokens |
-| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.5-6.5× | ~60-200B tokens |
+| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.0-6.5× | ~60-200B tokens |
 | Lookahead | No draft (Jacobi iteration) | N/A | 1.3-1.6× | None |
 
 O `α`A coluna é a taxa de aceitação por token ao longo do caminho aceito, em benchmarks de chat, com um esboço treinado em dados de chat correspondentes. É a banda superior. Fase 10 · 25 cita 0,82 para EAGLE-3 de uma configuração diferente, e Fase 17 · 05 planeja implantações de produção com 0,6 a 0,8 no chat geral. Medida `α`em seu próprio tráfego antes de escolher `N`- Não .

@@ -1,6 +1,6 @@
 # Controlos de graduação e recomputação de ativação
 
-> O Backprop mantém todas as atividades intermediárias. Em parâmetros 70B e contexto 128K que é 3 TB de atividades por rank.
+> O ponto de checagem gradiente é uma técnica de treinamento que economiza a memória mantendo apenas algumas ativações intermediárias durante a passagem para a frente e recomputando o resto durante a propagação para trás. Nesta aula, você constrói-o no NumPy, com um modelo de custo e uma estimadora de memória, e descobrir quais segmentos valem a pena recomputar. A porta retorna todas as atividades intermediárias. Em parâmetros 70B e contexto 128K, que é 3 TB de ativações por rank. O checkpointing negocia FLOPs para memória: recomputar em vez de salvar. A questão é quais segmentos deixar cair, e a resposta não é "todos eles".
 
 **Type:** Build
 **Languages:** Python (with numpy, optional torch)
