@@ -1,4 +1,4 @@
-const { withAgentDirective } = require('../lib/agent-directive');
+const { agentDirectiveHtml } = require('../lib/agent-directive');
 const SOURCE_ORIGIN = 'https://rohitghumare.com';
 const COURSE_ORIGIN = 'https://aiengineeringfromscratch.com';
 const COURSE_NAME = 'AI Engineering from Scratch';
@@ -204,6 +204,7 @@ function mirrorArticle(html, item, items) {
 
   const output = [];
   const ancestors = [];
+  let agentNote = tokens.some(token => token.attrs?.has('data-agent-directive')) ? '' : agentDirectiveHtml({ markdown: false });
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index];
     if (token.type === 'raw') {
@@ -267,10 +268,13 @@ function mirrorArticle(html, item, items) {
       if (name === 'srcset' && !value.includes('data:')) return value.split(',').map(candidate => candidate.trim().replace(/^\S+/, assetUrl)).join(', ');
       return value;
     }));
-    if (token.name === 'body') output.push(readerNavigation(themeButton, primaryNavigationIndex < 0));
+    if (token.name === 'body') {
+      output.push(agentNote, readerNavigation(themeButton, primaryNavigationIndex < 0));
+      agentNote = '';
+    }
     if (!VOID_ELEMENTS.has(token.name) && !/\/\s*>$/.test(token.raw)) ancestors.push(token);
   }
-  return withAgentDirective(output.join(''), { markdown: false });
+  return output.join('');
 }
 
 module.exports = { mirrorArticle };
