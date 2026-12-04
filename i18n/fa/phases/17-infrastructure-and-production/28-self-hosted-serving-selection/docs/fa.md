@@ -1,6 +1,6 @@
 # انتخاب سرویس های میزبان خود  تطابق موتور با سخت افزار و مقیاس
 
-> انتخاب موتور یک تابع سخت افزاری، مقیاس و اکوسیستم است  نه یک خواندن صفحه رتبه بندی. چهار موتور در سال 2026 بر نتیجه گیری خود میزبان تسلط دارند: llama.cpp، Ollama، vLLM، SGLang، با TGI در حالت نگهداری عقب مانده است. **llama.cpp**سریع ترین در CPU  گسترده ترین پشتیبانی از مدل، کنترل کامل بر کوانتاسیون و threading. **Ollama**این نصب یک فرمان dev-laptop است، ~15-30% کندتر از llama.cpp (هزینه های سریال سازی Go + CGo + HTTP) ، شکاف تولید 3x تحت بار مانند prod. **TGI entered maintenance mode December 11, 2025** فقط اشکال اصلاح می شود، ~ 10% تولید خام کندتر از vLLM اما از لحاظ تاریخی قابل مشاهده و ادغام اکوسیستم HF بالا است. این وضعیت نگهداری آن را یک شرط بلند مدت خطرناک می کند  SGLang یا vLLM برای پروژه های جدید امن تر هستند. **vLLM**این استاندارد تولید عمومی است  v0.15.1 (فبروری 2026) اضافه می کند PyTorch 2.10, RTX Blackwell SM120, H200 بهینه سازی. **SGLang**این شرکت متخصص چند پیچ / پیش فرض سنگین  400،000+ GPU در تولید (xAI، LinkedIn، Cursor، Oracle، GCP، Azure، AWS) است. محدودیت های سخت افزاری: CPU-first → llama.cpp AMD / non-NVIDIA → vLLM قوی ترین مسیر پشتیبانی شده است (TRT-LLM با NVIDIA قفل شده است). مدل خط لوله ۲۰۲۶: dev = ollama، stageing = llama.cpp، prod = vLLM یا SGLang. موتورها اشکال وزن متفاوتی را دارند  GGUF برای خانواده llama.cpp، HF safetensors برای موتورهای GPU  بنابراین یک شکل تبدیل می تواند بین مراحل قرار گیرد.
+> انتخاب موتور یک تابع سخت افزاری، مقیاس و اکوسیستم است  نه یک خواندن صفحه رتبه بندی. چهار موتور در سال 2026 بر نتیجه گیری خود میزبان تسلط دارند: llama.cpp، Ollama، vLLM، SGLang، با TGI در حالت نگهداری عقب مانده است. **llama.cpp**سریع ترین در CPU  گسترده ترین پشتیبانی از مدل، کنترل کامل بر کوانتاسیون و threading. **Ollama**این دستگاه یک فرمان dev-laptop است؛ قبل از اینکه آن را تحت فشار مانند prod قرار دهید، آن را با llama.cpp و vLLM در سخت افزار خود مقایسه کنید. **TGI entered maintenance mode December 11, 2025** فقط اشکال اصلاح می شود، ~ 10% تولید خام کندتر از vLLM اما از لحاظ تاریخی قابل مشاهده و ادغام اکوسیستم HF بالا است. این وضعیت نگهداری آن را یک شرط بلند مدت خطرناک می کند  SGLang یا vLLM برای پروژه های جدید امن تر هستند. **vLLM**این نسخه به طور معمول تولید شده است. این نسخه اغلب منتشر می شود: v0.15.1 (فبروری 2026) یک نسخه ی پیچ با اصلاحات RTX Blackwell (SM120) بود و v0.34.0 در نوامبر 2026 دنبال شد.**SGLang**این شرکت متخصص چند پیچ / پیش فرض سنگین  400،000+ GPU در تولید (xAI، LinkedIn، Cursor، Oracle، GCP، Azure، AWS) است. محدودیت های سخت افزاری: CPU-first → llama.cpp AMD / non-NVIDIA → vLLM قوی ترین مسیر پشتیبانی شده است (TRT-LLM با NVIDIA قفل شده است). مدل خط لوله ۲۰۲۶: dev = ollama، stageing = llama.cpp، prod = vLLM یا SGLang. موتورها اشکال وزن متفاوتی را دارند  GGUF برای خانواده llama.cpp، HF safetensors برای موتورهای GPU  بنابراین یک شکل تبدیل می تواند بین مراحل قرار گیرد.
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, engine-decision tree walker)
@@ -27,9 +27,9 @@
 | Engine | Best for | Notes |
 |--------|----------|-------|
 | **llama.cpp** | CPU / edge / minimal deps / widest model support | Fastest on CPU, full control |
-| **Ollama** | Dev laptops, single user, one-command install | 15-30% slower than llama.cpp; 3x prod throughput gap |
+| **Ollama** | Dev laptops, single user, one-command install | Built for one machine; benchmark before prod-like load |
 | **TGI** | HF ecosystem, regulated industries | **Maintenance mode Dec 11, 2025** |
-| **vLLM** | General-purpose production, 100+ users | Broad production default; v0.15.1 Feb 2026 |
+| **vLLM** | General-purpose production, 100+ users | Broad production default; v0.34.0 Nov 2026 |
 | **SGLang** | Agentic multi-turn, prefix-heavy workloads | 400,000+ GPUs in production |
 
 ### تصمیم گیری در مورد سخت افزار اول
@@ -42,7 +42,7 @@
 
 **NVIDIA Blackwell (B200 / GB200)**→ TRT-LLM رهبر تولید است (فاز 17 · 07). vLLM و SGLang به نزدیک دنبال می شوند.
 
-**Apple Silicon (M-series)**اولاما اینو بسته می کنه
+**Apple Silicon (M-series)**اولاما این را بسته می کند. vLLM Quickstart همچنین یک مسیر macOS را از طریق vLLM-Metal لیست می کند.
 
 ### تصمیم در مقیاس دوم
 
@@ -87,9 +87,9 @@ Dev (Ollama) → staging (llama.cpp) → prod (vLLM). موتورها اشکال 
 ### شماره هایی که باید به یاد داشته باشی
 
 - حالت نگهداری TGI: 11 دسامبر 2025.
-- vLLM v0.15.1: فوریه 2026؛ PyTorch 2.10؛ پشتیبانی از Blackwell SM120.
+- vLLM v0.15.1: فوریه 2026, RTX Blackwell (SM120) اصلاحات. v0.34.0: نوامبر 2026.
 - اثر تولید SGLang: 400،000+ GPU
-- فاصله تولید اولاما در مقابل llama.cpp: 15-30% کندتر؛ 3x تحت بار افزونه.
+- تولید اولاما در برابر llama.cpp یا vLLM: هیچ رقم منبع اولیه نیست؛ آن را بر روی سخت افزار خود اندازه گیری کنید.
 
 ```figure
 data-parallel
