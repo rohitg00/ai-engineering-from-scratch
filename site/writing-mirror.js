@@ -1,3 +1,4 @@
+const { withAgentDirective } = require('../lib/agent-directive');
 const SOURCE_ORIGIN = 'https://rohitghumare.com';
 const COURSE_ORIGIN = 'https://aiengineeringfromscratch.com';
 const COURSE_NAME = 'AI Engineering from Scratch';
@@ -269,7 +270,7 @@ function mirrorArticle(html, item, items) {
     if (token.name === 'body') output.push(readerNavigation(themeButton, primaryNavigationIndex < 0));
     if (!VOID_ELEMENTS.has(token.name) && !/\/\s*>$/.test(token.raw)) ancestors.push(token);
   }
-  return output.join('');
+  return withAgentDirective(output.join(''), { markdown: false });
 }
 
 module.exports = { mirrorArticle };

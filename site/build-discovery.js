@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { ORIGIN, SEARCH_PATH, agentMeta } = require('../lib/agent-search');
+const { ORIGIN, SEARCH_PATH, agentMeta, withAgentDirective, withMarkdownDirective } = require('../lib/agent-search');
 
 const SITE = __dirname;
 const ROOT = path.join(SITE, '..');
@@ -8,6 +8,7 @@ const CHUNK = 1400;
 const MIN_CHUNK = 40;
 const LIST_LIMIT = 30;
 const SEARCH_HEADING = '## Search and full index';
+const HTML_ONLY = new Set(['404.html', 'assessment.html', 'highlights.html', 'playground.html', 'project.html']);
 const SKIPPED_SECTIONS = /^(?:exercises?|further reading|references)$/i;
 const KINDS = { Practice: 'practice', 'Cheat sheet': 'cheatsheet', Phase: 'phase', Glossary: 'glossary', Manual: 'manual' };
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&#39;': "'", '&nbsp;': ' ' };
@@ -91,8 +92,8 @@ function writeSearchIndex({ root = ROOT, siteDir = SITE } = {}) {
 
 function searchSection() {
   return `${SEARCH_HEADING}\n\n` +
-    `- [Search](${ORIGIN}${SEARCH_PATH}?q=attention): GET ${ORIGIN}${SEARCH_PATH}?q=<keywords or a question>. Returns ranked Markdown passages from lessons, glossary terms, manuals, practice tasks, and interview questions, each with its source URL. No key.\n` +
-    `- [Full index](${ORIGIN}/llms-full.txt): every lesson, practice task, interview question, and manual section, with links.\n\n`;
+    `- Search: \`GET ${ORIGIN}${SEARCH_PATH}?q=<keywords or a question>\` returns ranked Markdown passages from lessons, glossary terms, manuals, practice tasks, and interview questions, each with its source URL. No key.\n` +
+    `- [Full index](${ORIGIN}/llms-full.txt): every lesson, glossary term, cheat sheet, project, practice task, interview question, and manual section, with links.\n\n`;
 }
 
 function hasSearch(llms) {
@@ -160,6 +161,35 @@ function injectAgentMeta(siteDir = SITE) {
   return changed;
 }
 
+function injectAgentDirective(siteDir = SITE) {
+  let changed = 0;
+  for (const file of htmlFiles(siteDir)) {
+    const source = fs.readFileSync(file, 'utf8');
+    const output = withAgentDirective(source, { markdown: !HTML_ONLY.has(path.relative(siteDir, file)) });
+    if (output !== source) { fs.writeFileSync(file, output); changed += 1; }
+  }
+  return changed;
+}
+
+function markdownFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return markdownFiles(full);
+    return entry.name.endsWith('.md') ? [full] : [];
+  });
+}
+
+function injectMarkdownDirective(siteDir = SITE) {
+  let changed = 0;
+  for (const file of markdownFiles(path.join(siteDir, 'agent-pages'))) {
+    const source = fs.readFileSync(file, 'utf8');
+    const output = withMarkdownDirective(source);
+    if (output !== source) { fs.writeFileSync(file, output); changed += 1; }
+  }
+  return changed;
+}
+
 function build() {
   if (!fs.existsSync(path.join(ROOT, 'generated/agent-content.json'))) {
     console.log('generated/agent-content.json is missing; skipped agent search. Run node site/build-agents.js first to build it.');
@@ -168,9 +198,12 @@ function build() {
   const passages = writeSearchIndex();
   const split = splitLlms();
   const pages = injectAgentMeta();
+  const directives = injectAgentDirective();
+  const markdown = injectMarkdownDirective();
   console.log(`Wrote ${passages} search passages to generated/agent-search.json, ${split ? 'split llms.txt into a short index and llms-full.txt' : 'kept the split llms.txt'}, and added agent search metadata to ${pages} pages.`);
+  console.log(`Added the agent directive to ${directives} HTML pages and ${markdown} Markdown pages.`);
 }
 
-module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, build, SEARCH_HEADING };
+module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, injectAgentDirective, injectMarkdownDirective, build, SEARCH_HEADING };
 
 if (require.main === module) build();
