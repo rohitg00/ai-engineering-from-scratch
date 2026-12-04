@@ -1,6 +1,6 @@
 # Récupération du point de contrôle et de l'activation
 
-> Backprop conserve chaque activation intermédiaire. À 70B paramètres et 128K contexte qui est 3 TB d'activations par rang. Checkpointing négocie FLOPs pour la mémoire: recomputer au lieu de sauvegarder. La question est de savoir quels segments à laisser tomber, et la réponse n'est pas "tous".
+> Le point de contrôle gradient est une technique d'entraînement qui économise la mémoire en conservant seulement certaines activations intermédiaires pendant le passage vers l'avant et en recomputant le reste pendant la propagation vers l'arrière. Dans cette leçon, vous le construisez en NumPy, avec un modèle de coûts et un estimateur de mémoire, et vous déterminez quels segments valent la peine de se recomputer. Le support arrière maintient chaque activation intermédiaire. À 70B paramètres et 128K contexte qui est 3 TB d'activations par rang. Les opérations de point de contrôle FLOPs pour la mémoire: recomputer au lieu de sauvegarder. La question est de savoir quels segments laisser tomber, et la réponse n'est pas "tous".
 
 **Type:** Build
 **Languages:** Python (with numpy, optional torch)

@@ -1,6 +1,6 @@
 # Les symboles: BPE, WordPiece, SentencePiece
 
-> Votre LLM ne lit pas l'anglais, il lit les nombres entiers. Le tokenizer décide si ces nombres entiers ont une signification ou le gaspillent.
+> Un tokenizer transforme le texte en nombres entiers que le modèle de langage lit, et il décide si ces nombres entiers ont une signification ou s'ils le gaspillent. Un tokenizer BPE commence par des caractères ou des octets simples et fusionne à plusieurs reprises la paire adjacente la plus fréquente jusqu'à ce que le vocabulaire atteigne sa taille cible. Dans cette leçon, vous mettez en œuvre BPE à partir de zéro, écrivez la règle de fusion WordPiece comme exercice, et apprenez comment la symbolisation Unigram taille un vocabulaire au lieu de fusionner.
 
 **Type:** Build
 **Languages:** Python

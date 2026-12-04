@@ -68,7 +68,7 @@ Pour la recherche d'arbre EAGLE-2, le vérificateur exécute l'attention avec un
 | Medusa | Extra LM heads on verifier | 0.65-0.75 | 2-3× | ~1B SFT tokens |
 | EAGLE-1 | 1-layer transformer on hidden states | 0.70-0.80 | 2.5-3× | ~60B tokens |
 | EAGLE-2 | EAGLE-1 + dynamic draft tree | 0.80-0.88 | 3-4× | ~60B tokens |
-| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.5-6.5× | ~60-200B tokens |
+| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.0-6.5× | ~60-200B tokens |
 | Lookahead | No draft (Jacobi iteration) | N/A | 1.3-1.6× | None |
 
 Le `α`La colonne est le taux d'acceptation par jeton le long du chemin accepté, sur les benchmarks de chat, avec un projet formé sur la correspondance des données de chat. C'est la bande supérieure. La phase 10 · 25 cite 0,82 pour EAGLE-3 d'une configuration différente, et la phase 17 · 05 prévoit des déploiements de production avec 0,6 à 0,8 sur le chat général. Mesure `α`sur votre propre trafic avant de choisir `N`- Je suis désolé .
