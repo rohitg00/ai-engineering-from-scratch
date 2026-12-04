@@ -1,6 +1,6 @@
 # Prefix-Cache Serving  RadixAttention và KV Reuse
 
-> Chế độ dự trữ KV như một tài nguyên có thể sử dụng lại được lưu trữ trong một cây gốc, và thay đổi lịch trình với nó: thay vì FCFS (lần đầu tiên đến, lần đầu tiên phục vụ) như các lịch trình vLLM, một lập trình viên có ý thức về cache ưu tiên các yêu cầu với các phụ đề chia sẻ dài hơn  hiệu quả là một chiều sâu đầu tiên xuyên qua gốc để các nhánh nóng vẫn ở trong HBM. SGLang là động cơ đã xây dựng phục vụ cho ý tưởng này. Trên Llama 3.1 8B với các lời nhắc 1K giống như ShareGPT, SGLang đạt ~ 16.200 tok/s đến ~ 12.500 vLLM, một cạnh ~ 29%. Với khối lượng công việc RAG nặng tiền tố, lợi thế đạt 6,4x. Trên các khối lượng công việc hình dạng nhượng bộ giọng nói, tỷ lệ truy cập cache đã được xóa 86%. Được triển khai trên 400.000+ GPU vào năm 2026 trên xAI, LinkedIn, Cursor, Oracle, GCP, Azure, AWS. Vấn đề là số 6.4x bị biến mất khi lệnh tiền tố không phù hợp.
+> Chế độ dự trữ KV như một tài nguyên có thể sử dụng lại được lưu trữ trong một cây gốc, và thay đổi lịch trình với nó: thay vì FCFS (người đến đầu tiên, người được phục vụ đầu tiên), chính sách mặc định của vLLM, một trình lập lịch có ý thức về cache ưu tiên các yêu cầu với các phụ đề chia sẻ dài hơn  hiệu quả là một chiều sâu đầu tiên của đường xuyên gốc để các nhánh nóng vẫn ở trong HBM. SGLang là động cơ đã xây dựng phục vụ cho ý tưởng này. Báo cáo của nó báo cáo đến 6,4 lần thông qua cao hơn các hệ thống cơ sở 2023 trên các nhiệm vụ chuẩn, với tỷ lệ hit cache từ 50% đến 99%. Tài liệu của SGLang nói nó chạy trên hơn 400.000 GPU. Gòa là lợi nhuận bị biến mất khi lệnh tiền tố không phù hợp.
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, toy radix-tree cache + cache-aware scheduler)
@@ -16,7 +16,7 @@
 
 ## Vấn đề
 
-Các ứng dụng truyền thống xử lý mỗi yêu cầu như là không minh bạch. Ngay cả khi 5.000 yêu cầu RAG tất cả bắt đầu với cùng một yêu cầu hệ thống 2.000 token cộng với nguyên tắc lấy lại tương tự, vLLM điền trước 2000 token tiền tố 5.000 lần. GPU làm việc tương tự nhiều lần.
+Một động cơ phục vụ mà không có cache tiền tố xử lý mỗi yêu cầu của prompt như là không minh bạch. Ngay cả khi 5.000 yêu cầu RAG đều bắt đầu với cùng một lệnh hệ thống 2.000 token cộng với cùng một nguyên tắc lấy lại, nó điền trước 2000 token 5000 lần. GPU làm việc tương tự nhiều lần. Đó là tình trạng của dịch vụ mã nguồn mở khi SGLang được xuất bản vào năm 2023. vLLM đã có Caching Prefix tự động kể từ v0.4.0 (Từ tháng 3 năm 2024), và vLLM hiện tại bật nó theo mặc định cho các mô hình hỗ trợ nó.
 
 Quan sát: các yêu cầu trong tải công việc của agentc và RAG hầu như luôn chia sẻ các tiền đề dài. Các yêu cầu hệ thống, các sơ đồ công cụ, vài lần chụp ví dụ, tiêu đề truy xuất, lịch sử cuộc trò chuyện  tất cả lặp lại qua các yêu cầu. Nếu bạn lưu trữ bộ nhớ cache KV cho tiền đề đó một lần và sử dụng lại, bạn sẽ không phải điền lại nó một lần nữa.
 
@@ -52,19 +52,23 @@ FCFS vi phạm cả hai, một yêu cầu chia sẻ 2.000 token nằm phía sau 
 
 ### Số điểm chuẩn bạn nên ghi nhớ
 
-- Llama 3.1 8B, H100, ShareGPT 1K yêu cầu: SGLang ~ 16,200 tok/s so với vLLM ~ 12,500 (~ 29% cạnh).
-- RAG nặng tiền tố (hình thức tương tự + tài liệu tương tự, câu hỏi khác nhau): lên đến 6,4x trên SGLang.
-- Nồng độ công việc nhân bản giọng nói: 86,4% tỷ lệ hit prefix-cache.
-- Tỷ lệ sản xuất đạt được trên khách hàng SGLang: 50-99% tùy thuộc vào kỷ luật nhanh chóng.
-- Được triển khai trên 400.000+ GPU vào năm 2026.
+Tất cả trừ những thứ cuối cùng đến từ báo cáo SGLang (arXiv:2312.07104), đo lường so với hệ thống cơ sở năm 2023.
+
+- Tăng đến 6,4 lần thông qua cao hơn trong các nhiệm vụ của giấy: kiểm soát đại lý, lý luận hợp lý, chỉ số tham chiếu ít lần, giải mã JSON, đường ống RAG và trò chuyện nhiều lượt.
+- Tỷ lệ hit cache trên các chỉ số chuẩn: 50% đến 99%.
+- Một tháng phục vụ Chatbot Arena: tỷ lệ hit 52,4% cho LLaVA-NeXT-34B và 74,1% cho Vicuna-33B, làm giảm độ trễ token đầu tiên của Vicuna-33B trung bình 1,7x.
+- Đối với vLLM hiện tại không có số liệu nguồn chính để ghi nhớ. cả hai công cụ cache tiền đề bây giờ, vì vậy đo trên lưu lượng truy cập của riêng bạn.
+- Hơn 400.000 GPU chạy SGLang, theo tài liệu của nó (đọc tháng 12 năm 2026).
 
 ### Việc đặt hàng đã làm cho anh
 
-Số 6.4x dựa trên đơn đặt hàng mẫu đơn giản nhất quán. Nếu khách hàng của bạn xây dựng các đơn giản như `[system, tools, context, history, question]`trong một số yêu cầu và `[system, context, tools, history, question]`Trong những người khác, cây không thể tìm thấy tiền tố được chia sẻ.
+Một lợi nhuận lớn như vậy phụ thuộc vào việc đặt hàng mẫu đơn giản nhất quán. Nếu khách hàng của bạn xây dựng các yêu cầu như `[system, tools, context, history, question]`trong một số yêu cầu và `[system, context, tools, history, question]`Trong những người khác, cây không thể tìm thấy tiền tố được chia sẻ.
 
 Chế độ đầu tư của kỹ sư: mẫu yêu cầu của bạn là một khóa cache. Dũng chỉnh thứ tự. Đặt mọi thứ không thay đổi (hệ thống, công cụ, sơ đồ) trước. Đặt ngữ cảnh tìm kiếm tiếp theo. Đặt câu hỏi người dùng cuối cùng. Đừng để nội dung động vào tiền tố.
 
-Trường hợp thực tế từ nghiên cứu: di chuyển nội dung động ra khỏi tiền tố có thể lưu trữ trong cache đã mất một triển khai từ 7% đến 74% tỷ lệ hit cache trong một thay đổi.
+Việc phân hủy của bài báo cho thấy lý do tại sao điều này quan trọng: tỷ lệ truy cập cache cao hơn dẫn đến kích thước lô lớn hơn, thông qua cao hơn và thời gian trễ thấp hơn (Hình 8).
+
+Một nghiên cứu trường hợp được báo cáo: ProjectDiscovery đã viết rằng việc di chuyển nội dung động ra khỏi tiền tố có thể lưu trữ đã đưa triển khai của nó từ 7% lên tỷ lệ truy cập lưu trữ 74% trong một thay đổi. Đó là con số của công ty cho lưu lượng truy cập của riêng mình, không phải là một phép đo được thực hiện trong khóa học này.
 
 ### Ở đâu RadixAttention thắng và thua
 
@@ -74,7 +78,7 @@ Chiến thắng:
 - Nói chuyện với hệ thống nhanh chóng.
 - Lượng công việc bằng giọng nói / thị giác với các đoạn văn lặp đi lặp lại.
 
-Thiệt (tái trở lại mức độ thông qua vLLM):
+Lose (không có tiền tố được chia sẻ để sử dụng lại):
 - Sản xuất một lần với các yêu cầu độc đáo (sự hoàn thành mã, trò chuyện mở không cần yêu cầu hệ thống).
 - Các lệnh động động nơi mỗi yêu cầu liên kết nội dung độc đáo vào tiền tố.
 
@@ -84,7 +88,7 @@ Bạn có thể thực hiện KV tái sử dụng như một thủ thuật hạt
 
 ### Sự tương tác với vLLM
 
-Hai hệ thống này không phải là đối thủ cạnh tranh nghiêm ngặt.`--enable-prefix-caching`Vỗng trống đã đóng nhưng không biến mất hoàn toàn  toàn bộ hàng SGLang là radix-first; vLLM ghép nó vào. Đối với tải trọng công việc bị chi phối bởi việc tái sử dụng tiền tố, SGLang vẫn là mặc định. Đối với các mục đích chung không có mô hình tiền tố mạnh mẽ, vLLM vẫn bằng hoặc tốt hơn.
+Hai hệ thống này không phải là đối thủ cạnh tranh nghiêm ngặt, và cả hai đều có tiền đề cache. vLLM đã thêm Automatic Prefix Caching vào v0.4.0 (tháng 3 năm 2024) sau `--enable-prefix-caching`; trong vLLM hiện tại nó được bật theo mặc định cho các mô hình hỗ trợ nó (đánh giá so với v0.34.0, tháng 11 năm 2026; `--no-enable-prefix-caching`vLLM phân tích từng khối KV cùng với tất cả mọi thứ trước đó và sử dụng lại chuỗi dài nhất của các khối đầy đủ vào lúc bắt đầu của một lời nhắc; lập trình mặc định của nó là người đến đầu tiên, người được phục vụ đầu tiên. SGLang chỉ mục bộ nhớ cache như một cây radix. mặc định của nó `--schedule-policy`cũng là `fcfs`(đánh giá so với v0.5.23, tháng 11 năm 2026); `--schedule-policy lpm`Các yêu cầu được lập trình theo tiền tố được chia sẻ dài nhất. Đối với các khối lượng công việc bị chi phối bởi tiền tố tái sử dụng, hãy thử SGLang với `--schedule-policy lpm`Đầu tiên. Đối với các mục đích chung không có mẫu tiền tố mạnh mẽ, vLLM là mặc định thông thường.
 
 ```figure
 roofline
@@ -92,7 +96,7 @@ roofline
 
 ## Sử dụng nó
 
-`code/main.py`thực hiện một bộ nhớ cache KV toy radix-tree cộng với một trình lập lịch với hai chính sách: FCFS và cache-aware. chạy tải trọng công việc tương tự qua cả hai, báo cáo tỷ lệ hit prefix-cache và thông suất delta. Sau đó chạy một tải trọng công việc "scrambled ordering" để hiển thị sự sụp đổ 6.4x.
+`code/main.py`thực hiện một bộ nhớ cache KV toy radix-tree cộng với một trình lập lịch với hai chính sách: FCFS và cache-aware. chạy tải trọng công việc tương tự qua cả hai, báo cáo tỷ lệ hit prefix-cache và thông suất delta. Sau đó chạy một tải trọng công việc "scrambled ordering" để hiển thị sự sụp đổ lợi nhuận.
 
 - [Inside an LLM Serving GPU](https://aiengineeringfromscratch.com/inside-an-llm-serving-gpu?workload=shared&shared=4096)máy hiển thị bộ nhớ cache radix trên một chạy thực tế L4. Bốn nhóm mỗi có hệ thống nhắc 4.096 token riêng của họ. yêu cầu đầu tiên của một nhóm tính toán lời nhắc của mình. Trong khi lời nhắc đó vẫn ở trong bộ nhớ cache, yêu cầu sau đó của nhóm tính toán chỉ câu hỏi 128 token. tắt bộ nhớ cache radix để xem trung bình token đầu tiên đi từ 479 ms đến 14.706 ms.
 
@@ -127,4 +131,4 @@ Bài học này sẽ mang lại kết quả `outputs/skill-radix-scheduler-advis
 - [SGLang documentation](https://sgl-project.github.io/) RadixCông tâm và chi tiết lịch trình.
 - [SGLang paper — Efficiently Programming Large Language Models (arXiv:2312.07104)](https://arxiv.org/abs/2312.07104) tham chiếu thiết kế.
 - [LMSYS blog — SGLang with RadixAttention](https://www.lmsys.org/blog/2024-01-17-sglang/) Số điểm tham chiếu và lý do lập trình viên.
-- [vLLM — Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/) Thực hiện giống như rễ của vLLM, để so sánh.
+- [vLLM — Automatic Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/) Thực hiện dựa trên hash của vLLM (một hash cho mỗi khối KV, được chuỗi với tiền tố của nó), để so sánh.

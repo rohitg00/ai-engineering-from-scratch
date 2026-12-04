@@ -28,9 +28,9 @@ Các sản phẩm 2026 mặc định là tất cả ba vào. Bạn cần phải 
 
 Một bộ nhớ cache KV là `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`Đối với Llama 3.3 70B với 8192 token, đó là khoảng 1,25 GB mỗi chuỗi trong BF16. Nếu bạn dự trữ trước 8192 khe cho mỗi yêu cầu nhưng yêu cầu trung bình chỉ sử dụng 1500 token, bạn lãng phí khoảng 82% HBM bạn đã dự trữ.
 
-PagedAttention vay ra ý tưởng từ bộ nhớ ảo của hệ điều hành. KV cache không liên kết cho từng chuỗi. Nó được phân bổ trong các khối kích thước cố định (tầm 16 token). Mỗi chuỗi có một bảng khối mà lập bản đồ vị trí mã thông báo logic của nó cho ID khối vật lý. Khi một chuỗi phát triển vượt qua các khối được phân bổ, một khối nữa được thêm vào. Khi nó hoàn thành, các khối của nó trở lại hồ bơi.
+PagedAttention vay ý tưởng từ bộ nhớ ảo của hệ điều hành. KV cache không liên kết cho từng chuỗi. Nó được phân bổ trong các khối kích thước cố định (tầm 64 token trong vLLM v0.34.0). Mỗi chuỗi có một bảng khối mà lập bản đồ vị trí mã thông báo logic của nó cho ID khối vật lý. Khi một chuỗi phát triển vượt qua các khối được phân bổ, một khối nữa được thêm vào. Khi nó hoàn thành, các khối của nó trở lại hồ bơi.
 
-Phân tích giảm từ 60-80% (classic) xuống dưới 4% (PagedAttention). Bạn không kích hoạt PagedAttention với cờ  nó là tàu phân bổ vLLM duy nhất. nút là `--gpu-memory-utilization`(trọng lượng mặc định 0.9), cho biết vLLM phải lưu lượng HBM cho các khối KV sau khi tải trọng và kích hoạt.
+Phân tích giảm từ 60-80% (classic) xuống dưới 4% (PagedAttention). Bạn không kích hoạt PagedAttention với cờ  nó là tàu phân bổ vLLM duy nhất. nút là `--gpu-memory-utilization`, cho biết vLLM phải lưu lượng HBM bao nhiêu cho các khối KV sau khi tải trọng và kích hoạt. Trong vLLM v0.34.0 nó mặc định là 1.0 với bộ nhớ cache KV mở rộng, được bật mặc định trên CUDA và ROCm và kích thước bộ nhớ cache từ bộ nhớ tự do được đo, và đến 0.92 với kích thước dựa trên ước tính cũ hơn. Để nó không được đặt trong trường hợp bộ nhớ cache mở rộng bình thường.
 
 ### Lượng hàng liên tục ở cấp độ lặp lại
 
