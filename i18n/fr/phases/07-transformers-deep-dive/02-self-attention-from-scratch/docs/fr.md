@@ -1,6 +1,6 @@
 # Une attention personnelle à partir de zéro
 
-> L'attention est une table de recherche où chaque mot demande "qui m'importe?" - et apprend la réponse.
+> L'auto-attention permet à chaque symbole dans une séquence de regarder chaque autre symbole et de décider à quel point chacun compte: chaque mot demande "qui compte pour moi?" et apprend la réponse. Dans cette leçon, vous construisez l'auto-attention à l'échelle de produit de point et de tête multi-à partir de zéro dans NumPy, avec des projections de requête, de clé et de valeur et un masque causale.
 
 **Type:** Build
 **Languages:** Python
