@@ -1,6 +1,6 @@
 # Descomposición de valores singulares
 
-> El SVD es el cuchillo del ejército suizo de álgebra lineal.
+> La descomposición de valores singulares (SVD) divide cualquier matriz en tres más simples: una rotación o reflexión, una escala no negativa a lo largo de cada eje y una segunda rotación o reflexión. Es el cuchillo del ejército suizo del álgebra lineal, y cada matriz tiene uno. En esta lección implementas SVD por iteración de potencia, luego lo utilizas para la compresión de imágenes, reducción de ruido y el pseudoinverso.
 
 **Type:** Build
 **Languages:** Python, Julia
