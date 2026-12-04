@@ -24,7 +24,7 @@ Gao, Schulman, Hilton (2023) bunu doğrudan ölçtü. 100k etiketlerden "altın"
 
 ### Goodhart'ın Kanunu, kesinleştirilmiştir
 
-Goodhart'ın orijinal formülasyonu: "Bir ölçü hedefe dönüştüğünde, iyi bir ölçü olmaktan vazgeçirir". Manheim ve Garrabrant (2018) dört variansı ayırt eder: gerileme (sonuçlu örnek), aşırı (kuyruk), nedenci (proxy hedefin aşağı akımındadır) ve karşıt (askar oyun). RLHF için, aşırı + karşıt dominant modlardır.
+Marilyn Strathern'in 1997'deki ifadeyle Goodhart'ın Kanunu'nun yaygın ifadesini: "Bir ölçü hedef olduğunda, iyi bir ölçü olmaktan vazgeçirmez". Manheim ve Garrabrant (2018) dört variansı ayırt eder: gerileme (sonlu örnek), aşırı (kuyruk), nedenci (proxy hedefin aşağı doğru) ve karşıt (askar oyun).
 
 Gao et al. altın ödülün işlevsel bir biçimini versin.`d = sqrt(KL(pi || pi_init))`Ve bırakın .`R_gold(d)`- Empirik olarak:
 
