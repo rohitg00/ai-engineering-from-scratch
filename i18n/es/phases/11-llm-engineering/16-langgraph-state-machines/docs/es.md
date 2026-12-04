@@ -31,7 +31,7 @@ Compila la gráfica. Compila se une a la topología, se une un checkpointer (opc
 
 **Checkpointing.**Cada transición de nodo escribe el nuevo estado a una tienda (en memoria para pruebas, Postgres/Redis/SQLite para prod).`thread_id`El gráfico se repite donde se detuvo.
 
-**Interrupts.**Marque un nodo con `interrupt_before=["human_review"]`La API responde al usuario con "esperando aprobación". Una solicitud posterior a la misma `thread_id`con`Command(resume=...)`reanudará la ejecución.
+**Interrupts.**Marque un nodo con `interrupt_before=["human_review"]`La API responde al usuario con "esperando aprobación". Una solicitud posterior a la misma `thread_id`con`Command(resume=...)`Los documentos actuales de LangGraph también describen una dinámica `interrupt()`llamada colocada dentro de un nodo, y escribir el guardador de memoria como `InMemorySaver`¿ Qué es ?`MemorySaver`, utilizado a continuación, es la misma clase bajo su nombre anterior.
 
 **Streaming.** `graph.stream(state, mode="updates")`Los estados deltas como ocurren.`mode="messages"`transmite los tokens de LLM dentro de los nodos del modelo. `mode="values"`Es el momento de elegir qué aparecer en la interfaz de usuario.
 
