@@ -1,6 +1,6 @@
 # O Loop do Agente: Observe, pense, age
 
-> Cada agente em 2026 é uma variante do loop ReAct de 2022  Claude Code, Cursor, Devin, Operador incluído. Tokens de raciocínio interceptam chamadas de ferramenta e observações até que uma condição de parada arde. Aprenda este loop frio antes de tocar em qualquer quadro.
+> O ciclo de agente é o ciclo que cada agente de IA executa: o modelo lê seu contexto, escolhe um passo seguinte, chama uma ferramenta, observa o resultado e repete até que uma condição de parada arde.
 
 **Type:** Build
 **Languages:** Python (stdlib)

@@ -87,7 +87,7 @@ O rastro mostra a primeira corrida falhando no portal humano, persistência, e d
 
 ## Usá-lo
 
-- **LangGraph** o referente, pronto para produção.`create_react_agent`- Não .`create_supervisor`, ou construir o seu próprio gráfico.
+- **LangGraph** o referente, pronto para produção.`create_react_agent`(deprecado desde o LangGraph 1.0 em favor de `langchain.agents.create_agent`), `create_supervisor`, ou construir o seu próprio gráfico.
 - **AutoGen v0.4**(Lessão 14)  Modelo de ator alternativa para cenários de alta concorrência.
 - **Claude Agent SDK**(Lessão 17)  Arneses gerenciados com loja de sessões integrada.
 - **Custom** quando você precisa de um controlo exato sobre a forma do estado ou o backend do checkpointer.
