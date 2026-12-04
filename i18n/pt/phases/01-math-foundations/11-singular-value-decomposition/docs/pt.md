@@ -1,6 +1,6 @@
 # Decompositividade de valores singulares
 
-> O SVD é a faca do exército suíço da álgebra linear.
+> A decomposição de valores singulares (SVD) faz com que qualquer matriz seja dividida em três matriz mais simples: uma rotação ou reflexão, uma escala não negativa ao longo de cada eixo e uma segunda rotação ou reflexão. É a faca do exército suíço de álgebra linear, e cada matriz tem uma. Nesta lição você implementa SVD por iteração de potência, depois usa-a para compressão de imagem, redução de ruído e o pseudoinverso.
 
 **Type:** Build
 **Languages:** Python, Julia
