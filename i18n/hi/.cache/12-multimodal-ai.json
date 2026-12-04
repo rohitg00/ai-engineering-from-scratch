@@ -6,7 +6,7 @@
   "phases/12-multimodal-ai/05-llava-visual-instruction-tuning/docs/en.md": "44e5f8105f9acaefae1eb95ebe86fa678796dedbdea431ab7a7b87fdf0809e72",
   "phases/12-multimodal-ai/06-any-resolution-patch-n-pack/docs/en.md": "37c3f0b147f3b03aaf59daca56701b6d5cfc1df2fa1972d4fd23b20f8de2e4d4",
   "phases/12-multimodal-ai/07-open-weight-vlm-recipes/docs/en.md": "a67ed1991e85d275a0f968a9e8a5adae505bb3b4f256d0dbeddd4bf41c1689b6",
-  "phases/12-multimodal-ai/08-llava-onevision-single-multi-video/docs/en.md": "330304e5b4965da1880506b381ab61fa994f878106cc1454c5c56ed0d5c75f19",
+  "phases/12-multimodal-ai/08-llava-onevision-single-multi-video/docs/en.md": "1661e66a52cddb0cc7fd5cb66af5d42aa7e9c0b1bbd905e92cc4039cb6270914",
   "phases/12-multimodal-ai/09-qwen-vl-family-dynamic-fps/docs/en.md": "7eb013c046c0e536cdb7ec0f39f0ad447d3830f6a9ad126768ae729f985bc7fc",
   "phases/12-multimodal-ai/10-internvl3-native-multimodal/docs/en.md": "915de70d71d6c5db46a43b6f85e2a79162807f0a0bb0bb509f400d9f5322c288",
   "phases/12-multimodal-ai/11-chameleon-early-fusion-tokens/docs/en.md": "f19e04c4852706d9975389b513c680e013813cdcdf9ba81ec77fc6a39d0a1570",
