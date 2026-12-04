@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- AIFS:LESSON-SEO:START -->
   <title>Lesson - AI Engineering from Scratch</title>
-  <meta name="description" content="A lesson from the AI Engineering from Scratch curriculum. 542 lessons across 20 phases, four languages, every algorithm built from raw math.">
+  <meta name="description" content="A lesson from the AI Engineering from Scratch curriculum. 542 lessons across 20 phases, five languages, every algorithm built from raw math.">
   <link rel="canonical" href="https://aiengineeringfromscratch.com/lesson">
   <meta property="og:title" content="AI Engineering from Scratch · Lesson">
   <meta property="og:description" content="542 lessons. 20 phases. Write the backprop, the tokenizer, the attention mechanism, and the agent loop by hand.">
@@ -3457,8 +3457,7 @@
       }
 
       function learningPathLessonHref(path) {
-        return 'lesson?path=' + encodeURIComponent(path) +
-          '&learningPath=' + encodeURIComponent(learningPath.id);
+        return window.AIFSLessonUrl(path, { learningPath: learningPath.id });
       }
 
       function learningPathPrerequisiteLabel(path) {
@@ -3564,7 +3563,7 @@
             var insideFocusedPath = learningPathContains(learningPath, prerequisitePath);
             var href = insideFocusedPath
               ? learningPathLessonHref(prerequisitePath)
-              : 'lesson?path=' + encodeURIComponent(prerequisitePath);
+              : window.AIFSLessonUrl(prerequisitePath);
             html += '<a href="' + href + '"' + (insideFocusedPath ? '' : ' target="_blank" rel="noopener"') + '>Detour: ' + escapeHtml(label) + '</a>';
           }
           if (index < unmet.length - 1) html += '<br>';
@@ -3924,7 +3923,7 @@
             var certLesson = flatLessons[ci];
             var certActive = certLesson.path === lessonPath;
             var certProgress = lessonProgressClass(certLesson.path, true);
-            certHtml += '<a class="sidebar-lesson-link' + (certActive ? ' active' : '') + '" href="lesson?path=' + encodeURIComponent(certLesson.path) + '&track=' + encodeURIComponent(certificationTrack.id) + '">';
+            certHtml += '<a class="sidebar-lesson-link' + (certActive ? ' active' : '') + '" href="' + window.AIFSLessonUrl(certLesson.path, { track: certificationTrack.id }) + '">';
             certHtml += '<span class="sidebar-lesson-dot ' + certProgress + '"></span>';
             certHtml += escapeHtml(certLesson.lessonName) + '</a>';
           }
@@ -3940,7 +3939,7 @@
             pathReturnLabel = 'Back to career route';
           }
           var pathHtml = '<div class="sidebar-phase-nav"><a href="' + pathReturnHref + '">&larr; ' + pathReturnLabel + '</a>' +
-            '<a href="lesson?path=' + encodeURIComponent(lessonPath) + '">Phase view</a></div>';
+            '<a href="' + window.AIFSLessonUrl(lessonPath) + '">Phase view</a></div>';
           var requiredPathLessons = flatLessons.filter(function (item) { return item.required !== false; });
           var optionalPathLessons = flatLessons.filter(function (item) { return item.required === false; });
           pathHtml += '<div class="sidebar-phase-header">' + escapeHtml(learningPath.title || learningPath.id) + ' · ' + requiredPathLessons.length + ' lessons</div>';
@@ -3978,13 +3977,13 @@
             var pp = PHASES[prevPhaseIdx];
             var ppSlug = extractPhaseSlug(pp, prevPhaseIdx);
             var ppFirstLesson = pp.lessons[0] ? extractLessonSlug(pp.lessons[0], 0) : '';
-            html += '<a href="lesson?path=phases/' + ppSlug + '/' + ppFirstLesson + '">&larr; Phase ' + String(pp.id).padStart(2, '0') + ': ' + escapeHtml(pp.name) + '</a>';
+            html += '<a href="' + window.AIFSLessonUrl('phases/' + ppSlug + '/' + ppFirstLesson) + '">&larr; Phase ' + String(pp.id).padStart(2, '0') + ': ' + escapeHtml(pp.name) + '</a>';
           }
           if (nextPhaseIdx >= 0) {
             var np = PHASES[nextPhaseIdx];
             var npSlug = extractPhaseSlug(np, nextPhaseIdx);
             var npFirstLesson = np.lessons[0] ? extractLessonSlug(np.lessons[0], 0) : '';
-            html += '<a href="lesson?path=phases/' + npSlug + '/' + npFirstLesson + '">Phase ' + String(np.id).padStart(2, '0') + ': ' + escapeHtml(np.name) + ' &rarr;</a>';
+            html += '<a href="' + window.AIFSLessonUrl('phases/' + npSlug + '/' + npFirstLesson) + '">Phase ' + String(np.id).padStart(2, '0') + ': ' + escapeHtml(np.name) + ' &rarr;</a>';
           }
           html += '</div>';
         }
@@ -4000,7 +3999,7 @@
             var lesReadable = les.status === 'complete' || !!les.url;
             var lesPath = 'phases/' + pSlugCurrent + '/' + lesSlug;
             if (lesReadable) {
-              html += '<a class="sidebar-lesson-link' + (isActive ? ' active' : '') + '" href="lesson?path=' + lesPath + '">';
+              html += '<a class="sidebar-lesson-link' + (isActive ? ' active' : '') + '" href="' + window.AIFSLessonUrl(lesPath) + '">';
             } else {
               html += '<span class="sidebar-lesson-link disabled">';
             }
@@ -4317,8 +4316,10 @@
       function updateLessonSeo(title, md) {
         var ORIGIN = 'https://aiengineeringfromscratch.com';
         var path = new URLSearchParams(location.search).get('path') || (document.querySelector('meta[name="aifs-lesson-path"]') || {}).content || '';
-        var alternate = document.querySelector('link[rel="alternate"][hreflang="' + (document.documentElement.lang || 'en') + '"]');
-        var url = alternate ? alternate.href : ORIGIN + '/lesson?path=' + encodeURIComponent(path);
+        var pageLang = document.documentElement.lang || 'en';
+        var alternate = document.querySelector('link[rel="alternate"][hreflang="' + pageLang + '"]');
+        var canon = document.querySelector('link[rel="canonical"]');
+        var url = alternate ? alternate.href : pageLang !== 'en' && canon ? canon.href : new URL(window.AIFSLessonUrl(path), ORIGIN + '/').href;
         var contextTrack = certificationContextTrack();
         var desc = lessonDescription(md);
         var courseName = certificationLesson
@@ -4327,7 +4328,6 @@
         var fullTitle = title + ' · ' + courseName;
         var set = function (sel, val) { var m = document.querySelector(sel); if (m) m.setAttribute('content', val); };
 
-        var canon = document.querySelector('link[rel="canonical"]');
         if (canon) canon.setAttribute('href', url);
         set('meta[name="description"]', desc);
         set('meta[property="og:title"]', fullTitle);
@@ -4339,12 +4339,44 @@
         ogu.setAttribute('content', url);
 
         var prev = document.getElementById('lessonJsonLd');
-        if (prev) prev.remove();
+        if (prev) {
+          try {
+            var served = prev.hasAttribute('data-client') ? null : JSON.parse(prev.textContent);
+            var resource = served && served['@graph'] && served['@graph'][0];
+            var pageOf = function (value) { return String(value).split(/[?#]/)[0]; };
+            if (resource && pageOf(resource.url || url) === pageOf(url)) {
+              if ((resource.inLanguage || 'en') === pageLang) return;
+              var english = document.querySelector('link[rel="alternate"][hreflang="en"]');
+              resource.name = title;
+              if ('headline' in resource) resource.headline = title;
+              resource.description = desc;
+              resource.url = url;
+              if ('mainEntityOfPage' in resource) resource.mainEntityOfPage = url;
+              resource.inLanguage = pageLang;
+              delete resource.translationOfWork;
+              if (pageLang !== 'en') {
+                resource.translationOfWork = { '@type': 'LearningResource', url: english ? english.href : new URL(window.AIFSLessonUrl(path), ORIGIN + '/').href };
+                delete resource.dateModified;
+                delete resource.teaches;
+              }
+              var trail = (served['@graph'][1] || {}).itemListElement;
+              if (trail && trail.length) {
+                trail[trail.length - 1].name = title;
+                trail[trail.length - 1].item = url;
+              }
+              prev.textContent = JSON.stringify(served);
+              return;
+            }
+          } catch (_) {}
+          prev.remove();
+        }
         var breadcrumbs;
+        var partOf = { '@type': 'Course', name: courseName, url: ORIGIN };
         if (certificationLesson) {
+          partOf.url = ORIGIN + '/certifications';
           breadcrumbs = [
             { '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN },
-            { '@type': 'ListItem', position: 2, name: 'Certifications', item: ORIGIN + '/certifications.html' }
+            { '@type': 'ListItem', position: 2, name: 'Certifications', item: ORIGIN + '/certifications' }
           ];
           if (contextTrack) {
             breadcrumbs.push({ '@type': 'ListItem', position: 3, name: courseName, item: ORIGIN + '/certification?id=' + encodeURIComponent(contextTrack.id) });
@@ -4353,11 +4385,12 @@
         } else {
           var hubLesson = phaseLessonForPath(path);
           var hubPhase = hubLesson && hubLesson.phase.hub ? hubLesson.phase : null;
+          if (hubPhase) partOf = { '@type': 'Course', name: 'Phase ' + String(hubPhase.id).padStart(2, '0') + ': ' + hubPhase.name, url: ORIGIN + hubPhase.hub };
           breadcrumbs = [
             { '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN },
             hubPhase
-              ? { '@type': 'ListItem', position: 2, name: 'Phase ' + String(hubPhase.id).padStart(2, '0') + ': ' + hubPhase.name, item: ORIGIN + hubPhase.hub }
-              : { '@type': 'ListItem', position: 2, name: 'Catalog', item: ORIGIN + '/catalog.html' },
+              ? { '@type': 'ListItem', position: 2, name: partOf.name, item: ORIGIN + hubPhase.hub }
+              : { '@type': 'ListItem', position: 2, name: 'Course catalog', item: ORIGIN + '/catalog' },
             { '@type': 'ListItem', position: 3, name: title, item: url }
           ];
         }
@@ -4366,13 +4399,14 @@
           '@graph': [
             { '@type': 'LearningResource', name: title, description: desc, url: url,
               inLanguage: document.documentElement.lang || 'en', isAccessibleForFree: true,
-              isPartOf: { '@type': 'Course', name: courseName, url: contextTrack ? ORIGIN + '/certification?id=' + encodeURIComponent(contextTrack.id) : ORIGIN } },
+              isPartOf: partOf },
             { '@type': 'BreadcrumbList', itemListElement: breadcrumbs }
           ]
         };
         var s = document.createElement('script');
         s.type = 'application/ld+json';
         s.id = 'lessonJsonLd';
+        s.setAttribute('data-client', '');
         s.textContent = JSON.stringify(ld);
         document.head.appendChild(s);
       }
@@ -5543,18 +5577,18 @@
         }
 
         var nav = '<nav class="lesson-nav-bottom" aria-label="Lesson navigation">';
-        var trackSuffix = certificationMode
-          ? '&track=' + encodeURIComponent(certificationTrack.id)
-          : learningPathMode ? '&learningPath=' + encodeURIComponent(learningPath.id) : '';
+        var trackQuery = certificationMode
+          ? { track: certificationTrack.id }
+          : learningPathMode ? { learningPath: learningPath.id } : null;
         if (prev) {
-          nav += '<a class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(prev.path) + trackSuffix + '">';
+          nav += '<a class="lesson-nav-btn prev" href="' + window.AIFSLessonUrl(prev.path, trackQuery) + '">';
           nav += '<span class="nav-label">&larr; Previous</span>';
           nav += '<span class="nav-title">' + escapeHtml(prev.lessonName) + '</span>';
           nav += '</a>';
         }
         if (next) {
           var nextLocked = learningPathMode && learningPathEntryLocked(next);
-          nav += '<a class="lesson-nav-btn next' + (learningPathMode ? learningPathGateClass(next) : '') + '" href="lesson?path=' + encodeURIComponent(next.path) + trackSuffix + '"' + (learningPathMode ? learningPathGateAttributes(next) : '') + '>';
+          nav += '<a class="lesson-nav-btn next' + (learningPathMode ? learningPathGateClass(next) : '') + '" href="' + window.AIFSLessonUrl(next.path, trackQuery) + '"' + (learningPathMode ? learningPathGateAttributes(next) : '') + '>';
           nav += '<span class="nav-label" data-learning-path-gate-label>' + (nextLocked ? 'Locked' : 'Next &rarr;') + '</span>';
           nav += '<span class="nav-title">' + escapeHtml(next.lessonName) + '</span>';
           nav += '</a>';
@@ -6755,7 +6789,7 @@
             var certItem = flatLessons[cv];
             var certItemDone = certLessonDoneAt(cv);
             var certClass = cv === currentLessonIndex ? 'current' : certItemDone ? 'done' : '';
-            certHtml += '<a class="timeline-item ' + certClass + '" data-path-step="' + escapeAttr(certItem.path) + '" href="lesson?path=' + encodeURIComponent(certItem.path) + '&track=' + encodeURIComponent(certificationTrack.id) + '" title="' + escapeAttr(certItem.lessonName) + '" aria-label="Lesson ' + (cv + 1) + ' of ' + certTotal + ': ' + escapeAttr(certItem.lessonName) + '"' + (cv === currentLessonIndex ? ' aria-current="step"' : '') + '><div class="timeline-step-meta"><div class="timeline-dot"></div><span class="timeline-index">' + String(cv + 1).padStart(2, '0') + '</span></div><div class="timeline-label">' + escapeHtml(certItem.lessonName) + '</div></a>';
+            certHtml += '<a class="timeline-item ' + certClass + '" data-path-step="' + escapeAttr(certItem.path) + '" href="' + window.AIFSLessonUrl(certItem.path, { track: certificationTrack.id }) + '" title="' + escapeAttr(certItem.lessonName) + '" aria-label="Lesson ' + (cv + 1) + ' of ' + certTotal + ': ' + escapeAttr(certItem.lessonName) + '"' + (cv === currentLessonIndex ? ' aria-current="step"' : '') + '><div class="timeline-step-meta"><div class="timeline-dot"></div><span class="timeline-index">' + String(cv + 1).padStart(2, '0') + '</span></div><div class="timeline-label">' + escapeHtml(certItem.lessonName) + '</div></a>';
           }
           if (certEnd < certTotal) certHtml += '<span class="timeline-ellipsis" data-timeline-key="after">' + (certTotal - certEnd) + ' later</span>';
           certHtml += '</div><div class="phase-progress-bar"><div class="phase-progress-fill" style="--lesson-progress:' + (certPct / 100) + '"></div></div>';
@@ -6885,7 +6919,7 @@
           var cls = (isCurrent ? 'current ' : '') + (isDone ? 'done' : '');
 
           if (item.flat.isReadable) {
-            html += '<a class="timeline-item ' + cls + '" data-path-step="' + escapeAttr(item.flat.path) + '" href="lesson?path=' + item.flat.path + '" title="' + escapeAttr(item.flat.lessonName) + '" aria-label="Lesson ' + (idx + 1) + ' of ' + lessonsInPhase.length + ': ' + escapeAttr(item.flat.lessonName) + '"' + (isCurrent ? ' aria-current="step"' : '') + '>';
+            html += '<a class="timeline-item ' + cls + '" data-path-step="' + escapeAttr(item.flat.path) + '" href="' + window.AIFSLessonUrl(item.flat.path) + '" title="' + escapeAttr(item.flat.lessonName) + '" aria-label="Lesson ' + (idx + 1) + ' of ' + lessonsInPhase.length + ': ' + escapeAttr(item.flat.lessonName) + '"' + (isCurrent ? ' aria-current="step"' : '') + '>';
           } else {
             html += '<span class="timeline-item ' + cls + ' disabled" data-path-step="' + escapeAttr(item.flat.path) + '" title="' + escapeAttr(item.flat.lessonName) + '">';
           }
@@ -6932,7 +6966,7 @@
           var continueHtml = '<div class="ai-panel-header"><div class="ai-panel-icon">N</div><div class="ai-panel-title">Continue Certification Prep</div></div><div class="continue-panel">';
           if (!certNext) continueHtml += '<div class="phase-finished">You reached the end of this lesson path.</div>';
           continueHtml += '<div class="continue-links">';
-          if (certNext) continueHtml += '<a class="continue-link" href="lesson?path=' + encodeURIComponent(certNext.path) + '&track=' + encodeURIComponent(certificationTrack.id) + '">Next: ' + escapeHtml(certNext.lessonName) + '</a>';
+          if (certNext) continueHtml += '<a class="continue-link" href="' + window.AIFSLessonUrl(certNext.path, { track: certificationTrack.id }) + '">Next: ' + escapeHtml(certNext.lessonName) + '</a>';
           continueHtml += '<a class="continue-link" href="certification?id=' + encodeURIComponent(certificationTrack.id) + '">Track overview and practice</a>';
           continueHtml += '<a class="continue-link" href="certifications.html">All certification tracks</a></div>';
           continueHtml += '<div class="continue-callout">Practice results are course percentages, not official scaled exam scores. Use them to find the next domain to study.</div></div>';

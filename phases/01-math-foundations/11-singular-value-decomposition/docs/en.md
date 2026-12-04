@@ -1,6 +1,6 @@
 # Singular Value Decomposition
 
-> SVD is the Swiss Army knife of linear algebra. Every matrix has one. Every data scientist needs one.
+> Singular value decomposition (SVD) factors any matrix into three simpler ones: a rotation or reflection, a non-negative scaling along each axis, and a second rotation or reflection. It is the Swiss Army knife of linear algebra, and every matrix has one. In this lesson you implement SVD by power iteration, then use it for image compression, noise reduction, and the pseudoinverse.
 
 **Type:** Build
 **Languages:** Python, Julia

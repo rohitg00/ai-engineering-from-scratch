@@ -135,6 +135,8 @@ site/sitemap-practice.xml
 site/practice/
 site/practice-map.json
 site/sitemap-interviews.xml
+site/sitemap-compare.xml
+site/compare-map.json
 site/interviews/
 site/interviews.json
 site/manual-*.html

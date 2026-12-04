@@ -90,7 +90,15 @@
   }
 
   function projectHref(id, stageId) {
-    var href = 'project?id=' + encodeURIComponent(id) + (stageId ? '&stage=' + encodeURIComponent(stageId) : '');
+    var routes = window.AIFSRouteLinks;
+    if (routes && routes.isStaticPreview()) {
+      return routes.adaptHref('project?id=' + encodeURIComponent(id) + (stageId ? '&stage=' + encodeURIComponent(stageId) : ''));
+    }
+    return '/projects/' + encodeURIComponent(id) + (stageId ? '?stage=' + encodeURIComponent(stageId) : '');
+  }
+
+  function lessonHref(path) {
+    var href = 'lesson.html?path=' + path;
     return window.AIFSRouteLinks ? window.AIFSRouteLinks.adaptHref(href) : href;
   }
 
@@ -179,11 +187,13 @@
     out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
       var url = href.replace(/&amp;/g, '&');
       var external = /^https?:\/\//.test(url);
-      if (!external && !/^#/.test(url)) {
+      if (/^#/.test(url)) url = window.location.pathname + window.location.search + url;
+      else if (!external) {
         if (/^phases\//.test(url)) url = 'lesson.html?path=' + url.replace(/\/$/, '');
         else url = repoFileUrl(normalizePath(baseDir + '/' + url));
       }
-      return '<a href="' + esc(url) + '"' + (external || !/^lesson/.test(url) ? ' target="_blank" rel="noopener"' : '') + '>' + label + '</a>';
+      var local = /^lesson/.test(url) || url.charAt(0) === '/';
+      return '<a href="' + esc(url) + '"' + (local ? '' : ' target="_blank" rel="noopener"') + '>' + label + '</a>';
     });
     out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     out = out.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
@@ -460,12 +470,14 @@
 
   function loadFigures(project) {
     var scripts = project.figureScripts || [];
+    var versions = project.figureVersions || {};
     if (!scripts.length && project.figures) scripts = ['figures/projects/' + encodeURIComponent(project.id) + '.js'];
     return scripts.reduce(function (previous, source) {
       return previous.then(function () {
         return new Promise(function (resolve, reject) {
           var script = document.createElement('script');
-          script.src = source + (scriptVersion ? (source.indexOf('?') === -1 ? '?' : '&') + 'v=' + encodeURIComponent(scriptVersion) : '');
+          var version = versions[source] || scriptVersion;
+          script.src = source + (version ? (source.indexOf('?') === -1 ? '?' : '&') + 'v=' + encodeURIComponent(version) : '');
           script.onload = resolve;
           script.onerror = reject;
           document.head.appendChild(script);
@@ -476,21 +488,30 @@
 
   async function renderProject() {
     var params = new URLSearchParams(window.location.search);
-    var id = params.get('id') || '';
+    var pageId = (/^\/projects\/([a-z0-9][a-z0-9-]*)\/?$/.exec(window.location.pathname || '') || [])[1] || '';
+    var id = pageId || params.get('id') || '';
     var project = DATA.projects.filter(function (p) { return p.id === id; })[0];
     var hero = document.getElementById('pjProjectHero');
+    if (pageId && params.has('id')) {
+      params.delete('id');
+      var query = params.toString();
+      history.replaceState(history.state, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+    }
     if (!project) {
       hero.innerHTML = '<div class="pj-eyebrow">PROJECT NOT FOUND</div><h1>Pick a project from the ladder.</h1><p><a class="pj-action" href="projects.html">All projects</a></p>';
       return;
     }
     try { await loadFigures(project); } catch (_) { console.warn('Project figures could not load'); }
-    document.title = project.title + ' - Projects - AI Engineering from Scratch';
+    if (!pageId) document.title = project.title + ' - Projects - AI Engineering from Scratch';
     document.getElementById('pjCrumb').textContent = project.title;
     var level = levelInfo(project.level);
 
-    var prereqs = (project.prerequisites || []).map(function (p) {
-      return '<li><a href="lesson.html?path=' + esc(p.path) + '">' + esc(p.title) + '</a></li>';
-    }).join('');
+    var lessons = project.lessons || (project.prerequisites || []).filter(function (p) { return p && typeof p === 'object' && p.path; });
+    var prereqs = lessons.map(function (p) {
+      return '<li><a href="' + esc(lessonHref(p.path)) + '">' + esc(p.title) + '</a></li>';
+    }).concat((project.prerequisites || []).filter(function (p) { return typeof p === 'string' && p.trim(); }).map(function (p) {
+      return '<li>' + esc(p) + '</li>';
+    })).join('');
     var why = project.languageWhy || {};
     (project.languageReasons || []).forEach(function (item) { why[item.language] = item.why; });
     var whyHtml = Object.keys(why).map(function (lang) {

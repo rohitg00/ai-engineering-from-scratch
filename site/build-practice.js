@@ -6,7 +6,7 @@ const path = require('node:path');
 const markdown = require('./lesson-markdown');
 const code = require('./lib/code');
 const { phaseSlug, lessonCleanPath } = require('../lib/hub-routes');
-const { SITE_HEADER } = require('./build-hubs');
+const { SITE_HEADER, breadcrumbJsonLd, fitTitle, longDate } = require('./build-hubs');
 const { versionHtml } = require('./version-assets');
 
 const ORIGIN = 'https://aiengineeringfromscratch.com';
@@ -15,6 +15,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const SOURCE_DIR = 'practice';
 const OUTPUT_DIR = 'practice';
 const BASE = '/practice';
+const PAGE_DATA = 'pages.json';
 const TRACKS = `${BASE}/tracks`;
 const CARD = 'page/practice';
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
@@ -39,7 +40,7 @@ const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const HEAD_ASSETS = '<link rel="stylesheet" href="/style.css">\n<link rel="stylesheet" href="/practice.css">\n<link rel="stylesheet" href="/code.css">';
 const BODY_ASSETS = '<script src="/header.js" defer></script>\n<script src="/code-copy.js" defer></script>\n<script src="/lesson-markdown.js" defer></script>\n<script src="/practice-store.js" defer></script>\n<script src="/practice.js" defer></script>';
-const FOOTER_LINKS = [['/practice', 'Practice'], ['/catalog', 'Catalog'], ['/roadmap', 'Roadmap'], ['/cheatsheets', 'Cheat Sheets'], ['/glossary', 'Glossary'], ['/about', 'About']];
+const FOOTER_LINKS = [['/practice', 'Practice'], ['/compare', 'Compare'], ['/how-to', 'How-To Guides'], ['/catalog', 'Catalog'], ['/roadmap', 'Roadmap'], ['/cheatsheets', 'Cheat Sheets'], ['/glossary', 'Glossary'], ['/about', 'About']];
 
 function escapeHtml(value) {
   return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -169,6 +170,30 @@ function loadPractice(root = REPO_ROOT) {
   return { problems: ready, tracks, errors };
 }
 
+function loadPageData(root) {
+  const file = path.join(root, SOURCE_DIR, PAGE_DATA);
+  return fs.existsSync(file) ? JSON.parse(read(file)) : {};
+}
+
+function problemTitle(problem) {
+  const { title } = problem.meta;
+  return problem.page.title || fitTitle([`${title}: Python Practice Problem`, `${title}: Python Practice`, `${title}: Practice`, title]);
+}
+
+function problemDescription(problem) {
+  const { summary, difficulty } = problem.meta;
+  return problem.page.description || fitTitle([`${summary} A ${difficulty} practice problem from the lesson ${problem.lessonTitle}.`, `${summary} A ${difficulty} Python practice problem.`, summary, `${summary.slice(0, summary.lastIndexOf(' ', 158))}…`], 160);
+}
+
+function answerHtml(page) {
+  if (!page.formulas) return '';
+  const rows = (page.symbols || []).map(([symbol, meaning]) => `<tr><td><code>${escapeHtml(symbol)}</code></td><td>${escapeHtml(meaning)}</td></tr>`).join('');
+  return `<h2 id="answer">${escapeHtml(page.heading)}</h2>`
+    + page.formulas.map(item => `<p>${escapeHtml(item.label)}:</p><div class="pr-formula">${code.render(item.formula, 'text', { label: 'formula' })}</div>`).join('')
+    + (page.words ? `<p>${escapeHtml(page.words)}</p>` : '')
+    + (rows ? `<div class="table-wrap pr-symbols"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>${rows}</tbody></table></div>` : '');
+}
+
 function difficultyBadge(difficulty) {
   return `<span class="pr-diff pr-diff-${difficulty}">${DIFFICULTY_LABELS[difficulty]}</span>`;
 }
@@ -190,10 +215,11 @@ function footer() {
   return `<footer class="pr-site-foot"><nav class="footer-links" aria-label="Site">${links}</nav><p>Every problem runs in your browser. Your code and progress stay on this device.</p></footer>`;
 }
 
-function shell({ title, description, href, main, bodyClass, jsonLd, robots }, assets) {
+function shell({ title, description, href, main, bodyClass, jsonLd, robots, trail }, assets) {
   const canonical = ORIGIN + href;
   const image = `${ORIGIN}/og/${CARD}.png`;
-  const ld = jsonLd ? `\n<script type="application/ld+json">${jsonForHtml(jsonLd)}</script>` : '';
+  const blocks = [jsonLd, trail && { '@context': 'https://schema.org', ...breadcrumbJsonLd(trail) }].filter(Boolean);
+  const ld = blocks.map(block => `\n<script type="application/ld+json">${jsonForHtml(block)}</script>`).join('');
   const robotsTag = robots ? `\n<meta name="robots" content="${robots}">` : '';
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -279,8 +305,9 @@ function problemMain(problem, built, assets) {
   const links = [`<a href="${lessonHref(meta.lesson)}">Lesson: ${escapeHtml(problem.lessonTitle)}</a>`];
   if (meta.cheatsheet) links.push(`<a href="/cheatsheets/${meta.cheatsheet}">Cheat sheet</a>`);
   for (const track of tracks) links.push(`<a href="${track.href}">Track: ${escapeHtml(track.title)}</a>`);
-  const head = `<header class="pr-prob-head">${crumbs}<h1>${escapeHtml(meta.title)}</h1><p class="pr-prob-meta">${kindBadge(meta.kind)}${difficultyBadge(meta.difficulty)}<span>${meta.minutes} min</span><span>${checks} checks</span>${meta.kind === 'train' ? `<span>Budget ${meta.budget.steps} steps</span><span>Target: ${escapeHtml(meta.target.metric)} ${escapeHtml(String(meta.target.value))}</span>` : ''}<span class="pr-status pr-status-wide" data-status-for="${meta.id}" aria-label="Not started"></span></p><p class="pr-prob-tags">${tags}</p><p class="pr-prob-links">${links.join('')}</p></header>`;
-  const statement = `<section class="pr-statement" aria-labelledby="statement"><h2 id="statement" class="pr-visually-hidden">Problem</h2>${problem.statementHtml}${meta.kind === 'research' ? citationHtml(meta.paper) : ''}</section>`;
+  const updated = problem.updated ? `<span>Last updated <time datetime="${problem.updated}">${longDate(problem.updated)}</time></span>` : '';
+  const head = `<header class="pr-prob-head">${crumbs}<h1>${escapeHtml(meta.title)}</h1><p class="pr-lede">${escapeHtml(problem.page.answer || meta.summary)}</p><p class="pr-prob-meta">${kindBadge(meta.kind)}${difficultyBadge(meta.difficulty)}<span>${meta.minutes} min</span><span>${checks} checks</span>${updated}${meta.kind === 'train' ? `<span>Budget ${meta.budget.steps} steps</span><span>Target: ${escapeHtml(meta.target.metric)} ${escapeHtml(String(meta.target.value))}</span>` : ''}<span class="pr-status pr-status-wide" data-status-for="${meta.id}" aria-label="Not started"></span></p><p class="pr-prob-tags">${tags}</p><p class="pr-prob-links">${links.join('')}</p></header>`;
+  const statement = `<section class="pr-statement" aria-labelledby="statement"><h2 id="statement" class="pr-visually-hidden">Problem</h2>${answerHtml(problem.page)}${problem.statementHtml}${meta.kind === 'research' ? citationHtml(meta.paper) : ''}</section>`;
   const hints = `<section class="pr-panel pr-hints" aria-labelledby="hints"><div class="pr-panel-head"><h2 id="hints">Hints</h2><span class="pr-panel-count" data-hint-count>${problem.hintsHtml.length} hints</span></div><ol class="pr-hint-list" data-hints></ol><button class="pr-btn" type="button" data-hint-next>Show hint 1 of ${problem.hintsHtml.length}</button></section>`;
   const solution = `<section class="pr-panel pr-solution" aria-labelledby="solution"><div class="pr-panel-head"><h2 id="solution">Solution and notes</h2><span class="pr-lock" data-lock>Locked</span></div><p class="pr-locked-note" data-locked-note>Pass every check with Submit to open the reference solution and the notes.</p><div data-solution hidden></div></section>`;
   const support = problem.files['support.py'] ? `<details class="pr-panel pr-support"><summary>Provided code: support.py</summary><p>Your code and the checks import this module with <code>from support import ...</code>. You do not change it.</p>${code.render(problem.files['support.py'], 'python', { label: 'support.py' })}</details>` : '';
@@ -309,6 +336,7 @@ function problemJsonLd(problem) {
     keywords: problem.meta.tags.join(', '),
     inLanguage: 'en',
     isAccessibleForFree: true,
+    ...(problem.updated ? { dateModified: problem.updated } : {}),
     isBasedOn: { '@type': 'LearningResource', name: problem.lessonTitle, url: `${ORIGIN}${lessonHref(problem.meta.lesson)}` },
     isPartOf: { '@type': 'Course', name: 'AI Engineering from Scratch', url: ORIGIN },
     ...(problem.meta.kind === 'research' ? { citation: { '@type': 'ScholarlyArticle', name: problem.meta.paper.title, author: problem.meta.paper.authors, datePublished: String(problem.meta.paper.year), url: problem.meta.paper.url } } : {}),
@@ -323,7 +351,15 @@ function problemMarkdown(problem) {
   const { meta } = problem;
   const facts = [`Kind: ${KIND_LABELS[meta.kind]}`, `Difficulty: ${DIFFICULTY_LABELS[meta.difficulty]}`, `Time: about ${meta.minutes} minutes`];
   if (meta.kind === 'train') facts.push(`Budget: ${meta.budget.steps} steps`, `Target: ${meta.target.metric} ${meta.target.value}`);
-  const lines = [`# ${meta.title}`, '', `Canonical page: ${ORIGIN}${problem.href}`, '', `${meta.summary}`, '', facts.join(' · '), '', `Taught in the lesson [${problem.lessonTitle}](${ORIGIN}${lessonHref(meta.lesson)}).`, '', problem.files['problem.md'].trim()];
+  const lines = [`# ${meta.title}`, '', `Canonical page: ${ORIGIN}${problem.href}`, '', `${meta.summary}`, '', facts.join(' · '), '', `Taught in the lesson [${problem.lessonTitle}](${ORIGIN}${lessonHref(meta.lesson)}).`];
+  if (problem.updated) lines.push('', `Last updated: ${problem.updated}`);
+  if (problem.page.formulas) {
+    lines.push('', `## ${problem.page.heading}`, '', problem.page.answer);
+    for (const item of problem.page.formulas) lines.push('', `${item.label}:`, '', '```text', item.formula, '```');
+    if (problem.page.words) lines.push('', problem.page.words);
+    if (problem.page.symbols) lines.push('', ...problem.page.symbols.map(([symbol, meaning]) => `- \`${symbol}\`: ${meaning}`));
+  }
+  lines.push('', problem.files['problem.md'].trim());
   if (meta.kind === 'research') lines.push('', `Source paper: ${meta.paper.title}, ${meta.paper.authors}, ${meta.paper.year}, arXiv ${arxivId(meta.paper.url)}.`);
   lines.push('', '## Starter', '', '```python', problem.files['starter.py'].trim(), '```');
   lines.push('', '## Check your answer', '', `Open ${ORIGIN}${problem.href} to run the checks in the browser, or run them in a clone of the repository:`, '', '```bash', `python3 scripts/practice/run.py ${meta.id} my_answer.py`, '```', '', `The checks run in four layers: the examples, properties that any correct answer has, hidden edge cases, and a comparison with reference outputs.`);
@@ -381,9 +417,16 @@ function practiceMap(built) {
   return { lessons };
 }
 
-function buildPractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
+function buildPractice({ root = REPO_ROOT, siteDir = __dirname, dates = () => '' } = {}) {
   const built = loadPractice(root);
   if (built.errors.length) throw new Error(`Practice problems have errors. Run python3 scripts/practice/validate.py for the full report.\n${built.errors.join('\n')}`);
+  const pageData = loadPageData(root);
+  const unknown = Object.keys(pageData).filter(id => !built.problems.some(problem => problem.id === id));
+  if (unknown.length) throw new Error(`${SOURCE_DIR}/${PAGE_DATA} names problems that do not exist: ${unknown.join(', ')}`);
+  for (const problem of built.problems) {
+    problem.page = pageData[problem.id] || {};
+    problem.updated = dates(`${SOURCE_DIR}/${problem.id}`, pageData[problem.id] ? `${SOURCE_DIR}/${PAGE_DATA}` : '');
+  }
   const harness = read(path.join(root, SOURCE_DIR, '_harness', 'practice_check.py'));
   built.harness = harness;
   built.harnessHref = `${BASE}/practice_check.py?v=${sha(harness)}`;
@@ -395,10 +438,10 @@ function buildPractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
     html: shell({ title: 'Practice problems - AI Engineering from Scratch', description: `${built.problems.length} practice problems from the course lessons. Write losses, optimizers, attention, sampling and retrieval code, and check it in your browser.`, href: BASE, main: indexMain(built), bodyClass: 'pr-body', jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Practice problems', itemListElement: built.problems.map((problem, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + problem.href, name: problem.meta.title })) } }, assets),
   }];
   for (const track of built.tracks) {
-    pages.push({ file: `tracks/${track.id}.html`, href: track.href, html: shell({ title: `${track.title} practice track - AI Engineering from Scratch`, description: `${track.summary} ${track.problems.length} practice problems that run in your browser.`, href: track.href, main: trackMain(track, built), bodyClass: 'pr-body' }, assets) });
+    pages.push({ file: `tracks/${track.id}.html`, href: track.href, html: shell({ title: fitTitle([`${track.title} Practice Track: ${track.problems.length} Python Problems`, `${track.title} Practice Track`]), description: `${track.summary} ${track.problems.length} practice problems that run in your browser.`, href: track.href, main: trackMain(track, built), bodyClass: 'pr-body' }, assets) });
   }
   for (const problem of built.problems) {
-    pages.push({ file: `${problem.id}.html`, href: problem.href, html: shell({ title: `${problem.meta.title} - Practice - AI Engineering from Scratch`, description: `${problem.meta.summary} A ${problem.meta.difficulty} practice problem from the lesson ${problem.lessonTitle}.`, href: problem.href, main: problemMain(problem, built, assets), bodyClass: 'pr-body pr-body-problem', jsonLd: problemJsonLd(problem) }, assets) });
+    pages.push({ file: `${problem.id}.html`, href: problem.href, updated: problem.updated, html: shell({ title: problemTitle(problem), description: problemDescription(problem), href: problem.href, main: problemMain(problem, built, assets), bodyClass: 'pr-body pr-body-problem', jsonLd: problemJsonLd(problem), trail: [{ name: 'Practice', href: BASE }, { name: `Phase ${String(problem.phase.number).padStart(2, '0')}`, href: `/phase/${problem.phase.slug}` }, { name: problem.meta.title, href: problem.href }] }, assets) });
   }
   const files = new Map(pages.map(page => [page.file, page.html]));
   files.set('practice_check.py', harness);
@@ -413,8 +456,8 @@ function buildPractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
   return built;
 }
 
-function writePractice({ root = REPO_ROOT, siteDir = __dirname } = {}) {
-  const built = buildPractice({ root, siteDir });
+function writePractice({ root = REPO_ROOT, siteDir = __dirname, dates } = {}) {
+  const built = buildPractice({ root, siteDir, dates });
   const outDir = path.join(siteDir, OUTPUT_DIR);
   const markdownDir = path.join(siteDir, 'agent-pages', OUTPUT_DIR);
   const targets = new Map(Array.from(built.files, ([file, body]) => [path.join(outDir, file), body]).concat(Array.from(built.markdown, ([file, body]) => [path.join(markdownDir, file), body])));

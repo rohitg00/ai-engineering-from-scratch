@@ -7,7 +7,7 @@ const { execFileSync } = require('node:child_process');
 const markdown = require('./lesson-markdown');
 const code = require('./lib/code');
 const { phaseSlug, lessonCleanPath } = require('../lib/hub-routes');
-const { SITE_HEADER } = require('./build-hubs');
+const { SITE_HEADER, breadcrumbJsonLd, fitTitle } = require('./build-hubs');
 const { versionHtml } = require('./version-assets');
 const topicMap = require('./cheatsheet-topics');
 const evidenceCheck = require('./cheatsheet-evidence');
@@ -875,9 +875,10 @@ function indexMain(topics, year, phases) {
   return `<main id="main" class="cs-page cs-index">${head}${sections}${phaseList}${how}<footer class="cs-foot"><p class="cs-stamp"><span>aiengineeringfromscratch.com${BASE}</span><span>${copyLine(year)}</span></p></footer></main>`;
 }
 
-function shell({ title, description, href, card, main, bodyClass, hue = 222 }, assets) {
+function shell({ title, description, href, card, main, bodyClass, hue = 222, trail }, assets) {
   const canonical = ORIGIN + href;
   const image = `${ORIGIN}/og/${card}.png`;
+  const ld = trail ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...breadcrumbJsonLd(trail) }).replace(/&/g, '\\u0026').replace(/</g, '\\u003c').replace(/>/g, '\\u003e')}</script>` : '';
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -904,7 +905,7 @@ function shell({ title, description, href, card, main, bodyClass, hue = 222 }, a
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${FONT_LINK}" rel="stylesheet">
 ${assets.head}
-<script>${THEME_SCRIPT}</script>
+<script>${THEME_SCRIPT}</script>${ld}
 </head>
 <body class="${bodyClass}" style="--h:${hue}">
 <a href="${href}#main" class="skip-link">Skip to content</a>
@@ -1051,7 +1052,7 @@ function buildCheatsheets({ root = REPO_ROOT, siteDir = __dirname, edition } = {
     pages.push({
       file: `${topic.id}.html`,
       href: topic.href,
-      html: shell({ title: `${topic.title} cheat sheet - AI Engineering from Scratch`, description: `${topic.title} cheat sheet. ${plain(topic.subtitle)}`, href: topic.href, card: 'page/home', main: posterMain(topic, year, neighbours), bodyClass: 'cs-body', hue: topic.hue }, assets),
+      html: shell({ title: fitTitle([`${topic.title} cheat sheet - AI Engineering from Scratch`, `${topic.title} cheat sheet | AI Engineering`, `${topic.title} cheat sheet`]), description: `${topic.title} cheat sheet. ${plain(topic.subtitle)}`, href: topic.href, card: 'page/home', main: posterMain(topic, year, neighbours), bodyClass: 'cs-body', hue: topic.hue, trail: [{ name: 'Cheat sheets', href: BASE }, { name: topic.title, href: topic.href }] }, assets),
     });
   });
   return { topics, pages, date, map, search: JSON.stringify(searchIndex(topics)) };

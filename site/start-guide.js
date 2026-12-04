@@ -221,8 +221,8 @@
     return { start: last.lesson, phase: last.phase, name: last.name, known: known, done: true };
   }
 
-  function lessonUrl(path) {
-    return 'lesson?path=' + encodeURIComponent(path);
+  function lessonUrl(path, query) {
+    return (root.AIFSLessonUrl || require('./progress.js').lessonUrl)(path, query);
   }
 
   function nextStep(progress) {

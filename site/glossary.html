@@ -1325,7 +1325,7 @@
             var rawUrl = text(resource.url || resource.href);
             var lessonMatch = !sourceKind && rawUrl.match(/(?:^|\.\.\/|\/)(phases\/[^/?#]+\/[^/?#]+)/);
             var url = lessonMatch
-              ? 'lesson?path=' + encodeURIComponent(lessonMatch[1])
+              ? window.AIFSLessonUrl(lessonMatch[1])
               : safeUrl(rawUrl);
             if (!resourceLabel || !url) return;
             var external = false;

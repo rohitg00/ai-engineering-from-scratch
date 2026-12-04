@@ -68,7 +68,7 @@ For EAGLE-2 tree search, the verifier runs attention with a non-causal mask that
 | Medusa | Extra LM heads on verifier | 0.65-0.75 | 2-3× | ~1B SFT tokens |
 | EAGLE-1 | 1-layer transformer on hidden states | 0.70-0.80 | 2.5-3× | ~60B tokens |
 | EAGLE-2 | EAGLE-1 + dynamic draft tree | 0.80-0.88 | 3-4× | ~60B tokens |
-| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.5-6.5× | ~60-200B tokens |
+| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.0-6.5× | ~60-200B tokens |
 | Lookahead | No draft (Jacobi iteration) | N/A | 1.3-1.6× | None |
 
 The `α` column is the per-token acceptance rate along the accepted path, on chat benchmarks, with a draft trained on matching chat data. It is the upper band. Phase 10 · 25 quotes 0.82 for EAGLE-3 from a different setup, and Phase 17 · 05 plans production rollouts with 0.6 to 0.8 on general chat. Measure `α` on your own traffic before you choose `N`.

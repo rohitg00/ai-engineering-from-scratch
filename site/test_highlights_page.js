@@ -6,6 +6,8 @@ const test = require('node:test');
 const page = require('./highlights-page.js');
 const storeModule = require('./highlights-store.js');
 
+globalThis.AIFSLessonUrl = require('./progress.js').lessonUrl;
+
 const root = path.resolve(__dirname, '..');
 const DAY = 86400000;
 const NOW = new Date(2026, 9, 18, 12, 0, 0).getTime();
@@ -353,14 +355,14 @@ test('the page renders groups, escaped text, open links and badges', () => {
   const links = container.findAll(node => node.tagName === 'A' && node.hasClass('hlp-open'));
   assert.deepEqual(links.map(link => link.getAttribute('href')), [
     'manual-a2a-101.html#hl-m1',
-    'lesson.html?path=phases%2F01-math-foundations%2F01-vectors&lang=en#hl-a1',
-    'lesson.html?path=phases%2F01-math-foundations%2F01-vectors&lang=en#hl-a2',
-    'lesson.html?path=phases%2F14-agent-engineering%2F02-agent-loop&lang=en#hl-b1',
-    'lesson.html?path=phases%2F14-agent-engineering%2F02-agent-loop&lang=en#hl-b2',
+    '/learn/math-foundations/vectors?lang=en#hl-a1',
+    '/learn/math-foundations/vectors?lang=en#hl-a2',
+    '/learn/agent-engineering/agent-loop?lang=en#hl-b1',
+    '/learn/agent-engineering/agent-loop?lang=en#hl-b2',
   ]);
   const title = container.find(node => node.tagName === 'H2' && node.hasClass('hlp-group-title') && node.textContent.includes('img'));
   assert.equal(title.textContent, '<img src=x onerror=alert(1)>');
-  assert.equal(title.children[0].getAttribute('href'), 'lesson.html?path=phases%2F01-math-foundations%2F01-vectors');
+  assert.equal(title.children[0].getAttribute('href'), '/learn/math-foundations/vectors');
   assert.ok(container.textContent.includes('<script>alert(1)</script>'));
   assert.ok(container.textContent.includes('See [diagram] for the dot product.'));
   assert.ok(container.textContent.includes('Originally: See the diagram for the dot product.'));
@@ -440,7 +442,7 @@ test('selection, select all shown, and exports of the selection or of everything
   const markdown = downloads[1];
   assert.equal(markdown.name, 'highlights-2026-10-18.md');
   assert.match(markdown.text, /^# Highlights/);
-  assert.ok(markdown.text.includes('Source: https://example.test/lesson.html?path='));
+  assert.ok(markdown.text.includes('Source: https://example.test/learn/'));
   assert.ok(!markdown.text.includes('A vector is an ordered list'));
   assert.ok(markdown.text.includes('Na\u00efve loops run forever.'));
   assert.ok(!markdown.text.includes('A2A 101'));

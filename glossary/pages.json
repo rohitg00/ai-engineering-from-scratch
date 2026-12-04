@@ -1,0 +1,393 @@
+{
+  "rollback": {
+    "title": "Rollback: What It Is, Definition and Examples",
+    "faq": [
+      {
+        "question": "What does rollback mean in software deployment?",
+        "answer": "In deployment, a rollback means returning a service to the version that ran before the faulty release. On Kubernetes, `kubectl rollout undo` returns a Deployment to its previous revision. Teams retain versioned artifacts and configuration, define triggers such as an error-rate threshold, and verify service health after restoration."
+      },
+      {
+        "question": "What is the difference between a rollback and a roll forward?",
+        "answer": "A rollback returns the system to the old version, while a roll forward ships a new fix on top of the bad release. A code rollback does not automatically reverse database migrations, external side effects, cached outputs, or data written by the bad release."
+      },
+      {
+        "question": "When should you roll back a model or prompt release?",
+        "answer": "Roll back when the new model, prompt, or configuration fails operational, quality, or safety checks. Define the triggers before rollout, for example an error-rate or eval-score threshold. A canary that shows errors at 5% of traffic should trigger a rollback before the other 95% is affected."
+      },
+      {
+        "question": "How do you roll back an AI agent that has already taken actions?",
+        "answer": "Give every consequential action a rollback plan before it runs. The plan can reverse the side effect directly, run a compensating action that neutralizes it, or alert a human and pause the workflow. An action that cannot be undone must say so in its proposal and needs stronger human approval before it commits."
+      },
+      {
+        "question": "What is the difference between a rollback and a checkpoint?",
+        "answer": "A checkpoint is the saved state, and a rollback is the act of returning to it. A checkpoint lets a long-running process resume from a known point. A rollback puts back the previous code, model, prompt, or configuration when a release fails its checks."
+      }
+    ]
+  },
+  "sft-supervised-fine-tuning": {
+    "title": "SFT Meaning: Supervised Fine-Tuning Explained",
+    "faq": [
+      {
+        "question": "What does SFT stand for in AI?",
+        "answer": "SFT stands for supervised fine-tuning. It means training a pretrained model on pairs of inputs and desired outputs so it learns to produce the demonstrated behaviour. It is the usual first stage in turning a base language model into an assistant that answers questions and follows instructions."
+      },
+      {
+        "question": "What is supervised fine-tuning?",
+        "answer": "Supervised fine-tuning trains a pretrained model on example inputs paired with the outputs you want. Each example is formatted with a chat template, and the same next-token training loop used in pre-training runs on it. The loss is computed only on assistant tokens, so the model learns to write answers."
+      },
+      {
+        "question": "What is the difference between SFT and RLHF?",
+        "answer": "SFT learns from demonstrations of the right answer, while RLHF learns from preferences between answers. RLHF normally comes after SFT. SFT is the step that teaches a base model, which only continues text, to answer a question, follow an instruction, or refuse a request."
+      },
+      {
+        "question": "What is the difference between SFT and DPO?",
+        "answer": "SFT trains on pairs of an input and the desired output. DPO, like RLHF, learns from preferences between answers and normally comes after SFT. SFT mostly changes a model's behaviour, not its knowledge, because the facts were learned during pre-training."
+      },
+      {
+        "question": "How much data do you need for SFT?",
+        "answer": "There is no fixed number. Stanford Alpaca used 52,000 instruction and response pairs. Quality matters more than volume: a few tens of thousands of high-quality examples usually beat a million noisy ones, because example quality determines what behaviour is reinforced."
+      },
+      {
+        "question": "Is SFT the same as instruction tuning?",
+        "answer": "Instruction tuning is SFT on instruction and response data, so it is one use of SFT and not a separate method. SFT can adapt many behaviours beyond chat, and the quality of the examples determines what behaviour is reinforced. The training loop is the same next-token loop used in pre-training."
+      }
+    ]
+  },
+  "perplexity": {
+    "title": "What Does Perplexity Mean? Definition for Language Models",
+    "faq": [
+      {
+        "question": "What does perplexity mean?",
+        "answer": "In everyday English, perplexity means confusion. In machine learning, perplexity measures how surprised a language model is by a piece of text. A perplexity of 20 means the model is as unsure as if it chose evenly among 20 tokens at each step. Lower is better."
+      },
+      {
+        "question": "What is perplexity in a language model?",
+        "answer": "Perplexity is the exponential of the average negative log-likelihood per token on a piece of text. It is the standard intrinsic check that a language model has learned the statistics of held-out text. A falling validation perplexity means the model assigns higher probability to text it has not seen."
+      },
+      {
+        "question": "How is perplexity calculated?",
+        "answer": "Sum the negative log-probability of every token in a held-out corpus, divide by the token count, and exponentiate the result. For example, an average of 2.0 nats per token gives `exp(2.0)`, which is about 7.4. Use the same log base for the average and the exponent."
+      },
+      {
+        "question": "What is a good perplexity score?",
+        "answer": "Lower is better, but no single number is good for every model. A perplexity of 1 would mean every token was predicted with certainty, and a perplexity equal to the vocabulary size means the model is guessing uniformly. Compare scores only between models that share a tokenizer and evaluation setup."
+      },
+      {
+        "question": "Why can't you compare perplexity across different tokenizers?",
+        "answer": "Perplexity is an average per token, and the way text splits into tokens differs by tokenizer. Two models with different tokenizers therefore average over different units, so their scores are not comparable. Perplexity is also not comparable across evaluation setups, and it does not directly measure factuality or usefulness."
+      }
+    ]
+  },
+  "token": {
+    "title": "Token Defined: What a Token Is in AI and LLMs",
+    "faq": [
+      {
+        "question": "How many words is one token?",
+        "answer": "There is no fixed ratio. Common words are often one token: \"the\" is one token. Rare or long words split into several: \"unhappiness\" may split into \"un\", \"happi\", and \"ness\". Ratios vary by language, content, and tokenizer, so count with the target model's own tokenizer."
+      },
+      {
+        "question": "What is the difference between a token and a word?",
+        "answer": "A word is a unit of language, and a token is the unit a model's tokenizer produces. Common words are often one token, but rare or long words split into several, and the split differs by tokenizer. Punctuation, spaces, and special boundary markers can also be tokens."
+      },
+      {
+        "question": "Why do LLMs use tokens instead of words?",
+        "answer": "Subword tokens keep the vocabulary manageable, usually 30,000 to 128,000 entries, while still covering any word. Common words stay whole, and rare words break into smaller pieces, so unknown tokens essentially disappear. Character-level splitting avoids unknown tokens too, but makes sequences much longer."
+      },
+      {
+        "question": "How are tokens counted for API pricing?",
+        "answer": "API prices are counted in tokens, not words or characters. Context limits and generation speed are counted the same way. To estimate a cost, count tokens with the target model's own tokenizer or the provider's tools, because character-to-token ratios vary by language, content, and tokenizer."
+      },
+      {
+        "question": "What is a special token?",
+        "answer": "A special token is a token that marks a boundary, such as the start of a turn, and is not text. A tokenizer adds special tokens next to the tokens that stand for words, parts of words, punctuation, and spaces. The linked lesson uses padding, end-of-sequence, and unknown tokens as examples."
+      }
+    ]
+  },
+  "optimizer": {
+    "title": "Optimizer Meaning: What an Optimizer Does in ML",
+    "faq": [
+      {
+        "question": "What does optimizer mean in machine learning?",
+        "answer": "In machine learning, an optimizer is the algorithm that updates a model's weights during training. It takes the gradients of the loss and turns them into parameter updates, deciding how far and in which direction each weight moves. Here the word does not mean a system clean-up tool."
+      },
+      {
+        "question": "What does an optimizer do in a neural network?",
+        "answer": "It turns gradients into weight updates. Plain SGD applies `w = w - lr * gradient`. Momentum adds a running average of past gradients, and Adam also scales each weight's step by a running average of its squared gradients. The optimizer consumes gradients; backpropagation computes them."
+      },
+      {
+        "question": "Which optimizer should I use, Adam or SGD?",
+        "answer": "The linked lesson says Adam works on about 80% of problems with its default settings, and AdamW is the usual default for transformers and LLMs. For CNNs, many practitioners still prefer SGD with momentum. Common starting learning rates are about 0.001 for Adam and 0.01 to 0.1 for SGD."
+      },
+      {
+        "question": "What is the difference between Adam and AdamW?",
+        "answer": "Adam combines a running average of gradients with a running average of squared gradients to adapt each weight's step. AdamW is an Adam variant that decouples weight decay from the gradient-based update: it applies the decay directly to the weights, so the adaptive scaling does not change it."
+      },
+      {
+        "question": "How does the learning rate relate to the optimizer?",
+        "answer": "The learning rate sets the size of each update the optimizer makes. The same model and data can converge quickly, slowly, or not at all depending on the optimizer and its learning rate. Common starting values are about 0.001 for Adam and 0.01 to 0.1 for SGD, paired with a learning rate schedule."
+      }
+    ]
+  },
+  "cuda": {
+    "title": "What Is CUDA? NVIDIA GPU Computing Explained",
+    "faq": [
+      {
+        "question": "What is CUDA used for?",
+        "answer": "CUDA is used to run the matrix arithmetic of a neural network across thousands of GPU cores at once. PyTorch and TensorFlow call CUDA libraries for tensor operations, which is why most model training runs on NVIDIA cards with a compatible CUDA version."
+      },
+      {
+        "question": "Do I need CUDA to run PyTorch?",
+        "answer": "No. Without CUDA, PyTorch code runs on the CPU, which is the usual cause of unexpectedly slow training. To use an NVIDIA GPU you need a CUDA build of PyTorch. A CUDA build bundles its own CUDA runtime, so the installed NVIDIA driver only has to be recent enough for it."
+      },
+      {
+        "question": "Does CUDA work on AMD or Apple GPUs?",
+        "answer": "No. CUDA works only on NVIDIA GPUs. AMD cards use ROCm, and Apple silicon uses the Metal backend, which PyTorch calls MPS. The GPU is the hardware, and CUDA is NVIDIA's software for programming it, so hardware from another vendor uses a different software layer."
+      },
+      {
+        "question": "What is the difference between CUDA and cuDNN?",
+        "answer": "CUDA is NVIDIA's platform and programming model for running general-purpose code on its GPUs. cuDNN is a library built on CUDA that supplies tuned deep learning routines such as convolutions. The GPU setup lesson lists CUDA and cuDNN together in its local install step."
+      },
+      {
+        "question": "How do I check which CUDA version I have?",
+        "answer": "Run `nvidia-smi` to see the GPU, its memory, and the driver. In PyTorch, `torch.version.cuda` shows the CUDA version your PyTorch build expects, and `torch.cuda.is_available()` tells you whether the GPU can be used. The installed driver only has to be recent enough for the CUDA runtime bundled in a CUDA build of PyTorch."
+      }
+    ]
+  },
+  "stochastic-gradient-descent-sgd": {
+    "title": "Stochastic Gradient Descent (SGD): Definition and Formula",
+    "faq": [
+      {
+        "question": "What is stochastic gradient descent?",
+        "answer": "Stochastic gradient descent (SGD) is an optimization algorithm that updates model parameters using the gradient of the loss on one random example or a small minibatch instead of the whole dataset. Each step is noisy but cheap, so SGD makes many quick updates per pass over the data."
+      },
+      {
+        "question": "What is the difference between gradient descent and stochastic gradient descent?",
+        "answer": "Batch gradient descent computes the exact gradient over all the data for each step. Stochastic gradient descent uses a random sample, so each step is a cheaper, noisier estimate. That lets SGD scale to datasets far too large for full-batch gradient descent. In current practice, SGD usually means minibatch SGD."
+      },
+      {
+        "question": "Why is it called stochastic?",
+        "answer": "Stochastic means random. Each gradient comes from a randomly drawn sample of the data, so it is an estimate of the true gradient and not the exact value. The noise is useful as well as costly: it can help the weights escape sharp minima."
+      },
+      {
+        "question": "What is the SGD update formula?",
+        "answer": "The update is `w = w - lr * g`, where `w` is the weights, `lr` is the learning rate, and `g` is the gradient averaged over a minibatch, commonly 32 to 256 examples. With momentum, a velocity term `v = momentum * v + g` replaces `g` and smooths the path."
+      },
+      {
+        "question": "What is the difference between SGD and Adam?",
+        "answer": "SGD applies one learning rate to every weight, while Adam adapts the step for each weight. SGD is the baseline for understanding gradient noise, momentum, batch scaling, and the adaptive optimizers used in modern training. Common starting learning rates are about 0.001 for Adam and 0.01 to 0.1 for SGD."
+      },
+      {
+        "question": "What is minibatch gradient descent?",
+        "answer": "Minibatch gradient descent computes each update from a small random batch of examples, commonly 32 to 256, instead of one example or the whole dataset. It is what people usually mean by SGD today. The gradient is averaged over the minibatch before the weights are updated."
+      }
+    ]
+  },
+  "cnn-convolutional-neural-network": {
+    "title": "What Is a Convolutional Neural Network (CNN)? Definition",
+    "faq": [
+      {
+        "question": "How does a CNN work?",
+        "answer": "A typical CNN repeats convolution, activation, and downsampling, then ends with a small classifier head. Each convolution slides a small filter over the input. Its output size is `floor((H + 2P - K) / S) + 1`: a 32-pixel input with a 3x3 kernel, padding 1, and stride 1 stays at 32."
+      },
+      {
+        "question": "What are CNNs used for?",
+        "answer": "CNNs are used for image classification, detection, and segmentation, especially on small devices. Weight sharing and locality match how images are structured, so CNNs learn well from modest data and run efficiently. Convolutions also work on audio, time series, and other grid-like data."
+      },
+      {
+        "question": "What is the difference between a CNN and a regular neural network?",
+        "answer": "A CNN slides small learned filters over its input, and one filter is reused at every position. Because of that weight sharing, a CNN needs far fewer weights than a fully connected network; LeNet-5 had about 60,000. Weight sharing and locality also match how images are structured."
+      },
+      {
+        "question": "What is the difference between a CNN and a vision transformer?",
+        "answer": "A CNN builds in locality and weight sharing, while a vision transformer splits the image into patches and lets attention relate any patch to any other. Vision transformers tend to need more data or pretraining. CNNs learn well from modest data and remain a strong choice on small devices."
+      },
+      {
+        "question": "What are the layers in a CNN?",
+        "answer": "A typical CNN repeats three kinds of layers: convolution, activation, and downsampling. It ends with a small classifier head. Early layers find edges and textures, and deeper layers combine them into shapes and objects. A convolution with stride 2 halves the output size."
+      }
+    ]
+  },
+  "hyperparameter": {
+    "title": "Hyperparameters: Definition, Examples and How to Tune",
+    "faq": [
+      {
+        "question": "What is the difference between a parameter and a hyperparameter?",
+        "answer": "Parameters are the weights and biases learned by the optimizer. Hyperparameters are the settings you choose that shape that learning, such as the learning rate and batch size. Some hyperparameters are selected before training, while others can be changed during a schedule or at inference time."
+      },
+      {
+        "question": "What are examples of hyperparameters?",
+        "answer": "Typical hyperparameters are the learning rate, batch size, number of layers, dropout rate, and sampling temperature. A search space might set the learning rate from 0.001 to 1.0 and the batch size from 16 to 512. Two runs of the same architecture can differ widely because of these settings alone."
+      },
+      {
+        "question": "How do you tune hyperparameters?",
+        "answer": "Pick a search space, then try combinations with grid search, random search, or Bayesian optimization. Score each run on the validation set and keep the test set untouched until the end. The learning rate usually matters most. Grid search evaluates every combination, so its cost grows exponentially with the number of hyperparameters."
+      },
+      {
+        "question": "Is learning rate a hyperparameter?",
+        "answer": "Yes. The learning rate is a setting you choose, not a value the model learns from data, so it is a hyperparameter. It usually matters most: two runs of the same architecture on the same data can differ widely because of hyperparameters alone."
+      },
+      {
+        "question": "Is temperature a hyperparameter in an LLM?",
+        "answer": "Yes. Sampling temperature is a typical hyperparameter: a setting you choose and not a value the model learns from data. Some hyperparameters are selected before training, while others can be changed during a schedule or at inference time. Temperature is a sampling setting, so it belongs to the second group."
+      }
+    ]
+  },
+  "worktree": {
+    "title": "Git Worktree: What It Is, Commands and Examples",
+    "faq": [
+      {
+        "question": "How do I create a git worktree?",
+        "answer": "Run `git worktree add ../app-login -b feature/login` to create a new directory on a new branch. The new directory is attached to the same repository and has its own files and its own index. Run `git worktree list` to see every worktree of the repository."
+      },
+      {
+        "question": "What is the difference between a worktree and a branch?",
+        "answer": "A branch is a named line of commits, and a worktree is a directory where one branch is checked out. One repository can have several worktrees, each on its own branch or commit, so you can work on several branches at once without stashing."
+      },
+      {
+        "question": "What is the difference between git worktree and git clone?",
+        "answer": "A clone copies the whole repository, while worktrees share one. The worktrees of a repository share one object store but keep separate files and a separate index. That lets you check out several branches side by side without cloning the repository again."
+      },
+      {
+        "question": "How do I remove a git worktree?",
+        "answer": "Run `git worktree remove ../app-login` when the branch is merged, using the path of the worktree you want to remove. Run `git worktree list` first to see all worktrees. A worktree is only a directory where a branch is checked out; the branch itself is a named line of commits."
+      },
+      {
+        "question": "Why do coding agents use worktrees?",
+        "answer": "Separate worktrees let people and agents work concurrently without switching or overwriting one checkout. Four coding agents can each edit their own branch in their own directory at the same time. A worktree isolates checked-out files, not every process, port, cache, database, or secret on the machine."
+      }
+    ]
+  },
+  "checkpoint": {
+    "title": "Checkpoint Definition: Meaning in ML and Workflows",
+    "faq": [
+      {
+        "question": "What is the definition of a checkpoint?",
+        "answer": "A checkpoint is a saved snapshot of state that lets a long-running process resume from a known point instead of starting over. Long-running workflows and training runs use checkpoints to recover from interruption without replaying completed work or losing expensive progress."
+      },
+      {
+        "question": "What is a checkpoint in machine learning?",
+        "answer": "In model training, a checkpoint stores the weights, optimizer state, scheduler state, and current step, so a run can resume after an interruption. A weights-only file is enough for inference but cannot resume training, because the optimizer and scheduler state are missing."
+      },
+      {
+        "question": "What is saved in a model checkpoint?",
+        "answer": "A training checkpoint holds the weights, optimizer state, scheduler state, and current step. To resume exactly, also save the random state and data position. Write to a temporary file in the same directory and rename it, so a crash in the middle of a save never leaves a corrupt file."
+      },
+      {
+        "question": "What is the difference between a checkpoint and a final model?",
+        "answer": "A final model can be a weights-only file. That is enough for inference but cannot resume training, because the optimizer and scheduler state are missing. A training checkpoint also stores that state and the current step, so the run can continue from the point where it stopped."
+      },
+      {
+        "question": "How often should you save a checkpoint?",
+        "answer": "The linked lesson's rule is to save every N steps and also on a wall-clock interval, whichever comes first. Otherwise a long step that crashes wastes a full window of work. Save before a planned shutdown too, and write through a temporary file so a crash during the save leaves no corrupt file."
+      },
+      {
+        "question": "What is the difference between a checkpoint and gradient checkpointing?",
+        "answer": "A checkpoint is saved state that lets a stopped or crashed run resume. Gradient checkpointing saves memory within one training step and cannot resume a crashed run. It keeps only selected forward-pass activations and recomputes the others during backpropagation, trading extra computation for lower memory use."
+      }
+    ]
+  },
+  "orchestration": {
+    "title": "Orchestration Defined: Meaning in AI Agents and Software",
+    "faq": [
+      {
+        "question": "What is the definition of orchestration?",
+        "answer": "Orchestration is the coordination of many separate steps or services so they run in the right order toward one outcome. An orchestrator directs each step centrally. Automation runs a single task without a person, while orchestration coordinates many automated tasks into one process."
+      },
+      {
+        "question": "What does orchestration mean in AI?",
+        "answer": "In AI systems, orchestration is the control logic outside the model. It sequences model calls and tool calls, branches, delegates to other agents, retries failures, pauses for approval, and decides when the work is finished. Reliable agent behavior depends on these explicit workflow decisions."
+      },
+      {
+        "question": "What is agent orchestration?",
+        "answer": "Agent orchestration is the workflow logic that directs one or more agents toward a goal. It encodes stable steps as a workflow or state machine, exposes bounded decisions to the model, and persists transitions before external writes. One agent can be orchestrated through a deterministic workflow; it does not require several agents."
+      },
+      {
+        "question": "What is the difference between orchestration and choreography?",
+        "answer": "An orchestrator directs each step centrally. In choreography, each service reacts to events with no central director. Orchestration keeps the workflow decisions explicit and outside the model, which matters most when tasks have dependencies or consequential side effects. One agent can be orchestrated through a deterministic workflow."
+      },
+      {
+        "question": "What are common agent orchestration patterns?",
+        "answer": "Four patterns recur across agent frameworks: supervisor and workers, swarm or peer-to-peer, hierarchical, and debate. Start with one agent and add topology only when it is not enough. In a supervisor pattern one routing agent dispatches every task, and in a swarm agents hand off directly."
+      }
+    ]
+  },
+  "top-k-sampling": {
+    "title": "Top-K Sampling: What Top K Means in LLMs",
+    "faq": [
+      {
+        "question": "What is top k in an LLM?",
+        "answer": "In an LLM, top k is a sampling setting. The model keeps only the k most likely next tokens, renormalizes their probabilities, and samples from that short list. It cuts off the long tail of unlikely tokens. In retrieval, top k means something else: the k highest-ranked documents returned for a query."
+      },
+      {
+        "question": "What is top-k sampling?",
+        "answer": "Top-k sampling is a decoding method in which the model keeps only the k most likely next tokens, renormalizes their probabilities, and samples from that short list. With four tokens at 0.5, 0.3, 0.15, and 0.05 and k = 2, the first two are rescaled to 0.625 and 0.375."
+      },
+      {
+        "question": "What is the difference between top-k and top-p?",
+        "answer": "Top-k uses a fixed candidate count, while top-p uses a probability-mass threshold whose candidate count changes by step. Top-k always keeps the same number of tokens. Top-p keeps the smallest set of tokens whose cumulative probability exceeds p, so the size of the set changes with the distribution."
+      },
+      {
+        "question": "What is a good value for top k?",
+        "answer": "No single value fits every task. A larger k gives more varied text, and k = 1 is greedy decoding. One of the linked lessons compares top-k = 50 with top-p = 0.95 at temperature 0.8. Evaluate k together with temperature, top-p, and stop settings, and record the complete sampler configuration."
+      },
+      {
+        "question": "How do top k and temperature work together?",
+        "answer": "Temperature reshapes the whole probability distribution, and top-k then truncates it to the k most likely tokens. The surviving probabilities are renormalized before one token is drawn. Evaluate k together with temperature, top-p, and stop settings, and record the complete sampler configuration with the generated results."
+      },
+      {
+        "question": "What happens when top k is 1?",
+        "answer": "With k set to 1, top-k sampling becomes greedy decoding: only the single most likely token survives, so the model always picks it. A larger k gives more varied text, because more candidates stay in the short list that the model samples from."
+      }
+    ]
+  },
+  "swarm": {
+    "title": "What Is a Swarm? Multi-Agent AI Swarms Defined",
+    "faq": [
+      {
+        "question": "What is a swarm in AI?",
+        "answer": "In AI engineering, a swarm usually means a multi-agent system in which LLM agents hand tasks directly to one another. The agents coordinate through local decisions and messages instead of one central controller. The term is used loosely, so check the actual topology and stop rules."
+      },
+      {
+        "question": "What is the difference between a swarm and a supervisor pattern?",
+        "answer": "In a supervisor pattern, one routing agent dispatches every task and specialists never talk to each other. In a swarm, agents hand off directly. Use a swarm when a task splits into many independent pieces, and use a supervisor when the task needs one coherent plan."
+      },
+      {
+        "question": "What is swarm intelligence?",
+        "answer": "Swarm intelligence is the older idea, taken from ant colonies and bird flocks, that the name borrows. In it, a group coordinates through local decisions instead of one central controller, and the overall behaviour emerges from the interactions. Multiple named agents do not guarantee useful specialization or emergent coordination."
+      },
+      {
+        "question": "When should you use a swarm of agents?",
+        "answer": "Use a swarm when a task splits into many independent pieces. Removing the central router cuts hops and lets many independent sub-problems run in parallel. The price is determinism and traceability. Use a supervisor when the task needs one coherent plan."
+      },
+      {
+        "question": "How do agents in a swarm hand off work?",
+        "answer": "Agents read a shared event bus or call handoff tools, pick up work, and write results back. They hand tasks directly to one another, with no routing agent in between. Before you run a swarm, specify state ownership, a handoff limit, and a termination condition."
+      }
+    ]
+  },
+  "vision-transformer-vit": {
+    "title": "What Is ViT? Vision Transformer Explained",
+    "faq": [
+      {
+        "question": "How does a vision transformer work?",
+        "answer": "A vision transformer cuts the image into fixed-size patches and projects each patch to an embedding. In ViT-Base, a convolution with kernel 16 and stride 16 produces 768-dimensional embeddings. A learned class token is prepended, position information is added, and the class token's final output feeds the classifier."
+      },
+      {
+        "question": "What is the difference between ViT and a CNN?",
+        "answer": "A CNN builds in locality and shared filters, while ViT learns relations between patches through attention. ViT usually needs more data or pretraining to match a CNN. Compare a ViT against a suitable visual baseline on the target dataset before you choose it."
+      },
+      {
+        "question": "What is patch size in a vision transformer?",
+        "answer": "Patch size is the side length, in pixels, of the squares a vision transformer cuts the image into. Each patch becomes one token. A 224 by 224 image cut into 16 by 16 patches becomes 196 tokens. Performance and compute depend on patch size and resolution."
+      },
+      {
+        "question": "What is ViT used for?",
+        "answer": "ViT is used for image classification, where the class token's final output feeds a classifier. ViT encoders are also the vision towers inside CLIP and most vision-language models. The architecture provides a sequence-model interface for visual data. ViT is an architecture family, not every transformer that accepts images."
+      },
+      {
+        "question": "Does ViT need more data than a CNN?",
+        "answer": "Usually yes. A CNN builds in locality and shared filters, while ViT has to learn relations between patches through attention, and it usually needs more data or pretraining to match a CNN. Performance also depends on patch size, resolution, pretraining, and inductive biases."
+      }
+    ]
+  }
+}

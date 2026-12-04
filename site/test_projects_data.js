@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { test } = require('node:test');
-const { buildData, loadProject, bundleContent } = require('./build-projects');
+const { buildData, loadProject, bundleContent, writeProjectPages, writeCatalogLinks, projectTitle, projectDescription } = require('./build-projects');
 const GRADER = path.resolve(__dirname, '../scripts/project_test.py');
 
 function write(root, file, value) {
@@ -63,6 +63,68 @@ test('ready metadata preserves author, embeds docs and media, and hashes manifes
   const oldHash = data.projects[0].manifestHash;
   f.meta.summary = 'A changed contract.'; f.save();
   assert.notEqual(buildData({ root: f.root }).projects[0].manifestHash, oldHash);
+});
+
+test('each ready project gets a static page with its own title, description, canonical, heading and lesson links', t => {
+  const f = fixture(t);
+  f.meta.prerequisites = ['Python 3.10+', { title: 'Vectors', path: 'phases/01-math/01-vectors' }, { title: 'Missing lesson', path: 'phases/01-math/99-missing' }];
+  f.meta.prerequisiteProjects = ['sample-project', 'no-such-project'];
+  f.meta.skills = ['offset indexing'];
+  f.save();
+  write(f.root, 'phases/01-math/01-vectors/docs/en.md', '# Vectors and Matrices\n');
+  write(f.root, 'phases/01-math/02-norms/docs/en.md', '# Norms\n');
+  write(f.dir, 'README.md', '# Evidence Index\n\nBuilds on [norms](../../phases/01-math/02-norms/).\n');
+  const site = path.join(f.root, 'site');
+  for (const name of ['project.html', 'projects.html']) fs.copyFileSync(path.join(__dirname, name), path.join(site, name));
+  const data = buildData({ root: f.root, strict: true });
+  assert.deepEqual(data.projects[0].lessons, [
+    { path: 'phases/01-math/01-vectors', href: '/learn/math/vectors', title: 'Vectors' },
+    { path: 'phases/01-math/02-norms', href: '/learn/math/norms', title: 'Norms' },
+  ]);
+  assert.match(data.projects[0].figureVersions['figures/projects/sample-project.js'], /^[a-f0-9]{16}$/);
+  assert.equal(writeProjectPages(data, { root: f.root, siteDir: site, version: false }), 1);
+  const html = fs.readFileSync(path.join(site, 'hubs', 'project', 'sample-project.html'), 'utf8');
+  assert.match(html, /<title>Evidence Index Project - AI Engineering from Scratch<\/title>/);
+  assert.match(html, /<meta name="description" content="Find cited evidence\. A free project with tests for every stage: 4 stages, about 8 hours, in Python\.">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/aiengineeringfromscratch\.com\/projects\/sample-project">/);
+  assert.match(html, /<base href="\/">/);
+  assert.doesNotMatch(html, /noindex|Loading project/);
+  assert.deepEqual(html.match(/<h1\b[^>]*>[^<]*<\/h1>/g), ['<h1>Evidence Index</h1>']);
+  assert.match(html, /<a href="\/">Home<\/a><span>\/<\/span><a href="\/projects">Projects<\/a><span>\/<\/span><span id="pjCrumb" aria-current="page">Evidence Index<\/span>/);
+  assert.match(html, /<li><a href="\/learn\/math\/vectors">Vectors<\/a><\/li><li><a href="\/learn\/math\/norms">Norms<\/a><\/li><li>Python 3\.10\+<\/li>/);
+  assert.doesNotMatch(html, /99-missing|no-such-project/);
+  assert.match(html, /<h2 id="pjOutlineTitle">Evidence Index in 4 stages<\/h2>/);
+  assert.equal((html.match(/<span class="pj-step-n" aria-hidden="true">/g) || []).length, 4);
+  assert.match(html, /<a href="\/projects">All projects<\/a>/);
+  assert.doesNotMatch(html, /href="projects?\.html/);
+  const skip = html.match(/<a href="\/projects\/sample-project#main" class="skip-link" onclick="([^"]+)">/);
+  assert.ok(skip, 'the skip link keeps a static target and takes the current URL when it is used');
+  const skipTarget = search => {
+    const link = { href: '/projects/sample-project#main' };
+    new Function('location', skip[1]).call(link, { pathname: '/projects/sample-project', search });
+    return link.href;
+  };
+  assert.equal(skipTarget('?stage=02-stage'), '/projects/sample-project?stage=02-stage#main');
+  assert.equal(skipTarget(''), '/projects/sample-project#main');
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.equal(graph[0].name, 'Evidence Index');
+  assert.equal(graph[0].hasPart.length, 4);
+  assert.deepEqual(graph[0].isBasedOn.map(item => item.url), ['https://aiengineeringfromscratch.com/learn/math/vectors', 'https://aiengineeringfromscratch.com/learn/math/norms']);
+  assert.deepEqual(graph[1].itemListElement.map(item => item.name), ['Home', 'Projects', 'Evidence Index']);
+
+  const long = { ...data.projects[0], title: 'Document Question Answering With Citations and LangChain', tagline: 'x'.repeat(170) };
+  assert.equal(projectTitle(long), 'Document Question Answering With Citations and LangChain Project');
+  assert.ok(projectTitle({ ...long, title: 'Token Counter and Cost Meter' }).length <= 60);
+  assert.ok(projectDescription(long).length <= 160);
+
+  fs.writeFileSync(path.join(site, 'hubs', 'project', 'removed-project.html'), 'stale');
+  writeProjectPages(data, { root: f.root, siteDir: site, version: false });
+  assert.deepEqual(fs.readdirSync(path.join(site, 'hubs', 'project')), ['sample-project.html']);
+  writeCatalogLinks(data, site);
+  const catalog = fs.readFileSync(path.join(site, 'projects.html'), 'utf8');
+  assert.match(catalog, /<a class="pj-card is-ready" href="\/projects\/sample-project">/);
+  writeCatalogLinks(data, site);
+  assert.equal(fs.readFileSync(path.join(site, 'projects.html'), 'utf8'), catalog);
 });
 
 test('drafts are not promoted, and ready roadmap entries disappear without dropping other plans', t => {

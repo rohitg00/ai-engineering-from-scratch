@@ -54,6 +54,7 @@ on:
       - "assets/**"
       - "ROADMAP.md"
       - "glossary/**"
+      - "compare/**"
       - "site/build.js"
       - "site/**"
       - "scripts/agent-machine/**"
@@ -122,6 +123,7 @@ on:
       - "assets/**"
       - "ROADMAP.md"
       - "glossary/**"
+      - "compare/**"
       - "site/build.js"
       - "site/**"
       - "scripts/agent-machine/**"
@@ -236,6 +238,10 @@ jobs:
         run: node --test site/test_static_preview_routes.js
       - name: clean page URLs and published discovery links stay consistent
         run: node --test site/test_clean_urls.js
+      - name: comparison and how-to pages follow their contract and link to real pages
+        run: node --test site/test_compare.js && node site/build-compare.js --check
+      - name: every sitemap lists only canonical clean URLs
+        run: node --test site/test_sitemap_urls.js
       - name: synced writing keeps full articles and canonical metadata
         run: node --test site/test_portfolio_sync.js site/test_writing_mirror.js site/test_portfolio_cache.js site/test_writing_seo.js
       - name: learning paths links and routes stay valid

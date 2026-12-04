@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const practice = require('./build-practice');
+const { writeHubSitemaps } = require('./build');
 const { lessonCleanPath } = require('../lib/hub-routes');
 
 const root = path.resolve(__dirname, '..');
@@ -352,4 +353,85 @@ test('a solved badge is repainted when a new task version asks for a new pass', 
   });
   assert.equal(page.store.status('rope'), 'attempted');
   assert.equal(page.nodes.status.getAttribute('data-status'), 'attempted');
+});
+
+test('practice titles lead with the task, stay under 60 characters and are unique', () => {
+  const titles = new Set();
+  for (const item of built.pages) {
+    const title = item.html.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+    assert.ok(title.length <= 60, `${item.href}: ${title}`);
+    assert.equal(titles.has(title), false, title);
+    titles.add(title);
+    assert.equal((item.html.match(/<h1[\s>]/g) || []).length, 1, item.href);
+    assert.equal((item.html.match(/<link rel="canonical"/g) || []).length, 1, item.href);
+    const description = item.html.match(/<meta name="description" content="([^"]+)">/)[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    assert.ok(description.length <= 165, `${item.href}: ${description.length}`);
+  }
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'practice', 'pages.json'), 'utf8'));
+  for (const problem of built.problems) {
+    const html = page(problem.href).html;
+    const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+    if (data[problem.id]) assert.equal(title, data[problem.id].title);
+    else assert.ok(title.startsWith(problem.meta.title), title);
+    const lede = html.match(/<\/h1><p class="pr-lede">([^<]+)<\/p>/);
+    assert.ok(lede && lede[1].length > 20, `${problem.id} has no answer line after the heading`);
+  }
+});
+
+test('the Q-learning page states the update rule as one formula and in words above the task', () => {
+  const html = page('/practice/q-learning-update').html;
+  assert.match(html, /<title>Q-Learning Update Rule: /);
+  const rule = html.indexOf('Q(s, a) ← Q(s, a) + α · (r + γ · max over a′ of Q(s′, a′) − Q(s, a))');
+  assert.ok(rule > html.indexOf('</h1>') && rule < html.indexOf('<h2 id="task"'));
+  assert.match(html, /<\/h1><p class="pr-lede">The Q-learning update rule moves one table entry/);
+  assert.match(html, /<p>In words: new value = old value \+ step size × \(target − old value\)\./);
+  assert.match(html, /<td><code>γ<\/code><\/td><td>the discount, from 0 to 1<\/td>/);
+  assert.equal((html.match(/<div class="pr-formula"><div class="cb"/g) || []).length, 2);
+  assert.match(html, /<div class="table-wrap pr-symbols"><table>/);
+  assert.match(fs.readFileSync(path.join(__dirname, 'practice.css'), 'utf8'), /\.pr-formula \.cb pre \{\s*white-space: pre-wrap;\s*overflow-wrap: anywhere;/);
+  assert.deepEqual(practice.checkPractice(built), []);
+  const md = built.markdown.get('q-learning-update.md');
+  assert.match(md, /\n## Q-learning update rule\n/);
+  assert.ok(md.indexOf('```text\nQ(s, a) ← Q(s, a)') < md.indexOf('## Task'));
+});
+
+test('a practice page shows its git date only when the build has one', () => {
+  assert.doesNotMatch(page('/practice/bm25').html, /Last updated|dateModified/);
+  const dated = practice.buildPractice({ dates: (...paths) => (paths.includes('practice/bm25') ? '2026-10-02' : '') });
+  const html = dated.pages.find(item => item.href === '/practice/bm25').html;
+  assert.match(html, /<span>Last updated <time datetime="2026-10-02">2 October 2026<\/time><\/span>/);
+  assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]).dateModified, '2026-10-02');
+  assert.doesNotMatch(dated.pages.find(item => item.href === '/practice/rope').html, /Last updated/);
+  assert.match(dated.markdown.get('bm25.md'), /\nLast updated: 2026-10-02\n/);
+});
+
+function practiceSitemap(t, hubs, latest) {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'aiefs-practice-sitemap-'));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  assert.deepEqual(writeHubSitemaps({ phasePages: [], termPages: [], ...hubs }, temp, latest), ['sitemap-practice.xml']);
+  return fs.readFileSync(path.join(temp, 'sitemap-practice.xml'), 'utf8');
+}
+
+test('the sitemap gives a problem page the date the page shows, counting practice/pages.json', t => {
+  const id = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'practice', 'pages.json'), 'utf8')))[0];
+  const dated = practice.buildPractice({ dates: (...paths) => (paths.includes('practice/pages.json') ? '2026-11-30' : '2026-10-02') });
+  const record = dated.pages.find(item => item.href === `/practice/${id}`);
+  assert.match(record.html, /<time datetime="2026-11-30">/);
+  assert.equal(record.updated, '2026-11-30');
+  const xml = practiceSitemap(t, { practicePages: [record], practice: dated }, () => '2026-10-02');
+  assert.match(xml, new RegExp(`<loc>https://aiengineeringfromscratch\\.com/practice/${id}</loc>\\s*<lastmod>2026-11-30</lastmod>`));
+  assert.equal(page('/practice/bm25').updated, '', 'a build without git dates leaves the date empty');
+  assert.doesNotMatch(practiceSitemap(t, { practicePages: [page('/practice/bm25')], practice: built }), /<lastmod>/);
+});
+
+test('the sitemap dates a track page from the collections file and from each member problem', t => {
+  const track = built.tracks.find(item => item.problems.length > 1);
+  const members = track.problems.map(problem => `practice/${problem.id}/meta.json`);
+  const asked = [];
+  const xml = practiceSitemap(t, { practicePages: [page(track.href)], practice: built }, (...paths) => {
+    asked.push(paths.flat());
+    return paths.flat().includes(members[members.length - 1]) ? '2026-11-20' : '';
+  });
+  assert.deepEqual(asked, [['practice/collections.json'].concat(members)]);
+  assert.match(xml, /<lastmod>2026-11-20<\/lastmod>/);
 });

@@ -28,6 +28,22 @@ function matches(rule, req) {
   });
 }
 
+function conditionParams(rule, req, url) {
+  const params = {};
+  const actual = condition => (condition.type === 'query' ? url.searchParams.get(condition.key) : req.headers[condition.key]);
+  for (const condition of rule.has || []) {
+    const value = actual(condition);
+    if (value == null) return null;
+    if (condition.value === undefined) continue;
+    const insensitive = condition.value.startsWith('(?i)');
+    const source = insensitive ? condition.value.slice(4) : condition.value;
+    const match = String(value).match(new RegExp(condition.type === 'query' ? `^(?:${source})$` : source, insensitive ? 'i' : ''));
+    if (!match) return null;
+    Object.assign(params, match.groups || {});
+  }
+  return (rule.missing || []).some(condition => actual(condition) != null) ? null : params;
+}
+
 function compile(source) {
   const names = [];
   const pattern = source.replace(/:(\w+)\(([^)]+)\)/g, (_, name, body) => { names.push(name); return `(${body})`; }).replace(/\.html$/, '\\.html');
@@ -45,12 +61,13 @@ function createServer() {
       for (const rule of config.redirects || []) {
         const { names, regex } = compile(rule.source);
         const match = url.pathname.match(regex);
-        if (!match || (rule.missing || []).some(condition => url.searchParams.has(condition.key))) continue;
-        const destination = fill(rule.destination, names, match);
+        const params = match && conditionParams(rule, req, url);
+        if (!params) continue;
+        const destination = Object.entries(params).reduce((out, [name, value]) => out.replace(`:${name}`, value), fill(rule.destination, names, match));
         res.writeHead(rule.permanent ? 308 : 307, { Location: destination + url.search });
         return res.end();
       }
-      for (const rule of config.headers) if (new RegExp('^' + rule.source + '$').test(url.pathname)) {
+      for (const rule of config.headers) if (new RegExp('^' + rule.source + '$').test(url.pathname) && conditionParams(rule, req, url)) {
         for (const header of rule.headers) res.setHeader(header.key, header.value);
       }
       let destination = url.pathname;
@@ -58,6 +75,10 @@ function createServer() {
       for (const rule of config.routes) {
         const match = url.pathname.match(new RegExp('^' + rule.src + '$'));
         if (match && (!rule.methods || rule.methods.includes(req.method)) && matches(rule, req)) {
+          if (!rule.dest) {
+            res.writeHead(rule.status || 404, rule.headers || {});
+            return res.end();
+          }
           destination = rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
           routed = true;
           break;

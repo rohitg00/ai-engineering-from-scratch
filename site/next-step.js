@@ -89,7 +89,7 @@
     if (result.path) {
       if (!result.title) result.title = lessonTitle(result.path, start, phases);
       if (!result.minutes) result.minutes = lessonMinutes(result.path, start);
-      result.href = start.lessonUrl ? start.lessonUrl(result.path) : 'lesson?path=' + encodeURIComponent(result.path);
+      result.href = start.lessonUrl(result.path);
     } else {
       if (!result.href) result.href = step.href || START_PAGE;
       result.href = pageHref(result.href);

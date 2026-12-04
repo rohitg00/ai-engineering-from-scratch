@@ -1,0 +1,82 @@
+.cmp-updated {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.cmp-prose > p,
+.cmp-prose > ul,
+.cmp-prose > ol {
+  max-width: 760px;
+}
+
+.cmp-prose > * + p,
+.cmp-prose > * + ul,
+.cmp-prose > * + ol {
+  margin-block-start: 12px;
+}
+
+.cmp-prose ul,
+.cmp-prose ol {
+  padding-inline-start: 1.4em;
+}
+
+.cmp-prose li + li {
+  margin-block-start: 6px;
+}
+
+.cmp-prose h3 {
+  margin-block: 26px 10px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cmp-prose .table-wrap {
+  max-width: 100%;
+  margin-block: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cmp-prose table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.cmp-prose th,
+.cmp-prose td {
+  padding: 8px 10px;
+  border: 1px solid var(--rule-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cmp-prose th,
+.cmp-prose td:first-child {
+  background: var(--bg-surface);
+  font-weight: 700;
+}
+
+.cmp-prose .cb {
+  margin-block: 14px;
+}
+
+.cmp-prose code {
+  overflow-wrap: anywhere;
+}
+
+.cmp-prose pre code {
+  overflow-wrap: normal;
+}
+
+.cmp-page .hub-lessons li > div > p:not(.hub-meta) {
+  max-width: 720px;
+}

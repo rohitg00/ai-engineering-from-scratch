@@ -143,7 +143,7 @@ function certificationHead(entry, trackId) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN },
-          { '@type': 'ListItem', position: 2, name: 'Certifications', item: `${ORIGIN}/certifications.html` },
+          { '@type': 'ListItem', position: 2, name: 'Certifications', item: `${ORIGIN}/certifications` },
           { '@type': 'ListItem', position: 3, name: entry.title, item: canonical },
         ],
       },
@@ -190,7 +190,7 @@ function certificationFallback(entry, trackId) {
     `        <p>This free community study path organizes ${lessons.length} practical lessons in a deliberate order, then connects them to original diagnostics and practice. It does not issue a credential or reproduce protected exam questions.</p>`,
     lessonItems ? `        <h2>Lessons in this path</h2><ol>${lessonItems}</ol>` : '',
     remaining > 0 ? `        <p>${remaining} more lessons continue in the interactive track.</p>` : '',
-    `        <div class="cert-track-hero-actions"><a class="cert-action" href="/certifications.html">All certifications</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">Open interactive track</a></div>`,
+    `        <div class="cert-track-hero-actions"><a class="cert-action" href="/certifications">All certifications</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">Open interactive track</a></div>`,
     '      </div>',
   ].filter(Boolean).join('\n');
 }

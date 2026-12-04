@@ -744,6 +744,8 @@ test('ambiguous exact matches are flagged, and exact-only or no-whole-text searc
 const vm = require('node:vm');
 const StoreModule = require('./highlights-store');
 
+globalThis.AIFSLessonUrl = require('./progress.js').lessonUrl;
+
 const UI_PATH = 'phases/01-math-foundations/04-gradient-descent';
 const STORE_KEY = 'aifs:highlights:v2';
 

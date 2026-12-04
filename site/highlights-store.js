@@ -68,15 +68,13 @@
     return /^manuals\//.test(path) ? 'manual' : 'lesson';
   }
 
-  function urlFor(path) {
+  function urlFor(path, lang) {
     if (kindOf(path) === 'manual') return 'manual-' + path.slice('manuals/'.length) + '.html';
-    return 'lesson.html?path=' + encodeURIComponent(path);
+    return AIFSLessonUrl(path, { lang: lang });
   }
 
   function itemUrl(path, item) {
-    var url = urlFor(path);
-    if (kindOf(path) === 'lesson' && item && item.lang) url += '&lang=' + encodeURIComponent(item.lang);
-    return url + (item && item.id ? '#hl-' + item.id : '');
+    return urlFor(path, item && item.lang) + (item && item.id ? '#hl-' + item.id : '');
   }
 
   function emptyState() {
@@ -267,7 +265,7 @@
       var items = page ? selectedItems(state, selection, paths[i]) : [];
       if (!items.length) continue;
       out.push('## ' + markdownLine(page.title || paths[i]), '');
-      out.push('Source: ' + origin + '/' + page.url, '');
+      out.push('Source: ' + new URL(page.url, origin + '/').href, '');
       for (var j = 0; j < items.length; j++) {
         var item = items[j];
         count++;

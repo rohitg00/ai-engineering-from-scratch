@@ -1,6 +1,6 @@
 # Prefix-Cache Serving — RadixAttention and KV Reuse
 
-> Treat the KV cache as a first-class, reusable resource stored in a radix tree, and scheduling changes with it: instead of FCFS (first-come, first-served) as vLLM schedules, a cache-aware scheduler prioritizes requests with longer shared prefixes — effectively a depth-first radix traversal so hot branches stay resident in HBM. SGLang is the engine that built serving around this idea. On Llama 3.1 8B with ShareGPT-like 1K prompts, SGLang hits ~16,200 tok/s to vLLM's ~12,500, a ~29% edge. On prefix-heavy RAG workloads the advantage reaches 6.4x. On voice-cloning-shaped workloads cache hit rate cleared 86%. Deployed on 400,000+ GPUs in 2026 across xAI, LinkedIn, Cursor, Oracle, GCP, Azure, AWS. The gotcha is that the 6.4x number evaporates when prefix ordering is inconsistent — ordering is the engineer's lever.
+> Treat the KV cache as a first-class, reusable resource stored in a radix tree, and scheduling changes with it: instead of FCFS (first-come, first-served), vLLM's default policy, a cache-aware scheduler prioritizes requests with longer shared prefixes — effectively a depth-first radix traversal so hot branches stay resident in HBM. SGLang is the engine that built serving around this idea. Its paper reports up to 6.4x higher throughput than the 2023 baseline systems across its benchmark tasks, with cache hit rates from 50% to 99%. SGLang's documentation says it runs on more than 400,000 GPUs. The gotcha is that the gain evaporates when prefix ordering is inconsistent — ordering is the engineer's lever.
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, toy radix-tree cache + cache-aware scheduler)
@@ -16,7 +16,7 @@
 
 ## The Problem
 
-Classic serving treats each request's prompt as opaque. Even when 5,000 RAG requests all start with the same 2,000-token system prompt plus same retrieval preamble, vLLM prefills that 2,000-token prefix 5,000 times. The GPU does the same work over and over.
+A serving engine with no prefix cache treats each request's prompt as opaque. Even when 5,000 RAG requests all start with the same 2,000-token system prompt plus same retrieval preamble, it prefills that 2,000-token prefix 5,000 times. The GPU does the same work over and over. That was the state of open-source serving when SGLang was published in 2023. vLLM has had Automatic Prefix Caching since v0.4.0 (March 2024), and current vLLM turns it on by default for models that support it.
 
 The observation: prompts in agentic and RAG workloads share long prefixes almost always. System prompt, tool schemas, few-shot examples, retrieval headers, conversation history — all repeat across requests. If you stored the KV cache for that prefix once and reused it, you would not prefill it again.
 
@@ -52,19 +52,23 @@ FCFS violates both. A request sharing 2,000 tokens sits behind a request sharing
 
 ### Benchmark numbers you should memorize
 
-- Llama 3.1 8B, H100, ShareGPT 1K prompts: SGLang ~16,200 tok/s vs vLLM ~12,500 (~29% edge).
-- Prefix-heavy RAG (same system + same doc, varying question): up to 6.4x on SGLang.
-- Voice cloning workloads: 86.4% prefix-cache hit rate.
-- Production hit rates across SGLang customers: 50-99% depending on prompt discipline.
-- Deployed on 400,000+ GPUs in 2026.
+All but the last come from the SGLang paper (arXiv:2312.07104), which measured against 2023 baseline systems.
+
+- Up to 6.4x higher throughput across the paper's tasks: agent control, logical reasoning, few-shot benchmarks, JSON decoding, RAG pipelines and multi-turn chat.
+- Cache hit rate on those benchmarks: 50% to 99%. Cache-aware scheduling reaches 96% of the optimal hit rate on average.
+- One month serving Chatbot Arena: 52.4% hit rate for LLaVA-NeXT-34B and 74.1% for Vicuna-33B, which cut Vicuna-33B's first-token latency by 1.7x on average.
+- Against current vLLM there is no primary-source figure to memorize. Both engines cache prefixes now, so measure on your own traffic.
+- More than 400,000 GPUs run SGLang, according to its documentation (read December 2026).
 
 ### The ordering gotcha
 
-The 6.4x number relies on consistent prompt-template ordering. If your client constructs prompts as `[system, tools, context, history, question]` in some requests and `[system, context, tools, history, question]` in others, the tree cannot find the shared prefix. What looks like a shared prefix to a human is two distinct sequences to the radix tree.
+A gain of that size relies on consistent prompt-template ordering. If your client constructs prompts as `[system, tools, context, history, question]` in some requests and `[system, context, tools, history, question]` in others, the tree cannot find the shared prefix. What looks like a shared prefix to a human is two distinct sequences to the radix tree.
 
 Engineer's lever: your prompt template is a cache key. Fix the order. Put everything immutable (system, tools, schemas) first. Put retrieval context next. Put user question last. Do not interleave dynamic content into the prefix.
 
-Real case from the research: moving dynamic content out of the cacheable prefix took one deployment from 7% to 74% cache hit rate in one change.
+The paper's ablation shows why this matters: a higher cache hit rate leads to a larger batch size, higher throughput and lower latency (Fig. 8).
+
+One reported case study: ProjectDiscovery wrote that moving dynamic content out of the cacheable prefix took its deployment from a 7% to a 74% cache hit rate in one change. That is the company's own figure for its own traffic, not a measurement made in this course.
 
 ### Where RadixAttention wins and loses
 
@@ -74,17 +78,17 @@ Wins:
 - Chat with long system prompt.
 - Voice / vision workloads with repeated preambles.
 
-Loses (returns to vLLM-level throughput):
+Loses (no shared prefix to reuse):
 - Single-shot generation with unique prompts (code completion, open-ended chat without system prompt).
 - Dynamic prompts where every request interleaves unique content into the prefix.
 
 ### Why this is a scheduler problem, not just a kernel problem
 
-You can implement KV reuse as a kernel trick. SGLang's insight is that reuse only pays if the scheduler keeps the hot branch resident. A naive "reuse if available" policy will churn the cache under mixed load. The radix-tree-indexed scheduler is what turns the kernel trick into a 29% production edge.
+You can implement KV reuse as a kernel trick. SGLang's insight is that reuse only pays if the scheduler keeps the hot branch resident. A naive "reuse if available" policy will churn the cache under mixed load. The radix-tree-indexed scheduler is what turns the kernel trick into a production gain.
 
 ### Interplay with vLLM
 
-The two systems are not strict competitors. In 2026 vLLM added prefix caching (`--enable-prefix-caching`) and a cache-aware router (vLLM Router in Rust). The gap closed but did not fully disappear — SGLang's whole stack is radix-first; vLLM grafted it on. For workloads dominated by prefix reuse, SGLang remains the default. For general-purpose serving without strong prefix patterns, vLLM remains equal or better.
+The two systems are not strict competitors, and both cache prefixes. vLLM added Automatic Prefix Caching in v0.4.0 (March 2024) behind `--enable-prefix-caching`; in current vLLM it is on by default for models that support it (checked against v0.34.0, November 2026; `--no-enable-prefix-caching` turns it off). The designs differ. vLLM hashes each KV block together with everything before it and reuses the longest run of full blocks at the start of a prompt; its default scheduler is first-come, first-served. SGLang indexes the cache as a radix tree. Its default `--schedule-policy` is also `fcfs` (checked against v0.5.23, November 2026); `--schedule-policy lpm` schedules requests by longest shared prefix. For workloads dominated by prefix reuse, test SGLang with `--schedule-policy lpm` first. For general-purpose serving without strong prefix patterns, vLLM is the usual default. Measure both on your own traffic.
 
 ```figure
 roofline
@@ -92,7 +96,7 @@ roofline
 
 ## Use It
 
-`code/main.py` implements a toy radix-tree KV cache plus a scheduler with two policies: FCFS and cache-aware. Runs the same workload through both, reports prefix-cache hit rate and throughput delta. Then runs a "scrambled ordering" workload to show the 6.4x collapse.
+`code/main.py` implements a toy radix-tree KV cache plus a scheduler with two policies: FCFS and cache-aware. Runs the same workload through both, reports prefix-cache hit rate and throughput delta. Then runs a "scrambled ordering" workload to show the gain collapse.
 
 The [Inside an LLM Serving GPU](https://aiengineeringfromscratch.com/inside-an-llm-serving-gpu?workload=shared&shared=4096) machine shows the radix cache on a real L4 run. Four groups each have their own 4,096-token system prompt. The first request of a group computes its prompt. While that prompt stays in the cache, later requests of the group compute only the 128-token question. Switch the radix cache off to see the median first token go from 479 ms to 14,706 ms.
 
@@ -127,4 +131,4 @@ This lesson produces `outputs/skill-radix-scheduler-advisor.md`. Given a workloa
 - [SGLang documentation](https://sgl-project.github.io/) — RadixAttention and scheduling details.
 - [SGLang paper — Efficiently Programming Large Language Models (arXiv:2312.07104)](https://arxiv.org/abs/2312.07104) — the design reference.
 - [LMSYS blog — SGLang with RadixAttention](https://www.lmsys.org/blog/2024-01-17-sglang/) — benchmark numbers and scheduler rationale.
-- [vLLM — Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/) — vLLM's own radix-like implementation, for comparison.
+- [vLLM — Automatic Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/) — vLLM's hash-based implementation (one hash per KV block, chained to its prefix), for comparison.

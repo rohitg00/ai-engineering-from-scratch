@@ -1,6 +1,6 @@
 # Self-Attention from Scratch
 
-> Attention is a lookup table where every word asks "who matters to me?" - and learns the answer.
+> Self-attention lets every token in a sequence look at every other token and decide how much each one matters: every word asks "who matters to me?" and learns the answer. In this lesson you build scaled dot-product and multi-head self-attention from scratch in NumPy, with query, key, and value projections and a causal mask.
 
 **Type:** Build
 **Languages:** Python

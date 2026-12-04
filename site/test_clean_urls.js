@@ -81,12 +81,80 @@ test('build output keeps sitemap, discovery links and HTML identities consistent
   assert.equal(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), sitemap);
 });
 
-test('bare project requests recover through the catalog while selected projects keep their query', () => {
-  const rule = config.redirects.find(rule => rule.source === '/project');
-  assert.deepEqual(rule.missing, [{ type: 'query', key: 'id' }]);
-  assert.equal(rule.destination, '/projects');
-  assert.equal(rule.permanent, false);
-  assert.equal(config.rewrites.find(rule => rule.source === '/project').destination, '/project.html');
+test('bare project requests recover through the catalog while selected projects move to their own page', () => {
+  const id = { type: 'query', key: 'id', value: '(?<id>[a-z0-9][a-z0-9-]*)' };
+  const rules = config.redirects.filter(rule => rule.source === '/project');
+  assert.deepEqual(rules, [
+    { source: '/project', has: [id], destination: '/projects/:id', permanent: true },
+    { source: '/project', missing: [{ type: 'query', key: 'id' }], destination: '/projects', permanent: false },
+  ]);
+  const legacy = config.redirects.findIndex(rule => rule.source === '/project.html');
+  assert.deepEqual(config.redirects[legacy], { source: '/project.html', has: [id], destination: '/projects/:id', permanent: true });
+  assert.ok(legacy < config.redirects.findIndex(rule => rule.source.startsWith('/:page(about|')));
+  assert.deepEqual(config.redirects[legacy + 1], { source: '/project.html', missing: [{ type: 'query', key: 'id' }], destination: '/projects', permanent: true });
+  assert.equal(config.rewrites.find(rule => rule.source === '/project').destination, '/api/not-found');
+  assert.equal(config.rewrites.find(rule => rule.source === '/projects/:id([a-z0-9-]+)').destination, '/hubs/project/:id.html');
+  assert.ok(config.redirects.some(rule => rule.source === '/hubs/project/:id([a-z0-9-]+).html' && rule.destination === '/projects/:id' && rule.permanent));
+  assert.equal(fs.existsSync(path.join(__dirname, 'projects')), false, 'a site/projects directory would sit beside projects.html');
+});
+
+test('each ready project has a static page at /projects/<id> and old query links reach it in one redirect', async t => {
+  const pages = path.join(__dirname, 'hubs', 'project');
+  assert.ok(fs.existsSync(pages), 'run node site/build.js && node site/build-projects.js first');
+  const id = fs.readdirSync(pages).find(name => name.endsWith('.html')).slice(0, -5);
+  const html = fs.readFileSync(path.join(pages, id + '.html'), 'utf8');
+  assert.match(html, new RegExp(`<link rel="canonical" href="https://aiengineeringfromscratch\\.com/projects/${id}">`));
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.doesNotMatch(html, /noindex/);
+  assert.ok(html.match(/<title>([^<]+)<\/title>/)[1].length <= 60);
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.deepEqual(graph.map(node => node['@type']), ['LearningResource', 'BreadcrumbList']);
+  assert.deepEqual(graph[1].itemListElement.map(item => item.item), ['https://aiengineeringfromscratch.com/', 'https://aiengineeringfromscratch.com/projects', `https://aiengineeringfromscratch.com/projects/${id}`]);
+
+  const server = createServer().listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const page = await fetch(`${base}/projects/${id}`);
+  assert.equal(page.status, 200);
+  assert.equal(await page.text(), html);
+  for (const legacy of [`/project?id=${id}`, `/project.html?id=${id}`]) {
+    const response = await fetch(base + legacy, { redirect: 'manual' });
+    assert.equal(response.status, 308, legacy);
+    assert.equal(response.headers.get('location'), `/projects/${id}?id=${id}`);
+  }
+  const stage = await fetch(`${base}/project?id=${id}&stage=one`, { redirect: 'manual' });
+  assert.equal(stage.headers.get('location'), `/projects/${id}?id=${id}&stage=one`);
+  const raw = await fetch(`${base}/hubs/project/${id}.html`, { redirect: 'manual' });
+  assert.equal(raw.status, 308);
+  assert.equal(raw.headers.get('location'), `/projects/${id}`);
+  assert.equal((await fetch(`${base}/projects/no-such-project`)).status, 404);
+  assert.equal((await fetch(`${base}/project?id=no-such-project`)).status, 404);
+  assert.equal((await fetch(`${base}/project?id=Not%20A%20Slug`, { redirect: 'manual' })).status, 404);
+});
+
+test('old section paths redirect to the pages that replaced them', async t => {
+  const server = createServer().listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  for (const [from, status, to] of [
+    ['/learn', 307, '/catalog'],
+    ['/learn/math-foundations', 308, '/phase/math-foundations'],
+    ['/blog', 308, '/blogs'],
+    ['/guides', 308, '/blogs'],
+    ['/blogs.html', 308, '/blogs'],
+    ['/blogs.html?search=mcp', 308, '/blogs?search=mcp'],
+    ['/cheatsheets/index.html', 308, '/cheatsheets'],
+    ['/cheatsheets/index', 308, '/cheatsheets'],
+  ]) {
+    const response = await fetch(base + from, { redirect: 'manual' });
+    assert.equal(response.status, status, from);
+    assert.equal(response.headers.get('location'), to, from);
+  }
+  const lessonRewrite = config.rewrites.find(rule => rule.source.startsWith('/learn/'));
+  assert.equal(lessonRewrite.source, '/learn/:cleanPhase([a-z0-9-]+)/:cleanLesson([a-z0-9-]+)');
+  assert.ok(config.redirects.findIndex(rule => rule.source === '/cheatsheets/index.html') < config.redirects.findIndex(rule => rule.source === '/cheatsheets/:topic([a-z0-9-]+).html'));
 });
 
 test('agent discovery uses clean URLs without changing lesson or project source Markdown', t => {
@@ -166,10 +234,15 @@ test('HTTP redirects preserve selected projects, query encoding and clean-page c
     const query = '?id=dataset-split-auditor&stage=03-split-groups&q=a%26b';
     const response = await fetch(base + '/' + name + query, { redirect: 'manual' });
     assert.equal(response.status, 308, name);
-    const destination = (name === 'index.html' ? '/' : '/' + name.slice(0, -5)) + query;
+    let destination = (name === 'index.html' ? '/' : '/' + name.slice(0, -5)) + query;
+    if (name === 'project.html') destination = '/projects/dataset-split-auditor' + query;
     assert.equal(response.headers.get('location'), destination);
+    if (routeHandles(destination.split('?')[0])) continue;
     assert.equal((await fetch(base + destination)).status, 200, destination);
   }
+  const bareLegacy = await fetch(base + '/project.html', { redirect: 'manual' });
+  assert.equal(bareLegacy.status, 308);
+  assert.equal(bareLegacy.headers.get('location'), '/projects');
   const bare = await fetch(base + '/project', { redirect: 'manual' });
   assert.equal(bare.status, 307);
   assert.equal(bare.headers.get('location'), '/projects');

@@ -1,6 +1,6 @@
 # The Agent Loop: Observe, Think, Act
 
-> Every agent in 2026 is a variant of the ReAct loop from 2022 — Claude Code, Cursor, Devin, Operator included. Reasoning tokens interleave with tool calls and observations until a stop condition fires. Learn this loop cold before touching any framework.
+> The agent loop is the cycle every AI agent runs: the model reads its context, picks a next step, calls a tool, observes the result, and repeats until a stop condition fires. Every agent in 2026 is a variant of this ReAct loop from 2022, Claude Code, Cursor, Devin, and Operator included. Build it in stdlib Python before any framework.
 
 **Type:** Build
 **Languages:** Python (stdlib)

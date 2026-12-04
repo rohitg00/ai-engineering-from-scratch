@@ -6,7 +6,7 @@ const path = require('node:path');
 const markdown = require('./lesson-markdown');
 const code = require('./lib/code');
 const bankLib = require('../scripts/interviews/validate');
-const { SITE_HEADER } = require('./build-hubs');
+const { SITE_HEADER, breadcrumbJsonLd, fitTitle, MAX_LESSON_LINKS } = require('./build-hubs');
 const { versionHtml } = require('./version-assets');
 const { lessonCleanPath } = require('../lib/hub-routes');
 
@@ -21,7 +21,7 @@ const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const HEAD_ASSETS = '<link rel="stylesheet" href="/style.css">\n<link rel="stylesheet" href="/code.css">\n<link rel="stylesheet" href="/interviews.css">';
 const BODY_ASSETS = '<script src="/header.js" defer></script>\n<script src="/code-copy.js" defer></script>\n<script src="/interviews.js" defer></script>';
-const FOOTER_LINKS = [['/interviews', 'Interviews'], ['/practice', 'Practice'], ['/cheatsheets', 'Cheat Sheets'], ['/manuals', 'Manuals'], ['/catalog', 'Catalog'], ['/roadmap', 'Roadmap'], ['/glossary', 'Glossary'], ['/about', 'About']];
+const FOOTER_LINKS = [['/interviews', 'Interviews'], ['/practice', 'Practice'], ['/compare', 'Compare'], ['/how-to', 'How-To Guides'], ['/cheatsheets', 'Cheat Sheets'], ['/manuals', 'Manuals'], ['/catalog', 'Catalog'], ['/roadmap', 'Roadmap'], ['/glossary', 'Glossary'], ['/about', 'About']];
 const ROUND_LABELS = { screen: 'Screen', coding: 'Coding', 'take-home': 'Take-home', 'system-design': 'System design', 'design-review': 'Design review', debugging: 'Debugging', 'ml-depth': 'ML depth', 'ml-breadth': 'ML breadth', behavioral: 'Behavioral', customer: 'Customer' };
 const { KIND_LABELS, LEVELS, SCENARIO_CARD } = bankLib;
 const LEVEL_KEYS = [1, 2, 3, 4];
@@ -119,10 +119,11 @@ function footer() {
   return `<footer class="iv-site-foot"><nav class="footer-links" aria-label="Site">${links}</nav><p>Every answer links to the lesson or the manual section that teaches it. Every number comes from a file in the repository.</p></footer>`;
 }
 
-function shell({ title, description, href, main, jsonLd, type = 'article' }, assets) {
+function shell({ title, description, href, main, jsonLd, type = 'article', trail }, assets) {
   const canonical = ORIGIN + href;
   const image = `${ORIGIN}/og/${CARD}.png`;
-  const ld = jsonLd ? `\n<script type="application/ld+json">${jsonForHtml(jsonLd)}</script>` : '';
+  const blocks = [jsonLd, trail && { '@context': 'https://schema.org', ...breadcrumbJsonLd(trail) }].filter(Boolean);
+  const ld = blocks.map(block => `\n<script type="application/ld+json">${jsonForHtml(block)}</script>`).join('');
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -402,6 +403,18 @@ function apiJson(built) {
   };
 }
 
+function interviewMap(built) {
+  const lessons = {};
+  const ordered = built.items.slice().sort((a, b) => a.data.level - b.data.level || a.data.title.localeCompare(b.data.title, 'en'));
+  for (const item of ordered) {
+    for (const lesson of new Set(item.data.lessons || [])) {
+      const list = lessons[lesson] = lessons[lesson] || [];
+      if (list.length < MAX_LESSON_LINKS) list.push({ id: `${item.card}/${item.id}`, title: item.data.title, href: itemHref(item) });
+    }
+  }
+  return { lessons };
+}
+
 function loadBuilt(root) {
   const bank = bankLib.loadBank(root);
   const problems = bank.errors;
@@ -420,19 +433,22 @@ function buildInterviews({ root = REPO_ROOT, siteDir = __dirname } = {}) {
   const pages = [{
     file: 'index.html',
     href: BASE,
-    html: shell({ title: 'Interview questions and scenarios - AI Engineering from Scratch', description: `${built.questions.length} interview questions and ${built.scenarios.length} measured incident scenarios for AI engineering roles, in ${built.cards.length} cards. Each answer links to the lesson that teaches it.`, href: BASE, type: 'website', main: indexMain(built), jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Interview questions and scenarios', itemListElement: built.items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + itemHref(item), name: item.data.title })) } }, assets),
+    html: shell({ title: fitTitle([`AI Engineer Interview Questions: ${built.questions.length} with Answers (Free)`, `AI Engineer Interview Questions: ${built.questions.length} with Answers`, 'AI Engineer Interview Questions with Answers']), description: `${built.questions.length} interview questions and ${built.scenarios.length} measured incident scenarios for AI engineering roles, in ${built.cards.length} cards. Each answer links to the lesson that teaches it.`, href: BASE, type: 'website', main: indexMain(built), jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Interview questions and scenarios', itemListElement: built.items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + itemHref(item), name: item.data.title })) } }, assets),
   }];
   for (const card of built.cards) {
     const items = built.byCard.get(card.id);
     if (!items.length) continue;
-    pages.push({ file: `${card.id}.html`, href: `${BASE}/${card.id}`, html: shell({ title: `${card.title} interview questions - AI Engineering from Scratch`, description: `${card.summary} ${items.length} items with answers, follow-ups and the lessons that teach them.`, href: `${BASE}/${card.id}`, type: 'website', main: cardMain(card, built), jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: `${card.title} interview questions`, itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + itemHref(item), name: item.data.title })) } }, assets) });
+    pages.push({ file: `${card.id}.html`, href: `${BASE}/${card.id}`, html: shell({ title: fitTitle([`${card.title} interview questions - AI Engineering from Scratch`, `${card.title} interview questions | AI Engineering`, `${card.title} interview questions`]), description: `${card.summary} ${items.length} items with answers, follow-ups and the lessons that teach them.`, href: `${BASE}/${card.id}`, type: 'website', trail: [{ name: 'Interviews', href: BASE }, { name: card.title, href: `${BASE}/${card.id}` }], main: cardMain(card, built), jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: `${card.title} interview questions`, itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + itemHref(item), name: item.data.title })) } }, assets) });
   }
   for (const item of built.items) {
     const card = built.cardMap.get(item.card);
     const main = item.kind === 'scenario' ? scenarioMain(item, built) : questionMain(item, built);
     const lead = item.kind === 'scenario' ? `A level ${item.data.level} incident scenario on ${item.data.system.version}` : `A level ${item.data.level} ${KIND_LABELS[item.data.kind].toLowerCase()} question on ${card.title.toLowerCase()}`;
     const description = `${lead}. ${firstSentence(item.kind === 'scenario' ? item.sections.Situation : item.parsed.preamble)}`.slice(0, 300);
-    pages.push({ file: `${item.card}/${item.id}.html`, href: itemHref(item), html: shell({ title: `${item.data.title} - Interviews - AI Engineering from Scratch`, description, href: itemHref(item), main, jsonLd: questionJsonLd(item, built) }, assets) });
+    const label = item.kind === 'scenario' ? 'Incident Scenario' : 'Interview Question';
+    const title = fitTitle([`${item.data.title} - Interviews - AI Engineering from Scratch`, `${item.data.title} | AI ${label}`, `${item.data.title} | ${label}`, item.data.title]);
+    const trail = [{ name: 'Interviews', href: BASE }, { name: card.title, href: `${BASE}/${card.id}` }, { name: item.data.title, href: itemHref(item) }];
+    pages.push({ file: `${item.card}/${item.id}.html`, href: itemHref(item), html: shell({ title, description, href: itemHref(item), main, jsonLd: questionJsonLd(item, built), trail }, assets) });
   }
   built.pages = pages;
   built.files = new Map(pages.map(page => [page.file, page.html]));
@@ -441,6 +457,7 @@ function buildInterviews({ root = REPO_ROOT, siteDir = __dirname } = {}) {
   for (const item of built.items) markdownPages.push([`${item.card}/${item.id}.md`, itemMarkdown(item, built)]);
   built.markdown = new Map(markdownPages);
   built.api = `${JSON.stringify(apiJson(built))}\n`;
+  built.map = interviewMap(built);
   return built;
 }
 
@@ -551,4 +568,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { buildInterviews, writeInterviews, checkInterviews, searchRecords, interviewSearchRecords, renderCode, renderMarkdown, siteUrl, visibleText, answerText, BASE, API_FILE };
+module.exports = { buildInterviews, writeInterviews, checkInterviews, searchRecords, interviewSearchRecords, interviewMap, renderCode, renderMarkdown, siteUrl, visibleText, answerText, BASE, API_FILE };
