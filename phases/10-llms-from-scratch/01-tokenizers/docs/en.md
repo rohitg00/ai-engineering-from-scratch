@@ -9,7 +9,7 @@
 
 ## Learning Objectives
 
-- Implement BPE, WordPiece, and Unigram tokenization algorithms from scratch and compare their merge strategies
+- Implement BPE tokenization from scratch, write the WordPiece merge rule as an exercise, and compare both with Unigram, which prunes a vocabulary instead of merging
 - Explain how vocabulary size affects model efficiency: too small creates long sequences, too large wastes embedding parameters
 - Analyze tokenization artifacts across languages and code, identifying where specific tokenizers break down
 - Use the tiktoken and sentencepiece libraries to tokenize text and inspect the resulting token IDs
