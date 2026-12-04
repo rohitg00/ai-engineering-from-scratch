@@ -1,6 +1,6 @@
 # Décomposition de la valeur singulière
 
-> Le SVD est le couteau de l'armée suisse de l'algèbre linéaire.
+> La décomposition de valeur singulière (SVD) décrit une matrice en trois éléments plus simples: une rotation ou une réflexion, une échelle non négative le long de chaque axe et une deuxième rotation ou réflexion. C'est le couteau de l'armée suisse de l'algèbre linéaire, et chaque matrice en a une. Dans cette leçon, vous implémentez SVD par itération de puissance, puis l'utilisez pour la compression d'image, la réduction du bruit et le pseudo-inverse.
 
 **Type:** Build
 **Languages:** Python, Julia
