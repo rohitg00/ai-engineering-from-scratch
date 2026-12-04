@@ -251,6 +251,8 @@ serving cost. This is the bridge from AI Engineer to ML Engineer.
 | 2026-12-02 | 01/03 | skipped | Already knows eigenvalues and eigenvectors; optional in this plan |
 | 2026-12-02 | 01/04 | 2/2 | Correct on gradients and chain rule; initially used `3x` for the derivative of `x²`, corrected to `2x` |
 | 2026-12-02 | 01/05 | 2/2 | Built autograd from scratch; correct on graph gradients and `+=` accumulation; used `ln(u)·u'` instead of `u'/u` for `d/dx ln(u)` |
+| 2026-12-03 | 01/06 | 2/2 | Strong on underflow, log-softmax, and `Var(X+Y)`; two corrections — thought a logit vector becomes a PMF by integrating (that is a PDF move, the fix is softmax), and thought `+1000` on every logit would raise the loss (softmax is shift-invariant, only the naive implementation overflows); computed `E[X]=4.5` for a fair die instead of 3.5, caught by the negative-variance check |
+| 2026-12-03 | 01/08 | 2/2 | Computed the `x²` descent steps correctly (`3 → 2.4 → 1.92`) and nailed the Adam step ratio (≈1:1); explained the Adam mechanism as memory rather than the `m/√v` cancellation — clarified Adam ≈ `lr·sign(grad)`, which is why it drifts near the minimum; saw the `lr=0.005 → nan` divergence and momentum escaping the saddle |
 
 ## Review queue
 
