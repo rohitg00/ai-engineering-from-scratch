@@ -1,6 +1,6 @@
 # Espectogramas, escala de mel y características de audio
 
-> Las redes neuronales no consumen bien las formas de onda crudas. Consumen espectrogramas. Consumen espectrogramas mel aún mejor. Cada clasificador de audio, TTS y ASR en 2026 vive o muere por esta sola elección de procesamiento previo.
+> Un espectrograma mel es una imagen del sonido: tiempo en un eje, frecuencia en el otro, con los contenedores de frecuencia espaciados en la escala mel para coincidir con cómo la gente escucha el tono. Los espectrogramas de log-mail son el frontend fijo más común para modelos de voz y audio, aunque algunos modelos aprenden de la forma de onda en bruto en su lugar, por lo que el frontend tiene que coincidir con el modelo que usted alimenta. En esta lección construye el STFT, el banco de filtros mel, las características log-mel y los MFCC desde cero.
 
 **Type:** Build
 **Languages:** Python, TypeScript
