@@ -1,6 +1,6 @@
 # El agente de la trampa: Observa, piensa, actúa
 
-> Cada agente en 2026 es una variante del bucle ReAct de 2022  Claude Code, Cursor, Devin, Operador incluido. Los tokens de razonamiento se entregan con llamadas de herramientas y observaciones hasta que un estado de parada se dispara. Aprenda este bucle frío antes de tocar cualquier marco.
+> El bucle de agente es el ciclo que cada agente de IA ejecuta: el modelo lee su contexto, elige un paso siguiente, llama a una herramienta, observa el resultado y repite hasta que se dispare una condición de parada. Cada agente en 2026 es una variante de este bucle de ReAct de 2022, incluidos Claude Code, Cursor, Devin y Operador. Construíelo en stdlib Python antes de cualquier marco.
 
 **Type:** Build
 **Languages:** Python (stdlib)

@@ -87,7 +87,7 @@ El rastro muestra la primera carrera fallando en la puerta humana, persistencia,
 
 ## Usalo
 
-- **LangGraph** el referente, listo para producción.`create_react_agent`¿ Qué ?`create_supervisor`, o construir su propio gráfico.
+- **LangGraph** el referente, listo para producción.`create_react_agent`(depreciado desde LangGraph 1.0 en favor de `langchain.agents.create_agent`), `create_supervisor`, o construir su propio gráfico.
 - **AutoGen v0.4**(Lección 14)  Modelo alternativo de actores para escenarios de alta competencia.
 - **Claude Agent SDK**(Lección 17)  Arnes administrado con tienda de sesiones integrada.
 - **Custom** cuando necesite un control exacto sobre la forma del estado o el backend del checkpointer.
