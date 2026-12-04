@@ -89,7 +89,7 @@ function markdownText(markdown) {
       .replace(/^\s*(?:>\s*)+/, '')
       .replace(/^\s*#{1,6}\s+/, '')
       .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '')
-      .replace(/(`+)(.*?)\1/g, (_, ticks, code) => code.replace(/([\\*_[\]<>|()!])/g, '\u0000$1'))
+      .replace(/(`+)(.*?)\1/g, (_, ticks, code) => (/^\s*\|/.test(line) ? code.replace(/\\\|/g, '|') : code).replace(/([\\*_[\]<>|()!])/g, '\u0000$1'))
       .replace(/!?\[((?:\\.|[^\]\\])*)\]\((?:\\.|[^)\\])*\)/g, '$1')
       .replace(/(?<![\\\u0000])\|/g, pipe => (/^\s*\|/.test(line) ? '\n' : pipe))
       .replace(/(?<![\\\u0000])\*+(?=\S)|(?<=[^\s\\\u0000])\*+/g, '')

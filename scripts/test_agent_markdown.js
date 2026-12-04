@@ -145,6 +145,9 @@ test('table cells escape pipes inside inline code so a pipeline stays in one col
   assert.ok(body.includes('| `python train.py 2>&1 \\| tee train.log` | Log and show the output |'));
   assert.equal(body.split('\n')[2].split(/(?<!\\)\|/).length, 4);
   assert.ok(body.endsWith('`a | b`'));
+  const rows = Array.from({ length: 10 }, (_, n) => `<tr><td><code>step ${n} 2&gt;&amp;1 | tee step-${n}.log</code></td><td>Writes log file number ${n}</td></tr>`).join('');
+  const table = `<main><table><tr><th>Command</th><th>Effect</th></tr>${rows}</table></main>`;
+  assert.equal(parity(table, htmlToMarkdown(table).body).share, 0);
 });
 
 test('landscape and release listings are filled in before the page becomes Markdown', () => {
