@@ -24,7 +24,7 @@ Gao, Schulman, Hilton (2023) mediram isso diretamente. Treinar um modelo de reco
 
 ### A Lei de Goodhart, feita com precisão
 
-A formulação original de Goodhart: "Quando uma medida se torna um alvo, deixa de ser uma boa medida". Manheim e Garrabrant (2018) distinguem quatro variantes: regressão (espélula finita), extremidade (cauda), causalidade (proxy é a jusante do alvo) e adversária (jogo de agente).
+A declaração habitual da Lei de Goodhart, na redação de Marilyn Strathern de 1997: "Quando uma medida se torna um alvo, deixa de ser uma boa medida". Manheim e Garrabrant (2018) distinguem quatro variantes: regressão (prova finita), extremidade (cauda), causalidade (proxy é a jusante do alvo) e adversária (jogo de agente).
 
 Gao et al. fornecer uma forma funcional para a recompensa dourada.`d = sqrt(KL(pi || pi_init))`E deixe-me`R_gold(d)`Em termos empíricos:
 
