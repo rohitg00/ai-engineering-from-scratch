@@ -87,7 +87,7 @@ The trace shows the first run failing at the human gate, persistence, then resum
 
 ## Use It
 
-- **LangGraph** — the reference, production-ready. Use `create_react_agent`, `create_supervisor`, or build your own graph.
+- **LangGraph** — the reference, production-ready. Use `create_react_agent` (deprecated since LangGraph 1.0 in favor of `langchain.agents.create_agent`), `create_supervisor`, or build your own graph.
 - **AutoGen v0.4** (Lesson 14) — actor model alternative for high-concurrency scenarios.
 - **Claude Agent SDK** (Lesson 17) — managed harness with built-in session store.
 - **Custom** — when you need exact control over state shape or checkpointer backend.
