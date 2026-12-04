@@ -28,9 +28,9 @@ VLLM üç sorunu bir anda çözer. PagedAttention, KV önbelleğinin parçalanma
 
 KV önbelleği .`num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`Llama 3.3 70B için 8192 token, yani BF16'da yaklaşık 1.25 GB bir dizi. Eğer her talebe 8192 slot önceden rezervasyon yaparsanız ancak ortalama talebe sadece 1500 token kullanırsanız, rezervasyon yaptığınız HBM'nin yaklaşık %82'ini harcıyorsunuz. Klasik parti bu harcamaları öder.
 
-PagedAttention, bu fikri OS sanal bellekinden ödünç alır. KV önbelleği dizi başına bitişik değildir. Sıkı boyutlu bloklara (öntemli 16 token) tahsis edilir. Her dizi, mantıklı token konumlarını fiziksel blok kimliklerine harcayacak bir blok tablosuna sahiptir. Bir dizi tahsis edilen blokların ötesinde büyüdüğünde, bir blok daha eklenir. Bitirdiğinde, blokları havuza geri döner.
+PagedAttention, bu fikri OS sanal bellekinden ödünç alır. KV önbelleği dizi başına bitişik değildir. Sıkı boyutlu bloklarda tahsis edilir (vLLM v0.34.0'da öntanımlı 64 token). Her dizi, mantıklı token konumlarını fiziksel blok kimliklerine harcayacak bir blok tablosuna sahiptir. Bir dizi tahsis edilen blokların ötesinde büyüdükçe, bir blok daha eklenir. Bitirdiğinde, blokları havuza geri döner.
 
-Fragmentasyon %60-80%'den (klasik) %4'ten (PagedAttention) aşağıya düşüyor.`--gpu-memory-utilization`(devay 0.9), vLLM'ye yükleme ağırlıkları ve etkinleştirmelerinden sonra KV blokları için ne kadar HBM rezervasyonu yapması gerektiğini söyler.
+Fragmentasyon %60-80%'den (klasik) %4'ten (PagedAttention) aşağıya düşüyor.`--gpu-memory-utilization`VLLM v0.34.0'da, CUDA ve ROCm'de varsayılan olarak etkin olan ve ölçülen serbest bellekten kaydı boyutlandıran genişletilenebilir KV önbelleği ile 1.0'a ve eski tahmin tabanlı boyutlandırma ile 0.92'ye kaydetilmez. Normal genişletilenebilir önbelleğe bağlı durumlarda ayarlanmamış bırakın.
 
 ### Sürekli iterasyon düzeyinde serileme
 

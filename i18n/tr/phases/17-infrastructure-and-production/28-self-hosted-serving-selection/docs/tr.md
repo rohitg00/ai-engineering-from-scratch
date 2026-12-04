@@ -1,6 +1,6 @@
 # Kendine Konutlanan Hizmet Seçimi  Hardware ve ölçekle Eşleşen Motor
 
-> Motor seçimi, bir lider çizelgesi değil, bir donanım, ölçek ve ekosistem fonksiyonu. 2026 yılında dört motor kendi kendine konutlanmış sonuçlara hakim: llama.cpp, Ollama, vLLM, SGLang, TGI bakım modunda geride kalır.**llama.cpp**CPU'da en hızlı  en geniş model desteği, kuantitasyon ve ipleme üzerinde tam kontrol. **Ollama**dev-laptop tek komut yüklemesi, llama.cpp (Go + CGo + HTTP serileşmesi) ile karşılaştırıldığında ~15-30% daha yavaş, prod benzeri yük altında 3x geçiş boşluğu. **TGI entered maintenance mode December 11, 2025** sadece hata düzeltmeleri, ~ 10% daha yavaş ham üretimi, ancak tarihsel olarak en iyi gözlemlebilirlik ve HF ekosistem entegrasyonu. Bu bakım durumu, yeni projeler için riskli uzun vadeli bir bahis yapar  SGLang veya vLLM daha güvenli varsayımlardır. **vLLM**Genel amaçlı üretim öntanımlı  v0.15.1 (Şubat 2026) PyTorch 2.10, RTX Blackwell SM120, H200 optimizasyonu ekler. **SGLang**Bu, bir çok dönüş / önbellek ağırlıklı uzmanı  400.000+ GPU'ların üretimi (xAI, LinkedIn, Cursor, Oracle, GCP, Azure, AWS) için. Hardware kısıtlamaları: CPU-first → llama.cpp. AMD / non-NVIDIA → vLLM en güçlü desteklenen yol (TRT-LLM NVIDIA kilitlenmiştir). 2026 boru hattı modeli: dev = Ollama, staging = llama.cpp, prod = vLLM veya SGLang. Motorlar farklı ağırlık formatlarını alır  llama.cpp ailesi için GGUF, GPU motorları için HF safetensörleri  böylece bir format dönüşümü aşamalar arasında oturabilir.
+> Motor seçimi, bir lider çizelgesi değil, bir donanım, ölçek ve ekosistem fonksiyonu. 2026 yılında dört motor kendi kendine konutlanmış sonuçlara hakim: llama.cpp, Ollama, vLLM, SGLang, TGI bakım modunda geride kalır.**llama.cpp**CPU'da en hızlı  en geniş model desteği, kuantitasyon ve ipleme üzerinde tam kontrol. **Ollama**dev-laptop tek komut yüklemesi; onu prod gibi yük altına sokmadan önce kendi donanımınızda llama.cpp ve vLLM ile karşılaştırın. **TGI entered maintenance mode December 11, 2025** sadece hata düzeltmeleri, ~ 10% daha yavaş ham üretimi, ancak tarihsel olarak en iyi gözlemlebilirlik ve HF ekosistem entegrasyonu. Bu bakım durumu, yeni projeler için riskli uzun vadeli bir bahis yapar  SGLang veya vLLM daha güvenli varsayımlardır. **vLLM**Genel amaçlı üretim standartıdır  sık sık yayınlanır: v0.15.1 (Şubat 2026) RTX Blackwell (SM120) düzeltmeleri ile bir patch sürümü ve v0.34.0 Kasım 2026'da takip edildi. **SGLang**Bu, bir çok dönüş / önbellek ağırlıklı uzmanı  400.000+ GPU'ların üretimi (xAI, LinkedIn, Cursor, Oracle, GCP, Azure, AWS) için. Hardware kısıtlamaları: CPU-first → llama.cpp. AMD / non-NVIDIA → vLLM en güçlü desteklenen yol (TRT-LLM NVIDIA kilitlenmiştir). 2026 boru hattı modeli: dev = Ollama, staging = llama.cpp, prod = vLLM veya SGLang. Motorlar farklı ağırlık formatlarını alır  llama.cpp ailesi için GGUF, GPU motorları için HF safetensörleri  böylece bir format dönüşümü aşamalar arasında oturabilir.
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, engine-decision tree walker)
@@ -27,9 +27,9 @@ Ekibiniz yeni bir kendi kendine düzenlenen LLM projesine başlıyor. Bir mühen
 | Engine | Best for | Notes |
 |--------|----------|-------|
 | **llama.cpp** | CPU / edge / minimal deps / widest model support | Fastest on CPU, full control |
-| **Ollama** | Dev laptops, single user, one-command install | 15-30% slower than llama.cpp; 3x prod throughput gap |
+| **Ollama** | Dev laptops, single user, one-command install | Built for one machine; benchmark before prod-like load |
 | **TGI** | HF ecosystem, regulated industries | **Maintenance mode Dec 11, 2025** |
-| **vLLM** | General-purpose production, 100+ users | Broad production default; v0.15.1 Feb 2026 |
+| **vLLM** | General-purpose production, 100+ users | Broad production default; v0.34.0 Nov 2026 |
 | **SGLang** | Agentic multi-turn, prefix-heavy workloads | 400,000+ GPUs in production |
 
 ### Hardware-first karar
@@ -42,7 +42,7 @@ Ekibiniz yeni bir kendi kendine düzenlenen LLM projesine başlıyor. Bir mühen
 
 **NVIDIA Blackwell (B200 / GB200)**→ TRT-LLM, geçiş lideridir (Fase 17 · 07). vLLM ve SGLang yakından takip eder.
 
-**Apple Silicon (M-series)**Ollama bunu sarıyor.
+**Apple Silicon (M-series)**Ollama bunu sarar. vLLM'in hızlı başlatması da vLLM-Metal üzerinden macOS yolunu listeler.
 
 ### İkinci ölçekli karar
 
@@ -87,9 +87,9 @@ Ollama dev için harika. Paylaşılan üretim için iyi değildir: Git HTTP seri
 ### Hatırlamalısın numaralar
 
 - TGI bakım modusu: 11 Aralık 2025.
-- vLLM v0.15.1: Şubat 2026; PyTorch 2.10; Blackwell SM120 desteği.
+- vLLM v0.15.1: Şubat 2026, RTX Blackwell (SM120) düzeltmeler. v0.34.0: Kasım 2026.
 - SGLang üretim izleri: 400.000+ GPU.
-- Ollama geçiş boşluğu vs llama.cpp: 15-30% daha yavaş; 3x daha düşük yük.
+- Ollama throughput ile llama.cpp veya vLLM: birincil kaynak rakamı yok; donanımınızda ölçün.
 
 ```figure
 data-parallel
