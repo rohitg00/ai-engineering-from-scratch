@@ -1,6 +1,6 @@
 # Control gradual y recomputada de activación
 
-> Backprop mantiene cada activación intermedia. En parámetros 70B y 128K contexto que es 3 TB de activaciones por rango.
+> El control gradual es una técnica de entrenamiento que ahorra memoria manteniendo solo algunas activaciones intermedias durante el pase hacia adelante y recalcuando el resto durante la propagación hacia atrás. En esta lección lo construye en NumPy, con un modelo de costo y un estimador de memoria, y descubre qué segmentos valen la pena recalcular. El retroprop mantiene cada activación intermedia. En parámetros 70B y contexto 128K que es 3 TB de activaciones por rango. Control de puntos de venta FLOPs para la memoria: recomputar en lugar de guardar. La pregunta es qué segmentos dejar, y la respuesta no es "todos ellos".
 
 **Type:** Build
 **Languages:** Python (with numpy, optional torch)
