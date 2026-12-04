@@ -175,12 +175,59 @@ function certificationHead(entry, trackId) {
   ].join('\n');
 }
 
+function trackLessonHref(lesson, trackId) {
+  const params = new URLSearchParams();
+  params.set('path', lesson.path);
+  params.set(
+    /^certifications\/[a-z0-9][a-z0-9-]*\/lessons\//.test(lesson.path) ? 'track' : 'fromTrack',
+    trackId
+  );
+  return `/lesson?${params.toString()}`;
+}
+
+function fillMount(html, id, content) {
+  if (!content) return html;
+  return html.replace(new RegExp(`(<div\\b[^>]*\\bid="${id}"[^>]*>)</div>`), function (_, open) {
+    return `${open}${content}</div>`;
+  });
+}
+
+function domainsHtml(entry) {
+  const domains = Array.isArray(entry.domains) ? entry.domains : [];
+  return domains.map(function (domain) {
+    const objectives = Array.isArray(domain.objectives) ? domain.objectives : [];
+    const weight = domain.weight != null ? `${domain.weight}%` : 'Core';
+    return `<h3>${escapeHtml(domain.name || domain.id)} (${escapeHtml(weight)})</h3>${objectives.length ? `<ul>${objectives.map(function (objective) { return `<li>${escapeHtml(objective)}</li>`; }).join('')}</ul>` : ''}`;
+  }).join('');
+}
+
+function assessmentsHtml(entry) {
+  const assessments = Array.isArray(entry.assessments) ? entry.assessments : [];
+  return assessments.map(function (assessment) {
+    const facts = [assessment.kind, assessment.questionCount ? `${assessment.questionCount} questions` : '', assessment.timeLimitMinutes ? `${assessment.timeLimitMinutes} minutes` : ''].filter(Boolean).join(' · ');
+    const href = `/assessment?id=${encodeURIComponent(assessment.id)}`;
+    return `<h3><a href="${escapeHtml(href)}">${escapeHtml(assessment.title || 'Practice assessment')}</a></h3>${facts ? `<p>${escapeHtml(facts)}</p>` : ''}${assessment.summary ? `<p>${escapeHtml(assessment.summary)}</p>` : ''}`;
+  }).join('');
+}
+
+function studyPlansHtml(entry) {
+  const plans = Array.isArray(entry.studyPlans) ? entry.studyPlans : [];
+  return plans.map(function (plan) {
+    const facts = [plan.durationDays ? `${plan.durationDays} days` : '', plan.hoursPerWeek ? `${plan.hoursPerWeek} hours per week` : ''].filter(Boolean).join(' · ');
+    const milestones = Array.isArray(plan.milestones) ? plan.milestones : [];
+    return `<h3>${escapeHtml(plan.label || plan.id || 'Study plan')}</h3>${facts ? `<p>${escapeHtml(facts)}</p>` : ''}${milestones.length ? `<ul>${milestones.map(function (step) { return `<li>${escapeHtml(step)}</li>`; }).join('')}</ul>` : ''}`;
+  }).join('');
+}
+
 function certificationMarkdown(entry, trackId, html) {
   const lessons = trackLessons(entry);
   const footer = `[All certifications](${ORIGIN}/certifications) | [Curriculum index](${ORIGIN}/llms.txt)`;
-  const page = documentMarkdown(html, canonicalForTrack(trackId), { title: entry.title }).replace(/\n\[Curriculum index\]\([^)]*\)\n$/, '');
+  let filled = fillMount(html, 'trackDomains', domainsHtml(entry));
+  filled = fillMount(filled, 'trackAssessments', assessmentsHtml(entry));
+  filled = fillMount(filled, 'trackStudyPlans', studyPlansHtml(entry));
+  const page = documentMarkdown(filled, canonicalForTrack(trackId), { title: entry.title }).replace(/\n\[Curriculum index\]\([^)]*\)\n$/, '');
   const list = lessons.map(function (lesson, index) {
-    return `${index + 1}. [${lesson.title}](${lesson.canonicalUrl || `${ORIGIN}/lesson?path=${encodeURIComponent(lesson.path)}`})`;
+    return `${index + 1}. [${lesson.title}](${ORIGIN}${trackLessonHref(lesson, trackId)})`;
   });
   return withMarkdownDirective([page, ...(list.length ? ['## All lessons in this path', '', ...list, ''] : []), footer, ''].join('\n'));
 }
@@ -189,13 +236,7 @@ function certificationFallback(entry, trackId) {
   const lessons = trackLessons(entry);
   const visibleLessons = lessons.slice(0, 12);
   const lessonItems = visibleLessons.map(function (lesson) {
-    const params = new URLSearchParams();
-    params.set('path', lesson.path);
-    params.set(
-      /^certifications\/[a-z0-9][a-z0-9-]*\/lessons\//.test(lesson.path) ? 'track' : 'fromTrack',
-      trackId
-    );
-    const href = `/lesson?${params.toString()}`;
+    const href = trackLessonHref(lesson, trackId);
     return `<li><a href="${escapeHtml(href)}">${escapeHtml(lesson.title)}</a></li>`;
   }).join('');
   const remaining = lessons.length - visibleLessons.length;

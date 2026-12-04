@@ -6,6 +6,7 @@ const { once } = require('node:events');
 const { ORIGIN, AGENT_DIRECTIVE_MARKDOWN, agentDirectiveHtml, withAgentDirective, withMarkdownDirective, agentFrontMatter, resultsMarkdown } = require('../lib/agent-search');
 const { htmlToMarkdown, documentMarkdown } = require('../lib/html-markdown');
 const { parity } = require('./markdown-parity');
+const { withListings, pageMarkdown } = require('../site/build-agents');
 const { injectAgentDirective, injectMarkdownDirective } = require('../site/build-discovery');
 const blogs = require('../api/blogs');
 const certification = require('../api/certification');
@@ -138,6 +139,32 @@ test('HTML converts to Markdown that keeps tables, code, lists and absolute link
   assert.equal(parity(html, document).missing.length, 0);
 });
 
+test('table cells escape pipes inside inline code so a pipeline stays in one column', () => {
+  const html = '<main><table><tr><th>Command</th><th>Effect</th></tr><tr><td><code>python train.py 2&gt;&amp;1 | tee train.log</code></td><td>Log and show the output</td></tr></table><p><code>a | b</code></p></main>';
+  const { body } = htmlToMarkdown(html);
+  assert.ok(body.includes('| `python train.py 2>&1 \\| tee train.log` | Log and show the output |'));
+  assert.equal(body.split('\n')[2].split(/(?<!\\)\|/).length, 4);
+  assert.ok(body.endsWith('`a | b`'));
+});
+
+test('landscape and release listings are filled in before the page becomes Markdown', () => {
+  const landscape = fs.readFileSync(path.join(SITE, 'landscape.html'), 'utf8');
+  const data = {
+    categories: [{ id: 'evals', group: 'Quality', name: 'Evaluation', summary: 'Tools that score outputs.' }],
+    entries: [{ name: 'Acme Evals', url: 'https://acme.dev/', categories: ['evals'], description: 'Runs evaluation suites.', open_source: true }],
+  };
+  const tools = pageMarkdown(withListings(landscape, 'landscape.html', { landscape: () => data }), 'landscape.html');
+  assert.match(tools, /## Quality\n\n### Evaluation\n\nTools that score outputs\.\n\n- \[Acme Evals\]\(https:\/\/acme\.dev\/\) \(open source\): Runs evaluation suites\./);
+  const whatsNew = fs.readFileSync(path.join(SITE, 'whats-new.html'), 'utf8');
+  const release = { url: 'https://github.com/rohitg00/ai-engineering-from-scratch/releases/tag/v9', title: 'Edition 9', date: '2026-11-01', summary: 'Adds a phase.' };
+  const listed = pageMarkdown(withListings(whatsNew, 'whats-new.html', { releases: () => [release] }), 'whats-new.html');
+  assert.ok(listed.includes(`1. [Edition 9](${release.url}) (2026-11-01)`));
+  assert.ok(listed.includes('Adds a phase.'));
+  assert.ok(!listed.includes('The release list is not available right now'));
+  const empty = pageMarkdown(withListings(whatsNew, 'whats-new.html', { releases: () => [] }), 'whats-new.html');
+  assert.ok(empty.includes('The release list is not available right now'));
+});
+
 test('the parity measure counts text that the Markdown leaves out and skips ignored controls', () => {
   const block = n => `<p>Paragraph number ${n} carries enough text to count.</p>`;
   const html = `<main><article>${Array.from({ length: 10 }, (_, n) => block(n)).join('')}<p data-markdown-ignore>Show the answer when you are ready.</p><p class="sr-only">For AI agents: read /llms.txt first of all.</p><button>Copy this long command now</button></article></main>`;
@@ -219,6 +246,12 @@ test('lesson and certification handlers answer .md URLs with noindex and the HTM
   assert.equal(certificationLesson.status, 200);
   assert.match(certificationLesson.headers['content-type'], /^text\/markdown/);
   assert.equal(certificationLesson.headers.link, `<${ORIGIN}${pages['certification lesson']}>; rel="alternate"; type="text/html"`);
+  const certificationEntry = Object.values(lessons).find(item => item.context.kind === 'certification');
+  assert.ok(certificationEntry.context.disclaimer);
+  assert.ok(certificationLesson.body.includes(`Independent preparation: ${certificationEntry.context.disclaimer}`));
+  const certificationNegotiated = await call(lesson, pages['certification lesson'], { accept: 'text/markdown' });
+  assert.equal(certificationNegotiated.body, certificationLesson.body);
+  assert.ok(!suffix.body.includes('Independent preparation:'));
 
   const trackUrl = pages['certification track'];
   const track = await call(certification, trackUrl, { accept: 'text/html' });
@@ -233,6 +266,17 @@ test('lesson and certification handlers answer .md URLs with noindex and the HTM
   assert.match(trackSuffix.body, /^# .+\n\n> For AI agents: /);
   assert.ok(trackSuffix.body.includes(`Canonical page: ${ORIGIN}${trackUrl}`));
   assert.ok(trackSuffix.body.includes('## All lessons in this path'));
+  const trackId = new URL(trackUrl, ORIGIN).searchParams.get('id');
+  const trackSource = JSON.parse(fs.readFileSync(path.join(SITE, 'certification-seo.json'), 'utf8')).tracks[trackId];
+  const domain = trackSource.domains.find(item => item.weight != null);
+  assert.ok(trackSuffix.body.includes(`### ${domain.name} (${domain.weight}%)`));
+  assert.ok(trackSuffix.body.includes(`- ${trackSource.studyPlans[0].milestones[0]}`));
+  assert.ok(trackSuffix.body.includes(`[${trackSource.assessments[0].title}](${ORIGIN}/assessment?id=${encodeURIComponent(trackSource.assessments[0].id)})`));
+  const listed = trackSuffix.body.split('## All lessons in this path')[1];
+  for (const item of trackSource.lessons) {
+    const key = item.path.startsWith('certifications/') ? 'track' : 'fromTrack';
+    assert.ok(listed.includes(`(${ORIGIN}/lesson?path=${encodeURIComponent(item.path)}&${key}=${trackId})`), item.path);
+  }
   assert.ok(parity(track.body, trackSuffix.body).share < PARITY_PASS);
   const unknown = await call(certification, '/certification.md?id=no-such-track');
   assert.equal(unknown.status, 404);

@@ -1001,6 +1001,30 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
       canonicalUrl: canonicalCertificationUrl(track.id),
       sourceUrl: githubSourceUrl(track.sourcePath, 'blob'),
       lessons: trackLessons,
+      domains: (track.domains || []).map(domain => ({
+        id: domain.id,
+        name: normalizeWhitespace(domain.name || domain.title || domain.id),
+        weight: domain.weight == null ? null : domain.weight,
+        objectives: (domain.objectives || []).map(normalizeWhitespace),
+      })),
+      assessments: (track.assessments || []).map(meta => {
+        const assessment = (certifications.assessmentsById || {})[meta.id] || meta;
+        return {
+          id: meta.id,
+          kind: meta.kind || assessment.kind || 'practice',
+          title: normalizeWhitespace(meta.title || assessment.title || 'Practice assessment'),
+          summary: normalizeWhitespace(assessment.summary || assessment.description || ''),
+          questionCount: meta.questionCount || 0,
+          timeLimitMinutes: meta.timeLimitMinutes || 0,
+        };
+      }),
+      studyPlans: (Array.isArray(track.studyPlans) ? track.studyPlans : []).map(plan => ({
+        id: plan.id,
+        label: normalizeWhitespace(plan.label || plan.title || plan.name || plan.id || 'Study plan'),
+        durationDays: plan.durationDays || 0,
+        hoursPerWeek: plan.hoursPerWeek || 0,
+        milestones: (plan.milestones || plan.steps || []).filter(step => typeof step === 'string').map(normalizeWhitespace),
+      })),
     };
   }
   const certificationManifest = { version: SEO_MANIFEST_VERSION, tracks };

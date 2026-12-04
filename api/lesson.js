@@ -200,8 +200,13 @@ function absoluteLinks(markdown, lessonPath) {
   }).join('\n');
 }
 
-function servedMarkdown(markdown, lessonPath, page, context) {
-  const lines = [AGENT_DIRECTIVE_MARKDOWN, '', `${context}  `, `Canonical page: ${page.canonical}`];
+function certificationDisclaimer(entry) {
+  const context = entry && entry.context;
+  return context && context.kind === 'certification' && typeof context.disclaimer === 'string' ? context.disclaimer.trim() : '';
+}
+
+function servedMarkdown(markdown, lessonPath, page, context, disclaimer = '') {
+  const lines = [AGENT_DIRECTIVE_MARKDOWN, '', `${context}  `, ...(disclaimer ? [`Independent preparation: ${disclaimer}  `] : []), `Canonical page: ${page.canonical}`];
   return withMarkdownDirective(absoluteLinks(markdown, lessonPath)).replace(AGENT_DIRECTIVE_MARKDOWN, lines.join('\n'));
 }
 
@@ -434,7 +439,7 @@ function lessonFallback(entry, lessonPath, contextParams, page, body) {
   if (next) links.push(`<a class="lesson-nav-btn next" href="${lessonHref(next, contextParams)}"><span class="nav-label">Next &rarr;</span><span class="nav-title">${escapeHtml(next.title)}</span></a>`);
   const excerpt = entry.excerpt || entry.description;
   const certification = entry.context && entry.context.kind === 'certification';
-  const disclaimer = certification ? entry.context.disclaimer : '';
+  const disclaimer = certificationDisclaimer(entry);
   const summary = body ? [body.html] : [
     `          <h1>${escapeHtml(heading)}</h1>`,
     excerpt ? `          <p class="motto">${escapeHtml(excerpt)}</p>` : '',
@@ -684,7 +689,7 @@ function createHandler(options) {
           res.setHeader('Vary', 'Accept, Accept-Encoding');
           res.setHeader('Content-Language', servedLang);
           if (suffix) res.setHeader('Link', `<${page.canonical}>; rel="alternate"; type="text/html"`);
-          send(res, method, 200, servedMarkdown(markdown, lessonPath, page, contextLabel(entry.context)), cacheControl, 'text/markdown');
+          send(res, method, 200, servedMarkdown(markdown, lessonPath, page, contextLabel(entry.context), certificationDisclaimer(entry)), cacheControl, 'text/markdown');
           return;
         }
         if (markdownRequested && (suffix || !quality(accept, 'text/html'))) {

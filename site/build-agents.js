@@ -3,9 +3,63 @@ const path = require('node:path');
 const { ORIGIN, PAGES } = require('../lib/agent-content');
 const { agentFrontMatter } = require('../lib/agent-search');
 const { htmlToMarkdown } = require('../lib/html-markdown');
+const { loadLandscape, publicData } = require('./build-landscape');
 
 const ROOT = path.join(__dirname, '..');
 const REPO = 'https://github.com/rohitg00/ai-engineering-from-scratch';
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+}
+
+function landscapeHtml(data) {
+  let html = '';
+  let group = null;
+  for (const category of data.categories) {
+    const entries = data.entries.filter(entry => (entry.categories || [entry.category]).includes(category.id));
+    if (!entries.length) continue;
+    if (category.group !== group) {
+      group = category.group;
+      html += `<h2>${escapeHtml(group)}</h2>`;
+    }
+    const items = entries.map(entry => {
+      const license = entry.open_source ? 'open source' : 'closed source';
+      return `<li><a href="${escapeHtml(entry.url)}">${escapeHtml(entry.name)}</a> (${license}): ${escapeHtml(entry.description)}</li>`;
+    }).join('');
+    html += `<h3>${escapeHtml(category.name)}</h3><p>${escapeHtml(category.summary)}</p><ul>${items}</ul>`;
+  }
+  return html;
+}
+
+function releasesHtml(releases) {
+  return releases.filter(release => release && /^https:\/\/github\.com\//.test(release.url || '')).map(release =>
+    `<li><a href="${escapeHtml(release.url)}">${escapeHtml(release.title)}</a> (${escapeHtml(release.date)})${release.summary ? `<p>${escapeHtml(release.summary)}</p>` : ''}</li>`
+  ).join('');
+}
+
+function readReleases() {
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'releases.json'), 'utf8'));
+    return Array.isArray(data.releases) ? data.releases : [];
+  } catch {
+    return [];
+  }
+}
+
+function withListings(html, filename, { landscape = () => publicData(loadLandscape()), releases = readReleases } = {}) {
+  if (filename === 'landscape.html') {
+    const listing = landscapeHtml(landscape());
+    return listing ? html.replace(/(<div\b[^>]*\bid="landscapeGrid"[^>]*>)<\/div>/, (_, open) => `${open}${listing}</div>`) : html;
+  }
+  if (filename === 'whats-new.html') {
+    const listing = releasesHtml(releases());
+    if (!listing) return html;
+    return html
+      .replace(/(<ol\b[^>]*\bid="whatsNewList"[^>]*>)<\/ol>/, (_, open) => `${open}${listing}</ol>`)
+      .replace(/<p\b[^>]*\bid="whatsNewEmpty"[^>]*>[\s\S]*?<\/p>/, '');
+  }
+  return html;
+}
 
 function pageMarkdown(html, filename) {
   const title = html.match(/<title>(.*?)<\/title>/i)?.[1] || filename;
@@ -45,7 +99,7 @@ function build() {
   fs.writeFileSync(path.join(ROOT, 'generated/agent-content.json'), JSON.stringify(entries));
   fs.mkdirSync(path.join(__dirname, 'agent-pages'), { recursive: true });
   for (const filename of new Set(Object.values(PAGES))) {
-    const html = fs.readFileSync(path.join(__dirname, filename), 'utf8');
+    const html = withListings(fs.readFileSync(path.join(__dirname, filename), 'utf8'), filename);
     const markdown = filename === 'developer.html'
       ? `${agentFrontMatter()}${fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8').trimEnd()}\n\n## Summary shown on the HTML page\n\n${htmlToMarkdown(html, { base: ORIGIN + '/developer' }).body}\n`
       : pageMarkdown(html, filename);
@@ -59,4 +113,4 @@ function build() {
 }
 
 if (require.main === module) build();
-module.exports = { pageMarkdown, withDiscovery, build };
+module.exports = { pageMarkdown, withDiscovery, withListings, build };
