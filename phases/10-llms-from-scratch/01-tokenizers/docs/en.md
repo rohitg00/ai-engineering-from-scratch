@@ -1,6 +1,6 @@
 # Tokenizers: BPE, WordPiece, SentencePiece
 
-> Your LLM does not read English. It reads integers. The tokenizer decides whether those integers carry meaning or waste it.
+> A tokenizer turns text into the integers a language model reads, and it decides whether those integers carry meaning or waste it. A BPE tokenizer starts from single characters or bytes and repeatedly merges the most frequent adjacent pair until the vocabulary reaches its target size. In this lesson you implement BPE, WordPiece, and Unigram tokenization from scratch.
 
 **Type:** Build
 **Languages:** Python

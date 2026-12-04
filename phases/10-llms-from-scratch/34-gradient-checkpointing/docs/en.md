@@ -1,6 +1,6 @@
 # Gradient Checkpointing and Activation Recomputation
 
-> Backprop keeps every intermediate activation. At 70B parameters and 128K context that is 3 TB of activations per rank. Checkpointing trades FLOPs for memory: recompute instead of save. The question is which segments to drop, and the answer is not "all of them."
+> Gradient checkpointing is a training technique that saves memory by keeping only some intermediate activations during the forward pass and recomputing the rest during backpropagation. In this lesson you build it in NumPy, with a cost model and a memory estimator, and work out which segments are worth recomputing. Backprop keeps every intermediate activation. At 70B parameters and 128K context that is 3 TB of activations per rank. Checkpointing trades FLOPs for memory: recompute instead of save. The question is which segments to drop, and the answer is not "all of them."
 
 **Type:** Build
 **Languages:** Python (with numpy, optional torch)
