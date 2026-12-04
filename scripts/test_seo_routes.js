@@ -2066,6 +2066,7 @@ function lessonSeoPage({ lang = 'en', canonical = '', alternates = {}, block = n
   }, globals);
   page.update = new Function(...Object.keys(scope), `${source}; return updateLessonSeo;`)(...Object.values(scope));
   page.graph = function () { return JSON.parse(page.block.textContent)['@graph']; };
+  page.setLang = function (value) { document.documentElement.lang = value; };
   return page;
 }
 
@@ -2141,6 +2142,68 @@ test('the lesson page keeps server-rendered structured data, refreshes its own, 
   assert.equal('timeRequired' in otherLesson.graph()[0], false);
 
   assert.ok(homePage.indexOf('<script src="progress.js') < homePage.indexOf('window.AIFSLessonUrl(last)'));
+});
+
+test('a language switch gives each language its own lesson URL and brings the served structured data back', () => {
+  const hindiUrl = PERCEPTRON_URL + '?lang=hi';
+  const arabicUrl = PERCEPTRON_URL + '?lang=ar';
+  const course = { '@type': 'Course', name: 'Phase 03: Deep Learning Core', url: 'https://aiengineeringfromscratch.com/phase/deep-learning-core' };
+  const trail = function (name, item) {
+    return { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aiengineeringfromscratch.com' }, { '@type': 'ListItem', position: 2, name: course.name, item: course.url }, { '@type': 'ListItem', position: 3, name, item }] };
+  };
+  const servedEnglish = function () {
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'LearningResource', name: 'The Perceptron - Deep Learning Core', headline: 'The Perceptron - Deep Learning Core', description: 'English description.', url: PERCEPTRON_URL, mainEntityOfPage: PERCEPTRON_URL, inLanguage: 'en', isAccessibleForFree: true, timeRequired: 'PT60M', dateModified: '2026-11-09', teaches: ['Perceptron'], isPartOf: course },
+      trail('The Perceptron - Deep Learning Core', PERCEPTRON_URL),
+    ] };
+  };
+  const servedHindi = function () {
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'LearningResource', name: 'पर्सेप्ट्रोन', headline: 'पर्सेप्ट्रोन', description: 'हिंदी विवरण।', url: hindiUrl, mainEntityOfPage: hindiUrl, inLanguage: 'hi', translationOfWork: { '@type': 'LearningResource', url: PERCEPTRON_URL }, isAccessibleForFree: true, timeRequired: 'PT60M', isPartOf: course },
+      trail('पर्सेप्ट्रोन', hindiUrl),
+    ] };
+  };
+
+  const page = lessonSeoPage({ canonical: PERCEPTRON_URL, alternates: { en: PERCEPTRON_URL, 'x-default': PERCEPTRON_URL }, block: servedEnglish() });
+  page.update('The Perceptron', '# The Perceptron');
+  assert.deepEqual(JSON.parse(page.block.textContent), servedEnglish());
+
+  page.setLang('hi');
+  page.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.equal(page.canonical.href, hindiUrl, 'a translation with no hreflang link still gets its own canonical');
+  assert.equal(page.metas['meta[property="og:url"]'].attrs.content, hindiUrl);
+  assert.deepEqual([page.graph()[0].inLanguage, page.graph()[0].url, page.graph()[0].mainEntityOfPage], ['hi', hindiUrl, hindiUrl]);
+  assert.deepEqual(page.graph()[0].translationOfWork, { '@type': 'LearningResource', url: PERCEPTRON_URL });
+  assert.notEqual(page.graph()[0].url, page.graph()[0].translationOfWork.url);
+  assert.equal(page.graph()[1].itemListElement[2].item, hindiUrl);
+  assert.equal('dateModified' in page.graph()[0] || 'teaches' in page.graph()[0], false);
+
+  page.setLang('ar');
+  page.update('بيرسبترون', '# بيرسبترون');
+  assert.equal(page.canonical.href, arabicUrl);
+  assert.deepEqual([page.graph()[0].inLanguage, page.graph()[0].url, page.graph()[0].name], ['ar', arabicUrl, 'بيرسبترون']);
+  assert.deepEqual(page.graph()[0].translationOfWork, { '@type': 'LearningResource', url: PERCEPTRON_URL });
+
+  page.setLang('en');
+  page.update('The Perceptron', '# The Perceptron');
+  assert.equal(page.canonical.href, PERCEPTRON_URL);
+  assert.equal(page.metas['meta[property="og:url"]'].attrs.content, PERCEPTRON_URL);
+  assert.deepEqual(JSON.parse(page.block.textContent), servedEnglish(), 'English gets the served graph back, with its revision date, topics and heading');
+  assert.equal(page.block.hasAttribute('data-client'), false);
+
+  const translated = lessonSeoPage({ lang: 'hi', canonical: hindiUrl, alternates: { en: PERCEPTRON_URL, 'x-default': PERCEPTRON_URL }, block: servedHindi() });
+  translated.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.deepEqual(JSON.parse(translated.block.textContent), servedHindi());
+  translated.setLang('en');
+  translated.update('The Perceptron', '# The Perceptron');
+  const english = translated.graph()[0];
+  assert.deepEqual([english.inLanguage, english.name, english.headline, english.url, english.mainEntityOfPage], ['en', 'The Perceptron', 'The Perceptron', PERCEPTRON_URL, PERCEPTRON_URL]);
+  assert.equal('translationOfWork' in english || 'dateModified' in english || 'teaches' in english, false, 'a page served as a translation holds no English revision date or topics to show');
+  assert.equal(translated.canonical.href, PERCEPTRON_URL);
+  translated.setLang('hi');
+  translated.update('पर्सेप्ट्रोन', '# पर्सेप्ट्रोन');
+  assert.deepEqual(JSON.parse(translated.block.textContent), servedHindi(), 'the served translation comes back unchanged');
+  assert.equal(translated.canonical.href, hindiUrl);
 });
 
 test('built glossary pages link the comparisons that the compare map names for their term', () => {
