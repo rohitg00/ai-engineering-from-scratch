@@ -628,6 +628,19 @@ a.pr-tag:hover {
   overflow-x: auto;
 }
 
+.pr-statement .pr-symbols {
+  margin-block-end: 16px;
+}
+
+.pr-formula .cb pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pr-prob-head .pr-lede {
+  margin-block-end: 12px;
+}
+
 .pr-page pre {
   position: relative;
   margin: 10px 0;

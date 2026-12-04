@@ -182,7 +182,7 @@
   }
 
   function lessonHref(path) {
-    return Start && Start.lessonUrl ? Start.lessonUrl(path) : 'lesson?path=' + encodeURIComponent(path);
+    return Start.lessonUrl(path);
   }
 
   function droppedLine(dropped) {

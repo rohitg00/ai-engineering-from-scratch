@@ -119,8 +119,9 @@ test('collection is server-rendered, escapes metadata, and sends readers to loca
   const handler = createHandler({ source: { getFeed: async () => ({ value: [{ ...item, title: '<script>bad</script>', description: 'A & B' }, guide] }) } });
   const result = await invoke(handler);
   assert.equal(result.status, 200);
-  assert.match(result.body, /href="\/blog\/example\/"/);
-  assert.match(result.body, /href="\/guides\/example\/"/);
+  assert.match(result.body, /href="\/blog\/example"/);
+  assert.match(result.body, /href="\/guides\/example"/);
+  assert.doesNotMatch(result.body, /href="\/(?:blog|guides)\/[a-z0-9-]+\/"/);
   assert.match(result.body, /&lt;script&gt;bad&lt;\/script&gt;/);
   assert.match(result.body, /A &amp; B/);
   assert.doesNotMatch(result.body, /rohitghumare\.com|Writing is temporarily unavailable/);
@@ -170,11 +171,14 @@ test('missing and invalid paths never fetch arbitrary articles; failures and met
 
 test('writing routes precede static files and package the collection template', () => {
   const config = require('../vercel.json');
-  for (const pathname of ['/blogs', '/blogs.html', item.id, guide.id]) {
+  for (const pathname of ['/blogs', item.id, guide.id, item.id.replace(/\/$/, ''), guide.id.replace(/\/$/, '')]) {
     const route = config.routes.find(entry => new RegExp('^' + entry.src + '$').test(pathname));
     assert.ok(route, pathname);
     assert.match(route.dest, /^\/api\/(blogs|writing)/);
   }
+  assert.equal(config.routes.some(entry => entry.dest && new RegExp('^' + entry.src + '$').test('/blogs.html')), false);
+  assert.ok(config.redirects.some(rule => rule.source === '/blogs.html' && rule.destination === '/blogs' && rule.permanent));
+  assert.ok(config.redirects.some(rule => rule.source === '/:section(blog|guides)' && rule.destination === '/blogs' && rule.permanent));
   const trailing = config.routes.find(entry => new RegExp('^' + entry.src + '$').test('/blogs/'));
   assert.equal(trailing.status, 308);
   assert.equal(trailing.headers.Location, '/blogs');

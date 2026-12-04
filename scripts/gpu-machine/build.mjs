@@ -314,7 +314,7 @@ const html = `<!DOCTYPE html>
       <div class="gm-cta">
         <p>Measure it on your own GPU.</p>
         <a class="gm-btn gm-btn--primary" href="manual-sglang-101.html">Read the SGLang 101 manual</a>
-        <a class="gm-btn" href="/lesson?path=${encodeURIComponent("phases/17-infrastructure-and-production/09-production-quantization")}">Production quantization</a>
+        <a class="gm-btn" href="/learn/infrastructure-and-production/production-quantization">Production quantization</a>
       </div>
     </section>
   </main>

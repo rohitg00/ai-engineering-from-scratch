@@ -386,7 +386,7 @@
     var recalled = make('button', 'wt-revisit-btn is-primary', 'I could explain it');
     recalled.type = 'button';
     var open = make('a', 'wt-revisit-btn', 'Not yet. Open the lesson');
-    open.href = 'lesson?path=' + encodeURIComponent(path);
+    open.href = root.AIFSLessonUrl(path);
     var later = make('button', 'wt-revisit-btn is-quiet', 'Later');
     later.type = 'button';
     actions.appendChild(recalled);

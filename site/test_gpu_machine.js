@@ -3,6 +3,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { lessonCleanPath } = require('../lib/hub-routes');
 
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'scripts', 'gpu-machine');
@@ -167,7 +168,11 @@ test('every lesson and manual section the inspector links to exists', async () =
   for (const [part, info] of Object.entries(INFO)) {
     const href = info.lesson.href;
     if (href.startsWith('manual-sglang-101.html#')) assert.ok(sections.includes(href.split('#')[1]), `${part}: ${href}`);
-    else assert.ok(fs.existsSync(path.join(root, decodeURIComponent(href.split('path=')[1]), 'docs', 'en.md')), `${part}: ${href}`);
+    else {
+      assert.ok(fs.existsSync(path.join(root, info.lesson.path, 'docs', 'en.md')), `${part}: ${href}`);
+      assert.match(href, /^\/learn\/[a-z0-9-]+\/[a-z0-9-]+$/, part);
+      assert.equal(href, lessonCleanPath(info.lesson.path), part);
+    }
   }
 });
 

@@ -10,7 +10,7 @@
   <meta name="description" content="Full catalog of AI engineering lessons. Search, filter, and sort every lesson across all 20 phases.">
   <link rel="canonical" href="https://aiengineeringfromscratch.com/catalog.html">
   <meta property="og:title" content="Catalog · AI Engineering from Scratch">
-  <meta property="og:description" content="Search and filter the full curriculum across 20 phases. Python, TypeScript, Rust, Julia.">
+  <meta property="og:description" content="Search and filter the full curriculum across 20 phases. Code in Python, TypeScript, Rust, Julia and Go.">
   <meta property="og:image" content="https://aiengineeringfromscratch.com/og/page/catalog.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -1370,7 +1370,7 @@
             html += '<td><span class="catalog-number">' + r.number.label + '</span></td>';
             if (r.url) {
               var localMatch = String(r.url).match(/(phases\/[^/]+\/[^/]+)\/?$/);
-              var lessonHref = localMatch ? 'lesson?path=' + encodeURIComponent(localMatch[1]) : r.url;
+              var lessonHref = localMatch ? window.AIFSLessonUrl(localMatch[1]) : r.url;
               html += '<td><a href="' + lessonHref + '"' + (localMatch ? '' : ' target="_blank" rel="noopener"') + '>' + escapeHtml(r.name) + '</a></td>';
             } else {
               html += '<td>' + escapeHtml(r.name) + '</td>';

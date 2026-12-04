@@ -18,6 +18,8 @@ const HUBS_END = '<!-- AIFS:LESSON-HUBS:END -->';
 const LESSON_QUERY_NAMES = new Set(['path', 'track', 'fromTrack', 'learningPath', 'lang', 'playground', 'ttsTest', 'legacy']);
 const CLEAN_QUERY_NAMES = ['cleanPhase', 'cleanLesson'];
 const CLEAN_SEGMENT = /^[a-z0-9][a-z0-9-]*$/;
+const MAX_HUB_LINKS = 6;
+const MAX_COMPARISON_LINKS = 3;
 const cleanLessonIndexes = new WeakMap();
 const LEARNING_PATH_ALIASES = Object.freeze({
   'mcp-engineering': 'model-context-protocol',
@@ -34,6 +36,8 @@ function loadProductionAssets() {
     let lessonTerms = {};
     let cheatsheets = {};
     let practice = {};
+    let interviews = {};
+    let comparisons = {};
     try {
       practice = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'site', 'practice-map.json'), 'utf8')).lessons || {};
     } catch (_) {}
@@ -41,7 +45,10 @@ function loadProductionAssets() {
       cheatsheets = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'site', 'cheatsheet-map.json'), 'utf8')).lessons || {};
     } catch (_) {}
     try {
-      lessonTerms = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'site', 'lesson-terms.json'), 'utf8')).lessons || {};
+      const links = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'site', 'lesson-terms.json'), 'utf8'));
+      lessonTerms = links.lessons || {};
+      interviews = links.interviews || {};
+      comparisons = links.comparisons || {};
     } catch (_) {}
     productionAssets = {
       template: fs.readFileSync(path.join(REPO_ROOT, 'site', 'lesson.html'), 'utf8'),
@@ -49,6 +56,8 @@ function loadProductionAssets() {
       lessonTerms,
       cheatsheets,
       practice,
+      interviews,
+      comparisons,
       readMarkdown: function (lessonPath) {
         return fs.readFileSync(path.join(REPO_ROOT, lessonPath, 'docs', 'en.md'), 'utf8');
       },
@@ -269,9 +278,13 @@ function pageInfo(entry, lessonPath, heading, lang, markdown) {
 function lessonHead(entry, page) {
   const { canonical, title, description, heading } = page;
   const courseName = contextLabel(entry.context);
-  let breadcrumbParent = { name: 'Course catalog', url: `${ORIGIN}/catalog.html` };
-  if (entry.context && entry.context.kind === 'certification') breadcrumbParent = { name: 'Certifications', url: `${ORIGIN}/certifications.html` };
+  const certification = Boolean(entry.context && entry.context.kind === 'certification');
+  let breadcrumbParent = { name: 'Course catalog', url: `${ORIGIN}/catalog` };
+  if (certification) breadcrumbParent = { name: 'Certifications', url: `${ORIGIN}/certifications` };
   else if (page.hub) breadcrumbParent = { name: courseName, url: ORIGIN + page.hub };
+  let coursePage = ORIGIN;
+  if (certification) coursePage = `${ORIGIN}/certifications`;
+  else if (page.hub) coursePage = ORIGIN + page.hub;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -292,9 +305,7 @@ function lessonHead(entry, page) {
         isPartOf: {
           '@type': 'Course',
           name: courseName,
-          url: entry.context && entry.context.kind === 'certification'
-            ? `${ORIGIN}/certifications.html`
-            : ORIGIN,
+          url: coursePage,
         },
       },
       {
@@ -364,6 +375,7 @@ function renderBody(markdown, heading, blocks) {
 
 function languageLinks(page, lessonPath, contextParams) {
   const languages = page.alternates.map(alternate => alternate.lang).filter(lang => lang !== 'x-default');
+  if (languages.length && !languages.includes(page.lang)) languages.push(page.lang);
   if (languages.length < 2) return '';
   return `          <nav class="lesson-languages" aria-label="Read this lesson in another language">${languages.map(lang => {
     const href = lessonHref({ path: lessonPath }, Object.assign({}, contextParams, { lang: lang === 'en' ? '' : lang }));
@@ -404,7 +416,7 @@ function lessonFallback(entry, lessonPath, contextParams, page, body) {
     disclaimer ? `          <aside class="cert-notice lesson-cert-notice" aria-label="Independent certification preparation"><strong>Independent preparation</strong><p>${escapeHtml(disclaimer)}</p></aside>` : '',
     ...summary,
     `          <p>This free lesson is part of the AI Engineering from Scratch curriculum. Read the full explanation, run the lesson code, and verify the result in the interactive reader or from the repository source.</p>`,
-    '          <p><a href="catalog.html">Browse the complete course catalog</a>' + (sourceUrl ? ` or <a href="${escapeHtml(sourceUrl)}">open this lesson on GitHub</a>` : '') + '.</p>',
+    '          <p><a href="/catalog">Browse the complete course catalog</a>' + (sourceUrl ? ` or <a href="${escapeHtml(sourceUrl)}">open this lesson on GitHub</a>` : '') + '.</p>',
     languageLinks(page, lessonPath, contextParams),
     links.length ? `          <nav class="lesson-nav-bottom" aria-label="Lesson navigation">${links.join('')}</nav>` : '',
     '        </article>',
@@ -412,36 +424,45 @@ function lessonFallback(entry, lessonPath, contextParams, page, body) {
   ].filter(Boolean).join('\n');
 }
 
+function mappedLinks(lessonPath, map, pattern, label = 'title') {
+  const list = map && Object.prototype.hasOwnProperty.call(map, lessonPath) && Array.isArray(map[lessonPath]) ? map[lessonPath] : [];
+  return list
+    .filter(item => item && typeof item[label] === 'string' && pattern.test(item.href || ''))
+    .slice(0, MAX_HUB_LINKS)
+    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item[label])}</a>`);
+}
+
 function sheetLinks(lessonPath, sheets) {
-  const list = sheets && Object.prototype.hasOwnProperty.call(sheets, lessonPath) && Array.isArray(sheets[lessonPath]) ? sheets[lessonPath] : [];
-  const links = list
-    .filter(item => item && typeof item.title === 'string' && /^\/cheatsheets\/[a-z0-9-]+$/.test(item.href || ''))
-    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>`);
+  const links = mappedLinks(lessonPath, sheets, /^\/cheatsheets\/[a-z0-9-]+$/);
   return links.length ? `        <p class="lesson-hub-terms"><span>Cheat sheets:</span> ${links.join(', ')}</p>` : '';
 }
 
 function practiceLinks(lessonPath, practice) {
-  const list = practice && Object.prototype.hasOwnProperty.call(practice, lessonPath) && Array.isArray(practice[lessonPath]) ? practice[lessonPath] : [];
-  const links = list
-    .filter(item => item && typeof item.title === 'string' && /^\/practice\/[a-z0-9-]+$/.test(item.href || ''))
-    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>`);
+  const links = mappedLinks(lessonPath, practice, /^\/practice\/[a-z0-9-]+$/);
   return links.length ? `        <p class="lesson-hub-terms lesson-practice"><span>Practice this:</span> ${links.join(', ')}</p>` : '';
 }
 
-function lessonHubLinks(entry, page, lessonTerms, sheets, practice) {
+function interviewLinks(lessonPath, interviews) {
+  const links = mappedLinks(lessonPath, interviews, /^\/interviews\/[a-z0-9-]+\/[a-z0-9-]+$/);
+  return links.length ? `        <p class="lesson-hub-terms lesson-interviews"><span>Interview questions:</span> ${links.join(', ')}</p>` : '';
+}
+
+function comparisonLinks(lessonPath, comparisons) {
+  const links = mappedLinks(lessonPath, comparisons, /^\/compare\/[a-z0-9-]+$/).slice(0, MAX_COMPARISON_LINKS);
+  return links.length ? `        <p class="lesson-hub-terms lesson-comparisons"><span>Comparisons:</span> ${links.join(', ')}</p>` : '';
+}
+
+function lessonHubLinks(entry, page, lessonTerms, sheets, practice, interviews, comparisons) {
   if (!page.hub || page.lang !== 'en') return '';
-  const terms = lessonTerms && Object.prototype.hasOwnProperty.call(lessonTerms, entry.path) && Array.isArray(lessonTerms[entry.path])
-    ? lessonTerms[entry.path]
-    : [];
-  const links = terms
-    .filter(item => item && typeof item.term === 'string' && /^\/glossary[/#][a-z0-9-]+$/.test(item.href || ''))
-    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.term)}</a>`);
+  const links = mappedLinks(entry.path, lessonTerms, /^\/glossary[/#][a-z0-9-]+$/, 'term');
   return [
     '      <nav class="lesson-hub-links" aria-label="Phase and glossary links">',
     `        <ol class="lesson-hub-trail"><li><a href="/">Home</a></li><li><a href="${escapeHtml(page.hub)}">${escapeHtml(contextLabel(entry.context))}</a></li><li aria-current="page">${escapeHtml(page.heading)}</li></ol>`,
     links.length ? `        <p class="lesson-hub-terms"><span>Terms in this lesson:</span> ${links.join(', ')}</p>` : '',
     sheetLinks(entry.path, sheets),
     practiceLinks(entry.path, practice),
+    interviewLinks(entry.path, interviews),
+    comparisonLinks(entry.path, comparisons),
     '      </nav>',
   ].filter(Boolean).join('\n');
 }
@@ -630,7 +651,7 @@ function createHandler(options) {
         const body = renderBody(markdown, page.heading, readLessonCode(assets, lessonPath));
         let html = replaceMarkedRegion(localizedTemplate(template, servedLang), SEO_START, SEO_END, lessonHead(entry, page));
         html = replaceMarkedRegion(html, FALLBACK_START, FALLBACK_END, lessonFallback(entry, lessonPath, contextParams, page, body));
-        html = replaceMarkedRegion(html, HUBS_START, HUBS_END, lessonHubLinks(entry, page, assets.lessonTerms, assets.cheatsheets, assets.practice));
+        html = replaceMarkedRegion(html, HUBS_START, HUBS_END, lessonHubLinks(entry, page, assets.lessonTerms, assets.cheatsheets, assets.practice, assets.interviews, assets.comparisons));
         if (cleanRequest) html = html.replace('<head>', `<head>\n  <base href="/">\n  <meta name="aifs-lesson-path" content="${escapeHtml(lessonPath)}">`);
         res.setHeader('Vary', 'Accept, Accept-Encoding');
         res.setHeader('Content-Language', servedLang);

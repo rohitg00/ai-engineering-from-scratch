@@ -127,7 +127,7 @@
   }
 
   function lessonHref(path) {
-    return Start ? Start.lessonUrl(path) : 'lesson?path=' + encodeURIComponent(path);
+    return Start.lessonUrl(path);
   }
 
   function lessonTitle(path) {

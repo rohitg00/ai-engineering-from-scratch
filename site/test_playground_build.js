@@ -32,8 +32,11 @@ function filesUnder(dir, prefix = '') {
 
 function responseHeaders(url) {
   const headers = {};
+  const target = new URL(url, 'https://site.test');
+  const applies = rule => (rule.has || []).every(condition => condition.type === 'query' && target.searchParams.has(condition.key)
+    && new RegExp(`^(?:${condition.value})$`).test(target.searchParams.get(condition.key)));
   for (const rule of config.headers) {
-    if (new RegExp(`^${rule.source}$`).test(new URL(url, 'https://site.test').pathname)) {
+    if (new RegExp(`^${rule.source}$`).test(target.pathname) && applies(rule)) {
       for (const header of rule.headers) headers[header.key.toLowerCase()] = header.value;
     }
   }

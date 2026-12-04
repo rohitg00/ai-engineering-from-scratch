@@ -357,7 +357,7 @@
       if (query && (l.name || '').toLowerCase().indexOf(query) === -1) continue;
 
       var canOpen = (l.status === 'complete' || userComplete) && lessonPath;
-      var lessonUrl = canOpen ? 'lesson?path=' + encodeURIComponent(lessonPath) : '';
+      var lessonUrl = canOpen ? window.AIFSLessonUrl(lessonPath) : '';
       var lessonLabel = escapeHtml(l.name);
       var lessonMeta = '<span class="modal-lesson-meta"><span class="modal-lesson-type" data-type="' + escapeHtml(l.type) + '"' + (l.combines ? ' title="Combines: ' + escapeHtml(l.combines) + '"' : '') + '>' + escapeHtml(l.type) + '</span><span aria-hidden="true">·</span><span class="modal-lesson-lang">' + escapeHtml(l.lang) + '</span></span>';
 

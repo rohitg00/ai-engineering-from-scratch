@@ -34,10 +34,14 @@
     return typeof entry === 'string' ? entry : entry && entry.path ? entry.path : '';
   }
 
+  function lessonDestination(lessonPath, query) {
+    var lessonUrl = typeof window !== 'undefined' && window.AIFSLessonUrl || require('./progress.js').lessonUrl;
+    return lessonUrl(lessonPath, query);
+  }
+
   function learningPathDestination(lessonPath, learningPathId) {
     if (!lessonPath || !learningPathId) return '';
-    return 'lesson?path=' + encodeURIComponent(lessonPath) +
-      '&learningPath=' + encodeURIComponent(learningPathId);
+    return lessonDestination(lessonPath, { learningPath: learningPathId });
   }
 
   function resultIndexForEnter(activeIndex, resultCount) {
@@ -114,7 +118,7 @@
         for (var j = 0; j < phase.lessons.length; j++) {
           var lesson = phase.lessons[j];
 
-          // Extract the phases/…/… path used for lesson?path=
+          // Extract the phases/…/… path the lesson reader is addressed by
           var lessonPath = '';
           if (lesson.url) {
             var m = lesson.url.match(/(phases\/[^/?#]+\/[^/?#]+)/);
@@ -581,11 +585,11 @@
       } else if (r.kind === 'lesson') {
         // Prefer the in-site reader; fall back to GitHub URL
         dest = r.lessonPath
-          ? 'lesson?path=' + encodeURIComponent(r.lessonPath)
+          ? lessonDestination(r.lessonPath)
           : r.url;
         chip = lessonChip(r);
       } else if (r.kind === 'certification-lesson') {
-        dest = 'lesson?path=' + encodeURIComponent(r.lessonPath);
+        dest = lessonDestination(r.lessonPath);
         chip = 'Certification';
         chipClass += ' cp-item-chip--alt';
       } else if (r.kind === 'certification-track') {
@@ -599,7 +603,7 @@
       } else if (r.kind === 'artifact') {
         // Jump to the lesson that produced this artifact
         dest = r.lessonPath
-          ? 'lesson?path=' + encodeURIComponent(r.lessonPath)
+          ? lessonDestination(r.lessonPath)
           : ('https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/' + r.file);
         var ak = (r.artKind || 'artifact');
         chip = ak.charAt(0).toUpperCase() + ak.slice(1);
@@ -708,15 +712,9 @@
     return parts;
   }
 
-  function lessonPathFromUrl(url) {
-    var match = /^\/?lesson(?:\.html)?\?(?:[^#]*&)?path=([^&#]+)/.exec(String(url || ''));
-    if (!match) return '';
-    try {
-      var value = decodeURIComponent(match[1]);
-      return /^phases\/[^/?#]+\/[^/?#]+$/.test(value) ? value : '';
-    } catch (_) {
-      return '';
-    }
+  function lessonPathOf(data) {
+    var value = String(data && data.meta && data.meta.path || '');
+    return /^phases\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/.test(value) ? value : '';
   }
 
   function pageItem(data) {
@@ -729,7 +727,7 @@
       url: data.url,
       pageType: pageType
     };
-    var lessonPath = pageType === 'Lesson' ? lessonPathFromUrl(data.url) : '';
+    var lessonPath = pageType === 'Lesson' ? lessonPathOf(data) : '';
     if (lessonPath) {
       item.kind = 'lesson';
       item.lessonPath = lessonPath;
@@ -966,7 +964,7 @@
       resultIndexForEnter: resultIndexForEnter,
       mergePages: mergePages,
       pageItem: pageItem,
-      lessonPathFromUrl: lessonPathFromUrl,
+      lessonPathOf: lessonPathOf,
       lessonChip: lessonChip,
       lessonMeta: lessonMeta,
       loadPageBatches: loadPageBatches,

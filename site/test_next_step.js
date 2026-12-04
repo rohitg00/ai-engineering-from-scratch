@@ -52,7 +52,7 @@ test('a new learner gets the first open beginner lesson with title and minutes',
   assert.equal(first.path, 'phases/02-ml-fundamentals/01-what-is-machine-learning');
   assert.equal(first.title, 'What Is Machine Learning');
   assert.equal(first.minutes, 45);
-  assert.match(first.href, /^lesson\?path=phases%2F02-ml-fundamentals%2F01-what-is-machine-learning$/);
+  assert.equal(first.href, '/learn/ml-fundamentals/what-is-machine-learning');
   progress.markLessonComplete(first.path);
   assert.equal(next.step().path, 'phases/01-math-foundations/01-linear-algebra-intuition');
 });

@@ -97,8 +97,11 @@ test('the deploy pass writes every card tag with a content version and an unknow
 
 function responseHeaders(url) {
   const headers = {};
+  const target = new URL(url, 'https://site.test');
+  const applies = rule => (rule.has || []).every(condition => condition.type === 'query' && target.searchParams.has(condition.key)
+    && new RegExp(`^(?:${condition.value})$`).test(target.searchParams.get(condition.key)));
   for (const rule of config.headers) {
-    if (new RegExp(`^${rule.source}$`).test(new URL(url, 'https://site.test').pathname)) {
+    if (new RegExp(`^${rule.source}$`).test(target.pathname) && applies(rule)) {
       for (const header of rule.headers) headers[header.key.toLowerCase()] = header.value;
     }
   }
@@ -117,6 +120,13 @@ test('HTML and mutable scripts/styles must revalidate, including old query strin
   for (const name of ['projects-data.js', 'certification-data.js', 'build-meta.js']) {
     assert.equal(responseHeaders('/' + name)['cache-control'], 'no-cache, must-revalidate');
   }
+  for (const url of ['/header.js?v=fd2ba459fcb454dc', '/style.css?theme=dark&v=63f1969f44fdb190', '/figures-math.js?v=9824550782f0', '/figures/projects/dataset-split-auditor.js?v=0123456789abcdef']) {
+    assert.equal(responseHeaders(url)['cache-control'], 'public, max-age=31536000, immutable', url);
+  }
+  for (const url of ['/header.js?v=fd2ba459fcb454d', '/header.js?v=FD2BA459FCB454DC', '/header.js?v=fd2ba459fcb454dc00']) {
+    assert.match(responseHeaders(url)['cache-control'], /must-revalidate/, url);
+  }
+  assert.equal(responseHeaders('/projects-data.js?v=60ac8a7dc1c98e16')['cache-control'], 'no-cache, must-revalidate');
   assert.match(responseHeaders('/poster.png')['cache-control'], /max-age=86400/);
   assert.match(responseHeaders('/font.woff2')['cache-control'], /max-age=86400/);
   assert.ok(config.buildCommand.endsWith('node site/version-assets.js'));

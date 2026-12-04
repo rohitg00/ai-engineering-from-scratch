@@ -1,0 +1,21 @@
+{
+  "q-learning-update": {
+    "title": "Q-Learning Update Rule: Formula and Python Practice",
+    "description": "The Q-learning update rule as a one-line formula and in words, with the SARSA rule beside it, then a Python task that checks your implementation.",
+    "answer": "The Q-learning update rule moves one table entry, Q(s, a), toward a target: the reward plus the discounted value of the best next action. SARSA uses the next action that the agent really takes.",
+    "heading": "Q-learning update rule",
+    "formulas": [
+      { "label": "Q-learning update rule", "formula": "Q(s, a) ← Q(s, a) + α · (r + γ · max over a′ of Q(s′, a′) − Q(s, a))" },
+      { "label": "SARSA update rule", "formula": "Q(s, a) ← Q(s, a) + α · (r + γ · Q(s′, a_next) − Q(s, a))" }
+    ],
+    "words": "In words: new value = old value + step size × (target − old value). The Q-learning target is the reward plus the discount times the largest action value in the next state. The SARSA target uses the value of the next action that the agent takes. When the next state is terminal, the target is the reward only.",
+    "symbols": [
+      ["Q(s, a)", "the value of action a in state s"],
+      ["α", "the step size, from 0 to 1"],
+      ["γ", "the discount, from 0 to 1"],
+      ["r", "the reward of the transition"],
+      ["s′", "the next state"],
+      ["a_next", "the next action, used by SARSA"]
+    ]
+  }
+}

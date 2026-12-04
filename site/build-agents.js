@@ -42,7 +42,7 @@ function build() {
     const project = JSON.parse(fs.readFileSync(path.join(ROOT, 'projects', directory, 'project.json'), 'utf8'));
     const resourcePath = `projects/${directory}`;
     entries.push({ path: resourcePath, kind: 'project', title: project.title,
-      description: project.summary, url: `${ORIGIN}/project.html?id=${encodeURIComponent(project.id)}`,
+      description: project.summary, url: `${ORIGIN}/projects/${encodeURIComponent(project.id)}`,
       sourceUrl: `${REPO}/blob/main/${resourcePath}/README.md`,
       markdown: fs.readFileSync(path.join(ROOT, resourcePath, 'README.md'), 'utf8'),
     });

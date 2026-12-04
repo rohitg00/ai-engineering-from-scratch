@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { lessonCleanPath } = require('../lib/hub-routes');
 
 const SITE = __dirname;
 const OUTPUT = 'pagefind';
@@ -13,6 +14,8 @@ const SOURCES = [
   { type: 'Cheat sheet', dir: 'cheatsheets', url: name => (name === 'index' ? '/cheatsheets' : `/cheatsheets/${name}`) },
   { type: 'Phase', dir: 'hubs/phase', url: name => `/phase/${name}` },
   { type: 'Glossary', dir: 'hubs/glossary', url: name => `/glossary/${name}` },
+  { type: 'Comparison', dir: 'hubs/compare', url: name => `/compare/${name}` },
+  { type: 'How-to guide', dir: 'hubs/how-to', url: name => `/how-to/${name}` },
 ];
 const DROP = /<(script|style|svg|textarea|nav|form|button|template|noscript)\b[\s\S]*?<\/\1>/gi;
 
@@ -78,10 +81,6 @@ function loadPhases(siteDir = SITE) {
 function lessonPathOf(lesson) {
   const match = LESSON_PATH.exec((lesson && lesson.url) || '');
   return match ? match[1] : '';
-}
-
-function lessonUrl(lessonPath) {
-  return `/lesson?path=${encodeURIComponent(lessonPath)}`;
 }
 
 function stripFences(lines) {
@@ -153,12 +152,12 @@ function capText(text, limit = LESSON_TEXT_LIMIT) {
 }
 
 function lessonRecord({ lessonPath, title, phase, markdown, limit = LESSON_TEXT_LIMIT }) {
-  if (!/^phases\/[^/?#]+\/[^/?#]+$/.test(lessonPath || '')) throw new Error(`lesson record needs a phases/<phase>/<lesson> path: ${lessonPath}`);
+  if (!lessonCleanPath(lessonPath)) throw new Error(`lesson record needs a phases/<phase>/<lesson> path: ${lessonPath}`);
   const heading = stripFences(String(markdown || '').split(/\r?\n/)).map(line => /^\s*#\s+(.+?)\s*#*\s*$/.exec(line)).find(Boolean);
   const name = (heading ? inlineText(heading[1]).replace(/\s+/g, ' ').trim() : '') || title;
   const content = capText(markdownText(markdown), limit);
   if (!name || !content) throw new Error(`lesson record ${lessonPath} needs a title and content`);
-  return { url: lessonUrl(lessonPath), content, language: 'en', meta: { title: name }, filters: { type: ['Lesson'], phase: list(phase) } };
+  return { url: lessonCleanPath(lessonPath), content, language: 'en', meta: { title: name, path: lessonPath }, filters: { type: ['Lesson'], phase: list(phase) } };
 }
 
 function lessonSearchRecords({ siteDir = SITE, repoRoot = path.join(SITE, '..'), phases = loadPhases(siteDir), limit } = {}) {

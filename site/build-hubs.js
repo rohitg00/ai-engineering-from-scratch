@@ -5,6 +5,7 @@ const path = require('node:path');
 const { plainMarkdown, truncateText, normalizeWhitespace, wordCount } = require('../lib/lesson-document');
 const { phaseSlug, phasePath, phaseLabel, termPath, glossaryLookupKey } = require('../lib/hub-routes');
 const { versionHtml } = require('./version-assets');
+const { longDate } = require('./course-facts');
 
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -12,6 +13,12 @@ const GLOSSARY_SOURCE = 'https://github.com/rohitg00/ai-engineering-from-scratch
 const MIN_TERM_WORDS = 35;
 const MAX_COVERED_LESSONS = 8;
 const CORE_TERMS = 20;
+const MAX_LESSON_LINKS = 6;
+const TERM_PAGE_DATA = path.join('glossary', 'pages.json');
+const TERM_SOURCES = ['glossary/terms.md', 'glossary/pages.json'];
+const FORMULA_SPAN = /=|\^|\b(?:log2?|exp|sum|max|cos|sin|sqrt)\b|\s[*\/+-]\s|^\[\[/;
+const FORMULA_FUNCTIONS = /\b(?:log2?|ln|exp|sum|max|min|cos|sin|sqrt|abs)\b/g;
+const COMMAND_SPAN = /^(?:[a-z][\w.-]*\s+\S|\{)/;
 const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap';
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const GITHUB_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
@@ -20,7 +27,8 @@ const HEAD_ASSETS = '<link rel="stylesheet" href="/style.css">\n<link rel="style
 const BODY_ASSETS = '<script src="/header.js" defer></script>';
 const EXPLORE_LINKS = [
   ['/catalog', 'Course catalog'], ['/roadmap', 'Roadmap'], ['/learning-paths', 'Learning paths'], ['/projects', 'Projects'],
-  ['/manuals', 'Manuals'], ['/cheatsheets', 'Cheat sheets'], ['/practice', 'Practice'], ['/interviews', 'Interviews'], ['/certifications', 'Certification prep'], ['/glossary', 'Glossary'],
+  ['/manuals', 'Manuals'], ['/cheatsheets', 'Cheat sheets'], ['/practice', 'Practice'], ['/interviews', 'Interviews'], ['/compare', 'Comparisons'], ['/how-to', 'How-to guides'],
+  ['/certifications', 'Certification prep'], ['/glossary', 'Glossary'],
   ['/about', 'About'], ['/developer', 'Developer docs'], ['/sponsors', 'Sponsor us'],
 ];
 
@@ -272,7 +280,7 @@ function buildTermModels(glossary, phaseModels) {
       page: !skipReason,
       skipReason,
       href: skipReason ? `/glossary#${term.slug}` : termPath(term.slug),
-      blurb: clipSentences(term.means, 140),
+      blurb: clipSentences(plainInline(term.means), 140),
       learn: [],
       titled: [],
       mentioned: [],
@@ -316,37 +324,133 @@ function buildTermModels(glossary, phaseModels) {
 }
 
 function lessonTermMap(termModels) {
-  const map = {};
+  const ranked = {};
   for (const model of termModels) {
-    for (const lesson of model.learn.concat(model.titled)) {
-      (map[lesson.path] = map[lesson.path] || []).push({ term: model.term.term, href: model.href });
-    }
+    [model.learn, model.titled, model.mentioned].forEach((lessons, rank) => {
+      for (const lesson of lessons) {
+        const list = ranked[lesson.path] = ranked[lesson.path] || [];
+        if (!list.some(item => item.href === model.href)) list.push({ term: model.term.term, href: model.href, rank });
+      }
+    });
   }
-  for (const list of Object.values(map)) list.sort((a, b) => a.term.localeCompare(b.term, 'en'));
+  const map = {};
+  for (const [lessonPath, list] of Object.entries(ranked)) {
+    map[lessonPath] = list
+      .sort((a, b) => a.rank - b.rank || a.term.localeCompare(b.term, 'en'))
+      .slice(0, MAX_LESSON_LINKS)
+      .map(({ term, href }) => ({ term, href }));
+  }
   return map;
 }
 
-function termTitle(term) {
-  const suffixes = [];
-  if (term.example && term.confusion) suffixes.push('Definition, Examples and Common Confusion');
-  if (term.example) suffixes.push('Definition and Examples');
-  if (term.confusion) suffixes.push('Definition and Common Confusion');
-  suffixes.push('Definition');
-  for (const name of [term.term, shortName(term.term)]) {
-    for (const suffix of suffixes) {
-      const title = `${name}: ${suffix}`;
-      if (title.length <= 60) return title;
-    }
-  }
-  return truncateText(`${shortName(term.term)}: Definition`, 60);
+function fitTitle(candidates, limit = 60) {
+  return candidates.find(title => title.length <= limit) || candidates[candidates.length - 1];
 }
 
-function termQuestions(term) {
+function inlineHtml(text) {
+  return escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function plainInline(text) {
+  return String(text || '').replace(/`([^`]+)`/g, '$1');
+}
+
+function matchKey(text) {
+  return String(text).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function directAnswer(term) {
+  const inner = (/\(([^)]+)\)/.exec(term.term) || [])[1];
+  const names = [term.term, shortName(term.term), inner, ...term.aliases].filter(Boolean).map(matchKey);
+  const lead = matchKey(term.means).replace(/^(?:an?|the) /, '');
+  if (names.some(name => lead === name || ['', 's', 'es'].some(tail => lead.startsWith(`${name}${tail} `)))) return term.means;
+  const article = /^(An?|The)\s/.exec(term.means);
+  const head = term.means.split(/[,:;.]|\b(?:that|which|who|whose|where|when|while|so)\b/)[0];
+  const clause = /\s(?:has|have|is|are|was|were|can|does|do|will|must)\s/.test(head);
+  if (article && !clause && !isPlural(term.term)) return `${term.term} is ${article[1].toLowerCase()}${term.means.slice(article[1].length)}`;
+  return `${term.term}: ${term.means}`;
+}
+
+function termTitle(term, override) {
+  if (override) return override;
+  const suffixes = term.example ? ['Meaning, Definition and Example', 'Definition and Example', 'Definition'] : ['Meaning and Definition', 'Definition'];
+  const candidates = [term.term, shortName(term.term)].flatMap(name => suffixes.map(suffix => `${name}: ${suffix}`));
+  return fitTitle(candidates.concat(truncateText(`${shortName(term.term)}: Definition`, 60)));
+}
+
+function sentences(text) {
+  const out = [];
+  let start = 0;
+  let code = false;
+  for (let index = 0; index < text.length; index++) {
+    if (text[index] === '`') code = !code;
+    if (code || !/[.!?]/.test(text[index]) || !/^\s+[A-Z`"(]/.test(text.slice(index + 1, index + 4))) continue;
+    out.push(text.slice(start, index + 1).trim());
+    start = index + 1;
+  }
+  return out.concat(text.slice(start).trim()).filter(Boolean);
+}
+
+function splitConfusion(text, names = []) {
+  const comparisons = [];
+  const rest = [];
+  const named = names.filter(name => name && name.length > 1).map(name => new RegExp(`(?:^|[^a-z0-9])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`, 'i'));
+  const standsAlone = sentence => !/^(?:It|Its|Neither|Either|Both|This|That|These|Those|They|The former|The latter)\b/.test(sentence) && named.some(pattern => pattern.test(sentence));
+  let lifted = false;
+  for (const sentence of sentences(text || '')) {
+    const match = /^([^:.]{2,70}?\svs\s[^:]{2,70}?):\s+(\S.*)$/.exec(sentence);
+    if (match) {
+      comparisons.push({ label: match[1], text: /^[a-z]+(?:-[a-z]+)*[\s,]/.test(match[2]) ? match[2][0].toUpperCase() + match[2].slice(1) : match[2] });
+      lifted = true;
+    } else if (lifted && !standsAlone(sentence)) {
+      comparisons[comparisons.length - 1].text += ` ${sentence}`;
+    } else {
+      rest.push(sentence);
+      lifted = false;
+    }
+  }
+  return { comparisons, rest: rest.join(' ') };
+}
+
+function isFormula(span) {
+  return span.includes('=') || span.startsWith('[[') || /\p{L}/u.test(span.replace(FORMULA_FUNCTIONS, ''));
+}
+
+function codeSpans(text) {
+  return (String(text || '').match(/`[^`]+`/g) || []).map(span => span.slice(1, -1))
+    .filter(span => (span.length >= 6 && FORMULA_SPAN.test(span) && isFormula(span)) || (span.length >= 8 && COMMAND_SPAN.test(span)));
+}
+
+function termBlocks(term) {
+  const unique = spans => spans.filter((span, index) => spans.indexOf(span) === index);
+  const example = unique(codeSpans(term.example));
+  return {
+    lede: unique(codeSpans(term.means)).filter(span => !example.some(other => other.startsWith(span))),
+    example: example.filter(span => !example.some(other => other !== span && other.startsWith(span))),
+  };
+}
+
+function blockLabel(spans) {
+  const commands = spans.filter(span => !FORMULA_SPAN.test(span)).length;
+  if (!commands) return 'Formula';
+  return commands === spans.length ? 'Code' : 'Formula and code';
+}
+
+function blockHtml(spans) {
+  return spans.length ? `<p class="hub-label">${blockLabel(spans)}</p><pre class="hub-code"><code>${spans.map(escapeHtml).join('\n')}</code></pre>` : '';
+}
+
+function termView(model, context) {
+  const { term } = model;
+  const data = context.termData[model.slug] || {};
   const plural = isPlural(term.term);
-  const questions = [{ id: 'definition', question: `What ${plural ? 'are' : 'is'} ${term.term}?`, answer: term.means }];
+  const answer = directAnswer(term);
+  const { comparisons, rest } = splitConfusion(term.confusion, [term.term, shortName(term.term), (/\(([^)]+)\)/.exec(term.term) || [])[1], ...term.aliases]);
+  const questions = [{ id: 'definition', question: `What ${plural ? 'are' : 'is'} ${term.term}?`, answer }];
   if (term.whyItMatters) questions.push({ id: 'why-it-matters', question: `Why ${plural ? 'do' : 'does'} ${term.term} matter?`, answer: term.whyItMatters });
-  if (term.confusion) questions.push({ id: 'common-confusion', question: `What is the common confusion about ${term.term}?`, answer: term.confusion });
-  return questions;
+  if (rest) questions.push({ id: 'common-confusion', question: `What is the common confusion about ${term.term}?`, answer: rest });
+  const updated = [context.termDates.get(model.slug) || '', context.termData[model.slug] ? context.termDataUpdated : ''].sort().pop() || context.termUpdated;
+  return { title: termTitle(term, data.title), answer, questions, faq: data.faq || [], comparisons, blocks: termBlocks(term), updated };
 }
 
 function faqJsonLd(questions) {
@@ -355,7 +459,7 @@ function faqJsonLd(questions) {
     mainEntity: questions.map(item => ({
       '@type': 'Question',
       name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      acceptedAnswer: { '@type': 'Answer', text: plainInline(item.answer) },
     })),
   };
 }
@@ -457,23 +561,31 @@ ${context.bodyAssets}
 `;
 }
 
+function comparedWith(model, context) {
+  const list = context.comparisons && Object.prototype.hasOwnProperty.call(context.comparisons, model.slug) ? context.comparisons[model.slug] : [];
+  return (Array.isArray(list) ? list : []).filter(item => item && typeof item.title === 'string' && /^\/compare\/[a-z0-9-]+$/.test(item.href || ''));
+}
+
 function termPage(model, context) {
   const { term } = model;
   const href = termPath(model.slug);
   const canonical = ORIGIN + href;
   const crumbs = [{ name: 'Home', href: '/' }, { name: 'Glossary', href: '/glossary' }, { name: term.term, href }];
-  const questions = termQuestions(term);
+  const view = termView(model, context);
+  const { questions } = view;
   const answer = id => questions.find(item => item.id === id);
   const neighbor = offset => {
     const other = context.alphabetical[context.alphabetical.indexOf(model) + offset];
     return other && { href: other.href, text: other.term.term };
   };
   const sections = [];
-  const section = (id, heading, body) => sections.push(`<section class="hub-section" aria-labelledby="${id}"><h2 id="${id}">${escapeHtml(heading)}</h2>${body}</section>`);
-  if (answer('why-it-matters')) section('why-it-matters', answer('why-it-matters').question, `<p>${escapeHtml(term.whyItMatters)}</p>`);
-  if (term.example) section('in-practice', `${term.term} in practice`, `<p>${escapeHtml(term.example)}</p>`);
-  if (answer('common-confusion')) section('common-confusion', answer('common-confusion').question, `<p>${escapeHtml(term.confusion)}</p>`);
-  if (term.whyCalled) section('name', `Why is it called ${term.term}?`, `<p>${escapeHtml(term.whyCalled)}</p>`);
+  const section = (id, heading, body, extra = '') => sections.push(`<section class="hub-section${extra}" aria-labelledby="${id}"><h2 id="${id}">${escapeHtml(heading)}</h2>${body}</section>`);
+  if (answer('why-it-matters')) section('why-it-matters', answer('why-it-matters').question, `<p>${inlineHtml(term.whyItMatters)}</p>`);
+  if (term.example) section('in-practice', `Example: ${term.term} in practice`, `<p>${inlineHtml(term.example)}</p>${blockHtml(view.blocks.example)}`);
+  view.comparisons.forEach((item, index) => section(`compare-${index + 1}`, item.label, `<p>${inlineHtml(item.text)}</p>`));
+  if (answer('common-confusion')) section('common-confusion', answer('common-confusion').question, `<p>${inlineHtml(answer('common-confusion').answer)}</p>`);
+  if (term.whyCalled) section('name', `Why is it called ${term.term}?`, `<p>${inlineHtml(term.whyCalled)}</p>`);
+  if (view.faq.length) section('faq', 'Frequently asked questions', view.faq.map(item => `<h3>${escapeHtml(item.question)}</h3><p>${inlineHtml(item.answer)}</p>`).join(''), ' hub-faq');
 
   const learn = [];
   if (model.learn.length) learn.push(`<p class="hub-label">Start with</p><ul class="hub-lessons">${model.learn.map(lesson => lessonItemHtml(lesson, true)).join('')}</ul>`);
@@ -488,6 +600,8 @@ function termPage(model, context) {
   }
   section('learn', `Learn ${term.term} in the course`, learn.join(''));
   if (model.related.length) section('related', 'Related terms', `<ul class="hub-terms">${model.related.map(termItemHtml).join('')}</ul>`);
+  const compared = comparedWith(model, context);
+  if (compared.length) section('compared-with', 'Compared with', `<ul class="hub-columns">${compared.map(item => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul>`);
   if (term.sources.length) {
     section('sources', 'Sources', `<ul class="hub-sources">${term.sources.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.label)}</a></li>`).join('')}</ul>`);
   }
@@ -498,8 +612,9 @@ function termPage(model, context) {
 
   const main = `<main id="main" class="hub-page"><div class="container hub-wrap">${breadcrumbHtml(crumbs)}`
     + `<header class="hub-hero"><p class="hub-kicker"><a href="${categoryHref(term.category)}">${escapeHtml(term.category)}</a> · Glossary term</p>`
-    + `<h1>${escapeHtml(questions[0].question)}</h1><p class="hub-lede">${escapeHtml(term.means)}</p>`
+    + `<h1>${escapeHtml(questions[0].question)}</h1><p class="hub-lede">${inlineHtml(view.answer)}</p>${blockHtml(view.blocks.lede)}`
     + `${term.aliases.length ? `<p class="hub-aliases">Also called ${escapeHtml(listText(term.aliases))}.</p>` : ''}`
+    + `${view.updated ? `<p class="hub-updated">Last updated <time datetime="${view.updated}">${longDate(view.updated)}</time></p>` : ''}`
     + `${term.says ? `<figure class="hub-says"><figcaption>What people say</figcaption><blockquote><p>“${escapeHtml(term.says)}”</p></blockquote></figure>` : ''}</header>`
     + sections.join('')
     + pagerHtml('Previous and next glossary term', neighbor(-1), neighbor(1))
@@ -507,8 +622,8 @@ function termPage(model, context) {
     + '</div></main>';
 
   return pageShell({
-    title: termTitle(term),
-    description: clipSentences(term.means, 160),
+    title: view.title,
+    description: clipSentences(plainInline(view.answer), 160),
     href,
     card: `term/${model.slug}`,
     ogType: 'article',
@@ -518,13 +633,13 @@ function termPage(model, context) {
         '@id': `${canonical}#term`,
         name: term.term,
         ...(term.aliases.length ? { alternateName: term.aliases } : {}),
-        description: term.means,
+        description: plainInline(view.answer),
         url: canonical,
         inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': `${ORIGIN}/glossary#terms`, name: 'AI Engineering Glossary', url: `${ORIGIN}/glossary` },
       },
       breadcrumbJsonLd(crumbs),
-      faqJsonLd(questions),
-    ],
+      faqJsonLd(view.faq.length ? view.faq : questions),
+    ].concat(view.updated ? [{ '@type': 'WebPage', '@id': canonical, url: canonical, name: view.title, dateModified: view.updated, mainEntity: { '@id': `${canonical}#term` } }] : []),
     main,
   }, context);
 }
@@ -641,16 +756,24 @@ function phasePage(phase, context) {
   }, context);
 }
 
-function termMarkdown(model) {
+function termMarkdown(model, context) {
   const { term } = model;
-  const questions = termQuestions(term);
-  const lines = [`# ${questions[0].question}`, '', `Canonical page: ${ORIGIN}${termPath(model.slug)}`, `Category: ${term.category}`];
+  const view = termView(model, context);
+  const fence = spans => (spans.length ? ['', `${blockLabel(spans)}:`, '', '```text', ...spans, '```'] : []);
+  const lines = [`# ${view.questions[0].question}`, '', `Canonical page: ${ORIGIN}${termPath(model.slug)}`, `Category: ${term.category}`];
   if (term.aliases.length) lines.push(`Also called: ${term.aliases.join(', ')}`);
-  lines.push('', term.means);
+  if (view.updated) lines.push(`Last updated: ${view.updated}`);
+  lines.push('', view.answer, ...fence(view.blocks.lede));
   if (term.says) lines.push('', `What people say: "${term.says}"`);
-  for (const item of questions.slice(1)) lines.push('', `## ${item.question}`, '', item.answer);
-  if (term.example) lines.push('', `## ${term.term} in practice`, '', term.example);
+  for (const item of view.questions.filter(question => question.id === 'why-it-matters')) lines.push('', `## ${item.question}`, '', item.answer);
+  if (term.example) lines.push('', `## Example: ${term.term} in practice`, '', term.example, ...fence(view.blocks.example));
+  for (const item of view.comparisons) lines.push('', `## ${item.label}`, '', item.text);
+  for (const item of view.questions.filter(question => question.id === 'common-confusion')) lines.push('', `## ${item.question}`, '', item.answer);
   if (term.whyCalled) lines.push('', `## Why is it called ${term.term}?`, '', term.whyCalled);
+  if (view.faq.length) {
+    lines.push('', '## Frequently asked questions');
+    for (const item of view.faq) lines.push('', `### ${item.question}`, '', item.answer);
+  }
   const lessons = model.learn.concat(model.titled.concat(model.mentioned).slice(0, MAX_COVERED_LESSONS));
   if (lessons.length) {
     lines.push('', '## Lessons', '');
@@ -659,6 +782,11 @@ function termMarkdown(model) {
   if (model.related.length) {
     lines.push('', '## Related terms', '');
     for (const related of model.related) lines.push(`- [${related.term.term}](${ORIGIN}${related.href})`);
+  }
+  const compared = comparedWith(model, context);
+  if (compared.length) {
+    lines.push('', '## Compared with', '');
+    for (const item of compared) lines.push(`- [${item.title}](${ORIGIN}${item.href})`);
   }
   if (term.sources.length) {
     lines.push('', '## Sources', '');
@@ -726,7 +854,12 @@ function writeFiles(directory, files, extension) {
   for (const file of files) fs.writeFileSync(path.join(directory, file.name + extension), file.body, 'utf8');
 }
 
-function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest, minutes = {}, root = REPO_ROOT, siteDir = __dirname, cheatsheets = {} }) {
+function readTermData(root) {
+  const file = path.join(root, TERM_PAGE_DATA);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+}
+
+function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest, minutes = {}, root = REPO_ROOT, siteDir = __dirname, cheatsheets = {}, termData = readTermData(root), comparisons = {}, dates = () => '', termDates = new Map() }) {
   const phaseModels = buildPhaseModels(phases, prerequisites, lessonManifest, minutes, root);
   for (const phase of phaseModels) phase.sheets = cheatsheets[phase.slug] || [];
   const termModels = buildTermModels(glossary, phaseModels);
@@ -734,15 +867,29 @@ function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest
     phaseModels,
     termModels,
     alphabetical: termModels.slice().sort((a, b) => a.term.term.localeCompare(b.term.term, 'en')),
+    termData,
+    comparisons,
+    termUpdated: dates(TERM_SOURCES),
+    termDates,
+    termDataUpdated: dates(TERM_SOURCES[1]),
     footer: siteFooter(phaseModels, termModels, categories),
     headAssets: versionHtml(HEAD_ASSETS, siteDir),
     bodyAssets: versionHtml(BODY_ASSETS, siteDir),
   };
   const pages = termModels.filter(model => model.page);
+  const unknown = Object.keys(termData).filter(slug => !pages.some(model => model.slug === slug));
+  if (unknown.length) throw new Error(`${TERM_PAGE_DATA} names glossary slugs that have no term page: ${unknown.join(', ')}`);
+  const titles = new Map();
+  for (const model of pages) {
+    const title = termView(model, context).title;
+    if (title.length > 60) throw new Error(`Glossary title for "${model.slug}" is over 60 characters: ${title}`);
+    if (titles.has(title)) throw new Error(`Glossary terms "${titles.get(title)}" and "${model.slug}" share the title "${title}"`);
+    titles.set(title, model.slug);
+  }
   return {
     phaseModels,
     termModels,
-    termPages: pages.map(model => ({ name: model.slug, href: model.href, html: termPage(model, context), markdown: termMarkdown(model) })),
+    termPages: pages.map(model => ({ name: model.slug, href: model.href, updated: termView(model, context).updated, html: termPage(model, context), markdown: termMarkdown(model, context) })),
     phasePages: phaseModels.map(phase => ({ name: phase.slug, href: phase.href, html: phasePage(phase, context), markdown: phaseMarkdown(phase) })),
     lessonTerms: lessonTermMap(termModels),
     glossaryJsonLd: `  <script type="application/ld+json">${jsonForHtml(glossaryJsonLd(termModels))}</script>`,
@@ -762,4 +909,4 @@ function writeHubs(options, siteDir = __dirname) {
   return hubs;
 }
 
-module.exports = { buildHubs, writeHubs, SITE_HEADER };
+module.exports = { buildHubs, writeHubs, SITE_HEADER, breadcrumbJsonLd, fitTitle, lessonTermMap, directAnswer, splitConfusion, termBlocks, longDate, MAX_LESSON_LINKS };

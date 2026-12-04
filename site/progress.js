@@ -26,8 +26,39 @@
  *     updatedAt: number
  *   }
  */
+(function (root) {
+  'use strict';
+
+  var COURSE_LESSON = /^phases\/([a-z0-9][a-z0-9-]*)\/([a-z0-9][a-z0-9-]*)$/;
+
+  function isStaticPreview() {
+    var current = root && root.location || {};
+    var hostname = String(current.hostname || '').toLowerCase();
+    return current.protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1' ||
+      hostname === '::1' || hostname === '[::1]';
+  }
+
+  function lessonUrl(path, query) {
+    var extras = query || {};
+    var pairs = Object.keys(extras).filter(function (name) { return extras[name]; }).map(function (name) {
+      return encodeURIComponent(name) + '=' + encodeURIComponent(extras[name]);
+    });
+    var match = COURSE_LESSON.exec(path || '');
+    if (!match || isStaticPreview()) {
+      return 'lesson?path=' + encodeURIComponent(path) + (pairs.length ? '&' + pairs.join('&') : '');
+    }
+    return '/learn/' + match[1].replace(/^\d+-/, '') + '/' + match[2].replace(/^\d+-/, '') +
+      (pairs.length ? '?' + pairs.join('&') : '');
+  }
+
+  if (typeof module === 'object' && module.exports) module.exports = { lessonUrl: lessonUrl };
+  if (root) root.AIFSLessonUrl = lessonUrl;
+}(typeof window !== 'undefined' ? window : null));
+
 (function () {
   'use strict';
+
+  if (typeof window === 'undefined') return;
 
   var STORAGE_KEY = 'aifs:progress:v2';
   var LEGACY_STORAGE_KEY = 'aifs:progress:v1';

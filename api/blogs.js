@@ -7,14 +7,19 @@ function escapeHtml(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+function articleHref(item) {
+  return String(item.id).replace(/\/+$/, '') || '/';
+}
+
 function renderCards(items) {
   return '<div class="writing-list">' + items.map(item => {
+    const href = escapeHtml(articleHref(item));
     let date = '';
     if (item.datePublished) {
       const label = new Date(item.datePublished).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
       date = `<time datetime="${escapeHtml(item.datePublished)}">${escapeHtml(label)}</time>`;
     }
-    return `<article class="writing-card" data-kind="${item.kind}"><span class="writing-kind">${item.kind === 'blog' ? 'Blog' : 'Guide'}</span><h2><a href="${escapeHtml(item.id)}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.description)}</p><footer>${date}<a href="${escapeHtml(item.id)}" aria-label="Read ${escapeHtml(item.title)}">Read ${item.kind === 'blog' ? 'article' : 'guide'} <span aria-hidden="true">→</span></a></footer></article>`;
+    return `<article class="writing-card" data-kind="${item.kind}"><span class="writing-kind">${item.kind === 'blog' ? 'Blog' : 'Guide'}</span><h2><a href="${href}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.description)}</p><footer>${date}<a href="${href}" aria-label="Read ${escapeHtml(item.title)}">Read ${item.kind === 'blog' ? 'article' : 'guide'} <span aria-hidden="true">→</span></a></footer></article>`;
   }).join('\n') + '</div>';
 }
 
@@ -45,7 +50,7 @@ function renderCollection(template, items) {
           '@type': 'ItemList',
           numberOfItems: items.length,
           itemListElement: items.map((item, index) => ({
-            '@type': 'ListItem', position: index + 1, name: item.title, url: origin + item.id,
+            '@type': 'ListItem', position: index + 1, name: item.title, url: origin + articleHref(item),
           })),
         },
       },

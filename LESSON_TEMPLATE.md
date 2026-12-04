@@ -25,7 +25,7 @@ Use this template when creating a new lesson. Copy the folder structure and fill
 > [One-line motto — the core idea that sticks]
 
 **Type:** Build | Learn
-**Languages:** Python, TypeScript, Rust, Julia (list what's used)
+**Languages:** Python, TypeScript, Rust, Julia, Go (list what's used)
 **Prerequisites:** [List prior lessons needed]
 **Time:** ~[estimated time] minutes
 

@@ -4,7 +4,7 @@ const path = require('node:path');
 const { stampCards } = require('../lib/og-cards');
 const { nestedPages } = require('./clean-urls');
 
-const HUB_DIRS = ['hubs/glossary', 'hubs/phase'];
+const HUB_DIRS = ['hubs/glossary', 'hubs/phase', 'hubs/compare', 'hubs/how-to', 'hubs/index'];
 const CARD_DIRS = ['interviews'];
 
 function htmlFiles(dir) {

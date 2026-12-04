@@ -1162,7 +1162,7 @@
 
   function lessonPageUrl(lesson) {
     var path = lessonPath(lesson && lesson.url);
-    return path ? 'lesson?path=' + encodeURI(path) : '';
+    return path ? window.AIFSLessonUrl(path) : '';
   }
 
   function lessonPath(url) {

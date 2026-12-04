@@ -1692,7 +1692,7 @@ test('TTS continuation accepts canonical and legacy lesson routes under one rout
 test('learning path query and Enter fallback open the first result predictably', () => {
   assert.equal(
     learningPathDestination('phases/13-tools-and-protocols/22-skills-and-agent-sdks', 'agent-skills'),
-    'lesson?path=phases%2F13-tools-and-protocols%2F22-skills-and-agent-sdks&learningPath=agent-skills'
+    '/learn/tools-and-protocols/skills-and-agent-sdks?learningPath=agent-skills'
   );
   assert.equal(resultIndexForEnter(-1, 5), 0);
   assert.equal(resultIndexForEnter(3, 5), 3);
@@ -1732,7 +1732,7 @@ test('exact Agent Skills search ranks the focused path before individual lessons
     rebuildIndex();
     const [first] = search('Agent Skills');
     assert.equal(first.kind, 'learning-path');
-    assert.equal(first.url, 'lesson?path=phases%2F13-tools-and-protocols%2F22-skills-and-agent-sdks&learningPath=agent-skills');
+    assert.equal(first.url, '/learn/tools-and-protocols/skills-and-agent-sdks?learningPath=agent-skills');
   } finally {
     delete global.LEARNING_PATHS;
     delete global.PHASES;

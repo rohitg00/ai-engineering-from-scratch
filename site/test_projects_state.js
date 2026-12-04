@@ -45,7 +45,7 @@ function element(id, onHtml) {
   return node;
 }
 
-function page(kind, search, storage = new Map()) {
+function page(kind, search, storage = new Map(), pathname = '/' + kind + '.html') {
   const nodes = {};
   const get = id => (nodes[id] = nodes[id] || element(id));
   const windowEvents = {};
@@ -62,7 +62,8 @@ function page(kind, search, storage = new Map()) {
     setItem: (key, value) => storage.set(key, String(value)),
     removeItem: key => storage.delete(key),
   };
-  const location = { search, href: 'https://example.test/' + kind + '.html' + search, pathname: '/' + kind + '.html', hash: '' };
+  const location = { search, href: 'https://example.test' + pathname + search, pathname, hash: '' };
+  const replaced = [];
   const project = {
     id: 'mini-rag',
     title: 'Mini RAG',
@@ -84,7 +85,7 @@ function page(kind, search, storage = new Map()) {
     location,
     addEventListener: (type, fn) => (windowEvents[type] = windowEvents[type] || []).push(fn),
     matchMedia: () => ({ matches: false }),
-    history: { replaceState() {}, pushState: (state, title, href) => { location.search = href.slice(href.indexOf('?')); } },
+    history: { replaceState: (state, title, href) => { replaced.push(href); }, pushState: (state, title, href) => { location.search = href.slice(href.indexOf('?')); } },
   };
   const document = {
     documentElement: element('html'),
@@ -112,6 +113,7 @@ function page(kind, search, storage = new Map()) {
     document,
     storage,
     fetches: () => fetches,
+    replaced,
     fire: (type, event = {}) => (windowEvents[type] || []).forEach(fn => fn(event)),
     location,
   };
@@ -171,6 +173,25 @@ test('a fragment link does not reload the stage, a stage change does', async () 
   assert.match(view.nodes.pjStage.innerHTML, /<h2 id="pjStageTitle">Search<\/h2>/);
 });
 
+test('a static project page takes its project from the path and keeps the title the server wrote', async () => {
+  const view = page('project', '?id=mini-rag&stage=search', new Map(), '/projects/mini-rag');
+  view.document.title = 'Mini RAG Project - AI Engineering from Scratch';
+  await settle();
+  assert.equal(view.document.title, 'Mini RAG Project - AI Engineering from Scratch');
+  assert.deepEqual(view.replaced, ['/projects/mini-rag?stage=search']);
+  assert.match(view.nodes.pjProjectHero.innerHTML, /<h1>Mini RAG<\/h1>/);
+  assert.match(view.nodes.pjStage.innerHTML, /<h2 id="pjStageTitle">Search<\/h2>/);
+  assert.match(view.nodes.pjStageList.innerHTML, /href="\/projects\/mini-rag\?stage=ingest"/);
+  assert.doesNotMatch(view.nodes.pjStageList.innerHTML, /project\?id=/);
+
+  const fallback = page('project', '?id=mini-rag');
+  await settle();
+  assert.equal(fallback.document.title, 'Mini RAG - Projects - AI Engineering from Scratch');
+  assert.deepEqual(fallback.replaced, []);
+  const catalog = page('catalog', '');
+  assert.match(catalog.nodes.pjLadder.innerHTML, /<a class="pj-card is-ready" href="\/projects\/mini-rag">/);
+});
+
 test('the planned toggle is disabled while a role hides planned projects', () => {
   const withRole = page('catalog', '?role=builder');
   assert.equal(withRole.nodes.pjShowPlanned.disabled, true);
@@ -179,4 +200,22 @@ test('the planned toggle is disabled while a role hides planned projects', () =>
   const all = page('catalog', '');
   assert.equal(all.nodes.pjShowPlanned.disabled, false);
   assert.match(all.nodes.pjLadder.innerHTML, /is-planned/);
+});
+
+test('the leftover id from an old project link leaves the address bar and the rest of the query stays', async () => {
+  const only = page('project', '?id=mini-rag', new Map(), '/projects/mini-rag');
+  await settle();
+  assert.deepEqual(only.replaced, ['/projects/mini-rag']);
+  assert.match(only.nodes.pjProjectHero.innerHTML, /<h1>Mini RAG<\/h1>/);
+  assert.match(only.nodes.pjStage.innerHTML, /<h2 id="pjStageTitle">Ingest<\/h2>/);
+
+  const clean = page('project', '?stage=search&utm_source=x', new Map(), '/projects/mini-rag');
+  await settle();
+  assert.deepEqual(clean.replaced, []);
+
+  const other = page('project', '?id=another-project&stage=search&q=a%26b', new Map(), '/projects/mini-rag');
+  await settle();
+  assert.deepEqual(other.replaced, ['/projects/mini-rag?stage=search&q=a%26b']);
+  assert.match(other.nodes.pjProjectHero.innerHTML, /<h1>Mini RAG<\/h1>/);
+  assert.match(other.nodes.pjStage.innerHTML, /<h2 id="pjStageTitle">Search<\/h2>/);
 });

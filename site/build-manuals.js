@@ -836,6 +836,7 @@ ${SITE_HEADER}
 ${main}
 <footer class="site-footer"><div class="container footer-inner"><p>AI Engineering from Scratch · open source · free forever.</p><div class="footer-links"><a href="index.html">Home</a><a href="manuals.html">Manuals</a><a href="catalog.html">Course catalog</a><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">GitHub</a><a href="sponsors.html">Sponsor us</a></div></div></footer>
 <script src="data.js"></script>
+<script src="progress.js"></script>
 <script src="content-source.js"></script>
 <script src="header.js" defer></script>
 <script src="code-copy.js" defer></script>
@@ -864,7 +865,7 @@ function webPage(manual) {
     breadcrumbLd(url, [['Home', `${SITE_ORIGIN}/`], ['Manuals', `${SITE_ORIGIN}/manuals`], [manual.title, url]]),
   ] : [];
   return pageShell({
-    title: `${manual.title}: ${manual.subtitle} - AI Engineering from Scratch`,
+    title: fitTitle([`${manual.title}: ${manual.subtitle} - AI Engineering from Scratch`, `${manual.title}: ${manual.subtitle}`, `${manual.title} Manual - AI Engineering from Scratch`, `${manual.title} Manual | AI Engineering`, `${manual.title} Manual`]),
     ogTitle: `${manual.title} · AI Engineering from Scratch`,
     description: manual.summary,
     canonical: `${SITE_ORIGIN}/${pageName(manual.id)}`,
@@ -913,7 +914,7 @@ function sectionPage(manual, order, index, targets) {
   const trail = [['Home', `${SITE_ORIGIN}/`], ['Manuals', `${SITE_ORIGIN}/manuals`], [manual.title, manualUrl(manual)], [doc.title, url]];
   const article = `<article class="manual m-section-page"><div class="m-kicker m-crumbs">${crumbs.join(' / ')}</div>${retarget(docHtml(doc), manual, targets)}<nav class="m-cover-actions m-pager" aria-label="Sections">${pager.join('')}</nav><p class="m-kicker m-section-pin">${pinLine(manual)}</p></article>`;
   return pageShell({
-    title: `${doc.title} - ${manual.title} - AI Engineering from Scratch`,
+    title: fitTitle([`${doc.title} - ${manual.title} - AI Engineering from Scratch`, `${doc.title} - ${manual.title}`, doc.title]),
     ogTitle: `${doc.title} · ${manual.title}`,
     description,
     canonical: url,
@@ -939,6 +940,10 @@ function writeSections(manual, siteDir) {
   const targets = sectionTargets(manual);
   order.forEach(({ doc }, index) => fs.writeFileSync(path.join(dir, `${sectionSlug(doc)}.html`), sectionPage(manual, order, index, targets), 'utf8'));
   return order.length;
+}
+
+function fitTitle(candidates, limit = 60) {
+  return candidates.find(title => title.length <= limit) || candidates[candidates.length - 1];
 }
 
 function sitemapXml(urls) {
@@ -967,7 +972,8 @@ function writeSitemap(ready, siteDir) {
   const index = path.join(siteDir, 'sitemap-index.xml');
   if (fs.existsSync(index)) {
     const text = fs.readFileSync(index, 'utf8');
-    const entry = `  <sitemap>\n    <loc>${SITE_ORIGIN}/sitemap-manuals.xml</loc>\n  </sitemap>\n`;
+    const lastmod = urls.map(url => url.lastmod).filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date || '')).sort().pop();
+    const entry = `  <sitemap>\n    <loc>${SITE_ORIGIN}/sitemap-manuals.xml</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </sitemap>\n`;
     if (!text.includes(`${SITE_ORIGIN}/sitemap-manuals.xml`)) fs.writeFileSync(index, text.replace('</sitemapindex>', `${entry}</sitemapindex>`), 'utf8');
   }
   return urls.length;

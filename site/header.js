@@ -639,6 +639,8 @@
       ensureNavigationLink(footers[j], 'skills.html', 'Skills', '');
       ensureNavigationLink(footers[j], '/practice', 'Practice', '');
       ensureNavigationLink(footers[j], '/interviews', 'Interviews', '');
+      ensureNavigationLink(footers[j], '/compare', 'Compare', '');
+      ensureNavigationLink(footers[j], '/how-to', 'How-To Guides', '');
       ensureNavigationLink(footers[j], 'highlights.html', 'My Highlights', '');
     }
     loadStars();

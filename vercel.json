@@ -12,7 +12,7 @@
       }
     },
     {
-      "src": "/blogs(?:\\.html)?",
+      "src": "/blogs",
       "methods": [
         "GET",
         "HEAD"
@@ -78,7 +78,7 @@
     },
     {
       "source": "/project",
-      "destination": "/project.html"
+      "destination": "/api/not-found"
     },
     {
       "source": "/about",
@@ -407,6 +407,70 @@
       "destination": "/projects.html"
     },
     {
+      "source": "/projects/:id([a-z0-9-]+)",
+      "destination": "/hubs/project/:id.html"
+    },
+    {
+      "source": "/compare",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/compare/index.md"
+    },
+    {
+      "source": "/compare/:page([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/compare/:page.md"
+    },
+    {
+      "source": "/how-to",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/how-to/index.md"
+    },
+    {
+      "source": "/how-to/:page([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i).*text/markdown.*"
+        }
+      ],
+      "destination": "/agent-pages/how-to/:page.md"
+    },
+    {
+      "source": "/compare",
+      "destination": "/hubs/index/compare.html"
+    },
+    {
+      "source": "/compare/:page([a-z0-9-]+)",
+      "destination": "/hubs/compare/:page.html"
+    },
+    {
+      "source": "/how-to",
+      "destination": "/hubs/index/how-to.html"
+    },
+    {
+      "source": "/how-to/:page([a-z0-9-]+)",
+      "destination": "/hubs/how-to/:page.html"
+    },
+    {
       "source": "/learning-paths",
       "has": [
         {
@@ -526,6 +590,31 @@
     },
     {
       "source": "/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js)",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": "[a-f0-9]{12}(?:[a-f0-9]{4})?"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/playground-loader.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -735,6 +824,45 @@
       ]
     },
     {
+      "source": "/projects/([a-z0-9-]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
+        }
+      ]
+    },
+    {
+      "source": "/(compare|how-to)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
+        }
+      ]
+    },
+    {
+      "source": "/(compare|how-to)/([a-z0-9-]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
+        }
+      ]
+    },
+    {
       "source": "/llms.txt",
       "headers": [
         {
@@ -809,6 +937,19 @@
     },
     {
       "source": "/agent-pages/interviews/:path*",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/agent-pages/(compare|how-to)/:path*",
       "headers": [
         {
           "key": "Content-Type",
@@ -897,6 +1038,34 @@
       "permanent": true
     },
     {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>[a-z0-9][a-z0-9-]*)"
+        }
+      ],
+      "destination": "/projects/:id",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "missing": [
+        {
+          "type": "query",
+          "key": "id"
+        }
+      ],
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/blogs.html",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
       "source": "/:page(about|catalog|glossary|roadmap|developer|contact|privacy|sponsors|projects|project|learning-paths|certifications|assessment|inside-an-ai-agent|inside-a-decompiler|inside-an-llm-serving-gpu|skills|how-to-learn|highlights|playground|whats-new|landscape).html",
       "destination": "/:page",
       "permanent": true
@@ -924,6 +1093,36 @@
     {
       "source": "/hubs/phase/:page([a-z0-9-]+).html",
       "destination": "/phase/:page",
+      "permanent": true
+    },
+    {
+      "source": "/hubs/project/:id([a-z0-9-]+).html",
+      "destination": "/projects/:id",
+      "permanent": true
+    },
+    {
+      "source": "/hubs/compare/:page([a-z0-9-]+).html",
+      "destination": "/compare/:page",
+      "permanent": true
+    },
+    {
+      "source": "/hubs/how-to/:page([a-z0-9-]+).html",
+      "destination": "/how-to/:page",
+      "permanent": true
+    },
+    {
+      "source": "/hubs/index/:page(compare|how-to).html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/cheatsheets/index.html",
+      "destination": "/cheatsheets",
+      "permanent": true
+    },
+    {
+      "source": "/cheatsheets/index",
+      "destination": "/cheatsheets",
       "permanent": true
     },
     {
@@ -965,6 +1164,33 @@
       "source": "/phase",
       "destination": "/catalog",
       "permanent": false
+    },
+    {
+      "source": "/learn",
+      "destination": "/catalog",
+      "permanent": false
+    },
+    {
+      "source": "/learn/:phase([a-z0-9-]+)",
+      "destination": "/phase/:phase",
+      "permanent": true
+    },
+    {
+      "source": "/:section(blog|guides)",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>[a-z0-9][a-z0-9-]*)"
+        }
+      ],
+      "destination": "/projects/:id",
+      "permanent": true
     },
     {
       "source": "/project",
