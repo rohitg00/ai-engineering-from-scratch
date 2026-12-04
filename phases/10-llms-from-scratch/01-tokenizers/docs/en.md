@@ -1,6 +1,6 @@
 # Tokenizers: BPE, WordPiece, SentencePiece
 
-> A tokenizer turns text into the integers a language model reads, and it decides whether those integers carry meaning or waste it. A BPE tokenizer starts from single characters or bytes and repeatedly merges the most frequent adjacent pair until the vocabulary reaches its target size. In this lesson you implement BPE, WordPiece, and Unigram tokenization from scratch.
+> A tokenizer turns text into the integers a language model reads, and it decides whether those integers carry meaning or waste it. A BPE tokenizer starts from single characters or bytes and repeatedly merges the most frequent adjacent pair until the vocabulary reaches its target size. In this lesson you implement BPE from scratch, write the WordPiece merge rule as an exercise, and learn how Unigram tokenization prunes a vocabulary instead of merging.
 
 **Type:** Build
 **Languages:** Python

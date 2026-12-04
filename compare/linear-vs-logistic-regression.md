@@ -19,7 +19,7 @@ faq:
   - q: "Is logistic regression a regression or a classification algorithm?"
     a: "It is used for classification, and it is a regression in the statistical sense: it fits the log-odds as a linear function of the inputs. The logistic function, also called the sigmoid, turns that into a probability between 0 and 1. You get a class by comparing the probability with a threshold, usually 0.5."
   - q: "Can I use linear regression for classification?"
-    a: "You can fit it to 0 and 1 labels, but the predictions are not probabilities: they fall below 0 and rise above 1. A single extreme point also drags the whole line and shifts every prediction. Logistic regression was designed to avoid both problems, so use it for classes."
+    a: "You can fit it to 0 and 1 labels, but the predictions are not probabilities: they fall below 0 and rise above 1. A single extreme point also drags the whole line and shifts every prediction. Logistic regression keeps predictions between 0 and 1, though outliers can still move its boundary, so use it for classes."
   - q: "Why does logistic regression use cross-entropy instead of mean squared error?"
     a: "Mean squared error combined with a sigmoid gives a non-convex cost surface, so gradient descent can stall in a poor spot. Binary cross-entropy is convex for logistic regression, so every local minimum is a global one. It also penalizes confident wrong answers much more heavily than hesitant ones."
   - q: "What do linear and logistic regression have in common?"

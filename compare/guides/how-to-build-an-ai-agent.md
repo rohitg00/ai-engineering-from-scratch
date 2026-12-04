@@ -38,7 +38,7 @@ faq:
   - q: "How long does it take to build an AI agent?"
     a: "The minimal agent on this page takes minutes to run and modify. The fourteen lessons named in the ten steps state about 15 hours of study time in total, 910 minutes by their own estimates. A production agent takes longer, mostly in evaluation, safety and operations, not in the loop."
   - q: "What is the hardest part of building an agent?"
-    a: "Reliability across many steps. Errors compound: a model that is right 99% of the time per step finishes a 70-step task correctly only about half the time. The work is in tool design, treating tool output as untrusted, measuring whole runs, and refusing to let the agent mark its own work done."
+    a: "Reliability across many steps. Errors compound: a model that is right 99% of the time on each step, independently of the others, finishes a 70-step task correctly only about half the time. The work is in tool design, treating tool output as untrusted, measuring whole runs, and refusing to let the agent mark its own work done."
 ---
 
 To build an AI agent, write a loop that sends the conversation to a language model, runs the tool the model asks for, appends the result, and repeats until the model answers or a turn limit is reached. Then add, in order: well-described tools, a real model, memory, safety checks, evaluation and a harness.
@@ -50,19 +50,36 @@ Each step below names the free lesson that teaches it. This guide is written by 
 This runs offline with the Python standard library. The model is a scripted stand-in so you can see the loop work before spending anything on an API.
 
 ```python
+import ast
 import json
+import operator
 
 NOTES = {"q3-revenue": "Q3 revenue was 1200 thousand dollars.", "q2-revenue": "Q2 revenue was 1000 thousand dollars."}
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
 
 
 def read_note(name):
     return NOTES[name]
 
 
+def evaluate(node):
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        value = node.value
+    elif isinstance(node, ast.BinOp) and type(node.op) in OPS:
+        value = OPS[type(node.op)](evaluate(node.left), evaluate(node.right))
+    elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        value = -evaluate(node.operand)
+    else:
+        raise ValueError("only numbers, + - * / and parentheses are allowed")
+    if abs(value) > 1e12:
+        raise ValueError("number is too large")
+    return value
+
+
 def calculator(expression):
-    if not set(expression) <= set("0123456789+-*/(). "):
-        raise ValueError("only numbers and + - * / ( ) are allowed")
-    return str(round(eval(expression, {"__builtins__": {}}, {}), 2))
+    if len(expression) > 100:
+        raise ValueError("expression is too long")
+    return str(round(evaluate(ast.parse(expression, mode="eval").body), 2))
 
 
 TOOLS = {
@@ -119,6 +136,8 @@ assistant: {"tool": "calculator", "arguments": {"expression": "(1200 - 1000) / 1
 ```
 
 Notice the fifth line of the trace. The second tool call failed, and the failure went back to the model as an observation instead of crashing the program. That one `try` block is what lets an agent recover.
+
+The calculator parses the arithmetic itself and never calls `eval`: it accepts numbers, `+ - * /` and parentheses, rejects `**`, caps the expression at 100 characters and stops when a number passes `1e12`.
 
 To make it a real agent, replace `scripted_model` with a function that sends `messages` and the tool descriptions to a model API and returns the tool call it chooses. `run_agent` does not change.
 

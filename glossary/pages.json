@@ -187,7 +187,7 @@
     "faq": [
       {
         "question": "How does a CNN work?",
-        "answer": "A typical CNN repeats convolution, activation, and downsampling, then ends with a small classifier head. Each convolution slides a small filter over the input. Its output size is `(H + 2P - K) / S + 1`: a 32-pixel input with a 3x3 kernel, padding 1, and stride 1 stays at 32."
+        "answer": "A typical CNN repeats convolution, activation, and downsampling, then ends with a small classifier head. Each convolution slides a small filter over the input. Its output size is `floor((H + 2P - K) / S) + 1`: a 32-pixel input with a 3x3 kernel, padding 1, and stride 1 stays at 32."
       },
       {
         "question": "What are CNNs used for?",

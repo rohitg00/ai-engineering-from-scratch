@@ -174,7 +174,7 @@ In a real host, the model sits between those last two steps: it reads the tool d
 - **Treating client identity as a credential.** The client name in `_meta` is self-reported, useful for display and debugging. Authenticate and authorize each operation before its handler runs.
 - **Relying on connection state.** On protocol version 2026-07-28, do not assume an earlier request told you the version or capabilities. Read them from the current request.
 - **Returning instructions inside data.** Tool results and resource content are data from an outside system. A host should not treat text inside them as commands.
-- **Skipping gates on consequential tools.** Read-only tools are safe to call speculatively. Tools that send, delete or spend need confirmation or tighter scopes.
+- **Skipping gates on consequential tools.** Tools that send, delete or spend need confirmation or tighter scopes. A read-only annotation is not enough for a speculative call: a read can expose private records or send query text to an outside system, so check authorization and where the data goes first.
 - **Confusing MCP with function calling.** Function calling is the model-to-app half. MCP is the app-to-server half. Most agents use both.
 
 {{faq}}

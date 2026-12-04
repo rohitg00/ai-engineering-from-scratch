@@ -26,7 +26,7 @@ faq:
   - q: "Do I need agentic AI, or is generative AI enough?"
     a: "Generative AI is enough when one prompt in and one response out solves the task: drafting, summarizing, classifying, translating. Reach for an agent when the task needs outside information or actions and the steps cannot be listed in advance. If the steps are fixed, a scripted workflow is cheaper and safer."
   - q: "Why are agents harder to make reliable than chatbots?"
-    a: "Errors compound across steps. An agent that gets each step right 99% of the time still finishes a 70-step task correctly only about half the time. Long runs also add failure types a single reply does not have: drifting off the goal, looping, and acting on untrusted tool output."
+    a: "Errors compound across steps. If each step succeeds 99% of the time, independently of the others, a 70-step task still finishes correctly only about half the time. Long runs also add failure types a single reply does not have: drifting off the goal, looping, and acting on untrusted tool output."
 ---
 
 Generative AI is a model that produces new content, such as text, images, audio or code, from a prompt. Agentic AI is a system that puts such a model in a loop with tools so it can take actions, read the results and keep going until a task is done. Agentic AI is built on generative AI.
@@ -94,11 +94,33 @@ print(" ".join(out))
 the cat sat on the cat sat on the rug .
 ```
 
-Agentic: the same idea of a model, now inside a loop with a tool. The `model` function here is a scripted stand-in so the example runs offline; replace it with a real model call and the loop does not change.
+Agentic: the same idea of a model, now inside a loop with a tool. The `model` function here is a scripted stand-in so the example runs offline; replace it with a real model call and the loop does not change. The calculator parses the arithmetic itself, so text from a model is never run as Python.
 
 ```python
+import ast
+import operator
+
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+
+def evaluate(node):
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        value = node.value
+    elif isinstance(node, ast.BinOp) and type(node.op) in OPS:
+        value = OPS[type(node.op)](evaluate(node.left), evaluate(node.right))
+    elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        value = -evaluate(node.operand)
+    else:
+        raise ValueError("only numbers, + - * / and parentheses are allowed")
+    if abs(value) > 1e12:
+        raise ValueError("number is too large")
+    return value
+
+
 def calculator(expr):
-    return str(eval(expr, {"__builtins__": {}}, {}))
+    if len(expr) > 100:
+        raise ValueError("expression is too long")
+    return str(evaluate(ast.parse(expr, mode="eval").body))
 
 
 TOOLS = {"calculator": calculator}
@@ -141,7 +163,7 @@ That loop has the five parts every agent needs: a message history that grows, a 
 - **Skipping the turn budget.** A loop with no cap can run, and spend, until someone notices.
 - **Trusting tool output as instructions.** A web page or file the agent reads is data. Only the user's own instructions count as permission to act.
 - **Reviewing only the final answer.** An agent can report success after a failed step. Read the trajectory, not only the last message.
-- **Assuming per-step accuracy carries over.** At 99% per step, a 70-step run succeeds only about half the time.
+- **Assuming per-step accuracy carries over.** At 99% per step, with step errors independent, a 70-step run succeeds only about half the time.
 - **Letting consequential actions run unattended.** Sending, deleting and paying should wait for approval.
 
 {{faq}}

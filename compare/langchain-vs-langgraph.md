@@ -163,7 +163,7 @@ The curriculum builds the same graph runtime (nodes, conditional edges, checkpoi
 - **Forgetting the reducer on a list field.** The default is overwrite. A message list needs an appending reducer such as `add_messages`, or a later update replaces earlier messages.
 - **Pausing after the side effect.** Put the approval step before the node that sends the email or issues the refund, so a rejection can cancel it.
 - **Making every edge conditional.** A graph where every transition is a branch is hard to reason about. Prefer a mostly linear chain with a few named branches.
-- **Nodes that are not repeatable.** Resume assumes a node gives the same update for the same input. Capture random seeds, clock reads and external API results in state.
+- **Nodes that are not repeatable.** Resume restarts the interrupted node from its first line, so code before the `interrupt()` call runs again. Capture random seeds, clock reads and external API results in state. Give external actions such as refunds an idempotency key, so a repeated call does not refund twice.
 
 {{faq}}
 

@@ -159,7 +159,7 @@ print(json.dumps(server(request)["result"]["content"], indent=2))
 ]
 ```
 
-The retrieval logic did not change. What changed is who can reach it: in the first script only this program; in the second, any MCP client that sends a `tools/call` request.
+The retrieval logic did not change. What changed is the interface: the first script is a function call inside one program; the second answers a `tools/call` message. It is still a message-shape sketch. Put a real MCP server and transport around `server` before an outside MCP client can reach it.
 
 ## Common mistakes
 

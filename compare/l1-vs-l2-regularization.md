@@ -19,7 +19,7 @@ lessons:
 sources: []
 faq:
   - q: "What is the difference between L1 and L2 regularization?"
-    a: "Both add a penalty on the weights to the loss. L1 adds the sum of their absolute values and pushes some weights to exactly zero, which removes those features. L2 adds the sum of their squares and shrinks every weight toward zero without removing any. L1 selects; L2 smooths."
+    a: "Both add a penalty on the weights to the loss. L1 adds the sum of their absolute values and pushes some weights to exactly zero, which removes those features. L2 adds the sum of their squares and shrinks every weight toward zero but rarely to exactly zero. L1 selects; L2 smooths."
   - q: "Are lasso and ridge the same as L1 and L2?"
     a: "Yes, in the setting of linear regression. Lasso regression is linear regression with an L1 penalty, and ridge regression is linear regression with an L2 penalty. The names L1 and L2 are more general, because the same penalties can be added to logistic regression, neural networks and other models."
   - q: "Why does L1 produce sparse weights and L2 does not?"

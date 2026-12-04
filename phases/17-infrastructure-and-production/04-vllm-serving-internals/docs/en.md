@@ -30,7 +30,7 @@ A KV cache is `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_
 
 PagedAttention borrows the idea from OS virtual memory. KV cache is not contiguous per sequence. It is allocated in fixed-size blocks (default 64 tokens in vLLM v0.34.0). Each sequence has a block table that maps its logical token positions to physical block IDs. When a sequence grows past its allocated blocks, one more block is added. When it finishes, its blocks return to the pool.
 
-Fragmentation drops from 60-80% (classic) to under 4% (PagedAttention). You do not enable PagedAttention with a flag — it is the only allocator vLLM ships. The knob is `--gpu-memory-utilization` (default 0.92 in vLLM v0.34.0), which tells vLLM how much HBM to reserve for KV blocks after loading weights and activations.
+Fragmentation drops from 60-80% (classic) to under 4% (PagedAttention). You do not enable PagedAttention with a flag — it is the only allocator vLLM ships. The knob is `--gpu-memory-utilization`, which tells vLLM how much HBM to reserve for KV blocks after loading weights and activations. In vLLM v0.34.0 it defaults to 1.0 with the extensible KV cache, which is on by default on CUDA and ROCm and sizes the cache from measured free memory, and to 0.92 with the older estimate-based sizing. Leave it unset in the normal extensible-cache case.
 
 ### Continuous batching at the iteration level
 
