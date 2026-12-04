@@ -31,7 +31,7 @@ Bạn biên soạn biểu đồ. biên soạn liên kết topology, gắn một 
 
 **Checkpointing.**Mỗi chuyển đổi nút viết trạng thái mới vào một cửa hàng (trong bộ nhớ cho các thử nghiệm, Postgres / Redis / SQLite cho prod).`thread_id`Chữ đồ họa bắt đầu từ nơi nó dừng lại.
 
-**Interrupts.**Đánh dấu một nút với `interrupt_before=["human_review"]`và thực thi dừng lại trước khi nút đó chạy. trạng thái vẫn tồn tại. API của bạn trả lời người dùng với "đợi phê duyệt". Một yêu cầu sau đó cho cùng `thread_id`với `Command(resume=...)`bắt đầu hành quyết.
+**Interrupts.**Đánh dấu một nút với `interrupt_before=["human_review"]`và thực thi dừng lại trước khi nút đó chạy. trạng thái vẫn tồn tại. API của bạn trả lời người dùng với "đợi phê duyệt". Một yêu cầu sau đó cho cùng `thread_id`với `Command(resume=...)`Các tài liệu LangGraph hiện tại cũng mô tả một động lực `interrupt()`gọi được đặt bên trong một nút, và viết bộ lưu trữ trong bộ nhớ như `InMemorySaver``MemorySaver`, được sử dụng dưới đây, là cùng một lớp dưới tên cũ của nó.
 
 **Streaming.** `graph.stream(state, mode="updates")`đưa ra các vùng Delta như chúng xảy ra. `mode="messages"`truyền các token LLM bên trong các nút mô hình. `mode="values"`bạn chọn những gì sẽ xuất hiện trong UI của bạn.
 
