@@ -1,6 +1,6 @@
 # Phân quang, Scale Mel & Audio Features
 
-> Các mạng thần kinh không tiêu thụ các dạng sóng nguyên liệu tốt. Chúng tiêu thụ quang phổ. Chúng tiêu thụ quang phổ mel thậm chí tốt hơn. Mỗi bộ phân loại âm thanh ASR, TTS và vào năm 2026 sống hoặc chết do lựa chọn xử lý trước này.
+> Một quang phổ mel là một hình ảnh của âm thanh: thời gian trên một trục, tần số trên một khác, với các thùng tần số cách nhau trên thang mel để phù hợp với cách mọi người nghe tiếng động. Log-mail spectrogram là đầu tiên thường gặp nhất cho mô hình nói chuyện và âm thanh, mặc dù một số mô hình học hỏi từ dạng sóng thô thay vào đó, vì vậy đầu tiên phải phù hợp với mô hình bạn cung cấp. Trong bài học này bạn xây dựng STFT, băng lọc mel, tính năng log-mel, và MFCC từ đầu.
 
 **Type:** Build
 **Languages:** Python, TypeScript
