@@ -1,6 +1,6 @@
 # Kendine Tam Bir Dikkat
 
-> Dikkat, her kelimenin "kim benim için önemli?" diye sorduğu bir arama tablosudur ve cevabını öğrenir.
+> Kendine dikkat, bir dizi içinde her bir simgeyi diğer tüm simgelere bakıp bunların ne kadar önemli olduğuna karar vermesine izin verir: her kelime "benim için kimin önemli?" sorusunu sorar ve cevabını öğrenir. Bu derste NumPy'de sorgu, anahtar ve değer projeksiyonları ve bir sebepçi maske ile, sıfırdan boyutlu nokta ürünü ve çok yönlü kendine dikkat oluşturursunuz.
 
 **Type:** Build
 **Languages:** Python
