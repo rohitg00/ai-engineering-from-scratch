@@ -1,6 +1,6 @@
 {
   "phases/07-transformers-deep-dive/01-why-transformers/docs/en.md": "31ac7781c84fcc566c2832c518ac0a19c157dff563546a3617392c7f0bd168cd",
-  "phases/07-transformers-deep-dive/02-self-attention-from-scratch/docs/en.md": "cbac89a4606c12e6dbcfdc1c68844732107a7e279377b0f3f5c6a37e213fd4db",
+  "phases/07-transformers-deep-dive/02-self-attention-from-scratch/docs/en.md": "c4acefbef70501ae3dbf55f6aec698e5610446bf737879002d2ec8ed3c261a6c",
   "phases/07-transformers-deep-dive/03-multi-head-attention/docs/en.md": "b65d35b7fc8bc60f91debbbd79ff41cbc8bcfe8363f5f8dc486a24a4e1543408",
   "phases/07-transformers-deep-dive/04-positional-encoding/docs/en.md": "07d2e8f497721bec0650eb2ef2d995c71648a1f20c56667bdca9a31d764d1302",
   "phases/07-transformers-deep-dive/05-full-transformer/docs/en.md": "b6b70606d3ee9b0a4d7165bb78c97248da19aca1de0e05c576ef98640f25bac4",

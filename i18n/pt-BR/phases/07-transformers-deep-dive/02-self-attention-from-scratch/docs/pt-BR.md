@@ -1,6 +1,6 @@
 # A auto-atenção desde o zero
 
-> A atenção é uma tabela de pesquisa onde cada palavra pergunta "quem é importante para mim?" - e aprende a resposta.
+> A auto-atenção permite que cada token em uma sequência olhe para cada outro token e decida o quanto cada um importa: cada palavra pergunta "quem importa para mim?" e aprende a resposta. Nesta lição você constrói auto-atenção em escala de produto de pontos e multi-cabeça a partir do zero no NumPy, com perguntas, projeções de chave e valor e uma máscara causal.
 
 **Type:** Build
 **Languages:** Python
