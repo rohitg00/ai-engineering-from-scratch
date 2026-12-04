@@ -31,7 +31,7 @@ Vous compilez le graphique. Compile lie la topologie, attache un point de contr�
 
 **Checkpointing.**Chaque transition de nœud écrit le nouvel état dans un magasin (en mémoire pour les tests, Postgres/Redis/SQLite pour prod).`thread_id`Le graphique reprend son parcours.
 
-**Interrupts.**Marquez un nœud avec `interrupt_before=["human_review"]`L'API répond à l'utilisateur avec "attendant l'approbation". Une demande ultérieure à la même `thread_id`avec `Command(resume=...)`reprend l'exécution.
+**Interrupts.**Marquez un nœud avec `interrupt_before=["human_review"]`L'API répond à l'utilisateur avec "attendant l'approbation". Une demande ultérieure à la même `thread_id`avec `Command(resume=...)`Les documents actuels de LangGraph décrivent également une dynamique `interrupt()`appeler placé à l'intérieur d'un nœud, et écrire le sauveteur en mémoire comme `InMemorySaver`- le président .`MemorySaver`, utilisé ci-dessous, est la même classe sous son nom ancien.
 
 **Streaming.** `graph.stream(state, mode="updates")`Les zones de delta sont en train de se produire.`mode="messages"`Les jetons LLM sont diffusés à l'intérieur des nœuds du modèle. `mode="values"`Vous choisissez ce qui doit apparaître dans votre interface.
 
