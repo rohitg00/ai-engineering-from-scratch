@@ -1,6 +1,6 @@
 # Arnesamento de Avaliação de Modelos de Língua
 
-> Um modelo que faz bem uma tarefa que não pode ser definida é um modelo que faz bem por acaso.
+> Um harness de avaliação de modelo de linguagem é o código que executa um modelo contra um conjunto fixo de tarefas e relata pontuações comparáveis: a definição da tarefa, a métrica, o corredor e o ranking em uma forma curta e trocável. Nesta aula, construímos um pequeno arnes de avaliação de LM a partir do zero, da mesma forma que o arnes de avaliação de LM da EleutherAI. Um modelo que faz bem numa tarefa que não se pode definir é um modelo que faz bem por acidente.
 
 **Type:** Build
 **Languages:** Python, TypeScript
