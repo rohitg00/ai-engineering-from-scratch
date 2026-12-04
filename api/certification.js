@@ -1,6 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 const { cardTags, cardUrl, trackCard } = require('../lib/og-cards');
+const { representation } = require('../lib/agent-http');
+const { AGENT_DIRECTIVE_MARKDOWN, withMarkdownDirective } = require('../lib/agent-directive');
+const { documentMarkdown } = require('../lib/html-markdown');
 
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 const SEO_START = '<!-- AIFS:CERTIFICATION-SEO:START -->';
@@ -61,9 +64,16 @@ function queryNames(req) {
   return names;
 }
 
+function markdownSuffix(req) {
+  let pathname = '';
+  try { pathname = new URL(req.url || '/', 'http://localhost').pathname; } catch (_) {}
+  return /\.md$/.test(pathname) || queryValue(req, 'format') === 'md';
+}
+
 function hasUnknownQuery(req) {
+  const suffix = markdownSuffix(req);
   return Array.from(queryNames(req)).some(function (name) {
-    return !CERTIFICATION_QUERY_NAMES.has(name);
+    return !CERTIFICATION_QUERY_NAMES.has(name) && !(suffix && name === 'format');
   });
 }
 
@@ -165,6 +175,16 @@ function certificationHead(entry, trackId) {
   ].join('\n');
 }
 
+function certificationMarkdown(entry, trackId, html) {
+  const lessons = trackLessons(entry);
+  const footer = `[All certifications](${ORIGIN}/certifications) | [Curriculum index](${ORIGIN}/llms.txt)`;
+  const page = documentMarkdown(html, canonicalForTrack(trackId), { title: entry.title }).replace(/\n\[Curriculum index\]\([^)]*\)\n$/, '');
+  const list = lessons.map(function (lesson, index) {
+    return `${index + 1}. [${lesson.title}](${lesson.canonicalUrl || `${ORIGIN}/lesson?path=${encodeURIComponent(lesson.path)}`})`;
+  });
+  return withMarkdownDirective([page, ...(list.length ? ['## All lessons in this path', '', ...list, ''] : []), footer, ''].join('\n'));
+}
+
 function certificationFallback(entry, trackId) {
   const lessons = trackLessons(entry);
   const visibleLessons = lessons.slice(0, 12);
@@ -189,8 +209,8 @@ function certificationFallback(entry, trackId) {
     entry.description && entry.description !== excerpt ? `        <p>${escapeHtml(entry.description)}</p>` : '',
     `        <p>This free community study path organizes ${lessons.length} practical lessons in a deliberate order, then connects them to original diagnostics and practice. It does not issue a credential or reproduce protected exam questions.</p>`,
     lessonItems ? `        <h2>Lessons in this path</h2><ol>${lessonItems}</ol>` : '',
-    remaining > 0 ? `        <p>${remaining} more lessons continue in the interactive track.</p>` : '',
-    `        <div class="cert-track-hero-actions"><a class="cert-action" href="/certifications">All certifications</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">Open interactive track</a></div>`,
+    remaining > 0 ? `        <p data-markdown-ignore>${remaining} more lessons continue in the interactive track.</p>` : '',
+    `        <div class="cert-track-hero-actions" data-markdown-ignore><a class="cert-action" href="/certifications">All certifications</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">Open interactive track</a></div>`,
     '      </div>',
   ].filter(Boolean).join('\n');
 }
@@ -199,18 +219,18 @@ function errorPage(title, message) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${escapeHtml(title)} - AI Engineering from Scratch</title></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><nav aria-label="Recovery links"><ul><li><a href="/certifications.html">Certification paths</a></li><li><a href="/catalog.html">Course catalog</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/llms.txt">Agent curriculum index</a></li></ul></nav></main></body></html>`;
 }
 
-function send(res, method, status, body, cacheControl) {
+function send(res, method, status, body, cacheControl, type = 'text/html') {
   const payload = String(body || '');
   res.statusCode = status;
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Type', `${type}; charset=utf-8`);
   res.setHeader('Cache-Control', cacheControl);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Length', String(Buffer.byteLength(payload)));
   res.end(method === 'HEAD' ? '' : payload);
 }
 
-function sendRedirect(res, method, trackId) {
-  res.setHeader('Location', `/certification?id=${encodeURIComponent(trackId)}`);
+function sendRedirect(res, method, trackId, suffix) {
+  res.setHeader('Location', `/certification${suffix ? '.md' : ''}?id=${encodeURIComponent(trackId)}`);
   send(res, method, 308, '', 'public, max-age=0, s-maxage=86400, must-revalidate');
 }
 
@@ -227,8 +247,16 @@ function createHandler(options) {
     }
 
     const requestedId = queryValue(req, 'id') || queryValue(req, 'track');
+    const suffix = markdownSuffix(req);
+    const markdownRequested = suffix || representation(req.headers && req.headers.accept) === 'text/markdown';
+    res.setHeader('Vary', 'Accept, Accept-Encoding');
+    if (suffix) res.setHeader('X-Robots-Tag', 'noindex');
+    const notFound = function (message) {
+      if (suffix) send(res, method, 404, `# Certification track not found\n\n${AGENT_DIRECTIVE_MARKDOWN}\n\n${message}\n`, 'no-store', 'text/markdown');
+      else send(res, method, 404, errorPage('Certification track not found', message), 'no-store');
+    };
     if (!validTrackId(requestedId)) {
-      send(res, method, 404, errorPage('Certification track not found', 'This track ID does not exist. Use the certification index, sitemap, or course catalog to continue.'), 'no-store');
+      notFound('This track ID does not exist. Use the certification index, sitemap, or course catalog to continue.');
       return;
     }
 
@@ -240,17 +268,22 @@ function createHandler(options) {
       if (!manifest || !manifest.tracks || typeof manifest.tracks !== 'object') throw new Error('manifest-shape');
       const entry = resolveTrack(manifest.tracks, requestedId);
       if (!entry || !entry.id || !entry.title) {
-        send(res, method, 404, errorPage('Certification track not found', 'This track ID is not part of the current certification catalog. Use the certification index, sitemap, or course catalog to continue.'), 'no-store');
+        notFound('This track ID is not part of the current certification catalog. Use the certification index, sitemap, or course catalog to continue.');
         return;
       }
       const trackId = entry.id;
       const canonicalRequest = queryValue(req, 'id') === trackId && !queryValue(req, 'track');
       if (queryNames(req).has('legacy') || !canonicalRequest || hasUnknownQuery(req)) {
-        sendRedirect(res, method, trackId);
+        sendRedirect(res, method, trackId, suffix);
         return;
       }
       let html = replaceMarkedRegion(template, SEO_START, SEO_END, certificationHead(entry, trackId));
       html = replaceMarkedRegion(html, FALLBACK_START, FALLBACK_END, certificationFallback(entry, trackId));
+      if (markdownRequested) {
+        if (suffix) res.setHeader('Link', `<${canonicalForTrack(trackId)}>; rel="alternate"; type="text/html"`);
+        send(res, method, 200, certificationMarkdown(entry, trackId, html), 'public, max-age=0, s-maxage=86400, must-revalidate', 'text/markdown');
+        return;
+      }
       send(res, method, 200, html, 'public, max-age=0, s-maxage=86400, must-revalidate');
     } catch (_) {
       send(res, method, 500, errorPage('Certification page unavailable', 'The certification page could not be assembled. Continue from the certification index while this page is restored.'), 'no-store');
