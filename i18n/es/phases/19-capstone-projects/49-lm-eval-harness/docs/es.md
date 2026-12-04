@@ -1,6 +1,6 @@
 # Arnés de evaluación de modelos de idiomas
 
-> Un modelo que funciona bien en una tarea que no se puede definir es un modelo que funciona bien por accidente. El arnés es la definición de tarea, la métrica, el corredor y el tablero de clasificación, en una forma corta, intercambiable.
+> Un arnés de evaluación de modelos de lenguaje es el código que ejecuta un modelo contra un conjunto fijo de tareas y informa puntuaciones comparables: la definición de tarea, la métrica, el corredor y el tablero de clasificación en una forma corta y intercambiable. En esta lección construye un pequeño arnés de evaluación de LM desde cero, la misma forma que el arnés de evaluación de LM de EleutherAI. Un modelo que funciona bien en una tarea que no puedes definir es un modelo que funciona bien por accidente.
 
 **Type:** Build
 **Languages:** Python, TypeScript
