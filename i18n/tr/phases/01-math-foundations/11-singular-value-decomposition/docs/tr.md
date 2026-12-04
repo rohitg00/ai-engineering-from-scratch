@@ -1,6 +1,6 @@
 # Tek değerlerin parçalanması
 
-> SVD, çizgisi cebirdeki İsviçre ordusu bıçağı. Her matrisin bir tane vardır. Her veri bilimcisi bir taneye ihtiyaç duyar.
+> Singular value decomposition (SVD), herhangi bir matrisi üç basit metreye ayırır: bir dönüm veya yansıma, her eksesi boyunca negatif olmayan bir ölçekleme ve ikinci bir dönüm veya yansıma.
 
 **Type:** Build
 **Languages:** Python, Julia
