@@ -29,7 +29,16 @@
     'phases/17-infrastructure-and-production/04-vllm-serving-internals': 'Serving Engine Internals',
     'phases/17-infrastructure-and-production/13-llm-observability': 'LLM Observability Stack Selection',
     'phases/17-infrastructure-and-production/23-sre-for-ai': 'SRE for AI',
-    'phases/19-capstone-projects/11-llm-observability-dashboard': 'LLM Observability & Eval Dashboard'
+    'phases/19-capstone-projects/11-llm-observability-dashboard': 'LLM Observability & Eval Dashboard',
+    'phases/13-tools-and-protocols/02-function-calling-deep-dive': 'Function Calling Deep Dive — OpenAI, Anthropic, Gemini',
+    'phases/13-tools-and-protocols/05-tool-schema-design': 'Tool Schema Design — Naming, Descriptions, Parameter Constraints',
+    'phases/13-tools-and-protocols/06-mcp-fundamentals': 'MCP Fundamentals: Stateless Requests and JSON-RPC',
+    'phases/13-tools-and-protocols/07-building-an-mcp-server': 'Building an MCP Server: Stateless Python and TypeScript',
+    'phases/13-tools-and-protocols/08-building-an-mcp-client': 'Building an MCP Client: Discovery, Routing, and Dual-Era Fallback',
+    'phases/13-tools-and-protocols/09-mcp-transports': 'MCP Transports: stdio and Stateless Streamable HTTP',
+    'phases/13-tools-and-protocols/15-mcp-security-tool-poisoning': 'MCP Security: Poisoned Metadata, Routing, and MRTR State',
+    'phases/13-tools-and-protocols/16-mcp-security-oauth-2-1': 'MCP Authorization: CIMD, Issuer Binding, PKCE, and Step-Up',
+    'phases/19-capstone-projects/21-tool-registry-schema-validation': 'Tool Registry with Schema Validation'
   };
 
   function savedTheme() {

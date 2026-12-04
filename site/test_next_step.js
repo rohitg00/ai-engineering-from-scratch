@@ -41,6 +41,18 @@ function load(seed = {}) {
 
 const level = (value, extra = {}) => ({ 'aifs:start-level': { level: value, at: 1, ...extra } });
 
+test('a builder can persist the tools and MCP goal and finish on its project', () => {
+  const { start, next, progress } = load(level('builder'));
+  assert.equal(start.setGoal('tools-mcp'), true);
+  assert.equal(start.getGoal(), 'tools-mcp');
+  const goal = start.goalById('tools-mcp');
+  for (const lessonPath of goal.lessons) {
+    assert.equal(next.step().path, lessonPath);
+    progress.markLessonComplete(lessonPath);
+  }
+  assert.equal(next.step().path, goal.project);
+});
+
 test('a learner with no level gets no step', () => {
   const { next } = load();
   assert.equal(next.step(), null);
