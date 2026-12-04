@@ -1,6 +1,6 @@
 # 单机图像,多个图像,视频在一个模型
 
-> 在LLaVA-OneVision之前 (Li等,2024年8月) 开放VLM世界有不同的流派:LLaVA-1.5用于单个图像,像Mantis和VILA这样的多图像模型,像Video-LLaVA和Video-LLaMA这样的视频模型. 每个赢得了自己的基准, 拉瓦-一视觉认为,单一的课程可以培养一个模型来主导三个场景, 配方非常简单:视觉代币预算平衡了各种场景, 这一课讲述了预算,课程,以及新兴行为.
+> 拉瓦-一视觉是一个开放的视觉语言模型,它在一个模型中处理单个图像,多个图像和视频. 在这个课程中,你通过视觉代币预算和培训课程来研究, 在LLaVA-OneVision之前 (Li等,2024年8月) 开放VLM世界有不同的流派:LLaVA-1.5用于单个图像,像Mantis和VILA这样的多图像模型,像Video-LLaVA和Video-LLaMA这样的视频模型. 每个赢得了自己的基准, 拉瓦-一视觉认为,单一的课程可以培养一个模型来主导三个场景, 配方非常简单:视觉代币预算平衡了各种场景, 这一课讲述了预算,课程,以及新兴行为.
 
 **Type:** Build
 **Languages:** Python, TypeScript (stdlib, token budget solver + curriculum planner)
