@@ -87,7 +87,7 @@ python3 code/main.py
 
 ## ازش استفاده کن
 
-- **LangGraph** مرجع، آماده تولید. استفاده `create_react_agent`،`create_supervisor`، یا نقشه ی خودت رو بساز
+- **LangGraph** مرجع، آماده تولید. استفاده `create_react_agent`(از زمان لانگ گراف 1.0 به نفع `langchain.agents.create_agent`)`create_supervisor`، یا نقشه ی خودت رو بساز
 - **AutoGen v0.4**(درسی 14)  مدل بازیگر جایگزین برای سناریوهای با رقابت بالا.
 - **Claude Agent SDK**(درسی 17)  استفاده از هارد با فروشگاه جلسات داخلی
 - **Custom** وقتی به کنترل دقیق شکل حالت یا پس زمینه چک پوائنتر نیاز دارید.
