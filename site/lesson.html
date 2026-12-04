@@ -4341,8 +4341,9 @@
         var prev = document.getElementById('lessonJsonLd');
         if (prev) {
           try {
-            if (!prev.hasAttribute('data-client') && typeof updateLessonSeo.served !== 'string') updateLessonSeo.served = prev.textContent;
-            var served = prev.hasAttribute('data-client') ? null : JSON.parse(updateLessonSeo.served);
+            var clientBuilt = prev.hasAttribute('data-client');
+            if (!clientBuilt && typeof updateLessonSeo.served !== 'string') updateLessonSeo.served = prev.textContent;
+            var served = clientBuilt ? null : JSON.parse(updateLessonSeo.served);
             var resource = served && served['@graph'] && served['@graph'][0];
             var pageOf = function (value) { return String(value).split(/[?#]/)[0]; };
             if (resource && pageOf(resource.url || url) === pageOf(url)) {
