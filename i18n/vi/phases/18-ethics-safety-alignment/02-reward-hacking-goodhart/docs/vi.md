@@ -24,7 +24,7 @@ Gao, Schulman, Hilton (2023) đo lường điều này trực tiếp. Đào tạ
 
 ### Luật của Goodhart, được làm chính xác
 
-Công thức ban đầu của Goodhart: "Khi một biện pháp trở thành mục tiêu, nó không còn là một biện pháp tốt nữa". Manheim và Garrabrant (2018) phân biệt bốn biến thể: ngược (đơn vị hữu hạn), cực (cái), nguyên nhân (bản quyền là dòng chảy xuống của mục tiêu) và đối kháng (trò chơi của đại lý). Đối với RLHF, cực + đối kháng là các chế độ thống trị.
+Tuyên bố thông thường của Luật Goodhart, trong định nghĩa năm 1997 của Marilyn Strathern: "Khi một biện pháp trở thành mục tiêu, nó không còn là một biện pháp tốt nữa". Manheim và Garrabrant (2018) phân biệt bốn biến thể: ngược (đơn vị hữu hạn), cực (cái), nguyên nhân (bản quyền là dòng chảy xuống của mục tiêu) và đối kháng (trò chơi đại lý). Đối với RLHF, cực + đối kháng là các chế độ thống trị.
 
 Gao et al. cho một hình thức chức năng cho phần thưởng vàng.`d = sqrt(KL(pi || pi_init))`và để `R_gold(d)`là phần thưởng vàng.
 
