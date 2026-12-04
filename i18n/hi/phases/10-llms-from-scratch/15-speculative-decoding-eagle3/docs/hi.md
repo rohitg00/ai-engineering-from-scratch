@@ -68,7 +68,7 @@
 | Medusa | Extra LM heads on verifier | 0.65-0.75 | 2-3× | ~1B SFT tokens |
 | EAGLE-1 | 1-layer transformer on hidden states | 0.70-0.80 | 2.5-3× | ~60B tokens |
 | EAGLE-2 | EAGLE-1 + dynamic draft tree | 0.80-0.88 | 3-4× | ~60B tokens |
-| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.5-6.5× | ~60-200B tokens |
+| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.0-6.5× | ~60-200B tokens |
 | Lookahead | No draft (Jacobi iteration) | N/A | 1.3-1.6× | None |
 
 `α`स्तंभ चैट बेंचमार्क पर स्वीकार किए गए पथ के साथ प्रति टोकन स्वीकृति दर है, जिसमें चैट डेटा के मिलान पर प्रशिक्षित एक मसौदा है। यह ऊपरी बैंड है। चरण 10 · 25 एक अलग सेटअप से EAGLE-3 के लिए 0.82 उद्धरण देता है, और चरण 17 · 05 सामान्य चैट पर 0.6 से 0.8 के साथ उत्पादन रोलआउट की योजना बनाता है। उपाय `α`अपने स्वयं के यातायात पर चुनने से पहले `N`. .
