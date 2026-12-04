@@ -1,6 +1,6 @@
 # Tạo dụng đánh giá mô hình ngôn ngữ
 
-> Một mô hình làm tốt trong một nhiệm vụ mà bạn không thể xác định là một mô hình làm tốt trong một tình huống.
+> Một mô hình ngôn ngữ đánh giá harness là mã chạy mô hình đối với một tập hợp cố định của các nhiệm vụ và báo cáo điểm tương đương: định nghĩa nhiệm vụ, métric, runner, và bảng xếp hạng trong một hình dạng ngắn, swappable. Trong bài học này bạn xây dựng một dây đánh giá LM nhỏ từ đầu, cùng hình dạng như EleutherAI của lm đánh giá-những dây. Một mô hình làm tốt trong một nhiệm vụ mà bạn không thể xác định là một mô hình làm tốt trong một tai nạn.
 
 **Type:** Build
 **Languages:** Python, TypeScript
