@@ -79,7 +79,7 @@ def evaluate(node):
 def calculator(expression):
     if len(expression) > 100:
         raise ValueError("expression is too long")
-    return str(round(evaluate(ast.parse(expression, mode="eval").body), 2))
+    return str(evaluate(ast.parse(expression, mode="eval").body))
 
 
 TOOLS = {

@@ -142,7 +142,10 @@ for turn in range(5):
         print(step[1])
         break
     _, tool, argument = step
-    result = TOOLS[tool](argument)
+    try:
+        result = TOOLS[tool](argument)
+    except Exception as error:
+        result = f"error: {type(error).__name__}: {error}"
     print(f"{tool}({argument}) -> {result}")
     history.append(("observation", result))
 ```
@@ -153,7 +156,7 @@ calculator(1200 - 180.0) -> 1020.0
 The discounted price is 1020.0
 ```
 
-That loop has the five parts every agent needs: a message history that grows, a tool registry, a stop condition, a turn budget (`range(5)`) and tool results fed back as observations.
+That loop has the five parts every agent needs: a message history that grows, a tool registry, a stop condition, a turn budget (`range(5)`) and tool results fed back as observations. A tool error goes back as an observation too, so the model can try again.
 
 ## Common mistakes
 
