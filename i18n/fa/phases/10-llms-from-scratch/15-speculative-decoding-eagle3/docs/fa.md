@@ -68,7 +68,7 @@
 | Medusa | Extra LM heads on verifier | 0.65-0.75 | 2-3× | ~1B SFT tokens |
 | EAGLE-1 | 1-layer transformer on hidden states | 0.70-0.80 | 2.5-3× | ~60B tokens |
 | EAGLE-2 | EAGLE-1 + dynamic draft tree | 0.80-0.88 | 3-4× | ~60B tokens |
-| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.5-6.5× | ~60-200B tokens |
+| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.0-6.5× | ~60-200B tokens |
 | Lookahead | No draft (Jacobi iteration) | N/A | 1.3-1.6× | None |
 
 .`α`ستون نرخ پذیرش هر توکن در طول مسیر پذیرفته شده، در شاخص های مقایسه ای چت، با یک طرح آموزش داده شده بر اساس داده های چت مطابقت دارد. این باند بالایی است. مرحله 10 · 25 0.82 برای EAGLE-3 از یک تنظیم متفاوت را نقل می کند و مرحله 17 · 05 برنامه ریزی انتشار تولید با 0.6 تا 0.8 در چت عمومی است. اندازه گیری `α`قبل از اينکه انتخاب کني`N`. .
