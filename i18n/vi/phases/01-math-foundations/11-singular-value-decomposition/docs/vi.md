@@ -1,6 +1,6 @@
 # Sự phân hủy giá trị độc đáo
 
-> SVD là dao quân đội Thụy Sĩ của toán học tuyến tính. Mỗi matrix đều có một cái.
+> Sự phân hủy giá trị đơn lẻ (SVD) phân chia bất kỳ matrix nào thành ba loại đơn giản hơn: một xoay hoặc phản xạ, một quy mô không âm dọc theo mỗi trục, và một xoay hoặc phản xạ thứ hai. Đây là dao quân đội Thụy Sĩ của đại số tuyến tính, và mỗi matrix có một. Trong bài học này bạn thực hiện SVD bằng lặp lại năng lượng, sau đó sử dụng nó cho nén hình ảnh, giảm tiếng ồn và đảo ngược giả.
 
 **Type:** Build
 **Languages:** Python, Julia
