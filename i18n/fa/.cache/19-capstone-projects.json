@@ -45,7 +45,7 @@
   "phases/19-capstone-projects/46-gradient-accumulation/docs/en.md": "6bb02e2d36dec4aa564d89b0856600508074057c5915a2f906b2b37ca82fca26",
   "phases/19-capstone-projects/47-checkpoint-save-resume/docs/en.md": "92982555df1ac82ae9b6e1266e9034ceae19bec15a80380fabb9c633c248c34e",
   "phases/19-capstone-projects/48-distributed-fsdp-ddp/docs/en.md": "63a8bf79d1886fecca0c98b66a71c20c71f01e7a6716ab98747d2e701bb61259",
-  "phases/19-capstone-projects/49-lm-eval-harness/docs/en.md": "bc5b43d92d7f0eda4a3340eb902e9eb641998e6645ed2d9a640ab45a8a6fdfd9",
+  "phases/19-capstone-projects/49-lm-eval-harness/docs/en.md": "1304bc1f27e08b7e5c47092b82dd1afe7d5f0066cc3a3a70860f5043f9135358",
   "phases/19-capstone-projects/50-hypothesis-generator/docs/en.md": "e1d28c8f5ac62618cfea48204454ce8cdb9c0be3ddd5b5d065ce15ca9e1ecc94",
   "phases/19-capstone-projects/51-literature-retrieval/docs/en.md": "65a4d23263e10c3833dea661590b93789ca1f258738a8b80b46091c95b7c19bb",
   "phases/19-capstone-projects/52-experiment-runner/docs/en.md": "4be9360f1550a12574cb832c3ca127b35d3d498fa8ca5e4ca28d19d356fbe254",
