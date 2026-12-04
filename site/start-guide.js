@@ -92,6 +92,22 @@
         'phases/17-infrastructure-and-production/23-sre-for-ai'
       ],
       project: 'phases/19-capstone-projects/11-llm-observability-dashboard'
+    },
+    {
+      id: 'tools-mcp',
+      title: 'Connect tools with MCP',
+      outcome: 'Validated tool calls and an MCP client and server you can connect to your app.',
+      lessons: [
+        'phases/13-tools-and-protocols/02-function-calling-deep-dive',
+        'phases/13-tools-and-protocols/05-tool-schema-design',
+        'phases/13-tools-and-protocols/06-mcp-fundamentals',
+        'phases/13-tools-and-protocols/07-building-an-mcp-server',
+        'phases/13-tools-and-protocols/08-building-an-mcp-client',
+        'phases/13-tools-and-protocols/09-mcp-transports',
+        'phases/13-tools-and-protocols/15-mcp-security-tool-poisoning',
+        'phases/13-tools-and-protocols/16-mcp-security-oauth-2-1'
+      ],
+      project: 'phases/19-capstone-projects/21-tool-registry-schema-validation'
     }
   ];
 
