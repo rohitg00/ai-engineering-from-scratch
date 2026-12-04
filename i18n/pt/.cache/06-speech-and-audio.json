@@ -1,6 +1,6 @@
 {
   "phases/06-speech-and-audio/01-audio-fundamentals/docs/en.md": "1b866cbb7357515dbaad99fbc87bd2d74af1361b74b9621a424d71d60fcec8b3",
-  "phases/06-speech-and-audio/02-spectrograms-mel-features/docs/en.md": "2a7f2c2a64ca8733c4bb7fd129fbdc27e80a79348087ac6bf5b8f27225fecf6a",
+  "phases/06-speech-and-audio/02-spectrograms-mel-features/docs/en.md": "41adfdb9f8a0508fbb3f8211dc451e8740baaf09c636a42a2a6e771d5dba027d",
   "phases/06-speech-and-audio/03-audio-classification/docs/en.md": "8df38af9f202ab331671b6c096d9db5aff005dc71f16a598194961a4a9c5cd54",
   "phases/06-speech-and-audio/04-speech-recognition-asr/docs/en.md": "a5f40471ca641a086e22512495400ef5807df4bb70e9e05e7c52a161fafa077a",
   "phases/06-speech-and-audio/05-whisper-architecture-finetuning/docs/en.md": "8f8c75c3e56578994f3653e67ed365b8afdb69b788ce75b9f9cfa6707a5d131a",
