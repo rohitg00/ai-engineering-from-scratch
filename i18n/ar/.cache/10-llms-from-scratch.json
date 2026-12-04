@@ -1,5 +1,5 @@
 {
-  "phases/10-llms-from-scratch/01-tokenizers/docs/en.md": "a610edfbc9557f582cfcc1fddeefe3e3f34b3dd62da00341836af00579156669",
+  "phases/10-llms-from-scratch/01-tokenizers/docs/en.md": "8b456ade2a012c9f082cf054751b250412a802d4faa00b658aa335b6979d3325",
   "phases/10-llms-from-scratch/02-building-a-tokenizer/docs/en.md": "82abf6155d819b770f97f769df8b72b6e1ee55365a55d86469e0a968d9486b62",
   "phases/10-llms-from-scratch/03-data-pipelines/docs/en.md": "22a4bb3da4708cee6bbbffe618afd9c244e085ffc5e85c66bb4703002c525a10",
   "phases/10-llms-from-scratch/04-pre-training-mini-gpt/docs/en.md": "ea1017c955dd0366f76cf53f766e5c1c10e41d52e7cca81a7a22f17c03318171",
@@ -13,7 +13,7 @@
   "phases/10-llms-from-scratch/12-inference-optimization/docs/en.md": "d502aa75594c7ba543a0093160c851ea1cd5982c529edcfc0efea9d0796a1cfc",
   "phases/10-llms-from-scratch/13-building-complete-llm-pipeline/docs/en.md": "fe40adae45eb850687b3018a13ffcd9c4e7a7792bb9b7fdf70ea1aa3aec1a94f",
   "phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/docs/en.md": "5733b9ea94a8917de0c1f60b99c1a085cefb78d7031fe25f1751cf920da0aad1",
-  "phases/10-llms-from-scratch/15-speculative-decoding-eagle3/docs/en.md": "def5e4c4173038ac537a9f1d501d385a9d6cd1445180fb8abe0a8df4ac5eaaec",
+  "phases/10-llms-from-scratch/15-speculative-decoding-eagle3/docs/en.md": "355af548cfeef6fcc883db67ea295379d385678e53c617179d751b51b5bf74b9",
   "phases/10-llms-from-scratch/16-differential-attention-v2/docs/en.md": "8b272a903f034da52649c5b0196ed2cc7cffed6f1f5d3d842e52108b28da91c3",
   "phases/10-llms-from-scratch/17-native-sparse-attention/docs/en.md": "03a4582032b804add0e24ee58c5a7b2515a58617830d1463466f322c43c1eef2",
   "phases/10-llms-from-scratch/18-multi-token-prediction/docs/en.md": "51c090d5541be4ee0c712f9b0441cb83812ed8fc0b17b24a93ee9ae68d8262bc",
@@ -22,5 +22,5 @@
   "phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/docs/en.md": "348d181647cd42ccb46d035110ddcf6308cc26f37b559673596c59d99a236f79",
   "phases/10-llms-from-scratch/22-async-hogwild-inference/docs/en.md": "3e003a937780e90af6aba4893d5104effdb98d95dca66454b3d4422788e6c7b4",
   "phases/10-llms-from-scratch/25-speculative-decoding/docs/en.md": "b62292991800cb2662f181c8a58e1928301aa57eca26bdbc1c6eb86ab540ad21",
-  "phases/10-llms-from-scratch/34-gradient-checkpointing/docs/en.md": "0e163637633045d697fc1ed0f88f3ad82297086b653f8c1dc909e843a240ab00"
+  "phases/10-llms-from-scratch/34-gradient-checkpointing/docs/en.md": "30bb600be3b6c35db99d4333d3c87398721294ee9f722a829749d9174bc12ff8"
 }

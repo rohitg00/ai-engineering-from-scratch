@@ -68,7 +68,7 @@
 | Medusa | Extra LM heads on verifier | 0.65-0.75 | 2-3× | ~1B SFT tokens |
 | EAGLE-1 | 1-layer transformer on hidden states | 0.70-0.80 | 2.5-3× | ~60B tokens |
 | EAGLE-2 | EAGLE-1 + dynamic draft tree | 0.80-0.88 | 3-4× | ~60B tokens |
-| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.5-6.5× | ~60-200B tokens |
+| EAGLE-3 | Multi-layer feature fusion + TTT | 0.88-0.92 | 3.0-6.5× | ~60-200B tokens |
 | Lookahead | No draft (Jacobi iteration) | N/A | 1.3-1.6× | None |
 
 - نعم`α`العمود هو معدل قبول لكل رمز على طول المسار المقبول ، على مستوى الدردشة ، مع مسودة تدرب على مطابقة بيانات الدردشة. هو النطاق العلوي. المرحلة 10 · 25 اقتباسات 0.82 ل EAGLE-3 من إعداد مختلف ، والمرحلة 17 · 05 تخطط لتنفيذ الإنتاج مع 0.6 إلى 0.8 على الدردشة العامة.`α`على حركة المرور الخاصة بك قبل أن تختار`N`. . .
