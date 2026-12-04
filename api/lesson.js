@@ -206,7 +206,7 @@ function certificationDisclaimer(entry) {
 }
 
 function servedMarkdown(markdown, lessonPath, page, context, disclaimer = '') {
-  const lines = [AGENT_DIRECTIVE_MARKDOWN, '', `${context}  `, ...(disclaimer ? [`Independent preparation: ${disclaimer}  `] : []), `Canonical page: ${page.canonical}`];
+  const lines = [AGENT_DIRECTIVE_MARKDOWN, '', `${context}${disclaimer ? `. ${disclaimer}` : ''}  `, `Canonical page: ${page.canonical}`];
   return withMarkdownDirective(absoluteLinks(markdown, lessonPath)).replace(AGENT_DIRECTIVE_MARKDOWN, lines.join('\n'));
 }
 

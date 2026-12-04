@@ -254,10 +254,12 @@ test('lesson and certification handlers answer .md URLs with noindex and the HTM
   assert.equal(certificationLesson.headers.link, `<${ORIGIN}${pages['certification lesson']}>; rel="alternate"; type="text/html"`);
   const certificationEntry = Object.values(lessons).find(item => item.context.kind === 'certification');
   assert.ok(certificationEntry.context.disclaimer);
-  assert.ok(certificationLesson.body.includes(`Independent preparation: ${certificationEntry.context.disclaimer}`));
+  const certificationLines = certificationLesson.body.split('\n');
+  assert.ok(certificationLines[4].endsWith(`. ${certificationEntry.context.disclaimer}  `));
+  assert.match(certificationLines[5], /^Canonical page: /);
   const certificationNegotiated = await call(lesson, pages['certification lesson'], { accept: 'text/markdown' });
   assert.equal(certificationNegotiated.body, certificationLesson.body);
-  assert.ok(!suffix.body.includes('Independent preparation:'));
+  assert.ok(!suffix.body.includes(certificationEntry.context.disclaimer));
 
   const trackUrl = pages['certification track'];
   const track = await call(certification, trackUrl, { accept: 'text/html' });
