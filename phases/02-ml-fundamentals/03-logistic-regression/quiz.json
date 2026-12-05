@@ -19,7 +19,7 @@
     "options": [
       "It minimizes mean squared error like linear regression",
       "It predicts continuous values that are then rounded",
-      "The name comes from the logistic (sigmoid) function it uses, not from regression analysis",
+      "The name comes from the logistic (sigmoid) function it uses",
       "It was originally designed for regression and later adapted"
     ],
     "correct": 2,
@@ -30,10 +30,10 @@
     "stage": "post",
     "question": "Why is binary cross-entropy used instead of MSE for logistic regression?",
     "options": [
-      "MSE can only be used with linear models",
-      "Cross-entropy works only when the dataset is balanced",
-      "Cross-entropy is faster to compute",
-      "MSE with sigmoid creates a non-convex cost surface with local minima, while cross-entropy is convex"
+      "MSE is limited to linear models and cannot take a sigmoid output",
+      "Cross-entropy works only when classes are balanced and features are scaled",
+      "Cross-entropy needs fewer floating-point operations per sample than MSE",
+      "MSE with a sigmoid gives a non-convex loss, while cross-entropy is convex"
     ],
     "correct": 3,
     "explanation": "MSE combined with the sigmoid activation creates a non-convex cost surface with many local minima. Binary cross-entropy with sigmoid is convex, guaranteeing a single global minimum."
@@ -43,8 +43,8 @@
     "stage": "post",
     "question": "A spam filter has precision = 0.95 and recall = 0.60. What does this mean in practical terms?",
     "options": [
-      "60% of flagged emails are spam, and 95% of all spam is caught",
-      "When it flags an email as spam, it is correct 95% of the time, but it only catches 60% of actual spam",
+      "60% of flagged emails are truly spam, and 95% of all spam gets caught",
+      "When it flags spam it is right 95% of the time, but it catches 60% of spam",
       "95% of all emails are correctly classified, and 60% of spam is caught",
       "The model is 95% accurate on the test set and 60% on the training set"
     ],
@@ -56,10 +56,10 @@
     "stage": "post",
     "question": "In softmax regression for 4 classes, what is true about the output probabilities?",
     "options": [
-      "Only the top-2 classes receive nonzero probabilities",
-      "The outputs are raw scores, not probabilities",
-      "The four output probabilities sum to 1, and the class with the highest probability is the prediction",
-      "Each class gets an independent probability between 0 and 1"
+      "Only the top-2 classes get nonzero probabilities, the rest are zeroed",
+      "The outputs are unnormalized logits that can be negative or above 1",
+      "The four probabilities sum to 1, and the highest one is the prediction",
+      "Each class gets an independent 0-to-1 probability, with no shared total"
     ],
     "correct": 2,
     "explanation": "Softmax converts a vector of raw scores into probabilities that sum to 1. The predicted class is the one with the highest probability."
