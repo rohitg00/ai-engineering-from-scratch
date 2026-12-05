@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does the pipeline combine a deterministic substrate with an agent layer rather than using just one?",
       "options": [
-        "Agents alone are faster than recipes",
-        "OpenRewrite or libcst handles 70-80% of mechanical rewrites safely and cheaply, leaving the agent for the ambiguous long tail",
-        "Determinism is needed only for the build system",
-        "Deterministic recipes are slower than LLMs"
+        "Agents alone are faster than recipes, so the deterministic layer is optional",
+        "Recipes handle mechanical rewrites cheaply, leaving the agent the ambiguous tail",
+        "Determinism is needed only for the build system and lockfile updates",
+        "Deterministic recipes run slower than LLM calls because they need full builds"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What signal does the pipeline use as ground truth for a successful migration?",
       "options": [
-        "Agent self-grading on a rubric",
-        "Reviewer approval on the PR",
-        "Diff size below a hard limit",
-        "Green CI in the sandbox without a coverage regression beyond a small threshold"
+        "Agent self-grading on a rubric scored after each migration step",
+        "Reviewer approval on the PR after a manual read of the full diff",
+        "Diff size below a hard line limit set per repository and language",
+        "Green CI in the sandbox with no coverage regression past a threshold"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What gate fires when coverage drops more than about 2% after migration?",
       "options": [
-        "The deterministic substrate replays its recipes",
-        "The repo gets filed under a coverage_regression failure class instead of opening a clean PR",
-        "The agent automatically force-pushes a fix",
-        "The reviewer is bypassed"
+        "The deterministic substrate replays its recipes with stricter flags",
+        "The repo is filed as a coverage_regression failure, not a clean PR",
+        "The agent automatically force-pushes a fix to the migration branch",
+        "The reviewer is bypassed and the PR auto-merges after a delay"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why is the failure taxonomy treated as a deliverable rather than a side artifact?",
       "options": [
-        "It replaces the test suite",
-        "It is required by GitHub branch protection",
-        "It satisfies a compliance checklist",
-        "It groups failed repos by class so future recipe authors can target the top failure modes"
+        "It replaces the test suite for repos that fail the Java migration run",
+        "It is required by GitHub branch protection rules on migrated repos",
+        "It satisfies a compliance checklist for the enterprise audit team",
+        "It groups failed repos by class so recipe authors target top failures"
       ],
       "correct": 3,
       "explanation": ""
@@ -67,7 +67,7 @@
       "question": "Which public benchmark does the capstone target for Java 8 to 17 migration?",
       "options": [
         "MMLU-Pro",
-        "MigrationBench from Amazon",
+        "MigrationBench",
         "ViDoRe v3",
         "SWE-bench Pro"
       ],
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "What does the agent integration rubric measure about the fix distribution?",
       "options": [
-        "Number of dependencies pinned",
-        "The number of force-pushes per repo",
-        "The fraction of fixes handled by OpenRewrite versus authored by the agent layer",
-        "Tokenization speed of the source file"
+        "Number of dependencies pinned in the migrated build files",
+        "The share of fixes from OpenRewrite versus the agent layer",
+        "The number of force-pushes per repo during the migration run",
+        "Tokenization speed of the source file in the agent's LLM prompt"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     }
   ]

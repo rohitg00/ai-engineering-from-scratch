@@ -7,9 +7,9 @@
       "question": "Why does a byte-level BPE tokenizer start from a 256-symbol alphabet?",
       "options": [
         "It is the smallest alphabet that supports the English language",
-        "It guarantees any UTF-8 input can be represented before any merge is learned",
-        "It removes the need to store a merge table",
-        "It matches the GPU warp size on most accelerators"
+        "It guarantees any UTF-8 input is representable before any merge",
+        "It removes the need to store a merge table at inference time",
+        "It matches the GPU warp size on most accelerators and CPUs"
       ],
       "correct": 1,
       "explanation": "The 256 raw byte ids cover every possible UTF-8 input. No unknown token is ever required because any input can be expressed as a sequence of bytes."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What does each BPE training step do?",
       "options": [
-        "Decreases the vocabulary by removing the least common id",
-        "Trains a small neural network to score subwords",
-        "Splits a random word and assigns it a new id",
-        "Counts adjacent symbol pairs across the corpus and merges the most frequent one"
+        "Decreases the vocabulary by removing the least common id each step",
+        "Trains a small neural network to score candidate subwords per step",
+        "Splits a random word in the corpus and assigns the pieces a new id",
+        "Counts adjacent pairs across the corpus and merges the most frequent"
       ],
       "correct": 3,
       "explanation": "Each step finds the highest-frequency adjacent pair across the corpus, merges it into a new symbol, and records the merge."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why does the decoder never need an unknown-token id?",
       "options": [
-        "Every learned token is the concatenation of two known tokens, recursing down to single bytes",
-        "The encoder strips unknown tokens before decoding",
+        "Each learned token is two known tokens joined, down to single bytes",
+        "The encoder strips unknown tokens before decoding ever starts",
         "The decoder always returns the empty string for unknown ids",
-        "The model rejects unknown ids during sampling"
+        "The model rejects unknown ids during sampling at inference time"
       ],
       "correct": 0,
       "explanation": "Every id resolves either to a raw byte or to two previously known ids. Recursive expansion always terminates in bytes, which decode to UTF-8."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What happens to the encoded length of a fixed sentence as the target vocabulary grows?",
       "options": [
-        "It tends to decrease because larger vocabularies cover more subwords",
-        "It oscillates randomly because BPE is non-deterministic",
-        "It stays constant because each id encodes a single byte",
-        "It increases linearly with the vocabulary size"
+        "It tends to shrink since larger vocabularies cover more subwords",
+        "It oscillates randomly because BPE merges are non-deterministic",
+        "It stays constant because each id encodes a single byte of text",
+        "It increases linearly with the vocabulary size as ids get longer"
       ],
       "correct": 0,
       "explanation": "Larger vocabularies learn more merges, so common subwords collapse into single ids and the encoded sequence gets shorter."
