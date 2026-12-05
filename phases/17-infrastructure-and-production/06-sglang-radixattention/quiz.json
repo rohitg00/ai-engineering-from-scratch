@@ -18,7 +18,7 @@
       "stage": "check",
       "question": "Why is FCFS scheduling wrong for prefix-heavy traffic on SGLang?",
       "options": [
-        "FCFS is the recommended SGLang policy",
+        "FCFS is the only policy SGLang offers",
         "FCFS can evict a hot prefix branch before the next long-prefix request hits, breaking radix-tree reuse",
         "FCFS only works on AMD GPUs",
         "FCFS is incompatible with PagedAttention"
