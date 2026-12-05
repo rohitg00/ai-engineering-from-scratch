@@ -1,6 +1,6 @@
 title: the SGLang table on the L4 by shared length, with the clock caveat
 source: manuals/sglang-101/sections/3-3-radixcache.md
-lines: 86-94
+lines: 88-96
 lang: text
 note: The two paragraphs under the table bound the factor.
 ---

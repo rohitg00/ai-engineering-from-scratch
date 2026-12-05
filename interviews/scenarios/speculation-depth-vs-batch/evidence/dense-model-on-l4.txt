@@ -1,6 +1,6 @@
 title: the same draft on the other engine, time per token against output on the L4
 source: manuals/sglang-101/sections/4-4-speculative-decoding.md
-lines: 149-154
+lines: 151-156
 lang: text
 note: Compare the two time per token columns with the two output columns at 32 and 64.
 ---

@@ -1,6 +1,6 @@
 title: the same comparison on a cooled card, both servers on one day
 source: manuals/sglang-101/sections/4-1-forwardmode-and-cuda-graphs.md
-lines: 123-131
+lines: 125-133
 lang: text
 note: Read the time per token and the P99 ITL columns, and the note on the last row.
 ---

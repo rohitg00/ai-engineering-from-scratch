@@ -1,6 +1,6 @@
 title: the caveats of the ratio test and the rule for using it
 source: manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md
-lines: 247-255
+lines: 251-259
 lang: text
 note: The last paragraph says which ratio to use for what.
 ---

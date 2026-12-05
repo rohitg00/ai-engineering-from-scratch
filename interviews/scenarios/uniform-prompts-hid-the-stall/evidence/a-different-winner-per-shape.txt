@@ -1,6 +1,6 @@
 title: how the SGLang manual reads the two traffic shapes
 source: manuals/sglang-101/sections/5-3-reading-other-peoples-benchmarks.md
-lines: 270-274
+lines: 272-276
 lang: text
 note: The last paragraph gives the mechanism.
 ---

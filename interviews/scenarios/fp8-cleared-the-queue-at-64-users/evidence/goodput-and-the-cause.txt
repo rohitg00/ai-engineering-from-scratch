@@ -1,6 +1,6 @@
 title: what the scheduler log says about 64 users, and the goodput result
 source: manuals/sglang-101/sections/4-3-quantization.md
-lines: 179-183
+lines: 181-185
 lang: text
 note: The target was a first token under 1 s and a time per token under 100 ms.
 ---

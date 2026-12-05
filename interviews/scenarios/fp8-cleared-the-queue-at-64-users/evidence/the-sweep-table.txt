@@ -1,6 +1,6 @@
 title: throughput and first token from 1 to 64 users, both servers
 source: manuals/sglang-101/sections/4-3-quantization.md
-lines: 162-169
+lines: 164-171
 lang: text
 note: Read the two rightmost columns at 32 and 64 users.
 ---

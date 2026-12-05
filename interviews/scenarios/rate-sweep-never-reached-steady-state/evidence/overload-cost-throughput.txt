@@ -1,6 +1,6 @@
 title: completed requests per second as the offered rate rose past the peak
 source: manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md
-lines: 325-327
+lines: 329-331
 lang: text
 note: Read the completed rate at 4, 8 and 16 offered, then the clock and the thermal share.
 ---
