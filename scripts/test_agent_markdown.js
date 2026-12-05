@@ -203,6 +203,9 @@ test('the blog index negotiates Markdown and articles stay HTML with the directi
     assert.equal(markdown.headers['x-robots-tag'], url === '/blogs' ? undefined : 'noindex', url);
     assert.equal(markdown.headers.link, url === '/blogs' ? undefined : `<${ORIGIN}/blogs>; rel="alternate"; type="text/html"`, url);
   }
+  const awkward = [{ ...items[0], title: 'Use [tools] with *care*_now', description: 'First line\n\n- second <b>line</b>' }];
+  const listed = blogs.collectionMarkdown(fs.readFileSync(path.join(SITE, 'blogs.html'), 'utf8'), awkward).split('\n').filter(line => line.startsWith('- ['));
+  assert.deepEqual(listed, [`- [Use \\[tools\\] with \\*care\\*\\_now](${ORIGIN}/blog/a-post) (Blog, 2026-10-01): First line - second \\<b\\>line\\</b\\>`]);
   const { mirrorArticle } = require('../site/writing-mirror');
   const article = `<!doctype html><html><head><link rel="canonical" href="${items[0].url}"><title>A</title></head><body><main><h1>A post</h1></main></body></html>`;
   const mirrored = mirrorArticle(article, items[0], items);

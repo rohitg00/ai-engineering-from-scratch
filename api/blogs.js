@@ -71,6 +71,10 @@ function renderCollection(template, items) {
   return document.replace(schemaPattern, (_, open, body, close) => open + json + close);
 }
 
+function markdownText(value) {
+  return String(value ?? '').replace(/\s+/g, ' ').trim().replace(/([\\`*_[\]<>])/g, '\\$1');
+}
+
 function collectionMarkdown(template, items) {
   const text = pattern => (template.match(pattern)?.[1] || '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const title = text(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || 'Blogs & Guides';
@@ -81,7 +85,7 @@ function collectionMarkdown(template, items) {
   if (!items.length) lines.push('No articles or guides have been published yet.', '');
   for (const item of items) {
     const date = item.datePublished ? `, ${String(item.datePublished).slice(0, 10)}` : '';
-    lines.push(`- [${item.title}](${ORIGIN}${articleHref(item)}) (${item.kind === 'blog' ? 'Blog' : 'Guide'}${date}): ${item.description}`);
+    lines.push(`- [${markdownText(item.title)}](${ORIGIN}${articleHref(item)}) (${item.kind === 'blog' ? 'Blog' : 'Guide'}${date}): ${markdownText(item.description)}`);
   }
   lines.push('', 'Each article is an HTML page.', '', `[Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
