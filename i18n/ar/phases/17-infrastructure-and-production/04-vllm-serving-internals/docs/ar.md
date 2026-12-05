@@ -28,9 +28,9 @@
 
 كاش كيف هو`num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`في كل تسلسل. بالنسبة للاما 3.3 70B عند 8192 رمزا، وهذا حوالي 1.25 جيجابايت لكل تسلسل في BF16. إذا قمت بحجز مسبق 8192 فتحة لكل طلب ولكن متوسط الطلب لا يستخدم سوى 1500 رمزا، كنت تضيع حوالي 82% من HBM احتجت.
 
-تستعير PagedAttention الفكرة من ذاكرة نظام التشغيل الافتراضي. لا يتم تعيين cache KV على التسلسل. يتم تخصيصه في كتلة ذات الحجم الثابت (تلك هي 64 رمزا افتراضيًا في vLLM v0.34.0). لكل تسلسل جدول كتلة يقوم بتخريط مواقع رمزا منطقية لها إلى أجهزة تعريف كتلة جسدية. عندما ينمو تسلسل ما بعد كتلة المخصصة، يتم إضافة كتلة أخرى. عندما ينتهي، تعود كتلةها إلى حوض التجميع.
+تمت القراءة من ذاكرة نظام التشغيل الافتراضي. لا يتم توزيع الاحتفاظ بالخزينة في KV على التسلسل. يتم تخصيصها في كتلة ذات الحجم الثابت (التي يتم تخصيصها 64 رمزا افتراضيًا في vLLM v0.34.0 ؛ 16 مع ROCm `ROCM_ATTN`كل تسلسل لديه جدول كتلة يرسم مواقع رمزها المنطقية إلى معرفات كتلة جسدية. عندما ينمو تسلسل ما بعد كتلة المخصصة له، يتم إضافة كتلة أخرى. عندما تنتهي، تعود كتلتها إلى السباحة.
 
-انخفضت التجزئة من 60-80% (معتاد) إلى أقل من 4% (PagedAttention). لا يمكنك تمكين PagedAttention مع العلم  هو السفن التخصيصية الوحيدة vLLM. الزر هو `--gpu-memory-utilization`في vLLM v0.34.0 فإنه يتم تحديد الوضع الافتراضي إلى 1.0 مع الاحتفاظ الكهربائي الموسع، الذي يعمل بشكل افتراضي على CUDA و ROCm وتحجيم الاحتفاظ الكهربائي من ذاكرة الحرية المقياسة، و إلى 0.92 مع الحجم القديم القائم على التقديرات. اتركها غير محددة في حالة الاحتفاظ الكهربائي الموسع العادية.
+انخفضت التجزئة من 60-80% (معتاد) إلى أقل من 4% (PagedAttention). لا يمكنك تمكين PagedAttention مع العلم  هو السفن التخصيصية الوحيدة vLLM. الزر هو `--gpu-memory-utilization`، الجزء من HBM من GPU التي يمكن أن تستخدم مثال واحد vLLM في الإجمال: حجر KV الحصول على ما تبقى من ذلك الجزء بعد الوزن والتنشيط، لذلك 0.5 تقف على كل مثال في نصف بطاقة. في vLLM v0.34.0 فإنه افتراضي إلى 1.0 مع التخزين KV الموسع، الذي يعمل بشكل افتراضي على CUDA و ROCm وتحجيم التخزين من ذاكرة الحرية القياسية، و إلى 0.92 مع التخزين القديم القائم على التقدير. اتركها غير محددة في حالة الاحتفاظ الطبيعية استثناء واحد للحد: عندما`--kv-cache-memory-bytes`يتم تعيينها ، vLLM يحدد حجم الاحتفاظ KV إلى ذلك العديد من البايتات ويتجاهل `--gpu-memory-utilization`، لذا 0.5 لم يعد يحد من الحالة إلى نصف البطاقة.
 
 ### الإعداد المستمر على مستوى التكرار
 
@@ -132,7 +132,7 @@ tensor-parallel
 | ITL | "inter-token latency" | Time between consecutive decode tokens; dominated by batch size |
 | Goodput | "throughput that meets SLO" | Requests/sec that still hit TTFT and ITL targets (Phase 17 · 08 reports it as the share of requests) |
 | V1 scheduler | "the new scheduler" | vLLM's 2026 scheduler; runs continuous batching with chunked prefill |
-| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM reserved for KV blocks after weights and activations |
+| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM one instance may use in total; KV blocks get what is left after weights and activations. Ignored when `--kv-cache-memory-bytes` is set |
 
 ## المزيد من القراءة
 
