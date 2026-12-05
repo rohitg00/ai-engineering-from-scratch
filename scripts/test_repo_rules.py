@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository rules that AGENTS.md and CONTRIBUTING.md state and CI enforces."""
+"""Repository rules that CI enforces and AGENTS.md points to."""
 
 from __future__ import annotations
 
@@ -49,6 +49,83 @@ class PullRequestHygiene(unittest.TestCase):
         for path in ("site/data.js", "catalog.json", "site/package-lock.json"):
             self.assertIsNotNone(check_pr_hygiene.path_problem(path), path)
         self.assertIsNone(check_pr_hygiene.path_problem("site/build.js"))
+
+    def test_rebuilt_generated_blocks_fail(self):
+        block = "<p>x</p>\n<!-- GENERATED:LESSON-DISCOVERY:START -->\n{}\n<!-- GENERATED:LESSON-DISCOVERY:END -->\n"
+        old, new = block.format("<tr>Python</tr>"), block.format("<tr>Python, Julia</tr>")
+        self.assertEqual(len(check_pr_hygiene.generated_block_problems("site/catalog.html", old, new)), 1)
+        self.assertEqual(check_pr_hygiene.generated_block_problems("site/catalog.html", old, old.replace("<p>x", "<p>y")), [])
+        stats = "<!-- STATS:START (generated) -->\n<b>{}</b> readers\n<!-- STATS:END -->\n"
+        self.assertEqual(len(check_pr_hygiene.generated_block_problems("README.md", stats.format(1), stats.format(2))), 1)
+
+    def test_deploy_injected_agent_markup_fails(self):
+        added = {7: '  <meta name="agent:method" content="GET">', 9: "<body><div data-agent-directive>"}
+        self.assertEqual(len(check_pr_hygiene.injected_problems("site/privacy.html", added)), 1)
+        self.assertEqual(check_pr_hygiene.injected_problems("docs/agents.md", added), [])
+        self.assertEqual(check_pr_hygiene.injected_problems("site/privacy.html", {3: "<p>agent</p>"}), [])
+
+
+def added(text: str) -> list:
+    return [(set(), dict(enumerate(text.splitlines(), 1)))]
+
+
+class NewCodeComments(unittest.TestCase):
+    def problems(self, path: str, new: str, old: str = "", hunks: list | None = None) -> list[int]:
+        found = check_pr_hygiene.comment_problems(path, old, new, added(new) if hunks is None else hunks)
+        return [int(problem.split(":")[1]) for problem in found]
+
+    def test_python_and_script_comments_fail(self):
+        self.assertEqual(self.problems("scripts/x.py", "x = 1\n# why\ny = 2  # trailing\n"), [2, 3])
+        self.assertEqual(self.problems("site/x.js", "const a = 1;\n// why\n/* one\n   two */\nconst b = 'http://x';\n"), [2, 3, 4])
+        self.assertEqual(self.problems("site/x.ts", "let a = 1;\n"), [])
+
+    def test_directives_and_strings_are_not_comments(self):
+        source = "#!/usr/bin/env python3\n# -*- coding: utf-8 -*-\nimport os  # noqa: F401\nTAG = '# not a comment'\n"
+        self.assertEqual(self.problems("scripts/x.py", source), [])
+        self.assertEqual(self.problems("site/x.js", "#!/usr/bin/env node\n// eslint-disable-next-line no-console\nconsole.log(1);\n"), [])
+
+    def test_out_of_scope_files_pass(self):
+        for path in ("docs/x.py", "site/data.js", "scripts/run.sh", "phases/03-deep-learning-core/07-dropout/docs/en.py"):
+            self.assertEqual(self.problems(path, "# why\nx = 1\n"), [], path)
+
+    def test_lesson_code_keeps_only_its_header(self):
+        path = "phases/03-deep-learning-core/07-dropout/code/main.py"
+        source = "# Dropout from scratch.\n# See docs/en.md.\n\nimport random\n# inline\nx = 1\n"
+        self.assertEqual(self.problems(path, source), [5])
+        self.assertEqual(self.problems(path.replace("main.py", "tests/test_main.py"), "import unittest\n# why\n"), [2])
+
+    def test_edited_comment_is_not_new(self):
+        old = "x = 1\n# nine widgets\ny = 2\n"
+        new = "x = 1\n# ten widgets\ny = 2\n"
+        self.assertEqual(self.problems("scripts/x.py", new, old, [({2}, {2: "# ten widgets"})]), [])
+        grown = "x = 1\n# ten widgets\n# and why\ny = 2\n"
+        self.assertEqual(self.problems("scripts/x.py", grown, old, [({2}, {2: "# ten widgets", 3: "# and why"})]), [3])
+
+
+class HygieneOnWorkingTree(unittest.TestCase):
+    def test_uncommitted_build_output_and_comments_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+
+            def run(*args: str) -> None:
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args], cwd=repo, check=True, capture_output=True, text=True)
+
+            run("init", "-q", "-b", "main")
+            (repo / "site").mkdir()
+            (repo / "scripts").mkdir()
+            (repo / "site" / "data.js").write_text("const A = 1;\n", encoding="utf-8")
+            (repo / "scripts" / "x.py").write_text("x = 1\n", encoding="utf-8")
+            run("add", "-A")
+            run("commit", "-q", "-m", "chore: base")
+            run("checkout", "-q", "-b", "work")
+            (repo / "scripts" / "x.py").write_text("x = 1\n# why\n", encoding="utf-8")
+            run("commit", "-q", "-am", "fix(scripts): change x")
+            (repo / "site" / "data.js").write_text("const A = 2;\n", encoding="utf-8")
+            (repo / "scripts" / "y.py").write_text("y = 2  # why\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_pr_hygiene.py"), "--base", "main"], cwd=repo, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            for expected in ("site/data.js: CI rebuilds", "scripts/x.py:2: new code comment", "scripts/y.py:1: new code comment"):
+                self.assertIn(expected, result.stdout)
 
 
 GOOD_DOC = """# Dropout
