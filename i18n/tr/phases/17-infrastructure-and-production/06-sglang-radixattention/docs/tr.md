@@ -1,6 +1,6 @@
 # Önbellek Servisleri  RadixAtention ve KV Reuse
 
-> KV önbelleğini bir kök ağacında saklanan birinci sınıf, tekrar kullanılabilir bir kaynak olarak ele alın ve programlama değişiklikleri onunla birlikte: FCFS (birincisi gelen, ilk hizmet verilen) yerine, vLLM'nin varsayılan politikası, bir önbelleğe uyan bir planlamacı daha uzun paylaşılmış önlüklerle istekleri öncelikli kılar  etkili bir derinlik-birinci kök geçiş böylece sıcak dalları HBM'de oturuyor kalır. SGLang, bu fikri destekleyen motor. Makale, referans görevleri boyunca 2023 temel sistemlerinden 6,4 kat daha yüksek bir geçiş oranını rapor eder. SGLang'ın belgelerinde 400.000'den fazla GPU'da çalıştığı söyleniyor. Bu kazanç, ön işaret siparişinin tutarlı olmadığı zaman buharlaşır.
+> KV önbelleğini bir kök ağacında saklanan birinci sınıf, tekrar kullanılabilir bir kaynak olarak ele alın ve programlama değişiklikleri onunla birlikte: FCFS (birincisi gelen, ilk hizmet verilen) yerine, vLLM'nin varsayılan politikası, bir önbelleğe uyan bir planlamacı daha uzun paylaşılmış önlüklerle istekleri öncelikli kılar  etkili bir derinlik-birinci kök geçiş böylece sıcak dalları HBM'de oturuyor kalır. SGLang, bu fikri destekleyen motorun inşa edilmesiydi.`fcfs`ve en uzun prefiks programlama gereksinimleri `--schedule-policy lpm`SGLang'ın belgelerinde, 400.000'den fazla GPU'da çalıştığı belirtilmiştir.
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, toy radix-tree cache + cache-aware scheduler)
