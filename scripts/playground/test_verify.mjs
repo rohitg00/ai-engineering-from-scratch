@@ -181,6 +181,16 @@ test('verify reruns a recorded lesson that times out and keeps the timeout when 
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test('the rerun alone stops at the browser limit, not at the longer check limit', { timeout: 180_000 }, async () => {
+  const root = fixtureRoot();
+  const { compat, report } = await verify({ root, only: /0[19]-/, pool: 2, limitMs: 3000, slowMs: 1500, retry: () => true });
+  const row = report.find(item => item.lesson.endsWith('09-timeout'));
+  assert.match(row.retried, /ran for more than 3 seconds/, 'the pooled run gets the check limit');
+  assert.match(row.detail, /ran for more than 1\.5 seconds/, 'the rerun gets the browser limit');
+  assert.deepEqual(compat.lessons['phases/01-fixtures/01-ok'], { entry: 'main.py', status: 'ok' }, 'a lesson inside the browser limit still passes');
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
 test('verify classifies fixture lessons in one pass', { timeout: 180_000 }, async () => {
   const root = fixtureRoot();
   const { compat, report } = await verify({ root, pool: 2, limitMs: 1500 });

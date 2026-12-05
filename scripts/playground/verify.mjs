@@ -187,11 +187,11 @@ export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs 
   }
   scanner.dispose();
   const outcomes = new Map();
-  const runItem = async (runtime, item) => {
+  const runItem = async (runtime, item, limit = limitMs) => {
     let stderr = '';
     const result = await runtime.run(
       { lessonPath: item.lesson, files: item.payload, entry: item.entry },
-      { limitMs, outputLimit: 200_000, onOutput: (stream, text) => { if (stream === 'stderr') stderr = (stderr + text).slice(-4000); } },
+      { limitMs: limit, outputLimit: 200_000, onOutput: (stream, text) => { if (stream === 'stderr') stderr = (stderr + text).slice(-4000); } },
     );
     return classify(item, result, stderr, slowMs);
   };
@@ -209,7 +209,7 @@ export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs 
   await retryTimeouts(runnable, outcomes, retry, async item => {
     const runtime = createNodeRuntime();
     try {
-      return await runItem(runtime, item);
+      return await runItem(runtime, item, Math.min(limitMs, slowMs));
     } finally {
       runtime.dispose();
     }
