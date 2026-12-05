@@ -249,7 +249,7 @@ function certificationFallback(entry, trackId) {
     excerpt ? `        <p class="cert-track-summary">${escapeHtml(excerpt)}</p>` : '',
     entry.description && entry.description !== excerpt ? `        <p>${escapeHtml(entry.description)}</p>` : '',
     `        <p>This free community study path organizes ${lessons.length} practical lessons in a deliberate order, then connects them to original diagnostics and practice. It does not issue a credential or reproduce protected exam questions.</p>`,
-    lessonItems ? `        <h2>Lessons in this path</h2><ol>${lessonItems}</ol>` : '',
+    lessonItems ? `        <h2 data-markdown-ignore>Lessons in this path</h2><ol data-markdown-ignore>${lessonItems}</ol>` : '',
     remaining > 0 ? `        <p data-markdown-ignore>${remaining} more lessons continue in the interactive track.</p>` : '',
     `        <div class="cert-track-hero-actions" data-markdown-ignore><a class="cert-action" href="/certifications">All certifications</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">Open interactive track</a></div>`,
     '      </div>',

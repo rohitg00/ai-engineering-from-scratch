@@ -284,9 +284,12 @@ test('lesson and certification handlers answer .md URLs with noindex and the HTM
   assert.ok(trackSuffix.body.includes(`- ${trackSource.studyPlans[0].milestones[0]}`));
   assert.ok(trackSuffix.body.includes(`[${trackSource.assessments[0].title}](${ORIGIN}/assessment?id=${encodeURIComponent(trackSource.assessments[0].id)})`));
   const listed = trackSuffix.body.split('## All lessons in this path')[1];
+  assert.ok(!trackSuffix.body.includes('## Lessons in this path'));
   for (const item of trackSource.lessons) {
     const key = item.path.startsWith('certifications/') ? 'track' : 'fromTrack';
-    assert.ok(listed.includes(`(${ORIGIN}/lesson?path=${encodeURIComponent(item.path)}&${key}=${trackId})`), item.path);
+    const link = `(${ORIGIN}/lesson?path=${encodeURIComponent(item.path)}&${key}=${trackId})`;
+    assert.ok(listed.includes(link), item.path);
+    assert.equal(trackSuffix.body.split(link).length, 2, `${item.path} is listed once`);
   }
   assert.ok(parity(track.body, trackSuffix.body).share < PARITY_PASS);
   const unknown = await call(certification, '/certification.md?id=no-such-track');
