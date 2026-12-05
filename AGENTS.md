@@ -9,18 +9,19 @@ python3 scripts/run_lesson_tests.py --phase NN-phase # each lesson's own tests
 python3 scripts/check_quiz_bias.py --check
 python3 scripts/debias_quizzes.py --check
 python3 scripts/test_repo_rules.py
-python3 scripts/check_pr_hygiene.py --base origin/main  # commits, build output, new code comments
+python3 scripts/check_pr_hygiene.py --base origin/<base-branch>  # usually main; commits, build output, new code comments
 python3 scripts/audit_certifications.py              # certifications/
 node scripts/audit_manuals.js                        # manuals/, must print TOTAL 0
 node site/build-cheatsheets.js --check               # every lesson needs a cheat sheet topic
 python3 scripts/build_readme_i18n.py --check         # README.md changes need every i18n/*/README.md
 ```
 
-For one lesson, also run its code: `cd phases/NN-phase/MM-lesson/code && python3 main.py && python3 -m unittest discover tests`.
+New lesson: `scripts/scaffold-lesson.sh <NN-phase> <MM-slug> "Title"`, then add a `[Title](phases/NN-phase/MM-slug/)` row to the phase table in `README.md` (the audit checks it) and commit as `feat(phase-NN/MM): <slug>`. Open the pull request against `main`.
+
+For one lesson, run each source file in `code/` with its language's toolchain (for Python, `python3 code/<file>.py`) and, if it has `code/tests/`, `python3 -m unittest discover -s code/tests` from the lesson directory.
 
 Only when you changed `site/`: `node site/build.js && node --test site/test_*.js`.
-The site builders rewrite tracked files (`site/data.js`, `site/*.html`, `README.md`, `SPONSORS.md`).
-Before you finish, run `git status` and `git checkout --` every file you did not edit by hand.
+The site builders rewrite tracked build output. Before you finish, restore each file `check_pr_hygiene.py` names: `git checkout -- site/data.js` or the `site/*.html` and `README.md` files with a changed generated block, and delete any `catalog.json` or `package-lock.json`.
 
 Judgment the checks cannot make:
 
