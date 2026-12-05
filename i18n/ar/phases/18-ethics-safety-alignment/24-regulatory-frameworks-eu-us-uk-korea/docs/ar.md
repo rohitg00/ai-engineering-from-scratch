@@ -57,7 +57,7 @@
 
 ### (موسم)
 
-تحولت إدارة ترامب معهد سلامة الذكاء الاصطناعي في NIST إلى مركز للمعايير والابتكارات الذكاء الاصطناعية. تحول نحو "سياسات الذكاء الاصطناعي المؤيدة للنمو" حسب تصريحات قمة عمل في باريس للذكاء الاصطناعي التي ألقاها نائب رئيس الوزراء فانس. انخفاض التركيز على تقييم ما قبل الانتشار؛ التركيز على المعايير ودعم الابتكار. الوزن المضاد المحلي للموقف التنظيمي لقانون الاتحاد الأوروبي للذكاء الاصطناعي.
+إدارة ترامب تحول معهد السلامة الذكاء الاصطناعي في NIST إلى مركز المعايير والابتكارات الذكاء الاصطناعية. الانتقال إلى "سياسات الذكاء الاصطناعي المؤيدة للنمو" حسب تصريحات قمة عمل العفو الدولية في باريس التي ألقاها نائب رئيس مجلس الوزراء فانس. التركيز على تقييم ما قبل الانتشار، التركيز على المعايير ودعم الابتكار. الوزن المضاد المحلي لقانون الاتحاد الأوروبي للاستخدام الذكي. في عام 2026 تم تغيير اسمها مرة أخرى إلى NIST ، إلى مركز التقدم في الابتكارات والمعايير للذكاء الخارق (CAISSI).
 
 ### قانون إطار الذكاء الاصطناعي الكوري
 
@@ -115,7 +115,7 @@ an-eu-act-timeline
 | GPAI | "general-purpose AI" | Large foundation models; systemic-risk subset has additional obligations |
 | Article 50 | "transparency obligations" | AI-generated content labelling; applies Aug 2026 |
 | UK AISI | "AI Security Institute" | Renamed Feb 2025; narrower frontier-security focus |
-| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture |
+| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture; renamed CAISSI in 2026 |
 | Korean AI Framework Act | "MSIT horizontal regulation" | First Asian comprehensive AI law; effective Jan 2026 |
 | Systemic-risk GPAI | "the 1e25 FLOP threshold" | Additional obligations tier; estimated 5-15 companies bound |
 
