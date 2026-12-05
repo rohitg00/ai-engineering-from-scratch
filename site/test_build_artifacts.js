@@ -1300,7 +1300,7 @@ test('the vectors and matrices quiz has parallel choices and varied answer posit
   const questions = JSON.parse(fs.readFileSync(file, 'utf8')).questions;
   const expectedAnswers = [
     "The first matrix's columns must equal the second matrix's rows",
-    'A square matrix that leaves a compatible matrix unchanged when multiplied',
+    'A square matrix with ones on the diagonal and zeros elsewhere',
     'Element-wise multiplication uses matching entries; matrix multiplication uses row-column dot products',
     'It expands b across compatible batch dimensions before addition',
     'The matrix is singular and cannot have an inverse',

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does chain-of-thought struggle on Game of 24?",
       "options": [
-        "A linear walk cannot backtrack when an early step is wrong, so later steps compound the error",
-        "CoT requires a calculator tool that GPT-4 lacks",
-        "The model cannot multiply integers",
-        "The prompt is too short"
+        "A linear walk cannot backtrack when an early step is wrong, so errors compound",
+        "CoT requires a calculator tool that GPT-4 does not provide by default",
+        "The model cannot multiply integers, so every product it writes is wrong",
+        "The prompt is too short to fit the four input numbers and their results"
       ],
       "correct": 0,
       "explanation": "Without branching, a wrong early subexpression poisons the rest of the chain; the paper measures only 4 percent for CoT."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is a node in a Tree of Thoughts search?",
       "options": [
-        "A tool registered with the runtime",
-        "A weight update during fine-tuning",
-        "A token produced by the model",
-        "A coherent intermediate step or thought, with K possible child expansions"
+        "A tool registered with the runtime and called during search",
+        "A weight update applied to the model during fine-tuning",
+        "A single token produced by the model at one decoding step",
+        "A coherent intermediate thought, with K possible child expansions"
       ],
       "correct": 3,
       "explanation": "ToT treats reasoning as a tree where each node is an intermediate thought that can expand into K children."
@@ -54,9 +54,9 @@
       "stage": "check",
       "question": "In UCT, what is the role of the exploration constant c?",
       "options": [
-        "It scales the value estimate Q",
-        "It sets the maximum tree depth",
-        "It controls the number of rollouts",
+        "It scales the value estimate Q returned by each rollout evaluation",
+        "It sets the maximum tree depth the search is allowed to reach",
+        "It controls the number of rollouts run from each expanded node",
         "It weights the exploration term sqrt(ln N / n) against the exploitation term Q"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "When is search actively harmful compared to a single trajectory?",
       "options": [
-        "Whenever tokens are cheap",
+        "Whenever tokens are cheap, because extra samples then lower the final score",
         "When the task is code generation",
-        "When the task involves multiple correct answers",
-        "When the evaluator is noisy and there is a single right answer, so the search converges on a good-scoring wrong answer"
+        "When the task has several valid answers",
+        "When the evaluator is noisy and one answer is right, search favors a wrong high scorer"
       ],
       "correct": 3,
       "explanation": "A noisy value function plus a single correct answer is exactly when search overfits to the noise."

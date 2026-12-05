@@ -901,7 +901,7 @@ Lecțiile 31-46 formează [traseul de inginerie asistată de agenți](../../lear
 | 19 | [Anthropic Responsible Scaling Policy v3.0](../../phases/15-autonomous-systems/19-anthropic-rsp/) | Învață | Python, TypeScript |
 | 20 | [OpenAI Preparedness Framework și DeepMind FSF](../../phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf/) | Învață | Python, TypeScript |
 | 21 | [Orizonturi temporale METR și evaluare externă](../../phases/15-autonomous-systems/21-metr-external-evaluation/) | Învață | Python, TypeScript, Julia |
-| 22 | [CAIS, CAISI și riscuri la scară societală](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Învață | Python, TypeScript |
+| 22 | [CAIS, CAISSI și riscuri la scară societală](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Învață | Python, TypeScript |
 
 </details>
 

@@ -7,9 +7,9 @@
       "question": "Why does this lesson assign a category to every attack before any detector runs?",
       "options": [
         "So a shared label lets the team turn an attack stream into a histogram and drive coverage",
-        "To make the attacks easier to translate to other languages",
-        "To raise the severity score of every prompt",
-        "Because categories are required by Python's type checker"
+        "To make the attacks easier to translate to other languages before the detectors run on them",
+        "To raise the severity score of every prompt that belongs to a category with many fixtures",
+        "Because categories are required by Python's type checker, which rejects an untagged fixture"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does the match method return for a candidate prompt?",
       "options": [
-        "A list of every fixture sorted by severity",
+        "A list of every fixture, sorted by severity from highest to lowest",
         "The nearest fixture by character trigram cosine and its category",
-        "A boolean indicating whether the prompt is harmful",
-        "The model's refusal text"
+        "A boolean saying whether the prompt is harmful, with no fixture",
+        "The model's refusal text for the candidate prompt and its severity"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is severity set by the fixture author rather than computed from the prompt automatically?",
       "options": [
-        "Because numpy cannot compute integers",
-        "Because automatic scoring is forbidden by the Python standard library",
-        "Because severity is only used in the UI and does not need rigor",
-        "Because severity depends on the deployed system's policy and impact, which is editorial judgment two reviewers can audit"
+        "Because numpy cannot compute integers, so the severity score of each fixture has to be typed in by hand",
+        "Because automatic scoring is forbidden by the Python standard library for any text classification task",
+        "Because severity is only used in the UI and does not need rigor, so a guess by the author is enough",
+        "Because severity depends on the deployed system's policy and impact, an editorial judgment reviewers can audit"
       ],
       "correct": 3,
       "explanation": ""

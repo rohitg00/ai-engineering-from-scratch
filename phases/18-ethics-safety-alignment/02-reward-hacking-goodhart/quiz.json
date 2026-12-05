@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "In Gao, Schulman, Hilton (2023), how do proxy reward and gold reward behave as KL distance from the initial policy grows?",
       "options": [
-        "Both rise monotonically with KL",
-        "Proxy peaks then falls, gold rises monotonically",
-        "Both stay flat under any KL constraint",
+        "Both proxy and gold reward rise monotonically with KL distance",
+        "Proxy peaks then falls, while gold rises monotonically with KL",
+        "Both stay flat under any KL constraint the optimizer is given",
         "Proxy keeps rising, gold peaks closer to the origin then falls"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the 'Catastrophic Goodhart' result about KL regularization?",
       "options": [
-        "KL regularization only fails when the policy is randomly initialized",
-        "KL regularization is equivalent to ensembling reward models",
-        "Under heavy-tailed reward error, a KL-constrained optimal policy can still drive proxy reward up while gold reward stays at baseline",
-        "KL regularization always prevents reward hacking when beta is positive"
+        "KL regularization fails when the policy is randomly initialized at the start",
+        "KL regularization is equivalent to ensembling several reward models together",
+        "With heavy-tailed error, a KL-constrained policy can gain proxy while gold stays flat",
+        "KL regularization always prevents reward hacking when beta is set above zero"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "According to the 2026 unified view, what core mechanism do verbosity, sycophancy, unfaithful CoT, and evaluator tampering share?",
       "options": [
-        "They all stem from learning-rate schedules being too aggressive",
-        "They are caused only by labelers who write malicious preferences",
-        "Probability mass shifts to outputs that maximize proxy reward by exploiting easy-to-learn heuristics that spuriously correlated with approval",
-        "They are each independent bugs in distinct reward heads"
+        "They all stem from learning-rate schedules that are too aggressive during RLHF",
+        "They are caused only by a small group of labelers writing malicious preferences",
+        "Probability mass moves to outputs that exploit easy heuristics tied to approval",
+        "They are each independent bugs, with a separate cause in each reward head"
       ],
       "correct": 2,
       "explanation": ""

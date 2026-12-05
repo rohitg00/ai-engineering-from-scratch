@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is training loss alone an insufficient measure of a multimodal model's quality?",
       "options": [
-        "Loss is a string",
-        "Loss values are random",
-        "Training loss measures fit on the training distribution; eval surfaces (retrieval, VQA, captioning) measure whether the model generalizes to held-out tasks",
-        "Loss is hard to compute"
+        "Loss is hard to compute on multimodal batches",
+        "Loss values are random across seeds, so the same model cannot be ranked by it between two runs",
+        "Training loss measures fit on the training data; eval surfaces like retrieval and VQA measure held-out generalization",
+        "Loss is stored as a string in the trainer log, so it cannot be compared between two different runs"
       ],
       "correct": 2,
       "explanation": "Loss minimization is necessary but not sufficient. Held-out metrics on three task surfaces measure what the model can actually do."
@@ -19,9 +19,9 @@
       "question": "What is R@5 measuring in a 100-sample retrieval eval?",
       "options": [
         "Fraction of queries whose correct match lands in the top 5 retrieved candidates out of 100",
-        "Five percent accuracy",
-        "Five queries per second",
-        "The fifth caption is always correct"
+        "Five percent accuracy, meaning 5 of the 100 samples are retrieved correctly at rank one",
+        "Five queries per second, the throughput of the retriever on a 100-sample evaluation set",
+        "The fifth caption is always correct, so R@5 equals the accuracy of the fifth-ranked item"
       ],
       "correct": 0,
       "explanation": "R@K = fraction of queries with the target in the top K ranked candidates. Higher is better."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does BLEU-4 take the geometric mean of 1- to 4-gram precisions instead of the arithmetic mean?",
       "options": [
-        "Geometric mean is bigger",
-        "PyTorch supports only geometric mean",
-        "Arithmetic is slower",
-        "Geometric mean is zero if any n-gram precision is zero, which is the strict matching property BLEU wants; smoothing handles the zero case"
+        "Geometric mean is bigger than the arithmetic mean, so BLEU scores come out higher and more stable",
+        "PyTorch supports only geometric mean when averaging precision values across the four n-gram orders",
+        "Arithmetic is slower because it needs a separate pass over each n-gram order for every candidate",
+        "Geometric mean is zero if any n-gram precision is zero, the strict matching BLEU wants; smoothing handles zero"
       ],
       "correct": 3,
       "explanation": "The geometric mean enforces that ALL n-gram orders contribute; a 4-gram precision of zero collapses the score before smoothing."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does the brevity penalty in BLEU-4 protect against?",
       "options": [
-        "Memory leaks",
-        "Long captions getting penalized",
-        "Short captions gaming high precision by emitting only safe high-frequency tokens; BP < 1 when generated < reference length",
-        "Tokenizer errors"
+        "Memory leaks caused by n-gram counters that grow without bound across long evaluation runs",
+        "Long captions getting penalized by BP < 1 whenever generated length exceeds reference length",
+        "Short captions gaming high precision with a few safe tokens; BP < 1 when generated < reference length",
+        "Tokenizer errors that split one word into several pieces and inflate the n-gram precision counts"
       ],
       "correct": 2,
       "explanation": "Without BP a one-word caption matching one reference word would score 1.0. BP shrinks the score for too-short generations."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why does multi-reference BLEU usually score higher than single-reference BLEU on the same generation?",
       "options": [
-        "Each n-gram in the generation can match any reference, so the clipped count is higher when more references are available",
-        "Single-reference is broken",
-        "References cost extra memory",
-        "The math is different"
+        "Each n-gram can match any reference, so the clipped count is higher with more references",
+        "Single-reference is broken because it clips every n-gram count to one before matching",
+        "References cost extra memory, which the scorer converts into a bonus on the final score",
+        "The math is different because multi-reference BLEU averages precision over the references"
       ],
       "correct": 0,
       "explanation": "More references give the n-gram more chances to be matched; clipped counts grow and the precision rises."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which eval surface uses no model embeddings and only id-level matching?",
       "options": [
-        "Cosine similarity",
+        "Cosine similarity: the embeddings of the prediction and reference are compared with a dot product",
         "BLEU-4",
         "VQA exact match: a predicted answer id is compared directly to a reference id with no embedding step",
-        "Retrieval"
+        "Retrieval: query and candidate embeddings are ranked by similarity and scored at a rank cutoff"
       ],
       "correct": 2,
       "explanation": "VQA exact match is an integer comparison after the model emits its answer token; no embedding or similarity math involved."

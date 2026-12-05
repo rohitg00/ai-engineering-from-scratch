@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "Why is the tokenizer chosen at the metric layer rather than the runner layer?",
       "options": [
-        "Tokenizers are model-specific and the runner cannot see the model",
+        "Tokenizers are model-specific and the runner cannot see the model, so the metric must load it",
         "The tokenizer defines what counts as a token match; swapping it changes the benchmark",
-        "Metric implementations are O(n) regardless of tokenizer choice",
+        "Metric implementations are O(n) regardless of tokenizer choice, so no cost is added",
         "Numpy requires a tokenizer at import time"
       ],
       "correct": 1,
@@ -19,9 +19,9 @@
       "question": "What does modified n-gram precision do that plain n-gram precision does not?",
       "options": [
         "It clips each candidate n-gram count by the maximum count seen in any reference",
-        "It runs faster than plain precision",
-        "It uses a different log base",
-        "It returns a value in 0 to 100 instead of 0 to 1"
+        "It runs faster than plain precision because it skips repeated n-grams in references",
+        "It uses a different log base so that the scores of long candidates stay comparable",
+        "It returns a value in 0 to 100 instead of 0 to 1, so scores can be read as percentages"
       ],
       "correct": 0,
       "explanation": "Clipping by the reference cap stops a candidate from inflating its score by repeating a high-precision word over and over."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does BLEU use a brevity penalty?",
       "options": [
-        "Long candidates make the geometric mean numerically unstable",
-        "Brevity penalty replaces the n-gram count cap",
-        "It compensates for the additive-one smoothing",
-        "Without it, a very short candidate that matches a few words gets a high precision and unfairly high BLEU"
+        "Long candidates make the geometric mean unstable once the product of precisions underflows",
+        "Brevity penalty replaces the n-gram count cap, so candidate counts are no longer clipped",
+        "It compensates for the additive-one smoothing that raises scores of very short candidates",
+        "Without it, a very short candidate that matches a few words gets high precision and high BLEU"
       ],
       "correct": 3,
       "explanation": "Precision alone rewards short outputs. BP downweights candidates shorter than the reference using exp(1 - r/c)."
@@ -69,7 +69,7 @@
         "The runner does not have access to the category field",
         "It lets the same category use different metrics across tasks and keeps the dispatcher metric-agnostic",
         "Category is harder to validate than metric_name",
-        "metric_name is shorter than category"
+        "metric_name is shorter than category, so the dispatch table needs fewer bytes per lookup"
       ],
       "correct": 1,
       "explanation": "metric_name is the contract. A summary task can use rouge_l on one record and bleu_4 on another; the dispatcher does not need to care."

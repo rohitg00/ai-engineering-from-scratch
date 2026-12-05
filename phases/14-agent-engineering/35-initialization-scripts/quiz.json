@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does an init script eliminate?",
       "options": [
-        "Authn tokens",
-        "Provider rate limits",
-        "Latency from inference",
-        "The per-session setup tax: probing runtime, listing the repo, retrying the same checks each new session"
+        "Authn tokens that expire halfway through a long-running agent session",
+        "Provider rate limits that throttle the agent when it makes too many calls",
+        "Latency from inference, since the script caches every model response on disk",
+        "The per-session setup tax of probing the runtime and listing the repo each time"
       ],
       "correct": 3,
       "explanation": "The script pays the tax once and writes the answers into init_report.json the agent reads."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is the init script's failure-mode contract?",
       "options": [
-        "Fail loud, fail fast, fail in one place; refuse to start when the workbench is broken",
-        "Always succeed",
-        "Retry forever",
-        "Fail soft and continue"
+        "Fail loud, fast, and in one place; refuse to start on a broken workbench",
+        "Always succeed, even if a prerequisite is missing, and log a warning",
+        "Retry forever until every prerequisite probe passes, then start the agent",
+        "Fail soft and continue, reporting any broken workbench part after the run"
       ],
       "correct": 0,
       "explanation": "The whole point is to refuse to start when the workbench is broken; silent fallback defeats the purpose."
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "Why does the lesson say init must be idempotent?",
       "options": [
-        "It satisfies SOC 2",
-        "It is required by JSON Schema",
-        "Idempotence saves money",
-        "Running it twice should be a no-op except for a fresh timestamp, so it can be wired into CI, hooks, or a pre-task slash command"
+        "It is required by JSON Schema, which rejects any script that is not idempotent",
+        "Idempotence saves money, because a second run skips every paid model call",
+        "A second run is a no-op but for a timestamp, so CI, hooks, and slash commands can call it",
+        "It satisfies SOC 2"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Idempotence makes init safe to call from many entry points (hooks, CI, slash command)."
     },
     {
       "stage": "check",
       "question": "What is last-known-good commit anchoring?",
       "options": [
-        "The earliest commit in the repo",
-        "Probe the current commit against an LKG file; refuse to start if the diff exceeds a budget without human ratification",
-        "The most recent commit by the team lead",
-        "The merge base of HEAD and main"
+        "The earliest commit in the repo, used as the fixed baseline for every later diff",
+        "Compare HEAD to an LKG file; refuse to start if the diff passes a budget without sign-off",
+        "The most recent commit by the team lead, treated as the trusted baseline for diffs",
+        "The merge base of HEAD and main, recomputed on every run of the init script"
       ],
       "correct": 1,
       "explanation": "Cloudflare's AI Code Review scopes reviewers against the LKG to prevent drift compounding across sessions."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does the lock file with TTL pattern do?",
       "options": [
-        "Writes prereqs.lock after a successful probe pass; subsequent runs trust the lock for 24h and skip expensive probes if the manifest hash matches",
-        "Locks the repo from edits",
-        "Disables CI",
-        "Blocks all writes for 24 hours"
+        "Writes prereqs.lock after a passing probe; runs within 24h skip costly probes if the manifest hash matches",
+        "Locks the repo from edits while the init script runs and unlocks it once every probe passes",
+        "Disables CI runs for 24 hours whenever the init script finds a stale lock file on the build host",
+        "Blocks all writes to the repo for 24 hours after any probe fails, until a human clears it"
       ],
       "correct": 0,
       "explanation": "Same shape as Docker layer caches: idempotent probe + content hash = skip."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What should NEVER appear in the init hot path?",
       "options": [
-        "Network calls, LLM calls, external license checks; probes are deterministic plumbing under three seconds",
-        "Reading the lockfile",
-        "Local filesystem reads",
-        "Reading env vars"
+        "Network calls, LLM calls, license checks; probes are deterministic and take under 3 seconds",
+        "Reading the lockfile; the script must never trust a cached probe",
+        "Local filesystem reads; disk access makes the script slow and unstable",
+        "Reading env vars, since the init script should not depend on the caller's environment"
       ],
       "correct": 0,
       "explanation": "A probe that calls an LLM is a workflow, not a probe; keep init deterministic."

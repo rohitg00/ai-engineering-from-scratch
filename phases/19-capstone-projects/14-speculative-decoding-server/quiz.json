@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the two-layer mechanism behind speculative decoding?",
       "options": [
-        "Two target models alternate per token",
-        "An embedding model and a synthesizer",
-        "A retrieval cache and a reranker",
-        "A draft model proposes k candidate tokens; the target model verifies them in a single pass"
+        "Two target models alternate per token to hide each other's latency",
+        "An embedding model and a synthesizer that rewrites the final text",
+        "A retrieval cache and a reranker that reorders the cached tokens",
+        "A draft model proposes k tokens; the target verifies them in one pass"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What does EAGLE-3 do that ngram drafts do not?",
       "options": [
-        "It avoids tokenization entirely",
-        "It runs only on CPUs",
-        "It trains draft heads on the target model's hidden states for higher acceptance rates",
-        "It replaces the target model"
+        "It avoids tokenization by decoding raw bytes directly",
+        "It runs only on CPUs, keeping the draft pass off the GPU",
+        "It trains draft heads on the target model's hidden states",
+        "It replaces the target model with a smaller distilled copy"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is p99 tail latency reported across batch sizes 1, 8, and 32?",
       "options": [
-        "Steady-state tokens-per-second can hide that the verify pass on rejection is more expensive than vanilla decoding",
-        "vLLM cannot serve batch sizes below 8",
-        "p99 only matters at batch size 32",
-        "Tail latency is independent of batch size"
+        "Mean tok/s hides that a rejected verify costs more than plain decoding",
+        "vLLM cannot serve batch sizes below 8 without a custom scheduler patch",
+        "p99 only matters at batch size 32, where request queues start to form",
+        "Tail latency is independent of batch size and of the draft length k"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why does acceptance rate drift when the traffic distribution shifts?",
       "options": [
-        "Draft alignment depends on the input distribution: ShareGPT, code, and domain data exercise different patterns",
-        "The OS scheduler reshuffles GPU memory",
-        "Quantization changes at runtime",
-        "vLLM rotates models hourly"
+        "Draft alignment depends on the input mix, so code and chat differ",
+        "The OS scheduler reshuffles GPU memory as traffic volume changes",
+        "Quantization changes at runtime when batch sizes cross a threshold",
+        "vLLM rotates the draft model checkpoint on a fixed hourly timer"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Which Kubernetes HPA signal does the deployment scale on?",
       "options": [
-        "Disk IOPS",
-        "CPU utilization",
+        "Disk IOPS on the model weight volume",
+        "CPU utilization of the serving pods",
         "Queue-wait time on inference requests",
-        "Cluster autoscaler nodes"
+        "Cluster autoscaler node count per pool"
       ],
       "correct": 2,
       "explanation": ""
@@ -67,9 +67,9 @@
       "question": "What does P-EAGLE add over serial EAGLE-3?",
       "options": [
         "Quantization to FP4 weights",
-        "Removal of the target model",
-        "Parallel speculation across a tree of draft branches verified in one target pass",
-        "Automatic dataset curation"
+        "Removal of the target model after the draft warms up",
+        "Parallel speculation across a tree of draft branches",
+        "Automatic dataset curation for the draft head training"
       ],
       "correct": 2,
       "explanation": ""

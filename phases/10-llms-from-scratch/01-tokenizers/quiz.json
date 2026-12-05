@@ -1,36 +1,36 @@
 [
   {
     "question": "What is the primary purpose of a tokenizer in an LLM pipeline?",
-    "options": ["To translate text between languages", "To compress text for storage", "To convert text into a sequence of integers that the model can process", "To remove stop words from text"],
+    "options": ["To translate text from one human language into another", "To compress raw text into smaller files for disk storage", "To convert text into a sequence of integers the model reads", "To strip stop words and punctuation before model training"],
     "correct": 2,
     "explanation": "LLMs process numbers, not text. The tokenizer converts every character, word, and symbol into integer IDs from a fixed vocabulary. This conversion is not neutral -- it determines how the model 'sees' language.",
     "stage": "pre"
   },
   {
     "question": "What does BPE (Byte Pair Encoding) do to build its vocabulary?",
-    "options": ["Randomly assigns IDs to substrings", "Uses a dictionary lookup for whole words", "Splits text into individual characters only", "Iteratively merges the most frequent adjacent pair of tokens until reaching the target vocabulary size"],
-    "correct": 3,
+    "options": ["Merges the most frequent adjacent token pair until it hits the target size", "Splits text into individual characters and keeps them as the vocabulary", "Randomly assigns IDs to substrings, then drops the ones that occur rarely", "Looks up whole words in a fixed English dictionary and numbers them"],
+    "correct": 0,
     "explanation": "BPE starts with individual bytes/characters and repeatedly merges the most common adjacent pair. 'th' + 'e' becomes 'the'. After thousands of merges, common words become single tokens while rare words are split into subword pieces.",
     "stage": "pre"
   },
   {
     "question": "Why does vocabulary size create a tradeoff in LLM design?",
-    "options": ["Vocabulary size doesn't affect model performance", "Smaller vocabularies are always more efficient", "Larger vocabularies always perform better", "Too small creates long sequences (more computation); too large wastes embedding parameters on rare tokens"],
+    "options": ["Vocabulary size has no effect on sequence length or model performance", "Smaller vocabularies give shorter sequences since each token covers more text", "Larger vocabularies always perform better because words stay whole", "Too small gives long sequences; too large wastes parameters on rare tokens"],
     "correct": 3,
     "explanation": "Small vocabulary (e.g., character-level) means every word is many tokens, increasing sequence length and computation. Large vocabulary wastes parameters on tokens that rarely appear in training data. Most LLMs use 32K-100K tokens.",
     "stage": "post"
   },
   {
     "question": "What problem does byte-level fallback solve in tokenization?",
-    "options": ["It ensures any input (emoji, rare scripts, binary data) can be encoded without 'unknown' tokens", "It improves model accuracy", "It reduces vocabulary size", "It speeds up tokenization"],
+    "options": ["Any input (emoji, rare scripts, binary) encodes without 'unknown' tokens", "It improves model accuracy by up-weighting rare words in the loss", "It shrinks the vocabulary by dropping all multi-character merges", "It speeds up tokenization by caching every previously seen word"],
     "correct": 0,
     "explanation": "With byte-level fallback, the tokenizer can fall back to raw byte values (256 possible) for any character not in the vocabulary. This guarantees complete coverage -- no input is ever 'unknown.'",
     "stage": "post"
   },
   {
     "question": "How does the tokenizer affect non-English language performance in LLMs?",
-    "options": ["Tokenizers work equally well for all languages", "Non-English text is always character-tokenized", "Tokenization doesn't affect language performance", "Languages underrepresented in training data get worse token merges, requiring more tokens per word and wasting context window"],
-    "correct": 3,
+    "options": ["Underrepresented languages get worse merges, costing more tokens per word", "Tokenization has no effect on how well a model handles each language", "Tokenizers work equally well for all languages regardless of training data", "Non-English text is always split into single characters by every tokenizer"],
+    "correct": 0,
     "explanation": "BPE merges are learned from training data. If Japanese text is 5% of the corpus, Japanese characters get fewer merges, requiring 2-5x more tokens per word than English. This effectively shrinks the context window for non-English text.",
     "stage": "post"
   }

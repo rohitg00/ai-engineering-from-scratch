@@ -18,10 +18,10 @@
       "stage": "post",
       "question": "Why must dynamic timestamps go below the cache breakpoint, not above it?",
       "options": [
-        "Anthropic explicitly rejects timestamps in cached blocks",
-        "Timestamps confuse the tokenizer",
-        "They cost more tokens than static text",
-        "Caches only hit when the prefix is byte-identical; a changing timestamp breaks the match for everything after it"
+        "Anthropic explicitly rejects timestamps in cached blocks with a request validation error",
+        "Timestamps confuse the tokenizer, which splits the digits into unstable token pieces each call",
+        "They cost more tokens than static text, which makes the cached block too expensive to keep",
+        "Cache hits need a byte-identical prefix, so a changing timestamp breaks the match after it"
       ],
       "correct": 3,
       "explanation": ""
@@ -43,7 +43,7 @@
       "question": "For Anthropic, what write premium does the 1-hour extended TTL cost vs the 5-minute default?",
       "options": [
         "4x the write premium",
-        "2x the write premium (50% over baseline)",
+        "2x the write premium",
         "No write premium",
         "Same"
       ],

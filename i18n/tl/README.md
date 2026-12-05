@@ -901,7 +901,7 @@ Binubuo ng mga aralin 31-46 ang [landas ng Engineering na may Tulong ng Agent](.
 | 19 | [Anthropic Responsible Scaling Policy v3.0](../../phases/15-autonomous-systems/19-anthropic-rsp/) | Pag-aralan | Python, TypeScript |
 | 20 | [OpenAI Preparedness Framework at DeepMind FSF](../../phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf/) | Pag-aralan | Python, TypeScript |
 | 21 | [Mga time horizon ng METR at panlabas na pagsusuri](../../phases/15-autonomous-systems/21-metr-external-evaluation/) | Pag-aralan | Python, TypeScript, Julia |
-| 22 | [CAIS, CAISI at panganib sa antas ng lipunan](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Pag-aralan | Python, TypeScript |
+| 22 | [CAIS, CAISSI at panganib sa antas ng lipunan](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Pag-aralan | Python, TypeScript |
 
 </details>
 

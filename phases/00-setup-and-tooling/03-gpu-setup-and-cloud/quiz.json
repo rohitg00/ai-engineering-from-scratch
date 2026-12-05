@@ -3,8 +3,8 @@
     {
       "stage": "pre",
       "question": "Why is a GPU faster than a CPU for training neural networks?",
-      "options": ["GPUs have higher clock speeds than CPUs", "GPUs can perform thousands of parallel matrix operations simultaneously", "GPUs use a more efficient programming language", "GPUs have more RAM than CPUs"],
-      "correct": 1,
+      "options": ["GPUs have more RAM than CPUs, so batches fit at once", "GPUs execute a more efficient programming language", "GPUs run thousands of matrix operations in parallel", "GPUs run at much higher clock speeds than CPUs do"],
+      "correct": 2,
       "explanation": "GPUs have thousands of cores optimized for parallel computation, making them ideal for the matrix multiplications that dominate neural network training."
     },
     {
@@ -24,8 +24,8 @@
     {
       "stage": "post",
       "question": "When benchmarking GPU vs CPU matrix multiplication, why must you call torch.cuda.synchronize() before measuring GPU time?",
-      "options": ["To transfer data from CPU to GPU memory", "To ensure all GPU operations have completed before stopping the timer", "To free unused GPU memory", "To reset the GPU clock speed to its base frequency"],
-      "correct": 1,
+      "options": ["To wait for queued GPU work to finish before timing", "To copy the input tensors from CPU to GPU memory", "To free cached GPU memory left by earlier runs", "To reset the GPU clock speed to its base frequency"],
+      "correct": 0,
       "explanation": "GPU operations are asynchronous -- Python returns immediately while the GPU is still computing. synchronize() blocks until all GPU operations finish, giving accurate timing."
     },
     {

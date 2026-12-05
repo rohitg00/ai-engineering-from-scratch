@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "Which OpenAI Preparedness Framework v2 criterion captures 'harm occurs fast or cannot be undone'?",
       "options": [
-        "Net-new",
-        "Plausible",
-        "Measurable",
+        "Net-new (no prior risk)",
+        "Plausible (a realistic path)",
+        "Measurable (can be tested)",
         "Instantaneous-or-irremediable"
       ],
       "correct": 3,
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "What is a 'competitor-adjustment clause' in the 2025+ frontier safety frameworks?",
       "options": [
-        "A provision allowing a lab to reduce safety requirements if peer labs ship without comparable safeguards",
-        "An export-control exemption",
-        "A model-card disclosure requirement",
-        "A pricing rule for API access"
+        "A pricing rule that matches API access prices to what competitors charge",
+        "An export-control exemption that lets labs share model weights with allied states",
+        "A clause letting a lab relax safeguards if peers ship without comparable ones",
+        "A model-card disclosure requirement to publish rival labs' evaluation scores"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What are the three standard pillars of a safety case as described in the lesson?",
       "options": [
-        "Helpful, honest, harmless",
+        "Helpfulness, honesty, harmlessness",
         "Monitoring, illegibility, incapability",
-        "Speed, accuracy, cost",
-        "Inner, outer, mesa"
+        "Speed, accuracy, and cost efficiency",
+        "Inner, outer, and mesa alignment"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which structural alignment exists across Anthropic's 'Capability Thresholds,' OpenAI's 'High Capability thresholds,' and DeepMind's 'Critical Capability Levels'?",
       "options": [
-        "None are publicly documented",
-        "Structural alignment: tiered frontier-capability thresholds with published evaluation criteria, even though terminology differs",
-        "Identical terminology and numeric cutoffs",
-        "All three use the exact same evaluations"
+        "None are publicly documented, so outside readers cannot compare the three labs at all",
+        "Tiered capability thresholds with published evaluation criteria, despite different names",
+        "Identical terminology and numeric cutoffs across all three published frameworks",
+        "All three use the exact same evaluations, run by one shared third-party lab"
       ],
       "correct": 1,
       "explanation": ""

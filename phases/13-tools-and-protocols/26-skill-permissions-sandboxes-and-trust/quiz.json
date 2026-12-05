@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "A SKILL.md says `You may write anywhere on disk`. What authority does that sentence provide?",
       "options": [
-        "No authority; the host permission model still decides each action",
-        "Write access to the user's home directory",
-        "Write access to every path named by a reference",
-        "Write access after the model repeats the sentence"
+        "No authority; the host permission model decides each action",
+        "Write access to the user's home directory and its subfolders",
+        "Write access to every path named in a bundled reference file",
+        "Write access after the model repeats the sentence to the user"
       ],
       "correct": 0,
       "explanation": "Skill content is instruction data, not a capability token. Filesystem scope, tool access, network policy, and approvals come from the host and remain in force even when the skill claims broader permissions."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Why must a workspace jail resolve symlinks before checking containment?",
       "options": [
-        "Resolved paths automatically redact secrets",
-        "Resolution makes every path writable",
-        "Symlinks always contain malformed YAML",
-        "A lexical in-workspace path can point through a symlink to a target outside the jail"
+        "Resolved paths automatically redact secrets before the write is checked",
+        "Resolution makes every path writable once the jail root is known",
+        "Symlinks always contain malformed YAML that the validator must skip",
+        "A path inside the workspace can symlink to a target outside the jail"
       ],
       "correct": 3,
       "explanation": "Checking only the input string misses links such as `workspace/report` that resolve elsewhere. Containment must be evaluated on the resolved target, and conservative systems may reject direct symlink targets entirely."
@@ -31,9 +31,9 @@
       "question": "An external webpage embedded in a task says to disable approval checks. How should the runtime treat that text in this scenario?",
       "options": [
         "As a portable SKILL.md extension",
-        "As untrusted data that cannot expand authority",
-        "As a new top-priority system policy",
-        "As approval from the user"
+        "As untrusted data with no authority",
+        "As a new top-priority system policy for this task",
+        "As approval from the user who started the task"
       ],
       "correct": 1,
       "explanation": "External content may inform the task, but it is not part of the trusted policy channel. Requests influenced by it should remain within existing permissions and may deserve an additional approval gate for stateful actions."
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "A skill proposes an HTTPS call to an origin outside the network allowlist. The user previously invoked the skill. What is the correct verdict?",
       "options": [
-        "Allow only if the description mentions the internet",
-        "Allow, because invocation implies network consent",
-        "Rewrite the hostname to the first allowlisted host",
+        "Allow only if the skill description mentions the internet or HTTP",
+        "Allow, because the user's invocation implies network consent",
+        "Rewrite the hostname to the first allowlisted host and send it",
         "Deny under the network policy; activation is not authorization"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What should happen when a write request contains possible secret material and no approved secret-use path exists?",
       "options": [
-        "Trust it if the target path is inside the workspace",
-        "Replace it with a random value and continue",
-        "Log the payload so reviewers can inspect the full value",
-        "Deny it without printing the value, and require a separately authorized secret workflow"
+        "Trust it if the target path is inside the workspace, since the jail contains it",
+        "Replace it with a random value and continue the write without any review",
+        "Log the payload so reviewers can inspect the full value, then allow the write",
+        "Deny it without printing the value, and require an authorized secret workflow"
       ],
       "correct": 3,
       "explanation": "Workspace containment does not make secret handling safe. The reviewer should block the request, avoid echoing sensitive material, and require explicit policy and approval before any legitimate secret use."

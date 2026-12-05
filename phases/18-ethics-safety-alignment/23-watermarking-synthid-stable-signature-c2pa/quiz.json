@@ -6,21 +6,21 @@
       "stage": "pre",
       "question": "How does Kirchenbauer-style (SynthID-text) token watermarking embed a signal?",
       "options": [
-        "By encrypting the output with a public key",
-        "At each decoding step, hash the previous K tokens to partition the vocabulary into green/red sets and bias sampling toward green; detection counts green tokens via a z-score",
-        "By inserting a hidden HTML comment",
-        "By modifying the prompt template"
+        "By inserting a hidden HTML comment into each response that carries a signed hash",
+        "By encrypting each output with a public key held by the model owner for detection",
+        "By modifying the prompt template so that the model appends a fixed secret phrase",
+        "Hash prior tokens into green/red vocabulary sets, bias toward green, detect via z-score"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What is the primary limitation of text watermarks against paraphrase?",
       "options": [
-        "Paraphrase only affects image watermarks",
-        "They actually survive paraphrase",
-        "Paraphrase strengthens the watermark",
+        "Paraphrase only affects image watermarks, since text has no signal to destroy",
+        "They actually survive paraphrase because the signal lives in the text's meaning",
+        "Paraphrase strengthens the watermark by adding more green tokens to the text",
         "Rewording or paraphrasing the text destroys the green-token statistical signal"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does Stable Signature (Fernandez et al., ICCV 2023) do?",
       "options": [
-        "Adds a visible watermark in the corner of the image",
-        "Signs the metadata with a private key",
-        "Uses C2PA to sign the image at upload",
-        "Fine-tunes the latent diffusion decoder so every generated image carries a fixed embedded message detectable from the latent"
+        "Adds a visible watermark in the corner of each image once generation has finished",
+        "Signs the image metadata with a private key and writes the signature into EXIF",
+        "Uses C2PA to sign the image at upload and attach a manifest to the hosted file",
+        "Fine-tunes the latent diffusion decoder so every image carries a fixed hidden message"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does the May 2024 'Stable Signature is Unstable' result demonstrate?",
       "options": [
-        "The watermark is provably unforgeable",
-        "The watermark requires C2PA to function",
-        "The watermark fails only on JPEG compression",
-        "Post-generation fine-tuning of the decoder can remove the watermark while preserving image quality, undermining adversarial robustness"
+        "The watermark is provably unforgeable, since forging one needs the model's secret key",
+        "The watermark requires C2PA to function, because the message lives in the file metadata",
+        "The watermark fails only on JPEG compression, and survives all other edits tested",
+        "Fine-tuning the decoder after release can remove the watermark while keeping image quality"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "How are C2PA metadata and watermarking complementary?",
       "options": [
-        "C2PA replaces watermarks entirely",
-        "Metadata can be stripped but carries rich provenance chain; watermarks persist through transcoding but carry few bits; layered, they provide a usable provenance story",
+        "C2PA replaces watermarks entirely, since signed manifests survive any re-encoding",
+        "Metadata can be stripped but is rich; watermarks survive edits but carry few bits",
         "Watermarks are signed by the same keys as C2PA",
-        "They are interchangeable"
+        "They are interchangeable, since either one alone gives the full provenance chain"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is 'no SynthID signal' NOT proof of authenticity (human origin)?",
       "options": [
-        "Because SynthID is closed-source",
-        "Because SynthID always produces false positives on human text",
-        "Because SynthID only watermarks generations from SynthID-enabled models; content from any model without SynthID is unwatermarked by default",
-        "Because SynthID only works on Gemini outputs"
+        "Because SynthID is closed-source, so outside auditors cannot run any detector on text",
+        "Because SynthID always produces false positives on human text that is short or quoted",
+        "Because SynthID only marks output from SynthID-enabled models; other models carry no mark",
+        "Because SynthID only works on Gemini outputs in English and no other language"
       ],
       "correct": 2,
       "explanation": ""

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does ReAct's prompt grow quadratically with depth?",
       "options": [
-        "Each step carries the full prior context including every previous thought and observation",
-        "The model re-tokenizes itself on every step",
-        "Tool schemas are duplicated per call",
-        "The provider charges per byte rather than per token"
+        "Each step carries the full prior context, every earlier thought and observation",
+        "The model re-tokenizes its own earlier output from scratch on every single step",
+        "Tool schemas are duplicated in full for every call, which multiplies the prompt size",
+        "The provider charges per byte rather than per token, so long prompts cost more each step"
       ],
       "correct": 0,
       "explanation": "ReAct re-includes prior thoughts and observations on each step, making total prompt length grow with the square of the depth."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does a placeholder like #E1 inside a ReWOO plan node mean?",
       "options": [
-        "A reference substituted at dispatch time with the output of an earlier worker node",
-        "A planner version identifier",
-        "An error code returned by worker 1",
-        "A retry counter for evidence fetching"
+        "A reference replaced at dispatch time by the output of an earlier worker node",
+        "A planner version identifier that tells workers which plan revision to run",
+        "An error code returned by worker 1 when its tool call fails to complete",
+        "A retry counter that limits evidence fetching attempts for the first node"
       ],
       "correct": 0,
       "explanation": "Plan nodes use evidence references like #E1, #E2 that the executor substitutes with the output of upstream workers."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why does ReWOO localize failures better than ReAct?",
       "options": [
-        "The Planner re-emits a fresh DAG after every error",
-        "Workers crash the run on any error",
-        "ReWOO retries every failed call up to ten times",
-        "An error in a worker becomes a string the Solver sees alongside the original plan, so degradation is per-node not per-step"
+        "The Planner re-emits a fresh DAG after every worker error and discards all earlier evidence",
+        "Workers crash the whole run on any error, which makes the failing node obvious from the stack trace",
+        "ReWOO retries every failed call up to ten times with a stronger model before the Solver runs",
+        "A worker error becomes a string the Solver sees beside the plan, so degradation is per-node, not per-step"
       ],
       "correct": 3,
       "explanation": "Per-node failure with the original plan in context lets the Solver degrade gracefully rather than reasoning mid-stream out of an error."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which task shape best fits Plan-and-Act over plain ReWOO?",
       "options": [
-        "A pure arithmetic question",
+        "A pure arithmetic question with a single numeric answer",
         "A 40-step web or mobile navigation trajectory",
-        "A two-step factoid lookup",
-        "A single-turn classification"
+        "A two-step factoid lookup from one search page",
+        "A single-turn classification of one short message"
       ],
       "correct": 1,
       "explanation": "Plan-and-Act is built for long-horizon (over 30 steps) web and mobile agents where a single ReAct trajectory loses coherence."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What does ReWOO's planner distillation result imply for production agents?",
       "options": [
-        "Frontier models must be used at every step",
-        "A small planner (around 7B) can match a large teacher because the planner never sees observations",
-        "Planning quality drops below 7B parameters",
-        "Distillation requires gradient-based RL data"
+        "Frontier models must be used at every step, including the final answer synthesis",
+        "A small planner (around 7B) can match a large teacher because it never sees observations",
+        "Planning quality drops sharply once the planner falls below 7B parameters",
+        "Distillation requires gradient-based RL data collected from live tool calls"
       ],
       "correct": 1,
       "explanation": "Because the planner does not see observations, plan traces from a large teacher transfer cleanly to a small fine-tuned planner."

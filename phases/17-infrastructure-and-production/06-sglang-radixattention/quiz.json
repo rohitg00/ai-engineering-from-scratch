@@ -7,9 +7,9 @@
       "question": "What core data structure backs SGLang's KV cache reuse?",
       "options": [
         "A radix tree where each node owns a token range and its KV blocks",
-        "A skip list keyed by request id",
-        "A hash table keyed by full prompt",
-        "A B-tree of attention scores"
+        "A skip list keyed by request id, with one KV entry per request",
+        "A hash table keyed by the full prompt string, with one KV entry each",
+        "A B-tree of attention scores whose leaves hold cached softmax rows"
       ],
       "correct": 0,
       "explanation": ""
@@ -18,21 +18,21 @@
       "stage": "check",
       "question": "Why is FCFS scheduling wrong for prefix-heavy traffic on SGLang?",
       "options": [
-        "FCFS is the recommended SGLang policy",
-        "FCFS can evict a hot prefix branch before the next long-prefix request hits, breaking radix-tree reuse",
-        "FCFS only works on AMD GPUs",
-        "FCFS is incompatible with PagedAttention"
+        "FCFS starves long prompts because the scheduler picks the shortest request first each step",
+        "FCFS is incompatible with PagedAttention",
+        "It can evict a hot prefix branch before the next long-prefix request hits, breaking reuse",
+        "FCFS needs ordered ROCm stream queues"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What eviction granularity does SGLang's cache-aware scheduler use to match radix shape?",
       "options": [
-        "Per-request only",
-        "Random eviction",
-        "Single tokens",
+        "Per-request, dropping the oldest finished request",
+        "Random eviction of cached blocks across the tree",
+        "Single tokens, starting from the oldest cached ones",
         "Whole branches, starting from shortest-used leaves"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the most direct engineer's lever for keeping the radix-tree shared prefix discoverable?",
       "options": [
-        "Always use static batching",
-        "Fix prompt-template ordering so immutable content (system, tools, schemas) is always first",
-        "Lower the GPU memory utilization knob",
-        "Disable continuous batching"
+        "Disable continuous batching so each request keeps its own prefix cache in isolation",
+        "Order the prompt template so immutable content (system, tools, schemas) comes first",
+        "Use static batching so every request in a batch shares one fixed padded prefix",
+        "Lower the GPU memory utilization knob so the radix tree gets more spare headroom"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Which workload pattern does the lesson NOT expect RadixAttention to win on?",
       "options": [
-        "Agents with shared tool schemas",
+        "Agents that reuse shared tool schemas across every turn of a session",
         "Single-shot generation with unique prompts and no shared system prompt",
-        "RAG with a shared retrieval preamble",
-        "Voice workloads with repeated preambles"
+        "RAG pipelines that prepend one shared retrieval preamble to each query",
+        "Voice workloads that repeat the same preamble at the start of each call"
       ],
       "correct": 1,
       "explanation": ""

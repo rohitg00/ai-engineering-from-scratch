@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "How is NLI used as a zero-shot text classifier?",
       "options": [
-        "By prompting an LLM",
-        "Verbalize each candidate label as a hypothesis (e.g. 'This text is about sports') and pick the label with the highest entailment score",
-        "By computing TF-IDF",
-        "By averaging embeddings"
+        "By prompting an LLM with a few labeled examples of each candidate class",
+        "Verbalize each label as a hypothesis and pick the top entailment score",
+        "By computing TF-IDF similarity between the text and each label name string",
+        "By averaging the embeddings of text and labels, then taking the closest"
       ],
       "correct": 1,
       "explanation": "NLI-as-classifier turns labels into hypotheses; the model picks the max-entailment label."
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "Why is NLI a faithfulness check for RAG outputs?",
       "options": [
-        "It is cheap",
-        "Checking whether the retrieved context entails each answer claim is exactly the formulation NLI was trained on",
-        "It is multilingual",
-        "It uses tokenizers"
+        "It is multilingual, so it checks claims in any language without tuning",
+        "It is cheap because it needs no model and runs on keyword rules alone",
+        "It uses tokenizers to compare the exact spelling of answer and context",
+        "Whether context entails each answer claim is exactly what NLI trains for"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Hallucination = answer claims not entailed by retrieved context; NLI directly measures entailment."
     },
     {
       "stage": "check",
       "question": "What does the hypothesis-only baseline expose?",
       "options": [
-        "Tokenizer drift",
-        "Slow inference",
-        "Multilingual gaps",
-        "Datasets where the hypothesis alone (without the premise) is predictive of the label, signalling label leakage"
+        "Tokenizer drift between the premise and the hypothesis encoder",
+        "Slow inference caused by encoding the premise twice for each pair",
+        "Multilingual gaps between the premise and hypothesis languages",
+        "Datasets where the hypothesis alone predicts the label (leakage)"
       ],
       "correct": 3,
       "explanation": "A high hypothesis-only score on SNLI revealed annotation artifacts; useful for debugging your data."
@@ -57,7 +57,7 @@
         "DeBERTa-v3 variants fine-tuned on MNLI/FEVER/ANLI",
         "Plain Word2Vec",
         "GPT-2",
-        "fastText"
+        "fastText bigram classifiers trained on SNLI pairs"
       ],
       "correct": 0,
       "explanation": "DeBERTa-v3 fine-tuned on MNLI and related corpora is the open NLI workhorse in 2026."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why do sentence-level NLI models drop accuracy on document-length premises?",
       "options": [
-        "They were trained on short premises and fail at multi-sentence and multi-hop inference; DocNLI-tuned models handle longer inputs",
-        "Larger inputs run slower",
-        "Cosine similarity decays",
-        "Documents trigger tokenizer drift"
+        "They were trained on short premises and fail at multi-hop inference",
+        "Larger inputs run slower and trigger timeouts before scoring ends",
+        "Cosine similarity decays as the premise grows past a page of text",
+        "Documents trigger tokenizer drift inside the premise encoder layers"
       ],
       "correct": 0,
       "explanation": "Training distribution mismatch: single-sentence NLI models lose 20+ F1 on document-length inputs."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why can zero-shot accuracy swing 10+ points based on the hypothesis template?",
       "options": [
-        "Templates change the label set",
-        "Models are sensitive to phrasing; e.g. 'This text is about {label}' vs '{label}' alone shifts entailment probabilities",
-        "Templates change tokenizer behavior",
-        "Templates affect model weights"
+        "Templates change the label set the classifier can predict",
+        "Models are sensitive to phrasing of the hypothesis template",
+        "Templates change tokenizer behavior across the whole batch",
+        "Templates affect model weights through test-time updates"
       ],
       "correct": 1,
       "explanation": "Template wording materially shifts entailment scores; tune it on a small held-out set."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "What is a safe limit to claim about NLI for hallucination detection?",
       "options": [
-        "It reduces hallucination as a faithfulness signal but does not eliminate it; combine with retrieval recall and human review",
-        "It only works on English",
-        "It eliminates hallucination",
-        "It requires LLMs"
+        "It reduces hallucination risk but does not eliminate it; add human review",
+        "It only works on English text, since all NLI models are trained on English",
+        "It eliminates hallucination once the entailment threshold is tuned well",
+        "It requires LLMs as the judge, since encoder NLI models cannot verify claims"
       ],
       "correct": 0,
       "explanation": "NLI is a useful signal but not a complete solution; pair with retrieval metrics and human spot-checks."

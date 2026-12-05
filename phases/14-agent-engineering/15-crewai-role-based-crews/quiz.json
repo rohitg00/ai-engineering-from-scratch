@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What is the difference between a Crew and a Flow?",
       "options": [
-        "Flow has no agents",
-        "Crew is paid, Flow is free",
-        "Crew is autonomous and LLM-driven; Flow is event-driven, code-owned, deterministic and testable",
-        "Crew runs on GPUs only"
+        "Flow has no agents and cannot call an LLM, so it just runs fixed shell scripts",
+        "Crew is a paid cloud product, while Flow is the free open-source package",
+        "Crew is LLM-driven and autonomous; Flow is event-driven, code-owned, deterministic",
+        "Crew runs on GPUs only, while Flow runs on ordinary CPUs in the same cluster"
       ],
       "correct": 2,
       "explanation": "Crew is autonomy-first; Flow is determinism-first."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What is backstory bloat and how does the lesson recommend handling it?",
       "options": [
-        "2000-word agent backstories push out context budget; keep them tight",
-        "Storing too many crews; archive old ones",
-        "Slow Bedrock calls; switch regions",
-        "Too many tools; delete some"
+        "2000-word backstories crowd out the context budget; keep them tight",
+        "Storing too many crews in one project folder; archive the old ones",
+        "Slow Bedrock calls from a distant region; switch to a nearer region",
+        "Too many tools attached to each agent; delete the unused ones"
       ],
       "correct": 0,
       "explanation": "Backstories shape tone and judgment but eat context if oversized."
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "When is Hierarchical process worth picking over Sequential?",
       "options": [
-        "When you have 4+ specialists that need a manager Agent to route between them",
-        "Always",
-        "When you have one task",
-        "When you do not have any tools"
+        "When the crew has one task and one agent that can run it alone",
+        "Always, because a manager agent helps every crew of any size",
+        "When you do not have any tools and agents answer from model memory",
+        "When 4+ specialists need a manager agent to route between them"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Hierarchical adds a manager Agent; only worthwhile when several specialists need dynamic routing."
     },
     {
       "stage": "post",
       "question": "Why does the lesson caution against using a free-form Crew in production?",
       "options": [
-        "Output variability is high and debugging is painful without a Flow wrapper",
-        "Crews are unsupported",
-        "Crews cost more than Flows",
-        "Crews lack memory"
+        "Output varies a lot and debugging is painful without a Flow wrapper",
+        "Crews are unsupported in production and receive no security fixes",
+        "Crews cost more than Flows because every agent runs on a larger model",
+        "Crews lack memory, so agents cannot recall any earlier task output"
       ],
       "correct": 0,
       "explanation": "Crew autonomy makes prod replay and audit painful; wrap with a Flow when shipping."

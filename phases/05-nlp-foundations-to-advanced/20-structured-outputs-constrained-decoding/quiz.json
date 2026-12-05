@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "Why is prompt-only 'return JSON' not enough for production?",
       "options": [
-        "Prompts are too long",
-        "Prompting cannot describe schemas",
-        "JSON is too verbose",
-        "Frontier models comply most of the time but not always; the small fraction of malformed outputs breaks downstream parsers"
+        "Prompts are too long once a full JSON schema is added to the input",
+        "Prompting cannot describe nested schemas in natural language at all",
+        "Models comply most of the time, but malformed outputs break parsers",
+        "JSON is too verbose and wastes most of the output token limit on keys"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Prompt-only structure works ~80% of the time on frontier models; production needs harder guarantees."
     },
     {
       "stage": "pre",
       "question": "What does constrained decoding modify at each generation step?",
       "options": [
-        "The logit vector, masking tokens that would invalidate the target grammar so only valid continuations can be sampled",
-        "The training loss",
-        "The tokenizer",
-        "The KV cache"
+        "The logits, masking tokens that would violate the target grammar",
+        "The training loss, adding a penalty for invalid grammar tokens",
+        "The tokenizer vocabulary, deleting tokens that break the grammar",
+        "The KV cache, evicting entries that would break the grammar rule"
       ],
       "correct": 0,
       "explanation": "A logit processor sets invalid tokens to -inf so the softmax cannot sample them."
@@ -30,21 +30,21 @@
       "stage": "check",
       "question": "Why might constrained decoding be faster than free generation?",
       "options": [
-        "The model is smaller",
-        "It avoids softmax entirely",
-        "It skips backprop",
-        "Forced scaffold tokens (e.g. '{\"name\": \"') can be emitted directly without sampling, and the valid-token search space shrinks"
+        "The model is smaller, since grammar rules replace several decoder layers",
+        "It skips backprop, so every generation step needs no gradient computation",
+        "Scaffold tokens are emitted without sampling and the token space shrinks",
+        "It avoids softmax entirely by taking the single valid token at each step"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Determined tokens skip sampling and reduced valid-token sets shrink the decode cost."
     },
     {
       "stage": "check",
       "question": "Which schema design choice prevents premature commitment by the model?",
       "options": [
-        "Put 'answer' first",
-        "Place reasoning fields before the answer/decision field so the model thinks before committing",
-        "Use shorter keys",
+        "Put the 'answer' field first so it is decided early",
+        "Place reasoning fields ahead of the answer field",
+        "Use shorter keys so each field costs fewer tokens",
         "Use snake_case"
       ],
       "correct": 1,
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What is the limitation of FSM-based constrained decoding tools like Outlines?",
       "options": [
-        "They only support enums",
-        "They lock you to OpenAI",
-        "Recursive schemas have to be flattened; truly recursive structures need CFG-based engines such as XGrammar",
-        "They are not deterministic"
+        "They only support enum values, with no free-text string fields allowed",
+        "They lock you to OpenAI models through a proprietary logit-bias interface",
+        "Recursive schemas must be flattened; true recursion needs a CFG engine",
+        "They are not deterministic, because the FSM picks among states at random"
       ],
       "correct": 2,
       "explanation": "FSMs cannot represent unbounded recursion; CFG engines handle it."
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "Why is Instructor described as not modifying logits?",
       "options": [
-        "Instructor formats the schema into the prompt and parses/retries the output; logit masking happens server-side or not at all",
-        "It edits the prompt",
-        "It uses gradient updates",
-        "Required by Anthropic"
+        "It edits the prompt by appending a grammar file for the server to read",
+        "It puts the schema in the prompt, then parses and retries the output",
+        "It uses gradient updates to adapt the model to the schema on each call",
+        "Required by Anthropic, whose API rejects every schema-based request"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Instructor uses provider-side structured output plus client-side validation and retries, not logit masking."
     },
     {
       "stage": "post",
       "question": "What problem can a strict regex like date='YYYY-MM-DD' introduce?",
       "options": [
-        "It breaks JSON parsing",
-        "It removes any escape hatch for unknown values, so the model fabricates a date instead of returning null/sentinel",
-        "It requires CFG support",
-        "Regex is slow"
+        "It breaks JSON parsing because hyphens must be escaped inside strings",
+        "It leaves no escape for unknown values, so the model invents a date",
+        "It requires CFG support since regex cannot express a four-digit year",
+        "Regex is slow, adding whole seconds of delay to every generated token"
       ],
       "correct": 1,
       "explanation": "Over-strict grammars force the model to invent values; always allow null/sentinel for unknowns."
@@ -90,12 +90,12 @@
       "stage": "post",
       "question": "When should you reach for vLLM guided decoding vs a vendor structured-output API?",
       "options": [
-        "Only with byte-level BPE",
-        "Always vendor",
-        "Self-hosted inference where you control the model and want logit-level guarantees without retries",
-        "Only for tiny schemas"
+        "Self-hosted serving where you want logit-level guarantees without retries",
+        "Always vendor, since hosted APIs offer stronger guarantees than logit masks",
+        "Whenever the tokenizer is byte-level BPE",
+        "For small schemas, since masking cost grows with every extra field"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "vLLM guided decoding fits self-hosted serving with logit-level constraints; vendor APIs lock you to their stack."
     }
   ]

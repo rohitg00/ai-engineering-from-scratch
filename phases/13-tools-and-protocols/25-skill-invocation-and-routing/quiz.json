@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which event is an example of programmatic skill activation from the host perspective?",
       "options": [
-        "An evaluation harness selects a named skill for a scheduled scenario",
-        "A user chooses a named skill in the host UI",
-        "A model infers a skill from semantic relevance",
-        "A catalog reads descriptions during discovery"
+        "An evaluation harness picks a named skill for a scenario",
+        "A user chooses a named skill from the host UI slash menu",
+        "A model infers a skill from semantic relevance to the prompt",
+        "A catalog reads descriptions during discovery at host startup"
       ],
       "correct": 0,
       "explanation": "Programmatic activation comes from runtime or harness control flow, such as an evaluation selecting an exact skill. Human selection is explicit user activation, while semantic matching is implicit model activation."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "A host recognizes `user-invocable: false`. How should a portability guide describe that field?",
       "options": [
-        "A filesystem permission bit",
-        "A replacement for the skill description",
+        "A filesystem permission bit applied to the skill directory",
+        "A replacement for the skill description used during routing",
         "A host-specific invocation extension interpreted by an adapter",
-        "A required field in every Agent Skill"
+        "A required field in every Agent Skill that a validator checks"
       ],
       "correct": 2,
       "explanation": "A particular host can assign meaning to an extension without making it universal. Portable tooling should preserve or explicitly adapt the field and avoid promising identical behavior in runtimes that do not recognize it."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What should an implicit model router do with a near-miss query below its activation threshold?",
       "options": [
-        "Activate the alphabetically first skill",
-        "Lower the threshold silently for that request",
-        "Convert the query into a human slash command",
-        "Decline activation and continue without the skill or request clarification"
+        "Activate the alphabetically first skill that matched at all",
+        "Lower the threshold silently for that request, then activate",
+        "Convert the query into a human slash command and run that",
+        "Decline activation and continue, or ask for clarification"
       ],
       "correct": 3,
       "explanation": "Near-miss negatives are where over-triggering appears. A threshold is useful only if the router honors it, reports the non-activation, and allows normal reasoning or clarification to continue."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "In the human/model 2x2, what does `human=true, model=false` mean?",
       "options": [
-        "The skill has unrestricted tool authority",
-        "A human may invoke it explicitly, but the model should not select it implicitly",
-        "Only an evaluation harness may activate it",
-        "The model may activate it only after a network request"
+        "The skill has unrestricted tool authority once a human invokes it",
+        "A human may invoke it explicitly, but the model should not pick it",
+        "An evaluation harness may activate it, in a scheduled run",
+        "The model may activate it only after it makes a network request"
       ],
       "correct": 1,
       "explanation": "The axes describe activation channels, not permissions. This quadrant supports deliberate user selection while suppressing automatic model routing, which is useful for costly or disruptive workflows."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why does an evaluation harness usually activate a skill by exact name?",
       "options": [
-        "It makes descriptions unnecessary",
-        "Exact naming grants sandbox escape privileges",
-        "It isolates skill behavior from routing variance so repeated runs are comparable",
-        "It proves all hosts share one command syntax"
+        "It makes descriptions unnecessary, since the harness reads the skill body",
+        "Exact naming grants sandbox escape privileges to the selected skill bundle",
+        "It isolates skill behavior from routing variance, so runs are comparable",
+        "It proves that all hosts share one command syntax for skill names"
       ],
       "correct": 2,
       "explanation": "A harness often needs to test the skill itself, not the discovery model. Exact programmatic selection removes one source of variance; separate trigger evaluations can then measure implicit routing precision and recall."
@@ -67,9 +67,9 @@
       "question": "Which design keeps invocation and authority correctly separated?",
       "options": [
         "Allow model activation only when the bundle contains a shell script",
-        "If a user invokes a skill, approve every action it requests",
-        "Route activation through host policy, then review each requested action under the permission model",
-        "Let extension metadata replace filesystem and network policy"
+        "If a user invokes a skill, approve every action it requests from then on",
+        "Route activation through host policy, then review each action separately",
+        "Let extension metadata replace filesystem and network policy checks"
       ],
       "correct": 2,
       "explanation": "Activation decides whether instructions enter context. Permission review decides whether proposed reads, writes, commands, or network calls may occur. Keeping those gates separate prevents discoverability or invocation from becoming accidental authority."

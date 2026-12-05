@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What problem does global L2 gradient clipping solve?",
       "options": [
-        "A single bad batch can spike the gradient norm by orders of magnitude; clipping bounds the worst-case optimizer step so one batch cannot reset hours of learning",
-        "Vocabulary drift",
-        "Slow training",
-        "Random restart"
+        "One bad batch can spike the gradient norm; clipping bounds the step",
+        "Vocabulary drift between the tokenizer and the embedding table rows",
+        "Slow training caused by a learning rate that is set far too small",
+        "Random restart of the optimizer state after a large loss spike occurs"
       ],
       "correct": 0,
       "explanation": "Clipping is the safety belt that keeps a noisy batch from wrecking the loss curve."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does scaler.update() do on a skipped step?",
       "options": [
-        "Closes the run",
-        "Nothing",
-        "Halves the scaling factor and resets the no-inf counter; forgetting to call it on the skip path is the bug that produces 'the scaling factor never changed'",
-        "Doubles the scaling factor"
+        "Closes the run and writes a final checkpoint to disk",
+        "Nothing, because the optimizer step was skipped that batch",
+        "Halves the scaling factor and resets the no-inf counter",
+        "Doubles the scaling factor and resets the no-inf counter"
       ],
       "correct": 2,
       "explanation": "The scaler tunes its factor based on the skip / clean ratio across recent steps."
@@ -42,34 +42,34 @@
       "stage": "check",
       "question": "Why is the loss finiteness check necessary even with a GradScaler?",
       "options": [
-        "Because GradScaler is slow",
-        "It is decorative",
-        "PyTorch requires it",
-        "GradScaler handles backward-pass overflow but a non-finite loss does not produce useful gradients; skipping before backward saves compute and avoids polluting the scaler's state"
+        "A non-finite loss gives no useful gradients; skipping saves compute",
+        "It is decorative and could be removed with no change in behavior",
+        "PyTorch requires it before backward is called on a scaled loss",
+        "Because GradScaler is slow on the first few hundred steps of training"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Loss check covers forward-pass failures; scaler covers backward-pass failures."
     },
     {
       "stage": "post",
       "question": "What is the production signal in the rolling skip rate?",
       "options": [
-        "Always page on any skip",
-        "A handful of skips per run is healthy; hundreds of skips per epoch (above roughly 5 percent rolling rate) is a hard alert that the model is in a regime FP16 cannot hold",
-        "Skip rate is irrelevant",
-        "Page only on consecutive skips"
+        "A few skips per run is healthy; a rolling rate over 5 percent is an alert",
+        "Always page on any skip, since each one signals corrupted model weights",
+        "Skip rate is irrelevant because the scaler retries each skipped batch",
+        "Page on consecutive skips"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Rate-based alerting catches silent failure modes that occasional-skip pages would not."
     },
     {
       "stage": "post",
       "question": "Why switch from FP16 to BF16 autocast when skips are frequent?",
       "options": [
-        "BF16 has a wider exponent range than FP16 and rarely needs loss scaling; the skip rate typically drops to zero on the same model",
-        "BF16 is slower so it skips less",
+        "BF16 has a wider exponent range than FP16 and rarely needs loss scaling",
+        "BF16 is slower so it skips fewer steps and finishes fewer per second",
         "BF16 is newer",
-        "Random tradition"
+        "Random tradition from older GPU training recipes that favored the format"
       ],
       "correct": 0,
       "explanation": "FP16 favors mantissa precision over range; BF16 trades the other way, removing the overflow class entirely."

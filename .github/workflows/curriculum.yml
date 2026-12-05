@@ -25,6 +25,9 @@ on:
       - "scripts/debias_certification_questions.py"
       - "scripts/debias_quizzes.py"
       - "scripts/check_quiz_bias.py"
+      - "scripts/test_check_quiz_bias.py"
+      - "scripts/rebalance_quiz_lengths.py"
+      - "scripts/quiz_bias_baseline.json"
       - "scripts/build_readme_i18n.py"
       - "scripts/audit_readme_locales.py"
       - "scripts/test_audit_readme_locales.py"
@@ -101,6 +104,9 @@ on:
       - "scripts/debias_certification_questions.py"
       - "scripts/debias_quizzes.py"
       - "scripts/check_quiz_bias.py"
+      - "scripts/test_check_quiz_bias.py"
+      - "scripts/rebalance_quiz_lengths.py"
+      - "scripts/quiz_bias_baseline.json"
       - "scripts/build_readme_i18n.py"
       - "scripts/audit_readme_locales.py"
       - "scripts/test_audit_readme_locales.py"
@@ -272,6 +278,8 @@ jobs:
         run: node --test site/test_ui_i18n.js
       - name: quiz answer positions are de-biased
         run: python3 scripts/debias_quizzes.py --check
+      - name: quiz length checker and rebalance helper tests
+        run: python3 scripts/test_check_quiz_bias.py
       - name: quiz answer lengths do not give away the answer
         run: python3 scripts/check_quiz_bias.py --check
       - name: certification answer positions are de-biased

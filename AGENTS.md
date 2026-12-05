@@ -28,5 +28,6 @@ Judgment the checks cannot make:
 - Build each algorithm from raw math first, then run it through the production library.
 - Write original implementations. Cite RFCs, official specs and papers, never other curriculum repos.
 - Add a term to `glossary/terms.md` when more than one lesson uses it.
+- Quiz options: when `check_quiz_bias.py` flags a question, shorten the correct option and give the distractors specific, wrong content of similar length before running `debias_quizzes.py`. After fixing a baselined question, run `python3 scripts/check_quiz_bias.py --update-baseline`.
 - Certification content: exam facts from the official guide, original questions, no confidential exam content, no pass guarantees.
 - Write direct prose with no marketing tone. A commit body says why, not what.

@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why scale TF by an IDF factor?",
       "options": [
-        "To normalize document length",
-        "Words that appear in every document carry little discriminative signal and should be downweighted",
-        "To remove punctuation",
-        "To accelerate training"
+        "To normalize for document length so long texts do not score higher",
+        "Words found in every document carry little signal and get downweighted",
+        "To strip punctuation tokens from the vocabulary before counting terms",
+        "To accelerate training by dropping low-count terms from the vocabulary"
       ],
       "correct": 1,
       "explanation": "IDF penalizes ubiquitous words and boosts rare ones."
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "In the smoothed IDF formula log((N+1)/(df+1)) + 1, what does the trailing +1 ensure?",
       "options": [
-        "Numerical stability for large N",
-        "Compatibility with raw counts",
-        "A word that appears in every document still has IDF 1 instead of 0",
-        "Faster computation"
+        "Protection against integer overflow when N is large",
+        "A word in every document keeps IDF 1 instead of 0",
+        "A faster log computation by avoiding values near zero",
+        "Matching the scale of raw term counts in the TF part"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "The +1 keeps ubiquitous words at IDF=1 so they are not zeroed out, matching scikit-learn's default."
     },
     {
       "stage": "check",
       "question": "Why L2-normalize TF-IDF rows before cosine similarity?",
       "options": [
-        "To convert sparse vectors to dense",
-        "Longer documents would otherwise dominate similarity scores; normalization puts all docs on the unit hypersphere",
-        "To remove zero entries",
-        "To compress the vocabulary"
+        "To drop zero entries so every row stores far fewer values",
+        "Document length would otherwise dominate similarity scores",
+        "To turn sparse rows into dense vectors for faster products",
+        "To compress the vocabulary by merging terms with equal weights"
       ],
       "correct": 1,
       "explanation": "L2 normalization removes document-length bias and turns cosine similarity into a dot product."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which task does TF-IDF still win in 2026?",
       "options": [
-        "Machine translation",
-        "Open-ended dialogue",
-        "Image captioning",
-        "Spam detection, log anomaly flagging, and low-latency narrow classification"
+        "Machine translation between languages with free word order",
+        "Open-ended dialogue with long multi-turn memory requirements",
+        "Image captioning from paired pictures and text descriptions",
+        "Spam detection, log anomaly flagging, and narrow classification"
       ],
       "correct": 3,
       "explanation": "TF-IDF beats embeddings when word presence is the signal and explainability or speed matter."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why does TF-IDF fail on the pair 'The movie was not good' vs 'The movie was excellent'?",
       "options": [
-        "TF-IDF requires bigrams to work",
-        "Both documents share most tokens; bag-of-words has no notion of negation or word order",
-        "TF-IDF cannot handle stopwords",
-        "Embeddings overlap is too high"
+        "TF-IDF is undefined for stopwords because they occur in every document",
+        "Both share most tokens; bag-of-words ignores negation and word order",
+        "TF-IDF cannot score a document unless bigram features are included",
+        "Embedding overlap between the sentences makes the classes collapse"
       ],
       "correct": 1,
       "explanation": "Without word order or syntactic context, BoW cannot model that 'not' flips the sentiment of 'good'."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "What is the TF-IDF weighted embedding hybrid?",
       "options": [
-        "Concatenating BoW and dense embeddings",
-        "Running PCA on TF-IDF then re-embedding",
-        "Using TF-IDF weights as a pooling weight over per-token embeddings before averaging",
-        "Training BERT on TF-IDF features"
+        "Concatenating BoW counts and dense embeddings into one vector",
+        "Running PCA on TF-IDF vectors, then re-embedding the components",
+        "Using TF-IDF scores as weights when averaging token embeddings",
+        "Training BERT directly on TF-IDF scores as the input features"
       ],
       "correct": 2,
       "explanation": "The hybrid weights each token's embedding by its TF-IDF score and averages, blending semantic capacity with rare-word emphasis."
