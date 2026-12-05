@@ -122,7 +122,7 @@ P(pass) = sigmoid(1.30 * hours + -5.82)
 boundary at 4.5 hours
 ```
 
-Look at the two training loops. The gradient lines are identical. The only change is that the prediction goes through `sigmoid` first. That one function is the whole difference between the two models.
+Look at the two training loops. The gradient lines are identical, because each model is paired with its own loss: squared error for the line, cross-entropy for the sigmoid. Squared error on a sigmoid output would add a `p * (1 - p)` factor to the gradient. So the difference between the two models is the sigmoid together with the loss that goes with it.
 
 ## Common mistakes
 

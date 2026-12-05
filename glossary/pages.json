@@ -70,7 +70,7 @@
       },
       {
         "question": "What is a good perplexity score?",
-        "answer": "Lower is better, but no single number is good for every model. A perplexity of 1 would mean every token was predicted with certainty, and a perplexity equal to the vocabulary size means the model is guessing uniformly. Compare scores only between models that share a tokenizer and evaluation setup."
+        "answer": "Lower is better, but no single number is good for every model. A perplexity of 1 would mean every token was predicted with certainty, and a model that guesses uniformly over the vocabulary has a perplexity equal to the vocabulary size. Compare scores only between models that share a tokenizer and evaluation setup."
       },
       {
         "question": "Why can't you compare perplexity across different tokenizers?",

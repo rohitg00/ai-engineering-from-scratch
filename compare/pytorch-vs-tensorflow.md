@@ -129,7 +129,7 @@ Output of each:
 3.0 2.0
 ```
 
-The lower-level view is the same in both. In PyTorch, `x = torch.tensor(1.0, requires_grad=True)`, then `y = x**2 + 2*x - 5` and `y.backward()` leaves `4.0` in `x.grad`. In TensorFlow, the same expression inside `tf.GradientTape` gives `4.0` from `tape.gradient(y, x)`.
+The lower-level view is the same in both. In PyTorch, `x = torch.tensor(1.0, requires_grad=True)`, then `y = x**2 + 2*x - 5` and `y.backward()` leaves `4.0` in `x.grad`. In TensorFlow, `x = tf.Variable(1.0)` and the same expression inside `tf.GradientTape` gives `4.0` from `tape.gradient(y, x)`. A tape watches trainable variables on its own; a `tf.constant` needs `tape.watch(x)`, or the gradient is `None`.
 
 ## Common mistakes
 
