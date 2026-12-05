@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "What is the key behavioral difference between extractive and abstractive summarization?",
       "options": [
-        "Extractive is multilingual only",
-        "Extractive returns sentences verbatim from the source; abstractive generates new text and can hallucinate",
-        "Extractive uses TF-IDF; abstractive uses Word2Vec",
-        "Extractive is slower than abstractive"
+        "Extractive copies sentences verbatim; abstractive writes new text",
+        "Extractive uses TF-IDF weights; abstractive uses Word2Vec vectors",
+        "Extractive works on multilingual text only; abstractive does not",
+        "Extractive is slower than abstractive because it ranks every sentence"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Extractive lifts sentences verbatim; abstractive rewrites and risks hallucination."
     },
     {
       "stage": "pre",
       "question": "What does ROUGE measure?",
       "options": [
-        "Token-level perplexity",
-        "Embedding similarity",
-        "N-gram and longest-common-subsequence overlap between system and reference summaries",
-        "Reading time"
+        "Token-level perplexity of the summary under a language model",
+        "Embedding similarity between the summary and the source text",
+        "N-gram and longest-common-subsequence overlap with the reference",
+        "Reading time estimated from the summary's word count and syllables"
       ],
       "correct": 2,
       "explanation": "ROUGE-1/2/L measure unigram, bigram, and LCS overlap with references."
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "How does TextRank score sentences in extractive summarization?",
       "options": [
-        "By running a PageRank-style iteration over a graph where edges are sentence-similarity weights",
-        "By embedding cosine to the question",
-        "By comparing to a reference summary",
-        "By raw word count"
+        "By the raw word count of each sentence, longest ranked first",
+        "By comparing each sentence to a human reference summary",
+        "By a PageRank-style iteration over a sentence-similarity graph",
+        "By embedding cosine similarity to the title of the document"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "TextRank uses PageRank over a sentence-similarity graph; highly connected sentences score highest."
     },
     {
       "stage": "check",
       "question": "Why enable stemming when computing ROUGE?",
       "options": [
-        "Without stemming, 'running' and 'run' count as different tokens and ROUGE undercounts true overlap",
-        "Stemming normalizes case",
-        "Stemming is required by the rouge-score package",
-        "To speed up ROUGE"
+        "To speed up ROUGE computation by shrinking the vocabulary",
+        "Stemming is required for the rouge-score package to run",
+        "Otherwise 'running' and 'run' count as different tokens",
+        "Stemming normalizes case so 'The' and 'the' are matched"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Stemming merges morphological variants so ROUGE credits semantically equivalent forms."
     },
     {
       "stage": "check",
       "question": "Which 2026 metric is purpose-built to detect summary hallucinations via NLI entailment?",
       "options": [
-        "Faithfulness checks (e.g. FactCC or RAGAS faithfulness) using NLI between source and summary claims",
-        "BLEU",
-        "chrF",
-        "ROUGE-L"
+        "Faithfulness checks like FactCC, using NLI entailment",
+        "BLEU computed between the source and the summary",
+        "chrF computed between the source and the summary",
+        "ROUGE-L between the source and the summary text"
       ],
       "correct": 0,
       "explanation": "NLI-based faithfulness scoring flags claims in the summary not entailed by the source."
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "Why is extractive summarization preferred for compliance-adjacent content?",
       "options": [
-        "Extractive supports longer outputs",
-        "Outputs are lifted verbatim from the source, eliminating the abstractive hallucination class",
-        "It is faster",
-        "ROUGE scores are higher"
+        "Extractive supports longer outputs than abstractive models",
+        "ROUGE scores are higher on regulated documents by design",
+        "It is faster, because it needs no review of the final text",
+        "Text is copied verbatim, removing abstractive hallucination"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Verbatim extraction cannot invent content, which matters where factuality is regulated."
     },
     {
       "stage": "post",
       "question": "Which of these is an abstractive hallucination type to monitor for?",
       "options": [
-        "Long sentences",
-        "Entity swap (e.g. 'John Smith' rendered as 'John Brown'), number drift, polarity flip, or fact invention",
-        "Punctuation drift",
-        "Stopword removal"
+        "Long sentences that exceed the decoder's maximum output length",
+        "Entity swaps, number drift, polarity flips, or invented facts",
+        "Punctuation drift, where commas shift between neighboring clauses",
+        "Stopword removal from the generated summary text by the decoder"
       ],
       "correct": 1,
       "explanation": "Entity swaps, numeric drift, polarity flips, and invented facts are the canonical abstractive failure modes."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "When would you reach for a Pegasus checkpoint over BART-large-CNN?",
       "options": [
-        "When evaluating BLEU",
-        "When you need extractive output",
-        "For domains like scientific abstracts where Pegasus's gap-sentence pretraining objective is a closer fit",
-        "When the input is short"
+        "When evaluating BLEU scores for translations of the summaries",
+        "When you need extractive output copied straight from the source text",
+        "For scientific abstracts, where gap-sentence pretraining fits better",
+        "When the input is short and the summary must be one sentence"
       ],
       "correct": 2,
       "explanation": "Pegasus's gap-sentence objective excels at long-form domain summarization (e.g. pubmed)."

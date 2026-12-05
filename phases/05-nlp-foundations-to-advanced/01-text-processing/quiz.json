@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "Why does lemmatization usually need a POS tag?",
       "options": [
-        "Unicode handling",
-        "Grammatical context disambiguates forms like 'better' (ADJ) versus 'better' (VERB)",
-        "To reduce memory usage",
-        "Speed"
+        "Unicode normalization differs between nouns and verbs",
+        "Speed, since tagged words skip the dictionary lookup",
+        "The tag disambiguates 'better' as an adjective or a verb",
+        "Tags let the lemmatizer cache results and run faster"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Lemmas depend on grammatical role; without the tag the lookup is ambiguous."
     },
     {
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "What is 'training/inference mismatch' in NLP preprocessing?",
       "options": [
-        "A GPU memory issue",
-        "Training and serving apply different preprocessing, so the model sees an unfamiliar distribution at inference",
-        "Mixing tokenizer libraries within a notebook",
-        "Different batch sizes between train and test"
+        "Mixing tokenizer libraries inside one notebook corrupts the saved checkpoint",
+        "Using different batch sizes in training and test shifts the learned weights",
+        "Training and serving preprocess text differently, so inputs shift at inference",
+        "The GPU runs out of memory when training sequences are longer than serving ones"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Different preprocessing at training vs inference is the most common production NLP failure."
     },
     {
@@ -79,9 +79,9 @@
       "question": "Which tool would you reach for in a transformer pipeline instead of classical preprocessing?",
       "options": [
         "NLTK word_tokenize",
-        "The model's own tokenizer (e.g. via tokenizers / transformers)",
+        "The model's own tokenizer",
         "spaCy en_core_web_sm",
-        "A regex tokenizer"
+        "A hand-written regex tokenizer"
       ],
       "correct": 1,
       "explanation": "Transformer models ship a paired tokenizer; classical preprocessing is bypassed."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "Why pin NLTK and spaCy versions in requirements?",
       "options": [
-        "Newer versions are slower",
-        "Older versions support more languages",
-        "Tokenizer and lemmatizer behavior shifts between minor releases, silently changing training distribution",
-        "License compatibility"
+        "Newer releases switch to a license that blocks commercial redistribution",
+        "Older versions ship language models that newer releases have dropped entirely",
+        "Tokenizer output changes between minor releases, silently altering features",
+        "Newer releases add extra pipeline stages that slow inference noticeably"
       ],
       "correct": 2,
       "explanation": "Library upgrades can change tokenization output, drifting from the training distribution."

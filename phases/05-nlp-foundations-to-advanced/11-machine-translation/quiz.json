@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does BLEU measure?",
       "options": [
-        "N-gram precision (typically 1-4) between hypothesis and reference, with a brevity penalty",
-        "Embedding cosine similarity",
-        "Language identification accuracy",
-        "Character-level F-score"
+        "N-gram precision against the reference, with a brevity penalty",
+        "Embedding cosine similarity between hypothesis and reference",
+        "Language identification accuracy of the generated hypothesis",
+        "Character-level F-score computed over the target vocabulary"
       ],
       "correct": 0,
       "explanation": "BLEU is the geometric mean of 1-4-gram precision against references, plus a brevity penalty."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why use sacrebleu instead of rolling your own BLEU?",
       "options": [
-        "It runs on GPU",
-        "It is more accurate",
-        "It normalizes tokenization so scores are comparable across papers and runs",
-        "It supports streaming"
+        "It runs on GPU, so scoring is far faster on large test sets",
+        "It is more accurate because it uses embeddings, not n-grams",
+        "It normalizes tokenization so scores compare across papers",
+        "It supports streaming evaluation of partial decoder output"
       ],
       "correct": 2,
       "explanation": "sacrebleu freezes tokenization, removing a common source of incomparable BLEU numbers."
@@ -31,7 +31,7 @@
       "question": "Which NLLB-specific setting controls the target language during decoding?",
       "options": [
         "src_lang",
-        "forced_bos_token_id set to the target language code's token id",
+        "forced_bos_token_id",
         "num_beams",
         "length_penalty"
       ],
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Which metric family is the 2026 default for production MT quality where labeled data exists?",
       "options": [
-        "Token edit distance",
-        "Latency",
-        "BLEU alone",
-        "Learned metrics such as COMET (and BERTScore/BLEURT) trained on human judgment"
+        "Token edit distance after normalizing casing and spacing",
+        "Latency measured per sentence on the production hardware",
+        "BLEU alone, computed against a single human reference",
+        "Learned metrics such as COMET trained on human judgment"
       ],
       "correct": 3,
       "explanation": "Learned metrics like COMET correlate more strongly with human judgment than BLEU/chrF alone."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "When does chrF tend to be more informative than BLEU?",
       "options": [
-        "For morphologically rich languages where character-level matches catch inflectional variants BLEU misses",
-        "When using beam search",
-        "On very short sentences",
-        "Whenever a reference exists"
+        "For morphologically rich languages with many inflected forms",
+        "When using beam search with a large beam width on short inputs",
+        "On very short sentences, such as one-word or two-word outputs",
+        "Whenever a reference exists, because it needs no tokenization"
       ],
       "correct": 0,
       "explanation": "Character F-score captures partial morphological matches that word-level BLEU undercounts."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is off-target generation in multilingual MT?",
       "options": [
-        "Output that drops named entities",
-        "The model decodes into the wrong target language (e.g. NLLB outputting Spanish when French was requested)",
-        "Output that is too short",
-        "Output that misses punctuation"
+        "Output that drops named entities such as person and place names",
+        "The model decodes into the wrong language, such as Spanish for French",
+        "Output that is too short compared with the length of the source",
+        "Output that misses punctuation marks at the end of each sentence"
       ],
       "correct": 1,
       "explanation": "Off-target generation is common on rare language pairs; a post-translation language-ID check catches it."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why does fine-tuning on a few thousand high-quality domain pairs often beat much larger noisy web data?",
       "options": [
-        "Quality and domain match dominate volume; noisy parallel data introduces drift and hallucination",
-        "Smaller datasets train faster",
-        "Web data is illegal to use",
-        "Larger data overflows GPU memory"
+        "Quality and domain fit beat volume, since noisy pairs add drift",
+        "Smaller datasets train faster, so more epochs fit in the budget",
+        "Web data is illegal to use for model training in most countries",
+        "Larger data overflows GPU memory even with small batch sizes"
       ],
       "correct": 0,
       "explanation": "Clean domain-aligned pairs are the largest production lever; noisy data degrades adaptation."
@@ -90,9 +90,9 @@
       "stage": "post",
       "question": "When is an LLM (e.g. GPT-4) likely to outperform a specialized MT model in 2026?",
       "options": [
-        "Latency-critical browser translation",
-        "Idiomatic content, long context, stylistic adaptation via prompting, or content requiring tone control",
-        "Highest throughput batch translation",
+        "Latency-critical translation inside a browser extension tool",
+        "Idiomatic text, long context, or tone control through prompting",
+        "Highest throughput batch translation of large document archives",
         "Small-language pairs with millions of parallel sentences"
       ],
       "correct": 1,
