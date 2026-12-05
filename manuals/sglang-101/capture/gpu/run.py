@@ -84,7 +84,7 @@ EXPERIMENTS = [
         random_load("eagle3-bench-random-c32", 32, 128),
         ("metrics", None),
     ]},
-    {"name": "eagle3-no-env", "model": MODEL, "flags": EAGLE, "expect_start_failure": True, "clients": []},
+    {"name": "eagle3-no-env", "model": MODEL, "flags": EAGLE, "expect_start_failure": PROFILE == "gb10", "clients": []},
     {"name": "idle-probe", "model": MODEL, "flags": [], "clients": [
         ("ttft-idle", [PYTHON, str(HERE / "ttft_idle_probe.py")]),
     ]},
