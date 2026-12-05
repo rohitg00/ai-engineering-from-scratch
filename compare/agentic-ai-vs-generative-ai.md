@@ -127,12 +127,14 @@ TOOLS = {"calculator": calculator}
 
 
 def model(history):
-    observations = [turn for turn in history if turn[0] == "observation"]
+    observations = [turn[1] for turn in history if turn[0] == "observation"]
+    if observations and observations[-1].startswith("error:"):
+        return ("finish", f"I could not work out the price. The calculator said {observations[-1]}")
     if not observations:
         return ("action", "calculator", "1200 * 0.15")
     if len(observations) == 1:
-        return ("action", "calculator", f"1200 - {observations[0][1]}")
-    return ("finish", f"The discounted price is {observations[-1][1]}")
+        return ("action", "calculator", f"1200 - {observations[0]}")
+    return ("finish", f"The discounted price is {observations[-1]}")
 
 
 history = [("user", "What is 1200 with a 15% discount?")]
@@ -156,7 +158,7 @@ calculator(1200 - 180.0) -> 1020.0
 The discounted price is 1020.0
 ```
 
-That loop has the five parts every agent needs: a message history that grows, a tool registry, a stop condition, a turn budget (`range(5)`) and tool results fed back as observations. A tool error goes back as an observation too, so the model can try again.
+That loop has the five parts every agent needs: a message history that grows, a tool registry, a stop condition, a turn budget (`range(5)`) and tool results fed back as observations. A tool error goes back as an observation too, so the model can try again or, like the scripted one here, stop and report the failure.
 
 ## Common mistakes
 

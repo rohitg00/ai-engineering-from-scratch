@@ -461,9 +461,11 @@ test('the calculator examples print what their pages show, report tool errors an
   assert.equal(run(loop.source), loop.shown);
   assert.equal(run(agent.source), agent.shown);
 
-  const rejected = run(swap(loop.source, '"1200 * 0.15"', '"2 ** 3"')).split('\n');
-  assert.equal(rejected[0], 'calculator(2 ** 3) -> error: ValueError: only numbers, + - * / and parentheses are allowed');
-  assert.match(rejected[rejected.length - 2], /^The discounted price is /, 'the loop goes on to the next turn after a rejected call');
+  assert.equal(run(swap(loop.source, '"1200 * 0.15"', '"2 ** 3"')), [
+    'calculator(2 ** 3) -> error: ValueError: only numbers, + - * / and parentheses are allowed',
+    'I could not work out the price. The calculator said error: ValueError: only numbers, + - * / and parentheses are allowed',
+    '',
+  ].join('\n'), 'a rejected call reaches the model, which reports the failure instead of a price');
   assert.match(run(swap(agent.source, '"(1200 - 1000) / 1000 * 100"', '"2 ** 3"')), /\n {5}tool: error: ValueError: only numbers, \+ - \* \/ and parentheses are allowed\n/);
 
   assert.match(run(swap(agent.source, '"(1200 - 1000) / 1000 * 100"', '"1 / 1000"')), /\n {5}tool: 0\.001\n/);
