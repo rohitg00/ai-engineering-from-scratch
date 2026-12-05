@@ -17,10 +17,10 @@
       "stage": "post",
       "question": "Why does LLM-selected routing cost more tokens per turn than explicit routing?",
       "options": [
-        "A planner LLM call picks the next step each turn, adding prompt and completion tokens for every decision.",
-        "It duplicates the tool list for every agent in the crew.",
-        "It sends the whole conversation history to a verifier model.",
-        "It pre-fetches the next node in parallel to hedge latency."
+        "A planner LLM call picks the next step each turn, adding prompt and completion tokens.",
+        "It duplicates the tool list for every agent in the crew on top of each task prompt.",
+        "It sends the whole conversation history to a separate verifier model on each turn.",
+        "It pre-fetches the next node in parallel to hedge latency, and discards unused results."
       ],
       "correct": 0,
       "explanation": ""
@@ -29,10 +29,10 @@
       "stage": "post",
       "question": "Proposer-critic dialogue in code review naturally maps to which framework's core abstraction?",
       "options": [
-        "LangGraph's StateGraph",
+        "LangGraph's StateGraph with a conditional edge",
         "AutoGen's GroupChat / ConversableAgent pair",
-        "CrewAI's sequential Crew",
-        "Agno's single Agent with tools"
+        "CrewAI's sequential Crew with a manager agent",
+        "Agno's single Agent with a tool list attached"
       ],
       "correct": 1,
       "explanation": ""
@@ -53,10 +53,10 @@
       "stage": "post",
       "question": "You have a two-call summarizer: fetch text, summarize. Which option is the right framework choice?",
       "options": [
-        "AutoGen GroupChat — two agents can argue about the best summary.",
-        "Plain Python with the provider SDK — no framework is the fastest framework for tiny pipelines.",
-        "CrewAI with researcher + summarizer roles — roles make it clearer.",
-        "LangGraph StateGraph — always use a framework for reliability."
+        "AutoGen GroupChat: two agents can debate until they agree on the best summary.",
+        "Plain Python with the provider SDK; tiny pipelines need no framework.",
+        "CrewAI with researcher and summarizer roles: the roles make the pipeline clearer.",
+        "LangGraph StateGraph: always use a framework for reliability, even for two calls."
       ],
       "correct": 1,
       "explanation": ""
