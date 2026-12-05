@@ -4319,7 +4319,7 @@
         var pageLang = document.documentElement.lang || 'en';
         var alternate = document.querySelector('link[rel="alternate"][hreflang="' + pageLang + '"]');
         var canon = document.querySelector('link[rel="canonical"]');
-        var url = alternate ? alternate.href : pageLang !== 'en' && canon ? canon.href : new URL(window.AIFSLessonUrl(path), ORIGIN + '/').href;
+        var url = alternate ? alternate.href : new URL(window.AIFSLessonUrl(path, { lang: pageLang === 'en' ? '' : pageLang }), ORIGIN + '/').href;
         var contextTrack = certificationContextTrack();
         var desc = lessonDescription(md);
         var courseName = certificationLesson
@@ -4341,11 +4341,16 @@
         var prev = document.getElementById('lessonJsonLd');
         if (prev) {
           try {
-            var served = prev.hasAttribute('data-client') ? null : JSON.parse(prev.textContent);
+            var clientBuilt = prev.hasAttribute('data-client');
+            if (!clientBuilt && typeof updateLessonSeo.served !== 'string') updateLessonSeo.served = prev.textContent;
+            var served = clientBuilt ? null : JSON.parse(updateLessonSeo.served);
             var resource = served && served['@graph'] && served['@graph'][0];
             var pageOf = function (value) { return String(value).split(/[?#]/)[0]; };
             if (resource && pageOf(resource.url || url) === pageOf(url)) {
-              if ((resource.inLanguage || 'en') === pageLang) return;
+              if ((resource.inLanguage || 'en') === pageLang) {
+                if (prev.textContent !== updateLessonSeo.served) prev.textContent = updateLessonSeo.served;
+                return;
+              }
               var english = document.querySelector('link[rel="alternate"][hreflang="en"]');
               resource.name = title;
               if ('headline' in resource) resource.headline = title;

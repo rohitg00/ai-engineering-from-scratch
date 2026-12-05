@@ -48,19 +48,76 @@ class ToolRegistry {
   }
 }
 
+const MAX_EXPR_CHARS = 100;
+const MAX_MAGNITUDE = 1e12;
+
+function evaluate(expr: string): number {
+  let at = 0;
+  const peek = (): string => {
+    while (expr[at] === " ") at++;
+    return expr[at] ?? "";
+  };
+  const bounded = (value: number): number => {
+    if (!Number.isFinite(value) || Math.abs(value) > MAX_MAGNITUDE) {
+      throw new Error("number is too large");
+    }
+    return value;
+  };
+  const factor = (): number => {
+    const next = peek();
+    if (next === "-") {
+      at++;
+      return -factor();
+    }
+    if (next === "(") {
+      at++;
+      const inner = sum();
+      if (peek() !== ")") throw new Error("missing closing parenthesis");
+      at++;
+      return inner;
+    }
+    const literal = /^(?:\d+\.?\d*|\.\d+)/.exec(expr.slice(at));
+    if (!literal) {
+      throw new Error("only numbers, + - * / and parentheses are allowed");
+    }
+    at += literal[0].length;
+    return bounded(Number(literal[0]));
+  };
+  const product = (): number => {
+    let value = factor();
+    for (let op = peek(); op === "*" || op === "/"; op = peek()) {
+      at++;
+      const right = factor();
+      if (op === "/" && right === 0) throw new Error("division by zero");
+      value = bounded(op === "*" ? value * right : value / right);
+    }
+    return value;
+  };
+  const sum = (): number => {
+    let value = product();
+    for (let op = peek(); op === "+" || op === "-"; op = peek()) {
+      at++;
+      const right = product();
+      value = bounded(op === "+" ? value + right : value - right);
+    }
+    return value;
+  };
+  const value = sum();
+  if (peek() !== "") {
+    throw new Error("only numbers, + - * / and parentheses are allowed");
+  }
+  return value;
+}
+
 function calculator(args: Record<string, string>): string {
   const expr = args.expr;
   if (typeof expr !== "string") return "error: missing expr";
   if (!/^[0-9+\-*/(). ]+$/.test(expr)) {
     return "error: illegal character in expr";
   }
+  if (expr.length > MAX_EXPR_CHARS) return "error: expression is too long";
   try {
-    const fn = new Function(`"use strict"; return (${expr});`);
-    const value = fn();
-    if (typeof value !== "number" || !Number.isFinite(value)) {
-      return `error: non-finite result for ${expr}`;
-    }
-    return String(value);
+    return String(evaluate(expr));
   } catch (err) {
     const e = err as Error;
     return `error: ${e.name}: ${e.message}`;
