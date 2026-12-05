@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does traditional FinOps break on LLM spend?",
       "options": [
-        "LLMs don't cost money",
-        "Cloud providers refuse to itemize",
-        "LLM bills are always free",
-        "Costs are token-transactions rather than resource-uptime; tags don't auto-propagate from API calls and you must stamp user/task/tenant at the call site"
+        "LLMs don't cost money at inference time",
+        "Cloud providers refuse to itemize LLM usage, so no per-call cost data exists for any customer team",
+        "LLM bills are always free below a monthly quota",
+        "Costs are token-transactions, not uptime, and tags do not propagate; stamp user, task, tenant per call"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Which three attribution dimensions does the lesson require instrumenting on day one?",
       "options": [
-        "Provider, model, API version",
-        "Region, AZ, datacenter",
+        "Provider, model, API version, each stamped as a billing tag on the invoice",
+        "Region, AZ, datacenter, each stamped as a billing tag on the invoice",
         "Per-user (user_id), per-task (task_id + route), per-tenant (tenant_id)",
-        "GPU, CPU, RAM"
+        "GPU, CPU, RAM, each stamped as a resource tag on every node"
       ],
       "correct": 2,
       "explanation": ""
@@ -44,7 +44,7 @@
       "options": [
         "Spend over $1 in a minute",
         "Any 5xx response",
-        "Tenant spend z-score > 4 relative to baseline; auto-pause tenant and page on-call",
+        "Tenant spend z-score > 4",
         "Latency P50 > 2s"
       ],
       "correct": 2,
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Which unit metric does the lesson recommend instead of $/M tokens?",
       "options": [
-        "Cost per second",
-        "Cost per GPU-hour",
-        "Cost per product outcome (e.g. cost per resolved support ticket, cost per generated article, cost per successful agent task)",
-        "Cost per gateway"
+        "Cost per second of wall-clock time spent inside each model call",
+        "Cost per GPU-hour, measured at the cloud invoice level for each node pool",
+        "Cost per product outcome (e.g. cost per resolved support ticket)",
+        "Cost per gateway instance, divided by the number of requests it routed"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which attribution pattern does the lesson call the highest-accuracy one mature teams use?",
       "options": [
-        "Tag-and-aggregate only",
-        "Model-based allocation",
-        "Telemetry joiner — join traces to billing via trace IDs",
-        "Sampling and extrapolation"
+        "Tag-and-aggregate only, grouping invoice lines by label",
+        "Model-based allocation that splits the bill by estimated usage",
+        "Telemetry joiner: join traces to billing via trace IDs",
+        "Sampling and extrapolation from one percent of requests"
       ],
       "correct": 2,
       "explanation": ""

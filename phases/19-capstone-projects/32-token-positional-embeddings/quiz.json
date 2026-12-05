@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "How are token and positional embeddings composed in this lesson?",
       "options": [
-        "By an extra linear projection",
-        "By taking the elementwise maximum",
-        "By elementwise sum, broadcasting the position vector across the batch",
-        "By concatenation along the feature axis"
+        "By an extra linear projection of the concatenated vectors",
+        "By taking the elementwise maximum of the two embedding vectors",
+        "By elementwise sum, broadcasting positions across the batch",
+        "By concatenation along the feature axis, doubling d_model"
       ],
       "correct": 2,
       "explanation": "The two tensors of shape (B, T, D) and (T, D) are summed. Broadcasting replicates the positional table across the batch axis."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why does the sinusoidal scheme use both sin and cos on adjacent feature pairs?",
       "options": [
-        "So that the vector at position p+k is a linear function of the vector at position p",
-        "Because cos by itself cannot be backpropagated through",
-        "Because sin alone is not periodic",
-        "Because it doubles the parameter count"
+        "So the vector at position p+k is a linear function of the one at p",
+        "Because cos by itself cannot be backpropagated through reliably",
+        "Because sin alone is not periodic over a long context window",
+        "Because it doubles the parameter count of the embedding table"
       ],
       "correct": 0,
       "explanation": "Pairing sin and cos at the same wavelength means a position shift by k is a rotation, which is a linear map. Attention can then learn relative offsets through linear projections."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does the embedding backward pass only update rows of the token table that appeared in the batch?",
       "options": [
-        "Rows not touched in the forward pass produce zero gradient by the chain rule",
-        "The optimizer skips rows it has not seen",
-        "PyTorch only stores gradients for non-zero entries",
-        "Token ids are stored in a sparse data structure"
+        "Rows unused in the forward pass get zero gradient by chain rule",
+        "The optimizer skips rows it has not seen in earlier steps",
+        "PyTorch only stores gradients for non-zero entries of a tensor",
+        "Token ids are stored in a sparse data structure by the loader"
       ],
       "correct": 0,
       "explanation": "A row that did not contribute to any output has zero derivative for the loss, so its gradient is zero for that step."

@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "What does the Society of Minds protocol have N model instances do?",
       "options": [
-        "Independently propose answers, then over R rounds read and critique each other's proposals until they converge",
-        "Train on a shared dataset",
-        "Each runs a different benchmark",
-        "Negotiate prices"
+        "Negotiate prices for tokens with one another before each round of answers",
+        "Train on a shared dataset until their outputs agree on every held-out question",
+        "Each runs a different benchmark and the best score is reported as the answer",
+        "Propose answers independently, then critique each other's proposals over R rounds"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "N proposers, R rounds, cross-critique, convergence is the canonical Du et al. debate."
     },
     {
       "stage": "pre",
       "question": "Why does cross-model debate (e.g. ChatGPT + Bard) outperform single-model debate?",
       "options": [
-        "It is cheaper",
-        "Different vendors negotiate prices",
-        "Vendors share weights",
-        "Heterogeneity reduces shared blind spots so cross-critique catches more errors"
+        "Mixed models share fewer blind spots, so cross-critique catches more errors",
+        "Different vendors negotiate prices, so the cheaper model wins each round",
+        "Vendors share weights, so both models start from the same trained parameters",
+        "It is cheaper, since two vendors split the token bill for the same debate"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Mixing models brings independent error distributions, which raises the ceiling of debate."
     },
     {
       "stage": "check",
       "question": "What is the main token-cost win of a sparse topology over full mesh?",
       "options": [
-        "Each debater reads only a subset of peers, so critique-op count drops while accuracy often matches",
-        "It removes the LLM",
-        "Sparse topology doubles the rounds",
-        "Sparse topology requires no models"
+        "Each debater reads only some peers, so critique ops drop while accuracy often matches",
+        "It removes the LLM from the critique step and replaces it with a rule-based checker",
+        "Sparse topology doubles the rounds so each model needs far fewer tokens per round",
+        "Sparse topology requires no models after the first round, so later rounds are free"
       ],
       "correct": 0,
       "explanation": "Sparse (star, ring, hub-and-spoke) reduces critique ops without losing accuracy on many tasks."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Which case does the lesson list as where debate hurts?",
       "options": [
-        "A simple factual lookup, because one lookup is cheaper than five debates",
-        "Open-ended reasoning",
-        "Chess move validity",
-        "Biography generation"
+        "A simple factual lookup, where one call is cheaper than five debates",
+        "Open-ended reasoning, where debaters explore different solution paths",
+        "Chess move validity, where a rules engine can check each proposed move",
+        "Biography generation, where debaters cross-check facts against each other"
       ],
       "correct": 0,
       "explanation": "Latency- and cost-sensitive trivial lookups do not benefit from N x R debate."
@@ -54,12 +54,12 @@
       "stage": "check",
       "question": "What is convergence collapse?",
       "options": [
-        "Process crash",
-        "TLS handshake failure",
-        "Network outage",
-        "All agents converge on the first wrong answer; mitigate with required disagreement rounds"
+        "A process crash that takes down every agent; restart under a supervisor",
+        "All agents settle on the first wrong answer; fix with forced disagreement rounds",
+        "A network outage between agents; retry the requests with exponential backoff",
+        "A TLS handshake failure between agents; renew the certificates on each host"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Early agreement on a wrong answer is mitigated by forcing distinct round-1 proposals."
     },
     {
@@ -67,9 +67,9 @@
       "question": "Why does prompt homogenization undermine debate?",
       "options": [
         "It violates Apache 2.0",
-        "It bypasses the supervisor",
-        "Identical prompts produce nearly identical answers, removing the cross-critique signal",
-        "It uses too many tokens"
+        "It bypasses the supervisor, so agents act on the prompt without any routing",
+        "Identical prompts give near-identical answers, removing the cross-critique signal",
+        "It uses too many tokens, because every agent repeats the same long prompt"
       ],
       "correct": 2,
       "explanation": "Diverse prompts (and ideally diverse models) keep the proposal distribution wide."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Which production pattern is a debate variant per the lesson?",
       "options": [
-        "Pure single-shot RAG",
-        "Vector indexing",
+        "Pure single-shot RAG with no critique or synthesis",
+        "Vector indexing of documents for later retrieval",
         "Anthropic orchestrator-workers with a synthesis step",
-        "Cron-only schedule"
+        "Cron-only schedule that runs one agent nightly"
       ],
       "correct": 2,
       "explanation": "Orchestrator-workers with synthesis is a debate-shaped pattern in production."

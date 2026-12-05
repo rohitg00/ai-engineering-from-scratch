@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does successful publication in an MCP Registry establish for a production gateway?",
       "options": [
-        "The record passed Registry publication controls, while local runtime admission is still required",
-        "The live endpoint exactly matches the published package",
-        "The newest version should immediately replace every older route",
-        "The server is safe for every principal"
+        "The record passed Registry controls, but local runtime admission is still required",
+        "The live endpoint exactly matches the published package and its tool descriptors",
+        "The newest version should immediately replace every older route in the gateway table",
+        "The server is safe for every principal because Registry publishers are verified"
       ],
       "correct": 0,
       "explanation": "Registry publication establishes publication facts. Artifact, runtime, authorization, and local approval checks remain separate."
@@ -31,9 +31,9 @@
       "question": "A live server adds a new tool while its Registry record and package coordinate stay unchanged. Which evidence detects this?",
       "options": [
         "A fresh normalized descriptor digest compared with the admitted toolset pin",
-        "The Registry publication timestamp",
-        "The namespace authentication method",
-        "The semantic version string alone"
+        "The Registry publication timestamp compared with the admission date on file",
+        "The namespace authentication method recorded when the publisher registered",
+        "The semantic version string alone, compared with the pinned version number"
       ],
       "correct": 0,
       "explanation": "Live descriptor pinning detects behavior drift that publication metadata and package coordinates cannot show."
@@ -43,9 +43,9 @@
       "question": "What should happen when an admitted Registry version changes from active to deprecated?",
       "options": [
         "Quarantine it from new routing and retain the historical admission evidence",
-        "Rewrite the published record back to active",
-        "Delete all evidence so clients cannot discover it",
-        "Ignore status because package ownership was already verified"
+        "Rewrite the published record back to active, then route new traffic to it",
+        "Delete all admission evidence so that clients cannot discover the server",
+        "Ignore status because package ownership was already verified at admission"
       ],
       "correct": 0,
       "explanation": "Status is operational input. Quarantine stops new use while retained evidence supports audit and rollback analysis."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Which target is eligible for an automatic rollback?",
       "options": [
-        "Any version whose name sorts before the candidate",
-        "A previously admitted pin that is active under policy, healthy, and not quarantined",
-        "The version marked latest, even if it was never reviewed",
-        "A deleted Registry version with a familiar package name"
+        "Any version whose name sorts before the candidate in the Registry list",
+        "A previously admitted pin that is active, healthy, and not quarantined",
+        "The version marked latest, even if it was never reviewed by the gateway",
+        "A deleted Registry version whose package name is familiar to the team"
       ],
       "correct": 1,
       "explanation": "Rollback restores a known admissible route. It does not bypass current status, health, or quarantine checks."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why should admission ledger heads be anchored in a separate trust domain?",
       "options": [
-        "It makes artifact digests unnecessary",
-        "It lets publishers set Registry-managed status",
-        "It converts mutable version ranges into exact pins",
-        "A local hash chain detects edits, while a separate anchor makes a complete local rewrite detectable"
+        "It makes artifact digests unnecessary, since the anchor verifies each package",
+        "It lets publishers set Registry-managed status without a separate approval",
+        "It converts mutable version ranges into exact pins for every client route",
+        "A local chain detects edits, and a separate anchor detects a full local rewrite"
       ],
       "correct": 3,
       "explanation": "An attacker who can rewrite the whole local ledger can recompute its chain. An external signed or write-once anchor exposes that rewrite."

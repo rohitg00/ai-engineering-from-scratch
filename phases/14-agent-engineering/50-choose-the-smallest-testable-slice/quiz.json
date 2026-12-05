@@ -19,7 +19,7 @@
     {
       "stage": "check",
       "question": "Why can a cheap dashboard mockup be the wrong minimum?",
-      "options": ["It is too reversible", "It has users", "It may remove data and operational uncertainty from the test", "Dashboards are always bad"],
+      "options": ["It is too reversible to teach the team anything about risk", "It has users who will compare it to the current tool", "It may remove data and operational uncertainty from the test", "Dashboards are always bad, since they hide the real data"],
       "correct": 2,
       "explanation": "A slice that avoids the risky mechanism cannot answer the decision."
     },
@@ -33,14 +33,14 @@
     {
       "stage": "post",
       "question": "Why add a stop rule?",
-      "options": ["To avoid measurement", "To specify what evidence would cause reframe, revision, or abandonment", "To limit documentation", "To make every result support the idea"],
+      "options": ["To avoid measurement, since results cannot be trusted before launch", "To specify what evidence would cause reframe, revision, or abandonment", "To limit documentation to a single page for every experiment slice", "To make every result support the idea, whatever the data shows"],
       "correct": 1,
       "explanation": "An experiment must be capable of changing the decision."
     },
     {
       "stage": "post",
       "question": "Which slice is generally safer for testing diagnosis?",
-      "options": ["Production auto-remediation", "A read-only replay over representative incidents", "A migration", "A full platform"],
+      "options": ["Production auto-remediation on live incidents", "A read-only replay over representative incidents", "A migration of incident data to a new store", "A full platform with alerting and remediation"],
       "correct": 1,
       "explanation": "Replay can test the core unknown with lower consequence and high reversibility."
     }

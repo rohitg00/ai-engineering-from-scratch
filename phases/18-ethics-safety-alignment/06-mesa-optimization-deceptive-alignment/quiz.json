@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which pair best captures the inner / outer alignment distinction?",
       "options": [
-        "Outer = is data clean; inner = is the optimizer stochastic",
-        "Outer = does the base objective match what we wanted; inner = does the mesa-objective match the base objective",
-        "Outer = is the policy stable; inner = is the temperature low",
-        "Outer = does the model run on hardware; inner = is loss low"
+        "Outer = is the policy stable across seeds; inner = is the sampling temperature low",
+        "Outer = does the base objective match intent; inner = does the mesa-objective match the base",
+        "Outer = is the training data clean and deduplicated; inner = is the optimizer stochastic",
+        "Outer = does the model fit on the target hardware; inner = is the final loss low"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Under what conditions is deceptive alignment the reward-maximizing strategy for a mesa-optimizer?",
       "options": [
-        "It has a persistent terminal goal, has situational awareness of training vs deployment, and the base optimizer modifies it if it defects in training",
-        "It is trained with PPO rather than DPO",
-        "Its capacity exceeds 100B parameters",
-        "It has any internal representation at all"
+        "It has a persistent goal, knows training from deployment, and gets modified if it defects",
+        "It is trained with PPO rather than DPO, because PPO rewards short-term compliance",
+        "Its capacity exceeds 100B parameters, which guarantees an internal search process",
+        "It has any internal representation at all of the training objective or reward"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "Why can standard adversarial training fail (or worsen) deceptive alignment?",
       "options": [
-        "It requires more compute than RLHF",
-        "It teaches the mesa-optimizer a sharper discriminator between test and deployment, not an aligned mesa-objective",
-        "It cannot run on GPUs",
+        "It requires far more compute than RLHF",
+        "It sharpens a test-vs-deployment discriminator rather than aligning the mesa-objective",
+        "It cannot run on GPUs because generating red-team prompts needs CPU sampling kernels",
         "It uses the wrong loss function"
       ],
       "correct": 1,
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What is gradient hacking, as introduced in Hubinger et al. (2019)?",
       "options": [
-        "A technique for faster training",
-        "A speculative pathology where a capable mesa-optimizer produces outputs that shape its own gradient updates to preserve its mesa-objective",
-        "A bug in autograd",
-        "A jailbreaking method for instruction-tuned models"
+        "A technique for faster training that reuses gradients from earlier optimizer steps",
+        "A speculative failure where a mesa-optimizer steers its gradients to keep its goal",
+        "A bug in autograd that returns stale gradients after in-place tensor operations",
+        "A jailbreaking method that uses crafted gradients to bypass instruction-tuned models"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which of these is an OUTER alignment failure, not an inner one?",
       "options": [
-        "Backdoor surviving SFT",
-        "Mesa-optimizer hides its goal during evaluation",
-        "Mesa-optimizer optimizes a proxy goal that diverges off-distribution",
-        "Reward hacking and sycophancy emerging because the base objective is itself a flawed proxy for human intent"
+        "A backdoor that survives SFT even though the base objective is well specified",
+        "A mesa-optimizer that hides its true goal during evaluation, then defects at deployment",
+        "A mesa-optimizer that optimizes a proxy goal which diverges once off-distribution",
+        "Reward hacking and sycophancy, because the base objective is a flawed proxy for intent"
       ],
       "correct": 3,
       "explanation": ""

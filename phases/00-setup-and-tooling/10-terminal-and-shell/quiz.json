@@ -3,29 +3,29 @@
     {
       "stage": "pre",
       "question": "What does the pipe operator '|' do in a shell command?",
-      "options": ["Runs two commands in parallel", "Combines two files into one", "Sends the standard output of one command as standard input to the next", "Saves the output of a command to a file"],
-      "correct": 2,
+      "options": ["Feeds one command's stdout into the next command's stdin", "Concatenates two files into one and prints the result", "Writes a command's output to a file, replacing its contents", "Runs two commands in parallel and merges their output"],
+      "correct": 0,
       "explanation": "The pipe operator connects commands in a pipeline. For example, 'cat log.txt | grep error' sends the contents of log.txt as input to grep, which filters for lines containing 'error'."
     },
     {
       "stage": "pre",
       "question": "What happens to a running process when you close the terminal that started it?",
-      "options": ["The process pauses until you open a new terminal", "The process continues running in the background", "The process receives a hangup signal (SIGHUP) and typically terminates", "The process automatically migrates to a system service"],
+      "options": ["It pauses until you open a new terminal session", "It moves to a system service automatically", "It receives SIGHUP and terminates by default", "It keeps running in the background as before"],
       "correct": 2,
       "explanation": "Closing the terminal sends SIGHUP to child processes, which causes them to terminate by default. Tools like tmux, nohup, or screen prevent this."
     },
     {
       "stage": "post",
       "question": "What is the key advantage of tmux over using 'nohup command &' for long-running training jobs?",
-      "options": ["tmux automatically restarts failed processes", "tmux uses less CPU than nohup", "tmux lets you detach, reattach, and see live output with multiple panes", "tmux compresses the process output to save disk space"],
-      "correct": 2,
+      "options": ["tmux compresses the process output to save disk space", "tmux uses less CPU and memory than nohup while running", "tmux restarts the training job automatically if it crashes", "tmux lets you detach, reattach, and watch live output"],
+      "correct": 3,
       "explanation": "tmux creates persistent sessions you can detach from and reattach to later, with live output visible in multiple panes. nohup only logs to a file with no way to interact or reattach."
     },
     {
       "stage": "post",
       "question": "What does 'python train.py > output.log 2>&1' accomplish?",
-      "options": ["Runs train.py and saves only errors to output.log", "Runs train.py with double the memory allocation", "Runs train.py twice and logs the second run", "Runs train.py and redirects both standard output and standard error to output.log"],
-      "correct": 3,
+      "options": ["Runs train.py twice and logs the second run to output.log", "Sends both stdout and stderr of train.py to output.log", "Runs train.py with twice the default memory allocation", "Runs train.py and saves only errors to output.log"],
+      "correct": 1,
       "explanation": "'> output.log' redirects stdout to the file. '2>&1' sends stderr to the same place as stdout. The result is both normal output and errors captured in one file."
     },
     {

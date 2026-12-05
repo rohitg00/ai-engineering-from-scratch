@@ -6,8 +6,8 @@
       "stage": "pre",
       "question": "In MCP 2026-07-28, where does a client send its protocol version and capabilities?",
       "options": [
-        "Only in the HTTP cookie",
         "Only in an initialize request",
+        "In the HTTP cookie",
         "In params._meta on every request",
         "In a server-side session record"
       ],
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Which Streamable HTTP shape is current in MCP 2026-07-28?",
       "options": [
-        "A DELETE request after every tool call",
-        "A WebSocket session identified by Mcp-Session-Id",
+        "A DELETE request after every tool call to release the server's resources",
+        "A long-lived GET stream plus a separate POST endpoint that accepts client messages",
         "One POST per JSON-RPC message; request POSTs receive JSON or request-scoped SSE",
-        "A GET stream plus a separate POST endpoint"
+        "A WebSocket session identified by Mcp-Session-Id held open for each client"
       ],
       "correct": 2,
       "explanation": "The current transport has one POST endpoint. Request POSTs receive JSON or request-scoped SSE; an accepted notification POST receives HTTP 202 with no body."
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "How should a server distinguish missing protocol-version metadata from a well-formed but unsupported version?",
       "options": [
-        "Return -32022 for both cases",
+        "Accept a missing version as the default, and return -32601 for an unsupported version",
         "Return HTTP 301 for a missing version and mint Mcp-Session-Id for an unsupported version",
-        "Return -32602 for missing or non-string metadata and -32022 with supported/requested for an unsupported string",
-        "Accept a missing version and return -32601 for an unsupported version"
+        "Return -32022 for both cases and include the list of supported versions in the error data",
+        "-32602 for missing or non-string metadata; -32022 with supported/requested for an unsupported string"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "A missing or ill-typed required field is malformed JSON-RPC params. UnsupportedProtocolVersionError applies only when a supplied version string is not implemented."
     },
     {
       "stage": "post",
       "question": "A multi-step tool needs continuity across calls. What is the modern MCP design?",
       "options": [
-        "Put mutable state in clientInfo",
-        "Restore Mcp-Session-Id for this tool only",
+        "Put mutable state in clientInfo for the server to read later",
+        "Restore Mcp-Session-Id for this one tool and key its state on it",
         "Mint an opaque handle and require it as a later tool argument",
-        "Store state behind the TCP connection"
+        "Store the state behind the TCP connection that the client opened"
       ],
       "correct": 2,
       "explanation": "Cross-call state is explicit application state. A server-minted handle travels as an ordinary, authorized argument."

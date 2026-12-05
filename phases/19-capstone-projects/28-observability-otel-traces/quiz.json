@@ -19,9 +19,9 @@
       "question": "An exception is raised inside a SpanBuilder.span() context. What does the lesson's builder record?",
       "options": [
         "status remains UNSET and the exception is silently swallowed.",
-        "The span is dropped to avoid polluting the trace.",
-        "status=ERROR, status_message includes the exception type and message, and an 'exception' event is appended.",
-        "The span is renamed to 'error'."
+        "The span is dropped to avoid polluting the trace with errors.",
+        "status=ERROR with the exception text, plus an 'exception' event",
+        "The span is renamed to 'error' and its status stays unchanged."
       ],
       "correct": 2,
       "explanation": "Status ERROR plus an exception event matches the OTel spec. The exception is re-raised so caller code can react."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "The Prometheus exposition for a histogram includes _bucket, _sum, and _count lines. Why are bucket counts cumulative (each le bucket includes all smaller buckets)?",
       "options": [
-        "Cumulative counts reduce floating-point error.",
-        "Cumulative counts let the scraper compute per-bucket counts via subtraction without storing all observations.",
-        "Cumulative counts are the only format Grafana supports.",
-        "They are not cumulative; the lesson's exposition is non-standard."
+        "Cumulative counts reduce floating-point error when buckets are summed.",
+        "Cumulative counts let scrapers derive per-bucket counts by subtraction",
+        "Cumulative counts are the only format Grafana supports for histograms.",
+        "They are not cumulative; the lesson's exposition is a non-standard variant."
       ],
       "correct": 1,
       "explanation": "Prometheus' design choice: a backend reads cumulative counts and computes per-bucket differences. This lets the time series be a simple monotonic counter per bucket."
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "You want to query 'what is the p95 latency of read_file calls'. Which artifact do you query?",
       "options": [
-        "The status_message field of the span.",
+        "The status_message field of each span, aggregated by tool name",
         "The counter tools_called_total, divided by the time window.",
-        "The Prometheus histogram tool_latency_ms{tool=\"read_file\"} scraped over a window.",
+        "The Prometheus histogram tool_latency_ms{tool=\"read_file\"}",
         "Each span's duration_ms in traces.jsonl, parsed by a script."
       ],
       "correct": 2,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "A reviewer asks why the lesson hand-rolls instead of importing opentelemetry-sdk. Which answer is correct?",
       "options": [
-        "Hand-rolling teaches the wire format; the SDK can drop in later with the same attribute keys.",
-        "Hand-rolling is faster at runtime.",
-        "The SDK requires a network connection at import time.",
-        "The SDK does not support GenAI conventions."
+        "Hand-rolling teaches the wire format; the SDK drops in later",
+        "Hand-rolling is faster at runtime than the SDK's exporters.",
+        "The SDK requires a network connection at import for schemas",
+        "The SDK does not support the GenAI conventions in Python yet"
       ],
       "correct": 0,
       "explanation": "The conventions are stable across implementations. The hand-rolled version exists for clarity; production wires in the SDK and reuses the same gen_ai.* keys."

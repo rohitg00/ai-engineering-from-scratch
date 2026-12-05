@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is recall@k usually the headline retrieval metric in production RAG?",
       "options": [
-        "Recall ignores ranking",
-        "Recall is required by the OpenAPI spec",
-        "Recall is the same as precision in RAG",
-        "Generation can drop irrelevant chunks but cannot invent an answer from a chunk it never saw, so missing the right chunk is the more expensive failure"
+        "Recall ignores ranking, so it stays stable when the reranker reorders the retrieved chunks",
+        "Recall is required by the OpenAPI spec for any endpoint that returns retrieved chunks",
+        "Recall is the same as precision in RAG once the top-k cutoff is held constant",
+        "Generation can drop irrelevant chunks but cannot answer from a chunk it never saw"
       ],
       "correct": 3,
       "explanation": "A retriever that misses the right chunk cannot be repaired downstream; surplus chunks waste tokens but rarely poison the answer."
@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "What does MRR compute?",
       "options": [
-        "Token count of the answer",
-        "The geometric mean of cosine similarity",
-        "Median rank of the second relevant document",
+        "Token count of the answer divided by the number of retrieved chunks",
+        "The geometric mean of cosine similarity across all retrieved chunks",
+        "Median rank of the second relevant document across queries",
         "The mean of 1 / position-of-first-relevant-document across queries"
       ],
       "correct": 3,
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "When should you reach for nDCG instead of recall@k?",
       "options": [
-        "When the retriever does not return scores",
-        "When the corpus is small",
-        "Never",
-        "When the gold labels carry graded relevance (e.g. doc A is 3, doc B is 2, doc C is 1) and binary metrics lose information"
+        "When the retriever does not return scores, so rank positions are all that can be rewarded",
+        "When gold labels carry graded relevance (doc A is 3, doc B is 2) and binary metrics lose that",
+        "Never, because recall@k already accounts for how highly each relevant document is ranked",
+        "When the corpus is small enough that every document can be hand labelled as relevant or not"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "nDCG uses graded gains and a position discount; recall flattens everything to binary."
     },
     {
       "stage": "check",
       "question": "What is the difference between faithfulness and answer relevance?",
       "options": [
-        "Faithfulness is a retrieval metric and relevance is a chunker metric",
-        "They are the same metric with two names",
-        "Faithfulness measures precision; relevance measures recall",
-        "Faithfulness asks 'is the answer grounded in the retrieved context'; answer relevance asks 'does the answer address the question'"
+        "Faithfulness is a retrieval metric computed per chunk, and relevance is a chunker metric computed per document",
+        "They are the same metric with two names, because both compare the generated answer with the gold answer text",
+        "Faithfulness measures precision of the retrieved chunks; relevance measures recall of the gold chunks",
+        "Faithfulness asks whether the answer is grounded in the context; relevance asks whether it addresses the question"
       ],
       "correct": 3,
       "explanation": "A faithful but off-topic answer scores high on faithfulness, low on relevance; a relevant but ungrounded answer scores high on relevance, low on faithfulness."
@@ -54,9 +54,9 @@
       "stage": "check",
       "question": "A pipeline shows decent recall@5 but low MRR. Which stage should you investigate first?",
       "options": [
-        "The generator",
-        "The chunker",
-        "The corpus ingestor",
+        "The generator, because it ignores the right chunk once it is retrieved",
+        "The chunker, because it splits the answer so the right chunk ranks low",
+        "The corpus ingestor, because it indexes the right chunk with a stale embedding",
         "The reranker, because the right chunk is in the top-k but not at the top"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What production hazard makes a frozen qrels file dangerous over time?",
       "options": [
-        "The eval suite uses up disk space",
-        "Embedding vectors expire",
-        "The retriever stops working after six months",
-        "Qrels rot: the corpus changes and a doc that was the gold answer last quarter is no longer the right answer; metrics get reported against stale labels"
+        "The eval suite uses up disk space because every run appends a full copy of the qrels to the results log",
+        "Embedding vectors expire after a fixed period, so a frozen qrels file points at vectors that no longer exist",
+        "The retriever stops working after six months because the frozen qrels file locks the index snapshot",
+        "Qrels rot: the corpus changes, so last quarter's gold doc is stale and metrics are reported against old labels"
       ],
       "correct": 3,
       "explanation": "Schedule a quarterly qrels review or your metrics will be measuring the wrong thing as the corpus evolves."

@@ -19,9 +19,9 @@
       "question": "What does \"24-hour turnaround\" actually guarantee in the lesson's framing?",
       "options": [
         "24h is the cache TTL",
-        "The provider promises to return within 24 hours, with typical P50 around 2-6 hours",
-        "The batch always takes 24 hours",
-        "Only batches under 1k requests qualify"
+        "The provider promises return within 24 hours, with typical P50 around 2-6 hours",
+        "The batch always takes exactly 24 hours, so results arrive at the deadline",
+        "Batches under 1k requests qualify, and larger ones get no 24-hour promise"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does stacking batch with cached input change the bill versus synchronous uncached on a shared-system-prompt workload?",
       "options": [
-        "It only helps if the model is on Vertex",
+        "It only helps if the model runs on Vertex, which alone stacks the two",
         "It can drop to roughly 10% of the synchronous-uncached baseline",
         "It increases cost by 50%",
-        "It has no effect because caching is automatic"
+        "It has no effect because caching is already automatic in batch pricing"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What is the output-schema trap across providers?",
       "options": [
-        "All providers use the same OpenAI JSONL format",
-        "Batch file formats differ per provider (OpenAI JSONL, Anthropic JSONL, Vertex BigQuery/GCS), so a portable client needs per-provider adapters",
-        "Vertex requires Parquet only",
-        "JSONL is unsupported by Anthropic"
+        "All providers share the same OpenAI JSONL format, but results arrive in a different order",
+        "Batch file formats differ per provider, so a portable client needs per-provider adapters",
+        "Vertex requires Parquet input only, and rejects JSONL files from every other client",
+        "JSONL is unsupported by Anthropic, whose batch API accepts zipped CSV uploads instead"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Per the lesson, what is the simplest decision rule for triaging a workload to batch?",
       "options": [
-        "If the prompt is under 1k tokens, batch it",
-        "If the user wouldn't notice a 24-hour delivery, always batch (and stack caching)",
-        "Batch only when the gateway requires it",
-        "If it uses tools, batch it"
+        "If the prompt is under 1k tokens, batch it to skip the cache write premium",
+        "If the user wouldn't notice a 24-hour delay, batch it and stack caching",
+        "Batch only when the gateway requires it or the provider is rate limited",
+        "If it uses tools, batch it because tool calls are free inside batch jobs"
       ],
       "correct": 1,
       "explanation": ""

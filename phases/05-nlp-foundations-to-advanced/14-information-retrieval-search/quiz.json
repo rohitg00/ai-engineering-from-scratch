@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does BM25 score a document on?",
       "options": [
-        "Term frequency, IDF, and document-length-normalized presence of query terms",
-        "Edit distance to the query",
-        "Embedding cosine to the query",
-        "PageRank over the corpus"
+        "Term frequency, IDF, and document-length normalization",
+        "Edit distance between the query and each document title",
+        "Embedding cosine between the query and document vectors",
+        "PageRank computed over the hyperlink graph of the corpus"
       ],
       "correct": 0,
       "explanation": "BM25 weighs TF saturation, IDF, and length normalization to score lexical matches."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is the main weakness of dense-only retrieval that BM25 catches?",
       "options": [
-        "Multilingual queries",
-        "Latency",
-        "Exact keyword and identifier matches (product codes, error strings, named entities) that semantic embeddings can miss",
-        "Long documents"
+        "Multilingual queries, where BM25 aligns terms across languages",
+        "Latency on large indexes, since inverted lists are cheaper",
+        "Exact keyword and identifier matches that embeddings can miss",
+        "Long documents, where BM25 ranks every short passage lower"
       ],
       "correct": 2,
       "explanation": "Dense embeddings can blur identifiers and exact strings; BM25 nails them."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does Reciprocal Rank Fusion (RRF) ignore raw scores from each retriever?",
       "options": [
-        "BM25 and dense scores live in different scales; using only rank positions makes the fusion robust to calibration",
-        "Speeds up sorting",
-        "RRF requires probabilities",
-        "Raw scores are illegal to use"
+        "BM25 and dense scores use different scales, so ranks are more robust",
+        "Raw scores are illegal to use under most search engine API terms",
+        "It speeds up sorting, since integer ranks compare faster than floats",
+        "RRF requires each retriever to output calibrated probabilities first"
       ],
       "correct": 0,
       "explanation": "RRF uses 1/(k + rank), so the two scoring systems' scales do not have to match."
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "Why run a cross-encoder reranker only on the top-30 fused results?",
       "options": [
-        "Cross-encoders are slow per pair; amortizing them on a small candidate pool gives high accuracy with acceptable latency",
-        "Rerankers reduce recall",
-        "Cross-encoders are required at every step",
+        "Cross-encoders are slow per pair, so a small pool limits latency",
+        "Rerankers reduce recall on any candidate beyond the top thirty",
+        "Cross-encoders are required at every step of the retrieval stage",
         "Top-30 is required by FAISS"
       ],
       "correct": 0,
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Which metric is most important to optimize for RAG retrievers?",
       "options": [
-        "Throughput",
-        "Recall@k, since the reader cannot answer if the correct passage is missing from the top-k",
-        "BLEU",
-        "Latency"
+        "Throughput in queries per second under peak production load",
+        "Recall@k, since a missing passage means the reader cannot answer",
+        "BLEU between the retrieved passages and the reference answer",
+        "Latency of the retriever at the 99th percentile of requests"
       ],
       "correct": 1,
       "explanation": "If the right passage is not in the retrieved top-k, the reader is guaranteed to fail."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Where do most production RAG failures originate, per 2026 industry experience?",
       "options": [
-        "Ingestion and chunking, not the model; bad context defeats good readers",
-        "Prompt verbosity",
-        "Reranker tuning",
-        "The LLM choice"
+        "Ingestion and chunking, where bad context defeats a good reader",
+        "Prompt verbosity, where long system prompts crowd out context",
+        "Reranker tuning, where a wrong threshold drops good passages",
+        "The LLM choice, where a weaker model misreads good passages"
       ],
       "correct": 0,
       "explanation": "Roughly 80% of RAG failures trace to chunking and ingestion quality, not the generative model."
@@ -78,22 +78,22 @@
       "stage": "post",
       "question": "What is the 'parent-doc' retrieval pattern?",
       "options": [
-        "Pick the longest document",
-        "Use parent doc embeddings only",
-        "Retrieve small child chunks for precision, then expand to the parent block when multiple children from the same parent appear, preserving context",
-        "Embed only parent documents"
+        "Match small child chunks, then return the larger parent block",
+        "Use parent doc embeddings, skipping the child chunks",
+        "Pick the longest document among the top retrieved matches",
+        "Embed only parent documents, then split them after search"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Child-level retrieval is precise; expanding to the parent preserves the surrounding context the reader needs."
     },
     {
       "stage": "post",
       "question": "When should you ship three-way retrieval (BM25 + dense + SPLADE)?",
       "options": [
-        "Always",
-        "When infrastructure supports learned-sparse indexes and queries mix proper nouns with semantic intent",
-        "Only on under 1000 documents",
-        "Only for English-only corpora"
+        "Always, since three retrievers beat two on every corpus",
+        "When sparse indexes are supported and queries mix names with meaning",
+        "On corpora under 1000 documents, where indexing is cheap",
+        "For English corpora, since SPLADE needs an English vocabulary"
       ],
       "correct": 1,
       "explanation": "Three-way retrieval outperforms two-way in 2026 benchmarks for mixed lexical-semantic queries, given SPLADE infrastructure."

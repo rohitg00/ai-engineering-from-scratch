@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What single question does the verification gate answer?",
       "options": [
-        "Is this task actually complete? (reading scope, rule, feedback, and diff artifacts)",
-        "Is the prompt optimal?",
-        "Is the model fast?",
-        "Is the token budget healthy?"
+        "Is this task actually complete? (scope, rule, feedback, diff)",
+        "Is the prompt optimal? (wording, length, few-shot examples)",
+        "Is the model fast? (latency, throughput, cold starts)",
+        "Is the token budget healthy? (spend, limits, headroom)"
       ],
       "correct": 0,
       "explanation": "The gate is a deterministic function over workbench artifacts producing a pass/fail verdict."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why must the gate be deterministic?",
       "options": [
-        "The same artifact set must produce the same verdict every time; LLM judges belong in the reviewer (qualitative), not the gate (status)",
-        "Providers require it",
-        "Determinism is free",
-        "It saves money"
+        "The same artifacts must give the same verdict every time; LLM judges belong in the reviewer, not the gate",
+        "Providers require it, and reject any gate whose verdict changes between two calls on the same input",
+        "Determinism is free, since a deterministic gate costs nothing to run or to keep up to date",
+        "It saves money, because a gate that makes no model calls adds no token cost to a run or review"
       ],
       "correct": 0,
       "explanation": "Mixing model judgment into the gate collapses the deterministic/qualitative split."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What is the gate's override discipline?",
       "options": [
-        "Block-severity findings can only be overridden by a human with a recorded override_reason and overridden_by user id in a signed audit log",
-        "Overrides are forbidden",
-        "Anyone can override silently",
-        "Override requires a manager email"
+        "Only a human can override a block, with override_reason and overridden_by in a signed audit log",
+        "Overrides are forbidden, so a blocked task stays blocked until its findings are fixed in code",
+        "Anyone on the team can override silently by setting a flag, and no record of it is kept",
+        "Override requires a manager email approval, which the agent attaches to the commit message"
       ],
       "correct": 0,
       "explanation": "Signed overrides land in outputs/verification/overrides.jsonl; agent cannot self-override."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the Hybrid Norm pairing the lesson cites?",
       "options": [
-        "GPU and CPU split",
+        "GPU and CPU split, with the gate running on CPU and the reviewer model on a GPU host",
         "Hot/cold prompts",
-        "Verifiable rewards (tests, schemas, exit codes) answer 'did it solve the problem?'; LLM rubrics answer 'is it readable, secure, on-style?'",
-        "Cache vs no-cache"
+        "Verifiable rewards (tests, exit codes) ask 'did it solve it?'; LLM rubrics ask 'is it readable?'",
+        "Cache vs no-cache, where the gate reads fresh artifacts and the reviewer reads cached ones"
       ],
       "correct": 2,
       "explanation": "Anthropic 2026 guidance: gate runs the first class; reviewer (Lesson 39) runs the second."
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "How does defense-in-depth layer the gates?",
       "options": [
-        "Pre-commit hook -> CI status check -> pre-tool authz hook -> pre-merge gate; each layer is deterministic so failure in one is caught by the next",
-        "Single gate at merge time",
-        "Only a chat reminder",
-        "Only IDE warnings"
+        "IDE warnings that the human reviewer sees while reading the diff before the merge",
+        "Pre-commit hook, CI check, pre-tool authz hook, pre-merge gate; each layer is deterministic",
+        "A single gate at merge time, run by the reviewer agent once the diff is final and tests pass",
+        "A chat reminder that tells the agent to run its own checks before it finishes a task"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Multiple non-bypassable layers catch what a single layer would miss."
     },
     {
       "stage": "post",
       "question": "What does a coverage_floor check protect against?",
       "options": [
-        "Hot-path latency",
-        "Agents quietly deleting tests that fail; the gate fails if measured coverage drops below the floor or last merge by more than 1 percentage point",
-        "Cold starts",
-        "Outdated lockfiles"
+        "Hot-path latency regressions that slow the agent loop after a code change lands",
+        "Agents deleting failing tests; the gate fails if coverage falls below the floor",
+        "Cold starts of the runner that make the first command of a session slow to run",
+        "Outdated lockfiles that let the agent install package versions nobody has reviewed"
       ],
       "correct": 1,
       "explanation": "Without a floor, agents can silently lower coverage to keep the verdict green."
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "When should --strict mode promote every warn to block?",
       "options": [
-        "Always",
-        "Never",
-        "Only on Sundays",
-        "Release branches, ship-blocking PRs, post-incident triage; not the daily default because strict-on-everything corrodes flow"
+        "Never, since promoting warns hides the findings that the daily default surfaces",
+        "On Sundays, when the team has time to triage every finding in the backlog",
+        "Release branches, ship-blocking PRs, and post-incident triage; strict everywhere corrodes flow",
+        "Whenever any warn appears, since a warn that cannot block a merge is ignored by the agent and the team"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "--strict is opt-in by branch; reserve for high-stakes moments."
     }
   ]

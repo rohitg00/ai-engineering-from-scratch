@@ -80,7 +80,15 @@ Then:
 
 Quizzes: keep the distractors comparable in length to the correct option, and
 spread the correct answers across positions. `python3 scripts/check_quiz_bias.py --check`
-and `python3 scripts/debias_quizzes.py --check` gate both in CI.
+fails when the correct option is strictly the longest and beats the next-longest
+option by at least max(10 characters, 20%) of visible text (code ticks and
+emphasis stripped). Ties pass, and questions whose options are all code, numbers,
+or formulas are exempt. Older questions are listed in
+`scripts/quiz_bias_baseline.json`; a new or reworded question must pass. After you
+fix a listed question, run `python3 scripts/check_quiz_bias.py --update-baseline`.
+`scripts/rebalance_quiz_lengths.py` exports flagged questions and applies reviewed
+rewrites. Edit option text first, then run `python3 scripts/debias_quizzes.py`;
+`python3 scripts/debias_quizzes.py --check` gates the positions in CI.
 
 Math: write formulas as LaTeX (`$...$` inline, `$$...$$` for a block) outside
 code. `python3 scripts/find_plain_math.py --phase NN --list` reports plain-text

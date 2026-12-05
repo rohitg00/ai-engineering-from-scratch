@@ -901,7 +901,7 @@ Les leçons 31 à 46 constituent le [parcours d’ingénierie assistée par des 
 | 19 | [Politique de mise à l’échelle responsable d’Anthropic v3.0](../../phases/15-autonomous-systems/19-anthropic-rsp/) | Apprendre | Python, TypeScript |
 | 20 | [Cadre de préparation d’OpenAI et FSF de DeepMind](../../phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf/) | Apprendre | Python, TypeScript |
 | 21 | [Horizons temporels METR et évaluation externe](../../phases/15-autonomous-systems/21-metr-external-evaluation/) | Apprendre | Python, TypeScript, Julia |
-| 22 | [CAIS, CAISI et risques à l’échelle de la société](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Apprendre | Python, TypeScript |
+| 22 | [CAIS, CAISSI et risques à l’échelle de la société](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Apprendre | Python, TypeScript |
 
 </details>
 

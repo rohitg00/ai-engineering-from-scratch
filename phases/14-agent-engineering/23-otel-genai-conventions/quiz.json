@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "When does an invoke_agent span use kind CLIENT vs INTERNAL?",
       "options": [
-        "Always INTERNAL",
-        "CLIENT for HTTPS only",
-        "Always CLIENT",
-        "CLIENT for remote agent services (OpenAI Assistants, Bedrock Agents); INTERNAL for in-process frameworks (LangChain, CrewAI, local ReAct)"
+        "CLIENT for HTTPS requests, and INTERNAL for every other transport, including gRPC calls and stdio pipes",
+        "CLIENT for remote agent services such as Bedrock Agents; INTERNAL for in-process frameworks such as CrewAI",
+        "Always CLIENT, because every invocation counts as a call across some service boundary",
+        "INTERNAL, because the span is created inside the caller's own process and so stays local to that process"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Remote agent calls are CLIENT; in-process agent runs are INTERNAL."
     },
     {
       "stage": "check",
       "question": "What is the default rule for content capture (inputs and outputs)?",
       "options": [
-        "Capture everything by default",
-        "Instrumentations SHOULD NOT capture by default; capture is opt-in via gen_ai.* attributes",
-        "Capture only on errors",
-        "Capture only output, never input"
+        "Capture everything by default; opt out through a config flag",
+        "Instrumentations SHOULD NOT capture by default; capture is opt-in",
+        "Capture on errors, and drop inputs and outputs otherwise",
+        "Capture only output, never input, and keep it on the span"
       ],
       "correct": 1,
       "explanation": "Default-off content capture protects PII and secrets; opt-in is explicit."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does the lesson recommend for storing prompt content in production?",
       "options": [
-        "Store content externally (S3, log store) and record reference IDs on the span instead",
-        "Capture full prompts on every span as plain text",
-        "Encrypt prompts in span attributes",
-        "Never store any content"
+        "Store content externally (S3, log store) and keep reference IDs on the span",
+        "Capture full prompts on every span as plain text so replay is possible",
+        "Encrypt prompts in span attributes with a key held by the collector service",
+        "Never store any content; keep just latency and token counts on each span"
       ],
       "correct": 0,
       "explanation": "External storage with pointer IDs avoids PII leaking into traces that ops can read."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "How do you opt into the experimental stable preview of GenAI conventions?",
       "options": [
-        "Pay for a license",
-        "Edit the OTel collector config",
+        "Pay for a license from the OpenTelemetry steering committee",
+        "Edit the OTel collector config to enable the gen_ai pipeline",
         "Set OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental",
-        "Rebuild the SDK from source"
+        "Rebuild the SDK from source with the gen_ai build tag enabled"
       ],
       "correct": 2,
       "explanation": "The env var pins the experimental conventions so attributes are not silently renamed."

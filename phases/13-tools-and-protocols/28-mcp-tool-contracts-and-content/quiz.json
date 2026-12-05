@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "A tool publishes an outputSchema with type array. Which structuredContent value is valid?",
       "options": [
-        "Any JSON value because outputSchema is only documentation",
+        "Any JSON value because outputSchema is advisory documentation",
         "Only an object because MCP structured results are object-only",
         "An array whose items satisfy the published schema",
         "A text block without structuredContent"
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "A tools/list result contains nextCursor as an empty string. What should the client do?",
       "options": [
-        "Treat the empty string as the end of pagination",
+        "Treat the empty string as the end of pagination and stop requesting",
         "Send another list request with the exact empty string cursor",
-        "Replace it with cursor zero",
-        "Decode it to discover the next page number"
+        "Replace it with cursor zero and request the first page again",
+        "Decode it as base64 to discover the next page number to request"
       ],
       "correct": 1,
       "explanation": "Cursor values are opaque. An empty string is a valid non-null cursor and must be sent back exactly."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the main difference between a resource_link block and an embedded resource block?",
       "options": [
-        "A resource link points to data fetched later, while an embedded resource carries data now",
-        "A resource link is automatically authorized forever",
-        "An embedded resource must also appear in resources/list",
-        "Only resource links can include a URI"
+        "A resource link points to data fetched later; an embedded resource carries it now",
+        "A resource link is automatically authorized forever, but an embedded one expires",
+        "An embedded resource must also appear in resources/list, while a link may not",
+        "Only resource links can include a URI, while embedded resources cannot name one"
       ],
       "correct": 0,
       "explanation": "A link defers retrieval and needs authorization when followed. An embedded resource places the data in the current result."

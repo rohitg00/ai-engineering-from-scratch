@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "What does an n-gram language model estimate?",
       "options": [
-        "Document embeddings",
-        "Edit distance between words",
-        "P(next word | previous n-1 words) from count statistics",
+        "Document embeddings from co-occurrence counts",
+        "Edit distance between neighboring words in text",
+        "P(next word | previous n-1 words) from counts",
         "P(label | document)"
       ],
       "correct": 2,
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What problem does smoothing solve in n-gram models?",
       "options": [
-        "Numerical precision",
-        "Zero-probability assignment to n-grams unseen in training, which collapses sentence likelihoods to zero",
-        "Memory usage",
-        "Tokenization mismatch"
+        "Numerical precision loss in the counting of long n-grams",
+        "Unseen n-grams get zero probability, zeroing whole sentences",
+        "Memory usage of the count tables on very large vocabularies",
+        "Tokenization mismatch between the training and test corpora"
       ],
       "correct": 1,
       "explanation": "Smoothing reallocates probability mass so unseen n-grams get non-zero probability."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What insight makes Kneser-Ney smoothing better than naive absolute discounting?",
       "options": [
-        "It uses bigger n",
-        "It uses TF-IDF",
-        "It uses gradient descent",
-        "It estimates the lower-order distribution with continuation probability (number of distinct contexts a word appears in) instead of raw frequency"
+        "It uses a bigger n so that rarer contexts are covered better",
+        "It uses TF-IDF weights to rank which n-grams to keep or prune",
+        "It uses gradient descent to fit the discount per n-gram order",
+        "It scores lower orders by distinct contexts, not raw frequency"
       ],
       "correct": 3,
       "explanation": "Continuation probability gives credit for context diversity, not just raw count."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does perplexity measure?",
       "options": [
-        "Number of distinct n-grams",
-        "exp of the average negative log-likelihood per token on a held-out test set; lower is better",
-        "Cross-entropy of labels",
-        "Throughput of generation"
+        "Number of distinct n-grams observed in the held-out corpus",
+        "exp of the mean negative log-likelihood per held-out token",
+        "Cross-entropy of labels over the held-out classification set",
+        "Throughput of generation in tokens per second on one GPU"
       ],
       "correct": 1,
       "explanation": "Perplexity = exp(- mean log P); lower means the model is less surprised by the test text."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why must train and test sets use identical tokenization when comparing perplexity numbers?",
       "options": [
-        "To avoid OOV",
-        "Perplexity depends on the tokenization scheme; mismatched tokenizers produce noncomparable scores",
-        "Required by gradient descent",
-        "To control batch size"
+        "To avoid OOV tokens that appear in the test set but not training",
+        "Perplexity depends on tokenization, so mismatches are noncomparable",
+        "Required by gradient descent for the optimizer to converge reliably",
+        "To control the batch size that is used when evaluating both splits"
       ],
       "correct": 1,
       "explanation": "Different tokenizations change the token count and likelihood, making perplexity values incomparable."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why do generated trigram-LM sentences feel locally fluent but globally incoherent?",
       "options": [
-        "Local trigram context guides each next word but the model has no long-range memory beyond n-1 tokens",
-        "They drop punctuation",
-        "They use Laplace smoothing",
-        "Beam search fails"
+        "Local trigram context guides each word, but memory stops at n-1 tokens",
+        "They drop punctuation, so sentence boundaries blur",
+        "They use Laplace smoothing that spreads mass onto random words",
+        "Beam search fails because trigram scores are too flat to rank paths"
       ],
       "correct": 0,
       "explanation": "Conditioning only on the last n-1 tokens makes long-range coherence accidental."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Where do n-gram models still ship in production in 2026?",
       "options": [
-        "Multilingual translation",
-        "Summarization",
-        "Open-domain chatbots",
-        "Latency-critical paths like speech recognition rescoring and on-device autocomplete via libraries such as KenLM"
+        "Multilingual translation, where count tables handle word reordering well",
+        "Summarization of long documents, using count-based sentence scoring",
+        "Open-domain chatbots, where trigram counts yield fluent open replies",
+        "Latency-critical paths such as ASR rescoring and on-device autocomplete"
       ],
       "correct": 3,
       "explanation": "KenLM-style n-gram models still serve as fast on-device or rescoring components."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "Why is computing an n-gram baseline before declaring a neural LM 'good' still recommended?",
       "options": [
-        "It speeds up training",
-        "Required by ROUGE",
-        "It removes OOV",
-        "If a transformer LM does not beat a tuned Kneser-Ney baseline by a wide margin on the same tokenization, something is off in the training pipeline"
+        "It speeds up training because its counts initialize the neural weights",
+        "Required by ROUGE, since the metric is defined against n-gram models",
+        "It removes OOV tokens from the neural model's test data before scoring",
+        "If a transformer LM barely beats tuned Kneser-Ney, the pipeline is off"
       ],
       "correct": 3,
       "explanation": "KN baselines are surprisingly strong; a neural LM should win by a large margin or you have a bug."

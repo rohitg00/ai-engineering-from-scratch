@@ -7,7 +7,7 @@
       "question": "What three files form the smallest useful workbench?",
       "options": [
         "model.py, prompts.py, tools.py",
-        "Dockerfile, Makefile, .gitignore",
+        "Dockerfile (image), Makefile (build), .gitignore (excluded paths)",
         "AGENTS.md (router), agent_state.json (state), task_board.json (queue)",
         "README.md, CHANGELOG.md, LICENSE"
       ],
@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "What is the lesson's framing of AGENTS.md?",
       "options": [
-        "A secret kept out of the repo",
-        "A pure prompt-cache key",
-        "A short router that points at deeper docs and the state and board",
+        "A secret kept out of the repo and loaded from the CI vault",
+        "A pure prompt-cache key that the provider reads to reuse a prompt",
+        "A short router pointing at deeper docs, state, and the board",
         "A 3000-line onboarding manual"
       ],
       "correct": 2,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does Augment Code's data say about a good AGENTS.md?",
       "options": [
-        "A good AGENTS.md gives a quality jump equivalent to upgrading from Haiku to Opus; a bad one is worse than no file",
-        "Length always helps",
-        "Only Claude reads it",
-        "It has no measurable effect"
+        "A good AGENTS.md is like upgrading Haiku to Opus; a bad one is worse than none",
+        "Length helps, because every extra instruction raises the agent's score",
+        "Only Claude reads it, since other coding agents ignore the file entirely",
+        "It has no measurable effect on resolve rate in the data they studied"
       ],
       "correct": 0,
       "explanation": "Augment Code's measurement: best files are model-upgrade-shaped, worst are worse than nothing."
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "Why does the lesson recommend file-backed state over chat-history state?",
       "options": [
-        "Files are smaller",
-        "Disk is cheaper",
-        "Chat history is volatile; the file survives session death, conversation trimming, and tool resets",
+        "Files are smaller than chat history, so each checkpoint costs fewer tokens to load",
+        "Disk is cheaper than model context, so storing state in files cuts the monthly bill",
+        "Chat history is volatile; the file survives session death, trimming, and tool resets",
         "It is required by SOC 2"
       ],
       "correct": 2,
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does the lesson say happens when conflicting instructions land in AGENTS.md?",
       "options": [
-        "Cost rises slightly",
-        "Nothing",
-        "Latency drops",
-        "Conflicting instructions silently drop the agent from interactive to greedy mode (AMBIG-SWE: 48.8% to 28% resolve rate)"
+        "Cost rises slightly, because the agent re-reads both conflicting rules each turn",
+        "Nothing; the model picks the first rule and ignores the rest without any quality loss",
+        "Latency drops, because the agent skips its planning step when two rules disagree",
+        "Conflicts push the agent from interactive to greedy mode (AMBIG-SWE: 48.8% to 28% resolve)"
       ],
       "correct": 3,
       "explanation": "AMBIG-SWE measured a large resolve-rate drop when contradictions appear; number priorities instead."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does the lesson recommend cross-tool symlinks like CLAUDE.md -> AGENTS.md?",
       "options": [
-        "To satisfy MIT",
-        "To pass auditing",
-        "So a single source of truth fans out to every coding agent without forking",
-        "To save bytes"
+        "To satisfy MIT license terms that require one shared file name across tools",
+        "To pass auditing, since reviewers check for the symlink in every repo",
+        "So one source of truth fans out to every coding agent without forking",
+        "To save bytes, since a symlink is smaller than a duplicated file on disk"
       ],
       "correct": 2,
       "explanation": "Symlinks (or Nx-style generators) keep one canonical source across Claude Code, Codex, Cursor, Copilot, etc."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What pattern do nested AGENTS.md files follow?",
       "options": [
-        "Only the root file is read",
-        "Walk from the working file toward the repo root, concatenate every AGENTS.md found on the way (nearest wins; sub-directories extend root)",
-        "Random selection",
-        "Alphabetical merge"
+        "Only the root file is read, and nested AGENTS.md files are ignored by every coding agent tool",
+        "Walk from the working file up to the repo root, concatenating every AGENTS.md on the way (nearest wins)",
+        "Random selection of a single AGENTS.md file from the repo, chosen anew when each session starts",
+        "Alphabetical merge of every AGENTS.md in the repo, with later file names winning conflicts"
       ],
       "correct": 1,
       "explanation": "OpenAI ships 88 AGENTS.md files across its main repo; tools concatenate nearest-up-tree."

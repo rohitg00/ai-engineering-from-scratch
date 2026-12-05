@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What 2025 event changes the default away from TGI for new projects?",
       "options": [
-        "TGI entered maintenance mode on December 11, 2025 — only bug fixes going forward",
-        "TGI dropped CUDA support",
-        "TGI raised prices",
-        "TGI was acquired by Anthropic"
+        "TGI entered maintenance mode on December 11, 2025, so only bug fixes follow",
+        "TGI dropped CUDA support in its 2025 release and now targets ROCm accelerators",
+        "TGI raised prices after Hugging Face moved the server to a paid license in 2025",
+        "TGI was acquired by Anthropic in 2025 and folded into its inference stack"
       ],
       "correct": 0,
       "explanation": ""
@@ -32,7 +32,7 @@
       "options": [
         "CPU only (no accelerator)",
         "AMD MI300X",
-        "NVIDIA Hopper",
+        "NVIDIA Hopper GPUs with HBM3 memory",
         "Apple M4"
       ],
       "correct": 0,
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What dev-to-prod pipeline does the lesson recommend on the same GGUF or HF weights?",
       "options": [
-        "TGI everywhere",
-        "Ollama in dev and Ollama in prod",
-        "Ollama in dev, llama.cpp in staging, vLLM (or SGLang for prefix-heavy) in prod",
-        "Only TRT-LLM, top to bottom"
+        "TGI in dev, staging and prod, on one shared container image",
+        "Ollama in dev and prod, scaled out behind one load balancer",
+        "Ollama in dev, llama.cpp in staging, vLLM or SGLang in prod",
+        "Only TRT-LLM in dev, staging and prod, built once per GPU type"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is Ollama discouraged for shared production?",
       "options": [
-        "It cannot load GGUF",
-        "It only runs on Windows",
-        "It is closed source",
-        "Go HTTP serialization adds overhead, concurrency management is simpler than vLLM, and OpenTelemetry support lags"
+        "It cannot load GGUF files; models must be converted to safetensors first",
+        "It only runs on Windows, since its runtime depends on DirectML",
+        "It is closed source, so teams cannot audit the serving path or patch it for production use",
+        "Go HTTP serialization adds overhead, concurrency control is simpler, and OpenTelemetry support lags"
       ],
       "correct": 3,
       "explanation": ""

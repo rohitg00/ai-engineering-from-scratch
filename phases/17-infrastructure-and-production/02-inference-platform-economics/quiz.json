@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "Which three market segments does the lesson use to organize 2026 inference vendors?",
       "options": [
-        "Single-tenant, multi-tenant, on-prem",
-        "Free, paid, enterprise",
-        "Open-source, commercial, hybrid",
+        "Single-tenant clouds, multi-tenant clouds, on-prem clusters",
+        "Free-tier hosts, pay-as-you-go hosts, enterprise contracts",
+        "Open-source engines, commercial engines, hybrid engines",
         "Custom silicon, GPU platforms, API-first marketplaces"
       ],
       "correct": 3,
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "What is Fireworks's notable LoRA pricing differentiator?",
       "options": [
-        "LoRA requests require a separate dedicated GPU contract",
+        "LoRA requests require a separate dedicated GPU contract per adapter",
+        "LoRA-served requests are charged at double the base model's per-token rate",
         "LoRA-served requests are charged at the base model's per-token rate",
-        "LoRA-served requests cost more than base model",
-        "LoRA is not supported at all"
+        "LoRA adapters cannot be served and must be merged into base weights first"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does the lesson argue that custom-engine claims are mostly marketing shade at the platform layer?",
       "options": [
-        "Custom engines never outperform vLLM",
-        "Per-token pricing is the only real differentiator",
-        "vLLM and SGLang represent roughly 80% of production open-source inference, so platform differentiation comes more from DX, attribution, and SLAs than engine",
-        "All custom engines are forks of TensorRT-LLM"
+        "Most custom engines are forks of TensorRT-LLM, so they share the same kernels, limits and bugs",
+        "Per-token price is the main differentiator because every engine delivers identical latency on every GPU",
+        "vLLM and SGLang run about 80% of open-source inference, so DX, SLAs and attribution differentiate more",
+        "Custom engines match vLLM within 1% on every benchmark, so vendors gain nothing from building one"
       ],
       "correct": 2,
       "explanation": ""

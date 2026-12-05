@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is Agno's recommended production deployment shape?",
       "options": [
-        "A long-lived stateful daemon",
-        "A serverless cron worker only",
-        "A stateless session-scoped FastAPI backend; each request starts a fresh agent and session state lives in a DB",
-        "A WebSocket-only server"
+        "A long-lived stateful daemon that keeps each agent and its session in memory between requests",
+        "A serverless cron worker, run on a schedule, that writes agent results to an S3 bucket",
+        "A stateless, session-scoped FastAPI backend; each request starts a fresh agent and state lives in a DB",
+        "A WebSocket-only server that holds one agent per open connection until the socket closes"
       ],
       "correct": 2,
       "explanation": "Stateless FastAPI per request; session state externalized to a DB."
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "What does Mastra's Unified Model Router give?",
       "options": [
-        "A vector DB layer",
-        "A single client surface for thousands of models across many providers",
-        "A graph checkpointer",
-        "A queue for tool calls"
+        "One client surface for thousands of models across many providers",
+        "A vector DB layer for storing and searching agent memory entries",
+        "A graph checkpointer that saves workflow state between steps",
+        "A queue for tool calls that retries failed requests in order"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Mastra's Unified Model Router cites 3,300+ models across 94 providers."
     },
     {
       "stage": "post",
       "question": "When is perf-for-perf's-sake the wrong reason to pick Agno?",
       "options": [
-        "When using Langfuse",
-        "When the workload is one slow agent call per request and overhead is not the bottleneck",
-        "When using Python 3.13",
-        "When deploying to AWS"
+        "When using Langfuse for tracing",
+        "When one slow agent call per request dominates and overhead is not the bottleneck",
+        "When using Python 3.13, because the new interpreter removes the Agno overhead",
+        "When deploying to AWS, because Lambda cold starts hide any framework overhead"
       ],
       "correct": 1,
       "explanation": "2 microseconds matters at chat fan-in scale, not for a single slow call per request."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What licensing surface should you read carefully before forking Mastra?",
       "options": [
-        "There is no license file",
-        "ee/ directories are source-available rather than Apache 2.0 and restrict commercial use",
-        "All of Mastra is GPL",
-        "Mastra requires CLA but no license review"
+        "There is no license file, so the code is unlicensed and cannot be forked",
+        "ee/ directories are source-available, not Apache 2.0, and limit commercial use",
+        "All of Mastra is GPL, so any fork must be released under the GPL as well",
+        "Mastra requires a signed CLA but no license review before you fork it"
       ],
       "correct": 1,
       "explanation": "Mastra is Apache 2.0 except for ee/ which is source-available; check the restrictions before forking."

@@ -5,7 +5,7 @@
     {
       "stage": "pre",
       "question": "What is the useful middle between under- and over-specification?",
-      "options": ["No plan", "A longer request", "A complete implementation script", "An executable contract that fixes invariants and evidence while preserving reversible choices"],
+      "options": ["No plan beyond a one-line goal, so the agent picks the approach and the checks", "A longer request that adds detail until every step of the work is described", "A complete implementation script that lists every file edit and command in order", "An executable contract fixing invariants and evidence, with reversible choices left open"],
       "correct": 3,
       "explanation": "The contract constrains outcomes and risk without scripting every implementation detail."
     },
@@ -19,28 +19,28 @@
     {
       "stage": "check",
       "question": "What is a bounded decision?",
-      "options": ["The agent cannot act", "The agent may choose inside explicit safe limits", "The choice is random", "There is no proof"],
+      "options": ["The agent cannot act without human approval", "The agent may choose inside explicit safe limits", "The choice is random, with no rule behind it", "There is no proof that the choice was correct"],
       "correct": 1,
       "explanation": "Bounds preserve useful judgment while keeping risk controlled."
     },
     {
       "stage": "check",
       "question": "Why pair examples with invariants?",
-      "options": ["They reduce all ambiguity", "Examples prove every universal rule", "They replace outcomes", "Examples reveal intent while invariants state conditions that must always hold"],
+      "options": ["They reduce all ambiguity, since each example removes a possible reading", "Examples prove every universal rule", "They replace outcomes, since an example is a sample of the desired result", "Examples show intent while invariants state conditions that must always hold"],
       "correct": 3,
       "explanation": "Concrete cases and universal constraints serve different roles."
     },
     {
       "stage": "post",
       "question": "What proof matches a user-journey claim?",
-      "options": ["A browser or end-to-end journey observation", "A type annotation", "A local unit test only", "A plan"],
+      "options": ["A browser or end-to-end journey observation", "A type annotation on the page's handler", "A local unit test only, on one function", "A plan describing the journey in order"],
       "correct": 0,
       "explanation": "Proof must operate at the same layer as the claim."
     },
     {
       "stage": "post",
       "question": "Why record rationale for locked decisions?",
-      "options": ["To prevent all change", "To make the file longer", "So later evidence can revise the choice without archaeology", "To hide uncertainty"],
+      "options": ["To prevent all change to the decision once it is locked", "To make the file longer and the plan look more thorough", "So later evidence can revise the choice without archaeology", "To hide uncertainty from the reviewers reading the plan"],
       "correct": 2,
       "explanation": "Traceable reasons let specifications evolve deliberately."
     }

@@ -3,36 +3,36 @@
     {
       "stage": "pre",
       "question": "What does the chain rule in calculus state?",
-      "options": ["Functions can only be differentiated if they are linear", "The derivative of composed functions is the product of their individual derivatives", "The derivative of a sum is the sum of derivatives", "The integral of a product is the product of integrals"],
+      "options": ["Functions can only be differentiated if they are linear in their input", "The derivative of composed functions is the product of their derivatives", "The derivative of a sum is the sum of the separate derivatives", "The integral of a product is the product of the two integrals"],
       "correct": 1,
       "explanation": "For y = f(g(x)), the chain rule says dy/dx = f'(g(x)) * g'(x). You multiply the derivatives at each link in the chain. This is the mathematical basis of backpropagation."
     },
     {
       "stage": "pre",
       "question": "What is a computational graph?",
-      "options": ["A directed graph where nodes are operations and edges carry values forward or gradients backward", "A diagram showing the architecture of a neural network", "A graph database used for storing training data", "A plot of loss vs training steps"],
+      "options": ["A directed graph of operations whose edges carry values and gradients", "A diagram showing the layer-by-layer architecture of a neural network", "A graph database used for storing and querying training data records", "A line plot of training loss against the number of optimizer steps"],
       "correct": 0,
       "explanation": "A computational graph represents the sequence of operations in a computation. Data flows forward through the graph, and gradients flow backward during backpropagation."
     },
     {
       "stage": "post",
       "question": "Why does PyTorch use reverse-mode autodiff (backpropagation) instead of forward-mode?",
-      "options": ["Forward mode cannot handle non-linear functions", "Reverse mode computes all gradients in one backward pass, while forward mode needs one pass per input variable -- neural networks have millions of inputs but one loss output", "Reverse mode is more numerically accurate", "Reverse mode uses less memory"],
+      "options": ["Forward mode cannot differentiate non-linear functions", "Reverse mode gets every gradient in one backward pass; forward mode needs one pass per input", "Reverse mode is more numerically accurate", "Reverse mode uses less memory since it does not store any intermediate activations"],
       "correct": 1,
       "explanation": "Neural networks have millions of weight inputs but produce a single scalar loss. Reverse mode needs one backward pass total. Forward mode would need one pass per weight -- millions of passes -- making it impractical."
     },
     {
       "stage": "post",
       "question": "In the Value class autograd engine, why does the backward function use '+=' instead of '=' for accumulating gradients?",
-      "options": ["Because a value used in multiple operations receives gradient contributions from each one, which must be summed", "To average the gradients across multiple samples", "To prevent numerical overflow in the gradients", "Because Python does not support the '=' operator in closures"],
+      "options": ["Because a value used in several operations receives gradients from each, so they must be summed", "To average the gradients over every sample in the mini-batch before each update", "To prevent numerical overflow by clipping each gradient to a fixed maximum value", "Because Python closures cannot rebind a name with '=' after the forward pass"],
       "correct": 0,
       "explanation": "When a value feeds into multiple operations (e.g., x used in both x*y and x+z), its total gradient is the sum of all incoming gradient contributions. Using '=' would overwrite earlier contributions."
     },
     {
       "stage": "post",
       "question": "What is gradient checking and when should you use it?",
-      "options": ["Checking that gradients are below a threshold to prevent exploding gradients", "Comparing autodiff gradients against numerical finite-difference gradients to verify correctness of the backward pass", "Checking that all parameters received non-zero gradients during training", "Monitoring gradient magnitudes during training to detect vanishing gradients"],
-      "correct": 1,
+      "options": ["Monitoring gradient magnitudes across layers during training to detect vanishing gradients", "Checking that every parameter received a non-zero gradient during each training step", "Comparing autodiff gradients to finite-difference estimates to verify the backward pass", "Checking that gradients stay under a set threshold to prevent exploding gradients"],
+      "correct": 2,
       "explanation": "Gradient checking computes numerical derivatives via (f(x+h) - f(x-h)) / 2h and compares them to autodiff gradients. Use it when adding new operations to your autograd engine or debugging training failures."
     }
   ]

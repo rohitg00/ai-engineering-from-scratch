@@ -5,7 +5,7 @@
     {
       "stage": "pre",
       "question": "What does a repeated agent correction reveal?",
-      "options": ["A missing or weak control in the work system", "A reason to skip tests", "A need for more chat history", "Only a weak model"],
+      "options": ["A missing or weak control in the work system", "A reason to skip tests on the next run", "A need for more chat history in the prompt", "Only a weak model that should be swapped out"],
       "correct": 0,
       "explanation": "Corrections are observations about missing tests, boundaries, examples, tools, or decisions."
     },
@@ -19,28 +19,28 @@
     {
       "stage": "check",
       "question": "Why find the root cause before writing a rule?",
-      "options": ["It removes the need for evidence", "Rules require citations", "It avoids all complexity", "Symptoms can arise from different missing controls"],
+      "options": ["It removes the need for evidence behind the rule", "Rules require citations to a prior incident report", "It avoids all complexity in the rule set it builds", "Symptoms can arise from different missing controls"],
       "correct": 3,
       "explanation": "A symptom-only rule fails when the same cause appears in a different form."
     },
     {
       "stage": "check",
       "question": "When does a one-off correction justify a permanent control?",
-      "options": ["Always", "Never", "When recurrence or consequence justifies lasting complexity", "Only after release"],
-      "correct": 2,
+      "options": ["After release, once the change has shipped to users", "Never, because a one-off fix does not belong in a rule set", "Whenever it comes up, because every correction deserves its own permanent rule", "When recurrence or consequence justifies lasting complexity"],
+      "correct": 3,
       "explanation": "The ratchet should preserve meaningful judgment without accumulating every preference."
     },
     {
       "stage": "post",
       "question": "Why fingerprint promoted controls?",
-      "options": ["To hide ownership", "For visual design", "To replace verification", "To collapse repeated lessons without losing distinct causes"],
+      "options": ["To hide who owns each control from the rest of the team", "For visual design of the rule file in the repo viewer", "To replace verification with a hash match on the rule text", "To collapse repeated lessons without losing distinct causes"],
       "correct": 3,
       "explanation": "Stable identity prevents the same control from being added repeatedly."
     },
     {
       "stage": "post",
       "question": "Why does every control need a retirement check?",
-      "options": ["Controls can become stale, contradictory, or superseded", "Agents dislike instructions", "Tests cannot persist", "All rules expire daily"],
+      "options": ["Controls can become stale, contradictory, or superseded", "Agents dislike instructions that stay in the prompt", "Tests cannot persist between sessions of the agent", "All rules expire daily, so none can be kept for long"],
       "correct": 0,
       "explanation": "The work system should remain minimal and current, not merely accumulate policy."
     }

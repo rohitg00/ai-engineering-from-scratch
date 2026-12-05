@@ -1,14 +1,14 @@
 [
   {
     "question": "What problem do embeddings solve that keyword search cannot?",
-    "options": ["Embeddings use less storage", "Embeddings capture semantic meaning, matching 'payment didn't go through' with 'charge was declined' even though they share no words", "Embeddings are faster", "Embeddings work offline"],
-    "correct": 1,
+    "options": ["Embeddings work offline, while keyword search needs a live network connection to a server", "Embeddings use less storage than an inverted keyword index built over the same documents", "Embeddings are faster than keyword search because lookups need no index structure at all", "They capture meaning, matching 'payment didn't go through' to 'charge was declined' without shared words"],
+    "correct": 3,
     "explanation": "Keyword search treats words as independent symbols. Embeddings map text to high-dimensional vectors where semantic similarity = geometric proximity. Texts with the same meaning cluster together regardless of word choice.",
     "stage": "pre"
   },
   {
     "question": "What does cosine similarity measure between two embedding vectors?",
-    "options": ["The angle between the vectors, indicating how similar their directions are regardless of magnitude", "The Euclidean distance", "The sum of their components", "The number of matching dimensions"],
+    "options": ["The angle between the vectors, so direction matters but magnitude does not", "The Euclidean distance between the endpoints of the two vectors in the space", "The sum of their components after normalizing each vector to unit length", "The number of dimensions in which the two vectors hold exactly the same value"],
     "correct": 0,
     "explanation": "Cosine similarity = dot(A,B) / (|A|*|B|). It ranges from -1 (opposite) to 1 (identical direction). Two texts with the same meaning will have vectors pointing in nearly the same direction, giving cosine similarity near 1.",
     "stage": "pre"
@@ -22,14 +22,14 @@
   },
   {
     "question": "Why should you evaluate embedding quality using retrieval benchmarks rather than just inspecting similarity scores?",
-    "options": ["Similarity scores don't use cosine distance", "Retrieval benchmarks are faster", "Similarity scores are always wrong", "Absolute similarity values vary by model; what matters is whether relevant documents rank higher than irrelevant ones (precision@k, recall)"],
+    "options": ["Similarity scores don't use cosine distance, so values cannot be compared across different models", "Retrieval benchmarks are faster to compute than checking pairwise similarity scores by hand", "Similarity scores are always wrong because embedding models add random noise to each vector", "Absolute scores vary by model; what matters is whether relevant documents outrank irrelevant ones"],
     "correct": 3,
     "explanation": "A cosine similarity of 0.85 might mean 'very similar' for one model and 'somewhat similar' for another. Retrieval metrics (precision@k, recall) measure what actually matters: does the right document come back?",
     "stage": "post"
   },
   {
     "question": "When would you use a local/open-source embedding model instead of an API-based one?",
-    "options": ["When you need data privacy, offline operation, lower cost at scale, or domain-specific fine-tuning", "API models don't support batching", "Local models produce higher quality embeddings", "Local models are always better"],
+    "options": ["When you need privacy, offline use, lower cost at scale, or domain-specific fine-tuning", "API models don't support batching, so large corpora take far too long to embed in one pass", "Local models produce higher quality embeddings than hosted API models on public benchmarks", "Local models are always better, whatever the task, budget, or hardware you have"],
     "correct": 0,
     "explanation": "API embeddings (OpenAI, Cohere) are easy but send your data externally. Local models (BGE, E5, Nomic) keep data private, eliminate per-call costs at scale, and can be fine-tuned on domain-specific data.",
     "stage": "post"

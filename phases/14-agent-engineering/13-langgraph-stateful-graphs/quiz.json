@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does LangGraph treat as the core unit of the agent?",
       "options": [
-        "A vector index",
-        "A state machine with typed state, function nodes, and conditional edges",
-        "A single tool registry",
-        "A free-form LLM call"
+        "A vector index of past messages used to retrieve prior context",
+        "A state machine of typed state, function nodes, and conditional edges",
+        "A single tool registry that the model calls from one flat list",
+        "A free-form LLM call wrapped in a retry loop with a fixed timeout"
       ],
       "correct": 1,
       "explanation": "LangGraph models the agent as a state graph: nodes are pure functions, edges are transitions, state is typed and immutable."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Which problem does durable execution solve?",
       "options": [
-        "Reducing inference cost",
-        "Generating embeddings faster",
-        "Resuming a 40-step run from step 38 when it fails, with exact state, instead of starting over",
-        "Translating between providers"
+        "Reducing inference cost by caching repeated model calls across separate runs",
+        "Generating embeddings faster by batching document chunks across parallel workers",
+        "Resuming a 40-step run from step 38 after it fails, with exact state, not restarting",
+        "Translating between providers by normalizing tool schemas and message formats"
       ],
       "correct": 2,
       "explanation": "Checkpoints after every node let the runtime resume from the last successful step."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why must nodes be deterministic for resume to work cleanly?",
       "options": [
-        "It is required by the GIL",
-        "Determinism reduces token cost",
-        "Resume assumes the same inputs produce the same state update; random seeds, wall-clock, and external APIs must be captured",
-        "Providers require determinism"
+        "It is required by the GIL, which serializes node execution on a single interpreter thread",
+        "Determinism reduces token cost because the provider bills identical prompts once per graph run",
+        "Resume assumes the same inputs give the same state update; seeds, clocks, and APIs must be captured",
+        "Providers require determinism and reject any node whose outputs differ between two calls"
       ],
       "correct": 2,
       "explanation": "If a node depends on uncaptured nondeterminism, resume cannot reconstruct the post-step state."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What is a conditional edge?",
       "options": [
-        "An edge with a TTL",
-        "An edge chosen by a function of state, used to branch the graph",
-        "An edge that runs only on GPUs",
-        "An edge weighted by training loss"
+        "An edge with a TTL that expires if no node reads it in time",
+        "An edge picked by a function of state to branch the graph",
+        "An edge that runs only on GPU workers when the state is large",
+        "An edge weighted by training loss and pruned after each epoch"
       ],
       "correct": 1,
       "explanation": "Conditional edges branch based on state; overusing them makes the graph hard to reason about."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What goes wrong when checkpoints are too small?",
       "options": [
-        "The disk fills up",
-        "The graph cannot reach END",
-        "Tool state and memory writes are not recoverable; full state must serialize",
-        "The model produces shorter answers"
+        "The disk fills up with checkpoints from every single earlier step",
+        "The graph cannot reach END because the final node gets an empty state",
+        "Tool state and memory writes are lost; serialize the full state",
+        "The model produces shorter answers because less history is replayed"
       ],
       "correct": 2,
       "explanation": "Only checkpointing conversation turns leaves tool state and memory writes outside resume's reach."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Where does human-in-the-loop fit into LangGraph's design?",
       "options": [
-        "Pause before a critical node, surface serialized state to a human, accept modifications, resume; the checkpointer makes this cheap",
-        "Only at START and END",
-        "Through a separate provider API",
-        "It requires a fork of the runtime"
+        "Pause before a critical node, surface state to a human, accept edits, then resume from the checkpoint",
+        "Only at START and END, since the graph cannot pause or resume anywhere between those two nodes",
+        "Through a separate provider API that streams approval requests to a human reviewer's device",
+        "It requires a fork of the runtime that patches each node to block on a console input() call"
       ],
       "correct": 0,
       "explanation": "Because state is already serialized between nodes, human review and edit is a natural pause-and-resume pattern."

@@ -12,36 +12,36 @@
     {
       "stage": "check",
       "question": "Why define thresholds before looking at the results?",
-      "options": ["To avoid questions", "To reduce storage", "To prevent moving the decision rule to protect the build", "To guarantee a pass"],
+      "options": ["To avoid questions from stakeholders about the results", "To reduce storage used by the experiment's raw logs", "To prevent moving the decision rule to protect the build", "To guarantee a pass for the build under test review"],
       "correct": 2,
       "explanation": "Precommitted thresholds reduce post-result rationalization."
     },
     {
       "stage": "check",
       "question": "What does a guardrail metric protect?",
-      "options": ["A fixed constraint or unacceptable harm", "Only speed", "A release name", "A visual style"],
+      "options": ["A fixed constraint or unacceptable harm", "Only the speed of the release cycle", "A release name used in the changelog", "A visual style used in the dashboard"],
       "correct": 0,
       "explanation": "Guardrails ensure improvement does not violate safety or policy."
     },
     {
       "stage": "check",
       "question": "What is a counter-metric?",
-      "options": ["An unmeasured opinion", "A measure that catches cost or harm shifted elsewhere", "A second copy of the outcome metric", "A model score"],
+      "options": ["An unmeasured opinion held by a stakeholder in the review", "A measure that catches cost or harm shifted elsewhere", "A second copy of the outcome metric on another dashboard", "A model score computed on a held-out test sample"],
       "correct": 1,
       "explanation": "Local gains can create downstream burden that a counter-metric exposes."
     },
     {
       "stage": "post",
       "question": "Why must a metric name its source and window?",
-      "options": ["For branding", "To replace a threshold", "To avoid users", "For reproducibility and interpretation"],
+      "options": ["For branding on the report cover", "To replace a threshold in the rule", "To avoid users reading the metric", "For reproducibility and interpretation"],
       "correct": 3,
       "explanation": "A number without provenance and time or sample boundaries cannot support a reliable decision."
     },
     {
       "stage": "post",
       "question": "When is offline replay insufficient?",
-      "options": ["When the decision depends on real user behavior or workflow effects", "When tests are fast", "Never", "Always"],
-      "correct": 0,
+      "options": ["Whenever tests exist, because replays cannot stand in for them", "When the decision depends on real user behavior", "When tests are fast and the replay data is clean", "Never, because replays copy live behavior exactly"],
+      "correct": 1,
       "explanation": "Replay is repeatable but cannot fully reproduce trust, coordination, and live behavior."
     }
   ]
