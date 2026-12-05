@@ -24,7 +24,7 @@
         "By allocating KV cache in fixed-size blocks (default 64 tokens) referenced through a per-sequence block table"
       ],
       "correct": 3,
-      "explanation": "vLLM v0.34.0 allocates 64-token blocks by default, or 16-token blocks with the ROCm ROCM_ATTN backend. A sequence takes one more block only when it grows past the blocks it holds."
+      "explanation": "vLLM v0.34.0 allocates 64-token blocks by default, or 16-token blocks with the ROCm ROCM_ATTN backend. A sequence takes another block when the tokens it is about to compute, plus any speculative-decoding lookahead tokens, no longer fit in the blocks it holds."
     },
     {
       "stage": "check",
