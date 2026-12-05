@@ -189,20 +189,22 @@ class TestCheckModeReadOnly(unittest.TestCase):
 
     def setUp(self):
         self.tmpdir = tempfile.mkdtemp()
-        self.quiz_path = os.path.join(self.tmpdir, "quiz.json")
+        self.quiz_path = os.path.join(self.tmpdir, "phases", "testphase", "testquiz", "quiz.json")
+        os.makedirs(os.path.dirname(self.quiz_path), exist_ok=True)
         quiz_data = {
             "lesson": "test",
             "title": "Test Quiz",
             "questions": [
                 {
                     "question": "Test question?",
-                    "options": ["Short", "Brief", "Long correct answer here", "Tiny"],
-                    "correct": 2,
+                    "options": ["Alpha", "Beta", "Gamma", "Delta"],
+                    "correct": 0,
                 }
             ],
         }
         with open(self.quiz_path, "w") as f:
             json.dump(quiz_data, f)
+        self.original_content = open(self.quiz_path, "rb").read()
 
     def tearDown(self):
         import shutil
@@ -210,16 +212,18 @@ class TestCheckModeReadOnly(unittest.TestCase):
 
     def test_check_mode_no_write(self):
         import subprocess
+        import sys
+        script = os.path.abspath(os.path.join(os.path.dirname(__file__), "debias_quizzes.py"))
         result = subprocess.run(
-            ["python3", "debias_quizzes.py", "--check"],
+            [sys.executable, script, "--check", "--fix-lengths"],
             capture_output=True,
             text=True,
-            cwd=os.path.dirname(os.path.abspath(__file__)),
-            env={**os.environ, "QUIZ_GLOB": os.path.join(self.tmpdir, "*.json")},
+            cwd=self.tmpdir,
         )
-        with open(self.quiz_path) as f:
-            data = json.load(f)
-        self.assertEqual(data["questions"][0]["options"][2], "Long correct answer here")
+        self.assertIn("not de-biased", result.stdout + result.stderr)
+        with open(self.quiz_path, "rb") as f:
+            content = f.read()
+        self.assertEqual(content, self.original_content)
 
 
 if __name__ == "__main__":

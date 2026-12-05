@@ -34,7 +34,6 @@ import sys
 QUIZ_GLOB = "phases/*/*/quiz.json"
 
 MIN_LENGTH_RATIO = 1.25
-MAX_TARGET_RATIO = 1.15
 
 ANCHOR = re.compile(
     r"\b(all|none|both|neither)\s+of\s+(the|these)\b"
@@ -125,20 +124,22 @@ def pad_distractors(question):
     if not is_bias:
         return False
     
-    target_len = int(correct_len / MAX_TARGET_RATIO) if correct_len > max_dist_len * MAX_TARGET_RATIO else min(correct_len, int(max_dist_len * MAX_TARGET_RATIO) + 1)
+    target_len = int(correct_len / MIN_LENGTH_RATIO) + 1
     changed = False
     
     for i in range(len(options)):
         if i == correct:
             continue
         opt_str = str(options[i]).strip()
+        if _is_expression_option(opt_str):
+            continue
         current_len = len(opt_str)
         if current_len < target_len * 0.85:
             deficit = target_len - current_len
             suffix = _generate_padding(opt_str, deficit)
             options[i] = opt_str + suffix
             changed = True
-    
+
     return changed
 
 
@@ -151,8 +152,11 @@ def _is_expression_option(option_text):
         r'^[a-zA-Z_]\w*[\(\[]',       # function call or indexing
         r'^[\[\(]',                    # starts with bracket
         r'^[+\-*/<>!=]',               # starts with operator
-        r'\.(train|fit|predict|forward|apply|compute|eval)',  # ML method chain
+        r'[a-zA-Z_]\w*\.(train|fit|predict|forward|apply|compute|eval)',  # ML method chain (receiver-qualified)
+        r'\.(train|fit|predict|forward|apply|compute|eval)',
         r'^(np|torch|tf|jax|pd)\.',    # library prefix
+        r'^[a-zA-Z_]\w*\s*[=<>!]',    # variable compared with operator (x==1)
+        r'^-?\d+(?:\.\d+)?%?$',        # numeric literal
         r'^\{.*\}$',                   # dict literal
         r'^\[.*\]$',                   # list literal
         r'^".*"$',                     # string literal
@@ -299,9 +303,12 @@ def main():
                 elif debias_question(path, q):
                     file_changed = True
                     changed_qs += 1
-                if args.fix_lengths and pad_distractors(q):
-                    file_changed = True
-                    length_fixed_qs += 1
+                if args.fix_lengths:
+                    was_biased = is_length_biased(q)[0]
+                    if pad_distractors(q):
+                        file_changed = True
+                        if was_biased and not is_length_biased(q)[0]:
+                            length_fixed_qs += 1
                 pos[q.get("correct")] += 1
                 total += 1
         if file_changed and not args.check:
