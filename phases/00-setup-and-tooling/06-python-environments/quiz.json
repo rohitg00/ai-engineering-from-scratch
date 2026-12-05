@@ -3,15 +3,15 @@
     {
       "stage": "pre",
       "question": "What problem do virtual environments solve?",
-      "options": ["They give a graphical interface for managing Python scripts", "They isolate each project's packages so versions don't clash", "They update every installed package to its latest version", "They make Python faster by optimizing the interpreter"],
+      "options": ["They update every installed package to its latest version", "They isolate each project's packages so versions don't clash", "They give a graphical interface for managing Python scripts", "They make Python faster by optimizing the interpreter"],
       "correct": 1,
       "explanation": "Virtual environments give each project its own isolated set of packages. Without them, installing PyTorch 2.4 for one project would overwrite PyTorch 2.1 needed by another."
     },
     {
       "stage": "pre",
       "question": "What is a lockfile in the context of Python dependency management?",
-      "options": ["A file that locks the Python interpreter version", "A file that encrypts your project's dependency list", "A file that stops other users from editing your code", "A file pinning every package to an exact version"],
-      "correct": 3,
+      "options": ["A file that encrypts your project's dependency list", "A file pinning every package to an exact version", "A file that stops other users from editing your code", "A file that locks the Python interpreter version"],
+      "correct": 1,
       "explanation": "A lockfile records the exact version of every package (including transitive dependencies) so anyone installing from it gets identical packages, ensuring reproducibility."
     },
     {

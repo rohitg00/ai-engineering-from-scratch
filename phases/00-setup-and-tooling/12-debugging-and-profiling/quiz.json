@@ -3,14 +3,14 @@
     {
       "stage": "pre",
       "question": "What makes debugging AI/ML code fundamentally different from debugging a typical web application?",
-      "options": ["AI code always requires a GPU attached to debug it", "AI code is written in languages debuggers don't support", "AI bugs often run silently and produce wrong results", "Standard tools like print statements don't work on AI code"],
+      "options": ["AI code always requires a GPU attached to debug it", "Standard tools like print statements don't work on AI code", "AI bugs often run silently and produce wrong results", "AI code is written in languages debuggers don't support"],
       "correct": 2,
       "explanation": "The worst AI bugs produce valid-looking output. A misconfigured training loop might run for hours without errors while the model learns nothing useful, unlike web apps that crash with stack traces."
     },
     {
       "stage": "pre",
       "question": "What does a profiler measure?",
-      "options": ["How much time and memory each part of the code uses", "How many bugs exist in each module of the codebase", "Whether each function returns the correct output", "Which lines of code the unit tests cover"],
+      "options": ["How much time and memory each part of the code uses", "How many bugs exist in each module of the codebase", "Which lines of code the unit tests cover", "Whether each function returns the correct output"],
       "correct": 0,
       "explanation": "Profilers measure resource consumption -- execution time per function, memory allocation, and GPU utilization -- helping you find bottlenecks and optimize performance."
     },
@@ -31,8 +31,8 @@
     {
       "stage": "post",
       "question": "You see NaN loss at step 500. Which approach will help you find the root cause?",
-      "options": ["Switch the optimizer from Adam to SGD to damp the updates", "Restart training from scratch with a different random seed", "Increase the batch size to smooth out noisy gradients", "Run detect_nan on gradients and add breakpoint() where it fails"],
-      "correct": 3,
+      "options": ["Run detect_nan on gradients and add breakpoint() where it fails", "Restart training from scratch with a different random seed", "Increase the batch size to smooth out noisy gradients", "Switch the optimizer from Adam to SGD to damp the updates"],
+      "correct": 0,
       "explanation": "First identify WHERE the NaN originates by checking gradients for each parameter. A conditional breakpoint at the NaN step lets you inspect tensor values interactively. Common causes: learning rate too high, log(0), or division by zero."
     }
   ]

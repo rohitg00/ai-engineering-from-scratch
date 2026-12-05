@@ -10,7 +10,7 @@
     {
       "stage": "pre",
       "question": "What does the Jupyter kernel do?",
-      "options": ["Runs cell code and keeps variables in memory between cells", "Connects the notebook to GitHub to version each cell", "Manages file storage and autosaves for the notebook", "Renders markdown cells into HTML when you open the file"],
+      "options": ["Runs cell code and keeps variables in memory between cells", "Connects the notebook to GitHub to version each cell", "Renders markdown cells into HTML when you open the file", "Manages file storage and autosaves for the notebook"],
       "correct": 0,
       "explanation": "The kernel is a separate Python process that executes cell code and maintains state (variables, imports) in memory. All cells in a notebook share the same kernel."
     },
@@ -24,8 +24,8 @@
     {
       "stage": "post",
       "question": "What is the most common cause of a notebook working on your machine but failing when someone runs it top to bottom?",
-      "options": ["Missing the %matplotlib inline magic in the first cell", "Too many markdown cells slowing the kernel at startup", "Cells were run out of order, leaving hidden state", "Running it on a different Python minor version"],
-      "correct": 2,
+      "options": ["Cells were run out of order, leaving hidden state", "Too many markdown cells slowing the kernel at startup", "Missing the %matplotlib inline magic in the first cell", "Running it on a different Python minor version"],
+      "correct": 0,
       "explanation": "Running cells out of order creates hidden state dependencies. A variable might exist because you ran cell 5 before cell 2. Kernel > Restart & Run All verifies linear execution."
     },
     {

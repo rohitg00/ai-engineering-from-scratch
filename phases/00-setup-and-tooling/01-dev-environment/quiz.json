@@ -16,12 +16,12 @@
       "stage": "pre",
       "question": "What does CUDA provide for AI workloads?",
       "options": [
-        "A platform for parallel matrix math on NVIDIA GPUs",
-        "A Python package manager that installs ML libraries",
         "A web framework for deploying models behind an API",
+        "A Python package manager that installs ML libraries",
+        "A platform for parallel matrix math on NVIDIA GPUs",
         "A container runtime that packages models for serving"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "CUDA is NVIDIA's parallel computing platform that lets you run matrix operations on thousands of GPU cores simultaneously. PyTorch and TensorFlow use it under the hood."
     },
     {
@@ -41,11 +41,11 @@
       "question": "What is the purpose of uv in a Python AI project?",
       "options": [
         "A GPU monitor that shows memory use per process",
-        "A library for visualizing neural network graphs",
         "A fast Python package installer and resolver",
+        "A library for visualizing neural network graphs",
         "A CUDA compiler that builds custom GPU kernels"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "uv is a fast Python package installer written in Rust. It replaces pip with much faster dependency resolution and installation, often 10-100x faster."
     },
     {

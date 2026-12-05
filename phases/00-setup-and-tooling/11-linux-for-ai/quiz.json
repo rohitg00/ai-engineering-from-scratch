@@ -24,8 +24,8 @@
     {
       "stage": "post",
       "question": "On a remote GPU box, your training data fills the disk. Which command shows the largest directories consuming space?",
-      "options": ["ls -la /", "cat /proc/meminfo", "du -h --max-depth=1 / | sort -hr | head -20", "df -h --output=source,used / | head -20"],
-      "correct": 2,
+      "options": ["ls -la /", "cat /proc/meminfo", "df -h --output=source,used / | head -20", "du -h --max-depth=1 / | sort -hr | head -20"],
+      "correct": 3,
       "explanation": "du -h shows disk usage per directory, --max-depth=1 limits to top-level directories, and sort -hr sorts by size in descending order. This reveals which directories are consuming the most space."
     },
     {

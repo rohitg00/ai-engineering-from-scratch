@@ -3,8 +3,8 @@
     {
       "stage": "pre",
       "question": "Why is it important to have separate train, validation, and test splits in machine learning?",
-      "options": ["To give each split its own file format and storage location", "To shrink the dataset so each training epoch runs faster", "To spread the data evenly across multiple GPUs for training", "To measure performance on unseen data and catch overfitting"],
-      "correct": 3,
+      "options": ["To measure performance on unseen data and catch overfitting", "To spread the data evenly across multiple GPUs for training", "To give each split its own file format and storage location", "To shrink the dataset so each training epoch runs faster"],
+      "correct": 0,
       "explanation": "The training set teaches the model, the validation set tunes hyperparameters during training, and the test set provides a final unbiased evaluation on data the model has never seen."
     },
     {
@@ -17,8 +17,8 @@
     {
       "stage": "post",
       "question": "What advantage does the Parquet format have over CSV for storing ML datasets?",
-      "options": ["It adds a schema-free JSON layer on top of CSV rows", "Parquet files are human-readable in any text editor", "Columnar storage gives smaller files and faster reads", "Parquet files can be edited in spreadsheet applications"],
-      "correct": 2,
+      "options": ["Parquet files are human-readable in any text editor", "Columnar storage gives smaller files and faster reads", "Parquet files can be edited in spreadsheet applications", "It adds a schema-free JSON layer on top of CSV rows"],
+      "correct": 1,
       "explanation": "Parquet is a columnar binary format that compresses better than CSV and enables fast column-level reads. It is the preferred storage format for ML datasets."
     },
     {
@@ -31,8 +31,8 @@
     {
       "stage": "post",
       "question": "When should you use DVC (Data Version Control) instead of just .gitignore for large files?",
-      "options": ["When experiments must be reproducible with versioned data", "When you only have small CSV files in your project", "When your whole dataset is smaller than 1 MB on disk", "When you are working alone on a small personal project"],
-      "correct": 0,
+      "options": ["When you are working alone on a small personal project", "When you only have small CSV files in your project", "When your whole dataset is smaller than 1 MB on disk", "When experiments must be reproducible with versioned data"],
+      "correct": 3,
       "explanation": "DVC tracks data versions with small pointer files in git while storing the actual data in remote storage (S3, GCS). It ensures anyone can reproduce your exact experiment with the same data."
     }
   ]

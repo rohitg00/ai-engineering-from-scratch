@@ -10,8 +10,8 @@
     {
       "stage": "pre",
       "question": "What is a 'repository' in the context of software development?",
-      "options": ["A package manager for installing project libraries", "A project's files plus their full version history", "A database that stores an application's user data", "A cloud storage folder like Google Drive or Dropbox"],
-      "correct": 1,
+      "options": ["A project's files plus their full version history", "A database that stores an application's user data", "A package manager for installing project libraries", "A cloud storage folder like Google Drive or Dropbox"],
+      "correct": 0,
       "explanation": "A repository (repo) is a directory tracked by git that contains all project files along with the full history of changes made to those files."
     },
     {
