@@ -1,6 +1,6 @@
-# CAIS, CAISI ve Toplum Ölçüsünde Risk
+# CAIS, CAISSI (eski CAISI) ve Toplumsal Risk
 
-> CAISI, NIST'in içinde gönüllü anlaşmalar yapan ve AI laboratuvarları ve sınıflandırılmamış kapasite değerlendirmeleri yapan ABD hükümet merkezi olan AI Standartları ve Yenilik Merkezi'dir. Genellikle CAIS ile karıştırılır, toplum ölçeğinde AI riskini inceleyen kar amacı gütmeyen bir kurum olan AI Güvenliği Merkezi. Bu ders, iki kişiyi ayırır ve her birinin yaptıklarını haritada gösterir. San Francisco'daki AI Güvenliği Merkezi (CAIS, Hendrycks ve Zhang tarafından 2022 yılında kurulan) dört risk çerçevesini yayınlıyor  kötü amaçlı kullanım, AI yarışları, kurumsal riskler, kötü amaçlı AI  ve yüzlerce profesör ve şirket liderinin imzaladığı yok olma riskine ilişkin Mayıs 2023 açıklaması. CAIS'ten 2026'da yayınlanan yayınlar: Sınır model değerlendirmesi için AI Dashboard, Uzak İş İndeksi (Scale AI ile), Süper İstihbarat Stratejisi Kağıdı, AI Sınırları haber bülten. Ayrı bir kurum: NIST AI Standartları ve Yenilikleri Merkezi (CAISI)  ABD hükümetine yönelik gönüllü anlaşmalar ve siber, biyolojik ve kimyasal silah risklerine odaklanan sınıflandırılmamış kapasite değerlendirmeleri. CAIS, kurumsal riskleri dört üst düzey riskten biri olarak belirtiyor: Güvenlik kültürü, katı denetimler, çok katlı savunmalar ve bilgi güvenliği temel ama düzenli olarak dağıtım hızı karşılığında satılır. Eğer imzalanırsa, Kaliforniya SB-53, ABD'de ilk devlet düzeyinde felaket riski düzenlemesi olacaktır.
+> CAISSI, NIST'in içinde ABD hükümetinin bir merkezi olan Süper İzlilik için Yenilik ve Standartları Geliştirme Merkezi'dir ve AI laboratuvarları ve sınıflandırılmamış kapasite değerlendirmeleri ile gönüllü anlaşmalar yürütür. 2026'da NIST'in adını değiştirene kadar CAISI, AI Standartları ve Yenilik Merkezi olarak adlandırıldı. Genellikle CAIS ile karıştırılır, toplum ölçeğinde AI riskini inceleyen kar amacı gütmeyen bir kurum olan AI Güvenliği Merkezi. Bu ders, iki kişiyi ayırır ve her birinin yaptıklarını haritada gösterir. San Francisco'daki AI Güvenliği Merkezi (CAIS, Hendrycks ve Zhang tarafından 2022 yılında kurulan) dört risk çerçevesini yayınlıyor  kötü amaçlı kullanım, AI yarışları, kurumsal riskler, kötü amaçlı AI  ve yüzlerce profesör ve şirket liderinin imzaladığı yok olma riskine ilişkin Mayıs 2023 açıklaması. CAIS'ten 2026'da yayınlanan yayınlar: Sınır model değerlendirmesi için AI Dashboard, Uzak İş İndeksi (Scale AI ile), Süper İstihbarat Stratejisi Kağıdı, AI Sınırları haber bülten. Ayrı bir kurum: NIST'in Süper İzlilik için Yenilik ve Standartları Geliştirme Merkezi (CAISSI, eski CAISI)  ABD hükümetine yönelik gönüllü anlaşmalar ve siber, biyolojik ve kimyasal silah risklerine odaklanan sınıflandırılmamış kapasite değerlendirmeleri. CAIS, kurumsal riskleri dört üst düzey riskten biri olarak belirtiyor: Güvenlik kültürü, katı denetimler, çok katlı savunmalar ve bilgi güvenliği temel ama düzenli olarak dağıtım hızı karşılığında satılır. Eğer imzalanırsa, Kaliforniya SB-53, ABD'de ilk devlet düzeyinde felaket riski düzenlemesi olacaktır.
 
 **Type:** Learn
 **Languages:** Python (stdlib, four-risk inventory and mitigation matcher), TypeScript
@@ -11,7 +11,7 @@
 
 Dersler 19 ve 20 laboratuvar içi ölçeklendirme politikalarını kapsamaktadır. Ders 21 bağımsız kapasite değerlendirmesini kapsamaktadır. Bu ders üçüncü bakış açısını kapsar: sivil toplum ve kamuoyu düzenlemelerini ve AI riskini felaketle karşılayan düzenleyici temelini şekillendiren hükümet örgütlerini.
 
-CAIS, AI riskleri hakkında düşünme çerçeveleri yayınlayan ve kamu açıklamalarını koordine eden bir kar amacı gütmeyen araştırma örgütüdür. CAISI, NIST'in içinde gönüllü anlaşmalar yapan ve sınıflandırılmamış kapasite değerlendirmeleri yapan bir ABD hükümet merkezi.
+CAIS, AI riskleri hakkında düşünme çerçeveleri yayınlayan ve kamu açıklamalarını koordine eden bir kar amacı gütmeyen araştırma örgütüdür. CAISSI, NIST'in içinde gönüllü anlaşmalar yapan ve sınıflandırılmamış kapasite değerlendirmeleri yapan bir ABD hükümet merkezi.
 
 Pratik içeriği: CAIS'in dört risk çerçevesinin literatürde en çok alıntılanan toplumsal ölçek risk taksonomisi. Güvenlik kültürü ve örgütsel risk bu dörtten biridir ve bu bir uygulayıcının kontrolü altındaki en doğrudan bir şeydir. SB-53 (Kaliforniya) imza yapılırsa ABD eyalet düzeyinde ilk felaket riski düzenlemesi olacaktır; tasarının çerçevesinde önemli olan, çünkü eyalet düzeyinde düzenleme tarihsel olarak ABD teknolojik politikasında federal eylemlere yol açmıştır.
 
@@ -46,14 +46,14 @@ Konkret organizasyonel risk levhaları:
 - **Multi-layered defenses**: tek bir katman yeterli değildir (Faz 15'in devam konusu).
 - **Information security**Modelle ağırlık sızdırılması, değerlendirme verileri sızdırılması, izleyici-önleme teknikleri sızdırılması.
 
-### CAISI  AI Standartları ve Yenilikler Merkezi
+### CAISSI  Süper İzlilik için Yenilik ve Standartları Geliştirme Merkezi
 
-- NIST'de çalışır.
+- NIST'de çalışır. NIST, Egzetmen Emir 14434 (29 Eylül 2026) altında "süper zeka" terimini kabul ettiğinde 2026 yılına kadar AI Standartları ve Yenilikleri Merkezi (CAISI) olarak adlandırıldı.
 - Sınır laboratuvarlarıyla gönüllü anlaşmalar yürütüyor.
 - Siber, biyolojik ve kimyasal silah risklerine odaklanan sınıflandırılmamış kapasite değerlendirmeleri yayınlar.
 - CAIS'ten farklı; kısaltmalar çarpışır; hangi birini okuduğunuzu doğrultmak için URL'yi (nist.gov) kontrol edin.
 
-CAISI'nin rolü, METR'nin özel laboratuvar çalışmalarına (Desin 21) kamu ve hükümet karşıtıdır. CAISI raporları sınıflandırılmamıştır; METR raporları genellikle NDA kapalıdır.
+CAISSI'nin rolü, METR'nin özel laboratuvar çalışmalarının kamuya ve hükümetle karşıtlığıdır (Daahi 21). CAISSI raporları sınıflandırılmamıştır; METR raporları genellikle NDA kapalıdır.
 
 ### Kaliforniya SB-53
 
@@ -72,7 +72,7 @@ Eğer imzalanırsa, ABD eyalet düzeyinde ilk felaket riski düzenlemesi olacakt
 - Laboratuvarlar'ın ölçeklendirme politikaları (Deneyimler 19, 20).
 - Dış değerlendiciler ölçümler yapar (Denevi 21).
 - Sivil toplum izleme ve kamuoyuna yayımlama (CAIS).
-- Hükümet gönüllü programlar ve temel düzenleme (CAISI, SB-53) yürütüyor.
+- Hükümet gönüllü programlar ve temel düzenleme yürütüyor (CAISSI, SB-53).
 - Pratikçiler çok katlı kontroller inşa (Düşünmeler 1018).
 
 Bu, aşama için son sentez: her önceki ders, tamamlılığı herhangi bir tabaka gücünden daha önemli olan bir yığındaki bir katmandır.
@@ -106,7 +106,7 @@ a5-four-risks
 | Term | What people say | What it actually means |
 |---|---|---|
 | CAIS | "Center for AI Safety" | Non-profit; four-risk framework; 2023 extinction statement |
-| CAISI | "US government AI safety" | NIST Center; voluntary agreements; unclassified evals |
+| CAISSI | "US government AI safety" | NIST Center, called CAISI until 2026; voluntary agreements; unclassified evals |
 | Four-risk framework | "CAIS's taxonomy" | malicious use, AI races, organizational risks, rogue AIs |
 | Malicious use | "Bad actor uses AI" | Bioweapons, disinformation, cyberattacks |
 | AI races | "Competitive pressure" | Labs/companies/nations push deployment past safety |
@@ -119,5 +119,5 @@ a5-four-risks
 - [Center for AI Safety](https://safe.ai/) Dört risk çerçevesinin kurumsal evleri.
 - [CAIS — AI Risks that Could Lead to Catastrophe](https://safe.ai/ai-risk) dört riskli kağıt.
 - [CAIS — May 2023 statement on extinction risk](https://safe.ai/statement-on-ai-risk) Kısa ortak açıklama.
-- [NIST CAISI](https://www.nist.gov/caisi) Hükümet karşısında AI standartları ve yenilik merkezi.
+- [NIST CAISSI](https://www.nist.gov/caissi) Süper istihbarat için hükümet odaklı standart ve değerlendirme merkezi, eski CAISI.
 - [Anthropic — Measuring agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) laboratuvar düzeyinde yapılan yükümlülükleri toplumsal ölçekte bir çerçeveye bağlar.
