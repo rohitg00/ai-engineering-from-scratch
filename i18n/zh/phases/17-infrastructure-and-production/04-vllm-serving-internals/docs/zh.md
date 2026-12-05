@@ -28,9 +28,9 @@
 
 一个KV缓存是`num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`如果您预先预订每次请求的8192个插槽,但平均请求只使用1500个插座,您将浪费约82%的预订的HBM.经典批量支付了这个浪费.
 
-页面注意从OS虚拟内存借用这个想法.KV缓存不连续于每个序列.它分配在固体尺寸的块 (vLLM v0.34.0 中默认64个代币).每个序列都有一个区块表,将其逻辑代币位置映射到物理区块ID.当一个序列超过分配的区块时,增加一个区块.当它完成时,其区块返回池中.
+页面注意力从操作系统虚拟内存借用这个想法.KV缓存不连续于每个序列.它分为固体尺寸的块 (默认64代币在vLLM v0.34.0;16与ROCm `ROCM_ATTN`每个序列都有一个区块表,它将其逻辑代币位置映射到物理区块ID. 当一个序列超过分配的区块时,还会添加一个区块.当它完成时,它的区块返回池中.
 
-,它是唯一的分配器vLLM船只. 按是`--gpu-memory-utilization`在vLLM v0.34.0中,默认情况下,可扩展的KV缓存设置为1.0,在CUDA和ROCm上默认开启,并从测量自由内存中将缓存量量量缩小,并且在旧的估算量量量下将HBM储存为0.92.在正常的扩展性缓存情况下,不设置.
+,它是唯一的分配器vLLM船只. 按是`--gpu-memory-utilization`基维块在重量和激活后得到剩下的部分,所以0.5将整个实例限制在卡片的一半. 在vLLM v0.34.0中,默认情况下,可扩展的KV缓存 1.0 个, CUDA 和 ROCm 默认启动,并从测量自由内存中将缓存大小放大,并且在较旧的基于估计的规模下,为0.92 个. 放弃在正常可扩展缓存情况下. 限额的一个例外:`--kv-cache-memory-bytes`设置,vLLM将KV缓存大小到那么多字节,然后忽略`--gpu-memory-utilization`现在,我们可以将数量限制在0.5 左右.
 
 ### 在反复级别的连续批量
 
@@ -132,7 +132,7 @@ tensor-parallel
 | ITL | "inter-token latency" | Time between consecutive decode tokens; dominated by batch size |
 | Goodput | "throughput that meets SLO" | Requests/sec that still hit TTFT and ITL targets (Phase 17 · 08 reports it as the share of requests) |
 | V1 scheduler | "the new scheduler" | vLLM's 2026 scheduler; runs continuous batching with chunked prefill |
-| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM reserved for KV blocks after weights and activations |
+| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM one instance may use in total; KV blocks get what is left after weights and activations. Ignored when `--kv-cache-memory-bytes` is set |
 
 ## 进一步阅读
 
