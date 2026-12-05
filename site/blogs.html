@@ -75,7 +75,7 @@
     </section>
 
     <section class="writing-library" aria-label="Blogs and guides collection">
-      <div class="writing-controls" id="writing-controls" hidden>
+      <div class="writing-controls" id="writing-controls" hidden data-markdown-ignore>
         <div class="writing-filters" role="group" aria-label="Filter by format">
           <button type="button" data-writing-filter="all" aria-pressed="true">All writing</button>
           <button type="button" data-writing-filter="blog" aria-pressed="false">Blogs</button>
@@ -86,7 +86,7 @@
           <input type="search" id="writing-search" placeholder="Search topics or titles" autocomplete="off">
         </div>
       </div>
-      <p id="writing-count" class="writing-count" role="status" aria-live="polite" aria-atomic="true">Explore the latest writing</p>
+      <p id="writing-count" class="writing-count" role="status" aria-live="polite" aria-atomic="true" data-markdown-ignore>Explore the latest writing</p>
       <div id="portfolio-content">
         <!-- portfolio-content:start -->
         <div class="writing-unavailable">
@@ -95,7 +95,7 @@
         </div>
         <!-- portfolio-content:end -->
       </div>
-      <div id="writing-empty" class="writing-empty" hidden>
+      <div id="writing-empty" class="writing-empty" hidden data-markdown-ignore>
         <h2>No matching writing</h2>
         <p>Try a different topic or clear your filters to see the full collection.</p>
         <button type="button" id="writing-reset">Clear filters</button>

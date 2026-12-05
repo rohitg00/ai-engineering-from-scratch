@@ -56,7 +56,25 @@ async function smoke(name, root) {
       const markdown = await invoke(handler, url, { accept: 'text/markdown' });
       assert.equal(markdown.statusCode, 200);
       assert.match(markdown.headers['content-type'], /^text\/markdown/);
-      assert.equal(markdown.body.toString(), fs.readFileSync(path.join(ROOT, entry.path, 'docs', 'en.md'), 'utf8'));
+      const served = markdown.body.toString().split('\n');
+      const source = fs.readFileSync(path.join(ROOT, entry.path, 'docs', 'en.md'), 'utf8').split('\n');
+      assert.match(served[2], /^> For AI agents: the index of this site is \[\/llms\.txt\]/);
+      assert.match(served[5], /^Canonical page: https:\/\/aiengineeringfromscratch\.com\//);
+      const body = served.slice(0, 2).concat(served.slice(7));
+      assert.equal(body.length, source.length);
+      const doc = `${entry.sourceUrl.replace('/tree/', '/blob/')}/docs/en.md`;
+      const rawDoc = doc.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+      const links = line => Array.from(line.matchAll(/(!?)\[[^\]]*\]\(([^)\s]+)/g), match => ({ image: match[1], target: match[2] }));
+      const shape = line => line.replace(/\]\([^)\s]+/g, '](');
+      let fence = null;
+      body.forEach((line, at) => {
+        const open = /^\s*(`{3,}|~{3,})/.exec(source[at]);
+        if (open && (!fence || (open[1][0] === fence[0] && open[1].length >= fence.length))) fence = fence ? null : open[1];
+        if (fence || open) return assert.equal(line, source[at], `line ${at + 1}`);
+        assert.equal(shape(line), shape(source[at]), `line ${at + 1}`);
+        const expected = links(source[at]).map(({ image, target }) => (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target) ? target : new URL(target, image ? rawDoc : doc).href));
+        assert.deepEqual(links(line).map(link => link.target), expected, `line ${at + 1}`);
+      });
     }
   } else {
     const lesson = Object.keys(manifest(root, 'lesson-seo').lessons)[0];

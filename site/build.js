@@ -1001,6 +1001,30 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
       canonicalUrl: canonicalCertificationUrl(track.id),
       sourceUrl: githubSourceUrl(track.sourcePath, 'blob'),
       lessons: trackLessons,
+      domains: (track.domains || []).map(domain => ({
+        id: domain.id,
+        name: normalizeWhitespace(domain.name || domain.title || domain.id),
+        weight: domain.weight == null ? null : domain.weight,
+        objectives: (domain.objectives || []).map(normalizeWhitespace),
+      })),
+      assessments: (track.assessments || []).map(meta => {
+        const assessment = (certifications.assessmentsById || {})[meta.id] || meta;
+        return {
+          id: meta.id,
+          kind: meta.kind || assessment.kind || 'practice',
+          title: normalizeWhitespace(meta.title || assessment.title || 'Practice assessment'),
+          summary: normalizeWhitespace(assessment.summary || assessment.description || ''),
+          questionCount: meta.questionCount || 0,
+          timeLimitMinutes: meta.timeLimitMinutes || 0,
+        };
+      }),
+      studyPlans: (Array.isArray(track.studyPlans) ? track.studyPlans : []).map(plan => ({
+        id: plan.id,
+        label: normalizeWhitespace(plan.label || plan.title || plan.name || plan.id || 'Study plan'),
+        durationDays: plan.durationDays || 0,
+        hoursPerWeek: plan.hoursPerWeek || 0,
+        milestones: (plan.milestones || plan.steps || []).filter(step => typeof step === 'string').map(normalizeWhitespace),
+      })),
     };
   }
   const certificationManifest = { version: SEO_MANIFEST_VERSION, tracks };
@@ -2270,6 +2294,7 @@ function build() {
   console.log('Writing cheat sheets...');
   const cheatsheets = writeCheatsheets({ siteDir: __dirname });
   hubs.cheatsheetPages = cheatsheets.pages;
+  hubs.cheatsheetTopics = cheatsheets.topics;
   console.log(`   wrote ${cheatsheets.topics.length} cheat sheet posters`);
   console.log('Writing practice problems...');
   const practice = writePractice({ siteDir: __dirname, dates: pathDates() });
@@ -2345,6 +2370,7 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
   syncCertificationStats(certifications);
   syncReadme(totalLessons);
   const projects = buildProjectData().projects;
+  hubs.projects = projects;
   writeSitemap(seoManifests.lessonManifest, glossaryTerms.length, certifications, projects, hubs, pathDates());
   writeLlms(phases, glossaryTerms.length, artifacts.length, certifications, seoManifests.lessonManifest, hubs, facts);
   const manuals = readyManualIds().map(id => readJson(path.join(REPO_ROOT, 'manuals', id, 'manual.json')));
@@ -2550,20 +2576,28 @@ function translationLlms(lessonManifest) {
   out += `- Reader page: ${SITE_ORIGIN}/learn/<phase>/<lesson>?lang=<code>, with its own canonical URL and hreflang alternates\n`;
   out += `- Markdown: request the reader page with Accept: text/markdown, or GET ${SITE_ORIGIN}/api/v1/resource?path=<lesson path>&lang=<code>\n`;
   out += `- Raw source: ${TRANSLATION_SOURCE}/<code>/<lesson path>/docs/<code>.md\n`;
-  out += `- [Translated lesson sitemaps](${SITE_ORIGIN}/sitemap-index.xml)\n\n`;
+  out += `- Translated lesson sitemaps: \`${SITE_ORIGIN}/sitemap-index.xml\`\n\n`;
   return out;
 }
 
 function hubLlms(hubs) {
   let out = `## Phase overviews\n`;
-  out += `Each phase has an overview page with its lessons, prerequisites, glossary terms, and a short FAQ. Request any overview or term page with Accept: text/markdown to get Markdown.\n\n`;
+  out += `Each phase has an overview page with its lessons, prerequisites, glossary terms, and a short FAQ. \n\n`;
   for (const phase of hubs.phaseModels) out += `- [${phase.headline}](${SITE_ORIGIN}${phase.href}): ${phase.label}\n`;
   out += `\n## Glossary term pages\n`;
-  out += `${hubs.termPages.length} glossary terms have their own page at ${SITE_ORIGIN}/glossary/<term slug>. [Glossary term sitemap](${SITE_ORIGIN}/sitemap-glossary.xml)\n\n`;
+  out += `${hubs.termPages.length} glossary terms have their own page with the definition, why it matters, common confusion and the lessons that teach it. Sitemap: \`${SITE_ORIGIN}/sitemap-glossary.xml\`\n\n`;
+  for (const model of (hubs.termModels || []).filter(model => model.page)) out += `- [${model.term.term}](${SITE_ORIGIN}${model.href}): ${model.blurb}\n`;
+  out += `\n`;
+  if (hubs.cheatsheetTopics && hubs.cheatsheetTopics.length) {
+    out += `## Cheat sheets\n`;
+    out += `${hubs.cheatsheetTopics.length} one-page posters with the tasks, commands, annotated code, diagrams, defaults and fixes for one topic. Every fact comes from a lesson, a manual or a project of the course. [Cheat sheet index](${SITE_ORIGIN}/cheatsheets)\n\n`;
+    for (const topic of hubs.cheatsheetTopics) out += `- [${topic.title}](${SITE_ORIGIN}${topic.href}): ${topic.subtitle}\n`;
+    out += `\n`;
+  }
   if (hubs.practice && hubs.practice.problems.length) {
     const labels = { implement: 'Implement', research: 'Research', train: 'Train', lab: 'Lab' };
     out += `## Practice tasks\n`;
-    out += `${hubs.practice.problems.length} practice tasks ask the learner to implement code from a lesson, implement a method from a research paper, train a tiny model to a target, or run an experiment and answer with numbers. Python with numpy runs the checks in the browser. Each page holds the statement only, and each task page returns Markdown with Accept: text/markdown. [Practice index in Markdown](${SITE_ORIGIN}/agent-pages/practice/index.md) \`python3 scripts/practice/run.py <id> <file>\` runs the checks offline. [Practice sitemap](${SITE_ORIGIN}/sitemap-practice.xml)\n\n`;
+    out += `${hubs.practice.problems.length} practice tasks ask the learner to implement code from a lesson, implement a method from a research paper, train a tiny model to a target, or run an experiment and answer with numbers. Python with numpy runs the checks in the browser. Each page holds the statement only. [Practice index](${SITE_ORIGIN}/practice) \`python3 scripts/practice/run.py <id> <file>\` runs the checks offline. Sitemap: \`${SITE_ORIGIN}/sitemap-practice.xml\`\n\n`;
     for (const kind of Object.keys(labels)) {
       const list = hubs.practice.problems.filter(problem => problem.meta.kind === kind);
       if (!list.length) continue;
@@ -2571,15 +2605,20 @@ function hubLlms(hubs) {
       for (const problem of list) out += `- [${problem.meta.title}](${SITE_ORIGIN}${problem.href}) (${problem.meta.difficulty}): ${problem.meta.summary} From [${problem.lessonTitle}](${canonicalLessonUrl(problem.meta.lesson)})\n`;
       out += `\n`;
     }
+    if (hubs.practice.tracks.length) {
+      out += `### Tracks\n\n`;
+      for (const track of hubs.practice.tracks) out += `- [${track.title}](${SITE_ORIGIN}${track.href}): ${track.summary} ${track.problems.length} tasks in order.\n`;
+      out += `\n`;
+    }
   }
   if (hubs.interviews && hubs.interviews.items.length) {
     const built = hubs.interviews;
     out += `## Interview questions and scenarios\n`;
-    out += `${built.questions.length} interview questions and ${built.scenarios.length} incident scenarios in ${built.cards.length} cards. Each question page holds the prompt, then the short answer, the full answer, the follow-ups and the common wrong answers in folded sections. Each scenario page shows its evidence listings in order. Every number in an answer comes from a lesson, a manual section or a capture file in the repository. Each item page returns Markdown with Accept: text/markdown. [Interviews index in Markdown](${SITE_ORIGIN}/agent-pages/interviews/index.md) [Interviews JSON](${SITE_ORIGIN}/api/interviews.json) [Interviews sitemap](${SITE_ORIGIN}/sitemap-interviews.xml)\n\n`;
+    out += `${built.questions.length} interview questions and ${built.scenarios.length} incident scenarios in ${built.cards.length} cards. Each question page holds the prompt, then the short answer, the full answer, the follow-ups and the common wrong answers in folded sections. Each scenario page shows its evidence listings in order. Every number in an answer comes from a lesson, a manual section or a capture file in the repository. [Interviews index](${SITE_ORIGIN}/interviews) [Interviews JSON](${SITE_ORIGIN}/api/interviews.json) Sitemap: \`${SITE_ORIGIN}/sitemap-interviews.xml\`\n\n`;
     for (const card of built.cards) {
       const items = built.byCard.get(card.id);
       if (!items.length) continue;
-      out += `### ${card.title}\n\n`;
+      out += `### [${card.title}](${SITE_ORIGIN}/interviews/${card.id})\n\n`;
       for (const item of items) out += `- [${item.data.title}](${SITE_ORIGIN}/interviews/${item.card}/${item.id}) (level ${item.data.level}, ${item.kind === 'scenario' ? 'scenario' : item.data.kind})\n`;
       out += `\n`;
     }
@@ -2593,7 +2632,7 @@ function hubLlms(hubs) {
     const pages = entryPages.filter(page => page.type === type);
     if (!pages.length) continue;
     out += `## ${heading}\n`;
-    out += `${pages.length} ${summary}. Each page returns Markdown with Accept: text/markdown. [${heading} index in Markdown](${SITE_ORIGIN}/agent-pages/${base}/index.md) [Sitemap](${SITE_ORIGIN}/sitemap-compare.xml)\n\n`;
+    out += `${pages.length} ${summary}. [${heading} index](${SITE_ORIGIN}/${base}) Sitemap: \`${SITE_ORIGIN}/sitemap-compare.xml\`\n\n`;
     for (const page of pages) out += `- [${page.entry.data.title}](${SITE_ORIGIN}${page.href}): ${page.entry.data.description} Updated ${page.lastmod}.\n`;
     out += `\n`;
   }
@@ -2610,11 +2649,12 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, lessonM
   out += `Source: https://github.com/rohitg00/ai-engineering-from-scratch\n`;
   out += `License: ${facts.license} (https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/LICENSE) · Price: free, no account\n`;
   out += `Programming languages: ${facts.languages}${facts.updatedIso ? ` · Lessons last updated: ${facts.updatedIso}` : ''}\n`;
-  out += `Glossary terms: ${glossaryCount} · Reusable outputs (prompts/skills/agents): ${artifactCount}\n\n`;
+  out += `Glossary terms: ${glossaryCount} · Reusable outputs (prompts/skills/agents): ${artifactCount}\n`;
+  out += `Markdown: every page of this site linked in this file returns Markdown when requested with Accept: text/markdown, and at the same URL with .md appended to the path, before any query string (for example ${SITE_ORIGIN}/glossary/attention.md). HTML is the default.\n\n`;
   out += `## Developer resources\n`;
   out += `- [Developer documentation](${SITE_ORIGIN}/developer.html) — machine-readable site contracts and integration notes\n`;
   out += `- [OpenAPI description](${SITE_ORIGIN}/openapi.json) — read-only public resource inventory\n`;
-  out += `- [Sitemap](${SITE_ORIGIN}/sitemap.xml) — canonical URL inventory\n`;
+  out += `- Sitemap: \`${SITE_ORIGIN}/sitemap.xml\` — canonical URL inventory\n`;
   out += `- [Contact](${SITE_ORIGIN}/contact.html) — maintainer and project contact route\n`;
   out += `- [Privacy](${SITE_ORIGIN}/privacy.html) — data and analytics policy\n\n`;
   out += translationLlms(lessonManifest);
@@ -2635,7 +2675,18 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, lessonM
     out += `\n`;
   }
   out += hubLlms(hubs);
+  if (hubs.projects && hubs.projects.length) {
+    out += `## Projects\n`;
+    out += `${hubs.projects.length} staged projects. Each one ends with a working tool, and each stage has a grader that runs on your computer. [Project catalog](${SITE_ORIGIN}/projects)\n\n`;
+    for (const project of hubs.projects) out += `- [${project.title}](${SITE_ORIGIN}${projectPath(project.id)}): ${project.summary}\n`;
+    out += `\n`;
+  }
   out += `## Optional\n`;
+  out += `- [AI Engineering from Scratch home page](${SITE_ORIGIN}/) — what the course covers and where to start\n`;
+  out += `- [How to work through a lesson](${SITE_ORIGIN}/how-to-learn) — the parts of a lesson and the order to use them\n`;
+  out += `- [What's new](${SITE_ORIGIN}/whats-new) — recent releases of the course\n`;
+  out += `- [Skills](${SITE_ORIGIN}/skills) — agent skills that teach the course from a local clone\n`;
+  out += `- [Inside an AI agent](${SITE_ORIGIN}/inside-an-ai-agent), [Inside a decompiler](${SITE_ORIGIN}/inside-a-decompiler), [Inside an LLM serving GPU](${SITE_ORIGIN}/inside-an-llm-serving-gpu) — interactive explainers\n`;
   out += `- [Catalog](${SITE_ORIGIN}/catalog.html) — full searchable lesson index\n`;
   out += `- [Blogs & Guides](${SITE_ORIGIN}/blogs) - articles and practical guides on AI engineering, developer tools, and building software\n`;
   out += `- [Roadmap](${SITE_ORIGIN}/roadmap) — prerequisite ordering across phases\n`;

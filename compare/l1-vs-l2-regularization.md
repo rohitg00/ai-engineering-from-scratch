@@ -23,7 +23,7 @@ faq:
   - q: "Are lasso and ridge the same as L1 and L2?"
     a: "Yes, in the setting of linear regression. Lasso regression is linear regression with an L1 penalty, and ridge regression is linear regression with an L2 penalty. The names L1 and L2 are more general, because the same penalties can be added to logistic regression, neural networks and other models."
   - q: "Why does L1 produce sparse weights and L2 does not?"
-    a: "L1's pull toward zero has the same strength however small the weight is, so a weak weight reaches zero and stays there. L2's pull is proportional to the weight, so it fades as the weight shrinks. Geometrically, L1's constraint region is a diamond with corners on the axes."
+    a: "L1's pull toward zero has the same strength however small the weight is, so a weak weight reaches zero and stays there as long as the loss gradient on it is smaller than the penalty strength. L2's pull is proportional to the weight, so it fades as the weight shrinks. Geometrically, L1's constraint region is a diamond with corners on the axes."
   - q: "Is weight decay the same as L2 regularization?"
     a: "With plain stochastic gradient descent they are equivalent: adding the L2 penalty to the loss shrinks each weight by a fixed fraction every step. With Adam they are not, because Adam rescales the penalty's gradient. That is why AdamW applies the decay separately from the gradient update."
   - q: "How do I choose the regularization strength?"

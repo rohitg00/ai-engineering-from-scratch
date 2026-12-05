@@ -90,8 +90,9 @@ test('each glossary entry takes the date of the last commit that changed its own
   };
   git(['init', '-q']);
   save('2026-01-05T12:00:00Z', '# Glossary\n\n## A\n\n### Alpha Term\n\n**What it actually means:** One.\n\n### Beta\n\n**What it actually means:** Two.\n');
-  save('2026-03-09T12:00:00Z', '# Glossary\n\n## A\n\n### Alpha Term\n\n**What it actually means:** One.\n\n### Beta\n\n**What it actually means:** Two, edited.\n\n### Gamma\n\n**What it actually means:** Three.\n');
-  save('2099-01-01T12:00:00Z', '# Glossary\n\n## A\n\n### Alpha Term\n\n**What it actually means:** One.\n**Why it matters:** Added by a clock set far ahead.\n\n### Beta\n\n**What it actually means:** Two, edited.\n\n### Gamma\n\n**What it actually means:** Three.\n');
+  save('2026-03-09T12:00:00Z', '# Glossary\n\n## A\n\n### Alpha Term\n\n**What it actually means:** One.\n\n### Beta\n\n**What it actually means:** Two, edited.\n\n### Gamma\n\n**What it actually means:** Three.\n\n## D\n');
+  save('2026-04-10T12:00:00Z', '# Glossary\n\n## A\n\n### Alpha Term\n\n**What it actually means:** One.\n\n### Beta\n\n**What it actually means:** Two, edited.\n\n### Gamma\n\n**What it actually means:** Three.\n\n## D and E\n');
+  save('2099-01-01T12:00:00Z', '# Glossary\n\n## A\n\n### Alpha Term\n\n**What it actually means:** One.\n**Why it matters:** Added by a clock set far ahead.\n\n### Beta\n\n**What it actually means:** Two, edited.\n\n### Gamma\n\n**What it actually means:** Three.\n\n## D and E\n');
   fs.appendFileSync(path.join(root, 'glossary', 'terms.md'), '\n### Uncommitted\n\n**What it actually means:** Four.\n');
   const slug = term => term.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   assert.deepEqual([...headingDates('glossary/terms.md', slug, root)].sort(), [['alpha-term', '2026-01-05'], ['beta', '2026-03-09'], ['gamma', '2026-03-09']]);

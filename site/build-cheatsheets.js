@@ -6,6 +6,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const markdown = require('./lesson-markdown');
 const code = require('./lib/code');
+const { documentMarkdown } = require('../lib/html-markdown');
 const { phaseSlug, lessonCleanPath } = require('../lib/hub-routes');
 const { SITE_HEADER, breadcrumbJsonLd, fitTitle } = require('./build-hubs');
 const { versionHtml } = require('./version-assets');
@@ -584,7 +585,7 @@ function architectureSvg(source, narrow = false) {
   }
   const marker = `<defs><marker id="cs-arrow-${block.id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="cs-arch-head" d="M0,0 L8,4 L0,8 z"/></marker></defs>`;
   const title = `${block.title}: ${block.nodes.map(node => node.label).join(', ')}`;
-  return `<svg class="cs-arch${narrow ? ' cs-arch-narrow' : ' cs-arch-wide'}" viewBox="0 ${round1(minY)} ${width} ${Math.round(height)}" role="img" aria-label="${escapeHtml(title)}">${marker}${parts.join('')}</svg>`;
+  return `<svg class="cs-arch${narrow ? ' cs-arch-narrow' : ' cs-arch-wide'}" viewBox="0 ${round1(minY)} ${width} ${Math.round(height)}" role="img" aria-label="${escapeHtml(title)}"${narrow ? ' data-markdown-ignore' : ''}>${marker}${parts.join('')}</svg>`;
 }
 
 function flowSvg(block) {
@@ -621,22 +622,32 @@ function flowSvg(block) {
   return `<svg class="cs-flow" viewBox="0 0 ${width} ${Math.round(y - 10)}" role="img" aria-label="${escapeHtml(title)}">${parts.join('')}</svg>`;
 }
 
-function annotatedHtml(block) {
+function annotatedParts(block) {
   const pattern = COMMENT[block.lang] || COMMENT.bash;
-  const heading = line => FULL_COMMENT.test(line) && !/^\s*#!/.test(line);
-  const parts = block.code.map(line => {
-    if (!line.trim() || heading(line)) return null;
+  return block.code.map(line => {
+    if (!line.trim() || (FULL_COMMENT.test(line) && !/^\s*#!/.test(line))) return null;
     const match = pattern.exec(line);
     return { code: (match ? line.slice(0, match.index) : line).replace(/\s+$/, ''), note: match ? line.slice(match.index + match[0].length) : '' };
   });
+}
+
+function annotatedHtml(block) {
+  const parts = annotatedParts(block);
   const lit = code.lines(parts.filter(Boolean).map(part => part.code), block.lang);
   let at = 0;
   const rows = block.code.map((line, index) => {
     if (!line.trim()) return '<div class="cs-ann-gap"></div>';
-    if (heading(line)) return `<div class="cs-ann-head">${escapeHtml(line.replace(FULL_COMMENT, ''))}</div>`;
-    return `<div class="cs-ann-row"><code class="cb-ln">${placeholders(lit[at++])}</code><span>${escapeHtml(parts[index].note)}</span></div>`;
+    if (!parts[index]) return `<div class="cs-ann-head">${escapeHtml(line.replace(FULL_COMMENT, ''))}</div>`;
+    return `<div class="cs-ann-row"><code class="cb-ln">${placeholders(lit[at++])}</code> <span>${escapeHtml(parts[index].note)}</span></div>`;
   });
   return `<div class="cs-ann" data-lang="${escapeHtml(block.lang)}"><button type="button" class="cb-copy" aria-label="Copy code">Copy</button>${rows.join('')}</div>`;
+}
+
+function annotatedMarkdownHtml(block) {
+  const parts = annotatedParts(block);
+  const listing = block.code.map((line, index) => (parts[index] ? parts[index].code : line.replace(/\s+$/, ''))).join('\n');
+  const notes = parts.filter(part => part && part.note).map(part => `<li><code>${escapeHtml(part.code.trim())}</code> ${escapeHtml(part.note)}</li>`).join('');
+  return `<pre data-lang="${escapeHtml(block.lang)}">${escapeHtml(listing)}</pre>${notes ? `<ul>${notes}</ul>` : ''}`;
 }
 
 function tableHtml(block) {
@@ -686,7 +697,7 @@ function blockHtml(block, place, href = '') {
   const group = TYPES[block.type] ? TYPES[block.type].group : 'know';
   const style = place ? ` style="grid-column:${place.col} / span ${place.span};grid-row:${place.row} / span ${place.rows}"` : '';
   const wide = place && place.span > 1 ? ' cs-wide' : '';
-  return `<section class="cs-block cs-g-${group} cs-t-${block.type}${wide}" id="${block.id}"${style}><h2 class="cs-bar"><span>${placeholders(inline(block.title))}</span><a class="cs-anchor" href="${href}#${block.id}" aria-label="Link to this block">#</a></h2><div class="cs-bb">${blockBody(block)}</div></section>`;
+  return `<section class="cs-block cs-g-${group} cs-t-${block.type}${wide}" id="${block.id}"${style}><h2 class="cs-bar"><span>${placeholders(inline(block.title))}</span><a class="cs-anchor" href="${href}#${block.id}" aria-label="Link to this block" data-markdown-ignore>#</a></h2><div class="cs-bb">${blockBody(block)}</div></section>`;
 }
 
 function textLength(html) {
@@ -831,7 +842,7 @@ function packBlocks(topic, heights, order) {
 
 function legendHtml(topic) {
   const used = new Set(topic.blocks.map(block => TYPES[block.type] && TYPES[block.type].group));
-  return `<ul class="cs-legend" aria-label="Colour key">${GROUPS.filter(([group]) => used.has(group)).map(([group, label]) => `<li class="cs-g-${group}"><span aria-hidden="true"></span>${label}</li>`).join('')}</ul>`;
+  return `<ul class="cs-legend" aria-label="Colour key" data-markdown-ignore>${GROUPS.filter(([group]) => used.has(group)).map(([group, label]) => `<li class="cs-g-${group}"><span aria-hidden="true"></span>${label}</li>`).join('')}</ul>`;
 }
 
 function copyLine(year) {
@@ -845,7 +856,7 @@ function posterMain(topic, year, neighbours) {
     const link = sourceLink(source);
     return `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`;
   }).join('');
-  const head = `<header class="cs-poster-head"><div class="cs-title-block"><span class="cs-code" aria-hidden="true">${escapeHtml(topic.code)}</span><div><p class="cs-kicker"><a href="${BASE}">Cheat sheets</a></p><h1>${escapeHtml(topic.title)}</h1><p class="cs-sub">${placeholders(inline(topic.subtitle))}</p></div></div><div class="cs-head-side">${legendHtml(topic)}<p class="cs-actions"><button type="button" class="cs-print" data-print>Print</button>${topic.explainer ? `<a href="/${escapeHtml(topic.explainer.replace(/\.html$/, ''))}">Interactive machine</a>` : ''}<a href="${REPO}/blob/main/${TOPIC_DIR}/${topic.id}.md">Source</a></p></div></header>`;
+  const head = `<header class="cs-poster-head"><div class="cs-title-block"><span class="cs-code" aria-hidden="true" data-markdown-ignore>${escapeHtml(topic.code)}</span><div><p class="cs-kicker"><a href="${BASE}">Cheat sheets</a></p><h1>${escapeHtml(topic.title)}</h1><p class="cs-sub">${placeholders(inline(topic.subtitle))}</p></div></div><div class="cs-head-side">${legendHtml(topic)}<p class="cs-actions"><button type="button" class="cs-print" data-print>Print</button>${topic.explainer ? `<a href="/${escapeHtml(topic.explainer.replace(/\.html$/, ''))}">Interactive machine</a>` : ''}<a href="${REPO}/blob/main/${TOPIC_DIR}/${topic.id}.md">Source</a></p></div></header>`;
   const pager = [neighbours.previous && `<a href="${neighbours.previous.href}" rel="prev">← ${escapeHtml(neighbours.previous.title)}</a>`, `<a href="${BASE}">All cheat sheets</a>`, neighbours.next && `<a href="${neighbours.next.href}" rel="next">${escapeHtml(neighbours.next.title)} →</a>`].filter(Boolean).join('');
   const foot = `<footer class="cs-foot"><p class="cs-covers"><span>Covers</span>${sources}</p><nav class="cs-pager" aria-label="Cheat sheet navigation">${pager}</nav><p class="cs-stamp"><span>aiengineeringfromscratch.com${BASE}/${topic.id}</span><span>${copyLine(year)}</span><span>source ${topic.hash}</span></p></footer>`;
   return `<main id="main" class="cs-page cs-poster">${head}${cols}${foot}</main>`;
@@ -859,7 +870,7 @@ function topicCounts(topic) {
 
 function tileHtml(topic) {
   const counts = topicCounts(topic);
-  return `<li class="cs-tile" data-kind="${topic.kind}" style="--h:${topic.hue}"><a href="${topic.href}"><span class="cs-code" aria-hidden="true">${escapeHtml(topic.code)}</span><span class="cs-tile-name">${escapeHtml(topic.title)}</span><span class="cs-tile-sub">${escapeHtml(plain(topic.subtitle))}</span><span class="cs-tile-meta"><span class="cs-tile-kind">${KIND_LABELS[topic.kind]}</span>${counts.rows} rows · ${counts.diagrams} ${counts.diagrams === 1 ? 'diagram' : 'diagrams'}</span></a></li>`;
+  return `<li class="cs-tile" data-kind="${topic.kind}" style="--h:${topic.hue}"><a href="${topic.href}"><span class="cs-code" aria-hidden="true" data-markdown-ignore>${escapeHtml(topic.code)}</span><span class="cs-tile-name">${escapeHtml(topic.title)}</span> <span class="cs-tile-sub">${escapeHtml(plain(topic.subtitle))}</span> <span class="cs-tile-meta"><span class="cs-tile-kind">${KIND_LABELS[topic.kind]}</span> ${counts.rows} rows · ${counts.diagrams} ${counts.diagrams === 1 ? 'diagram' : 'diagrams'}</span></a></li>`;
 }
 
 function indexMain(topics, year, phases) {
@@ -1308,7 +1319,20 @@ function writeCheatsheets({ root = REPO_ROOT, siteDir = __dirname, edition } = {
     fs.writeFileSync(file, body);
   }
   fs.writeFileSync(path.join(siteDir, 'cheatsheet-map.json'), `${JSON.stringify(built.map)}\n`, 'utf8');
+  const markdownDir = path.join(siteDir, 'agent-pages', OUTPUT_DIR);
+  fs.rmSync(markdownDir, { recursive: true, force: true });
+  fs.mkdirSync(markdownDir, { recursive: true });
+  for (const page of built.pages) {
+    const name = page.file.replace(/\.html$/, '');
+    fs.writeFileSync(path.join(markdownDir, `${name}.md`), documentMarkdown(markdownSource(built, page), ORIGIN + (name === 'index' ? BASE : `${BASE}/${name}`)), 'utf8');
+  }
   return built;
+}
+
+function markdownSource(built, page) {
+  const topic = built.topics.find(item => `${item.id}.html` === page.file);
+  const blocks = topic ? topic.blocks.filter(block => block.type === 'annotated-code') : [];
+  return blocks.reduce((html, block) => html.split(annotatedHtml(block)).join(annotatedMarkdownHtml(block)), page.html);
 }
 
 function printHtml(built) {
@@ -1457,4 +1481,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { qualityReport, QUALITY_RULES, MAINTAINER_ONLY, maintainerContent, incompleteRows, trackOf, parseTopic, loadTopics, buildCheatsheets, writeCheatsheets, writePrint, printHtml, prerenderMath, checkTopic, checkLinks, coverage, layout, factTokens, blockFacts, architectureSvg, architectureLayout, architectureOverlaps, flowSvg, TYPES };
+module.exports = { markdownSource, qualityReport, QUALITY_RULES, MAINTAINER_ONLY, maintainerContent, incompleteRows, trackOf, parseTopic, loadTopics, buildCheatsheets, writeCheatsheets, writePrint, printHtml, prerenderMath, checkTopic, checkLinks, coverage, layout, factTokens, blockFacts, architectureSvg, architectureLayout, architectureOverlaps, flowSvg, TYPES };

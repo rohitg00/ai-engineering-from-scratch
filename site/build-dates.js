@@ -73,8 +73,8 @@ function headingDates(file, slugOf, root = ROOT) {
         continue;
       }
       if (line[0] !== '\t') continue;
-      const heading = /^###\s+(.+?)\s*$/.exec(line.slice(1));
-      if (heading) slug = slugOf(heading[1]);
+      const heading = /^(#{1,3})\s+(.+?)\s*$/.exec(line.slice(1));
+      if (heading) slug = heading[1] === '###' ? slugOf(heading[2]) : '';
       if (slug && date <= today && (dates.get(slug) || '') < date) dates.set(slug, date);
     }
   } catch {

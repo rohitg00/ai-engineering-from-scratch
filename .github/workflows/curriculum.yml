@@ -27,6 +27,8 @@ on:
       - "scripts/check_readme_counts.py"
       - "scripts/install_skills.py"
       - "scripts/test_agent_negotiation.js"
+      - "scripts/test_agent_markdown.js"
+      - "scripts/markdown-parity.js"
       - "scripts/test_agent_readiness.py"
       - "scripts/test_seo_routes.js"
       - "scripts/test_function_bundles.js"
@@ -96,6 +98,8 @@ on:
       - "scripts/check_readme_counts.py"
       - "scripts/install_skills.py"
       - "scripts/test_agent_negotiation.js"
+      - "scripts/test_agent_markdown.js"
+      - "scripts/markdown-parity.js"
       - "scripts/test_agent_readiness.py"
       - "scripts/test_seo_routes.js"
       - "scripts/test_function_bundles.js"
@@ -217,7 +221,7 @@ jobs:
       - name: llms.txt keeps one discovery section after the summary
         run: node --test site/test_build_agents.js
       - name: build the static site
-        run: node site/build.js && node site/build-projects.js --strict && node site/build-agents.js && node site/build-agents.js && test "$(grep -c '^## API and MCP$' site/llms.txt)" = 1
+        run: node site/build.js && node site/build-projects.js --strict && node site/build-agents.js && node site/build-agents.js && node site/build-manuals.js && node site/build-search.js && test "$(grep -c '^## API and MCP$' site/llms.txt)" = 1
       - name: deployment bundles stay small and preserve runtime assets
         run: |
           npm install --prefix "$RUNNER_TEMP/function-trace" --no-save --no-package-lock @vercel/nft@1.5.0
@@ -234,6 +238,8 @@ jobs:
         run: python3 scripts/test_agent_readiness.py
       - name: Markdown negotiation stays cache-safe
         run: node --test scripts/test_agent_negotiation.js
+      - name: every page has a Markdown URL, the agent directive, and matching Markdown
+        run: node --test scripts/test_agent_markdown.js
       - name: static preview routes stay navigable
         run: node --test site/test_static_preview_routes.js
       - name: clean page URLs and published discovery links stay consistent
