@@ -28,9 +28,9 @@ Các sản phẩm 2026 mặc định là tất cả ba vào. Bạn cần phải 
 
 Một bộ nhớ cache KV là `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`Đối với Llama 3.3 70B với 8192 token, đó là khoảng 1,25 GB mỗi chuỗi trong BF16. Nếu bạn dự trữ trước 8192 khe cho mỗi yêu cầu nhưng yêu cầu trung bình chỉ sử dụng 1500 token, bạn lãng phí khoảng 82% HBM bạn đã dự trữ.
 
-PagedAttention vay ý tưởng từ bộ nhớ ảo của hệ điều hành. KV cache không liên kết cho từng chuỗi. Nó được phân bổ trong các khối kích thước cố định (tầm 64 token trong vLLM v0.34.0). Mỗi chuỗi có một bảng khối mà lập bản đồ vị trí mã thông báo logic của nó cho ID khối vật lý. Khi một chuỗi phát triển vượt qua các khối được phân bổ, một khối nữa được thêm vào. Khi nó hoàn thành, các khối của nó trở lại hồ bơi.
+PagedAttention vay ý tưởng từ bộ nhớ ảo của hệ điều hành. KV cache không liên kết cho từng chuỗi. Nó được phân bổ trong các khối kích thước cố định (tầm 64 token trong vLLM v0.34.0; 16 với ROCm `ROCM_ATTN`Backend) Mỗi chuỗi có một bảng khối mà lập bản đồ vị trí mã thông báo logic của nó cho ID khối vật lý. Khi một chuỗi phát triển vượt qua các khối được phân bổ, một khối nữa được thêm vào. Khi nó hoàn thành, các khối của nó trở lại bể.
 
-Phân tích giảm từ 60-80% (classic) xuống dưới 4% (PagedAttention). Bạn không kích hoạt PagedAttention với cờ  nó là tàu phân bổ vLLM duy nhất. nút là `--gpu-memory-utilization`, cho biết vLLM phải lưu lượng HBM bao nhiêu cho các khối KV sau khi tải trọng và kích hoạt. Trong vLLM v0.34.0 nó mặc định là 1.0 với bộ nhớ cache KV mở rộng, được bật mặc định trên CUDA và ROCm và kích thước bộ nhớ cache từ bộ nhớ tự do được đo, và đến 0.92 với kích thước dựa trên ước tính cũ hơn. Để nó không được đặt trong trường hợp bộ nhớ cache mở rộng bình thường.
+Phân tích giảm từ 60-80% (classic) xuống dưới 4% (PagedAttention). Bạn không kích hoạt PagedAttention với cờ  nó là tàu phân bổ vLLM duy nhất. nút là `--gpu-memory-utilization`, phần HBM của GPU mà một phiên bản vLLM có thể sử dụng tổng cộng: khối KV nhận được phần còn lại của phần đó sau trọng lượng và kích hoạt, do đó 0.5 đóng cửa toàn bộ phiên bản ở một nửa thẻ. Trong vLLM v0.34.0 nó mặc định là 1.0 với bộ nhớ cache KV có thể mở rộng, được bật mặc định trên CUDA và ROCm và kích thước bộ nhớ cache từ bộ nhớ tự do được đo, và đến 0.92 với kích thước dựa trên ước tính cũ hơn. Để nó không được đặt trong trường hợp cache mở rộng bình thường. Một ngoại lệ đối với giới hạn: khi `--kv-cache-memory-bytes`được đặt, vLLM kích thước bộ nhớ cache KV đến nhiều byte và bỏ qua `--gpu-memory-utilization`, vì vậy 0.5 không còn giới hạn các bản thể hiện để một nửa thẻ.
 
 ### Lượng hàng liên tục ở cấp độ lặp lại
 
@@ -132,7 +132,7 @@ Bài học này sẽ mang lại kết quả `outputs/skill-vllm-scheduler-reader
 | ITL | "inter-token latency" | Time between consecutive decode tokens; dominated by batch size |
 | Goodput | "throughput that meets SLO" | Requests/sec that still hit TTFT and ITL targets (Phase 17 · 08 reports it as the share of requests) |
 | V1 scheduler | "the new scheduler" | vLLM's 2026 scheduler; runs continuous batching with chunked prefill |
-| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM reserved for KV blocks after weights and activations |
+| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM one instance may use in total; KV blocks get what is left after weights and activations. Ignored when `--kv-cache-memory-bytes` is set |
 
 ## Đọc thêm
 
