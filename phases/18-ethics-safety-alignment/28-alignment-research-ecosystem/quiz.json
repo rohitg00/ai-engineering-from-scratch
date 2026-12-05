@@ -7,9 +7,9 @@
       "question": "What does MATS do, and what is its rough scale?",
       "options": [
         "ML Alignment & Theory Scholars: a research mentorship program with 527+ scholars since 2021, 180+ papers, and roughly 80% of pre-2025 alumni working on safety/security",
-        "A reward-model training service",
-        "A frontier safety institute owned by the EU",
-        "A regulatory body that issues AI export licenses"
+        "A reward-model training service that sells hosted preference-labeling pipelines and fine-tuning runs to labs that lack in-house annotation teams",
+        "A frontier safety institute owned by the EU, funded through the AI Office, that runs pre-deployment evaluations of general-purpose models for every member state",
+        "A regulatory body that issues AI export licenses, reviews frontier model weights before foreign release, and publishes yearly compliance audits for the labs it licenses"
       ],
       "correct": 0,
       "explanation": ""
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "Which agenda did Redwood Research introduce?",
       "options": [
-        "Differential privacy for LLMs",
-        "Watermarking via SynthID",
-        "Constitutional AI",
+        "Differential privacy for LLMs, via noisy-gradient training with accounting",
+        "Watermarking via SynthID: green-list token bias applied during decoding",
+        "Constitutional AI: AI-feedback training against a written list of principles",
         "AI Control (Lesson 10): safety despite subversion via U / T / H protocols"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is METR's distinctive methodological style in the alignment ecosystem?",
       "options": [
-        "Adversarial training of base models",
-        "Hardware-attested verifiable inference",
-        "Closed-source red-teaming only",
-        "Task-based capability evaluations, autonomous-task time-horizon studies, and framework synthesis (e.g., 'Common Elements of Frontier AI Safety Policies')"
+        "Adversarial training of base models against curated red-team prompt sets",
+        "Hardware-attested verifiable inference run inside trusted execution enclaves",
+        "Closed-source red-teaming only, with no public write-ups of its methods",
+        "Task-based capability evaluations and autonomous-task time-horizon studies"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why does multi-organisation co-authorship matter for safety claims?",
       "options": [
-        "Labs evaluating their own models have a structural conflict of interest; external evaluators (Redwood, Apollo, METR, Eleos, UK AISI) can raise and validate failure modes the lab might underreport",
-        "It increases citation counts",
-        "It is mandated by the EU AI Act",
-        "It speeds up publication"
+        "Labs grading their own models face a conflict of interest; outside evaluators can verify failures",
+        "It increases citation counts, which funders use to rank and renew safety organisations",
+        "It is mandated by the EU AI Act for any lab that releases a general-purpose model in Europe",
+        "It speeds up publication, since joint papers skip the usual peer review step at venues"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is Eleos AI Research's primary contribution to the ecosystem?",
       "options": [
-        "California training-data law drafting",
-        "Watermarking standards",
+        "California training-data law drafting, including the transparency requirements for generative AI developers in the state",
+        "Watermarking standards for AI-generated media, including provenance signals embedded at generation time",
         "Pre-deployment model-welfare evaluations (Lesson 19), including the external welfare assessment in Claude Opus 4's system card",
-        "AI Control benchmarks"
+        "AI Control benchmarks that score how well trusted monitors catch subversion by untrusted models"
       ],
       "correct": 2,
       "explanation": ""
