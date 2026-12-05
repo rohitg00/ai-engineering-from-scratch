@@ -6,13 +6,15 @@ In January 2026 a user upgraded FlashInfer and served Qwen3-235B on H20 GPUs. Me
 
 When you finish this section, you can name the backend SGLang picks for your GPU and model, and explain why. You can also split prefill and decode across two backends and decide when to override the default.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## What an attention backend is
 
 **Attention backend:** the class that computes attention over the paged KV cache for one batch. Every backend implements the same interface. It builds per-batch metadata such as page tables and index buffers. It prepares state for CUDA graph capture and replay. It runs `forward_extend` for prefill and `forward_decode` for decode.
 
 The model code never calls a kernel by name. Each attention layer calls whatever backend the model runner installed at startup. So one flag swaps the kernel for every layer of every model.
 
-At v0.5.22 the flag accepts 25 names. Two are aliases (`nsa` for `dsa`, and `compressed` for `dsv4`), so there are 23 backends.
+At 1.0.0 the flag accepts 24 names, with no aliases {{code}}. Version 0.5.22 also accepted `nsa` for `dsa`, `compressed` for `dsv4`, and `tokenspeed_mla`. At 1.0.0 each of those three stops the launch, and the error names `dsa`, `dsv4`, or `cutedsl_mla` instead. Version 1.0 also no longer installs the `flash-attn-4` package by default.
 
 | Backend | What it is for |
 |---|---|
@@ -20,8 +22,8 @@ At v0.5.22 the flag accepts 25 names. Two are aliases (`nsa` for `dsa`, and `com
 | `fa3` | FlashAttention 3 for Hopper. The Hopper default. |
 | `fa4` | FlashAttention 4, for Blackwell. Picked when a model has different K and V head widths. |
 | `trtllm_mha`, `trtllm_mla` | TensorRT-LLM kernels through FlashInfer, for Blackwell SM100 and SM103. |
-| `flashmla`, `cutedsl_mla`, `tokenspeed_mla` | Decode kernels for MLA models such as DeepSeek. |
-| `dsa`, `dsv4`, `qsa`, `minicpm_*` | Sparse attention for one model family each. |
+| `flashmla`, `cutedsl_mla` | Decode kernels for MLA models such as DeepSeek. |
+| `dsa`, `dsv4`, `qsa`, `minicpm_*`, `unlimited_ocr_v2`, `ernie55` | Sparse or custom attention for one model family each. The last two are new at 1.0. |
 | `triton` | Portable Triton kernels. The default when FlashInfer cannot run the model. |
 | `torch_native`, `flex_attention` | PyTorch reference paths. `torch_native` is the default on Apple MPS and ARM64 CPUs. |
 | `aiter`, `wave` | AMD ROCm kernels. `aiter` is the default on AMD for MHA. |
@@ -41,14 +43,14 @@ When you do not pass `--attention-backend`, startup calls one function that read
 ```figure
 id: fig-4-3
 kind: decision
-title: the default attention backend at v0.5.22
+title: the default attention backend at 1.0
 claim: SGLang picks the attention backend from the GPU generation and the attention type of the model, and each branch records a measured limit.
-caption: Read top to bottom. MHA models follow the left path and MLA models the right. Hopper means CUDA 12.3 or later. From get_default_attn_backend at v0.5.22.
+caption: Read top to bottom. MHA models follow the left path and MLA models the right. Hopper means CUDA 12.3 or later. At 1.0 a T-Head SAIL PPU takes the Hopper path too. From get_default_attn_backend at v1.0.0.
 ```
 
 For MHA models, such as Llama and Qwen, the order is this:
 
-1. On Hopper with CUDA 12.3 or later, and no speculative topk above 1, the default is `fa3`. The code comment cites issue #17411.
+1. On Hopper with CUDA 12.3 or later, or on a T-Head SAIL PPU, and with no speculative topk above 1, the default is `fa3`. The code comment cites issue #17411.
 2. On Blackwell SM100 or SM103, the default is `trtllm_mha`, or `fa4` when K and V widths differ.
 3. On AMD the default is `aiter`, and on Apple MPS it is `torch_native`.
 4. In every other case the default is `flashinfer` when it is installed and the model has no attention sinks, else `triton`.
@@ -63,7 +65,7 @@ Prefill and decode stress different things. Prefill reads long query blocks, and
 
 ## Docs and code disagree
 
-The attention backend page in the docs at v0.5.22 still lists Cutlass MLA and Dual Chunk FlashAttention. PR #32114 deleted both on 2026-09-10, and neither name is a valid choice at the tag. The same page says Blackwell MHA uses `trtllm_mha`. The code picks `fa4` for models with asymmetric K and V widths. In both cases the code wins, and this manual follows the code.
+At 0.5.22 the attention backend page in the docs still listed Cutlass MLA and Dual Chunk FlashAttention. PR #32114 deleted both on 2026-09-10, and neither name is a valid choice at the tag. The same page says Blackwell MHA uses `trtllm_mha`. The code picks `fa4` for models with asymmetric K and V widths. In both cases the code wins, and this manual follows the code.
 
 ## What to measure
 
@@ -113,4 +115,4 @@ Prefer the backend that supports every feature you need over the one that wins a
 - Pin your kernel library versions and rerun latency tests after every upgrade.
 ```
 
-Sources: python/sglang/srt/arg_groups/model_override_base.py (get_default_attn_backend), arg_groups/choices.py (ATTENTION_BACKEND_CHOICES), layers/attention/base_attn_backend.py, layers/attention/attention_registry.py, model_executor/model_runner_components/attention_backend_setup.py, arg_groups/fields/spec.py, and docs/docs/advanced_features/attention_backend.mdx at v0.5.22; PR #32114; issue #17411; field report by Varad More (2026-04-22); capture/gpu/out-l4/server-load-triton.log, capture/gpu/summary/l4.json (load.default, load.triton).
+Sources: python/sglang/srt/arg_groups/model_override_base.py (get_default_attn_backend), arg_groups/choices.py (ATTENTION_BACKEND_CHOICES), layers/attention/base_attn_backend.py, layers/attention/attention_registry.py, model_executor/model_runner_components/attention_backend_setup.py, arg_groups/fields/spec.py, and docs/docs/advanced_features/attention_backend.mdx at v1.0.0; PR #32114; issue #17411; field report by Varad More (2026-04-22); capture/gpu/out-l4/server-load-triton.log, capture/gpu/summary/l4.json (load.default, load.triton); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

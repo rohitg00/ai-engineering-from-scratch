@@ -6,6 +6,8 @@ You sent two requests in [section 1.1](#s-install-sglang-and-serve-your-first-mo
 
 When you finish this section, you can name the two phases of a request and the four numbers a server is judged by. You can also say what SGLang controls and what stays with the model and with you.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## Two phases with two different costs
 
 **Prefill:** the forward pass over the whole prompt. It computes the keys and values of every prompt token in one batch and produces the first output token. **Decode:** the loop that produces each next token, one forward pass per token per request.
@@ -51,7 +53,7 @@ Judge a server by four numbers together. A report that gives one of them tells y
 
 The first three trade against each other. A larger batch raises throughput and makes the tokens of each user slower. A large prefill chunk finishes a long prompt sooner and stalls every decode in the batch while it runs. [Section 5.1](#s-sglang-benchmark-serving) shows the trade on a real sweep.
 
-The SGLang benchmark tool prints TTFT, TPOT, ITL, and throughput. It does not print goodput at version 0.5.22, so compute it from the records of each request. The [inference metrics lesson](phases/17-infrastructure-and-production/08-inference-metrics-goodput) builds that calculation.
+The SGLang benchmark tool prints TTFT, TPOT, ITL, and throughput. At 1.0.0 it also prints goodput when you pass your targets, such as `--goodput ttft:1000 tpot:100`, in milliseconds {{code}}. Version 0.5.22 had no such option, so for our runs we computed goodput from the records of each request. The [inference metrics lesson](phases/17-infrastructure-and-production/08-inference-metrics-goodput) builds that calculation.
 
 ## What SGLang owns, and what it does not
 
@@ -62,7 +64,7 @@ id: fig-1-2
 kind: layers
 title: what SGLang owns
 claim: SGLang owns tokenizing, scheduling, the KV cache, and the forward pass, while the model and the operator own quality, memory, and routing.
-caption: Read top to bottom, from the client to the weights. Grey layers are outside SGLang. From the v0.5.22 source and capture/out/server-default.log.
+caption: Read top to bottom, from the client to the weights. Grey layers are outside SGLang. From the v1.0.0 source and capture/out/server-default.log.
 ```
 
 Three things stay outside. The model decides what the answer says. On our Mac, a 0.6B model asked to name a planet answered "Ardens", which is no planet. SGLang served that answer correctly and fast, and no serving engine can make a model right.
@@ -110,4 +112,4 @@ To see how the scheduler, the cache, and each forward pass do this work, read Pa
 - Choose SGLang when your prompts share prefixes, and measure it when they do not.
 ```
 
-Sources: capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py and python/sglang/srt/entrypoints/http_server.py at v0.5.22; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default)
+Sources: capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py and python/sglang/srt/entrypoints/http_server.py at v1.0.0; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

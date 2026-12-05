@@ -6,7 +6,7 @@ const key = [
   ['SIGTERM to the main process: /health returns 503 and the drain loop starts', 'state'],
   ['remaining requests reach 0, logged every 5 s while the drain runs', 'state'],
   ['ShutdownReq goes to the schedulers, which get 15 s to exit', 'state'],
-  ['force exit when the server is UnHealthy or SGL_FORCE_SHUTDOWN is set', 'fail'],
+  ['force exit when the server is UnHealthy or SGLANG_FORCE_SHUTDOWN is set', 'fail'],
   ['SIGTERM to the whole process group: scheduler_0 exits first with -15', 'fail'],
   ['the parent reads a crashed child and kills the tree with no drain', 'fail'],
 ];

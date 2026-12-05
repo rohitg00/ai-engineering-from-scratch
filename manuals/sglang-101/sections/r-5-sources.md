@@ -20,10 +20,12 @@ The ranks match [how this manual was made](#s-ref-how-this-manual-was-made). Whe
 
 | Source | Used in |
 |---|---|
-| SGLang 0.5.22, tag `v0.5.22`, commit `baa9befa381511cd4d56f83980951e5a45fffc6d`, [github.com/sgl-project/sglang](https://github.com/sgl-project/sglang) | every section |
+| SGLang 1.0.0, tag `v1.0.0`, commit `168f85b3a1d85935da845cef2dd7fdd777329db1`, [github.com/sgl-project/sglang](https://github.com/sgl-project/sglang), with `sgl-router` 0.1.0 | every section |
+| The [SGLang v1.0.0 release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.0), 2026-12-04 | every section that names a change in 1.0 |
+| SGLang 0.5.22, tag `v0.5.22`, commit `baa9befa381511cd4d56f83980951e5a45fffc6d`, the version of every measured run | every section with a listing or a measurement |
 | Miles 0.1.2, tag `v0.1.2`, commit `a22fd824`, [github.com/radixark/miles](https://github.com/radixark/miles) | [7.2](#s-sglang-as-an-rl-rollout-engine) |
-| The capture kit and [its Mac runs](manuals/sglang-101/capture/out), recorded on 2026-10-16 | every section with a listing |
-| The GPU kit and [its runs](manuals/sglang-101/capture/gpu), recorded from 2026-10-16 to 2026-10-21 on an NVIDIA L4 node and a DGX Spark (GB10) | every section with a GPU measurement |
+| The capture kit and [its Mac runs](manuals/sglang-101/capture/out), recorded on SGLang 0.5.22 on 2026-10-16 | every section with a listing |
+| The GPU kit and [its runs](manuals/sglang-101/capture/gpu), recorded on SGLang 0.5.22 from 2026-10-16 to 2026-10-21 on an NVIDIA L4 node and a DGX Spark (GB10) | every section with a GPU measurement |
 | The Miles image `radixark/miles:latest` at Miles commit `08752a12`, with SGLang 0.5.22.dev46+g7b6993a | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 
 ## Rank 3: pull requests

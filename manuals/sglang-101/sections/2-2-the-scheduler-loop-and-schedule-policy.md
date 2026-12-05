@@ -1,10 +1,12 @@
 # The scheduler loop and --schedule-policy
 
-> The scheduler answers one question every few milliseconds, which tokens the GPU computes next, and at v0.5.22 its default answer is first come, first served.
+> The scheduler answers one question every few milliseconds, which tokens the GPU computes next, and at 1.0.0 its default answer is still first come, first served.
 
 Eight users send prompts in the same second. One of them pasted a 4,000-token document, and the others typed a sentence each. Should the long prompt go first, or the short ones? Should the request that shares a system prompt with yesterday's traffic jump the queue? Somebody has to decide, on every step, and in SGLang that somebody is the scheduler loop.
 
 When you finish this section, you can read the scheduler's `Prefill batch` and `Decode batch` log lines. You can name the policy that orders the waiting queue and decide whether to change it.
+
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
 
 ## The cost of a bad order
 
@@ -32,7 +34,7 @@ id: fig-2-2
 kind: flow
 title: one turn of the scheduler loop
 claim: Each turn ingests requests, orders the queue by policy, admits what fits the budget, and runs either one prefill batch or one decode step.
-caption: Read top to bottom. Amber boxes are scheduler phases, the green box is the KV budget check, the plum boxes are GPU work. Function names are from the scheduler at v0.5.22.
+caption: Read top to bottom. Amber boxes are scheduler phases, the green box is the KV budget check, the plum boxes are GPU work. Function names are from the scheduler at v1.0.0.
 ```
 
 ## The two log lines
@@ -63,7 +65,7 @@ The first line admits one request while seven wait. The next prefill admits the 
 
 **Schedule policy:** the rule that orders the waiting queue before admission. Set it with `--schedule-policy`.
 
-The default at v0.5.22 is `fcfs` {{code}}. The choices split into two groups.
+The default at 1.0.0 is `fcfs`, as it was at 0.5.22 {{code}}. The choices split into two groups.
 
 | Group | Policies | What they use |
 |---|---|---|
@@ -167,7 +169,7 @@ If you need tiers of users, use `--enable-priority-scheduling` instead of a cach
 
 A user served a hybrid Mamba model and set `--max-running-requests 8` {{issue #36889}}. The server accepted the flag and reported 8. Throughput flattened at 2 streams anyway. Only an info line in the log said that the Mamba state cache capped `max_running_requests` to 2.
 
-The scheduler loop admits against every limit at once, and the smallest one wins. The fix the reporter used was more Mamba cache, `--max-mamba-cache-size 40` with bf16 state and `--mem-fraction-static 0.90`, for 75 percent more throughput at concurrency 12. At v0.5.22 the cap is a warning. Read the log for the limit that the loop really uses, not the one you typed.
+The scheduler loop admits against every limit at once, and the smallest one wins. The fix the reporter used was more Mamba cache, `--max-mamba-cache-size 40` with bf16 state and `--mem-fraction-static 0.90`, for 75 percent more throughput at concurrency 12. At 1.0.0 the cap is still a warning, not an error. Read the log for the limit that the loop really uses, not the one you typed.
 
 ```takeaways
 - Read Prefill batch and Decode batch lines to see admission, caching, and queueing.
@@ -180,4 +182,4 @@ The scheduler loop admits against every limit at once, and the smallest one wins
 - Expect a chunk above the default for your GPU to need more free memory at startup.
 ```
 
-Sources: python/sglang/srt/managers/scheduler.py (run_event_loop, event_loop_normal, get_next_batch_to_run, run_batch, process_batch_result), python/sglang/srt/managers/schedule_policy.py (CacheAwarePolicy, CacheAgnosticPolicy, WAITING_QUEUE_PREFIX_MATCH_MAX, _determine_active_policy, _validate_and_adjust_policy), python/sglang/srt/arg_groups/fields/schedule.py at v0.5.22; SGLang paper, arXiv 2312.07104; capture/out/server-default.log; issue https://github.com/sgl-project/sglang/issues/36889; capture/gpu/summary/gb10.json and capture/gpu/summary/l4.json (mixed); capture/gpu/sweep.py (mixed sweep); capture/gpu/incidents/l4-chunk-8192-prefill-graph-oom.txt; capture/gpu/out-gb10/server-mixed-chunk.log, capture/gpu/summary/gb10.json (mixed.mixed-chunk, mixed.graphs-on-b), capture/gpu/out-gb10/server-pools.log, Lee and others, From Tokens to Layers: Redefining Stall-Free Scheduling for MoE Serving with Layered Prefill, arXiv 2510.08055 (2025-10); capture/gpu/sweep.py (the mixed sweep plan).
+Sources: python/sglang/srt/managers/scheduler.py (run_event_loop, event_loop_normal, get_next_batch_to_run, run_batch, process_batch_result), python/sglang/srt/managers/schedule_policy.py (CacheAwarePolicy, CacheAgnosticPolicy, WAITING_QUEUE_PREFIX_MATCH_MAX, _determine_active_policy, _validate_and_adjust_policy), python/sglang/srt/arg_groups/fields/schedule.py at v1.0.0; SGLang paper, arXiv 2312.07104; capture/out/server-default.log; issue https://github.com/sgl-project/sglang/issues/36889; capture/gpu/summary/gb10.json and capture/gpu/summary/l4.json (mixed); capture/gpu/sweep.py (mixed sweep); capture/gpu/incidents/l4-chunk-8192-prefill-graph-oom.txt; capture/gpu/out-gb10/server-mixed-chunk.log, capture/gpu/summary/gb10.json (mixed.mixed-chunk, mixed.graphs-on-b), capture/gpu/out-gb10/server-pools.log, Lee and others, From Tokens to Layers: Redefining Stall-Free Scheduling for MoE Serving with Layered Prefill, arXiv 2510.08055 (2025-10); capture/gpu/sweep.py (the mixed sweep plan); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

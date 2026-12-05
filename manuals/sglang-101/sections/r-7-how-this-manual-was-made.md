@@ -4,7 +4,11 @@
 
 ## The version
 
-The manual pins SGLang 0.5.22, tagged on 2026-10-13 at commit `baa9befa381511cd4d56f83980951e5a45fffc6d`. The facts were verified on 2026-10-16. SGLang releases about every three weeks, and several defaults changed between 0.5.20 and 0.5.22. A recipe written for an older version can be wrong at this one, and the sections say where.
+The manual describes SGLang 1.0.0, released on 2026-12-04 at commit `168f85b3a1d85935da845cef2dd7fdd777329db1`. We checked its facts in the 1.0.0 source and release notes on 2026-12-05.
+
+The measurements come from SGLang 0.5.22, tagged on 2026-10-13 at commit `baa9befa381511cd4d56f83980951e5a45fffc6d`, and recorded from 2026-10-16. We have not run the kits again on 1.0.0. Each section that shows a measured result starts its body with a **Measured on SGLang 0.5.22** label. Where 1.0 is likely to change a result, the text says so next to it. A rerun of both kits on the same machines will replace the 0.5.22 records.
+
+Version 1.0 removed the options that the 0.5 releases had deprecated, moved the admin endpoints behind `--admin-api-key`, and replaced `sgl-model-gateway` with `sgl-router`. A recipe written for 0.5 can fail at startup on 1.0, and the sections say where.
 
 ## The sources, ranked
 
@@ -12,15 +16,15 @@ Facts come from seven sources, ranked by authority. When two of them disagree, t
 
 | Rank | Source | What the manual takes from it | Cited as |
 |---|---|---|---|
-| 1 | the SGLang source at the tag, `baa9befa` | every default and every mechanism | the file list in the Sources line of each section |
-| 2 | the captured runs [on the Mac](manuals/sglang-101/capture/out) and [on the GPUs](manuals/sglang-101/capture/gpu) | every listing and every number marked as measured | the capture file name |
+| 1 | the SGLang source at the tag, `168f85b3`, and the v1.0.0 release notes | every default and every mechanism | the file list in the Sources line of each section |
+| 2 | the captured runs [on the Mac](manuals/sglang-101/capture/out) and [on the GPUs](manuals/sglang-101/capture/gpu), all on SGLang 0.5.22 | every listing and every number marked as measured | the capture file name |
 | 3 | SGLang issues and pull requests | incidents and the design history of each feature | `issue` and its number |
 | 4 | papers | the original design of RadixAttention and the methods SGLang implements | `paper` and a title |
 | 5 | the SGLang documentation at the tag | documented behaviour, checked against the code | `docs` and a heading |
 | 6 | independent field reports | GPU setups that we could not run, such as many GPUs in one server | `field`, the author, and the month |
 | 7 | SGLang team and vendor reports | claims, always labeled as the claim of the author | `team` or the vendor, and the month |
 
-The documentation ranks below the code on purpose. At 0.5.22 the documentation still lists two attention backends that the code removed. It also gives other HiCache prefetch timeouts than the code uses. When we say the default, we mean the value the code sets.
+The documentation ranks below the code on purpose. At 0.5.22 the documentation still listed two attention backends that the code had removed. It also gives other HiCache prefetch timeouts than the code uses. When we say the default, we mean the value the code sets.
 
 ## Four kinds of evidence
 
@@ -42,7 +46,7 @@ DeepEP and prefill-decode disaggregation across many GPUs need hardware that we 
 
 Timings change on every run, so the check does not compare them.
 
-The kit needs SGLang 0.5.22 with its MLX extra on Apple silicon, so it cannot run in the repository CI. Without that setup, `--check` prints `skipped` with the reason and exits 0. Every file of the Mac runs was recorded on one machine:
+The kit now needs SGLang 1.0.0 with its MLX extra on Apple silicon, so it cannot run in the repository CI. Its recorded files come from 0.5.22, and its README lists the steps to record them again on 1.0. Without that setup, `--check` prints `skipped` with the reason and exits 0. Every file of the Mac runs was recorded on one machine:
 
 | Item | Value |
 |---|---|
@@ -80,7 +84,7 @@ The kit also has an `l4` profile for Qwen3-8B on an NVIDIA L4, which wrote [the 
 
 ## Conventions
 
-`sglang serve` starts the server in every command. The older `python -m sglang.launch_server` still works at 0.5.22 and prints a deprecation warning. Ports are the default `30000`. `~` stands for the home directory in recorded output.
+`sglang serve` starts the server in every command. The older `python -m sglang.launch_server` still works at 1.0.0 and prints a warning that names `sglang serve`. Ports are the default `30000`. `~` stands for the home directory in recorded output.
 
 Citations name a place. `{{issue #35129}}` names an issue in the SGLang repository. `{{field Jarvislabs 2026-05}}` names a field report by its author and month, and the text links it. The SGLang source files a section was written from are listed once, in the Sources line at its end. A listing copies lines from a capture file unchanged, and a `…` marks a cut that the note explains.
 

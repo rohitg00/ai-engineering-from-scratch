@@ -6,9 +6,13 @@ The first production incident with a new serving engine is rarely about tokens p
 
 When you finish this section, you can choose an image tag and keep startup short. You can connect the health probes to the right endpoints and stop a server without losing work. You can also change settings in the order that this manual measured, and read three production reports for what each one teaches.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## Pin the image you run
 
-The SGLang team publishes images on Docker Hub as `lmsysorg/sglang`. At v0.5.22 the `latest` tag holds the newest stable release, and `latest-runtime` holds a smaller image of the same release {{docs}}. Nightly tags follow `main`. The images contain CUDA 13 only. The docs name `lmsysorg/sglang:v0.5.19-cu129` as the last CUDA 12 tag, so a host with an older driver needs that tag or a driver upgrade.
+The SGLang team publishes images on Docker Hub as `lmsysorg/sglang`. The `latest` tag holds the newest stable release {{docs}}. On 2026-12-05, `latest` and `v1.0.0` were the same image.
+
+Version 0.5.22 also documented `latest-runtime`, a smaller image, and the 1.0 install page no longer names it. Nightly tags follow `main`. The images contain CUDA 13 only. The docs name `lmsysorg/sglang:v0.5.19-cu129` as the last CUDA 12 tag, so a host with an older driver needs that tag or a driver upgrade.
 
 The documented start command gives the container a large shared memory segment and the host IPC namespace:
 
@@ -21,7 +25,7 @@ docker run -it --gpus all \
   lmsysorg/sglang:latest bash
 ```
 
-**Our position:** never deploy `latest`. SGLang tagged v0.5.20, v0.5.21, and v0.5.22 within four weeks, from 2026-09-18 to 2026-10-13, and each release changed defaults that this manual measures. A pinned tag such as `v0.5.22` makes a regression a choice that you made. The tag `latest` makes it something that happened to you on a restart.
+**Our position:** never deploy `latest`. SGLang tagged v0.5.20, v0.5.21, and v0.5.22 within four weeks, from 2026-09-18 to 2026-10-13, and each release changed defaults that this manual measures. Then 1.0.0 removed flags that the 0.5 releases accepted. A pinned tag such as `v1.0.0` makes a regression a choice that you made. The tag `latest` makes it something that happened to you on a restart.
 
 ## What pip install leaves out
 
@@ -102,7 +106,7 @@ id: fig-7-1
 kind: state
 title: three ways an SGLang server stops
 claim: Only a SIGTERM to the main process drains running requests, and a forced exit or a signal to the process group stops work in progress.
-caption: Read left to right along the top for the graceful path, then down for the two other paths. The numbers match the key. From capture/out/shutdown-exploratory.log, capture/out/server-default.log, and the shutdown code at v0.5.22.
+caption: Read left to right along the top for the graceful path, then down for the two other paths. The numbers match the key. From capture/out/shutdown-exploratory.log, capture/out/server-default.log, and the shutdown code at v1.0.0. The logs come from 0.5.22, and the forced-exit variable is the 1.0 name.
 ```
 
 **We measured** both cases on the Mac. Our capture kit stopped each server by sending SIGTERM to its whole process group. The scheduler child received the signal too and died first:
@@ -154,9 +158,9 @@ server exit code: 0
 
 The request finished with all 3,000 tokens, and `/health` returned 503 during the drain. The server exited with code 0, thirteen seconds after the signal. `docker stop` and Kubernetes send SIGTERM to the main process of the container. That is the correct target when `sglang serve` is the main process, so start it with `exec` or as the entrypoint. The interactive command above makes `bash` the main process, and `bash` does not pass the signal on. A wrapper script that forwards the signal to a process group, or a supervisor that kills the group, gives you the first log instead.
 
-The code has two exits that skip the drain. If the server is already `UnHealthy`, the watchdog exits at once. It also exits at once if the environment variable `SGL_FORCE_SHUTDOWN` is true. At v0.5.22 the watchdog reads that old name directly {{code}}.
+The code has two exits that skip the drain. If the server is already `UnHealthy`, the watchdog exits at once. It also exits at once if the environment variable `SGLANG_FORCE_SHUTDOWN` is true {{code}}. If you need a forced stop, set `SGLANG_FORCE_SHUTDOWN=1`.
 
-The environment module declares the new name `SGLANG_FORCE_SHUTDOWN`. Its compatibility code copies `SGL_` variables to `SGLANG_` names, never the other way. **The code shows** that setting only `SGLANG_FORCE_SHUTDOWN` does not reach the watchdog. We read this in the code and did not run it, so we call it a likely bug. If you need a forced stop, set `SGL_FORCE_SHUTDOWN=1`.
+Do not set `SGL_FORCE_SHUTDOWN`. At 1.0.0 any `SGL_` variable that has an `SGLANG_` twin stops the server at startup, and the error names the new spelling {{code}}. Version 0.5.22 was the other way round: its watchdog read only `SGL_FORCE_SHUTDOWN`. We read both versions in the code and did not run either.
 
 **Our position:** set the termination grace period longer than your longest request at your output cap. A 32K-token answer at 30 tokens per second needs more than 18 minutes. Cap `max_tokens` before you set the grace period, or a drain can never finish in time.
 
@@ -194,7 +198,9 @@ With the defaults, 4 of 6 runs failed. HiCache did not prevent it, and 1 of its 
 
 We did not find the kernel that faults, because the fault did not occur with blocking launches. Nothing was filed upstream.
 
-**Workaround:** add `--disable-cuda-graph`. On our L4 with an 8B model, graphs saved about 1 percent of each decode step, as [section 4.1](#s-forwardmode-and-cuda-graphs) shows. A small model spends a larger share of each step on launches, so measure the cost on your model. `CUDA_LAUNCH_BLOCKING=1` also hid the fault, but it makes every kernel launch wait for the one before it. Use it to debug, never to serve.
+**Workaround:** turn CUDA graphs off with `--disable-decode-cuda-graph --disable-prefill-cuda-graph`. Our runs used `--disable-cuda-graph`, which 0.5.22 accepted and 1.0.0 rejects at startup. The 1.0 release notes fix several scheduler and memory bugs, so check whether this fault still happens on 1.0 before you pay for the workaround.
+
+On our L4 with an 8B model, graphs saved about 1 percent of each decode step, as [section 4.1](#s-forwardmode-and-cuda-graphs) shows. A small model spends a larger share of each step on launches, so measure the cost on your model. `CUDA_LAUNCH_BLOCKING=1` also hid the fault, but it makes every kernel launch wait for the one before it. Use it to debug, never to serve.
 
 **Also test:** a larger pool. With a pool of 16,384 tokens or more, the same trace stopped thrashing, as section 3.5 shows. We did not count crashes at the larger pools, so this is not a proven fix.
 
@@ -214,7 +220,7 @@ caption: Read top to bottom. Each row is one setting or action, with the measure
 2. Set `--mem-fraction-static` for the machine you share, as in [section 3.2](#s-mem-fraction-static-and-startup-sizing). On our Mac the automatic value crashed the server at concurrency 32.
 3. Put shared text first in every prompt, as in [section 3.4](#s-prefix-friendly-prompts). One request id at the start of a system prompt cost us about 14 times the time to first token.
 4. Cap `--max-running-requests` at the knee you measured. Past the knee on our L4, throughput fell while time to first token grew. Our GB10 kept rising to 64 users, and we did not measure a cap itself.
-5. Only now change CUDA graph settings and `--attention-backend`, one change per run, as in [section 4.1](#s-forwardmode-and-cuda-graphs) and [section 4.2](#s-attention-backend). At v0.5.22 `--disable-cuda-graph` is deprecated in favour of `--cuda-graph-backend-decode` and `--cuda-graph-backend-prefill`.
+5. Only now change CUDA graph settings and `--attention-backend`, one change per run, as in [section 4.1](#s-forwardmode-and-cuda-graphs) and [section 4.2](#s-attention-backend). At 1.0.0 the flags are `--disable-decode-cuda-graph` and `--disable-prefill-cuda-graph`, or the `--cuda-graph-backend-decode` and `--cuda-graph-backend-prefill` pair.
 6. Add tensor, data, or attention-data parallelism when one replica is saturated, as in [section 6.1](#s-tp-size-dp-size-and-attn-dp-size).
 7. Split prefill from decode last, and only after you measured that prefill delays decode, as in [section 6.3](#s-prefill-decode-disaggregation).
 
@@ -233,16 +239,16 @@ Batch tokenization took P99 latency from 4,583 ms to 464 ms. A scoring path that
 **Our position:** read a production report for its traffic shape and its order of fixes, never for its throughput number. LinkedIn fixed CPU work before GPU work. CERIT-SC capped output before it tuned anything. Ant Group chose the smaller expert group because the fault radius and the batch size it sells mattered more than peak throughput.
 
 ```takeaways
-- Pin an image tag such as `lmsysorg/sglang:v0.5.22` and upgrade on purpose.
+- Pin an image tag such as `lmsysorg/sglang:v1.0.0` and upgrade on purpose.
 - Run outside the image only on a host with a full CUDA toolkit.
 - Mount `~/.cache/sglang` and the Hugging Face cache on persistent volumes.
 - Probe readiness with `/ready`, and liveness with `/health` with generation turned off.
 - Send SIGTERM to the main process only, and check the log for the drain lines.
-- Set `SGL_FORCE_SHUTDOWN` for a forced stop at v0.5.22, never only `SGLANG_FORCE_SHUTDOWN`.
+- Set `SGLANG_FORCE_SHUTDOWN` for a forced stop, and remove every `SGL_` variable before you upgrade.
 - Cap output length before you choose the termination grace period.
 - Change settings in the order of figure 7.1b, one change per measured run.
 - Flush the prefix cache and record the clock before every run that you compare.
-- On an illegal memory access under heavy eviction, grow the pool or add --disable-cuda-graph.
+- On an illegal memory access under heavy eviction, grow the pool or turn CUDA graphs off.
 ```
 
-Sources: python/sglang/srt/entrypoints/http_server.py (ready, health_generate, HEALTH_CHECK_TIMEOUT), python/sglang/srt/managers/tokenizer_manager.py (sigterm_watchdog, _SCHEDULER_EXIT_TIMEOUT_SECS), python/sglang/srt/environ.py (SGLANG_FORCE_SHUTDOWN, SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION, SGLANG_CACHE_DIR, redirect_third_party_caches, _handle_deprecated_envs) and python/sglang/__init__.py at v0.5.22; docs/docs/get-started/install.mdx at v0.5.22; capture/out/server-default.log, capture/out/server-default.command.txt, capture/out/shutdown-exploratory.log, capture/out/shutdown-exploratory.txt, capture/shutdown_probe.py, capture/gpu/incidents/l4-toolchain-failures.txt; python/sglang/benchmark/datasets/random.py at v0.5.22; issues #22511 and #35884; field reports: Doubleword, fergusfinn.com/blog/fast-sglang-starts (2026-04-06), LinkedIn Engineering, linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin (2026-02-20), CERIT-SC, blog.cerit.io/blog/run-llm2 (2025-10-19) and blog-dev.cerit.io/blog/llm3 (2026-04-27), Ant Group on the LMSYS blog, lmsys.org/blog/2025-09-26-sglang-ant-group (2025-09-26), capture/gpu/out-l4/os-release.txt, sections 3.2, 4.6, and 5.1 of this manual (the cache, clock, and memory checks), capture/gpu/out-l4/prefix-cache-flush.txt, capture/gpu/out-l4/greedy-output-cache-batch-dtype.txt, capture/gpu/out-l4/small-pool-crash.txt, capture/gpu/out-l4/eviction-multiturn.txt, section 4.1 of this manual (the cost of CUDA graphs on the L4).
+Sources: python/sglang/srt/entrypoints/http_server.py (ready, health_generate, HEALTH_CHECK_TIMEOUT), python/sglang/srt/managers/tokenizer_manager.py (sigterm_watchdog, _SCHEDULER_EXIT_TIMEOUT_SECS), python/sglang/srt/environ.py (SGLANG_FORCE_SHUTDOWN, SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION, SGLANG_CACHE_DIR, redirect_third_party_caches, _handle_deprecated_envs) and python/sglang/__init__.py at v1.0.0; docs/docs/get-started/install.mdx at v1.0.0; capture/out/server-default.log, capture/out/server-default.command.txt, capture/out/shutdown-exploratory.log, capture/out/shutdown-exploratory.txt, capture/shutdown_probe.py, capture/gpu/incidents/l4-toolchain-failures.txt; python/sglang/benchmark/datasets/random.py at v1.0.0; issues #22511 and #35884; field reports: Doubleword, fergusfinn.com/blog/fast-sglang-starts (2026-04-06), LinkedIn Engineering, linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin (2026-02-20), CERIT-SC, blog.cerit.io/blog/run-llm2 (2025-10-19) and blog-dev.cerit.io/blog/llm3 (2026-04-27), Ant Group on the LMSYS blog, lmsys.org/blog/2025-09-26-sglang-ant-group (2025-09-26), capture/gpu/out-l4/os-release.txt, sections 3.2, 4.6, and 5.1 of this manual (the cache, clock, and memory checks), capture/gpu/out-l4/prefix-cache-flush.txt, capture/gpu/out-l4/greedy-output-cache-batch-dtype.txt, capture/gpu/out-l4/small-pool-crash.txt, capture/gpu/out-l4/eviction-multiturn.txt, section 4.1 of this manual (the cost of CUDA graphs on the L4); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
