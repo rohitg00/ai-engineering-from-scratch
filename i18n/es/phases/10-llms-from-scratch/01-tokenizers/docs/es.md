@@ -9,7 +9,7 @@
 
 ## Objetivos de aprendizaje
 
-- Implemente los algoritmos de tokenización BPE, WordPiece y Unigram desde cero y compare sus estrategias de fusión
+- Implemente la tokenización BPE desde cero, escriba la regla de fusión WordPiece como un ejercicio, y compare ambas con Unigram, que recorta un vocabulario en lugar de fusionar
 - Explicar cómo el tamaño del vocabulario afecta la eficiencia del modelo: demasiado pequeño crea secuencias largas, desechos demasiado grandes incorporan parámetros
 - Analiza los artefactos de tokenization en diferentes idiomas y códigos, identificando dónde se descomponen los tokenizers específicos
 - Utilice las bibliotecas de tokens y frases para tokenizar el texto e inspeccionar las identidades de tokens resultantes
