@@ -125,7 +125,7 @@ def pad_distractors(question):
     if not is_bias:
         return False
     
-    target_len = min(correct_len, int(max_dist_len * MAX_TARGET_RATIO) + 1)
+    target_len = int(correct_len / MAX_TARGET_RATIO) if correct_len > max_dist_len * MAX_TARGET_RATIO else min(correct_len, int(max_dist_len * MAX_TARGET_RATIO) + 1)
     changed = False
     
     for i in range(len(options)):
@@ -142,31 +142,64 @@ def pad_distractors(question):
     return changed
 
 
+def _is_expression_option(option_text):
+    """Detect if an option is a code/math expression rather than prose."""
+    text = option_text.strip()
+    if len(text) < 3:
+        return False
+    expr_indicators = [
+        r'^[a-zA-Z_]\w*[\(\[]',       # function call or indexing
+        r'^[\[\(]',                    # starts with bracket
+        r'^[+\-*/<>!=]',               # starts with operator
+        r'\.(train|fit|predict|forward|apply|compute|eval)',  # ML method chain
+        r'^(np|torch|tf|jax|pd)\.',    # library prefix
+        r'^\{.*\}$',                   # dict literal
+        r'^\[.*\]$',                   # list literal
+        r'^".*"$',                     # string literal
+        r"^'.*'$",                     # single-quoted string
+        r'^`.*`$',                     # backtick code span
+    ]
+    return any(re.match(p, text) for p in expr_indicators)
+
+
 def _generate_padding(option_text, deficit):
     """Generate context-appropriate padding for a short distractor.
     
-    Creates a plausible-sounding extension that adds length without
-    substantially changing the meaning of the option.
+    For expression-type options, uses code-style comments or technical suffixes.
+    For prose options, uses contextual phrases that extend meaning naturally.
     """
     option_lower = option_text.lower().strip()
     
-    context_phrases = [
-        " in most cases",
-        " under typical conditions",
-        " for standard inputs",
-        " by design",
-        " in general",
-        " as implemented",
-        " in practice",
-        " typically",
-        " usually",
-        " fundamentally",
-        " in this context",
-        " for this purpose",
-        " as defined",
-        " conventionally",
-        " by default",
-    ]
+    if _is_expression_option(option_text):
+        context_phrases = [
+            " # returns value",
+            " # computed result",
+            " # output tensor",
+            " # after processing",
+            " # final output",
+            " # result",
+            " # transformed",
+            " # normalized",
+            " # default",
+        ]
+    else:
+        context_phrases = [
+            " in most cases",
+            " under typical conditions",
+            " for standard inputs",
+            " by design",
+            " in general",
+            " as implemented",
+            " in practice",
+            " typically",
+            " usually",
+            " fundamentally",
+            " in this context",
+            " for this purpose",
+            " as defined",
+            " conventionally",
+            " by default",
+        ]
     
     best_phrase = ""
     best_diff = float('inf')
@@ -271,10 +304,7 @@ def main():
                     length_fixed_qs += 1
                 pos[q.get("correct")] += 1
                 total += 1
-        if file_changed and not args.check and not args.fix_lengths:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(serialize(data, inline_options))
-        elif file_changed and args.fix_lengths:
+        if file_changed and not args.check:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(serialize(data, inline_options))
         if file_changed:
@@ -345,6 +375,7 @@ def run_length_check(args):
             print(f"  {phase:44} {b:4}/{n:4}  {b / n:5.1%}")
     
     if offenders:
+        offenders.sort(key=lambda x: -x[2])
         print(f"\nworst offenders ({min(len(offenders), 20)} of {len(offenders)}):")
         for path, index, ratio, text in offenders[:20]:
             print(f"  [{ratio:.2f}x] {path} [q{index}] {text}")
