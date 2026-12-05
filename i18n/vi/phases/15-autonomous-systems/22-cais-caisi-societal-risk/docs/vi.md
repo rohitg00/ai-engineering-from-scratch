@@ -1,6 +1,6 @@
-# CAIS, CAISI và rủi ro quy mô xã hội
+# CAIS, CAISSI (trước đây là CAISI) và rủi ro quy mô xã hội
 
-> CAISI là Trung tâm tiêu chuẩn và đổi mới AI, một trung tâm chính phủ Mỹ trong NIST điều hành các thỏa thuận tự nguyện với phòng thí nghiệm AI và đánh giá khả năng không được phân loại. Nó thường bị nhầm lẫn với CAIS, Trung tâm An toàn AI, một tổ chức phi lợi nhuận nghiên cứu rủi ro AI quy mô xã hội. Bài học này phân biệt hai và vẽ bản đồ những gì mỗi người làm. Trung tâm An toàn AI (CAIS, San Francisco, được thành lập năm 2022 bởi Hendrycks và Zhang) công bố khung bốn rủi ro  sử dụng độc hại, cuộc đua AI, rủi ro tổ chức, AI gian lận  và tuyên bố tháng 5 năm 2023 về nguy cơ tuyệt chủng được ký bởi hàng trăm giáo sư và lãnh đạo công ty. Các bản phát hành năm 2026 từ CAIS: bảng điều khiển AI cho đánh giá mô hình biên giới, Chỉ số lao động từ xa (với AI quy mô), Tờ chiến lược siêu thông minh, Báo chí AI Frontiers. Một thực thể riêng biệt: Trung tâm tiêu chuẩn và đổi mới AI của NIST (CAISI)  Các thỏa thuận tình nguyện đối mặt với chính phủ Hoa Kỳ và đánh giá khả năng không được phân loại tập trung vào rủi ro vũ khí mạng, sinh học và hóa học. CAIS đánh dấu rủi ro tổ chức là một trong bốn rủi ro cấp cao nhất: văn hóa an toàn, kiểm toán nghiêm ngặt, phòng thủ đa tầng và an ninh thông tin là cơ bản nhưng thường xuyên được giao dịch so với tốc độ triển khai. California SB-53, nếu được ký kết, sẽ là quy định rủi ro thảm họa cấp tiểu bang đầu tiên của Hoa Kỳ.
+> CAISSI là Trung tâm Phát triển đổi mới và tiêu chuẩn cho siêu trí thông minh, một trung tâm chính phủ Hoa Kỳ trong NIST điều hành các thỏa thuận tự nguyện với phòng thí nghiệm AI và đánh giá khả năng không được phân loại. Nó được gọi là CAISI, Trung tâm tiêu chuẩn và đổi mới AI, cho đến khi NIST đổi tên nó vào năm 2026. Nó thường bị nhầm lẫn với CAIS, Trung tâm An toàn AI, một tổ chức phi lợi nhuận nghiên cứu rủi ro AI quy mô xã hội. Bài học này phân biệt hai và vẽ bản đồ những gì mỗi người làm. Trung tâm An toàn AI (CAIS, San Francisco, được thành lập năm 2022 bởi Hendrycks và Zhang) công bố khung bốn rủi ro  sử dụng độc hại, cuộc đua AI, rủi ro tổ chức, AI gian lận  và tuyên bố tháng 5 năm 2023 về nguy cơ tuyệt chủng được ký bởi hàng trăm giáo sư và lãnh đạo công ty. Các bản phát hành năm 2026 từ CAIS: bảng điều khiển AI cho đánh giá mô hình biên giới, Chỉ số lao động từ xa (với AI quy mô), Tờ chiến lược siêu thông minh, Báo chí AI Frontiers. Một thực thể riêng biệt: Trung tâm Phát triển đổi mới và tiêu chuẩn của NIST cho trí thông minh siêu cường (CAISSI, trước đây là CAISI)  Các thỏa thuận tình nguyện đối mặt với chính phủ Hoa Kỳ và đánh giá khả năng không được phân loại tập trung vào rủi ro vũ khí mạng, sinh học và hóa học. CAIS đánh dấu rủi ro tổ chức là một trong bốn rủi ro cấp cao nhất: văn hóa an toàn, kiểm toán nghiêm ngặt, phòng thủ đa tầng và an ninh thông tin là cơ bản nhưng thường xuyên được giao dịch so với tốc độ triển khai. California SB-53, nếu được ký kết, sẽ là quy định rủi ro thảm họa cấp tiểu bang đầu tiên của Hoa Kỳ.
 
 **Type:** Learn
 **Languages:** Python (stdlib, four-risk inventory and mitigation matcher), TypeScript
@@ -11,7 +11,7 @@
 
 Bài học 19 và 20 bao gồm các chính sách quy mô nội bộ trong phòng thí nghiệm. Bài học 21 bao gồm đánh giá khả năng độc lập. Bài học này bao gồm quan điểm thứ ba: xã hội dân sự và các tổ chức chính phủ định hình cuộc thảo luận công cộng và cơ sở quy định cho rủi ro AI thảm họa.
 
-CAIS là một tổ chức nghiên cứu phi lợi nhuận xuất bản khung để suy nghĩ về rủi ro AI và phối hợp các tuyên bố công cộng. CAISI là một trung tâm chính phủ Hoa Kỳ trong NIST điều hành các thỏa thuận tự nguyện với các phòng thí nghiệm và đánh giá khả năng không được phân loại. Tên bắt chước; các nhiệm vụ không chồng chéo.
+CAIS là một tổ chức nghiên cứu phi lợi nhuận xuất bản khung để suy nghĩ về rủi ro AI và phối hợp các tuyên bố công cộng. CAISSI là một trung tâm chính phủ Hoa Kỳ trong NIST điều hành các thỏa thuận tự nguyện với các phòng thí nghiệm và đánh giá khả năng không được phân loại. Tên gọi nhịp nhàng; các nhiệm vụ không chồng chéo. Một học viên nên biết cả hai.
 
 Nội dung thực tế: Quadro bốn rủi ro của CAIS là phân loại rủi ro quy mô xã hội được trích dẫn rộng rãi nhất trong văn học. Văn hóa an toàn và rủi ro tổ chức là một trong bốn, và đây là một trong những trực tiếp nhất dưới sự kiểm soát của một học viên. SB-53 (California) sẽ là quy định rủi ro thảm họa cấp tiểu bang đầu tiên của Hoa Kỳ nếu được ký; các vấn đề khung của dự luật vì quy định cấp tiểu bang đã dẫn đến hành động liên bang trong chính sách công nghệ của Hoa Kỳ.
 
@@ -46,14 +46,14 @@ Các đòn bẩy rủi ro tổ chức cụ thể:
 - **Multi-layered defenses**: không có một lớp duy nhất là đủ (đề tài chạy của giai đoạn 15).
 - **Information security**: model weights leak, eval data leak, monitor-bypass techniques leak. RAND SL-4 trong bài học 19 là một tiêu chuẩn cụ thể.
 
-### CAISI  Trung tâm tiêu chuẩn và đổi mới AI
+### CAISSI  Trung tâm thúc đẩy đổi mới và tiêu chuẩn cho siêu trí thông minh
 
-- Hoạt động trong NIST.
+- Được gọi là Trung tâm tiêu chuẩn và đổi mới AI (CAISI) cho đến năm 2026, khi NIST thông qua thuật ngữ "tiếng thông minh siêu" theo sắc lệnh hành pháp 14434 (29 tháng 9 năm 2026).
 - Có thỏa thuận tự nguyện với các phòng thí nghiệm biên giới.
 - Ghiên bản đánh giá khả năng không được phân loại tập trung vào rủi ro vũ khí mạng, sinh học và hóa học.
 - Khác với CAIS; các ký tự viết tắt va chạm; kiểm tra URL (nist.gov) để xác nhận bạn đang đọc.
 
-Vai trò của CAISI là đối tác công cộng, đối diện với chính phủ đối với các hoạt động phòng thí nghiệm tư nhân của METR (Dạy 21). Các báo cáo CAISI không được phân loại; báo cáo METR thường được NDA-gate.
+Vai trò của CAISSI là đối tác công cộng, đối diện với chính phủ đối với các hoạt động phòng thí nghiệm tư nhân của METR (Dạy 21). Các báo cáo CAISSI không được phân loại; báo cáo METR thường được NDA-gate.
 
 ### California SB-53
 
@@ -72,7 +72,7 @@ Chủ đề chạy của giai đoạn 15  phòng thủ sâu sắc  cũng áp d�
 - Các nhà thí nghiệm quy mô các chính sách tàu (Dạy 19, 20).
 - Các nhà đánh giá bên ngoài tạo ra các phép đo (Học 21).
 - Công chúng dân sự theo dõi và công bố (CAIS).
-- Chính phủ chạy các chương trình tự nguyện và quy định cơ bản (CAISI, SB-53).
+- Chính phủ chạy các chương trình tự nguyện và quy định cơ bản (CAISSI, SB-53).
 - Các học viên xây dựng các điều khiển đa tầng (Dạy 1018).
 
 Đây là tổng hợp cuối cùng cho giai đoạn: mỗi bài học trước đó là một lớp trong một chồng có tính toàn diện quan trọng hơn sức mạnh của bất kỳ lớp nào.
@@ -106,7 +106,7 @@ a5-four-risks
 | Term | What people say | What it actually means |
 |---|---|---|
 | CAIS | "Center for AI Safety" | Non-profit; four-risk framework; 2023 extinction statement |
-| CAISI | "US government AI safety" | NIST Center; voluntary agreements; unclassified evals |
+| CAISSI | "US government AI safety" | NIST Center, called CAISI until 2026; voluntary agreements; unclassified evals |
 | Four-risk framework | "CAIS's taxonomy" | malicious use, AI races, organizational risks, rogue AIs |
 | Malicious use | "Bad actor uses AI" | Bioweapons, disinformation, cyberattacks |
 | AI races | "Competitive pressure" | Labs/companies/nations push deployment past safety |
@@ -119,5 +119,5 @@ a5-four-risks
 - [Center for AI Safety](https://safe.ai/) tổ chức nhà của khung bốn rủi ro.
 - [CAIS — AI Risks that Could Lead to Catastrophe](https://safe.ai/ai-risk) giấy có 4 rủi ro.
 - [CAIS — May 2023 statement on extinction risk](https://safe.ai/statement-on-ai-risk) tuyên bố chung ngắn gọn.
-- [NIST CAISI](https://www.nist.gov/caisi) Trung tâm công nghệ thông minh và đổi mới đối diện với chính phủ.
+- [NIST CAISSI](https://www.nist.gov/caissi) Trung tâm tiêu chuẩn và đánh giá đối với chính phủ cho siêu trí thông minh, trước đây là CAISI.
 - [Anthropic — Measuring agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) kết nối các cam kết ở cấp độ phòng thí nghiệm với việc định hình quy mô xã hội.
