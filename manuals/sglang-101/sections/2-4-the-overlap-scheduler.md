@@ -6,7 +6,7 @@ Profile a simple serving loop and you find gaps on the GPU timeline between deco
 
 When you finish this section, you can explain how SGLang hides the CPU work between steps and say when the overlap is off. You can decide whether `--disable-overlap-schedule` belongs in your command.
 
-**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+**Measured on SGLang 0.5.22 and 1.0.0.** The MLX crash and the GB10 numbers come from our runs on SGLang 0.5.22. The L4 pair ran on SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
 
 ## The cost: CPU time between GPU steps
 
@@ -78,14 +78,14 @@ requests.exceptions.ConnectionError: HTTPConnectionPool(host='0.0.0.0', port=300
 
 It failed this way in our one MLX recording. We report it as we found it: a flag that the platform docs recommend crashed the platform at the pinned release.
 
-The same kit configuration ran on CUDA without errors, on the L4 and on the GB10, with 64 of 64 requests served. Each card ran it once with the overlap on and once with it off, at 8 users. The two results disagree:
+The same kit configuration ran on CUDA without errors, on the L4 and on the GB10, with 64 of 64 requests served. Each card ran it once with the overlap on and once with it off, at 8 users. The L4 pair ran on SGLang 1.0.0 and the GB10 pair on 0.5.22. The two results disagree:
 
 | Card, model | Output tok/s, overlap on / off | Median TPOT, overlap on / off |
 |---|---|---|
-| L4, Qwen3-8B | 73.71 / 84.17 | 91.24 / 69.38 ms |
-| GB10, Qwen3-30B-A3B | 78.92 / 73.59 | 97.30 / 103.21 ms |
+| L4, Qwen3-8B, SGLang 1.0.0 | 68.81 / 80.75 | 98.59 / 75.60 ms |
+| GB10, Qwen3-30B-A3B, SGLang 0.5.22 | 78.92 / 73.59 | 97.30 / 103.21 ms |
 
-On the L4 the server without the overlap was 14 percent faster, and on the GB10 it was 7 percent slower. These are single runs without clock records, so a hot card can explain either one. They do not show the 1.1x gain that the SGLang team reports, and they do not disprove it.
+On the L4 the server without the overlap was 17 percent faster, and on the GB10 it was 7 percent slower. On 0.5.22 the same L4 pair gave 73.71 and 84.17 tokens per second, 14 percent apart in the same direction. These are single runs without clock records, so a hot card can explain either one. They do not show the 1.1x gain that the SGLang team reports, and they do not disprove it.
 
 ## A GPU incident with the same root
 

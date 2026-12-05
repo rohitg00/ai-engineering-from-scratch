@@ -5,7 +5,7 @@ const { figure } = require('../../../_shared/figkit.js');
 const { chart, legend, load } = require('../../../_shared/chart.js');
 
 const hot = load(path.join(__dirname, '../../capture/gpu/summary/l4-throttled.json')).load.default.points;
-const cool = load(path.join(__dirname, '../../capture/gpu/summary/l4.json')).load.default.points;
+const cool = load(path.join(__dirname, '../../capture/gpu/summary/v0.5.22/l4.json')).load.default.points;
 
 module.exports = figure('fig-5-1f', {
   height: 340,

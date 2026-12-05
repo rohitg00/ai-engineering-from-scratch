@@ -83,8 +83,8 @@ source: capture/gpu/out-l4/server-default.log
 lang: text
 note: The prefill line and the response line of the /generate request from section 1.1.
 ---
-[2026-10-17 14:43:41] Prefill batch, #new-seq: 1, #new-token: 3, #cached-token: 2, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2.82
-[2026-10-17 14:43:41] INFO:     127.0.0.1:58314 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-05 15:31:16 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3, #cached-token: 2, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2.76
+[2026-12-05 15:31:17] INFO:     127.0.0.1:38556 - "POST /generate HTTP/1.1" 200 OK
 ```
 
 `#new-token: 3` and `#cached-token: 2` add up to the five prompt tokens. This pair is the most useful line that SGLang prints. [Section 3.4](#s-prefix-friendly-prompts) uses it alone to find a prompt that misses the cache.

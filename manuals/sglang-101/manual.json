@@ -134,7 +134,7 @@
   "plate": {
     "figure": "plate-sglang-request",
     "title": "One radix tree on one L4",
-    "caption": "On our L4, the system prompt is one shared node of the radix tree, and each repeat request attaches below it. The repeats had 2,998 of 2,999 tokens cached, and the first token came after 82.5 ms instead of 2,143.9 ms. From capture/gpu/out-l4/cache-experiment.txt and capture/gpu/out-l4/server-default.log."
+    "caption": "On our L4, the system prompt is one shared node of the radix tree, and each repeat request attaches below it. The repeats had 2,998 of 2,999 tokens cached, and the first token came after 80.7 ms instead of 913.2 ms, on SGLang 1.0.0. From capture/gpu/out-l4/cache-experiment.txt and capture/gpu/out-l4/server-default.log."
   },
   "parts": [
     {
