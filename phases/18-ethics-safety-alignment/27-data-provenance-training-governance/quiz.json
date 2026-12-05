@@ -44,7 +44,7 @@
       "options": [
         "Training is prohibited under all circumstances unless a regulator signs off first",
         "Legitimate interest can justify it with opt-out and safeguards; consent isn't required",
-        "Explicit user consent is always required before public content is used to train",
+        "Explicit user consent is required before public content is used to train",
         "Only synthetic data may be used, and all scraped public content must be excluded"
       ],
       "correct": 1,

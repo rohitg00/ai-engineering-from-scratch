@@ -31,8 +31,8 @@
       "question": "Why is the checkpoint written before the bytes are appended, not after?",
       "options": [
         "If it dies between writes, the checkpoint lags and resume re-appends",
-        "It saves disk space because the checkpoint file stays smaller on disk",
-        "It is convenient because the checkpoint API needs the byte count first",
+        "It saves disk space, as the checkpoint file stays smaller on disk",
+        "It is convenient: the checkpoint API needs the byte count first",
         "It is faster because the checkpoint write is batched with the read"
       ],
       "correct": 0,

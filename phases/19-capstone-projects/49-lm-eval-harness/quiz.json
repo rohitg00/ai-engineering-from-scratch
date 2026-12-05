@@ -19,9 +19,9 @@
       "question": "Why is the metric function signature (prediction, targets, extras) -> float?",
       "options": [
         "It needs the model object, so each metric can re-query the model whenever a prediction looks ambiguous",
-        "It matches the sklearn scorer signature, which the harness needs to call metrics through a pipeline",
+        "It matches the sklearn scorer signature",
         "It is the smallest signature that handles string match, multi-reference rouge-l, and code_exec, with scores in [0.0, 1.0]",
-        "It returns an integer count of matched tokens, which the leaderboard later divides by the target length"
+        "It returns an integer count of matched tokens"
       ],
       "correct": 2,
       "explanation": "Floats in [0,1] mean per-task and overall scores are interpretable averages. The extras slot is how code_exec gets its io_pairs."

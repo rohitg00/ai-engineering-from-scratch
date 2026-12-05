@@ -31,8 +31,8 @@
     {
       "stage": "post",
       "question": "When should you move code from a notebook into a .py script?",
-      "options": ["Never -- notebooks are always better for AI work, even in production", "Only when the code needs a GPU, since notebooks run on CPU", "As soon as a notebook cell grows past 10 lines of code", "When it is reusable, a training pipeline, or production code"],
-      "correct": 3,
+      "options": ["Never -- notebooks are always better for AI work, even in production", "When it is reusable, a training pipeline, or production code", "As soon as a notebook cell grows past 10 lines of code", "When the code needs a GPU, since notebooks run on CPU"],
+      "correct": 1,
       "explanation": "The rule is 'explore in notebooks, ship in scripts.' Reusable utilities, training pipelines, and anything running in production should be .py files. Notebooks are for exploration and prototyping."
     }
   ]

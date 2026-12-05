@@ -67,8 +67,8 @@
       "question": "Why do generated trigram-LM sentences feel locally fluent but globally incoherent?",
       "options": [
         "Local trigram context guides each word, but memory stops at n-1 tokens",
-        "They drop punctuation, so sentence boundaries blur over a long text",
-        "They use Laplace smoothing, which spreads probability onto random words",
+        "They drop punctuation, so sentence boundaries blur",
+        "They use Laplace smoothing that spreads mass onto random words",
         "Beam search fails because trigram scores are too flat to rank paths"
       ],
       "correct": 0,

@@ -32,8 +32,8 @@
       "options": [
         "The listing is wrong, because the byte 64 is the immediate and it means 64 decimal",
         "The report read hex 0x64 as decimal 64; the immediate is 100, and 64 would be 0x40",
-        "The multiply was folded into a shift by the compiler, which hides the original constant",
-        "The decoder dropped a REX prefix, which changed the width of the immediate operand"
+        "The multiply was folded into a shift by the compiler",
+        "The decoder dropped a REX prefix"
       ],
       "correct": 1,
       "explanation": "0x64 is 6 times 16 plus 4, which is 100. Base conversion is a documented weak point of language models, and one IDA MCP server routes every base conversion to a tool for this reason. The citations field catches the claim because 64 is not an operand of f1."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "A three-arm comparison ran the same agent with a shell only, a shell plus a Ghidra MCP server, and the MCP server only, over 210 trials. The MCP-only arm scored lowest for both agents, and the shell-plus-MCP arm used 15 to 20 percent fewer output tokens. How should the lesson's scorecard treat this?",
       "options": [
-        "As proof that MCP servers reduce accuracy, since the arm with the MCP server alone scored lowest",
+        "As proof that MCP servers reduce accuracy",
         "As one cost data point for field six, with a shell baseline arm in your own comparisons",
         "As irrelevant, because the study used stripped binaries and a different disassembler",
-        "As proof that MCP servers are always better, since the combined arm used fewer tokens"
+        "As proof that MCP servers are always better"
       ],
       "correct": 1,
       "explanation": "The study has 35 trials per arm and is one weekend experiment. Its direction, cheaper rather than more accurate, matches the vendor token argument. The scorecard records tokens and wall time per candidate so that cost can be compared when accuracy ties."

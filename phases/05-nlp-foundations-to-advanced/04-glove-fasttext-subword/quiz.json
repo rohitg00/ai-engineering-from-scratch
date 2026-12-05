@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "Which tokenizer should you use when fine-tuning a pretrained transformer?",
       "options": [
+        "SentencePiece, because it needs no pre-tokenization step",
         "Always byte-level BPE, because it covers every possible input",
-        "Always SentencePiece, because it needs no pre-tokenization step",
         "Whichever has the largest vocabulary, to reduce unknown tokens",
         "The one the model shipped with; a mismatch breaks the embeddings"
       ],

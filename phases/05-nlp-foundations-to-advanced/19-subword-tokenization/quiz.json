@@ -92,8 +92,8 @@
       "options": [
         "Match vocabulary size to the training corpus word count",
         "Roughly 32k for under 1B parameters, more for larger models",
-        "Always 1M",
-        "Always 8000"
+        "A fixed 8000 for every model",
+        "Always 1M"
       ],
       "correct": 1,
       "explanation": "Vocab size scales with model and language coverage; these are rough community defaults."

@@ -3,7 +3,7 @@
     {
       "stage": "pre",
       "question": "Why did Mask R-CNN replace RoIPool with RoIAlign?",
-      "options": ["RoIPool was removed because its code was under a licence that the authors could not use", "RoIPool's rounding misaligns features; RoIAlign samples bilinearly with no rounding", "RoIPool only works on CPU, so it blocked GPU training of the mask head entirely", "RoIAlign is faster on GPUs because it skips the max operation RoIPool applies per bin"],
+      "options": ["RoIPool was removed over a licence that the authors could not use in code", "RoIPool's rounding misaligns features; RoIAlign samples bilinearly with no rounding", "RoIPool only works on CPU, so it blocked GPU training of the mask head entirely", "RoIAlign is faster on GPUs: it skips the max operation RoIPool applies"],
       "correct": 1,
       "explanation": "RoIPool's rounding costs up to a stride-sized misalignment (e.g. 32 pixels on a stride-32 feature map). RoIAlign samples at exact float coordinates via bilinear interpolation. The change lifted mask AP by 3-4 points on COCO in the original paper and is now standard in every detector that cares about localisation."
     },

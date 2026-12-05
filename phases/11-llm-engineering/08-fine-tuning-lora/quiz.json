@@ -1,7 +1,7 @@
 [
   {
     "question": "What is the core insight behind LoRA (Low-Rank Adaptation)?",
-    "options": ["Most weights don't matter, so they can be pruned away before fine-tuning begins on the task", "Smaller models are always better than large ones once they have been fine-tuned on task data", "Fine-tuning weight updates have low intrinsic rank, so two small matrices can approximate them", "Fine-tuning only needs the last layer, so the earlier layers can be left out of training"],
+    "options": ["Most weights don't matter, so they can be pruned away before fine-tuning begins on the task", "Smaller models are better than large ones once they have been fine-tuned on task data", "Fine-tuning weight updates have low intrinsic rank, so two small matrices can approximate them", "Fine-tuning only needs the last layer, so the earlier layers can be left out of training"],
     "correct": 2,
     "explanation": "Aghajanyan et al. showed that fine-tuning updates occupy a low-dimensional subspace. LoRA exploits this by representing the update as W + BA where B (d x r) and A (r x d) have small rank r, typically 8-64.",
     "stage": "pre"

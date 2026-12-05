@@ -8,7 +8,7 @@
   },
   {
     "question": "What is the key difference between Adam and AdamW?",
-    "options": ["AdamW uses a higher learning rate because its decoupled decay term shrinks every update step", "AdamW only works with transformers, since its decay term assumes attention weight matrices", "AdamW decays weights directly instead of through the gradient, giving proper regularization", "AdamW doesn't use momentum, since it replaces the first-moment estimate with weight decay"],
+    "options": ["AdamW uses a higher learning rate", "AdamW only works with transformers", "AdamW decays weights directly instead of through the gradient, giving proper regularization", "AdamW doesn't use momentum, since it replaces the first-moment estimate with weight decay"],
     "correct": 2,
     "explanation": "In Adam + L2, the adaptive learning rate scales the regularization term differently per parameter. AdamW decouples weight decay from the gradient update, applying uniform shrinkage regardless of gradient statistics.",
     "stage": "pre"

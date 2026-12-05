@@ -20,7 +20,7 @@
       "options": [
         "All weight tensors, including the embeddings and LayerNorm scales",
         "c_attn, c_proj, and c_fc use conv1d layout, so the loader calls .t()",
-        "Only the embedding, which is stored as the transpose of nn.Embedding",
+        "The embedding, which is stored as the transpose of nn.Embedding",
         "Only the LayerNorm scales, which are stored transposed to the local ones"
       ],
       "correct": 1,

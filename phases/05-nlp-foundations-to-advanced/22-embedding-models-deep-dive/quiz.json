@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "What does BGE-M3 output simultaneously?",
       "options": [
-        "Only a sparse vector of lexical weights for each text",
         "Only a dense vector, leaving sparse scoring to a BM25 index",
         "Dense, sparse, and multi-vector outputs in a single pass",
-        "Only a colbert vector per token, without any dense output"
+        "A colbert vector per token, without any dense output",
+        "A sparse vector of lexical weights for each text"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "BGE-M3 emits three retrieval modes from one model, useful for fused hybrid scoring."
     },
     {

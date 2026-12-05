@@ -18,8 +18,8 @@
       "stage": "pre",
       "question": "In a decoder block with both self-attention and cross-attention, which one uses a causal mask?",
       "options": [
-        "Neither, since masking is applied to the loss rather than to either attention layer",
-        "Both, since the decoder must stop text queries from reading future image tokens too",
+        "Neither: masking is applied to the loss, not to either attention layer",
+        "Both: the decoder must stop text queries reading future image tokens",
         "Cross-attention only, so text queries cannot read image tokens that come after them",
         "Self-attention only; the image is fully observed and cross-attention has no temporal order"
       ],

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does ZeRO shard optimiser state first instead of parameters?",
       "options": [
-        "Optimiser state matters more to model quality than parameters, so it is split first",
+        "Optimiser state matters more to model quality than parameters",
         "DeepSpeed mandates it because its engine cannot split parameters until after one step",
         "Optimiser state is the largest memory term and is touched only during the step",
-        "Parameters are easier to shard because every layer has the same shape and size"
+        "Parameters are easier to shard"
       ],
       "correct": 2,
       "explanation": "For Adam in mixed precision the fp32 master plus two moments is 12P bytes per rank vs 4P for fp16 params + grads. Sharding the biggest term first wins the most memory per unit complexity."

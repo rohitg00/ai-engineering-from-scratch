@@ -15,7 +15,7 @@
   },
   {
     "question": "Your loss is NaN after a few training steps. What is the most likely cause?",
-    "options": ["The model has too few parameters, so its activations saturate and return undefined values after a few steps", "The activation function is wrong for the task, so its outputs leave the representable float range", "Exploding gradients or numerical overflow, from a too-high learning rate or no gradient clipping", "The dataset is too small, so the same few batches keep producing infinite loss values every epoch"],
+    "options": ["The model has too few parameters", "The activation function is wrong for the task", "Exploding gradients or numerical overflow, from a too-high learning rate or no gradient clipping", "The dataset is too small, so the same few batches keep producing infinite loss values every epoch"],
     "correct": 2,
     "explanation": "NaN loss typically comes from numerical overflow: gradients explode, weights grow unbounded, and operations like log(0) or exp(1000) produce infinity/NaN. Lower the learning rate or add gradient clipping.",
     "stage": "post"

@@ -56,7 +56,7 @@
       "options": [
         "C2PA replaces watermarks entirely, since signed manifests survive any re-encoding",
         "Metadata can be stripped but is rich; watermarks survive edits but carry few bits",
-        "Watermarks are signed by the same keys as C2PA, so a single verifier checks both",
+        "Watermarks are signed by the same keys as C2PA",
         "They are interchangeable, since either one alone gives the full provenance chain"
       ],
       "correct": 1,

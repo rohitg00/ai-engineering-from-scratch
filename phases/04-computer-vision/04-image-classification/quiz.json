@@ -10,14 +10,14 @@
     {
       "stage": "pre",
       "question": "You evaluate a 10-class classifier and get 92% accuracy. Class 0 has 9,000 examples; classes 1-9 share 1,000 examples (roughly 111 each, 10,000 total). What does the headline number hide?",
-      "options": ["Always predicting class 0 already scores 90%; per-class precision and recall expose this", "Nothing — accuracy averages over classes equally, so 92% means each class is near 92%", "The model is definitely over-fitting, because accuracy above 90% on ten classes signals memorization", "The validation loss is computed incorrectly, since loss and accuracy must move together"],
+      "options": ["Always predicting class 0 already scores 90%; per-class precision and recall expose this", "Nothing — accuracy averages over classes equally", "The model is definitely over-fitting, because accuracy above 90% on ten classes signals memorization", "The validation loss is computed incorrectly"],
       "correct": 0,
       "explanation": "On a 9000/1000 split (90/10 imbalance with 10,000 total examples), always predicting the majority class gets 9000/10000 = 90% accuracy. A 92% number could hide nine minority classes at roughly 20% accuracy each. Per-class precision, recall, F1, and the confusion matrix are the diagnostics that surface this, which is why aggregate accuracy alone never justifies shipping a classifier."
     },
     {
       "stage": "post",
       "question": "Mixup replaces one-hot labels with interpolated soft targets like lambda * y_i + (1-lambda) * y_j. Why does this help generalisation?",
-      "options": ["It doubles the effective batch size, since each mixed image counts as two samples", "It forces smooth predictions between classes rather than memorising hard labels", "It guarantees zero train loss, since soft targets are easier to fit than hard ones", "It lets you train with a larger learning rate because gradients become smaller"],
+      "options": ["It doubles the effective batch size", "It forces smooth predictions between classes rather than memorising hard labels", "It guarantees zero train loss, since soft targets are easier to fit than hard ones", "It lets you train with a larger learning rate"],
       "correct": 1,
       "explanation": "Training against hard one-hot targets pushes logits to be arbitrarily sharp at each training point, which hurts calibration and invites overfitting. Mixup's convex combination of inputs and labels forces the classifier to behave smoothly between training points, which is a reasonable prior for natural image classes and consistently improves test accuracy without extra data."
     },

@@ -3,7 +3,7 @@
     {
       "stage": "pre",
       "question": "What architectural difference distinguishes an action-conditioned world model (Genie 3) from a pure video generation model (Sora 2)?",
-      "options": ["Only the training datasets differ, while the architecture and conditioning are identical", "World models only work on 3D scenes rendered by a game engine, not on real-world video", "Video generators follow a prompt from t=0; world models take an action per frame to steer", "Action-conditioned models are smaller, with far fewer parameters than video generators"],
+      "options": ["The training datasets differ, while the architecture and conditioning are identical", "World models only work on 3D scenes rendered by a game engine, not on real-world video", "Video generators follow a prompt from t=0; world models take an action per frame to steer", "Action-conditioned models are smaller, with far fewer parameters than video generators"],
       "correct": 2,
       "explanation": "Sora 2 is autoregressive on spacetime tokens; its prompt sets the scene but you cannot change direction mid-rollout. Genie 3 infers or takes a latent action at each step and conditions the next-frame prediction on it, letting the user interact with the simulated world. This interactivity is what makes a model a 'world simulator' rather than a video generator."
     },
@@ -31,7 +31,7 @@
     {
       "stage": "post",
       "question": "Autonomous-driving teams use world models (Cosmos-Drive, Gaia-2, DrivingWorld) to replace what cost?",
-      "options": ["Vehicle depreciation, since a generated clip reduces the resale loss of each car", "Actual fleet insurance premiums, which world models cancel by driving the cars", "Road tolls, since simulated test trips do not pass through a toll gantry", "The cost of real-world data collection for rare or dangerous corner cases"],
+      "options": ["Vehicle depreciation, from the resale loss of each test car", "Actual fleet insurance premiums for the cars", "Road tolls, since simulated test trips do not pass through a toll gantry", "The cost of real-world data collection for rare or dangerous corner cases"],
       "correct": 3,
       "explanation": "Collecting corner-case driving data takes millions of real-world miles. Cosmos-Drive, Gaia-2, and DrivingWorld generate it conditioned on trajectories and maps. Teams use this data to expand training sets, evaluate planners in reproducible conditions, and de-risk scenarios they cannot ethically drive in reality. Replacing a fraction of real-world collection with synthesis is one of the clearest production wins for video world models in 2026."
     }

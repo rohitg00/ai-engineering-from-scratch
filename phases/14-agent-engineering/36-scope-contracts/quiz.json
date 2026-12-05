@@ -6,8 +6,8 @@
       "stage": "pre",
       "question": "Why is scope creep called the most under-monitored failure mode?",
       "options": [
-        "It is too rare to monitor, so teams skip it and spend the effort on more common failure modes",
-        "Tests catch it automatically, so teams skip building a separate scope monitor for it",
+        "It is too rare to be worth a dedicated monitor",
+        "Tests catch it automatically in CI before review",
         "It crashes the agent loudly, so it is noticed right away in the run logs and fixed",
         "Each touch had a plausible reason; together they form a different change than was reviewed"
       ],

@@ -20,7 +20,7 @@
       "options": [
         "Screenshots cost less, since they need fewer tokens than any accessibility tree",
         "Accessibility APIs leak PII, because they expose every window title and text field",
-        "Accessibility APIs are too fast, so they hide the delays that real GUI use has",
+        "Accessibility APIs are too fast",
         "Screenshots force real GUI grounding in 1920x1080, matching production constraints"
       ],
       "correct": 3,
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why is ignoring trajectory length a benchmarking failure?",
       "options": [
-        "Length is the only metric that matters, so success rate is meaningless for ranking",
+        "Length is the metric that matters most, so success rate is secondary",
         "It hides cost and inefficiency that success rate misses (OSWorld-Human's 1.4-2.7x gap)",
         "Trajectories are not measurable, since step counts vary between runs of one task",
-        "Trajectory length always matches gold, so ignoring it loses nothing but a few tokens"
+        "Trajectory length always matches gold"
       ],
       "correct": 1,
       "explanation": "Two agents at 60% success can differ 2-3x in steps; cost and efficiency only show up if you measure trajectory length."

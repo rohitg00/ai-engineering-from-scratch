@@ -1,7 +1,7 @@
 [
   {
     "question": "What is the fundamental design difference between PyTorch and JAX?",
-    "options": ["PyTorch is faster because its kernels run on the GPU and JAX's kernels run on CPU", "PyTorch mutates tensors eagerly; JAX compiles pure functions without side effects", "PyTorch doesn't support automatic differentiation, so you write gradients by hand", "JAX doesn't support GPUs, so it runs on CPU and TPU hardware for every workload"],
+    "options": ["PyTorch is faster because its kernels run on the GPU and JAX's kernels run on CPU", "PyTorch mutates tensors eagerly; JAX compiles pure functions without side effects", "PyTorch doesn't support automatic differentiation", "JAX doesn't support GPUs, so it runs on CPU and TPU hardware for every workload"],
     "correct": 1,
     "explanation": "PyTorch uses eager execution with mutable state (e.g., tensor.grad is modified in place). JAX embraces functional programming: functions are pure, state is explicit, and jit compilation optimizes entire computation graphs.",
     "stage": "pre"

@@ -8,7 +8,7 @@
   },
   {
     "question": "Why is RAG preferred over fine-tuning for most knowledge-grounded applications?",
-    "options": ["It is cheaper, updates when documents change, and cites sources; fine-tuning is costly and goes stale", "RAG produces better models, because retrieved facts get written into the model weights over time", "Fine-tuning doesn't work on knowledge tasks, because models cannot learn new facts from training data", "RAG uses less memory, since the model weights no longer need to be loaded at inference time"],
+    "options": ["It is cheaper, updates when documents change, and cites sources; fine-tuning is costly and goes stale", "RAG produces better models, because retrieved facts get written into the model weights over time", "Fine-tuning doesn't work on knowledge tasks", "RAG uses less memory, since the model weights no longer need to be loaded at inference time"],
     "correct": 0,
     "explanation": "Fine-tuning costs thousands of dollars, produces a static model that becomes stale as documents change, and offers no source attribution. RAG updates instantly (just update the document store), costs only embedding + storage, and can cite its sources.",
     "stage": "pre"
@@ -22,7 +22,7 @@
   },
   {
     "question": "What is a common failure mode in basic RAG systems?",
-    "options": ["The LLM refuses to answer because the retrieved text is longer than its maximum input limit", "The vector database crashes under concurrent load, so queries time out during peak traffic", "The embeddings are too large to store, so retrieval slows down badly as the corpus grows past a point", "Retrieved chunks resemble the query but lack the answer, e.g. 'revenue strategy' for 'Q3 revenue numbers'"],
+    "options": ["The LLM refuses to answer because the retrieved text is longer than its maximum input limit", "The vector database crashes under concurrent load", "The embeddings are too large to store", "Retrieved chunks resemble the query but lack the answer, e.g. 'revenue strategy' for 'Q3 revenue numbers'"],
     "correct": 3,
     "explanation": "Semantic search finds text that 'sounds like' the query, not necessarily text that 'answers' it. A query about revenue might retrieve chunks discussing revenue strategy rather than the chunk containing the actual number.",
     "stage": "post"

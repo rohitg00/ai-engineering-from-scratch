@@ -8,7 +8,7 @@
   },
   {
     "question": "Why is cross-entropy preferred over MSE for classification tasks?",
-    "options": ["Cross-entropy punishes confident wrong predictions via -log(p); MSE gives weak gradients at 0 and 1", "Cross-entropy doesn't require labels, since it infers the target class from the output logits alone", "MSE only works for regression, because squared error is undefined for discrete class outputs", "Cross-entropy is faster to compute because it avoids the square in the loss and logs in softmax"],
+    "options": ["Cross-entropy punishes confident wrong predictions via -log(p); MSE gives weak gradients at 0 and 1", "Cross-entropy doesn't require labels, since it infers the target class from the output logits alone", "MSE only works for regression, because squared error is undefined for discrete class outputs", "Cross-entropy is faster to compute"],
     "correct": 0,
     "explanation": "When a model confidently predicts the wrong class (p near 0 for true class), -log(p) produces a huge loss and strong gradient. MSE produces weak gradients in the same situation because sigmoid is flat near 0 and 1.",
     "stage": "pre"

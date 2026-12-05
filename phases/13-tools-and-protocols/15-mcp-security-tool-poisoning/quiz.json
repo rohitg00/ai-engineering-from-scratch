@@ -18,12 +18,12 @@
       "stage": "check",
       "question": "What should a gateway hash after approving a tool?",
       "options": [
+        "The server display name and the date the tool was approved",
+        "The current session identifier and the time of the approval request",
         "The canonical full descriptor, with description, schema, and annotations",
-        "Only the tool name and the server display name shown in the catalog",
-        "Only the server display name and the date the tool was approved",
-        "The current session identifier and the time of the approval request"
+        "The tool name and the server display name shown in the catalog"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Whole-descriptor pinning detects schema and annotation changes that a description-only hash misses."
     },
     {
@@ -45,7 +45,7 @@
         "Either elicitation: {} implicitly or elicitation: {form: {}} explicitly",
         "Any non-empty extensions object, whatever extensions keys it contains",
         "Only a protocol session that the client opened with form mode enabled",
-        "Only elicitation.url"
+        "elicitation: {url: {}} explicitly"
       ],
       "correct": 0,
       "explanation": "An empty elicitation object implies form support, while form: {} states it explicitly. URL-only support is insufficient for a form request."

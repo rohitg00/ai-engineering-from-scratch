@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does the standard ViT block use pre-LayerNorm placement instead of post-LayerNorm?",
       "options": [
-        "Pre-LN runs faster because it removes one of the two LayerNorms from every block",
+        "Pre-LN runs faster as it removes one of the two LayerNorms per block",
         "Post-LN uses more memory because it stores two copies of every residual activation",
         "Pre-LN trains stably at depth without warm-up while post-LN diverges past about 6 layers",
-        "Post-LN is patented, so open implementations moved to pre-LN to avoid the licence"
+        "Post-LN is patented, so open implementations moved to pre-LN"
       ],
       "correct": 2,
       "explanation": "Pre-LN normalizes each sub-layer's input which keeps gradient norms bounded as depth grows."
@@ -30,12 +30,12 @@
       "stage": "check",
       "question": "Does the ViT encoder need a causal attention mask?",
       "options": [
-        "Only during training, to stop each patch from reading the patches that follow it",
         "No: the encoder is bidirectional, so every token attends to every other token",
+        "During training, to stop each patch from reading the patches that follow it",
         "Yes, like a GPT decoder, so patches cannot read later patches in raster order",
         "Only for the CLS row, so that it cannot read the patches placed after it"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Vision encoders are bidirectional. Causal masking appears later when a text decoder consumes the cross-attention output."
     },
     {
@@ -43,8 +43,8 @@
       "question": "What does the CLS token's final hidden state represent after all 12 blocks?",
       "options": [
         "A learned summary vector of the whole image that heads project into logits or embeddings",
-        "The last patch only, because attention moves the whole image summary into that slot",
-        "Random noise, since the CLS token receives no gradient and keeps its initial values",
+        "The last patch only; attention moves the image summary into that slot",
+        "Random noise: the CLS token gets no gradient and keeps its initial values",
         "A copy of the input embedding, since residual connections pass it through unchanged"
       ],
       "correct": 0,
@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "Which family extension keeps the block math unchanged but adds prepended learned tokens?",
       "options": [
-        "Causal masking, which hides later patches from earlier ones in every attention layer",
-        "RoPE rotation, which encodes position inside each head by rotating query and key vectors",
+        "Causal masking, hiding later patches from earlier ones",
+        "RoPE rotation of the query and key vectors in each head",
         "Register tokens (DINOv2): a few learned vectors after CLS that capture global statistics",
         "Mixture-of-experts, which swaps each feed-forward layer for a set of routed expert layers"
       ],

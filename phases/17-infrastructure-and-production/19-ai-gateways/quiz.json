@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Which gateways stay within budget when the SLA is TTFT P99 < 100 ms?",
       "options": [
-        "Only Portkey, whose managed edge keeps the added latency under the budget at every load",
+        "Portkey, whose managed edge keeps the added latency under the budget at every load",
         "Any gateway, since the added latency is negligible next to model TTFT",
-        "Only LiteLLM, since its Python proxy adds the least latency per request",
+        "LiteLLM, since its Python proxy adds the least latency per request",
         "Kong (~3-8 ms) or Cloudflare/Vercel edge gateways (~1-3 ms), not Portkey at 20-40 ms"
       ],
       "correct": 3,

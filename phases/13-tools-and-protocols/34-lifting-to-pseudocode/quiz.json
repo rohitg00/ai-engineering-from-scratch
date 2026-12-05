@@ -7,7 +7,7 @@
       "question": "Ghidra decompiled percent_change from a correct object file as a function that returns 16 bytes and takes three parameters. The source has two int parameters and returns int. What does this show?",
       "options": [
         "Pseudocode is a derived claim whose type guesses can be wrong while every instruction is right",
-        "Ghidra cannot read ELF relocatable objects, so it fell back to guessing a 16-byte return",
+        "Ghidra cannot read ELF relocatable objects",
         "The object file is corrupt, which damaged the parameter registers in the listing",
         "clang miscompiled the function, so the instructions do not match the source signature"
       ],

@@ -55,7 +55,7 @@
       "question": "Why redact at write time rather than read time?",
       "options": [
         "It is faster, since each record is cleaned once instead of again on every later read",
-        "Read-time redaction breaks JSON parsing, since masked values change the field types",
+        "Read-time redaction breaks JSON parsing",
         "It improves compression, since redacted records shrink and fit under the rotation limit",
         "An attacker reaches the file on disk; read-time redaction leaves secrets in the JSONL"
       ],

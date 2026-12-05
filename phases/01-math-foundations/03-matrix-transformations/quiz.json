@@ -17,7 +17,7 @@
     {
       "stage": "post",
       "question": "Why does the order of matrix transformations matter? (i.e., why is R @ S different from S @ R?)",
-      "options": ["One order produces a matrix with more rows than the other, so the shapes differ", "The determinants differ between the two orders, so the volumes scale differently", "Matrix multiplication is not commutative: rotate-then-scale differs from scale-then-rotate", "Matrix addition is not commutative, so the elementwise sums differ by order"],
+      "options": ["One order produces a matrix with more rows than the other", "The determinants differ between the two orders, so the volumes scale differently", "Matrix multiplication is not commutative: rotate-then-scale differs from scale-then-rotate", "Matrix addition is not commutative, so the elementwise sums differ by order"],
       "correct": 2,
       "explanation": "Matrix multiplication is not commutative. Rotating (1,0) by 90 degrees then scaling by (2,0.5) gives (0,0.5), but scaling first then rotating gives (0,2). The geometric operations compose differently."
     },

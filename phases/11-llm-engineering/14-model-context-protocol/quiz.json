@@ -6,8 +6,8 @@
       "stage": "pre",
       "question": "In MCP 2026-07-28, where does a client send its protocol version and capabilities?",
       "options": [
-        "Only in the HTTP cookie",
         "Only in an initialize request",
+        "In the HTTP cookie",
         "In params._meta on every request",
         "In a server-side session record"
       ],

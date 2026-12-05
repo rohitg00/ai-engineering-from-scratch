@@ -54,12 +54,12 @@
       "stage": "check",
       "question": "How does trace context propagate across the agent and CLI subprocess?",
       "options": [
-        "Only via the provider's dashboard after each run ends",
+        "Through W3C trace context passed into the CLI subprocess",
+        "Via the provider's dashboard after each run ends",
         "Through environment variables only, set once at startup",
-        "Through a trace file written to the shared file system",
-        "Through W3C trace context passed into the CLI subprocess"
+        "Through a trace file written to the shared file system"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "OTel spans on the caller propagate into the CLI subprocess via W3C trace context, so the whole multi-process run is one trace."
     },
     {
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "What does Claude Managed Agents trade off against the self-hosted SDK?",
       "options": [
-        "Tracing for streaming, since managed runs return just a final result with no spans",
+        "Tracing for streaming: managed runs return a final result with no spans",
         "Tools for memory, since managed agents expose a memory store but no custom tools",
-        "Latency for cost, since managed runs are slower but billed at a lower token rate",
+        "Latency for cost: managed runs are slower but cheaper per token",
         "Control for managed infrastructure (long-running async, built-in caching and compaction)"
       ],
       "correct": 3,

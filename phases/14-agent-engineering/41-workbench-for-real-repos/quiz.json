@@ -67,9 +67,9 @@
       "question": "What does the lesson say about false negatives (cases where prompt-only is faster)?",
       "options": [
         "Single-step facts, one-line lints, and formatter runs are faster prompt-only; list them honestly",
-        "They prove the workbench fails on small tasks, so the team should drop it from the repo",
+        "They prove the workbench fails on small tasks",
         "They do not exist, because the workbench is faster than a prompt-only run on every task",
-        "They invalidate the harness thesis, so the report should leave them out of the results"
+        "They invalidate the harness thesis"
       ],
       "correct": 0,
       "explanation": "Honest enumeration of prompt-only-fastest cases keeps the harness argument credible."
@@ -78,8 +78,8 @@
       "stage": "post",
       "question": "Where do you cite the report from this lesson?",
       "options": [
+        "At hackathons, where teams demo agent products for prizes",
         "In an internal HR review of which engineers use their agent budget most",
-        "Only at hackathons, where teams demo agent products for prizes",
         "When someone wants to drop the verification gate 'just for this sprint'",
         "Only in marketing decks, as proof that the product saves engineers time"
       ],

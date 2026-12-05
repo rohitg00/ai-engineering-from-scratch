@@ -69,7 +69,7 @@
         "MSJ composes with PAIR; PAIR finds the structure and many shots fill it, raising ASR",
         "PAIR neutralizes MSJ, because rewritten prompts break the faux-dialogue pattern",
         "They are mutually exclusive, since PAIR needs short context and MSJ a long one",
-        "PAIR only works on closed-source models, so it can't pair with open-weight MSJ"
+        "PAIR only works on closed-source models"
       ],
       "correct": 0,
       "explanation": ""

@@ -29,8 +29,8 @@
   },
   {
     "question": "When should you use the API's native JSON mode vs prompt-based JSON extraction?",
-    "options": ["Always use prompt-based extraction, because native JSON mode has been deprecated by providers", "Always use native JSON mode, because it reasons about what to extract better than prompting", "They produce identical results, so the choice affects just the price per call and latency", "Native mode for guaranteed structure; prompt-based when the model must reason about what to extract"],
-    "correct": 3,
+    "options": ["Native mode for guaranteed structure; prompt-based when the model must reason about what to extract", "Always use native JSON mode, because it reasons about what to extract better than prompting", "Use prompt-based extraction; providers have deprecated native JSON mode", "They produce identical results; price per call and latency differ"],
+    "correct": 0,
     "explanation": "Native JSON mode (OpenAI's response_format, Anthropic's tool_use) guarantees valid JSON structure. Prompt-based extraction is more flexible for complex reasoning about which fields to populate. Use native mode when structure matters most.",
     "stage": "post"
   }

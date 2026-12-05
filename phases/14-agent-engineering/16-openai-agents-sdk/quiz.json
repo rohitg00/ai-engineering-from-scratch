@@ -43,7 +43,7 @@
       "question": "What is the difference between parallel and blocking guardrails?",
       "options": [
         "Parallel runs beside the main LLM (low latency, wasted tokens on trip); blocking runs first (none wasted)",
-        "Blocking only works on output checks, while parallel works on input checks and tool calls alike",
+        "Blocking works on output checks, while parallel works on input checks and tool calls alike",
         "Parallel costs more money always, because it runs a second full model on every request and every retry",
         "Blocking is asynchronous and returns early; parallel is synchronous and waits for the LLM"
       ],
@@ -54,7 +54,7 @@
       "stage": "check",
       "question": "How is tracing enabled in the SDK?",
       "options": [
-        "Only on the hosted dashboard, after registering each agent",
+        "On the hosted dashboard, after registering each agent",
         "Off by default; enable it per agent in its config",
         "Only via an OpenTelemetry collector you run yourself",
         "On by default; OPENAI_AGENTS_DISABLE_TRACING=1 opts out"
@@ -81,7 +81,7 @@
         "They do not support handoffs, so a built-in tool call cannot transfer control",
         "Tool guardrails fire only on function tools; built-in tools need a separate policy",
         "They cannot be traced, so built-in tool calls are missing from every span in the run",
-        "They are slower than function tools because each call crosses a hosted sandbox"
+        "They are slower than function tools"
       ],
       "correct": 1,
       "explanation": "Per-tool guardrails cover function tools; built-in tools require a separate policy layer."

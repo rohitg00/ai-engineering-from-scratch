@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How are vision-enabled frontier models eroding the chem/bio execution gap?",
       "options": [
-        "By increasing context length only, so that the model can read an entire protocol document at once and answer questions about every step in the procedure",
+        "By increasing the context length of the model",
         "By replacing all lab equipment with virtual simulators, so that experiments can be run entirely in software without any physical materials, instruments, wet-lab space, or lab staff at all",
         "By observing wet-lab video and providing real-time protocol correction; OpenAI's December 2025 demonstration showed GPT-5 iterating on wet-lab experiments at 79x efficiency improvement via AI-driven protocol optimization",
-        "By generating fake protocols that look plausible but cannot be run, which wastes the time of novices who try to follow the steps in a real laboratory"
+        "By generating fake protocols that look plausible but cannot be run"
       ],
       "correct": 2,
       "explanation": ""

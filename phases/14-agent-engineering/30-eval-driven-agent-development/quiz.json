@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the 2026 best practice for where evals live?",
       "options": [
+        "Run quarterly, as a report shared with the product team",
         "Owned exclusively by the QA team, run by hand before each release",
-        "Only run quarterly, as a report shared with the product team",
         "Next to code, run in CI on every PR, gate merges on eval scores",
-        "In a separate vendor dashboard only, reviewed after each deploy"
+        "In a separate vendor dashboard, reviewed after each deploy"
       ],
       "correct": 2,
       "explanation": "Co-located with code, CI-gated, regression-tracked is the standard."

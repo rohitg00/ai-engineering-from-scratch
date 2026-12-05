@@ -19,7 +19,7 @@
     {
       "stage": "check",
       "question": "What belongs in an outcome frame?",
-      "options": ["User, situation, current behavior, outcome, constraints, non-goals", "Only architecture, with the component diagram and data flows", "Only features, ranked by how many users asked for each one", "Model and framework versions, pinned for the whole build"],
+      "options": ["User, situation, current behavior, outcome, constraints, non-goals", "Model and framework versions, pinned for the whole build", "Only features, ranked by how many users asked for each one", "Architecture, with the component diagram and data flows"],
       "correct": 0,
       "explanation": "The six surfaces connect the build to a real situation and boundary."
     },

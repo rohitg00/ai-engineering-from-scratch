@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is the latency floor when running all three rewriters in parallel?",
       "options": [
-        "Three LLM calls in series, because each rewriter waits for the previous rewriter's output",
+        "Three LLM calls in series, each waiting for the previous rewriter",
         "The slowest single retrieval, because the rewrites are produced before any call starts",
         "One LLM call (the rewriters and retrievals run in parallel; the LLM call is the floor)",
-        "Zero, because the rewriters cache everything and answer from memory with no LLM call"
+        "Zero: the rewriters cache everything and answer from memory"
       ],
       "correct": 2,
       "explanation": "All three rewriters fan out to a model call; if they run in parallel the floor is one model call latency, then the retrievals run in parallel after."

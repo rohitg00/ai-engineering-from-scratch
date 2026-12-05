@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "Which SDK feature in OpenAI Agents SDK is CRITIC-shaped?",
       "options": [
-        "Sessions, which store conversation history between runs",
-        "Tracing, which records spans for every model call",
+        "Sessions, the stored conversation history between runs",
+        "Tracing, the span records for every model call",
         "Handoffs, which pass control to another agent",
         "Output guardrails (which can call tools)"
       ],
@@ -78,8 +78,8 @@
       "stage": "post",
       "question": "What stop condition does the lesson recommend for 2026 evaluator-optimizer loops?",
       "options": [
-        "Stop only when the verifier passes, however many iterations or tokens that takes",
-        "Stop only when the model says 'fine' in its own critique, ignoring any verifier",
+        "Stop when the verifier passes, however many iterations or tokens that takes",
+        "Stop when the model says 'fine' in its own critique, ignoring any verifier",
         "Verifier passes, or model says fine after 2+ iterations, or max_iterations is hit",
         "Never stop; let the agent keep improving its output without an iteration limit"
       ],

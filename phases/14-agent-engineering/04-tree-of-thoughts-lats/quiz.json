@@ -67,8 +67,8 @@
       "question": "When is search actively harmful compared to a single trajectory?",
       "options": [
         "Whenever tokens are cheap, because extra samples then lower the final score",
-        "When the task is code generation, because unit tests cannot score partial branches at all",
-        "When the task has several valid answers, because the branches then cancel each other out",
+        "When the task is code generation",
+        "When the task has several valid answers",
         "When the evaluator is noisy and one answer is right, search favors a wrong high scorer"
       ],
       "correct": 3,

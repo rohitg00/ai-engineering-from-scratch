@@ -19,9 +19,9 @@
       "question": "Why is FCFS scheduling wrong for prefix-heavy traffic on SGLang?",
       "options": [
         "FCFS starves long prompts because the scheduler picks the shortest request first each step",
-        "FCFS is incompatible with PagedAttention, since it splits every KV block per request",
+        "FCFS is incompatible with PagedAttention",
         "It can evict a hot prefix branch before the next long-prefix request hits, breaking reuse",
-        "FCFS needs ordered ROCm stream queues, so it fails on every NVIDIA GPU in the cluster"
+        "FCFS needs ordered ROCm stream queues"
       ],
       "correct": 2,
       "explanation": ""

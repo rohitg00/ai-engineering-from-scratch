@@ -6,7 +6,7 @@
       "options": [
         "It has exactly one critical point, and that point is a global minimum",
         "The segment between any two points on its graph lies on or above the graph",
-        "Its derivative is always positive, so the function increases everywhere",
+        "Its derivative is positive, so the function increases everywhere",
         "It can only be defined on the positive real numbers, not on negatives"
       ],
       "correct": 1,

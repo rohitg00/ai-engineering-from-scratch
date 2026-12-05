@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "What scope does a System Card cover that Model Cards do not?",
       "options": [
+        "The tokenizer, including its vocabulary, merge rules, and special-token handling",
+        "Only the prompt template, including the system message, few-shot examples, and stop rules",
         "The end-to-end system: model, safety stack, and deployment context, plus incident response",
-        "Only the dataset, including its sources, licenses, and collection methodology notes",
-        "Only the tokenizer, including its vocabulary, merge rules, and special-token handling",
-        "Only the prompt template, including the system message, few-shot examples, and stop rules"
+        "The dataset, including its sources, licenses, and collection methodology notes"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {

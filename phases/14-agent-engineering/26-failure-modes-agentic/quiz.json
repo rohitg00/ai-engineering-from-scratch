@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Why is tagging only crashes insufficient?",
       "options": [
-        "Logging is paid, so tagging every crash would exceed the logging budget",
+        "Logging is paid; tagging every crash would exceed the budget",
         "Most agent failures return valid-looking output, not a crash; check the content",
-        "Crashes leak PII, so tagging every crash would copy user data into the logs",
+        "Crashes leak PII into the logs when tagged",
         "Crashes are slow, so tagging them delays the run more than the failure does"
       ],
       "correct": 1,

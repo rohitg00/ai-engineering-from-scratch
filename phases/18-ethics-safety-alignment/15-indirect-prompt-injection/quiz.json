@@ -31,7 +31,7 @@
       "question": "Why do user-input filters miss IPI?",
       "options": [
         "Filters cannot read JSON, so instructions inside tool results go unparsed",
-        "Filters only run after the model responds, so they see the output not input",
+        "Filters only run after the model responds",
         "User-input filters are case-sensitive, so payloads in mixed case slip past them",
         "The payload is not in the user's input; it arrives in retrieved or tool content"
       ],

@@ -40,8 +40,8 @@
     {
       "stage": "post",
       "question": "When is offline replay insufficient?",
-      "options": ["When the decision depends on real user behavior", "When tests are fast and the replay data is clean", "Never, because replays copy live behavior exactly", "Always, because replays cannot stand in for tests"],
-      "correct": 0,
+      "options": ["Whenever tests exist, because replays cannot stand in for them", "When the decision depends on real user behavior", "When tests are fast and the replay data is clean", "Never, because replays copy live behavior exactly"],
+      "correct": 1,
       "explanation": "Replay is repeatable but cannot fully reproduce trust, coordination, and live behavior."
     }
   ]

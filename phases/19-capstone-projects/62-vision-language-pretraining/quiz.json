@@ -30,7 +30,7 @@
       "stage": "check",
       "question": "Why is the contrastive temperature usually a learned parameter?",
       "options": [
-        "It avoids using Adam on the two encoders, since a learned tau lets plain SGD train both towers",
+        "It avoids using Adam on the two encoders",
         "PyTorch requires it because the cross-entropy loss rejects logits that were not rescaled by a parameter",
         "Learned tau is faster on GPU because the compiler fuses the similarity matmul with the softmax",
         "Hand-tuning is fragile; a learned tau tracks the right softmax sharpness as the embedding scale evolves"

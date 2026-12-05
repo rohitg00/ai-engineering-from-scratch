@@ -31,7 +31,7 @@
     {
       "stage": "post",
       "question": "You report mIoU = 0.78 on a 10-class segmentation task. Why should you also publish per-class IoU?",
-      "options": ["Mean IoU hides per-class failures; 0.78 could be eight classes at 0.9 and two at 0.3", "Per-class IoU is required by PyTorch's metrics API before any mean can be reported", "It is only needed for medical imaging, where tiny structures are most common", "Per-class IoU is always higher than mIoU, so reporting it makes the score look better"],
+      "options": ["Mean IoU hides per-class failures; 0.78 could be eight classes at 0.9 and two at 0.3", "Per-class IoU is required by PyTorch's metrics API before any mean can be reported", "It is needed for medical imaging, where tiny structures are most common", "Per-class IoU is always higher than mIoU, so reporting it makes the score look better"],
       "correct": 0,
       "explanation": "An aggregate mean compresses the distribution of per-class scores, which is exactly what the reader needs to decide whether the model is ready to ship. Two weak classes in an otherwise strong model may make the system unusable for the intended task; a flat profile means the model needs a uniform data upgrade. Always publish per-class metrics alongside the mean."
     }

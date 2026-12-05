@@ -31,7 +31,7 @@
     {
       "stage": "post",
       "question": "OKS (Object Keypoint Similarity) is the pose-estimation analogue of what object-detection metric?",
-      "options": ["Cross-entropy loss, since OKS also compares two distributions", "Inference latency, since OKS also measures time per detected person", "IoU: both score geometric match, with OKS using keypoint distances", "Classification accuracy, since OKS also counts correct labels"],
+      "options": ["Cross-entropy loss, as OKS also compares two distributions", "Inference latency: OKS reports time per detected person", "IoU: both score geometric match, with OKS using keypoint distances", "Classification accuracy, since OKS also counts correct labels"],
       "correct": 2,
       "explanation": "OKS ranges 0 to 1 like IoU and plays the same role: it decides whether a prediction matches a ground-truth pose at a given strictness level. Each keypoint has a variance (COCO publishes them) that scales its contribution — invariant joints like nose and eyes weigh more than wrists, which are annotated less consistently. COCO Pose AP @ OKS 0.5:0.95 is the 2026 community benchmark."
     }

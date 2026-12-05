@@ -8,7 +8,7 @@
       "options": [
         "Locust does not support HTTP, so streaming token responses cannot be measured at all",
         "Tokenization runs under the Python GIL behind request generation, inflating reported inter-token latency",
-        "Locust requires CUDA on the load-generator host, so it cannot run on ordinary CI runners or laptops",
+        "Locust requires CUDA on the load-generator host",
         "Locust only works on Windows hosts, because its worker processes depend on Win32 sockets for load"
       ],
       "correct": 1,
@@ -54,7 +54,7 @@
       "stage": "post",
       "question": "Which 2026 tool combination is positioned as best for CI/CD SLA gates and Kubernetes-native distributed runs?",
       "options": [
-        "guidellm only, run as a single process from one workstation outside Kubernetes",
+        "guidellm, run as a single process from one workstation outside Kubernetes",
         "Vegeta only, driven by shell scripts against a static list of HTTP targets",
         "k6 v2026.1.0 with the k6 Operator 1.0 GA (TestRun / PrivateLoadZone CRDs)",
         "Locust 2.43.3 stock"

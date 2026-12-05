@@ -31,7 +31,7 @@
     {
       "stage": "post",
       "question": "You compare two runs: (a) linear probe on frozen ImageNet backbone, 82% accuracy; (b) end-to-end fine-tune, 78% accuracy. What should you conclude?",
-      "options": ["Fine-tuning is not helpful on this dataset, so ship the linear probe and stop there", "A fine-tune below the linear probe is almost always a training bug; diagnose before concluding", "The dataset is too large for fine-tuning, so the frozen backbone generalises better", "Pretrained weights are bad here, so the backbone should be trained from scratch"],
+      "options": ["Fine-tuning is not helpful on this dataset", "A fine-tune below the linear probe is almost always a training bug; diagnose before concluding", "The dataset is too large for fine-tuning", "Pretrained weights are bad here, so the backbone should be trained from scratch"],
       "correct": 1,
       "explanation": "Fine-tuning should always beat or match the linear probe, since the linear probe is a special case of fine-tuning with backbone LR = 0. If fine-tune is worse, the pipeline is actively destroying pretrained features. The fix is to lower backbone LR, apply discriminative LRs, or freeze BN — not to abandon fine-tuning."
     }

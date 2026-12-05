@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "Why does traditional FinOps break on LLM spend?",
       "options": [
-        "LLMs don't cost money at inference time, so there is no spend to attribute in the first place",
+        "LLMs don't cost money at inference time",
         "Cloud providers refuse to itemize LLM usage, so no per-call cost data exists for any customer team",
-        "LLM bills are always free below a monthly quota, so spend is hidden until the quota ends",
+        "LLM bills are always free below a monthly quota",
         "Costs are token-transactions, not uptime, and tags do not propagate; stamp user, task, tenant per call"
       ],
       "correct": 3,

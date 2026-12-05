@@ -90,7 +90,7 @@
       "stage": "post",
       "question": "Where does DeepEval fit relative to RAGAS?",
       "options": [
-        "Replaces RAGAS entirely, with a superset of all its RAG metrics",
+        "Replaces RAGAS, with a superset of all its RAG metrics",
         "DeepEval is a tokenizer that RAGAS calls to split judge prompts",
         "DeepEval is pytest for LLMs; RAGAS specializes in RAG monitoring",
         "DeepEval is hosted only, while RAGAS runs locally in a notebook"

@@ -1,14 +1,14 @@
 [
   {
     "question": "What is the biggest gap between an LLM demo and a production LLM application?",
-    "options": ["The model quality, since demos are built with weaker models than production deployments need", "Infrastructure: error handling, streaming, cost tracking, rate limits, fallbacks, and observability", "The choice of API provider, since demo accounts cannot call the same vendors as production", "The prompt quality, since demos rely on rough prompts that production traffic cannot tolerate"],
+    "options": ["The model quality: demos run on weaker models than production needs", "Infrastructure: error handling, streaming, cost tracking, rate limits, fallbacks, and observability", "The choice of API provider; demo accounts cannot call the same vendors", "The prompt quality, since demos rely on rough prompts that production traffic cannot tolerate"],
     "correct": 1,
     "explanation": "A demo calls an API and prints the response. Production must handle timeouts, provider outages, concurrent users, cost budgets, streaming delivery, logging, and graceful degradation. The model is the easy part.",
     "stage": "pre"
   },
   {
     "question": "Why is streaming token delivery important in production LLM applications?",
-    "options": ["It improves model accuracy because each later token is checked against the earlier output", "It uses less memory because the server does not need to hold the full response in a buffer", "Users perceive a fast first token as responsiveness, even if total generation time stays the same", "It reduces cost because the provider bills streamed tokens at a discounted per-token rate"],
+    "options": ["It improves model accuracy by checking each later token against earlier output", "It uses less memory because the server does not need to hold the full response in a buffer", "Users perceive a fast first token as responsiveness, even if total generation time stays the same", "It reduces cost: providers bill streamed tokens at a discounted rate"],
     "correct": 2,
     "explanation": "Without streaming, users wait 3-10 seconds seeing nothing before the full response appears. With streaming, the first token arrives in ~200ms and text flows continuously, making the experience feel responsive.",
     "stage": "pre"
@@ -22,8 +22,8 @@
   },
   {
     "question": "What observability metrics should a production LLM application track?",
-    "options": ["Latency percentiles, cost per request, error rate, token usage, cache hit rate, and eval quality scores", "Only error counts per endpoint, since failures are the one signal that needs an alert or response", "Only monthly cost, since the finance team reviews spend and no other metric needs tracking", "Only model accuracy on a benchmark, since it is the one number that reflects product quality"],
-    "correct": 0,
+    "options": ["Error counts and uptime per endpoint", "Latency percentiles, cost per request, error rate, token usage, cache hit rate, and eval quality scores", "Only monthly cost, since the finance team reviews spend and no other metric needs tracking", "Model accuracy and F1 on a public benchmark"],
+    "correct": 1,
     "explanation": "Comprehensive observability covers: latency percentiles (for SLA compliance), cost tracking (for budget management), error rates (for reliability), token usage (for optimization), and quality metrics (for regression detection).",
     "stage": "post"
   },

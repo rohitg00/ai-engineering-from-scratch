@@ -40,8 +40,8 @@
     {
       "stage": "post",
       "question": "How do shaping and coding-agent feedback connect?",
-      "options": ["Only prompts matter, since agent behavior is set by the wording of the prompt and nothing else", "Only metrics matter, since agent corrections do not change product scope or the outcome frame", "Product evidence changes outcome and scope, agent corrections change the workbench; incidents may change both", "They do not connect; shaping is product work and agent feedback is a separate engineering concern"],
-      "correct": 2,
+      "options": ["Product evidence changes outcome and scope, agent corrections change the workbench; incidents may change both", "Only metrics matter, since agent corrections do not change product scope or the outcome frame", "Prompts matter most, since agent behavior is set by the wording of the prompt and nothing else", "They do not connect; shaping is product work and agent feedback is a separate engineering concern"],
+      "correct": 0,
       "explanation": "Both tracks use the same ratchet from evidence to durable system change."
     }
   ]

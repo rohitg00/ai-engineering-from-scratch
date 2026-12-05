@@ -16,7 +16,7 @@
       "stage": "pre",
       "question": "Why keep a decoupled detector + SAM 2 pipeline (Grounded SAM 2) in 2026 if SAM 3 already does text-prompted segmentation?",
       "options": [
-        "SAM 3 is only available in the cloud, so on-premise pipelines cannot run it at all",
+        "SAM 3 is available in the cloud, so on-premise pipelines cannot run it at all",
         "Grounded SAM 2 is always more accurate than SAM 3 on every open-vocabulary benchmark",
         "Modularity: you can swap in different open-vocabulary detectors per domain or licence",
         "SAM 3 does not support video, so tracking needs the older SAM 2 pipeline instead"

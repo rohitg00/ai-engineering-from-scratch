@@ -7,7 +7,7 @@
       "question": "How does the lesson distinguish representational harm from allocational harm?",
       "options": [
         "Representational harm only matters for vision models, where images carry stereotypes",
-        "Allocational harm only occurs offline; representational harm only occurs online",
+        "Allocational harm occurs offline; representational harm occurs online",
         "Representational harm is stereotyping or erasure; allocational harm is unequal outcomes",
         "Representational harm is computational; allocational harm is statistical in nature"
       ],

@@ -68,8 +68,8 @@
       "options": [
         "Predictions replace runbooks, since a predicted failure no longer needs a written procedure",
         "Predictions without actuation are just dashboards; the question is which action they trigger",
-        "Predictions should never be wired to action, because they just feed a weekly capacity review",
-        "Predictions are always accurate, so a human just needs to confirm each alert before it pages"
+        "Predictions should never be wired to action",
+        "Predictions are accurate, so a human just needs to confirm each alert before it pages"
       ],
       "correct": 1,
       "explanation": ""

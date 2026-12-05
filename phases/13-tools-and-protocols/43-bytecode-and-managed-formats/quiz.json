@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "javac -g:none shrinks Ledger.class from 1832 bytes (javac -g) to 1404 bytes. Which bytes went away?",
       "options": [
-        "The method bodies, which javac recompiled in a more compact form when debug information was dropped",
+        "The method bodies, which javac recompiled in a more compact form",
         "The LineNumberTable, LocalVariableTable, and SourceFile attributes; the Code arrays stay identical",
         "The StackMapTable, which only debuggers use, along with the BootstrapMethods attribute",
-        "The constant pool, which the JVM rebuilds at load time from the remaining class members"
+        "The constant pool, rebuilt by the JVM at load time"
       ],
       "correct": 1,
       "explanation": "The lesson test compares the grade Code array across the three builds and finds the same 50 bytes. Only the debug attributes and the Utf8 entries they reference disappear. StackMapTable stays because the verifier needs it."
@@ -67,8 +67,8 @@
       "question": "The MethodDef row for Grade has signature blob 00 01 08 08 and the body header names local signature token 0x11000001 with blob 07 01 08. Which fact about Grade is still missing from the assembly?",
       "options": [
         "The local variable name; ECMA-335 stores local types but leaves names to the PDB file",
-        "The parameter name, which the MethodDef row does not record anywhere in the assembly",
-        "The return type, because the signature blob stores the parameter types alone",
+        "The parameter name, which the MethodDef row does not record",
+        "The return type: the signature blob stores parameter types alone",
         "The parameter type, because the signature blob stores the return type alone"
       ],
       "correct": 0,
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "In which of the five containers does a decompiler have to rebuild the switch from jumps, rather than read it as one instruction or one block?",
       "options": [
-        "The .NET assembly, because switch is a prefix opcode that the decompiler must expand into jumps",
+        "The .NET assembly, where switch is a prefix opcode expanded into jumps",
         "The CPython pyc, where grade is four COMPARE_OP and POP_JUMP_IF_FALSE pairs, and the native object",
-        "The JVM class, because tableswitch is a jump table that the decompiler must rebuild from jumps",
+        "The JVM class, where tableswitch is a jump table rebuilt from jumps",
         "The WebAssembly module, because br_table has no structure and branches by raw block depth"
       ],
       "correct": 1,

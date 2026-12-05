@@ -79,8 +79,8 @@
       "question": "What should NEVER appear in the init hot path?",
       "options": [
         "Network calls, LLM calls, license checks; probes are deterministic and take under 3 seconds",
-        "Reading the lockfile, because the init script should not trust any cached probe result",
-        "Local filesystem reads, because disk access makes the init script slow and unstable",
+        "Reading the lockfile; the script must never trust a cached probe",
+        "Local filesystem reads; disk access makes the script slow and unstable",
         "Reading env vars, since the init script should not depend on the caller's environment"
       ],
       "correct": 0,

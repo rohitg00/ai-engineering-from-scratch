@@ -68,7 +68,7 @@
       "options": [
         "unknown, because 2 of 11 inputs have observed runs",
         "pass, because every observed run agreed with the claim",
-        "unsupported, because the x86-64 object itself never ran",
+        "unsupported, because the x86-64 object itself was not run",
         "fail, because nine inputs were never run"
       ],
       "correct": 0,

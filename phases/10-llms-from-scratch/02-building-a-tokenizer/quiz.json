@@ -1,7 +1,7 @@
 [
   {
     "question": "Why does a basic BPE tokenizer break on multilingual or code input?",
-    "options": ["BPE only works on ASCII input, so any non-ASCII byte raises a decode error", "BPE is inherently monolingual, so each language needs its own algorithm", "It needs byte fallback, Unicode handling, and pre-tokenization to split sanely", "Multilingual text can't be tokenized because scripts share no byte values"],
+    "options": ["BPE only works on ASCII input, so any non-ASCII byte raises a decode error", "BPE is inherently monolingual, so each language needs its own algorithm", "It needs byte fallback, Unicode handling, and pre-tokenization to split sanely", "Multilingual text can't be tokenized"],
     "correct": 2,
     "explanation": "A naive BPE implementation may not handle multi-byte Unicode characters, may merge across word boundaries incorrectly, and may not have byte-level fallback for characters outside the trained vocabulary.",
     "stage": "pre"

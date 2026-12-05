@@ -67,11 +67,11 @@
       "question": "When do workflows beat agents according to the lesson?",
       "options": [
         "Always, because a fixed graph beats a model-directed loop on every task and budget",
-        "Only on GPU hosts, where batching makes fixed graph steps cheaper than agent steps",
         "On predictable, cost-bounded tasks where the graph can be enumerated and audited",
-        "Only for chat products, where short fixed replies beat any model-directed loop"
+        "For chat products, where short fixed replies beat any model-directed loop",
+        "On GPU hosts, where batching makes fixed graph steps cheaper than agent steps"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Workflows are cheaper, easier to debug, and auditable; pick them when steps are knowable."
     },
     {

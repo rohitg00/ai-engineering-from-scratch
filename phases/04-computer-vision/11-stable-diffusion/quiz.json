@@ -3,7 +3,7 @@
     {
       "stage": "pre",
       "question": "Why does Stable Diffusion run its DDPM in a 4x64x64 latent space rather than directly on 3x512x512 pixel images?",
-      "options": ["Modelling 16,384 latent values instead of 786,432 pixels is about 48x cheaper", "Latents are easier for people to visualise, so each denoising step can be inspected", "Latents are the native output of GPUs, so no decoding or conversion step is needed", "To make inference deterministic, since latent sampling removes the random seed"],
+      "options": ["Modelling 16,384 latent values instead of 786,432 pixels is about 48x cheaper", "Latents are easier for people to visualise", "Latents are the native output of GPUs", "To make inference deterministic, since latent sampling removes the random seed"],
       "correct": 0,
       "explanation": "Latent diffusion is the single innovation that made consumer-GPU text-to-image practical. The VAE compresses 48x spatial and channel information. The diffusion model can spend its entire parameter and compute budget modelling the latent manifold, which is the part the user sees after decoding."
     },
@@ -24,7 +24,7 @@
     {
       "stage": "post",
       "question": "Why is LoRA fine-tuning popular for Stable Diffusion instead of full fine-tuning?",
-      "options": ["LoRA produces better images by default because it adds capacity to the base U-Net", "LoRA is required by diffusers, which cannot fine-tune or save full model checkpoints", "LoRA freezes the base U-Net and trains small adapters that train fast and can be swapped", "LoRA prevents overfitting entirely, since the small matrices cannot memorise images"],
+      "options": ["LoRA produces better images by default", "LoRA is required by diffusers, which cannot fine-tune or save full model checkpoints", "LoRA freezes the base U-Net and trains small adapters that train fast and can be swapped", "LoRA prevents overfitting entirely, since the small matrices cannot memorise images"],
       "correct": 2,
       "explanation": "LoRA's value is training cost and distribution. Full SD fine-tuning updates 860M+ parameters and needs 20+ GB of VRAM. LoRA updates ~1-10M parameters and fits in 6-8 GB. The base model is unchanged, so the same LoRA loads into any compatible checkpoint, and multiple LoRAs can be combined. CivitAI's ecosystem is entirely LoRAs."
     },

@@ -31,7 +31,7 @@
       "question": "Which AdamW parameters get weight decay?",
       "options": [
         "Matrix-shaped tensors get decay; scales, shifts, and biases get none",
-        "Only the LayerNorm scales and shifts, to keep activations in range",
+        "The LayerNorm scales and shifts, to keep activations in range",
         "Every parameter equally, including all biases and the scale vectors",
         "Only the LM head, since it holds the largest output projection matrix"
       ],

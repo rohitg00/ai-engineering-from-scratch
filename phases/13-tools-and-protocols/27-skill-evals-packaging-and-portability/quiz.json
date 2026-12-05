@@ -7,7 +7,7 @@
       "question": "Which evaluation set best reveals whether a skill description over-triggers in the lesson model?",
       "options": [
         "Clear positive prompts plus close prompts that should stay negative",
-        "Only one successful end-to-end demonstration on the author's host",
+        "One successful end-to-end demonstration on the author's host",
         "A list of supported file extensions and the host versions tested",
         "Only prompts copied word for word from the skill name and body"
       ],

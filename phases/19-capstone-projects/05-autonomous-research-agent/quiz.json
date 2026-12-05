@@ -54,9 +54,9 @@
       "stage": "check",
       "question": "Which cost discipline does the capstone enforce per paper?",
       "options": [
-        "GPU-hours are tracked in Langfuse but never capped per paper",
+        "GPU-hours are tracked in Langfuse but not capped per paper",
         "A $30 hard budget enforced by Langfuse counters and estimates",
-        "Cost-only optimization with no quality checks on the output",
+        "Cost optimization with no quality checks on the output",
         "Unbounded compute, with only a hard wall-clock limit per run"
       ],
       "correct": 1,

@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "What goes wrong if STT confidence is ignored?",
       "options": [
-        "Calls get cheaper, because the STT provider bills less for low-confidence audio",
+        "Calls get cheaper: the STT provider bills less for noisy audio",
         "Latency improves, because the pipeline skips its retry step for noisy audio",
-        "TTS gets faster, because the voice model starts speaking before the LLM reply",
+        "TTS gets faster as the voice model starts before the LLM reply",
         "Low-confidence transcripts reach the LLM as fact; gate on confidence or ask to confirm"
       ],
       "correct": 3,

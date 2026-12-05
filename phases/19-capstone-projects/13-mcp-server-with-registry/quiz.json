@@ -54,12 +54,12 @@
       "stage": "post",
       "question": "What must a production server validate before a policy-approved tool handler runs?",
       "options": [
-        "Only that server.json lists the remote URL, transport type, and auth mode",
-        "Only the tool's destructiveHint annotation and the input schema version",
+        "Protocol metadata plus token issuer, audience, expiry, scope, and approval",
+        "That server.json lists the remote URL, transport type, and auth mode",
         "Only that a human posted an approval message in the review channel",
-        "Protocol metadata plus token issuer, audience, expiry, scope, and approval"
+        "The tool's destructiveHint annotation and the input schema version"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Transport metadata, token validation, and policy are separate gates. Annotations and publication metadata do not grant authority."
     },
     {

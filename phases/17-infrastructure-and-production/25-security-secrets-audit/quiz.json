@@ -19,7 +19,7 @@
       "question": "What rotation cadence does the lesson recommend for API keys, vault root tokens, and CI/CD credentials?",
       "options": [
         "Within 90 days, automated where possible, logged and tracked when manual",
-        "Only when leaked, after the security team confirms the credential was exposed",
+        "When leaked, after the security team confirms the credential was exposed",
         "Never, since long-lived static credentials are easier to audit than rotated ones",
         "Every 5 years"
       ],
@@ -55,7 +55,7 @@
       "question": "What did the 2026 Vercel supply-chain incident teach about CI/CD credentials?",
       "options": [
         "CI/CD credentials are low-risk, so they can stay in plain env files in the repository",
-        "CI/CD secrets cannot be stolen because build runners are isolated from the supply chain",
+        "CI/CD secrets cannot be stolen",
         "Vercel was unaffected, so the incident showed no lessons for credential handling in CI",
         "CI/CD credentials are prod-equivalent: store in vault, scope narrowly, rotate aggressively"
       ],
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which audit log fields does the lesson recommend keeping for every LLM call?",
       "options": [
-        "Only the cost and the tenant, written to the billing ledger with the full raw prompt attached",
+        "The cost and the tenant, written to the billing ledger with the full raw prompt attached",
         "Timestamp, user/tenant, prompt hash, model version, token counts, cost, response hash, guardrail trips",
         "Just the raw prompt and raw response, stored in plain text for later debugging by engineers",
-        "Only the response text, stored in plain text so that engineers can replay each call"
+        "The response text, stored in plain text so that engineers can replay each call"
       ],
       "correct": 1,
       "explanation": ""

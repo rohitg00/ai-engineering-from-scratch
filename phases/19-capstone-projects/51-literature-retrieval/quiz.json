@@ -20,7 +20,7 @@
       "options": [
         "Because the Python recursion limit of 1000 frames forbids three hops in the traversal helper",
         "Because beyond two hops the result set tends to drift off topic and overwhelm downstream ranking",
-        "Because BM25 only assigns scores to documents that sit within two hops of the seed paper",
+        "Because BM25 assigns scores to documents that sit within two hops of the seed paper",
         "Because the corpus only stores two layers of citations for each paper in the mock data"
       ],
       "correct": 1,

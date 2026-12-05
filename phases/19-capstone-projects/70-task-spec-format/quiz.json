@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why are few-shot examples attached to the task record rather than computed by the runner?",
       "options": [
-        "Few-shot is only used during fine-tuning, so the eval runner has no use for stored examples at all",
+        "Few-shot is only used during fine-tuning",
         "Author intent is part of the eval; binding examples to the task removes per-model prompt variance",
         "It saves disk space because the runner deletes each example once the first model has used it",
-        "The runner does not have file I/O, so it cannot read any example file while it is running"
+        "The runner does not have file I/O"
       ],
       "correct": 1,
       "explanation": "Few-shot composition is part of the eval definition, not the model interface. Putting it in the task means every model sees the same prompt."

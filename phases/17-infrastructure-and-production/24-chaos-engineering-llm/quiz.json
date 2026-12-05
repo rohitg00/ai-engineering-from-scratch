@@ -54,7 +54,7 @@
       "stage": "post",
       "question": "Which cadence does the lesson recommend for chaos exercises?",
       "options": [
-        "Yearly only, as one large production exercise run by the platform team",
+        "Yearly, as one large production exercise run by the platform team",
         "Daily full-prod outages, each taking down a region to test failover without any warning",
         "Never in production, since real incidents already provide enough failure data to learn from",
         "Weekly small canary, monthly game day with postmortem, quarterly cross-team resilience audit"

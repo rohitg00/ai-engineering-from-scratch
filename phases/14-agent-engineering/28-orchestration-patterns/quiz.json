@@ -19,7 +19,7 @@
       "question": "What is the 2026 LangChain recommendation regarding supervision?",
       "options": [
         "Always use create_supervisor",
-        "Avoid supervision entirely and let each agent act without any router",
+        "Avoid supervision and let each agent act without any router",
         "Prefer direct tool calls over create_supervisor for finer context control",
         "Run supervisors on dedicated GPUs so routing decisions stay under a second"
       ],
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "When is hierarchical orchestration justified?",
       "options": [
-        "Never; it is an antipattern, because extra layers add latency and hide errors",
-        "Only with GPUs, because manager agents need accelerators to route messages quickly",
         "When one supervisor's context budget cannot hold descriptions of every specialist",
-        "Always; it scales for free, because each layer adds capacity without any cost"
+        "Whenever agent count grows; each layer adds capacity without any cost",
+        "With GPUs, as manager agents need accelerators to route messages",
+        "Never; extra layers only add latency and hide errors"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Nested supervisors are for large specialist populations that exceed one supervisor's budget."
     },
     {

@@ -1,7 +1,7 @@
 [
   {
     "question": "What is the limitation of basic top-k semantic search in RAG?",
-    "options": ["It requires a GPU for each query, which limits where the retrieval system can be deployed", "It returns chunks similar to the query that may lack the answer, especially on multi-hop questions", "It's too slow for interactive applications, since each query takes several seconds even on small indexes", "It can't handle large documents, because the index rejects chunks above a few hundred tokens"],
+    "options": ["It requires a GPU for each query", "It returns chunks similar to the query that may lack the answer, especially on multi-hop questions", "It's too slow for interactive applications, since each query takes several seconds even on small indexes", "It can't handle large documents"],
     "correct": 1,
     "explanation": "Basic semantic search matches surface-level meaning. 'What was revenue last quarter?' retrieves chunks about 'revenue strategy' (semantically similar) instead of the chunk saying '$47.2M in Q3 2025' (which uses 'earnings').",
     "stage": "pre"

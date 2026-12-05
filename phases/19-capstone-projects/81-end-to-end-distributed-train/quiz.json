@@ -30,7 +30,7 @@
       "stage": "check",
       "question": "Why is the model a tiny GPT instead of an MLP?",
       "options": [
-        "Required by the ZeRO-1 formula, which assumes every model is built from attention blocks",
+        "Required by the ZeRO-1 formula",
         "Look fancy in the demo output, since a GPT prints longer token samples than an MLP would at the end",
         "GPT adds embedding gradient shapes and softmax+cross-entropy edge cases that an MLP would hide",
         "Faster, because a tiny GPT trains in fewer steps than an MLP with the same parameter count"
@@ -54,7 +54,7 @@
       "stage": "check",
       "question": "How does the demo combine DDP and ZeRO?",
       "options": [
-        "ZeRO only; the DDP wrapper is removed, so each rank keeps its own copy of the weights and skips the broadcast",
+        "ZeRO replaces DDP; the DDP wrapper is removed, so each rank keeps its own copy of the weights and skips the broadcast",
         "Both at once: DDP runs its full gradient allreduce and ZeRO-1 then runs a second reduce_scatter on the same buffers",
         "DDP-style broadcast at init; ZeRO-1's reduce_scatter+allgather replaces optimiser.step and the gradient allreduce",
         "DDP only; ZeRO-1 is switched off, so every rank holds the full optimiser state and runs optimiser.step locally"

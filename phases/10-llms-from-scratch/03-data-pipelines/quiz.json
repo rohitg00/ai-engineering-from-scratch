@@ -29,7 +29,7 @@
   },
   {
     "question": "Why is data quality filtering (language detection, content filtering) applied before tokenization?",
-    "options": ["It cuts tokenization time, which is the main bottleneck of the pipeline", "Low-quality data degrades the model in proportion to its share of the corpus", "Filtering after tokenization is impossible because token IDs hide the text", "Tokenizers crash on spam and boilerplate, so it must be removed first"],
+    "options": ["It cuts tokenization time, which is the main bottleneck of the pipeline", "Low-quality data degrades the model in proportion to its share of the corpus", "Filtering after tokenization is impossible", "Tokenizers crash on spam and boilerplate"],
     "correct": 1,
     "explanation": "The model learns from whatever data it sees. If 10% of training data is spam or low-quality content, the model allocates 10% of its capacity to reproducing those patterns. Filtering early ensures only high-quality signal reaches the model.",
     "stage": "post"

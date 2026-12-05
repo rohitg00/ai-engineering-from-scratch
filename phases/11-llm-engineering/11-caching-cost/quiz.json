@@ -1,7 +1,7 @@
 [
   {
     "question": "Why do AI startups often fail from cost issues rather than model quality?",
-    "options": ["Models are always good enough, so quality stops being the deciding problem early", "Per-call costs compound: 10K users making 10 calls a day cost $250/day in tokens", "API providers offer unlimited free tiers, so cost problems come from other places", "Cost optimization is easy, so it does not decide whether a startup survives"],
+    "options": ["Models are always good enough, so quality stops being the deciding problem early", "Per-call costs compound: 10K users making 10 calls a day cost $250/day in tokens", "API providers offer unlimited free tiers", "Cost optimization is easy, so it does not decide whether a startup survives"],
     "correct": 1,
     "explanation": "LLM API costs scale linearly with usage. A feature that costs $0.003 per call seems cheap until it's called 100K times/day ($300/day, $9K/month). Without cost optimization, many AI products are unprofitable at scale.",
     "stage": "pre"

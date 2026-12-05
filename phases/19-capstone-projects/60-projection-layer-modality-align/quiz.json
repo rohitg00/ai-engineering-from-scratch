@@ -6,8 +6,8 @@
       "stage": "pre",
       "question": "Why does the vision encoder produce tokens that the text decoder cannot consume directly?",
       "options": [
-        "Image tokens are encrypted by the vision encoder, so the decoder holds no key to read them",
-        "Image tokens are too short in sequence length, so the decoder cannot attend to them without padding",
+        "Image tokens are encrypted by the vision encoder",
+        "Image tokens are too short in sequence length",
         "They are in a different file format, because the encoder stores them as JPEG blocks on disk",
         "Image tokens live in a basis learned in vision pretraining with no link to the decoder's word vectors"
       ],

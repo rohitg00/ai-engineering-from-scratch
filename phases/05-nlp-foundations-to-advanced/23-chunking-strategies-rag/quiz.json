@@ -18,7 +18,7 @@
       "stage": "pre",
       "question": "What does LangChain's RecursiveCharacterTextSplitter try in order?",
       "options": [
-        "Split on whitespace only, then merge pieces up to the size limit",
+        "Split on whitespace, then merge pieces up to the size limit",
         "Split on paragraphs first, then newlines, sentences, and spaces",
         "Split on token IDs at fixed intervals, then on word boundaries",
         "Always split on character N, regardless of any text structure"

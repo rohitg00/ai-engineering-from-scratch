@@ -90,12 +90,12 @@
       "stage": "post",
       "question": "When should you reach for vLLM guided decoding vs a vendor structured-output API?",
       "options": [
-        "Only with byte-level BPE tokenizers, since the grammar FSM needs byte tokens",
-        "Always vendor, since hosted APIs offer stronger guarantees than logit masks",
         "Self-hosted serving where you want logit-level guarantees without retries",
-        "Only for tiny schemas, since masking cost grows with every extra field"
+        "Always vendor, since hosted APIs offer stronger guarantees than logit masks",
+        "Whenever the tokenizer is byte-level BPE",
+        "For small schemas, since masking cost grows with every extra field"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "vLLM guided decoding fits self-hosted serving with logit-level constraints; vendor APIs lock you to their stack."
     }
   ]

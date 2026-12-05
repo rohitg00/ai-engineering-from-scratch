@@ -4,7 +4,7 @@
     "stage": "pre",
     "question": "Why is anomaly detection typically framed as an unsupervised problem rather than classification?",
     "options": [
-      "Supervised classification is always less accurate than any clustering method",
+      "Supervised classification is less accurate than clustering methods",
       "Labeled anomalies are very rare, and new anomaly types differ from known ones",
       "Anomaly detection only works on time series data with a regular sampling period",
       "Anomaly detection does not require training data, just a hand-set rule"
@@ -56,12 +56,12 @@
     "stage": "post",
     "question": "You build both an unsupervised anomaly detector and a supervised fraud classifier. When should you prefer the unsupervised approach?",
     "options": [
-      "When you need to catch novel fraud patterns unlike past labeled examples",
       "When you have millions of labeled fraud examples with stable patterns",
-      "When you only care about precision and can ignore recall completely",
+      "When you care about precision and can ignore recall",
+      "When you need to catch novel fraud patterns unlike past labeled examples",
       "Always -- unsupervised is always better for any anomaly detection task"
     ],
-    "correct": 0,
+    "correct": 2,
     "explanation": "Supervised classifiers only catch fraud types present in training data. Unsupervised detectors flag any deviation from normal, catching novel fraud schemes. The tradeoff is higher false positive rate."
   }
 ]

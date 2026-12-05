@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does sha256 per shard defend against?",
       "options": [
-        "Slowdown of the training loop, because the hash lets the saver skip shards that did not change since last save",
+        "Slowdown of the training loop, via skipping shards unchanged since last save",
         "Network attacks, because the hash authenticates each shard with a secret key that rank 0 alone holds",
         "Partial or corrupted writes; the hash check on load catches truncated shards before they touch the model",
-        "Memory leak in the loader, because the hash lets it free every shard buffer immediately after reading"
+        "Memory leak in the loader, via freeing each shard buffer after reading"
       ],
       "correct": 2,
       "explanation": "Without sha256 verification a truncated shard loads silently and corrupts the optimiser, surfacing later as NaN loss."

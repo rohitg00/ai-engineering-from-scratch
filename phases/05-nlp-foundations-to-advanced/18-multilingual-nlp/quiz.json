@@ -90,7 +90,7 @@
       "stage": "post",
       "question": "When is a monolingual model from scratch worth trying instead of a multilingual one?",
       "options": [
-        "Only for translation tasks, where target text needs no shared vocabulary",
+        "For translation tasks, where target text needs no shared vocabulary",
         "Whenever the tokenizer is BPE, since BPE cannot be shared across languages",
         "Always for English, since a multilingual model degrades English quality",
         "When the target language has enough data to beat the multilingual baseline"

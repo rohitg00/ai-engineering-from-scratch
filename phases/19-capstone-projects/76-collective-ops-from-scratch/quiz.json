@@ -54,7 +54,7 @@
       "stage": "check",
       "question": "Why verify against torch.distributed gloo on the same input?",
       "options": [
-        "Gloo is faster than the hand-written ring, so the check also tells you how much speed you lose",
+        "Gloo is faster than the hand-written ring",
         "Gloo is the reference for collective semantics; byte-equal output proves your algorithm agrees with the spec",
         "Gloo requires no setup, so it can run the same collectives with no process group or rendezvous at all",
         "Gloo writes JSONL automatically, which the lesson then diffs line by line against the queue mesh logs"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "When does tree allreduce win over ring allreduce?",
       "options": [
-        "Never, because the ring has the lower bandwidth term at every message size and cluster scale",
+        "On large clusters: log2(N) hops beat the ring at every message size",
         "When messages are large, because the tree sends each byte over fewer links than the ring",
         "Small messages or high-latency links; the log2(N) hop count beats the ring bandwidth term",
-        "Always, because the log2(N) hop count beats the ring at every message size"
+        "Never: the ring has the lower bandwidth term at every message size"
       ],
       "correct": 2,
       "explanation": "NCCL picks ring above ~1 MB and tree below; the crossover is bandwidth-versus-latency on the given cluster topology."

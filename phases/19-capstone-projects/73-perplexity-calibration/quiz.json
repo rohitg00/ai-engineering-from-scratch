@@ -18,8 +18,8 @@
       "stage": "pre",
       "question": "Why does the harness require non-negative log-probabilities from the adapter?",
       "options": [
-        "Numpy crashes on negatives because its exp routines raise an error for any input below zero in the array",
-        "The bin edges in ECE assume positivity, so a negative value falls outside every confidence bin and is dropped",
+        "Numpy crashes on negatives: its exp routines raise an error for any input below zero",
+        "The bin edges in ECE assume positivity, so negatives fall outside every bin",
         "Perplexity is undefined for negative values because the exponential of a negative sum is below one",
         "Negative log-probabilities are non-negative by definition; a negative value means the adapter sent log p"
       ],

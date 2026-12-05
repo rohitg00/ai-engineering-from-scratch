@@ -55,7 +55,7 @@
       "question": "What is the recommended 2026 default red-team stack configuration?",
       "options": [
         "Use PAIR in place of any scanner tooling, and review its logs once per quarter",
-        "Run Garak once at launch only, since model behavior stays fixed after release",
+        "Run Garak once at launch, since model behavior stays fixed after release",
         "Replace LLM evaluation with manual review only, using one reviewer per release",
         "Llama Guard on both sides of the model, Garak nightly, PyRIT for pre-release campaigns"
       ],

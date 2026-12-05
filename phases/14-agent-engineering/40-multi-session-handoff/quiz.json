@@ -43,7 +43,7 @@
       "question": "How does the lesson distinguish compaction from handoff?",
       "options": [
         "They are the same, since both shrink the context and keep the same session running to the end",
-        "Compaction is paid, handoff is free, because compaction calls the model to summarize",
+        "Compaction is paid, handoff is free",
         "Handoff requires GPU capacity, because the next session must load a fresh copy of the model",
         "Compaction extends a session; handoff closes one cleanly and starts the next in fresh context"
       ],
@@ -54,12 +54,12 @@
       "stage": "check",
       "question": "What does the lesson recommend about when to wrap up a session?",
       "options": [
-        "Before 50-75% context budget, while it is cheap to write and not yet polluted",
         "At 100% of the context budget, then write the packet in a hurry from memory",
-        "Only after a merge, once the final diff is accepted by the reviewer agent",
+        "After a merge, once the final diff is accepted by the reviewer agent",
+        "Before 50-75% context budget, while it is cheap to write and not yet polluted",
         "Only at midnight, when a scheduled job closes every open session at once"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Wrapping up early keeps the generator's inputs clean."
     },
     {
@@ -68,7 +68,7 @@
       "options": [
         "Last K entries plus every non-zero exit, so failures survive in a small packet",
         "Random N entries, sampled with a fixed seed so the packet is stable between runs",
-        "First K entries only, since the early entries explain how the task began",
+        "First K entries, since the early entries explain how the task began",
         "Only the most recent entry, since older records are already in the git history"
       ],
       "correct": 0,

@@ -66,7 +66,7 @@
       "stage": "post",
       "question": "Which budget knobs does the dispatcher enforce per repo per day?",
       "options": [
-        "Only a turn cap per agent loop, set by the dispatcher in config",
+        "A turn cap per agent loop, set by the dispatcher in config",
         "A dollar ceiling per PR plus a maximum count of PRs per repo daily",
         "Unlimited PRs and unlimited cost, bounded by GitHub rate limits",
         "Only a wall-clock cap per task, set by the dispatcher config"
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "What goes into the PR body that the agent posts?",
       "options": [
+        "The diff, since reviewers read the rationale in a ticket",
         "Rationale, diff summary, trace URL, cost, and turn count",
-        "Only the diff, since reviewers read the rationale in a ticket",
         "Nothing; the PR has an empty body and a bot label instead",
         "A generated changelog only, copied from the commit messages"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     }
   ]

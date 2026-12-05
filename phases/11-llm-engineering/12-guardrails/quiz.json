@@ -8,7 +8,7 @@
   },
   {
     "question": "Why is output validation necessary even if input guardrails are in place?",
-    "options": ["Input guardrails are always sufficient, so output checks just add latency to each response", "Output validation is only needed for code generation, where syntax errors can break builds", "Models can hallucinate PII or produce harmful or policy-violating text even from benign inputs", "It's only needed for legal compliance, where regulators require audit logs of model outputs"],
+    "options": ["Input guardrails are sufficient, so output checks just add latency to each response", "Output validation is a code-generation concern, where syntax errors can break builds", "Models can hallucinate PII or produce harmful or policy-violating text even from benign inputs", "It's only needed for legal compliance, where regulators require audit logs of model outputs"],
     "correct": 2,
     "explanation": "A benign question like 'Tell me about John Smith's career' might cause the model to hallucinate a phone number or address. Output guardrails catch PII leakage, hallucinated URLs, and policy violations regardless of input.",
     "stage": "pre"

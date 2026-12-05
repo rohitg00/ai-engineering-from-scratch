@@ -18,7 +18,7 @@
     "question": "What is the key difference between filter and wrapper feature selection methods?",
     "options": [
       "Filter methods use a model to evaluate features; wrapper methods use statistics",
-      "Filter methods are always more accurate than wrapper methods on any dataset",
+      "Filter methods are more accurate than wrapper methods on any dataset",
       "Wrapper methods can only select one feature at a time, so no subsets are scored",
       "Filters score features statistically; wrappers train models to evaluate subsets"
     ],
@@ -56,7 +56,7 @@
     "stage": "post",
     "question": "RFE removes the least important feature and retrains. Why is this better than just removing all low-importance features at once?",
     "options": [
-      "It is not better -- removing all at once is always preferred because it is faster",
+      "It is not better -- removing all at once is preferred because it is faster",
       "Importances change as features are removed, so iterating accounts for interactions",
       "Removing one at a time is only necessary for neural networks and deep models",
       "RFE uses a different, more robust importance metric than single-step removal"

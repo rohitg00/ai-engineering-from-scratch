@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "How does defense-in-depth layer the gates?",
       "options": [
-        "Only a chat reminder that tells the agent to run its own checks before it finishes a task",
+        "IDE warnings that the human reviewer sees while reading the diff before the merge",
         "Pre-commit hook, CI check, pre-tool authz hook, pre-merge gate; each layer is deterministic",
-        "Only IDE warnings that the human reviewer sees while reading the diff before the merge",
-        "A single gate at merge time, run by the reviewer agent once the diff is final and tests pass"
+        "A single gate at merge time, run by the reviewer agent once the diff is final and tests pass",
+        "A chat reminder that tells the agent to run its own checks before it finishes a task"
       ],
       "correct": 1,
       "explanation": "Multiple non-bypassable layers catch what a single layer would miss."
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "When should --strict mode promote every warn to block?",
       "options": [
-        "Always, since a warn that cannot block a merge is ignored by the agent and the team",
         "Never, since promoting warns hides the findings that the daily default surfaces",
-        "Only on Sundays, when the team has time to triage every finding in the backlog",
-        "Release branches, ship-blocking PRs, and post-incident triage; strict everywhere corrodes flow"
+        "On Sundays, when the team has time to triage every finding in the backlog",
+        "Release branches, ship-blocking PRs, and post-incident triage; strict everywhere corrodes flow",
+        "Whenever any warn appears, since a warn that cannot block a merge is ignored by the agent and the team"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "--strict is opt-in by branch; reserve for high-stakes moments."
     }
   ]

@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "What stale-embedding failure mode does semantic chunking introduce that the other four strategies do not?",
       "options": [
-        "Chunks too small for the embedding context window, so short sentences get padded with noise",
+        "Chunks too small for the embedding context window",
         "Chunk boundaries change whenever you change the chunk-model, requiring a coordinated rebuild",
-        "Chunks are no longer indexable by BM25 because the semantic splitter drops the raw text",
+        "Chunks are no longer indexable by BM25",
         "Chunks lose their start and end offsets because the splitter works on embeddings of sentences"
       ],
       "correct": 1,

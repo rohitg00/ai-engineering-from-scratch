@@ -29,7 +29,7 @@
   },
   {
     "question": "When might RLHF still be preferred over DPO?",
-    "options": ["When training small models, since PPO scales down better than DPO", "When you have little preference data, since PPO needs fewer pairs", "Always, because RLHF is strictly better at matching human values", "When you want a reusable reward model or need online data collection"],
+    "options": ["When training small models, since PPO scales down better than DPO", "When you have little preference data", "Always, because RLHF is strictly better at matching human values", "When you want a reusable reward model or need online data collection"],
     "correct": 3,
     "explanation": "DPO is offline (fixed preference data). RLHF allows online data collection where the reward model scores new generations, discovering reward-hacking patterns. A standalone reward model is also useful for evaluation and other policies.",
     "stage": "post"

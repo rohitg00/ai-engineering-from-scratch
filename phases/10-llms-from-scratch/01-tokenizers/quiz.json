@@ -15,7 +15,7 @@
   },
   {
     "question": "Why does vocabulary size create a tradeoff in LLM design?",
-    "options": ["Vocabulary size has no effect on sequence length or model performance", "Smaller vocabularies are always more efficient since embeddings shrink", "Larger vocabularies always perform better because words stay whole", "Too small gives long sequences; too large wastes parameters on rare tokens"],
+    "options": ["Vocabulary size has no effect on sequence length or model performance", "Smaller vocabularies give shorter sequences since each token covers more text", "Larger vocabularies always perform better because words stay whole", "Too small gives long sequences; too large wastes parameters on rare tokens"],
     "correct": 3,
     "explanation": "Small vocabulary (e.g., character-level) means every word is many tokens, increasing sequence length and computation. Large vocabulary wastes parameters on tokens that rarely appear in training data. Most LLMs use 32K-100K tokens.",
     "stage": "post"

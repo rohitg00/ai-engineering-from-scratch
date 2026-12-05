@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "How do rules relate to framework guardrails?",
       "options": [
-        "Rules replace guardrails once the agent is deployed, so guardrail code can be removed",
+        "Rules replace guardrails once the agent is deployed",
         "Only one of them is required, so teams should pick whichever is cheaper to maintain",
         "Guardrails enforce rules at runtime; the rule set is the readable contract they implement",
-        "Guardrails are an alternative to rules, so a team writes one set or the other, not both"
+        "Guardrails are an alternative to rules"
       ],
       "correct": 2,
       "explanation": "Both are needed: runtime catches violations; rule set proves the runtime is doing the right thing."

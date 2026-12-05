@@ -17,7 +17,7 @@
     {
       "stage": "post",
       "question": "Why does PyTorch use reverse-mode autodiff (backpropagation) instead of forward-mode?",
-      "options": ["Forward mode cannot differentiate non-linear functions, so it fails on ReLU and softmax layers", "Reverse mode gets every gradient in one backward pass; forward mode needs one pass per input", "Reverse mode is more numerically accurate because it avoids rounding error across layers", "Reverse mode uses less memory since it does not store any intermediate activations"],
+      "options": ["Forward mode cannot differentiate non-linear functions", "Reverse mode gets every gradient in one backward pass; forward mode needs one pass per input", "Reverse mode is more numerically accurate", "Reverse mode uses less memory since it does not store any intermediate activations"],
       "correct": 1,
       "explanation": "Neural networks have millions of weight inputs but produce a single scalar loss. Reverse mode needs one backward pass total. Forward mode would need one pass per weight -- millions of passes -- making it impractical."
     },

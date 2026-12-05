@@ -67,9 +67,9 @@
       "question": "Your aggregate score is 0.72, but exact-match is 0.40 and judge is 4.5/5. Which trade-off is the model making?",
       "options": [
         "It misses the gold string often, but the judge rates its open answers well.",
-        "The model is overfitting on the LM corpus, so judge scores are inflated.",
+        "The model is overfitting on the LM corpus",
         "The aggregate is mis-computed because the weights do not sum to one.",
-        "The judge is mis-aligned with exact-match by definition, so it is unreliable."
+        "The judge is mis-aligned with exact-match by definition"
       ],
       "correct": 0,
       "explanation": "Low EM with high judge suggests paraphrase: the answers are right in substance but not character-for-character with the gold. This is exactly the dimension that EM misses and judge captures. The trade-off is informative, not a bug."

@@ -45,7 +45,7 @@
         "Random uniform over the action space, ignoring the agent's progress so far",
         "Just above current capability, based on environment state and skill inventory",
         "Always the hardest available task, so the library grows as fast as possible",
-        "User-supplied list only, ordered from the easiest task to the hardest"
+        "A user-supplied list, ordered from the easiest task to the hardest"
       ],
       "correct": 1,
       "explanation": "The proposer aims for tasks just above current capability so progress is steady."

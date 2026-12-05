@@ -19,8 +19,8 @@
       "question": "Why does the runner accept a parallel flag rather than always running in parallel?",
       "options": [
         "Tests need deterministic execution order; the flag lets them switch to sequential",
-        "Parallel execution is unsafe in CPython because the GIL corrupts shared records",
-        "Parallel execution requires a GPU, which the continuous integration machines do not have",
+        "Parallel execution is unsafe in CPython",
+        "Parallel execution requires a GPU",
         "ThreadPoolExecutor is not stdlib, so the flag guards an optional third-party import"
       ],
       "correct": 0,

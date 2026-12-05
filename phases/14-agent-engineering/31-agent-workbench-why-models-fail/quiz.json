@@ -54,8 +54,8 @@
       "stage": "check",
       "question": "What does Terminal Bench 2.0 demonstrate about model vs harness?",
       "options": [
-        "Only GPUs matter, because faster hardware sets each model's final score",
-        "Models alone determine ranking, so harness code cannot move a position",
+        "Only GPUs matter; faster hardware sets each model's final score",
+        "Models alone set the ranking; harness code cannot move a position",
         "One model went from outside the top 30 to rank five by changing the harness",
         "Harness changes do not matter, because scores track the base model's size"
       ],

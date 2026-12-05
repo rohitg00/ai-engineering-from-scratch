@@ -30,8 +30,8 @@
       "stage": "check",
       "question": "Why is LoRA + DP-SGD the common 2025 configuration?",
       "options": [
-        "LoRA increases epsilon by design, which is why it makes the privacy budget easier to spend",
-        "LoRA removes the need for a privacy accountant because the adapter is too small to leak",
+        "LoRA increases epsilon by design",
+        "LoRA removes the need for a privacy accountant",
         "Full DP-SGD is prohibitive at frontier scale; LoRA's small adapter cuts per-example gradients",
         "It uses LoRA as a tokenizer, so private text does not reach the base model's weights"
       ],

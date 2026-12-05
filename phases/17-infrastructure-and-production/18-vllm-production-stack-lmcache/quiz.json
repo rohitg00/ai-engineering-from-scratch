@@ -42,7 +42,7 @@
       "stage": "check",
       "question": "When should you pick LMCache over native CPU offload?",
       "options": [
-        "When you are running on CPU only, with no accelerator memory left to offload from",
+        "When you are running on CPU, with no accelerator memory left to offload from",
         "When one engine has HBM pressure and no prefix sharing across tenants or LoRA variants",
         "When many engines share prefixes across tenants, LoRA variants, or RAG context",
         "When you want to disable KV caching entirely to lower the HBM footprint"

@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "Which multimodal input paths does the tutor expose to the learner?",
       "options": [
-        "Photo only via a custom OCR model trained on math worksheets",
+        "Photo via a custom OCR model trained on math worksheets",
         "Typed text, LiveKit + Whisper voice, and photo math via dots.ocr",
-        "Text only, since voice and photo inputs raise COPPA risk for K-12",
+        "Text, since voice and photo inputs raise COPPA risk for K-12",
         "Voice only with no text or photo, routed through a PSTN gateway"
       ],
       "correct": 1,

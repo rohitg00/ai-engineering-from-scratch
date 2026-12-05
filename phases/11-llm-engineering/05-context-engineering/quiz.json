@@ -15,7 +15,7 @@
   },
   {
     "question": "A coding assistant uses 22,700 tokens of a 128K context window. Why is budget management still important?",
-    "options": ["Only the prompt matters, because the rest of the window is ignored by the attention layers", "Token counting is inaccurate, so the real usage could be several times higher than shown", "128K should be enough for any use case, so budgeting adds complexity without any benefit", "Long chats, large files, and retrieved docs can fill the window fast and truncate critical context"],
+    "options": ["Only the prompt matters, because the rest of the window is ignored by the attention layers", "Token counting is inaccurate, so the real usage could be several times higher than shown", "128K should be enough for any use case", "Long chats, large files, and retrieved docs can fill the window fast and truncate critical context"],
     "correct": 3,
     "explanation": "22,700 tokens is the baseline. A 50-turn conversation adds 30K+ tokens. Retrieving a large codebase adds 50K+. Tool call results add more. Without active management, the window fills and oldest context is lost.",
     "stage": "post"

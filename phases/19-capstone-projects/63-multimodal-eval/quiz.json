@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "Why is training loss alone an insufficient measure of a multimodal model's quality?",
       "options": [
-        "Loss is hard to compute on multimodal batches because image and text lengths differ in each sample",
+        "Loss is hard to compute on multimodal batches",
         "Loss values are random across seeds, so the same model cannot be ranked by it between two runs",
         "Training loss measures fit on the training data; eval surfaces like retrieval and VQA measure held-out generalization",
         "Loss is stored as a string in the trainer log, so it cannot be compared between two different runs"

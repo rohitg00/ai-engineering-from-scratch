@@ -10,7 +10,7 @@
     {
       "stage": "pre",
       "question": "DCGAN's rules say to use strided convolutions instead of pooling. Why?",
-      "options": ["Pooling is incompatible with batch norm since it shifts the activation statistics", "Pooling discards information; strided convs let the network learn its own downsampling", "Pooling is slower on GPUs because it cannot be fused with neighbouring convolutions", "Pooling blocks gradient flow to the generator, so G stops getting a training signal"],
+      "options": ["Pooling is incompatible with batch norm", "Pooling discards information; strided convs let the network learn its own downsampling", "Pooling is slower on GPUs because it cannot be fused with neighbouring convolutions", "Pooling blocks gradient flow to the generator"],
       "correct": 1,
       "explanation": "Max-pool is a hand-picked downsampling that discards everything but the max. In a generative setting the model benefits from a learned downsampling that can preserve information across the stride. Strided convolutions in D and strided transposed convolutions in G were the architectural change that made DCGANs trainable."
     },

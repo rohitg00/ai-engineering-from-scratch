@@ -18,8 +18,8 @@
       "stage": "check",
       "question": "Apply the System V rules to struct account { char kind; int balance; short code; double rate; const char *label; }. What are the member offsets and the size?",
       "options": [
-        "0, 8, 16, 24, 32 and size 40, because every member is aligned to 8",
-        "0, 1, 5, 7, 15 and size 23, because members are packed",
+        "0, 8, 16, 24, 32 and size 40, all members aligned to 8",
+        "0, 1, 5, 7, 15 and size 23, with members packed",
         "0, 4, 8, 12, 16 and size 24, because every member is aligned to 4",
         "0, 4, 8, 16, 24 and size 32, each member at the lowest offset that fits"
       ],

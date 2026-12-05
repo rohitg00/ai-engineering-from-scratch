@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "Why is voice highlighted as the killer app for edge inference?",
       "options": [
-        "Voice models do not need KV cache, so they avoid the main memory cost on every phone",
-        "Voice models always fit in 50 MB, so they can be bundled inside any mobile app binary",
+        "Voice models fit in 50 MB",
+        "Voice models do not need KV cache",
         "Voice agents need first token under 500 ms, and local inference removes network latency",
         "Voice runs in WebAssembly only, because native audio APIs block any local inference"
       ],

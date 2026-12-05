@@ -24,7 +24,7 @@
     {
       "stage": "post",
       "question": "Why should you NOT use t-SNE as preprocessing before training a classifier?",
-      "options": ["t-SNE is made for visualization; it distorts global distances and varies between runs", "t-SNE requires the class labels to be supplied in advance, so it cannot run unsupervised", "t-SNE is too slow for large datasets because it runs in cubic time per iteration", "t-SNE reduces data to exactly 2 dimensions, which is too few to separate classes"],
+      "options": ["t-SNE is made for visualization; it distorts global distances and varies between runs", "t-SNE requires the class labels to be supplied in advance", "t-SNE is too slow for large datasets because it runs in cubic time per iteration", "t-SNE reduces data to exactly 2 dimensions"],
       "correct": 0,
       "explanation": "t-SNE preserves local neighborhoods but distorts global structure. Distances between clusters are meaningless, and different runs produce different layouts. Use PCA for preprocessing and t-SNE/UMAP only for visualization."
     },

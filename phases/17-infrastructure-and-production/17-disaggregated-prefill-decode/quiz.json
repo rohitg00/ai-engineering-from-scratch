@@ -66,7 +66,7 @@
       "stage": "post",
       "question": "How does disaggregation interact with cache-aware routing from Phase 17 · 11?",
       "options": [
-        "Cache-aware routing is only for colocated serving, since split pools expose no prefix state",
+        "Cache-aware routing is for colocated serving, since split pools expose no prefix state",
         "Disaggregation disables KV cache reuse entirely, because KV moves between pools by value copy",
         "They are mutually exclusive, because the router assumes one colocated pool for both phases",
         "A hit lands on the decode pool holding the prefix; a miss flows prefill to decode, so they compound"

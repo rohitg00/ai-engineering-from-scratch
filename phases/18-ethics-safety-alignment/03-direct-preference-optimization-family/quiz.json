@@ -31,7 +31,7 @@
       "question": "When would you reach for KTO over DPO?",
       "options": [
         "When you have unpaired desirable/undesirable labels and want loss-aversion utility",
-        "When you have only paired chosen/rejected data with strong margins in each",
+        "When you have paired chosen/rejected data with strong margins in each",
         "When you must guarantee zero implicit-reward drift on every training pair",
         "When you want to remove the KL penalty entirely and drop the reference model"
       ],

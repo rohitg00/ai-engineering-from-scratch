@@ -4,7 +4,7 @@
     "stage": "pre",
     "question": "Why does combining multiple weak classifiers into an ensemble improve accuracy?",
     "options": [
-      "Weak classifiers are always faster, so the ensemble finishes sooner",
+      "Weak classifiers are faster, so the ensemble finishes sooner",
       "Each weak classifier memorizes a different part of the test set",
       "Ensembles always draw on more training data than any single model",
       "If classifiers make different errors, voting cancels out individual mistakes"

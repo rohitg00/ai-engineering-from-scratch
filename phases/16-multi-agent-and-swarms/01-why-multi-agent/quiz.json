@@ -10,7 +10,7 @@
     {
       "stage": "pre",
       "question": "Why might you use multiple specialized agents instead of one powerful general agent?",
-      "options": ["Each agent has a focused prompt, smaller context, and specialized tools for its subtask", "Multiple agents are always cheaper than one large model, since each call is smaller", "General agents cannot use tools, so specialized agents are needed to call any API", "Multiple agents can share the same context window, which removes any need for message passing"],
+      "options": ["Each agent has a focused prompt, smaller context, and specialized tools for its subtask", "Multiple agents are always cheaper than one large model", "General agents cannot use tools, so specialized agents are needed to call any API", "Multiple agents can share the same context window"],
       "correct": 0,
       "explanation": "A researcher agent optimized for search, a coder agent optimized for implementation, and a reviewer agent optimized for code quality each do their job better than a single agent trying to be all three simultaneously."
     },

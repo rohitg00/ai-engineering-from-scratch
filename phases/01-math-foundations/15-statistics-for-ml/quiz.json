@@ -52,7 +52,7 @@
       "stage": "post",
       "question": "What advantage does bootstrap have over the paired t-test for comparing two ML models?",
       "options": [
-        "Bootstrap can only be used with neural networks that output class probabilities",
+        "Bootstrap is restricted to neural networks that output class probabilities",
         "Bootstrap always produces smaller p-values than the t-test on the same data",
         "Bootstrap needs fewer samples to reach significance than a paired t-test",
         "Bootstrap makes no distributional assumptions and works for metrics like AUC or F1"

@@ -43,11 +43,11 @@
       "question": "What does the Eleos AI Research caveat say about model welfare self-reports?",
       "options": [
         "They should be ignored entirely, since a model has no way to report on itself",
-        "They are reliable ground truth about the model's inner states and experiences",
         "They are sensitive to perceived user expectations: evidence, not ground truth",
-        "They are only valid in open-source models, where the weights can be verified"
+        "They are valid in open-source models, where the weights can be verified",
+        "They are reliable ground truth about the model's inner states and experiences"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {

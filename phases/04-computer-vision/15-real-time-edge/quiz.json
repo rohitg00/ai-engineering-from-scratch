@@ -3,7 +3,7 @@
     {
       "stage": "pre",
       "question": "You benchmark a model and report 'average 12ms per image on a 4090'. What is missing?",
-      "options": ["The dataset name, since inference latency changes with the class labels of each image", "The optimizer name, since latency depends on the training algorithm that was used", "Nothing; that is a complete benchmark, since a mean over many images is stable enough", "Percentiles (p50/p95/p99), warmup, and CUDA synchronisation; a mean hides tail latency"],
+      "options": ["The dataset name, since inference latency changes with the class labels of each image", "The optimizer name, since latency depends on the training algorithm that was used", "Nothing; that is a complete benchmark", "Percentiles (p50/p95/p99), warmup, and CUDA synchronisation; a mean hides tail latency"],
       "correct": 3,
       "explanation": "Production latency is measured in percentiles because real-time systems fail on tails, not averages. Without warmup, JIT compilation inflates the first few measurements. Without torch.cuda.synchronize, GPU kernel launches return before the kernel finishes, so you measure dispatch, not execution. All three have to be right for the number to be meaningful."
     },

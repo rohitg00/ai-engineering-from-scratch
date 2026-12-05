@@ -17,7 +17,7 @@
     {
       "stage": "check",
       "question": "What is the key difference between element-wise multiplication and matrix multiplication?",
-      "options": ["Element-wise multiplication applies only to vectors; matrix multiplication applies only to matrices", "Element-wise multiplication uses matching entries; matrix multiplication uses row-column dot products", "Element-wise multiplication requires inner dimensions; matrix multiplication requires identical shapes", "Element-wise multiplication changes shapes; matrix multiplication always preserves them"],
+      "options": ["Element-wise multiplication applies to vectors; matrix multiplication applies to matrices", "Element-wise multiplication uses matching entries; matrix multiplication uses row-column dot products", "Element-wise multiplication requires inner dimensions; matrix multiplication requires identical shapes", "Element-wise multiplication changes shapes; matrix multiplication always preserves them"],
       "correct": 1,
       "explanation": "Element-wise (Hadamard) product multiplies corresponding elements and requires identical shapes. Matrix multiplication computes dot products between rows and columns with the rule (m,n)@(n,p)=(m,p)."
     },

@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "Why is Ollama discouraged for shared production?",
       "options": [
-        "It cannot load GGUF files, so models must first be converted to safetensors and re-quantized by hand",
-        "It only runs on Windows, because its runtime depends on DirectML for all GPU acceleration paths",
+        "It cannot load GGUF files; models must be converted to safetensors first",
+        "It only runs on Windows, since its runtime depends on DirectML",
         "It is closed source, so teams cannot audit the serving path or patch it for production use",
         "Go HTTP serialization adds overhead, concurrency control is simpler, and OpenTelemetry support lags"
       ],

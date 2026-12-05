@@ -4,12 +4,12 @@
     "stage": "pre",
     "question": "What distinguishes unsupervised learning from supervised learning?",
     "options": [
+      "Unsupervised learning only works on text and other sequence data",
       "Unsupervised learning has no labels; it finds structure on its own",
-      "Unsupervised learning always yields higher accuracy on the same data",
-      "Unsupervised learning requires far more training data than supervised",
-      "Unsupervised learning only works on text and other sequence data"
+      "Unsupervised learning yields higher accuracy on the same data",
+      "Unsupervised learning requires far more training data than supervised"
     ],
-    "correct": 0,
+    "correct": 1,
     "explanation": "In unsupervised learning, there are no labels. The algorithm discovers patterns, groupings, or structure in the data without being told what the correct output should be."
   },
   {

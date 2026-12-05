@@ -67,7 +67,7 @@
       "question": "What is the headline shift between Constitutional Classifiers v1 and v2 (2026)?",
       "options": [
         "v2 increased compute overhead from 1% to 23.7% in exchange for a lower attack rate",
-        "v2 removed the classifier entirely and relied on the constitution prompt alone",
+        "v2 removed the classifier and relied on the constitution prompt alone",
         "v2 dropped compute overhead from 23.7% to about 1% with low successful attack rate",
         "v2 only runs on user input and no longer screens the model output at all"
       ],

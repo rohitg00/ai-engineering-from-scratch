@@ -67,9 +67,9 @@
       "question": "What changes when you swap a learned position embedding for the 2D sinusoidal one in this lesson?",
       "options": [
         "Nothing changes in the outputs, since both position embeddings add the same information to every patch",
-        "Sinusoidal positions are re-sampled at random on every step, which acts as a regulariser for small corpora",
+        "Sinusoidal positions are re-sampled at random on every step",
         "Learned positions fit a fixed resolution slightly better; sinusoidal ones transfer to new resolutions",
-        "Sinusoidal positions cost more parameters because each grid cell stores a separate vector per resolution"
+        "Sinusoidal positions cost more parameters"
       ],
       "correct": 2,
       "explanation": "Learned positions are flexible at one resolution. Sinusoidal positions cost zero parameters and survive resolution shifts."

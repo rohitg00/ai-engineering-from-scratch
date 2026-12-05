@@ -66,7 +66,7 @@
       "stage": "post",
       "question": "Where do NIST and OWASP rank prompt injection as of 2024/2025?",
       "options": [
-        "NIST: outside the scope of its generative AI guidance entirely; OWASP: not listed anywhere among the application-layer risks it ranks for LLM applications",
+        "NIST: outside the scope of its generative AI guidance; OWASP: not listed anywhere among the application-layer risks it ranks for LLM applications",
         "Both call it a Tier-2 risk only, ranked behind data poisoning and supply-chain issues, with no dedicated mitigation guidance in either document or its annexes",
         "NIST: a minor concern relegated to an appendix; OWASP: ranked at the bottom of its LLM list as the lowest-priority application-layer threat",
         "NIST AI SPD 2024 frames prompt injection as a major information-security risk for generative AI; OWASP 2025 ranks it LLM01 (top application-layer threat)"

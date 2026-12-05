@@ -42,7 +42,7 @@
       "stage": "check",
       "question": "What is the 'Catastrophic Goodhart' result about KL regularization?",
       "options": [
-        "KL regularization only fails when the policy is randomly initialized at the start",
+        "KL regularization fails when the policy is randomly initialized at the start",
         "KL regularization is equivalent to ensembling several reward models together",
         "With heavy-tailed error, a KL-constrained policy can gain proxy while gold stays flat",
         "KL regularization always prevents reward hacking when beta is set above zero"

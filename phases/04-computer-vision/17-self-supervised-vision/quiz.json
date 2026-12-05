@@ -3,7 +3,7 @@
     {
       "stage": "pre",
       "question": "Why does SimCLR need batch sizes of 512-8192 while supervised ImageNet training works with batch 256?",
-      "options": ["The batch is the pool of negatives, and small batches starve the InfoNCE loss", "Batch norm requires it, since its running statistics diverge below 512 samples", "Contrastive loss divides by batch size, so smaller batches inflate each gradient", "SimCLR is slower per epoch, so large batches are used to make up the lost time"],
+      "options": ["The batch is the pool of negatives, and small batches starve the InfoNCE loss", "Batch norm requires it, since its running statistics diverge below 512 samples", "Contrastive loss divides by batch size", "SimCLR is slower per epoch, so large batches are used to make up the lost time"],
       "correct": 0,
       "explanation": "InfoNCE loss ranks the positive pair against all other samples in the batch. A batch of 32 gives 30 negatives per positive; 1024 gives 2046. More negatives = sharper contrastive signal. MoCo introduced a momentum queue of past features so effective negatives scale beyond the batch size; this is the standard trick when GPU memory limits batch size."
     },

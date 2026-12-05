@@ -1,7 +1,7 @@
 [
   {
     "question": "Why is a constant learning rate usually suboptimal for training neural networks?",
-    "options": ["It uses too much memory because the optimizer must store a rate for every weight", "It's too high late in training (oscillation) or too low early on (wasted compute)", "Constant learning rates cause overfitting because every step keeps fitting the noise", "They only work with SGD, since adaptive optimizers rescale each step on their own"],
+    "options": ["It uses too much memory because the optimizer must store a rate for every weight", "It's too high late in training (oscillation) or too low early on (wasted compute)", "Constant learning rates cause overfitting", "They only work with SGD, since adaptive optimizers rescale each step on their own"],
     "correct": 1,
     "explanation": "The optimal step size changes during training. Early on, large steps cover ground quickly. Late in training, small steps are needed to settle into a minimum. A constant rate can't serve both needs.",
     "stage": "pre"

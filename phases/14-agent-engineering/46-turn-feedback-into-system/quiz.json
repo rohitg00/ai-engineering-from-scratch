@@ -26,8 +26,8 @@
     {
       "stage": "check",
       "question": "When does a one-off correction justify a permanent control?",
-      "options": ["Always, because every correction deserves its own permanent rule", "Never, because a one-off fix does not belong in a rule set", "When recurrence or consequence justifies lasting complexity", "Only after release, once the change has shipped to users"],
-      "correct": 2,
+      "options": ["After release, once the change has shipped to users", "Never, because a one-off fix does not belong in a rule set", "Whenever it comes up, because every correction deserves its own permanent rule", "When recurrence or consequence justifies lasting complexity"],
+      "correct": 3,
       "explanation": "The ratchet should preserve meaningful judgment without accumulating every preference."
     },
     {

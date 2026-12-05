@@ -19,7 +19,7 @@
       "question": "Why separate ClickHouse and Postgres in the storage tier?",
       "options": [
         "They are interchangeable, so the OTel Collector picks one at random per batch",
-        "Postgres is faster for span ingest, so ClickHouse is kept for archives",
+        "Postgres is faster for span ingest",
         "ClickHouse serves columnar span analytics; Postgres holds users and app metadata",
         "ClickHouse cannot store strings, so user and session text lives in Postgres"
       ],
@@ -66,7 +66,7 @@
       "stage": "post",
       "question": "Which SDK families must produce canonical GenAI spans to meet the trace-coverage rubric?",
       "options": [
-        "OpenAI and Anthropic only, as the two hosted providers",
+        "OpenAI and Anthropic, as the two hosted providers",
         "Any one SDK is enough, since the spans share one schema",
         "Only vLLM, since the self-hosted server emits all spans",
         "At least six, from OpenAI and Anthropic to LangChain and vLLM"

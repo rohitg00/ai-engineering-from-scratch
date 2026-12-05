@@ -31,7 +31,7 @@
       "question": "What does Augment Code's data say about a good AGENTS.md?",
       "options": [
         "A good AGENTS.md is like upgrading Haiku to Opus; a bad one is worse than none",
-        "Length always helps, because every extra instruction raises the agent's score",
+        "Length helps, because every extra instruction raises the agent's score",
         "Only Claude reads it, since other coding agents ignore the file entirely",
         "It has no measurable effect on resolve rate in the data they studied"
       ],

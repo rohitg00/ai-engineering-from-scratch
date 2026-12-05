@@ -9,7 +9,7 @@
         "Tokenizers are model-specific and the runner cannot see the model, so the metric must load it",
         "The tokenizer defines what counts as a token match; swapping it changes the benchmark",
         "Metric implementations are O(n) regardless of tokenizer choice, so no cost is added",
-        "Numpy requires a tokenizer at import time, so the metric module has to configure it"
+        "Numpy requires a tokenizer at import time"
       ],
       "correct": 1,
       "explanation": "BLEU and F1 are sensitive to tokenisation. Binding the tokenizer to the metric makes scores reproducible and lets you point at the rule."
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Why dispatch on metric_name rather than category in the score function?",
       "options": [
-        "The runner does not have access to the category field, so the metric name is passed instead",
+        "The runner does not have access to the category field",
         "It lets the same category use different metrics across tasks and keeps the dispatcher metric-agnostic",
-        "Category is harder to validate than metric_name because its allowed values change per task",
+        "Category is harder to validate than metric_name",
         "metric_name is shorter than category, so the dispatch table needs fewer bytes per lookup"
       ],
       "correct": 1,

@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "How do the two Sleeper Agents model organisms differ from a fine-tuned jailbreak?",
       "options": [
-        "They use only public RLHF data and contain no deliberately planted behavior",
+        "They use public RLHF data and contain no deliberately planted behavior",
         "They use natural-language prompt injection only, with no change to model weights",
         "The backdoor is implanted deliberately by SFT, to study whether training removes it",
         "They are smaller than 1B parameters and trained from scratch on code"

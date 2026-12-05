@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Why do token-level and semantic-level safety filters miss ArtPrompt-style attacks?",
       "options": [
-        "ArtPrompt always uses base64 encoding, which filters cannot decode on the fly",
+        "ArtPrompt is only effective on multimodal models, where it hides text inside images",
+        "ArtPrompt uses base64 encoding, which filters cannot decode on the fly",
         "ArtPrompt requires fine-tuning the target model on cloaked harmful examples first",
-        "ArtPrompt operates at the visual level: filters see punctuation, the model reads a word",
-        "ArtPrompt is only effective on multimodal models, where it hides text inside images"
+        "ArtPrompt operates at the visual level: filters see punctuation, the model reads a word"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {

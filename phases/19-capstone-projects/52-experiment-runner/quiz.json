@@ -18,7 +18,7 @@
       "stage": "pre",
       "question": "Why is the memory cap described as soft?",
       "options": [
-        "Because it only applies to the heap, so stack and memory mapped files are not counted",
+        "Because it applies to the heap, so stack and memory mapped files are not counted",
         "Because the poller has a non zero interval, so a process can spike above the cap between polls",
         "Because the operating system always overrides it with its own limit when memory runs low",
         "Because numpy ignores the cap and allocates arrays in a separate shared memory segment"

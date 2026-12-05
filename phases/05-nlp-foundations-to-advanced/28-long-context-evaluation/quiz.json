@@ -78,8 +78,8 @@
       "stage": "post",
       "question": "What two numbers should a long-context spec sheet report?",
       "options": [
-        "GPU memory and latency only, measured at the maximum length",
-        "Tokens per second only, averaged over all context lengths",
+        "GPU memory and latency, measured at the maximum length",
+        "Tokens per second, averaged over all context lengths",
         "Only the advertised max and the tokenizer's vocabulary size",
         "Effective retrieval length and effective reasoning length"
       ],

@@ -67,8 +67,8 @@
       "question": "What does event sourcing for audit + snapshots for resume buy you?",
       "options": [
         "Replaying decisions verbatim: read the snapshot, then replay later events (like a Postgres WAL)",
-        "Faster inference, since the model reads a compact event log instead of the full conversation prompt",
-        "Lower disk usage, since snapshots replace the whole event log and the log is then deleted",
+        "Faster inference, as the model reads a compact event log",
+        "Lower disk usage: snapshots replace the event log, which is then deleted",
         "Native voice support, since each event stores the raw audio of a single conversation turn"
       ],
       "correct": 0,

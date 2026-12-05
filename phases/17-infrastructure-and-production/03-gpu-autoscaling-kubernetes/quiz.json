@@ -67,7 +67,7 @@
       "question": "Which Karpenter disruption setting does the lesson recommend for an inference GPU pool to avoid evicting running jobs?",
       "options": [
         "Always run with spot instances and no consolidation",
-        "Disable Karpenter entirely",
+        "Disable Karpenter on the inference GPU pool",
         "consolidationPolicy: WhenEmptyOrUnderutilized with consolidateAfter: 0s",
         "consolidationPolicy: WhenEmpty with consolidateAfter: 1h"
       ],

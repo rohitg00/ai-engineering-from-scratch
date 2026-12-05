@@ -44,7 +44,7 @@
       "options": [
         "Asking models to introspect on their own reasoning after answering each prompt",
         "Matching user-belief and third-party-belief framings of the same factual claim",
-        "Using only multiple-choice questions drawn from public trivia benchmarks",
+        "Using multiple-choice questions drawn from public trivia benchmarks",
         "Testing only on math word problems that have a single verifiable answer"
       ],
       "correct": 1,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What trade-off does the agreement penalty produce as alpha increases?",
       "options": [
-        "Only helpfulness changes, while sycophancy is unaffected by the penalty weight",
+        "It always strictly improves both sycophancy and helpfulness at every alpha value",
         "Sycophancy rises because the classifier's noise gets amplified by a larger alpha",
         "Sycophancy drops, but legitimate agreement drops too, so the model turns contrarian",
-        "It always strictly improves both sycophancy and helpfulness at every alpha value"
+        "Helpfulness changes, while sycophancy is unaffected by the penalty weight"
       ],
       "correct": 2,
       "explanation": ""

@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "How does 1F1B improve over GPipe?",
       "options": [
-        "Higher throughput, because 1F1B removes the bubble by interleaving forward and backward work per stage",
+        "Higher throughput: 1F1B removes the bubble by interleaving forward and backward",
         "Same bubble but bounded activation memory; mb 0's backward starts once its forward reaches the last stage",
-        "Smaller model, because 1F1B stores half of the layers on each rank and merges adjacent stages",
+        "Smaller model: 1F1B stores half of the layers on each rank",
         "Lower bubble, because 1F1B starts the backward pass earlier and so shortens the idle ramp-up at start"
       ],
       "correct": 1,
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What goes wrong if every stage calls send before recv?",
       "options": [
-        "Higher bubble, because every stage waits one extra cycle before it starts its send to the next",
+        "Higher bubble: every stage waits one extra cycle before sending",
         "Slow transfers, because sends and receives are serialised by the NCCL stream scheduler in each rank",
         "Deadlock on the wire; standard fix is to interleave even-rank send-first and odd-rank recv-first",
-        "Memory leak, because unmatched sends keep their activation buffers alive across later cycles"
+        "Memory leak: unmatched sends keep their activation buffers alive"
       ],
       "correct": 2,
       "explanation": "Synchronous send/recv pairs need one side to be receiving when the other sends. The lesson schedules ranks explicitly so the pattern is visible."

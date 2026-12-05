@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the main problem classic static batching has with mixed-length requests?",
       "options": [
-        "It requires NVLink between every GPU pair, so batches fail on PCIe servers without NVLink",
+        "It requires NVLink between every GPU pair",
         "It cannot schedule GPU kernels, so every batch runs on CPU while the GPU sits idle",
         "Padding to the longest sequence wastes memory and the batch stalls on the slowest request",
-        "It works with FP4 weights but rejects BF16 models, so most checkpoints cannot batch"
+        "It works with FP4 weights but rejects BF16 models"
       ],
       "correct": 2,
       "explanation": ""
@@ -56,7 +56,7 @@
       "options": [
         "The matrix marks the combination as compatible",
         "They cannot be combined in any configuration",
-        "Only EAGLE-1 draft heads work with chunked prefill",
+        "EAGLE-1 draft heads work with chunked prefill, other methods do not",
         "Only draft-model speculation works with chunked prefill"
       ],
       "correct": 0,

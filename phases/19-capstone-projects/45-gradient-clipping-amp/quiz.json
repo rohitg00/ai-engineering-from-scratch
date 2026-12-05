@@ -57,7 +57,7 @@
         "A few skips per run is healthy; a rolling rate over 5 percent is an alert",
         "Always page on any skip, since each one signals corrupted model weights",
         "Skip rate is irrelevant because the scaler retries each skipped batch",
-        "Page only on consecutive skips, since isolated skips are just noise"
+        "Page on consecutive skips"
       ],
       "correct": 0,
       "explanation": "Rate-based alerting catches silent failure modes that occasional-skip pages would not."

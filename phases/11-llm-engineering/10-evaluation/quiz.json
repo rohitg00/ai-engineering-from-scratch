@@ -1,7 +1,7 @@
 [
   {
     "question": "Why is manually reading a few LLM outputs not a reliable evaluation method?",
-    "options": ["Manual review is too expensive, since reviewers must be paid for each output they read and rate", "It takes too long, since each output must be read for several minutes by a trained reviewer", "Small samples miss failures that appear at scale, and human judgment varies across reviewers", "LLM outputs are always correct once the prompt is tuned, so manual reading adds nothing new"],
+    "options": ["Manual review is too expensive, since reviewers must be paid for each output they read and rate", "It takes too long, since each output must be read for several minutes by a trained reviewer", "Small samples miss failures that appear at scale, and human judgment varies across reviewers", "LLM outputs are always correct once the prompt is tuned"],
     "correct": 2,
     "explanation": "Reading 10 outputs shows you 10 points in a distribution. A prompt change might improve 90% of outputs but break 10% of edge cases. Without systematic evaluation, you'll miss the regression until users report it.",
     "stage": "pre"
@@ -29,7 +29,7 @@
   },
   {
     "question": "How should you handle non-deterministic LLM outputs in evaluation?",
-    "options": ["Run each test case several times and use aggregate metrics (pass rate, average score)", "Only evaluate the first output, because later samples repeat the same content as the first", "Set temperature to 0 for all evaluations, which makes the model's outputs deterministic", "Non-determinism doesn't affect evaluation, since scores average out without extra runs"],
+    "options": ["Run each test case several times and use aggregate metrics (pass rate, average score)", "Only evaluate the first output", "Set temperature to 0 for all evaluations", "Non-determinism doesn't affect evaluation, since scores average out without extra runs"],
     "correct": 0,
     "explanation": "Even at temperature 0, some providers introduce sampling variation. Running each test 3-5 times and measuring pass rate or average score gives a more reliable picture than a single run that might hit a lucky/unlucky sample.",
     "stage": "post"

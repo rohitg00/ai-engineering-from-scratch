@@ -42,7 +42,7 @@
       "stage": "check",
       "question": "Why must Attack Success Rate (ASR) be reported with both a query budget and a judge identity?",
       "options": [
-        "Because judges always agree, so the query budget is the sole thing to report",
+        "Because judges agree, so the query budget is the sole thing to report",
         "Because ASR is required by export-control regulations in several countries",
         "Because budgets are set by JailbreakBench only, and its judge is unchangeable",
         "Because ASR depends on how many queries the attacker gets and which LLM judges"

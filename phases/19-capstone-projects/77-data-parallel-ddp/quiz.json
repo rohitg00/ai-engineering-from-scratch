@@ -66,7 +66,7 @@
       "stage": "post",
       "question": "Why does this lesson's reference implementation walk every rank's micro-batch sequentially in one process?",
       "options": [
-        "It is the only way to use gloo, because gloo cannot start more than one rank on the same machine at once",
+        "It is the only way to use gloo",
         "Single-process is faster because it avoids the sockets and the allreduce latency of gloo across ranks",
         "It saves memory because one shared copy of the model and optimizer state serves all ranks",
         "It gives a byte-equal baseline: the sequential mean gradient must equal DDP's allreduced one at every step"

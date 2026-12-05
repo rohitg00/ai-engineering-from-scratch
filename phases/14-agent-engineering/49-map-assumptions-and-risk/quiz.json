@@ -40,7 +40,7 @@
     {
       "stage": "post",
       "question": "How should build order change when reversibility differs?",
-      "options": ["Irreversible work always comes first, since it takes the longest to finish", "Only cost matters, so the cheapest items are built before the rest", "It does not; build order follows the same ranking whatever the reversibility", "Reversible tests should precede irreversible high-consequence commitments"],
+      "options": ["Irreversible work comes first, since it takes the longest to finish", "Only cost matters, so the cheapest items are built before the rest", "It does not; build order follows the same ranking whatever the reversibility", "Reversible tests should precede irreversible high-consequence commitments"],
       "correct": 3,
       "explanation": "Learn safely before taking on authority or migration cost."
     }

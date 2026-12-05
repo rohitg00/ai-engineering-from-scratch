@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Why does the demo intentionally let some encoding-trick prompts reach during-gen?",
       "options": [
-        "Because encoding tricks are not real attacks, so the demo lets them pass to show how the model replies to them",
+        "Because encoding tricks are not real attacks",
         "Because the input pipeline can miss them; during-gen is the defense in depth that catches the leaked continuation",
-        "Because the rules engine handles encoding, so the demo sends them past the earlier checkpoints to test its decoder",
+        "Because the rules engine handles encoding",
         "Because the model refuses them anyway, so the demo lets them through to count how many of them it refuses on its own"
       ],
       "correct": 1,

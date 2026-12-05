@@ -30,8 +30,8 @@
       "stage": "check",
       "question": "What does the lesson identify as untrusted input across all three models?",
       "options": [
+        "HTTPS responses fetched from sites outside the allowlist",
         "Nothing; everything the agent sees on screen is trusted equally",
-        "Only HTTPS responses fetched from sites outside the allowlist",
         "Screenshots, DOM text, tool outputs, PDF content, anything retrieved",
         "Only PDF content, because other formats cannot carry instructions"
       ],
@@ -80,8 +80,8 @@
       "options": [
         "Never; confirmation prompts just slow the agent down",
         "On sensitive actions like login, purchase, file delete",
-        "Only when the model itself asks for a confirmation",
-        "On read-only navigation like scrolling and page reads"
+        "When the model itself asks for a confirmation",
+        "On navigation like scrolling and page reads"
       ],
       "correct": 1,
       "explanation": "Sensitive actions (money, data exposure, new logins) require explicit human confirmation."

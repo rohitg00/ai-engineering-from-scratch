@@ -32,8 +32,8 @@
       "options": [
         "A different prompt and inputs; one model can play both roles if the reviewer cannot write the diff",
         "A different model vendor for the reviewer, since two roles on one model share all blind spots",
-        "A new account with separate billing for the reviewer, so its token spend is tracked apart",
-        "Different physical hardware for the reviewer, so a fault on one host cannot hide in both"
+        "A new account with separate billing for the reviewer",
+        "Different physical hardware for the reviewer"
       ],
       "correct": 0,
       "explanation": "Discipline is in posture and inputs, not in the model identity."

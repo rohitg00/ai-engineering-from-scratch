@@ -24,7 +24,7 @@
     {
       "stage": "post",
       "question": "You add batching to the classifier (wait up to 10 ms, batch all pending crops, one GPU forward). What is the expected effect?",
-      "options": ["Latency strictly decreases, since one larger GPU forward pass replaces many small ones", "No effect, since the GPU already processes each crop at peak speed whatever the batch", "Throughput increases, while per-request latency rises by up to the batching window", "Throughput decreases because every request now waits out the whole window first"],
+      "options": ["Latency strictly decreases once one larger GPU pass replaces many small ones", "No effect: the GPU already processes each crop at peak speed", "Throughput increases, while per-request latency rises by up to the batching window", "Throughput decreases because every request now waits out the whole window first"],
       "correct": 2,
       "explanation": "Batching is a throughput-latency trade. Each request waits up to the window, which adds latency. The batched forward pass is more efficient per image, so throughput scales with batch size. Use batching when QPS is high and individual latency has slack; avoid it when latency SLA is under 50ms."
     },

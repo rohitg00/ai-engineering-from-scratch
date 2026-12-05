@@ -8,7 +8,7 @@
       "options": [
         "The normalized value may hide wire fields, version behavior, and invalid responses",
         "SDKs cannot call MCP tools directly, so their results cannot count as evidence",
-        "A successful call always selects the legacy era, so modern behavior goes untested",
+        "A successful call selects the legacy era, so modern behavior goes untested",
         "Conformance applies only to Registry publishers, not to gateways or clients here"
       ],
       "correct": 0,

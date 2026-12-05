@@ -54,8 +54,8 @@
       "stage": "check",
       "question": "What does the schema field on the payload buy you?",
       "options": [
-        "A checksum of the weights, so the loader can reject a file whose tensors were edited",
-        "Compression, because the loader picks a codec from the schema string for each shard",
+        "A checksum of the weights, to reject a file whose tensors were edited",
+        "Compression: the loader picks a codec from the schema string",
         "A migration hook: format changes bump the schema string and the loader dispatches on it",
         "A filename prefix, so the rotation policy can sort and prune old checkpoints by version"
       ],

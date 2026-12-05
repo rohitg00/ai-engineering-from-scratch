@@ -78,7 +78,7 @@
       "stage": "post",
       "question": "Why is a generic run_shell(cmd) tool called a red flag in this lesson?",
       "options": [
-        "It cannot be called in parallel, so every shell command blocks the others",
+        "It cannot be called in parallel",
         "It widens the sandbox boundary; specific tools like git_status() bound read/write risk",
         "It is slow because each call starts a new shell process and loads a profile",
         "Providers reject it because shell tools are not allowed in tool schemas"

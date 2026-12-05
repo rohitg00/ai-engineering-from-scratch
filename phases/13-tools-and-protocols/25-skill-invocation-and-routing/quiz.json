@@ -44,7 +44,7 @@
       "options": [
         "The skill has unrestricted tool authority once a human invokes it",
         "A human may invoke it explicitly, but the model should not pick it",
-        "Only an evaluation harness may activate it, in a scheduled run",
+        "An evaluation harness may activate it, in a scheduled run",
         "The model may activate it only after it makes a network request"
       ],
       "correct": 1,

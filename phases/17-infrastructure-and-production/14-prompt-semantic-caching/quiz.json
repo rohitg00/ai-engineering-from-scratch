@@ -43,7 +43,7 @@
       "question": "What is the dynamic-content anti-pattern in cacheable prefixes?",
       "options": [
         "Putting per-request content like timestamps or request IDs in the cacheable prefix, killing hit rate",
-        "Using too short a system prompt, which leaves the model without enough instructions to follow",
+        "Using too short a system prompt",
         "Always streaming responses, which makes the provider skip cache writes on every request",
         "Putting stable tool schemas in the prefix, which the provider refuses to cache for long"
       ],

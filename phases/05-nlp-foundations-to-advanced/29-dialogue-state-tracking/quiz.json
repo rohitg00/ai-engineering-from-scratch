@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "Why are explicit confirmation flows required before destructive backend actions?",
       "options": [
-        "Confirmation increases JGA because it adds extra slot examples to score",
+        "Confirmation raises JGA by adding extra slot examples to score",
         "Even good DST makes slot errors, and a confirmation step catches them",
         "Required by tokenizers, which cannot split destructive action names",
-        "Latency, since an extra confirmation turn shortens the response time"
+        "Latency: an extra confirmation turn shortens the response time"
       ],
       "correct": 1,
       "explanation": "Destructive actions need user confirmation because DST is never error-free."

@@ -26,7 +26,7 @@
     {
       "stage": "check",
       "question": "Why pair examples with invariants?",
-      "options": ["They reduce all ambiguity, since each example removes a possible reading", "Examples prove every universal rule, so invariants are redundant overall", "They replace outcomes, since an example is a sample of the desired result", "Examples show intent while invariants state conditions that must always hold"],
+      "options": ["They reduce all ambiguity, since each example removes a possible reading", "Examples prove every universal rule", "They replace outcomes, since an example is a sample of the desired result", "Examples show intent while invariants state conditions that must always hold"],
       "correct": 3,
       "explanation": "Concrete cases and universal constraints serve different roles."
     },

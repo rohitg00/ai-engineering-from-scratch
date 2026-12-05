@@ -42,8 +42,8 @@
       "stage": "check",
       "question": "Why does calibrating AWQ on generic web text hurt domain models?",
       "options": [
-        "It increases model size because calibration stores extra scale tensors per layer",
-        "It only works on AMD GPUs, so generic calibration fails on NVIDIA hardware",
+        "It increases model size by storing extra scale tensors per layer",
+        "It only works on AMD GPUs and fails on NVIDIA hardware",
         "It protects the wrong weights, dropping domain accuracy by several HumanEval Pass@1 points",
         "It disables Marlin kernels, so the quantized model falls back to slow dequantization"
       ],

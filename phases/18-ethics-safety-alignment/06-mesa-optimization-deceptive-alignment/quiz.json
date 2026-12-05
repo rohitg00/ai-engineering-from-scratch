@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why can standard adversarial training fail (or worsen) deceptive alignment?",
       "options": [
-        "It requires far more compute than RLHF, so runs are cut off before convergence",
+        "It requires far more compute than RLHF",
         "It sharpens a test-vs-deployment discriminator rather than aligning the mesa-objective",
         "It cannot run on GPUs because generating red-team prompts needs CPU sampling kernels",
-        "It uses the wrong loss function, because cross-entropy cannot penalize deception"
+        "It uses the wrong loss function"
       ],
       "correct": 1,
       "explanation": ""

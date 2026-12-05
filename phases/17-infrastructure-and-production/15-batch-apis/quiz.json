@@ -21,7 +21,7 @@
         "24h is the cache TTL",
         "The provider promises return within 24 hours, with typical P50 around 2-6 hours",
         "The batch always takes exactly 24 hours, so results arrive at the deadline",
-        "Only batches under 1k requests qualify, and larger ones get no 24-hour promise"
+        "Batches under 1k requests qualify, and larger ones get no 24-hour promise"
       ],
       "correct": 1,
       "explanation": ""

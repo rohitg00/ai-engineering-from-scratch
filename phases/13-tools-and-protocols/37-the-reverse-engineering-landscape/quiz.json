@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "pypcode lifts sub rsp, 0x10 into nine operations that write CF, OF, SF, ZF, and PF, and pyvex lifts it into seven statements with PUT(cc_op) = 0x8 and no flag at all. What does the difference mean?",
       "options": [
-        "P-code and VEX disagree about the semantics of subtraction on x86-64, so one lift has a bug",
+        "P-code and VEX disagree about the semantics of subtraction on x86-64",
         "P-code writes each flag eagerly, while VEX keeps a condition-code thunk and computes flags lazily on a read",
         "pyvex lost the flags and its lift is incomplete for this instruction, so the output cannot be used",
-        "The two lifts used different operand sizes, 64-bit in P-code and 32-bit in VEX, so the flags differ"
+        "The two lifts used different operand sizes, 64-bit in P-code and 32-bit in VEX"
       ],
       "correct": 1,
       "explanation": "Both lifts are complete. SLEIGH writes the flags at the instruction. VEX records cc_op, cc_dep1, cc_dep2, cc_ndep and evaluates a flag lazily at the branch that uses it."
@@ -54,8 +54,8 @@
       "stage": "post",
       "question": "Ghidra decompiles grade at -O1 to param_1 / 10 - 6 and angr decompiles the same bytes to (a0 * 1717986919) >> 0x22. Which pipeline stage produced the difference?",
       "options": [
-        "The disassembler, because the two tools decoded different instructions at 0x13 inside the table",
-        "The loader, because angr applied the relocations to the object and Ghidra left the constants unresolved",
+        "The disassembler: the two tools decoded different instructions at 0x13",
+        "The loader: angr applied relocations and Ghidra left the constants unresolved",
         "Term rewriting in the data-flow stage: Ghidra's rules fold the multiply-and-shift idiom into a division, angr's leave it",
         "The emitter, because angr prints constants in decimal and Ghidra in hexadecimal, which changes the expression shape"
       ],

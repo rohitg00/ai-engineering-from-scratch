@@ -18,7 +18,7 @@
       "stage": "check",
       "question": "Which four signals does the lesson list for routing decisions?",
       "options": [
-        "User tier only, with each subscription level mapped to one fixed model and no other input",
+        "User tier, with each subscription level mapped to one fixed model and no other input",
         "Token count only, with a fixed threshold that sends long prompts to the largest model",
         "Task class, prompt length, similarity to a known-hard set, and first-pass self-confidence",
         "GPU temperature, fan speed, room humidity, time of day, and data center rack position"
@@ -32,8 +32,8 @@
       "options": [
         "Always faster than pre-route because the cheap model skips the classifier",
         "About 1.2x median latency, about 2x on escalated requests (~10% of traffic)",
-        "Always slower by 10x",
-        "Identical to the frontier model since verification adds no measurable delay"
+        "Identical to the frontier model since verification adds no measurable delay",
+        "Slower by 10x on every request"
       ],
       "correct": 1,
       "explanation": ""
@@ -67,7 +67,7 @@
       "question": "Which guard does the lesson recommend to catch routing drift?",
       "options": [
         "Online quality metrics: per-route thumbs, LLM-judge on samples, escalation and refusal rates",
-        "Quarterly engineering review only, comparing the cost per model from the finance dashboard",
+        "Quarterly engineering review, comparing the cost per model from the finance dashboard",
         "Only offline eval sets, rerun monthly against a frozen snapshot of last quarter's prompts",
         "Disable routing in production and send all traffic to the frontier model as a baseline"
       ],

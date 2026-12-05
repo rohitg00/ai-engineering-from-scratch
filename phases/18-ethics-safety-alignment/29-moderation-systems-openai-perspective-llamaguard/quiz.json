@@ -56,8 +56,8 @@
       "options": [
         "It does not catch model output failures or hallucinations; encoding attacks (Lessons 12-14) can bypass input classifiers entirely",
         "It cannot run on GPUs, so every input has to be screened on CPU nodes, which adds seconds of latency to each request",
-        "It always blocks legitimate content that mentions sensitive topics, which drives users away from the product entirely",
-        "It removes the need for output classifiers, since anything harmful the model could say is already blocked at input"
+        "It always blocks legitimate content that mentions sensitive topics",
+        "It removes the need for output classifiers"
       ],
       "correct": 0,
       "explanation": ""

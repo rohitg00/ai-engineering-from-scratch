@@ -19,9 +19,9 @@
       "question": "In tiny-dyn-x86_64 the .got.plt slot for puts holds 0x206 in the file, and puts@plt starts at 0x200 with jmpq *slot(%rip). What happens on the first call?",
       "options": [
         "The program crashes because 0x206 is not an address inside libc, so the jump faults on the first call",
-        "The call is resolved by the link editor, so the slot is unused and the jump goes straight to puts",
+        "The call is resolved by the link editor",
         "It lands on the pushq $0 at 0x206, enters the dynamic linker through PLT0, and the resolver writes puts into the slot",
-        "The slot already holds the address of puts because the link editor read libc.so.6 and filled every slot"
+        "The slot already holds the address of puts"
       ],
       "correct": 2,
       "explanation": "psABI 5.2 says the slot initially holds the address of the following pushq. The first call takes the long path through PLT0 and the resolver, and every later call takes one indirect jump."
@@ -42,8 +42,8 @@
       "stage": "check",
       "question": "In tiny-x86_64.exe the IAT at RVA 0x2040 holds 0x2058 and 0x2060, which are RVAs inside .rdata. Why are these not the addresses of puts and exit?",
       "options": [
-        "The functions are exported by this image itself, so no import is needed and the IAT holds local code RVAs",
-        "puts and exit are called by ordinal, so the IAT holds the ordinal numbers shifted into .rdata offsets",
+        "The functions are exported by this image itself",
+        "puts and exit are called by ordinal",
         "Before load the IAT mirrors the lookup table of hint/name RVAs; the loader overwrites it with addresses",
         "The image is corrupt, so the loader would refuse it and the IAT values cannot be interpreted at all"
       ],

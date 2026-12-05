@@ -79,7 +79,7 @@
       "question": "What is the 'parent-doc' retrieval pattern?",
       "options": [
         "Match small child chunks, then return the larger parent block",
-        "Use parent doc embeddings only, skipping the child chunks",
+        "Use parent doc embeddings, skipping the child chunks",
         "Pick the longest document among the top retrieved matches",
         "Embed only parent documents, then split them after search"
       ],
@@ -92,8 +92,8 @@
       "options": [
         "Always, since three retrievers beat two on every corpus",
         "When sparse indexes are supported and queries mix names with meaning",
-        "Only on corpora under 1000 documents, where indexing is cheap",
-        "Only for English-only corpora, since SPLADE needs an English vocabulary"
+        "On corpora under 1000 documents, where indexing is cheap",
+        "For English corpora, since SPLADE needs an English vocabulary"
       ],
       "correct": 1,
       "explanation": "Three-way retrieval outperforms two-way in 2026 benchmarks for mixed lexical-semantic queries, given SPLADE infrastructure."

@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "A tool publishes an outputSchema with type array. Which structuredContent value is valid?",
       "options": [
-        "Any JSON value because outputSchema is only documentation",
+        "Any JSON value because outputSchema is advisory documentation",
         "Only an object because MCP structured results are object-only",
         "An array whose items satisfy the published schema",
         "A text block without structuredContent"

@@ -31,9 +31,9 @@
       "question": "Why does decoupling delivery from handling give fault isolation?",
       "options": [
         "The runtime catches B's handler failures without crashing A; A's send() returned at once",
-        "Each actor runs on a separate machine, so one host failing cannot affect another",
+        "Each actor runs on a separate machine",
         "Handlers are pure functions, so they cannot raise an error that reaches the sender",
-        "The runtime restarts the whole OS on failure, so a crash is invisible to the sender"
+        "The runtime restarts the whole OS on failure"
       ],
       "correct": 0,
       "explanation": "send() puts the message in the recipient's inbox and returns; a handler crash is local to that actor."
