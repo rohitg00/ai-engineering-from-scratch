@@ -1,7 +1,9 @@
 'use strict';
 
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { AGENT_DIRECTIVE_MARKDOWN } = require('../lib/agent-search');
 
 const ROOT = path.join(__dirname, '..');
 const SKILLS = path.join(ROOT, 'skills');
@@ -10,6 +12,8 @@ const MARKDOWN = path.join(__dirname, 'skills.md');
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 const REPO = 'rohitg00/ai-engineering-from-scratch';
 const GITHUB = `https://github.com/${REPO}`;
+const SITE_SKILL = 'ai-engineering-from-scratch';
+const DISCOVERY_SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
 const AGENTS = 'Claude, Cursor, Codex, OpenClaw, Hermes, or any agent that reads SKILL.md';
 
 const GROUPS = [
@@ -371,11 +375,35 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
 `;
   fs.writeFileSync(OUT, html);
   fs.writeFileSync(MARKDOWN, markdown(meta, artifacts));
+  writeAgentSkill();
   return { total, artifacts };
 }
 
+function skillFrontMatter(text) {
+  const block = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!block) throw new Error('The site skill has no front matter.');
+  const fields = {};
+  for (const line of block[1].split('\n')) {
+    const field = /^([a-z-]+):\s*(.*)$/.exec(line);
+    if (field) fields[field[1]] = field[2].replace(/^"(.*)"$/, '$1');
+  }
+  return fields;
+}
+
+function writeAgentSkill(siteDir = __dirname) {
+  const dir = path.join(siteDir, 'agent-skills');
+  const bytes = fs.readFileSync(path.join(dir, SITE_SKILL, 'SKILL.md'));
+  const { name, description } = skillFrontMatter(bytes.toString('utf8'));
+  if (name !== SITE_SKILL) throw new Error(`The site skill must be named ${SITE_SKILL}.`);
+  const digest = `sha256:${crypto.createHash('sha256').update(bytes).digest('hex')}`;
+  const json = value => `${JSON.stringify(value, null, 2)}\n`;
+  fs.writeFileSync(path.join(siteDir, 'skill.md'), bytes);
+  fs.writeFileSync(path.join(dir, 'index.json'), json({ $schema: DISCOVERY_SCHEMA, skills: [{ name, type: 'skill-md', description, url: `/.well-known/agent-skills/${name}/SKILL.md`, digest }] }));
+  fs.writeFileSync(path.join(dir, 'legacy-index.json'), json({ skills: [{ name, description, files: ['SKILL.md'] }] }));
+}
+
 function markdown(meta, artifacts) {
-  const lines = ['# Skills · AI Engineering from Scratch', '', `Canonical page: ${ORIGIN}/skills.html`, '', `Install every skill: \`npx skills add ${REPO}\`. One skill: add \`--skill <name>\`. Works with ${AGENTS}.`, ''];
+  const lines = ['# Skills · AI Engineering from Scratch', '', AGENT_DIRECTIVE_MARKDOWN, '', `Canonical page: ${ORIGIN}/skills`, '', `Install every skill: \`npx skills add ${REPO}\`. One skill: add \`--skill <name>\`. Works with ${AGENTS}.`, ''];
   GROUPS.forEach((group, i) => {
     lines.push(`## ${String(i + 1).padStart(2, '0')} ${group.title}`, '', group.when, '');
     for (const [name, info] of Object.entries(group.skills)) {

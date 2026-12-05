@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { lessonCleanPath } = require('../lib/hub-routes');
+const { documentMarkdown } = require('../lib/html-markdown');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 const SITE_NAME = 'AI Engineering from Scratch';
@@ -272,13 +273,13 @@ function heroHtml(project, level, lessons) {
   for (const item of project.languageReasons || []) why[item.language] = item.why;
   const whyHtml = Object.keys(why).map(language => `<li><span class="pj-lang" data-lang="${escapeHtml(language.toLowerCase())}">${escapeHtml(language)}</span> ${escapeHtml(why[language])}</li>`).join('');
   const useful = (project.usefulFor || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-  const skills = (project.skills || []).map(skill => `<span class="pj-skill">${escapeHtml(skill)}</span>`).join('');
+  const skills = (project.skills || []).map(skill => `<span class="pj-skill">${escapeHtml(skill)}</span>`).join(' ');
   const block = (label, body) => (body ? `<div class="pj-side-block"><div class="pj-eyebrow">${label}</div>${body}</div>` : '');
   return '<div class="pj-hero-grid"><div>'
     + `<div class="pj-eyebrow">LEVEL ${project.level} · ${escapeHtml(level.name.toUpperCase())}</div>`
     + `<h1>${escapeHtml(project.title)}</h1>`
     + `<p class="pj-lede">${escapeHtml(project.summary)}</p>`
-    + `<div class="pj-meta-row"><span>${countLabel(project.stages.length, 'stage', 'stages')}</span><span>~${countLabel(project.hours, 'hour', 'hours')}</span><span>${escapeHtml(project.languages.join(', '))}</span>${sourceBadge(project)}</div>`
+    + `<div class="pj-meta-row"><span>${countLabel(project.stages.length, 'stage', 'stages')}</span> <span>~${countLabel(project.hours, 'hour', 'hours')}</span> <span>${escapeHtml(project.languages.join(', '))}</span> ${sourceBadge(project)}</div>`
     + (skills ? `<div class="pj-skills">${skills}</div>` : '')
     + '</div><div class="pj-hero-side">'
     + block('YOU END UP WITH', project.youWillBuild ? `<p>${escapeHtml(project.youWillBuild)}</p>` : '')
@@ -290,8 +291,8 @@ function heroHtml(project, level, lessons) {
 function outlineHtml(project, lessons, related, repo) {
   const stages = project.stages.map(stage => {
     const meta = [stage.difficulty, `~${countLabel(stage.hours, 'hour', 'hours')}`, stageLanguages(stage).join(' + ')].filter(Boolean).join(' · ');
-    const concepts = (stage.concepts || []).map(concept => `<span class="pj-skill">${escapeHtml(concept)}</span>`).join('');
-    return `<li><div class="pj-step-head"><span class="pj-step-n" aria-hidden="true">${String(stage.number).padStart(2, '0')}</span><h3>${escapeHtml(stage.title)}</h3></div>`
+    const concepts = (stage.concepts || []).map(concept => `<span class="pj-skill">${escapeHtml(concept)}</span>`).join(' ');
+    return `<li><div class="pj-step-head"><span class="pj-step-n" aria-hidden="true" data-markdown-ignore>${String(stage.number).padStart(2, '0')}</span><h3>${escapeHtml(stage.title)}</h3></div>`
       + `<p>${escapeHtml(stage.summary)}</p><div><p class="pj-small">${escapeHtml(meta)}</p>${concepts ? `<div class="pj-skills">${concepts}</div>` : ''}</div></li>`;
   }).join('');
   const lessonList = lessons.length ? `<h3>Lessons this project uses</h3><ul class="pj-checklist">${lessons.map(lesson => `<li><a href="${lesson.href}">${escapeHtml(lesson.title)}</a></li>`).join('')}</ul>` : '';
@@ -392,6 +393,9 @@ function writeProjectPages(data, options = {}) {
   const cards = fs.existsSync(cardsFile) ? readJson(cardsFile).cards : null;
   const versions = new Map();
   fs.mkdirSync(outDir, { recursive: true });
+  const markdownDir = path.join(siteDir, 'agent-pages', 'projects');
+  fs.rmSync(markdownDir, { recursive: true, force: true });
+  fs.mkdirSync(markdownDir, { recursive: true });
   const keep = new Set(data.projects.map(project => `${project.id}.html`));
   for (const name of fs.readdirSync(outDir)) if (name.endsWith('.html') && !keep.has(name)) fs.unlinkSync(path.join(outDir, name));
   let versioned = options.version !== false;
@@ -406,6 +410,8 @@ function writeProjectPages(data, options = {}) {
       }
     }
     fs.writeFileSync(path.join(outDir, `${project.id}.html`), html, 'utf8');
+    const note = `Project files: ${data.repo}/tree/main/projects/${project.id}. The full brief in Markdown: GET ${ORIGIN}/api/v1/resource?path=projects/${project.id}`;
+    fs.writeFileSync(path.join(markdownDir, `${project.id}.md`), documentMarkdown(html, ORIGIN + projectPath(project.id), { note }), 'utf8');
   }
   return data.projects.length;
 }

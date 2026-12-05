@@ -6,6 +6,7 @@ const { lessonDocumentSeo, seoTitleFor } = require('../lib/lesson-document');
 const { cardTags, cardUrl, lessonCard } = require('../lib/og-cards');
 const { readTranslationResult: readTranslationFromSource, TRANSLATION_LANGUAGES, isIndexedLanguage, translationsOf, lessonUrl, NATIVE_NAMES, RTL_LANGUAGES, OG_LOCALES } = require('../lib/lesson-translations');
 const { phaseHubPath, phaseLabel, lessonCleanPath } = require('../lib/hub-routes');
+const { AGENT_DIRECTIVE_MARKDOWN, withMarkdownDirective } = require('../lib/agent-directive');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const ORIGIN = 'https://aiengineeringfromscratch.com';
@@ -17,6 +18,9 @@ const HUBS_START = '<!-- AIFS:LESSON-HUBS:START -->';
 const HUBS_END = '<!-- AIFS:LESSON-HUBS:END -->';
 const LESSON_QUERY_NAMES = new Set(['path', 'track', 'fromTrack', 'learningPath', 'lang', 'playground', 'ttsTest', 'legacy']);
 const CLEAN_QUERY_NAMES = ['cleanPhase', 'cleanLesson'];
+const MARKDOWN_FORMAT = 'md';
+const SOURCE_BLOB = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/';
+const SOURCE_RAW = 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/';
 const CLEAN_SEGMENT = /^[a-z0-9][a-z0-9-]*$/;
 const MAX_HUB_LINKS = 6;
 const MAX_COMPARISON_LINKS = 3;
@@ -144,9 +148,9 @@ function requestPathname(req) {
 
 function cleanRequestPath(req) {
   const pathname = requestPathname(req);
-  if (pathname === '/lesson' || pathname === '/lesson.html') return '';
-  const direct = /^\/learn\/([a-z0-9][a-z0-9-]*)\/([a-z0-9][a-z0-9-]*)$/.exec(pathname);
-  if (direct) return pathname;
+  if (pathname === '/lesson' || pathname === '/lesson.html' || pathname === '/lesson.md') return '';
+  const direct = /^(\/learn\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*)(?:\.md)?$/.exec(pathname);
+  if (direct) return direct[1];
   const phase = queryValue(req, 'cleanPhase');
   const lesson = queryValue(req, 'cleanLesson');
   return CLEAN_SEGMENT.test(phase) && CLEAN_SEGMENT.test(lesson) ? `/learn/${phase}/${lesson}` : '';
@@ -168,7 +172,42 @@ function lessonPathForCleanPath(manifest, cleanPath) {
 function withoutCleanNames(query) {
   const params = new URLSearchParams(query);
   for (const name of CLEAN_QUERY_NAMES) params.delete(name);
+  params.delete('format');
   return params.toString();
+}
+
+function markdownSuffix(req) {
+  return /\.md$/.test(requestPathname(req)) || queryValue(req, 'format') === MARKDOWN_FORMAT;
+}
+
+function absoluteLinks(markdown, lessonPath) {
+  const base = `${SOURCE_BLOB}${lessonPath}/docs/en.md`;
+  let fence = null;
+  return markdown.split('\n').map(function (line) {
+    const open = /^\s*(`{3,}|~{3,})/.exec(line);
+    if (open && !fence) { fence = open[1]; return line; }
+    if (open && fence && open[1][0] === fence[0] && open[1].length >= fence.length) { fence = null; return line; }
+    if (fence) return line;
+    return line.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g, function (match, image, label, target, title) {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return match;
+      try {
+        const url = new URL(target, base).href;
+        return `${image}[${label}](${image ? url.replace(SOURCE_BLOB, SOURCE_RAW) : url}${title})`;
+      } catch (_) {
+        return match;
+      }
+    });
+  }).join('\n');
+}
+
+function certificationDisclaimer(entry) {
+  const context = entry && entry.context;
+  return context && context.kind === 'certification' && typeof context.disclaimer === 'string' ? context.disclaimer.trim() : '';
+}
+
+function servedMarkdown(markdown, lessonPath, page, context, disclaimer = '') {
+  const lines = [AGENT_DIRECTIVE_MARKDOWN, '', `${context}${disclaimer ? `. ${disclaimer}` : ''}  `, `Canonical page: ${page.canonical}`];
+  return withMarkdownDirective(absoluteLinks(markdown, lessonPath)).replace(AGENT_DIRECTIVE_MARKDOWN, lines.join('\n'));
 }
 
 function validLessonPath(value) {
@@ -400,7 +439,7 @@ function lessonFallback(entry, lessonPath, contextParams, page, body) {
   if (next) links.push(`<a class="lesson-nav-btn next" href="${lessonHref(next, contextParams)}"><span class="nav-label">Next &rarr;</span><span class="nav-title">${escapeHtml(next.title)}</span></a>`);
   const excerpt = entry.excerpt || entry.description;
   const certification = entry.context && entry.context.kind === 'certification';
-  const disclaimer = certification ? entry.context.disclaimer : '';
+  const disclaimer = certificationDisclaimer(entry);
   const summary = body ? [body.html] : [
     `          <h1>${escapeHtml(heading)}</h1>`,
     excerpt ? `          <p class="motto">${escapeHtml(excerpt)}</p>` : '',
@@ -415,8 +454,8 @@ function lessonFallback(entry, lessonPath, contextParams, page, body) {
     `          <p class="lesson-meta-tag">${escapeHtml(context)}</p>`,
     disclaimer ? `          <aside class="cert-notice lesson-cert-notice" aria-label="Independent certification preparation"><strong>Independent preparation</strong><p>${escapeHtml(disclaimer)}</p></aside>` : '',
     ...summary,
-    `          <p>This free lesson is part of the AI Engineering from Scratch curriculum. Read the full explanation, run the lesson code, and verify the result in the interactive reader or from the repository source.</p>`,
-    '          <p><a href="/catalog">Browse the complete course catalog</a>' + (sourceUrl ? ` or <a href="${escapeHtml(sourceUrl)}">open this lesson on GitHub</a>` : '') + '.</p>',
+    `          <p data-markdown-ignore>This free lesson is part of the AI Engineering from Scratch curriculum. Read the full explanation, run the lesson code, and verify the result in the interactive reader or from the repository source.</p>`,
+    '          <p data-markdown-ignore><a href="/catalog">Browse the complete course catalog</a>' + (sourceUrl ? ` or <a href="${escapeHtml(sourceUrl)}">open this lesson on GitHub</a>` : '') + '.</p>',
     languageLinks(page, lessonPath, contextParams),
     links.length ? `          <nav class="lesson-nav-bottom" aria-label="Lesson navigation">${links.join('')}</nav>` : '',
     '        </article>',
@@ -488,7 +527,9 @@ function normalizedLessonLocation(req, lessonPath, entry, assets, cleanRequest) 
   const navigationByTrack = entry.navigationByTrack && typeof entry.navigationByTrack === 'object'
     ? entry.navigationByTrack
     : {};
+  const suffix = markdownSuffix(req);
   let needsRedirect = hasQuery(req, 'legacy') || Array.from(queryNames(req)).some(function (name) {
+    if (name === 'format') return !suffix;
     return !LESSON_QUERY_NAMES.has(name) && !(cleanRequest && CLEAN_QUERY_NAMES.includes(name));
   });
   if (cleanPath && !cleanRequest) needsRedirect = true;
@@ -560,12 +601,13 @@ function normalizedLessonLocation(req, lessonPath, entry, assets, cleanRequest) 
   const requestQuery = rawUrlQuery(req);
   if (cleanRequest) {
     if (requestQuery !== null && withoutCleanNames(requestQuery) !== contextQuery) needsRedirect = true;
-  } else if (requestQuery !== null && requestQuery !== params.toString()) {
+  } else if (requestQuery !== null && requestQuery.split('&').filter(function (part) { return !suffix || part !== `format=${MARKDOWN_FORMAT}`; }).join('&') !== params.toString()) {
     needsRedirect = true;
   }
 
+  const extension = suffix ? '.md' : '';
   return {
-    location: cleanPath ? `${cleanPath}${contextQuery ? `?${contextQuery}` : ''}` : `/lesson?${params.toString()}`,
+    location: cleanPath ? `${cleanPath}${extension}${contextQuery ? `?${contextQuery}` : ''}` : `/lesson${extension}?${params.toString()}`,
     needsRedirect,
     params,
   };
@@ -603,8 +645,14 @@ function createHandler(options) {
 
     const cleanRequest = cleanRequestPath(req);
     const queryPath = queryValue(req, 'path');
+    const suffix = markdownSuffix(req);
+    if (suffix) res.setHeader('X-Robots-Tag', 'noindex');
+    const notFound = function (message) {
+      if (suffix) send(res, method, 404, `# Lesson not found\n\n${AGENT_DIRECTIVE_MARKDOWN}\n\n${message}\n`, 'no-store', 'text/markdown');
+      else send(res, method, 404, errorPage('Lesson not found', message), 'no-store');
+    };
     if (!cleanRequest && !validLessonPath(queryPath)) {
-      send(res, method, 404, errorPage('Lesson not found', 'This lesson path does not exist. Use the catalog, sitemap, or agent curriculum index to continue.'), 'no-store');
+      notFound('This lesson path does not exist. Use the catalog, sitemap, or agent curriculum index to continue.');
       return;
     }
     try {
@@ -618,7 +666,7 @@ function createHandler(options) {
         ? manifest.lessons[lessonPath]
         : null;
       if (!entry || entry.path !== lessonPath || !entry.title) {
-        send(res, method, 404, errorPage('Lesson not found', 'This lesson path is not part of the current curriculum. Use the catalog, sitemap, or agent curriculum index to continue.'), 'no-store');
+        notFound('This lesson path is not part of the current curriculum. Use the catalog, sitemap, or agent curriculum index to continue.');
         return;
       }
       const normalized = normalizedLessonLocation(req, lessonPath, entry, assets, Boolean(cleanRequest));
@@ -634,15 +682,17 @@ function createHandler(options) {
       const heading = lessonHeading(entry, manifest);
       const english = readEnglishMarkdown(assets, lessonPath);
       const accept = req.headers && req.headers.accept;
-      const markdownRequested = representation(accept) === 'text/markdown';
+      const markdownRequested = suffix || representation(accept) === 'text/markdown';
       const respond = function (markdown, servedLang, cacheControl) {
         if (markdownRequested && markdown) {
+          const page = pageInfo(entry, lessonPath, heading, servedLang, markdown);
           res.setHeader('Vary', 'Accept, Accept-Encoding');
           res.setHeader('Content-Language', servedLang);
-          send(res, method, 200, markdown, cacheControl, 'text/markdown');
+          if (suffix) res.setHeader('Link', `<${page.canonical}>; rel="alternate"; type="text/html"`);
+          send(res, method, 200, servedMarkdown(markdown, lessonPath, page, contextLabel(entry.context), certificationDisclaimer(entry)), cacheControl, 'text/markdown');
           return;
         }
-        if (markdownRequested && !quality(accept, 'text/html')) {
+        if (markdownRequested && (suffix || !quality(accept, 'text/html'))) {
           res.setHeader('Vary', 'Accept, Accept-Encoding');
           problem({ method }, res, 406, 'representation_not_supported', 'This lesson has no Markdown source. Request text/html.');
           return;

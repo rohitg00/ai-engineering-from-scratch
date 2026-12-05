@@ -1,6 +1,8 @@
 # Skills · AI Engineering from Scratch
 
-Canonical page: https://aiengineeringfromscratch.com/skills.html
+> For AI agents: the index of this site is [/llms.txt](https://aiengineeringfromscratch.com/llms.txt). Each page listed there is also served as Markdown: append .md to its URL, or send Accept: text/markdown. Search the course at https://aiengineeringfromscratch.com/.well-known/search?q=<question>.
+
+Canonical page: https://aiengineeringfromscratch.com/skills
 
 Install every skill: `npx skills add rohitg00/ai-engineering-from-scratch`. One skill: add `--skill <name>`. Works with Claude, Cursor, Codex, OpenClaw, Hermes, or any agent that reads SKILL.md.
 

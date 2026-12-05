@@ -1148,12 +1148,27 @@ test('lesson URLs return Markdown when Accept prefers text/markdown', async func
   assert.equal(markdown.statusCode, 200);
   assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
   assert.equal(markdown.headers.vary, 'Accept, Accept-Encoding');
-  assert.equal(markdown.body, english);
+  assert.equal(markdown.headers['x-robots-tag'], undefined);
+  const served = markdown.body.split('\n');
+  assert.equal(served[0], english.split('\n')[0]);
+  assert.match(served[2], /^> For AI agents: the index of this site is \[\/llms\.txt\]/);
+  assert.equal(served[4], 'Phase 03: Deep Learning Core  ');
+  assert.equal(served[5], 'Canonical page: ' + PERCEPTRON_URL);
+  assert.equal(served.slice(0, 2).concat(served.slice(7)).join('\n'), english);
+  assert.ok(markdown.body.indexOf('/llms.txt') / markdown.body.length < 0.1);
+  const suffix = invoke(handler, { method: 'GET', url: url + '.md', headers: { accept: '*/*' } });
+  assert.equal(suffix.statusCode, 200);
+  assert.equal(suffix.headers['content-type'], 'text/markdown; charset=utf-8');
+  assert.equal(suffix.headers['x-robots-tag'], 'noindex');
+  assert.equal(suffix.headers.link, '<' + PERCEPTRON_URL + '>; rel="alternate"; type="text/html"');
+  assert.equal(suffix.body, markdown.body);
 
   const translated = await invokeAsync(handler, { method: 'GET', url: url + '?lang=hi', headers: { accept: 'text/markdown' } });
   assert.equal(translated.headers['content-type'], 'text/markdown; charset=utf-8');
   assert.equal(translated.headers['content-language'], 'hi');
-  assert.equal(translated.body, HINDI);
+  const hindi = translated.body.split('\n');
+  assert.equal(hindi[5], 'Canonical page: ' + PERCEPTRON_URL + '?lang=hi');
+  assert.equal(hindi.slice(0, 2).concat(hindi.slice(7)).join('\n'), HINDI);
 
   const html = invoke(handler, { method: 'GET', url, headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } });
   assert.match(html.headers['content-type'], /^text\/html/);

@@ -1,0 +1,11 @@
+{
+  "skills": [
+    {
+      "name": "ai-engineering-from-scratch",
+      "description": "Search and read AI Engineering from Scratch, a free open-source AI engineering curriculum with lessons, glossary terms, practice tasks, interview questions, cheat sheets, projects and manuals. Use when the user asks how an AI or machine learning technique works, wants a lesson, a definition, an exercise or an interview question on AI engineering, or asks about this course.",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

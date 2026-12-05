@@ -79,7 +79,7 @@ test('invalid search arguments are rejected', () => {
 
 test('results render as Markdown with a source URL for each passage', () => {
   const markdown = resultsMarkdown(searchIndex(index, { q: 'tokenizer' }));
-  assert.match(markdown, /^# Search results for: "tokenizer"\n\n## What is a Tokenizer\? \(score: 1\.000\)\n\nSource: https:\/\/aiengineeringfromscratch\.com\/glossary\/tokenizer\nKind: glossary\n\nA tokenizer splits/);
+  assert.match(markdown, /^# Search results for: "tokenizer"\n\n> For AI agents: the index of this site is \[\/llms\.txt\]\(https:\/\/aiengineeringfromscratch\.com\/llms\.txt\)\. [^\n]+\n\n## What is a Tokenizer\? \(score: 1\.000\)\n\nSource: https:\/\/aiengineeringfromscratch\.com\/glossary\/tokenizer\nKind: glossary\n\nA tokenizer splits/);
   assert.match(resultsMarkdown(searchIndex(index, { q: 'attention' })), /## Self-Attention from Scratch: The Concept \(score: /);
   assert.match(resultsMarkdown({ query: 'none', results: [] }), /No passage matched/);
 });
@@ -212,7 +212,7 @@ test('every HTML page and Markdown navigation page names the search endpoint onc
 
   const markdown = pageMarkdown(html, 'about.html');
   assert.ok(markdown.startsWith(agentFrontMatter() + '# T\n'));
-  assert.match(markdown, /^---\nagent:\n  instructions: ".+"\n  endpoint: "https:\/\/aiengineeringfromscratch\.com\/\.well-known\/search\?q=\{query\}"\n  method: "GET"\n  documentation: "https:\/\/aiengineeringfromscratch\.com\/docs"\n---\n/);
+  assert.match(markdown, /^---\nagent:\n  index: "https:\/\/aiengineeringfromscratch\.com\/llms\.txt"\n  instructions: ".+"\n  endpoint: "https:\/\/aiengineeringfromscratch\.com\/\.well-known\/search\?q=\{query\}"\n  method: "GET"\n  documentation: "https:\/\/aiengineeringfromscratch\.com\/docs"\n---\n/);
 });
 
 test('the deployment routes, bundles, and documents the search endpoint', () => {

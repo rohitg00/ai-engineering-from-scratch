@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "ai-engineering-from-scratch",
+      "type": "skill-md",
+      "description": "Search and read AI Engineering from Scratch, a free open-source AI engineering curriculum with lessons, glossary terms, practice tasks, interview questions, cheat sheets, projects and manuals. Use when the user asks how an AI or machine learning technique works, wants a lesson, a definition, an exercise or an interview question on AI engineering, or asks about this course.",
+      "url": "/.well-known/agent-skills/ai-engineering-from-scratch/SKILL.md",
+      "digest": "sha256:7cc9bff7248af35ddd6dd59706e70f2c02a7fed8794507a0ef892155d4a9b4c7"
+    }
+  ]
+}

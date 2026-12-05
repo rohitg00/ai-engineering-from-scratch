@@ -514,7 +514,7 @@ function lessonItemHtml(lesson, withPhase) {
 }
 
 function termItemHtml(model) {
-  return `<li><a href="${escapeHtml(model.href)}">${escapeHtml(model.term.term)}</a><span>${escapeHtml(model.blurb)}</span></li>`;
+  return `<li><a href="${escapeHtml(model.href)}">${escapeHtml(model.term.term)}</a> <span>${escapeHtml(model.blurb)}</span></li>`;
 }
 
 function pageShell({ title, description, href, card, ogType, jsonLd, main }, context) {
@@ -774,14 +774,18 @@ function termMarkdown(model, context) {
     lines.push('', '## Frequently asked questions');
     for (const item of view.faq) lines.push('', `### ${item.question}`, '', item.answer);
   }
-  const lessons = model.learn.concat(model.titled.concat(model.mentioned).slice(0, MAX_COVERED_LESSONS));
-  if (lessons.length) {
-    lines.push('', '## Lessons', '');
-    for (const lesson of lessons) lines.push(`- [${lesson.title}](${lesson.url}) (${lesson.phaseLabel})`);
-  }
+  const lessonLine = lesson => `- [${lesson.title}](${lesson.url})${lesson.summary ? `: ${lesson.summary}` : ''} (${lesson.phaseLabel})`;
+  const phaseList = phases => listText(phases.map(phase => `[${phase.label}](${ORIGIN}${phase.href})`));
+  lines.push('', `## Learn ${term.term} in the course`);
+  if (model.learn.length) lines.push('', 'Start with:', '', ...model.learn.map(lessonLine));
+  const covered = model.titled.concat(model.mentioned).slice(0, MAX_COVERED_LESSONS);
+  if (covered.length) lines.push('', `Lessons that name ${term.term} in a title or section:`, '', ...covered.map(lessonLine));
+  if (model.taughtIn.length) lines.push('', `Taught in ${phaseList(model.taughtIn)}.`);
+  if (model.coveredIn.length) lines.push('', `${model.taughtIn.length ? 'Also covered' : 'Covered'} in ${phaseList(model.coveredIn)}.`);
+  if (!model.phases.length) lines.push('', `No lesson links to this term yet. Search the [course catalog](${ORIGIN}/catalog?q=${encodeURIComponent(shortName(term.term))}) for it.`);
   if (model.related.length) {
     lines.push('', '## Related terms', '');
-    for (const related of model.related) lines.push(`- [${related.term.term}](${ORIGIN}${related.href})`);
+    for (const related of model.related) lines.push(`- [${related.term.term}](${ORIGIN}${related.href})\n  ${related.blurb}`);
   }
   const compared = comparedWith(model, context);
   if (compared.length) {
@@ -792,6 +796,11 @@ function termMarkdown(model, context) {
     lines.push('', '## Sources', '');
     for (const source of term.sources) lines.push(`- [${source.label}](${source.url})`);
   }
+  const peers = context.termModels.filter(other => other !== model && other.term.category === term.category);
+  if (peers.length) {
+    lines.push('', `## More terms in ${term.category}`, '', ...peers.map(peer => `- [${peer.term.term}](${ORIGIN}${peer.href})`), '', `[Open the ${term.category} list in the glossary](${ORIGIN}${categoryHref(term.category)})`);
+  }
+  lines.push('', `This entry comes from [glossary/terms.md](${GLOSSARY_SOURCE}) on GitHub. [Browse all ${context.termModels.length} glossary terms](${ORIGIN}/glossary).`);
   lines.push('', `[Glossary](${ORIGIN}/glossary) | [Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }
@@ -799,15 +808,20 @@ function termMarkdown(model, context) {
 function phaseMarkdown(phase) {
   const lines = [`# ${phase.headline}`, '', `Canonical page: ${ORIGIN}${phase.href}`, '', phase.lede];
   for (const paragraph of phase.guide.intro) lines.push('', paragraph);
-  lines.push('', `## Lessons in ${phase.label}`, '');
+  const { start, command, record } = phase.guide;
+  if (start) {
+    lines.push('', `## Start ${phase.number}`, '', `${start.label} [${start.lesson.title}](${start.lesson.url})`);
+    if (command) lines.push('', 'Run this command from the repository root:', '', '```bash', command, '```');
+    if (record) lines.push('', record);
+  }
+  lines.push('', `## All ${count(phase.lessons.length, 'lesson')} in ${phase.number}`, '');
   for (const lesson of phase.lessons) {
-    const meta = [lesson.type, lesson.languages.join(', '), lesson.minutes ? `~${lesson.minutes} min` : ''].filter(Boolean).join(', ');
+    const meta = [lesson.type, lesson.languages.join(', '), lesson.minutes ? `~${lesson.minutes} min` : ''].filter(Boolean).join(' · ');
     lines.push(`${lesson.number}. [${lesson.title}](${lesson.url})${lesson.summary ? `: ${lesson.summary}` : ''}${meta ? ` (${meta})` : ''}`);
   }
-  if (phase.guide.command) lines.push('', '## Start', '', 'Run this command from the repository root:', '', '```bash', phase.guide.command, '```');
   if (phase.terms.length) {
     lines.push('', '## Glossary terms in this phase', '');
-    for (const model of phase.terms) lines.push(`- [${model.term.term}](${ORIGIN}${model.href})`);
+    for (const model of phase.terms) lines.push(`- [${model.term.term}](${ORIGIN}${model.href})\n  ${model.blurb}`);
   }
   lines.push('', '## Frequently asked questions');
   for (const item of phaseQuestions(phase, phaseFacts(phase))) lines.push('', `### ${item.question}`, '', item.answer);
