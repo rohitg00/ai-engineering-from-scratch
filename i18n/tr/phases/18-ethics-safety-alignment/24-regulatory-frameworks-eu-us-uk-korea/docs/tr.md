@@ -57,7 +57,7 @@ Yeni adı AI Güvenlik Enstitüsü'nden değiştirilmiştir. Yeniden marka alan�
 
 ### ABD CAISI (Haziran 2025)
 
-Trump yönetimi NIST'in AI Güvenlik Enstitüsü'nü, "İli Standartlar ve Yenilikler Merkezi"ne dönüştürüyor. VP Vance'in Paris AI Eylem Zirvesi görüşmelerine göre "Gelişme yanlısı AI politikalarına" yöneldi. Deployment öncesi değerlendirme üzerinde az bir vurgu; standartlara ve yenilik desteğine önem verdi. AB AI Yasasının düzenleyici duruşuna yerel karşı ağırlık.
+Trump yönetimi NIST'in AI Güvenlik Enstitüsü'nü, AI Standartları ve Yenilik Merkezi'ne dönüştürüyor. VP Vance'in Paris AI Eylem Zirvesi'nde yaptığı açıklamada "Gelişme yanlısı AI politikalarına" doğru bir değişim. Uygulama öncesi değerlendirme üzerinde az önem verildi; standartlara ve yeniliklere destek verilmeye önem verildi. AB AI Yasası'nın düzenleyici tutumuna karşı yerel bir ağırlık. 2026'da NIST, yeniden adı değiştirildi, Süper İzlilik için Yenilik ve Standartları Geliştirme Merkezi (CAISSI).
 
 ### Koreli Yapay zeka Çerçeve Yasası
 
@@ -115,7 +115,7 @@ Bu ders bize çok yararlı .`outputs/skill-regulatory-map.md`- Bir görev tanım
 | GPAI | "general-purpose AI" | Large foundation models; systemic-risk subset has additional obligations |
 | Article 50 | "transparency obligations" | AI-generated content labelling; applies Aug 2026 |
 | UK AISI | "AI Security Institute" | Renamed Feb 2025; narrower frontier-security focus |
-| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture |
+| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture; renamed CAISSI in 2026 |
 | Korean AI Framework Act | "MSIT horizontal regulation" | First Asian comprehensive AI law; effective Jan 2026 |
 | Systemic-risk GPAI | "the 1e25 FLOP threshold" | Additional obligations tier; estimated 5-15 companies bound |
 

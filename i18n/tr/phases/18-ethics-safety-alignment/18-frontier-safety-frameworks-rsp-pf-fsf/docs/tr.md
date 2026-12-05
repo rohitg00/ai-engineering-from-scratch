@@ -91,7 +91,7 @@ Farklı güvenlik vakaları farklı direkleri hedef alır. ASL-3 CBRN vakaları 
 
 Rekabetçi ayarlama klauzüleri tartışmalıdır. Eleştirmenler, aşağıya bir yarış yarattıklarını savunuyor: rekabetçi kusurlu olduğunda üç laboratuvar da gereklilikleri azaltırsa, denge kaçaklığa doğru kayar. Savunmacılar alternatif (bir taraflı korumalar) kaçakçı laboratuvarın güvenliği konusunda daha az bilinçli olması durumunda daha kötü sonuçlar doğurduğunu savunuyor.
 
-İngiltere AISI, ABD CAISI ve AB AI Ofisi (Denevi 24) dış yönetim eşleri. Laboratuvar çerçeveleri gönüllüdür; düzenleyici çerçeveler ortaya çıkmaktadır.
+UK AISI, US CAISSI (eski CAISI) ve EU AI Ofisi (Learning 24) dış yönetim eşleri.
 
 ### Bu 18 fazaya uygun.
 

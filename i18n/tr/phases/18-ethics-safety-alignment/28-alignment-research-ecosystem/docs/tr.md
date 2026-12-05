@@ -61,7 +61,7 @@ Modelle refah öncesi değerlendirmeler. Sistem kartının 5.3 bölümünde belg
 
 ### Akış
 
-MATS araştırmacıları eğitir. Mezunlar Anthropic, DeepMind, OpenAI (laboratör güvenlik takımları) veya Redwood, Apollo, METR, Eleos (dış değerlendirme) 'e giderler. Dış değerlendirmeciler laboratuvarlarla ve İngiltere AISI / CAISI ile ortaklık kurar. Yayınlar ekosistemin bir sonraki kohort için MATS'e geri verilmesini sağlar.
+MATS araştırmacıları eğitir. Mezunlar Anthropic, DeepMind, OpenAI (laboratör güvenlik takımları) veya Redwood, Apollo, METR, Eleos (dış değerlendirme) 'e giderler. Dış değerlendirmeciler laboratuvarlarla ve İngiltere AISI / CAISSI (eski CAISI) ile ortaklık kurar. Yayınlar ekosistemleri bir sonraki kohort için MATS'e geri besler.
 
 ### Bu katman neden önemli?
 
