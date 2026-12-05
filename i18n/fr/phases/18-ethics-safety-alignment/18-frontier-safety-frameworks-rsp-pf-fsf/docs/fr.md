@@ -91,7 +91,7 @@ Les différents cas de sécurité visent différents piliers. Pour un cas ASL-3 
 
 Les clauses d'ajustement des concurrents sont controversées. Les critiques affirment qu'elles créent une course vers le bas: si les trois laboratoires réduisent les exigences lorsqu'un concurrent est défectueux, l'équilibre se déplace vers la défectuosité.
 
-Les résultats de l'étude ont été évalués par le Bureau de l'IA (leçon 24) et par le Bureau de l'IA (leçon 24) du Royaume-Uni.
+Les partenaires de gouvernance extérieure sont le Royaume-Uni AISI, les États-Unis CAISSI (anciennement CAISI) et l'UE AI Office (leçon 24).
 
 ### Là où cela s'inscrit dans la phase 18
 
