@@ -459,7 +459,7 @@ Total estimated time: ~332 hours, at your own pace.
 | 19 | Anthropic Responsible Scaling Policy v3.0 | ✅ | ~45 min |
 | 20 | OpenAI Preparedness Framework and DeepMind FSF | ✅ | ~45 min |
 | 21 | METR Time Horizons and External Evaluation | ✅ | ~60 min |
-| 22 | CAIS, CAISI, and Societal-Scale Risk | ✅ | ~45 min |
+| 22 | CAIS, CAISSI (formerly CAISI), and Societal-Scale Risk | ✅ | ~45 min |
 
 ## Phase 16: Multi-Agent & Swarms — ✅ (~28 hours)
 

@@ -19,7 +19,7 @@ Produce:
 
 Hard rejects:
 - Any safety framework without per-tier capability thresholds.
-- Any framework that omits an external governance cross-reference (UK AISI, US CAISI, EU AI Office).
+- Any framework that omits an external governance cross-reference (UK AISI, US CAISSI, EU AI Office).
 - Any framework that claims "we align with all published frameworks" without specific threshold numbers.
 
 Refusal rules:

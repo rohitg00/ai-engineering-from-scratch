@@ -68,6 +68,6 @@
 
   <rect x="40" y="420" width="880" height="70" class="box"/>
   <text x="60" y="445" class="small">safety case (three-pillar): monitoring (can we detect?), illegibility (can U execute a plan?), incapability (does U have the capability?).</text>
-  <text x="60" y="465" class="small">external: UK AISI (renamed Feb 2025), US CAISI (renamed June 2025), EU AI Office + GPAI Code of Practice (Aug 2025).</text>
+  <text x="60" y="465" class="small">external: UK AISI (renamed Feb 2025), US CAISSI (renamed 2026), EU AI Office + GPAI Code of Practice (Aug 2025).</text>
   <text x="60" y="483" class="small">cross-lab terminology varies ("ASL" vs "High" vs "CCL"); structural alignment: three-tier capability bars.</text>
 </svg>

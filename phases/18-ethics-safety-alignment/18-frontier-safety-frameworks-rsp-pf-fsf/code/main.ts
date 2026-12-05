@@ -57,7 +57,7 @@ function main(): void {
   console.log("frontier capability, CBRN thresholds defined, AI R&D thresholds");
   console.log("emerging, competitor-adjustment clauses universal. no industry-");
   console.log("standard terminology. safety cases are the convergent artifact.");
-  console.log("UK AISI, US CAISI, EU AI Office provide the external counterpart.");
+  console.log("UK AISI, US CAISSI, EU AI Office provide the external counterpart.");
   console.log("=".repeat(78));
 }
 

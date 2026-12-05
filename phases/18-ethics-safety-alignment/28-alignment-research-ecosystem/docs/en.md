@@ -61,7 +61,7 @@ Model-welfare pre-deployment evaluations. Conducted the Claude Opus 4 welfare as
 
 ### The flow
 
-MATS trains researchers. Graduates go to Anthropic, DeepMind, OpenAI (lab safety teams) or to Redwood, Apollo, METR, Eleos (external evaluation). External evaluators partner with labs and with UK AISI / CAISI. Publications feed the ecosystem back to MATS for the next cohort.
+MATS trains researchers. Graduates go to Anthropic, DeepMind, OpenAI (lab safety teams) or to Redwood, Apollo, METR, Eleos (external evaluation). External evaluators partner with labs and with UK AISI / CAISSI (formerly CAISI). Publications feed the ecosystem back to MATS for the next cohort.
 
 ### Why this layer matters
 

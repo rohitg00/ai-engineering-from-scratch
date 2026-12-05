@@ -50,10 +50,10 @@
   <text x="466" y="346" class="small">• kill switches + canaries (L14)</text>
   <text x="466" y="362" class="small">• propose-then-commit (L15) · checkpoints (L16)</text>
 
-  <!-- Bottom strip: CAIS / CAISI / SB-53 -->
+  <!-- Bottom strip: CAIS / CAISSI / SB-53 -->
   <rect x="60" y="400" width="760" height="90" class="box"/>
   <text x="440" y="424" text-anchor="middle" class="label">the three entities to know</text>
   <text x="80" y="446" class="content">CAIS  (non-profit, San Francisco, 2022) — four-risk framework; 2023 extinction statement</text>
-  <text x="80" y="462" class="content">CAISI (NIST center, US government) — voluntary agreements; unclassified capability evaluations</text>
+  <text x="80" y="462" class="content">CAISSI (NIST center, formerly CAISI) — voluntary agreements; unclassified capability evaluations</text>
   <text x="80" y="478" class="content">California SB-53 — first US state-level catastrophic-risk regulation if signed</text>
 </svg>

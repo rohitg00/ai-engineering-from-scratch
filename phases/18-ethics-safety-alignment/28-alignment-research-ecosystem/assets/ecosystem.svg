@@ -68,7 +68,7 @@
   <text x="80" y="355" class="small">Alignment Faking (Lesson 9): Anthropic + Redwood. same pattern.</text>
   <text x="80" y="375" class="small">Anti-Scheming Training (Lesson 8): Apollo + OpenAI. external evaluator inside the training collab.</text>
   <text x="80" y="395" class="small">AI Control (Lesson 10): Redwood, then published at ICML 2024; UK AISI partner from 2025.</text>
-  <text x="80" y="425" class="small">regulatory counterparts: UK AISI (Feb 2025 rename), US CAISI (Jun 2025), EU AI Office.</text>
+  <text x="80" y="425" class="small">regulatory counterparts: UK AISI (Feb 2025 rename), US CAISSI (2026 rename), EU AI Office.</text>
   <text x="80" y="445" class="small">MATS -&gt; labs is the dominant flow. retention: 80% on safety/security.</text>
   <text x="80" y="475" class="small">gap: China, India, Africa alignment ecosystems are less documented publicly as of 2026.</text>
 </svg>
