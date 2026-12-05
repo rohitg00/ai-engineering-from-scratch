@@ -211,6 +211,10 @@ test('the agent note goes after the real body tag and never into a script, a com
     }
   }
   assert.equal(mirrorArticle(fixture({ body: note }), item, catalog).split('data-agent-directive').length - 1, 1, 'a source page that already carries the note gets no second one');
+  const footerOnly = fixture().replace('<footer>', '<footer>' + note);
+  assert.equal(mirrorArticle(footerOnly, item, catalog).split(note).length - 1, 1, 'a note that only sits in the replaced footer does not suppress the new one');
+  const navOnly = fixture().replace('<div class="links">', '<div class="links">' + note);
+  assert.equal(mirrorArticle(navOnly, item, catalog).split(note).length - 1, 1, 'a note that only sits in the replaced navigation does not suppress the new one');
   assert.throws(() => mirrorArticle(fixture().replace('</head><body>', '</head>'), item, catalog), /body is missing/);
   assert.match(mirrorArticle(fixture(), item, catalog), new RegExp('<link rel="canonical" href="' + item.url + '">'));
 });

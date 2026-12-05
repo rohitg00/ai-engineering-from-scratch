@@ -204,7 +204,13 @@ function mirrorArticle(html, item, items) {
 
   const output = [];
   const ancestors = [];
-  let agentNote = tokens.some(token => token.attrs?.has('data-agent-directive')) ? '' : agentDirectiveHtml({ markdown: false });
+  const replaced = new Set();
+  const replace = (start, end) => { for (let at = start; at <= end; at++) replaced.add(at); };
+  if (primaryNavigationIndex >= 0) replace(primaryNavigationIndex, primaryNavigationEnd);
+  tokens.forEach((token, index) => {
+    if (token.type === 'tag' && !token.closing && token.name === 'footer' && !replaced.has(index)) replace(index, elementEnd(tokens, index));
+  });
+  let agentNote = tokens.some((token, index) => !replaced.has(index) && token.attrs?.has('data-agent-directive')) ? '' : agentDirectiveHtml({ markdown: false });
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index];
     if (token.type === 'raw') {
