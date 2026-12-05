@@ -622,22 +622,32 @@ function flowSvg(block) {
   return `<svg class="cs-flow" viewBox="0 0 ${width} ${Math.round(y - 10)}" role="img" aria-label="${escapeHtml(title)}">${parts.join('')}</svg>`;
 }
 
-function annotatedHtml(block) {
+function annotatedParts(block) {
   const pattern = COMMENT[block.lang] || COMMENT.bash;
-  const heading = line => FULL_COMMENT.test(line) && !/^\s*#!/.test(line);
-  const parts = block.code.map(line => {
-    if (!line.trim() || heading(line)) return null;
+  return block.code.map(line => {
+    if (!line.trim() || (FULL_COMMENT.test(line) && !/^\s*#!/.test(line))) return null;
     const match = pattern.exec(line);
     return { code: (match ? line.slice(0, match.index) : line).replace(/\s+$/, ''), note: match ? line.slice(match.index + match[0].length) : '' };
   });
+}
+
+function annotatedHtml(block) {
+  const parts = annotatedParts(block);
   const lit = code.lines(parts.filter(Boolean).map(part => part.code), block.lang);
   let at = 0;
   const rows = block.code.map((line, index) => {
     if (!line.trim()) return '<div class="cs-ann-gap"></div>';
-    if (heading(line)) return `<div class="cs-ann-head">${escapeHtml(line.replace(FULL_COMMENT, ''))}</div>`;
-    return `<div class="cs-ann-row"><code class="cb-ln">${placeholders(lit[at++])}</code><span>${escapeHtml(parts[index].note)}</span></div>`;
+    if (!parts[index]) return `<div class="cs-ann-head">${escapeHtml(line.replace(FULL_COMMENT, ''))}</div>`;
+    return `<div class="cs-ann-row"><code class="cb-ln">${placeholders(lit[at++])}</code> <span>${escapeHtml(parts[index].note)}</span></div>`;
   });
   return `<div class="cs-ann" data-lang="${escapeHtml(block.lang)}"><button type="button" class="cb-copy" aria-label="Copy code">Copy</button>${rows.join('')}</div>`;
+}
+
+function annotatedMarkdownHtml(block) {
+  const parts = annotatedParts(block);
+  const listing = block.code.map((line, index) => (parts[index] ? parts[index].code : line.replace(/\s+$/, ''))).join('\n');
+  const notes = parts.filter(part => part && part.note).map(part => `<li><code>${escapeHtml(part.code.trim())}</code> ${escapeHtml(part.note)}</li>`).join('');
+  return `<pre data-lang="${escapeHtml(block.lang)}">${escapeHtml(listing)}</pre>${notes ? `<ul>${notes}</ul>` : ''}`;
 }
 
 function tableHtml(block) {
@@ -1314,9 +1324,15 @@ function writeCheatsheets({ root = REPO_ROOT, siteDir = __dirname, edition } = {
   fs.mkdirSync(markdownDir, { recursive: true });
   for (const page of built.pages) {
     const name = page.file.replace(/\.html$/, '');
-    fs.writeFileSync(path.join(markdownDir, `${name}.md`), documentMarkdown(page.html, ORIGIN + (name === 'index' ? BASE : `${BASE}/${name}`)), 'utf8');
+    fs.writeFileSync(path.join(markdownDir, `${name}.md`), documentMarkdown(markdownSource(built, page), ORIGIN + (name === 'index' ? BASE : `${BASE}/${name}`)), 'utf8');
   }
   return built;
+}
+
+function markdownSource(built, page) {
+  const topic = built.topics.find(item => `${item.id}.html` === page.file);
+  const blocks = topic ? topic.blocks.filter(block => block.type === 'annotated-code') : [];
+  return blocks.reduce((html, block) => html.split(annotatedHtml(block)).join(annotatedMarkdownHtml(block)), page.html);
 }
 
 function printHtml(built) {
@@ -1465,4 +1481,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { qualityReport, QUALITY_RULES, MAINTAINER_ONLY, maintainerContent, incompleteRows, trackOf, parseTopic, loadTopics, buildCheatsheets, writeCheatsheets, writePrint, printHtml, prerenderMath, checkTopic, checkLinks, coverage, layout, factTokens, blockFacts, architectureSvg, architectureLayout, architectureOverlaps, flowSvg, TYPES };
+module.exports = { markdownSource, qualityReport, QUALITY_RULES, MAINTAINER_ONLY, maintainerContent, incompleteRows, trackOf, parseTopic, loadTopics, buildCheatsheets, writeCheatsheets, writePrint, printHtml, prerenderMath, checkTopic, checkLinks, coverage, layout, factTokens, blockFacts, architectureSvg, architectureLayout, architectureOverlaps, flowSvg, TYPES };

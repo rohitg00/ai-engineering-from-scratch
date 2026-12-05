@@ -174,6 +174,17 @@ test('cheat sheet annotated code copies the code parts without data attributes',
   }
 });
 
+test('cheat sheet Markdown keeps annotated code indented in a fenced listing', () => {
+  const { markdownSource } = require('./build-cheatsheets');
+  const { documentMarkdown } = require('../lib/html-markdown');
+  const built = buildCheatsheets({ edition: '2026-01-01' });
+  const page = built.pages.find(item => item.file === 'agent-harness.html');
+  const markdown = documentMarkdown(markdownSource(built, page), 'https://aiengineeringfromscratch.com/cheatsheets/agent-harness');
+  assert.ok(markdown.includes('```python\ndef _step(self) -> PullRequest | SessionResult:\n    budget_hit = self._check_budget()\n    if budget_hit is not None:\n        return budget_hit\n'));
+  assert.ok(markdown.includes('- `budget_hit = self._check_budget()` on every step'));
+  for (const item of built.pages) assert.doesNotMatch(markdownSource(built, item), /class="cs-ann"/, item.file);
+});
+
 test('the search helper builds filtered records and indexes the main content', () => {
   const record = interviewRecord({ url: '/interviews/kv-cache', title: 'KV cache', content: 'Why the cache grows.', topic: 'inference', level: 2, role: ['inference-engineer'] });
   assert.deepEqual(record, { url: '/interviews/kv-cache', content: 'Why the cache grows.', language: 'en', meta: { title: 'KV cache' }, filters: { type: ['Interview'], topic: ['inference'], level: ['2'], role: ['inference-engineer'] } });
