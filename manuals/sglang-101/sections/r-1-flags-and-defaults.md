@@ -2,7 +2,7 @@
 
 > These are the flags this manual changes or explains, with the default the code sets, the value our Mac resolved, and when to change it.
 
-`sglang serve --help` lists more than 500 options. Our [captured help output](manuals/sglang-101/capture/out/serve-help.txt) is from 0.5.22. The defaults below are those of the 1.0.0 code, and every one of them is the same as at 0.5.22. The "On our Mac" values come from our 0.5.22 runs.
+At 1.0.0, `sglang serve --help` lists 544 options. Our [captured help output](manuals/sglang-101/capture/out/serve-help.txt) is from 0.5.22. The defaults below are those of the 1.0.0 code, and every one of them is the same as at 0.5.22. The "On our Mac" values come from our 0.5.22 runs.
 
 Most of them never matter to you. The table below holds the main ones this manual uses. The sections name a few more flags where they apply.
 

@@ -38,7 +38,7 @@ With tensor parallelism, only rank 0 of the scheduler opens the ZMQ sockets. It 
 
 ## The command we ran
 
-We started the server on an Apple silicon Mac with the MLX backend and a 4-bit Qwen3 0.6B model. `sglang serve` is the recommended command at 1.0.0. The older `python -m sglang.launch_server` still works and prints a warning that names `sglang serve` as the recommended entrypoint {{code}}.
+We started the server on an Apple silicon Mac with the MLX backend and a 4-bit Qwen3 0.6B model. `sglang serve` is the recommended command at 1.0.0. The older `python -m sglang.launch_server` still works and prints a warning that names `sglang serve` as the recommended entrypoint {{code}}. On our L4 at 1.0.0, a bad flag under `python -m sglang.launch_server` also printed `sglang serve: error:`, so read that prefix as the error of either command.
 
 ```listing
 title: the server command for every default capture

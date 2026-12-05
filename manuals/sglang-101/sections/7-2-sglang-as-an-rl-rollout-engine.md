@@ -56,7 +56,7 @@ caption: Read left to right, one column per phase of train.py. A filled cell mea
 
 The rental works through HTTP endpoints of stock SGLang {{code}}. The RL guide of SGLang states the design rule. SGLang acts as a library that the trainer calls, not as a framework that owns the loop {{docs}}. Miles drives each engine as an ordinary `sglang serve` process over HTTP.
 
-At 1.0.0 every endpoint below is an admin endpoint. It returns 403 unless the server starts with `--admin-api-key`, or the `SGLANG_ADMIN_API_KEY` variable, and the caller sends that key as a bearer token {{code}}. `--api-key` alone no longer opens them. At 0.5.22 the same endpoints were open on a server with no keys, and the Miles image we ran used that build. A trainer on 1.0 starts and calls the engine like this:
+At 1.0.0 every endpoint below is an admin endpoint {{code}}. On a server without `--admin-api-key` or the `SGLANG_ADMIN_API_KEY` variable, each one returns 403, and the error tells you to restart with the key. On a server with the key, a call without the `Authorization: Bearer <key>` header, or with a wrong key, returns 401. `--api-key` alone no longer opens them. We checked all six on our L4 with SGLang 1.0.0: `pause_generation`, `continue_generation`, both memory calls, `update_weights_from_disk`, and `update_weight_version`. At 0.5.22 the same endpoints were open on a server with no keys, and the Miles image we ran used that build. A trainer on 1.0 starts and calls the engine like this:
 
 ```bash
 sglang serve --model-path Qwen/Qwen3-8B --enable-memory-saver \

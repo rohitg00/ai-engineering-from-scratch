@@ -281,6 +281,7 @@ Use this protocol for every run that you compare:
 
 1. Start each run with an empty cache. Pass `--flush-cache` to `sglang.benchmark.serving`, which calls `/flush_cache` after the warm-up request {{code}}. You can also call `POST /flush_cache` yourself, or restart the server.
 2. Check that the flush ran. The server flushes only when no request runs or waits. Otherwise the route answers with HTTP 400, and the log says `Cache not flushed because there are pending requests` {{code}}.
+   A server started with `--admin-api-key` also asks for that key on `/flush_cache`. On our L4 with SGLang 1.0.0, a flush without the `Authorization: Bearer <key>` header returned 401 and flushed nothing. Give the benchmark the key with `--admin-api-key` or the `SGLANG_ADMIN_API_KEY` variable {{code}}.
 3. Use a new `--seed` for each run, so that the client sends new prompts.
 4. Record the cached tokens. Read `sglang:cached_tokens_total` from `/metrics` before and after the run. With `--enable-cache-report`, each OpenAI-style response also gives `usage.prompt_tokens_details.cached_tokens`.
 5. Write the cache setting and the cached tokens next to the result.

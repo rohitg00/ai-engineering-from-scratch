@@ -60,6 +60,8 @@ All four failures come from one fact. SGLang, Triton, and FlashInfer compile ker
 
 The fifth start served requests. Our GB10 never had this problem, because its DGX operating system has a full toolkit in `/usr/local/cuda`.
 
+SGLang 1.0.0 needs the same repairs. On the same L4 host, a pip install of `sglang==1.0.0` in a new environment on the system Python failed on `Python.h` again. With the headers found, FlashInfer 0.7.4 stopped on the same header mismatch. We pointed `C_INCLUDE_PATH` at the headers of the `uv` Python build and used the same `CUDA_HOME`. We then installed `flashinfer-jit-cache` 0.7.4 with its SM 8.9 package, 253 MB, from the FlashInfer wheel index for CUDA 13.0. Our 1.0 sweeps on the L4 ran with these repairs.
+
 The benchmark client has one more dependency that a firewall exposes. Its `random` dataset takes its text from ShareGPT and downloads that file from the Hugging Face Hub {{code}}. With `HF_HUB_OFFLINE=1`, our first GPU benchmark failed although every model was on disk. We did not keep that log. Use `--dataset-name random-ids` on a machine without network access, or pass a local ShareGPT file with `--dataset-path`.
 
 **Our position:** run SGLang from the pinned image or on a host with a full CUDA toolkit. A pip install on a host with only a driver works after our four repairs. Each SGLang upgrade can need them again.
@@ -79,7 +81,9 @@ note: One line from the startup log. The CUDA graph fields are all 0.00 because 
 
 **We measured** 18 s from the first log line to "The server is fired up and ready to roll!" for a 0.6B model on the Mac. A large model on GPUs is a different problem. **A field report** from Doubleword, an engineer blog dated 2026-04, timed SGLang v0.5.10 with Qwen3.5-122B-A10B-FP8 on 8 B200 GPUs {{field Doubleword 2026-04}}. A cold start took 695 s, and 531 s of that was weight loading. With kernel caches kept between runs, a warm start took 88 s. With a process checkpoint and weights staged in host memory, it took 9.6 s.
 
-The code helps with the cheap part of that work. When Python imports `sglang`, it points the Triton, TorchInductor, CUDA, TileLang, and FlashInfer caches into one directory, `SGLANG_CACHE_DIR`, which defaults to `~/.cache/sglang` {{code}}. Mount that directory and the Hugging Face cache on volumes that survive the pod. Then a restart reuses compiled kernels and downloaded weights.
+The code helps with the cheap part of that work. When Python imports `sglang`, it points the Triton, TorchInductor, CUDA, TileLang, and FlashInfer caches into one directory, `SGLANG_CACHE_DIR`, which defaults to `~/.cache/sglang` {{code}}. Mount that directory and the Hugging Face cache on volumes that survive the pod. Then a restart reuses compiled kernels and downloaded weights. On our L4 at 1.0.0, two things stayed outside a custom `SGLANG_CACHE_DIR`: the sglang-kernel JIT cache in `~/.cache/sglang/jit/sm89`, and the `sglang_temp_file_*.sh` scripts in `/tmp`. Keep `~/.cache/sglang` on the volume too, and keep `/tmp` writable.
+
+**We measured** the two kinds of start on our L4 with SGLang 1.0.0 and Qwen3-8B already on disk. The first start, with empty kernel caches, took 149 s from the launch to the first 200 from `/health`. A second start with the caches kept took 66.4 s.
 
 The same field report defends the slow start. To them, 10 percent more tokens per second is worth more than a start that is 10 seconds faster {{field Doubleword 2026-04}}. We agree for a fleet that runs for days. For a fleet that scales to zero every night, startup time is a real cost, and the persistent caches are the first fix.
 
@@ -160,7 +164,7 @@ The request finished with all 3,000 tokens, and `/health` returned 503 during th
 
 The code has two exits that skip the drain. If the server is already `UnHealthy`, the watchdog exits at once. It also exits at once if the environment variable `SGLANG_FORCE_SHUTDOWN` is true {{code}}. If you need a forced stop, set `SGLANG_FORCE_SHUTDOWN=1`.
 
-Do not set `SGL_FORCE_SHUTDOWN`. At 1.0.0 any `SGL_` variable that has an `SGLANG_` twin stops the server at startup, and the error names the new spelling {{code}}. Version 0.5.22 was the other way round: its watchdog read only `SGL_FORCE_SHUTDOWN`. We read both versions in the code and did not run either.
+Do not set `SGL_FORCE_SHUTDOWN`. At 1.0.0 any `SGL_` variable that has an `SGLANG_` twin stops the server at startup, and the error names the new spelling {{code}}. On our L4 with 1.0.0, `SGL_FORCE_SHUTDOWN=1` stopped the start with `Environment variable SGL_FORCE_SHUTDOWN was removed in SGLang 1.0; use SGLANG_FORCE_SHUTDOWN.`, and `SGLANG_FORCE_SHUTDOWN=1` started normally. Version 0.5.22 was the other way round: its watchdog read only `SGL_FORCE_SHUTDOWN` {{code}}.
 
 **Our position:** set the termination grace period longer than your longest request at your output cap. A 32K-token answer at 30 tokens per second needs more than 18 minutes. Cap `max_tokens` before you set the grace period, or a drain can never finish in time.
 
@@ -198,7 +202,7 @@ With the defaults, 4 of 6 runs failed. HiCache did not prevent it, and 1 of its 
 
 We did not find the kernel that faults, because the fault did not occur with blocking launches. Nothing was filed upstream.
 
-**Workaround:** turn CUDA graphs off with `--disable-decode-cuda-graph --disable-prefill-cuda-graph`. Our runs used `--disable-cuda-graph`, which 0.5.22 accepted and 1.0.0 rejects at startup. The 1.0 release notes fix several scheduler and memory bugs, so check whether this fault still happens on 1.0 before you pay for the workaround.
+**Workaround:** turn CUDA graphs off with `--disable-decode-cuda-graph --disable-prefill-cuda-graph`. Our runs used `--disable-cuda-graph`, which 0.5.22 accepted. At 1.0.0 it stops the start with `--disable-cuda-graph was removed in SGLang 1.0; use --disable-decode-cuda-graph --disable-prefill-cuda-graph.` On our L4, `--cuda-graph-backend-decode disabled --cuda-graph-backend-prefill disabled` also started with no graphs. The 1.0 release notes fix several scheduler and memory bugs, so check whether this fault still happens on 1.0 before you pay for the workaround.
 
 On our L4 with an 8B model, graphs saved about 1 percent of each decode step, as [section 4.1](#s-forwardmode-and-cuda-graphs) shows. A small model spends a larger share of each step on launches, so measure the cost on your model. `CUDA_LAUNCH_BLOCKING=1` also hid the fault, but it makes every kernel launch wait for the one before it. Use it to debug, never to serve.
 

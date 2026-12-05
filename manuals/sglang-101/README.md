@@ -1,6 +1,6 @@
 # SGLang 101
 
-SGLang 1.0, from one request on a laptop to a fleet of GPUs, with the judgment that the flag list leaves out. The commands and behaviour follow SGLang 1.0.0. The measured numbers and listings come from runs on SGLang 0.5.22 and wait for a rerun on 1.0. The documentation tells you what each of the more than 500 options of `sglang serve` does. This manual tells you which ones matter, why each feature exists, which defaults assume a machine you do not have, and what we measured when we changed them. The web edition is at [aiengineeringfromscratch.com/manual-sglang-101.html](https://aiengineeringfromscratch.com/manual-sglang-101.html), and each release of the course attaches the PDF as `aiefs-manual-sglang-101.pdf`.
+SGLang 1.0, from one request on a laptop to a fleet of GPUs, with the judgment that the flag list leaves out. The commands and behaviour follow SGLang 1.0.0. The measured numbers and listings come from runs on SGLang 0.5.22 and wait for a rerun on 1.0. The documentation tells you what each of the 544 options of `sglang serve` at 1.0.0 does. This manual tells you which ones matter, why each feature exists, which defaults assume a machine you do not have, and what we measured when we changed them. The web edition is at [aiengineeringfromscratch.com/manual-sglang-101.html](https://aiengineeringfromscratch.com/manual-sglang-101.html), and each release of the course attaches the PDF as `aiefs-manual-sglang-101.pdf`.
 
 ## What is in it
 

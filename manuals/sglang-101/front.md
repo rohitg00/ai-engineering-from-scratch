@@ -38,7 +38,7 @@ Version 1.0 removed some flags and one router that our 0.5.22 runs used. `--disa
 
 You have called a model through an API, and now you want to serve an open model yourself. You know what a token and a GPU are. You have not tuned a serving engine before, and you want to know which settings matter before you pay for them.
 
-`sglang serve --help` lists more than 500 options. The SGLang documentation describes each of them. This manual tells you which ones to change on your first day, and which defaults assume a machine that you do not have. It also shows what each change did on our GPUs.
+At 1.0.0, `sglang serve --help` lists 544 options. The SGLang documentation describes each of them. This manual tells you which ones to change on your first day, and which defaults assume a machine that you do not have. It also shows what each change did on our GPUs.
 
 ## How the parts are ordered
 

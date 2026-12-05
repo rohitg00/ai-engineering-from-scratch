@@ -35,7 +35,15 @@ sgl-router --model-id Qwen/Qwen3-8B --host 127.0.0.1 --port 30000 \
 
 Run the two servers on two GPUs. `--model-id` is required, and it must match the model name that the servers serve. The router loads the tokenizer for that name. Clients send their requests to port 30000, and the router answers `/readyz` with 503 until the servers can serve {{code}}.
 
-We have not run `sgl-router` ourselves. The commands follow the router source and its examples at SGLang 1.0.0.
+We ran `sgl-router` 0.1.0 on our L4 node with SGLang 1.0.0, in front of two Qwen3-0.6B servers, one on each GPU. Without `--model-id`, the router refused to start. The two servers had no `--kv-events-config`. With `--policy cache_aware`, the router logged this line once for each server and then routed by load:
+
+```text
+kv-events: worker is not publishing; cache-aware routing disabled for this worker
+```
+
+So `--kv-events-config` on every server is a requirement for `cache_aware`. Without it, the router starts and answers, and the only sign is that line at startup.
+
+**Stopping the router.** On SIGTERM, `sgl-router` keeps its port and answers requests for 30 s, the default of `--shutdown-drain-secs`. In our run, a second router on the same port failed with `Address already in use` during that drain. Wait for the old process to exit before you start a new one on the same port, or use another port. Keep the pod grace period above the drain plus your longest request, and give the router that period with `--termination-grace-secs` {{code}}.
 
 ## How cache_aware picks a server
 
@@ -59,12 +67,13 @@ The router tokenizes each request. It keeps a radix tree of token prefixes for e
 | `--request-timeout-secs` | 300 | the upstream timeout, which bounds time to first token for streaming chat |
 | `--cb-threshold` | 3 | failures in a row that open a server's circuit breaker |
 | `--port` | 30000 | the router port, which also serves `/metrics` |
+| `--shutdown-drain-secs` | 30 | how long the router keeps serving after SIGTERM, with `/readyz` at 503 |
 
 All defaults come from the `sgl-router` source at SGLang 1.0.0, version 0.1.0 {{code}}. The router port defaults to 30000, the same default as an SGLang server, so give the servers other ports.
 
 ## Our position
 
-Use `cache_aware` for chat and agent traffic, where turns share long prefixes. Start the servers with `--kv-events-config`, or the policy has no tree to match against. Use `power_of_two` or `round_robin` for batch traffic with unique prompts, because a prompt that shares fewer than 1,024 tokens gets no affinity anyway. Do not put multi-turn traffic behind in-server `--dp-size` with its round robin default. Run separate servers behind the router, or set a different `--load-balance-method`.
+Use `cache_aware` for chat and agent traffic, where turns share long prefixes. Start the servers with `--kv-events-config`. Without it, the policy has no tree to match against and routes by load. Use `power_of_two` or `round_robin` for batch traffic with unique prompts, because a prompt that shares fewer than 1,024 tokens gets no affinity anyway. Do not put multi-turn traffic behind in-server `--dp-size` with its round robin default. Run separate servers behind the router, or set a different `--load-balance-method`.
 
 The SGLang team introduced the cache-aware router in v0.4 {{team 2024-12}}. They reported up to 1.9 times more throughput and a 3.8 times better hit rate. Those are their numbers on their workload, with the router of that time. Measure your own hit rate before and after.
 
@@ -86,7 +95,7 @@ claim: The 0.5.22 gateway checked load balance first, then sent a request to the
 caption: Read top to bottom. Amber boxes are tests, blue boxes are outcomes, and both outcomes insert the request text into the tree. Defaults from the gateway command line at v0.5.22. sgl-router at SGLang 1.0 does not work this way.
 ```
 
-`sgl-router` rejects the gateway flags at startup. These include `--cache-threshold`, `--balance-abs-threshold`, `--balance-rel-threshold`, `--eviction-interval`, `--max-tree-size`, and `--prometheus-port` {{code}}. It also rejects `--pd-disaggregation`, `--prefill`, and `--decode`, because it reads the role of each server from `/server_info`. The router in the SGLang 1.0 images names the replacement in its error. The 0.1.0 package on PyPI does not, and it stops with a generic error. The release notes also say that some gateway features are not yet in `sgl-router`.
+`sgl-router` rejects the gateway flags at startup. These include `--cache-threshold`, `--balance-abs-threshold`, `--balance-rel-threshold`, `--eviction-interval`, `--max-tree-size`, and `--prometheus-port` {{code}}. It also rejects `--pd-disaggregation`, `--prefill`, and `--decode`, because it reads the role of each server from `/server_info`. The router in the SGLang 1.0 images names the replacement in its error. The 0.1.0 package on PyPI does not. On our node it stopped with `unexpected argument '--cache-threshold' found` and suggested `--cb-threshold`, a circuit breaker flag with another meaning. The release notes also say that some gateway features are not yet in `sgl-router`.
 
 ## What to measure
 
