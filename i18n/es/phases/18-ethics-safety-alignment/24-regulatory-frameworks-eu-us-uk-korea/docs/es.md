@@ -57,7 +57,7 @@ Renombrado por el Instituto de Seguridad de la IA. La nueva marca reduce el alca
 
 ### US CAISI (junio 2025)
 
-La administración Trump transforma el Instituto de Seguridad de la IA del NIST en el Centro de Estándares e Innovación de la IA. Cambiar hacia "políticas de IA a favor del crecimiento" según las observaciones de la Cumbre de Acción de la IA de París del VP Vance. Reducido el énfasis en la evaluación previo al despliegue; énfasis en los estándares y el apoyo a la innovación. contrapeso interno a la postura regulatoria de la Ley de IA de la UE.
+La administración Trump transforma el Instituto de Seguridad de Inteligencia Artificial del NIST en el Centro de Estándares e Innovación de Inteligencia Artificial. Cambiar hacia "políticas de IA a favor del crecimiento" según las observaciones de la Cumbre de Acción de la IA de París del VP Vance. Reducción del énfasis en la evaluación previa a la implementación; énfasis en las normas y el apoyo a la innovación. Contrarrespecto nacional a la postura regulatoria de la Ley de IA de la UE. En 2026 el NIST lo renombró nuevamente, al Centro para Avanzar la Innovación y los Estándares para la Super Inteligencia (CAISSI).
 
 ### Ley marco de IA coreana
 
@@ -115,7 +115,7 @@ Esta lección produce`outputs/skill-regulatory-map.md`. Dado una descripción de
 | GPAI | "general-purpose AI" | Large foundation models; systemic-risk subset has additional obligations |
 | Article 50 | "transparency obligations" | AI-generated content labelling; applies Aug 2026 |
 | UK AISI | "AI Security Institute" | Renamed Feb 2025; narrower frontier-security focus |
-| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture |
+| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture; renamed CAISSI in 2026 |
 | Korean AI Framework Act | "MSIT horizontal regulation" | First Asian comprehensive AI law; effective Jan 2026 |
 | Systemic-risk GPAI | "the 1e25 FLOP threshold" | Additional obligations tier; estimated 5-15 companies bound |
 

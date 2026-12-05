@@ -91,7 +91,7 @@ Los casos de seguridad diferentes tienen como objetivo diferentes pilares. Para 
 
 Las cláusulas de ajuste de competidores son controvertidas. Los críticos argumentan que crean una carrera hacia el fondo: si los tres laboratorios reducen los requisitos cuando un competidor falla, el equilibrio se desplaza hacia la deserción.
 
-El Reino Unido, CAISI y la Oficina de Inteligencia Artificial de la UE (lección 24) son sus homólogos de gobernanza externa.
+El Reino Unido AISI, los Estados Unidos CAISSI (anteriormente CAISI) y la Oficina de IA de la UE (lección 24) son las contrapartes de gobernanza externa.
 
 ### Donde esto encaja en la Fase 18
 
