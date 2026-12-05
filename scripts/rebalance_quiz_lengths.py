@@ -7,7 +7,16 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from check_quiz_bias import QUIZ_GLOB, evaluate, is_code_like, question_key, scan, visible_length
+from check_quiz_bias import (
+    QUIZ_GLOB,
+    evaluate,
+    is_code_like,
+    other_lengths,
+    phase_of_path,
+    question_key,
+    scan,
+    visible_length,
+)
 from debias_quizzes import has_positional_anchor, iter_questions, serialize
 
 HEDGES = (
@@ -39,7 +48,7 @@ def export_rows(phase=None, pattern=QUIZ_GLOB):
     for record in records:
         if record["status"] != "flagged":
             continue
-        if phase and record["path"].split("/")[1] != phase:
+        if phase and phase_of_path(record["path"]) != phase:
             continue
         with open(record["path"], encoding="utf-8") as handle:
             question = iter_questions(json.load(handle))[record["index"]]
@@ -87,12 +96,11 @@ def validate(old, row):
     explanation = row.get("explanation")
     if explanation is not None and (not isinstance(explanation, str) or not explanation.strip()):
         errors.append("explanation must be a non-empty string when given")
-    candidate = dict(old, options=new_options)
-    result = evaluate(candidate)
+    result = evaluate(dict(old, options=new_options))
     if result["status"] == "error":
         errors.extend(result["errors"])
     elif result["status"] == "flagged":
-        others = [length for i, length in enumerate(result["lengths"]) if i != correct]
+        others = other_lengths(result["lengths"], correct)
         errors.append(f"still length-biased: correct {result['lengths'][correct]} chars, others {others}")
     return errors
 
@@ -149,12 +157,8 @@ def apply_rows(rows, phase, write=True):
 
 
 def read_jsonl(path):
-    rows = []
     with open(path, encoding="utf-8") as handle:
-        for line in handle:
-            if line.strip():
-                rows.append(json.loads(line))
-    return rows
+        return [json.loads(line) for line in handle if line.strip()]
 
 
 def main(argv=None):
@@ -173,7 +177,7 @@ def main(argv=None):
     if args.command == "export":
         by_phase = {}
         for row in export_rows(args.phase, args.glob):
-            by_phase.setdefault(row["path"].split("/")[1], []).append(row)
+            by_phase.setdefault(phase_of_path(row["path"]), []).append(row)
         os.makedirs(args.out_dir, exist_ok=True)
         for phase, rows in sorted(by_phase.items()):
             target = os.path.join(args.out_dir, f"{phase}.jsonl")

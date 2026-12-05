@@ -30,6 +30,7 @@ def run(func, argv):
 
 
 BIASED = q(["Short wrong one", "Another wrong one", "The correct answer spelled out in far more detail", "Third wrong"], 2, "What is biased?")
+GOOD_REWRITE = ["A short wrong option here", "Another wrong one, padded", "The correct answer", "Third wrong one, padded"]
 FAIR = q(["A wrong answer of similar size", "The right answer, same size", "Another wrong answer here", "Wrong answer number four"], 1, "What is fair?")
 
 
@@ -266,18 +267,16 @@ class Rebalance(unittest.TestCase):
         self.assertTrue(self.rows[1]["anchored"])
 
     def test_good_rewrite_is_applied(self):
-        options = ["A short wrong option here", "Another wrong one, padded", "The correct answer", "Third wrong one, padded"]
-        changed, problems = self.apply([self.row(0, options, explanation="new why")])
+        changed, problems = self.apply([self.row(0, GOOD_REWRITE, explanation="new why")])
         self.assertEqual((changed, problems), (1, []))
-        with open(self.path, encoding="utf-8") as handle:
-            saved = json.load(handle)["questions"][0]
-        self.assertEqual(saved["options"], options)
+        saved = json.loads(read(self.path))["questions"][0]
+        self.assertEqual(saved["options"], GOOD_REWRITE)
         self.assertEqual(saved["correct"], 2)
         self.assertEqual(saved["explanation"], "new why")
 
     def assert_rejected(self, row, fragment):
         before = read(self.path)
-        changed, problems = self.apply([row])
+        problems = self.apply([row])[1]
         self.assertTrue(any(fragment in p for p in problems), problems)
         self.assertEqual(read(self.path), before)
 
@@ -285,8 +284,7 @@ class Rebalance(unittest.TestCase):
         self.assert_rejected(self.row(0, ["a", "b", "c"]), "needs 4 options")
 
     def test_correct_index_must_not_change(self):
-        options = ["A short wrong option here", "Another wrong one, padded", "The correct answer", "Third wrong one, padded"]
-        self.assert_rejected(self.row(0, options, correct=1), "correct index changed")
+        self.assert_rejected(self.row(0, GOOD_REWRITE, correct=1), "correct index changed")
 
     def test_correct_option_may_not_grow(self):
         longer = BIASED["options"][2] + " plus more words"
@@ -316,26 +314,21 @@ class Rebalance(unittest.TestCase):
 
     def test_anchor_rewrite_keeps_positions(self):
         options = ["Caching the prompt prefix", "Batching requests together", "None of these help", "Both A and B"]
-        changed, problems = self.apply([self.row(2, options)])
-        self.assertEqual(problems, [])
-        with open(self.path, encoding="utf-8") as handle:
-            self.assertEqual(json.load(handle)["questions"][2]["options"][3], "Both A and B")
+        self.assertEqual(self.apply([self.row(2, options)])[1], [])
+        self.assertEqual(json.loads(read(self.path))["questions"][2]["options"][3], "Both A and B")
 
     def test_stale_key_is_rejected(self):
-        options = ["A short wrong option here", "Another wrong one, padded", "The correct answer", "Third wrong one, padded"]
-        self.assert_rejected(self.row(0, options, key="phases/01-p/01-l/quiz.json#0000"), "export again")
+        self.assert_rejected(self.row(0, GOOD_REWRITE, key="phases/01-p/01-l/quiz.json#0000"), "export again")
 
     def test_rows_outside_the_phase_are_rejected(self):
-        options = ["A short wrong option here", "Another wrong one, padded", "The correct answer", "Third wrong one, padded"]
-        changed, problems = self.apply([self.row(0, options)], phase="02-other")
+        problems = self.apply([self.row(0, GOOD_REWRITE)], phase="02-other")[1]
         self.assertIn("not a quiz.json in phase 02-other", problems[0])
 
     def test_one_bad_row_blocks_every_write(self):
-        good = self.row(0, ["A short wrong option here", "Another wrong one, padded", "The correct answer", "Third wrong one, padded"])
+        good = self.row(0, GOOD_REWRITE)
         bad = self.row(2, ["a", "b", "c"])
         before = read(self.path)
-        changed, problems = self.apply([good, bad])
-        self.assertTrue(problems)
+        self.assertTrue(self.apply([good, bad])[1])
         self.assertEqual(read(self.path), before)
 
 

@@ -99,12 +99,21 @@ def data_errors(text, options, correct):
         folded = value.casefold()
         if folded in seen:
             errors.append(f"options {seen[folded]} and {index} are duplicates")
-        seen.setdefault(folded, index)
+        else:
+            seen[folded] = index
     if isinstance(correct, bool) or not isinstance(correct, int):
         errors.append(f"correct={correct!r} is not an integer")
     elif not 0 <= correct < len(options):
         errors.append(f"correct={correct} is out of range for {len(options)} options")
     return errors
+
+
+def other_lengths(lengths, correct):
+    return [length for index, length in enumerate(lengths) if index != correct]
+
+
+def phase_of_path(path):
+    return path.split("/")[1]
 
 
 def evaluate(question):
@@ -115,7 +124,7 @@ def evaluate(question):
         return {"status": "error", "errors": errors, "text": text}
     lengths = [visible_length(option) for option in options]
     correct_length = lengths[correct]
-    others = [length for index, length in enumerate(lengths) if index != correct]
+    others = other_lengths(lengths, correct)
     next_longest = max(others)
     result = {
         "status": "ok",
@@ -157,7 +166,8 @@ def scan_questions(path, questions):
         if record["key"] in seen:
             record["status"] = "error"
             record["errors"] = [f"same question text as q{seen[record['key']]}"]
-        seen.setdefault(record["key"], record["index"])
+        else:
+            seen[record["key"]] = record["index"]
     return records
 
 
@@ -251,7 +261,7 @@ def print_report(records):
     per_phase = collections.defaultdict(lambda: [0, 0])
     for record in records:
         if record["status"] in ("ok", "flagged"):
-            counts = per_phase[record["path"].split("/")[1]]
+            counts = per_phase[phase_of_path(record["path"])]
             counts[0] += record["status"] == "flagged"
             counts[1] += 1
     print("\nper phase (flagged/gated):")
@@ -322,7 +332,7 @@ def main(argv=None):
         print(f"\n{len(new)} new or edited question(s) give the answer away by length:", file=sys.stderr)
         for record in new:
             lengths = record["lengths"]
-            others = [length for i, length in enumerate(lengths) if i != record["correct"]]
+            others = other_lengths(lengths, record["correct"])
             print(f"  {describe(record)}\n    correct: {lengths[record['correct']]} chars, others: {others}", file=sys.stderr)
         print(
             "Shorten the correct option and give the distractors specific, wrong content of "
