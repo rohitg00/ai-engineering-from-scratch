@@ -136,7 +136,8 @@ What each run needs:
 
 - `dp2`, `dp2-tokens`, `tp2`, `moe-tp2`, `pd`, and `pd-swap` need two GPUs in `CUDA_VISIBLE_DEVICES`. On our L4 node the second GPU is shared, so book it first.
 - Every `vllm` config needs vLLM in its own environment, named by `VLLM_BIN`. The `vllm-lock-*` configs also need `SWEEP_LOCK_CLOCK`.
-- The `pd` configs need the `sgl-router` command. The kit has not started `sgl-router` yet, so check `runs/l4/load/pd/router.log` after the first run.
+- The `pd` configs need the `sgl-router` command. They route with its default policy, so the servers start without `--kv-events-config`. A router with `--policy cache_aware` needs that flag on every server, or it logs `kv-events: worker is not publishing; cache-aware routing disabled for this worker` and routes by load.
+- `sgl-router` keeps its port and answers for 30 s after SIGTERM, its default `--shutdown-drain-secs`. A new router on that port fails with `Address already in use` in that time. So `sweep.py` waits up to 90 s for each port to be free before it starts a server or a router.
 
 ### Rebuild and check
 

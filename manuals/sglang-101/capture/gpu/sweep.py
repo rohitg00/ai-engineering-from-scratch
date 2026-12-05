@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import signal
+import socket
 import statistics
 import subprocess
 import sys
@@ -95,10 +96,25 @@ def healthy(port, path="/health"):
         return False
 
 
-def require_free(*ports):
+def bindable(port):
+    with socket.socket() as probe:
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            probe.bind(("127.0.0.1", port))
+        except OSError:
+            return False
+    return True
+
+
+def require_free(*ports, timeout=90):
     for port in ports:
         if healthy(port):
             raise RuntimeError(f"another server already answers on port {port}")
+        deadline = time.time() + timeout
+        while not bindable(port):
+            if time.time() > deadline:
+                raise RuntimeError(f"port {port} is still in use after {timeout} s")
+            time.sleep(2)
 
 
 def start_server(model, flags, port, fraction, log_path, env=None):
