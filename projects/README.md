@@ -141,4 +141,4 @@ Published fixtures are reviewable, not secret. Evaluation scores describe those 
 
 ## Contribute
 
-Read [AUTHORING.md](AUTHORING.md) and [SUBMITTING.md](SUBMITTING.md). Copy [_template/](_template/), write an original useful artifact, and add stages that test learner code.
+Read [AGENTS.md](../AGENTS.md) and [SUBMITTING.md](SUBMITTING.md). Copy [_template/](_template/), write an original useful artifact, and add stages that test learner code.

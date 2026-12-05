@@ -1311,9 +1311,7 @@ Vain standardikirjasto, Python 3.10+. Aseta `LINK_CHECK_SKIP=domain1,domain2`, j
 
 | Tavoite | Lue |
 |---|---|
-| Lisää oppitunti tai korjaus | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Tee haarukka tiimillesi tai koulullesi | [FORKING.md](../../FORKING.md) |
-| Oppituntipohja | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Lisää oppitunti tai korjaus | [AGENTS.md](../../AGENTS.md) |
 | Seuraa edistymistä | [ROADMAP.md](../../ROADMAP.md) |
 | Sanasto | [glossary/terms.md](../../glossary/terms.md) |
 | Toimintasäännöt | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

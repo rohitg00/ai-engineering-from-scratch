@@ -75,4 +75,4 @@ node site/build-manuals.js
 node scripts/audit_manuals.js --manual docker-sandboxes-101
 ```
 
-On a host with the binaries, the audit runs the full capture check, which needs the sign-in and the model. Set `AIEFS_CAPTURE_SKIP=1` to skip that check. The audit must report `TOTAL 0`. See [manuals/AUTHORING.md](../AUTHORING.md) for the contract.
+On a host with the binaries, the audit runs the full capture check, which needs the sign-in and the model. Set `AIEFS_CAPTURE_SKIP=1` to skip that check. The audit must report `TOTAL 0`. See [AGENTS.md](../../AGENTS.md) for the checks.

@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | লক্ষ্য | পড়ুন |
 |---|---|
-| পাঠ বা সংশোধন যোগ করুন | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| দল বা শিক্ষাপ্রতিষ্ঠানের জন্য ফর্ক করুন | [FORKING.md](../../FORKING.md) |
-| পাঠের টেমপ্লেট | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| পাঠ বা সংশোধন যোগ করুন | [AGENTS.md](../../AGENTS.md) |
 | অগ্রগতি দেখুন | [ROADMAP.md](../../ROADMAP.md) |
 | শব্দকোষ | [glossary/terms.md](../../glossary/terms.md) |
 | আচরণবিধি | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

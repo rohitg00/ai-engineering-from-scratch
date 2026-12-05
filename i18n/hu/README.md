@@ -1311,9 +1311,7 @@ Csak standard könyvtár, Python 3.10+. A `LINK_CHECK_SKIP=domain1,domain2` beá
 
 | Cél | Olvasnivaló |
 |---|---|
-| Lecke vagy javítás beküldése | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Saját változat a csapatodnak vagy iskoládnak | [FORKING.md](../../FORKING.md) |
-| Leckesablon | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Lecke vagy javítás beküldése | [AGENTS.md](../../AGENTS.md) |
 | Előrehaladás követése | [ROADMAP.md](../../ROADMAP.md) |
 | Fogalomtár | [glossary/terms.md](../../glossary/terms.md) |
 | Magatartási kódex | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

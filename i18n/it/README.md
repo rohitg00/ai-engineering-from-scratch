@@ -1311,9 +1311,7 @@ Solo libreria standard, Python 3.10 o successivo. Imposta `LINK_CHECK_SKIP=domai
 
 | Obiettivo | Da consultare |
 |---|---|
-| Contribuire a una lezione o correggere un problema | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Crea un fork per il tuo team o la tua scuola | [FORKING.md](../../FORKING.md) |
-| Modello per le lezioni | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Contribuire a una lezione o correggere un problema | [AGENTS.md](../../AGENTS.md) |
 | Segui i progressi | [ROADMAP.md](../../ROADMAP.md) |
 | Glossario | [glossary/terms.md](../../glossary/terms.md) |
 | Codice di condotta | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

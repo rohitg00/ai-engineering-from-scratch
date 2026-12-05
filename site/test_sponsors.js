@@ -195,7 +195,7 @@ test('the hamburger menu and every page footer link to the sponsors page', () =>
 });
 
 test('sponsor changes are reserved for maintainers', () => {
-  for (const file of ['CONTRIBUTING.md', 'SPONSORS.md']) {
+  for (const file of ['SPONSORS.md']) {
     const text = read(file).replace(/\s+/g, ' ');
     assert.ok(text.includes('Sponsorship changes are not accepted through contributor pull requests.'), file);
     assert.ok(text.includes('names, logos, links, and tier assignments are managed by the maintainer.'), file);

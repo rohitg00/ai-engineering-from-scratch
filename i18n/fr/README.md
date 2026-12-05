@@ -1311,9 +1311,7 @@ Bibliothèque standard uniquement, Python 3.10 ou ultérieur. Définissez `LINK_
 
 | Objectif | À consulter |
 |---|---|
-| Contribuer à une leçon ou corriger un problème | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Créer un fork pour votre équipe ou votre école | [FORKING.md](../../FORKING.md) |
-| Modèle de leçon | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Contribuer à une leçon ou corriger un problème | [AGENTS.md](../../AGENTS.md) |
 | Suivre les progrès | [ROADMAP.md](../../ROADMAP.md) |
 | Glossaire | [glossary/terms.md](../../glossary/terms.md) |
 | Code de conduite | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

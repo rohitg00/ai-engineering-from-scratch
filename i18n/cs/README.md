@@ -1311,9 +1311,7 @@ Pouze standardní knihovna, Python 3.10+. Nastavte `LINK_CHECK_SKIP=domain1,doma
 
 | Cíl | Přečíst |
 |---|---|
-| Přispět lekcí nebo opravou | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Vytvořit fork pro tým nebo školu | [FORKING.md](../../FORKING.md) |
-| Šablona lekce | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Přispět lekcí nebo opravou | [AGENTS.md](../../AGENTS.md) |
 | Sledovat postup | [ROADMAP.md](../../ROADMAP.md) |
 | Slovník pojmů | [glossary/terms.md](../../glossary/terms.md) |
 | Kodex chování | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

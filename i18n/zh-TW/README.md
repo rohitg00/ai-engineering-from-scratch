@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | 目標 | 請閱讀 |
 |---|---|
-| 貢獻課程或修復問題 | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| 為團隊或學校創建分支 | [FORKING.md](../../FORKING.md) |
-| 使用課程模板 | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| 貢獻課程或修復問題 | [AGENTS.md](../../AGENTS.md) |
 | 跟蹤專案進度 | [ROADMAP.md](../../ROADMAP.md) |
 | 查詢術語 | [glossary/terms.md](../../glossary/terms.md) |
 | 查看行為準則 | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

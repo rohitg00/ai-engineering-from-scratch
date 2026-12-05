@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | هدفك | اقرأ |
 |---|---|
-| ساهم بدرس أو إصلاح | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| أنشئ fork لفريقك أو مدرستك | [FORKING.md](../../FORKING.md) |
-| قالب الدرس | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| ساهم بدرس أو إصلاح | [AGENTS.md](../../AGENTS.md) |
 | تابع التقدم | [ROADMAP.md](../../ROADMAP.md) |
 | المسرد | [glossary/terms.md](../../glossary/terms.md) |
 | مدونة السلوك | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

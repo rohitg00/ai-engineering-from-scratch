@@ -1312,9 +1312,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | 목표 | 읽으세요 |
 |---|---|
-| 레슨 추가 또는 수정에 기여하기 | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| 팀이나 학교를 위한 포크 | [FORKING.md](../../FORKING.md) |
-| 레슨 템플릿 | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| 레슨 추가 또는 수정에 기여하기 | [AGENTS.md](../../AGENTS.md) |
 | 진행 상황 확인하기 | [ROADMAP.md](../../ROADMAP.md) |
 | 용어집 | [glossary/terms.md](../../glossary/terms.md) |
 | 행동 규범 | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

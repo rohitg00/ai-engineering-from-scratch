@@ -1295,9 +1295,7 @@ Solo usa la biblioteca estándar; requiere Python 3.10 o posterior. Define `LINK
 
 | Objetivo | Consulta |
 |---|---|
-| Contribuir con una lección o proponer una corrección | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Haz un fork para tu equipo o escuela | [FORKING.md](../../FORKING.md) |
-| Modelo de lección | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Contribuir con una lección o proponer una corrección | [AGENTS.md](../../AGENTS.md) |
 | Seguir el progreso | [ROADMAP.md](../../ROADMAP.md) |
 | Glosario | [Glosario/terms.md](../../glossary/terms.md) |
 | Código de conducta | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

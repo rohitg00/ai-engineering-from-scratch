@@ -13,7 +13,7 @@ Each manual has a web edition at `aiengineeringfromscratch.com/manual-<id>.html`
 
 ## Writing a manual
 
-Read [AUTHORING.md](AUTHORING.md) first. It defines the shape of a manual and of a section, the markdown subset, the figure kinds and colours, the capture kit, and the prose limits the audit enforces.
+Read [AGENTS.md](../AGENTS.md) first. `node scripts/audit_manuals.js` enforces the shape of a manual and of a section, the markdown subset, the figure kinds and colours, the capture kit, and the prose limits.
 
 ```bash
 node --test site/test_manuals.js

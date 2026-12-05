@@ -1,6 +1,6 @@
 # Submitting a project
 
-Build an artifact somebody can use after finishing the course. Teach it through four to eight stages, and make the entire reference path runnable offline without API keys. See [AUTHORING.md](AUTHORING.md) for the exact manifest, runner, figure, demonstration, and completion-evidence contracts.
+Build an artifact somebody can use after finishing the course. Teach it through four to eight stages, and make the entire reference path runnable offline without API keys. `python3 scripts/project_test.py` and `node site/build-projects.js --strict` check the manifest, runner, figure, demonstration, and completion-evidence contracts; see [AGENTS.md](../AGENTS.md).
 
 ## Pick a useful outcome
 

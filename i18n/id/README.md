@@ -1311,9 +1311,7 @@ Hanya pustaka standar, Python 3.10+. Tetapkan `LINK_CHECK_SKIP=domain1,domain2` 
 
 | Tujuan | Baca |
 |---|---|
-| Sumbangkan pelajaran atau perbaikan | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Fork untuk tim atau sekolah Anda | [FORKING.md](../../FORKING.md) |
-| Templat pelajaran | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Sumbangkan pelajaran atau perbaikan | [AGENTS.md](../../AGENTS.md) |
 | Pantau kemajuan | [ROADMAP.md](../../ROADMAP.md) |
 | Glosarium | [glossary/terms.md](../../glossary/terms.md) |
 | Kode etik | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

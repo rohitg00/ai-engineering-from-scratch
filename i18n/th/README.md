@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | เป้าหมาย | อ่าน |
 |---|---|
-| เพิ่มบทเรียนหรือแก้ไขข้อผิดพลาด | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| ฟอร์กให้ทีมหรือโรงเรียนของคุณ | [FORKING.md](../../FORKING.md) |
-| แม่แบบบทเรียน | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| เพิ่มบทเรียนหรือแก้ไขข้อผิดพลาด | [AGENTS.md](../../AGENTS.md) |
 | ติดตามความคืบหน้า | [ROADMAP.md](../../ROADMAP.md) |
 | อภิธานศัพท์ | [glossary/terms.md](../../glossary/terms.md) |
 | จรรยาบรรณชุมชน | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

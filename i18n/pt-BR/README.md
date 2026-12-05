@@ -1295,9 +1295,7 @@ Usa apenas a biblioteca padrão; requer Python 3.10 ou posterior. Defina `LINK_C
 
 | Objetivo | Consulte |
 |---|---|
-| Contribuir com uma lição ou corrigir um problema | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Faça fork para sua equipe ou escola | [FORKING.md](../../FORKING.md) |
-| Modelo de lição | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Contribuir com uma lição ou corrigir um problema | [AGENTS.md](../../AGENTS.md) |
 | Acompanhar o progresso | [ROADMAP.md](../../ROADMAP.md) |
 | Glossário | [glossary/terms.md](../../glossary/terms.md) |
 | Código de conduta | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

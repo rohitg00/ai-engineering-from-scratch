@@ -1311,9 +1311,7 @@ Endast standardbiblioteket, Python 3.10+. Sätt `LINK_CHECK_SKIP=domain1,domain2
 
 | Mål | Läs |
 |---|---|
-| Bidra med en lektion eller rättelse | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Skapa en fork för ditt team eller din skola | [FORKING.md](../../FORKING.md) |
-| Lektionsmall | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Bidra med en lektion eller rättelse | [AGENTS.md](../../AGENTS.md) |
 | Följ utvecklingen | [ROADMAP.md](../../ROADMAP.md) |
 | Ordlista | [glossary/terms.md](../../glossary/terms.md) |
 | Uppförandekod | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |
