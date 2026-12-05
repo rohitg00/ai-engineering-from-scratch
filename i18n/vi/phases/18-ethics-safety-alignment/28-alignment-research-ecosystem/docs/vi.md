@@ -61,7 +61,7 @@ Các mô hình đánh giá phúc lợi trước khi triển khai. thực hiện 
 
 ### Dòng chảy
 
-MATS đào tạo các nhà nghiên cứu. Sinh viên tốt nghiệp đi đến Anthropic, DeepMind, OpenAI (nhóm an toàn phòng thí nghiệm) hoặc đến Redwood, Apollo, METR, Eleos (học định bên ngoài). Các nhà đánh giá bên ngoài hợp tác với các phòng thí nghiệm và với AISI / CAISI của Anh. Các ấn phẩm cung cấp hệ sinh thái trở lại MATS cho nhóm tiếp theo.
+MATS đào tạo các nhà nghiên cứu. Sinh viên tốt nghiệp đi đến Anthropic, DeepMind, OpenAI (nhóm an toàn phòng thí nghiệm) hoặc đến Redwood, Apollo, METR, Eleos (học đánh giá bên ngoài). Các nhà đánh giá bên ngoài hợp tác với các phòng thí nghiệm và với AISI / CAISSI của Anh (trước đây là CAISI). Các ấn phẩm cung cấp hệ sinh thái trở lại MATS cho nhóm tiếp theo.
 
 ### Tại sao lớp này quan trọng
 

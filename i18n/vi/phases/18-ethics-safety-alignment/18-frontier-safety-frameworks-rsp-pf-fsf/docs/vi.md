@@ -91,7 +91,7 @@ Các trường hợp an toàn khác nhau nhắm vào các trụ cột khác nhau
 
 Các điều khoản điều chỉnh đối thủ cạnh tranh là gây tranh cãi. Các nhà phê bình cho rằng họ tạo ra một cuộc đua xuống đáy: nếu cả ba phòng thí nghiệm sẽ giảm yêu cầu khi một đối thủ cạnh tranh bị lỗi, sự cân bằng chuyển sang đào ngũ. Những người bảo vệ cho rằng thay thế (các biện pháp bảo vệ đơn phương) sẽ tạo ra kết quả tồi tệ hơn nếu phòng thí nghiệm đào ngũ ít ý thức về an toàn hơn.
 
-AISI của Anh, CAISI của Mỹ và Văn phòng AI của EU (Dạy 24) là đối tác quản trị bên ngoài.
+AISI của Anh, CAISSI của Mỹ (trước đây là CAISI) và Văn phòng AI của EU (Lớp 24) là đối tác quản trị bên ngoài.
 
 ### Khi điều này phù hợp với giai đoạn 18
 

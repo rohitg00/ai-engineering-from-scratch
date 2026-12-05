@@ -57,7 +57,7 @@ Dự thảo đầu tiên 17 tháng 12 năm 2025. Dự thảo thứ hai tháng 3 
 
 ### US CAISI (tháng 6 năm 2025)
 
-Chính quyền Trump biến Viện An toàn AI của NIST thành Trung tâm tiêu chuẩn và đổi mới AI. Chuyển sang "quản lý AI ủng hộ tăng trưởng" theo lời bình luận của VP Vance tại Hội nghị thượng đỉnh hành động AI ở Paris. Giảm sự nhấn mạnh vào đánh giá trước khi triển khai; nhấn mạnh vào các tiêu chuẩn và hỗ trợ đổi mới. Đánh nặng đối trọng trong nước đối với tư thế quy định của Đạo luật AI của EU.
+Chính quyền Trump biến Viện An toàn AI của NIST thành Trung tâm tiêu chuẩn và đổi mới AI. Chuyển sang "chính sách AI ủng hộ tăng trưởng" theo lời bình luận của Phó Vance tại Hội nghị thượng đỉnh hành động AI ở Paris. Việc giảm trọng tâm vào đánh giá trước khi triển khai; trọng tâm vào các tiêu chuẩn và hỗ trợ đổi mới. Đánh nặng đối lập trong nước đối với định chế của EU AI Act. Năm 2026, NIST đổi tên lại, trở thành Trung tâm Phát triển đổi mới và tiêu chuẩn cho siêu trí tuệ (CAISSI).
 
 ### Đạo luật khung AI Hàn Quốc
 
@@ -115,7 +115,7 @@ Bài học này sẽ mang lại kết quả `outputs/skill-regulatory-map.md`V�
 | GPAI | "general-purpose AI" | Large foundation models; systemic-risk subset has additional obligations |
 | Article 50 | "transparency obligations" | AI-generated content labelling; applies Aug 2026 |
 | UK AISI | "AI Security Institute" | Renamed Feb 2025; narrower frontier-security focus |
-| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture |
+| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture; renamed CAISSI in 2026 |
 | Korean AI Framework Act | "MSIT horizontal regulation" | First Asian comprehensive AI law; effective Jan 2026 |
 | Systemic-risk GPAI | "the 1e25 FLOP threshold" | Additional obligations tier; estimated 5-15 companies bound |
 
