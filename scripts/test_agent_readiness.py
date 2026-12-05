@@ -14,7 +14,7 @@ WEBSITE_ID = "https://aiengineeringfromscratch.com/#website"
 COURSE_ID = "https://aiengineeringfromscratch.com/#course"
 MAINTAINER_ID = "https://aiengineeringfromscratch.com/#maintainer"
 ORIGIN = "https://aiengineeringfromscratch.com"
-ACCEPT_MARKDOWN = [{"type": "header", "key": "accept", "value": "(?i).*text/markdown.*"}]
+ACCEPT_MARKDOWN = [{"type": "header", "key": "accept", "value": r"(?i)(^|.*,)\s*text/markdown\s*(;\s*([^q;,\s][^;,]*|q\s*=\s*(1(\.0*)?|0?\.\d*[1-9]\d*)\s*))*(,.*)?$"}]
 PARAMETER = re.compile(r":(\w+)(?:\(((?:[^()]|\([^()]*\))+)\))?(\*)?")
 FUNCTION_PAGES = re.compile(r"^/(?:learn/[a-z0-9-]+/[a-z0-9-]+|lesson|certification|blogs)$")
 DATA_FILES = {"/openapi.json", "/server.json", "/playground-map.json", "/api/interviews.json"}
@@ -66,6 +66,14 @@ def coverage_path(url: str) -> str:
         path = path[:-1]
     query = urlencode(sorted(parse_qsl(parts.query, keep_blank_values=True)))
     return path.lower() + (f"?{query}" if query else "")
+
+
+def assert_markdown_accept() -> None:
+    pattern = re.compile(ACCEPT_MARKDOWN[0]["value"])
+    for header in ("text/markdown", "Text/Markdown; charset=utf-8", "text/html, text/markdown;q=0.5", "text/markdown;q=1.0"):
+        assert pattern.search(header), header
+    for header in ("text/html, text/markdown;q=0", "text/markdown;q=0.0", "text/markdown;q=0, text/plain", "text/html", "*/*", "text/x-markdown"):
+        assert not pattern.search(header), header
 
 
 def site_links(text: str) -> list[str]:
@@ -297,6 +305,7 @@ def main() -> None:
         )
     ]
     assert not shadowed, f"a static file wins over these negotiation rewrites: {shadowed}"
+    assert_markdown_accept()
     assert_markdown_urls(config, markdown_pages, suffix_pages)
     assert_llms_index(config)
     assert_site_skill(config)

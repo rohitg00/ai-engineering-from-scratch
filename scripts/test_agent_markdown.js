@@ -357,6 +357,13 @@ test('every page family serves the same Markdown at its .md URL and by negotiati
     assert.equal(head.status, 200, family);
     assert.equal(await head.text(), '');
   }
+  for (const page of ['/', '/projects', familyPages()['glossary term'], familyPages()['manual section']]) {
+    for (const accept of ['text/html, text/markdown;q=0', 'text/markdown;q=0.0, text/html']) {
+      const refused = await fetch(base + page, { headers: { Accept: accept } });
+      assert.match(refused.headers.get('content-type'), /^text\/html/, `${page} ${accept}`);
+    }
+    assert.match((await fetch(base + page, { headers: { Accept: 'text/markdown;q=0.5' } })).headers.get('content-type'), /^text\/markdown/, page);
+  }
   for (const missing of ['/glossary/no-such-term.md', '/no-such-page.md', '/practice/tracks/no-such-track.md', '/manual-no-such-101/intro.md', '/interviews/no-such-card/no-such-item.md']) {
     assert.equal((await fetch(base + missing)).status, 404, missing);
   }
