@@ -91,7 +91,7 @@ Diferentes casos de segurança visam diferentes pilares. Para um caso ASL-3 CBRN
 
 As cláusulas de ajuste de concorrentes são controversas. Os críticos argumentam que criam uma corrida para o fundo: se os três laboratórios reduzirem os requisitos quando um concorrente falha, o equilíbrio muda para a deserção.
 
-O AISI do Reino Unido, o CAISI dos EUA e o Instituto da IA da UE (Lessão 24) são os parceiros externos de governança.
+O AISI do Reino Unido, o CAISSI dos EUA (anteriormente CAISI) e o Escritório de IA da UE (Lessão 24) são os homólogos de governança externa.
 
 ### Onde isto encaixa na Fase 18
 
