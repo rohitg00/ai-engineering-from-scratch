@@ -28,9 +28,9 @@ El modelo de producción 2026 está activado por defecto. Necesitas entender lo 
 
 Un caché KV es`num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`Para Llama 3.3 70B a 8192 tokens, es aproximadamente 1.25 GB por secuencia en BF16. Si reservas 8192 ranuras por adelantado para cada solicitud pero la solicitud promedio solo utiliza 1500 tokens, desperdicias aproximadamente el 82% del HBM reservado.
 
-PagedAttention toma la idea de la memoria virtual del sistema operativo. El caché KV no es contiguo por secuencia. Se asigna en bloques de tamaño fijo (tokens predeterminados 64 en vLLM v0.34.0). Cada secuencia tiene una tabla de bloques que mapea sus posiciones lógicas de tokens a ID de bloques físicos. Cuando una secuencia crece más allá de sus bloques asignados, se agrega un bloque más. Cuando termina, sus bloques regresan al grupo.
+PagedAttention toma la idea de la memoria virtual del sistema operativo. KV cache no es contiguo por secuencia. Se asigna en bloques de tamaño fijo (default 64 tokens en vLLM v0.34.0; 16 con el ROCm `ROCM_ATTN`Cada secuencia tiene una tabla de bloques que mapea sus posiciones lógicas de tokens a IDs de bloques físicos. Cuando una secuencia crece más allá de sus bloques asignados, se agrega un bloque más. Cuando termina, sus bloques regresan a la piscina.
 
-La fragmentación cae del 60-80% (clásico) a menos del 4% (Attención pagada).`--gpu-memory-utilization`, que le dice a vLLM cuánto HBM debe reservar para los bloques de KV después de cargar pesas y activaciones. en vLLM v0.34.0 se establece por defecto en 1.0 con la caché KV extensible, que está activada por defecto en CUDA y ROCm y mide la caché desde la memoria libre medida, y en 0.92 con el tamaño basado en estimaciones más antiguas.
+La fragmentación cae del 60-80% (clásico) a menos del 4% (Attención pagada).`--gpu-memory-utilization`, la fracción de la HBM de la GPU que una instancia vLLM puede usar en total: los bloques KV obtienen lo que queda de esa parte después de los pesos y las activaciones, por lo que 0.5 cubre toda la instancia en la mitad de la tarjeta. En vLLM v0.34.0 se establece por defecto en 1.0 con el caché KV extensible, que está activado por defecto en CUDA y ROCm y mide el caché desde la memoria libre medida, y en 0.92 con el tamaño basado en estimaciones más antiguo. Deja sin ajustar en el caso normal de caché extensible. Una excepción al límite máximo: cuando `--kv-cache-memory-bytes`se establece, vLLM tamaños de la caché KV a muchos bytes y ignora `--gpu-memory-utilization`, así que 0.5 ya no limita la instancia a la mitad de la tarjeta.
 
 ### Participación continua en el nivel de iteración
 
@@ -132,7 +132,7 @@ Esta lección produce`outputs/skill-vllm-scheduler-reader.md`. Dado un formato d
 | ITL | "inter-token latency" | Time between consecutive decode tokens; dominated by batch size |
 | Goodput | "throughput that meets SLO" | Requests/sec that still hit TTFT and ITL targets (Phase 17 · 08 reports it as the share of requests) |
 | V1 scheduler | "the new scheduler" | vLLM's 2026 scheduler; runs continuous batching with chunked prefill |
-| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM reserved for KV blocks after weights and activations |
+| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM one instance may use in total; KV blocks get what is left after weights and activations. Ignored when `--kv-cache-memory-bytes` is set |
 
 ## Leer más
 
