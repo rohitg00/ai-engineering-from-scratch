@@ -28,9 +28,9 @@ La production par défaut de 2026 est activée, vous devez comprendre ce que cha
 
 Un cache KV est `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`Pour Llama 3.3 70B à 8192 jetons, c'est environ 1,25 Go par séquence dans BF16. Si vous réservez 8192 slots à l'avance pour chaque demande mais que la demande moyenne ne utilise que 1500 jetons, vous gaspillez environ 82% du HBM que vous avez réservé.
 
-PagedAttention emprunte l'idée de la mémoire virtuelle du système d'exploitation. Le cache KV n'est pas contigu à chaque séquence. Il est alloué en blocs de taille fixe (par défaut 64 jetons dans vLLM v0.34.0). Chaque séquence a une table de blocs qui cartographient ses positions logiques de jetons aux identifiants de blocs physiques. Lorsqu'une séquence dépasse ses blocs alloués, un autre bloc est ajouté. Quand elle est terminée, ses blocs retournent dans le pool.
+PagedAttention emprunte l'idée de la mémoire virtuelle du système d'exploitation. Le cache KV n'est pas contigu à chaque séquence. Il est alloué en blocs de taille fixe (par défaut 64 jetons dans vLLM v0.34.0; 16 avec le ROCm `ROCM_ATTN`Chaque séquence a une table de blocs qui cartographient ses positions logiques de jetons aux identifiants physiques de blocs. Lorsqu'une séquence dépasse ses blocs alloués, un autre bloc est ajouté.
 
-La fragmentation diminue de 60-80% (classique) à moins de 4% (Attention page). Vous ne pouvez pas activer PagedAttention avec un drapeau  c'est le seul allocateur vLLM navires. Le bouton est `--gpu-memory-utilization`, qui indique à vLLM combien d'HBM à réserver pour les blocs KV après le chargement des poids et des activations. Dans vLLM v0.34.0 il est par défaut de 1.0 avec le cache KV extensible, qui est activé par défaut sur CUDA et ROCm et taille le cache à partir de la mémoire libre mesurée, et de 0.92 avec la taille basée sur l'estimation plus ancienne.
+La fragmentation diminue de 60-80% (classique) à moins de 4% (Attention page). Vous ne pouvez pas activer PagedAttention avec un drapeau  c'est le seul allocateur vLLM navires. Le bouton est `--gpu-memory-utilization`, la fraction de la HBM du GPU qu'une instance vLLM peut utiliser au total: les blocs KV obtiennent ce qui reste de cette part après les poids et les activations, donc 0,5 coupe toute l'instance à la moitié de la carte. Dans vLLM v0.34.0, il est par défaut de 1.0 avec le cache KV extensible, qui est activé par défaut sur CUDA et ROCm et taille le cache à partir de la mémoire libre mesurée, et de 0.92 avec le formatage basé sur les estimations plus anciennes. Laissez-le non réglé dans le caché extensable normal. Une exception au plafond: quand `--kv-cache-memory-bytes`est réglé, vLLM taille le cache KV à ce nombre de octets et ignore `--gpu-memory-utilization`, donc 0.5 ne limite plus l'instance à la moitié de la carte.
 
 ### Partage continu au niveau de l'itération
 
@@ -132,7 +132,7 @@ Cette leçon produit `outputs/skill-vllm-scheduler-reader.md`. Compte tenu de la
 | ITL | "inter-token latency" | Time between consecutive decode tokens; dominated by batch size |
 | Goodput | "throughput that meets SLO" | Requests/sec that still hit TTFT and ITL targets (Phase 17 · 08 reports it as the share of requests) |
 | V1 scheduler | "the new scheduler" | vLLM's 2026 scheduler; runs continuous batching with chunked prefill |
-| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM reserved for KV blocks after weights and activations |
+| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM one instance may use in total; KV blocks get what is left after weights and activations. Ignored when `--kv-cache-memory-bytes` is set |
 
 ## Pour en savoir plus
 
