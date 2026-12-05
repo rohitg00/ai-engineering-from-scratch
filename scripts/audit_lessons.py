@@ -7,7 +7,8 @@ Usage:
 Rules L011 and above encode the lesson contract. Lessons that broke a rule
 before it was enforced are listed in scripts/audit_lessons_baseline.json and
 reported as baselined; new lessons must pass. A baselined lesson that now
-passes must leave the baseline (rule B001), so the list only shrinks.
+passes must leave the baseline (rule B001), so the list only shrinks:
+--write-baseline drops entries that now pass and never adds new ones.
 
 Exit codes:
     0 — clean
@@ -60,7 +61,7 @@ SHELL_TAGS = {"bash", "sh", "shell", "zsh"}
 FENCE_RE = re.compile(r"^(`{3,}|~{3,})(.*)$")
 MIN_TESTS = 5
 TEST_DEF_RE = re.compile(r"^\s*(?:async\s+)?def\s+test_\w+\s*\(", re.MULTILINE)
-TS_IMPORT_RE = re.compile(r"""^\s*(?:import|export)\s+(?:[^'"\n;]*?\s+from\s+)?['"]([^'"]+)['"]|\b(?:require|import)\(\s*['"]([^'"]+)['"]\s*\)""", re.MULTILINE)
+TS_IMPORT_RE = re.compile(r"""^\s*(?:import|export)\s+(?:[^'";]*?\s+from\s+)?['"]([^'"]+)['"]|\b(?:require|import)\(\s*['"]([^'"]+)['"]\s*\)""", re.MULTILINE)
 JL_IMPORT_RE = re.compile(r"^\s*(?:using|import)\s+([\w., \t]+)", re.MULTILINE)
 PYTHON_ALLOWED = {"numpy", "torch", "h5py", "zstandard", "safetensors", "__future__"} | set(sys.stdlib_module_names)
 TS_ALLOWED = {"hono", "zod", "ws", "@hono/node-server"} | set(
@@ -419,12 +420,15 @@ def load_baseline() -> dict[str, list[str]]:
     return json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
 
 
-def write_baseline(audit: Audit) -> None:
+def write_baseline(audit: Audit, baseline: dict[str, list[str]]) -> int:
+    allowed = {(rule, lesson) for rule, lessons in baseline.items() for lesson in lessons}
     entries: dict[str, set[str]] = {}
     for issue in audit.issues:
-        entries.setdefault(issue.rule, set()).add(issue.lesson)
+        if (issue.rule, issue.lesson) in allowed:
+            entries.setdefault(issue.rule, set()).add(issue.lesson)
     data = {rule: sorted(lessons) for rule, lessons in sorted(entries.items())}
     BASELINE_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    return sum(len(lessons) for lessons in data.values())
 
 
 def apply_baseline(audit: Audit, baseline: dict[str, list[str]], checked: set[str]) -> None:
@@ -465,7 +469,7 @@ def main(argv: list[str]) -> int:
         action="store_true",
         help="treat warnings as errors (currently equivalent to default; reserved)",
     )
-    parser.add_argument("--write-baseline", action="store_true", help="record every current issue as baselined")
+    parser.add_argument("--write-baseline", action="store_true", help="drop baseline entries that now pass; never adds new ones")
     args = parser.parse_args(argv)
 
     audit = Audit()
@@ -477,8 +481,8 @@ def main(argv: list[str]) -> int:
     if args.write_baseline:
         if args.phase is not None:
             parser.error("--write-baseline needs the full lesson set; drop --phase")
-        write_baseline(audit)
-        sys.stdout.write(f"wrote {BASELINE_PATH.relative_to(ROOT).as_posix()} with {len(audit.issues)} entries\n")
+        kept = write_baseline(audit, load_baseline())
+        sys.stdout.write(f"wrote {BASELINE_PATH.relative_to(ROOT).as_posix()} with {kept} entries\n")
         return 0
     apply_baseline(audit, load_baseline(), {lesson.relative_to(ROOT).as_posix() for lesson in lessons})
 

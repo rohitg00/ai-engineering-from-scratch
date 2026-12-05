@@ -64,6 +64,17 @@ class PullRequestHygiene(unittest.TestCase):
         self.assertEqual(check_pr_hygiene.injected_problems("docs/agents.md", added), [])
         self.assertEqual(check_pr_hygiene.injected_problems("site/privacy.html", {3: "<p>agent</p>"}), [])
 
+    def test_plus_lines_inside_a_hunk_are_content(self):
+        diff = "diff --git a/x.py b/x.py\n--- a/x.py\n+++ b/x.py\n@@ -1,0 +2,2 @@\n+++ counter\n+# why\n"
+        self.assertEqual(check_pr_hygiene.parse_hunks(diff), [(set(), {2: "++ counter", 3: "# why"})])
+
+    def test_baseline_may_only_shrink(self):
+        old = json.dumps({"L011": ["phases/a", "phases/b"]})
+        self.assertEqual(check_pr_hygiene.baseline_problems(old, json.dumps({"L011": ["phases/a"]})), [])
+        grown = json.dumps({"L011": ["phases/a", "phases/b", "phases/c"], "L021": ["phases/a"]})
+        self.assertEqual(len(check_pr_hygiene.baseline_problems(old, grown)), 2)
+        self.assertEqual(check_pr_hygiene.baseline_problems("", grown), [])
+
 
 def added(text: str) -> list:
     return [(set(), dict(enumerate(text.splitlines(), 1)))]
@@ -83,6 +94,16 @@ class NewCodeComments(unittest.TestCase):
         source = "#!/usr/bin/env python3\n# -*- coding: utf-8 -*-\nimport os  # noqa: F401\nTAG = '# not a comment'\n"
         self.assertEqual(self.problems("scripts/x.py", source), [])
         self.assertEqual(self.problems("site/x.js", "#!/usr/bin/env node\n// eslint-disable-next-line no-console\nconsole.log(1);\n"), [])
+
+    def test_script_comments_are_lexical(self):
+        source = (
+            "const a = 1; // trailing\n"
+            "const u = 'http://x' + \"//y\";\n"
+            "const t = `a ${\"//\"} b\n// inside template\n${ {k: 1}.k } c`;\n"
+            "const r = /\\/\\/[/]/.test(u) ? 1 / 2 : 0; /* block */\n"
+            "const z = 2;\n"
+        )
+        self.assertEqual(self.problems("site/x.ts", source), [1, 6])
 
     def test_out_of_scope_files_pass(self):
         for path in ("docs/x.py", "site/data.js", "scripts/run.sh", "phases/03-deep-learning-core/07-dropout/docs/en.py"):
@@ -115,17 +136,30 @@ class HygieneOnWorkingTree(unittest.TestCase):
             (repo / "scripts").mkdir()
             (repo / "site" / "data.js").write_text("const A = 1;\n", encoding="utf-8")
             (repo / "scripts" / "x.py").write_text("x = 1\n", encoding="utf-8")
+            (repo / "lock.json").write_text('{"lockfileVersion": 3}\n', encoding="utf-8")
             run("add", "-A")
             run("commit", "-q", "-m", "chore: base")
             run("checkout", "-q", "-b", "work")
             (repo / "scripts" / "x.py").write_text("x = 1\n# why\n", encoding="utf-8")
+            (repo / "scripts" / "w.py").write_text("++ value\n# plus\n", encoding="utf-8")
+            (repo / "scripts" / "\u00fc name.py").write_text("v = 1  # spaced\n", encoding="utf-8")
+            run("add", "-A")
             run("commit", "-q", "-am", "fix(scripts): change x")
+            run("mv", "lock.json", "site/package-lock.json")
             (repo / "site" / "data.js").write_text("const A = 2;\n", encoding="utf-8")
             (repo / "scripts" / "y.py").write_text("y = 2  # why\n", encoding="utf-8")
             result = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_pr_hygiene.py"), "--base", "main"], cwd=repo, capture_output=True, text=True)
-            self.assertEqual(result.returncode, 1, result.stdout)
-            for expected in ("site/data.js: CI rebuilds", "scripts/x.py:2: new code comment", "scripts/y.py:1: new code comment"):
-                self.assertIn(expected, result.stdout)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            expected_lines = (
+                "site/data.js: CI rebuilds",
+                "site/package-lock.json: generated file",
+                "scripts/x.py:2: new code comment",
+                "scripts/y.py:1: new code comment",
+                "scripts/w.py:2: new code comment",
+                "scripts/\u00fc name.py:1: new code comment",
+            )
+            for expected in expected_lines:
+                self.assertIn(expected, result.stdout, result.stderr)
 
 
 GOOD_DOC = """# Dropout
@@ -213,6 +247,18 @@ class LessonContract(unittest.TestCase):
         self.assertEqual(audit_lessons.main([]), 1)
         audit_lessons.BASELINE_PATH.write_text(json.dumps({"L011": ["phases/03-deep-learning-core/07-dropout"]}), encoding="utf-8")
         self.assertEqual(audit_lessons.main([]), 0)
+
+    def test_write_baseline_never_adds_entries(self):
+        lesson = "phases/03-deep-learning-core/07-dropout"
+        (self.lesson / "quiz.json").unlink()
+        (self.lesson / "docs" / "en.md").write_text(GOOD_DOC.replace("**Time:** ~60 minutes\n", ""), encoding="utf-8")
+        audit_lessons.BASELINE_PATH.write_text(json.dumps({"L011": [lesson], "L021": [lesson]}), encoding="utf-8")
+        self.assertEqual(audit_lessons.main(["--write-baseline"]), 0)
+        self.assertEqual(json.loads(audit_lessons.BASELINE_PATH.read_text(encoding="utf-8")), {"L011": [lesson]})
+
+    def test_multiline_ts_imports_hit_the_allowlist(self):
+        (self.lesson / "code" / "main.ts").write_text("import {\n  Router,\n  json,\n} from 'express';\nexport {\n  z\n} from \"zod\";\n", encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(self.lesson / "code" / "main.ts"), {"express", "zod"})
 
 
 if __name__ == "__main__":

@@ -20,12 +20,17 @@ New comment lines in .py, .js and .ts files under scripts/, site/ and
 phases/*/*/code/ fail. Lesson code may keep the header comment block at the
 top of the file. Shebangs, encoding lines and tool directives such as noqa
 are not comments.
+
+scripts/audit_lessons_baseline.json may only shrink: a (rule, lesson) entry
+that the merge base does not list fails.
 """
 
 from __future__ import annotations
 
 import argparse
+import bisect
 import io
+import json
 import os
 import re
 import subprocess
@@ -45,6 +50,10 @@ CODE_SUFFIXES = {".py", ".js", ".ts"}
 DIRECTIVE_RE = re.compile(r"^(#|//|/\*)\s*(noqa|type:|pragma|pylint:|eslint|@ts-|istanbul|c8 |prettier-ignore)")
 ENCODING_RE = re.compile(r"^#.*coding[:=]")
 HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,\d+)? @@")
+BASELINE = "scripts/audit_lessons_baseline.json"
+REGEX_AFTER = set("(,=:[!&|?{};+-*%<>~^")
+REGEX_KEYWORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await", "instanceof"}
+WORD_RE = re.compile(r"[A-Za-z0-9_$]+")
 
 
 def subject_problem(subject: str) -> str | None:
@@ -105,16 +114,91 @@ def python_comments(text: str) -> dict[int, str]:
     return {token.start[0]: token.string for token in tokens if token.type == tokenize.COMMENT}
 
 
+def skip_quoted(text: str, i: int, quote: str) -> int:
+    i += 1
+    while i < len(text) and text[i] != quote and text[i] != "\n":
+        i += 2 if text[i] == "\\" else 1
+    return i + 1
+
+
+def skip_regex(text: str, i: int) -> int:
+    i, in_class = i + 1, False
+    while i < len(text) and text[i] != "\n":
+        char = text[i]
+        if char == "\\":
+            i += 2
+            continue
+        if char == "[":
+            in_class = True
+        elif char == "]":
+            in_class = False
+        elif char == "/" and not in_class:
+            i += 1
+            break
+        i += 1
+    while i < len(text) and (text[i].isalnum() or text[i] == "_"):
+        i += 1
+    return i
+
+
+def skip_template(text: str, i: int) -> tuple[int, bool]:
+    while i < len(text):
+        char = text[i]
+        if char == "\\":
+            i += 2
+        elif char == "`":
+            return i + 1, False
+        elif text.startswith("${", i):
+            return i + 2, True
+        else:
+            i += 1
+    return i, False
+
+
 def script_comments(text: str) -> dict[int, str]:
-    comments, in_block = {}, False
-    for number, line in enumerate(text.splitlines(), 1):
-        stripped = line.strip()
-        if in_block:
-            comments[number] = stripped
-            in_block = "*/" not in stripped
-        elif stripped.startswith(("//", "/*")):
-            comments[number] = stripped
-            in_block = stripped.startswith("/*") and "*/" not in stripped[2:]
+    starts = [0] + [m.end() for m in re.finditer("\n", text)]
+    comments: dict[int, str] = {}
+
+    def note(begin: int, end: int) -> None:
+        first = bisect.bisect_right(starts, begin)
+        for offset, part in enumerate(text[begin:end].split("\n")):
+            comments.setdefault(first + offset, part.strip())
+
+    depths: list[int] = []
+    prev, i = "", 0
+    while i < len(text):
+        char = text[i]
+        if char.isspace():
+            i += 1
+        elif text.startswith("//", i):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+            note(i, end)
+            i = end
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = len(text) if end < 0 else end + 2
+            note(i, end)
+            i = end
+        elif char in "'\"":
+            i, prev = skip_quoted(text, i, char), "x"
+        elif char == "`" or (char == "}" and depths and depths[-1] == 0):
+            if char == "}":
+                depths.pop()
+            i, opened = skip_template(text, i + 1)
+            if opened:
+                depths.append(0)
+            prev = "("
+        elif char == "/" and (not prev or prev in REGEX_AFTER or prev in REGEX_KEYWORDS):
+            i, prev = skip_regex(text, i), "x"
+        elif match := WORD_RE.match(text, i):
+            i, prev = match.end(), match.group()
+        else:
+            if depths and char == "{":
+                depths[-1] += 1
+            elif depths and char == "}":
+                depths[-1] -= 1
+            i, prev = i + 1, char
     return comments
 
 
@@ -161,29 +245,62 @@ def added_lines(hunks: list[Hunk]) -> dict[int, str]:
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(["git", *args], check=True, capture_output=True, text=True, encoding="utf-8", errors="surrogateescape").stdout
 
 
 def git_lines(*args: str) -> list[str]:
     return [line for line in git(*args).splitlines() if line.strip()]
 
 
-def diff_hunks(base: str) -> dict[str, list[Hunk]]:
-    hunks: dict[str, list[Hunk]] = {}
-    path, number = None, 0
-    for line in git("diff", "-U0", "--no-color", "--no-ext-diff", "--diff-filter=AMR", base).splitlines():
-        if line.startswith("+++ "):
-            path = line[6:] if line.startswith("+++ b/") else None
-            if path:
-                hunks.setdefault(path, [])
-        elif path and (match := HUNK_RE.match(line)):
+def changed_paths(base: str) -> dict[str, str | None]:
+    fields = git("diff", "--name-status", "-z", "-M", "--diff-filter=AMR", base).split("\0")
+    paths: dict[str, str | None] = {}
+    i = 0
+    while i < len(fields) and fields[i]:
+        if fields[i].startswith("R"):
+            paths[fields[i + 2]] = fields[i + 1]
+            i += 3
+        else:
+            paths[fields[i + 1]] = fields[i + 1]
+            i += 2
+    for path in git("ls-files", "--others", "--exclude-standard", "-z").split("\0"):
+        if path:
+            paths[path] = None
+    return paths
+
+
+def parse_hunks(diff: str) -> list[Hunk]:
+    hunks: list[Hunk] = []
+    number, in_hunk = 0, False
+    for line in diff.split("\n"):
+        if line.startswith("diff --git "):
+            in_hunk = False
+        elif match := HUNK_RE.match(line):
             start, count = int(match.group(1)), int(match.group(2) or 1)
-            hunks[path].append((set(range(start, start + count)), {}))
-            number = int(match.group(3))
-        elif path and line.startswith("+") and hunks[path]:
-            hunks[path][-1][1][number] = line[1:]
+            hunks.append((set(range(start, start + count)), {}))
+            number, in_hunk = int(match.group(3)), True
+        elif in_hunk and line.startswith("+"):
+            hunks[-1][1][number] = line[1:]
             number += 1
     return hunks
+
+
+def file_hunks(base: str, old_path: str, path: str) -> list[Hunk]:
+    return parse_hunks(git("diff", "-U0", "--no-color", "--no-ext-diff", "-M", base, "--", *dict.fromkeys((old_path, path))))
+
+
+def baseline_problems(old: str, new: str) -> list[str]:
+    if not old.strip():
+        return []
+    try:
+        before, after = json.loads(old), json.loads(new)
+    except json.JSONDecodeError as error:
+        return [f"{BASELINE}: not valid JSON ({error})"]
+
+    def pairs(data: dict[str, list[str]]) -> set[tuple[str, str]]:
+        return {(rule, lesson) for rule, lessons in data.items() for lesson in lessons}
+
+    return [f"{BASELINE}: {rule} {lesson} is new; fix the lesson instead of baselining it" for rule, lesson in sorted(pairs(after) - pairs(before))]
 
 
 def read_text(path: str) -> str | None:
@@ -200,12 +317,7 @@ def base_text(base: str, path: str) -> str:
 
 def change_problems(base: str) -> list[str]:
     problems = []
-    hunks = diff_hunks(base)
-    for path in git_lines("ls-files", "--others", "--exclude-standard"):
-        text = read_text(path)
-        if text is not None:
-            hunks[path] = [(set(), dict(enumerate(text.splitlines(), 1)))]
-    for path in sorted(hunks):
+    for path, old_path in sorted(changed_paths(base).items()):
         problem = path_problem(path)
         if problem:
             problems.append(f"{path}: {problem}")
@@ -213,11 +325,16 @@ def change_problems(base: str) -> list[str]:
         new = read_text(path)
         if new is None:
             continue
-        old = base_text(base, path)
+        if old_path is None:
+            old, hunks = "", [(set(), dict(enumerate(new.splitlines(), 1)))]
+        else:
+            old, hunks = base_text(base, old_path), file_hunks(base, old_path, path)
+        if path == BASELINE:
+            problems += baseline_problems(old, new)
         if path.endswith((".html", ".md")):
             problems += generated_block_problems(path, old, new)
-        problems += injected_problems(path, added_lines(hunks[path]))
-        problems += comment_problems(path, old, new, hunks[path])
+        problems += injected_problems(path, added_lines(hunks))
+        problems += comment_problems(path, old, new, hunks)
     return problems
 
 
