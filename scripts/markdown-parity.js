@@ -41,10 +41,10 @@ function prune(node) {
   node.children.forEach(prune);
 }
 
-function links(node, out = []) {
+function all(node, tag, out = []) {
   if (node.text !== undefined) return out;
-  if (node.tag === 'a') out.push(node);
-  node.children.forEach(child => links(child, out));
+  if (node.tag === tag) out.push(node);
+  node.children.forEach(child => all(child, tag, out));
   return out;
 }
 
@@ -54,7 +54,7 @@ function dropNavigation(node) {
     if (child.text !== undefined) return true;
     const value = text(child);
     if (value.length < 100) return true;
-    const anchors = links(child);
+    const anchors = all(child, 'a');
     return anchors.length < 10 || anchors.reduce((sum, anchor) => sum + text(anchor).length, 0) / value.length <= 0.7;
   });
   node.children.forEach(dropNavigation);
@@ -69,7 +69,8 @@ function walk(node) {
 function htmlText(html) {
   const root = parse(html);
   const main = find(root, node => node.tag === 'main');
-  const article = (main && find(main, node => node.tag === 'article')) || find(root, node => node.tag === 'article');
+  const articles = main ? all(main, 'article') : [];
+  const article = articles.length > 1 ? null : articles[0] || find(root, node => node.tag === 'article');
   const content = article || main || find(root, node => node.tag === 'body') || root;
   prune(content);
   dropNavigation(content);

@@ -190,6 +190,11 @@ test('the parity measure counts text that the Markdown leaves out and skips igno
   const mathMarkdown = `${markdown}\n\nParagraph $x_9$ carries enough text to count.`;
   assert.equal(parity(mathHtml, mathMarkdown).missing.length, 1);
   assert.equal(parity(mathHtml, mathMarkdown, { math: false }).missing.length, 0);
+  const second = Array.from({ length: 10 }, (_, n) => `<p>Second article paragraph ${n} carries enough text.</p>`).join('');
+  const manuals = `<main><article>${Array.from({ length: 10 }, (_, n) => block(n)).join('')}</article><article>${second}</article></main>`;
+  const firstOnly = Array.from({ length: 10 }, (_, n) => `Paragraph number ${n} carries enough text to count.`).join('\n\n');
+  assert.equal(parity(manuals, firstOnly).segments, 20);
+  assert.equal(parity(manuals, firstOnly).missing.length, 10);
 });
 
 test('the blog index negotiates Markdown and articles stay HTML with the directive', async () => {

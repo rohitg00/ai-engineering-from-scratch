@@ -62,7 +62,19 @@ async function smoke(name, root) {
       assert.match(served[5], /^Canonical page: https:\/\/aiengineeringfromscratch\.com\//);
       const body = served.slice(0, 2).concat(served.slice(7));
       assert.equal(body.length, source.length);
-      body.forEach((line, at) => assert.ok(line === source[at] || source[at].includes(']('), `line ${at + 1}`));
+      const doc = `${entry.sourceUrl.replace('/tree/', '/blob/')}/docs/en.md`;
+      const rawDoc = doc.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+      const links = line => Array.from(line.matchAll(/(!?)\[[^\]]*\]\(([^)\s]+)/g), match => ({ image: match[1], target: match[2] }));
+      const shape = line => line.replace(/\]\([^)\s]+/g, '](');
+      let fence = null;
+      body.forEach((line, at) => {
+        const open = /^\s*(`{3,}|~{3,})/.exec(source[at]);
+        if (open && (!fence || (open[1][0] === fence[0] && open[1].length >= fence.length))) fence = fence ? null : open[1];
+        if (fence || open) return assert.equal(line, source[at], `line ${at + 1}`);
+        assert.equal(shape(line), shape(source[at]), `line ${at + 1}`);
+        const expected = links(source[at]).map(({ image, target }) => (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target) ? target : new URL(target, image ? rawDoc : doc).href));
+        assert.deepEqual(links(line).map(link => link.target), expected, `line ${at + 1}`);
+      });
     }
   } else {
     const lesson = Object.keys(manifest(root, 'lesson-seo').lessons)[0];

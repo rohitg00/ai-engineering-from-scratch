@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,12 +58,14 @@ def rewritten(rewrites: list[dict], path: str, markdown: bool = False) -> str | 
 
 
 def coverage_path(url: str) -> str:
-    path = urlsplit(url).path or "/"
+    parts = urlsplit(url)
+    path = parts.path or "/"
     path = re.sub(r"/index\.(?:md|mdx|html?)$", "/", path, flags=re.IGNORECASE)
     path = re.sub(r"\.(?:md|mdx|html?)$", "", path, flags=re.IGNORECASE)
     if len(path) > 1 and path.endswith("/"):
         path = path[:-1]
-    return path.lower()
+    query = urlencode(sorted(parse_qsl(parts.query, keep_blank_values=True)))
+    return path.lower() + (f"?{query}" if query else "")
 
 
 def site_links(text: str) -> list[str]:
@@ -144,6 +146,8 @@ def assert_llms_index(config: dict) -> None:
     assert {urlsplit(url).path for url in other} <= DATA_FILES, f"llms.txt links pages without Markdown: {other}"
     assert len(markdown) / len(links) >= MARKDOWN_LINKS_PASS, f"{len(markdown)} of {len(links)} llms.txt links have Markdown"
 
+    assert coverage_path(f"{ORIGIN}/certification?id=a") != coverage_path(f"{ORIGIN}/certification?id=b")
+    assert coverage_path(f"{ORIGIN}/lesson.md?path=a%2Fb") == coverage_path(f"{ORIGIN}/lesson?path=a/b")
     listed = {coverage_path(url) for url in site_links(llms + full)}
     pages = set()
     for sitemap in SITE.glob("sitemap*.xml"):
