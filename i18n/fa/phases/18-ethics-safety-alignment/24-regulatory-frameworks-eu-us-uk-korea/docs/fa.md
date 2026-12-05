@@ -57,7 +57,7 @@
 
 ### US CAISI (جون 2025)
 
-دولت ترامپ موسسه ایمنی هوش مصنوعی NIST را به مرکز استانداردهای هوش مصنوعی و نوآوری تبدیل می کند. تغییر به سمت "سیاست های هوش مصنوعی در جهت رشد" بر اساس اظهارات اجلاس فعالیت هوش مصنوعی پاریس وی پی وانس. کاهش تاکید بر ارزیابی پیش از انتشار؛ تاکید بر استانداردها و حمایت از نوآوری. وزن ضد داخلی به موضع نظارتی قانون هوش مصنوعی اتحادیه اروپا.
+دولت ترامپ موسسه ایمنی هوش مصنوعی NIST را به مرکز استانداردهای هوش مصنوعی و نوآوری تبدیل می کند. تغییر به سمت "سیاست های هوش مصنوعی در جهت رشد" بر اساس اظهارات وی پی وانس در نشست فعالیت هوش مصنوعی پاریس. تاکید کمتر بر ارزیابی پیش از انتشار؛ تاکید بر استانداردها و حمایت از نوآوری. وزن ضد داخلی در برابر قانون AI اتحادیه اروپا در سال 2026 NIST دوباره آن را به مرکز پیشرفت نوآوری و استانداردهای هوش فوق العاده (CAISSI) تغییر نام داد.
 
 ### قانون چارچوب هوش مصنوعی کره
 
@@ -115,7 +115,7 @@ an-eu-act-timeline
 | GPAI | "general-purpose AI" | Large foundation models; systemic-risk subset has additional obligations |
 | Article 50 | "transparency obligations" | AI-generated content labelling; applies Aug 2026 |
 | UK AISI | "AI Security Institute" | Renamed Feb 2025; narrower frontier-security focus |
-| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture |
+| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture; renamed CAISSI in 2026 |
 | Korean AI Framework Act | "MSIT horizontal regulation" | First Asian comprehensive AI law; effective Jan 2026 |
 | Systemic-risk GPAI | "the 1e25 FLOP threshold" | Additional obligations tier; estimated 5-15 companies bound |
 
