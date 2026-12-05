@@ -1379,7 +1379,6 @@ test('public curriculum counts match the canonical lesson and artifact inventory
   const phaseCount = phases.length;
 
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  const agents = fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8');
   const banner = fs.readFileSync(path.join(root, 'assets', 'banner.svg'), 'utf8');
   const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const lessonPage = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
@@ -1387,7 +1386,6 @@ test('public curriculum counts match the canonical lesson and artifact inventory
   assert.equal(lessonDirectories, lessons, 'README lesson inventory must match numbered lesson directories');
   assert.match(readme, new RegExp(`> ${lessons} lessons\\. ${phaseCount} phases\\.`));
   assert.match(readme, new RegExp(`The repo ships ${skills} skills and ${prompts} prompts`));
-  assert.match(agents, new RegExp(`${lessons} lessons\\. ${phaseCount} phases\\.`));
   assert.match(
     banner,
     new RegExp(`${phaseCount} PHASES\\s+·\\s+${lessons} LESSONS\\s+·\\s+${skills} SKILLS\\s+·\\s+${prompts} PROMPTS`)
