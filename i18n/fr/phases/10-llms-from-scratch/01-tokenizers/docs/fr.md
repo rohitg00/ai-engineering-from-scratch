@@ -9,7 +9,7 @@
 
 ## Objectifs d'apprentissage
 
-- Implémenter des algorithmes de jetonage BPE, WordPiece et Unigram à partir de zéro et comparer leurs stratégies de fusion
+- Implémenter la tokenization BPE à partir de zéro, écrire la règle de fusion WordPiece comme un exercice, et comparer les deux avec Unigram, qui taille un vocabulaire au lieu de fusionner
 - Expliquez comment la taille du vocabulaire affecte l'efficacité du modèle: trop petit crée de longues séquences, trop grand déchet incrustant des paramètres
 - Analyse des objets de tokenization dans les langues et les codes, en identifiant les endroits où des tokenizers spécifiques se décomposent
 - Utilisez les bibliothèques de jetons et de pièces de phrase pour symboliser le texte et inspecter les identifiants de jetons résultants
