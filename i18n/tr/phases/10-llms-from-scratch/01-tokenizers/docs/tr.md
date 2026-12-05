@@ -9,7 +9,7 @@
 
 ## Öğrenme Hedefleri
 
-- BPE, WordPiece ve Unigram tokenizasyon algoritmaları sıfırdan uygulayın ve birleşme stratejilerini karşılaştırın
+- BPE işaretlemesini sıfırdan uygulayın, WordPiece birleşme kuralını bir egzersiz olarak yazın ve ikisini de birleşme yerine bir kelime birikimini kesen Unigram ile karşılaştırın
 - Sözcüklük boyutunun model verimliliğini nasıl etkilediğini açıklayın: Çok küçük uzun diziler oluşturur, çok büyük atıklar parametreleri yerleştirir
 - Dil ve kodlar arasında tokenizasyon eserlerini analiz ederek belirli tokenizörlerin nerede parçalanıp parçalanmasını belirler
 - Metni simgelemek ve elde edilen simge kimliklerini incelemek için tiktoken ve cümle parça kütüphanelerini kullanın
