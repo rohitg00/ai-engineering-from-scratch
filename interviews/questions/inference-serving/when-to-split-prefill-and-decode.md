@@ -13,7 +13,7 @@ manuals: [vllm-101#s-split-prefill-and-decode, sglang-101#s-prefill-decode-disag
 practice: []
 cheatsheet: []
 related: []
-updated: 2026-11-03
+updated: 2026-12-05
 ---
 
 Your chat users see a smooth stream until someone pastes a long document, and then every stream pauses while the server prefills it. A colleague proposes prefill-decode disaggregation: separate prefill servers and decode servers. When does that split pay, what does it not do, and how would you decide?
@@ -32,7 +32,7 @@ The vLLM documentation says that disaggregated prefill does not raise throughput
 
 ### How the cache moves
 
-In SGLang the gateway starts every exchange. It picks one prefill server and one decode server, adds the bootstrap host and port of the prefill server and a random 63-bit room number, and sends the same request to both. The decode server reserves KV slots and publishes their addresses. The prefill server runs a normal prefill and writes the KV pages straight into those slots, a one-sided RDMA write with the default transfer backend, or over TCP on a cluster without RDMA cards. The decode server sees the transfer finish and adds the request to its running batch. Every transfer moves through bootstrapping, waiting, transferring and success, and any stage can fail. The bootstrap port defaults to 8998, both timeouts to 300 seconds, and the transfer queue count to 4.
+In SGLang the router, `sgl-router`, starts every exchange. It picks one prefill server and one decode server, adds the bootstrap host and port of the prefill server and a random 63-bit room number, and sends the same request to both. The decode server reserves KV slots and publishes their addresses. The prefill server runs a normal prefill and writes the KV pages straight into those slots, a one-sided RDMA write with the default transfer backend, or over TCP on a cluster without RDMA cards. The decode server sees the transfer finish and adds the request to its running batch. Every transfer moves through bootstrapping, waiting, transferring and success, and any stage can fail. The bootstrap port defaults to 8998, both timeouts to 300 seconds, and the transfer queue count to 4.
 
 In vLLM each server gets a KV connector and a role, `kv_producer` or `kv_consumer`, and the common connector needs a library that the wheel does not install, pinned at 1.4.1. A router sends each request to the prefill server first, reads the transfer parameters from its response, and sends the request to the decode server with them. If a transfer fails, the default policy fails the request; `kv_load_failure_policy` set to `recompute` computes the prompt again on the decode server instead.
 
@@ -41,7 +41,7 @@ Never send a request straight to a role server. The scheduler asserts that a boo
 ### The order to decide
 
 1. Measure TTFT and inter-token latency on one server with a benchmark that mixes long and short prompts.
-2. Add data-parallel copies behind a gateway, and measure again.
+2. Add data-parallel copies behind a router, and measure again.
 3. Split only when the inter-token tail still rises when long prompts arrive, and compare the split with the same GPUs as plain servers at your real load.
 
 ### Size the two sides

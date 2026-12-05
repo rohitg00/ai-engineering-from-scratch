@@ -13,7 +13,7 @@ manuals: [sglang-101#s-tp-size-dp-size-and-attn-dp-size, sglang-101#s-kv-bytes-p
 practice: []
 cheatsheet: []
 related: []
-updated: 2026-11-03
+updated: 2026-12-05
 ---
 
 A teammate serves a model that uses latent attention (MLA) on eight GPUs with `--tp-size 8` and asks why the server holds so few KV tokens on 640 GB of memory. Explain how a tensor-parallel split treats that cache, what the attention-group mode changes, and what it changes without a flag of its own.
@@ -32,7 +32,7 @@ The model world is the set of GPUs that hold one copy of the model, and SGLang b
 
 Data parallelism with `--dp-size` means several complete copies of the model, each with its own requests and KV cache, behind a controller that sends each request to one copy, round robin by default. Attention data parallelism with `--attn-dp-size` means that inside one tensor group the attention layers run data parallel while the feed-forward or expert layers stay split across all GPUs; `--attn-dp-size 4` with `--tp-size 8` gives four attention groups of two GPUs each.
 
-Before v0.5.22 one flag carried both meanings: `--dp-size` counted copies unless `--enable-dp-attention` was set, when it counted attention groups. The change merged on 2026-09-30 gave the reason in one sentence: the flag meant two different things and every reader had to look at both flags to know which. At the pinned version `--dp-size 8 --enable-dp-attention` is rewritten to `--attn-dp-size 8 --dp-size 1` with a deprecation warning, `--dp-size 2 --attn-dp-size 4` raises an error because copies combined with attention groups are not supported, and a code comment says to remove the old flag after 2026-12-31. Many recipes on the web still use the old spelling.
+Before v0.5.22 one flag carried both meanings: `--dp-size` counted copies unless `--enable-dp-attention` was set, when it counted attention groups. The change merged on 2026-09-30 gave the reason in one sentence: the flag meant two different things and every reader had to look at both flags to know which. At v0.5.22 `--dp-size 8 --enable-dp-attention` was rewritten to `--attn-dp-size 8 --dp-size 1` with a deprecation warning, and `--dp-size 2 --attn-dp-size 4` raised an error because copies combined with attention groups were not supported. SGLang 1.0 removed `--enable-dp-attention`, so a launch that still passes it stops at startup with an error that names `--attn-dp-size`. Many recipes on the web still use the old spelling, so rewrite them before you run them.
 
 ### Why attention gets its own mode
 
