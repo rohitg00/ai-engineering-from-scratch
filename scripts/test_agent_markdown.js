@@ -150,6 +150,13 @@ test('table cells escape pipes inside inline code so a pipeline stays in one col
   assert.equal(parity(table, htmlToMarkdown(table).body).share, 0);
 });
 
+test('block children of an inline wrapper stay apart and code keeps its blank lines', () => {
+  const card = htmlToMarkdown('<main><div><a href="/x"><h3>Alpha heading</h3><p>Beta text</p></a></div></main>').body;
+  assert.equal(card, `[Alpha heading Beta text](${ORIGIN}/x)`);
+  const code = htmlToMarkdown('<main><pre data-lang="python">message = """alpha\n\n\nomega"""</pre></main>').body;
+  assert.equal(code, '```python\nmessage = """alpha\n\n\nomega"""\n```');
+});
+
 test('landscape and release listings are filled in before the page becomes Markdown', () => {
   const landscape = fs.readFileSync(path.join(SITE, 'landscape.html'), 'utf8');
   const data = {
