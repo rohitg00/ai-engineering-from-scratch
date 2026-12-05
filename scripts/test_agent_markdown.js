@@ -249,6 +249,14 @@ test('lesson and certification handlers answer .md URLs with noindex and the HTM
   assert.equal(served.length, original.length);
   served.forEach((line, at) => assert.ok(line === original[at] || original[at].includes(']('), `line ${at + 1} of the lesson source changed`));
   assert.doesNotMatch(suffix.body, /\]\((?:\.\.?\/|code\/|outputs\/)/);
+  const assets = lesson.loadProductionAssets();
+  const fork = { ...entry, sourceUrl: `https://github.com/fork-owner/fork-repo/tree/abc1234/${entry.path}` };
+  const forked = lesson.createHandler({ loadAssets: () => ({ ...assets, manifest: { ...assets.manifest, lessons: { ...assets.manifest.lessons, [entry.path]: fork } }, readMarkdown: () => '# T\n\nRun [the code](../code/main.py) and see ![the figure](../assets/plot.svg).\n' }) });
+  const forkedBody = (await call(forked, `${coursePath}.md`)).body;
+  assert.ok(forkedBody.includes(`[the code](https://github.com/fork-owner/fork-repo/blob/abc1234/${entry.path}/code/main.py)`), forkedBody);
+  assert.ok(forkedBody.includes(`![the figure](https://raw.githubusercontent.com/fork-owner/fork-repo/abc1234/${entry.path}/assets/plot.svg)`));
+  const fallback = lesson.createHandler({ loadAssets: () => ({ ...assets, manifest: { ...assets.manifest, lessons: { ...assets.manifest.lessons, [entry.path]: { ...entry, sourceUrl: 'https://example.com/x' } } }, readMarkdown: () => '# T\n\n[code](../code/main.py)\n' }) });
+  assert.ok((await call(fallback, `${coursePath}.md`)).body.includes(`[code](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/${entry.path}/code/main.py)`));
   const query = await call(lesson, `/lesson.md?path=${encodeURIComponent(entry.path)}`);
   assert.equal(query.status, 308);
   assert.equal(query.headers.location, `${coursePath}.md`);

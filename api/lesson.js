@@ -180,8 +180,17 @@ function markdownSuffix(req) {
   return /\.md$/.test(requestPathname(req)) || queryValue(req, 'format') === MARKDOWN_FORMAT;
 }
 
-function absoluteLinks(markdown, lessonPath) {
-  const base = `${SOURCE_BLOB}${lessonPath}/docs/en.md`;
+function sourceBases(entry, lessonPath) {
+  const match = /^https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)\/(?:tree|blob)\/([^?#]+)$/.exec(String(entry.sourceUrl || ''));
+  const location = match ? match[3].replace(/\/+$/, '') : '';
+  const suffix = `/${lessonPath}`;
+  const revision = location.endsWith(suffix) ? location.slice(0, -suffix.length) : '';
+  if (!/^[^/]+(?:\/[^/]+)*$/.test(revision)) return { blob: SOURCE_BLOB, raw: SOURCE_RAW };
+  return { blob: `https://github.com/${match[1]}/${match[2]}/blob/${revision}/`, raw: `https://raw.githubusercontent.com/${match[1]}/${match[2]}/${revision}/` };
+}
+
+function absoluteLinks(markdown, lessonPath, { blob, raw }) {
+  const base = `${blob}${lessonPath}/docs/en.md`;
   let fence = null;
   return markdown.split('\n').map(function (line) {
     const open = /^\s*(`{3,}|~{3,})/.exec(line);
@@ -192,7 +201,7 @@ function absoluteLinks(markdown, lessonPath) {
       if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return match;
       try {
         const url = new URL(target, base).href;
-        return `${image}[${label}](${image ? url.replace(SOURCE_BLOB, SOURCE_RAW) : url}${title})`;
+        return `${image}[${label}](${image ? url.replace(blob, raw) : url}${title})`;
       } catch (_) {
         return match;
       }
@@ -205,9 +214,9 @@ function certificationDisclaimer(entry) {
   return context && context.kind === 'certification' && typeof context.disclaimer === 'string' ? context.disclaimer.trim() : '';
 }
 
-function servedMarkdown(markdown, lessonPath, page, context, disclaimer = '') {
+function servedMarkdown(markdown, entry, lessonPath, page, context, disclaimer = '') {
   const lines = [AGENT_DIRECTIVE_MARKDOWN, '', `${context}${disclaimer ? `. ${disclaimer}` : ''}  `, `Canonical page: ${page.canonical}`];
-  return withMarkdownDirective(absoluteLinks(markdown, lessonPath)).replace(AGENT_DIRECTIVE_MARKDOWN, lines.join('\n'));
+  return withMarkdownDirective(absoluteLinks(markdown, lessonPath, sourceBases(entry, lessonPath))).replace(AGENT_DIRECTIVE_MARKDOWN, lines.join('\n'));
 }
 
 function validLessonPath(value) {
@@ -689,7 +698,7 @@ function createHandler(options) {
           res.setHeader('Vary', 'Accept, Accept-Encoding');
           res.setHeader('Content-Language', servedLang);
           if (suffix) res.setHeader('Link', `<${page.canonical}>; rel="alternate"; type="text/html"`);
-          send(res, method, 200, servedMarkdown(markdown, lessonPath, page, contextLabel(entry.context), certificationDisclaimer(entry)), cacheControl, 'text/markdown');
+          send(res, method, 200, servedMarkdown(markdown, entry, lessonPath, page, contextLabel(entry.context), certificationDisclaimer(entry)), cacheControl, 'text/markdown');
           return;
         }
         if (markdownRequested && (suffix || !quality(accept, 'text/html'))) {
