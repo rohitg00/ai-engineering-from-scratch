@@ -4,12 +4,12 @@
       "stage": "pre",
       "question": "What does the Fourier transform do to a signal?",
       "options": [
-        "Decomposes the signal into sine waves of different frequencies, amplitudes, and phases",
-        "Removes noise from the signal",
-        "Converts the signal from analog to digital",
-        "Compresses the signal to use less storage"
+        "Converts the signal from analog to digital form by sampling and quantizing it",
+        "Removes noise from the signal by filtering out its low-amplitude components",
+        "Compresses the signal so it uses less storage space than the raw samples",
+        "Breaks the signal into sine waves of varying frequency, amplitude, and phase"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "The Fourier transform converts a signal from the time domain to the frequency domain. Each frequency coefficient X[k] tells you the amplitude and phase of a sine wave at frequency k. The signal is re-expressed as a sum of these sine waves."
     },
     {
@@ -28,10 +28,10 @@
       "stage": "post",
       "question": "What does the convolution theorem state?",
       "options": [
-        "Convolution in the time domain equals addition in the frequency domain",
-        "Convolution always increases the length of a signal",
-        "Convolution and correlation are identical operations",
-        "Convolution in the time domain equals pointwise multiplication in the frequency domain"
+        "Convolution in the time domain equals pointwise addition in the frequency domain",
+        "Convolution always increases the length of a signal, so the output is longer",
+        "Convolution and correlation are identical operations, up to a constant scale",
+        "Time-domain convolution equals pointwise multiplication in the frequency domain"
       ],
       "correct": 3,
       "explanation": "The convolution theorem states that convolution in the time domain equals pointwise multiplication in the frequency domain: x * h = IFFT(FFT(x) . FFT(h)). This is why FFT-based convolution is O(N log N) instead of O(N*M) for large kernels."
@@ -40,10 +40,10 @@
       "stage": "post",
       "question": "Why does zero-padding a signal before FFT NOT increase the true frequency resolution?",
       "options": [
-        "Zero-padding interpolates between existing frequency bins but cannot reveal frequency detail absent from the original samples",
-        "Zero-padding introduces noise that cancels the improvement",
-        "Zero-padding only works for power-of-2 signal lengths",
-        "The FFT algorithm ignores zero-padded samples"
+        "Zero-padding interpolates between existing bins; it adds no frequency detail the samples lack",
+        "Zero-padding introduces noise that cancels the gain in resolution it would otherwise give",
+        "Zero-padding only works for power-of-2 signal lengths, so other lengths gain nothing",
+        "The FFT algorithm ignores zero-padded samples, so the spectrum is computed as before"
       ],
       "correct": 0,
       "explanation": "True frequency resolution depends on the observation time T = N/fs. Zero-padding adds more frequency bins (finer grid) but only interpolates the existing spectrum — it gives a smoother-looking result without resolving frequencies closer than 1/T Hz apart."
@@ -52,12 +52,12 @@
       "stage": "post",
       "question": "In the original Transformer's sinusoidal positional encodings, why are different dimension pairs assigned geometrically spaced frequencies?",
       "options": [
-        "It ensures all encoding values are between 0 and 1",
-        "Each frequency provides a different resolution — high frequencies encode fine position, low frequencies encode coarse position, giving each position a unique fingerprint",
-        "Geometric spacing is required by the FFT algorithm",
-        "It reduces the computational cost of attention"
+        "It ensures all encoding values are between 0 and 1, which keeps them on the same scale as embeddings",
+        "Geometric spacing is required by the FFT algorithm that computes the encodings across positions",
+        "High frequencies resolve fine position, low frequencies coarse position, so each position is unique",
+        "It reduces the computational cost of attention by letting distant position pairs be skipped"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "High-frequency dimensions change rapidly with position (fine resolution), while low-frequency dimensions change slowly (coarse resolution). Together, the multi-frequency encoding gives every position a unique pattern — similar to how Fourier coefficients uniquely identify a signal."
     }
   ]

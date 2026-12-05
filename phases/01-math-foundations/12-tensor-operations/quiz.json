@@ -40,22 +40,22 @@
       "stage": "post",
       "question": "In the einsum expression 'bhtd,bhsd->bhts', what happens to the index 'd'?",
       "options": [
-        "It is transposed between the two input tensors",
-        "It is summed over (contracted) because it appears in both inputs but not the output",
-        "It is broadcast across both tensors",
-        "It is kept in the output as a new axis"
+        "It is transposed between the two input tensors before they are multiplied",
+        "It is kept in the output as a new trailing axis of the result tensor",
+        "It is broadcast across both tensors so that their shapes line up",
+        "It is contracted, since it appears in both inputs but not in the output"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "In einsum, any index that appears in the inputs but not the output is summed over. Index 'd' appears in both 'bhtd' and 'bhsd' but not in the output 'bhts', so it is contracted (multiplied and summed)."
     },
     {
       "stage": "post",
       "question": "Why does calling .view() fail on a transposed tensor in PyTorch?",
       "options": [
-        "The tensor is non-contiguous in memory after transpose, and view requires contiguous data",
-        "Transposed tensors have a different data type",
-        "Transpose changes the total number of elements",
-        "View only works on 2D tensors"
+        "The transposed tensor is non-contiguous in memory, and view needs contiguous data",
+        "Transposed tensors switch to a different data type, which view cannot reshape",
+        "Transpose changes the total number of elements, so the view size no longer matches",
+        "View only works on 2D tensors and a transposed tensor has a higher rank"
       ],
       "correct": 0,
       "explanation": "Transpose swaps strides without moving data, making the tensor non-contiguous. The .view() operation requires contiguous memory layout. Use .reshape() or call .contiguous() first."
