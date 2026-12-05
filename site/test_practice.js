@@ -424,14 +424,34 @@ test('the sitemap gives a problem page the date the page shows, counting practic
   assert.doesNotMatch(practiceSitemap(t, { practicePages: [page('/practice/bm25')], practice: built }), /<lastmod>/);
 });
 
-test('the sitemap dates a track page from the collections file and from each member problem', t => {
-  const track = built.tracks.find(item => item.problems.length > 1);
-  const members = track.problems.map(problem => `practice/${problem.id}/meta.json`);
+test('the sitemap dates a track page from the collections file and from what dates each member page', t => {
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'practice', 'pages.json'), 'utf8'));
+  const track = built.tracks.find(item => item.problems.length > 1 && item.problems.some(problem => data[problem.id]));
+  const members = track.problems.map(problem => `practice/${problem.id}`);
   const asked = [];
   const xml = practiceSitemap(t, { practicePages: [page(track.href)], practice: built }, (...paths) => {
     asked.push(paths.flat());
     return paths.flat().includes(members[members.length - 1]) ? '2026-11-20' : '';
   });
-  assert.deepEqual(asked, [['practice/collections.json'].concat(members)]);
+  assert.deepEqual(asked.map(paths => paths.slice().sort()), [['practice/collections.json'].concat(members, 'practice/pages.json').sort()]);
   assert.match(xml, /<lastmod>2026-11-20<\/lastmod>/);
+});
+
+test('the sitemap never dates a track page before one of its problem pages', t => {
+  const latest = (...paths) => paths.flat().map(name => {
+    if (name === 'practice/collections.json') return '2026-09-01';
+    if (name === 'practice/pages.json') return '2026-11-30';
+    if (/^practice\/[^/]+\/meta\.json$/.test(name)) return '2026-09-02';
+    return /^practice\/[^/]+$/.test(name) ? '2026-11-20' : '';
+  }).sort().pop() || '';
+  const dated = practice.buildPractice({ dates: latest });
+  const xml = practiceSitemap(t, { practicePages: dated.pages, practice: dated }, latest);
+  const lastmod = href => (new RegExp(`<loc>https://aiengineeringfromscratch\\.com${href}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(xml) || [])[1];
+  const seen = new Set();
+  for (const track of dated.tracks) {
+    const newest = track.problems.map(problem => lastmod(problem.href)).sort().pop();
+    assert.equal(lastmod(track.href), newest, track.id);
+    seen.add(newest);
+  }
+  assert.deepEqual(Array.from(seen).sort(), ['2026-11-20', '2026-11-30'], 'one track has a problem with page data and one has none');
 });

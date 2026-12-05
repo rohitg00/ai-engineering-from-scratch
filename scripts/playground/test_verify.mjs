@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { PYODIDE_VERSION, REPO_ROOT } from './node-runtime.mjs';
-import { COMPAT, classify, differences, format, roundSeconds, runPayload, verify } from './verify.mjs';
+import { COMPAT, classify, differences, format, retryTimeouts, roundSeconds, runPayload, summary, verify } from './verify.mjs';
 
 const require = createRequire(import.meta.url);
 const { buildMap, runFiles, supportHash } = require('../../site/build-playground.js');
@@ -118,6 +118,77 @@ test('classify maps run results to reasons', () => {
   assert.equal(classify(item, error('LoadError', 'offline')).load, true);
   assert.deepEqual(classify({ ...item, files: ['main.ts'] }).entry, { status: 'skip', reason: 'no-python' });
   assert.deepEqual(classify({ ...item, files: ['a.py', 'b.py'], entry: '' }).entry, { status: 'skip', reason: 'no-entry' });
+});
+
+test('a check reruns a lesson recorded as ok alone before it counts a timeout', async () => {
+  const ok = { entry: { entry: 'main.py', status: 'ok' } };
+  const slow = seconds => ({ entry: { entry: 'main.py', status: 'error', reason: 'timeout' }, detail: 'ran for ' + seconds + ' s here, too close to the 120 s limit of the browser' });
+  const broken = { entry: { entry: 'main.py', status: 'error', reason: 'error' }, detail: 'ValueError: lesson bug' };
+  const recorded = { pyodide: '1', lessons: {
+    'p/busy-runner': { entry: 'main.py', status: 'ok', seconds: 60 },
+    'p/really-slow': { entry: 'main.py', status: 'ok', seconds: 60 },
+    'p/known-slow': { entry: 'main.py', status: 'error', reason: 'timeout' },
+    'p/broken': { entry: 'main.py', status: 'ok' },
+    'p/fine': { entry: 'main.py', status: 'ok' },
+  } };
+  const runnable = Object.keys(recorded.lessons).concat('p/new-and-slow').map(lesson => ({ lesson }));
+  const pooled = () => new Map([['p/busy-runner', slow(131)], ['p/really-slow', slow(142)], ['p/known-slow', slow(200)], ['p/broken', broken], ['p/fine', ok], ['p/new-and-slow', slow(129)]]);
+  const alone = { 'p/busy-runner': ok, 'p/really-slow': slow(140) };
+  const recordedOk = lesson => (recorded.lessons[lesson] || {}).status === 'ok';
+  const compatOf = outcomes => ({ pyodide: '1', lessons: Object.fromEntries(Array.from(outcomes, ([lesson, outcome]) => [lesson, outcome.entry])) });
+  const reportOf = outcomes => Array.from(outcomes, ([lesson, outcome]) => ({ lesson, ...outcome }));
+
+  const first = pooled();
+  assert.deepEqual(differences(recorded, compatOf(first)), ['p/broken', 'p/busy-runner', 'p/new-and-slow', 'p/really-slow'], 'without the rerun a busy runner marks the file stale');
+
+  const outcomes = pooled();
+  const reruns = [];
+  let running = 0;
+  await retryTimeouts(runnable, outcomes, recordedOk, async item => {
+    assert.equal(running++, 0, 'reruns go one at a time, outside the pool');
+    reruns.push(item.lesson);
+    await new Promise(resolve => setTimeout(resolve, 1));
+    running--;
+    return alone[item.lesson];
+  });
+  assert.deepEqual(reruns, ['p/busy-runner', 'p/really-slow'], 'one rerun each, only for lessons recorded as ok that timed out');
+  assert.deepEqual(outcomes.get('p/busy-runner').entry, ok.entry);
+  assert.equal(outcomes.get('p/really-slow').entry.reason, 'timeout', 'a second timeout counts');
+  assert.deepEqual(differences(recorded, compatOf(outcomes)), ['p/broken', 'p/new-and-slow', 'p/really-slow']);
+  for (const lesson of ['p/known-slow', 'p/broken', 'p/fine', 'p/new-and-slow']) assert.deepEqual(outcomes.get(lesson), first.get(lesson), lesson);
+
+  const text = summary(reportOf(outcomes));
+  assert.match(text, /\n {2}timeout {2}p\/really-slow {2}ran for 140 s here, too close to the 120 s limit of the browser\n/);
+  assert.match(text, /\nrerun alone after a timeout in the pool: 2\n {2}ok {7}p\/busy-runner {2}first run: ran for 131 s here[^\n]*\n {2}timeout {2}p\/really-slow {2}first run: ran for 142 s here[^\n]*; alone: ran for 140 s here[^\n]*$/);
+  assert.doesNotMatch(summary(reportOf(first)), /rerun alone/);
+
+  const written = pooled();
+  await retryTimeouts(runnable, written, null, async () => { throw new Error('a write never reruns a lesson'); });
+  assert.deepEqual(written, first);
+  assert.equal(compatOf(written).lessons['p/busy-runner'].reason, 'timeout', '--write still records what it measured');
+});
+
+test('verify reruns a recorded lesson that times out and keeps the timeout when it happens twice', { timeout: 180_000 }, async () => {
+  const root = fixtureRoot();
+  const asked = [];
+  const { compat, report } = await verify({ root, only: /0[19]-/, pool: 2, limitMs: 1500, retry: lesson => { asked.push(lesson); return true; } });
+  assert.deepEqual(asked, ['phases/01-fixtures/09-timeout']);
+  assert.equal(compat.lessons['phases/01-fixtures/09-timeout'].reason, 'timeout');
+  assert.deepEqual(compat.lessons['phases/01-fixtures/01-ok'], { entry: 'main.py', status: 'ok' });
+  const row = report.find(item => item.lesson.endsWith('09-timeout'));
+  assert.ok(row.retried);
+  assert.equal(report.find(item => item.lesson.endsWith('01-ok')).retried, undefined);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test('the rerun alone stops at the browser limit, not at the longer check limit', { timeout: 180_000 }, async () => {
+  const root = fixtureRoot();
+  const { compat, report } = await verify({ root, only: /0[19]-/, pool: 2, limitMs: 3000, slowMs: 1500, retry: () => true });
+  const row = report.find(item => item.lesson.endsWith('09-timeout'));
+  assert.match(row.retried, /ran for more than 3 seconds/, 'the pooled run gets the check limit');
+  assert.match(row.detail, /ran for more than 1\.5 seconds/, 'the rerun gets the browser limit');
+  assert.deepEqual(compat.lessons['phases/01-fixtures/01-ok'], { entry: 'main.py', status: 'ok' }, 'a lesson inside the browser limit still passes');
+  fs.rmSync(root, { recursive: true, force: true });
 });
 
 test('verify classifies fixture lessons in one pass', { timeout: 180_000 }, async () => {

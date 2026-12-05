@@ -2,7 +2,7 @@
 id: frontier-safety-frameworks
 title: Frontier Safety Frameworks and External Evals
 code: FS
-subtitle: RSP v3.0, PF v2 and FSF v3 side by side, plus METR horizons, WMDP, CAIS, CAISI and the 2025 dual-use evidence.
+subtitle: RSP v3.0, PF v2 and FSF v3 side by side, plus METR horizons, WMDP, CAIS, CAISSI and the 2025 dual-use evidence.
 hue: 350
 sources: phases/15-autonomous-systems/19-anthropic-rsp, phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf, phases/15-autonomous-systems/21-metr-external-evaluation, phases/15-autonomous-systems/22-cais-caisi-societal-risk, phases/18-ethics-safety-alignment/17-wmdp-dual-use-evaluation, phases/18-ethics-safety-alignment/18-frontier-safety-frameworks-rsp-pf-fsf, phases/18-ethics-safety-alignment/30-dual-use-risk-cyber-bio-chem-nuclear
 source_hash: 5ea1af55b3c4a341
@@ -48,7 +48,7 @@ from: phases/15-autonomous-systems/19-anthropic-rsp/docs/en.md, phases/15-autono
 - **Use FSF v3 when**: you check a per-domain CCL or deceptive alignment monitoring.
 - **Use a METR horizon when**: you need an external capability number. It is an upper bound.
 - **Use WMDP when**: you need a dual-use proxy that does not elicit harmful output.
-- **Use CAISI reports when**: you need unclassified evals on cyber, bio and chemical risks.
+- **Use CAISSI reports when**: you need unclassified evals on cyber, bio and chemical risks.
 - **Use the CAIS four risks when**: you tag a deployment for societal-scale risk.
 
 ## Numbers to know
@@ -74,7 +74,7 @@ from: phases/18-ethics-safety-alignment/18-frontier-safety-frameworks-rsp-pf-fsf
 - **CAIS four risks**: malicious use, AI races, organizational risks, rogue AIs.
 - **Organizational levers**: safety culture, audits, multi-layered defenses, information security.
 - **Yellow zone**: proximate enabling knowledge, not a synthesis recipe.
-- **CAIS vs CAISI**: a non-profit vs a center in NIST. Check for nist.gov in the URL.
+- **CAIS vs CAISSI**: a non-profit vs a center in NIST, called CAISI until 2026. Check for nist.gov in the URL.
 
 ## Dual-use picture by domain
 type: comparison

@@ -27,7 +27,7 @@ Abbreviations: A19 = phases/15-autonomous-systems/19-anthropic-rsp, A20 = .../20
 - FSF CCLs per domain and deceptive alignment monitoring: A20/d:33, 35
 - METR external number, upper bound: A21/d:3, 64
 - WMDP measures capability without eliciting harmful behaviour: E17/d:32
-- CAISI unclassified evaluations on cyber, bio, chemical-weapons risks: A22/d:53
+- CAISSI unclassified evaluations on cyber, bio, chemical-weapons risks: A22/d:53
 - CAIS four-risk tags for a deployment: A22/d:86
 
 ## Numbers to know (concepts, 8)
@@ -47,7 +47,7 @@ Abbreviations: A19 = phases/15-autonomous-systems/19-anthropic-rsp, A20 = .../20
 - four risks: A22/d:31-34, 110
 - organizational levers: A22/d:44-47
 - yellow zone: E17/d:25, 99
-- CAIS non-profit, CAISI within NIST, check nist.gov: A22/d:14, 51, 54
+- CAIS non-profit, CAISSI within NIST, check nist.gov: A22/d:14, 51, 54
 
 ## Dual-use picture by domain (comparison, 4 rows)
 - 2024 states: E30/c:15, 22, 29, 36, E30/d:68-71

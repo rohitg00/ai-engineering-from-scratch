@@ -79,7 +79,7 @@ def evaluate(node):
 def calculator(expression):
     if len(expression) > 100:
         raise ValueError("expression is too long")
-    return str(round(evaluate(ast.parse(expression, mode="eval").body), 2))
+    return str(evaluate(ast.parse(expression, mode="eval").body))
 
 
 TOOLS = {
@@ -147,7 +147,7 @@ To make it a real agent, replace `scripted_model` with a function that sends `me
 
 2. **Write the loop.** Five parts: a message list that grows, a tool registry, a stop condition, a turn budget and a formatter that turns every tool result, including errors, into text the model can read. Lesson: [The Agent Loop: Observe, Think, Act](/learn/agent-engineering/the-agent-loop) (~60 minutes).
 
-3. **Design the tools.** Give each tool a clear name, a description that says when to use it, and typed parameters. Split tools into read-only ones, which are safe to call freely, and consequential ones that change state, spend money or touch user data, which need a gate. Lessons: [The Tool Interface](/learn/tools-and-protocols/the-tool-interface) (~45 minutes), [Tool Schema Design](/learn/tools-and-protocols/tool-schema-design) (~45 minutes) and [Tool Use and Function Calling](/learn/agent-engineering/tool-use-and-function-calling) (~60 minutes).
+3. **Design the tools.** Give each tool a clear name, a description that says when to use it, and typed parameters. Split tools into read-only ones and consequential ones that change state, spend money or touch user data, which need a gate. A read-only label is not enough to call a tool freely: a read can expose private records or send query text to an outside system, so check authorization and where the data goes first. Lessons: [The Tool Interface](/learn/tools-and-protocols/the-tool-interface) (~45 minutes), [Tool Schema Design](/learn/tools-and-protocols/tool-schema-design) (~45 minutes) and [Tool Use and Function Calling](/learn/agent-engineering/tool-use-and-function-calling) (~60 minutes).
 
 4. **Connect a real model.** Providers share the same loop but differ in field names and in how tool calls and results are matched. Learn the differences once so your agent is not tied to one provider. Lesson: [Function Calling Deep Dive: OpenAI, Anthropic, Gemini](/learn/tools-and-protocols/function-calling-deep-dive) (~75 minutes).
 

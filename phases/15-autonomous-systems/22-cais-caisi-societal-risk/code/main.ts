@@ -1,4 +1,4 @@
-// Lesson: CAIS, CAISI, and Societal-Scale Risk (phase 15 / lesson 22)
+// Lesson: CAIS, CAISSI (formerly CAISI), and Societal-Scale Risk (phase 15 / lesson 22)
 // TypeScript port of code/main.py. Node standard library only.
 // Source: phases/15-autonomous-systems/22-cais-caisi-societal-risk/docs/en.md
 // Run: npx tsx phases/15-autonomous-systems/22-cais-caisi-societal-risk/code/main.ts
@@ -23,7 +23,7 @@ const MITIGATIONS: Record<string, string[]> = {
   ai_races: [
     "scaling policy with standing Risk Reports (Lessons 19, 20)",
     "public Frontier Safety Roadmap with declared cadence",
-    "external capability evaluation by METR / CAISI (Lesson 21)",
+    "external capability evaluation by METR / CAISSI (Lesson 21)",
   ],
   organizational_risks: [
     "internal safety culture; escalation paths without career cost",

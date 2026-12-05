@@ -444,7 +444,8 @@ function buildPractice({ root = REPO_ROOT, siteDir = __dirname, dates = () => ''
   if (unknown.length) throw new Error(`${SOURCE_DIR}/${PAGE_DATA} names problems that do not exist: ${unknown.join(', ')}`);
   for (const problem of built.problems) {
     problem.page = pageData[problem.id] || {};
-    problem.updated = dates(`${SOURCE_DIR}/${problem.id}`, pageData[problem.id] ? `${SOURCE_DIR}/${PAGE_DATA}` : '');
+    problem.sources = [`${SOURCE_DIR}/${problem.id}`].concat(pageData[problem.id] ? [`${SOURCE_DIR}/${PAGE_DATA}`] : []);
+    problem.updated = dates(...problem.sources);
   }
   const harness = read(path.join(root, SOURCE_DIR, '_harness', 'practice_check.py'));
   built.harness = harness;

@@ -21,10 +21,10 @@
         "By disabling KV cache entirely",
         "By holding the full prompt in CPU RAM",
         "By compressing weights to INT4",
-        "By allocating KV cache in fixed-size blocks (default 16 tokens) referenced through a per-sequence block table"
+        "By allocating KV cache in fixed-size blocks (default 64 tokens) referenced through a per-sequence block table"
       ],
       "correct": 3,
-      "explanation": ""
+      "explanation": "vLLM v0.34.0 allocates 64-token blocks by default, or 16-token blocks with the ROCm ROCM_ATTN backend. A sequence takes another block when the tokens it is about to compute, plus any speculative-decoding lookahead tokens, no longer fit in the blocks it holds."
     },
     {
       "stage": "check",

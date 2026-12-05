@@ -155,8 +155,8 @@ from: phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea/
 | Factor | EU | US | UK | Korea |
 |---|---|---|---|---|
 | Posture | Strict, risk-tiered | Innovation-favouring | Narrow security focus | MSIT-led |
-| Body | AI Office | CAISI under NIST | AI Security Institute | AISI under MSIT |
-| Key date | In force Aug 2024 | Renamed Jun 2025 | Renamed Feb 2025 | Effective Jan 2026 |
+| Body | AI Office | CAISSI under NIST | AI Security Institute | AISI under MSIT |
+| Key date | In force Aug 2024 | Renamed Jun 2025, 2026 | Renamed Feb 2025 | Effective Jan 2026 |
 | Core duty | Risk tiers, logging | Standards support | Frontier security | Local representative |
 
 ## Troubleshooting

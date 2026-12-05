@@ -35,6 +35,8 @@ OPTIONAL_DEPS = {
 
 MISSING_MODULE = re.compile(r"No module named '([\w.]+)'")
 IMPORT_LINE = re.compile(r"^\s*(?:import|from)\s+([\w.]+)", re.MULTILINE)
+FAILED_TEST = re.compile(r"^(?:FAIL|ERROR): (.+)$", re.MULTILINE)
+TAIL_LINES = 60
 
 
 def missing_optional_dep(lesson: Path) -> str | None:
@@ -86,6 +88,27 @@ def classify(output: str) -> tuple[str, str]:
     return "fail", ""
 
 
+def as_text(output: str | bytes | None) -> str:
+    if isinstance(output, bytes):
+        return output.decode("utf-8", errors="replace")
+    return output or ""
+
+
+def failure_detail(stdout: str, stderr: str, limit: int = TAIL_LINES) -> list[str]:
+    output = f"{stdout.rstrip()}\n{stderr.rstrip()}".strip()
+    lines = output.splitlines()
+    detail = [f"failed test: {name}" for name in FAILED_TEST.findall(stderr)]
+    if len(lines) > limit:
+        detail.append(f"last {limit} of {len(lines)} output lines:")
+    return detail + lines[-limit:]
+
+
+def show(head: str, detail: list[str], indent: str) -> None:
+    print(head)
+    for line in detail:
+        print(f"{indent}{line}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--timeout", type=int, default=120)
@@ -107,9 +130,11 @@ def main() -> int:
                 text=True,
                 timeout=args.timeout,
             )
-        except subprocess.TimeoutExpired:
-            failed.append((label, f"timed out after {args.timeout}s"))
-            print(f"FAIL {label}: timed out after {args.timeout}s")
+        except subprocess.TimeoutExpired as error:
+            reason = f"timed out after {args.timeout}s"
+            detail = failure_detail(as_text(error.stdout), as_text(error.stderr))
+            failed.append((label, reason, detail))
+            show(f"FAIL {label}: {reason}", detail, "    ")
             continue
         if proc.returncode == 0:
             passed.append(label)
@@ -121,14 +146,15 @@ def main() -> int:
             print(f"SKIP {label}: {reason}")
         else:
             tail = (proc.stderr.strip() or proc.stdout.strip()).splitlines()[-1:] or [""]
-            failed.append((label, tail[0]))
-            print(f"FAIL {label}: {tail[0]}")
+            detail = failure_detail(proc.stdout, proc.stderr)
+            failed.append((label, tail[0], detail))
+            show(f"FAIL {label}: {tail[0]}", detail, "    ")
 
     print(f"\n{len(passed)} passed, {len(skipped)} skipped, {len(failed)} failed")
     if failed:
         print("\nFailures:")
-        for label, reason in failed:
-            print(f"  {label}: {reason}")
+        for label, reason, detail in failed:
+            show(f"  {label}: {reason}", detail, "      ")
         return 1
     return 0
 

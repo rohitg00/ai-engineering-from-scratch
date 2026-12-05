@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const { once } = require('node:events');
+const { spawnSync } = require('node:child_process');
 const compare = require('./build-compare');
 const code = require('./lib/code');
 const config = require('../vercel.json');
@@ -437,4 +438,36 @@ test('routes serve the new pages without colliding with existing ones', async t 
   const guides = await fetch(`${base}/guides`, { redirect: 'manual' });
   assert.equal(guides.status, 308);
   assert.equal(guides.headers.get('location'), '/blogs');
+});
+
+test('the calculator examples print what their pages show, report tool errors and keep precision', { skip: spawnSync('python3', ['--version']).status !== 0 }, () => {
+  const example = function (file) {
+    const text = fs.readFileSync(path.join(ROOT, 'compare', file), 'utf8');
+    const match = /```python\n((?:(?!```)[\s\S])*?def calculator\((?:(?!```)[\s\S])*?)```\n\n```text\n([\s\S]*?)```/.exec(text);
+    assert.ok(match, file);
+    return { source: match[1], shown: match[2] };
+  };
+  const run = function (source) {
+    const result = spawnSync('python3', ['-I', '-c', source], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  const swap = function (source, from, to) {
+    assert.equal(source.split(from).length, 2, from);
+    return source.replace(from, to);
+  };
+  const loop = example('agentic-ai-vs-generative-ai.md');
+  const agent = example('guides/how-to-build-an-ai-agent.md');
+  assert.equal(run(loop.source), loop.shown);
+  assert.equal(run(agent.source), agent.shown);
+
+  assert.equal(run(swap(loop.source, '"1200 * 0.15"', '"2 ** 3"')), [
+    'calculator(2 ** 3) -> error: ValueError: only numbers, + - * / and parentheses are allowed',
+    'I could not work out the price. The calculator said error: ValueError: only numbers, + - * / and parentheses are allowed',
+    '',
+  ].join('\n'), 'a rejected call reaches the model, which reports the failure instead of a price');
+  assert.match(run(swap(agent.source, '"(1200 - 1000) / 1000 * 100"', '"2 ** 3"')), /\n {5}tool: error: ValueError: only numbers, \+ - \* \/ and parentheses are allowed\n/);
+
+  assert.match(run(swap(agent.source, '"(1200 - 1000) / 1000 * 100"', '"1 / 1000"')), /\n {5}tool: 0\.001\n/);
+  assert.equal(run(swap(loop.source, '"1200 * 0.15"', '"1 / 1000"')).split('\n')[0], 'calculator(1 / 1000) -> 0.001');
 });

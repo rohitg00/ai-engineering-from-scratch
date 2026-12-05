@@ -167,7 +167,16 @@ export function classify(item, result = null, stderr = '', slowMs = SLOW_MS) {
   return { entry: { ...base, status: 'error', reason: 'error' }, detail };
 }
 
-export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs = RUN_LIMIT_MS, slowMs = SLOW_MS, onProgress = () => {} } = {}) {
+export async function retryTimeouts(runnable, outcomes, recordedOk, runAlone) {
+  if (!recordedOk) return;
+  for (const item of runnable) {
+    const first = outcomes.get(item.lesson);
+    if (!first || first.entry.reason !== 'timeout' || !recordedOk(item.lesson)) continue;
+    outcomes.set(item.lesson, { ...(await runAlone(item)), retried: first.detail || 'timeout' });
+  }
+}
+
+export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs = RUN_LIMIT_MS, slowMs = SLOW_MS, retry = null, onProgress = () => {} } = {}) {
   const items = inventory(root, only);
   const runnable = items.filter(item => item.entry && !item.over);
   const scanner = createNodeRuntime();
@@ -178,22 +187,33 @@ export async function verify({ root = REPO_ROOT, only = null, pool = 4, limitMs 
   }
   scanner.dispose();
   const outcomes = new Map();
+  const runItem = async (runtime, item, limit = limitMs) => {
+    let stderr = '';
+    const result = await runtime.run(
+      { lessonPath: item.lesson, files: item.payload, entry: item.entry },
+      { limitMs: limit, outputLimit: 200_000, onOutput: (stream, text) => { if (stream === 'stderr') stderr = (stderr + text).slice(-4000); } },
+    );
+    return classify(item, result, stderr, slowMs);
+  };
   let next = 0;
   const workers = Array.from({ length: Math.min(pool, runnable.length) }, async () => {
     const runtime = createNodeRuntime();
     while (next < runnable.length) {
       const item = runnable[next++];
-      let stderr = '';
-      const result = await runtime.run(
-        { lessonPath: item.lesson, files: item.payload, entry: item.entry },
-        { limitMs, outputLimit: 200_000, onOutput: (stream, text) => { if (stream === 'stderr') stderr = (stderr + text).slice(-4000); } },
-      );
-      outcomes.set(item.lesson, classify(item, result, stderr, slowMs));
+      outcomes.set(item.lesson, await runItem(runtime, item));
       onProgress(outcomes.size, runnable.length, item.lesson);
     }
     runtime.dispose();
   });
   await Promise.all(workers);
+  await retryTimeouts(runnable, outcomes, retry, async item => {
+    const runtime = createNodeRuntime();
+    try {
+      return await runItem(runtime, item, Math.min(limitMs, slowMs));
+    } finally {
+      runtime.dispose();
+    }
+  });
   const lessons = {};
   const report = [];
   for (const item of items) {
@@ -230,7 +250,7 @@ export function differences(previous, next, only = null) {
   return changed;
 }
 
-function summary(report) {
+export function summary(report) {
   const counts = {};
   for (const row of report) {
     const key = row.entry.reason || row.entry.status;
@@ -242,6 +262,11 @@ function summary(report) {
     if (row.entry.status === 'ok' || row.entry.reason === 'packages' || !row.entry.entry) continue;
     lines.push('  ' + row.entry.reason.padEnd(9) + row.lesson + '  ' + (row.detail || ''));
   }
+  const retried = report.filter(row => row.retried);
+  if (retried.length) lines.push('rerun alone after a timeout in the pool: ' + retried.length);
+  for (const row of retried) {
+    lines.push('  ' + (row.entry.reason || row.entry.status).padEnd(9) + row.lesson + '  first run: ' + row.retried + (row.entry.status === 'ok' ? '' : '; alone: ' + (row.detail || row.entry.reason)));
+  }
   return lines.join('\n');
 }
 
@@ -251,8 +276,10 @@ async function main() {
   if (!(typeof WebAssembly === 'object' && 'Suspending' in WebAssembly)) throw new Error('This Node.js cannot switch WebAssembly stacks, so asyncio lessons would fail here and pass in Chrome. Use Node.js 24 or later.');
   const started = Date.now();
   const checkOnly = options.check && !options.write;
+  const previous = fs.existsSync(options.out) ? JSON.parse(fs.readFileSync(options.out, 'utf8')) : null;
   const { compat, report } = await verify({
     ...options,
+    retry: checkOnly && previous ? lesson => (previous.lessons[lesson] || {}).status === 'ok' : null,
     limitMs: options.limitMs || (checkOnly ? CHECK_LIMIT_MS : RUN_LIMIT_MS),
     slowMs: checkOnly ? RUN_LIMIT_MS : SLOW_MS,
     onProgress: (done, total) => {
@@ -263,7 +290,6 @@ async function main() {
   console.log(summary(report));
   console.log('verified ' + report.length + ' lessons in ' + Math.round((Date.now() - started) / 1000) + ' s with pyodide ' + PYODIDE_VERSION);
   if (report.some(row => row.load)) throw new Error(LOAD_FAILED);
-  const previous = fs.existsSync(options.out) ? JSON.parse(fs.readFileSync(options.out, 'utf8')) : null;
   const next = merge(previous, compat, options.only);
   if (options.write) {
     fs.writeFileSync(options.out, format(next));

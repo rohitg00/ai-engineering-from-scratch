@@ -2421,7 +2421,7 @@ function hubPageSources(kind, page, hubs) {
     if (id === 'index') return ['practice'];
     if (!id.startsWith('tracks/')) return [`practice/${id}`];
     const track = ((hubs.practice && hubs.practice.tracks) || []).find(item => `tracks/${item.id}` === id);
-    return ['practice/collections.json'].concat(track ? track.problems.map(problem => `practice/${problem.id}/meta.json`) : []);
+    return Array.from(new Set(['practice/collections.json'].concat(track ? track.problems.flatMap(problem => problem.sources) : [])));
   }
   if (kind === 'interviews') {
     if (id === 'index') return ['interviews'];
