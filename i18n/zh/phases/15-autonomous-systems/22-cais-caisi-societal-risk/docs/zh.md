@@ -1,6 +1,6 @@
-#  CAIS,CAISI和社会规模风险
+#  CAIS,CAISSI (前是CAISI) 和社会规模风险
 
-> CAISI是AI标准和创新中心,这是美国NIST内部的一家政府中心,与AI实验室和非分类能力评估进行自愿协议. 它经常与CAIS混,这是AI安全中心,一个非营利组织,研究社会规模AI风险. 这一课将两者分开,并绘制每个人的工作. 智能安全中心 (CAIS,旧金山,由亨德里克斯和张创立于2022年) 发布了四大风险框架:恶意使用,人工智能竞赛,组织风险,恶意AI以及5月2023年5月数百名教授和公司领导人签署的灭绝风险声明. 2026年,CAIS发布了: AI 仪表板用于边界模型评估,远程劳动指数 (含规模 AI),超级情报战略论文,AI 边界新闻稿. 独立的实体:NIST人工智能标准和创新中心 (CAISI) 美国政府面临的自愿协议和非分类能力评估,专注于网络,生物和化学武器风险. 据CAIS称,组织风险是四个顶级风险之一:安全文化,严格审计,多层次防御和信息安全是基本的,但经常与部署速度相比交易. 如果签署了加州SB-53,将是美国第一个国家级的灾难风险监管.
+> CAISSI是美国超级智能发展创新和标准中心,这是美国NIST内部的一个政府中心,与人工智能实验室进行自愿协议和非分类能力评估. 它被称为CAISI,AI标准和创新中心,直到2026年NIST重新命名. 它经常与CAIS混,这是AI安全中心,一个非营利组织,研究社会规模AI风险. 这一课将两者分开,并绘制每个人的工作. 智能安全中心 (CAIS,旧金山,由亨德里克斯和张创立于2022年) 发布了四大风险框架:恶意使用,人工智能竞赛,组织风险,恶意AI以及5月2023年5月数百名教授和公司领导人签署的灭绝风险声明. 2026年,CAIS发布了: AI 仪表板用于边界模型评估,远程劳动指数 (含规模 AI),超级情报战略论文,AI 边界新闻稿. 独立的实体:NIST推进创新和超级情报标准中心 (CAISSI,以前是CAISI) 美国政府面临的自愿协议和非分类能力评估,专注于网络,生物和化学武器风险. 据CAIS称,组织风险是四个顶级风险之一:安全文化,严格审计,多层次防御和信息安全是基本的,但经常与部署速度相比交易. 如果签署了加州SB-53,将是美国第一个国家级的灾难风险监管.
 
 **Type:** Learn
 **Languages:** Python (stdlib, four-risk inventory and mitigation matcher), TypeScript
@@ -11,7 +11,7 @@
 
 课程19和20涵盖实验室内部扩展政策.课程21涵盖独立能力评估.本课程涵盖第三个观点:民间社会和政府组织塑造了公共讨论和监管基础,以应对灾难性人工智能风险.
 
-美国人工智能研究中心 (CAIS) 是美国政府的中心,与实验室和非分类能力评估进行自愿协议.名称是语;任务并不重叠.实践者应该知道这两件事.
+美国科学研究中心 (CAIS) 是美国政府的中心,与实验室和非分类能力评估进行自愿协议.名称是语;任务并不重叠.实践者应该知道这两件事.
 
 实际内容:CAIS的四大风险框架是文献中最广泛引用的社会规模风险分类. 安全文化和组织风险是其中之一, 如果签署,SB-53 (加利福尼亚州) 将是美国第一个国家级灾难风险法规;该法案的框架问题是因为国家级法规历史上在美国技术政策中引领了联邦行动.
 
@@ -46,14 +46,14 @@
 - **Multi-layered defenses**没有单层足够 (第15阶段的主题).
 - **Information security**模型重量泄漏,评估数据泄漏,监控绕行技术泄漏.
 
-### 凯西人工智能标准和创新中心
+### 凯西创新中心 促进超级智能创新和标准
 
-- 在NIST内部运营.
+- 在NIST内部运营.直到2026年,NIST在执行命令14434 (9月29日2026年) 下采用了"超级智能"术语.
 - 经营与边境实验室的自愿协议.
 - 发表了非分类能力评估,专注于网络,生物和化学武器风险.
 - 截然不同于CAIS;缩写相撞;查看URL (nist.gov) 确认您正在阅读的.
 
-考察人员的职责是对METR私人实验室工作的公众,面向政府的对应 (课 21).CAISI报告是非机密的;METR报告通常是NDA门的.读两者中的实践者就能更全面地了解.
+考察人员的职责是对METR私人实验室的公众,政府面对的对应 (课 21).CAISSI报告是非机密的;METR报告通常是NDA门的.读两者中的实践者就能更全面地了解.
 
 ### 卡利福尼亚州SB-53
 
@@ -72,7 +72,7 @@
 - 实验室的规模化政策 (课时19,20).
 - 外部评估人员进行测量 (课 21).
 - 公民社会追踪和宣传 (CAIS).
-- 政府运行自愿计划和基准规范 (CAISI,SB-53).
+- 政府运行自愿计划和基准规范 (CAISSI,SB-53).
 - 实践者构建多层控制器 (课程1018).
 
 这是阶段的最后结论:每一个前课都是一个层的堆,其完整性比任何单层的强度更重要.
@@ -106,7 +106,7 @@ a5-four-risks
 | Term | What people say | What it actually means |
 |---|---|---|
 | CAIS | "Center for AI Safety" | Non-profit; four-risk framework; 2023 extinction statement |
-| CAISI | "US government AI safety" | NIST Center; voluntary agreements; unclassified evals |
+| CAISSI | "US government AI safety" | NIST Center, called CAISI until 2026; voluntary agreements; unclassified evals |
 | Four-risk framework | "CAIS's taxonomy" | malicious use, AI races, organizational risks, rogue AIs |
 | Malicious use | "Bad actor uses AI" | Bioweapons, disinformation, cyberattacks |
 | AI races | "Competitive pressure" | Labs/companies/nations push deployment past safety |
@@ -119,5 +119,5 @@ a5-four-risks
 - [Center for AI Safety](https://safe.ai/)四大风险框架的机构所在地.
 - [CAIS — AI Risks that Could Lead to Catastrophe](https://safe.ai/ai-risk)四大风险论文.
 - [CAIS — May 2023 statement on extinction risk](https://safe.ai/statement-on-ai-risk)简短的联合声明.
-- [NIST CAISI](https://www.nist.gov/caisi)政府面对AI标准和创新中心.
+- [NIST CAISSI](https://www.nist.gov/caissi)超级情报标准和评估中心,前是CAISI.
 - [Anthropic — Measuring agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy)将实验室层面的承诺与社会规模的框架联系起来.
