@@ -19,7 +19,7 @@
       "question": "Which flow matches MCP revision 2026-07-28 for discovering a server and polling long-running work?",
       "options": [
         "server/connect, tools/poll, tasks/status",
-        "server/discover, tools/call returning a task handle, tasks/get",
+        "server/discover, tools/call, tasks/get",
         "initialize, tools/call, tasks/result",
         "GET /mcp, tools/call, tasks/list"
       ],
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "What authority does the capstone Agent Skill provide over MCP tools and the sandbox?",
       "options": [
-        "It bypasses approval after explicit invocation",
-        "It grants every tool named in the body",
-        "It grants read-only network access",
+        "It bypasses approval once the user has explicitly invoked it",
+        "It grants every tool named in the body of the SKILL.md file",
+        "It grants read-only network access inside the sandbox for docs",
         "None; host adapters and policy still authorize each capability"
       ],
       "correct": 3,
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Which evidence best proves that telemetry crossed the production export boundary?",
       "options": [
-        "A skill instruction saying to emit spans",
-        "A local dictionary containing a traceId key",
-        "A diagram of the intended span hierarchy",
+        "A skill instruction saying to emit spans for every tool call",
+        "A local dictionary containing a traceId key and a parent span id",
+        "A diagram of the intended span hierarchy from the design review",
         "Receiver-side collector data with trace and parent assertions"
       ],
       "correct": 3,

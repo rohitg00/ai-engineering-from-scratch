@@ -12,7 +12,7 @@
     {
       "stage": "check",
       "question": "Which two params._meta fields are required on every modern request?",
-      "options": ["clientInfo and cacheScope", "protocolVersion and clientCapabilities", "sessionId and capabilities", "serverInfo and ttlMs"],
+      "options": ["clientInfo and requestedCacheScope", "protocolVersion and clientCapabilities", "sessionId and serverCapabilities", "serverInfo and supportedVersions"],
       "correct": 1,
       "explanation": "Protocol version and client capabilities are required. Client identity is recommended."
     },
@@ -26,7 +26,7 @@
     {
       "stage": "check",
       "question": "What does error code -32022 mean?",
-      "options": ["Internal error", "Header mismatch", "Method not found", "Unsupported protocol version"],
+      "options": ["Method not found in server", "Internal server error", "Request header mismatch", "Unsupported protocol version"],
       "correct": 3,
       "explanation": "UnsupportedProtocolVersionError includes the requested version and the versions the server supports."
     },
