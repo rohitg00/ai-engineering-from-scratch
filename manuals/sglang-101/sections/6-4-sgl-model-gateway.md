@@ -95,7 +95,9 @@ claim: The 0.5.22 gateway checked load balance first, then sent a request to the
 caption: Read top to bottom. Amber boxes are tests, blue boxes are outcomes, and both outcomes insert the request text into the tree. Defaults from the gateway command line at v0.5.22. sgl-router at SGLang 1.0 does not work this way.
 ```
 
-`sgl-router` rejects the gateway flags at startup. These include `--cache-threshold`, `--balance-abs-threshold`, `--balance-rel-threshold`, `--eviction-interval`, `--max-tree-size`, and `--prometheus-port` {{code}}. It also rejects `--pd-disaggregation`, `--prefill`, and `--decode`, because it reads the role of each server from `/server_info`. The router in the SGLang 1.0 images names the replacement in its error. The 0.1.0 package on PyPI does not. On our node it stopped with `unexpected argument '--cache-threshold' found` and suggested `--cb-threshold`, a circuit breaker flag with another meaning. The release notes also say that some gateway features are not yet in `sgl-router`.
+`sgl-router` rejects the gateway flags at startup. These include `--cache-threshold`, `--balance-abs-threshold`, `--balance-rel-threshold`, `--eviction-interval`, `--max-tree-size`, and `--prometheus-port` {{code}}.
+
+It also rejects `--pd-disaggregation`, `--prefill`, and `--decode`, because it reads the role of each server from `/server_info`. The router in the SGLang 1.0 images names the replacement in its error. The 0.1.0 package on PyPI does not. On our node it stopped with `unexpected argument '--cache-threshold' found` and suggested `--cb-threshold`, a circuit breaker flag with another meaning. The release notes also say that some gateway features are not yet in `sgl-router`.
 
 ## What to measure
 
