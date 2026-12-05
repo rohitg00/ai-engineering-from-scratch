@@ -57,7 +57,7 @@ Renomeado a partir do Instituto de Segurança de IA. A rebranding restringe o es
 
 ### US CAISI (Junho 2025)
 
-A administração Trump transforma o Instituto de Segurança da IA do NIST em um Centro de Padrões e Inovações da IA. Mudança para "políticas de IA pró-crescimento" por observações da Cúpula de Ação da IA de Paris do VP Vance.
+A administração Trump transforma o Instituto de Segurança da IA do NIST no Centro de Padrões e Inovações da IA. Mudança para "políticas de IA pró-crescimento" segundo as observações da Cúpula de Ação de IA de Paris do VP Vance. Minimizado o foco na avaliação pré-implementação; ênfase nas normas e no apoio à inovação. Contro-peso interno à postura regulatória da Lei da IA da UE. Em 2026 o NIST renomeou-o novamente, para o Centro para Avançar a Inovação e Padrões para Super Inteligência (CAISSI).
 
 ### Lei-quadro coreana sobre IA
 
@@ -115,7 +115,7 @@ Esta lição produz`outputs/skill-regulatory-map.md`- Tendo em conta uma descri�
 | GPAI | "general-purpose AI" | Large foundation models; systemic-risk subset has additional obligations |
 | Article 50 | "transparency obligations" | AI-generated content labelling; applies Aug 2026 |
 | UK AISI | "AI Security Institute" | Renamed Feb 2025; narrower frontier-security focus |
-| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture |
+| CAISI | "US center for AI standards" | Renamed Jun 2025 from AI Safety Institute; pro-growth posture; renamed CAISSI in 2026 |
 | Korean AI Framework Act | "MSIT horizontal regulation" | First Asian comprehensive AI law; effective Jan 2026 |
 | Systemic-risk GPAI | "the 1e25 FLOP threshold" | Additional obligations tier; estimated 5-15 companies bound |
 
