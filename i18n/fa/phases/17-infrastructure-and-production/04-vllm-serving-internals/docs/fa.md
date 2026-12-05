@@ -28,9 +28,9 @@ vLLM سه مشکل را به یکباره حل می کند. PagedAttention ما�
 
 یک KV cache است`num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`در هر ترتیب. برای Llama 3.3 70B در 8192 توکن، که تقریبا 1.25 GB در هر ترتیب در BF16 است. اگر شما از قبل 8192 اسلات برای هر درخواست اما در میانگین درخواست تنها از 1500 توکن استفاده می کند، شما تقریبا 82% از HBM شما را ذخیره می کنید.
 
-PagedAttention ایده را از حافظه مجازی OS قرض می گیرد. کیش KV در هر ردیف متصل نیست. این در بلوک های اندازه ثابت (توکن های پیش فرض 64 در vLLM v0.34.0) اختصاص داده می شود. هر ردیف دارای یک جدول بلوک است که موقعیت توکن های منطقی خود را به شناسه های بلوک فیزیکی نقشه می کشد. هنگامی که یک ردیف از بلوک های اختصاص داده شده خود فراتر می رود، یک بلوک بیشتر اضافه می شود. هنگامی که آن را به پایان می رساند، بلوک های آن به مجموعه باز می گردند.
+PagedAttention ایده را از حافظه مجازی OS قرض می گیرد. KV cache در هر ردیف متصل نیست. آن را در بلوک های اندازه ثابت (پیش فرض 64 توکن در vLLM v0.34.0 ، 16 با ROCm) اختصاص داده شده است.`ROCM_ATTN`هر ردیف دارای یک جدول بلوک است که موقعیت های منطقی توکن خود را به شناسه های بلوک فیزیکی نقشه می زند. هنگامی که یک ردیف از بلوک های اختصاص داده شده خود را فراتر می برد، یک بلوک دیگر اضافه می شود. هنگامی که آن را به پایان می رساند، بلوک های آن به استخر باز می گردند.
 
-فراقتی از 60-80% (کلاسیکی) به کمتر از 4% (PagedAttention) کاهش می یابد. شما نمی توانید PagedAttention را با پرچم فعال کنید  این تنها توزیع کننده کشتی vLLM است. دکمه `--gpu-memory-utilization`در vLLM v0.34.0 به طور پیش فرض به 1.0 با کش قابل گسترش KV، که به طور پیش فرض در CUDA و ROCm فعال شده است و اندازه کش از حافظه آزاد اندازه شده و به 0.92 با اندازه گیری مبتنی بر تخمین قدیمی است. آن را در مورد کش قابل گسترش معمولی غیر تنظیم کنید.
+فراقتی از 60-80% (کلاسیکی) به کمتر از 4% (PagedAttention) کاهش می یابد. شما نمی توانید PagedAttention را با پرچم فعال کنید  این تنها توزیع کننده کشتی vLLM است. دکمه `--gpu-memory-utilization`, بخش HBM GPU که یک نمونه vLLM می تواند به طور کلی استفاده کند: بلوک های KV پس از وزن و فعال سازی آنچه از آن سهم باقی مانده را دریافت می کنند، بنابراین 0.5 کل نمونه را در نیمی از کارت محدود می کند. در vLLM v0.34.0 با پیش فرض به 1.0 با کش قابل توسعه KV، که به طور پیش فرض در CUDA و ROCm فعال است و اندازه گیری حافظه کش از حافظه آزاد اندازه گیری شده، و به 0.92 با اندازه گیری مبتنی بر تخمین قدیمی است. اون رو در صورت معمول کش قابل تمدید بذار یک استثنا از حد: وقتی`--kv-cache-memory-bytes`vLLM KV cache را به تعداد بایت ها اندازه می دهد و نادیده می گیرد`--gpu-memory-utilization`، بنابراین 0.5 دیگر نمونه را به نیمی از کارت محدود نمی کند.
 
 ### دسته بندی مداوم در سطح تکرار
 
@@ -132,7 +132,7 @@ tensor-parallel
 | ITL | "inter-token latency" | Time between consecutive decode tokens; dominated by batch size |
 | Goodput | "throughput that meets SLO" | Requests/sec that still hit TTFT and ITL targets (Phase 17 · 08 reports it as the share of requests) |
 | V1 scheduler | "the new scheduler" | vLLM's 2026 scheduler; runs continuous batching with chunked prefill |
-| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM reserved for KV blocks after weights and activations |
+| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM one instance may use in total; KV blocks get what is left after weights and activations. Ignored when `--kv-cache-memory-bytes` is set |
 
 ## خواندن بیشتر
 
