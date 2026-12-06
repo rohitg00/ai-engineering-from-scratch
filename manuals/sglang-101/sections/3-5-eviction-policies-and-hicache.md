@@ -6,6 +6,8 @@ A coding agent holds a session of eight turns, and its history grows past 25,000
 
 When you finish this section, you can choose an eviction policy from a measured hit rate. You can also decide when hierarchical caching pays for its cost and which of its settings to change first.
 
+**Measured on SGLang 0.5.22 and 1.0.0.** The multi-turn eviction trace, the small-pool crashes, and the GB10 control come from SGLang 0.5.22. The L4 HiCache sweep comes from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## What eviction removes
 
 Eviction removes only cached tokens that no running request locks, the leaves of [the radix tree](#s-radixcache). It never removes the KV of a running request. That case is retraction, and [section 2.3](#s-admission-and-retraction) covers it. Eviction starts from the leaves with the lowest score and moves toward the root.
@@ -19,6 +21,8 @@ Eviction removes only cached tokens that no running request locks, the leaves of
 | `slru` | prefixes with fewer than 2 hits, then the oldest | a stable hot set with a stream of one-time prompts |
 | `priority` | prefixes of lower-priority requests | mixed traffic with request priorities |
 | `tlru` | history that cannot change the next turn's prefill time | multi-turn agents with a tail-latency target |
+| `joint_lru` | full-attention and SWA KV in one shared order, with `--enable-unified-memory` | full and SWA hybrid models, new at 1.0 |
+| `state_cost` | recurrent-state checkpoints that save the least prefill | Mamba hybrid models, new at 1.0 |
 
 **Tail-Optimized LRU (tlru):** a policy that keeps only the part of a conversation that the next turn's latency target needs, and evicts the rest first. It comes from a paper that the code names, arXiv 2510.15152. The SGLang team reports 43.9 percent lower p99 inter-token latency on DeepSeek-V4-Pro at concurrency 32 {{team 2026-10}}. That number comes from the release notes of v0.5.21, and we found no independent test of it.
 
@@ -34,7 +38,7 @@ The study found gains in two narrow cases. One is quick eviction of prefixes tha
 
 ## What we measured with a multi-turn trace
 
-We ran a trace of 24 chat sessions with `Qwen/Qwen3-0.6B` on 2026-10-23. Each session had its own system prompt and 6 turns of ShareGPT questions, with 64-token answers. The sessions took turns at a concurrency of 8, and each turn sent the whole history again. The hit rate is the cached prompt tokens divided by the prompt tokens. This was on the second GPU of our L4 node, which its owner shares and which had no clock lock. The clock does not change a hit rate, so read the hit rates and not the times.
+We ran a trace of 24 chat sessions with `Qwen/Qwen3-0.6B` on SGLang 0.5.22, on 2026-10-23. Each session had its own system prompt and 6 turns of ShareGPT questions, with 64-token answers. The sessions took turns at a concurrency of 8, and each turn sent the whole history again. The hit rate is the cached prompt tokens divided by the prompt tokens. This was on the second GPU of our L4 node, which its owner shares and which had no clock lock. The clock does not change a hit rate, so read the hit rates and not the times.
 
 ```listing
 title: hit rate by pool size and policy, over the whole trace and per turn
@@ -73,14 +77,14 @@ id: fig-3-5
 kind: flow
 title: one prefix through the three HiCache tiers
 claim: Under write_through, a prefix gets a host copy on its first hit, so GPU eviction no longer forces a full prefill.
-caption: Read left to right for writes and right to left for load-back. Thresholds and defaults from UnifiedRadixCache at v0.5.22.
+caption: Read left to right for writes and right to left for load-back. Thresholds and defaults from UnifiedRadixCache at v1.0.0.
 ```
 
 ## The settings that decide whether it helps
 
 L3 prefetch has its own rules. SGLang skips a storage prefetch when the storage hit is shorter than 256 tokens {{code}}. The default prefetch policy is `timeout`, which stops waiting for storage after a time that grows with the prompt.
 
-The docs and the code disagree on that time. The docs give a base of 2 seconds, 0.1 seconds per 1,024 tokens, and a maximum of 30 seconds {{docs}}. The code at v0.5.22 uses a base of 1.0 second and 0.25 seconds per 1,024 tokens {{code}}. We found no maximum in the cache code. The code wins. A 100,000-token prompt can wait about 25 seconds for storage before SGLang computes it again.
+The docs and the code disagree on that time. The docs give a base of 2 seconds, 0.1 seconds per 1,024 tokens, and a maximum of 30 seconds {{docs}}. The code at 1.0.0 uses a base of 1.0 second and 0.25 seconds per 1,024 tokens {{code}}. We found no maximum in the cache code. The code wins. A 100,000-token prompt can wait about 25 seconds for storage before SGLang computes it again.
 
 The host pool size comes from `--hicache-ratio` or `--hicache-size`. Without either, SGLang takes up to `--hicache-host-memory-fraction`, which defaults to 0.8 of available host memory {{code}}.
 
@@ -95,7 +99,7 @@ The failure reports are better documented than the successes. In issue #35129, l
 
 ## What we measured on an L4
 
-We tested L2 on one 24 GB L4 with `Qwen/Qwen3-8B`. Each group of 8 requests shared one 2,048-token system prompt and added a 64-token question. We changed the number of groups from 4 to 64, kept a cap of 8 concurrent requests, and ran three seeds per point. The second server added `--enable-hierarchical-cache --hicache-ratio 4`.
+We tested L2 on one 24 GB L4 with `Qwen/Qwen3-8B`. Each group of 8 requests shared one 2,048-token system prompt and added a 64-token question. We changed the number of groups from 4 to 64, kept a cap of 8 concurrent requests, and ran three seeds per point. Both servers ran SGLang 1.0.0. The second server added `--enable-hierarchical-cache --hicache-ratio 4`.
 
 The GPU pool held 24,094 tokens, about 11 system prompts. So at 16 groups or more, the default server had to evict prompts that it would need again.
 
@@ -105,9 +109,9 @@ source: capture/gpu/out-l4/server-working-set-hicache.log
 lang: text
 note: The host pool at startup, then two prefill lines from the 64-group run.
 ---
-[2026-10-17 17:35:15] Allocating kv hierarchical KV host pool: 96377 tokens, 14.21 GB host memory.
-[2026-10-17 18:19:03] Prefill batch, #new-seq: 4, #new-token: 4096, #cached-token: 2196, token usage: 0.65, #running-req: 2, #queue-req: 0, #pending-token: 5234, cuda graph: True, input throughput (token/s): 1431.87
-[2026-10-17 18:19:03] Prefill batch, #new-seq: 3, #new-token: 953, #cached-token: 4281, token usage: 0.65, #running-req: 5, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1251.76
+[2026-12-05 22:29:06 PID2754908] Allocating kv hierarchical KV host pool: 96377 tokens, 14.21 GB host memory.
+[2026-12-05 23:07:40 PID2754908] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 2148, token usage: 0.74, #running-req: 1, #queue-req: 0, #pending-token: 9290, cuda graph: True, input throughput (token/s): 3043.86
+[2026-12-05 23:07:41 PID2754908] Prefill batch, #new-seq: 5, #new-token: 2804, #cached-token: 6486, token usage: 0.65, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3017.12
 ```
 
 ```listing
@@ -116,30 +120,30 @@ source: capture/gpu/out-l4/server-working-set-default.log
 lang: text
 note: Two prefill lines from the 64-group run of the default server.
 ---
-[2026-10-17 17:34:02] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.65, #running-req: 5, #queue-req: 0, #pending-token: 1138, cuda graph: True, input throughput (token/s): 1573.58
-[2026-10-17 17:34:03] Prefill batch, #new-seq: 1, #new-token: 1138, #cached-token: 0, token usage: 0.65, #running-req: 7, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1347.58
+[2026-12-05 22:17:55 PID2727549] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.60, #running-req: 2, #queue-req: 1, #pending-token: 7368, cuda graph: True, input throughput (token/s): 3391.07
+[2026-12-05 22:17:57 PID2727549] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.74, #running-req: 4, #queue-req: 0, #pending-token: 3272, cuda graph: True, input throughput (token/s): 3376.02
 ```
 
 ```figure
 id: fig-3-5c
 kind: chart
 title: HiCache held the prompts that the GPU pool evicted
-claim: At 32 distinct system prompts on the L4, HiCache cut the median TTFT from 5,449 to 817 ms.
+claim: At 32 distinct system prompts on the L4, HiCache cut the median TTFT from 3,458 to 336 ms.
 caption: Median TTFT against the number of distinct system prompts, three seeds per point, on a log scale. Rose is the GPU pool only and green adds the host tier. From capture/gpu/summary/l4.json.
 ```
 
 | Groups | Prompt tokens to keep | Median TTFT, GPU only / HiCache | Output tok/s, GPU only / HiCache | Median SM clock, GPU only / HiCache |
 |---|---|---|---|---|
-| 4 | 8,192 | 360 / 361 ms | 82.39 / 81.64 | 1,455 / 1,440 MHz |
-| 16 | 32,768 | 3,259 / 553 ms | 37.95 / 74.75 | 788 / 1,223 MHz |
-| 32 | 65,536 | 5,449 / 817 ms | 25.72 / 69.29 | 465 / 765 MHz |
-| 64 | 131,072 | 6,821 / 3,610 ms | 21.37 / 35.93 | 450 / 450 MHz |
+| 4 | 8,192 | 355 / 357 ms | 82.77 / 81.76 | 1,470 / 1,485 MHz |
+| 16 | 32,768 | 2,147 / 362 ms | 50.51 / 81.96 | 1,283 / 1,410 MHz |
+| 32 | 65,536 | 3,458 / 336 ms | 34.13 / 85.55 | 923 / 1,380 MHz |
+| 64 | 131,072 | 5,047 / 2,609 ms | 26.88 / 44.20 | 615 / 945 MHz |
 
-**We measured** no cost at 4 groups, when every prompt fit on the GPU. At 32 groups the host tier cut the median wait 6.7 times and served 2.7 times the throughput. Both servers ran far below our clock floor of 1,000 MHz there. The HiCache server ran at 1.65 times the clock of the default server. So the 6.7 times mixes the cache effect with a clock gap.
+**We measured** no cost at 4 groups, when every prompt fit on the GPU. At 32 groups the host tier cut the median wait 10.3 times and served 2.5 times the throughput. The default server ran under our clock floor of 1,000 MHz there, and the HiCache server ran at 1.5 times its clock. So the 10.3 times mixes the cache effect with a clock gap. Our hotter 0.5.22 run of the same sweep gave 5,449 and 817 ms at 32 groups.
 
 At 64 groups, the prompts needed more than the GPU and host pools held together, about 120,000 tokens. HiCache still cut the wait 1.9 times, but it was no longer near the 4-group result.
 
-The card was hot in these runs. From 16 groups up, 52 to 95 percent of the samples had the thermal flag set, on both servers. The default server recomputed more and ran hotter, so part of its loss is the clock. The cache hit lines above do not depend on the clock, and they are the stronger evidence.
+The card was hot in these runs. From 32 groups up, 47 to 67 percent of the samples of the default server had the thermal flag set. The HiCache server reached 57 percent at 64 groups. The default server recomputed more and ran hotter, so part of its loss is the clock. The cache hit lines above do not depend on the clock, and they are the stronger evidence.
 
 The GB10 ran the same workload as a control, on a different model, `Qwen/Qwen3-30B-A3B-Instruct-2507`, and without HiCache. We left the host tier off there. The GB10 has one memory for the CPU and the GPU, so a host copy would take memory from the same place as the pool.
 
@@ -174,8 +178,8 @@ HiCache pays for itself when sessions outlive the GPU pool: multi-turn chat, cod
 - Grow the pool before you change the policy when the hit rate falls on later turns.
 - Turn on HiCache for long multi-turn sessions, not for one-time prompts.
 - Start HiCache with host memory only, then add storage after you measure.
-- Trust the code's prefetch timeouts over the docs at v0.5.22.
+- Trust the code's prefetch timeouts over the docs.
 - Watch for evict storms and rank hangs in the issues before you deploy HiCache.
 ```
 
-Sources: python/sglang/srt/mem_cache/evict_policy.py, python/sglang/srt/mem_cache/unified_radix_cache.py (write_through_threshold, prefetch_timeout_base), python/sglang/srt/mem_cache/hybrid_cache/hybrid_pool_assembler.py (prefetch_threshold), python/sglang/srt/arg_groups/fields/memory.py at v0.5.22, docs/docs/advanced_features/hicache_design.mdx and radix_eviction_policy.mdx at v0.5.22, the v0.5.21 release notes, Liu, Yu, and Yang, When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse, arXiv 2609.28870 (2026-09), the SGLang HiCache post of 2025-09-10, the RBG and Mooncake post on the Alibaba Cloud blog of 2026-03-10, issues #35129, #30760, and #42465, arXiv 2510.15152. capture/gpu/out-l4/server-working-set-hicache.log, capture/gpu/out-l4/server-working-set-default.log, capture/gpu/summary/l4.json. capture/gpu/summary/gb10.json. capture/gpu/out-gb10/server-working-set-default.log. capture/gpu/out-l4/eviction-multiturn.txt, capture/gpu/out-l4/small-pool-crash.txt.
+Sources: python/sglang/srt/mem_cache/evict_policy.py, python/sglang/srt/mem_cache/unified_radix_cache.py (write_through_threshold, prefetch_timeout_base), python/sglang/srt/mem_cache/hybrid_cache/hybrid_pool_assembler.py (prefetch_threshold), python/sglang/srt/arg_groups/fields/memory.py at v1.0.0, docs/docs/advanced_features/hicache_design.mdx and radix_eviction_policy.mdx at v1.0.0, the v0.5.21 release notes, Liu, Yu, and Yang, When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse, arXiv 2609.28870 (2026-09), the SGLang HiCache post of 2025-09-10, the RBG and Mooncake post on the Alibaba Cloud blog of 2026-03-10, issues #35129, #30760, and #42465, arXiv 2510.15152. capture/gpu/out-l4/server-working-set-hicache.log, capture/gpu/out-l4/server-working-set-default.log, capture/gpu/summary/l4.json. capture/gpu/summary/gb10.json. capture/gpu/out-gb10/server-working-set-default.log. capture/gpu/out-l4/eviction-multiturn.txt, capture/gpu/out-l4/small-pool-crash.txt; GB10 and Mac capture files recorded on SGLang 0.5.22 and L4 capture files recorded on SGLang 1.0.0, except the L4 files that the text marks as 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

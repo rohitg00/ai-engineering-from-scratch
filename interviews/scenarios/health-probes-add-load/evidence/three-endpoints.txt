@@ -1,6 +1,6 @@
 title: the three health endpoints and the two settings behind them
 source: manuals/sglang-101/sections/7-1-operating-sglang.md
-lines: 86-90
+lines: 94-98
 lang: text
 note: Find the endpoint that sends no request to the model, and the default of the generation setting.
 ---

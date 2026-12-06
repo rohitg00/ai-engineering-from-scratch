@@ -1,6 +1,6 @@
 title: how the manual reads the crash
 source: manuals/sglang-101/sections/3-2-mem-fraction-static-and-startup-sizing.md
-lines: 43-43
+lines: 45-45
 lang: text
 note: Start with token usage.
 ---

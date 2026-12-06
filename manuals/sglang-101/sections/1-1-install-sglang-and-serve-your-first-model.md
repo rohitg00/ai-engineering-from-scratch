@@ -8,12 +8,12 @@ When you finish this section, you can install SGLang with uv or Docker and start
 
 ## What you need
 
-- Linux with one NVIDIA GPU and a driver for CUDA 13. SGLang 0.5.22 publishes CUDA 13 wheels and images only {{docs}}.
+- Linux with one NVIDIA GPU and a driver for CUDA 13. SGLang 1.0.0 publishes CUDA 13 wheels and images only {{docs}}.
 - 24 GB of GPU memory for the model in this section, `Qwen/Qwen3-8B`. With less memory, use `Qwen/Qwen3-0.6B`. The steps stay the same, and the numbers in the output change.
 - About 16 GB of free disk for the weights of `Qwen/Qwen3-8B`.
 - Docker with the NVIDIA Container Toolkit, or Python 3.11 or newer with `uv`.
 
-We recorded every output in this section on an NVIDIA L4 with 24 GB. The listings name the capture file, so you can compare your run with ours line by line.
+**Measured on SGLang 1.0.0 and 0.5.22.** We recorded every L4 output in this section on an NVIDIA L4 with 24 GB, with SGLang 1.0.0. The Mac results at the end come from SGLang 0.5.22. Compare your run with ours line by line, and expect small differences in the timing lines.
 
 ## Check the GPU
 
@@ -29,17 +29,17 @@ The table names your GPU and the driver version. If the command is not found, in
 
 Choose one path. Use Docker on a machine that has only the GPU driver. Use uv on a machine that already has the full CUDA toolkit, including `nvcc`.
 
-On an L4 host with only a driver, `pip install sglang==0.5.22` finished with no error. Then the first four starts of the server failed, each on a different missing part of the toolkit. [Section 7.1](#s-operating-sglang) lists the four errors and the repairs.
+On an L4 host with only a driver, `pip install sglang==0.5.22` finished with no error. Then the first four starts of the server failed, each on a different missing part of the toolkit. The same host needed the same repairs for `sglang==1.0.0`. [Section 7.1](#s-operating-sglang) lists the four errors and the repairs. The 1.0.0 release notes agree. The PyPI package needs a CUDA toolkit 13.0 or newer on the system, and the image needs only the driver.
 
 ### With Docker
 
 Pull the image for the version this manual tests:
 
 ```bash
-docker pull lmsysorg/sglang:v0.5.22
+docker pull lmsysorg/sglang:v1.0.0
 ```
 
-We pin the tag. The `latest` tag moves to each new release, and the releases change defaults.
+We pin the tag. The `latest` tag moves to each new release, and the releases change defaults. On 2026-12-05, `latest` and `v1.0.0` were the same image.
 
 ### With uv
 
@@ -48,10 +48,10 @@ Create an environment and install SGLang with the version pinned:
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install --prerelease=allow "sglang==0.5.22"
+uv pip install --prerelease=allow "sglang==1.0.0"
 ```
 
-Keep `--prerelease=allow`. Some dependencies of SGLang publish only prereleases, and without the flag an older uv installs SGLang 0.5.9 with no warning {{docs}}.
+Keep `--prerelease=allow`, and keep the exact pin `sglang==1.0.0`. Some dependencies of SGLang need prereleases. A uv older than 0.12.0 does not pick a prerelease that a dependency asks for, so without the flag the pinned install fails to resolve. Without the pin, that uv installs SGLang 0.5.9 with no warning {{docs}}. Since 0.12.0, uv picks a prerelease when no stable release fits.
 
 Now check the version:
 
@@ -61,11 +61,11 @@ sglang version
 
 ```listing
 title: the installed version
-source: capture/gpu/out-gb10/sglang-version.txt
+source: capture/gpu/out-l4/sglang-version.txt
 lang: text
 ---
 $ sglang version
-sglang version: 0.5.22
+sglang version: 1.0.0
 git revision: N/A
 ```
 
@@ -85,12 +85,12 @@ With Docker, run the same server inside the container. Mount your Hugging Face c
 ```bash
 docker run --rm --gpus all --ipc=host --shm-size 32g -p 127.0.0.1:30000:30000 \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
-  lmsysorg/sglang:v0.5.22 \
+  lmsysorg/sglang:v1.0.0 \
   sglang serve --model-path Qwen/Qwen3-8B --host 0.0.0.0 --port 30000 \
   --enable-cache-report --enable-metrics --mem-fraction-static 0.85
 ```
 
-We ran the uv path. The Docker command follows the SGLang install page {{docs}}. It uses `--host 0.0.0.0` because the port must be open outside the container. The `127.0.0.1:` prefix on `-p` keeps that port on your own machine. The server has no API key, so do not publish it on a network interface.
+We ran the uv path, with SGLang 1.0.0. The Docker command follows the SGLang install page {{docs}}. It uses `--host 0.0.0.0` because the port must be open outside the container. The `127.0.0.1:` prefix on `-p` keeps that port on your own machine. The server has no API key, so do not publish it on a network interface.
 
 Three flags in the command are our choice:
 
@@ -106,17 +106,17 @@ source: capture/gpu/out-l4/server-default.log
 lang: text
 note: Five lines from the startup log. The import, download, and warning lines between them are cut.
 ---
-[2026-10-17 14:42:45] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
+[2026-12-05 15:30:40 PID2560356] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
 …
-[2026-10-17 14:43:36] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.31 GB
+[2026-12-05 15:31:12 PID2560356] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.39 GB
 …
-[2026-10-17 14:43:36] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
-[2026-10-17 14:43:37] Engine startup timings (s): load_weight=3.73, kv_cache_allocation=0.40, scheduler_e2e=59.11, cuda_graph={prefill=48.33, decode=2.61, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=69.10
+[2026-12-05 15:31:12 PID2560356] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
+[2026-12-05 15:31:12] Engine startup timings (s): load_weight=3.64, kv_cache_allocation=0.45, scheduler_e2e=40.48, cuda_graph={prefill=29.33, decode=2.13, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=51.63
 …
-[2026-10-17 14:43:38] The server is fired up and ready to roll!
+[2026-12-05 15:31:14] The server is fired up and ready to roll!
 ```
 
-Our weights were already on disk, so loading them took 3.73 s. The start still took about a minute. Most of that minute, 48.33 s, went to the capture of CUDA graphs for prefill. A later start on the same machine can reuse the compiled kernels from `~/.cache/sglang`.
+Our weights were already on disk, so loading them took 3.64 s. The start still took about 52 s. More than half of it, 29.33 s, went to the capture of CUDA graphs for prefill. On 0.5.22 the same start on the same card took 69 s, with 48.33 s of prefill graph capture. A later start on the same machine can reuse the compiled kernels from `~/.cache/sglang`.
 
 ### If the server does not start
 
@@ -158,7 +158,7 @@ note: Cut from the /generate response. The token ids, the request id, and the ti
     "completion_tokens": 12,
     "cached_tokens": 2,
 …
-    "e2e_latency": 0.7252887019421905,
+    "e2e_latency": 0.7250392073765397,
 ```
 
 At temperature 0, your text with `Qwen/Qwen3-8B` can match ours word for word. The answer stopped after 12 tokens because we asked for 12, and `finish_reason` says `length`.
@@ -196,10 +196,14 @@ note: Cut from the /v1/chat/completions response. The id, the timestamp, and the
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "reasoning_tokens": 0
+    "reasoning_tokens": 0,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
 ```
 
-The question has seven words and became 21 prompt tokens. The chat template adds role markers around the message, so count them when you plan the context length. `"enable_thinking": false` turns off the thinking mode of Qwen3, so the answer is one word, and `reasoning_tokens` is 0.
+The question has seven words and became 21 prompt tokens. The chat template adds role markers around the message, so count them when you plan the context length. `"enable_thinking": false` turns off the thinking mode of Qwen3, so the answer is one word, and `reasoning_tokens` is 0. At 1.0.0 the usage block also always has `completion_tokens_details`, which repeats `reasoning_tokens` in the place that OpenAI uses {{code}}.
 
 Now send the same request from Python with the OpenAI client:
 
@@ -225,24 +229,27 @@ Press **Ctrl+C** in the server terminal to stop the server {{docs}}. In producti
 
 ## On an Apple silicon Mac
 
-SGLang also runs on Apple silicon through its MLX backend. You need macOS 14 or newer and about 8 GB of free disk. Install SGLang from the tag with the MLX extra:
+SGLang also runs on Apple silicon through its MLX backend. You need macOS 14 or newer and about 8 GB of free disk. Install SGLang 1.0.0 from the tag with the MLX extra:
 
 ```bash
-git clone --branch v0.5.22 --depth 1 https://github.com/sgl-project/sglang.git
+git clone --branch v1.0.0 --depth 1 https://github.com/sgl-project/sglang.git
 cd sglang
 uv venv -p 3.12 .venv && source .venv/bin/activate
 cp python/pyproject_other.toml python/pyproject.toml
 uv pip install -e "python[srt_mps]"
 ```
 
-On our Mac, the install took 3 minutes and 15 seconds. Start a server with a small 4-bit model:
+On our Mac, the install of 0.5.22 took 3 minutes and 15 seconds. Start a server with a small 4-bit model:
 
 ```bash
 SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit \
-  --disable-cuda-graph --enable-cache-report --mem-fraction-static 0.4
+  --disable-decode-cuda-graph --disable-prefill-cuda-graph \
+  --enable-cache-report --mem-fraction-static 0.4
 ```
 
-Then send the same `/generate` request as above. Our Mac answered " Paris, and the capital of Germany is Berlin. The capital". The smaller model gives other text, and the token counts stay the same. Set `--mem-fraction-static` on a Mac that you also use for other work. [Section 3.2](#s-mem-fraction-static-and-startup-sizing) shows the crash we got without it.
+The two graph flags follow the Apple page of the 1.0.0 docs {{docs}}. Our Mac run used `--disable-cuda-graph`, which 0.5.22 accepts and 1.0.0 rejects at startup. Our Mac results come from that 0.5.22 run.
+
+Then send the same `/generate` request as above. On 0.5.22 our Mac answered " Paris, and the capital of Germany is Berlin. The capital". The smaller model gives other text, and the token counts stay the same. Set `--mem-fraction-static` on a Mac that you also use for other work. [Section 3.2](#s-mem-fraction-static-and-startup-sizing) shows the crash we got without it.
 
 ```takeaways
 - Pin the SGLang version in the install command and in the image tag.
@@ -252,4 +259,4 @@ Then send the same `/generate` request as above. Our Mac answered " Paris, and t
 - Compare your first answers with the recorded ones before you change any setting.
 ```
 
-Sources: capture/gpu/out-gb10/sglang-version.txt, capture/gpu/out-l4/server-default.command.txt, capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/generate.txt, capture/gpu/out-l4/environment.json, capture/one_request.py, capture/gpu/incidents/l4-toolchain-failures.txt, capture/out/generate.txt; docs/docs/get-started/install.mdx and docs/docs/get-started/quickstart.mdx at v0.5.22; docs/docs/hardware-platforms/apple_metal.mdx and python/pyproject_other.toml at v0.5.22.
+Sources: capture/gpu/out-l4/sglang-version.txt, capture/gpu/out-l4/server-default.command.txt, capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/generate.txt, capture/gpu/out-l4/environment.json, capture/one_request.py, capture/gpu/incidents/l4-toolchain-failures.txt, capture/out/generate.txt; docs/docs/get-started/install.mdx and docs/docs/get-started/quickstart.mdx at v1.0.0; docs/docs/hardware-platforms/apple_metal.mdx and python/pyproject_other.toml at v1.0.0; python/sglang/srt/entrypoints/openai/protocol.py (UsageInfo) at v1.0.0; the SGLang v1.0.0 release notes (install); docker hub tags latest and v1.0.0, read 2026-12-05; L4 capture files recorded on SGLang 1.0.0 and Mac capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

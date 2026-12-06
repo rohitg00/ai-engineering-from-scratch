@@ -6,6 +6,8 @@ Your agent asks the model for a tool call and parses the reply with `json.loads`
 
 When you finish this section, you can constrain output with a JSON schema, a regex, or an EBNF grammar. You can also explain what the mask costs, read the grammar queue, and decide what to check after generation.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## The obvious fix, and why it fails
 
 The obvious fix is to validate after generation and retry on failure. That works and stays slow. It also fails in the cases you care about most. At temperature 0, a retry of the same prompt gives the same broken reply.
@@ -14,14 +16,14 @@ The obvious fix is to validate after generation and retry on failure. That works
 
 ## What SGLang does
 
-A request carries one constraint in its sampling parameters: `json_schema`, `regex`, `ebnf`, or `structural_tag`. The OpenAI chat API maps `response_format` to the same fields. `--grammar-backend` picks the engine that compiles it. The default at v0.5.22 is `xgrammar`, and `outlines`, `llguidance`, and `none` are the other choices.
+A request carries one constraint in its sampling parameters: `json_schema`, `regex`, `ebnf`, or `structural_tag`. The OpenAI chat API maps `response_format` to the same fields. `--grammar-backend` picks the engine that compiles it. The default at 1.0.0 is `xgrammar`, and `outlines`, `llguidance`, and `none` are the other choices.
 
 ```figure
 id: fig-4-8
 kind: flow
 title: one constrained request from arrival to sampling
 claim: A schema compiles once in a thread pool while the request waits in the grammar queue, then masks the logits at every decode step.
-caption: Read left to right. The cache key is the constraint type and its text. A cache hit skips the thread pool. From GrammarManager and ModelRunner._preprocess_logits at v0.5.22.
+caption: Read left to right. The cache key is the constraint type and its text. A cache hit skips the thread pool. From GrammarManager and ModelRunner._preprocess_logits at v1.0.0.
 ```
 
 1. **Look up.** The grammar manager builds a key from the constraint type and its text, such as `("json", schema)`. A compiled grammar for that key comes back from the cache at once.
@@ -34,9 +36,9 @@ On Apple silicon, the MLX runtime applies grammar masks only with `--mlx-enable-
 
 **Grammar queue:** the list of requests whose grammar is still compiling. `/metrics` exports its length as `sglang:num_grammar_queue_reqs`.
 
-## Jump-forward is not active at v0.5.22
+## Jump-forward is not in SGLang 1.0
 
-The SGLang paper describes jump-forward decoding. When the grammar allows only one continuation, such as the fixed text `{"name": "`, the server writes it without running the model. The grammar classes at v0.5.22 still have the jump-forward methods. A search of the runtime finds no caller outside the grammar classes. The scheduler does not use them, so expect one forward per token even inside fixed text. We read this in the code and did not run a timing test.
+The SGLang paper describes jump-forward decoding. When the grammar allows only one continuation, such as the fixed text `{"name": "`, the server writes it without running the model. At 0.5.22 the grammar classes still had the jump-forward methods, and nothing outside those classes called them. Version 1.0.0 removed the methods {{code}}. Expect one forward per token even inside fixed text. We read this in the code and did not run a timing test.
 
 ## What to measure
 
@@ -83,4 +85,4 @@ Send one constrained request after every deploy, so the first user request does 
 - Watch sglang:num_grammar_queue_reqs when you add new schemas under load.
 ```
 
-Sources: capture/out/serve-help.txt, capture/gpu/out-gb10/structured.txt, capture/gpu/structured_probe.py, python/sglang/srt/constrained/grammar_manager.py (process_req_with_grammar, get_ready_grammar_requests), constrained/base_grammar_backend.py, constrained/xgrammar_backend.py, model_executor/model_runner.py (_preprocess_logits), sampling/sampling_params.py, arg_groups/serving_hook.py (handle_grammar_backend), arg_groups/choices.py (GRAMMAR_BACKEND_CHOICES), and observability/metrics_collector.py at v0.5.22; SGLang paper (arXiv 2312.07104); issues #37707 and #38863; field report by Varad More (2026-04-22).
+Sources: capture/out/serve-help.txt, capture/gpu/out-gb10/structured.txt, capture/gpu/structured_probe.py, python/sglang/srt/constrained/grammar_manager.py (process_req_with_grammar, get_ready_grammar_requests), constrained/base_grammar_backend.py, constrained/xgrammar_backend.py, model_executor/model_runner.py (_preprocess_logits), sampling/sampling_params.py, arg_groups/serving_hook.py (handle_grammar_backend), arg_groups/choices.py (GRAMMAR_BACKEND_CHOICES), and observability/metrics_collector.py at v1.0.0; SGLang paper (arXiv 2312.07104); issues #37707 and #38863; field report by Varad More (2026-04-22); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
