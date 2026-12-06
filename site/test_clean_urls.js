@@ -27,7 +27,8 @@ test('every public HTML page has a clean route and an old-URL redirect', () => {
     });
     assert.ok(legacyHandler || redirect, name);
   }
-  assert.ok(!config.rewrites.some(rule => rule.source === '/:path*'));
+  const catchAll = config.rewrites.filter(rule => rule.source === '/:path*');
+  assert.ok(catchAll.length && catchAll.every(rule => rule.has && rule.destination === '/api/not-found?page=1'));
   assert.equal(config.trailingSlash, false);
 });
 

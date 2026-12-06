@@ -1323,7 +1323,7 @@ test('llms.txt leaves out unreviewed translations and the API docs state the tra
   assert.deepEqual(html.match(/also published in ([^.]+) at/)[1].replace(', and ', ', ').split(', '), translations.TRANSLATION_LANGUAGES);
   const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'openapi.json'), 'utf8'));
   for (const route of ['/learn/{phase}/{lesson}', '/lesson', '/api/v1/resource']) {
-    const lang = spec.paths[route].parameters.find(function (parameter) { return parameter.name === 'lang'; });
+    const lang = spec.paths[route].get.parameters.find(function (parameter) { return parameter.name === 'lang'; });
     assert.deepEqual(lang.schema.enum, ['en'].concat(translations.TRANSLATION_LANGUAGES), route);
   }
   assert.match(docs, /`\/learn\/<phase>\/<lesson>\?lang=<code>`/);

@@ -6,6 +6,8 @@ const { readTranslatedResource, isStaleResource } = require('../lib/agent-conten
 const { lessonDocumentSeo } = require('../lib/lesson-document');
 const translations = require('../lib/lesson-translations');
 const lessonApi = require('../api/lesson');
+const certificationApi = require('../api/certification');
+const spec = require('../site/openapi.json');
 const resource = require('../api/v1/resource');
 const mcp = require('../api/mcp');
 
@@ -116,7 +118,7 @@ test('paths without a translation source resolve as not found without fetching',
 test('resource API caches stale translations briefly and fresh translations normally', async () => {
   const entry = { path: 'phases/01-a/01-x', kind: 'lesson', title: 'X', description: 'X', url: 'https://aiengineeringfromscratch.com/learn/a/x', sourceUrl: 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/01-a/01-x/docs/en.md', translations: ['hi'], markdown: '# X\n' };
   const read = path => (path === entry.path ? entry : null);
-  for (const [stale, cache] of [[true, RETRY_CACHE], [false, 'public, max-age=300, s-maxage=86400']]) {
+  for (const [stale, cache] of [[true, 'private, max-age=0, must-revalidate'], [false, 'private, max-age=300']]) {
     const readTranslation = () => Promise.resolve({ markdown: HINDI, stale });
     const translated = await readTranslatedResource(entry.path, 'hi', { read, readTranslation });
     assert.equal(isStaleResource(translated), stale);
@@ -174,7 +176,7 @@ test('lesson Content-Language is set only after the page renders', async () => {
   const response = await invoke(handler, { url: PERCEPTRON_CLEAN });
   assert.equal(response.statusCode, 500);
   assert.equal(response.headers['content-language'], undefined);
-  assert.equal(response.headers.vary, undefined);
+  assert.equal(response.headers.vary, 'Accept, Accept-Encoding');
 });
 
 test('readBounded cancels oversized bodies and keeps the original error', async () => {
@@ -265,4 +267,64 @@ test('lesson documents expose the stated time and learning objectives', () => {
 
 test('lesson documents keep the first H1 as the title', () => {
   assert.equal(lessonDocumentSeo('# First Title\n\n> Hook.\n\n## Part\n\nBody text.\n\n# Second Title\n', 'Fallback').title, 'First Title');
+});
+
+test('lesson errors negotiate HTML, Markdown, and problem details', async () => {
+  const handler = lessonApi.createHandler({ loadAssets: () => lessonAssets() });
+  const url = '/learn/deep-learning-core/no-such-lesson';
+  const html = await invoke(handler, { url, headers: { accept: 'text/html,*/*;q=0.8' } });
+  assert.equal(html.statusCode, 404);
+  assert.equal(html.headers['content-type'], 'text/html; charset=utf-8');
+  assert.match(html.body, /<h1>Lesson not found<\/h1>/);
+  const markdown = await invoke(handler, { url, headers: { accept: 'text/markdown' } });
+  assert.equal(markdown.statusCode, 404);
+  assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
+  assert.equal(markdown.headers.vary, 'Accept, Accept-Encoding');
+  assert.match(markdown.body, /^# Lesson not found\n/);
+  assert.match(markdown.body, /\]\(\/llms\.txt\)/); assert.match(markdown.body, /\]\(\/sitemap\.xml\)/);
+  const json = await invoke(handler, { url, headers: { accept: 'application/json' } });
+  assert.equal(json.statusCode, 404);
+  assert.equal(json.headers['content-type'], 'application/problem+json; charset=utf-8');
+  assert.equal(json.json.code, 'resource_not_found');
+  const suffix = await invoke(handler, { url: `${url}.md`, headers: { accept: 'application/json' } });
+  assert.equal(suffix.statusCode, 404);
+  assert.equal(suffix.headers['content-type'], 'text/markdown; charset=utf-8');
+  const post = await invoke(handler, { url: PERCEPTRON_CLEAN, method: 'POST', headers: { accept: 'application/json' } });
+  assert.equal(post.statusCode, 405); assert.equal(post.headers.allow, 'GET, HEAD'); assert.equal(post.json.code, 'method_not_allowed');
+  const broken = lessonApi.createHandler({ loadAssets: () => { throw new Error('private detail'); } });
+  const unavailable = await invoke(broken, { url: PERCEPTRON_CLEAN, headers: { accept: 'application/json' } });
+  assert.equal(unavailable.statusCode, 500); assert.equal(unavailable.json.code, 'content_unavailable');
+  assert.doesNotMatch(unavailable.body, /private detail/);
+});
+
+test('lesson pages return the served Markdown as a typed JSON document on request', async () => {
+  const handler = lessonApi.createHandler({ loadAssets: () => lessonAssets() });
+  const json = await invoke(handler, { url: PERCEPTRON_CLEAN, headers: { accept: 'application/json' } });
+  assert.equal(json.statusCode, 200);
+  assert.equal(json.headers['content-type'], 'application/json; charset=utf-8');
+  assert.equal(json.headers.vary, 'Accept, Accept-Encoding');
+  const schema = spec.paths['/learn/{phase}/{lesson}'].get.responses['200'].content['application/json'].schema;
+  assert.deepEqual(Object.keys(json.json).sort(), [...schema.required].sort());
+  assert.equal(json.json.path, PERCEPTRON);
+  assert.equal(json.json.kind, 'lesson');
+  assert.equal(json.json.lang, 'en');
+  assert.equal(json.json.url, `https://aiengineeringfromscratch.com${PERCEPTRON_CLEAN}`);
+  const markdown = await invoke(handler, { url: PERCEPTRON_CLEAN, headers: { accept: 'text/markdown' } });
+  assert.equal(json.json.markdown, markdown.body);
+  for (const accept of ['*/*', 'text/html, application/json', undefined]) {
+    const html = await invoke(handler, { url: PERCEPTRON_CLEAN, headers: { accept } });
+    assert.equal(html.headers['content-type'], 'text/html; charset=utf-8', accept);
+  }
+});
+
+test('certification errors negotiate HTML, Markdown, and problem details', async () => {
+  const url = '/certification?id=no-such-track';
+  const query = { id: 'no-such-track' };
+  for (const [accept, type] of [['text/html', 'text/html'], ['text/markdown', 'text/markdown'], ['application/json', 'application/problem+json']]) {
+    const response = await invoke(certificationApi, { url, query, headers: { accept } });
+    assert.equal(response.statusCode, 404, accept);
+    assert.equal(response.headers['content-type'], `${type}; charset=utf-8`, accept);
+  }
+  const post = await invoke(certificationApi, { url, query, method: 'POST', headers: { accept: 'application/json' } });
+  assert.equal(post.statusCode, 405); assert.equal(post.json.code, 'method_not_allowed');
 });

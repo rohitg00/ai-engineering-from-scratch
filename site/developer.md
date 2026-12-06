@@ -69,6 +69,9 @@ a local clone are listed at [/skills](https://aiengineeringfromscratch.com/skill
 ## REST API v1
 
 - [OpenAPI 3.1](https://aiengineeringfromscratch.com/openapi.json)
+- `GET /api/v1`: JSON index of these endpoints, with links to the OpenAPI
+  document, these docs, the MCP server, and llms.txt. `GET /api` with
+  `Accept: application/json` returns the same index.
 - `GET /api/v1/catalog?q=attention&kind=lesson&limit=10&offset=0`
 - `GET /api/v1/resource?path=phases%2F00-setup-and-tooling%2F01-dev-environment`
 - `GET /api/v1/resource?path=phases%2F00-setup-and-tooling%2F01-dev-environment&lang=hi`
@@ -92,27 +95,32 @@ Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
 `application/problem+json`: `type`, `title`, `status`, `code`, `detail`, and `hint`.
 Unknown API paths return 404, invalid parameters 400, unsupported methods 405,
 unsupported representations 406, exhausted quotas 429, and unavailable content 503.
+Page URLs use the same problem details when `Accept` prefers `application/json`:
+an unknown path, lesson, or certification track returns 404, a write method on a
+lesson or certification page returns 405, and a page that cannot be assembled
+returns 500.
 Platform-level failures may occur before the application runs.
 
 ## Rate limits
 
-Search, catalog, resource, and MCP handlers each enforce 120 requests per client per
+Search, catalog, resource, API index, and MCP handlers each enforce 120 requests per client per
 60-second fixed window on each running function instance. A client is one IPv4
 address or one IPv6 /64 prefix. One client's requests do not consume another
 client's allowance. Clients sharing a public IPv4 address or an IPv6 /64 share a
 quota.
-Uncached responses send `RateLimit-Policy: "client-instance";q=120;w=60` and
+Every response from these handlers, including successful ones, sends
+`RateLimit-Policy: "client-instance";q=120;w=60` and
 `RateLimit: "client-instance";r=119;t=60`, where `r` is requests remaining and `t`
 is seconds until reset. A rejected request gets 429 and `Retry-After` in seconds.
 These structured fields follow
 [draft-ietf-httpapi-ratelimit-headers-10](https://www.ietf.org/archive/id/draft-ietf-httpapi-ratelimit-headers-10.html),
 an Internet-Draft, not a published RFC.
 
-Successful GET search, catalog, and resource responses are public and cacheable
-(`Cache-Control: public, max-age=300, s-maxage=86400`). The CDN can answer a repeated
-request without running the function, so these responses omit the per-instance
-`RateLimit` fields. Content changes only when the site deploys, and each deploy
-clears the CDN cache. Errors and MCP responses are not cached.
+Successful GET search, catalog, resource, and API index responses send
+`Cache-Control: private, max-age=300`. The CDN does not store them, so every request
+reaches the function and the `RateLimit` fields describe the request just counted.
+Your own client may reuse a response for five minutes; content changes only when
+the site deploys. Errors and MCP responses are not cached.
 
 The application trusts Vercel's platform-supplied `x-vercel-forwarded-for` only
 when running on Vercel. Local servers use the socket address and ignore forwarding
@@ -122,8 +130,9 @@ when full, new addresses receive 429 until reset. Addresses are not persisted by
 this limiter. Cold starts and scaling create independent windows, so these
 headers describe the local guard, not a distributed quota.
 
-Normal page URLs, static assets, and the cacheable navigation representation
-handler do not consume this local quota. This application guard does not reject
+Unknown `/api/` paths count against the same kind of local quota. Normal page
+URLs, static assets, and the cacheable navigation representation handler do not
+consume it. This application guard does not reject
 requests before function invocation or enforce a global request or spending cap.
 
 Clients must handle platform 429 responses that may lack JSON or the application's
@@ -158,8 +167,16 @@ Both forms return the same Markdown. A `.md` URL also sends
 `X-Robots-Tag: noindex` and a `Link` header with `rel="alternate"` that names
 the HTML page, so search engines keep the HTML page as the canonical one.
 Responses on page URLs send `Vary: Accept, Accept-Encoding`. Navigation pages
-also answer on their `.html` URLs. For full quality-value negotiation, including
-406 for rejected types, use `/api/v1/markdown?path=/docs`.
+also answer on their `.html` URLs. The homepage negotiates full quality values,
+so `text/html, text/markdown;q=0.5` gets HTML. For the same negotiation on other
+navigation pages, including 406 for rejected types, use
+`/api/v1/markdown?path=/docs`. With `Accept: application/json` that endpoint
+returns `{"path", "url", "markdown"}`.
+
+Course and certification lesson pages return a JSON document when `Accept`
+prefers `application/json`: `path`, `kind`, `title`, `description`, `url`,
+`sourceUrl`, `lang`, and `markdown`, where `markdown` is the same text served for
+`Accept: text/markdown`.
 
 Blog and guide articles under `/blog/` and `/guides/` are HTML only. The
 Markdown of a manual page such as `/manual-<id>` is the list of its sections;
@@ -197,8 +214,9 @@ reader. If the translations branch does not answer, the API returns 503 and the
 reader serves the English lesson with the English canonical URL. Certification
 lessons, projects, and site pages are English only.
 
-Missing pages return a real 404: the HTML recovery page for browsers, and short
-Markdown recovery links from `/api/v1/markdown`. Start at the
+Missing pages return a real 404 on any URL: the HTML recovery page for browsers,
+short Markdown recovery links for `Accept: text/markdown`, and RFC 9457 problem
+details for `Accept: application/json`. Start at the
 [curriculum index](https://aiengineeringfromscratch.com/llms.txt),
 [sitemap](https://aiengineeringfromscratch.com/sitemap.xml), or
 [API docs](https://aiengineeringfromscratch.com/docs).

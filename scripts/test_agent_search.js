@@ -88,7 +88,9 @@ test('the handler serves Markdown by default, JSON on request, and caches GET', 
   const markdown = await invoke(run, { query: { q: 'attention', limit: '1' } });
   assert.equal(markdown.status, 200);
   assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
-  assert.equal(markdown.headers['cache-control'], 'public, max-age=300, s-maxage=86400');
+  assert.equal(markdown.headers['cache-control'], 'private, max-age=300');
+  assert.equal(markdown.headers['ratelimit-policy'], '"client-instance";q=120;w=60');
+  assert.match(markdown.headers.ratelimit, /^"client-instance";r=\d+;t=\d+$/);
   assert.equal(markdown.headers.vary, 'Accept, Accept-Encoding');
   assert.equal(markdown.body.split('\n## ').length - 1, 1);
   const json = await invoke(run, { accept: 'application/json', query: { q: 'attention' } });
@@ -226,7 +228,7 @@ test('the deployment routes, bundles, and documents the search endpoint', () => 
 
   const item = spec.paths['/.well-known/search'];
   assert.equal(item.get.operationId, 'searchSiteV1');
-  assert.equal(item.parameters.find(parameter => parameter.name === 'q').required, true);
+  for (const method of ['get', 'head']) assert.equal(item[method].parameters.find(parameter => parameter.name === 'q').required, true);
   assert.deepEqual(Object.keys(item.get.responses).sort(), ['200', '400', '405', '406', '429', '503']);
   assert.deepEqual(Object.keys(item.get.responses['200'].content).sort(), ['application/json', 'text/markdown']);
   assert.deepEqual(spec.components.schemas.SearchResult.properties.results.items.required.sort(), ['kind', 'score', 'section', 'text', 'title', 'url']);

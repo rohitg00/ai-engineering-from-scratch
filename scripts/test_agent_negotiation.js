@@ -33,13 +33,13 @@ test('keeps HTML when HTML has the higher quality value', () => {
 });
 
 test('returns 406 when the client rejects both supported types', () => {
-  const result = request('application/json');
+  const result = request('image/png');
   assert.equal(result.res.statusCode, 406);
   assert.match(result.body, /Not Acceptable/);
   assert.equal(result.headers['content-type'], 'application/problem+json; charset=utf-8');
   assert.deepEqual(JSON.parse(result.body), {
     type: 'about:blank', title: 'Not Acceptable', status: 406,
-    code: 'representation_not_supported', detail: 'Request text/html or text/markdown.',
+    code: 'representation_not_supported', detail: 'Request text/html, text/markdown, or application/json.',
     hint: 'See /docs and /openapi.json for supported requests.',
   });
   assert.equal(result.headers['cache-control'], 'no-store');
@@ -113,5 +113,65 @@ test('public resource API only permits reads', () => {
     assert.equal(result.res.statusCode, 405);
     assert.equal(result.headers.allow, 'GET, HEAD');
     assert.equal(JSON.parse(result.body).code, 'method_not_allowed');
+  }
+});
+
+test('returns the page Markdown as JSON when JSON is preferred', () => {
+  const json = request('application/json', '/about');
+  assert.equal(json.res.statusCode, 200);
+  assert.equal(json.headers['content-type'], 'application/json; charset=utf-8');
+  assert.equal(json.headers.vary, 'Accept, Accept-Encoding');
+  const body = JSON.parse(json.body);
+  assert.deepEqual(Object.keys(body).sort(), ['markdown', 'path', 'url']);
+  assert.equal(body.url, 'https://aiengineeringfromscratch.com/about');
+  assert.equal(body.markdown, request('text/markdown', '/about').body);
+});
+
+test('the deployed routes negotiate the homepage and unknown paths with Vary', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { once } = require('node:events');
+  const { createServer } = require('./serve-agent-site');
+  const server = createServer().listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const get = (route, accept) => fetch(base + route, { headers: { accept } });
+  try {
+    const markdown = await get('/', 'text/markdown');
+    assert.equal(markdown.status, 200);
+    assert.equal(markdown.headers.get('content-type'), 'text/markdown; charset=utf-8');
+    assert.equal(markdown.headers.get('vary'), 'Accept, Accept-Encoding');
+    assert.match(await markdown.text(), /# AI Engineering from Scratch/);
+    for (const accept of ['text/html', 'text/html,application/xhtml+xml,*/*;q=0.8', 'text/html, text/markdown;q=0.5']) {
+      const html = await get('/', accept);
+      assert.equal(html.status, 200, accept);
+      assert.match(html.headers.get('content-type'), /^text\/html/, accept);
+      assert.match(html.headers.get('vary'), /\bAccept\b/, accept);
+      assert.equal(await html.text(), fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8'), accept);
+    }
+    for (const route of ['/practice', '/interviews', '/cheatsheets']) {
+      const page = await get(route, 'text/markdown');
+      assert.equal(page.headers.get('vary'), 'Accept, Accept-Encoding', route);
+      assert.match(page.headers.get('content-type'), /^text\/markdown/, route);
+    }
+    const missing = '/__agent-404-probe';
+    const missingMarkdown = await get(missing, 'text/markdown');
+    assert.equal(missingMarkdown.status, 404);
+    assert.equal(missingMarkdown.headers.get('content-type'), 'text/markdown; charset=utf-8');
+    assert.match(await missingMarkdown.text(), /\(\/llms\.txt\)[\s\S]*\(\/sitemap\.xml\)/);
+    const missingHtml = await get(missing, 'text/html');
+    assert.equal(missingHtml.status, 404);
+    assert.equal(await missingHtml.text(), fs.readFileSync(path.join(__dirname, '../site/404.html'), 'utf8'));
+    const missingJson = await get(missing, 'application/json');
+    assert.equal(missingJson.status, 404);
+    assert.equal(missingJson.headers.get('content-type'), 'application/problem+json; charset=utf-8');
+    assert.equal((await missingJson.json()).code, 'resource_not_found');
+    const index = await get('/api', 'application/json');
+    assert.equal(index.status, 200);
+    assert.equal((await index.json()).openapi, 'https://aiengineeringfromscratch.com/openapi.json');
+    assert.match(index.headers.get('ratelimit'), /^"client-instance";r=\d+;t=\d+$/);
+    assert.match((await get('/api', 'text/html')).headers.get('content-type'), /^text\/html/);
+  } finally {
+    server.close();
   }
 });

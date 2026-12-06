@@ -5,7 +5,7 @@ const config = require('../vercel.json');
 const SITE = path.join(__dirname, '../site');
 const handlers = {
   '/api/markdown': require('../api/markdown'), '/api/v1/markdown': require('../api/v1/markdown'),
-  '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/search': require('../api/v1/search'), '/api/v1/resource': require('../api/v1/resource'),
+  '/api/v1': require('../api/v1/index'), '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/search': require('../api/v1/search'), '/api/v1/resource': require('../api/v1/resource'),
   '/api/mcp': require('../api/mcp'), '/api/not-found': require('../api/not-found'),
   '/api/lesson': require('../api/lesson'), '/api/certification': require('../api/certification'),
   '/api/og': require('../api/og'), '/api/blogs': require('../api/blogs'), '/api/writing': require('../api/writing'),
@@ -95,11 +95,6 @@ function createServer({ localLinks = false, cdn = false } = {}) {
         res.writeHead(rule.permanent ? 308 : 307, { Location: destination + url.search });
         return res.end();
       }
-      for (const rule of config.headers) {
-        const matched = headerMatch(rule, url.pathname);
-        if (!matched || !conditionParams(rule, req, url)) continue;
-        for (const header of rule.headers) res.setHeader(header.key, fill(header.value, matched.names, matched.match));
-      }
       let destination = url.pathname;
       let routed = false;
       for (const rule of config.routes) {
@@ -109,10 +104,16 @@ function createServer({ localLinks = false, cdn = false } = {}) {
             res.writeHead(rule.status || 404, rule.headers || {});
             return res.end();
           }
+          for (const [key, value] of Object.entries(rule.headers || {})) res.setHeader(key, value);
           destination = rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
           routed = true;
           break;
         }
+      }
+      for (const rule of routed ? [] : config.headers) {
+        const matched = headerMatch(rule, url.pathname);
+        if (!matched || !conditionParams(rule, req, url)) continue;
+        for (const header of rule.headers) res.setHeader(header.key, fill(header.value, matched.names, matched.match));
       }
       const isFile = name => {
         const filename = path.resolve(SITE, '.' + name);
