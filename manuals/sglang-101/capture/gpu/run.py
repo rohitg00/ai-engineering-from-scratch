@@ -84,7 +84,7 @@ EXPERIMENTS = [
         random_load("eagle3-bench-random-c32", 32, 128),
         ("metrics", None),
     ]},
-    {"name": "eagle3-no-env", "model": MODEL, "flags": EAGLE, "expect_start_failure": True, "clients": []},
+    {"name": "eagle3-no-env", "model": MODEL, "flags": EAGLE, "expect_start_failure": PROFILE == "gb10", "clients": []},
     {"name": "idle-probe", "model": MODEL, "flags": [], "clients": [
         ("ttft-idle", [PYTHON, str(HERE / "ttft_idle_probe.py")]),
     ]},
@@ -139,16 +139,24 @@ def save_metrics(path):
         path.write_text(response.read().decode())
 
 
+def kernel_version(importlib):
+    try:
+        return importlib.import_module("sgl_kernel").__version__
+    except ImportError:
+        return None
+
+
 def environment():
+    import importlib
+
     import flashinfer
-    import sgl_kernel
     import sglang
     import torch
     free, total = torch.cuda.mem_get_info()
     driver = subprocess.run(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
     return {
         "sglang": sglang.__version__,
-        "sglang_kernel": sgl_kernel.__version__,
+        "sglang_kernel": kernel_version(importlib),
         "flashinfer": flashinfer.__version__,
         "torch": torch.__version__,
         "cuda": torch.version.cuda,
@@ -173,8 +181,8 @@ def missing_requirement():
         import torch
     except ImportError as error:
         return f"SGLang is not installed ({error.name})"
-    if sglang.__version__ != "0.5.22":
-        return f"needs SGLang 0.5.22, found {sglang.__version__}"
+    if sglang.__version__ != "1.0.0":
+        return f"needs SGLang 1.0.0, found {sglang.__version__}"
     if not torch.cuda.is_available():
         return "no CUDA device"
     if PROFILE not in PROFILES:

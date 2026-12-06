@@ -3,8 +3,10 @@ source: manuals/sglang-101/capture/gpu/out-l4/server-waves-default.log
 lang: text
 note: Count the running requests in the first line, then watch the two prefill batches and the decode that follows.
 ---
-[2026-10-17 15:54:33] Prefill batch, #new-seq: 8, #new-token: 4096, #cached-token: 1, token usage: 0.34, #running-req: 1, #queue-req: 0, #pending-token: 513, cuda graph: True, input throughput (token/s): 3509.80
-[2026-10-17 15:54:34] Prefill batch, #new-seq: 8, #new-token: 3583, #cached-token: 0, token usage: 0.34, #running-req: 8, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3503.78
-[2026-10-17 15:54:35] Decode batch, #running-req: 16, #token: 8240, token usage: 0.34, cuda graph: True, gen throughput (token/s): 2.62, #queue-req: 0
-[2026-10-17 15:54:37] Decode batch, #running-req: 16, #token: 8880, token usage: 0.37, cuda graph: True, gen throughput (token/s): 231.07, #queue-req: 0
-[2026-10-17 15:54:40] Decode batch, #running-req: 16, #token: 9520, token usage: 0.40, cuda graph: True, gen throughput (token/s): 229.85, #queue-req: 0
+[2026-12-05 20:05:40 PID2690288] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 56.74
+[2026-12-05 20:05:40 PID2690288] Prefill batch, #new-seq: 2, #new-token: 1022, #cached-token: 0, token usage: 0.23, #running-req: 1, #queue-req: 5, #pending-token: 0, cuda graph: True, input throughput (token/s): 3204.28
+[2026-12-05 20:05:41 PID2690288] Prefill batch, #new-seq: 8, #new-token: 4096, #cached-token: 4, token usage: 0.34, #running-req: 3, #queue-req: 0, #pending-token: 2677, cuda graph: True, input throughput (token/s): 3415.95
+[2026-12-05 20:05:42 PID2690288] Prefill batch, #new-seq: 6, #new-token: 2674, #cached-token: 3, token usage: 0.35, #running-req: 10, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3162.17
+[2026-12-05 20:05:44 PID2690288] Decode batch, #running-req: 16, #token: 8771, token usage: 0.36, cuda graph: True, gen throughput (token/s): 119.78, #queue-req: 0
+[2026-12-05 20:05:47 PID2690288] Decode batch, #running-req: 16, #token: 9411, token usage: 0.39, cuda graph: True, gen throughput (token/s): 230.42, #queue-req: 0
+[2026-12-05 20:05:50 PID2690288] Decode batch, #running-req: 16, #token: 10051, token usage: 0.42, cuda graph: True, gen throughput (token/s): 229.11, #queue-req: 0

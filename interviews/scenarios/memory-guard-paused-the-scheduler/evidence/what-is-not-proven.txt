@@ -1,6 +1,6 @@
 title: what the manual can and cannot say about the three pauses
 source: manuals/sglang-101/sections/3-2-mem-fraction-static-and-startup-sizing.md
-lines: 123-123
+lines: 125-125
 lang: text
 note: One paragraph. Read which logs were not kept.
 ---

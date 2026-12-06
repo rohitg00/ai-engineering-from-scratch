@@ -8,7 +8,7 @@ searches: 1000
 difficulty: 10
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04; data last updated 2026-11-12"
-updated: 2026-12-04
+updated: 2026-12-05
 lessons:
   - phases/17-infrastructure-and-production/04-vllm-serving-internals
   - phases/17-infrastructure-and-production/06-sglang-radixattention
@@ -30,7 +30,8 @@ sources:
   - https://docs.sglang.io/docs/advanced_features/radix_eviction_policy
   - https://docs.sglang.io/docs/advanced_features/session_radix_cache
   - https://docs.sglang.io/llms.txt
-  - https://github.com/sgl-project/sglang/blob/v0.5.23/python/sglang/srt/arg_groups/fields/schedule.py
+  - https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/arg_groups/fields/schedule.py
+  - https://github.com/sgl-project/sglang/releases/tag/v1.0.0
 faq:
   - q: "Is SGLang faster than vLLM?"
     a: "It depends on how much of each prompt repeats, so no single number answers it. SGLang is built around reusing the cache for shared prompt prefixes, so the more your requests share, the more it can skip. With unique prompts there is little to reuse, and the curriculum expects the two to perform similarly."
@@ -56,11 +57,11 @@ Pick SGLang when your requests share long prefixes, such as agents with fixed to
 | Headline techniques | RadixAttention, prefix caching, multi-GPU parallelism | PagedAttention, continuous batching, chunked prefill, prefix caching |
 | How the prefix cache is indexed | A radix cache: a tree of cached prefixes | A hash per cache block, chained to the hash of the block before it |
 | Cache controls in the docs | Eviction policy (`--radix-eviction-policy`: `lru` by default; also `lfu`, `slru`, `priority`, `tlru`, `state_cost`, `joint_lru`); a session-aware mode (`--enable-session-radix-cache`) | Cache salts to isolate tenants; a choice of hash algorithm (`--prefix-caching-hash-algo`); only full blocks are cached |
-| Request scheduling | `--schedule-policy` is `fcfs` by default in v0.5.23; the paper's cache-aware order, longest matched prefix first, needs `--schedule-policy lpm` | `--scheduling-policy` is `fcfs` (first come, first served) by default; `priority` is the other choice |
+| Request scheduling | `--schedule-policy` is `fcfs` by default in v1.0.0; the paper's cache-aware order, longest matched prefix first, needs `--schedule-policy lpm` | `--scheduling-policy` is `fcfs` (first come, first served) by default; `priority` is the other choice |
 | Hardware named in the docs | NVIDIA, AMD, Intel Xeon, Google TPU, Ascend NPU, Moore Threads | NVIDIA and AMD GPUs, x86/ARM/PowerPC CPUs, and hardware plugins |
 | Install notes | Quickstart targets Linux with an NVIDIA GPU; pip installs also need the CUDA 13 Toolkit and a C/C++ compiler, or use the Docker image | `uv pip install vllm`; the quickstart lists Linux as the prerequisite OS |
 
-Every row comes from the SGLang and vLLM documentation listed in this page's sources, read on 2026-12-04, except SGLang's scheduling, which comes from the SGLang paper (arXiv:2312.07104) and the SGLang source at v0.5.23. Both projects also document structured outputs and LoRA serving. This page gives no throughput figures: the gain from prefix caching depends on your own hit rate.
+Every row comes from the SGLang and vLLM documentation listed in this page's sources, read on 2026-12-04, except SGLang's scheduling, which comes from the SGLang paper (arXiv:2312.07104) and the SGLang source at v1.0.0, checked on 2026-12-05. Both projects also document structured outputs and LoRA serving. This page gives no throughput figures: the gain from prefix caching depends on your own hit rate.
 
 ## When to choose each
 

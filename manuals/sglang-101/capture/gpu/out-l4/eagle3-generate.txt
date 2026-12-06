@@ -16,7 +16,7 @@ POST /generate
     315
   ],
   "meta_info": {
-    "id": "0ea8602683cf4759b82a4f0d74f64966",
+    "id": "199406abf0e8424ba2e70aa4d4f6db00",
     "finish_reason": {
       "type": "length",
       "length": 12
@@ -26,9 +26,9 @@ POST /generate
     "num_retractions": 0,
     "storage_prefetch_wait": 0.0,
     "storage_staging_wait": 0.0,
-    "forward_entry_time": 1792250967.4535942,
-    "prefill_finished_time": 1792250967.5326648,
-    "queue_time": 0.0005221341270953417,
+    "forward_entry_time": 1796487418.3521533,
+    "prefill_finished_time": 1796487418.4315827,
+    "queue_time": 0.00043168850243091583,
     "reasoning_tokens": 0,
     "completion_tokens": 12,
     "cached_tokens": 1,
@@ -44,7 +44,7 @@ POST /generate
       "host": 0
     },
     "dp_rank": null,
-    "e2e_latency": 0.5177194678690284,
+    "e2e_latency": 0.5194500293582678,
     "spec_accept_rate": 0.2777777777777778,
     "spec_accept_length": 2.0,
     "spec_num_correct_drafts": 5,
@@ -56,19 +56,23 @@ POST /generate
       0,
       1
     ],
-    "request_received_ts": 1792250967.4518733,
-    "first_token_latency": 0.08079139445908368,
-    "api_server_dispatch_finish_ts": 1792250967.4525986,
-    "request_finished_ts": 1792250967.9695928,
-    "decode_throughput": 25.17576843747306,
-    "response_sent_to_client_ts": 1792250967.969982
+    "request_received_ts": 1796487418.3505108,
+    "first_token_latency": 0.08107195049524307,
+    "api_server_dispatch_finish_ts": 1796487418.3512003,
+    "request_finished_ts": 1796487418.8699608,
+    "decode_throughput": 25.09249556576722,
+    "other_queue": 0.00043168850243091583,
+    "prefill_latency": 0.07942938804626465,
+    "before_queue": 0.0012107770889997482,
+    "after_prefill": 9.685754776000977e-08,
+    "response_sent_to_client_ts": 1796487418.8706603
   }
 }
 POST /v1/chat/completions
 {
-  "id": "b3c2aa9b58d4400cb3abfb476026a7b4",
+  "id": "c4597a55fa2d4946a645e8b7b1b80dc4",
   "object": "chat.completion",
-  "created": 1792250968,
+  "created": 1796487419,
   "model": "default",
   "choices": [
     {
@@ -90,7 +94,10 @@ POST /v1/chat/completions
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "reasoning_tokens": 0
+    "reasoning_tokens": 0,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
   },
   "metadata": {
     "weight_version": "default",

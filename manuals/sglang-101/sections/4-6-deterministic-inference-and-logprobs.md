@@ -6,6 +6,8 @@ You run an evaluation twice at temperature 0 and the scores differ. You send one
 
 When you finish this section, you can explain why batching changes output and what deterministic mode switches. You can also read the logprobs SGLang returns and test whether your model is deterministic.
 
+**Measured on SGLang 0.5.22 and 1.0.0.** The BF16 determinism test on the L4 and its backend line ran on SGLang 1.0.0. The GB10 results, the FP8 check, the logprob test, and the cache and dtype counts come from SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## The cost: addition order depends on the batch
 
 Floating-point addition is not associative. Summing the same numbers in a different order can change the last bits of the result. A matrix multiply, a softmax, or a norm splits its sums into tiles, and many kernels pick the tile split from the batch size. A request in a batch of 1 and the same request in a batch of 37 go through different splits.
@@ -30,7 +32,7 @@ id: fig-4-9
 kind: comparison
 title: one row reduced in two batches
 claim: A default kernel splits the same row differently in two batches, and a batch-invariant kernel uses one split for every batch.
-caption: Read each column top to bottom. The row is one request, and the tiles are partial sums. From the batch-invariant operator overrides at v0.5.22.
+caption: Read each column top to bottom. The row is one request, and the tiles are partial sums. From the batch-invariant operator overrides at v1.0.0.
 ```
 
 The fifth point matters most for a server. With `flashinfer`, deterministic mode turns off prefix caching. Every repeated prefix pays its full prefill again. [Section 3.3](#s-radixcache) explains what that cache saves.
@@ -123,20 +125,19 @@ In one run per server, the price at concurrency 8 was 18 percent of the throughp
 
 ## What we measured on an L4
 
-On an L4 with `Qwen/Qwen3-8B` in BF16, the four later requests alone also matched each other and not the first. The batched requests there wrote two more texts, so the default server gave four different answers to one prompt. With the flag on, all ten matched on the L4 too.
+On an L4 with `Qwen/Qwen3-8B` in BF16 and SGLang 1.0.0, the four later requests alone also matched each other and not the first. The batched requests there wrote one more text, so the default server gave three different answers to one prompt. On 0.5.22 the batch wrote two more texts, four answers in all. With the flag on, all ten matched on the L4 with both versions.
 
-A later check used `Qwen/Qwen3-8B-FP8` on the second GPU of the same L4 node. The first request alone again differed from the four later ones. This time the batch added one more text, not two. With the flag on, all ten matched again.
+A later check on SGLang 0.5.22 used `Qwen/Qwen3-8B-FP8` on the second GPU of the same L4 node. The first request alone again differed from the four later ones. This time the batch added one more text, not two. With the flag on, all ten matched again.
 
-That check also showed a backend change. With the flag on and no `--attention-backend`, SGLang chose `fa3` on the L4, which is SM 8.9. The default server on the same GPU uses `flashinfer`.
+The flag also changes the backend. With the flag on and no `--attention-backend`, SGLang 1.0.0 chose `fa3` on the L4, which is SM 8.9, and so did 0.5.22. The default server on the same GPU uses `flashinfer`.
 
 ```listing
 title: the attention backend that deterministic mode chose on the L4
-source: capture/gpu/out-l4/livecheck-2026-10-23.txt
+source: capture/gpu/out-l4/server-deterministic.log
 lang: text
-note: One line from the startup log, and the note under it.
+note: One line from the startup log of the deterministic server on SGLang 1.0.0. The timestamp is cut.
 ---
-Attention backend not specified. Falling back to 'fa3' for deterministic inference
-The server ran on fa3 on SM 8.9 with no error. The default server on this GPU uses flashinfer.
+… Attention backend not specified. Falling back to 'fa3' for deterministic inference. You can explicitly set --attention-backend to one of ['ascend', 'fa3', 'fa4', 'flashinfer', 'intel_xpu', 'triton'].
 ```
 
 So on this GPU the flag changes the attention backend too. With `fa3`, the fifth point of the list above keeps the radix cache on.
@@ -179,7 +180,7 @@ So measure the cost at the concurrency you serve. Test the exact setup: the mode
 
 Treat `--enable-deterministic-inference` as a promise for one model on one backend, and test that promise. Turn it on for reinforcement learning rollouts and for evaluations you want to reproduce. Leave it off for production traffic, where prefix caching and faster kernels are worth more than identical bits. Do not assume that temperature 0 alone gives identical text. On the GB10 it did not.
 
-Set `sampling_seed` on each request that must reproduce. Seed 42 for everyone makes every sampled request draw the same random numbers.
+Set `sampling_seed` on each request that must reproduce. Seed 42 for everyone makes every sampled request draw the same random numbers. At 1.0.0 a per-request `sampling_seed` also takes effect without `--enable-deterministic-inference` on the default CUDA path {{code}}. With speculative decoding, or on the MLX backend, the server ignores the seed unless the flag is on, and it logs a warning once.
 
 Run the same eval twice and compare the outputs token by token, not only the score. Between the two runs, call `POST /flush_cache` or restart the server, as [section 5.1](#s-sglang-benchmark-serving) shows. Write the cache setting and the cached tokens next to the result.
 
@@ -202,4 +203,4 @@ Run the same eval twice and compare the outputs token by token, not only the sco
 - Pass --mlx-enable-sampling on Apple silicon when requests need temperature or logprobs.
 ```
 
-Sources: capture/gpu/out-gb10/determinism.txt, deterministic-determinism.txt, server-deterministic.log, bench-random-c8.txt, deterministic-bench-random-c8.txt, capture/gpu/out-l4/determinism.txt, deterministic-determinism.txt, capture/gpu/out-l4/livecheck-2026-10-23.txt, capture/gpu/out-l4/greedy-output-cache-batch-dtype.txt, capture/gpu/out-l4/logprobs-top-p.txt, capture/gpu/determinism_probe.py, python/sglang/srt/batch_invariant_ops/batch_invariant_ops.py (enable_batch_invariant_mode), arg_groups/attention_hook.py (handle_deterministic_inference), arg_groups/choices.py (DETERMINISTIC_ATTENTION_BACKEND_CHOICES, RADIX_SUPPORTED_DETERMINISTIC_ATTENTION_BACKEND), sampling/sampling_batch_info.py, layers/sampler.py, and python/sglang/test/test_deterministic.py at v0.5.22; capture/out/serve-help.txt; issues #43055, #43413, #36174, #31261, and #39597; Thinking Machines, Defeating Nondeterminism in LLM Inference (2025-09), the 1,000 Qwen3-8B requests on vLLM; python/sglang/srt/entrypoints/http_server.py (flush_cache) at v0.5.22; Patodiya, Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving, arXiv 2609.04748 (2026-09, revised 2026-10); Zhao and others, CoRun: Padding is Simple and Efficient for Deterministic LLM Inference, arXiv 2608.14376 (2026-08); Qin and others, Vosti: Specifying, Implementing, and Verifying Deterministic LLM Inference, arXiv 2609.38981 (2026-09).
+Sources: capture/gpu/out-gb10/determinism.txt, deterministic-determinism.txt, server-deterministic.log, bench-random-c8.txt, deterministic-bench-random-c8.txt, capture/gpu/out-l4/determinism.txt, deterministic-determinism.txt, server-deterministic.log, capture/gpu/out-l4/livecheck-2026-10-23.txt, capture/gpu/out-l4/greedy-output-cache-batch-dtype.txt, capture/gpu/out-l4/logprobs-top-p.txt, capture/gpu/determinism_probe.py, python/sglang/srt/batch_invariant_ops/batch_invariant_ops.py (enable_batch_invariant_mode), arg_groups/attention_hook.py (handle_deterministic_inference), arg_groups/choices.py (DETERMINISTIC_ATTENTION_BACKEND_CHOICES, RADIX_SUPPORTED_DETERMINISTIC_ATTENTION_BACKEND), sampling/sampling_batch_info.py, layers/sampler.py, and python/sglang/test/test_deterministic.py at v1.0.0; capture/out/serve-help.txt; issues #43055, #43413, #36174, #31261, and #39597; Thinking Machines, Defeating Nondeterminism in LLM Inference (2025-09), the 1,000 Qwen3-8B requests on vLLM; python/sglang/srt/entrypoints/http_server.py (flush_cache) at v1.0.0; Patodiya, Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving, arXiv 2609.04748 (2026-09, revised 2026-10); Zhao and others, CoRun: Padding is Simple and Efficient for Deterministic LLM Inference, arXiv 2608.14376 (2026-08); Qin and others, Vosti: Specifying, Implementing, and Verifying Deterministic LLM Inference, arXiv 2609.38981 (2026-09); GB10 and Mac capture files recorded on SGLang 0.5.22 and L4 capture files recorded on SGLang 1.0.0, except the L4 files that the text marks as 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

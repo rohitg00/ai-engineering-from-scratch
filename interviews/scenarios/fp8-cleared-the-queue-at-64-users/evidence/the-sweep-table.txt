@@ -1,6 +1,6 @@
 title: throughput and first token from 1 to 64 users, both servers
 source: manuals/sglang-101/sections/4-3-quantization.md
-lines: 162-169
+lines: 164-171
 lang: text
 note: Read the two rightmost columns at 32 and 64 users.
 ---
@@ -8,7 +8,7 @@ note: Read the two rightmost columns at 32 and 64 users.
 
 | Concurrency | BF16 output tok/s | FP8 output tok/s | BF16 median TTFT | FP8 median TTFT |
 |---|---|---|---|---|
-| 1 | 13.42 | 24.53 | 189.16 ms | 140.72 ms |
-| 16 | 201.09 | 313.92 | 211.78 ms | 147.52 ms |
-| 32 | 270.11 | 507.20 | 2,969.61 ms | 199.09 ms |
-| 64 | 250.85 | 735.91 | 18,348.57 ms | 296.42 ms |
+| 1 | 13.62 | 24.62 | 188.24 ms | 140.99 ms |
+| 16 | 201.45 | 315.23 | 214.71 ms | 150.28 ms |
+| 32 | 271.17 | 508.70 | 2,931.30 ms | 201.08 ms |
+| 64 | 255.40 | 736.22 | 18,328.23 ms | 307.02 ms |

@@ -1,6 +1,6 @@
 title: what the server does on a SIGTERM to its main process
 source: manuals/sglang-101/sections/7-1-operating-sglang.md
-lines: 98-98
+lines: 106-106
 lang: text
 note: Read the flag, the two timers and the order of the steps.
 ---

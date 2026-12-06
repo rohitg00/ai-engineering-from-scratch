@@ -292,6 +292,7 @@ function measuredEvidence(doc, manual) {
     let rel = null;
     if (/\breward\b/.test(block.text) && has('capture/gpu/summary/miles-gb10.json')) rel = 'capture/gpu/summary/miles-gb10.json';
     else if (l4 && !gb10 && !mac && /\bhot\b|throttl/i.test(context) && has('capture/gpu/summary/l4-throttled.json')) rel = 'capture/gpu/summary/l4-throttled.json';
+    else if (l4 && !gb10 && !mac && /^\*\*We measured\*\*[^.]*\bSGLang 0\.5\.22\b/.test(block.text) && has('capture/gpu/summary/v0.5.22/l4.json')) rel = 'capture/gpu/summary/v0.5.22/l4.json';
     else if (l4 && !gb10 && !mac) rel = has('capture/gpu/summary/l4.json') ? 'capture/gpu/summary/l4.json' : null;
     else if (gb10 && !l4 && !mac) {
       if (/Miles/.test(context) && has('capture/gpu/summary/miles-gb10.json')) rel = 'capture/gpu/summary/miles-gb10.json';

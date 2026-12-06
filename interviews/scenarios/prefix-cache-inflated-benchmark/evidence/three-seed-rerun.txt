@@ -1,6 +1,6 @@
 title: the same caps again, with three seeds
 source: manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md
-lines: 144-147
+lines: 148-151
 lang: text
 note: The single kit run against a sweep with seeds 1, 2 and 3 on the same machine.
 ---

@@ -1,6 +1,6 @@
 title: two engines with the same pool, from 1 to 64 users
 source: manuals/sglang-101/sections/5-3-reading-other-peoples-benchmarks.md
-lines: 115-121
+lines: 120-126
 lang: text
 note: At 64 users, read the median TTFT and the P99 ITL of each engine.
 ---

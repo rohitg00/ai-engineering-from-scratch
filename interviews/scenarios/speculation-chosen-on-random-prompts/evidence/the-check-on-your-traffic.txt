@@ -1,10 +1,10 @@
 title: the four numbers to compare on your own traffic
 source: manuals/sglang-101/sections/4-4-speculative-decoding.md
-lines: 58-63
+lines: 60-65
 lang: text
 note: Item 4 asks for the acceptance of your longest answers alone.
 ---
-Run a sample of your own traffic with and without speculation. Keep your real output lengths, and pass `--disable-ignore-eos` to the benchmark client. With no traffic sample, `--dataset-name speed-bench` reads a local copy of the SPEED-Bench prompts at v0.5.22 {{code}}. Compare these numbers:
+Run a sample of your own traffic with and without speculation. Keep your real output lengths, and pass `--disable-ignore-eos` to the benchmark client. With no traffic sample, use `--dataset-name speed-bench` with `--dataset-path` set to a downloaded copy of the SPEED-Bench throughput JSONL. At 1.0.0 the client stops without that path {{code}}. Compare these numbers:
 
 1. The acceptance length, from `sglang:spec_accept_length`.
 2. The median TPOT and the output throughput.

@@ -34,7 +34,7 @@ def long_request(results):
 
 
 env = dict(os.environ, SGLANG_USE_MLX="1")
-command = ["sglang", "serve", "--model-path", "mlx-community/Qwen3-0.6B-4bit", "--disable-cuda-graph", "--host", "127.0.0.1", "--port", "30001", "--mem-fraction-static", "0.4"]
+command = ["sglang", "serve", "--model-path", "mlx-community/Qwen3-0.6B-4bit", "--disable-decode-cuda-graph", "--disable-prefill-cuda-graph", "--host", "127.0.0.1", "--port", "30001", "--mem-fraction-static", "0.4"]
 with open(LOG, "w") as log:
     server = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
     deadline = time.time() + 600

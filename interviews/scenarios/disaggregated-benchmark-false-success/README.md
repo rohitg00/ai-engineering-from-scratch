@@ -13,7 +13,7 @@ manuals: [sglang-101#s-prefill-decode-disaggregation, sglang-101#s-sglang-benchm
 practice: []
 cheatsheet: [async-disaggregated-inference, inference-load-testing]
 related: [scenarios/prefix-cache-inflated-benchmark]
-updated: 2026-11-03
+updated: 2026-12-05
 system:
   version: SGLang 0.5.22 with the mooncake_tcp transfer backend
   model: Qwen/Qwen3-8B
@@ -60,9 +60,9 @@ The sweep summary lines show that the split failed early at every load. At 2 use
 
 ## Resolution
 
-There is no measured result for the split under load on this pair of cards, and the team must not claim one. The transfer session between the two servers failed under the asymmetric pools and did not recover, and the router then counted empty responses as successes.
+There is no measured result for the split under load on this pair of cards, and the team must not claim one. The transfer session between the two servers failed under the asymmetric pools and did not recover, and the router then counted empty responses as successes. The evidence was captured on SGLang 0.5.22 with its `sgl-model-gateway`. SGLang 1.0 replaced that gateway with `sgl-router`, and nobody has run this split through the new router yet. Do not assume that it reports the same false success, and do not assume that it fixes it.
 
-Three fixes follow. First, the benchmark kit refuses any run in which every request has a time to first token of 0, and reports `Total generated tokens (retokenized)` next to the generated count on every summary. Second, a split needs two pools of a size that matches the traffic, which the shared card could not give, and the metrics `sglang:num_transfer_failed_reqs_total` and `sglang:num_bootstrap_failed_reqs_total` must stay flat during the run. Third, the team goes back to one server, measures the inter-token latency when long prompts arrive, and splits only if that measurement shows prefill interference that data-parallel copies behind the gateway cannot remove.
+Three fixes follow. First, the benchmark kit refuses any run in which every request has a time to first token of 0, and reports `Total generated tokens (retokenized)` next to the generated count on every summary. Second, a split needs two pools of a size that matches the traffic, which the shared card could not give, and the metrics `sglang:num_transfer_failed_reqs_total` and `sglang:num_bootstrap_failed_reqs_total` must stay flat during the run. Third, the team goes back to one server, measures the inter-token latency when long prompts arrive, and splits only if that measurement shows prefill interference that data-parallel copies behind the router cannot remove.
 
 ## Wrong turns
 
@@ -78,4 +78,4 @@ A pipeline of two services can report success at the boundary while the work nev
 
 ## Taught in
 
-The SGLang manual records both splits in [the disaggregation page](../../../manuals/sglang-101/sections/6-3-prefill-decode-disaggregation.md), gives the benchmark client in [the benchmark page](../../../manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md) and the router in [the gateway page](../../../manuals/sglang-101/sections/6-4-sgl-model-gateway.md), the vLLM manual covers the same split in [its prefill and decode page](../../../manuals/vllm-101/sections/6-3-split-prefill-and-decode.md), and [the load testing lesson](../../../phases/17-infrastructure-and-production/22-load-testing-llm-apis/docs/en.md) explains why a client can lie.
+The SGLang manual records both splits in [the disaggregation page](../../../manuals/sglang-101/sections/6-3-prefill-decode-disaggregation.md), gives the benchmark client in [the benchmark page](../../../manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md) and the router in [the router page](../../../manuals/sglang-101/sections/6-4-sgl-model-gateway.md), the vLLM manual covers the same split in [its prefill and decode page](../../../manuals/vllm-101/sections/6-3-split-prefill-and-decode.md), and [the load testing lesson](../../../phases/17-infrastructure-and-production/22-load-testing-llm-apis/docs/en.md) explains why a client can lie.
