@@ -1311,9 +1311,7 @@ Numai biblioteca standard, Python 3.10+. Setează `LINK_CHECK_SKIP=domain1,domai
 
 | Scop | Citește |
 |---|---|
-| Contribuie cu o lecție sau o corecție | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Creează un fork pentru echipă sau școală | [FORKING.md](../../FORKING.md) |
-| Șablon de lecție | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Contribuie cu o lecție sau o corecție | [AGENTS.md](../../AGENTS.md) |
 | Urmărește progresul | [ROADMAP.md](../../ROADMAP.md) |
 | Glosar | [glossary/terms.md](../../glossary/terms.md) |
 | Cod de conduită | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

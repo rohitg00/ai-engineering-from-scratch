@@ -1311,9 +1311,7 @@ Yalnızca standart kütüphane; Python 3.10 ve üzeri. Varsayılan atlama listes
 
 | Amaç | Belge |
 |---|---|
-| Ders ekleyin veya düzeltin | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Ekibiniz ya da okulunuz için çatallayın | [FORKING.md](../../FORKING.md) |
-| Ders şablonu | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Ders ekleyin veya düzeltin | [AGENTS.md](../../AGENTS.md) |
 | Gelişmeleri izleyin | [ROADMAP.md](../../ROADMAP.md) |
 | Terimler sözlüğü | [Sözlük](../../glossary/terms.md) |
 | Davranış kuralları | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

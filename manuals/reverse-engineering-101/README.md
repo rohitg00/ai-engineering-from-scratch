@@ -64,4 +64,4 @@ node site/build-manuals.js
 node scripts/audit_manuals.js --manual reverse-engineering-101
 ```
 
-On a host with rea, Ghidra, and the JDK, the audit runs the full capture check, which takes about two minutes. Set `AIEFS_CAPTURE_SKIP=1` to skip that check. The audit must report `TOTAL 0`. See [manuals/AUTHORING.md](../AUTHORING.md) for the contract.
+On a host with rea, Ghidra, and the JDK, the audit runs the full capture check, which takes about two minutes. Set `AIEFS_CAPTURE_SKIP=1` to skip that check. The audit must report `TOTAL 0`. See [AGENTS.md](../../AGENTS.md) for the checks.

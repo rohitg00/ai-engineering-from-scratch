@@ -1311,9 +1311,7 @@ Tylko biblioteka standardowa, Python 3.10+. Ustaw `LINK_CHECK_SKIP=domain1,domai
 
 | Cel | Przeczytaj |
 |---|---|
-| Dodaj lekcję lub poprawkę | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Utwórz fork dla zespołu lub szkoły | [FORKING.md](../../FORKING.md) |
-| Szablon lekcji | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Dodaj lekcję lub poprawkę | [AGENTS.md](../../AGENTS.md) |
 | Śledź postęp | [ROADMAP.md](../../ROADMAP.md) |
 | Słownik pojęć | [glossary/terms.md](../../glossary/terms.md) |
 | Kodeks postępowania | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | מטרה | קראו |
 |---|---|
-| תרמו שיעור או תיקון | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| צרו הסתעפות לצוות או לבית הספר | [FORKING.md](../../FORKING.md) |
-| תבנית שיעור | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| תרמו שיעור או תיקון | [AGENTS.md](../../AGENTS.md) |
 | עקבו אחר ההתקדמות | [ROADMAP.md](../../ROADMAP.md) |
 | מילון מונחים | [glossary/terms.md](../../glossary/terms.md) |
 | קוד התנהגות | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | Мета | Прочитайте |
 |---|---|
-| Додати урок або виправлення | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Створити форк для команди чи школи | [FORKING.md](../../FORKING.md) |
-| Шаблон уроку | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Додати урок або виправлення | [AGENTS.md](../../AGENTS.md) |
 | Відстежити прогрес | [ROADMAP.md](../../ROADMAP.md) |
 | Словник термінів | [glossary/terms.md](../../glossary/terms.md) |
 | Кодекс поведінки | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

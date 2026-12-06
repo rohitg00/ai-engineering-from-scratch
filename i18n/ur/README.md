@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | مقصد | پڑھیں |
 |---|---|
-| سبق یا اصلاح میں حصہ ڈالیں | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| ٹیم یا اسکول کے لیے فورک کریں | [FORKING.md](../../FORKING.md) |
-| سبق کا سانچہ | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| سبق یا اصلاح میں حصہ ڈالیں | [AGENTS.md](../../AGENTS.md) |
 | پیش رفت دیکھیں | [ROADMAP.md](../../ROADMAP.md) |
 | فرہنگ | [glossary/terms.md](../../glossary/terms.md) |
 | ضابطۂ اخلاق | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

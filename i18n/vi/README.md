@@ -1311,9 +1311,7 @@ Chỉ thư viện chuẩn, Python 3.10+. Đặt `LINK_CHECK_SKIP=domain1,domain2
 
 | Mục tiêu | Tài liệu |
 |---|---|
-| Đóng góp bài học hoặc bản sửa | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Fork cho nhóm hoặc trường của bạn | [FORKING.md](../../FORKING.md) |
-| Mẫu bài học | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Đóng góp bài học hoặc bản sửa | [AGENTS.md](../../AGENTS.md) |
 | Theo dõi tiến độ | [ROADMAP.md](../../ROADMAP.md) |
 | Thuật ngữ | [glossary/terms.md](../../glossary/terms.md) |
 | Quy tắc ứng xử | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

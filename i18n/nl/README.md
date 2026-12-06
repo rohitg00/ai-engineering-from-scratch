@@ -1323,9 +1323,7 @@ Alleen de standaardbibliotheek, Python 3.10+. Stel `LINK_CHECK_SKIP=domain1,doma
 
 | Doel | Lezen |
 |---|---|
-| Draag een les of correctie bij | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Maak een fork voor je team of school | [FORKING.md](../../FORKING.md) |
-| Lessjabloon | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Draag een les of correctie bij | [AGENTS.md](../../AGENTS.md) |
 | Volg de voortgang | [ROADMAP.md](../../ROADMAP.md) |
 | Begrippenlijst | [glossary/terms.md](../../glossary/terms.md) |
 | Gedragscode | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

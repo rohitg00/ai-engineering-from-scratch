@@ -71,4 +71,4 @@ node site/build-manuals.js
 node scripts/audit_manuals.js --manual agent-substrate-101
 ```
 
-The audit must report `TOTAL 0`. See [manuals/AUTHORING.md](../AUTHORING.md) for the contract.
+The audit must report `TOTAL 0`. See [AGENTS.md](../../AGENTS.md) for the checks.

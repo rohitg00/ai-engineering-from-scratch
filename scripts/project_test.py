@@ -1,6 +1,5 @@
 """Grade cumulative project stages with standard-library test runners.
 
-The authoring and completion-evidence contracts live in projects/AUTHORING.md.
 Reference solutions are never eligible for learner completion certificates.
 """
 

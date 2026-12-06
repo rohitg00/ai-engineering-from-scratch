@@ -310,4 +310,4 @@ Inside the repo, also do these before the first push:
 - [references/capture-kit.md](references/capture-kit.md): how to record deterministic captures and check them for drift.
 - [references/prose-rules.md](references/prose-rules.md): the limits and the full banned word list.
 - [references/audit.md](references/audit.md): every audit rule, and how to reproduce the audit outside the repo.
-- Inside the AI Engineering from Scratch repo, also see `manuals/AUTHORING.md`, `manuals/manual.schema.json`, and `manuals/a2a-101/`.
+- Inside the AI Engineering from Scratch repo, also see `AGENTS.md`, `manuals/manual.schema.json`, and `manuals/a2a-101/`.
