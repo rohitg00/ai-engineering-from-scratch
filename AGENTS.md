@@ -11,16 +11,17 @@ python3 scripts/debias_quizzes.py --check
 python3 scripts/test_repo_rules.py
 python3 scripts/check_pr_hygiene.py --base origin/<base-branch>  # usually main; commits, build output, new code comments
 python3 scripts/audit_certifications.py              # certifications/
-node scripts/audit_manuals.js                        # manuals/, must print TOTAL 0
-node site/build-cheatsheets.js --check               # every lesson needs a cheat sheet topic
+node scripts/audit_manuals.js && node --test site/test_manuals.js  # manuals/, audit must print TOTAL 0
+node site/build-cheatsheets.js --check && node site/build-cheatsheets.js --check-quality  # cheat sheet topics and rubric
 python3 scripts/build_readme_i18n.py --check         # README.md changes need every i18n/*/README.md
+node scripts/audit_lesson_figures.js                 # figures in docs/en.md; needs Chrome and puppeteer-core, see its usage line
 ```
 
 New lesson: `scripts/scaffold-lesson.sh <NN-phase> <MM-slug> "Title"`, then add a `[Title](phases/NN-phase/MM-slug/)` row to the phase table in `README.md` (the audit checks it) and commit as `feat(phase-NN/MM): <slug>`. Open the pull request against `main`.
 
-For one lesson, run each source file in `code/` with its language's toolchain (for Python, `python3 code/<file>.py`) and, if it has `code/tests/`, `python3 -m unittest discover -s code/tests` from the lesson directory.
+For one lesson, run its code the way its `docs/en.md` shows (some need arguments such as `--demo`) and, if it has `code/tests/`, `python3 -m unittest discover -s code/tests` from the lesson directory.
 
-Only when you changed `site/`: `node site/build.js && node --test site/test_*.js`.
+Only when you changed `site/`: `node site/build.js && node --test site/test_*.js site/test_playground_ui.mjs`. Playground changes also need the steps in `.github/workflows/playground.yml`.
 The site builders rewrite tracked build output. Before you finish, restore each file `check_pr_hygiene.py` names: `git checkout -- site/data.js` or the `site/*.html` and `README.md` files with a changed generated block, and delete any `catalog.json` or `package-lock.json`.
 
 Judgment the checks cannot make:
