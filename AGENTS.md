@@ -22,7 +22,7 @@ New lesson: `scripts/scaffold-lesson.sh <NN-phase> <MM-slug> "Title"`, then add 
 For one lesson, run its code the way its `docs/en.md` shows (some need arguments such as `--demo`) and, if it has `code/tests/`, `python3 -m unittest discover -s code/tests` from the lesson directory.
 
 Only when you changed `site/`: `node site/build.js && node --test site/test_*.js site/test_playground_ui.mjs`. Playground changes also need the steps in `.github/workflows/playground.yml`.
-The site builders rewrite tracked build output. Before you finish, undo only what `check_pr_hygiene.py` names: `git restore -- site/data.js`, `git restore -p <file>` for a generated block in a file you also edited, and delete any `catalog.json` or `package-lock.json`.
+The site builders rewrite tracked build output. Before you finish, undo only what `check_pr_hygiene.py` names: `git restore --source=origin/<base-branch> --staged --worktree -- site/data.js`, `git restore -p --source=origin/<base-branch> <file>` for a generated block in a file you also edited, and delete any `catalog.json` or `package-lock.json`.
 
 Judgment the checks cannot make:
 
