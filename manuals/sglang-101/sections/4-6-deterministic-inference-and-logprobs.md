@@ -180,7 +180,7 @@ So measure the cost at the concurrency you serve. Test the exact setup: the mode
 
 Treat `--enable-deterministic-inference` as a promise for one model on one backend, and test that promise. Turn it on for reinforcement learning rollouts and for evaluations you want to reproduce. Leave it off for production traffic, where prefix caching and faster kernels are worth more than identical bits. Do not assume that temperature 0 alone gives identical text. On the GB10 it did not.
 
-Set `sampling_seed` on each request that must reproduce. Seed 42 for everyone makes every sampled request draw the same random numbers. At 1.0.0 a per-request `sampling_seed` also takes effect without `--enable-deterministic-inference` {{code}}.
+Set `sampling_seed` on each request that must reproduce. Seed 42 for everyone makes every sampled request draw the same random numbers. At 1.0.0 a per-request `sampling_seed` also takes effect without `--enable-deterministic-inference` on the default CUDA path {{code}}. With speculative decoding, or on the MLX backend, the server ignores the seed unless the flag is on, and it logs a warning once.
 
 Run the same eval twice and compare the outputs token by token, not only the score. Between the two runs, call `POST /flush_cache` or restart the server, as [section 5.1](#s-sglang-benchmark-serving) shows. Write the cache setting and the cached tokens next to the result.
 

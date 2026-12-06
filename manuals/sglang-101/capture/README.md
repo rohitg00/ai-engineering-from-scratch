@@ -2,7 +2,7 @@
 
 This kit starts the real SGLang server on Apple silicon through its MLX backend, sends requests to it, runs the official benchmark, and writes what it sees to `out/`. Every listing and every measured number in the manual comes from these files.
 
-The kit targets SGLang 1.0.0. The L4 profile was recorded again on SGLang 1.0.0 on 2026-12-05 and 2026-12-06: `gpu/summary/l4.json`, every file in `gpu/out-l4/` that `gpu/run.py` names, the sweep cuts listed below, and `gpu/out-l4/smoke-1.0/`. Every file in `out/` and `gpu/out-gb10/`, `gpu/summary/gb10.json`, `gpu/summary/l4-throttled.json`, `gpu/summary/miles-gb10.json`, `gpu/incidents/`, and `gpu/summary/v0.5.22/l4.json` (the frozen 0.5.22 L4 summary that the vLLM, throttle and shared-card figures read) stay SGLang 0.5.22 records.
+The kit targets SGLang 1.0.0. The L4 profile was recorded again on SGLang 1.0.0 on 2026-12-05 and 2026-12-06: `gpu/summary/l4.json`, every file in `gpu/out-l4/` that `gpu/run.py` names, including the `bench-random-c1`, `c8`, `c32`, and `c64` `.jsonl` records and their `.txt` reports, the sweep cuts listed below, and `gpu/out-l4/smoke-1.0/`. Every file in `out/` and `gpu/out-gb10/`, `gpu/summary/gb10.json`, `gpu/summary/l4-throttled.json`, `gpu/summary/miles-gb10.json`, `gpu/incidents/`, and `gpu/summary/v0.5.22/l4.json` (the frozen 0.5.22 L4 summary that the vLLM, throttle and shared-card figures read) stay SGLang 0.5.22 records.
 
 ### The 1.0 L4 rerun
 
@@ -114,7 +114,7 @@ python3 capture/shutdown_probe.py capture/out/shutdown-exploratory.log > capture
 
 ### GPU profiles, l4 and gb10
 
-Install `sglang==1.0.0` and `sgl-router==0.1.0` in one environment on each machine. Then run, with `SGLANG_KIT_PROFILE` and `--profile` set to `l4` or `gb10`:
+Install `sglang==1.0.0` and `sgl-router==0.1.0` in one environment on each machine. Start from a kit with no 0.5.22 results in `gpu/runs/<profile>/`. `sweep.py` skips every point whose `.jsonl` exists, and `summarize.py` reads every folder under that directory, so old runs would mix with new ones. For the L4 rerun we copied the kit from this branch into a new folder on the node, which had no `gpu/runs/`, and kept the 0.5.22 runs in the old copy. Moving `gpu/runs/<profile>/` to a folder outside `gpu/runs/` does the same. Runs of the current session stay in place, so an interrupted sweep resumes. Then run, from `manuals/sglang-101`, with `SGLANG_KIT_PROFILE` and `--profile` set to `l4` or `gb10`:
 
 ```bash
 SGLANG_KIT_PROFILE=l4 python3 capture/gpu/run.py
@@ -143,7 +143,7 @@ These config lists are the ones that `gpu/summary/l4.json` and `gpu/summary/gb10
 
 What each run needs:
 
-- `dp2`, `dp2-tokens`, `tp2`, `moe-tp2`, `pd`, and `pd-swap` need two GPUs in `CUDA_VISIBLE_DEVICES`. On our L4 node the second GPU is shared, so book it first.
+- `dp2`, `dp2-tokens`, `tp2`, `moe-tp2`, `pd`, and `pd-swap` need two GPUs in `CUDA_VISIBLE_DEVICES`. On our L4 node the second GPU was shared during the 0.5.22 runs and free during the 1.0 runs, so book it first.
 - Every `vllm` config needs vLLM in its own environment, named by `VLLM_BIN`. The `vllm-lock-*` configs also need `SWEEP_LOCK_CLOCK`.
 - The `pd` configs need the `sgl-router` command. They route with its default policy, so the servers start without `--kv-events-config`. A router with `--policy cache_aware` needs that flag on every server, or it logs `kv-events: worker is not publishing; cache-aware routing disabled for this worker` and routes by load.
 - `sgl-router` keeps its port and answers for 30 s after SIGTERM, its default `--shutdown-drain-secs`. A new router on that port fails with `Address already in use` in that time. So `sweep.py` waits up to 90 s for each port to be free before it starts a server or a router.
@@ -151,19 +151,23 @@ What each run needs:
 ### Rebuild and check
 
 ```bash
+cd ../..
 node manuals/_shared/figkit.js build manuals/sglang-101
 node scripts/audit_manuals.js --manual sglang-101
 ```
+
+The two commands run from the repository root, two levels above `manuals/sglang-101`.
 
 These files regenerate:
 
 - `out/*` on the Mac, and `gpu/out-l4/*` and `gpu/out-gb10/*` from `gpu/run.py`.
 - `gpu/summary/l4.json` and `gpu/summary/gb10.json` from `gpu/summarize.py`.
-- The 18 chart figures that read those summaries: fig-3-2c, fig-3-3c, fig-3-5c, fig-4-3b, fig-4-3c, fig-4-4b, fig-4-4c, fig-5-1c, fig-5-1d, fig-5-1e, fig-5-1f, fig-5-1g, fig-5-1h, fig-5-3c, fig-5-3d, fig-5-3e, fig-6-1c, and fig-6-2c.
+- The 13 chart figures that read those two summaries: fig-3-2c, fig-3-3c, fig-3-5c, fig-4-3b, fig-4-3c, fig-4-4b, fig-4-4c, fig-5-1c, fig-5-1d, fig-5-1e, fig-5-1g, fig-5-1h, and fig-6-2c.
+- Five chart figures read the frozen `gpu/summary/v0.5.22/l4.json` instead, and do not change with a rerun: fig-5-1f with `gpu/summary/l4-throttled.json`, fig-5-3c, fig-5-3d, and fig-5-3e for the vLLM comparison, and fig-6-1c for the shared-card incident. Point a figure at `gpu/summary/l4.json` only when its section moves to the new runs.
 
 The kit does not write these, so they stay 0.5.22 records until someone repeats them by hand:
 
 - `gpu/incidents/`, `out/oom-exploratory.log`, `gpu/summary/l4-throttled.json`, and `gpu/out-miles/` with `gpu/summary/miles-gb10.json`.
 - Files in `gpu/out-l4/` and `gpu/out-gb10/` that `gpu/run.py` does not name, such as `bench-pd-swap.txt`. Each one is a cut from a sweep run. Cut it again from the new run in `gpu/runs/`.
 
-After the rerun, change the pin in `manual.json` to the version and date you ran. Then remove the 0.5.22 labels from the sections, the captions, and the front matter, and read every listing against its new source file.
+After the rerun, change the pin in `manual.json` to the date you ran. Then change the label at the top of each section to name the version of each machine's numbers, keep the 0.5.22 label on the Mac, GB10, vLLM and incident records, and read every listing against its new source file.

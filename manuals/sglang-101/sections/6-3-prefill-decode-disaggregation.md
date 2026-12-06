@@ -14,12 +14,13 @@ When you finish this section, you can explain how SGLang moves a request's KV ca
 
 The SGLang docs give two reasons for the split {{docs}}. Prefill batches interrupt decode batches. With attention data parallelism, one group can prefill while another decodes, so the decoding group waits for the slowest group in each step. Separate servers remove both kinds of waiting. Each pool can also use its own parallel layout, for example a wide TP for prefill and attention data parallelism for decode.
 
-At 1.0, the smallest split is two servers and the router, on two GPUs:
+At 1.0, the smallest split is two servers and the router, on two GPUs. Each of the three commands runs until you stop it, so start each one in its own terminal. The GPU indices assume that GPUs 0 and 1 exist:
 
 ```bash
-sglang serve --model-path Qwen/Qwen3-8B --port 31000 \
+CUDA_VISIBLE_DEVICES=0 sglang serve --model-path Qwen/Qwen3-8B --port 31000 \
   --disaggregation-mode prefill --disaggregation-bootstrap-port 8998
-sglang serve --model-path Qwen/Qwen3-8B --port 32000 --disaggregation-mode decode
+CUDA_VISIBLE_DEVICES=1 sglang serve --model-path Qwen/Qwen3-8B --port 32000 \
+  --disaggregation-mode decode
 sgl-router --model-id Qwen/Qwen3-8B --port 30000 --chat-routing reorg \
   --worker-urls http://127.0.0.1:31000 http://127.0.0.1:32000
 ```

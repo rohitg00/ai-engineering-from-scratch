@@ -3,7 +3,7 @@
 Abbreviations: S = manuals/sglang-101/sections, R = manuals/sglang-101, C = manuals/sglang-101/capture, O = manuals/sglang-101/capture/gpu/out-l4.
 
 ## Start a server (annotated-code, 3 lines)
-- HF_HUB_OFFLINE=1 for offline runs: C/README.md:42
+- HF_HUB_OFFLINE=1 for offline runs: C/README.md:51
 - sglang serve flags --model-path, --host, --port: O/server-default.command.txt:1
 - --enable-cache-report, --enable-metrics, --mem-fraction-static 0.85: O/server-default.command.txt:1
 - /ready returns 200 when ready: S/7-1-operating-sglang.md:16
@@ -30,16 +30,16 @@ Abbreviations: S = manuals/sglang-101/sections, R = manuals/sglang-101, C = manu
 - python -m sglang.benchmark.serving --backend sglang --port 30000 --dataset-name random --num-prompts 32 --max-concurrency 8 --seed 7: S/5-1-sglang-benchmark-serving.md:29-31
 - --random-input-len 512 --random-output-len 128: S/5-1-sglang-benchmark-serving.md:30
 - --random-range-ratio default 0.0 halves the average prompt: S/5-1-sglang-benchmark-serving.md:44,49
-- --request-rate sends on a schedule, a cap is a closed loop: S/5-1-sglang-benchmark-serving.md:46,239
+- --request-rate sends on a schedule, a cap is a closed loop: S/5-1-sglang-benchmark-serving.md:46,308
 
 ## Defaults that matter (defaults, 7 rows)
-- --schedule-policy fcfs: S/2-2-the-scheduler-loop-and-schedule-policy.md:62
+- --schedule-policy fcfs: S/2-2-the-scheduler-loop-and-schedule-policy.md:68
 - --schedule-conservativeness 1.0: S/2-3-admission-and-retraction.md:24
 - --radix-eviction-policy lru: S/3-5-eviction-policies-and-hicache.md:20
 - --kv-cache-dtype auto: S/3-1-kv-bytes-per-token-and-the-kv-pool.md:72
 - --stream-interval 1: S/2-5-streaming-stop-strings-and-the-openai-api.md:62
 - --tp-size 1: S/6-1-tp-size-dp-size-and-attn-dp-size.md:22
-- sgl-router --policy round_robin default, cache_aware for chat: S/6-4-sgl-model-gateway.md:55
+- sgl-router --policy round_robin default, cache_aware for chat with --kv-events-config: S/6-4-sgl-model-gateway.md:70,83
 
 ## Fix these errors (troubleshooting, 7 rows)
 - [METAL] Command buffer execution failed, 87 percent pool, 0.4 fix: S/3-2-mem-fraction-static-and-startup-sizing.md:22, 60
@@ -51,11 +51,11 @@ Abbreviations: S = manuals/sglang-101/sections, R = manuals/sglang-101, C = manu
 - #cached-token: 0 with random ID at start: S/3-4-prefix-friendly-prompts.md:12
 
 ## Tune in this order (flow, 6 steps)
-- Measure at three caps with --random-range-ratio 1.0: S/7-1-operating-sglang.md:84, S/5-1-sglang-benchmark-serving.md:44
-- Set --mem-fraction-static on shared machines: S/7-1-operating-sglang.md:86
-- Shared text first, no request ID at start: S/7-1-operating-sglang.md:88
-- Cap --max-running-requests at the knee: S/7-1-operating-sglang.md:90
-- Change kernels one at a time, graph and attention: S/7-1-operating-sglang.md:92
+- Measure at three caps with --random-range-ratio 1.0: S/7-1-operating-sglang.md:88, S/5-1-sglang-benchmark-serving.md:44
+- Set --mem-fraction-static on shared machines: S/7-1-operating-sglang.md:90
+- Shared text first, no request ID at start: S/7-1-operating-sglang.md:92
+- Cap --max-running-requests at the knee: S/7-1-operating-sglang.md:94
+- Change kernels one at a time, graph and attention: S/7-1-operating-sglang.md:96
 - Add --tp-size or --dp-size when one replica saturates: S/6-1-tp-size-dp-size-and-attn-dp-size.md:22
 
 ## Numbers to watch (concepts, 5 bullets)
@@ -66,7 +66,7 @@ Abbreviations: S = manuals/sglang-101/sections, R = manuals/sglang-101, C = manu
 - Goodput meets TTFT and TPOT together: S/1-3-what-the-server-does-with-your-request.md:50
 
 ## Incidents on record (concepts, 4 bullets)
-- Issue #36889 Mamba cap to 2: S/2-2-the-scheduler-loop-and-schedule-policy.md:152
+- Issue #36889 Mamba cap to 2: S/2-2-the-scheduler-loop-and-schedule-policy.md:156
 - Issue #17411 FlashInfer Hopper seven times slower: S/4-2-attention-backend.md:12
 - Issue #5274 EAGLE-3 concurrency 20: S/4-4-speculative-decoding.md:12
 - Issue #35129 hash removal 66.8 to 94.4 percent: S/3-4-prefix-friendly-prompts.md:62
@@ -86,5 +86,5 @@ Abbreviations: S = manuals/sglang-101/sections, R = manuals/sglang-101, C = manu
 ## Tips (tips, 4 bullets)
 - --enable-cache-report and --enable-metrics at start: S/2-5-streaming-stop-strings-and-the-openai-api.md:32, S/5-2-the-metrics-endpoint.md:12
 - Pool size in the startup log: S/2-1-sglang-serve-and-the-three-processes.md:42
-- SIGTERM to the main process only: S/7-1-operating-sglang.md:124
+- SIGTERM to the main process only: S/7-1-operating-sglang.md:104,250
 - SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=false: S/7-1-operating-sglang.md:18

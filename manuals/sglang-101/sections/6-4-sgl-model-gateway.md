@@ -25,9 +25,9 @@ On their traffic, 23 percent of input tokens were computed again. One request he
 The router needs the model name and the server addresses. Start each SGLang server with `--kv-events-config`, so that it publishes the changes to its KV cache. The `cache_aware` policy builds its prefix tree from those events {{code}}.
 
 ```bash
-sglang serve --model-path Qwen/Qwen3-8B --port 31000 \
+CUDA_VISIBLE_DEVICES=0 sglang serve --model-path Qwen/Qwen3-8B --port 31000 \
   --kv-events-config '{"publisher":"zmq","endpoint":"tcp://*:5557","topic":"kv"}'
-sglang serve --model-path Qwen/Qwen3-8B --port 32000 \
+CUDA_VISIBLE_DEVICES=1 sglang serve --model-path Qwen/Qwen3-8B --port 32000 \
   --kv-events-config '{"publisher":"zmq","endpoint":"tcp://*:5567","topic":"kv"}'
 pip install "sgl-router==0.1.0"
 sgl-router --model-id Qwen/Qwen3-8B --host 127.0.0.1 --port 30000 \
@@ -35,12 +35,17 @@ sgl-router --model-id Qwen/Qwen3-8B --host 127.0.0.1 --port 30000 \
   --chat-routing reorg --policy cache_aware
 ```
 
-Run the two servers on two GPUs. `--model-id` is required, and it must match the model name that the servers serve. The router loads the tokenizer for that name. Clients send their requests to port 30000, and the router answers `/readyz` with 503 until the servers can serve {{code}}.
+Run the two servers on two GPUs, GPU 0 and GPU 1 in this example, and each command in its own terminal. `--model-id` is required, and it must match the model name that the servers serve. The router loads the tokenizer for that name. Clients send their requests to port 30000, and the router answers `/readyz` with 503 until the servers can serve {{code}}.
 
 We ran `sgl-router` 0.1.0 on our L4 node with SGLang 1.0.0, in front of two Qwen3-0.6B servers, one on each GPU. Without `--model-id`, the router refused to start. The two servers had no `--kv-events-config`. With `--policy cache_aware`, the router logged this line once for each server and then routed by load:
 
-```text
-kv-events: worker is not publishing; cache-aware routing disabled for this worker
+```listing
+title: the router log for a server without KV events
+source: capture/gpu/out-l4/smoke-1.0/router.txt
+lang: text
+note: One line from the router log of the cache_aware run, SGLang 1.0.0 and sgl-router 0.1.0. The timestamp is cut.
+---
+… INFO sgl_router::state::kv_events::index: kv-events: worker is not publishing; cache-aware routing disabled for this worker worker_url=http://127.0.0.1:30011
 ```
 
 So `--kv-events-config` on every server is a requirement for `cache_aware`. Without it, the router starts and answers, and the only sign is that line at startup.

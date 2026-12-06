@@ -51,7 +51,7 @@ source .venv/bin/activate
 uv pip install --prerelease=allow "sglang==1.0.0"
 ```
 
-Keep `--prerelease=allow`. Some dependencies of SGLang publish only prereleases. Without the flag, a uv older than 0.12.0 installs SGLang 0.5.9 with no warning {{docs}}. On uv 0.12.0 and newer, the flag changes nothing.
+Keep `--prerelease=allow`, and keep the exact pin `sglang==1.0.0`. Some dependencies of SGLang need prereleases. A uv older than 0.12.0 does not pick a prerelease that a dependency asks for, so without the flag the pinned install fails to resolve. Without the pin, that uv installs SGLang 0.5.9 with no warning {{docs}}. Since 0.12.0, uv picks a prerelease when no stable release fits.
 
 Now check the version:
 
@@ -196,7 +196,11 @@ note: Cut from the /v1/chat/completions response. The id, the timestamp, and the
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "reasoning_tokens": 0
+    "reasoning_tokens": 0,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
 ```
 
 The question has seven words and became 21 prompt tokens. The chat template adds role markers around the message, so count them when you plan the context length. `"enable_thinking": false` turns off the thinking mode of Qwen3, so the answer is one word, and `reasoning_tokens` is 0. At 1.0.0 the usage block also always has `completion_tokens_details`, which repeats `reasoning_tokens` in the place that OpenAI uses {{code}}.

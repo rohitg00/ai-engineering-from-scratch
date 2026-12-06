@@ -76,7 +76,7 @@ from: manuals/sglang-101/sections/r-1-flags-and-defaults.md, manuals/sglang-101/
 | `--kv-cache-dtype` | `auto` | Keeps the model data type |
 | `--stream-interval` | 1 | Streams after every step |
 | `--tp-size` | 1 | One GPU unless the weights need more |
-| `sgl-router --policy` | `round_robin` | Pass `cache_aware` for chat traffic |
+| `sgl-router --policy` | `round_robin` | Pass `cache_aware` for chat traffic, with `--kv-events-config` on every server |
 
 ## Fix these errors
 type: troubleshooting

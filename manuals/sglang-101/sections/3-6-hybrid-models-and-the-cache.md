@@ -46,7 +46,7 @@ id: fig-3-6
 kind: tree
 title: a Mamba prefix resumes only at a snapshot
 claim: With level 3 snapshots, a new request that matches 1,800 tokens of a Mamba model resumes from the snapshot at 1,792 tokens, and prefills 8 tokens.
-caption: Read from the root down. Snapshots every 256 decode tokens follow --mamba-track-interval under --hybrid-cache-checkpoints-level 3. At the 1.0 default, level 2, the only snapshots sit at branch points and request ends. The token counts are an example, not a capture.
+caption: Read from the root down. Snapshots every 256 decode tokens follow --mamba-track-interval under --hybrid-cache-checkpoints-level 3. At the 1.0 default, level 2, snapshots sit only at branch points and request ends. Models that also have sliding-window layers still snapshot every chunk. The token counts are an example, not a capture.
 ```
 
 ## What goes wrong, in the issues
