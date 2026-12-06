@@ -4,7 +4,7 @@
   "phases/17-infrastructure-and-production/03-gpu-autoscaling-kubernetes/docs/en.md": "da9d90dceb164d1781123c2b9d8ff1f2c01824c4731c1ad705884ac69468a8cb",
   "phases/17-infrastructure-and-production/04-vllm-serving-internals/docs/en.md": "c3b222db7a44838eda7e30517fc32c2c0bc8ca8c9d4d67ee009052c70abe8bfb",
   "phases/17-infrastructure-and-production/05-eagle3-speculative-decoding/docs/en.md": "d13b8002b16986401920b4b761c53f60b13b42f5a79bb3bdad53e913fa5bee36",
-  "phases/17-infrastructure-and-production/06-sglang-radixattention/docs/en.md": "9462abd1ce7616f6c1df31280f7f8b9e5182598e3febeb3ee698aaf768793fc3",
+  "phases/17-infrastructure-and-production/06-sglang-radixattention/docs/en.md": "24dfbd7cf37a631e51033ac942ec80e3fc81118822aae2ee2be553920f632484",
   "phases/17-infrastructure-and-production/07-tensorrt-llm-blackwell/docs/en.md": "4b92710269e72bd204f4c39c314ab244e5f7880243e99738bcabacb825dc16d1",
   "phases/17-infrastructure-and-production/08-inference-metrics-goodput/docs/en.md": "c8f52c0a95ddea1f4f04add7a820e65f08d0a3838a7dceb3bad135d29cf1797e",
   "phases/17-infrastructure-and-production/09-production-quantization/docs/en.md": "08a47936e912f70f55674fb719aa21d3dd91f6caee2236a352f90b0650214f25",
