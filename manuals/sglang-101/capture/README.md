@@ -2,7 +2,16 @@
 
 This kit starts the real SGLang server on Apple silicon through its MLX backend, sends requests to it, runs the official benchmark, and writes what it sees to `out/`. Every listing and every measured number in the manual comes from these files.
 
-The kit now targets SGLang 1.0.0. Every file in `out/`, `gpu/out-l4/`, `gpu/out-gb10/`, and `gpu/summary/` was recorded on SGLang 0.5.22. Those records stay as they are until the rerun in the checklist below replaces them.
+The kit targets SGLang 1.0.0. The L4 profile was recorded again on SGLang 1.0.0 on 2026-12-05 and 2026-12-06: `gpu/summary/l4.json`, every file in `gpu/out-l4/` that `gpu/run.py` names, the sweep cuts listed below, and `gpu/out-l4/smoke-1.0/`. Every file in `out/` and `gpu/out-gb10/`, `gpu/summary/gb10.json`, `gpu/summary/l4-throttled.json`, `gpu/summary/miles-gb10.json`, `gpu/incidents/`, and `gpu/summary/v0.5.22/l4.json` (the frozen 0.5.22 L4 summary that the vLLM, throttle and shared-card figures read) stay SGLang 0.5.22 records.
+
+### The 1.0 L4 rerun
+
+- Host: two NVIDIA L4, driver 615.71.09, no CUDA toolkit. `sglang==1.0.0`, `sgl-router==0.1.0`, `flashinfer-jit-cache==0.7.4+cu130` with `flashinfer-jit-cache-sm89`, from `https://flashinfer.ai/whl/cu130`.
+- Toolchain: `C_INCLUDE_PATH` at the headers of a `uv` Python 3.12 build, `CUDA_HOME` at a folder with `bin`, `include` and `nvvm` linked from `nvidia/cu13` in site-packages and a `lib64` folder with `libcudart.so`. `HF_HUB_OFFLINE=1` and `SGLANG_KIT_DATASET` pointed at the local ShareGPT file.
+- Sweeps used `--cool 72`, as the 0.5.22 runs did. One-card configurations ran on both cards at once, on ports 30000 and 31000. The two-card configurations ran alone afterwards.
+- `gpu/run.py` on the `l4` profile records `server-eagle3-no-env.log` as a normal start, because the L4 draft declares the same context as its target.
+- The `vllm` configurations were not part of this rerun. Their 0.5.22 numbers stay in `gpu/summary/v0.5.22/l4.json`.
+- Sweep cuts in `gpu/out-l4/` recut from the 1.0 runs: `server-load-default.log`, `server-load-fp8.log`, `server-load-eagle3.log`, `server-load-triton.log`, `server-load-graphs-on-off.log`, `server-load-c64-scheduler.log`, `server-prefix-default.log`, `server-prefix-no-radix-cache.log`, `server-small-pool-bf16-fp8.log`, `server-waves-default.log`, `server-working-set-default.log`, `server-working-set-hicache.log`. The other cuts in that folder stay 0.5.22 records.
 
 ## Requirements
 

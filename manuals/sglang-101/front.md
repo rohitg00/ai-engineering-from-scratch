@@ -16,13 +16,13 @@ curl -s http://127.0.0.1:30000/generate -H 'Content-Type: application/json' \
   -d '{"text": "The capital of France is", "sampling_params": {"max_new_tokens": 12, "temperature": 0}}'
 ```
 
-[Section 1.1](#s-install-sglang-and-serve-your-first-model) runs them step by step, with the output to expect after each one and the fix for each common error. We ran this uv install and server command on an NVIDIA L4 with SGLang 0.5.22, and not yet with 1.0.0. The Apple silicon steps come from our Mac runs, and the Docker command follows the SGLang install page. Every measured number in this manual names the machine that it came from: an NVIDIA L4, an NVIDIA DGX Spark, or the Mac.
+[Section 1.1](#s-install-sglang-and-serve-your-first-model) runs them step by step, with the output to expect after each one and the fix for each common error. We ran this uv install and server command on an NVIDIA L4 with SGLang 1.0.0. The Apple silicon steps come from our Mac runs, and the Docker command follows the SGLang install page. Every measured number in this manual names the machine that it came from: an NVIDIA L4, an NVIDIA DGX Spark, or the Mac.
 
-## SGLang 1.0 behaviour, 0.5.22 measurements
+## SGLang 1.0 behaviour, and which runs are 1.0
 
 SGLang 1.0.0 was released on 2026-12-04. The commands, flags, defaults, routes, and behaviour in this manual are those of SGLang 1.0.0. We checked them in the 1.0.0 source and release notes on 2026-12-05.
 
-Every measured number, log listing, and chart comes from our runs on SGLang 0.5.22, on the L4, the DGX Spark, and the Mac. We have not run them again on 1.0.0. A paragraph that starts with **Measured on SGLang 0.5.22** marks each section that shows such results. Where 1.0 is likely to change a result, the text says so next to it.
+Every L4 number, L4 log listing, and L4 chart comes from our runs on SGLang 1.0.0, recorded on 2026-12-05 and 2026-12-06. The numbers from the DGX Spark and the Mac, the comparison with vLLM, the Miles runs, and every incident record come from SGLang 0.5.22. A paragraph that starts with **Measured on** at the top of each section names the version of each machine's numbers. Where an L4 result on 1.0 differs from 0.5.22, the text gives both numbers.
 
 Version 1.0 removed some flags and one router that our 0.5.22 runs used. `--disable-cuda-graph` became `--disable-decode-cuda-graph --disable-prefill-cuda-graph`, and `sgl-model-gateway` became `sgl-router`. A listing that shows an old flag is a record of what we ran, and the text next to it gives the 1.0 form.
 

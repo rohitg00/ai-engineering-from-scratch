@@ -1,6 +1,6 @@
 # SGLang 101
 
-SGLang 1.0, from one request on a laptop to a fleet of GPUs, with the judgment that the flag list leaves out. The commands and behaviour follow SGLang 1.0.0. The measured numbers and listings come from runs on SGLang 0.5.22 and wait for a rerun on 1.0. The documentation tells you what each of the 544 options of `sglang serve` at 1.0.0 does. This manual tells you which ones matter, why each feature exists, which defaults assume a machine you do not have, and what we measured when we changed them. The web edition is at [aiengineeringfromscratch.com/manual-sglang-101.html](https://aiengineeringfromscratch.com/manual-sglang-101.html), and each release of the course attaches the PDF as `aiefs-manual-sglang-101.pdf`.
+SGLang 1.0, from one request on a laptop to a fleet of GPUs, with the judgment that the flag list leaves out. The commands and behaviour follow SGLang 1.0.0. The L4 measurements come from runs on SGLang 1.0.0, and the DGX Spark, Mac, vLLM, and incident records come from SGLang 0.5.22. The documentation tells you what each of the 544 options of `sglang serve` at 1.0.0 does. This manual tells you which ones matter, why each feature exists, which defaults assume a machine you do not have, and what we measured when we changed them. The web edition is at [aiengineeringfromscratch.com/manual-sglang-101.html](https://aiengineeringfromscratch.com/manual-sglang-101.html), and each release of the course attaches the PDF as `aiefs-manual-sglang-101.pdf`.
 
 ## What is in it
 
@@ -26,9 +26,9 @@ SGLang 1.0, from one request on a laptop to a fleet of GPUs, with the judgment t
 | Item | Value |
 |---|---|
 | SGLang | 1.0.0, tag `v1.0.0`, commit `168f85b3a1d85935da845cef2dd7fdd777329db1`, released 2026-12-04 |
-| Measurements | SGLang 0.5.22, tag `v0.5.22`, commit `baa9befa381511cd4d56f83980951e5a45fffc6d`, recorded in October 2026, rerun on 1.0 pending |
+| Measurements | L4 on SGLang 1.0.0, recorded on 2026-12-05 and 2026-12-06. DGX Spark, Mac, vLLM, Miles, and incidents on SGLang 0.5.22, tag `v0.5.22`, commit `baa9befa381511cd4d56f83980951e5a45fffc6d`, recorded in October 2026 |
 | Miles | v0.1.2, commit `a22fd824`, for section 7.2 only |
-| Verified | 2026-12-05, the 1.0.0 source and release notes, with no new runs |
+| Verified | 2026-12-05, the 1.0.0 source and release notes, and the L4 rerun on 1.0.0 |
 
 ## The recording host
 

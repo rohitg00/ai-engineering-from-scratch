@@ -2,7 +2,7 @@
   "id": "sglang-101",
   "title": "SGLang 101",
   "subtitle": "Serving language models with SGLang, from one request to a fleet, with the judgment the flag list leaves out",
-  "summary": "How SGLang turns GPU memory and time into tokens, why each feature exists, and which defaults to trust. Commands and defaults follow SGLang 1.0.0. Listings and measured numbers come from recorded runs of SGLang 0.5.22, pending a rerun on 1.0.",
+  "summary": "How SGLang turns GPU memory and time into tokens, why each feature exists, and which defaults to trust. Commands and defaults follow SGLang 1.0.0. L4 listings and numbers come from recorded runs of SGLang 1.0.0, and the DGX Spark, Mac, vLLM, and incident records from SGLang 0.5.22.",
   "audience": "You are an engineer who has called a model API and wants to serve an open model yourself. You know what a token and a GPU are. You have not read a serving engine's scheduler or cache, and you want to know which settings matter before you pay for them.",
   "edition": "2026.12",
   "status": "ready",
@@ -12,7 +12,7 @@
     "source": "https://github.com/sgl-project/sglang",
     "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
     "date": "2026-12-04",
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
   },
   "outcomes": [
     "Install SGLang, serve a model, and get the first answer from both of its APIs in about ten minutes.",
@@ -76,8 +76,8 @@
     },
     {
       "name": "Captured runs",
-      "path": "capture/out/ (recorded on SGLang 0.5.22, MLX, Qwen3-0.6B-4bit, macOS 26.2 arm64)",
-      "usedFor": "every listing and every number marked as measured, all recorded on SGLang 0.5.22"
+      "path": "capture/out/ and capture/gpu/ (L4 on SGLang 1.0.0, two NVIDIA L4, Qwen3-8B; Mac, GB10 and vLLM on SGLang 0.5.22)",
+      "usedFor": "every listing and every number marked as measured, with the version named in each section"
     },
     {
       "name": "SGLang source at the measured tag",
