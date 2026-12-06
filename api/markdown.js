@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { PAGES } = require('../lib/agent-content');
 const { representation, prefersJson, send, problem } = require('../lib/agent-http');
-const notFound = require('./not-found');
+const pageNotFound = require('./page-not-found');
 
 const ORIGIN = 'https://aiengineeringfromscratch.com';
 
@@ -17,7 +17,7 @@ module.exports = (req, res) => {
   const requested = req.query?.path ?? '/';
   if (typeof requested !== 'string') return problem(req, res, 400, 'invalid_parameter', 'Supply path once as a string.');
   const filename = Object.hasOwn(PAGES, requested) ? PAGES[requested] : null;
-  if (!filename) return notFound(req, res, true);
+  if (!filename) return pageNotFound(req, res);
   const json = prefersJson(req.headers.accept);
   const type = representation(req.headers.accept);
   if (!type && !json) return problem(req, res, 406, 'representation_not_supported', 'Request text/html, text/markdown, or application/json.');

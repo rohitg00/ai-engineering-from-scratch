@@ -6,7 +6,7 @@ const SITE = path.join(__dirname, '../site');
 const handlers = {
   '/api/markdown': require('../api/markdown'), '/api/v1/markdown': require('../api/v1/markdown'),
   '/api/v1': require('../api/v1/index'), '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/search': require('../api/v1/search'), '/api/v1/resource': require('../api/v1/resource'),
-  '/api/mcp': require('../api/mcp'), '/api/not-found': require('../api/not-found'),
+  '/api/mcp': require('../api/mcp'), '/api/not-found': require('../api/not-found'), '/api/page-not-found': require('../api/page-not-found'),
   '/api/lesson': require('../api/lesson'), '/api/certification': require('../api/certification'),
   '/api/og': require('../api/og'), '/api/blogs': require('../api/blogs'), '/api/writing': require('../api/writing'),
 };
@@ -120,11 +120,18 @@ function createServer({ localLinks = false, cdn = false } = {}) {
         return filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
       };
       if (!routed && destination === '/') destination = '/index.html';
-      if (!routed && !handlers[destination] && !isFile(destination)) {
-        const paramMatch = rule => /:\w/.test(rule.source) && url.pathname.match(compile(rule.source).regex);
-        const rule = config.rewrites.find(rule => ((rule.source === url.pathname || paramMatch(rule)) && matches(rule, req))
-          || (rule.source === '/api/:missing*' && url.pathname.startsWith('/api/')));
-        if (rule) destination = fill(rule.destination, compile(rule.source).names, paramMatch(rule) || []);
+      const served = name => {
+        const pathname = name.split('?')[0];
+        return handlers[pathname] || isFile(pathname);
+      };
+      if (!routed && !served(destination)) {
+        for (const rule of config.rewrites) {
+          const current = destination.split('?')[0];
+          const match = /:\w/.test(rule.source) ? current.match(compile(rule.source).regex) : rule.source === current && [];
+          if (!match || !matches(rule, req)) continue;
+          destination = fill(rule.destination, compile(rule.source).names, match);
+          if (served(destination)) break;
+        }
       }
       const target = new URL(destination, 'http://127.0.0.1');
       for (const [key, value] of target.searchParams) url.searchParams.append(key, value);

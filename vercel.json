@@ -120,7 +120,7 @@
     },
     {
       "source": "/project",
-      "destination": "/api/not-found"
+      "destination": "/api/page-not-found"
     },
     {
       "source": "/about",
@@ -768,7 +768,7 @@
     },
     {
       "source": "/api/:missing*",
-      "destination": "/api/not-found?api=1"
+      "destination": "/api/not-found"
     },
     {
       "source": "/:path*",
@@ -779,7 +779,7 @@
           "value": "(?i)(^|.*,)\\s*text/markdown\\s*(;\\s*([^q;,\\s][^;,]*|q\\s*=\\s*(1(\\.0*)?|0?\\.\\d*[1-9]\\d*)\\s*))*(,.*)?$"
         }
       ],
-      "destination": "/api/not-found?page=1"
+      "destination": "/api/page-not-found"
     },
     {
       "source": "/:path*",
@@ -790,7 +790,7 @@
           "value": "(?i)(^|.*,)\\s*application/(problem\\+)?json\\s*(;\\s*([^q;,\\s][^;,]*|q\\s*=\\s*(1(\\.0*)?|0?\\.\\d*[1-9]\\d*)\\s*))*(,.*)?$"
         }
       ],
-      "destination": "/api/not-found?page=1"
+      "destination": "/api/page-not-found"
     }
   ],
   "headers": [
@@ -1330,6 +1330,9 @@
       "excludeFiles": "site/**/*.js"
     },
     "api/not-found.js": {
+      "maxDuration": 10
+    },
+    "api/page-not-found.js": {
       "maxDuration": 10,
       "includeFiles": "site/404.html"
     },

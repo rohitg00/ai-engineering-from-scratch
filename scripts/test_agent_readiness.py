@@ -123,8 +123,10 @@ def assert_markdown_urls(config: dict, markdown_pages: list[dict], suffix_pages:
     catch_all = [rule for rule in rewrites if rule["source"] == CATCH_ALL]
     assert catch_all == rewrites[-2:], "unknown-path negotiation must run after every other rewrite"
     assert [rule["has"] for rule in catch_all] == [ACCEPT_MARKDOWN, ACCEPT_JSON]
-    assert all(rule["destination"] == "/api/not-found?page=1" for rule in catch_all)
-    assert config["functions"]["api/not-found.js"]["includeFiles"] == "site/404.html"
+    assert all(rule["destination"] == "/api/page-not-found" for rule in catch_all)
+    assert config["functions"]["api/page-not-found.js"]["includeFiles"] == "site/404.html"
+    assert "includeFiles" not in config["functions"]["api/not-found.js"], "the API 404 never reads the HTML page"
+    assert next(r for r in rewrites if r["source"] == "/api/:missing*")["destination"] == "/api/not-found"
     for path in ("/lesson.md", "/certification.md", "/blogs.md", "/learn/phase/lesson.md"):
         assert (rewritten(rewrites, path) or "").startswith("/api/"), path
         assert "format=md" in rewritten(rewrites, path), path

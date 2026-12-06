@@ -166,6 +166,22 @@ test('the deployed routes negotiate the homepage and unknown paths with Vary', a
     assert.equal(missingJson.status, 404);
     assert.equal(missingJson.headers.get('content-type'), 'application/problem+json; charset=utf-8');
     assert.equal((await missingJson.json()).code, 'resource_not_found');
+    for (const route of ['/projects/no-such-project', '/glossary/no-such-term']) {
+      const unknownMarkdown = await get(route, 'text/markdown');
+      assert.equal(unknownMarkdown.status, 404, route);
+      assert.equal(unknownMarkdown.headers.get('content-type'), 'text/markdown; charset=utf-8', route);
+      assert.match(await unknownMarkdown.text(), /^# Page not found/, route);
+      const unknownJson = await get(route, 'application/json');
+      assert.equal(unknownJson.status, 404, route);
+      assert.equal((await unknownJson.json()).code, 'resource_not_found', route);
+      const unknownHtml = await get(route, 'text/html');
+      assert.equal(unknownHtml.status, 404, route);
+      assert.equal(await unknownHtml.text(), fs.readFileSync(path.join(__dirname, '../site/404.html'), 'utf8'), route);
+    }
+    const apiBypass = await get('/api/nope?page=1&api=0', 'text/markdown');
+    assert.equal(apiBypass.status, 404);
+    assert.equal(apiBypass.headers.get('content-type'), 'application/problem+json; charset=utf-8');
+    assert.match(apiBypass.headers.get('ratelimit'), /^"client-instance";r=\d+;t=\d+$/);
     const index = await get('/api', 'application/json');
     assert.equal(index.status, 200);
     assert.equal((await index.json()).openapi, 'https://aiengineeringfromscratch.com/openapi.json');

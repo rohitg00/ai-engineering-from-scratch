@@ -1833,10 +1833,13 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "Cache-Control": {
-                "description": "private, max-age=300. Responses are not stored by the CDN, so RateLimit always reflects this request.",
+                "description": "private, max-age=300, or private, max-age=0, must-revalidate for a translation served from a stale fallback. Responses are not stored by the CDN, so RateLimit always reflects this request.",
                 "schema": {
                   "type": "string",
-                  "const": "private, max-age=300"
+                  "enum": [
+                    "private, max-age=300",
+                    "private, max-age=0, must-revalidate"
+                  ]
                 }
               },
               "RateLimit-Policy": {
@@ -2117,10 +2120,13 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "Cache-Control": {
-                "description": "private, max-age=300. Responses are not stored by the CDN, so RateLimit always reflects this request.",
+                "description": "private, max-age=300, or private, max-age=0, must-revalidate for a translation served from a stale fallback. Responses are not stored by the CDN, so RateLimit always reflects this request.",
                 "schema": {
                   "type": "string",
-                  "const": "private, max-age=300"
+                  "enum": [
+                    "private, max-age=300",
+                    "private, max-age=0, must-revalidate"
+                  ]
                 }
               },
               "RateLimit-Policy": {

@@ -28,7 +28,7 @@ test('every public HTML page has a clean route and an old-URL redirect', () => {
     assert.ok(legacyHandler || redirect, name);
   }
   const catchAll = config.rewrites.filter(rule => rule.source === '/:path*');
-  assert.ok(catchAll.length && catchAll.every(rule => rule.has && rule.destination === '/api/not-found?page=1'));
+  assert.ok(catchAll.length && catchAll.every(rule => rule.has && rule.destination === '/api/page-not-found'));
   assert.equal(config.trailingSlash, false);
 });
 
@@ -93,7 +93,7 @@ test('bare project requests recover through the catalog while selected projects 
   assert.deepEqual(config.redirects[legacy], { source: '/project.html', has: [id], destination: '/projects/:id', permanent: true });
   assert.ok(legacy < config.redirects.findIndex(rule => rule.source.startsWith('/:page(about|')));
   assert.deepEqual(config.redirects[legacy + 1], { source: '/project.html', missing: [{ type: 'query', key: 'id' }], destination: '/projects', permanent: true });
-  assert.equal(config.rewrites.find(rule => rule.source === '/project').destination, '/api/not-found');
+  assert.equal(config.rewrites.find(rule => rule.source === '/project').destination, '/api/page-not-found');
   assert.equal(config.rewrites.find(rule => rule.source === '/projects/:id([a-z0-9-]+)' && !rule.has).destination, '/hubs/project/:id.html');
   assert.ok(config.redirects.some(rule => rule.source === '/hubs/project/:id([a-z0-9-]+).html' && rule.destination === '/projects/:id' && rule.permanent));
   assert.equal(fs.existsSync(path.join(__dirname, 'projects')), false, 'a site/projects directory would sit beside projects.html');

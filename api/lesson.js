@@ -719,7 +719,7 @@ function createHandler(options) {
           send(res, method, 200, served, cacheControl, 'text/markdown');
           return;
         }
-        if (markdownRequested && (suffix || !quality(accept, 'text/html'))) {
+        if ((markdownRequested || jsonRequested) && (suffix || !quality(accept, 'text/html'))) {
           res.setHeader('Vary', 'Accept, Accept-Encoding');
           problem({ method }, res, 406, 'representation_not_supported', 'This lesson has no Markdown source. Request text/html.');
           return;

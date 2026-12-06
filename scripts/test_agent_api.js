@@ -10,6 +10,7 @@ const resource = require('../api/v1/resource');
 const mcp = require('../api/mcp');
 const apiIndex = require('../api/v1/index');
 const notFound = require('../api/not-found');
+const pageNotFound = require('../api/page-not-found');
 const spec = require('../site/openapi.json');
 
 async function invoke(handler, { method = 'GET', accept = 'application/json', query = {}, headers = {}, body, address = '192.0.2.1' } = {}) {
@@ -231,29 +232,40 @@ test('the API index lists documented endpoints with live quota headers', async (
 });
 
 test('unknown pages keep a real 404 in HTML, Markdown, or problem details', async () => {
-  const query = { page: '1' };
-  const html = await invoke(notFound, { accept: 'text/html,application/xhtml+xml,*/*;q=0.8', query });
+  const query = {};
+  const html = await invoke(pageNotFound, { accept: 'text/html,application/xhtml+xml,*/*;q=0.8', query });
   assert.equal(html.status, 404);
   assert.equal(html.headers['content-type'], 'text/html; charset=utf-8');
   assert.equal(html.body, fs.readFileSync(path.join(__dirname, '../site/404.html'), 'utf8'));
-  const markdown = await invoke(notFound, { accept: 'text/markdown', query });
+  const markdown = await invoke(pageNotFound, { accept: 'text/markdown', query });
   assert.equal(markdown.status, 404);
   assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
   assert.equal(markdown.headers.vary, 'Accept, Accept-Encoding');
   assert.equal(markdown.headers['cache-control'], 'no-store');
   assert.match(markdown.body, /^# Page not found\n\nThis path does not exist/);
   assert.match(markdown.body, /\]\(\/llms\.txt\)/); assert.match(markdown.body, /\]\(\/sitemap\.xml\)/);
-  const json = await invoke(notFound, { query });
+  const json = await invoke(pageNotFound, { query });
   assert.equal(json.status, 404);
   assert.equal(json.headers['content-type'], 'application/problem+json; charset=utf-8');
   assert.deepEqual(Object.keys(json.json).sort(), [...spec.components.schemas.Problem.required].sort());
   assert.equal(json.json.code, 'resource_not_found'); assert.match(json.json.hint, /llms\.txt/);
-  const api = await invoke(notFound, { accept: 'text/markdown', query: { api: '1' } });
-  assert.equal(api.status, 404);
-  assert.equal(api.headers['content-type'], 'application/problem+json; charset=utf-8');
-  assert.equal(api.headers['x-api-version'], '1');
-  assert.equal(api.headers['ratelimit-policy'], '"client-instance";q=120;w=60');
-  assert.match(api.json.hint, /\/api\/v1/);
-  const head = await invoke(notFound, { method: 'HEAD', accept: 'text/markdown', query });
+  const head = await invoke(pageNotFound, { method: 'HEAD', accept: 'text/markdown', query });
   assert.equal(head.status, 404); assert.equal(head.body, '');
+});
+
+test('unknown API paths always count against the quota, whatever the query says', async () => {
+  let remaining = Infinity;
+  for (const query of [{}, { page: '1' }, { api: '0' }, { api: ['0', '1'] }]) {
+    for (const accept of ['text/markdown', 'text/html', 'application/json']) {
+      const api = await invoke(notFound, { accept, query });
+      assert.equal(api.status, 404);
+      assert.equal(api.headers['content-type'], 'application/problem+json; charset=utf-8');
+      assert.equal(api.headers['x-api-version'], '1');
+      assert.equal(api.headers['ratelimit-policy'], '"client-instance";q=120;w=60');
+      const left = Number(api.headers.ratelimit.match(/;r=(\d+);/)[1]);
+      assert.ok(left < remaining, JSON.stringify(query));
+      remaining = left;
+      assert.match(api.json.hint, /\/api\/v1/);
+    }
+  }
 });

@@ -128,6 +128,7 @@ test('resource API caches stale translations briefly and fresh translations norm
     assert.equal(response.statusCode, 200);
     assert.equal(response.json.markdown, HINDI);
     assert.equal(response.headers['cache-control'], cache);
+    for (const method of ['get', 'head']) assert.ok(spec.paths['/api/v1/resource'][method].responses['200'].headers['Cache-Control'].schema.enum.includes(cache));
   }
 });
 
@@ -156,6 +157,18 @@ test('lesson Markdown requests that reject HTML get 406 when no Markdown exists'
   const fallback = await invoke(handler, { url, headers: { accept: 'text/markdown, text/html;q=0.5' } });
   assert.equal(fallback.statusCode, 200);
   assert.match(fallback.headers['content-type'], /^text\/html/);
+  for (const method of ['GET', 'HEAD']) {
+    const json = await invoke(handler, { method, url, headers: { accept: 'application/json' } });
+    assert.equal(json.statusCode, 406);
+    assert.equal(json.headers['content-type'], 'application/problem+json; charset=utf-8');
+    assert.equal(json.headers['cache-control'], 'no-store');
+    assert.equal(json.headers.vary, 'Accept, Accept-Encoding');
+    if (method === 'GET') assert.equal(json.json.code, 'representation_not_supported');
+    else assert.equal(json.body, '');
+  }
+  const jsonFallback = await invoke(handler, { url, headers: { accept: 'application/json, text/html;q=0.5' } });
+  assert.equal(jsonFallback.statusCode, 200);
+  assert.match(jsonFallback.headers['content-type'], /^text\/html/);
 });
 
 test('lesson lang=en redirects to the URL without lang', async () => {
