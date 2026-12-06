@@ -119,7 +119,7 @@ function beatsFor(sim) {
     context = ev.context.slice();
     const added = context.filter((id) => !before.includes(id));
     const mark = beats.length;
-    const kindOf = (id) => (id.startsWith("req") ? "request" : id.startsWith("mem") ? "memory" : id.startsWith("inv") ? "doc" : id.startsWith("res") ? "result" : id.startsWith("err") ? "tool-error" : id.startsWith("fb") ? "feedback" : "plain");
+    const kindOf = (id) => (id.startsWith("req") ? "request" : id.startsWith("mem") ? "memory" : id.startsWith("inv") || id.startsWith("doc") ? "doc" : id.startsWith("res") ? "result" : id.startsWith("err") ? "tool-error" : id.startsWith("fb") ? "feedback" : "plain");
     if (before.some((id, i) => context[i] !== id && context.includes(id))) {
       b(0.01, {}, { start: (pose) => relayout(pose, context, kindOf) });
     }
@@ -132,12 +132,14 @@ function beatsFor(sim) {
     switch (ev.type) {
       case "intake": {
         travel(STOP.intake);
+        if (!added.length) break;
         const i = slotOf(added[0]);
         chute(added[0], [RIG.intake.from[0], RIG.intake.from[1] + SLOT[i].y, RIG.intake.from[2]], [0, trackAt(STOP.intake)[1] + SLOT[i].y, RIG.intake.lip[2]], [`card${i}`]);
         break;
       }
       case "memory": {
         travel(STOP.memory);
+        if (!added.length) break;
         const i = slotOf(added[0]);
         chute(added[0], [RIG.memory.from[0], trackAt(STOP.memory)[1] + SLOT[i].y, RIG.memory.from[2]], [0, trackAt(STOP.memory)[1] + SLOT[i].y, RIG.memory.lip[2]], [`card${i}`]);
         break;
@@ -152,7 +154,8 @@ function beatsFor(sim) {
       case "retrieve": {
         travel(STOP.retrieval);
         const ids = added;
-        const slots = ids.map(slotOf);
+        const slots = ids.map(slotOf).filter((i) => i >= 0);
+        if (!slots.length) break;
         const R = RIG.retrieval;
         const hot = ["rhead", "rgrip", "drawer", ...slots.map((i) => `card${i}`)];
         b(0.55, { drawer: R.open }, { hot: ["drawer"] });
@@ -182,7 +185,12 @@ function beatsFor(sim) {
         travel(STOP.tools);
         const T = RIG.tools;
         const hot = ["thead", "tgrip", "slip", "schema"];
-        b(0.55, (pose) => ({ tY: carriageAt(pose)[1] + TRAY_AT[1] }), { hot });
+        b(0.55, (pose) => ({ tY: carriageAt(pose)[1] + TRAY_AT[1] }), {
+          hot,
+          start: (pose) => {
+            if (!pose.slip.vis) Object.assign(pose.slip, { vis: true, at: "tray", stamp: false });
+          },
+        });
         b(0.4, { tZ: TRAY_AT[2] + 3.9 }, { hot });
         b(0.4, { tZ: SLIP_CARRY + 3.6 }, { hot, start: (pose) => Object.assign(pose.slip, { at: "t", off: [0, 0, -3.6] }) });
         b(0.7, { tY: T.gaugeY }, { hot });
@@ -223,9 +231,10 @@ function beatsFor(sim) {
           b(0.9, (pose) => ({ crank: pose.crank + Math.PI * 4 }), { hot: ["calculator"], tick: (pose, t) => (pose.calc = spin(t, ev.result)) });
           b(0.3, {}, { hot: ["calculator"], start: (pose) => (pose.calc = calcText(ev.result)) });
         } else {
+          const flagIndex = Math.max(0, Math.min(2, (ev.attempt || 1) - 1));
           b(0.5, (pose) => ({ crank: pose.crank + Math.PI * 0.6 }), { hot: ["calculator", "timer"] });
           b(1.3, { timer: 1 }, { hot: ["timer"] });
-          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[ev.attempt - 1] = 1) });
+          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[flagIndex] = 1) });
         }
         break;
       }
@@ -235,8 +244,10 @@ function beatsFor(sim) {
         break;
       }
       case "observe": {
+        if (!added.length) break;
         const id = added[0];
         const i = slotOf(id);
+        if (i < 0) break;
         if (ev.observation === "feedback") {
           const Vf = RIG.verifier;
           b(0.3, { plunger: 0 }, { hot: ["verifier"], start: (pose) => (pose.slip.vis = false) });
@@ -260,7 +271,12 @@ function beatsFor(sim) {
       case "verify": {
         travel(STOP.verifier);
         const hot = ["plunger", "varm", "slip"];
-        b(0.5, { plunger: -16.6 }, { hot });
+        b(0.5, { plunger: -16.6 }, {
+          hot,
+          start: (pose) => {
+            if (!pose.slip.vis) Object.assign(pose.slip, { vis: true, at: "tray", stamp: false });
+          },
+        });
         b(0.6, { needle: needleOf(ev.verdict) }, { hot });
         b(0.3, {}, { hot, start: (pose) => (pose.slip.stamp = ev.verdict.ok) });
         if (ev.verdict.ok) b(0.4, { plunger: 0, needle: 0 }, { hot });
@@ -268,7 +284,12 @@ function beatsFor(sim) {
       }
       case "bypass": {
         travel(STOP.verifier);
-        b(0.6, {}, { hot: ["varm", "slip"] });
+        b(0.6, {}, {
+          hot: ["varm", "slip"],
+          start: (pose) => {
+            if (!pose.slip.vis) Object.assign(pose.slip, { vis: true, at: "tray", stamp: false });
+          },
+        });
         break;
       }
       case "exit": {
@@ -313,9 +334,10 @@ function needleOf(verdict) {
   if (verdict.code === "unsupported" || verdict.code === "uncited") return 1;
   return Math.max(-1, Math.min(1, (verdict.delta || 0) / 8));
 }
-const money = (n) => n.toLocaleString("en-US");
+const money = (n) => Math.round(Number(n) || 0).toLocaleString("en-US");
 function calcText(result) {
-  return (" " + money(result.diff)).slice(-6).padStart(6, " ");
+  const num = result && Number.isFinite(result.diff) ? result.diff : 0;
+  return (" " + money(num)).slice(-6).padStart(6, " ");
 }
 function spin(t, result) {
   if (t > 0.92) return calcText(result);
@@ -326,6 +348,8 @@ function spin(t, result) {
 const state = {
   config: M.decode(location.search),
   sim: null,
+  traceSource: null,
+  rawTrace: null,
   beats: [],
   bi: 0,
   bt: 0,
@@ -343,6 +367,8 @@ D.ASSEMBLIES.forEach((asm) => (state.explode.shares[asm] = { x: 0, v: 0 }));
 
 function load(config, { autoplay = false } = {}) {
   state.config = M.configOf(config);
+  state.traceSource = null;
+  state.rawTrace = null;
   state.sim = M.simulate(state.config);
   state.beats = beatsFor(state.sim);
   state.pose = freshPose(state.config);
@@ -358,6 +384,36 @@ function load(config, { autoplay = false } = {}) {
   draw();
   if (autoplay) play();
   else pause();
+}
+
+function loadTrace(raw, { filename = "", autoplay = true } = {}) {
+  const compiled = T.compileTrace(raw, { filename });
+  state.traceSource = compiled.source;
+  state.rawTrace = { raw, filename };
+  state.sim = compiled;
+  state.beats = beatsFor(state.sim);
+  state.pose = freshPose(compiled.config);
+  state.bi = 0;
+  state.bt = 0;
+  state.done = false;
+  state.shown = -1;
+  state.trace = [];
+  state.stopAt = -1;
+  $$("[data-am-scenario]").forEach((other) => other.setAttribute("aria-pressed", "false"));
+  syncControls();
+  renderPanels(null);
+  draw();
+  showTab("run");
+  if (autoplay) play();
+  else pause();
+  const src = compiled.source;
+  flash(`Loaded ${src.spanCount} spans (${src.totalTokens.toLocaleString("en-US")} tok). Replaying on machine.`);
+  return compiled;
+}
+
+function exitTrace({ autoplay = false } = {}) {
+  load(state.config, { autoplay });
+  flash("Returned to the built-in simulation.");
 }
 
 function beatDuration(beat) {
@@ -532,11 +588,13 @@ function draw() {
   for (let i = 0; i < 5; i++) setText(`odo${i}`, odo[i]);
   setText("laps", "L" + (ev ? ev.laps : 0));
   const clock = ev ? ev.clock : 0;
-  const ca = (clock / 12000) * Math.PI * 2;
+  const maxClock = state.traceSource ? Math.max(state.sim.totals.clock || 100, 100) : 12000;
+  const ca = (clock / maxClock) * Math.PI * 2;
   const cd = RIG.clock;
   live("clock").setAttribute("d", K.lineOnTop([cd.x - Math.sin(ca) * 2.5, cd.y + Math.cos(ca) * 2.5], [cd.x + Math.sin(ca) * 10.5, cd.y - Math.cos(ca) * 10.5], cd.z, P));
   const turns = ev ? ev.turn : 0;
-  const qa = -Math.PI / 2 - Math.PI * 0.4 + (Math.min(turns, 4) * Math.PI * 0.8) / 4 + Math.PI / 2;
+  const maxTurns = state.traceSource ? Math.max(4, state.sim.totals.turns || 4) : 4;
+  const qa = -Math.PI / 2 - Math.PI * 0.4 + (Math.min(turns, maxTurns) * Math.PI * 0.8) / maxTurns + Math.PI / 2;
   const q = RIG.quad;
   live("turns").setAttribute("d", K.lineOnTop([q.x, q.y], [q.x + Math.sin(qa) * 6, q.y - Math.cos(qa) * 6], q.z, P));
   const cores = state.explode.shares.model.x;
@@ -669,8 +727,12 @@ function stepExplode(dt) {
   return moving;
 }
 
+function restartActive() {
+  if (state.rawTrace) loadTrace(state.rawTrace.raw, { filename: state.rawTrace.filename, autoplay: false });
+  else load(state.config);
+}
 function play() {
-  if (state.done) load(state.config);
+  if (state.done) restartActive();
   state.stopAt = -1;
   state.playing = true;
   state.explode.target = 0;
@@ -683,7 +745,7 @@ function pause() {
   kick();
 }
 function step() {
-  if (state.done) load(state.config);
+  if (state.done) restartActive();
   state.explode.target = 0;
   state.stopAt = state.shown + 1;
   state.playing = true;
@@ -716,11 +778,15 @@ function toggleExplode() {
 }
 
 function syncControls() {
-  const c = state.config;
+  const c = state.traceSource ? state.sim.config : state.config;
   $("#am-retrieval").checked = c.retrieval;
   $("#am-tools").checked = c.tools;
   $("#am-verify").checked = c.verification;
   $("#am-fault").value = c.fault;
+  const switches = $(".am-switches");
+  if (switches) switches.classList.toggle("is-trace-mode", Boolean(state.traceSource));
+  const loadBtn = $("[data-am-load-trace]");
+  if (loadBtn) loadBtn.setAttribute("aria-pressed", String(Boolean(state.traceSource)));
 }
 function syncButtons() {
   const run = $("[data-am-run]");
@@ -765,23 +831,80 @@ const STAGE_NAMES = {
   exit: "Exit: answer and trace leave the machine",
 };
 
+const SIM_HONEST =
+  "This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.";
+const TRACE_HONEST =
+  "Replaying your local trace in the browser. Nothing was uploaded. Spans are mapped onto stations by operation and name, with exclusive timing and per-span token totals.";
+
+function formatClock(ms, isTrace) {
+  if (isTrace && ms < 1000) return `${Math.round(ms)} ms`;
+  return (ms / 1000).toFixed(2) + " s";
+}
+
+function traceSummaryNote(sim) {
+  const src = sim.source;
+  const tok = src.totalTokens.toLocaleString("en-US");
+  const errTok = src.errorTokens.toLocaleString("en-US");
+  const errPart = src.errorCount
+    ? `<strong>${src.errorCount} error span${src.errorCount === 1 ? "" : "s"} (${errTok} failed tokens).</strong> `
+    : "0 errors. ";
+  const trunc = src.truncated ? `Showing first ${T.TRACE_LIMITS.maxSpans} spans. ` : "";
+  return `${errPart}${trunc}${src.wallTime} ms wall time · ${tok} total tokens · slowest: ${escapeHtml(src.slowest)}.`;
+}
+
 function renderPanels(index, final = false) {
   const sim = state.sim;
+  const src = sim.source || null;
   const ev = index === null || index < 0 ? null : sim.events[index];
   const corner = document.querySelector("[data-readout]");
-  const stageText = ev ? STAGE_NAMES[ev.type] : "Ready · press Run";
+  const stageText = ev ? (src ? `${STAGE_NAMES[ev.type].split(":")[0]}: ${ev.trace}` : STAGE_NAMES[ev.type]) : src ? `Trace ready · ${sim.events.length} steps` : "Ready · press Run";
   if (corner) corner.textContent = ev ? `step ${ev.index + 1} of ${sim.events.length} · ${ev.type}` : `ready · ${sim.events.length} steps queued`;
   $("[data-am-stage-name]").textContent = stageText;
+  const badge = $("[data-am-trace-badge]");
+  if (badge) {
+    if (src) {
+      const seenTok = ev ? ev.totalTokens : 0;
+      badge.hidden = false;
+      badge.dataset.errors = String(src.errorCount > 0);
+      badge.textContent = `${src.format.toUpperCase()} · ${seenTok.toLocaleString("en-US")} / ${src.totalTokens.toLocaleString("en-US")} tok${src.errorCount ? ` · ${src.errorCount} err` : ""}`;
+    } else {
+      badge.hidden = true;
+    }
+  }
   const evidence = ev ? ev.evidence : [];
   $("[data-am-evidence]").textContent = evidence.length ? evidence.join(", ") : "none";
   $("[data-am-calls]").textContent = ev ? `${ev.calls} call${ev.calls === 1 ? "" : "s"} · ${ev.attempts} attempt${ev.attempts === 1 ? "" : "s"}` : "0 calls";
-  const verdict = ev && ev.verdict ? (ev.verdict.ok ? "passed · " + ev.verdict.code : "rejected · " + ev.verdict.code) : state.config.verification ? "not run yet" : "switched off";
+  const verdict = ev && ev.verdict ? (ev.verdict.ok ? "passed · " + ev.verdict.code : "rejected · " + ev.verdict.code) : sim.config.verification ? "not run yet" : "switched off";
   $("[data-am-verdict]").textContent = verdict;
-  $("[data-am-steps]").textContent = ev ? `${ev.index + 1} / ${sim.events.length} · turn ${ev.turn} of ${M.LIMITS.turns}` : `0 / ${sim.events.length}`;
-  $("[data-am-clock]").textContent = ev ? (ev.clock / 1000).toFixed(2) + " s" : "0.00 s";
+  const turnMax = src ? Math.max(sim.totals.turns, 1) : M.LIMITS.turns;
+  $("[data-am-steps]").textContent = ev ? `${ev.index + 1} / ${sim.events.length} · turn ${ev.turn} of ${turnMax}` : `0 / ${sim.events.length}`;
+  const clockLabel = $("[data-am-clock-label]");
+  if (clockLabel) clockLabel.textContent = src ? "Trace time" : "Simulated time";
+  $("[data-am-clock]").textContent = formatClock(ev ? ev.clock : 0, Boolean(src));
+  const reqNode = $("[data-am-request]");
+  if (reqNode) reqNode.textContent = src ? src.request : M.REQUEST.text;
+  const banner = $("[data-am-trace-banner]");
+  if (banner) {
+    banner.hidden = !src;
+    if (src) {
+      $("[data-am-trace-meta]").textContent = src.filename ? `${src.format.toUpperCase()} · ${src.filename}` : `${src.format.toUpperCase()} trace · ${src.spanCount} spans`;
+      $("[data-am-trace-stats]").innerHTML =
+        `<div><dt>Wall time</dt><dd>${src.wallTime} ms</dd></div>` +
+        `<div><dt>Tokens</dt><dd>${src.totalTokens.toLocaleString("en-US")} tok</dd></div>` +
+        `<div><dt>Errors</dt><dd class="${src.errorCount ? "is-warn" : ""}">${src.errorCount}${src.errorTokens ? ` (${src.errorTokens.toLocaleString("en-US")} tok)` : ""}</dd></div>` +
+        `<div><dt>Slowest</dt><dd>${escapeHtml(src.slowest)}</dd></div>`;
+    }
+  }
+  const honest = $("[data-am-honest]");
+  if (honest) honest.textContent = src ? TRACE_HONEST : SIM_HONEST;
+  const shareBtn = $("[data-am-share]");
+  if (shareBtn) shareBtn.textContent = src ? "Copy trace summary" : "Copy link to this setup";
   const list = $("[data-am-trace]");
   list.innerHTML = state.trace
-    .map((item) => `<li data-type="${item.type}"><span class="am-n">${String(item.index + 1).padStart(2, "0")}</span><span class="am-t">${item.type}</span><span class="am-d">${escapeHtml(item.trace)}</span><span class="am-c">+${item.cost} ms</span></li>`)
+    .map((item) => {
+      const costText = item.tokens ? `+${item.cost} ms · ${item.tokens} tok` : `+${item.cost} ms`;
+      return `<li data-type="${item.type}"><span class="am-n">${String(item.index + 1).padStart(2, "0")}</span><span class="am-t">${item.type}</span><span class="am-d">${escapeHtml(item.trace)}</span><span class="am-c">${costText}</span></li>`;
+    })
     .join("");
   list.scrollTop = list.scrollHeight;
   const out = $("[data-am-output]");
@@ -792,7 +915,7 @@ function renderPanels(index, final = false) {
     status.textContent = o.status;
     status.dataset.status = o.status;
     out.textContent = o.text;
-    truth.innerHTML = truthNote(o);
+    truth.innerHTML = src ? traceSummaryNote(sim) : truthNote(o);
   } else {
     status.textContent = ev ? "running" : "waiting";
     status.dataset.status = ev ? "running" : "idle";
@@ -800,8 +923,9 @@ function renderPanels(index, final = false) {
     truth.textContent = "";
   }
   if (ev) {
+    const labels = src ? src.contextLabels : null;
     const contextIds = ev.context;
-    $("[data-am-context]").innerHTML = contextIds.map((id) => `<li>${escapeHtml(id)}</li>`).join("") || "<li>empty</li>";
+    $("[data-am-context]").innerHTML = contextIds.map((id) => `<li>${escapeHtml((labels && labels[id]) || id)}</li>`).join("") || "<li>empty</li>";
   } else $("[data-am-context]").innerHTML = "<li>empty</li>";
 }
 
@@ -847,6 +971,17 @@ $$("[data-am-scenario]").forEach((button) =>
   }),
 );
 $("[data-am-share]").addEventListener("click", async () => {
+  if (state.traceSource) {
+    const src = state.traceSource;
+    const summary = `${src.request} — ${src.spanCount} spans, ${src.wallTime} ms wall time, ${src.totalTokens} tokens, ${src.errorCount} errors (${src.errorTokens} failed tokens), status: ${state.sim.outcome.status}`;
+    try {
+      await navigator.clipboard.writeText(summary);
+      flash("Trace summary copied. Your raw trace stays local.");
+    } catch (error) {
+      flash(summary);
+    }
+    return;
+  }
   const url = location.href;
   try {
     await navigator.clipboard.writeText(url);
@@ -855,6 +990,145 @@ $("[data-am-share]").addEventListener("click", async () => {
     flash(url);
   }
 });
+
+const traceDialog = $("#am-trace-dialog");
+const traceInput = $("[data-am-trace-input]");
+const traceFile = $("#am-trace-file");
+const traceDropzone = $("[data-am-dropzone]");
+const traceError = $("[data-am-trace-error]");
+let pendingFilename = "";
+
+function setTraceError(message) {
+  if (!traceError) return;
+  traceError.textContent = message || "";
+  traceError.hidden = !message;
+}
+
+function openTraceDialog() {
+  if (!traceDialog) return;
+  setTraceError("");
+  if (state.rawTrace && !traceInput.value.trim()) traceInput.value = state.rawTrace.raw;
+  if (!traceDialog.open) traceDialog.showModal();
+}
+
+function submitTrace(raw, filename) {
+  setTraceError("");
+  try {
+    loadTrace(raw, { filename, autoplay: true });
+    if (traceDialog && traceDialog.open) traceDialog.close("loaded");
+  } catch (err) {
+    setTraceError(err instanceof Error ? err.message : String(err));
+    if (traceDialog && !traceDialog.open) {
+      traceInput.value = raw;
+      traceDialog.showModal();
+    }
+  }
+}
+
+async function readTraceFile(file) {
+  if (!file) return;
+  if (file.size > T.TRACE_LIMITS.maxBytes) {
+    setTraceError("File exceeds 2 MB browser limit. Trim to a single agent run.");
+    if (traceDialog && !traceDialog.open) traceDialog.showModal();
+    return;
+  }
+  const text = await file.text();
+  pendingFilename = file.name || "";
+  traceInput.value = text;
+  submitTrace(text, pendingFilename);
+}
+
+const loadTraceBtn = $("[data-am-load-trace]");
+if (loadTraceBtn) loadTraceBtn.addEventListener("click", openTraceDialog);
+const exitTraceBtn = $("[data-am-exit-trace]");
+if (exitTraceBtn) exitTraceBtn.addEventListener("click", () => exitTrace({ autoplay: false }));
+const submitTraceBtn = $("[data-am-trace-submit]");
+if (submitTraceBtn) submitTraceBtn.addEventListener("click", () => submitTrace(traceInput.value, pendingFilename));
+if (traceInput) {
+  traceInput.addEventListener("input", () => {
+    pendingFilename = "";
+    setTraceError("");
+  });
+  traceInput.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+      event.preventDefault();
+      submitTrace(traceInput.value, pendingFilename);
+    }
+  });
+}
+$$("[data-am-trace-sample]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const sample = T.TRACE_SAMPLES.find((item) => item.id === button.dataset.amTraceSample);
+    if (!sample) return;
+    pendingFilename = sample.id + (sample.format === "otlp" ? ".json" : ".jsonl");
+    traceInput.value = sample.content;
+    setTraceError("");
+    submitTrace(sample.content, pendingFilename);
+  });
+});
+if (traceFile) {
+  traceFile.addEventListener("change", () => {
+    const file = traceFile.files && traceFile.files[0];
+    traceFile.value = "";
+    readTraceFile(file);
+  });
+}
+if (traceDropzone) {
+  traceDropzone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    traceDropzone.classList.add("is-over");
+  });
+  traceDropzone.addEventListener("dragleave", () => traceDropzone.classList.remove("is-over"));
+  traceDropzone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    traceDropzone.classList.remove("is-over");
+    const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+    readTraceFile(file);
+  });
+}
+const appSection = $(".am-app");
+if (appSection) {
+  let dragDepth = 0;
+  appSection.addEventListener("dragenter", (event) => {
+    if (event.dataTransfer && Array.from(event.dataTransfer.types || []).includes("Files")) {
+      dragDepth += 1;
+      appSection.classList.add("is-dragover");
+    }
+  });
+  appSection.addEventListener("dragover", (event) => {
+    if (event.dataTransfer && Array.from(event.dataTransfer.types || []).includes("Files")) event.preventDefault();
+  });
+  appSection.addEventListener("dragleave", () => {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) appSection.classList.remove("is-dragover");
+  });
+  appSection.addEventListener("drop", (event) => {
+    dragDepth = 0;
+    appSection.classList.remove("is-dragover");
+    const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+    if (!file) return;
+    event.preventDefault();
+    readTraceFile(file);
+  });
+}
+if (traceDialog) {
+  traceDialog.addEventListener("close", () => {
+    traceDialog.returnValue = "";
+  });
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = traceDialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    traceDialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = outside(e);
+    });
+    traceDialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && outside(e)) traceDialog.close("backdrop");
+    });
+  }
+}
 
 function showTab(name) {
   $$("[data-am-tab]").forEach((tab) => {
@@ -948,7 +1222,7 @@ $("[data-am-tour-next]").addEventListener("click", () => {
   showTour(tourAt + 1);
 });
 
-window.__agentMachine = { state, load, play, pause, step, breakOne, repair, toggleExplode, inspect, finish: () => advance(1e6), seek: (n) => { state.stopAt = n; state.playing = true; advance(1e6); state.playing = false; draw(); }, by: (sec) => { state.playing = true; advance(sec); state.playing = false; draw(); } };
+window.__agentMachine = { state, load, loadTrace, exitTrace, play, pause, step, breakOne, repair, toggleExplode, inspect, finish: () => advance(1e6), seek: (n) => { state.stopAt = n; state.playing = true; advance(1e6); state.playing = false; draw(); }, by: (sec) => { state.playing = true; advance(sec); state.playing = false; draw(); } };
 load(state.config);
 let started = false;
 if (document.documentElement.hasAttribute("data-poster")) {

@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import * as k from "./kit/iso-kit.mjs";
 import * as Gm from "./geometry.mjs";
 import { CONCEPT, INFO, PART_ORDER, SCENARIOS, TOUR } from "./content.mjs";
+import { TRACE_SAMPLES } from "./trace.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -58,6 +59,7 @@ DATA.STOPS.verifier = round(Gm.STOPS.verifier);
 const script = [
   module("kit/iso-kit.mjs", "K"),
   module("model.mjs", "M"),
+  module("trace.mjs", "T"),
   `const D = ${JSON.stringify(DATA)};`,
   readFileSync(join(HERE, "live.js"), "utf8"),
   ...(STUDIO ? [readFileSync(join(HERE, "export.js"), "utf8")] : []),
@@ -85,6 +87,7 @@ const css = readFileSync(join(HERE, "page.css"), "utf8");
 
 const parts = PART_ORDER.map((asm, i) => `<button type="button" class="am-part" data-am-part="${asm}" aria-pressed="false"><span class="am-part-n">${String(i + 1).padStart(2, "0")}</span><strong>${escape(CONCEPT[asm])}</strong><span class="am-part-s">${escape(INFO[asm].name)}</span></button>`).join("");
 const scenarios = SCENARIOS.map((item) => `<button type="button" class="am-scenario" data-am-scenario='${escape(JSON.stringify(item.config))}'><strong>${escape(item.label)}</strong><span>${escape(item.note)}</span></button>`).join("");
+const traceSamples = TRACE_SAMPLES.map((item) => `<button type="button" class="am-sample-btn" data-am-trace-sample="${escape(item.id)}"><strong>${escape(item.label)}</strong><span>${escape(item.note)}</span></button>`).join("");
 
 const plate = k.plateHtml({
   fig: "FIG_AGT · interactive simulation",
@@ -169,6 +172,7 @@ const html = `<!DOCTYPE html>
           <button type="button" class="am-btn" data-am-repair>Repair</button>
           <button type="button" class="am-btn" data-am-explode aria-pressed="false">Explode</button>
           <button type="button" class="am-btn" data-am-reset>Reset</button>
+          <button type="button" class="am-btn am-btn--trace" data-am-load-trace>Load trace</button>
         </div>
         <div class="am-switches">
           <label class="am-switch"><input type="checkbox" id="am-retrieval" checked><span>Retrieval</span></label>
@@ -212,12 +216,12 @@ const html = `<!DOCTYPE html>
         <div class="am-figure iso">${plate}</div>
         <p class="am-flash" data-am-flash aria-live="polite"></p>
         <div class="am-readouts" aria-label="Live readouts">
-          <div class="am-readout am-readout--wide"><span>Stage</span><strong data-am-stage-name>Ready</strong></div>
+          <div class="am-readout am-readout--wide"><span>Stage</span><strong data-am-stage-name>Ready</strong><span class="am-mode-badge" data-am-trace-badge hidden></span></div>
           <div class="am-readout"><span>Evidence</span><strong data-am-evidence>none</strong></div>
           <div class="am-readout"><span>Tool calls</span><strong data-am-calls>0 calls</strong></div>
           <div class="am-readout"><span>Verification</span><strong data-am-verdict>not run yet</strong></div>
           <div class="am-readout"><span>Steps</span><strong data-am-steps>0</strong></div>
-          <div class="am-readout"><span>Simulated time</span><strong data-am-clock>0.00 s</strong></div>
+          <div class="am-readout"><span data-am-clock-label>Simulated time</span><strong data-am-clock>0.00 s</strong></div>
         </div>
       </div>
 
@@ -228,14 +232,21 @@ const html = `<!DOCTYPE html>
           <button type="button" role="tab" id="am-tab-trace" aria-controls="am-panel-trace" aria-selected="false" tabindex="-1" data-am-tab="trace">Trace</button>
         </div>
         <div class="am-panel" id="am-panel-run" role="tabpanel" aria-labelledby="am-tab-run" data-am-panel="run">
+          <div class="am-trace-banner" data-am-trace-banner hidden>
+            <div class="am-trace-banner-head">
+              <span class="am-label" data-am-trace-meta>Imported trace</span>
+              <button type="button" class="am-btn am-btn--small" data-am-exit-trace>Back to simulation</button>
+            </div>
+            <dl class="am-trace-stats" data-am-trace-stats></dl>
+          </div>
           <p class="am-label">Request</p>
-          <p class="am-request">Compare our April and May cloud invoices. How much did spending increase?</p>
+          <p class="am-request" data-am-request>Compare our April and May cloud invoices. How much did spending increase?</p>
           <p class="am-label">In context now</p>
           <ul class="am-context" data-am-context><li>empty</li></ul>
           <p class="am-label">Output <span class="am-status" data-am-status data-status="idle">waiting</span></p>
           <p class="am-output" data-am-output>No answer yet.</p>
           <p class="am-truth" data-am-truth></p>
-          <p class="am-honest">This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.</p>
+          <p class="am-honest" data-am-honest>This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.</p>
           <div class="am-share">
             <button type="button" class="am-btn" data-am-share>Copy link to this setup</button>
           </div>
@@ -255,6 +266,45 @@ ${STUDIO ? STUDIO_PANEL : `          <a class="am-btn am-poster" href="anatomy/i
         </div>
       </aside>
     </section>
+    <dialog id="am-trace-dialog" class="am-dialog" closedby="any" aria-labelledby="am-trace-title">
+      <div class="am-dialog-head">
+        <div>
+          <p class="am-label">Bring your own trace</p>
+          <h1 id="am-trace-title">Replay an agent trace</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="am-dialog-close" aria-label="Close trace dialog">×</button>
+        </form>
+      </div>
+      <div class="am-dialog-body">
+        <p class="am-dialog-note">Drop or paste a JSONL span trace (from <a href="/projects/agent-trace-debugger">Agent Trace Debugger</a>) or OpenTelemetry OTLP JSON. Everything parses locally in your browser; nothing is uploaded.</p>
+        <div class="am-dropzone" data-am-dropzone>
+          <input type="file" id="am-trace-file" class="am-sr" accept=".jsonl,.ndjson,.json,.txt">
+          <label for="am-trace-file" class="am-dropzone-label">
+            <strong>Drop a .jsonl or .json trace file here</strong>
+            <span>or click to choose a local file (up to 2 MB)</span>
+          </label>
+        </div>
+        <div class="am-trace-samples-wrap">
+          <p class="am-label">Or load a sample trace</p>
+          <div class="am-trace-samples">${traceSamples}</div>
+        </div>
+        <label class="am-dialog-field" for="am-trace-input">
+          <span class="am-label">Trace JSONL / OTLP JSON</span>
+          <textarea id="am-trace-input" class="am-trace-input" data-am-trace-input rows="7" spellcheck="false" autofocus placeholder='{"id":"root","name":"Agent run","start":0,"end":100,"status":"ok","tokens":0}&#10;{"id":"search","parent":"root","name":"Search docs","start":10,"end":45,"status":"ok","tokens":40}&#10;{"id":"draft","parent":"root","name":"Model draft","start":50,"end":95,"status":"error","tokens":300}'></textarea>
+        </label>
+        <p class="am-trace-error" data-am-trace-error role="alert" hidden></p>
+      </div>
+      <div class="am-dialog-foot">
+        <span class="am-dialog-hint">Press Ctrl+Enter or ⌘+Enter to replay</span>
+        <div class="am-dialog-actions">
+          <form method="dialog">
+            <button type="submit" value="cancel" class="am-btn">Cancel</button>
+          </form>
+          <button type="button" class="am-btn am-btn--primary" data-am-trace-submit>Replay on machine</button>
+        </div>
+      </div>
+    </dialog>
     </div>
 
     <section class="am-why container">
