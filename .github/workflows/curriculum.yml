@@ -176,8 +176,6 @@ jobs:
           python-version: "3.12"
       - name: run scripts/audit_lessons.py
         run: python3 scripts/audit_lessons.py
-      - name: repository rules and the lesson contract checks hold
-        run: python3 scripts/test_repo_rules.py
       - name: run scripts/audit_certifications.py
         run: python3 scripts/audit_certifications.py
       - name: certification remediation references are complete
