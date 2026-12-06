@@ -76,13 +76,14 @@ Field reports tell you which mechanism to test. We tested them on a DGX Spark wi
 | L4, SGLang 1.0.0 | FP8 weights and KV against BF16 at 64 users | 736 against 255 tok/s, a pool of 142,369 tokens against 24,094, [section 4.3](#s-quantization) | more KV per GB |
 | GB10, SGLang 0.5.22 | EAGLE-3 on Qwen3-30B-A3B | time per token 1.56 to 1.89 times shorter, largest at 16 to 64 users, [section 4.4](#s-speculative-decoding) | MoE verify reuses the expert weights it read |
 | L4, SGLang 1.0.0 | EAGLE-3 on dense Qwen3-8B | 2.35 times the throughput at one user, with the default at a 17 percent lower clock, and 1.00 at 32, [section 4.4](#s-speculative-decoding) | the draft took 59 percent of the pool |
-| L4 pair | `--dp-size 2` with one shared card | 42 against 251 tok/s at 64 users, with the pair at 675 MHz, under our clock floor, [section 6.1](#s-tp-size-dp-size-and-attn-dp-size) | round robin fed a copy with an eighth of the pool |
+| L4 pair, SGLang 0.5.22 | `--dp-size 2` with one shared card | 42 against 251 tok/s at 64 users, with the pair at 675 MHz, under our clock floor, [section 6.1](#s-tp-size-dp-size-and-attn-dp-size) | round robin fed a copy with an eighth of the pool |
+| L4 pair, SGLang 1.0.0 | `--dp-size 2` with both cards free | 542 against 255 tok/s at 64 users, [section 6.1](#s-tp-size-dp-size-and-attn-dp-size) | two equal pools double the KV room |
 | L4, SGLang 0.5.22 | SGLang 0.5.22 against vLLM 0.31.0, same pool, 64 users | 257 against 241 tok/s, P99 ITL 114 against 1,363 ms, median TTFT 18,356 against 10,953 ms, [below](#s-reading-other-peoples-benchmarks) | two different admission choices at a full pool |
 | L4, SGLang 0.5.22 | the same pair on a 4,096-token shared prompt | 88.4 against 86.8 tok/s, median TTFT 474 against 375 ms, [below](#s-reading-other-peoples-benchmarks) | two prefix caches that both hit |
 | L4, SGLang 0.5.22 | the same pair at 4 requests per second, Poisson arrivals | 257.5 against 286.6 tok/s, P99 TPOT 127 against 187 ms, [below](#s-reading-other-peoples-benchmarks) | the same admission choice under a fixed rate |
 | L4, SGLang 0.5.22 | the same pair with mixed prompt lengths at 16 users | 159.6 against 169.6 tok/s, P99 ITL 363 against 191 ms, [below](#s-reading-other-peoples-benchmarks) | how each engine mixes prefill into the stream |
-| L4 pair | `--tp-size 2` with one shared card | refused at startup, [section 6.1](#s-tp-size-dp-size-and-attn-dp-size) | the memory balance check |
-| L4 pair | prefill and decode split over TCP | every request after minute three came back empty with HTTP 200, [section 6.3](#s-prefill-decode-disaggregation) | the transfer session failed and did not recover |
+| L4 pair, SGLang 0.5.22 | `--tp-size 2` with one shared card | refused at startup, [section 6.1](#s-tp-size-dp-size-and-attn-dp-size) | the memory balance check |
+| L4 pair, SGLang 0.5.22 | prefill and decode split over TCP | every request after minute three came back empty with HTTP 200, [section 6.3](#s-prefill-decode-disaggregation) | the transfer session failed and did not recover |
 
 Most rows follow one pattern. A mechanism wins by a large factor when it removes repeated work, in either engine. Examples are the prefill of a shared prompt and the bytes of each cached token. It loses when a feature spends memory that the batch needs, or when two parts of a deployment are not the same size. None of the losses at runtime printed an error that a dashboard would show. Two of them looked like success in the benchmark summary.
 
