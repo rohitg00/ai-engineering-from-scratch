@@ -7,7 +7,7 @@
       "question": "What is the reference GPT-2 small configuration this lesson reproduces?",
       "options": [
         "vocab 30000, context 512, d_model 512, 6 heads, 6 layers",
-        "vocab 50257, context 1024, d_model 768, 12 heads, 12 layers, parameters near 124 million",
+        "vocab 50257, context 1024, d_model 768, 12 heads, 12 layers",
         "vocab 50000, context 4096, d_model 4096, 32 heads, 32 layers",
         "vocab 100000, context 2048, d_model 1024, 16 heads, 24 layers"
       ],
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What does weight tying mean in the model assembly?",
       "options": [
-        "The token embedding and LM head share the exact same parameter tensor; the optimizer updates one matrix that serves both lookups and the output projection",
+        "The token embedding and LM head share a single parameter tensor",
         "Two different tensors with the same shape that get copied each step",
-        "A bias term shared across layers",
-        "A constraint on attention heads"
+        "A bias term shared across layers and the output projection",
+        "A constraint on attention heads that ties query and key weights"
       ],
       "correct": 0,
       "explanation": "Setting lm_head.weight = tok_embed.weight shares storage; copying does not. Saves vocab times d_model parameters."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does generation slide its context window?",
       "options": [
-        "Each step takes the last context_length tokens of the running sequence (prompt plus generated) and feeds those to the model",
-        "Truncates to half the context every step",
-        "Pads to the maximum context with zeros",
-        "Restarts from the prompt every step"
+        "Each step feeds the last context_length tokens of the running sequence",
+        "Truncates to half the context every step before sampling the next token",
+        "Pads to the maximum context with zeros on the right before each step",
+        "Restarts from the prompt every step and re-decodes the full sequence"
       ],
       "correct": 0,
       "explanation": "Sliding window drops the oldest tokens once the running sequence overflows the context length."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why initialize the attention output projection and the second MLP linear at a smaller std than the rest?",
       "options": [
-        "The dataset requires it",
-        "Top-k sampling needs smaller weights",
-        "Both feed directly into a residual add. Scaling their std by 1 over sqrt of 2 times num_layers keeps the residual stream in scale through twelve layers",
-        "It saves memory"
+        "The dataset requires it because token frequencies follow a skewed Zipf law",
+        "Top-k sampling needs smaller weights in the projection layers it filters",
+        "Both feed the residual add, and a smaller std keeps its scale stable at depth",
+        "It saves memory by storing those two weight matrices in lower precision"
       ],
       "correct": 2,
       "explanation": "Without the scaling, the residual stream grows with depth and pushes the final LayerNorm into a hot regime."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What does temperature do at sampling time?",
       "options": [
-        "Selects the optimizer learning rate",
-        "Divides the logits before softmax. T less than 1 sharpens the distribution toward greedy, T equal to 1 keeps the natural model distribution, T greater than 1 flattens",
-        "Scales the embeddings",
-        "Adds dropout to the head"
+        "Selects the optimizer learning rate used for each sampling step of decode",
+        "Divides the logits before softmax; T below 1 sharpens, T above 1 flattens",
+        "Scales the embeddings before the first transformer block, per token",
+        "Adds dropout to the output head so that repeated samples vary more"
       ],
       "correct": 1,
       "explanation": "Temperature is the simplest knob; combined with top-k it controls how exploratory the generation is."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does top-k filtering do before sampling?",
       "options": [
-        "Picks the lowest k logits",
-        "Keeps the k logits with the highest values, masks the rest to negative infinity, then softmax over the survivors so multinomial sampling only sees the top k tokens",
-        "Removes all logits below zero",
-        "Caps the logits at k"
+        "Picks the lowest k logits, then samples uniformly among those k tokens",
+        "Keeps the k highest logits, masks the rest to negative infinity, then softmaxes",
+        "Removes all logits below zero, then renormalizes the rest for sampling",
+        "Caps each logit at the value k, clipping larger ones before softmax"
       ],
       "correct": 1,
       "explanation": "Top-k truncates the long tail before softmax; top_k=1 is greedy, larger k retains more diversity."

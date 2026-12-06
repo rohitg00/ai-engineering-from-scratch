@@ -889,7 +889,7 @@ As lições 31–46 formam a [trilha de engenharia assistida por agentes](../../
 | 19 | [Política de escalonamento responsável da Anthropic v3.0](../../phases/15-autonomous-systems/19-anthropic-rsp/) | Aprender | Python, TypeScript |
 | 20 | [O OpenAI Preparedness Framework e o DeepMind FSF](../../phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf/) | Aprender | Python, TypeScript |
 | 21 | [METR: horizontes temporais e avaliação externa](../../phases/15-autonomous-systems/21-metr-external-evaluation/) | Aprender | Python, TypeScript, Julia |
-| 22 | [CAIS, CAISI e risco em escala social](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Aprender | Python, TypeScript |
+| 22 | [CAIS, CAISSI e risco em escala social](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Aprender | Python, TypeScript |
 
 </details>
 <details id="phase-16">

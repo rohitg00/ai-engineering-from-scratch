@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does the original NIAH benchmark measure?",
       "options": [
-        "Whether the model can retrieve a planted fact at controlled depths across a long context",
-        "Tokenizer fertility",
-        "Embedding cosine drift",
-        "Multi-hop reasoning only"
+        "Whether a model can retrieve a planted fact at controlled depths",
+        "Tokenizer fertility measured on long documents in many languages",
+        "Embedding cosine drift between early and late context positions",
+        "Multi-hop reasoning only, chained across several planted facts"
       ],
       "correct": 0,
       "explanation": "NIAH = needle in a haystack: plant a fact, ask the model to retrieve it, sweep depth and length."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why is the advertised context window often very different from the usable context?",
       "options": [
-        "Embeddings overflow",
-        "Tokenizers truncate",
-        "Attention degrades with length and task; spec-sheet maximums rarely hold under multi-hop or reasoning loads",
-        "Beam search slows"
+        "Embeddings overflow once the input passes the vendor's stated limit",
+        "Tokenizers truncate long inputs silently before the model sees them",
+        "Attention degrades with length, so spec-sheet maximums rarely hold",
+        "Beam search slows down as the context grows, cutting usable length"
       ],
       "correct": 2,
       "explanation": "Effective context for reasoning is usually 25-50% of the advertised max."
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "What does RULER add over NIAH?",
       "options": [
-        "Per-token logprobs",
-        "Translation tasks",
-        "Faster inference",
-        "Thirteen task types across retrieval, multi-hop tracing, aggregation, and QA at multiple context lengths"
+        "Multi-hop tracing, aggregation, and QA tasks at many lengths",
+        "Translation tasks between long documents in many languages",
+        "Faster inference through sparse attention over long inputs",
+        "Per-token logprobs for every position in the long input text"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "RULER expands NIAH into a multi-task long-context benchmark catching models that saturate NIAH but fail elsewhere."
     },
     {
       "stage": "check",
       "question": "What is the 'lost in the middle' effect?",
       "options": [
-        "Models under-attend to content placed in the middle of long inputs; depth=0.5 often performs worse than depth=0 or 1",
-        "Models lose punctuation",
-        "Models forget the first token",
-        "Models reorder tokens"
+        "Models under-attend to content in the middle of long inputs",
+        "Models lose punctuation marks in the middle of long inputs",
+        "Models forget the first token after the context grows long",
+        "Models reorder tokens that sit in the middle of long inputs"
       ],
       "correct": 0,
       "explanation": "Mid-context content is least attended; sweeping depth exposes the U-shaped accuracy curve."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why must NIAH-only evaluation be supplemented with multi-hop tests?",
       "options": [
-        "NIAH lacks ground truth",
-        "Frontier models can ace single-needle retrieval but still fail multi-hop variable-tracing or aggregation tasks",
-        "Multi-hop is faster",
-        "NIAH cannot run on long context"
+        "NIAH lacks ground truth, so its passes cannot be checked at all",
+        "Models can ace single-needle retrieval yet fail multi-hop tracing",
+        "Multi-hop is faster to run than the single-needle retrieval tests",
+        "NIAH cannot run on long context windows past a fixed token cap"
       ],
       "correct": 1,
       "explanation": "Retrieval pass does not imply reasoning pass; multi-hop benchmarks expose the real ceiling."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does NoLiMa stress?",
       "options": [
-        "Tokenization",
-        "Needles that share no literal tokens with the query, so retrieval requires a semantic reasoning step",
-        "Latency",
-        "Streaming output"
+        "Tokenization of rare words inside long inputs",
+        "Needles sharing no literal tokens with the query",
+        "Latency of the first token at long context lengths",
+        "Streaming output quality for long generated answers"
       ],
       "correct": 1,
       "explanation": "NoLiMa removes lexical overlap so the model must reason rather than match keywords."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What two numbers should a long-context spec sheet report?",
       "options": [
-        "GPU memory and latency only",
-        "Tokens per second only",
-        "Only the advertised max",
-        "Effective retrieval length (e.g. 90% NIAH pass) and effective reasoning length (e.g. 70% multi-hop pass)"
+        "GPU memory and latency, measured at the maximum length",
+        "Tokens per second, averaged over all context lengths",
+        "Only the advertised max and the tokenizer's vocabulary size",
+        "Effective retrieval length and effective reasoning length"
       ],
       "correct": 3,
       "explanation": "Distinguishing retrieval-effective from reasoning-effective length is essential for real-world claims."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "Why measure time-to-first-token at long context lengths?",
       "options": [
-        "Required by RAG",
-        "Beam search depends on it",
-        "1M-token prefills can take tens of seconds; accuracy alone hides product-impacting latency",
-        "Tokenization is slow"
+        "Required by RAG pipelines to decide how many passages to retrieve",
+        "Beam search depends on it to set how many beams stay alive per step",
+        "1M-token prefills take tens of seconds, which accuracy alone hides",
+        "Tokenization is slow at long lengths and dominates the total time"
       ],
       "correct": 2,
       "explanation": "Long prompts have huge prefill costs; latency must be tracked alongside accuracy."

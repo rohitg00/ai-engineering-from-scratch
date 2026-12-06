@@ -17,14 +17,14 @@
     {
       "stage": "post",
       "question": "What is Laplace smoothing in a Naive Bayes classifier and why is it necessary?",
-      "options": ["It reduces the dimensionality of the feature space", "It adds a small count to every feature to prevent zero probabilities from unseen words, which would zero out the entire product", "It smooths the decision boundary between classes", "It normalizes feature values to have zero mean and unit variance"],
+      "options": ["It reduces the dimensionality of the feature space by merging rare words together", "It adds a small count to every feature so unseen words do not zero out the whole product", "It smooths the decision boundary between classes by averaging neighboring points", "It normalizes feature values to zero mean and unit variance before counting words"],
       "correct": 1,
       "explanation": "Without smoothing, a word never seen in spam training data gets P(word|spam)=0, making the entire product zero regardless of other strong spam indicators. Adding 1 to each count prevents this."
     },
     {
       "stage": "post",
       "question": "How does MAP (Maximum A Posteriori) estimation differ from MLE (Maximum Likelihood Estimation)?",
-      "options": ["MAP is faster to compute than MLE", "MLE always produces better results than MAP", "MAP incorporates a prior distribution over parameters, equivalent to adding regularization, while MLE only uses the likelihood", "MAP uses a larger dataset than MLE"],
+      "options": ["MAP is faster to compute than MLE because it avoids evaluating the likelihood term", "MLE always produces better results than MAP because it uses no prior assumptions", "MAP includes a prior over parameters, acting like regularization; MLE uses only the likelihood", "MAP needs a larger training dataset than MLE to estimate the same parameters"],
       "correct": 2,
       "explanation": "MAP maximizes P(data|params) * P(params) while MLE maximizes P(data|params) alone. The prior P(params) acts as regularization -- a Gaussian prior equals L2 regularization, a Laplace prior equals L1."
     },

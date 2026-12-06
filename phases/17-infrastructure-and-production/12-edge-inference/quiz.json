@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "What is the core constraint that makes mobile LLM inference slower than datacenter, per the lesson?",
       "options": [
-        "Storage capacity",
-        "Wi-Fi latency",
-        "Compute throughput",
+        "Storage capacity for holding quantized model weights on flash",
+        "Wi-Fi latency between the phone and the cloud endpoint",
+        "Compute throughput of the mobile NPU measured in TOPS",
         "Memory bandwidth (mobile DRAM at 50-90 GB/s vs HBM3 at 2-3 TB/s)"
       ],
       "correct": 3,
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Why does Apple's Neural Engine avoid CPU-NPU copy overhead?",
       "options": [
-        "Apple Silicon ships unified memory — CPU and ANE share the same pool",
+        "Apple Silicon has unified memory, so CPU and ANE share one pool",
         "It uses PCIe 5.0",
-        "Core ML disables KV cache",
-        "It transcodes weights to FP4 before copy"
+        "Core ML disables KV cache so no tensors ever need copying between devices",
+        "It transcodes weights to FP4 before copy, shrinking the transfer to near zero"
       ],
       "correct": 0,
       "explanation": ""
@@ -43,7 +43,7 @@
       "question": "Roughly what WebGPU mobile coverage does the lesson report for 2026?",
       "options": [
         "Under 10%",
-        "Only iOS Safari",
+        "Only iOS Safari, with no support on Android browsers",
         "About 70-75%, with Firefox Android still catching up",
         "100% across all browsers"
       ],
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Why is keeping 128K context impractical on a typical phone?",
       "options": [
-        "Tokenizers fail above 8K",
-        "Model weights plus KV cache for 32K tokens plus OS overhead easily exceed the 8 GB RAM budget",
+        "Tokenizers fail above 8K tokens because their merge tables overflow on mobile",
+        "Weights, a 32K-token KV cache and OS overhead together exceed an 8 GB RAM budget",
         "WebGPU caps context at 4K",
-        "iOS forbids long context"
+        "iOS forbids long context windows for on-device models in sandboxed apps"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is voice highlighted as the killer app for edge inference?",
       "options": [
+        "Voice models fit in 50 MB",
         "Voice models do not need KV cache",
-        "Voice models always fit in 50 MB",
-        "Voice agents are latency-sensitive (first token < 500 ms) and local inference eliminates network latency entirely",
-        "Voice runs in WebAssembly only"
+        "Voice agents need first token under 500 ms, and local inference removes network latency",
+        "Voice runs in WebAssembly only, because native audio APIs block any local inference"
       ],
       "correct": 2,
       "explanation": ""

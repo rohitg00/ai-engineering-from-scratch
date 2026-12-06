@@ -4,8 +4,8 @@
     "stage": "pre",
     "question": "What is the difference between a parameter and a hyperparameter?",
     "options": [
-      "There is no difference; they are synonyms",
-      "Parameters are learned during training (weights, biases); hyperparameters are set before training starts (learning rate, max depth)",
+      "There is no difference; both terms name the weights learned during training",
+      "Parameters are learned from data; hyperparameters are set before training",
       "Parameters apply to neural networks only; hyperparameters apply to tree models",
       "Parameters are set by the user; hyperparameters are learned during training"
     ],
@@ -30,12 +30,12 @@
     "stage": "post",
     "question": "Why does random search often outperform grid search with the same evaluation budget?",
     "options": [
-      "Random search always finds the global optimum",
-      "Most hyperparameters have low effective dimensionality, so random search covers the important ones more densely",
-      "Grid search cannot handle continuous hyperparameters",
-      "Random search uses a better optimization algorithm"
+      "Random search always finds the global optimum because it samples uniformly",
+      "Grid search cannot handle continuous hyperparameters and fails on them",
+      "Few hyperparameters matter much, so random search covers those more densely",
+      "Random search uses a better optimization algorithm that follows the gradient"
     ],
-    "correct": 1,
+    "correct": 2,
     "explanation": "Usually only 1-2 hyperparameters matter for a given problem. Grid search wastes evaluations varying unimportant ones. Random search gives unique values for every parameter per trial, covering important dimensions more densely."
   },
   {
@@ -43,10 +43,10 @@
     "stage": "post",
     "question": "In Bayesian optimization, what does the acquisition function balance?",
     "options": [
-      "Bias and variance in the surrogate model",
-      "Training speed and model accuracy",
-      "The number of features and the number of samples",
-      "Exploitation (searching near known good points) and exploration (searching uncertain regions)"
+      "Bias and variance of the surrogate model's predictions at each step",
+      "Training speed against model accuracy for each sampled configuration",
+      "The number of features against the number of samples in each trial",
+      "Exploitation (near known good points) and exploration (uncertain regions)"
     ],
     "correct": 3,
     "explanation": "The acquisition function decides where to evaluate next by balancing exploitation (near known good results) and exploration (where the surrogate model is uncertain). This directs search more efficiently than random."
@@ -56,10 +56,10 @@
     "stage": "post",
     "question": "You tune hyperparameters using the test set and report the best test performance. What is wrong with this approach?",
     "options": [
-      "Nothing -- this is standard practice",
-      "The test set should be used for training, not tuning",
-      "Hyperparameters should only be integers",
-      "You overfitted to the test set; the reported performance is optimistic and will not generalize"
+      "Nothing is wrong; tuning on the test set is standard practice",
+      "The test set should be used for training the final model, not tuning",
+      "Hyperparameters should only be tuned over integer-valued grids",
+      "You overfit to the test set, so the reported score is optimistic"
     ],
     "correct": 3,
     "explanation": "Tuning on the test set means you selected hyperparameters that happen to perform well on those specific samples. This is overfitting to the test set. Use a validation set for tuning and reserve the test set for final evaluation."

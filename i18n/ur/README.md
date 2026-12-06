@@ -901,7 +901,7 @@ flowchart TB
 | 19 | [Anthropic کی Responsible Scaling Policy v3.0](../../phases/15-autonomous-systems/19-anthropic-rsp/) | سیکھیں | Python, TypeScript |
 | 20 | [OpenAI Preparedness Framework اور DeepMind FSF](../../phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf/) | سیکھیں | Python, TypeScript |
 | 21 | [METR کے زمانی افق اور بیرونی جانچ](../../phases/15-autonomous-systems/21-metr-external-evaluation/) | سیکھیں | Python, TypeScript, Julia |
-| 22 | [CAIS، CAISI اور معاشرتی سطح کے خطرے](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | سیکھیں | Python, TypeScript |
+| 22 | [CAIS، CAISSI اور معاشرتی سطح کے خطرے](../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | سیکھیں | Python, TypeScript |
 
 </details>
 

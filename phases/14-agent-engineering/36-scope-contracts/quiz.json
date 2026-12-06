@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is scope creep called the most under-monitored failure mode?",
       "options": [
-        "It is too rare to monitor",
-        "Tests catch it automatically",
-        "It crashes the agent loudly",
-        "Each touch had a plausible reason in the moment; together they form a different change than was reviewed"
+        "It is too rare to be worth a dedicated monitor",
+        "Tests catch it automatically in CI before review",
+        "It crashes the agent loudly, so it is noticed right away in the run logs and fixed",
+        "Each touch had a plausible reason; together they form a different change than was reviewed"
       ],
       "correct": 3,
       "explanation": "Agents narrate each step in good faith; the silent total is the creep."
@@ -20,7 +20,7 @@
       "options": [
         "approvals_required",
         "forbidden_files (the negative space)",
-        "goal",
+        "goal (what the agent must do)",
         "task_id"
       ],
       "correct": 1,
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "Why pin allowed/forbidden to globs rather than raw paths?",
       "options": [
-        "Globs encrypt better",
-        "Globs are faster",
-        "Raw paths are not JSON-serializable",
+        "Globs encrypt better, since patterns hide the real file names",
+        "Globs are faster to match than raw paths on a large repo",
+        "Raw paths are not JSON-serializable across operating systems",
         "Real repos move files; globs survive refactors between sessions"
       ],
       "correct": 3,
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "What does the 'violation budget' pattern do?",
       "options": [
-        "Charges per violation",
-        "Allows minor scope slips as warnings within a budget; only excess triggers a merge refusal — the difference between a gate that ships and one that gets disabled",
-        "Throttles model calls",
-        "Sets a monthly budget for the agent"
+        "Minor slips within a budget are warnings; only excess blocks a merge, so the gate stays enabled",
+        "Charges the team a fee per violation, added to the monthly model usage bill each time",
+        "Throttles model calls once an agent has logged too many violations in a single session",
+        "Sets a monthly dollar budget for the agent and halts it when that money runs out"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "agent-guardrails uses violationBudget so the gate is usable in day-to-day flow."
     },
     {
@@ -56,8 +56,8 @@
       "options": [
         "Latency dropped 90%",
         "Cost rose 5x",
-        "Rabbit-hole rate dropped from 52% to 21% in three weeks without changing the agent; the contract did the work, not the model",
-        "Tests slowed down"
+        "Rabbit-hole rate fell from 52% to 21% with no agent change",
+        "Tests slowed down because contract checks ran on every commit"
       ],
       "correct": 2,
       "explanation": "Scope contracts in YAML before invoking the agent halved the rabbit-hole rate without model changes."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What are the multi-contract merge semantics (least privilege)?",
       "options": [
-        "Last contract wins",
-        "Intersect allowed_files; union forbidden_files; min time_budget; accumulate approvals; deny-all sticks; merge of None defers to the other side",
-        "Random tie-break",
-        "First contract wins"
+        "Last contract wins, and every earlier contract is discarded once a later one loads",
+        "Intersect allowed_files, union forbidden_files, take min time_budget, accumulate approvals",
+        "Random tie-break, with one contract chosen when the session starts and kept for the run",
+        "First contract wins, and every later contract is ignored once one has been loaded"
       ],
       "correct": 1,
       "explanation": "Least-privilege merge: intersection on allows, union on forbids, most-restrictive time, accumulate approvals."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why do time and network budgets belong in the contract too?",
       "options": [
-        "Providers require them",
-        "Wall clock and external-host access are scope dimensions; file globs alone are necessary but not sufficient",
-        "They make the JSON smaller",
-        "They are required by Apache 2.0"
+        "Providers require them, and reject any request that arrives without a time budget",
+        "Wall clock and external-host access are scope dimensions; file globs alone are not enough",
+        "They make the JSON smaller, since numeric fields compress better than glob lists",
+        "They are required by Apache 2.0, which caps the run time of any licensed software"
       ],
       "correct": 1,
       "explanation": "time_budget_minutes and network_egress allowlists are scope dimensions on top of file globs."

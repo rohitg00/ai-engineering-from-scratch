@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "Why does the critic score across five fixed dimensions instead of returning a freeform paragraph?",
       "options": [
-        "Because models cannot generate paragraphs reliably",
-        "Because the reviser only accepts JSON",
-        "Because LaTeX requires a score field",
+        "Because models cannot generate paragraphs reliably enough for the reviser to read them",
+        "Because the reviser only accepts JSON input and rejects any text outside five numeric keys",
+        "Because LaTeX requires a score field in the document preamble before the paper compiles",
         "Because a fixed vector lets the harness detect per-dimension regressions across rounds"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does plateau detection require two consecutive flat rounds rather than one?",
       "options": [
-        "Because the model returns nondeterministic scores",
-        "Because deterministic scoring still has noise per round; one flat round is not enough signal",
-        "Because the dataclass requires a list",
-        "Because the dashboard expects two points"
+        "Because the model returns nondeterministic scores that must be cached for two rounds",
+        "Because scores carry noise per round, so one flat round is not enough signal",
+        "Because the dataclass requires a list of at least two scores in each trace entry",
+        "Because the dashboard expects two points per series before it will draw a line"
       ],
       "correct": 1,
       "explanation": "Even a deterministic scorer's output changes round to round depending on which suggestions were applied. Requiring two flat rounds filters that noise."
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "What does the trace contain for each round?",
       "options": [
-        "Just the final paper draft",
-        "Only the convergence verdict",
-        "The model prompt and completion",
+        "Just the final paper draft plus the manifest from the last round",
+        "Only the convergence verdict and the round count at which it fired",
+        "The model prompt and completion text for every critic call",
         "Round number, score vector, mean, suggestions applied, verdict"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "A critic that keeps emitting suggestions that never improve any score will produce which terminal verdict?",
       "options": [
-        "converged, because suggestions were applied",
-        "target, because the budget hides the bug",
+        "converged, because suggestions were applied and the loop ran out of new ones",
+        "target, because the budget hides the bug and the score target is reached anyway",
         "plateau or budget, because the harness will catch the lack of progress",
-        "An exception, because the loop crashes"
+        "An exception, because the loop crashes when no suggestion changes any score"
       ],
       "correct": 2,
       "explanation": "Either plateau (two flat rounds) or budget (hard cap) fires. Both verdicts surface the bug. The loop never silently succeeds."

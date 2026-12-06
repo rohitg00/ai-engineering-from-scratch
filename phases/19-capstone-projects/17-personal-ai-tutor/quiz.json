@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does a Socratic tutor policy do when a learner asks for the answer outright?",
       "options": [
-        "Switches to a different concept node",
-        "Logs the request and goes silent",
-        "Asks a leading question that scaffolds the learner toward the answer",
-        "Provides the answer immediately and moves on"
+        "Switches to a different concept node and revisits it later",
+        "Logs the request and goes silent until the learner retries",
+        "Asks a leading question that scaffolds toward the answer",
+        "Provides the answer immediately and moves on to the next node"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Which structure does the curriculum graph encode?",
       "options": [
-        "Only the most recently studied node",
-        "A random shuffle of topics",
-        "A directed graph of concepts with prerequisite edges, attached to OER content",
-        "A flat list of unrelated concepts"
+        "Only the most recently studied node and its neighbors",
+        "A random shuffle of topics reordered after each session",
+        "A directed graph of concepts with prerequisite edges",
+        "A flat list of unrelated concepts sorted by difficulty"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does the learner model update after each interaction?",
       "options": [
-        "The curriculum graph schema",
-        "The base LLM's weights",
-        "Per-concept mastery probability via Bayesian knowledge tracing or a similar variant",
-        "The COPPA retention policy"
+        "The curriculum graph schema and its prerequisite edge weights",
+        "The base LLM's weights, using a small LoRA step per session",
+        "Per-concept mastery probability via Bayesian knowledge tracing",
+        "The COPPA retention policy window for each learner account"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "How is memory split between episodic and semantic stores?",
       "options": [
-        "Episodic is for the parent; semantic is for the learner",
-        "Episodic holds every interaction; semantic holds compacted mistakes and preferences promoted from episodic",
-        "Episodic holds embeddings; semantic holds raw audio",
-        "They are duplicates of the same data"
+        "Episodic keeps raw interactions; semantic keeps distilled preferences",
+        "Episodic is for the parent dashboard; semantic is for the learner",
+        "Episodic holds embeddings; semantic holds raw audio from each session",
+        "They are duplicates of the same data, kept in two stores for failover"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which constraint shapes memory retention for K-12 learners?",
       "options": [
-        "COPPA-aware retention with auto-deletion after a defined window and parental access",
-        "Retention based on model context length",
-        "Permanent retention with no deletion",
-        "GDPR only"
+        "COPPA-aware retention with auto-deletion and parental access",
+        "Retention sized by the model context length and token budget",
+        "Permanent retention with no deletion, to keep mastery history",
+        "GDPR only, with a retention window set by the controller"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is the structure of the efficacy study used to gate the deliverable?",
       "options": [
-        "A single one-hour session with one learner",
-        "Anonymous internet survey",
+        "A single one-hour session with one learner and no baseline group",
+        "Anonymous internet survey of parents, collected a month after launch",
         "A 30-second AB test",
-        "Pre-test and post-test over two weeks with 10 learners, compared against a non-adaptive baseline cohort"
+        "Pre/post test over two weeks, 10 learners, versus a baseline cohort"
       ],
       "correct": 3,
       "explanation": ""
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Which multimodal input paths does the tutor expose to the learner?",
       "options": [
-        "Photo only via a custom OCR model",
-        "Text typed, voice via LiveKit + Whisper, and photo math via dots.ocr or PaliGemma 2",
-        "Text only",
-        "Voice only with no text or photo"
+        "Photo via a custom OCR model trained on math worksheets",
+        "Typed text, LiveKit + Whisper voice, and photo math via dots.ocr",
+        "Text, since voice and photo inputs raise COPPA risk for K-12",
+        "Voice only with no text or photo, routed through a PSTN gateway"
       ],
       "correct": 1,
       "explanation": ""

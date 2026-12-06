@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does the lesson identify as the root cause of agent failures on real tasks?",
       "options": [
-        "Outdated training data",
-        "Workbench failures: missing surfaces around the model, not LLM limitations",
-        "Slow network",
-        "Insufficient model parameters"
+        "Outdated training data that leaves the model unaware of new libraries",
+        "Workbench failures: missing surfaces around the model, not LLM limits",
+        "Slow network links between the agent and its remote tool servers",
+        "Insufficient model parameters for the reasoning that real tasks need"
       ],
       "correct": 1,
       "explanation": "The model is not wrong about Python; it is wrong about the work. Surfaces around the model are missing."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What are the seven workbench surfaces the lesson names?",
       "options": [
-        "Read, write, exec, fork, exit, wait, kill",
-        "Plan, act, reflect, refine, debate, vote, ship",
+        "Read, write, exec, fork, exit, wait, kill, as OS process calls",
+        "Plan, act, reflect, refine, debate, vote, ship, as loop stages",
         "Instructions, state, scope, feedback, verification, review, handoff",
-        "Train, eval, deploy, monitor, retrain, scale, retire"
+        "Train, eval, deploy, monitor, retrain, scale, retire, as MLOps stages"
       ],
       "correct": 2,
       "explanation": "The seven surfaces are instructions, state, scope, feedback, verification, review, handoff."
@@ -45,7 +45,7 @@
         "50% to 70%, by adding RAG",
         "20% to 60%",
         "0% to 100%, by switching models",
-        "80% to 100%, by deleting 80% of the agent's tools"
+        "80% to 100%, by deleting 80% of tools"
       ],
       "correct": 3,
       "explanation": "Deleting 80% of tools moved Vercel's agent from 80% to 100% success."
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "What does Terminal Bench 2.0 demonstrate about model vs harness?",
       "options": [
-        "Same model moved from outside top 30 to rank five by changing only the harness",
-        "Models alone determine ranking",
-        "Only GPUs matter",
-        "Harness changes do not matter"
+        "Only GPUs matter; faster hardware sets each model's final score",
+        "Models alone set the ranking; harness code cannot move a position",
+        "One model went from outside the top 30 to rank five by changing the harness",
+        "Harness changes do not matter, because scores track the base model's size"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "LangChain's Anatomy of an Agent Harness: same model, harness change, 25+ rank jump."
     },
     {
       "stage": "post",
       "question": "What does the lesson recommend doing when you hear new harness vocabulary?",
       "options": [
-        "Reject it",
-        "Wait for OpenAI to standardize it",
-        "Adopt the vocabulary verbatim",
-        "Translate back to primitives (function, worker, trigger, runtime, HTTP/RPC, queue, persistence, policy) before adopting"
+        "Reject it outright and keep the harness terms your team already uses in its docs",
+        "Wait for OpenAI to standardize it, then adopt the standard form across every repo",
+        "Adopt the vocabulary verbatim, so your docs match the names used by each vendor",
+        "Translate it back to primitives (function, worker, trigger, queue, policy) before adopting"
       ],
       "correct": 3,
       "explanation": "Reason from primitives, not vendor taxonomies; the vocabulary changes but the engineering does not."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Where does chat history sit relative to the workbench?",
       "options": [
-        "Chat is the system of record",
+        "Chat is the system of record; the repo is a backup",
         "Chat is volatile; the repo is the system of record",
-        "Both are equivalent",
-        "Neither matters"
+        "Both are equivalent, so either can hold the state",
+        "Neither matters, since the model keeps state itself"
       ],
       "correct": 1,
       "explanation": "The loop closes on the state file, not on chat history."

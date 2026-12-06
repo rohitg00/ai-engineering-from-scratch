@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does Mem0g do when an incoming fact contradicts an existing edge?",
       "options": [
-        "Raises an exception",
+        "Raises an exception and rejects the new fact until a human resolves the conflict",
         "Rewrites the user_id",
-        "Marks the existing edge invalid but does not delete it, so temporal queries can still traverse",
-        "Deletes the edge"
+        "Marks the old edge invalid but keeps it, so temporal queries can still traverse it",
+        "Deletes the existing edge and writes the new fact in its place as one update"
       ],
       "correct": 2,
       "explanation": "Soft invalidation preserves history for temporal (valid-at-time) queries."
@@ -55,9 +55,9 @@
       "question": "Why does the lesson recommend tuning fusion weights per product?",
       "options": [
         "It is required by Apache 2.0",
-        "Vector libraries reject equal weights",
-        "Recency dominates for chat agents while importance dominates for compliance agents and relevance dominates for retrieval agents",
-        "Providers require it"
+        "Vector libraries reject equal fusion weights because the combined score ties across all candidates",
+        "Recency matters most for chat agents, importance for compliance agents, relevance for retrieval agents",
+        "Providers require it, and reject fusion requests whose weights are not tuned for the product"
       ],
       "correct": 2,
       "explanation": "Different products want different bias on relevance/importance/recency; one set of weights does not fit all."
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "What is embedding drift in this pattern, and how does the lesson recommend mitigating it?",
       "options": [
-        "Vectors get encrypted; rotate keys",
-        "The embedding API changes URL; pin a domain",
-        "Embeddings overflow integers; switch to float64",
-        "Vector retrieval quality degrades as the corpus grows; periodically re-embed the top-N most used records"
+        "Vectors get encrypted in storage and stop matching queries; rotate the encryption keys",
+        "Retrieval quality degrades as the corpus grows; periodically re-embed the most used records",
+        "Embeddings overflow integer storage in the index; switch the stored dtype to float64",
+        "The embedding API changes its URL and old calls fail; pin a stable domain in config"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Periodic re-embedding of hot records keeps retrieval quality steady as the corpus grows."
     }
   ]

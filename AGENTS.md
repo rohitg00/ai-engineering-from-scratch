@@ -111,7 +111,9 @@ The `**Languages:**` field must match the languages with a `main.*` file in `cod
 
 Exactly 6 questions: 1 pre + 3 check + 2 post. `correct` is zero-indexed. The site renderer only understands this shape — legacy `q/choices/answer` schemas crash silently.
 
-Keep the distractors comparable in length to the correct option. When the correct answer is the longest by a wide margin, a reader can guess it without knowing the material. `scripts/check_quiz_bias.py --check` gates this, and `scripts/debias_quizzes.py` spreads the correct option across positions.
+Keep the distractors comparable in length to the correct option, or a reader can guess the answer without knowing the material. `python3 scripts/check_quiz_bias.py --check` flags a question when its correct option is strictly the longest and beats the next-longest option by at least max(10 characters, 20%). Length is the visible text: code ticks and Markdown emphasis are stripped, whitespace is collapsed, and Unicode characters are counted. Ties never flag. A question whose options are all code, numbers, or formulas is exempt. Empty, duplicate, or out-of-range options fail the check.
+
+Questions that predate the gate are listed in `scripts/quiz_bias_baseline.json`, keyed by quiz path and a hash of the question text. A new or reworded question must pass. When you fix a listed question, the check fails until you run `python3 scripts/check_quiz_bias.py --update-baseline`, which only removes entries. To fix flagged questions in bulk, `python3 scripts/rebalance_quiz_lengths.py export --out-dir <dir>` writes them as JSONL per phase, and `python3 scripts/rebalance_quiz_lengths.py apply --phase <phase> <file>` validates the reviewed rewrite and writes it back. Shorten the correct option first, then give the distractors specific, wrong content of similar length. Change option text before you run `python3 scripts/debias_quizzes.py`, which spreads the correct option across positions and reshuffles any question whose options changed.
 
 ### Claude certification contract
 

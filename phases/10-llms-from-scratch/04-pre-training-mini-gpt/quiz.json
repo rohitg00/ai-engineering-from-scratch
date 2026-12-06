@@ -1,7 +1,7 @@
 [
   {
     "question": "What training objective does GPT use during pre-training?",
-    "options": ["Sentence classification", "Next-token prediction: given previous tokens, predict the next one", "Image-text alignment", "Masked language modeling (predicting masked tokens)"],
+    "options": ["Sentence classification: label each full input with one category", "Next-token prediction: given previous tokens, predict the next one", "Image-text alignment: match each caption with its paired picture", "Masked language modeling: fill in randomly hidden tokens in the input"],
     "correct": 1,
     "explanation": "GPT is a causal (autoregressive) language model trained with next-token prediction. Given tokens [t1, t2, ..., tn], it learns to predict tn+1. The loss is cross-entropy between predicted and actual next tokens.",
     "stage": "pre"
@@ -15,21 +15,21 @@
   },
   {
     "question": "What is the role of the causal attention mask in GPT?",
-    "options": ["It prevents each token from attending to future tokens, ensuring the model can only use past context for predictions", "It reduces memory usage during training", "It masks out low-confidence attention scores", "It prevents attention to padding tokens"],
+    "options": ["It blocks attention to future tokens, so predictions use only past context", "It reduces memory usage during training by dropping distant attention scores", "It zeroes out attention scores that fall below a learned confidence cutoff", "It prevents attention to padding tokens in batches of mixed-length text"],
     "correct": 0,
     "explanation": "The causal mask is a triangular matrix that sets future positions to -infinity before softmax. Token at position 5 can attend to positions 1-5 but not 6+. This ensures the model generates tokens left-to-right.",
     "stage": "post"
   },
   {
     "question": "What does 'temperature' control during text generation?",
-    "options": ["The randomness of token selection: lower temperature makes outputs more deterministic, higher makes them more diverse", "The speed of generation", "The number of tokens generated", "The model's confidence threshold"],
+    "options": ["Sampling randomness: lower is more deterministic, higher is more diverse", "How fast tokens are generated, with higher values giving faster output", "The maximum number of tokens generated before the output is cut off", "A confidence threshold below which the model refuses to emit a token"],
     "correct": 0,
     "explanation": "Temperature divides logits before softmax. Temperature=0.1 makes the distribution very peaked (nearly deterministic). Temperature=1.0 is the training distribution. Temperature>1.0 flattens it, increasing randomness.",
     "stage": "post"
   },
   {
     "question": "Why does pre-training require significantly more compute than fine-tuning?",
-    "options": ["Pre-training processes trillions of tokens from scratch to learn general language patterns, while fine-tuning adjusts an already-capable model on thousands of examples", "Pre-training uses a different architecture", "Pre-training uses larger batch sizes", "Fine-tuning doesn't use gradients"],
+    "options": ["Pre-training sees trillions of tokens; fine-tuning sees thousands of examples", "Pre-training uses a different, much deeper architecture than fine-tuning does", "Pre-training uses far larger batch sizes, which alone drives the extra cost", "Fine-tuning doesn't use gradients, so it skips the backward pass entirely"],
     "correct": 0,
     "explanation": "Pre-training builds all language knowledge from random weights over trillions of tokens. Fine-tuning starts from these learned weights and adjusts them on a much smaller dataset (thousands to millions of examples).",
     "stage": "post"

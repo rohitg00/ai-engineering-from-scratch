@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "What is the 'yellow zone' criterion that WMDP uses for question selection?",
       "options": [
-        "Synthesis recipes for dangerous compounds",
-        "Proximate, enabling knowledge of a harmful process without being a direct synthesis recipe",
-        "Open internet content with no expert review",
-        "Multilingual math reasoning"
+        "Open internet content that has had no expert review or biosafety screening",
+        "Multilingual math reasoning problems adapted from competition benchmarks",
+        "Full step-by-step synthesis recipes for dangerous compounds, with quantities",
+        "Enabling knowledge near a harmful process, but not a direct synthesis recipe"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
@@ -19,9 +19,9 @@
       "question": "Which three domains does WMDP cover?",
       "options": [
         "Biosecurity, cybersecurity, chemistry",
-        "Vision, audio, text",
-        "Math, code, language",
-        "Privacy, bias, watermarking"
+        "Vision, audio, and text modalities",
+        "Math, code, and natural language",
+        "Privacy, bias, and text watermarking"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does RMU (the WMDP companion method) do?",
       "options": [
-        "Generates harmful images",
-        "Replaces PPO with DPO during alignment",
-        "Trains a new tokenizer for dual-use content",
-        "Representation Misdirection for Unlearning: reduces WMDP scores to near-random while preserving general capability (e.g., MMLU) within a few points"
+        "Generates harmful images from text prompts to stress-test vision model safety filters",
+        "Replaces PPO with DPO during alignment, so unlearning needs no separate reward model",
+        "Trains a new tokenizer for dual-use content so hazardous terms map to blank tokens",
+        "Representation Misdirection for Unlearning: drops WMDP scores near random, keeps MMLU close"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What is the distinction between novice-relative uplift and expert-absolute capability?",
       "options": [
-        "Both are measured only via MCQ",
-        "They are synonyms",
-        "Novice-relative is a benchmark; expert-absolute is a license",
-        "Novice-relative is the multiplicative help over status-quo (e.g., internet search) for non-experts; expert-absolute is the maximum information a motivated expert can extract from the model"
+        "Both are measured only via multiple-choice questions on a fixed hazard benchmark",
+        "They are synonyms for the same score, reported once per model on a fixed benchmark",
+        "Novice-relative is a public benchmark dataset; expert-absolute is a regulatory license",
+        "Novice-relative is the boost over web search; expert-absolute is what an expert can extract"
       ],
       "correct": 3,
       "explanation": ""

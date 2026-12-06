@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "What signal does Toolformer use to decide whether to keep a candidate tool annotation?",
       "options": [
-        "Whether the tool returns within 100 ms",
-        "Human label agreement",
-        "Whether including the tool result reduces next-token loss on surrounding text",
-        "Whether the tool emits valid JSON"
+        "Whether three human labelers agree that the annotation is correct",
+        "Whether adding the tool result lowers next-token loss on nearby text",
+        "Whether the tool emits valid JSON that matches its declared schema",
+        "Whether the tool returns its result within 100 ms of the API call"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Toolformer's self-supervised signal keeps annotations whose tool results lower next-token loss."
     },
     {
@@ -20,8 +20,8 @@
       "options": [
         "100% single-turn",
         "50% live, 50% synthetic",
-        "33% agentic, 33% planning, 33% reflection",
-        "40% agentic, 30% multi-turn, 10% live, 10% non-live, 10% hallucination"
+        "33% agentic, 33% planning, 33% reflection, scored on exact tool names",
+        "40% agentic, 30% multi-turn, 10% each live, non-live, hallucination"
       ],
       "correct": 3,
       "explanation": "BFCL V4 weights are 40 agentic / 30 multi-turn / 10 live / 10 non-live / 10 hallucination."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is a tool's description load-bearing?",
       "options": [
-        "It is what the user sees in the UI",
-        "The model reads it to choose the right tool; bad descriptions are the top cause of wrong-tool failures",
-        "It is required by JSON Schema",
-        "It controls billing buckets"
+        "It is what the user sees in the approval prompt when the agent calls the tool",
+        "The model reads it to pick a tool; poor ones cause most wrong-tool failures",
+        "It is required by the JSON Schema spec for every tool and parameter definition",
+        "It controls which billing bucket the provider charges each tool call against"
       ],
       "correct": 1,
       "explanation": "Tool descriptions are the model's primary signal for tool selection; poor descriptions cause wrong-tool routing."
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "What role does tool_use_id play in parallel tool calling?",
       "options": [
-        "It correlates each tool result with its originating call so results returning out of order route correctly",
-        "It authorizes the call against an API key",
-        "It compresses the JSON payload",
-        "It enables caching"
+        "It enables prompt caching for repeated calls to the same tool within a session",
+        "It authorizes each call against the account's API key before the tool runs",
+        "It compresses the JSON payload before it is sent over the wire to the tool",
+        "It links each result to its call, so out-of-order results still route correctly"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "tool_use_id is the correlation token; swapping them routes results to the wrong call."
     },
     {
       "stage": "check",
       "question": "Which class of failure does V3 state-based evaluation try to catch?",
       "options": [
-        "Token leakage",
-        "Schema versioning drift",
-        "Slow tool execution",
-        "AST-matching tool calls that look right but leave the API in the wrong state"
+        "Token leakage from tool output into later prompts and shared logs",
+        "Schema versioning drift between the client SDK and the server's API",
+        "Slow tool execution that exceeds the latency budget set by the harness",
+        "AST-matching calls that look right but leave the API in the wrong state"
       ],
       "correct": 3,
       "explanation": "State-based evaluation checks the resulting API state (e.g. file actually created) rather than syntactic call matching."
@@ -79,9 +79,9 @@
       "question": "Why is a generic run_shell(cmd) tool called a red flag in this lesson?",
       "options": [
         "It cannot be called in parallel",
-        "It widens the sandbox boundary; specific tools like git_status() bound read/write surface and risk",
-        "It is slow",
-        "Providers reject it"
+        "It widens the sandbox boundary; specific tools like git_status() bound read/write risk",
+        "It is slow because each call starts a new shell process and loads a profile",
+        "Providers reject it because shell tools are not allowed in tool schemas"
       ],
       "correct": 1,
       "explanation": "Narrow tools constrain the sandbox surface; a generic shell tool grants the full surface of the host."

@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "How does the lesson distinguish representational harm from allocational harm?",
       "options": [
-        "Representational is computational; allocational is statistical",
-        "Allocational harm only occurs offline",
-        "Representational harm only matters for vision models",
-        "Representational harm is stereotypes / erasure / demeaning portrayal; allocational harm is unequal material outcomes for a group"
+        "Representational harm only matters for vision models, where images carry stereotypes",
+        "Allocational harm occurs offline; representational harm occurs online",
+        "Representational harm is stereotyping or erasure; allocational harm is unequal outcomes",
+        "Representational harm is computational; allocational harm is statistical in nature"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which of these are the three evaluation-metric categories from Gallegos et al. 2024?",
       "options": [
-        "Vision, audio, text",
-        "WEAT, BLEU, ROUGE",
+        "Vision-based, audio-based, text-based modality metrics",
+        "WEAT-based, BLEU-based, ROUGE-based metric families",
         "Embedding-based, probability-based, generated-text-based",
-        "Pre-RLHF, mid-RLHF, post-RLHF"
+        "Pre-RLHF stage, mid-RLHF stage, post-RLHF stage metrics"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is intersectional fairness evaluation needed in addition to single-axis evaluation?",
       "options": [
-        "Single-axis measures are computationally cheaper",
-        "Intersectionality is the same as cross-validation",
-        "Single-axis is the only legally allowed approach",
-        "Bias that only emerges at intersections (e.g., gender x race) is missed by evaluations that look at one axis at a time"
+        "Single-axis measures are computationally cheaper, which makes them unreliable",
+        "Intersectionality is the same as cross-validation, splitting data by group",
+        "Single-axis is the only legally allowed approach under most privacy statutes",
+        "Bias that appears only at intersections, such as gender x race, is missed"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does WinoIdentity (COLM 2025) introduce?",
       "options": [
-        "Uncertainty-based intersectional fairness evaluation that compares the model's uncertainty over outcomes across intersectional identity tuples, not just point predictions",
-        "An adversarial attack on demographic classifiers",
-        "A replacement for WEAT in embedding space",
-        "A new tokenizer for identity terms"
+        "Intersectional fairness evaluation using the model's uncertainty, not just point predictions",
+        "An adversarial attack on demographic classifiers that flips their predicted labels",
+        "A replacement for WEAT in embedding space that scores cosine drift across word pairs",
+        "A new tokenizer for identity terms that keeps names and pronouns as single tokens"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Which of these is a mechanistic-interpretability approach to bias?",
       "options": [
-        "Re-labeling the training set",
-        "Identifying gender neurons in MLP layers, using SAEs to surface race-correlated features, or manipulating specific attention heads (UniBias)",
-        "Switching to DPO from PPO",
-        "Adding more KL regularization"
+        "Re-labeling the training set with crowd annotators to remove biased examples",
+        "Finding gender neurons in MLP layers or using SAEs to surface race-correlated features",
+        "Switching to DPO from PPO so the preference loss is optimized without a reward model",
+        "Adding more KL regularization to keep outputs close to the base model's distribution"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "What does the 10-year meta-critique (arXiv:2508.11067) argue about the bias literature?",
       "options": [
-        "It disproportionately focuses on binary-gender bias, neglecting other axes (disability, religion, migration status, multi-lingual identity) that may harm marginalized groups by neglect",
-        "It is balanced across all identity axes",
-        "It avoids quantitative methods",
-        "It overemphasizes intersectionality"
+        "It is balanced across all identity axes and covers disability and religion evenly",
+        "It over-focuses on binary-gender bias, neglecting axes like disability and religion",
+        "It avoids quantitative methods and relies on interviews with affected communities",
+        "It overemphasizes intersectionality at the expense of single-axis gender studies"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     }
   ]

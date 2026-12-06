@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the atomic unit of a knowledge graph?",
       "options": [
-        "A token",
-        "A POS tag",
+        "A token paired with a type label",
+        "A POS tag attached to each token",
         "A (subject, relation, object) triple",
-        "A sentence"
+        "A sentence with a sentiment label"
       ],
       "correct": 2,
       "explanation": "KGs store information as (s, r, o) triples; aggregated triples form the graph."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What does AEVS stand for in 2026 relation extraction?",
       "options": [
-        "Aggregated Entity-Value Schema",
-        "Async Entity Validation Service",
-        "Auto-Encoder Vector Search",
-        "Anchor-Extraction-Verification-Supplement: anchor spans, extract triples, verify against source, supplement coverage"
+        "Aggregated Entity-Value Schema, a table layout for triples",
+        "Async Entity Validation Service, a queue for checking triples",
+        "Auto-Encoder Vector Search, a retrieval step for finding triples",
+        "Anchor-Extraction-Verification-Supplement, a four-step pipeline"
       ],
       "correct": 3,
       "explanation": "AEVS is the 2026 hallucination-mitigation framework for grounded RE."
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "Why must each triple carry source provenance (doc id + span)?",
       "options": [
-        "Provenance is required by SPARQL",
-        "It speeds up extraction",
-        "Provenance changes the ontology",
-        "Provenance lets you audit triples and reject hallucinations whose spans do not match the source text"
+        "Provenance changes the ontology by adding a property for each source",
+        "It lets you audit triples and reject spans that do not match the source",
+        "It speeds up extraction, because the model can skip re-reading the document",
+        "Provenance is required by SPARQL before it will run queries over triples"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Provenance enables auditing and is the core of AEVS-style hallucination detection."
     },
     {
       "stage": "check",
       "question": "What does canonicalization of relations do?",
       "options": [
-        "Adds embeddings",
-        "Removes triples",
-        "Maps surface verb phrases (e.g. 'was born in', 'is a native of') onto a fixed property id so the graph is queryable",
-        "Translates the document"
+        "Adds embeddings to every relation phrase so triples can be compared",
+        "Removes triples whose relation phrase occurs just once in the corpus",
+        "Maps surface phrases like 'was born in' onto one fixed property id",
+        "Translates the document into English before relation extraction runs"
       ],
       "correct": 2,
       "explanation": "Canonicalization collapses paraphrases into canonical KG property ids."
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "Why does relation extraction usually need coreference resolution first?",
       "options": [
-        "Pronouns like 'he founded Apple' must be resolved to a named entity before triple extraction",
-        "Coref normalizes case",
-        "Coref provides positions",
-        "Coref adds embeddings"
+        "Coref provides character positions for each triple's source text span",
+        "Coref adds embeddings to each mention so relations can be scored fast",
+        "Coref normalizes case so entity names match across all the sentences",
+        "A pronoun like 'he founded Apple' must resolve to a named entity first"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Without coref, RE attaches relations to pronouns instead of the underlying named entity."
     },
     {
       "stage": "post",
       "question": "Which choice trades open IE recall for graph queryability?",
       "options": [
-        "Random sampling of triples",
-        "Embedding-only graphs",
-        "Mapping open-IE relations onto a closed ontology (e.g. Wikidata properties) before merging into the KG",
-        "Skipping NER"
+        "Random sampling of triples before they are merged into the graph",
+        "Embedding-only graphs where relations are stored as vectors alone",
+        "Mapping open-IE relations onto a closed ontology before merging",
+        "Skipping NER and extracting relations straight from raw sentences"
       ],
       "correct": 2,
       "explanation": "Closed ontologies make the graph queryable; the canonicalization step pays for itself downstream."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why do many production KGs use temporal qualifiers (start/end time)?",
       "options": [
-        "Required by RDF",
-        "To remove NIL entities",
-        "Faster SPARQL",
-        "Many relations are time-bounded (employer, spouse, role); qualifiers prevent 'forever true' claims that go stale"
+        "Required by RDF, which rejects any triple that lacks a time interval",
+        "To remove NIL entities by dropping every triple that has an end date",
+        "Faster SPARQL queries, since time ranges give each triple a direct index",
+        "Many relations expire, and qualifiers stop stale claims from persisting"
       ],
       "correct": 3,
       "explanation": "Time-bounded relations need qualifiers (e.g. Wikidata P580/P582) or facts go silently stale."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "What is REBEL?",
       "options": [
-        "A tokenizer",
-        "A coreference model",
-        "A seq2seq relation extractor that outputs triples already in Wikidata property ids",
-        "A vector database"
+        "A tokenizer that splits text into spans bearing a relation label",
+        "A coreference model that links pronouns to related entity mentions",
+        "A seq2seq extractor that outputs triples with Wikidata property ids",
+        "A vector database that stores triples as dense embeddings for lookup"
       ],
       "correct": 2,
       "explanation": "REBEL (Babelscape) is a seq2seq RE model trained on distantly supervised Wikidata triples."

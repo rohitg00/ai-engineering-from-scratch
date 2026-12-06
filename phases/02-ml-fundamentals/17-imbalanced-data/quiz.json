@@ -30,10 +30,10 @@
     "stage": "post",
     "question": "How does SMOTE generate synthetic minority samples?",
     "options": [
-      "By flipping the labels of majority class samples",
-      "By interpolating between a minority sample and one of its K nearest minority neighbors",
-      "By randomly generating points anywhere in the feature space",
-      "By duplicating existing minority samples exactly"
+      "By flipping the labels of majority class samples that lie near the boundary",
+      "By interpolating between a minority sample and a nearby minority neighbor",
+      "By randomly generating points anywhere in the feature space, then labeling them",
+      "By duplicating existing minority samples exactly until classes are balanced"
     ],
     "correct": 1,
     "explanation": "SMOTE picks a minority point, selects one of its K nearest minority neighbors, and creates a new point on the line segment between them: new = x + rand(0,1) * (neighbor - x). This produces plausible, non-duplicate samples."
@@ -43,10 +43,10 @@
     "stage": "post",
     "question": "You lower the classification threshold from 0.5 to 0.3 on an imbalanced dataset. What happens to precision and recall?",
     "options": [
-      "Both precision and recall increase",
-      "Precision increases but recall decreases",
-      "Recall increases (more positives caught) but precision decreases (more false positives)",
-      "Neither changes -- threshold only affects speed"
+      "Both precision and recall increase as more samples are flagged",
+      "Precision rises as fewer positives are flagged, and recall falls",
+      "Recall rises as more positives are caught, but precision falls",
+      "Neither changes -- the threshold only affects inference speed"
     ],
     "correct": 2,
     "explanation": "Lowering the threshold means more samples are predicted positive. This catches more true positives (recall up) but also adds more false positives (precision down). Threshold tuning trades precision for recall."
@@ -56,10 +56,10 @@
     "stage": "post",
     "question": "Why is AUPRC (Area Under Precision-Recall Curve) more informative than AUC-ROC for highly imbalanced datasets?",
     "options": [
-      "AUC-ROC cannot be computed for imbalanced data",
-      "AUPRC does not require a threshold",
-      "AUPRC is always higher than AUC-ROC",
-      "A random classifier has AUPRC equal to the positive class rate (e.g., 0.001), making improvements visible, while AUC-ROC starts at 0.5 regardless of imbalance"
+      "AUC-ROC cannot be computed for imbalanced data because one class is too small",
+      "AUPRC does not require any threshold, while AUC-ROC needs a fixed cutoff",
+      "AUPRC is always higher than AUC-ROC for any classifier on the same data",
+      "A random classifier gets AUPRC equal to the positive rate, but 0.5 on AUC-ROC"
     ],
     "correct": 3,
     "explanation": "For imbalanced data, AUC-ROC can look deceptively good because the large number of true negatives inflates the true negative rate. AUPRC's baseline equals the positive rate, making real improvements in detecting the minority class much more apparent."

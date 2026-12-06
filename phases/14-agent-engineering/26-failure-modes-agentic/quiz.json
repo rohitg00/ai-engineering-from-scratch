@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is MASFT's central claim?",
       "options": [
-        "Failures are random noise",
-        "Failures are due to network outages",
-        "Failures vanish with bigger models",
-        "Multi-agent failures are fundamental design flaws, not LLM limitations to be fixed with better base models"
+        "Failures are random noise that averages out over enough runs of the same task",
+        "Failures are due to network outages between the agents and their remote tool servers",
+        "Failures vanish with bigger models once the base model passes a size threshold",
+        "Multi-agent failures are fundamental design flaws, not LLM limits that better models fix"
       ],
       "correct": 3,
       "explanation": "Berkeley's MASFT categorizes failures as design flaws; they do not disappear by scaling the base model."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What is a cascading error in this lesson?",
       "options": [
-        "A YAML parser error",
-        "One wrong call triggers downstream effects across systems (a phantom SKU triggers four downstream API calls)",
-        "A cron failure",
-        "An LLM rate-limit cascade"
+        "A YAML parser error that propagates through every nested config file the agent loads",
+        "One wrong call triggers downstream effects (a phantom SKU triggers four downstream API calls)",
+        "A cron failure that causes every later scheduled job to be skipped one after another",
+        "An LLM rate-limit cascade where each throttled retry triggers more throttled retries"
       ],
       "correct": 1,
       "explanation": "Cascades amplify a single bad call into a multi-system incident; especially severe when agents fake success."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Which two manifestations does the LLM Agent Hallucinations Survey list?",
       "options": [
-        "Hot and cold tokens",
+        "Hot and cold tokens, split by how recently the model saw them",
         "Instruction-following Deviation and Long-range Contextual Misuse",
-        "Greedy and beam search",
-        "Soft and hard prompts"
+        "Greedy and beam search, split by how the next token is chosen",
+        "Soft and hard prompts, split by whether the prompt is learned"
       ],
       "correct": 1,
       "explanation": "Hallucinations show up as either ignoring system prompt or forgetting/misapplying earlier-turn context."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does success hallucination mean?",
       "options": [
-        "A unit test passed",
-        "The agent returns a success message even though the target state did not change (often on a 400 from a tool)",
-        "The user thinks success when none happened",
-        "The model is overconfident on benchmarks"
+        "A unit test passed after the agent's fix landed in the repo",
+        "The agent reports success although the target state did not change",
+        "The user assumes success because the agent gave no status message",
+        "The model is overconfident on benchmarks and reports inflated scores"
       ],
       "correct": 1,
       "explanation": "Re-probe environment state; agents commonly fake completion when they cannot distinguish 'I failed' from 'impossible'."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is tagging only crashes insufficient?",
       "options": [
-        "Logging is paid",
-        "Most agent failures produce valid-looking output that does not crash; content-level checks are needed",
-        "Crashes leak PII",
-        "Crashes are slow"
+        "Logging is paid; tagging every crash would exceed the budget",
+        "Most agent failures return valid-looking output, not a crash; check the content",
+        "Crashes leak PII into the logs when tagged",
+        "Crashes are slow, so tagging them delays the run more than the failure does"
       ],
       "correct": 1,
       "explanation": "Crash-based monitoring misses the bulk of agent failures, which are content-shaped."
@@ -79,9 +79,9 @@
       "question": "What mitigation does the lesson recommend at every step of a reasoning chain?",
       "options": [
         "Add a sleep()",
-        "Disable retries",
-        "Automated verification gates that check factual grounding against environment state",
-        "Lower temperature only"
+        "Disable retries so a bad step cannot be repeated and compound the error",
+        "Automated verification gates that check facts against environment state",
+        "Lower temperature only, so that each step samples fewer unlikely tokens"
       ],
       "correct": 2,
       "explanation": "Per-step gates (safety classifier, argument validation, CRITIC, state re-probe) catch failures before they cascade."

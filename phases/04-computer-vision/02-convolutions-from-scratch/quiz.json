@@ -17,14 +17,14 @@
     {
       "stage": "post",
       "question": "Why do modern CNNs prefer stacks of 3x3 convolutions over a single 5x5 or 7x7 conv?",
-      "options": ["3x3 is the only kernel size that supports padding", "Large kernels overflow GPU registers", "3x3 convolutions are hardware-accelerated; larger ones are not", "Two 3x3 convs cover the same 5x5 receptive field with fewer parameters (2 * 9 vs 25) and add an extra non-linearity between them"],
+      "options": ["3x3 is the only kernel size that supports padding in common frameworks", "Larger kernels overflow GPU registers, so the layer cannot be compiled", "3x3 convolutions are hardware-accelerated; larger kernels fall back to CPU", "Two 3x3 convs cover a 5x5 field with fewer parameters and an extra ReLU"],
       "correct": 3,
       "explanation": "Stacking 3x3 convs gives the same receptive field as one large conv but with fewer parameters and more non-linearities, which increases expressive power. VGG proved this empirically and every modern family (ResNet, ConvNeXt) inherited the design."
     },
     {
       "stage": "post",
       "question": "What does the im2col transformation actually do?",
-      "options": ["It concatenates all images in a batch into a single 2D matrix", "It extracts every kernel-sized receptive window from the input and stacks them as columns so that convolution becomes a single matrix multiply", "It converts float32 pixels to int8 for faster arithmetic", "It compresses the image to fit in GPU cache"],
+      "options": ["It converts float32 pixels to int8 so convolutions use faster integer arithmetic", "It lays kernel-sized windows out as columns so convolution is one matrix multiply", "It flattens each image into a single long vector and concatenates the whole batch", "It compresses the image with a lossy codec so that it fits in the GPU cache"],
       "correct": 1,
       "explanation": "im2col reshapes the input so that each column is one flattened receptive field. Flattening the kernel into a row reduces convolution to cols @ w_flat.T, a single GEMM call that GPUs execute thousands of times faster than a quadruple Python loop. Every production conv library is some variant of this."
     },
