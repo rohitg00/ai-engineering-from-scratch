@@ -1,6 +1,6 @@
 # 预写缓存服务  激素注意力和KV重复使用
 
-> 处理KV缓存作为一个在基层树中存储的第一类可重复使用资源,并与之一起进行调度变化:而不是FCFS (首次来,首次服务),vLLM的默认政策,一个缓存知性调度器优先考虑使用更长的共享前置器的请求. 虽然它的发货默认政策是`fcfs`及最长的预写时间表需求`--schedule-policy lpm`据SGLang的文件显示,它运行于超过400,000个GPU. 据了解,当前序列命令不一致时,收益会蒸发.
+> 处理KV缓存作为一个在基层树中存储的第一类可重复使用资源,并与之一起进行调度变化:而不是FCFS (首次来,首次服务),vLLM的默认政策,一个缓存知性调度器优先考虑使用更长的共享前置器的请求. 虽然它的发货默认政策是`fcfs`及最长的预写时间表需求`--schedule-policy lpm`据SGLang的文件显示,它运行在超过400,000个GPU. 据了解,当前命令不一致时,收益会蒸发.
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, toy radix-tree cache + cache-aware scheduler)
@@ -88,7 +88,7 @@ root
 
 ### 与vLLM相互作用
 
-两种系统不是严格的竞争对手,并且两种缓存预先设置. vLLM 在 v0.4.0 (3月 2024) 中添加了自动预先设缓存后面.`--enable-prefix-caching`根据目前的vLLM,支持它的模型默认启动 (与2026年11月的v0.34.0进行检查);`--no-enable-prefix-caching`设置的设计不同.vLLM将每个KV块和之前的一切哈希,并在提示开始时重复使用最长的完整块;其默认的定制器是先来,先服务.SGLang将缓存列为一个基因树.其默认的`--schedule-policy`,也是一样的.`fcfs`(与2026年11月23日的v0.5.23.进行了检查);`--schedule-policy lpm`对于由先重复使用主导的工作负载,请测试SGLang`--schedule-policy lpm`对于没有强大的预写模式的通用服务,vLLM是通常的默认.
+两种系统不是严格的竞争对手,并且两种缓存预先设置. vLLM 在 v0.4.0 (3月 2024) 中添加了自动预先设缓存后面.`--enable-prefix-caching`根据目前的vLLM,支持它的模型默认启动 (与2026年11月的v0.34.0进行检查);`--no-enable-prefix-caching`设置的设计不同.vLLM将每个KV块和之前的一切哈希,并在提示开始时重复使用最长的完整块;其默认的定制器是先来,先服务.SGLang将缓存列为一个基因树.其默认的`--schedule-policy`,也是一样的.`fcfs`(与2026年12月的v1.0.0进行了检查);`--schedule-policy lpm`对于由先重复使用主导的工作负载,请测试SGLang`--schedule-policy lpm`对于没有强大的预写模式的通用服务,vLLM是通常的默认.
 
 ```figure
 roofline
