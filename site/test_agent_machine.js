@@ -8,6 +8,7 @@ const { lessonCleanPath } = require('../lib/hub-routes');
 const root = path.resolve(__dirname, '..');
 const page = path.join(__dirname, 'inside-an-ai-agent.html');
 const load = () => import(path.join(root, 'scripts', 'agent-machine', 'model.mjs'));
+const loadTraceModule = () => import(path.join(root, 'scripts', 'agent-machine', 'trace.mjs'));
 const types = (run) => run.events.map((event) => event.type).join(' ');
 
 test('a healthy run retrieves both invoices, calls the calculator once and verifies 25.0%', async () => {
@@ -141,7 +142,7 @@ test('the published page is the output of the build script', () => {
 
 test('the page carries every control, readout and social tag', () => {
   const html = fs.readFileSync(page, 'utf8');
-  for (const hook of ['data-am-run', 'data-am-step', 'data-am-break', 'data-am-repair', 'data-am-explode', 'data-am-reset', 'id="am-retrieval"', 'id="am-tools"', 'id="am-verify"', 'id="am-fault"', 'data-am-speed', 'data-am-stage-name', 'data-am-evidence', 'data-am-calls', 'data-am-verdict', 'data-am-steps', 'data-am-clock', 'data-am-trace']) {
+  for (const hook of ['data-am-run', 'data-am-step', 'data-am-break', 'data-am-repair', 'data-am-explode', 'data-am-reset', 'data-am-load-trace', 'id="am-trace-dialog"', 'closedby="any"', 'data-am-trace-input', 'data-am-dropzone', 'data-am-trace-banner', 'id="am-retrieval"', 'id="am-tools"', 'id="am-verify"', 'id="am-fault"', 'data-am-speed', 'data-am-stage-name', 'data-am-evidence', 'data-am-calls', 'data-am-verdict', 'data-am-steps', 'data-am-clock', 'data-am-trace']) {
     assert.ok(html.includes(hook), hook);
   }
   assert.match(html, /This is a simulation\./);
@@ -162,4 +163,84 @@ test('every lesson the inspector links to exists', async () => {
     assert.match(info.lesson.href, /^\/learn\/[a-z0-9-]+\/[a-z0-9-]+$/, part);
     assert.equal(info.lesson.href, lessonCleanPath(lesson), part);
   }
+});
+
+test('trace importer parses agent-trace-debugger JSONL samples with exact wall time and tokens', async () => {
+  const T = await loadTraceModule();
+  const sampleDir = path.join(root, 'projects', 'agent-trace-debugger', 'solution', 'samples');
+  const regRaw = fs.readFileSync(path.join(sampleDir, 'trace.jsonl'), 'utf8');
+  const reg = T.compileTrace(regRaw, { filename: 'trace.jsonl' });
+  assert.equal(reg.source.format, 'jsonl');
+  assert.equal(reg.source.wallTime, 100);
+  assert.equal(reg.source.totalTokens, 340);
+  assert.equal(reg.source.errorCount, 1);
+  assert.equal(reg.source.errorTokens, 300);
+  assert.equal(reg.outcome.status, 'failed');
+  assert.equal(reg.events[0].type, 'intake');
+  assert.equal(reg.events.at(-1).type, 'exit');
+  assert.ok(reg.events.some((ev) => ev.type === 'retrieve'));
+  assert.ok(reg.events.some((ev) => ev.type === 'model'));
+  assert.ok(reg.events.every((ev) => ev.context.length <= T.TRACE_LIMITS.slots));
+
+  const beforeRaw = fs.readFileSync(path.join(sampleDir, 'before.jsonl'), 'utf8');
+  const before = T.compileTrace(beforeRaw, { filename: 'before.jsonl' });
+  assert.equal(before.source.wallTime, 100);
+  assert.equal(before.source.totalTokens, 140);
+  assert.equal(before.source.errorCount, 0);
+  assert.equal(before.outcome.status, 'unchecked');
+  assert.ok(before.events.some((ev) => ev.type === 'bypass'));
+});
+
+test('trace importer parses OTLP JSON sample with nanosecond timing and gen_ai token attributes', async () => {
+  const T = await loadTraceModule();
+  const otlpPath = path.join(root, 'projects', 'agent-trace-debugger', 'solution', 'samples', 'otlp.json');
+  const run = T.compileTrace(fs.readFileSync(otlpPath, 'utf8'), { filename: 'otlp.json' });
+  assert.equal(run.source.format, 'otlp');
+  assert.equal(run.source.wallTime, 15);
+  assert.equal(run.source.totalTokens, 60);
+  assert.equal(run.source.errorCount, 1);
+  assert.equal(run.source.errorTokens, 60);
+  assert.equal(run.outcome.status, 'failed');
+  assert.equal(run.events.at(-1).type, 'exit');
+});
+
+test('built-in trace samples compile cleanly and exercise retries, denials, and verification', async () => {
+  const T = await loadTraceModule();
+  assert.ok(T.TRACE_SAMPLES.length >= 3);
+  for (const sample of T.TRACE_SAMPLES) {
+    const run = T.compileTrace(sample.content, { filename: sample.id });
+    assert.ok(['verified', 'unchecked', 'failed'].includes(run.outcome.status), sample.id);
+    assert.equal(run.events[0].type, 'intake', sample.id);
+    assert.equal(run.events.at(-1).type, 'exit', sample.id);
+    assert.ok(run.events.every((ev, index) => ev.index === index && typeof ev.trace === 'string'), sample.id);
+    assert.ok(run.events.every((ev, index) => index === 0 || ev.clock >= run.events[index - 1].clock), sample.id);
+    assert.ok(run.events.every((ev) => ev.context.length <= T.TRACE_LIMITS.slots), sample.id);
+  }
+  const retryRun = T.compileTrace(T.TRACE_SAMPLES[1].content);
+  assert.equal(retryRun.outcome.status, 'verified');
+  assert.ok(retryRun.events.some((ev) => ev.type === 'timeout'));
+  assert.ok(retryRun.events.some((ev) => ev.type === 'backoff'));
+  assert.ok(retryRun.events.some((ev) => ev.type === 'execute'));
+  assert.ok(retryRun.events.some((ev) => ev.type === 'verify' && ev.verdict.ok));
+  const otlpRun = T.compileTrace(T.TRACE_SAMPLES[2].content);
+  assert.ok(otlpRun.events.some((ev) => ev.type === 'permit' && ev.ok === false));
+});
+
+test('trace importer enforces context rack bounds and rejects invalid input cleanly', async () => {
+  const T = await loadTraceModule();
+  const manySpans = Array.from({ length: 14 }, (_, i) =>
+    JSON.stringify({ id: `t-${i}`, name: `Tool fetch_${i}`, start: i * 10, end: i * 10 + 8, status: 'ok', tokens: 5 }),
+  ).join('\n');
+  const run = T.compileTrace(manySpans);
+  assert.ok(run.events.every((ev) => ev.context.length <= T.TRACE_LIMITS.slots));
+  assert.equal(run.source.totalTokens, 70);
+
+  assert.throws(() => T.compileTrace('   '), /empty/i);
+  assert.throws(() => T.compileTrace('{"id":"a"}\nnot-json'), /Invalid JSON on line 2/);
+  assert.throws(
+    () => T.compileTrace('{"id":"a","parent":"b","name":"x","start":0,"end":10,"status":"ok","tokens":0}\n{"id":"b","parent":"a","name":"y","start":0,"end":10,"status":"ok","tokens":0}'),
+    /cycle/i,
+  );
+  assert.throws(() => T.compileTrace('{"id":"a","name":"x","start":20,"end":10,"status":"ok","tokens":0}'), /end before start/i);
+  assert.throws(() => T.compileTrace('{"id":"a","name":"x","start":0,"end":10,"status":"ok","tokens":-5}'), /negative/i);
 });
