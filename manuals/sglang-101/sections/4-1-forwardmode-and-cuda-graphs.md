@@ -140,7 +140,7 @@ The GB10 gave no such gap in its 0.5.22 run. Its P99 ITL with and without graphs
 
 Our reading: a step of an 8B model at batch 1 reads about 16 GB of weights from memory. The launch time that a graph removes is small next to that read.
 
-The [Inside an LLM Serving GPU](https://aiengineeringfromscratch.com/inside-an-llm-serving-gpu?graphs=off&users=1) machine shows one decode step on the L4 as a weight read and the work after it. This link opens the run without graphs at one user. Launch commands cross PCIe for every kernel, and in our first 0.5.22 pair the step grew by 0.47 ms to 60.63 ms.
+The [Inside an LLM Serving GPU](https://aiengineeringfromscratch.com/inside-an-llm-serving-gpu?graphs=off&users=1) machine shows one decode step on the L4 as a weight read and the work after it. This link opens the run without graphs at one user. Launch commands cross PCIe for every kernel. In the 1.0 load sweep, the server without graphs took 60.65 ms per step at one user, 0.49 ms more than the default.
 
 ## Our position
 
