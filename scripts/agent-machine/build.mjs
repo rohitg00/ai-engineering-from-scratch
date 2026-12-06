@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import * as k from "./kit/iso-kit.mjs";
 import * as Gm from "./geometry.mjs";
 import { CONCEPT, INFO, PART_ORDER, SCENARIOS, TOUR } from "./content.mjs";
+import { importBundle, sample } from "../machine-import/bundle.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -55,10 +56,18 @@ const DATA = {
 };
 DATA.STOPS.verifier = round(Gm.STOPS.verifier);
 
+const IMPORT = importBundle(join(HERE, "import.mjs"));
+const SAMPLES = [
+  sample(join(HERE, "samples", "agent-spans.jsonl"), "Span JSON Lines", "10 spans: memory, retrieval, a timed-out tool and its retry, a failed check, then a pass"),
+  sample(join(HERE, "samples", "agent-otlp.json"), "OTLP JSON", "8 spans with gen_ai attributes: a denied tool, a timeout and a retry"),
+];
+
 const script = [
   module("kit/iso-kit.mjs", "K"),
   module("model.mjs", "M"),
   `const D = ${JSON.stringify(DATA)};`,
+  IMPORT.script,
+  `const MI_SAMPLES = ${JSON.stringify(SAMPLES)};`,
   readFileSync(join(HERE, "live.js"), "utf8"),
   ...(STUDIO ? [readFileSync(join(HERE, "export.js"), "utf8")] : []),
 ].join("\n");
@@ -131,7 +140,7 @@ const html = `<!DOCTYPE html>
       var poster = /[?&]poster(?:=([a-z0-9]))?\\b/.exec(location.search); if (poster) root.setAttribute('data-poster', poster[1] || '1');
     })();
   </script>
-  <style>${kitCss}${css}</style>
+  <style>${kitCss}${css}${IMPORT.css}</style>
 </head>
 <body data-am-depth="intro">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -169,6 +178,7 @@ const html = `<!DOCTYPE html>
           <button type="button" class="am-btn" data-am-repair>Repair</button>
           <button type="button" class="am-btn" data-am-explode aria-pressed="false">Explode</button>
           <button type="button" class="am-btn" data-am-reset>Reset</button>
+          <button type="button" class="am-btn" data-am-import aria-haspopup="dialog">Load a trace</button>
         </div>
         <div class="am-switches">
           <label class="am-switch"><input type="checkbox" id="am-retrieval" checked><span>Retrieval</span></label>
@@ -228,14 +238,15 @@ const html = `<!DOCTYPE html>
           <button type="button" role="tab" id="am-tab-trace" aria-controls="am-panel-trace" aria-selected="false" tabindex="-1" data-am-tab="trace">Trace</button>
         </div>
         <div class="am-panel" id="am-panel-run" role="tabpanel" aria-labelledby="am-tab-run" data-am-panel="run">
+          <div data-am-import-banner hidden></div>
           <p class="am-label">Request</p>
-          <p class="am-request">Compare our April and May cloud invoices. How much did spending increase?</p>
+          <p class="am-request" data-am-request>Compare our April and May cloud invoices. How much did spending increase?</p>
           <p class="am-label">In context now</p>
           <ul class="am-context" data-am-context><li>empty</li></ul>
           <p class="am-label">Output <span class="am-status" data-am-status data-status="idle">waiting</span></p>
           <p class="am-output" data-am-output>No answer yet.</p>
           <p class="am-truth" data-am-truth></p>
-          <p class="am-honest">This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.</p>
+          <p class="am-honest" data-am-honest>This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.</p>
           <div class="am-share">
             <button type="button" class="am-btn" data-am-share>Copy link to this setup</button>
           </div>

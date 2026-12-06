@@ -381,6 +381,42 @@ body[data-am-exporting] .am-stage { pointer-events: none; }
 :root[data-poster] .am-stage { display: block; }
 :root[data-poster] .am-stage .am-svg { height: auto; }
 :root[data-poster] .am-figure .iso-plate-corners { display: none; }
+.mi-dialog { width: min(640px, calc(100vw - 24px)); max-height: min(90dvh, 760px); padding: 0; border: 1px solid var(--ink); background: var(--modal-bg); color: var(--ink); }
+.mi-dialog[open] { display: flex; flex-direction: column; }
+.mi-dialog::backdrop { background: var(--overlay-bg); }
+.mi-head, .mi-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--bg-surface); }
+.mi-head { border-bottom: 1px solid var(--rule-soft); }
+.mi-foot { justify-content: flex-end; border-top: 1px solid var(--rule-soft); }
+.mi-head h2 { margin: 0; font-size: 1.15rem; }
+.mi-body { display: grid; gap: 10px; padding: 14px 16px; overflow-y: auto; }
+.mi-intro, .mi-note { margin: 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
+.mi-formats { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.5; }
+.mi-label { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.mi-drop { display: grid; gap: 6px; padding: 12px; border: 1px dashed var(--blueprint); background: var(--bg-surface); }
+.mi-drop.is-over { border-style: solid; }
+.mi-body textarea { width: 100%; min-height: 110px; padding: 8px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; resize: vertical; }
+.mi-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.mi-sample { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.mi-sample strong { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; }
+.mi-sample span { font-size: 0.8rem; color: var(--ink-soft); }
+.mi-sample:hover, .mi-sample:focus-visible { border-color: var(--blueprint); }
+.mi-status { margin: 0; min-height: 1.2em; font-family: var(--font-mono); font-size: 0.76rem; }
+.mi-error { margin: 0; padding: 8px 10px; border: 1px solid var(--warn); color: var(--warn); font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
+.mi-error[hidden] { display: none; }
+.mi-btn { min-height: 36px; padding: 6px 14px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
+.mi-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
+.mi-btn--small { min-height: 28px; padding: 3px 9px; font-size: 0.7rem; }
+.mi-btn:disabled, .mi-sample:disabled { opacity: 0.5; cursor: progress; }
+.mi-close { width: 36px; height: 36px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+.mi-banner { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--blueprint); background: var(--bg-surface); }
+.mi-banner-head strong { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; overflow-wrap: anywhere; }
+.mi-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mi-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 0; font-family: var(--font-mono); font-size: 0.74rem; }
+.mi-facts dt { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.mi-facts dd { margin: 0; overflow-wrap: anywhere; }
+.mi-warnings { margin: 8px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--warn); }
+.mi-banner-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+:root[data-poster] .mi-dialog, :root[data-poster] .mi-banner { display: none !important; }
 </style>
 </head>
 <body data-am-depth="intro">
@@ -419,6 +455,7 @@ body[data-am-exporting] .am-stage { pointer-events: none; }
           <button type="button" class="am-btn" data-am-repair>Repair</button>
           <button type="button" class="am-btn" data-am-explode aria-pressed="false">Explode</button>
           <button type="button" class="am-btn" data-am-reset>Reset</button>
+          <button type="button" class="am-btn" data-am-import aria-haspopup="dialog">Load a trace</button>
         </div>
         <div class="am-switches">
           <label class="am-switch"><input type="checkbox" id="am-retrieval" checked><span>Retrieval</span></label>
@@ -478,14 +515,15 @@ body[data-am-exporting] .am-stage { pointer-events: none; }
           <button type="button" role="tab" id="am-tab-trace" aria-controls="am-panel-trace" aria-selected="false" tabindex="-1" data-am-tab="trace">Trace</button>
         </div>
         <div class="am-panel" id="am-panel-run" role="tabpanel" aria-labelledby="am-tab-run" data-am-panel="run">
+          <div data-am-import-banner hidden></div>
           <p class="am-label">Request</p>
-          <p class="am-request">Compare our April and May cloud invoices. How much did spending increase?</p>
+          <p class="am-request" data-am-request>Compare our April and May cloud invoices. How much did spending increase?</p>
           <p class="am-label">In context now</p>
           <ul class="am-context" data-am-context><li>empty</li></ul>
           <p class="am-label">Output <span class="am-status" data-am-status data-status="idle">waiting</span></p>
           <p class="am-output" data-am-output>No answer yet.</p>
           <p class="am-truth" data-am-truth></p>
-          <p class="am-honest">This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.</p>
+          <p class="am-honest" data-am-honest>This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.</p>
           <div class="am-share">
             <button type="button" class="am-btn" data-am-share>Copy link to this setup</button>
           </div>
@@ -1552,6 +1590,744 @@ function decode(search) {
 return { REQUEST, MEMORY, CORPUS, TRUTH, LIMITS, COST, DEFAULTS, FAULTS, configOf, retrieve, calculate, validate, decide, check, simulate, isCorrect, encode, decode };
 })();
 const D = {"P":{"origin":[464.94807742139966,344.9704696383405],"scale":1.4629489541016574,"azimuth":60,"elevation":30},"V":[0.433,0.75,0.5],"LOOP":608.496,"track":[[-110,25],[-110,24],[-110,23],[-110,22],[-110,21],[-110,20],[-110,19],[-110,18],[-110,17],[-110,16],[-110,15],[-110,14],[-110,13],[-110,12],[-110,11],[-110,10],[-110,9],[-110,8],[-110,7],[-110,6],[-110,5],[-110,4],[-110,3],[-110,2],[-110,1],[-110,0],[-110,-1],[-110,-2],[-110,-3],[-110,-4],[-110,-5],[-110,-6],[-110,-7],[-110,-8],[-110,-9],[-110,-10],[-110,-11],[-110,-12],[-110,-13],[-110,-14],[-110,-15],[-110,-16],[-110,-17],[-110,-18],[-110,-19],[-110,-20],[-110,-21],[-110,-22],[-110,-23],[-110,-24],[-110,-25],[-109.98,-26],[-109.93,-27],[-109.85,-28],[-109.73,-28.99],[-109.58,-29.98],[-109.4,-30.96],[-109.19,-31.94],[-108.94,-32.91],[-108.66,-33.87],[-108.35,-34.82],[-108.01,-35.76],[-107.63,-36.68],[-107.23,-37.6],[-106.79,-38.5],[-106.33,-39.38],[-105.83,-40.25],[-105.31,-41.1],[-104.76,-41.94],[-104.18,-42.76],[-103.58,-43.55],[-102.95,-44.33],[-102.29,-45.08],[-101.61,-45.81],[-100.9,-46.52],[-100.17,-47.21],[-99.42,-47.87],[-98.65,-48.5],[-97.85,-49.11],[-97.04,-49.69],[-96.21,-50.24],[-95.36,-50.77],[-94.49,-51.27],[-93.61,-51.74],[-92.71,-52.17],[-91.8,-52.58],[-90.87,-52.96],[-89.93,-53.31],[-88.98,-53.62],[-88.02,-53.91],[-87.06,-54.16],[-86.08,-54.38],[-85.1,-54.56],[-84.11,-54.72],[-83.12,-54.84],[-82.12,-54.92],[-81.12,-54.98],[-80.12,-55],[-79.12,-55],[-78.12,-55],[-77.12,-55],[-76.12,-55],[-75.12,-55],[-74.12,-55],[-73.12,-55],[-72.12,-55],[-71.12,-55],[-70.12,-55],[-69.12,-55],[-68.12,-55],[-67.12,-55],[-66.12,-55],[-65.12,-55],[-64.12,-55],[-63.12,-55],[-62.12,-55],[-61.12,-55],[-60.12,-55],[-59.12,-55],[-58.12,-55],[-57.12,-55],[-56.12,-55],[-55.12,-55],[-54.12,-55],[-53.12,-55],[-52.12,-55],[-51.12,-55],[-50.12,-55],[-49.12,-55],[-48.12,-55],[-47.12,-55],[-46.12,-55],[-45.12,-55],[-44.12,-55],[-43.12,-55],[-42.12,-55],[-41.12,-55],[-40.12,-55],[-39.12,-55],[-38.12,-55],[-37.12,-55],[-36.12,-55],[-35.12,-55],[-34.12,-55],[-33.12,-55],[-32.12,-55],[-31.12,-55],[-30.12,-55],[-29.12,-55],[-28.12,-55],[-27.12,-55],[-26.12,-55],[-25.12,-55],[-24.12,-55],[-23.12,-55],[-22.12,-55],[-21.12,-55],[-20.12,-55],[-19.12,-55],[-18.12,-55],[-17.12,-55],[-16.12,-55],[-15.12,-55],[-14.12,-55],[-13.12,-55],[-12.12,-55],[-11.12,-55],[-10.12,-55],[-9.12,-55],[-8.12,-55],[-7.12,-55],[-6.12,-55],[-5.12,-55],[-4.12,-55],[-3.12,-55],[-2.12,-55],[-1.12,-55],[-0.12,-55],[0.88,-55],[1.88,-55],[2.88,-55],[3.88,-55],[4.88,-55],[5.88,-55],[6.88,-55],[7.88,-55],[8.88,-55],[9.88,-55],[10.88,-55],[11.88,-55],[12.88,-55],[13.88,-55],[14.88,-55],[15.88,-55],[16.88,-55],[17.88,-55],[18.88,-55],[19.88,-55],[20.88,-55],[21.88,-55],[22.88,-55],[23.88,-55],[24.88,-55],[25.88,-55],[26.88,-55],[27.88,-55],[28.88,-55],[29.88,-55],[30.88,-55],[31.88,-55],[32.88,-55],[33.88,-55],[34.88,-55],[35.88,-55],[36.88,-55],[37.88,-55],[38.88,-55],[39.88,-55],[40.88,-55],[41.88,-55],[42.88,-55],[43.88,-55],[44.88,-55],[45.88,-55],[46.88,-55],[47.88,-55],[48.88,-55],[49.88,-55],[50.88,-55],[51.88,-55],[52.88,-55],[53.88,-55],[54.88,-55],[55.88,-55],[56.88,-55],[57.88,-55],[58.88,-55],[59.88,-55],[60.88,-55],[61.88,-55],[62.88,-55],[63.88,-55],[64.88,-55],[65.88,-55],[66.88,-55],[67.88,-55],[68.88,-55],[69.88,-55],[70.88,-55],[71.88,-55],[72.88,-55],[73.88,-55],[74.88,-55],[75.88,-55],[76.88,-55],[77.88,-55],[78.88,-55],[79.88,-55],[80.88,-54.99],[81.87,-54.94],[82.87,-54.86],[83.87,-54.75],[84.85,-54.6],[85.84,-54.43],[86.82,-54.22],[87.79,-53.97],[88.75,-53.7],[89.7,-53.39],[90.64,-53.05],[91.57,-52.68],[92.48,-52.28],[93.39,-51.85],[94.27,-51.39],[95.15,-50.9],[96,-50.38],[96.84,-49.83],[97.66,-49.25],[98.45,-48.65],[99.23,-48.02],[99.99,-47.37],[100.72,-46.69],[101.43,-45.99],[102.12,-45.26],[102.78,-44.52],[103.42,-43.75],[104.03,-42.95],[104.62,-42.14],[105.18,-41.31],[105.71,-40.47],[106.21,-39.6],[106.68,-38.72],[107.12,-37.82],[107.53,-36.91],[107.92,-35.99],[108.27,-35.05],[108.59,-34.1],[108.87,-33.14],[109.13,-32.18],[109.35,-31.2],[109.54,-30.22],[109.7,-29.23],[109.82,-28.24],[109.92,-27.25],[109.97,-26.25],[110,-25.25],[110,-24.25],[110,-23.25],[110,-22.25],[110,-21.25],[110,-20.25],[110,-19.25],[110,-18.25],[110,-17.25],[110,-16.25],[110,-15.25],[110,-14.25],[110,-13.25],[110,-12.25],[110,-11.25],[110,-10.25],[110,-9.25],[110,-8.25],[110,-7.25],[110,-6.25],[110,-5.25],[110,-4.25],[110,-3.25],[110,-2.25],[110,-1.25],[110,-0.25],[110,0.75],[110,1.75],[110,2.75],[110,3.75],[110,4.75],[110,5.75],[110,6.75],[110,7.75],[110,8.75],[110,9.75],[110,10.75],[110,11.75],[110,12.75],[110,13.75],[110,14.75],[110,15.75],[110,16.75],[110,17.75],[110,18.75],[110,19.75],[110,20.75],[110,21.75],[110,22.75],[110,23.75],[110,24.75],[109.99,25.75],[109.95,26.75],[109.87,27.75],[109.77,28.74],[109.62,29.73],[109.45,30.72],[109.24,31.7],[109,32.67],[108.73,33.63],[108.43,34.58],[108.09,35.52],[107.73,36.45],[107.33,37.37],[106.9,38.28],[106.45,39.16],[105.96,40.04],[105.44,40.9],[104.9,41.73],[104.33,42.55],[103.73,43.36],[103.1,44.14],[102.45,44.9],[101.78,45.63],[101.08,46.35],[100.36,47.04],[99.61,47.7],[98.84,48.34],[98.05,48.96],[97.24,49.55],[96.42,50.11],[95.57,50.64],[94.71,51.15],[93.83,51.62],[92.93,52.07],[92.02,52.48],[91.1,52.87],[90.17,53.22],[89.22,53.55],[88.26,53.84],[87.3,54.1],[86.32,54.33],[85.34,54.52],[84.36,54.68],[83.36,54.81],[82.37,54.91],[81.37,54.97],[80.37,55],[79.37,55],[78.37,55],[77.37,55],[76.37,55],[75.37,55],[74.37,55],[73.37,55],[72.37,55],[71.37,55],[70.37,55],[69.37,55],[68.37,55],[67.37,55],[66.37,55],[65.37,55],[64.37,55],[63.37,55],[62.37,55],[61.37,55],[60.37,55],[59.37,55],[58.37,55],[57.37,55],[56.37,55],[55.37,55],[54.37,55],[53.37,55],[52.37,55],[51.37,55],[50.37,55],[49.37,55],[48.37,55],[47.37,55],[46.37,55],[45.37,55],[44.37,55],[43.37,55],[42.37,55],[41.37,55],[40.37,55],[39.37,55],[38.37,55],[37.37,55],[36.37,55],[35.37,55],[34.37,55],[33.37,55],[32.37,55],[31.37,55],[30.37,55],[29.37,55],[28.37,55],[27.37,55],[26.37,55],[25.37,55],[24.37,55],[23.37,55],[22.37,55],[21.37,55],[20.37,55],[19.37,55],[18.37,55],[17.37,55],[16.37,55],[15.37,55],[14.37,55],[13.37,55],[12.37,55],[11.37,55],[10.37,55],[9.37,55],[8.37,55],[7.37,55],[6.37,55],[5.37,55],[4.37,55],[3.37,55],[2.37,55],[1.37,55],[0.37,55],[-0.63,55],[-1.63,55],[-2.63,55],[-3.63,55],[-4.63,55],[-5.63,55],[-6.63,55],[-7.63,55],[-8.63,55],[-9.63,55],[-10.63,55],[-11.63,55],[-12.63,55],[-13.63,55],[-14.63,55],[-15.63,55],[-16.63,55],[-17.63,55],[-18.63,55],[-19.63,55],[-20.63,55],[-21.63,55],[-22.63,55],[-23.63,55],[-24.63,55],[-25.63,55],[-26.63,55],[-27.63,55],[-28.63,55],[-29.63,55],[-30.63,55],[-31.63,55],[-32.63,55],[-33.63,55],[-34.63,55],[-35.63,55],[-36.63,55],[-37.63,55],[-38.63,55],[-39.63,55],[-40.63,55],[-41.63,55],[-42.63,55],[-43.63,55],[-44.63,55],[-45.63,55],[-46.63,55],[-47.63,55],[-48.63,55],[-49.63,55],[-50.63,55],[-51.63,55],[-52.63,55],[-53.63,55],[-54.63,55],[-55.63,55],[-56.63,55],[-57.63,55],[-58.63,55],[-59.63,55],[-60.63,55],[-61.63,55],[-62.63,55],[-63.63,55],[-64.63,55],[-65.63,55],[-66.63,55],[-67.63,55],[-68.63,55],[-69.63,55],[-70.63,55],[-71.63,55],[-72.63,55],[-73.63,55],[-74.63,55],[-75.63,55],[-76.63,55],[-77.63,55],[-78.63,55],[-79.63,55],[-80.63,54.99],[-81.63,54.96],[-82.62,54.88],[-83.62,54.78],[-84.61,54.64],[-85.6,54.47],[-86.57,54.27],[-87.55,54.04],[-88.51,53.77],[-89.46,53.47],[-90.41,53.14],[-91.34,52.77],[-92.26,52.38],[-93.16,51.96],[-94.06,51.5],[-94.93,51.02],[-95.79,50.51],[-96.63,49.97],[-97.45,49.4],[-98.26,48.8],[-99.04,48.18],[-99.8,47.54],[-100.54,46.86],[-101.26,46.17],[-101.95,45.45],[-102.62,44.7],[-103.27,43.94],[-103.89,43.15],[-104.48,42.35],[-105.04,41.52],[-105.58,40.68],[-106.09,39.82],[-106.57,38.94],[-107.02,38.04],[-107.44,37.14],[-107.82,36.22],[-108.18,35.28],[-108.51,34.34],[-108.81,33.38],[-109.07,32.42],[-109.3,31.44],[-109.5,30.46],[-109.66,29.48],[-109.8,28.49],[-109.9,27.49],[-109.96,26.49],[-110,25.5],[-110,24.5]],"STOPS":{"intake":12,"memory":44,"retrieval":101.124,"model":185.124,"tools":243.124,"verifier":353.248,"exit":437.372},"RIG":{"clock":{"x":30,"y":0,"z":19.2},"quad":{"x":-14,"y":-12,"z":17.6},"retrieval":{"x":-76,"face":-104,"cab":{"x":-99,"y":-156,"w":46,"d":52,"r":2},"drawers":[[6,21],[23,39],[41,58]],"open":20,"cardsY":-93,"cardsZ":38},"model":{"x":8,"faceY":-94},"tools":{"x":66,"gaugeY":-105.5,"gaugeZ":22.4,"boltY":-120.5,"boltZ":41.4,"slotY":-138.8,"slotZ":31.6,"timer":[90,-146],"crank":[85,-142,21.4],"flagsZ":10.4},"verifier":{"colX":152,"dial":[152,35.8],"dialZ":73.8,"y":33.8,"plungerX":110,"feed":[157,18.8,21.6],"lip":[128,18.8,18.8]},"intake":{"y":13,"from":[-167,13,28.4],"lip":[-112,13,22.8]},"memory":{"from":[-149,-19,24.8],"lip":[-113,-19,24.8]},"exit":{"ex":44,"ey":55},"printer":{"px":128,"t0":94.4,"t1":126.5,"x0":118.6},"gripHome":42,"gantryZ":70},"slots":[{"y":-12,"z":22.700000000000003},{"y":-9.9,"z":21.1},{"y":-7.8,"z":19.5},{"y":-5.699999999999999,"z":17.9},{"y":-3.5999999999999996,"z":16.3},{"y":-1.5,"z":14.7},{"y":0.6000000000000014,"z":13.1},{"y":2.700000000000001,"z":11.5}],"TRAY":{"x":-7,"y":6.6,"w":14,"d":6.4,"z":10},"TRACK":{"x":-110,"y":-55,"w":220,"d":110,"r":30},"RACK":{"x":-9,"w":18,"y0":-12,"pitch":2.1,"rise":1.6,"z":11.5,"h":12,"t":0.8,"slots":8},"GRIP_HOME":42,"GANTRY_Z":70,"EXPLODE":{"base":[0,0,0],"track":[0,0,0],"core":[0,0,0],"controller":[0,6,44],"intake":[-46,18,12],"memory":[-50,-14,16],"retrieval":[-34,-40,26],"model":[4,-46,52],"tools":[40,-44,30],"verifier":[52,6,22],"exit":[18,46,8],"printer":[-16,50,8],"carriage":[0,0,34]},"ASSEMBLIES":["base","track","core","controller","intake","memory","retrieval","model","tools","verifier","exit","printer","carriage"],"items":[{"id":"plate","asm":"base","key":-1050},{"id":"track","asm":"track","key":-525},{"id":"controller","asm":"controller","key":5.5},{"id":"lamp","asm":"controller","key":19.017},{"id":"controller-core","asm":"core","key":-48.227},{"id":"cabinet","asm":"retrieval","key":-115.409},{"id":"drawer","asm":"retrieval","key":-89.409},{"id":"gantry-r-bracket","asm":"retrieval","key":-106.409},{"id":"gantry-r-beam","asm":"retrieval","key":-62.534},{"id":"rhead","asm":"retrieval","key":-33.159},{"id":"rgrip","asm":"retrieval","key":-46.159},{"id":"lockout","asm":"retrieval","key":-89.909},{"id":"model","asm":"model","key":-71.036},{"id":"model-arm","asm":"model","key":2.214},{"id":"mhead","asm":"model","key":7.214},{"id":"model-core","asm":"core","key":-34.536},{"id":"toolbench","asm":"tools","key":-70.421},{"id":"calculator","asm":"tools","key":-66.77},{"id":"timer","asm":"tools","key":-62.329},{"id":"retries","asm":"tools","key":-50.128},{"id":"schema","asm":"tools","key":-40.346},{"id":"bolt","asm":"tools","key":-40.297},{"id":"permit","asm":"tools","key":-40.101},{"id":"gantry-t-bracket","asm":"tools","key":-77.921},{"id":"gantry-t-beam","asm":"tools","key":-6.296},{"id":"thead","asm":"tools","key":28.329},{"id":"tgrip","asm":"tools","key":15.329},{"id":"verifier","asm":"verifier","key":102.467},{"id":"varm","asm":"verifier","key":120.579},{"id":"plunger","asm":"verifier","key":102.981},{"id":"intake","asm":"intake","key":-52.532},{"id":"memory","asm":"memory","key":-77.697},{"id":"exit","asm":"exit","key":91.803},{"id":"latch-post","asm":"exit","key":83.298},{"id":"latch","asm":"exit","key":84.066},{"id":"printer","asm":"printer","key":123.426},{"id":"tape","asm":"printer","key":118.363},{"id":"tag-intake","asm":"intake","key":-35.532},{"id":"tag-memory","asm":"memory","key":-74.108},{"id":"tag-retrieval","asm":"retrieval","key":-94.517},{"id":"model-sign-feet","asm":"model","key":-41.536},{"id":"tag-model","asm":"model","key":-37.286},{"id":"tag-tools","asm":"tools","key":-30.711},{"id":"tag-verifier","asm":"verifier","key":117.267},{"id":"tag-printer","asm":"printer","key":131.476},{"id":"tag-controller","asm":"controller","key":19.554},{"id":"tag-exit","asm":"exit","key":96.803},{"id":"carriage","asm":"carriage","key":-16},{"id":"card0","asm":"carriage","key":5.35},{"id":"card1","asm":"carriage","key":6.135},{"id":"card2","asm":"carriage","key":6.92},{"id":"card3","asm":"carriage","key":7.705},{"id":"card4","asm":"carriage","key":8.49},{"id":"card5","asm":"carriage","key":9.275},{"id":"card6","asm":"carriage","key":10.06},{"id":"card7","asm":"carriage","key":10.845},{"id":"slip","asm":"carriage","key":13.05}],"INFO":{"carriage":{"name":"Card carriage","is":"The context window. The cards on it are everything the model can see.","does":"The carriage carries the request, the saved memory, the retrieved documents and every tool result around the loop. The rack has eight slots, so the context has a fixed size.","why":"A model sees only its input. If a fact is not on a card on this carriage, the model cannot use it.","without":"With no context assembly, each model call starts empty. The model answers from training data alone.","code":"messages = [system, memory, *retrieved_docs, user_request, *tool_results]. Count tokens before each call and drop or summarize the oldest observations first.","lesson":{"href":"/learn/llm-engineering/context-engineering","path":"phases/11-llm-engineering/05-context-engineering","title":"Context Engineering"}},"intake":{"name":"Intake hopper","is":"The request entering the system.","does":"The hopper feeds the user's request onto the carriage as the first card. Every later step works for this card.","why":"The runtime, not the model, receives the request and decides what to put next to it.","without":"Nothing starts. A model with no request card has no task.","code":"request = {id, text, user, received_at}. Validate size and type at the edge, before any model call.","lesson":{"href":"/learn/agent-engineering/the-agent-loop","path":"phases/14-agent-engineering/01-the-agent-loop","title":"The Agent Loop"}},"memory":{"name":"Memory drum","is":"Persistent memory that survives between runs.","does":"The drum keeps notes from earlier sessions. Here it holds one preference: report money in USD and give the percent change. The copier puts a copy on the carriage.","why":"Memory is different from retrieved documents. It is what the agent learned about this user or task, written by the runtime after earlier runs.","without":"The answer still works, but every run starts as a stranger. The user repeats the same preferences each time.","code":"memory.read(user_id, scope) before the first turn, memory.write(...) after a verified run. Keep it small and reviewable.","lesson":{"href":"/learn/agent-engineering/memory-virtual-context-memgpt","path":"phases/14-agent-engineering/07-memory-virtual-context-memgpt","title":"Agent Memory: Virtual Context and Memory Paging"}},"retrieval":{"name":"Filing cabinet and pick head","is":"Retrieval. Private documents the model never saw in training.","does":"The runtime turns the request into a query, opens the drawer that matches, and the pick head moves the April and May invoices onto the carriage. The March invoice and the travel policy stay in the drawer.","why":"Your invoices are not in the model's weights. The only way the model sees them is a card placed in its context.","without":"The model has no numbers. It can only guess, or say that it cannot answer. Turn retrieval off and watch which one reaches the exit.","code":"docs = index.search(query, k=2); context += [doc.text with doc.id]. Keep the id so the answer can cite it and the verifier can check it.","lesson":{"href":"/learn/llm-engineering/rag","path":"phases/11-llm-engineering/06-rag","title":"RAG: Retrieval-Augmented Generation"}},"model":{"name":"Sealed model housing","is":"The model. Its knowledge is the sealed drum inside, fixed at training time.","does":"The reading head comes down on the cards, reads them, and prints one slip: either a tool call or a draft answer. It does not open drawers or turn cranks. It only proposes.","why":"The model is the part that understands language and picks the next move. Everything else on this bench exists because a proposal is not an action and not a checked fact.","without":"No proposals. In this simulation the model is a fixed script that reads the cards. No real model runs in your browser.","code":"proposal = llm(messages, tools=schemas). The reply is text or a structured tool call. Parse it. Never execute it directly.","lesson":{"href":"/learn/llms-from-scratch/building-complete-llm-pipeline","path":"phases/10-llms-from-scratch/13-building-complete-llm-pipeline","title":"Building a Complete LLM Pipeline"}},"tools":{"name":"Tool bay","is":"Tool execution, with a schema gauge, a permission bolt, a calculator, a timer and three retry flags.","does":"The pick head takes the tool call slip through the schema gauge, past the permission bolt, and into the calculator. The calculator computes 15,500 − 12,400 = 3,100 and 3,100 / 12,400 = 25.0%. The result card goes back to the carriage.","why":"A tool call is untrusted input written by a model. The schema check rejects malformed arguments. The permission check refuses tools this run must not use. The timer and the retry flags keep a slow tool from hanging the run.","without":"With tool access off, the model does the arithmetic itself. In this script it divides by the May total and gets 20.0%, a common percent-change mistake.","code":"validate(args, schema) → check policy(tool, user) → call with timeout → retry with backoff, at most 3 attempts → return result or error as an observation.","lesson":{"href":"/learn/agent-engineering/tool-use-and-function-calling","path":"phases/14-agent-engineering/06-tool-use-and-function-calling","title":"Tool Use and Function Calling"}},"verifier":{"name":"Verifier gauge","is":"An external check of the answer, outside the model.","does":"The plunger comes down on the answer slip. The verifier recomputes the numbers from the cited invoices. The needle stays at zero on a match and swings on a mismatch. A pass punches the slip.","why":"The model that wrote the answer is a poor judge of it. A deterministic check catches arithmetic and grounding errors every time it runs.","without":"An unchecked answer goes straight to the exit. It can be right. Nothing proves it. Turn verification off with a failing tool to see a wrong answer leave.","code":"assert diff == may - april; assert abs(pct - diff / april * 100) < 0.05; assert set(cites) <= retrieved_ids. On failure, return the reason to the model as feedback.","lesson":{"href":"/learn/agent-engineering/verification-gates","path":"phases/14-agent-engineering/38-verification-gates","title":"Verification Gates"}},"controller":{"name":"Runtime controller","is":"The agent runtime. It owns the loop, the limits and the clock.","does":"The counter shows each step. The quadrant shows model turns used out of four. The lap counter shows how many times the carriage went round the loop. The dial shows simulated time.","why":"Loops must end. The runtime stops the run when it reaches the turn limit, whatever the model proposes next.","without":"A confused model can loop forever and spend without limit. Every production agent needs an iteration cap and a budget.","code":"for turn in range(MAX_TURNS): proposal = model(context); ... else: return failure('turn limit'). Track tokens, time and cost per run.","lesson":{"href":"/learn/autonomous-systems/cost-governors","path":"phases/15-autonomous-systems/13-cost-governors","title":"Action Budgets, Iteration Caps, Cost Governors"}},"exit":{"name":"Exit latch and output tray","is":"The end of the run. A finished, declined or failed request leaves here.","does":"The latch tips the answer slip off the carriage and down the chute into the tray. A punched slip passed the verifier. A plain slip did not.","why":"A run must end in a clear state: verified, declined, unchecked or failed. The caller needs to know which.","without":"The caller gets text with no status. It cannot tell a checked answer from a guess.","code":"return {status, answer, citations, trace_id}. Make the status part of the API contract.","lesson":{"href":"/learn/agent-engineering/failure-modes-agentic","path":"phases/14-agent-engineering/26-failure-modes-agentic","title":"Failure Modes: Why Agents Break"}},"printer":{"name":"Trace printer","is":"The execution trace. One line per event, kept after the run ends.","does":"The printer writes every step on the paper tape: what happened, at which station, and the simulated time it cost. The list under the machine is the same trace.","why":"When an agent gives a wrong answer, the trace is how you find the step that went wrong.","without":"You see only the final answer. You cannot tell a retrieval miss from a tool timeout from a model error.","code":"Emit one span per step with attributes for the tool, arguments, result, tokens and duration. OpenTelemetry has conventions for this.","lesson":{"href":"/learn/agent-engineering/agent-observability-platforms","path":"phases/14-agent-engineering/24-agent-observability-platforms","title":"Agent Observability"}}},"CONCEPT":{"carriage":"CONTEXT","intake":"REQUEST","memory":"MEMORY","retrieval":"RETRIEVAL","model":"MODEL","tools":"TOOLS","verifier":"VERIFIER","exit":"OUTPUT","printer":"TRACE","controller":"RUNTIME · LOOP"},"W":960,"H":640,"CSS":"\n.iso{\n  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;\n  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;\n  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;\n  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;\n  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;\n  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;\n  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;\n  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);\n  --anatomy-mono:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;\n  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;\n}\n.iso[data-theme=\"light\"]{\n  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;\n  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;\n  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;\n  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;\n  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;\n  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;\n  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;\n  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;\n}\n.iso-svg{display:block;width:100%;height:auto;overflow:visible}\n.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}\n.iso-fill{fill:var(--anatomy-paper);stroke:none}\n.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}\n.iso-shade,.iso-top{stroke:none}\n.iso-shade[data-shade=\"0\"]{fill:var(--anatomy-shade-0)}\n.iso-shade[data-shade=\"1\"]{fill:var(--anatomy-shade-1)}\n.iso-shade[data-shade=\"2\"]{fill:var(--anatomy-shade-2)}\n.iso-shade[data-shade=\"3\"]{fill:var(--anatomy-shade-3)}\n.iso-top{fill:var(--anatomy-top)}\n.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}\n.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}\n.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}\n.iso-solid[data-seamless]>.iso-shade[data-shade=\"0\"]{stroke:var(--anatomy-shade-0)}\n.iso-solid[data-seamless]>.iso-shade[data-shade=\"1\"]{stroke:var(--anatomy-shade-1)}\n.iso-solid[data-seamless]>.iso-shade[data-shade=\"2\"]{stroke:var(--anatomy-shade-2)}\n.iso-solid[data-seamless]>.iso-shade[data-shade=\"3\"]{stroke:var(--anatomy-shade-3)}\n.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}\n.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}\n.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}\n.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}\n.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}\n.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}\n.iso-line[data-tone=\"hi\"]{stroke:var(--anatomy-hi)}\n.iso-line[data-tone=\"mid\"]{stroke:var(--anatomy-mid)}\n.iso-line[data-tone=\"lo\"]{stroke:var(--anatomy-lo)}\n.iso-line[data-tone=\"faint\"]{stroke:var(--anatomy-faint)}\n.iso-line[data-tone=\"lit\"]{stroke:var(--anatomy-lit)}\n.iso-line[data-tone=\"red\"]{stroke:var(--anatomy-red)}\n.iso-line[data-tone=\"green\"]{stroke:var(--anatomy-green)}\n.iso-line[data-tone=\"blue\"]{stroke:var(--anatomy-blue)}\n.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}\n.iso-line[data-dashed]{stroke-dasharray:3 3}\n.iso-line[data-flow]{stroke-dasharray:2 6}\n.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}\n.iso-wire[data-tone=\"hi\"] .iso-wire-end{stroke:var(--anatomy-hi)}\n.iso-wire[data-tone=\"mid\"] .iso-wire-end{stroke:var(--anatomy-mid)}\n.iso-wire[data-tone=\"faint\"] .iso-wire-end{stroke:var(--anatomy-faint)}\n.iso-wire[data-tone=\"lit\"] .iso-wire-end{stroke:var(--anatomy-lit)}\n.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}\n.iso-dots[data-tone=\"hi\"] circle{opacity:.85}\n.iso-dots[data-tone=\"mid\"] circle{opacity:.45}\n.iso-dots[data-tone=\"lo\"] circle{opacity:.22}\n.iso-dots[data-tone=\"faint\"] circle{opacity:.12}\n.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}\n.iso-face-text[data-tone=\"hi\"]{fill:var(--anatomy-hi)}\n.iso-face-text[data-tone=\"lo\"]{fill:var(--anatomy-lo)}\n.iso-face-text[data-tone=\"faint\"]{fill:var(--anatomy-faint)}\n.tb-body{fill:var(--anatomy-shade-2);stroke:none}\n.tb-shine{fill:var(--anatomy-top);stroke:none}\n.tb-shade{fill:var(--anatomy-shade-0);stroke:none}\n.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}\n.tb-ring[data-tone=\"mid\"]{stroke:var(--anatomy-mid)}\n.tb-ring[data-tone=\"faint\"]{stroke:var(--anatomy-faint)}\n.tb-ring[data-tone=\"hi\"]{stroke:var(--anatomy-hi)}\n@keyframes iso-flow{to{stroke-dashoffset:-32}}\n@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}\n.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}\n.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}\n.iso-figure{margin:32px 0 36px}\n.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}\n.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}\n.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}\n.iso-plate-corner[data-corner=\"fig\"]{top:0;left:0;color:var(--anatomy-text)}\n.iso-plate-corner[data-corner=\"title\"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}\n.iso-plate-corner[data-corner=\"hint\"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}\n.iso-plate-corner[data-corner=\"readout\"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}\n.iso-plate .iso-svg{margin:0 auto}\n.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}\n.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}\n.iso-key{display:inline-flex;align-items:center;gap:7px}\n.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}\n.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}\n.iso-swatch[data-mark=\"raised\"] path,.iso-swatch[data-mark=\"flat\"] path{stroke:var(--anatomy-mid)}\n.iso-swatch[data-mark=\"lit\"] path{stroke:var(--anatomy-lit)}\n.iso-swatch[data-mark=\"dim\"] path{stroke:var(--anatomy-lo)}\n.iso-swatch[data-mark=\"dotted\"] path{stroke-dasharray:.01 3;stroke-width:1.4}\n.iso-swatch[data-mark=\"dashed\"] path{stroke-dasharray:3 2.5}\n.iso-swatch[data-mark=\"red\"] path{stroke:var(--anatomy-red)}\n.iso-swatch[data-mark=\"green\"] path{stroke:var(--anatomy-green)}\n.iso-swatch[data-mark=\"blue\"] path{stroke:var(--anatomy-blue)}\n.iso-swatch-crease{stroke:var(--anatomy-lo)!important}\n@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner=\"hint\"]{bottom:18px}}\n@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}\n.am-svg [data-hot] .iso-edge { stroke: var(--anatomy-lit); }.am-svg [data-hot] .iso-top { fill: var(--anatomy-lit-top); }.am-svg [data-hot] .iso-shade { fill: var(--anatomy-lit-shade); }.am-svg [data-hot] .iso-face-text { fill: var(--anatomy-lit); }.am-svg [data-hot] .iso-line[data-tone=\"hi\"] { stroke: var(--anatomy-lit); }","TOUR":[{"title":"One request, one bench","text":"The card that enters on the left is the request: compare the April and May cloud invoices. Watch it ride the carriage round the loop. Every station it stops at does one job.","config":{},"part":"carriage"},{"title":"The model only proposes","text":"The sealed housing is the model. Its reading head sees only the cards on the carriage. It prints a slip that asks for the calculator. It does not run anything itself.","part":"model"},{"title":"Tools pass two checks first","text":"The slip goes through the schema gauge and past the permission bolt before the calculator turns. The result comes back as a new card, and the carriage goes round again.","part":"tools"},{"title":"Take away the documents","text":"Retrieval is now locked out. The model has no invoices, so it guesses. The verifier finds no evidence for the guess and sends it back. The second answer is an honest refusal.","config":{"retrieval":false},"part":"retrieval"},{"title":"Turn off the check","text":"Now the tool times out on every attempt and the verifier is off. The model falls back to its own arithmetic, divides by the wrong month, and 20.0% leaves the machine. Nothing stopped it.","config":{"verification":false,"fault":"timeout-always"},"part":"verifier"},{"title":"Put the check back","text":"Same broken tool, verifier on. The verifier recomputes from the invoices, rejects 20.0%, and returns the reason. The model's second draft says 25.0%, and the slip leaves punched.","config":{"fault":"timeout-always"},"part":"controller"}]};
+const MIC = (() => {
+const LIMITS = { bytes: 4 * 1024 * 1024, records: 50000, depth: 64, text: 160 };
+
+function fail(message) {
+  const error = new Error(message);
+  error.name = "ImportError";
+  return error;
+}
+
+function byteLength(text) {
+  if (typeof TextEncoder === "function") return new TextEncoder().encode(text).length;
+  return text.length;
+}
+
+function normalize(raw, limits = LIMITS) {
+  if (typeof raw !== "string") throw fail("The input is not text.");
+  if (raw.length > limits.bytes || byteLength(raw) > limits.bytes) throw fail(`The input is larger than ${mib(limits.bytes)}. Trim it to one run and try again.`);
+  const text = raw.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  if (!text.trim()) throw fail("The input is empty. Choose a file, paste text or load a sample.");
+  return text;
+}
+
+function mib(bytes) {
+  return `${Math.round((bytes / 1048576) * 10) / 10} MB`;
+}
+
+function lineOf(text, position) {
+  let line = 1;
+  for (let i = 0; i < position && i < text.length; i++) if (text.charCodeAt(i) === 10) line++;
+  return line;
+}
+
+function depthOk(value, limit) {
+  const stack = [[value, 0]];
+  while (stack.length) {
+    const [item, depth] = stack.pop();
+    if (item === null || typeof item !== "object") continue;
+    if (depth > limit) return false;
+    for (const key of Object.keys(item)) stack.push([item[key], depth + 1]);
+  }
+  return true;
+}
+
+function parseJson(text, label = "The input", limits = LIMITS) {
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch (error) {
+    const at = /position (\d+)/.exec(String(error && error.message));
+    throw fail(`${label} is not valid JSON${at ? ` (line ${lineOf(text, Number(at[1]))})` : ""}.`);
+  }
+  if (!depthOk(value, limits.depth)) throw fail(`${label} nests deeper than ${limits.depth} levels.`);
+  return value;
+}
+
+function parseJsonLines(text, limits = LIMITS) {
+  const lines = text.split("\n");
+  const records = [];
+  const lastFilled = lines.reduce((last, line, i) => (line.trim() ? i : last), -1);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    if (records.length >= limits.records) throw fail(`More than ${limits.records.toLocaleString("en-US")} records. Trim the file to one run.`);
+    let value;
+    try {
+      value = JSON.parse(line);
+    } catch {
+      const cut = i === lastFilled && !text.endsWith("\n");
+      throw fail(cut ? `Line ${i + 1} is cut off: the last line is not complete JSON.` : `Line ${i + 1} is not valid JSON.`);
+    }
+    if (!depthOk(value, limits.depth)) throw fail(`Line ${i + 1} nests deeper than ${limits.depth} levels.`);
+    records.push({ line: i + 1, value });
+  }
+  if (!records.length) throw fail("No records found.");
+  return records;
+}
+
+function parseAny(text, limits = LIMITS) {
+  const head = text.trimStart();
+  if (!head.startsWith("{") && !head.startsWith("[")) throw fail("The input does not start with { or [, so it is not JSON or JSON Lines.");
+  const body = head.trimEnd();
+  const cut = body.indexOf("\n");
+  if (cut < 0) return { kind: "document", value: parseJson(text, "The input", limits) };
+  try {
+    JSON.parse(body.slice(0, cut));
+  } catch {
+    return { kind: "document", value: parseJson(text, "The input", limits) };
+  }
+  return { kind: "lines", records: parseJsonLines(text, limits) };
+}
+
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+function own(object, key) {
+  return isObject(object) && Object.prototype.hasOwnProperty.call(object, key) ? object[key] : undefined;
+}
+
+function clip(value, max = LIMITS.text) {
+  const text = String(value === undefined || value === null ? "" : value).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  return text.length > max ? text.slice(0, max - 1) + "…" : text;
+}
+
+function finite(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "string" && /^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(value.trim())) return Number(value);
+  return null;
+}
+
+function bigIntOf(value) {
+  if (typeof value === "string" && /^\d{1,20}$/.test(value.trim())) return { value: BigInt(value.trim()), exact: true };
+  if (typeof value === "number" && Number.isInteger(value) && value >= 0) return { value: BigInt(value), exact: Number.isSafeInteger(value) };
+  return null;
+}
+
+function msBetween(from, to) {
+  return Number(to - from) / 1e6;
+}
+
+function round(value, places = 2) {
+  const k = 10 ** places;
+  return Math.round(value * k) / k;
+}
+
+function plural(count, one, many = one + "s") {
+  return `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`;
+}
+
+const NON_FINITE_WORDS = ["-Infinity", "Infinity", "NaN"];
+
+function nonFiniteToNull(text) {
+  let out = "";
+  let from = 0;
+  let inString = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    if (inString) {
+      if (ch === 92) i++;
+      else if (ch === 34) inString = false;
+      continue;
+    }
+    if (ch === 34) {
+      inString = true;
+      continue;
+    }
+    const word = NON_FINITE_WORDS.find((candidate) => text.startsWith(candidate, i)) || "";
+    if (word) {
+      out += text.slice(from, i) + "null";
+      i += word.length - 1;
+      from = i + 1;
+    }
+  }
+  return from ? out + text.slice(from) : text;
+}
+
+return { LIMITS, fail, byteLength, normalize, mib, lineOf, parseJson, parseJsonLines, parseAny, isObject, own, clip, finite, bigIntOf, msBetween, round, plural, nonFiniteToNull };
+})();
+const MIA = (() => {
+const C = MIC;
+
+const REPLAY = 60;
+const SLOTS = 8;
+const OPS = ["chat", "text_completion", "generate_content", "embeddings", "retrieval", "execute_tool", "invoke_agent", "create_agent", "invoke_workflow", "memory", "verify"];
+const MODEL = ["chat", "text_completion", "generate_content"];
+const CONTAINER = ["invoke_agent", "create_agent", "invoke_workflow"];
+
+function anyValue(value, depth = 0) {
+  if (!C.isObject(value) || depth > 8) return undefined;
+  if (C.own(value, "stringValue") !== undefined) return String(value.stringValue);
+  if (C.own(value, "boolValue") !== undefined) return value.boolValue === true;
+  if (C.own(value, "intValue") !== undefined) return C.finite(value.intValue);
+  if (C.own(value, "doubleValue") !== undefined) return C.finite(value.doubleValue);
+  if (C.own(value, "bytesValue") !== undefined) return String(value.bytesValue);
+  const array = C.own(value, "arrayValue");
+  if (array !== undefined) return Array.isArray(C.own(array, "values")) ? array.values.map((item) => anyValue(item, depth + 1)) : [];
+  const list = C.own(value, "kvlistValue");
+  if (list !== undefined) return attributesOf(C.own(list, "values"), depth + 1);
+  return undefined;
+}
+
+function attributesOf(list, depth = 0) {
+  const out = new Map();
+  if (!Array.isArray(list)) return out;
+  for (const item of list) {
+    const key = C.own(item, "key");
+    if (typeof key === "string" && key) out.set(key, anyValue(C.own(item, "value"), depth));
+  }
+  return out;
+}
+
+const text = (value) => (typeof value === "string" ? value : "");
+
+function otlpRequests(parsed) {
+  if (parsed.kind === "lines") return parsed.records.map((record) => ({ line: record.line, value: record.value }));
+  const doc = parsed.value;
+  if (Array.isArray(doc)) return doc.map((value) => ({ line: null, value }));
+  return [{ line: null, value: doc }];
+}
+
+function isOtlp(parsed) {
+  return otlpRequests(parsed).some((item) => Array.isArray(C.own(item.value, "resourceSpans")));
+}
+
+function statusOf(status) {
+  const code = C.own(status, "code");
+  return code === 2 || code === "2" || code === "STATUS_CODE_ERROR" ? "error" : "ok";
+}
+
+function fromOtlp(parsed) {
+  const warnings = [];
+  const raw = [];
+  let skipped = 0;
+  let inexact = 0;
+  for (const request of otlpRequests(parsed)) {
+    const where = request.line ? `line ${request.line}` : "the file";
+    const resources = C.own(request.value, "resourceSpans");
+    if (!Array.isArray(resources)) throw C.fail(`${where} has no resourceSpans array, so it is not OTLP trace JSON.`);
+    for (const resource of resources) {
+      const resAttrs = attributesOf(C.own(C.own(resource, "resource"), "attributes"));
+      const service = text(resAttrs.get("service.name"));
+      const scopes = C.own(resource, "scopeSpans");
+      if (!Array.isArray(scopes)) continue;
+      for (const scope of scopes) {
+        const spans = C.own(scope, "spans");
+        if (!Array.isArray(spans)) continue;
+        for (const span of spans) {
+          if (raw.length >= C.LIMITS.records) throw C.fail(`More than ${C.LIMITS.records.toLocaleString("en-US")} spans. Export one trace and try again.`);
+          const spanId = text(C.own(span, "spanId"));
+          const start = C.bigIntOf(C.own(span, "startTimeUnixNano"));
+          if (!spanId || !start || start.value === 0n) {
+            skipped++;
+            continue;
+          }
+          const end = C.bigIntOf(C.own(span, "endTimeUnixNano"));
+          if (!start.exact || (end && !end.exact)) inexact++;
+          raw.push({ span, spanId, traceId: text(C.own(span, "traceId")), service, start: start.value, end: end && end.value >= start.value ? end.value : null });
+        }
+      }
+    }
+  }
+  if (skipped) warnings.push(`${C.plural(skipped, "span")} had no spanId or start time and were left out.`);
+  if (!raw.length) throw C.fail("The OTLP JSON holds no spans with a spanId and a start time.");
+  if (inexact) warnings.push(`${C.plural(inexact, "timestamp")} were JSON numbers past 2^53, so they lost precision. OTLP JSON writes 64-bit times as strings.`);
+  const byTrace = new Map();
+  for (const item of raw) {
+    if (!byTrace.has(item.traceId)) byTrace.set(item.traceId, []);
+    byTrace.get(item.traceId).push(item);
+  }
+  const traces = [...byTrace.entries()].sort((a, b) => b[1].length - a[1].length || (a[1][0].start < b[1][0].start ? -1 : 1));
+  const [traceId, chosen] = traces[0];
+  if (traces.length > 1) warnings.push(`The file holds ${traces.length} traces. Replaying trace ${C.clip(traceId, 12) || "(no id)"} with ${C.plural(chosen.length, "span")}; the others are left out.`);
+  const epoch = chosen.reduce((min, item) => (item.start < min ? item.start : min), chosen[0].start);
+  let open = 0;
+  const seen = new Set();
+  const spans = [];
+  for (const item of chosen) {
+    if (seen.has(item.spanId)) throw C.fail(`Span ${C.clip(item.spanId, 24)} appears twice in trace ${C.clip(traceId, 12)}.`);
+    seen.add(item.spanId);
+    const span = item.span;
+    const attrs = attributesOf(C.own(span, "attributes"));
+    if (item.end === null) open++;
+    const events = Array.isArray(C.own(span, "events")) ? span.events : [];
+    const exception = events.map((event) => attributesOf(C.own(event, "attributes"))).find((map) => map.has("exception.message") || map.has("exception.type"));
+    const status = statusOf(C.own(span, "status"));
+    const op = text(attrs.get("gen_ai.operation.name"));
+    const input = C.finite(attrs.get("gen_ai.usage.input_tokens")) || 0;
+    const output = C.finite(attrs.get("gen_ai.usage.output_tokens")) || 0;
+    spans.push({
+      id: item.spanId,
+      parent: text(C.own(span, "parentSpanId")) || undefined,
+      name: C.clip(text(C.own(span, "name")) || "(unnamed span)"),
+      start: C.round(C.msBetween(epoch, item.start), 3),
+      end: C.round(C.msBetween(epoch, item.end === null ? item.start : item.end), 3),
+      status,
+      usage: Math.max(0, input) + Math.max(0, output),
+      op: OPS.includes(op) && op !== "memory" && op !== "verify" ? op : "",
+      tool: C.clip(text(attrs.get("gen_ai.tool.name")), 48),
+      error: status === "error" ? C.clip(text(C.own(C.own(span, "status"), "message")) || text(attrs.get("error.type")) || (exception ? text(exception.get("exception.message")) || text(exception.get("exception.type")) : "")) : "",
+      errorType: text(attrs.get("error.type")),
+    });
+  }
+  if (open) warnings.push(`${C.plural(open, "span")} had no end time and count as 0 ms.`);
+  const service = chosen.find((item) => item.service);
+  return { format: "OTLP JSON", spans, warnings, strict: false, traces: traces.length, service: service ? C.clip(service.service, 48) : "" };
+}
+
+function fromSpanLines(parsed) {
+  const records = parsed.kind === "lines" ? parsed.records : [{ line: 1, value: parsed.value }];
+  const spans = records.map(({ line, value }) => {
+    const bad = (why) => C.fail(`Line ${line}: ${why}`);
+    if (!C.isObject(value)) throw bad("a span must be a JSON object.");
+    const id = C.own(value, "id");
+    const name = C.own(value, "name");
+    const parent = C.own(value, "parent");
+    const status = C.own(value, "status");
+    const op = C.own(value, "op");
+    if (typeof id !== "string" || !id) throw bad('"id" must be a non-empty string.');
+    if (typeof name !== "string") throw bad('"name" must be a string.');
+    if (parent !== undefined && typeof parent !== "string") throw bad('"parent" must be a string when present.');
+    for (const key of ["start", "end", "tokens"]) if (typeof C.own(value, key) !== "number" || !Number.isFinite(value[key])) throw bad(`"${key}" must be a number.`);
+    if (value.end < value.start) throw bad('"end" is before "start".');
+    if (value.tokens < 0) throw bad('"tokens" is negative.');
+    if (status !== "ok" && status !== "error") throw bad('"status" must be "ok" or "error".');
+    if (op !== undefined && !OPS.includes(op)) throw bad(`"op" must be one of ${OPS.join(", ")}.`);
+    return { id, parent, name: C.clip(name) || "(unnamed span)", start: value.start, end: value.end, status, usage: value.tokens, op: op || "", tool: C.clip(typeof value.tool === "string" ? value.tool : "", 48), error: status === "error" ? C.clip(typeof value.error === "string" ? value.error : "") : "", errorType: "", line };
+  });
+  const ids = new Map();
+  for (const span of spans) {
+    if (ids.has(span.id)) throw C.fail(`Line ${span.line}: span id "${C.clip(span.id, 24)}" is already used on line ${ids.get(span.id).line}.`);
+    ids.set(span.id, span);
+  }
+  for (const span of spans) {
+    if (span.parent === undefined) continue;
+    const parent = ids.get(span.parent);
+    if (!parent) throw C.fail(`Line ${span.line}: parent "${C.clip(span.parent, 24)}" is not in the file.`);
+    if (span.start < parent.start || span.end > parent.end) throw C.fail(`Line ${span.line}: span "${C.clip(span.id, 24)}" runs outside its parent. Normalize clocks before import.`);
+  }
+  const epoch = spans.reduce((min, span) => Math.min(min, span.start), Infinity);
+  for (const span of spans) {
+    span.start = C.round(span.start - epoch, 3);
+    span.end = C.round(span.end - epoch, 3);
+  }
+  return { format: "span JSONL", spans, warnings: [], strict: true, traces: 1, service: "" };
+}
+
+function treeOf(spans, warnings, strict) {
+  const byId = new Map(spans.map((span) => [span.id, span]));
+  const children = new Map();
+  let orphans = 0;
+  let outside = 0;
+  for (const span of spans) {
+    if (span.parent !== undefined && !byId.has(span.parent)) {
+      orphans++;
+      span.parent = undefined;
+    }
+  }
+  for (const span of spans) {
+    const seen = new Set([span.id]);
+    let at = span.parent;
+    while (at !== undefined) {
+      if (seen.has(at)) throw C.fail(`Parent links form a loop at span "${C.clip(span.id, 24)}".`);
+      seen.add(at);
+      at = byId.get(at).parent;
+    }
+    span.depth = seen.size - 1;
+    if (span.parent !== undefined) {
+      if (!children.has(span.parent)) children.set(span.parent, []);
+      children.get(span.parent).push(span);
+      const parent = byId.get(span.parent);
+      if (span.start < parent.start || span.end > parent.end) outside++;
+    }
+  }
+  if (orphans && !strict) warnings.push(`${C.plural(orphans, "span")} name a parent that is not in the trace and replay as top-level spans.`);
+  if (outside && !strict) warnings.push(`${C.plural(outside, "span")} run outside their parent, a sign of clock skew. Own time clips them to the parent.`);
+  return { byId, children };
+}
+
+function union(intervals) {
+  const sorted = intervals.filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+  let total = 0;
+  let from = -Infinity;
+  let to = -Infinity;
+  for (const [a, b] of sorted) {
+    if (a > to) {
+      if (to > from) total += to - from;
+      from = a;
+      to = b;
+    } else to = Math.max(to, b);
+  }
+  if (to > from) total += to - from;
+  return total;
+}
+
+function hasUsageBelow(span, children) {
+  return (children.get(span.id) || []).some((child) => child.usage > 0 || hasUsageBelow(child, children));
+}
+
+function analyze(input) {
+  const { spans, warnings, strict } = input;
+  const { children } = treeOf(spans, warnings, strict);
+  let skippedUsage = 0;
+  for (const span of spans) {
+    const kids = children.get(span.id) || [];
+    span.own = C.round(Math.max(0, span.end - span.start - union(kids.map((kid) => [Math.max(kid.start, span.start), Math.min(kid.end, span.end)]))), 3);
+    span.container = CONTAINER.includes(span.op) || (!span.op && kids.length > 0);
+    if (strict || !hasUsageBelow(span, children)) span.tokens = span.usage;
+    else {
+      span.tokens = 0;
+      if (span.usage) skippedUsage++;
+    }
+  }
+  if (skippedUsage) warnings.push(`${C.plural(skippedUsage, "parent span")} carried token usage that repeats usage on spans below it, so the total counts the lower spans only.`);
+  const wallMs = C.round(Math.max(...spans.map((span) => span.end)) - Math.min(...spans.map((span) => span.start)), 3);
+  const tokens = spans.reduce((sum, span) => sum + span.tokens, 0);
+  const errors = spans.filter((span) => span.status === "error");
+  const slowest = spans.reduce((best, span) => (!best || span.own > best.own ? span : best), null);
+  return { children, wallMs, tokens, errors, slowest };
+}
+
+function toolKey(span) {
+  return `${span.parent || ""}|${span.tool || span.name}`;
+}
+
+function compile(input) {
+  const facts = analyze(input);
+  const { spans, warnings } = input;
+  const ordered = spans.slice().sort((a, b) => a.start - b.start || a.depth - b.depth);
+  const roots = spans.filter((span) => span.parent === undefined);
+  const steps = ordered.filter((span) => !span.container);
+  if (steps.length > REPLAY) warnings.push(`The trace has ${steps.length.toLocaleString("en-US")} spans to replay. The machine replays the first ${REPLAY} by start time; the totals count every span.`);
+  const replay = steps.slice(0, REPLAY);
+  const request = roots.length === 1 ? roots[0].name : `${C.plural(roots.length, "top-level span")}`;
+  const events = [];
+  const context = [];
+  const labels = {};
+  const evidence = [];
+  let clock = 0;
+  let turn = 0;
+  let calls = 0;
+  let attempts = 0;
+  let laps = 0;
+  let verdict = null;
+  let tokens = 0;
+  let cards = 0;
+  const card = (prefix, label) => {
+    const id = `${prefix}-${++cards}`;
+    labels[id] = C.clip(label, 40);
+    context.push(id);
+    while (context.length > SLOTS) {
+      const drop = context.findIndex((entry) => !entry.startsWith("req") && !entry.startsWith("doc"));
+      context.splice(drop < 0 ? 1 : drop, 1);
+    }
+    return id;
+  };
+  const push = (type, station, span, trace, fields = {}) => {
+    if (span) {
+      clock = Math.max(clock, span.end);
+      tokens += span.tokens;
+    }
+    events.push({ index: events.length, type, station, cost: span ? C.round(span.end - span.start, 1) : fields.cost || 0, clock: C.round(clock, 1), turn, laps, calls, attempts, tokens, context: context.slice(), evidence: evidence.slice(), verdict, trace, span: span ? span.id : null, ...fields });
+  };
+  const tok = (span) => (span.tokens ? ` · ${span.tokens.toLocaleString("en-US")} tok` : "");
+  const err = (span) => (span.status === "error" ? ` · error${span.error ? `: ${span.error}` : ""}` : "");
+  const ms = (span) => `${C.round(span.end - span.start, 1).toLocaleString("en-US")} ms`;
+
+  card("req", request);
+  push("intake", "intake", null, `trace loaded: ${request}${input.service ? ` · ${input.service}` : ""}`, { card: "req-1" });
+  let previous = null;
+  replay.forEach((span, i) => {
+    const op = span.op;
+    if (op === "memory") {
+      const id = card("mem", span.name);
+      push("memory", "memory", span, `${span.name} · ${ms(span)}${tok(span)}${err(span)}`, { card: id });
+    } else if (op === "retrieval" || op === "embeddings") {
+      if (span.status === "ok") {
+        const id = card("doc", span.name);
+        evidence.push(C.clip(span.name, 32));
+        push("retrieve", "retrieval", span, `${span.name} · ${ms(span)}${tok(span)}`, { docs: [id] });
+      } else push("span", "retrieval", span, `${span.name} · ${ms(span)}${tok(span)}${err(span)}`, { at: "retrieval" });
+    } else if (MODEL.includes(op)) {
+      turn += 1;
+      if (turn > 1) laps += 1;
+      push("model", "model", span, `turn ${turn}: ${span.name} · ${ms(span)}${tok(span)}${err(span)}`);
+    } else if (op === "execute_tool") {
+      const retry = previous && previous.op === "execute_tool" && previous.status === "error" && toolKey(previous) === toolKey(span);
+      const attempt = retry ? previous.attempt + 1 : 1;
+      span.attempt = attempt;
+      if (attempt === 1) calls += 1;
+      attempts += 1;
+      const gap = retry ? C.round(span.start - previous.end, 1) : 0;
+      if (retry && gap > 0) push("backoff", "calculator", null, `${gap.toLocaleString("en-US")} ms until attempt ${attempt}`, { cost: gap, attempt: attempt - 1 });
+      const label = span.tool || span.name;
+      if (span.status === "ok") {
+        push("execute", "calculator", span, `attempt ${attempt}: ${label} ran ${ms(span)}`, { attempt, result: { diff: Math.round(span.end - span.start) } });
+        card("res", `${label} result`);
+        evidence.push(C.clip(label, 32));
+        push("observe", "tools", null, `${label} result returned to the context`, { observation: "result" });
+      } else {
+        const timedOut = /time ?out|deadline/i.test(`${span.errorType} ${span.error}`);
+        push(timedOut ? "timeout" : "tool-error", "calculator", span, `attempt ${attempt}: ${label} failed after ${ms(span)}${err(span)}`, { attempt });
+        const next = replay[i + 1];
+        const retried = next && next.op === "execute_tool" && toolKey(next) === toolKey(span);
+        if (!retried) {
+          card("err", `${label} error`);
+          push("observe", "tools", null, `${label} error returned to the context`, { observation: "failed" });
+        }
+      }
+    } else if (op === "verify") {
+      const ok = span.status === "ok";
+      verdict = { ok, code: "verify span", note: span.error || span.name };
+      push("verify", "verifier", span, `${span.name}: ${ok ? "passed" : "failed"} · ${ms(span)}${tok(span)}${err(span)}`, { verdict });
+      if (!ok) {
+        card("fb", `${span.name} feedback`);
+        push("observe", "verifier", null, "verifier feedback returned to the context", { observation: "feedback" });
+      }
+    } else {
+      push("span", "controller", span, `${span.name} · ${ms(span)}${tok(span)}${err(span)}${op ? ` · ${op}` : " · no gen_ai operation"}`);
+    }
+    previous = span;
+  });
+  const verifies = replay.filter((span) => span.op === "verify");
+  if (!verifies.length) push("bypass", "verifier", null, "no verify span in this trace: nothing checked the answer");
+  const rootFailed = roots.some((span) => span.status === "error");
+  const lastVerify = verifies[verifies.length - 1];
+  let status = "unchecked";
+  if (rootFailed) status = "failed";
+  else if (lastVerify) status = lastVerify.status === "ok" ? "verified" : "failed";
+  const summary = `${C.plural(spans.length, "span")} over ${C.round(facts.wallMs, 1).toLocaleString("en-US")} ms, ${facts.tokens.toLocaleString("en-US")} tokens, ${C.plural(facts.errors.length, "error span")}.`;
+  let verdictText = "No verify span: nothing in the trace checked the answer.";
+  if (status === "verified") verdictText = "The last verify span passed.";
+  else if (status === "failed") verdictText = rootFailed ? "The top-level span ended in an error." : "The last verify span failed.";
+  const outcome = { status, text: `${verdictText} ${summary}`, proposal: status === "failed" ? null : { kind: "answer" }, correct: null };
+  push("exit", "exit", null, `exit: ${status}`, { outcome });
+  return {
+    kind: "agent-trace",
+    config: { retrieval: true, tools: true, verification: verifies.length > 0, fault: "none" },
+    events,
+    outcome,
+    labels,
+    warnings,
+    totals: { steps: events.length, turns: turn, calls, attempts, laps, clock: events[events.length - 1].clock },
+    source: { format: input.format, request, service: input.service, traces: input.traces, spans: spans.length, replayed: spans.length - (steps.length - replay.length), wallMs: C.round(facts.wallMs, 1), tokens: facts.tokens, errors: facts.errors.length, errorTokens: facts.errors.reduce((sum, span) => sum + span.tokens, 0), slowest: facts.slowest ? `${facts.slowest.name} (${C.round(facts.slowest.own, 1).toLocaleString("en-US")} ms own)` : "none" },
+  };
+}
+
+function parse(raw) {
+  const parsed = C.parseAny(C.normalize(raw));
+  if (isOtlp(parsed)) return compile(fromOtlp(parsed));
+  const first = parsed.kind === "lines" ? parsed.records[0].value : parsed.value;
+  if (Array.isArray(first)) throw C.fail("A JSON array of spans is not a supported format. Use one span per line (JSON Lines) or OTLP JSON.");
+  if (!C.isObject(first) || C.own(first, "id") === undefined) throw C.fail("This is neither OTLP JSON (no resourceSpans) nor span JSON Lines (no \"id\" on the first record).");
+  return compile(fromSpanLines(parsed));
+}
+
+return { REPLAY, SLOTS, OPS, attributesOf, isOtlp, fromOtlp, fromSpanLines, analyze, compile, parse };
+})();
+const MI_WORKER = "const MIC = (() => {\nconst LIMITS = { bytes: 4 * 1024 * 1024, records: 50000, depth: 64, text: 160 };\n\nfunction fail(message) {\n  const error = new Error(message);\n  error.name = \"ImportError\";\n  return error;\n}\n\nfunction byteLength(text) {\n  if (typeof TextEncoder === \"function\") return new TextEncoder().encode(text).length;\n  return text.length;\n}\n\nfunction normalize(raw, limits = LIMITS) {\n  if (typeof raw !== \"string\") throw fail(\"The input is not text.\");\n  if (raw.length > limits.bytes || byteLength(raw) > limits.bytes) throw fail(`The input is larger than ${mib(limits.bytes)}. Trim it to one run and try again.`);\n  const text = raw.replace(/^﻿/, \"\").replace(/\\r\\n?/g, \"\\n\");\n  if (!text.trim()) throw fail(\"The input is empty. Choose a file, paste text or load a sample.\");\n  return text;\n}\n\nfunction mib(bytes) {\n  return `${Math.round((bytes / 1048576) * 10) / 10} MB`;\n}\n\nfunction lineOf(text, position) {\n  let line = 1;\n  for (let i = 0; i < position && i < text.length; i++) if (text.charCodeAt(i) === 10) line++;\n  return line;\n}\n\nfunction depthOk(value, limit) {\n  const stack = [[value, 0]];\n  while (stack.length) {\n    const [item, depth] = stack.pop();\n    if (item === null || typeof item !== \"object\") continue;\n    if (depth > limit) return false;\n    for (const key of Object.keys(item)) stack.push([item[key], depth + 1]);\n  }\n  return true;\n}\n\nfunction parseJson(text, label = \"The input\", limits = LIMITS) {\n  let value;\n  try {\n    value = JSON.parse(text);\n  } catch (error) {\n    const at = /position (\\d+)/.exec(String(error && error.message));\n    throw fail(`${label} is not valid JSON${at ? ` (line ${lineOf(text, Number(at[1]))})` : \"\"}.`);\n  }\n  if (!depthOk(value, limits.depth)) throw fail(`${label} nests deeper than ${limits.depth} levels.`);\n  return value;\n}\n\nfunction parseJsonLines(text, limits = LIMITS) {\n  const lines = text.split(\"\\n\");\n  const records = [];\n  const lastFilled = lines.reduce((last, line, i) => (line.trim() ? i : last), -1);\n  for (let i = 0; i < lines.length; i++) {\n    const line = lines[i].trim();\n    if (!line) continue;\n    if (records.length >= limits.records) throw fail(`More than ${limits.records.toLocaleString(\"en-US\")} records. Trim the file to one run.`);\n    let value;\n    try {\n      value = JSON.parse(line);\n    } catch {\n      const cut = i === lastFilled && !text.endsWith(\"\\n\");\n      throw fail(cut ? `Line ${i + 1} is cut off: the last line is not complete JSON.` : `Line ${i + 1} is not valid JSON.`);\n    }\n    if (!depthOk(value, limits.depth)) throw fail(`Line ${i + 1} nests deeper than ${limits.depth} levels.`);\n    records.push({ line: i + 1, value });\n  }\n  if (!records.length) throw fail(\"No records found.\");\n  return records;\n}\n\nfunction parseAny(text, limits = LIMITS) {\n  const head = text.trimStart();\n  if (!head.startsWith(\"{\") && !head.startsWith(\"[\")) throw fail(\"The input does not start with { or [, so it is not JSON or JSON Lines.\");\n  const body = head.trimEnd();\n  const cut = body.indexOf(\"\\n\");\n  if (cut < 0) return { kind: \"document\", value: parseJson(text, \"The input\", limits) };\n  try {\n    JSON.parse(body.slice(0, cut));\n  } catch {\n    return { kind: \"document\", value: parseJson(text, \"The input\", limits) };\n  }\n  return { kind: \"lines\", records: parseJsonLines(text, limits) };\n}\n\nconst isObject = (value) => value !== null && typeof value === \"object\" && !Array.isArray(value);\n\nfunction own(object, key) {\n  return isObject(object) && Object.prototype.hasOwnProperty.call(object, key) ? object[key] : undefined;\n}\n\nfunction clip(value, max = LIMITS.text) {\n  const text = String(value === undefined || value === null ? \"\" : value).replace(/[\\u0000-\\u001f\\u007f]+/g, \" \").replace(/\\s+/g, \" \").trim();\n  return text.length > max ? text.slice(0, max - 1) + \"…\" : text;\n}\n\nfunction finite(value) {\n  if (typeof value === \"number\") return Number.isFinite(value) ? value : null;\n  if (typeof value === \"string\" && /^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$/.test(value.trim())) return Number(value);\n  return null;\n}\n\nfunction bigIntOf(value) {\n  if (typeof value === \"string\" && /^\\d{1,20}$/.test(value.trim())) return { value: BigInt(value.trim()), exact: true };\n  if (typeof value === \"number\" && Number.isInteger(value) && value >= 0) return { value: BigInt(value), exact: Number.isSafeInteger(value) };\n  return null;\n}\n\nfunction msBetween(from, to) {\n  return Number(to - from) / 1e6;\n}\n\nfunction round(value, places = 2) {\n  const k = 10 ** places;\n  return Math.round(value * k) / k;\n}\n\nfunction plural(count, one, many = one + \"s\") {\n  return `${count.toLocaleString(\"en-US\")} ${count === 1 ? one : many}`;\n}\n\nconst NON_FINITE_WORDS = [\"-Infinity\", \"Infinity\", \"NaN\"];\n\nfunction nonFiniteToNull(text) {\n  let out = \"\";\n  let from = 0;\n  let inString = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text.charCodeAt(i);\n    if (inString) {\n      if (ch === 92) i++;\n      else if (ch === 34) inString = false;\n      continue;\n    }\n    if (ch === 34) {\n      inString = true;\n      continue;\n    }\n    const word = NON_FINITE_WORDS.find((candidate) => text.startsWith(candidate, i)) || \"\";\n    if (word) {\n      out += text.slice(from, i) + \"null\";\n      i += word.length - 1;\n      from = i + 1;\n    }\n  }\n  return from ? out + text.slice(from) : text;\n}\n\nreturn { LIMITS, fail, byteLength, normalize, mib, lineOf, parseJson, parseJsonLines, parseAny, isObject, own, clip, finite, bigIntOf, msBetween, round, plural, nonFiniteToNull };\n})();\nconst MIA = (() => {\nconst C = MIC;\n\nconst REPLAY = 60;\nconst SLOTS = 8;\nconst OPS = [\"chat\", \"text_completion\", \"generate_content\", \"embeddings\", \"retrieval\", \"execute_tool\", \"invoke_agent\", \"create_agent\", \"invoke_workflow\", \"memory\", \"verify\"];\nconst MODEL = [\"chat\", \"text_completion\", \"generate_content\"];\nconst CONTAINER = [\"invoke_agent\", \"create_agent\", \"invoke_workflow\"];\n\nfunction anyValue(value, depth = 0) {\n  if (!C.isObject(value) || depth > 8) return undefined;\n  if (C.own(value, \"stringValue\") !== undefined) return String(value.stringValue);\n  if (C.own(value, \"boolValue\") !== undefined) return value.boolValue === true;\n  if (C.own(value, \"intValue\") !== undefined) return C.finite(value.intValue);\n  if (C.own(value, \"doubleValue\") !== undefined) return C.finite(value.doubleValue);\n  if (C.own(value, \"bytesValue\") !== undefined) return String(value.bytesValue);\n  const array = C.own(value, \"arrayValue\");\n  if (array !== undefined) return Array.isArray(C.own(array, \"values\")) ? array.values.map((item) => anyValue(item, depth + 1)) : [];\n  const list = C.own(value, \"kvlistValue\");\n  if (list !== undefined) return attributesOf(C.own(list, \"values\"), depth + 1);\n  return undefined;\n}\n\nfunction attributesOf(list, depth = 0) {\n  const out = new Map();\n  if (!Array.isArray(list)) return out;\n  for (const item of list) {\n    const key = C.own(item, \"key\");\n    if (typeof key === \"string\" && key) out.set(key, anyValue(C.own(item, \"value\"), depth));\n  }\n  return out;\n}\n\nconst text = (value) => (typeof value === \"string\" ? value : \"\");\n\nfunction otlpRequests(parsed) {\n  if (parsed.kind === \"lines\") return parsed.records.map((record) => ({ line: record.line, value: record.value }));\n  const doc = parsed.value;\n  if (Array.isArray(doc)) return doc.map((value) => ({ line: null, value }));\n  return [{ line: null, value: doc }];\n}\n\nfunction isOtlp(parsed) {\n  return otlpRequests(parsed).some((item) => Array.isArray(C.own(item.value, \"resourceSpans\")));\n}\n\nfunction statusOf(status) {\n  const code = C.own(status, \"code\");\n  return code === 2 || code === \"2\" || code === \"STATUS_CODE_ERROR\" ? \"error\" : \"ok\";\n}\n\nfunction fromOtlp(parsed) {\n  const warnings = [];\n  const raw = [];\n  let skipped = 0;\n  let inexact = 0;\n  for (const request of otlpRequests(parsed)) {\n    const where = request.line ? `line ${request.line}` : \"the file\";\n    const resources = C.own(request.value, \"resourceSpans\");\n    if (!Array.isArray(resources)) throw C.fail(`${where} has no resourceSpans array, so it is not OTLP trace JSON.`);\n    for (const resource of resources) {\n      const resAttrs = attributesOf(C.own(C.own(resource, \"resource\"), \"attributes\"));\n      const service = text(resAttrs.get(\"service.name\"));\n      const scopes = C.own(resource, \"scopeSpans\");\n      if (!Array.isArray(scopes)) continue;\n      for (const scope of scopes) {\n        const spans = C.own(scope, \"spans\");\n        if (!Array.isArray(spans)) continue;\n        for (const span of spans) {\n          if (raw.length >= C.LIMITS.records) throw C.fail(`More than ${C.LIMITS.records.toLocaleString(\"en-US\")} spans. Export one trace and try again.`);\n          const spanId = text(C.own(span, \"spanId\"));\n          const start = C.bigIntOf(C.own(span, \"startTimeUnixNano\"));\n          if (!spanId || !start || start.value === 0n) {\n            skipped++;\n            continue;\n          }\n          const end = C.bigIntOf(C.own(span, \"endTimeUnixNano\"));\n          if (!start.exact || (end && !end.exact)) inexact++;\n          raw.push({ span, spanId, traceId: text(C.own(span, \"traceId\")), service, start: start.value, end: end && end.value >= start.value ? end.value : null });\n        }\n      }\n    }\n  }\n  if (skipped) warnings.push(`${C.plural(skipped, \"span\")} had no spanId or start time and were left out.`);\n  if (!raw.length) throw C.fail(\"The OTLP JSON holds no spans with a spanId and a start time.\");\n  if (inexact) warnings.push(`${C.plural(inexact, \"timestamp\")} were JSON numbers past 2^53, so they lost precision. OTLP JSON writes 64-bit times as strings.`);\n  const byTrace = new Map();\n  for (const item of raw) {\n    if (!byTrace.has(item.traceId)) byTrace.set(item.traceId, []);\n    byTrace.get(item.traceId).push(item);\n  }\n  const traces = [...byTrace.entries()].sort((a, b) => b[1].length - a[1].length || (a[1][0].start < b[1][0].start ? -1 : 1));\n  const [traceId, chosen] = traces[0];\n  if (traces.length > 1) warnings.push(`The file holds ${traces.length} traces. Replaying trace ${C.clip(traceId, 12) || \"(no id)\"} with ${C.plural(chosen.length, \"span\")}; the others are left out.`);\n  const epoch = chosen.reduce((min, item) => (item.start < min ? item.start : min), chosen[0].start);\n  let open = 0;\n  const seen = new Set();\n  const spans = [];\n  for (const item of chosen) {\n    if (seen.has(item.spanId)) throw C.fail(`Span ${C.clip(item.spanId, 24)} appears twice in trace ${C.clip(traceId, 12)}.`);\n    seen.add(item.spanId);\n    const span = item.span;\n    const attrs = attributesOf(C.own(span, \"attributes\"));\n    if (item.end === null) open++;\n    const events = Array.isArray(C.own(span, \"events\")) ? span.events : [];\n    const exception = events.map((event) => attributesOf(C.own(event, \"attributes\"))).find((map) => map.has(\"exception.message\") || map.has(\"exception.type\"));\n    const status = statusOf(C.own(span, \"status\"));\n    const op = text(attrs.get(\"gen_ai.operation.name\"));\n    const input = C.finite(attrs.get(\"gen_ai.usage.input_tokens\")) || 0;\n    const output = C.finite(attrs.get(\"gen_ai.usage.output_tokens\")) || 0;\n    spans.push({\n      id: item.spanId,\n      parent: text(C.own(span, \"parentSpanId\")) || undefined,\n      name: C.clip(text(C.own(span, \"name\")) || \"(unnamed span)\"),\n      start: C.round(C.msBetween(epoch, item.start), 3),\n      end: C.round(C.msBetween(epoch, item.end === null ? item.start : item.end), 3),\n      status,\n      usage: Math.max(0, input) + Math.max(0, output),\n      op: OPS.includes(op) && op !== \"memory\" && op !== \"verify\" ? op : \"\",\n      tool: C.clip(text(attrs.get(\"gen_ai.tool.name\")), 48),\n      error: status === \"error\" ? C.clip(text(C.own(C.own(span, \"status\"), \"message\")) || text(attrs.get(\"error.type\")) || (exception ? text(exception.get(\"exception.message\")) || text(exception.get(\"exception.type\")) : \"\")) : \"\",\n      errorType: text(attrs.get(\"error.type\")),\n    });\n  }\n  if (open) warnings.push(`${C.plural(open, \"span\")} had no end time and count as 0 ms.`);\n  const service = chosen.find((item) => item.service);\n  return { format: \"OTLP JSON\", spans, warnings, strict: false, traces: traces.length, service: service ? C.clip(service.service, 48) : \"\" };\n}\n\nfunction fromSpanLines(parsed) {\n  const records = parsed.kind === \"lines\" ? parsed.records : [{ line: 1, value: parsed.value }];\n  const spans = records.map(({ line, value }) => {\n    const bad = (why) => C.fail(`Line ${line}: ${why}`);\n    if (!C.isObject(value)) throw bad(\"a span must be a JSON object.\");\n    const id = C.own(value, \"id\");\n    const name = C.own(value, \"name\");\n    const parent = C.own(value, \"parent\");\n    const status = C.own(value, \"status\");\n    const op = C.own(value, \"op\");\n    if (typeof id !== \"string\" || !id) throw bad('\"id\" must be a non-empty string.');\n    if (typeof name !== \"string\") throw bad('\"name\" must be a string.');\n    if (parent !== undefined && typeof parent !== \"string\") throw bad('\"parent\" must be a string when present.');\n    for (const key of [\"start\", \"end\", \"tokens\"]) if (typeof C.own(value, key) !== \"number\" || !Number.isFinite(value[key])) throw bad(`\"${key}\" must be a number.`);\n    if (value.end < value.start) throw bad('\"end\" is before \"start\".');\n    if (value.tokens < 0) throw bad('\"tokens\" is negative.');\n    if (status !== \"ok\" && status !== \"error\") throw bad('\"status\" must be \"ok\" or \"error\".');\n    if (op !== undefined && !OPS.includes(op)) throw bad(`\"op\" must be one of ${OPS.join(\", \")}.`);\n    return { id, parent, name: C.clip(name) || \"(unnamed span)\", start: value.start, end: value.end, status, usage: value.tokens, op: op || \"\", tool: C.clip(typeof value.tool === \"string\" ? value.tool : \"\", 48), error: status === \"error\" ? C.clip(typeof value.error === \"string\" ? value.error : \"\") : \"\", errorType: \"\", line };\n  });\n  const ids = new Map();\n  for (const span of spans) {\n    if (ids.has(span.id)) throw C.fail(`Line ${span.line}: span id \"${C.clip(span.id, 24)}\" is already used on line ${ids.get(span.id).line}.`);\n    ids.set(span.id, span);\n  }\n  for (const span of spans) {\n    if (span.parent === undefined) continue;\n    const parent = ids.get(span.parent);\n    if (!parent) throw C.fail(`Line ${span.line}: parent \"${C.clip(span.parent, 24)}\" is not in the file.`);\n    if (span.start < parent.start || span.end > parent.end) throw C.fail(`Line ${span.line}: span \"${C.clip(span.id, 24)}\" runs outside its parent. Normalize clocks before import.`);\n  }\n  const epoch = spans.reduce((min, span) => Math.min(min, span.start), Infinity);\n  for (const span of spans) {\n    span.start = C.round(span.start - epoch, 3);\n    span.end = C.round(span.end - epoch, 3);\n  }\n  return { format: \"span JSONL\", spans, warnings: [], strict: true, traces: 1, service: \"\" };\n}\n\nfunction treeOf(spans, warnings, strict) {\n  const byId = new Map(spans.map((span) => [span.id, span]));\n  const children = new Map();\n  let orphans = 0;\n  let outside = 0;\n  for (const span of spans) {\n    if (span.parent !== undefined && !byId.has(span.parent)) {\n      orphans++;\n      span.parent = undefined;\n    }\n  }\n  for (const span of spans) {\n    const seen = new Set([span.id]);\n    let at = span.parent;\n    while (at !== undefined) {\n      if (seen.has(at)) throw C.fail(`Parent links form a loop at span \"${C.clip(span.id, 24)}\".`);\n      seen.add(at);\n      at = byId.get(at).parent;\n    }\n    span.depth = seen.size - 1;\n    if (span.parent !== undefined) {\n      if (!children.has(span.parent)) children.set(span.parent, []);\n      children.get(span.parent).push(span);\n      const parent = byId.get(span.parent);\n      if (span.start < parent.start || span.end > parent.end) outside++;\n    }\n  }\n  if (orphans && !strict) warnings.push(`${C.plural(orphans, \"span\")} name a parent that is not in the trace and replay as top-level spans.`);\n  if (outside && !strict) warnings.push(`${C.plural(outside, \"span\")} run outside their parent, a sign of clock skew. Own time clips them to the parent.`);\n  return { byId, children };\n}\n\nfunction union(intervals) {\n  const sorted = intervals.filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);\n  let total = 0;\n  let from = -Infinity;\n  let to = -Infinity;\n  for (const [a, b] of sorted) {\n    if (a > to) {\n      if (to > from) total += to - from;\n      from = a;\n      to = b;\n    } else to = Math.max(to, b);\n  }\n  if (to > from) total += to - from;\n  return total;\n}\n\nfunction hasUsageBelow(span, children) {\n  return (children.get(span.id) || []).some((child) => child.usage > 0 || hasUsageBelow(child, children));\n}\n\nfunction analyze(input) {\n  const { spans, warnings, strict } = input;\n  const { children } = treeOf(spans, warnings, strict);\n  let skippedUsage = 0;\n  for (const span of spans) {\n    const kids = children.get(span.id) || [];\n    span.own = C.round(Math.max(0, span.end - span.start - union(kids.map((kid) => [Math.max(kid.start, span.start), Math.min(kid.end, span.end)]))), 3);\n    span.container = CONTAINER.includes(span.op) || (!span.op && kids.length > 0);\n    if (strict || !hasUsageBelow(span, children)) span.tokens = span.usage;\n    else {\n      span.tokens = 0;\n      if (span.usage) skippedUsage++;\n    }\n  }\n  if (skippedUsage) warnings.push(`${C.plural(skippedUsage, \"parent span\")} carried token usage that repeats usage on spans below it, so the total counts the lower spans only.`);\n  const wallMs = C.round(Math.max(...spans.map((span) => span.end)) - Math.min(...spans.map((span) => span.start)), 3);\n  const tokens = spans.reduce((sum, span) => sum + span.tokens, 0);\n  const errors = spans.filter((span) => span.status === \"error\");\n  const slowest = spans.reduce((best, span) => (!best || span.own > best.own ? span : best), null);\n  return { children, wallMs, tokens, errors, slowest };\n}\n\nfunction toolKey(span) {\n  return `${span.parent || \"\"}|${span.tool || span.name}`;\n}\n\nfunction compile(input) {\n  const facts = analyze(input);\n  const { spans, warnings } = input;\n  const ordered = spans.slice().sort((a, b) => a.start - b.start || a.depth - b.depth);\n  const roots = spans.filter((span) => span.parent === undefined);\n  const steps = ordered.filter((span) => !span.container);\n  if (steps.length > REPLAY) warnings.push(`The trace has ${steps.length.toLocaleString(\"en-US\")} spans to replay. The machine replays the first ${REPLAY} by start time; the totals count every span.`);\n  const replay = steps.slice(0, REPLAY);\n  const request = roots.length === 1 ? roots[0].name : `${C.plural(roots.length, \"top-level span\")}`;\n  const events = [];\n  const context = [];\n  const labels = {};\n  const evidence = [];\n  let clock = 0;\n  let turn = 0;\n  let calls = 0;\n  let attempts = 0;\n  let laps = 0;\n  let verdict = null;\n  let tokens = 0;\n  let cards = 0;\n  const card = (prefix, label) => {\n    const id = `${prefix}-${++cards}`;\n    labels[id] = C.clip(label, 40);\n    context.push(id);\n    while (context.length > SLOTS) {\n      const drop = context.findIndex((entry) => !entry.startsWith(\"req\") && !entry.startsWith(\"doc\"));\n      context.splice(drop < 0 ? 1 : drop, 1);\n    }\n    return id;\n  };\n  const push = (type, station, span, trace, fields = {}) => {\n    if (span) {\n      clock = Math.max(clock, span.end);\n      tokens += span.tokens;\n    }\n    events.push({ index: events.length, type, station, cost: span ? C.round(span.end - span.start, 1) : fields.cost || 0, clock: C.round(clock, 1), turn, laps, calls, attempts, tokens, context: context.slice(), evidence: evidence.slice(), verdict, trace, span: span ? span.id : null, ...fields });\n  };\n  const tok = (span) => (span.tokens ? ` · ${span.tokens.toLocaleString(\"en-US\")} tok` : \"\");\n  const err = (span) => (span.status === \"error\" ? ` · error${span.error ? `: ${span.error}` : \"\"}` : \"\");\n  const ms = (span) => `${C.round(span.end - span.start, 1).toLocaleString(\"en-US\")} ms`;\n\n  card(\"req\", request);\n  push(\"intake\", \"intake\", null, `trace loaded: ${request}${input.service ? ` · ${input.service}` : \"\"}`, { card: \"req-1\" });\n  let previous = null;\n  replay.forEach((span, i) => {\n    const op = span.op;\n    if (op === \"memory\") {\n      const id = card(\"mem\", span.name);\n      push(\"memory\", \"memory\", span, `${span.name} · ${ms(span)}${tok(span)}${err(span)}`, { card: id });\n    } else if (op === \"retrieval\" || op === \"embeddings\") {\n      if (span.status === \"ok\") {\n        const id = card(\"doc\", span.name);\n        evidence.push(C.clip(span.name, 32));\n        push(\"retrieve\", \"retrieval\", span, `${span.name} · ${ms(span)}${tok(span)}`, { docs: [id] });\n      } else push(\"span\", \"retrieval\", span, `${span.name} · ${ms(span)}${tok(span)}${err(span)}`, { at: \"retrieval\" });\n    } else if (MODEL.includes(op)) {\n      turn += 1;\n      if (turn > 1) laps += 1;\n      push(\"model\", \"model\", span, `turn ${turn}: ${span.name} · ${ms(span)}${tok(span)}${err(span)}`);\n    } else if (op === \"execute_tool\") {\n      const retry = previous && previous.op === \"execute_tool\" && previous.status === \"error\" && toolKey(previous) === toolKey(span);\n      const attempt = retry ? previous.attempt + 1 : 1;\n      span.attempt = attempt;\n      if (attempt === 1) calls += 1;\n      attempts += 1;\n      const gap = retry ? C.round(span.start - previous.end, 1) : 0;\n      if (retry && gap > 0) push(\"backoff\", \"calculator\", null, `${gap.toLocaleString(\"en-US\")} ms until attempt ${attempt}`, { cost: gap, attempt: attempt - 1 });\n      const label = span.tool || span.name;\n      if (span.status === \"ok\") {\n        push(\"execute\", \"calculator\", span, `attempt ${attempt}: ${label} ran ${ms(span)}`, { attempt, result: { diff: Math.round(span.end - span.start) } });\n        card(\"res\", `${label} result`);\n        evidence.push(C.clip(label, 32));\n        push(\"observe\", \"tools\", null, `${label} result returned to the context`, { observation: \"result\" });\n      } else {\n        const timedOut = /time ?out|deadline/i.test(`${span.errorType} ${span.error}`);\n        push(timedOut ? \"timeout\" : \"tool-error\", \"calculator\", span, `attempt ${attempt}: ${label} failed after ${ms(span)}${err(span)}`, { attempt });\n        const next = replay[i + 1];\n        const retried = next && next.op === \"execute_tool\" && toolKey(next) === toolKey(span);\n        if (!retried) {\n          card(\"err\", `${label} error`);\n          push(\"observe\", \"tools\", null, `${label} error returned to the context`, { observation: \"failed\" });\n        }\n      }\n    } else if (op === \"verify\") {\n      const ok = span.status === \"ok\";\n      verdict = { ok, code: \"verify span\", note: span.error || span.name };\n      push(\"verify\", \"verifier\", span, `${span.name}: ${ok ? \"passed\" : \"failed\"} · ${ms(span)}${tok(span)}${err(span)}`, { verdict });\n      if (!ok) {\n        card(\"fb\", `${span.name} feedback`);\n        push(\"observe\", \"verifier\", null, \"verifier feedback returned to the context\", { observation: \"feedback\" });\n      }\n    } else {\n      push(\"span\", \"controller\", span, `${span.name} · ${ms(span)}${tok(span)}${err(span)}${op ? ` · ${op}` : \" · no gen_ai operation\"}`);\n    }\n    previous = span;\n  });\n  const verifies = replay.filter((span) => span.op === \"verify\");\n  if (!verifies.length) push(\"bypass\", \"verifier\", null, \"no verify span in this trace: nothing checked the answer\");\n  const rootFailed = roots.some((span) => span.status === \"error\");\n  const lastVerify = verifies[verifies.length - 1];\n  let status = \"unchecked\";\n  if (rootFailed) status = \"failed\";\n  else if (lastVerify) status = lastVerify.status === \"ok\" ? \"verified\" : \"failed\";\n  const summary = `${C.plural(spans.length, \"span\")} over ${C.round(facts.wallMs, 1).toLocaleString(\"en-US\")} ms, ${facts.tokens.toLocaleString(\"en-US\")} tokens, ${C.plural(facts.errors.length, \"error span\")}.`;\n  let verdictText = \"No verify span: nothing in the trace checked the answer.\";\n  if (status === \"verified\") verdictText = \"The last verify span passed.\";\n  else if (status === \"failed\") verdictText = rootFailed ? \"The top-level span ended in an error.\" : \"The last verify span failed.\";\n  const outcome = { status, text: `${verdictText} ${summary}`, proposal: status === \"failed\" ? null : { kind: \"answer\" }, correct: null };\n  push(\"exit\", \"exit\", null, `exit: ${status}`, { outcome });\n  return {\n    kind: \"agent-trace\",\n    config: { retrieval: true, tools: true, verification: verifies.length > 0, fault: \"none\" },\n    events,\n    outcome,\n    labels,\n    warnings,\n    totals: { steps: events.length, turns: turn, calls, attempts, laps, clock: events[events.length - 1].clock },\n    source: { format: input.format, request, service: input.service, traces: input.traces, spans: spans.length, replayed: spans.length - (steps.length - replay.length), wallMs: C.round(facts.wallMs, 1), tokens: facts.tokens, errors: facts.errors.length, errorTokens: facts.errors.reduce((sum, span) => sum + span.tokens, 0), slowest: facts.slowest ? `${facts.slowest.name} (${C.round(facts.slowest.own, 1).toLocaleString(\"en-US\")} ms own)` : \"none\" },\n  };\n}\n\nfunction parse(raw) {\n  const parsed = C.parseAny(C.normalize(raw));\n  if (isOtlp(parsed)) return compile(fromOtlp(parsed));\n  const first = parsed.kind === \"lines\" ? parsed.records[0].value : parsed.value;\n  if (Array.isArray(first)) throw C.fail(\"A JSON array of spans is not a supported format. Use one span per line (JSON Lines) or OTLP JSON.\");\n  if (!C.isObject(first) || C.own(first, \"id\") === undefined) throw C.fail(\"This is neither OTLP JSON (no resourceSpans) nor span JSON Lines (no \\\"id\\\" on the first record).\");\n  return compile(fromSpanLines(parsed));\n}\n\nreturn { REPLAY, SLOTS, OPS, attributesOf, isOtlp, fromOtlp, fromSpanLines, analyze, compile, parse };\n})();\nself.onmessage = (event) => {\n  try {\n    self.postMessage({ ok: true, value: MIA.parse(event.data) });\n  } catch (error) {\n    self.postMessage({ ok: false, message: error && error.name === \"ImportError\" ? error.message : \"The input could not be read: \" + String((error && error.message) || error).slice(0, 200) });\n  }\n};\n";
+function miMake(tag, attrs, text) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function miErrorText(error) {
+  if (error && error.name === "ImportError") return error.message;
+  return `The input could not be read: ${String((error && error.message) || error).slice(0, 200)}`;
+}
+
+function miRun(text, options) {
+  const limit = options.timeoutMs || 10000;
+  let worker = null;
+  try {
+    const url = URL.createObjectURL(new Blob([options.workerSource], { type: "text/javascript" }));
+    worker = new Worker(url);
+    URL.revokeObjectURL(url);
+  } catch {
+    worker = null;
+  }
+  if (!worker) {
+    return new Promise((resolve, reject) => {
+      try {
+        resolve(options.parseHere(text));
+      } catch (error) {
+        reject(new Error(miErrorText(error)));
+      }
+    });
+  }
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      worker.terminate();
+      reject(new Error(`Reading took longer than ${Math.round(limit / 1000)} seconds and was stopped. Trim the file and try again.`));
+    }, limit);
+    worker.onmessage = (event) => {
+      clearTimeout(timer);
+      worker.terminate();
+      const data = event.data || {};
+      if (data.ok) resolve(data.value);
+      else reject(new Error(String(data.message || "The input could not be read.")));
+    };
+    worker.onerror = (event) => {
+      clearTimeout(timer);
+      worker.terminate();
+      event.preventDefault();
+      reject(new Error("The reader stopped with an error. Check that the file is the expected format."));
+    };
+    worker.postMessage(text);
+  });
+}
+
+function mountImport(options) {
+  const id = options.id;
+  const dialog = miMake("dialog", { class: "mi-dialog", "aria-labelledby": `${id}-title`, "aria-describedby": `${id}-intro` });
+  const head = miMake("div", { class: "mi-head" });
+  head.append(miMake("h2", { id: `${id}-title` }, options.title));
+  const close = miMake("button", { type: "button", class: "mi-close", "aria-label": "Close" }, "×");
+  head.append(close);
+  const body = miMake("div", { class: "mi-body" });
+  body.append(miMake("p", { id: `${id}-intro`, class: "mi-intro" }, options.intro));
+  const formats = miMake("ul", { class: "mi-formats" });
+  for (const line of options.formats) formats.append(miMake("li", {}, line));
+  body.append(formats);
+  const zone = miMake("div", { class: "mi-drop" });
+  const fileLabel = miMake("label", { for: `${id}-file`, class: "mi-label" }, `Choose a file (up to ${Math.round(options.maxBytes / 1048576)} MB) or drop it here`);
+  const file = miMake("input", { type: "file", id: `${id}-file`, accept: options.accept });
+  zone.append(fileLabel, file);
+  body.append(zone);
+  const pasteLabel = miMake("label", { for: `${id}-paste`, class: "mi-label" }, "Or paste the text");
+  const paste = miMake("textarea", { id: `${id}-paste`, rows: "6", spellcheck: "false", autocomplete: "off" });
+  body.append(pasteLabel, paste);
+  const sampleRow = miMake("div", { class: "mi-samples", role: "group", "aria-label": "Samples" });
+  for (const sample of options.samples) {
+    const button = miMake("button", { type: "button", class: "mi-sample" });
+    button.append(miMake("strong", {}, sample.label), miMake("span", {}, sample.note));
+    button.addEventListener("click", () => submit(sample.text, sample.name));
+    sampleRow.append(button);
+  }
+  body.append(miMake("p", { class: "mi-label" }, "Or load a sample"), sampleRow);
+  const status = miMake("p", { class: "mi-status", role: "status", "aria-live": "polite" });
+  const error = miMake("p", { class: "mi-error", role: "alert" });
+  error.hidden = true;
+  body.append(status, error);
+  body.append(miMake("p", { class: "mi-note" }, "Everything is read in this tab. Nothing is uploaded."));
+  const foot = miMake("div", { class: "mi-foot" });
+  const cancel = miMake("button", { type: "button", class: "mi-btn" }, "Cancel");
+  const go = miMake("button", { type: "button", class: "mi-btn mi-btn--primary" }, "Load pasted text");
+  foot.append(cancel, go);
+  dialog.append(head, body, foot);
+  document.body.append(dialog);
+  let busy = false;
+
+  const setError = (message) => {
+    error.textContent = message || "";
+    error.hidden = !message;
+  };
+  const setBusy = (on, message) => {
+    busy = on;
+    status.textContent = message || "";
+    for (const node of dialog.querySelectorAll("button, input, textarea")) if (node !== close && node !== cancel) node.disabled = on;
+  };
+  async function submit(text, name) {
+    if (busy) return;
+    setError("");
+    if (!text || !text.trim()) return setError("Nothing to load. Choose a file, paste text or load a sample.");
+    if (text.length > options.maxBytes || new Blob([text]).size > options.maxBytes) return setError(`The input is larger than ${Math.round(options.maxBytes / 1048576)} MB. Trim it to one run and try again.`);
+    setBusy(true, "Reading…");
+    try {
+      const value = await miRun(text, options);
+      setBusy(false, "");
+      dialog.close();
+      options.onLoad(value, name || "pasted text");
+    } catch (failure) {
+      setBusy(false, "");
+      setError(failure.message);
+    }
+  }
+  async function readFile(picked) {
+    if (!picked) return;
+    if (picked.size > options.maxBytes) return setError(`${picked.name} is ${(picked.size / 1048576).toFixed(1)} MB, over the ${Math.round(options.maxBytes / 1048576)} MB limit. Trim it to one run.`);
+    setBusy(true, `Opening ${picked.name}…`);
+    let text = "";
+    try {
+      text = await picked.text();
+    } catch {
+      setBusy(false, "");
+      return setError(`${picked.name} could not be opened.`);
+    }
+    setBusy(false, "");
+    submit(text, picked.name);
+  }
+  file.addEventListener("change", () => {
+    const picked = file.files && file.files[0];
+    file.value = "";
+    readFile(picked);
+  });
+  zone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    zone.classList.add("is-over");
+  });
+  zone.addEventListener("dragleave", () => zone.classList.remove("is-over"));
+  zone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    zone.classList.remove("is-over");
+    readFile(event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0]);
+  });
+  go.addEventListener("click", () => submit(paste.value, "pasted text"));
+  close.addEventListener("click", () => dialog.close());
+  cancel.addEventListener("click", () => dialog.close());
+  options.trigger.addEventListener("click", () => {
+    setError("");
+    dialog.showModal();
+  });
+  return { dialog, submit };
+}
+
+function renderImportBanner(container, banner) {
+  const box = miMake("div", { class: "mi-banner", role: "region", "aria-label": banner.heading });
+  const top = miMake("div", { class: "mi-banner-head" });
+  top.append(miMake("strong", {}, banner.heading));
+  const exit = miMake("button", { type: "button", class: "mi-btn mi-btn--small" }, banner.exitLabel);
+  exit.addEventListener("click", banner.onExit);
+  top.append(exit);
+  box.append(top);
+  const facts = miMake("dl", { class: "mi-facts" });
+  for (const [term, value] of banner.facts) {
+    const row = miMake("div");
+    row.append(miMake("dt", {}, term), miMake("dd", {}, value));
+    facts.append(row);
+  }
+  box.append(facts);
+  if (banner.warnings.length) {
+    const list = miMake("ul", { class: "mi-warnings" });
+    for (const warning of banner.warnings) list.append(miMake("li", {}, warning));
+    box.append(list);
+  }
+  if (banner.note) box.append(miMake("p", { class: "mi-banner-note" }, banner.note));
+  container.replaceChildren(box);
+  container.hidden = false;
+}
+
+function clearImportBanner(container) {
+  container.replaceChildren();
+  container.hidden = true;
+}
+
+function renderTraceList(list, items, describe) {
+  const rows = items.map((item) => {
+    const row = miMake("li", { "data-type": item.type });
+    for (const [className, text, em] of describe(item)) {
+      const cell = miMake("span", { class: className }, text);
+      if (em) cell.append(" ", miMake("em", {}, em));
+      row.append(cell);
+    }
+    return row;
+  });
+  list.replaceChildren(...rows);
+}
+
+const MI_SAMPLES = [{"label":"Span JSON Lines","note":"10 spans: memory, retrieval, a timed-out tool and its retry, a failed check, then a pass","name":"agent-spans.jsonl","text":"{\"id\": \"run\", \"name\": \"Compare April and May cloud invoices\", \"start\": 0, \"end\": 5910, \"status\": \"ok\", \"tokens\": 0}\n{\"id\": \"mem\", \"parent\": \"run\", \"name\": \"Load saved preference\", \"start\": 5, \"end\": 32, \"status\": \"ok\", \"tokens\": 0, \"op\": \"memory\"}\n{\"id\": \"ret\", \"parent\": \"run\", \"name\": \"Search invoices\", \"start\": 40, \"end\": 215, \"status\": \"ok\", \"tokens\": 0, \"op\": \"retrieval\"}\n{\"id\": \"m1\", \"parent\": \"run\", \"name\": \"Plan the calculation\", \"start\": 220, \"end\": 1130, \"status\": \"ok\", \"tokens\": 812, \"op\": \"chat\"}\n{\"id\": \"t1\", \"parent\": \"run\", \"name\": \"percent_change\", \"tool\": \"calculator.percent_change\", \"start\": 1135, \"end\": 3135, \"status\": \"error\", \"error\": \"timeout after 2000 ms\", \"tokens\": 0, \"op\": \"execute_tool\"}\n{\"id\": \"t2\", \"parent\": \"run\", \"name\": \"percent_change\", \"tool\": \"calculator.percent_change\", \"start\": 3635, \"end\": 3675, \"status\": \"ok\", \"tokens\": 0, \"op\": \"execute_tool\"}\n{\"id\": \"m2\", \"parent\": \"run\", \"name\": \"Draft the answer\", \"start\": 3680, \"end\": 4580, \"status\": \"ok\", \"tokens\": 655, \"op\": \"chat\"}\n{\"id\": \"v1\", \"parent\": \"run\", \"name\": \"Recompute from cited invoices\", \"start\": 4585, \"end\": 4600, \"status\": \"error\", \"error\": \"percent used the May total as the base\", \"tokens\": 0, \"op\": \"verify\"}\n{\"id\": \"m3\", \"parent\": \"run\", \"name\": \"Revise the answer\", \"start\": 4605, \"end\": 5885, \"status\": \"ok\", \"tokens\": 701, \"op\": \"chat\"}\n{\"id\": \"v2\", \"parent\": \"run\", \"name\": \"Recompute from cited invoices\", \"start\": 5890, \"end\": 5905, \"status\": \"ok\", \"tokens\": 0, \"op\": \"verify\"}\n"},{"label":"OTLP JSON","note":"8 spans with gen_ai attributes: a denied tool, a timeout and a retry","name":"agent-otlp.json","text":"{\n  \"resourceSpans\": [\n    {\n      \"resource\": {\n        \"attributes\": [\n          { \"key\": \"service.name\", \"value\": { \"stringValue\": \"invoice-agent\" } }\n        ]\n      },\n      \"scopeSpans\": [\n        {\n          \"scope\": { \"name\": \"agent\" },\n          \"spans\": [\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"invoke_agent invoice-agent\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1781596800000000000\",\n              \"endTimeUnixNano\": \"1781596804312000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"invoke_agent\" } },\n                { \"key\": \"gen_ai.agent.name\", \"value\": { \"stringValue\": \"invoice-agent\" } }\n              ],\n              \"status\": { \"code\": 1 }\n            },\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"0b41a7d3c9e2f511\",\n              \"parentSpanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"retrieval invoices\",\n              \"kind\": 3,\n              \"startTimeUnixNano\": \"1781596800012000000\",\n              \"endTimeUnixNano\": \"1781596800198000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"retrieval\" } },\n                { \"key\": \"gen_ai.data_source.id\", \"value\": { \"stringValue\": \"invoices\" } }\n              ],\n              \"status\": {}\n            },\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"7c2d90aa1e4b3f02\",\n              \"parentSpanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"chat qwen3-8b\",\n              \"kind\": 3,\n              \"startTimeUnixNano\": \"1781596800205000000\",\n              \"endTimeUnixNano\": \"1781596801120000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"chat\" } },\n                { \"key\": \"gen_ai.request.model\", \"value\": { \"stringValue\": \"qwen3-8b\" } },\n                { \"key\": \"gen_ai.usage.input_tokens\", \"value\": { \"intValue\": \"742\" } },\n                { \"key\": \"gen_ai.usage.output_tokens\", \"value\": { \"intValue\": \"38\" } }\n              ],\n              \"status\": {}\n            },\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"a3f1c08d55e2b917\",\n              \"parentSpanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"execute_tool get_invoice_total\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1781596801125000000\",\n              \"endTimeUnixNano\": \"1781596801425000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"execute_tool\" } },\n                { \"key\": \"gen_ai.tool.name\", \"value\": { \"stringValue\": \"get_invoice_total\" } },\n                { \"key\": \"error.type\", \"value\": { \"stringValue\": \"PermissionDenied\" } }\n              ],\n              \"events\": [\n                {\n                  \"timeUnixNano\": \"1781596801425000000\",\n                  \"name\": \"exception\",\n                  \"attributes\": [\n                    { \"key\": \"exception.type\", \"value\": { \"stringValue\": \"PermissionDenied\" } },\n                    { \"key\": \"exception.message\", \"value\": { \"stringValue\": \"billing scope not granted\" } }\n                  ]\n                }\n              ],\n              \"status\": { \"code\": 2, \"message\": \"billing scope not granted\" }\n            },\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"c9e4b2a7f0d13865\",\n              \"parentSpanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"chat qwen3-8b\",\n              \"kind\": 3,\n              \"startTimeUnixNano\": \"1781596801430000000\",\n              \"endTimeUnixNano\": \"1781596802210000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"chat\" } },\n                { \"key\": \"gen_ai.request.model\", \"value\": { \"stringValue\": \"qwen3-8b\" } },\n                { \"key\": \"gen_ai.usage.input_tokens\", \"value\": { \"intValue\": \"805\" } },\n                { \"key\": \"gen_ai.usage.output_tokens\", \"value\": { \"intValue\": \"41\" } }\n              ],\n              \"status\": {}\n            },\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"1d8f6e2b4a9c7035\",\n              \"parentSpanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"execute_tool percent_change\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1781596802215000000\",\n              \"endTimeUnixNano\": \"1781596804215000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"execute_tool\" } },\n                { \"key\": \"gen_ai.tool.name\", \"value\": { \"stringValue\": \"percent_change\" } },\n                { \"key\": \"error.type\", \"value\": { \"stringValue\": \"timeout\" } }\n              ],\n              \"status\": { \"code\": 2, \"message\": \"no reply in 2000 ms\" }\n            },\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"6b0e3d9a2c5f8147\",\n              \"parentSpanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"execute_tool percent_change\",\n              \"kind\": 1,\n              \"startTimeUnixNano\": \"1781596804216000000\",\n              \"endTimeUnixNano\": \"1781596804252000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"execute_tool\" } },\n                { \"key\": \"gen_ai.tool.name\", \"value\": { \"stringValue\": \"percent_change\" } }\n              ],\n              \"status\": {}\n            },\n            {\n              \"traceId\": \"5b8efff798038103d269b633813fc60c\",\n              \"spanId\": \"f2a7c4e19b3d0586\",\n              \"parentSpanId\": \"eee19b7ec3c1b174\",\n              \"name\": \"chat qwen3-8b\",\n              \"kind\": 3,\n              \"startTimeUnixNano\": \"1781596804255000000\",\n              \"endTimeUnixNano\": \"1781596804310000000\",\n              \"attributes\": [\n                { \"key\": \"gen_ai.operation.name\", \"value\": { \"stringValue\": \"chat\" } },\n                { \"key\": \"gen_ai.request.model\", \"value\": { \"stringValue\": \"qwen3-8b\" } },\n                { \"key\": \"gen_ai.usage.input_tokens\", \"value\": { \"intValue\": \"866\" } },\n                { \"key\": \"gen_ai.usage.output_tokens\", \"value\": { \"intValue\": \"52\" } }\n              ],\n              \"status\": {}\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}\n"}];
 const svg = document.querySelector("[data-am-svg]");
 const layer = svg.querySelector("[data-layer]");
 const stage = document.querySelector("[data-am-stage]");
@@ -1673,7 +2449,7 @@ function beatsFor(sim) {
     context = ev.context.slice();
     const added = context.filter((id) => !before.includes(id));
     const mark = beats.length;
-    const kindOf = (id) => (id.startsWith("req") ? "request" : id.startsWith("mem") ? "memory" : id.startsWith("inv") ? "doc" : id.startsWith("res") ? "result" : id.startsWith("err") ? "tool-error" : id.startsWith("fb") ? "feedback" : "plain");
+    const kindOf = (id) => (id.startsWith("req") ? "request" : id.startsWith("mem") ? "memory" : id.startsWith("inv") || id.startsWith("doc") ? "doc" : id.startsWith("res") ? "result" : id.startsWith("err") ? "tool-error" : id.startsWith("fb") ? "feedback" : "plain");
     if (before.some((id, i) => context[i] !== id && context.includes(id))) {
       b(0.01, {}, { start: (pose) => relayout(pose, context, kindOf) });
     }
@@ -1686,12 +2462,14 @@ function beatsFor(sim) {
     switch (ev.type) {
       case "intake": {
         travel(STOP.intake);
+        if (!added.length) break;
         const i = slotOf(added[0]);
         chute(added[0], [RIG.intake.from[0], RIG.intake.from[1] + SLOT[i].y, RIG.intake.from[2]], [0, trackAt(STOP.intake)[1] + SLOT[i].y, RIG.intake.lip[2]], [`card${i}`]);
         break;
       }
       case "memory": {
         travel(STOP.memory);
+        if (!added.length) break;
         const i = slotOf(added[0]);
         chute(added[0], [RIG.memory.from[0], trackAt(STOP.memory)[1] + SLOT[i].y, RIG.memory.from[2]], [0, trackAt(STOP.memory)[1] + SLOT[i].y, RIG.memory.lip[2]], [`card${i}`]);
         break;
@@ -1706,7 +2484,8 @@ function beatsFor(sim) {
       case "retrieve": {
         travel(STOP.retrieval);
         const ids = added;
-        const slots = ids.map(slotOf);
+        const slots = ids.map(slotOf).filter((i) => i >= 0);
+        if (!slots.length) break;
         const R = RIG.retrieval;
         const hot = ["rhead", "rgrip", "drawer", ...slots.map((i) => `card${i}`)];
         b(0.55, { drawer: R.open }, { hot: ["drawer"] });
@@ -1766,7 +2545,8 @@ function beatsFor(sim) {
         break;
       }
       case "execute":
-      case "timeout": {
+      case "timeout":
+      case "tool-error": {
         const T = RIG.tools;
         if (ev.attempt === 1) {
           b(0.5, { tY: T.slotY }, { hot: ["thead", "tgrip", "slip"] });
@@ -1776,10 +2556,13 @@ function beatsFor(sim) {
         if (ev.type === "execute") {
           b(0.9, (pose) => ({ crank: pose.crank + Math.PI * 4 }), { hot: ["calculator"], tick: (pose, t) => (pose.calc = spin(t, ev.result)) });
           b(0.3, {}, { hot: ["calculator"], start: (pose) => (pose.calc = calcText(ev.result)) });
-        } else {
+        } else if (ev.type === "timeout") {
           b(0.5, (pose) => ({ crank: pose.crank + Math.PI * 0.6 }), { hot: ["calculator", "timer"] });
           b(1.3, { timer: 1 }, { hot: ["timer"] });
-          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[ev.attempt - 1] = 1) });
+          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[Math.min(ev.attempt, 3) - 1] = 1) });
+        } else {
+          b(0.5, (pose) => ({ crank: pose.crank + Math.PI * 0.6 }), { hot: ["calculator"] });
+          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[Math.min(ev.attempt, 3) - 1] = 1) });
         }
         break;
       }
@@ -1790,7 +2573,8 @@ function beatsFor(sim) {
       }
       case "observe": {
         const id = added[0];
-        const i = slotOf(id);
+        const i = id === undefined ? -1 : slotOf(id);
+        if (i < 0) break;
         if (ev.observation === "feedback") {
           const Vf = RIG.verifier;
           b(0.3, { plunger: 0 }, { hot: ["verifier"], start: (pose) => (pose.slip.vis = false) });
@@ -1843,6 +2627,11 @@ function beatsFor(sim) {
         b(0.9, {}, { hot: ["lamp"] });
         break;
       }
+      case "span": {
+        if (ev.at && STOP[ev.at] !== undefined) travel(STOP[ev.at]);
+        b(0.5, {}, { hot: ev.at === "retrieval" ? ["drawer"] : [] });
+        break;
+      }
       default:
         b(0.3, {});
     }
@@ -1880,6 +2669,7 @@ function spin(t, result) {
 const state = {
   config: M.decode(location.search),
   sim: null,
+  imported: null,
   beats: [],
   bi: 0,
   bt: 0,
@@ -1897,9 +2687,26 @@ D.ASSEMBLIES.forEach((asm) => (state.explode.shares[asm] = { x: 0, v: 0 }));
 
 function load(config, { autoplay = false } = {}) {
   state.config = M.configOf(config);
+  state.imported = null;
   state.sim = M.simulate(state.config);
+  start(autoplay);
+  writeUrl();
+}
+
+function loadImported(sim, name, { autoplay = true } = {}) {
+  state.imported = { sim, name };
+  state.sim = sim;
+  start(autoplay);
+}
+
+function restart() {
+  if (state.imported) loadImported(state.imported.sim, state.imported.name, { autoplay: false });
+  else load(state.config);
+}
+
+function start(autoplay) {
   state.beats = beatsFor(state.sim);
-  state.pose = freshPose(state.config);
+  state.pose = freshPose(state.sim.config);
   state.bi = 0;
   state.bt = 0;
   state.done = false;
@@ -1907,7 +2714,7 @@ function load(config, { autoplay = false } = {}) {
   state.trace = [];
   state.stopAt = -1;
   syncControls();
-  writeUrl();
+  renderImport();
   renderPanels(null);
   draw();
   if (autoplay) play();
@@ -2086,11 +2893,12 @@ function draw() {
   for (let i = 0; i < 5; i++) setText(`odo${i}`, odo[i]);
   setText("laps", "L" + (ev ? ev.laps : 0));
   const clock = ev ? ev.clock : 0;
-  const ca = (clock / 12000) * Math.PI * 2;
+  const ca = (clock / (state.imported ? Math.max(1, state.sim.totals.clock) : 12000)) * Math.PI * 2;
   const cd = RIG.clock;
   live("clock").setAttribute("d", K.lineOnTop([cd.x - Math.sin(ca) * 2.5, cd.y + Math.cos(ca) * 2.5], [cd.x + Math.sin(ca) * 10.5, cd.y - Math.cos(ca) * 10.5], cd.z, P));
   const turns = ev ? ev.turn : 0;
-  const qa = -Math.PI / 2 - Math.PI * 0.4 + (Math.min(turns, 4) * Math.PI * 0.8) / 4 + Math.PI / 2;
+  const turnMax = state.imported ? Math.max(1, state.sim.totals.turns) : 4;
+  const qa = -Math.PI / 2 - Math.PI * 0.4 + (Math.min(turns, turnMax) * Math.PI * 0.8) / turnMax + Math.PI / 2;
   const q = RIG.quad;
   live("turns").setAttribute("d", K.lineOnTop([q.x, q.y], [q.x + Math.sin(qa) * 6, q.y - Math.cos(qa) * 6], q.z, P));
   const cores = state.explode.shares.model.x;
@@ -2224,7 +3032,7 @@ function stepExplode(dt) {
 }
 
 function play() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.stopAt = -1;
   state.playing = true;
   state.explode.target = 0;
@@ -2237,7 +3045,7 @@ function pause() {
   kick();
 }
 function step() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = state.shown + 1;
   state.playing = true;
@@ -2319,24 +3127,52 @@ const STAGE_NAMES = {
   exit: "Exit: answer and trace leave the machine",
 };
 
+const IMPORT_STAGES = {
+  intake: "Intake: the trace's top-level span",
+  memory: "Memory: a memory span",
+  retrieve: "Retrieval: a retrieval span",
+  model: "Model: a model call span",
+  execute: "Tool: a tool span that succeeded",
+  timeout: "Tool: a tool span that timed out",
+  "tool-error": "Tool: a tool span that failed",
+  backoff: "Retry: the gap before the same tool ran again",
+  observe: "Observation: returned to the context",
+  verify: "Verifier: a verify span",
+  bypass: "Verifier: no verify span in the trace",
+  span: "Span: no station for this operation",
+  exit: "Exit: end of the trace",
+};
+const SIM_HONEST = $("[data-am-honest]").textContent;
+const IMPORT_HONEST = "This is your trace, read in this tab and not uploaded. Each span plays at the station its operation names. Spans that overlapped in time play one after another, and the clock shows the latest end time reached. The calculator shows how long each tool span ran, in ms.";
+const SIM_REQUEST = $("[data-am-request]").textContent;
+const traceTime = (value) => (value < 1000 ? `${value.toLocaleString("en-US")} ms` : `${(value / 1000).toFixed(2)} s`);
+
 function renderPanels(index, final = false) {
   const sim = state.sim;
+  const imported = state.imported;
   const ev = index === null || index < 0 ? null : sim.events[index];
   const corner = document.querySelector("[data-readout]");
-  const stageText = ev ? STAGE_NAMES[ev.type] : "Ready · press Run";
+  const stageText = ev ? (imported ? `${IMPORT_STAGES[ev.type] || ev.type} · ${ev.trace}` : STAGE_NAMES[ev.type]) : imported ? "Trace ready · press Run" : "Ready · press Run";
   if (corner) corner.textContent = ev ? `step ${ev.index + 1} of ${sim.events.length} · ${ev.type}` : `ready · ${sim.events.length} steps queued`;
   $("[data-am-stage-name]").textContent = stageText;
   const evidence = ev ? ev.evidence : [];
   $("[data-am-evidence]").textContent = evidence.length ? evidence.join(", ") : "none";
   $("[data-am-calls]").textContent = ev ? `${ev.calls} call${ev.calls === 1 ? "" : "s"} · ${ev.attempts} attempt${ev.attempts === 1 ? "" : "s"}` : "0 calls";
-  const verdict = ev && ev.verdict ? (ev.verdict.ok ? "passed · " + ev.verdict.code : "rejected · " + ev.verdict.code) : state.config.verification ? "not run yet" : "switched off";
+  const verdict = ev && ev.verdict ? (ev.verdict.ok ? "passed · " + ev.verdict.code : "rejected · " + ev.verdict.code) : sim.config.verification ? "not run yet" : imported ? "no verify span" : "switched off";
   $("[data-am-verdict]").textContent = verdict;
-  $("[data-am-steps]").textContent = ev ? `${ev.index + 1} / ${sim.events.length} · turn ${ev.turn} of ${M.LIMITS.turns}` : `0 / ${sim.events.length}`;
-  $("[data-am-clock]").textContent = ev ? (ev.clock / 1000).toFixed(2) + " s" : "0.00 s";
+  const turns = imported ? sim.totals.turns : M.LIMITS.turns;
+  $("[data-am-steps]").textContent = ev ? `${ev.index + 1} / ${sim.events.length} · turn ${ev.turn} of ${turns}` : `0 / ${sim.events.length}`;
+  $("[data-am-clock]").previousElementSibling.textContent = imported ? "Trace time" : "Simulated time";
+  $("[data-am-clock]").textContent = imported ? (ev ? `${traceTime(ev.clock)} in trace` : "0 ms in trace") : ev ? (ev.clock / 1000).toFixed(2) + " s" : "0.00 s";
+  $("[data-am-request]").textContent = imported ? sim.source.request : SIM_REQUEST;
+  $("[data-am-honest]").textContent = imported ? IMPORT_HONEST : SIM_HONEST;
   const list = $("[data-am-trace]");
-  list.innerHTML = state.trace
-    .map((item) => `<li data-type="${item.type}"><span class="am-n">${String(item.index + 1).padStart(2, "0")}</span><span class="am-t">${item.type}</span><span class="am-d">${escapeHtml(item.trace)}</span><span class="am-c">+${item.cost} ms</span></li>`)
-    .join("");
+  renderTraceList(list, state.trace, (item) => [
+    ["am-n", String(item.index + 1).padStart(2, "0")],
+    ["am-t", item.type],
+    ["am-d", item.trace],
+    ["am-c", imported ? `${item.cost.toLocaleString("en-US")} ms` : `+${item.cost} ms`],
+  ]);
   list.scrollTop = list.scrollHeight;
   const out = $("[data-am-output]");
   const status = $("[data-am-status]");
@@ -2346,17 +3182,46 @@ function renderPanels(index, final = false) {
     status.textContent = o.status;
     status.dataset.status = o.status;
     out.textContent = o.text;
-    truth.innerHTML = truthNote(o);
+    if (imported) truth.textContent = `Slowest span by own time: ${sim.source.slowest}.`;
+    else truth.innerHTML = truthNote(o);
   } else {
     status.textContent = ev ? "running" : "waiting";
     status.dataset.status = ev ? "running" : "idle";
-    out.textContent = ev && ev.proposal && ev.proposal.kind === "answer" ? "Draft: " + ev.proposal.text : "No answer yet.";
+    out.textContent = ev && ev.proposal && ev.proposal.kind === "answer" ? "Draft: " + ev.proposal.text : imported ? "The trace holds no answer text. Spans carry timing, status and tokens only." : "No answer yet.";
     truth.textContent = "";
   }
-  if (ev) {
-    const contextIds = ev.context;
-    $("[data-am-context]").innerHTML = contextIds.map((id) => `<li>${escapeHtml(id)}</li>`).join("") || "<li>empty</li>";
-  } else $("[data-am-context]").innerHTML = "<li>empty</li>";
+  const labels = imported ? sim.labels : null;
+  const items = ev ? ev.context.map((id) => (labels && labels[id]) || id) : [];
+  $("[data-am-context]").replaceChildren(
+    ...(items.length ? items : ["empty"]).map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }),
+  );
+}
+
+function renderImport() {
+  const box = $("[data-am-import-banner]");
+  const imported = state.imported;
+  $$("[data-am-share]").forEach((button) => (button.hidden = Boolean(imported)));
+  if (!imported) return clearImportBanner(box);
+  const src = imported.sim.source;
+  renderImportBanner(box, {
+    heading: `${src.format} · ${imported.name}`,
+    exitLabel: "Back to the simulation",
+    onExit: () => {
+      load(state.config);
+      flash("Back to the built-in simulation.");
+    },
+    facts: [
+      ["Spans", src.replayed === src.spans ? src.spans.toLocaleString("en-US") : `${src.replayed} of ${src.spans.toLocaleString("en-US")} replayed`],
+      ["Wall time", traceTime(src.wallMs)],
+      ["Tokens", src.tokens.toLocaleString("en-US")],
+      ["Error spans", String(src.errors)],
+    ],
+    warnings: imported.sim.warnings,
+  });
 }
 
 function truthNote(outcome) {
@@ -2366,9 +3231,6 @@ function truthNote(outcome) {
   if (outcome.status === "failed") return `The run stopped inside its limits and left a trace. ${fixture}`;
   if (outcome.correct) return `Nothing checked this answer. It happens to be right this time. ${fixture}`;
   return `<strong>Nothing checked this answer, and it is wrong.</strong> ${fixture}`;
-}
-function escapeHtml(text) {
-  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 $("[data-am-run]").addEventListener("click", () => (state.playing ? pause() : play()));
@@ -2502,7 +3364,29 @@ $("[data-am-tour-next]").addEventListener("click", () => {
   showTour(tourAt + 1);
 });
 
-window.__agentMachine = { state, load, play, pause, step, breakOne, repair, toggleExplode, inspect, finish: () => advance(1e6), seek: (n) => { state.stopAt = n; state.playing = true; advance(1e6); state.playing = false; draw(); }, by: (sec) => { state.playing = true; advance(sec); state.playing = false; draw(); } };
+mountImport({
+  id: "am-import",
+  trigger: $("[data-am-import]"),
+  title: "Replay your own agent trace",
+  intro: "Load a trace from your agent and the machine replays it span by span. Each span plays at the station its operation names. Spans with no matching operation show on the trace list without a station.",
+  formats: [
+    "OTLP JSON: an OpenTelemetry trace export (resourceSpans, scopeSpans, spans), as one document or one export per line. gen_ai.operation.name picks the station: chat, text_completion or generate_content for the model, execute_tool for tools, retrieval or embeddings for retrieval. Tokens come from gen_ai.usage.input_tokens and gen_ai.usage.output_tokens.",
+    "Span JSON Lines: one span per line in the Agent Trace Debugger project format: id, parent, name, start and end in ms, status ok or error, tokens. An optional op field picks the station with the same operation names, plus memory and verify.",
+  ],
+  accept: ".json,.jsonl,.ndjson,application/json",
+  maxBytes: MIC.LIMITS.bytes,
+  samples: MI_SAMPLES,
+  workerSource: MI_WORKER,
+  parseHere: MIA.parse,
+  onLoad: (sim, name) => {
+    $$("[data-am-scenario]").forEach((other) => other.setAttribute("aria-pressed", "false"));
+    loadImported(sim, name);
+    showTab("run");
+    flash(`Loaded ${sim.source.spans.toLocaleString("en-US")} spans from ${name}. Replaying.`);
+  },
+});
+
+window.__agentMachine = { state, load, loadImported, play, pause, step, breakOne, repair, toggleExplode, inspect, finish: () => advance(1e6), seek: (n) => { state.stopAt = n; state.playing = true; advance(1e6); state.playing = false; draw(); }, by: (sec) => { state.playing = true; advance(sec); state.playing = false; draw(); } };
 load(state.config);
 let started = false;
 if (document.documentElement.hasAttribute("data-poster")) {
