@@ -66,6 +66,7 @@ on:
       - "scripts/agent-machine/**"
       - "scripts/decompiler-machine/**"
       - "scripts/gpu-machine/**"
+      - "scripts/machine-import/**"
       - "api/**"
       - "lib/**"
       - "scripts/test_agent_api.js"
@@ -141,6 +142,7 @@ on:
       - "scripts/agent-machine/**"
       - "scripts/decompiler-machine/**"
       - "scripts/gpu-machine/**"
+      - "scripts/machine-import/**"
       - "api/**"
       - "lib/**"
       - "scripts/test_agent_api.js"
@@ -214,6 +216,8 @@ jobs:
         run: node --test site/test_decompiler_machine.js
       - name: GPU machine simulation and page stay in sync
         run: node --test site/test_gpu_machine.js
+      - name: machine trace and benchmark import parses safely
+        run: node --test site/test_machine_import.js
       - name: lesson highlights re-anchor and survive storage faults
         run: node --test site/test_highlights.js site/test_highlights_store.js
       - name: my highlights page filters, exports, and stays local
