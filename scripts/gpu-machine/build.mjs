@@ -8,6 +8,7 @@ import * as M from "./model.mjs";
 import { ABSTRACT, SPECS } from "./hardware.mjs";
 import { NAMES, PART_ORDER, SCENARIOS } from "./content.mjs";
 import { W, H } from "./parts.mjs";
+import { importBundle, sample } from "../machine-import/bundle.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -88,6 +89,9 @@ const DATA = {
   machine: { l4: { model: M.MACHINE.l4.model }, gb10: { model: M.MACHINE.gb10.model } },
 };
 
+const IMPORT = importBundle(join(HERE, "import.mjs"));
+const SAMPLES = [sample(join(HERE, "samples", "sglang-bench-l4.jsonl"), "Two L4 benchmark records", "8 and 64 users on Qwen3-8B with SGLang 1.0.0, trimmed from the SGLang 101 captures")];
+
 const script = [
   module("../agent-machine/kit/iso-kit.mjs", "K"),
   module("../agent-machine/kit/ink.mjs", "Ink", [['import { iso, segment, slabOf, solidSvg } from "./iso-kit.mjs";', "const { iso, segment, slabOf, solidSvg } = K;"]]),
@@ -96,6 +100,8 @@ const script = [
   module("data.mjs", "Dt"),
   module("model.mjs", "M", [['import { ENV, LOGS, RUNS, SOURCES } from "./data.mjs";', "const { ENV, LOGS, RUNS, SOURCES } = Dt;"], ['import { SPECS } from "./hardware.mjs";', "const { SPECS } = Hw;"]]),
   `const D = ${JSON.stringify(DATA)};`,
+  IMPORT.script,
+  `const MI_SAMPLES = ${JSON.stringify(SAMPLES)};`,
   readFileSync(join(HERE, "live.js"), "utf8"),
 ].join("\n");
 const wrapped = `(() => {\n${script}\n})();`;
@@ -162,7 +168,7 @@ const html = `<!DOCTYPE html>
       var poster = /[?&]poster(?:=([a-z0-9]))?\\b/.exec(location.search); if (poster) root.setAttribute('data-poster', poster[1] || '1');
     })();
   </script>
-  <style>${k.ISO_CSS}${ink.INK_CSS}${readFileSync(join(HERE, "materials.css"), "utf8")}${readFileSync(join(HERE, "page.css"), "utf8")}</style>
+  <style>${k.ISO_CSS}${ink.INK_CSS}${readFileSync(join(HERE, "materials.css"), "utf8")}${readFileSync(join(HERE, "page.css"), "utf8")}${IMPORT.css}</style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -200,6 +206,7 @@ const html = `<!DOCTYPE html>
           <button type="button" class="gm-btn" data-gm-repair>Repair</button>
           <button type="button" class="gm-btn" data-gm-explode aria-pressed="false">Explode</button>
           <button type="button" class="gm-btn" data-gm-reset>Reset</button>
+          <button type="button" class="gm-btn" data-gm-import aria-haspopup="dialog">Load a benchmark</button>
           <div class="gm-speed" role="group" aria-label="Animation speed">
             <span>Speed</span>
             <button type="button" data-gm-speed="0.5" aria-pressed="false">½×</button>
@@ -264,6 +271,7 @@ const html = `<!DOCTYPE html>
           <button type="button" role="tab" id="gm-tab-specs" aria-controls="gm-panel-specs" aria-selected="false" tabindex="-1" data-gm-tab="specs">Specs</button>
         </div>
         <div class="gm-panel" id="gm-panel-run" role="tabpanel" aria-labelledby="gm-tab-run" data-gm-panel="run">
+          <div data-gm-import-banner hidden></div>
           <p class="gm-label">Machine</p>
           <p class="gm-work" data-gm-model></p>
           <p class="gm-label">Workload</p>
@@ -271,7 +279,7 @@ const html = `<!DOCTYPE html>
           <p class="gm-label">Outcome <span class="gm-status" data-gm-status data-status="served">served</span></p>
           <p class="gm-truth" data-gm-outcome></p>
           <p class="gm-muted" data-gm-measured></p>
-          <p class="gm-honest">This is a simulation. The page does not run a model in your browser. The pool sizes, weight sizes, chunk sizes, step times, first-token times and throughputs are medians of three seeds from the SGLang 101 runs on one NVIDIA L4, on SGLang 1.0.0 except the hot-card run, and one NVIDIA GB10, on SGLang 0.5.22. The admission count and the weight-read share are arithmetic on those numbers and the published bandwidth. Where a setting was not measured, the page says so. The motion is paced for reading, not to scale.</p>
+          <p class="gm-honest" data-gm-honest>This is a simulation. The page does not run a model in your browser. The pool sizes, weight sizes, chunk sizes, step times, first-token times and throughputs are medians of three seeds from the SGLang 101 runs on one NVIDIA L4, on SGLang 1.0.0 except the hot-card run, and one NVIDIA GB10, on SGLang 0.5.22. The admission count and the weight-read share are arithmetic on those numbers and the published bandwidth. Where a setting was not measured, the page says so. The motion is paced for reading, not to scale.</p>
           <div class="gm-share">
             <button type="button" class="gm-btn" data-gm-copy>Copy link to this setup</button>
           </div>
