@@ -116,8 +116,10 @@ class NewCodeComments(unittest.TestCase):
             "const d = total! / 2; // five\n"
             "const e = (x) / 2; // six\n"
             "const f = typeof /re/; // seven\n"
+            "const g = 12 / /[/*]/.source.length;\n"
+            "const h = 1; // nine\n"
         )
-        self.assertEqual(self.problems("site/x.ts", source), [1, 3, 4, 5, 6, 7])
+        self.assertEqual(self.problems("site/x.ts", source), [1, 3, 4, 5, 6, 7, 9])
 
     def test_out_of_scope_files_pass(self):
         for path in ("docs/x.py", "site/data.js", "scripts/run.sh", "phases/03-deep-learning-core/07-dropout/docs/en.py"):
@@ -302,6 +304,16 @@ class LessonContract(unittest.TestCase):
         self.assertEqual(audit_lessons.imported_modules(main), set())
         main.write_text("const t = `${(await import('express')).default}`;\nconst a = total! / (await import(\"lodash\")).n;\n", encoding="utf-8")
         self.assertEqual(audit_lessons.imported_modules(main), {"express", "lodash"})
+
+    def test_header_fields_ignore_body_examples(self):
+        doc = GOOD_DOC + "\n## Example\n\n```markdown\n**Languages:** none\n```\n"
+        (self.lesson / "docs" / "en.md").write_text(doc, encoding="utf-8")
+        self.assertEqual(self.rules(), [])
+
+    def test_bom_and_non_source_files_do_not_hide_imports(self):
+        (self.lesson / "code" / "main.py").write_bytes(b"\xef\xbb\xbfimport pandas\n")
+        (self.lesson / "code" / "pandas.md").write_text("# notes\n", encoding="utf-8")
+        self.assertEqual(self.rules(), ["L022"])
 
     def test_tests_saved_with_a_bom_count(self):
         tests = "".join(f"    def test_{i}(self):\n        pass\n" for i in range(5))

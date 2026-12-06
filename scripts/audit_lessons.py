@@ -68,6 +68,7 @@ TS_ALLOWED = {"hono", "zod", "ws", "@hono/node-server"} | set(
     "events fs http http2 https inspector module net os path perf_hooks process punycode querystring readline repl "
     "stream string_decoder sys timers tls trace_events tty url util v8 vm wasi worker_threads zlib test".split()
 )
+IMPORTABLE = {".py", ".pyi", ".so", ".ts", ".js", ".mjs", ".cjs", ".jl", ".json"}
 JULIA_ALLOWED = {"Random", "Statistics", "LinearAlgebra", "Printf", "Base", "Core"}
 OUTPUT_FIELDS = {
     "skill-": ("name", "description", "version", "phase", "lesson", "tags"),
@@ -266,7 +267,7 @@ def main_languages(lesson: Path) -> set[str]:
 
 def check_frontmatter(audit: Audit, lesson: Path, text: str, mains: set[str]) -> None:
     doc = lesson / "docs" / "en.md"
-    fields = {m.group("name").strip(): m.group("value").strip() for m in FIELD_RE.finditer(text)}
+    fields = {m.group("name").strip(): m.group("value").strip() for m in FIELD_RE.finditer(text.split("\n## ", 1)[0])}
     missing = [name for name in REQUIRED_FIELDS if name not in fields]
     if missing:
         audit.add("L014", lesson, doc, f"missing frontmatter fields {missing}")
@@ -330,7 +331,7 @@ def mask_script(text: str) -> str:
 
 
 def imported_modules(path: Path) -> set[str]:
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
     found: set[str] = set()
     if path.suffix == ".py":
         try:
@@ -368,7 +369,7 @@ def check_code_contract(audit: Audit, lesson: Path, mains: set[str]) -> None:
         if count < MIN_TESTS:
             audit.add("L021", lesson, tests, f"Python lesson needs {MIN_TESTS}+ tests in code/tests (found {count})")
     entries = list(code.rglob("*"))
-    local = {p.stem for p in entries} | {p.name for p in entries if p.is_dir()}
+    local = {p.stem for p in entries if p.suffix in IMPORTABLE} | {p.name for p in entries if p.is_dir()}
     allowed = {".py": PYTHON_ALLOWED, ".ts": TS_ALLOWED, ".jl": JULIA_ALLOWED}
     banned: set[str] = set()
     for path in sorted(entries):
