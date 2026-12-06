@@ -18,6 +18,7 @@ from pathlib import Path
 REGEX_AFTER = set("(,=:[!&|?{};+-*%<>~^")
 REGEX_KEYWORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await", "instanceof"}
 WORD_RE = re.compile(r"[A-Za-z0-9_$]+")
+CONTROL_KEYWORDS = {"if", "while", "for", "with"}
 
 
 class BundleValidationError(ValueError):
@@ -203,44 +204,58 @@ def skip_template(text: str, i: int) -> tuple[int, bool]:
 def script_spans(text: str) -> list[tuple[str, int, int]]:
     spans: list[tuple[str, int, int]] = []
     depths: list[int] = []
-    prev, i = "", 0
+    parens: list[bool] = []
+    regex_ok, last, i = True, "", 0
     while i < len(text):
         char = text[i]
         if char.isspace():
             i += 1
-        elif text.startswith("//", i):
+            continue
+        if text.startswith("//", i):
             end = text.find("\n", i)
             end = len(text) if end < 0 else end
             spans.append(("comment", i, end))
             i = end
-        elif text.startswith("/*", i):
+            continue
+        if text.startswith("/*", i):
             end = text.find("*/", i + 2)
             end = len(text) if end < 0 else end + 2
             spans.append(("comment", i, end))
             i = end
-        elif char in "'\"":
+            continue
+        token = char
+        if char in "'\"":
             end = skip_quoted(text, i, char)
             spans.append(("string", i, end))
-            i, prev = end, "x"
+            regex_ok = False
         elif char == "`" or (char == "}" and depths and depths[-1] == 0):
             if char == "}":
                 depths.pop()
             end, opened = skip_template(text, i + 1)
             spans.append(("template", i, end))
-            i = end
             if opened:
                 depths.append(0)
-            prev = "("
-        elif char == "/" and (not prev or prev in REGEX_AFTER or prev in REGEX_KEYWORDS):
+            regex_ok = opened
+        elif char == "/" and regex_ok:
             end = skip_regex(text, i)
             spans.append(("regex", i, end))
-            i, prev = end, "x"
+            regex_ok = False
         elif match := WORD_RE.match(text, i):
-            i, prev = match.end(), match.group()
+            end, token = match.end(), match.group()
+            regex_ok = last != "." and token in REGEX_KEYWORDS
+        elif text.startswith(("++", "--"), i):
+            end, token = i + 2, text[i:i + 2]
+        elif char == "!" and not regex_ok and not text.startswith("!=", i):
+            end = i + 1
         else:
-            if depths and char == "{":
-                depths[-1] += 1
-            elif depths and char == "}":
-                depths[-1] -= 1
-            i, prev = i + 1, char
+            end = i + 1
+            if char == "(":
+                parens.append(last in CONTROL_KEYWORDS)
+            elif char == ")":
+                regex_ok = parens.pop() if parens else False
+            elif depths and char in "{}":
+                depths[-1] += 1 if char == "{" else -1
+            if char != ")":
+                regex_ok = char in REGEX_AFTER
+        last, i = token, end
     return spans

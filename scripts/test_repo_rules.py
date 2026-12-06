@@ -107,6 +107,18 @@ class NewCodeComments(unittest.TestCase):
         )
         self.assertEqual(self.problems("site/x.ts", source), [1, 6])
 
+    def test_division_and_regex_follow_token_context(self):
+        source = (
+            "const a = `8` / 2; // one\n"
+            "if (ready) /[/*]/.test(value);\n"
+            "const b = stats.of / 2; // three\n"
+            "let n = 8; const c = n++ / 2; // four\n"
+            "const d = total! / 2; // five\n"
+            "const e = (x) / 2; // six\n"
+            "const f = typeof /re/; // seven\n"
+        )
+        self.assertEqual(self.problems("site/x.ts", source), [1, 3, 4, 5, 6, 7])
+
     def test_out_of_scope_files_pass(self):
         for path in ("docs/x.py", "site/data.js", "scripts/run.sh", "phases/03-deep-learning-core/07-dropout/docs/en.py"):
             self.assertEqual(self.problems(path, "# why\nx = 1\n"), [], path)
@@ -283,6 +295,18 @@ class LessonContract(unittest.TestCase):
         self.assertEqual(audit_lessons.imported_modules(self.lesson / "code" / "main.ts"), {"zod"})
         (self.lesson / "code" / "main.ts").write_text(source + "const e = require('express');\n", encoding="utf-8")
         self.assertEqual(audit_lessons.imported_modules(self.lesson / "code" / "main.ts"), {"zod", "express"})
+
+    def test_template_and_division_do_not_hide_or_fake_imports(self):
+        main = self.lesson / "code" / "main.ts"
+        main.write_text("const m = await import(`./fixtures/demo-${\"small\"}.ts`);\n", encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(main), set())
+        main.write_text("const t = `${(await import('express')).default}`;\nconst a = total! / (await import(\"lodash\")).n;\n", encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(main), {"express", "lodash"})
+
+    def test_tests_saved_with_a_bom_count(self):
+        tests = "".join(f"    def test_{i}(self):\n        pass\n" for i in range(5))
+        (self.lesson / "code" / "tests" / "test_main.py").write_bytes(b"\xef\xbb\xbf" + ("import unittest\nclass T(unittest.TestCase):\n" + tests).encode())
+        self.assertEqual(self.rules(), [])
 
     def test_multiline_ts_imports_hit_the_allowlist(self):
         (self.lesson / "code" / "main.ts").write_text("import {\n  Router,\n  json,\n} from 'express';\nexport {\n  z\n} from \"zod\";\n", encoding="utf-8")

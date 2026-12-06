@@ -313,8 +313,8 @@ def check_doc_markup(audit: Audit, lesson: Path, text: str) -> None:
 
 def count_tests(path: Path) -> int:
     try:
-        tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
-    except SyntaxError:
+        tree = ast.parse(path.read_bytes())
+    except (SyntaxError, ValueError):
         return 0
     return sum(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_") for node in ast.walk(tree))
 
@@ -325,7 +325,7 @@ def mask_script(text: str) -> str:
         inner = range(begin + 1, end - 1) if kind == "string" else range(begin, end)
         for i in inner:
             if i < len(masked) and masked[i] != "\n":
-                masked[i] = "x" if kind == "string" else " "
+                masked[i] = " " if kind == "comment" else "x"
     return "".join(masked)
 
 
