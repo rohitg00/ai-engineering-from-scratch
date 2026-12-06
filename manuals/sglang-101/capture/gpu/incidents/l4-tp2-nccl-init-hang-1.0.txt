@@ -1,0 +1,16 @@
+=== runs/l4/load/tp2/server.command.txt
+(sweep wrote no command file, the server never became healthy)
+=== runs/l4/load/tp2/server.log, every line except server_args
+[2026-12-06 17:48:24] Attention backend not specified. Use flashinfer backend by default.
+[2026-12-06 17:48:27] Using default HuggingFace chat template with detected content format: string
+[2026-12-06 17:48:27] Auto-detected template features: reasoning_config=ReasoningToggleConfig(toggle_param='enable_thinking', default_enabled=True, special_case=None, effort_kwarg=None), reasoning_parser=qwen3, tool_call_parser=qwen
+[2026-12-06 17:48:37 TP1 PID3157931] Init parallel begin.
+[2026-12-06 17:48:37 TP0 PID3157866] Init parallel begin.
+[2026-12-06 17:48:38 TP0 PID3157866] sglang is using nccl==2.30.7
+=== the sweep, 30 minutes later
+RuntimeError: server did not become healthy, see /data/sglang/kit-1.0/capture/gpu/runs/l4/load/tp2/server.log
+=== a second start with NCCL_DEBUG=INFO, killed after 240 s, last NCCL lines
+[1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 0-31,64-95. (GPU affinity = 0-31,64-95 ; CPU affinity = 0-31,64-95).
+[1] NCCL INFO NCCL_NVLS_ENABLE set by environment to 0.
+[1] NCCL INFO Rank 1: 16 Net devices
+[1] NCCL INFO Ran

@@ -1,6 +1,6 @@
 title: what the manual says about the driver line and what it could not match
 source: manuals/sglang-101/sections/3-2-mem-fraction-static-and-startup-sizing.md
-lines: 125-138
+lines: 127-140
 lang: text
 note: Read the paragraph after the listing, then the position at the end.
 ---

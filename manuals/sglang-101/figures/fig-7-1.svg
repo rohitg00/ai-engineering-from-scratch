@@ -59,7 +59,7 @@
   <text x="48" y="360" font-size="11" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">ShutdownReq goes to the schedulers, which get 15 s to exit</text>
   <circle cx="30" cy="373" r="9" fill="var(--m-paper, #fafaf5)" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1"/>
   <text x="30" y="377" font-size="11" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">4</text>
-  <text x="48" y="377" font-size="11" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">force exit when the server is UnHealthy or SGL_FORCE_SHUTDOWN is set</text>
+  <text x="48" y="377" font-size="11" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">force exit when the server is UnHealthy or SGLANG_FORCE_SHUTDOWN is set</text>
   <circle cx="30" cy="390" r="9" fill="var(--m-paper, #fafaf5)" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1"/>
   <text x="30" y="394" font-size="11" text-anchor="middle" fill="var(--m-rose-ink, #b0344d)">5</text>
   <text x="48" y="394" font-size="11" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">SIGTERM to the whole process group: scheduler_0 exits first with -15</text>

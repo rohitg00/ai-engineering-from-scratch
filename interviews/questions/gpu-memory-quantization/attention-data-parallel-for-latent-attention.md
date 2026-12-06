@@ -13,7 +13,7 @@ manuals: [sglang-101#s-tp-size-dp-size-and-attn-dp-size, sglang-101#s-kv-bytes-p
 practice: []
 cheatsheet: []
 related: []
-updated: 2026-11-03
+updated: 2026-12-05
 ---
 
 A teammate serves a model that uses latent attention (MLA) on eight GPUs with `--tp-size 8` and asks why the server holds so few KV tokens on 640 GB of memory. Explain how a tensor-parallel split treats that cache, what the attention-group mode changes, and what it changes without a flag of its own.
@@ -32,7 +32,7 @@ The model world is the set of GPUs that hold one copy of the model, and SGLang b
 
 Data parallelism with `--dp-size` means several complete copies of the model, each with its own requests and KV cache, behind a controller that sends each request to one copy, round robin by default. Attention data parallelism with `--attn-dp-size` means that inside one tensor group the attention layers run data parallel while the feed-forward or expert layers stay split across all GPUs; `--attn-dp-size 4` with `--tp-size 8` gives four attention groups of two GPUs each.
 
-Before v0.5.22 one flag carried both meanings: `--dp-size` counted copies unless `--enable-dp-attention` was set, when it counted attention groups. The change merged on 2026-09-30 gave the reason in one sentence: the flag meant two different things and every reader had to look at both flags to know which. At the pinned version `--dp-size 8 --enable-dp-attention` is rewritten to `--attn-dp-size 8 --dp-size 1` with a deprecation warning, `--dp-size 2 --attn-dp-size 4` raises an error because copies combined with attention groups are not supported, and a code comment says to remove the old flag after 2026-12-31. Many recipes on the web still use the old spelling.
+Before v0.5.22 one flag carried both meanings: `--dp-size` counted copies unless `--enable-dp-attention` was set, when it counted attention groups. The change merged on 2026-09-30 gave the reason in one sentence: the flag meant two different things and every reader had to look at both flags to know which. At v0.5.22 `--dp-size 8 --enable-dp-attention` was rewritten to `--attn-dp-size 8 --dp-size 1` with a deprecation warning, and `--dp-size 2 --attn-dp-size 4` raised an error because copies combined with attention groups were not supported. SGLang 1.0 removed `--enable-dp-attention`, so a launch that still passes it stops at startup with an error that names `--attn-dp-size`. Many recipes on the web still use the old spelling, so rewrite them before you run them.
 
 ### Why attention gets its own mode
 
@@ -53,13 +53,13 @@ Use tensor parallelism to make the model fit and nothing more. Add capacity with
 ## Follow-ups
 
 - **Level 3:** Why does the same server with a grouped-query dense model not need the attention groups? Expected: that model has several KV heads, so tensor parallelism splits the cache across ranks without copies, as long as there are at least as many KV heads as ranks; the copy problem exists only when the attention keeps one latent that cannot be split.
-- **Level 4:** A recipe from last year passes the old copy flag together with the attention flag. What happens at the pinned version, and what do you write instead? Expected: the server rewrites it to --attn-dp-size with --dp-size 1 and prints a deprecation warning, with the old flag due for removal after the end of 2026; write --attn-dp-size, and know that copies combined with attention groups raise an error.
+- **Level 4:** A recipe from last year passes the old copy flag together with the attention flag. What happens at the pinned version, and what do you write instead? Expected: at 1.0.0 the server stops at startup with an error that names the replacement, because 1.0 removed --enable-dp-attention; write --attn-dp-size, and know that copies combined with attention groups raise an error.
 - **Level 4:** A team tuned the first token with a chunk of 8192 and then turned on eight attention groups. Why did long prompts get slower? Expected: the chunk size is divided by the group count, so each group now prefills in chunks of 1024 and a long prompt takes more scheduler steps; the log prints the old and new values, and the admission ratio was also multiplied by 0.3.
 
 ## Wrong answers
 
 - "Eight GPUs give eight times the KV capacity." Under tensor parallelism with latent attention every rank stores the full cache, so eight GPUs hold eight copies and the capacity of one; attention data parallelism is what grows it with the groups.
-- "--dp-size 8 means eight attention groups." At the pinned version --dp-size counts model copies; attention groups are --attn-dp-size, and the old spelling with the extra flag is rewritten with a warning until it is removed.
+- "--dp-size 8 means eight attention groups." At the pinned version --dp-size counts model copies; attention groups are --attn-dp-size, and at 1.0.0 the old spelling with the extra flag stops the server at startup.
 - "Attention data parallelism only changes the attention layers." It also divides the chunked prefill size by the group count and multiplies the schedule conservativeness by 0.3, so the first token and admission both change.
 - "Use it on every model for more capacity." For a dense grouped-query model tensor parallelism already splits the cache without copies; the manual's position is attention groups equal to the tensor size for latent-attention expert models only.
 

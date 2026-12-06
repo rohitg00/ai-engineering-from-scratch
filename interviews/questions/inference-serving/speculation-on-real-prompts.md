@@ -20,7 +20,7 @@ A teammate benchmarked EAGLE-3 on Qwen/Qwen3-8B on one L4 with the random datase
 
 ## Short answer
 
-Two things, and the acceptance length hides both. On a 24 GB card the draft weights took pool space: the KV pool fell from 24,094 to 9,951 tokens, about 15 of the 640-token requests, so at 32 users most requests waited for a slot and the median first token went from 2,970 to 8,040 ms. The dataset also matters: at 32 users EAGLE-3 gave 1.6 times the output on GSM8K and code prompts and no more output on the random set or on ShareGPT, because the draft only pays when the GPU has idle time to spend on guesses.
+Two things, and the acceptance length hides both. On a 24 GB card the draft weights took pool space: the KV pool fell from 24,094 to 9,951 tokens, about 15 of the 640-token requests, so at 32 users most requests waited for a slot and the median first token went from 2,931 to 7,950 ms. The dataset also matters: at 32 users EAGLE-3 gave 1.6 times the output on GSM8K and code prompts and no more output on the random set or on ShareGPT, because the draft only pays when the GPU has idle time to spend on guesses.
 
 ## Full answer
 
@@ -30,16 +30,16 @@ The default server against the EAGLE-3 server with the `Tengyunw/qwen3_8b_eagle3
 
 | Concurrency | Default median TPOT | EAGLE-3 median TPOT | Default output tok/s | EAGLE-3 output tok/s |
 |---|---|---|---|---|
-| 1 | 60.16 ms | 25.61 ms | 13.42 | 31.81 |
-| 8 | 66.01 ms | 35.58 ms | 112.62 | 181.55 |
-| 32 | 96.18 ms | 43.82 ms | 270.11 | 269.42 |
-| 64 | 107.42 ms | 51.50 ms | 250.85 | 245.34 |
+| 1 | 60.16 ms | 26.53 ms | 13.62 | 31.97 |
+| 8 | 66.01 ms | 35.68 ms | 112.48 | 181.50 |
+| 32 | 96.04 ms | 44.17 ms | 271.17 | 271.43 |
+| 64 | 106.98 ms | 53.84 ms | 255.40 | 235.49 |
 
 The acceptance length was 2.73 to 2.74 tokens per step at every concurrency. Each token came out 1.6 to 2.3 times faster at every load. From concurrency 32 the server delivered no more tokens per second than the default.
 
 ### The pool explains the first half
 
-The startup log of the EAGLE-3 server shows the price of a draft on a small card. The target alone had a pool of 24,094 tokens. With the draft loaded, the pool held 9,951 tokens, about 15 requests of 640 tokens, and the draft took nearly 60 percent of the pool. With 15 requests in the pool, the rest waited for a slot. At concurrency 32 the median first token was 8,040 ms with EAGLE-3 and 2,970 ms without it.
+The startup log of the EAGLE-3 server shows the price of a draft on a small card. The target alone had a pool of 24,094 tokens. With the draft loaded, the pool held 9,951 tokens, about 15 requests of 640 tokens, and the draft took nearly 60 percent of the pool. With 15 requests in the pool, the rest waited for a slot. At concurrency 32 the median first token was 7,950 ms with EAGLE-3 and 2,931 ms without it.
 
 The same log line shows `max_running_requests=48`. The speculative handlers set that cap when you do not set it, with one warning that scrolls away before the first request. On the GB10, where the pool had room, the cap was the limit instead: at 64 users throughput was still higher with speculation, 276.32 against 235.38 tokens per second, but the median first token was 7,772 ms against 557 ms, because 16 requests waited behind the 48.
 

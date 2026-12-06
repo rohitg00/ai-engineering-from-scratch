@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-labelledby="fig-4-4c-title fig-4-4c-desc" font-family="JetBrains Mono, ui-monospace, monospace">
   <title id="fig-4-4c-title">On a 24 GB card each token got faster, but the server did not</title>
-  <desc id="fig-4-4c-desc">Two ratios for Qwen3-8B with EAGLE-3 against the BF16 default on one NVIDIA L4, three seeds per point. Time per output token stays about two times shorter at every concurrency. Output throughput is 2.37 times higher at concurrency 1 and falls to 1.00 at 32 and 0.98 at 64, because the KV pool shrank from 24,094 to 9,951 tokens.</desc>
+  <desc id="fig-4-4c-desc">Two ratios for Qwen3-8B with EAGLE-3 against the BF16 default on one NVIDIA L4, three seeds per point. Time per output token stays about two times shorter at every concurrency. Output throughput is 2.35 times higher at concurrency 1 and falls to 1.00 at 32 and 0.92 at 64, because the KV pool shrank from 24,094 to 9,951 tokens.</desc>
   <line x1="66" y1="286" x2="606" y2="286" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1" stroke-opacity="0.25"/>
   <text x="60" y="290" font-size="11" text-anchor="end" fill="var(--m-ink-soft, #4a4a4a)">x0</text>
   <line x1="66" y1="212" x2="606" y2="212" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1" stroke-opacity="0.25"/>
@@ -29,25 +29,25 @@
   <text x="66" y="52" font-size="11.5" class="m-serif" fill="var(--m-ink-soft, #4a4a4a)">ratio</text>
   <line x1="66" y1="212" x2="606" y2="212" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="5 4"/>
   <text x="602" y="228" font-size="11" text-anchor="end" class="m-serif" fill="var(--m-rose-ink, #b0344d)">no gain</text>
-  <path d="M66.0 112.2 L156.0 118.5 L246.0 128.5 L336.0 148.7 L426.0 167.0 L516.0 123.6 L606.0 131.6" fill="none" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="66" cy="112.17" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
-  <circle cx="156" cy="118.47" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
-  <circle cx="246" cy="128.45" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
-  <circle cx="336" cy="148.71" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
-  <circle cx="426" cy="166.98" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
-  <circle cx="516" cy="123.58" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
-  <circle cx="606" cy="131.65" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
-  <path d="M66.0 110.6 L156.0 158.2 L246.0 172.8 L336.0 166.7 L426.0 191.8 L516.0 212.2 L606.0 213.6" fill="none" stroke="var(--m-teal-ink, #18696a)" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="66" cy="110.59" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
-  <circle cx="156" cy="158.18" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
-  <circle cx="246" cy="172.75" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
-  <circle cx="336" cy="166.71" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
-  <circle cx="426" cy="191.82" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
-  <circle cx="516" cy="212.19" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
-  <circle cx="606" cy="213.63" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
-  <text x="72" y="102.59" font-size="11" class="m-serif" fill="var(--m-teal-ink, #18696a)">x2.37</text>
-  <text x="512" y="202.19" font-size="11" text-anchor="end" class="m-serif" fill="var(--m-teal-ink, #18696a)">x1.00</text>
-  <text x="602" y="203.63" font-size="11" text-anchor="end" class="m-serif" fill="var(--m-teal-ink, #18696a)">x0.98</text>
+  <path d="M66.0 118.2 L156.0 120.2 L246.0 128.3 L336.0 149.1 L426.0 169.2 L516.0 125.1 L606.0 139.0" fill="none" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="66" cy="118.2" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <circle cx="156" cy="120.21" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <circle cx="246" cy="128.32" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <circle cx="336" cy="149.1" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <circle cx="426" cy="169.24" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <circle cx="516" cy="125.1" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <circle cx="606" cy="138.96" r="2.8" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <path d="M66.0 112.3 L156.0 159.1 L246.0 179.6 L336.0 166.6 L426.0 191.8 L516.0 211.9 L606.0 217.8" fill="none" stroke="var(--m-teal-ink, #18696a)" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="66" cy="112.3" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
+  <circle cx="156" cy="159.13" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
+  <circle cx="246" cy="179.62" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
+  <circle cx="336" cy="166.59" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
+  <circle cx="426" cy="191.76" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
+  <circle cx="516" cy="211.93" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
+  <circle cx="606" cy="217.77" r="2.8" fill="var(--m-teal-ink, #18696a)"/>
+  <text x="72" y="104.3" font-size="11" class="m-serif" fill="var(--m-teal-ink, #18696a)">x2.35</text>
+  <text x="512" y="201.93" font-size="11" text-anchor="end" class="m-serif" fill="var(--m-teal-ink, #18696a)">x1.00</text>
+  <text x="602" y="207.77" font-size="11" text-anchor="end" class="m-serif" fill="var(--m-teal-ink, #18696a)">x0.92</text>
   <path d="M66 18 H84" fill="none" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="2" stroke-linejoin="round"/>
   <text x="90" y="22" font-size="11" fill="var(--m-violet-ink, #5b4fa3)">time per token, default over EAGLE-3</text>
   <path d="M345.6 18 H363.6" fill="none" stroke="var(--m-teal-ink, #18696a)" stroke-width="2" stroke-linejoin="round"/>

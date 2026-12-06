@@ -1,6 +1,6 @@
 title: how the manual reads the failed start
 source: manuals/sglang-101/sections/2-2-the-scheduler-loop-and-schedule-policy.md
-lines: 156-156
+lines: 162-162
 lang: text
 note: One paragraph. The real error is not the last line of the log.
 ---

@@ -1,6 +1,6 @@
 title: how the default load balancing method filled the small copy
 source: manuals/sglang-101/sections/6-1-tp-size-dp-size-and-attn-dp-size.md
-lines: 137-139
+lines: 155-157
 lang: text
 note: Read how many requests sat on the small copy at a concurrency of 64.
 ---

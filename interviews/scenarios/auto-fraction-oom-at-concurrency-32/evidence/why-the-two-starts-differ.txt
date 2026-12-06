@@ -1,6 +1,6 @@
 title: why the two starts sized the pool differently
 source: manuals/sglang-101/sections/3-2-mem-fraction-static-and-startup-sizing.md
-lines: 26-26
+lines: 28-28
 lang: text
 note: One paragraph from the manual.
 ---

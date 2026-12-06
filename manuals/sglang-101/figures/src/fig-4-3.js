@@ -4,7 +4,7 @@ const { figure } = require('../../../_shared/figkit.js');
 
 module.exports = figure('fig-4-3', {
   height: 456,
-  title: 'The default attention backend at v0.5.22',
+  title: 'The default attention backend at 1.0',
   desc: 'A decision tree. The model attention type splits into MHA on the left and MLA on the right. For MHA: Hopper with CUDA 12.3 gives fa3 because of issue 17411, Blackwell SM100 gives trtllm_mha or fa4 for unequal K and V widths, AMD gives aiter, Apple MPS gives torch_native, and any other GPU gives flashinfer, or triton when the model has attention sinks. For MLA: Hopper gives fa3, Blackwell gives flashinfer, which DeepSeek V3 overrides to trtllm_mla, AMD gives aiter for 16 or 128 KV heads, and others give triton.',
 }, f => {
   const root = f.box({ x: 180, y: 20, w: 280, h: 46, hue: 'blue', title: 'get_default_attn_backend', sub: 'no --attention-backend given' });
