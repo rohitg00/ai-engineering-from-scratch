@@ -71,7 +71,9 @@ curl -s -X POST http://127.0.0.1:30000/release_memory_occupation \
   -d '{"tags": ["kv_cache"]}'
 ```
 
-**Memory release:** `POST /release_memory_occupation` frees GPU memory by tag, and `POST /resume_memory_occupation` gives it back. The server needs `--enable-memory-saver`, which is off by default. The tags are `kv_cache`, `weights`, and `cuda_graph`. The docs list only the first two, and the code accepts all three, so the code wins. The memory saver frees physical memory but keeps the virtual addresses, so captured CUDA graphs stay valid without a new capture. The call asserts that the server is idle, so pause generation first.
+**Memory release:** `POST /release_memory_occupation` frees GPU memory by tag, and `POST /resume_memory_occupation` gives it back. The server needs `--enable-memory-saver`, which is off by default. The tags are `kv_cache`, `weights`, and `cuda_graph`. The docs list only the first two, and the code accepts all three, so the code wins. The memory saver frees physical memory but keeps the virtual addresses, so captured CUDA graphs stay valid without a new capture.
+
+At 1.0.0 the release call frees nothing while a request runs or waits, and it returns `success: false` with a message {{code}}. A server paused in `retract` mode counts as idle, because its retracted requests wait for the resume. With `abort` mode, the requests end instead. Check `success` in the response before you load new weights.
 
 **Pause and resume:** `POST /pause_generation` takes a mode. SGLang's default is `abort`, which ends every running request. Miles uses `retract` by default, which puts running requests back in the waiting queue so they prefill again after the update. A third mode, `in_place`, keeps their KV cache from the old weights.
 
