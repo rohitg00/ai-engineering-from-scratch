@@ -6,7 +6,7 @@ The kit targets SGLang 1.0.0. The L4 profile was recorded again on SGLang 1.0.0 
 
 ### The 1.0 L4 rerun
 
-- Host: two NVIDIA L4, driver 615.71.09, no CUDA toolkit. `sglang==1.0.0`, `sgl-router==0.1.0`, `flashinfer-jit-cache==0.7.4+cu130` with `flashinfer-jit-cache-sm89`, from `https://flashinfer.ai/whl/cu130`.
+- Host: two NVIDIA L4, driver 615.71.09, no CUDA toolkit. `sglang==1.0.0`, `sgl-router==0.1.0`, `flashinfer-jit-cache==0.7.4+cu130` with `flashinfer-jit-cache-sm89`, from `https://flashinfer.ai/whl/cu130`, and `mooncake-transfer-engine-cuda13==0.3.14` for the `pd` configs, with `LD_LIBRARY_PATH` set to the `lib64` folder of `CUDA_HOME`.
 - Toolchain: `C_INCLUDE_PATH` at the headers of a `uv` Python 3.12 build, `CUDA_HOME` at a folder with `bin`, `include` and `nvvm` linked from `nvidia/cu13` in site-packages and a `lib64` folder with `libcudart.so`. `HF_HUB_OFFLINE=1` and `SGLANG_KIT_DATASET` pointed at the local ShareGPT file.
 - Sweeps used `--cool 72`, as the 0.5.22 runs did. One-card configurations ran on both cards at once, on ports 30000 and 31000. The two-card configurations ran alone afterwards.
 - `gpu/run.py` on the `l4` profile records `server-eagle3-no-env.log` as a normal start, because the L4 draft declares the same context as its target.
@@ -145,6 +145,7 @@ What each run needs:
 
 - `dp2`, `dp2-tokens`, `tp2`, `moe-tp2`, `pd`, and `pd-swap` need two GPUs in `CUDA_VISIBLE_DEVICES`. On our L4 node the second GPU was shared during the 0.5.22 runs and free during the 1.0 runs, so book it first.
 - Every `vllm` config needs vLLM in its own environment, named by `VLLM_BIN`. The `vllm-lock-*` configs also need `SWEEP_LOCK_CLOCK`.
+- The `pd` configs need Mooncake in the same environment: `mooncake-transfer-engine-cuda13`, 0.3.14 in our 1.0 runs, and `libcudart.so.13` on `LD_LIBRARY_PATH`. On our L4 host that was the `lib64` folder of the `CUDA_HOME` above.
 - The `pd` configs need the `sgl-router` command. They route with its default policy, so the servers start without `--kv-events-config`. A router with `--policy cache_aware` needs that flag on every server, or it logs `kv-events: worker is not publishing; cache-aware routing disabled for this worker` and routes by load.
 - `sgl-router` keeps its port and answers for 30 s after SIGTERM, its default `--shutdown-drain-secs`. A new router on that port fails with `Address already in use` in that time. So `sweep.py` waits up to 90 s for each port to be free before it starts a server or a router.
 

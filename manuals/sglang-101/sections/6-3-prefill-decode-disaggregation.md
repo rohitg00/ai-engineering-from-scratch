@@ -14,6 +14,8 @@ When you finish this section, you can explain how SGLang moves a request's KV ca
 
 The SGLang docs give two reasons for the split {{docs}}. Prefill batches interrupt decode batches. With attention data parallelism, one group can prefill while another decodes, so the decoding group waits for the slowest group in each step. Separate servers remove both kinds of waiting. Each pool can also use its own parallel layout, for example a wide TP for prefill and attention data parallelism for decode.
 
+The KV transfer needs Mooncake, which `pip install sglang==1.0.0` does not install. Install the CUDA 13 build, `mooncake-transfer-engine-cuda13`, in the same environment. We used 0.3.14. On a host with no CUDA toolkit, also put the folder that holds `libcudart.so.13` on `LD_LIBRARY_PATH`.
+
 At 1.0, the smallest split is two servers and the router, on two GPUs. Each of the three commands runs until you stop it, so start each one in its own terminal. The GPU indices assume that GPUs 0 and 1 exist:
 
 ```bash
