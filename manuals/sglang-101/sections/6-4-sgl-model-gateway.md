@@ -6,6 +6,8 @@ You start a second server to double capacity. Throughput rises, but time to firs
 
 When you finish this section, you can explain how `sgl-router` picks a server for each request. You can also choose a routing policy for your traffic and check that the router keeps your hit rate.
 
+**Measured on SGLang 1.0.0.** The router observations in this section come from our L4 run with SGLang 1.0.0 and `sgl-router` 0.1.0.
+
 ## Two places where requests get routed
 
 SGLang routes requests in two places, with different defaults.
@@ -112,4 +114,4 @@ Compare `sglang:cache_hit_rate` on every server before and after you change the 
 - Benchmark and pin the router and the engine together.
 ```
 
-Sources: sgl-router/src/config/cli.rs, sgl-router/src/config/types.rs, sgl-router/src/config/gateway_flags.rs, sgl-router/src/discovery/static_urls.rs, sgl-router/Cargo.toml, sgl-router/README.md and sgl-router/EXAMPLES.md, python/sglang/srt/arg_groups/fields/observability.py (kv_events_config), python/sglang/srt/arg_groups/serving_hook.py (handle_load_balance_method), and python/sglang/srt/managers/data_parallel_controller.py, all at v1.0.0; the SGLang v1.0.0 release notes (sgl-router replaces sgl-model-gateway); sgl-model-gateway/src/main.rs and sgl-model-gateway/src/policies/cache_aware.rs at v0.5.22 for the gateway and figure 6.4. Pull request #14312, issues #22095 and #10608. Jarvislabs, "Managed Endpoints", 2026-08-26. LMSYS, "SGLang v0.4", 2024-12-04.
+Sources: capture/gpu/out-l4/smoke-1.0/router.txt, sgl-router/src/config/cli.rs, sgl-router/src/config/types.rs, sgl-router/src/config/gateway_flags.rs, sgl-router/src/discovery/static_urls.rs, sgl-router/Cargo.toml, sgl-router/README.md and sgl-router/EXAMPLES.md, python/sglang/srt/arg_groups/fields/observability.py (kv_events_config), python/sglang/srt/arg_groups/serving_hook.py (handle_load_balance_method), and python/sglang/srt/managers/data_parallel_controller.py, all at v1.0.0; the SGLang v1.0.0 release notes (sgl-router replaces sgl-model-gateway); sgl-model-gateway/src/main.rs and sgl-model-gateway/src/policies/cache_aware.rs at v0.5.22 for the gateway and figure 6.4. Pull request #14312, issues #22095 and #10608. Jarvislabs, "Managed Endpoints", 2026-08-26. LMSYS, "SGLang v0.4", 2024-12-04.

@@ -1,0 +1,41 @@
+### server A: no --admin-api-key
+READY 38.496534580 s (health 200)
+POST /pause_generation -> HTTP 403 {"error":"This endpoint requires admin API key, but this server was started without one (admin-api-key). Restart with --admin-api-key to enable."}
+POST /continue_generation -> HTTP 403 {"error":"This endpoint requires admin API key, but this server was started without one (admin-api-key). Restart with --admin-api-key to enable."}
+POST /release_memory_occupation -> HTTP 403 {"error":"This endpoint requires admin API key, but this server was started without one (admin-api-key). Restart with --admin-api-key to enable."}
+POST /resume_memory_occupation -> HTTP 403 {"error":"This endpoint requires admin API key, but this server was started without one (admin-api-key). Restart with --admin-api-key to enable."}
+POST /update_weights_from_disk -> HTTP 403 {"error":"This endpoint requires admin API key, but this server was started without one (admin-api-key). Restart with --admin-api-key to enable."}
+POST /update_weight_version -> HTTP 403 {"error":"This endpoint requires admin API key, but this server was started without one (admin-api-key). Restart with --admin-api-key to enable."}
+POST /flush_cache -> HTTP 200 Cache flushed. Please check backend logs for more details. (When there are running or waiting requests, the operation will not be performed.) 
+POST /generate -> HTTP 200
+stopped c3-nokey
+### server B: --admin-api-key <random, 24 chars>
+READY 38.563317672 s (health 200)
+## B1: no Authorization header
+POST /pause_generation -> HTTP 401 {"error":"Unauthorized"}
+POST /continue_generation -> HTTP 401 {"error":"Unauthorized"}
+POST /release_memory_occupation -> HTTP 401 {"error":"Unauthorized"}
+POST /resume_memory_occupation -> HTTP 401 {"error":"Unauthorized"}
+POST /update_weights_from_disk -> HTTP 401 {"error":"Unauthorized"}
+POST /update_weight_version -> HTTP 401 {"error":"Unauthorized"}
+POST /flush_cache -> HTTP 401 {"error":"Unauthorized"}
+POST /generate -> HTTP 200
+## B2: Authorization: Bearer <wrong key>
+POST /pause_generation -> HTTP 401 {"error":"Unauthorized"}
+POST /continue_generation -> HTTP 401 {"error":"Unauthorized"}
+POST /release_memory_occupation -> HTTP 401 {"error":"Unauthorized"}
+POST /resume_memory_occupation -> HTTP 401 {"error":"Unauthorized"}
+POST /update_weights_from_disk -> HTTP 401 {"error":"Unauthorized"}
+POST /update_weight_version -> HTTP 401 {"error":"Unauthorized"}
+POST /flush_cache -> HTTP 401 {"error":"Unauthorized"}
+POST /generate -> HTTP 200
+## B3: Authorization: Bearer <admin key>
+POST /pause_generation -> HTTP 200 {"message":"Generation paused successfully.","status":"ok"}
+POST /continue_generation -> HTTP 200 {"message":"Generation continued successfully.","status":"ok"}
+POST /release_memory_occupation -> HTTP 200 null
+POST /resume_memory_occupation -> HTTP 200 null
+POST /update_weights_from_disk -> HTTP 200 {"success":true,"message":"Succeeded to update model weights.","num_paused_requests":0}
+POST /update_weight_version -> HTTP 200 {"success":true,"message":"Weight version updated to smoke-v2","new_version":"smoke-v2"}
+POST /flush_cache -> HTTP 200 Cache flushed. Please check backend logs for more details. (When there are running or waiting requests, the operation will not be performed.) 
+POST /generate -> HTTP 200
+stopped c3-key
