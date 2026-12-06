@@ -38,6 +38,9 @@ import sys
 import tokenize
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lib import script_spans
+
 SUBJECT_RE = re.compile(r"^(feat|fix|docs|chore|refactor|test|perf|ci|build|style|revert)(\([^()\s]+\))?!?: \S")
 MAX_SUBJECT = 72
 CI_OWNED = {"site/data.js"}
@@ -51,9 +54,6 @@ DIRECTIVE_RE = re.compile(r"^(#|//|/\*)\s*(noqa|type:|pragma|pylint:|eslint|@ts-
 ENCODING_RE = re.compile(r"^#.*coding[:=]")
 HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,\d+)? @@")
 BASELINE = "scripts/audit_lessons_baseline.json"
-REGEX_AFTER = set("(,=:[!&|?{};+-*%<>~^")
-REGEX_KEYWORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await", "instanceof"}
-WORD_RE = re.compile(r"[A-Za-z0-9_$]+")
 
 
 def subject_problem(subject: str) -> str | None:
@@ -82,7 +82,7 @@ def generated_blocks(text: str) -> dict[str, str]:
 
 def generated_block_problems(path: str, old: str, new: str) -> list[str]:
     before, after = generated_blocks(old), generated_blocks(new)
-    changed = sorted(name for name in before.keys() & after.keys() if before[name] != after[name])
+    changed = sorted(name for name in after if before.get(name) != after[name])
     return [f"{path}: {name} block is build output; restore it with git checkout" for name in changed]
 
 
@@ -114,91 +114,14 @@ def python_comments(text: str) -> dict[int, str]:
     return {token.start[0]: token.string for token in tokens if token.type == tokenize.COMMENT}
 
 
-def skip_quoted(text: str, i: int, quote: str) -> int:
-    i += 1
-    while i < len(text) and text[i] != quote and text[i] != "\n":
-        i += 2 if text[i] == "\\" else 1
-    return i + 1
-
-
-def skip_regex(text: str, i: int) -> int:
-    i, in_class = i + 1, False
-    while i < len(text) and text[i] != "\n":
-        char = text[i]
-        if char == "\\":
-            i += 2
-            continue
-        if char == "[":
-            in_class = True
-        elif char == "]":
-            in_class = False
-        elif char == "/" and not in_class:
-            i += 1
-            break
-        i += 1
-    while i < len(text) and (text[i].isalnum() or text[i] == "_"):
-        i += 1
-    return i
-
-
-def skip_template(text: str, i: int) -> tuple[int, bool]:
-    while i < len(text):
-        char = text[i]
-        if char == "\\":
-            i += 2
-        elif char == "`":
-            return i + 1, False
-        elif text.startswith("${", i):
-            return i + 2, True
-        else:
-            i += 1
-    return i, False
-
-
 def script_comments(text: str) -> dict[int, str]:
     starts = [0] + [m.end() for m in re.finditer("\n", text)]
     comments: dict[int, str] = {}
-
-    def note(begin: int, end: int) -> None:
-        first = bisect.bisect_right(starts, begin)
-        for offset, part in enumerate(text[begin:end].split("\n")):
-            comments.setdefault(first + offset, part.strip())
-
-    depths: list[int] = []
-    prev, i = "", 0
-    while i < len(text):
-        char = text[i]
-        if char.isspace():
-            i += 1
-        elif text.startswith("//", i):
-            end = text.find("\n", i)
-            end = len(text) if end < 0 else end
-            note(i, end)
-            i = end
-        elif text.startswith("/*", i):
-            end = text.find("*/", i + 2)
-            end = len(text) if end < 0 else end + 2
-            note(i, end)
-            i = end
-        elif char in "'\"":
-            i, prev = skip_quoted(text, i, char), "x"
-        elif char == "`" or (char == "}" and depths and depths[-1] == 0):
-            if char == "}":
-                depths.pop()
-            i, opened = skip_template(text, i + 1)
-            if opened:
-                depths.append(0)
-            prev = "("
-        elif char == "/" and (not prev or prev in REGEX_AFTER or prev in REGEX_KEYWORDS):
-            i, prev = skip_regex(text, i), "x"
-        elif match := WORD_RE.match(text, i):
-            i, prev = match.end(), match.group()
-        else:
-            if depths and char == "{":
-                depths[-1] += 1
-            elif depths and char == "}":
-                depths[-1] -= 1
-            i, prev = i + 1, char
+    for kind, begin, end in script_spans(text):
+        if kind == "comment":
+            first = bisect.bisect_right(starts, begin)
+            for offset, part in enumerate(text[begin:end].split("\n")):
+                comments.setdefault(first + offset, part.strip())
     return comments
 
 

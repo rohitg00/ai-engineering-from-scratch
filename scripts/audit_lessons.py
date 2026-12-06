@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Iterable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lib import parse_frontmatter
+from _lib import parse_frontmatter, script_spans
 
 ROOT = Path(__file__).resolve().parent.parent
 PHASES_DIR = ROOT / "phases"
@@ -60,7 +60,6 @@ HEADING_EMOJI_RE = re.compile("^#+ .*[\U0001f300-\U0001faff\u2600-\u27bf]", re.M
 SHELL_TAGS = {"bash", "sh", "shell", "zsh"}
 FENCE_RE = re.compile(r"^(`{3,}|~{3,})(.*)$")
 MIN_TESTS = 5
-TEST_DEF_RE = re.compile(r"^\s*(?:async\s+)?def\s+test_\w+\s*\(", re.MULTILINE)
 TS_IMPORT_RE = re.compile(r"""^\s*(?:import|export)\s+(?:[^'";]*?\s+from\s+)?['"]([^'"]+)['"]|\b(?:require|import)\(\s*['"]([^'"]+)['"]\s*\)""", re.MULTILINE)
 JL_IMPORT_RE = re.compile(r"^\s*(?:using|import)\s+([\w., \t]+)", re.MULTILINE)
 PYTHON_ALLOWED = {"numpy", "torch", "h5py", "zstandard", "safetensors", "__future__"} | set(sys.stdlib_module_names)
@@ -296,7 +295,7 @@ def check_doc_markup(audit: Audit, lesson: Path, text: str) -> None:
             if not tag:
                 audit.add("L017", lesson, doc, f"code fence at line {number} has no language tag")
             continue
-        if fence is not None and stripped.startswith(fence) and not stripped[len(fence):].strip():
+        if fence is not None and marker and marker.group(1)[0] == fence[0] and len(marker.group(1)) >= len(fence) and not marker.group(2).strip():
             fence = None
             continue
         if fence is not None and tag in SHELL_TAGS and line.startswith("$ "):
@@ -310,6 +309,24 @@ def check_doc_markup(audit: Audit, lesson: Path, text: str) -> None:
     for other in sorted((lesson / "docs").glob("*.md")):
         if other.name != "en.md":
             audit.add("L023", lesson, other, "translations live on the translations branch, not next to docs/en.md")
+
+
+def count_tests(path: Path) -> int:
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
+    except SyntaxError:
+        return 0
+    return sum(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_") for node in ast.walk(tree))
+
+
+def mask_script(text: str) -> str:
+    masked = list(text)
+    for kind, begin, end in script_spans(text):
+        inner = range(begin + 1, end - 1) if kind == "string" else range(begin, end)
+        for i in inner:
+            if i < len(masked) and masked[i] != "\n":
+                masked[i] = "x" if kind == "string" else " "
+    return "".join(masked)
 
 
 def imported_modules(path: Path) -> set[str]:
@@ -326,8 +343,9 @@ def imported_modules(path: Path) -> set[str]:
             elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
                 found.add(node.module.split(".")[0])
     elif path.suffix == ".ts":
-        for first, second in TS_IMPORT_RE.findall(text):
-            spec = first or second
+        for match in TS_IMPORT_RE.finditer(mask_script(text)):
+            group = 1 if match.group(1) else 2
+            spec = text[match.start(group):match.end(group)]
             if spec.startswith((".", "/", "node:")):
                 continue
             parts = spec.split("/")
@@ -346,7 +364,7 @@ def check_code_contract(audit: Audit, lesson: Path, mains: set[str]) -> None:
         return
     if "Python" in mains:
         tests = code / "tests"
-        count = sum(len(TEST_DEF_RE.findall(p.read_text(encoding="utf-8", errors="replace"))) for p in tests.rglob("test*.py")) if tests.is_dir() else 0
+        count = sum(count_tests(p) for p in tests.rglob("test*.py")) if tests.is_dir() else 0
         if count < MIN_TESTS:
             audit.add("L021", lesson, tests, f"Python lesson needs {MIN_TESTS}+ tests in code/tests (found {count})")
     entries = list(code.rglob("*"))

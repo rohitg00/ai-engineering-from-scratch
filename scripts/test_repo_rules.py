@@ -57,6 +57,8 @@ class PullRequestHygiene(unittest.TestCase):
         self.assertEqual(check_pr_hygiene.generated_block_problems("site/catalog.html", old, old.replace("<p>x", "<p>y")), [])
         stats = "<!-- STATS:START (generated) -->\n<b>{}</b> readers\n<!-- STATS:END -->\n"
         self.assertEqual(len(check_pr_hygiene.generated_block_problems("README.md", stats.format(1), stats.format(2))), 1)
+        self.assertEqual(len(check_pr_hygiene.generated_block_problems("site/catalog.html", "<p>x</p>\n", old)), 1)
+        self.assertEqual(check_pr_hygiene.generated_block_problems("site/catalog.html", old, "<p>x</p>\n"), [])
 
     def test_deploy_injected_agent_markup_fails(self):
         added = {7: '  <meta name="agent:method" content="GET">', 9: "<body><div data-agent-directive>"}
@@ -255,6 +257,32 @@ class LessonContract(unittest.TestCase):
         audit_lessons.BASELINE_PATH.write_text(json.dumps({"L011": [lesson], "L021": [lesson]}), encoding="utf-8")
         self.assertEqual(audit_lessons.main(["--write-baseline"]), 0)
         self.assertEqual(json.loads(audit_lessons.BASELINE_PATH.read_text(encoding="utf-8")), {"L011": [lesson]})
+
+    def test_closing_fence_matches_its_opener(self):
+        doc = GOOD_DOC.replace("```python\nprint(1)\n```", "````python\n```\nprint(1)\n~~~~\n`````")
+        (self.lesson / "docs" / "en.md").write_text(doc, encoding="utf-8")
+        self.assertEqual(self.rules(), [])
+        (self.lesson / "docs" / "en.md").write_text(doc.replace("`````", "```"), encoding="utf-8")
+        self.assertEqual(self.rules(), ["L017"])
+
+    def test_only_real_test_functions_count(self):
+        fake = "".join(f"    def test_{i}(self):\n        pass\n" for i in range(4))
+        source = f'import unittest\nDOC = """\ndef test_fake():\n    pass\n"""\nclass T(unittest.TestCase):\n{fake}'
+        (self.lesson / "code" / "tests" / "test_main.py").write_text(source, encoding="utf-8")
+        self.assertEqual(self.rules(), ["L021"])
+
+    def test_imports_in_strings_and_comments_are_ignored(self):
+        source = (
+            "// import a from 'express';\n"
+            "/* require('lodash') */\n"
+            "const s = \"import b from 'axios'\";\n"
+            "const t = `\nimport c from 'react';\n`;\n"
+            "import { z } from 'zod';\n"
+        )
+        (self.lesson / "code" / "main.ts").write_text(source, encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(self.lesson / "code" / "main.ts"), {"zod"})
+        (self.lesson / "code" / "main.ts").write_text(source + "const e = require('express');\n", encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(self.lesson / "code" / "main.ts"), {"zod", "express"})
 
     def test_multiline_ts_imports_hit_the_allowlist(self):
         (self.lesson / "code" / "main.ts").write_text("import {\n  Router,\n  json,\n} from 'express';\nexport {\n  z\n} from \"zod\";\n", encoding="utf-8")
