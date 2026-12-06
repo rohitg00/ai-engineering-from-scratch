@@ -1,35 +1,35 @@
 [
   {
     "question": "What is overfitting in neural networks?",
-    "options": ["The model is too small to learn the data", "The model trains too slowly", "The model memorizes training data instead of learning generalizable patterns, showing a large gap between train and test accuracy", "The loss function is wrong"],
+    "options": ["The model is too small to learn the data, so both train and test accuracy stay low for long", "The model trains too slowly because the gradients vanish before reaching the first layers", "The model memorizes training data rather than general patterns, so train accuracy far exceeds test", "The loss function is wrong for the task, so the train and test accuracy both fail to improve"],
     "correct": 2,
     "explanation": "Overfitting occurs when a model achieves high training accuracy but poor test accuracy. It has memorized the training data's noise rather than learning the underlying patterns.",
     "stage": "pre"
   },
   {
     "question": "How does dropout regularize a neural network?",
-    "options": ["It removes the worst-performing neurons permanently", "It reduces the learning rate", "It randomly zeroes neurons during training, forcing the network to learn redundant representations", "It removes outliers from the training data"],
+    "options": ["It removes the worst-performing neurons permanently after every epoch of training", "It reduces the learning rate whenever the validation loss stops improving", "It randomly zeroes neurons in training, forcing redundant representations", "It removes outliers from the training data using a per-batch distance threshold"],
     "correct": 2,
     "explanation": "During each forward pass, dropout randomly sets neuron outputs to zero with probability p. This prevents co-adaptation (neurons relying on specific others) and is equivalent to training an ensemble of 2^N subnetworks.",
     "stage": "pre"
   },
   {
     "question": "Why do transformers use LayerNorm instead of BatchNorm?",
-    "options": ["BatchNorm causes gradient explosion", "LayerNorm was invented more recently", "LayerNorm is faster to compute", "LayerNorm normalizes across features per sample (batch-independent), which works with variable sequence lengths and small batch sizes"],
+    "options": ["BatchNorm causes gradient explosion once sequences grow past a few hundred tokens in a batch", "LayerNorm was invented more recently, so transformer papers adopted it as the newest option", "LayerNorm is faster to compute because it avoids the per-batch square root BatchNorm needs", "LayerNorm normalizes per sample across features, so it is batch-independent and fits variable lengths"],
     "correct": 3,
     "explanation": "BatchNorm depends on batch statistics, which are noisy with small batches and meaningless with batch size 1 (common during generation). LayerNorm normalizes across features within each sample, independent of batch size.",
     "stage": "post"
   },
   {
     "question": "What is the key difference between RMSNorm and LayerNorm?",
-    "options": ["RMSNorm uses batch statistics", "RMSNorm only works on CNNs", "RMSNorm skips the mean subtraction, only dividing by the root mean square, giving ~10% speedup with equal accuracy", "RMSNorm adds learnable parameters"],
+    "options": ["RMSNorm uses batch statistics instead of per-sample ones, so it needs large batches", "RMSNorm only works on CNNs, because it relies on channel-wise spatial pooling", "RMSNorm skips mean subtraction, dividing by the root mean square for ~10% speedup", "RMSNorm adds learnable parameters for both the mean shift and the variance scale"],
     "correct": 2,
     "explanation": "RMSNorm removes the mean subtraction step from LayerNorm, which contributes little to accuracy but adds computation. LLaMA, Mistral, and most modern LLMs use RMSNorm for this efficiency gain.",
     "stage": "post"
   },
   {
     "question": "Why is it critical to call model.eval() before running inference in PyTorch?",
-    "options": ["It speeds up computation", "It enables gradient computation", "It disables dropout and switches BatchNorm to use running statistics instead of batch statistics, giving deterministic outputs", "It frees GPU memory"],
+    "options": ["It speeds up computation by fusing layers and caching every activation for later reuse", "It enables gradient computation for every parameter so that inference outputs stay stable", "It disables dropout and makes BatchNorm use running statistics, giving deterministic outputs", "It frees GPU memory by deleting the optimizer state and the cached gradient buffers of each layer"],
     "correct": 2,
     "explanation": "Without model.eval(), dropout randomly zeroes neurons during inference (causing random output variation) and BatchNorm uses current-batch statistics instead of the stable running averages accumulated during training.",
     "stage": "post"

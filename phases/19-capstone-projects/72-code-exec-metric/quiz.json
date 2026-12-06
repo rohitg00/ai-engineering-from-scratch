@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "Why does the runner spawn a fresh Python subprocess per candidate rather than calling exec inline?",
       "options": [
-        "It avoids polluting builtins",
-        "exec is deprecated in modern Python",
-        "It is faster than exec",
+        "It avoids polluting builtins, since exec permanently rewrites them for later test runs",
+        "exec is deprecated in modern Python and will be removed in the next minor release",
+        "It is faster than exec because a fresh interpreter skips the compile step for each candidate",
         "It isolates timeouts, output overruns, and dangerous imports from the host eval process"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why is wall-clock timeout the load-bearing control rather than the import denylist?",
       "options": [
-        "Imports cannot be denied in Python",
-        "subprocess.run does not support denylists",
+        "Imports cannot be denied in Python unless the interpreter is recompiled with a custom import hook",
+        "subprocess.run does not support denylists of modules for the child process at any level",
         "Most failures are infinite loops, and a determined adversary can bypass any in-process denylist",
-        "Wall-clock is checked at compile time"
+        "Wall-clock is checked at compile time, so slow candidates are rejected before they run"
       ],
       "correct": 2,
       "explanation": "Denylists catch lazy code, timeouts catch infinite loops. The denylist is a backstop, the timeout is the floor."
@@ -56,8 +56,8 @@
       "options": [
         "One, because the sample must contain at least one passing solution",
         "c / n, the empirical pass rate",
-        "Zero, because the sample is undefined",
-        "Raises ValueError"
+        "Zero, because the sample is undefined once fewer than k solutions fail",
+        "Raises ValueError, since k cannot exceed the number of failing samples"
       ],
       "correct": 0,
       "explanation": "If there are fewer fails than the sample size, every sample of size k necessarily includes at least one pass, so the probability is 1."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "How does the runner surface an output overflow, and why is the cap 256 KB?",
       "options": [
-        "Stderr only; size matches the OS pipe default",
-        "The score value, expressed as a percentage with two decimals",
-        "Stdout from the subprocess is streamed; once the 256 KB running total is crossed the child is killed and the task is recorded as exit_code=error with detail \"output overflow\"",
-        "The candidate source size, capped so generated code stays small"
+        "Stderr only, captured after the child exits and truncated; the 256 KB size matches the OS pipe default",
+        "The score value, expressed as a percentage with two decimals; 256 KB is the size of the results file cap",
+        "Stdout is streamed; once the 256 KB running total is crossed the child is killed and the task is recorded as output overflow",
+        "The candidate source size, capped so generated code stays small enough to fit in the 256 KB prompt window"
       ],
       "correct": 2,
       "explanation": "The cap protects the host. Candidate code that floods stdout gets killed mid-stream; the runner normalises the result under exit_code=error with detail \"output overflow\" rather than minting a new exit code."

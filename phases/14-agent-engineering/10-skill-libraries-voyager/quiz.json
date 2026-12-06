@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does Voyager treat as the action space?",
       "options": [
-        "Primitive Minecraft commands",
-        "Reinforcement learning Q-values",
-        "Text prompts only",
-        "Executable code (JavaScript functions) stored, retrieved, and composed"
+        "Primitive Minecraft commands such as move, mine, and place",
+        "Reinforcement learning Q-values updated after each episode",
+        "Text prompts only, rewritten by the model after each failed attempt",
+        "Executable JavaScript functions stored, retrieved, and composed"
       ],
       "correct": 3,
       "explanation": "Voyager's contribution is making code the action: skills are programs, not raw commands."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What three components define a Voyager agent?",
       "options": [
-        "Retriever, generator, ranker",
-        "Encoder, decoder, value head",
+        "Retriever, generator, ranker, plus a shared vector index",
+        "Encoder, decoder, and a value head trained with PPO",
         "Automatic curriculum, skill library, iterative prompting",
-        "Planner, executor, judge"
+        "Planner, executor, judge, plus a shared message bus"
       ],
       "correct": 2,
       "explanation": "Voyager structures the agent around curriculum, skill library, and iterative prompting."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What three signals can return from a skill execution attempt?",
       "options": [
-        "Success, error (with stack trace), self-verification failure",
-        "Pass, fail, retry",
-        "Heartbeat, ack, nack",
-        "Green, yellow, red"
+        "Success, error with trace, self-verification failure",
+        "Pass, fail, or retry, as reported by the test runner",
+        "Heartbeat, ack, nack, as in a message queue protocol",
+        "Green, yellow, red, as shown on a status dashboard"
       ],
       "correct": 0,
       "explanation": "Voyager's iterative prompting mechanism is driven by these three signals folded back into the next version."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How does the automatic curriculum pick the next task?",
       "options": [
-        "Random uniform over the action space",
-        "Just above current capability, based on environment state and skill inventory (the exploration sweet spot)",
-        "Always the hardest available task",
-        "User-supplied list only"
+        "Random uniform over the action space, ignoring the agent's progress so far",
+        "Just above current capability, based on environment state and skill inventory",
+        "Always the hardest available task, so the library grows as fast as possible",
+        "A user-supplied list, ordered from the easiest task to the hardest"
       ],
       "correct": 1,
       "explanation": "The proposer aims for tasks just above current capability so progress is steady."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Which 2026 product is the lesson's clearest match for the Voyager skill?",
       "options": [
-        "Claude Agent SDK skills: named, retrievable code plus instructions loaded on demand",
-        "AWS Lambda layers",
-        "Pinecone indices",
-        "OpenAI fine-tuning"
+        "Claude Agent SDK skills: named code plus instructions loaded on demand",
+        "AWS Lambda layers that package shared libraries for many functions",
+        "Pinecone indices that store vector embeddings for similarity search",
+        "OpenAI fine-tuning jobs that adjust model weights on example data"
       ],
       "correct": 0,
       "explanation": "Agent SDK skills match Voyager's named-retrievable-composable code pattern."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does the lesson recommend dedup on write for the skill library?",
       "options": [
-        "Without dedup, the same skill gets added many times with slightly different descriptions; retrieval should return one canonical version",
-        "Providers reject duplicates",
-        "Git blocks duplicates",
-        "Disk is expensive"
+        "Without dedup the same skill is added repeatedly; retrieval should return one canonical copy",
+        "Providers reject duplicate tool definitions, so a duplicate skill breaks the API call",
+        "Git blocks duplicate files, so a duplicate skill cannot be committed to the skills repo",
+        "Disk is expensive, and duplicate skill files quickly exhaust the storage budget on the host"
       ],
       "correct": 0,
       "explanation": "Near-duplicate descriptions collapse to a single canonical skill so retrieval stays clean."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What problem does composed-skill drift describe?",
       "options": [
-        "A skill stops compiling after a Python upgrade",
-        "A parent skill silently picks up a refined child version it was never tested against; fix by pinning skill versions",
-        "Skills get encrypted in storage",
-        "Retrieval returns nothing"
+        "A skill stops compiling after a Python upgrade; freeze the interpreter version in the image",
+        "A parent skill silently picks up a refined child it was never tested against; pin skill versions",
+        "Skills get encrypted in storage and fail to load at runtime; rotate the keys and restart",
+        "Retrieval returns no skills for composed queries; lower the similarity threshold to 0.2"
       ],
       "correct": 1,
       "explanation": "Without version pinning, a refinement to a child silently changes the parent's behavior."

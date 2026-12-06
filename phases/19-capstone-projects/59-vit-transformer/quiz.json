@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does the standard ViT block use pre-LayerNorm placement instead of post-LayerNorm?",
       "options": [
-        "Pre-LN runs faster",
-        "Post-LN uses more memory",
-        "Pre-LN trains stably at depth without learning-rate warm-up while post-LN diverges past about 6 layers",
-        "Post-LN is patented"
+        "Pre-LN runs faster as it removes one of the two LayerNorms per block",
+        "Post-LN uses more memory because it stores two copies of every residual activation",
+        "Pre-LN trains stably at depth without warm-up while post-LN diverges past about 6 layers",
+        "Post-LN is patented, so open implementations moved to pre-LN"
       ],
       "correct": 2,
       "explanation": "Pre-LN normalizes each sub-layer's input which keeps gradient norms bounded as depth grows."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "At hidden=768 with heads=12, what is the per-head dimension and why does it matter?",
       "options": [
-        "12, so each head can run on a small GPU",
+        "12, set by the head count so that each head fits on a small GPU's shared memory",
         "96, set by ResNet-50",
-        "768, because all heads share the projection",
-        "64, which controls the resolution of each attention map and lets twelve heads attend independently in parallel"
+        "768, because all twelve heads share one full width projection and split it later",
+        "64, which sets the width each head attends over so twelve heads can work in parallel"
       ],
       "correct": 3,
       "explanation": "head_dim = hidden / heads = 64. Each head projects the token to its own 64-D q/k/v and computes its own attention map."
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "Does the ViT encoder need a causal attention mask?",
       "options": [
-        "Only during training",
-        "No: the encoder is bidirectional, every token may attend to every other token in the same sequence",
-        "Yes, like a GPT decoder",
-        "Only for the CLS row"
+        "No: the encoder is bidirectional, so every token attends to every other token",
+        "During training, to stop each patch from reading the patches that follow it",
+        "Yes, like a GPT decoder, so patches cannot read later patches in raster order",
+        "Only for the CLS row, so that it cannot read the patches placed after it"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Vision encoders are bidirectional. Causal masking appears later when a text decoder consumes the cross-attention output."
     },
     {
       "stage": "check",
       "question": "What does the CLS token's final hidden state represent after all 12 blocks?",
       "options": [
-        "A learned vector summary of the entire image that downstream heads project into class logits or contrastive embeddings",
-        "The last patch only",
-        "Random noise",
-        "A copy of the input embedding"
+        "A learned summary vector of the whole image that heads project into logits or embeddings",
+        "The last patch only; attention moves the image summary into that slot",
+        "Random noise: the CLS token gets no gradient and keeps its initial values",
+        "A copy of the input embedding, since residual connections pass it through unchanged"
       ],
       "correct": 0,
       "explanation": "The CLS token starts empty and accumulates information from every patch through self-attention across all 12 blocks."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why is the feed-forward layer expanded to 4x the hidden dim?",
       "options": [
-        "It halves FLOPs",
+        "It halves FLOPs because the wider layer lets the block use fewer attention heads",
         "PyTorch requires 4x",
-        "An empirical sweet spot since the original Transformer; smaller underfits, larger overfits at fixed data budget",
-        "It removes the need for attention"
+        "An empirical sweet spot since the original Transformer; smaller underfits, larger overfits",
+        "It removes the need for attention because the wider layer mixes information across tokens"
       ],
       "correct": 2,
       "explanation": "The 4x factor has held across language and vision transformers since 2017. Capacity per parameter peaks here."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which family extension keeps the block math unchanged but adds prepended learned tokens?",
       "options": [
-        "Causal masking",
-        "RoPE rotation",
-        "Register tokens (DINOv2): a few learned vectors prepended after CLS that capture global statistics and smooth attention maps",
-        "Mixture-of-experts"
+        "Causal masking, hiding later patches from earlier ones",
+        "RoPE rotation of the query and key vectors in each head",
+        "Register tokens (DINOv2): a few learned vectors after CLS that capture global statistics",
+        "Mixture-of-experts, which swaps each feed-forward layer for a set of routed expert layers"
       ],
       "correct": 2,
       "explanation": "Register tokens stabilize attention without altering the block's math; they are extra slots in the sequence."

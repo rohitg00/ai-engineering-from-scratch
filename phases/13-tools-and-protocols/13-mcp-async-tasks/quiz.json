@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "How can a stateless MCP server support work that lasts ten minutes?",
       "options": [
-        "Keep an Mcp-Session-Id connection open for ten minutes",
-        "Store progress only in initialize state",
-        "Require every client to use sticky load balancing",
-        "Return an explicit durable task handle backed by application storage"
+        "Keep an Mcp-Session-Id connection open until the work ends",
+        "Store progress only in initialize state kept on the client",
+        "Require every client to use sticky load balancing to one node",
+        "Return a durable task handle backed by application storage"
       ],
       "correct": 3,
       "explanation": "Stateless describes the protocol request model. Durable application state is represented by an explicit task id and shared storage."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "When may a server return resultType task from tools/call?",
       "options": [
-        "After the current request advertises the extension and the task is durably readable",
-        "Whenever a previous session advertised Tasks",
-        "Before persistence so the client can poll optimistically",
-        "Only when params._meta.task.required is true"
+        "After the request advertises the extension and the task is durably readable",
+        "Whenever a previous session advertised Tasks, even if this request did not",
+        "Before persistence, so the client can start polling optimistically at once",
+        "Only when params._meta.task.required is true and the server has capacity"
       ],
       "correct": 0,
       "explanation": "Task creation is server-directed, but current-request capability support and durable-before-return creation are mandatory. Missing support returns -32021 with data.requiredCapabilities."
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "A tasks/get response has resultType complete and status working. What does that mean?",
       "options": [
-        "The response violates the extension",
-        "The underlying job completed",
-        "The task was cancelled",
+        "The response violates the extension and should be rejected",
+        "The underlying job completed and the result is attached",
+        "The task was cancelled by the client before it started",
         "The polling RPC completed but the job is still running"
       ],
       "correct": 3,
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "How does a client answer input_required after a task already exists?",
       "options": [
-        "Call tasks/result with an answer field",
-        "Open a new initialize session",
-        "Retry the original tools/call with the same id",
+        "Call tasks/result with an answer field for the pending input",
+        "Open a new initialize session and resend the task request",
+        "Retry the original tools/call with the same id and the answers",
         "Send tasks/update with inputResponses for outstanding task keys"
       ],
       "correct": 3,

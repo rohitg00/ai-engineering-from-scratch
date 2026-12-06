@@ -1,15 +1,15 @@
 [
   {
     "question": "What happens if you initialize all weights in a neural network to zero?",
-    "options": ["The network diverges", "Zero init is the recommended default", "The network trains normally but slowly", "All neurons compute identical outputs and receive identical gradients, so the network has only 1 effective neuron per layer"],
+    "options": ["The network diverges because zero weights make every gradient blow up within a few steps", "Zero init is the recommended default because it keeps all activations centered at zero in each layer", "The network trains normally but slowly, since the zero weights make every update tiny at first", "All neurons give identical outputs and gradients, so each layer has 1 effective neuron"],
     "correct": 3,
     "explanation": "With zero weights, every neuron in a layer computes the same function, receives the same gradient, and updates identically. This 'symmetry' means hundreds of parameters behave as one.",
     "stage": "pre"
   },
   {
     "question": "Why does the scale of random weight initialization matter?",
-    "options": ["Scale only matters for the output layer", "If variance is too high, activations explode; if too low, activations vanish -- both prevent training", "Larger weights train faster", "It doesn't matter as long as weights are nonzero"],
-    "correct": 1,
+    "options": ["Too high a variance makes activations explode; too low makes them vanish, so training fails", "It doesn't matter as long as weights are nonzero and differ between the neurons in a layer", "Scale only matters for the output layer, where it sets the range of the logits at the start", "Larger weights train faster because each gradient step moves the loss further each time"],
+    "correct": 0,
     "explanation": "Each layer multiplies variance by fan_in * Var(w). If this product is > 1, signal explodes exponentially through layers. If < 1, it vanishes. Proper initialization keeps this product at exactly 1.",
     "stage": "pre"
   },
@@ -22,14 +22,14 @@
   },
   {
     "question": "When should you use Xavier/Glorot initialization instead of Kaiming/He?",
-    "options": ["When using Adam optimizer", "When training on small datasets", "When using sigmoid or tanh activations, which don't zero half the outputs like ReLU", "Always -- Xavier is universally better"],
+    "options": ["When using Adam, whose per-weight steps need a symmetric initial scale", "When training on small datasets, where a narrow init range limits overfitting", "When using sigmoid or tanh, which don't zero half the outputs like ReLU", "Always, since Xavier is better than Kaiming for every activation function"],
     "correct": 2,
     "explanation": "Xavier init uses Var(w) = 2/(fan_in + fan_out), designed for activations that are roughly linear near zero (sigmoid, tanh). Kaiming's extra factor of 2 compensates for ReLU's half-zeroing, which Xavier doesn't need.",
     "stage": "post"
   },
   {
     "question": "Why does GPT-2 scale residual layer weights by 1/sqrt(2N)?",
-    "options": ["To improve tokenization", "To speed up training", "Each residual addition increases variance, so scaling prevents the accumulated signal from growing unbounded through N layers", "To reduce the number of parameters"],
+    "options": ["To improve tokenization by matching the embedding scale to the size of the byte-pair vocabulary", "To speed up training by shrinking each layer's update so that fewer steps are needed overall", "Each residual add increases variance, so scaling keeps the signal from growing across N layers", "To reduce the number of parameters by pruning the residual weights that fall below a threshold"],
     "correct": 2,
     "explanation": "Residual connections add sublayer output to the input: x = x + sublayer(x). Each addition increases variance. With N residual layers, variance grows proportionally to N. Scaling by 1/sqrt(2N) keeps the signal stable.",
     "stage": "post"

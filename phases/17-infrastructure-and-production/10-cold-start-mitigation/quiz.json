@@ -19,9 +19,9 @@
       "question": "Which AWS-side feature does the lesson recommend for pre-seeding container images so step-2 image pull disappears?",
       "options": [
         "Bottlerocket dual-volume architecture referenced from EC2NodeClass",
-        "Spot fleet placement",
-        "EBS volume snapshots only",
-        "ECS task definitions"
+        "Spot fleet placement groups that prefetch images on each node",
+        "EBS volume snapshots attached by hand to each node after boot",
+        "ECS task definitions with an image pull-through cache setting"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why does live migration transfer input tokens rather than KV cache between nodes?",
       "options": [
-        "KV cache is encrypted and cannot move",
-        "Live migration is required by GDPR",
-        "Input tokens have larger entropy",
-        "Recomputing KV on the destination is cheaper than transferring GB of KV cache over the network"
+        "KV cache is encrypted per node and the keys cannot be shared with the destination",
+        "Live migration is required by GDPR, which forbids moving cached attention state",
+        "Input tokens have larger entropy, so they compress better than KV tensors in transit",
+        "Recomputing KV on the destination is cheaper than moving GBs of KV cache over the network"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does the lesson say cold-start mitigation must be stacked across layers rather than picked as a single tool?",
       "options": [
-        "Modal owns the entire stack",
-        "All five layers are bundled in vLLM",
-        "It is a regulatory requirement",
-        "No single layer eliminates every step (node provision, image pull, weights load, engine init); stacking layers compresses each step"
+        "Modal owns the entire stack, so any other layer conflicts with its scheduler",
+        "All five layers are bundled in vLLM, so a single flag enables each of them",
+        "It is a regulatory requirement under SOC 2 for any autoscaled GPU workload",
+        "No single layer eliminates every step, so stacking layers compresses each one"
       ],
       "correct": 3,
       "explanation": ""

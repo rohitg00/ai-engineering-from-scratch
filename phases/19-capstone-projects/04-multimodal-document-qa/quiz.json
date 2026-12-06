@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does the 2026 frontier prefer vision-first late interaction over OCR-then-text on financial PDFs and scientific papers?",
       "options": [
-        "OCR pipelines mangle rotated tables, dense equations, and chart imagery, losing half the signal",
-        "OCR cannot run on GPUs",
-        "Vision models are cheaper per page",
-        "OCR is slower than rendering"
+        "OCR mangles rotated tables, dense equations, and chart imagery",
+        "OCR engines cannot run on GPUs, so page throughput is capped",
+        "Vision models cost less per page than a text OCR engine",
+        "OCR is slower than rendering, which dominates ingest time"
       ],
       "correct": 0,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What does late interaction mean in ColPali-style retrieval?",
       "options": [
-        "Each query token scores against every patch token, and per-token maxima are summed via MaxSim",
-        "Embeddings are computed after the user clicks a result",
-        "The reranker only runs on the final candidate",
-        "Embeddings are deferred until eval time"
+        "Each query token takes its max similarity over patch tokens, then sums",
+        "Embeddings are computed lazily after the user clicks a result",
+        "The reranker runs after the final candidate has been chosen",
+        "Embeddings are deferred until eval time to save index storage"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Roughly how many patch vectors does a ColQwen embedding produce per page, and what storage problem does that create?",
       "options": [
-        "Exactly 128 vectors, fitting cleanly in any vector DB",
-        "Around 2048 patch vectors per page, ballooning raw storage compared with single-vector indexes",
-        "1 vector per page, no storage issue",
-        "16 vectors with negligible storage overhead"
+        "Exactly 128 vectors per page, fitting cleanly in any vector DB",
+        "About 2048 vectors per page, which balloons index storage",
+        "1 vector per page, so storage is the same as a text index",
+        "16 vectors per page, adding negligible storage overhead per doc"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "What does DocPruner do in this pipeline?",
       "options": [
-        "Removes duplicate PDF pages before ingestion",
-        "Compresses the multi-vector index by keeping high-signal patches at about 50% with negligible accuracy loss",
-        "Crops bounding boxes around evidence regions",
-        "Rewrites the query embedding for shorter vectors"
+        "Removes duplicate PDF pages before ingestion using page hashes",
+        "Crops bounding boxes around evidence regions for the VLM prompt",
+        "Prunes low-signal patches, cutting the multi-vector index about 50%",
+        "Rewrites the query embedding into shorter low-rank vectors"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Why is an OCR text channel still spliced in for some pages?",
       "options": [
-        "VLMs cannot read images at 180 DPI",
-        "OCR is the primary retrieval modality",
-        "It improves PDF rendering quality",
-        "Equation-dense and table-heavy pages benefit from a text fallback alongside the image"
+        "VLMs cannot read page images rendered at 180 DPI or lower",
+        "OCR text is the primary retrieval signal on the whole corpus",
+        "It improves PDF rendering quality at low page resolutions",
+        "Equation-dense and table-heavy pages gain from a text fallback"
       ],
       "correct": 3,
       "explanation": ""
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What does the rubric mean by evidence-region grounding?",
       "options": [
-        "Re-ranker latency at the p99 tail",
-        "Total number of pages retrieved per query",
-        "Fraction of cited bounding boxes that actually contain the answer span",
-        "Compression ratio achieved by DocPruner"
+        "Re-ranker latency at the p99 tail across all queried pages",
+        "Total number of pages retrieved per query before reranking",
+        "Fraction of cited boxes that really contain the answer span",
+        "Compression ratio achieved by DocPruner on the patch index"
       ],
       "correct": 2,
       "explanation": ""

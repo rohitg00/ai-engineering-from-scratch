@@ -3,15 +3,15 @@
     {
       "stage": "pre",
       "question": "What does 'version control' primarily help you do?",
-      "options": ["Automatically fix bugs in your code", "Speed up code execution", "Track changes to files over time and collaborate with others", "Compress files to save disk space"],
+      "options": ["Automatically find and fix bugs in your code", "Speed up code execution by caching compiled files", "Track changes to files and collaborate with others", "Compress project files to save disk space"],
       "correct": 2,
       "explanation": "Version control systems like git track every change made to files, allowing you to revert to previous states and collaborate with others on the same codebase."
     },
     {
       "stage": "pre",
       "question": "What is a 'repository' in the context of software development?",
-      "options": ["A package manager for installing libraries", "A collection of files and their complete change history managed by version control", "A database for storing user data", "A cloud storage service like Google Drive"],
-      "correct": 1,
+      "options": ["A project's files plus their full version history", "A database that stores an application's user data", "A package manager for installing project libraries", "A cloud storage folder like Google Drive or Dropbox"],
+      "correct": 0,
       "explanation": "A repository (repo) is a directory tracked by git that contains all project files along with the full history of changes made to those files."
     },
     {
@@ -31,7 +31,7 @@
     {
       "stage": "post",
       "question": "Why should you add '.pt', '.pth', and '.safetensors' to your .gitignore?",
-      "options": ["They are model checkpoint files that are too large for git and can be re-generated", "Git cannot track binary files of any kind", "They are Python test files that should not be committed", "They contain sensitive API keys"],
+      "options": ["They are large model checkpoints that can be regenerated", "Git cannot track binary files, so commits would fail", "They are Python test fixtures that should stay local", "They contain API keys and other secrets for the model"],
       "correct": 0,
       "explanation": "Model checkpoint files (.pt, .pth, .safetensors) are often gigabytes in size. Git is not designed for large binary files, so these should be excluded and re-generated or stored separately."
     }

@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Why does the lesson use mean pooling with an attention-mask weighting instead of a plain mean across the sequence axis?",
       "options": [
-        "Plain mean ignores the batch dimension.",
-        "Mean pool requires masking by convention even when there are no pads.",
-        "Plain mean is mathematically undefined for transformers.",
-        "Padding positions contribute irrelevant hidden states that would pull the pooled vector toward zero."
+        "Plain mean ignores the batch dimension and averages across all examples.",
+        "Mean pool requires masking by convention even when there are no pad positions.",
+        "Plain mean is mathematically undefined for transformer outputs with attention.",
+        "Padding positions add irrelevant hidden states that dilute the pooled vector."
       ],
       "correct": 3,
       "explanation": "Padding tokens carry no signal but the body still produces hidden states for them. Without masking, padded positions corrupt the pooled representation, especially on short sequences in a batch padded to the longest example."
@@ -30,12 +30,12 @@
       "stage": "check",
       "question": "In `train_classifier`, the optimiser is constructed with `[p for p in model.parameters() if p.requires_grad]`. What does this idiom enforce?",
       "options": [
-        "It is required by the Adam constructor.",
-        "It tells PyTorch to autograd through frozen parameters anyway.",
-        "It silently ignores the head when the body is frozen.",
-        "It builds the param group from only the trainable subset, so the head-only and full-FT cases share the same code path."
+        "It optimizes only the trainable subset, so head-only and full-FT share one path.",
+        "It tells PyTorch to autograd through frozen parameters anyway, for logging.",
+        "It silently ignores the head when the body is frozen, to save optimizer memory.",
+        "It is required by the Adam constructor, which rejects frozen parameters outright."
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "The optimiser only updates the parameters in its param list. By filtering on `requires_grad`, the same training function works for both regimes; the toggle is the freeze call, not the loop."
     },
     {

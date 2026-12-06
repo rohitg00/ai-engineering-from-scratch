@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "How is the async cloud coding agent triggered in production?",
       "options": [
-        "A GitHub webhook fired by an issue label or PR comment, dispatched to a sandbox worker",
-        "A manual file upload",
-        "A long-lived SSH session into a VM",
-        "A scheduled cron job hitting the repo"
+        "A GitHub webhook fired by an issue label or PR comment",
+        "A manual file upload of the repo archive to a web console",
+        "A long-lived SSH session into a VM that polls the repo",
+        "A scheduled cron job hitting the repo on a fixed interval"
       ],
       "correct": 0,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why must the agent run with a short-lived GitHub App installation token rather than a personal access token?",
       "options": [
-        "Personal access tokens cannot open PRs",
-        "App tokens grant fine-grained, scoped, short-lived credentials suited for per-task workers",
-        "Apps avoid GitHub rate limits entirely",
-        "Apps require less code than PATs"
+        "Personal access tokens cannot open PRs from inside a sandbox worker",
+        "App tokens give scoped, short-lived credentials for per-task workers",
+        "Apps avoid GitHub rate limits entirely on their installed repos",
+        "Apps require less setup code than PATs to authenticate and clone"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Which two protections prevent the agent from clobbering main?",
       "options": [
-        "Disabling git on the worker",
-        "Branch protection enforcing no direct push or force-push to main, with the app not on the bypass list",
-        "Requiring a captcha per push",
-        "Encrypting the repo before clone"
+        "Disabling git on the worker and committing through the REST contents API",
+        "Branch protection blocks direct pushes, with the app off the bypass list",
+        "Requiring a captcha per push, solved by the dispatcher before each commit",
+        "Encrypting the repo before clone, with the key held by the dispatcher"
       ],
       "correct": 1,
       "explanation": ""
@@ -43,9 +43,9 @@
       "question": "Why is path-scoped protection for .github/workflows enforced at the worker rather than as a GitHub App permission?",
       "options": [
         ".github/workflows is a virtual path",
-        "GitHub App permissions are not path-scoped, so the worker's allow-list check on the proposed diff is the right place to enforce it",
-        "Path scoping is impossible in any form",
-        "Workflows are stored outside the repo"
+        "App permissions are not path-scoped, so the worker allow-lists diff paths",
+        "Path scoping is impossible in any form for tokens issued to an App",
+        "Workflows are stored outside the repo, in the organization settings"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What gating happens after the agent loop concludes, before opening a PR?",
       "options": [
-        "The reviewer model rewrites the diff",
-        "The PR opens immediately with no checks",
-        "Full CI runs in the sandbox; coverage delta is computed; PRs with a regression beyond a threshold are labeled needs-review",
-        "The repo is force-pushed to main"
+        "The reviewer model rewrites the diff to fix style before the PR is opened",
+        "The PR opens immediately with no checks, and CI runs on GitHub afterwards",
+        "Full CI runs and coverage is computed; regressions get a needs-review label",
+        "The repo is force-pushed to main once a green local unit test run ends"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which budget knobs does the dispatcher enforce per repo per day?",
       "options": [
-        "Only a turn cap",
-        "A dollar ceiling per PR plus a maximum number of PRs per repo per day",
-        "Unlimited PRs and unlimited cost",
-        "Only a wall-clock cap"
+        "A turn cap per agent loop, set by the dispatcher in config",
+        "A dollar ceiling per PR plus a maximum count of PRs per repo daily",
+        "Unlimited PRs and unlimited cost, bounded by GitHub rate limits",
+        "Only a wall-clock cap per task, set by the dispatcher config"
       ],
       "correct": 1,
       "explanation": ""
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "What goes into the PR body that the agent posts?",
       "options": [
-        "Rationale, diff summary, trace URL, cost, and turn count so reviewers can audit and follow up",
-        "Only the diff",
-        "Nothing; the PR has an empty body",
-        "A generated changelog only"
+        "The diff, since reviewers read the rationale in a ticket",
+        "Rationale, diff summary, trace URL, cost, and turn count",
+        "Nothing; the PR has an empty body and a bot label instead",
+        "A generated changelog only, copied from the commit messages"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     }
   ]

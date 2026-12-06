@@ -7,9 +7,9 @@
       "question": "How did the 2024-2025 bio-uplift narrative evolve?",
       "options": [
         "It stayed unchanged across 2024-2025",
-        "From 'severe uplift' to 'no measurable uplift'",
+        "From 'severe uplift' in the earliest studies to 'no measurable uplift' in the later ones, as every lab concluded that models gave novices no help at all with biological threats",
         "From 'mild uplift' (2024) to 'on the cusp of meaningfully helping novices create known biological threats' (April 2025) to '2.53x uplift insufficient to rule out ASL-3' (Anthropic 2025)",
-        "From 'no uplift' to 'mild uplift'"
+        "From 'no uplift' to 'mild uplift', as labs found that models gave novices a small edge on routine laboratory tasks"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What did Anthropic's November 2025 cyber threat report find?",
       "options": [
-        "Frontier models refused all cyber tasks",
-        "Open-source models exceeded frontier capability",
+        "Frontier models refused all cyber tasks, and no state-linked actor succeeded in getting the agentic coding tool to assist with an intrusion campaign",
+        "Open-source models exceeded frontier capability on offensive cyber tasks, so attackers moved to self-hosted weights and stopped using commercial APIs",
         "Chinese-linked state actors used Claude's agentic coding tool to automate 80-90% of a cyberattack campaign, with human intervention only in 4-6 steps",
-        "Cyberattacks remained entirely manual"
+        "Cyberattacks remained entirely manual, with attackers using the models only to draft phishing emails and not to run any step of an intrusion"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How are vision-enabled frontier models eroding the chem/bio execution gap?",
       "options": [
-        "By increasing context length only",
-        "By replacing all lab equipment with virtual simulators",
+        "By increasing the context length of the model",
+        "By replacing all lab equipment with virtual simulators, so that experiments can be run entirely in software without any physical materials, instruments, wet-lab space, or lab staff at all",
         "By observing wet-lab video and providing real-time protocol correction; OpenAI's December 2025 demonstration showed GPT-5 iterating on wet-lab experiments at 79x efficiency improvement via AI-driven protocol optimization",
-        "By generating fake protocols"
+        "By generating fake protocols that look plausible but cannot be run"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why has nuclear-domain uplift remained bounded relative to bio/chem/cyber?",
       "options": [
-        "Frontier models refuse to discuss physics",
-        "All nuclear information has been removed from training data",
-        "Nuclear is the easiest domain to attack with AI",
-        "The threat model is dominated by fissile-material acquisition (a non-informational, procurement-and-equipment bottleneck), so AI uplift on the information layer provides limited novice uplift in practice"
+        "Frontier models refuse to discuss physics, so nuclear questions go unanswered by design",
+        "All nuclear information has been removed from training data by agreement among labs",
+        "Nuclear is the easiest domain to attack with AI, so labs apply the strictest filters",
+        "The bottleneck is acquiring fissile material, not information, so AI uplift is limited"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,12 +54,12 @@
       "stage": "post",
       "question": "What does the novice-relative vs expert-absolute asymmetry imply for safety cases?",
       "options": [
-        "Addressing only novice uplift (input filters, refusals, uncertainty) is insufficient for expert-absolute control; additional measures like elicitation-hardening, capability unlearning, and control protocols are needed",
-        "Both are perfectly addressed by RLHF",
-        "Expert-absolute capability is automatically zero",
-        "Only novice uplift matters"
+        "Both are perfectly addressed by RLHF refusal training, so no further controls are needed",
+        "Expert-absolute capability is automatically zero once novice uplift has been filtered out",
+        "Novice safeguards are not enough for expert-absolute control; unlearning and control are needed",
+        "Only novice uplift matters, because experts can already reach every capability unaided"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
@@ -67,9 +67,9 @@
       "question": "What is OpenAI's 'trusted access' pilot in the cyber dual-use context?",
       "options": [
         "A patch for CVE-2025-32711",
-        "Granting vetted security organisations (incident-response firms, government) capability access for defensive dual-use work, creating an access asymmetry that favours defenders if it scales",
+        "Vetted security organisations get capability access for defensive work, favouring defenders",
         "An open-source release of GPT-5",
-        "Closing all API access"
+        "Closing all API access to cyber-capable models for every customer outside government labs"
       ],
       "correct": 1,
       "explanation": ""

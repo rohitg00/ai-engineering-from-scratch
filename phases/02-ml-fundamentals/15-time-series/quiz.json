@@ -4,10 +4,10 @@
     "stage": "pre",
     "question": "Why is a random train/test split invalid for time series data?",
     "options": [
-      "Time series data cannot be split at all",
-      "Random splits only work for classification problems",
-      "Random splits leak future information into the training set, allowing the model to cheat",
-      "Random splits make the dataset too small"
+      "Time series data cannot be divided into separate train and test portions",
+      "Random splits only work for classification problems with balanced labels",
+      "Random splits leak future information into training, so the model cheats",
+      "Random splits make the training set too small to fit seasonal patterns"
     ],
     "correct": 2,
     "explanation": "In a random split, future data points can end up in the training set while past points are in the test set. The model then uses future information to predict the past, giving falsely optimistic results."
@@ -17,12 +17,12 @@
     "stage": "pre",
     "question": "What does it mean for a time series to be stationary?",
     "options": [
-      "It always trends upward",
-      "Its statistical properties (mean, variance, autocorrelation) do not change over time",
-      "The values never change over time",
-      "It has no seasonal patterns"
+      "Every value in the series stays constant at each time step",
+      "It has no seasonal patterns, no noise, and no missing dates",
+      "Its mean, variance and autocorrelation do not change over time",
+      "It always trends upward at a steady rate over the period"
     ],
-    "correct": 1,
+    "correct": 2,
     "explanation": "A stationary series has constant mean, variance, and autocorrelation structure over time. Most forecasting methods assume stationarity. Non-stationary series need differencing or detrending first."
   },
   {
@@ -30,10 +30,10 @@
     "stage": "post",
     "question": "What is the purpose of differencing a time series?",
     "options": [
-      "To normalize the values between 0 and 1",
-      "To convert regression into classification",
-      "To increase the number of data points",
-      "To remove trend and make the series stationary by modeling changes between consecutive values"
+      "To normalize the values into the range 0 to 1 for faster training",
+      "To convert a regression task into a classification task by binning",
+      "To increase the number of data points by interpolating between steps",
+      "To remove trend by modeling changes between consecutive values"
     ],
     "correct": 3,
     "explanation": "Differencing replaces each value with the change from the previous value: diff[t] = value[t] - value[t-1]. This removes trend, making the series closer to stationary."
@@ -56,12 +56,12 @@
     "stage": "post",
     "question": "Walk-forward validation splits time data into expanding or sliding windows. Why is this better than K-fold CV for time series?",
     "options": [
-      "Walk-forward is faster to compute",
-      "K-fold CV cannot be used on numeric data",
-      "Walk-forward uses more data for training",
-      "Walk-forward respects temporal order, training only on past data and testing on future data, preventing lookahead bias"
+      "K-fold CV cannot be used on numeric data with a continuous time index",
+      "It trains on the past and tests on the future, avoiding lookahead bias",
+      "Walk-forward uses more data for training in every fold than K-fold",
+      "Walk-forward is faster to compute because it fits fewer models per fold"
     ],
-    "correct": 3,
+    "correct": 1,
     "explanation": "Walk-forward validation always trains on past data and tests on future data, mimicking real-world deployment. K-fold CV shuffles data, potentially training on future to predict past (temporal leakage)."
   }
 ]

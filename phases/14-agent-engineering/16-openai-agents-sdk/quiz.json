@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "How does the model see a handoff?",
       "options": [
-        "As a special token",
-        "As a system message",
-        "As a custom HTTP endpoint",
+        "As a special token in the vocabulary",
+        "As a system message injected mid-run",
+        "As a custom HTTP endpoint the model calls",
         "As a tool named transfer_to_<agent_name>"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the difference between parallel and blocking guardrails?",
       "options": [
-        "Parallel runs alongside the main LLM (lower latency, wastes tokens on trip); blocking runs first (no wasted tokens on trip)",
-        "Blocking only works on output",
-        "Parallel costs more money always",
-        "Blocking is asynchronous; parallel is synchronous"
+        "Parallel runs beside the main LLM (low latency, wasted tokens on trip); blocking runs first (none wasted)",
+        "Blocking works on output checks, while parallel works on input checks and tool calls alike",
+        "Parallel costs more money always, because it runs a second full model on every request and every retry",
+        "Blocking is asynchronous and returns early; parallel is synchronous and waits for the LLM"
       ],
       "correct": 0,
       "explanation": "Parallel optimizes latency at the cost of wasted tokens when tripped; blocking saves tokens but adds latency."
@@ -54,9 +54,9 @@
       "stage": "check",
       "question": "How is tracing enabled in the SDK?",
       "options": [
-        "Only on the hosted dashboard",
-        "Off by default; enable per agent",
-        "Only via OpenTelemetry collector",
+        "On the hosted dashboard, after registering each agent",
+        "Off by default; enable it per agent in its config",
+        "Only via an OpenTelemetry collector you run yourself",
         "On by default; OPENAI_AGENTS_DISABLE_TRACING=1 opts out"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is handoff drift and how does the lesson recommend mitigating it?",
       "options": [
-        "Agent A hands off to B which hands back to A in a loop; add a hop counter",
-        "Sessions overflow; archive old ones",
-        "Tracing falls behind; reduce span volume",
-        "Guardrails desync; retrain"
+        "A hands off to B, B hands back to A in a loop; add a hop limit",
+        "Sessions overflow and slow every run; archive the old ones",
+        "Tracing falls behind and drops spans; reduce the span volume",
+        "Guardrails desync from the agent; retrain the classifier"
       ],
       "correct": 0,
       "explanation": "A hop counter caps transfer chains before they loop indefinitely."
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "Why are built-in tools a guardrail gap?",
       "options": [
-        "They do not support handoffs",
-        "Tool guardrails only fire on function tools; built-in tools (file reader, web fetch) need separate policy",
-        "They cannot be traced",
+        "They do not support handoffs, so a built-in tool call cannot transfer control",
+        "Tool guardrails fire only on function tools; built-in tools need a separate policy",
+        "They cannot be traced, so built-in tool calls are missing from every span in the run",
         "They are slower than function tools"
       ],
       "correct": 1,

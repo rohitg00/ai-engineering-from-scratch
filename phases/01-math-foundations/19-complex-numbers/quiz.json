@@ -40,10 +40,10 @@
       "stage": "post",
       "question": "Why are complex numbers used in Rotary Position Embedding (RoPE) for transformers?",
       "options": [
-        "RoPE uses imaginary numbers to handle negative positions",
-        "Complex numbers compress the position encoding to use less memory",
-        "Complex numbers are required by the attention softmax function",
-        "Multiplying query/key vectors by complex rotations encodes relative position as a rotation angle"
+        "RoPE uses imaginary numbers to represent negative positions, which real numbers cannot do",
+        "Complex numbers compress the position encoding to use less memory than a lookup table",
+        "Complex numbers are required by the attention softmax function to stay differentiable",
+        "Complex rotations of query and key vectors encode relative position as a rotation angle"
       ],
       "correct": 3,
       "explanation": "RoPE multiplies query and key vectors by complex rotation matrices e^(i*m*theta) where m is the position. The relative position between two tokens becomes a rotation angle, and attention naturally becomes sensitive to relative (not absolute) position through complex multiplication."

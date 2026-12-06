@@ -28,10 +28,10 @@
       "stage": "post",
       "question": "Why does L1 regularization (Lasso) produce sparse weights while L2 regularization (Ridge) does not?",
       "options": [
-        "L1 uses a larger penalty constant than L2",
-        "The L1 diamond constraint has corners on the axes where weights are zero; loss contours are likely to touch at corners",
-        "L2 regularization only applies to the bias terms",
-        "L1 regularization clips weights below a threshold to zero"
+        "L1 uses a larger penalty constant than L2, so small weights get shrunk to zero",
+        "The L1 diamond has corners on the axes, and loss contours tend to touch those corners",
+        "L2 regularization only applies to the bias terms of each layer, not the weights",
+        "L1 regularization clips weights below a fixed threshold to zero after each epoch"
       ],
       "correct": 1,
       "explanation": "The L1 constraint region is a diamond shape with corners aligned with the axes. The loss function's contour ellipses are most likely to first touch the diamond at a corner, where one or more weights are exactly zero. The L2 constraint is a circle with no corners, so the touch point has all weights nonzero."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "When would you use Mahalanobis distance instead of Euclidean distance?",
       "options": [
-        "When features have different scales and are correlated with each other",
-        "When you need a faster computation than L2",
-        "When features are all binary (0 or 1)",
-        "When you are comparing strings instead of vectors"
+        "When features are correlated and have different scales",
+        "When you need a faster computation than L2 on large datasets",
+        "When all the features are binary indicators taking values of 0 or 1",
+        "When you are comparing strings instead of numeric vectors"
       ],
       "correct": 0,
       "explanation": "Mahalanobis distance accounts for the covariance structure of the data, decorrelating and normalizing features before computing L2 distance. It correctly handles features at different scales and with correlations, whereas Euclidean distance treats all dimensions equally."

@@ -1,35 +1,35 @@
 [
   {
     "question": "What does RAG stand for and what problem does it solve?",
-    "options": ["Recurrent Attention Generation -- improving attention mechanisms", "Retrieval-Augmented Generation -- giving LLMs access to external knowledge they weren't trained on", "Reduced Architecture Generation -- making models smaller", "Random Augmented Generation -- generating random outputs"],
+    "options": ["Recurrent Attention Generation: improving the attention mechanisms inside transformer layers", "Retrieval-Augmented Generation: giving LLMs external knowledge they weren't trained on", "Reduced Architecture Generation: making models smaller through pruning and distillation", "Random Augmented Generation: generating random outputs to increase answer diversity"],
     "correct": 1,
     "explanation": "RAG retrieves relevant documents from an external knowledge base and adds them to the prompt. This gives the LLM access to up-to-date, domain-specific information without retraining.",
     "stage": "pre"
   },
   {
     "question": "Why is RAG preferred over fine-tuning for most knowledge-grounded applications?",
-    "options": ["RAG is cheaper, instantly updatable when documents change, and provides source attribution -- fine-tuning is expensive and becomes stale", "RAG produces better models", "Fine-tuning doesn't work", "RAG uses less memory"],
+    "options": ["It is cheaper, updates when documents change, and cites sources; fine-tuning is costly and goes stale", "RAG produces better models, because retrieved facts get written into the model weights over time", "Fine-tuning doesn't work on knowledge tasks", "RAG uses less memory, since the model weights no longer need to be loaded at inference time"],
     "correct": 0,
     "explanation": "Fine-tuning costs thousands of dollars, produces a static model that becomes stale as documents change, and offers no source attribution. RAG updates instantly (just update the document store), costs only embedding + storage, and can cite its sources.",
     "stage": "pre"
   },
   {
     "question": "What is the correct order of steps in a basic RAG pipeline?",
-    "options": ["Chunk documents, embed chunks, store in vector DB, embed query, retrieve similar chunks, generate answer with context", "Generate, retrieve, embed, chunk", "Embed query, generate answer, retrieve documents", "Store documents, query the LLM, add documents to response"],
+    "options": ["Chunk, embed chunks, store in vector DB, embed query, retrieve similar chunks, generate answer", "Generate an answer, retrieve documents, embed the results, chunk the output, then store it", "Embed the query, generate an answer, retrieve documents to check it, then chunk and store them", "Store documents, query the LLM, then add the matching documents to the final response text"],
     "correct": 0,
     "explanation": "Ingestion: chunk documents -> embed chunks -> store in vector DB. Query time: embed the user's query -> retrieve top-K similar chunks -> add chunks to prompt -> generate answer grounded in retrieved context.",
     "stage": "post"
   },
   {
     "question": "What is a common failure mode in basic RAG systems?",
-    "options": ["The embeddings are too large", "The vector database crashes", "The retrieved chunks are semantically similar to the query but don't contain the actual answer (e.g., returning 'revenue strategy' when asked for 'Q3 revenue numbers')", "The LLM refuses to answer"],
-    "correct": 2,
+    "options": ["The LLM refuses to answer because the retrieved text is longer than its maximum input limit", "The vector database crashes under concurrent load", "The embeddings are too large to store", "Retrieved chunks resemble the query but lack the answer, e.g. 'revenue strategy' for 'Q3 revenue numbers'"],
+    "correct": 3,
     "explanation": "Semantic search finds text that 'sounds like' the query, not necessarily text that 'answers' it. A query about revenue might retrieve chunks discussing revenue strategy rather than the chunk containing the actual number.",
     "stage": "post"
   },
   {
     "question": "How do you evaluate RAG quality?",
-    "options": ["By checking if the LLM produces any output", "Using both retrieval metrics (did we find the right chunks?) and generation metrics (is the answer faithful to the retrieved context?)", "By measuring response time only", "By counting the number of retrieved documents"],
+    "options": ["By checking that the LLM produces some output for each test question in a sample set", "Retrieval metrics (right chunks?) plus generation metrics (answer faithful to the context?)", "By measuring response time only, since slower answers imply weaker retrieval quality overall", "By counting the number of retrieved documents per query, since more documents mean better recall"],
     "correct": 1,
     "explanation": "RAG evaluation has two parts: retrieval quality (precision/recall of retrieved chunks against ground truth) and generation quality (faithfulness to context, relevance to query, no hallucination beyond retrieved information).",
     "stage": "post"

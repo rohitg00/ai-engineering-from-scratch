@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the core idea of model cascading?",
       "options": [
-        "Always route by random weight",
-        "Run two models in parallel and average the outputs",
-        "Run every request on the most expensive model first",
-        "Run a cheap model first, escalate to a frontier model only on low confidence or refusal"
+        "Always route by random weight, sending a fixed share of requests to each model tier",
+        "Run two models in parallel and average their outputs to cut per-token error rates",
+        "Run every request on the most expensive model first, then fall back to a cheap one",
+        "Run a cheap model first, escalate to a frontier model on low confidence or refusal"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Which four signals does the lesson list for routing decisions?",
       "options": [
-        "User tier only",
-        "Token count only",
-        "Task classification, prompt length, embedding similarity to known-hard set, and self-confidence from a first-pass",
-        "GPU temperature, fan speed, room humidity, time of day"
+        "User tier, with each subscription level mapped to one fixed model and no other input",
+        "Token count only, with a fixed threshold that sends long prompts to the largest model",
+        "Task class, prompt length, similarity to a known-hard set, and first-pass self-confidence",
+        "GPU temperature, fan speed, room humidity, time of day, and data center rack position"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What is the expected latency profile of a cascade router?",
       "options": [
-        "Always faster than pre-route",
-        "About 1.2x median latency (cheap run plus verify), about 2x on escalated requests (~10% of traffic)",
-        "Always slower by 10x",
-        "Identical to the frontier model"
+        "Always faster than pre-route because the cheap model skips the classifier",
+        "About 1.2x median latency, about 2x on escalated requests (~10% of traffic)",
+        "Identical to the frontier model since verification adds no measurable delay",
+        "Slower by 10x on every request"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,22 +54,22 @@
       "stage": "post",
       "question": "What is cheap-model drift in routing?",
       "options": [
-        "The cheap model becomes more expensive",
+        "Traffic shifts but the trained router keeps picking the cheap model, silently degrading quality",
         "Cascade falls through to frontier 100% of the time",
-        "A latency drift in the cheap model",
-        "Task distribution shifts but the trained router keeps sending requests to the cheap model, silently degrading quality"
+        "A latency drift in the cheap model that slowly pushes responses past the timeout threshold",
+        "The cheap model becomes more expensive when the provider raises per-token prices after a release"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Which guard does the lesson recommend to catch routing drift?",
       "options": [
-        "Online quality metrics — thumbs-up/down per route, LLM-judge on held-out samples, escalation rate, refusal rate",
-        "Quarterly engineering review only",
-        "Only offline eval sets",
-        "Disable routing in production"
+        "Online quality metrics: per-route thumbs, LLM-judge on samples, escalation and refusal rates",
+        "Quarterly engineering review, comparing the cost per model from the finance dashboard",
+        "Only offline eval sets, rerun monthly against a frozen snapshot of last quarter's prompts",
+        "Disable routing in production and send all traffic to the frontier model as a baseline"
       ],
       "correct": 0,
       "explanation": ""

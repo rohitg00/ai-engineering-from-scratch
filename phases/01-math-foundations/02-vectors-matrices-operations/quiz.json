@@ -10,14 +10,14 @@
     {
       "stage": "check",
       "question": "How is the identity matrix defined?",
-      "options": ["A square matrix that leaves a compatible matrix unchanged when multiplied", "A square matrix whose entries are all equal to one", "A transposed matrix whose rows and columns are exchanged", "A square matrix whose diagonal entries are all distinct"],
-      "correct": 0,
+      "options": ["A matrix whose rows and columns are swapped relative to the original", "A square matrix with distinct diagonal entries and nonzero off-diagonals", "A square matrix with ones on the diagonal and zeros elsewhere", "A square matrix filled entirely with ones, so every row is identical"],
+      "correct": 2,
       "explanation": "The identity matrix I has ones on the diagonal and zeros everywhere else. Multiplying any matrix by I returns the original matrix unchanged, like multiplying a number by 1."
     },
     {
       "stage": "check",
       "question": "What is the key difference between element-wise multiplication and matrix multiplication?",
-      "options": ["Element-wise multiplication applies only to vectors; matrix multiplication applies only to matrices", "Element-wise multiplication uses matching entries; matrix multiplication uses row-column dot products", "Element-wise multiplication requires inner dimensions; matrix multiplication requires identical shapes", "Element-wise multiplication changes shapes; matrix multiplication always preserves them"],
+      "options": ["Element-wise multiplication applies to vectors; matrix multiplication applies to matrices", "Element-wise multiplication uses matching entries; matrix multiplication uses row-column dot products", "Element-wise multiplication requires inner dimensions; matrix multiplication requires identical shapes", "Element-wise multiplication changes shapes; matrix multiplication always preserves them"],
       "correct": 1,
       "explanation": "Element-wise (Hadamard) product multiplies corresponding elements and requires identical shapes. Matrix multiplication computes dot products between rows and columns with the rule (m,n)@(n,p)=(m,p)."
     },

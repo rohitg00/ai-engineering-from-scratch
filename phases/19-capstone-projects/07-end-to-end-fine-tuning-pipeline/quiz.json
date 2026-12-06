@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does the contamination check guard against during data preparation?",
       "options": [
-        "Tokenizer drift between SFT and DPO stages",
-        "Test-set leakage from public benchmarks such as MMLU-Pro and MT-Bench-v2 into training data",
-        "GPU driver mismatches between training and serving",
-        "GGUF version skew across llama.cpp builds"
+        "Tokenizer drift between SFT and DPO stages after vocabulary edits",
+        "Test-set leakage from benchmarks like MMLU-Pro into the training data",
+        "GPU driver mismatches between training and serving hosts at deploy",
+        "GGUF version skew across llama.cpp builds used at inference time"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does the pipeline compose SFT then DPO (or GRPO) rather than DPO alone?",
       "options": [
-        "DPO cannot run on quantized weights",
-        "Axolotl does not implement DPO",
-        "SFT establishes domain behavior on labeled completions while DPO or GRPO aligns the model against preference pairs or verifiable rewards",
-        "DPO requires a separate base model architecture"
+        "DPO cannot run on quantized weights, so SFT must come first",
+        "Axolotl does not ship a DPO trainer, so SFT must be used first",
+        "SFT builds domain behavior, then DPO or GRPO aligns preferences",
+        "DPO requires a separate base model architecture from SFT runs"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does EAGLE-3 contribute to the vLLM serving stage?",
       "options": [
-        "An OPA policy for tool calls",
-        "An automatic data dedup step",
-        "A new prompt-caching layer",
-        "Draft heads that predict N tokens ahead; the target verifies in one pass for 2-3x throughput"
+        "An OPA policy that gates tool calls before they are executed",
+        "An automatic data dedup step that runs before serving starts",
+        "A new prompt-caching layer that reuses KV blocks across users",
+        "Draft heads propose N tokens that the target verifies in one pass"
       ],
       "correct": 3,
       "explanation": ""
@@ -56,8 +56,8 @@
       "options": [
         "GPTQ-INT4-Marlin, AWQ-INT4, and GGUF-Q4_K_M",
         "FP32, FP16, BF16",
-        "INT8 only across three runtimes",
-        "ONNX, CoreML, TFLite"
+        "INT8 only, exported for three different runtimes",
+        "ONNX, CoreML, and TFLite exports for mobile deployment"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "Which framework convention does the 2026 model card follow in this capstone?",
       "options": [
-        "HuggingFace YAML front-matter only",
-        "OpenAI's model card format",
-        "Datasheets for Datasets",
-        "Model Openness Framework (MOF) 2026 template covering data, training, eval, safety, license, and reproducibility"
+        "HuggingFace YAML front-matter with a metrics block only",
+        "The Model Openness Framework (MOF) 2026 template for releases",
+        "Datasheets for Datasets with its documented question list",
+        "OpenAI's system-card format with a red-team results section"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
