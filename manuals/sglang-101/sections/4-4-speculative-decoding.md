@@ -6,7 +6,7 @@ A user turned on EAGLE-3 for Llama-3.1-8B on an A6000 and ran two tests. At batc
 
 When you finish this section, you can explain draft, verify, and acceptance length, and read the defaults SGLang picks. You can also find the request limit that speculation sets and decide where speculation belongs.
 
-**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+**Measured on SGLang 0.5.22 and 1.0.0.** The GB10 results and the L4 runs on real prompts and long answers come from SGLang 0.5.22. The L4 starts and the L4 load sweep come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
 
 ## The cost: decode is one token at a time
 
@@ -134,7 +134,7 @@ The cap is the limit. At concurrency 64, throughput was still higher than the ba
 
 ## What we measured on a 24 GB L4
 
-We ran the same sweep with the dense `Qwen/Qwen3-8B` and the `Tengyunw/qwen3_8b_eagle3` draft on one L4. The default server ran on 2026-10-16 and the EAGLE-3 server on 2026-10-17, both at a median clock of 1,080 MHz or more. This time we set the variable, as the sweep does for every EAGLE-3 server.
+We ran the same sweep with the dense `Qwen/Qwen3-8B` and the `Tengyunw/qwen3_8b_eagle3` draft on one L4. Both servers ran on SGLang 1.0.0 on 2026-12-05, on the same card. Every point had a median clock of 1,160 MHz or more, except EAGLE-3 at 64 users, at 900 MHz. This time we set the variable, as the sweep does for every EAGLE-3 server.
 
 ```listing
 title: the pool of an EAGLE-3 server on the L4
@@ -143,29 +143,29 @@ lang: text
 note: Startup lines from the server log of the sweep. Timestamps are cut.
 ---
 … KV Cache is allocated. dtype: torch.bfloat16, #tokens: 9951, K size: 0.68 GB, V size: 0.68 GB
-… max_total_num_tokens=9951, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=48, context_len=40960, available_gpu_mem=1.23 GB
+… max_total_num_tokens=9951, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=48, context_len=40960, available_gpu_mem=1.31 GB
 ```
 
 **We measured** a pool of 9,951 tokens against 24,094 without the draft. That pool holds about 15 of our 640-token requests, fewer than the cap of 48.
 
 | Concurrency | Default median TPOT | EAGLE-3 median TPOT | Default output tok/s | EAGLE-3 output tok/s |
 |---|---|---|---|---|
-| 1 | 60.16 ms | 25.61 ms | 13.42 | 31.81 |
-| 8 | 66.01 ms | 35.58 ms | 112.62 | 181.55 |
-| 32 | 96.18 ms | 43.82 ms | 270.11 | 269.42 |
-| 64 | 107.42 ms | 51.50 ms | 250.85 | 245.34 |
+| 1 | 60.16 ms | 26.53 ms | 13.62 | 31.97 |
+| 8 | 66.01 ms | 35.68 ms | 112.48 | 181.50 |
+| 32 | 96.04 ms | 44.17 ms | 271.17 | 271.43 |
+| 64 | 106.98 ms | 53.84 ms | 255.40 | 235.49 |
 
-The acceptance length was 2.73 to 2.74 tokens per step at every concurrency. Each token came out 1.6 to 2.3 times faster at every load. Yet from concurrency 32, the server delivered no more tokens per second than the default.
+The acceptance length was 2.71 to 2.73 tokens per step at every concurrency. Each token came out 1.6 to 2.3 times faster at every load. SGLang 0.5.22 gave the same picture on this card, with throughput within 4 percent at every point. Yet from concurrency 32, the server delivered no more tokens per second than the default.
 
 ```figure
 id: fig-4-4c
 kind: chart
 title: On a 24 GB card each token got faster, but the server did not
-claim: On the L4, EAGLE-3 gave 2.37 times the output throughput at concurrency 1 and 1.00 times at 32.
+claim: On the L4, EAGLE-3 gave 2.35 times the output throughput at concurrency 1 and 1.00 times at 32.
 caption: Violet is default TPOT divided by EAGLE-3 TPOT. Teal is EAGLE-3 output throughput divided by the default. The dashed rose line marks no gain. From capture/gpu/summary/l4.json.
 ```
 
-The pool explains the difference. With 15 requests in the pool, the rest waited for a slot. At concurrency 32, the median time to first token was 8,040 ms with EAGLE-3 and 2,970 ms without it. On a card where the KV pool is the limit, the draft spends the memory that the batch needs.
+The pool explains the difference. With 15 requests in the pool, the rest waited for a slot. At concurrency 32, the median time to first token was 7,950 ms with EAGLE-3 and 2,931 ms without it. On a card where the KV pool is the limit, the draft spends the memory that the batch needs.
 
 ## Know the limits of our results
 
@@ -272,4 +272,4 @@ Use the draft layers that come with your model first. A model with multi-token p
 - Treat SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 as a removed check, and test long prompts yourself.
 ```
 
-Sources: capture/gpu/out-gb10/server-eagle3.log, capture/gpu/out-l4/server-eagle3-no-env.log, capture/gpu/out-l4/server-load-eagle3.log, capture/gpu/summary/l4.json, server-eagle3.command.txt, eagle3-bench-random-c1.txt, eagle3-bench-random-c8.txt, eagle3-bench-random-c32.txt, capture/gpu/summary/gb10.json, python/sglang/srt/configs/model_config.py (_derive_context_length), docs/cookbook/specbundle/specbundle_usage.mdx, python/sglang/srt/speculative/eagle_worker_v2.py (forward_batch_generation), speculative/eagle_utils.py (build_tree_kernel_efficient, eagle_sample), arg_groups/speculative_hook.py (_auto_choose_speculative_params, _handle_eagle_family, _handle_ngram, _disable_overlap_schedule_for_cpu, _resolve_speculative_algorithm_alias), arg_groups/fields/spec.py, managers/tokenizer_manager.py (speculative meta_info), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/benchmark/datasets/speed_bench.py, python/sglang/benchmark/serving.py (--disable-ignore-eos), docs/docs/advanced_features/speculative_decoding.mdx (the NGRAM row), managers/scheduler_components/metrics_reporter.py, and observability/metrics_collector.py at v1.0.0; issues #5274 and #6783; PR #33276; field reports by Ant Group on the LMSYS blog (2025-09-26) and David Noel Ng (2026-08-04); vendor reports by Google Cloud (2025-11-25) and Modal with Decagon (2025-11-13); Abramovich and others, SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding, arXiv 2604.09557 (2026-02, revised 2026-05), Kumar, Sanghavi, and Das, Test-Time Speculation, arXiv 2605.09329 (2026-05), capture/gpu/out-l4/eagle3-acceptance-by-position.txt, Agrawal and others, On Evaluating Performance of LLM Inference Serving Systems, arXiv 2507.09019 (2025-07), capture/gpu/out-l4/spec-real-prompts.txt, capture/gpu/out-l4/eagle3-long-outputs.txt; capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
+Sources: capture/gpu/out-gb10/server-eagle3.log, capture/gpu/out-l4/server-eagle3-no-env.log, capture/gpu/out-l4/server-load-eagle3.log, capture/gpu/summary/l4.json, server-eagle3.command.txt, eagle3-bench-random-c1.txt, eagle3-bench-random-c8.txt, eagle3-bench-random-c32.txt, capture/gpu/summary/gb10.json, python/sglang/srt/configs/model_config.py (_derive_context_length), docs/cookbook/specbundle/specbundle_usage.mdx, python/sglang/srt/speculative/eagle_worker_v2.py (forward_batch_generation), speculative/eagle_utils.py (build_tree_kernel_efficient, eagle_sample), arg_groups/speculative_hook.py (_auto_choose_speculative_params, _handle_eagle_family, _handle_ngram, _disable_overlap_schedule_for_cpu, _resolve_speculative_algorithm_alias), arg_groups/fields/spec.py, managers/tokenizer_manager.py (speculative meta_info), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/benchmark/datasets/speed_bench.py, python/sglang/benchmark/serving.py (--disable-ignore-eos), docs/docs/advanced_features/speculative_decoding.mdx (the NGRAM row), managers/scheduler_components/metrics_reporter.py, and observability/metrics_collector.py at v1.0.0; issues #5274 and #6783; PR #33276; field reports by Ant Group on the LMSYS blog (2025-09-26) and David Noel Ng (2026-08-04); vendor reports by Google Cloud (2025-11-25) and Modal with Decagon (2025-11-13); Abramovich and others, SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding, arXiv 2604.09557 (2026-02, revised 2026-05), Kumar, Sanghavi, and Das, Test-Time Speculation, arXiv 2605.09329 (2026-05), capture/gpu/out-l4/eagle3-acceptance-by-position.txt, Agrawal and others, On Evaluating Performance of LLM Inference Serving Systems, arXiv 2507.09019 (2025-07), capture/gpu/out-l4/spec-real-prompts.txt, capture/gpu/out-l4/eagle3-long-outputs.txt; GB10 and Mac capture files recorded on SGLang 0.5.22 and L4 capture files recorded on SGLang 1.0.0, except the L4 files that the text marks as 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

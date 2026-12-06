@@ -6,7 +6,7 @@ You sent two requests in [section 1.1](#s-install-sglang-and-serve-your-first-mo
 
 When you finish this section, you can name the two phases of a request and the four numbers a server is judged by. You can also say what SGLang controls and what stays with the model and with you.
 
-**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+**Measured on SGLang 0.5.22 and 1.0.0.** The Mac logs and numbers in this section come from our runs on SGLang 0.5.22. The L4 log and numbers come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
 
 ## Two phases with two different costs
 
@@ -32,7 +32,7 @@ Median TTFT (ms):                        162.98
 Mean TPOT (ms):                          4.38      
 ```
 
-That is at most about 0.32 ms per prompt token against 4.38 ms per output token, a factor of about 14 on this Mac. The 0.32 ms is an upper bound, because the TTFT also holds the queue and the first decode step. On our L4 with Qwen3-8B the factor was about 160: 189 ms for a 512-token prompt, against 60 ms per output token. A serving engine can share and skip prefill work. It mostly batches decode work, so that one read of the weights serves many requests. [Section 4.4](#s-speculative-decoding) shows the other way to cut decode steps.
+That is at most about 0.32 ms per prompt token against 4.38 ms per output token, a factor of about 14 on this Mac. The 0.32 ms is an upper bound, because the TTFT also holds the queue and the first decode step. On our L4 with Qwen3-8B and SGLang 1.0.0 the factor was about 160: 188 ms for a 512-token prompt, against 60 ms per output token. A serving engine can share and skip prefill work. It mostly batches decode work, so that one read of the weights serves many requests. [Section 4.4](#s-speculative-decoding) shows the other way to cut decode steps.
 
 ```figure
 id: fig-1-1
@@ -112,4 +112,4 @@ To see how the scheduler, the cache, and each forward pass do this work, read Pa
 - Choose SGLang when your prompts share prefixes, and measure it when they do not.
 ```
 
-Sources: capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py and python/sglang/srt/entrypoints/http_server.py at v1.0.0; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
+Sources: capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py and python/sglang/srt/entrypoints/http_server.py at v1.0.0; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default); Mac capture files recorded on SGLang 0.5.22 and L4 capture files recorded on SGLang 1.0.0; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

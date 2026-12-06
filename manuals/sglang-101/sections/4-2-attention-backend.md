@@ -6,7 +6,7 @@ In January 2026 a user upgraded FlashInfer and served Qwen3-235B on H20 GPUs. Me
 
 When you finish this section, you can name the backend SGLang picks for your GPU and model, and explain why. You can also split prefill and decode across two backends and decide when to override the default.
 
-**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+**Measured on SGLang 1.0.0.** The L4 logs and numbers in this section come from our runs on SGLang 1.0.0.
 
 ## What an attention backend is
 
@@ -75,7 +75,7 @@ On our Mac capture, SGLang ran through the MLX runtime. The server arguments res
 
 ## What we measured on an L4
 
-We ran the load sweep of [section 5.1](#s-sglang-benchmark-serving) on one L4 with `Qwen/Qwen3-8B`, three seeds per point. The default server resolved its backend to `flashinfer` and ran on 2026-10-16. The second server set `--attention-backend triton` and ran on 2026-10-18. Both had the same pool of 24,094 tokens and replayed decode graphs up to 48 running requests. Every run had a median SM clock of 1,000 MHz or more.
+We ran the load sweep of [section 5.1](#s-sglang-benchmark-serving) on one L4 with `Qwen/Qwen3-8B`, three seeds per point. Both servers ran on SGLang 1.0.0 on 2026-12-05. The default server resolved its backend to `flashinfer` and ran on the first L4 of our node. The second server set `--attention-backend triton` and ran on the second L4 at the same time. Both had the same pool of 24,094 tokens and replayed decode graphs up to 48 running requests. Every run had a median SM clock of 1,000 MHz or more.
 
 ```listing
 title: the Triton server under load
@@ -83,18 +83,20 @@ source: capture/gpu/out-l4/server-load-triton.log
 lang: text
 note: The pool at startup, and one decode line at 33 running requests.
 ---
-[2026-10-18 14:28:40] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
-[2026-10-18 16:11:42] Decode batch, #running-req: 33, #token: 20422, token usage: 0.85, cuda graph: True, gen throughput (token/s): 311.50, #queue-req: 0
+[2026-12-05 15:37:33 PID2563954] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-05 16:42:42 PID2563954] Decode batch, #running-req: 33, #token: 17782, token usage: 0.74, cuda graph: True, gen throughput (token/s): 403.55, #queue-req: 0
 ```
 
 | Concurrency | Output tok/s, flashinfer / triton | Median TPOT, flashinfer / triton | Median TTFT, flashinfer / triton |
 |---|---|---|---|
-| 1 | 13.42 / 13.94 | 60.16 / 59.98 ms | 189 / 183 ms |
-| 8 | 112.62 / 112.90 | 66.01 / 65.83 ms | 170 / 187 ms |
-| 32 | 270.11 / 270.91 | 96.18 / 96.99 ms | 2,970 / 2,833 ms |
-| 64 | 250.85 / 257.29 | 107.42 / 107.76 ms | 18,349 / 18,260 ms |
+| 1 | 13.62 / 16.37 | 60.16 / 60.01 ms | 188 / 186 ms |
+| 8 | 112.48 / 112.68 | 66.01 / 65.88 ms | 167 / 178 ms |
+| 32 | 271.17 / 270.26 | 96.04 / 97.27 ms | 2,931 / 2,878 ms |
+| 64 | 255.40 / 283.29 | 106.98 / 101.03 ms | 18,328 / 17,649 ms |
 
-**We measured** a tie on throughput and time per token. Throughput was within 4 percent and the median time per token within 1 ms at every concurrency. The median TTFT differed by up to 9 percent, in both directions, outside the seed spread at 2, 16, and 32 users. The two servers ran two days apart. Our reading: on a dense 8B model with contexts under 1,000 tokens, the attention kernel is a small part of each step. The weight reads set the pace.
+**We measured** a tie on throughput and time per token from 2 to 32 users. Throughput was within 1 percent and the median time per token within 1.3 ms. At 1 user the Triton server gave 20 percent more throughput with the same time per token, so that gap is outside the decode step. At 64 users it gave 11 percent more, on a card with a higher clock. The median TTFT differed by up to 8 percent, in both directions, outside the seed spread at 16 and 32 users.
+
+The two servers ran on two cards. On SGLang 0.5.22 the same pair on one card also tied. Our reading: on a dense 8B model with contexts under 1,000 tokens, the attention kernel is a small part of each step. The weight reads set the pace.
 
 ## Our position
 
@@ -115,4 +117,4 @@ Prefer the backend that supports every feature you need over the one that wins a
 - Pin your kernel library versions and rerun latency tests after every upgrade.
 ```
 
-Sources: python/sglang/srt/arg_groups/model_override_base.py (get_default_attn_backend), arg_groups/choices.py (ATTENTION_BACKEND_CHOICES), layers/attention/base_attn_backend.py, layers/attention/attention_registry.py, model_executor/model_runner_components/attention_backend_setup.py, arg_groups/fields/spec.py, and docs/docs/advanced_features/attention_backend.mdx at v1.0.0; PR #32114; issue #17411; field report by Varad More (2026-04-22); capture/gpu/out-l4/server-load-triton.log, capture/gpu/summary/l4.json (load.default, load.triton); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
+Sources: python/sglang/srt/arg_groups/model_override_base.py (get_default_attn_backend), arg_groups/choices.py (ATTENTION_BACKEND_CHOICES), layers/attention/base_attn_backend.py, layers/attention/attention_registry.py, model_executor/model_runner_components/attention_backend_setup.py, arg_groups/fields/spec.py, and docs/docs/advanced_features/attention_backend.mdx at v1.0.0; PR #32114; issue #17411; field report by Varad More (2026-04-22); capture/gpu/out-l4/server-load-triton.log, capture/gpu/summary/l4.json (load.default, load.triton); capture files recorded on SGLang 1.0.0; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
