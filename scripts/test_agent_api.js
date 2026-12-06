@@ -1,11 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createLimiter, quality } = require('../lib/agent-http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { createLimiter, quality, prefersJson, errorRepresentation } = require('../lib/agent-http');
 const { search, readResource, readTranslatedResource, InputError } = require('../lib/agent-content');
 const { TRANSLATION_LANGUAGES } = require('../lib/lesson-translations');
 const catalog = require('../api/v1/catalog');
 const resource = require('../api/v1/resource');
 const mcp = require('../api/mcp');
+const apiIndex = require('../api/v1/index');
+const notFound = require('../api/not-found');
+const pageNotFound = require('../api/page-not-found');
+const spec = require('../site/openapi.json');
 
 async function invoke(handler, { method = 'GET', accept = 'application/json', query = {}, headers = {}, body, address = '192.0.2.1' } = {}) {
   const output = { headers: {}, body: '' };
@@ -37,10 +43,11 @@ test('resource returns exact source without permitting traversal or URL fetching
 test('REST methods, Accept, query errors, HEAD, missing content, and service failures', async () => {
   for (const [handler, query] of [[catalog.createHandler(), { q: 'attention', limit: '2' }], [resource.createHandler(), { path: 'projects/dataset-split-auditor' }]]) {
     const get = await invoke(handler, { query }); assert.equal(get.status, 200);
-    assert.equal(get.headers['cache-control'], 'public, max-age=300, s-maxage=86400');
-    assert.equal(get.headers.ratelimit, undefined); assert.equal(get.headers['ratelimit-policy'], undefined);
+    assert.equal(get.headers['cache-control'], 'private, max-age=300');
+    assert.equal(get.headers['ratelimit-policy'], '"client-instance";q=120;w=60'); assert.match(get.headers.ratelimit, /^"client-instance";r=119;t=\d+$/);
     const head = await invoke(handler, { query, method: 'HEAD' }); assert.equal(head.status, 200); assert.equal(head.body, '');
-    assert.deepEqual(head.headers, get.headers);
+    assert.match(head.headers.ratelimit, /^"client-instance";r=118;t=\d+$/);
+    assert.deepEqual({ ...head.headers, ratelimit: get.headers.ratelimit }, get.headers);
     const rejected = await invoke(handler, { query, accept: 'text/html' }); assert.equal(rejected.status, 406);
     assert.equal(rejected.headers['cache-control'], 'no-store'); assert.match(rejected.headers.ratelimit, /r=\d+/);
     const post = await invoke(handler, { method: 'POST' }); assert.equal(post.status, 405); assert.equal(post.headers.allow, 'GET, HEAD');
@@ -188,3 +195,77 @@ test('resource and MCP read lesson translations only for allowlisted languages',
 });
 
 module.exports = { invoke };
+
+test('errors and JSON follow Accept quality values', () => {
+  for (const [accept, type] of [
+    ['text/html', 'text/html'], ['*/*', 'text/html'], [undefined, 'text/html'], ['text/html,application/xhtml+xml,*/*;q=0.8', 'text/html'],
+    ['text/markdown', 'text/markdown'], ['text/markdown, text/html', 'text/markdown'], ['text/html, text/markdown;q=0.5', 'text/html'],
+    ['application/json', 'application/problem+json'], ['application/problem+json', 'application/problem+json'],
+    ['text/html;q=0.5, application/json', 'application/problem+json'], ['application/json;q=0.5, text/html', 'text/html'], ['image/png', 'application/problem+json'],
+  ]) assert.equal(errorRepresentation(accept), type, accept);
+  for (const accept of ['application/json', 'text/html;q=0.5, application/json', 'application/*']) assert.equal(prefersJson(accept), true, accept);
+  for (const accept of ['*/*', undefined, 'text/html, application/json', 'text/*;q=0, */*', 'application/json;q=0', 'text/markdown, application/json;q=0.9']) assert.equal(prefersJson(accept), false, accept);
+});
+
+test('the API index lists documented endpoints with live quota headers', async () => {
+  const handler = apiIndex.createHandler({ limit: createLimiter({ limit: 2, vercel: false }) });
+  const get = await invoke(handler);
+  assert.equal(get.status, 200);
+  assert.equal(get.headers['content-type'], 'application/json; charset=utf-8');
+  assert.equal(get.headers['cache-control'], 'private, max-age=300');
+  assert.equal(get.headers['x-api-version'], '1');
+  assert.equal(get.headers['ratelimit-policy'], '"client-instance";q=2;w=60');
+  assert.match(get.headers.ratelimit, /^"client-instance";r=1;t=\d+$/);
+  const operations = new Set(Object.values(spec.paths).flatMap(item => Object.values(item).map(operation => operation.operationId)));
+  for (const endpoint of get.json.endpoints) assert.ok(operations.has(endpoint.operationId), endpoint.operationId);
+  const schema = spec.paths['/api/v1'].get.responses['200'].content['application/json'].schema;
+  assert.deepEqual(Object.keys(get.json).sort(), [...schema.required].sort());
+  const head = await invoke(handler, { method: 'HEAD' });
+  assert.equal(head.status, 200); assert.equal(head.body, '');
+  const blocked = await invoke(handler);
+  assert.equal(blocked.status, 429); assert.equal(blocked.json.code, 'rate_limit_exceeded');
+  assert.match(blocked.headers['retry-after'], /^\d+$/); assert.match(blocked.headers.ratelimit, /r=0;/);
+  const post = await invoke(apiIndex.createHandler(), { method: 'POST' });
+  assert.equal(post.status, 405); assert.equal(post.headers.allow, 'GET, HEAD'); assert.equal(post.json.code, 'method_not_allowed');
+  const html = await invoke(apiIndex.createHandler(), { accept: 'text/html' });
+  assert.equal(html.status, 406); assert.equal(html.headers['content-type'], 'application/problem+json; charset=utf-8');
+});
+
+test('unknown pages keep a real 404 in HTML, Markdown, or problem details', async () => {
+  const query = {};
+  const html = await invoke(pageNotFound, { accept: 'text/html,application/xhtml+xml,*/*;q=0.8', query });
+  assert.equal(html.status, 404);
+  assert.equal(html.headers['content-type'], 'text/html; charset=utf-8');
+  assert.equal(html.body, fs.readFileSync(path.join(__dirname, '../site/404.html'), 'utf8'));
+  const markdown = await invoke(pageNotFound, { accept: 'text/markdown', query });
+  assert.equal(markdown.status, 404);
+  assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
+  assert.equal(markdown.headers.vary, 'Accept, Accept-Encoding');
+  assert.equal(markdown.headers['cache-control'], 'no-store');
+  assert.match(markdown.body, /^# Page not found\n\nThis path does not exist/);
+  assert.match(markdown.body, /\]\(\/llms\.txt\)/); assert.match(markdown.body, /\]\(\/sitemap\.xml\)/);
+  const json = await invoke(pageNotFound, { query });
+  assert.equal(json.status, 404);
+  assert.equal(json.headers['content-type'], 'application/problem+json; charset=utf-8');
+  assert.deepEqual(Object.keys(json.json).sort(), [...spec.components.schemas.Problem.required].sort());
+  assert.equal(json.json.code, 'resource_not_found'); assert.match(json.json.hint, /llms\.txt/);
+  const head = await invoke(pageNotFound, { method: 'HEAD', accept: 'text/markdown', query });
+  assert.equal(head.status, 404); assert.equal(head.body, '');
+});
+
+test('unknown API paths always count against the quota, whatever the query says', async () => {
+  let remaining = Infinity;
+  for (const query of [{}, { page: '1' }, { api: '0' }, { api: ['0', '1'] }]) {
+    for (const accept of ['text/markdown', 'text/html', 'application/json']) {
+      const api = await invoke(notFound, { accept, query });
+      assert.equal(api.status, 404);
+      assert.equal(api.headers['content-type'], 'application/problem+json; charset=utf-8');
+      assert.equal(api.headers['x-api-version'], '1');
+      assert.equal(api.headers['ratelimit-policy'], '"client-instance";q=120;w=60');
+      const left = Number(api.headers.ratelimit.match(/;r=(\d+);/)[1]);
+      assert.ok(left < remaining, JSON.stringify(query));
+      remaining = left;
+      assert.match(api.json.hint, /\/api\/v1/);
+    }
+  }
+});

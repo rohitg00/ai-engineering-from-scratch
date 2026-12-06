@@ -24,6 +24,9 @@ COVERAGE_EXCLUSIONS = re.compile(
 COVERAGE_PASS = 0.95
 MARKDOWN_LINKS_PASS = 0.9
 SITE_SKILL = "ai-engineering-from-scratch"
+CATCH_ALL = "/:path*"
+HTTP_METHODS = ("get", "head", "post", "query")
+ACCEPT_JSON = [{"type": "header", "key": "accept", "value": r"(?i)(^|.*,)\s*application/(problem\+)?json\s*(;\s*([^q;,\s][^;,]*|q\s*=\s*(1(\.0*)?|0?\.\d*[1-9]\d*)\s*))*(,.*)?$"}]
 
 
 def source_pattern(source: str) -> re.Pattern:
@@ -49,7 +52,7 @@ def fill(template: str, values: dict) -> str:
 
 def rewritten(rewrites: list[dict], path: str, markdown: bool = False) -> str | None:
     for rule in rewrites:
-        if "has" in rule and not markdown:
+        if ("has" in rule and not markdown) or rule["source"] == CATCH_ALL:
             continue
         match = source_pattern(rule["source"]).match(path)
         if match:
@@ -82,7 +85,7 @@ def site_links(text: str) -> list[str]:
 
 def assert_markdown_urls(config: dict, markdown_pages: list[dict], suffix_pages: list[dict]) -> None:
     rewrites = config["rewrites"]
-    negotiated = [index for index, rule in enumerate(rewrites) if "has" in rule]
+    negotiated = [index for index, rule in enumerate(rewrites) if "has" in rule and rule["source"] != CATCH_ALL]
     for rule in rewrites:
         if not rule["source"].endswith(".md") or rule["source"].startswith("/.well-known/"):
             continue
@@ -109,9 +112,21 @@ def assert_markdown_urls(config: dict, markdown_pages: list[dict], suffix_pages:
         if "has" not in route:
             continue
         assert route["has"] == ACCEPT_MARKDOWN, route["src"]
+        if route["src"] == "/":
+            assert route["dest"] == "/api/markdown?path=/", "the homepage negotiates quality values in a function"
+            continue
+        assert route["headers"] == {"Vary": "Accept, Accept-Encoding"}, f"{route['src']} Markdown must vary on Accept"
         assert (SITE / route["dest"].lstrip("/")).is_file(), f"build did not publish {route['dest']}"
-        page = "/index" if route["src"] == "/" else route["src"]
-        assert rewritten(rewrites, f"{page}.md") == route["dest"], f"{page}.md does not serve {route['dest']}"
+        assert rewritten(rewrites, f"{route['src']}.md") == route["dest"], f"{route['src']}.md does not serve {route['dest']}"
+    assert rewritten(rewrites, "/index.md") == "/agent-pages/index.md"
+    assert (SITE / "agent-pages/index.md").is_file()
+    catch_all = [rule for rule in rewrites if rule["source"] == CATCH_ALL]
+    assert catch_all == rewrites[-2:], "unknown-path negotiation must run after every other rewrite"
+    assert [rule["has"] for rule in catch_all] == [ACCEPT_MARKDOWN, ACCEPT_JSON]
+    assert all(rule["destination"] == "/api/page-not-found" for rule in catch_all)
+    assert config["functions"]["api/page-not-found.js"]["includeFiles"] == "site/404.html"
+    assert "includeFiles" not in config["functions"]["api/not-found.js"], "the API 404 never reads the HTML page"
+    assert next(r for r in rewrites if r["source"] == "/api/:missing*")["destination"] == "/api/not-found"
     for path in ("/lesson.md", "/certification.md", "/blogs.md", "/learn/phase/lesson.md"):
         assert (rewritten(rewrites, path) or "").startswith("/api/"), path
         assert "format=md" in rewritten(rewrites, path), path
@@ -133,7 +148,7 @@ def negotiates(config: dict, path: str) -> bool:
         return True
     if any("has" in route and re.fullmatch(route["src"], page) for route in config["routes"]):
         return True
-    return any("has" in rule and source_pattern(rule["source"]).match(page) for rule in config["rewrites"])
+    return any("has" in rule and rule["source"] != CATCH_ALL and source_pattern(rule["source"]).match(page) for rule in config["rewrites"])
 
 
 def assert_llms_index(config: dict) -> None:
@@ -237,17 +252,13 @@ def assert_public_html_route(
     paths: dict, route: str, parameter_name: str, operation_suffix: str
 ) -> None:
     path_item = paths[route]
-    parameters = {
-        (parameter["in"], parameter["name"]): parameter
-        for parameter in path_item["parameters"]
-    }
-    query_parameter = parameters[("query", parameter_name)]
-    assert query_parameter["required"] is True
-    assert query_parameter["schema"]["type"] == "string"
-
     expected_statuses = {"200", "308", "404", "405", "500"}
     for method in ("get", "head"):
         operation = path_item[method]
+        parameters = {(parameter["in"], parameter["name"]): parameter for parameter in operation["parameters"]}
+        query_parameter = parameters[("query", parameter_name)]
+        assert query_parameter["required"] is True
+        assert query_parameter["schema"]["type"] == "string"
         assert operation.get("deprecated") is not True
         assert operation["operationId"].lower().endswith(operation_suffix)
         assert expected_statuses <= set(operation["responses"])
@@ -257,17 +268,18 @@ def assert_public_html_route(
 
     get_responses = path_item["get"]["responses"]
     assert "text/html" in get_responses["200"]["content"]
-    assert "text/html" in get_responses["404"]["content"]
+    for status in ("404", "405", "500"):
+        assert {"text/html", "text/markdown", "application/problem+json"} <= set(get_responses[status]["content"])
 
 
 def assert_legacy_redirect(paths: dict, route: str, parameter_name: str) -> None:
     path_item = paths[route]
-    parameter = path_item["parameters"][0]
-    assert parameter["name"] == parameter_name
-    assert parameter["in"] == "query"
-    assert parameter["required"] is True
     for method in ("get", "head"):
         operation = path_item[method]
+        parameter = operation["parameters"][0]
+        assert parameter["name"] == parameter_name
+        assert parameter["in"] == "query"
+        assert parameter["required"] is True
         assert operation["deprecated"] is True
         assert set(operation["responses"]) == {"308"}
         assert "Location" in operation["responses"]["308"]["headers"]
@@ -328,8 +340,11 @@ def main() -> None:
         "dest": "/api/certification?legacy=1",
     }
     root_route = legacy_routes["/"]
-    assert root_route["dest"] == "/agent-pages/index.md"
+    assert root_route["dest"] == "/api/markdown?path=/"
     assert root_route["has"] == markdown_pages[0]["has"], "only Markdown requests leave the static homepage"
+    api_json = next(r for r in rewrites if r["source"] == "/api" and r["has"] == ACCEPT_JSON)
+    assert api_json["destination"] == "/api/v1"
+    assert rewrites.index(api_json) < next(i for i, r in enumerate(rewrites) if r["source"] == "/api" and "has" not in r)
 
     headers = config["headers"]
     llms_header = next(h for h in headers if h["source"] == "/llms.txt")
@@ -362,7 +377,34 @@ def main() -> None:
     assert_legacy_redirect(paths, "/lesson.html", "path")
     assert_legacy_redirect(paths, "/certification.html", "id")
     representation = paths["/api/v1/markdown"]
-    assert representation["parameters"][0]["name"] == "path"
+    for method in ("get", "head"):
+        assert representation[method]["parameters"][0]["name"] == "path"
+    for path, item in paths.items():
+        assert "parameters" not in item, f"{path} must declare parameters on each operation"
+        for method, operation in item.items():
+            if method not in HTTP_METHODS:
+                continue
+            for status, response in operation["responses"].items():
+                content = response.get("content", {})
+                if status.startswith(("4", "5")) and "$ref" not in response and path not in ("/llms.txt", "/sitemap.xml"):
+                    assert "application/problem+json" in content or method == "head", f"{method} {path} {status} needs problem details"
+                if "application/problem+json" in content:
+                    assert content["application/problem+json"]["schema"] == {"$ref": "#/components/schemas/Problem"}
+    json_gets = [
+        operation for item in paths.values() for method, operation in item.items()
+        if method == "get" and operation["responses"].get("200", {}).get("content", {}).get("application/json", {}).get("schema", {}).get("type") == "object"
+    ]
+    assert len(json_gets) / sum(1 for item in paths.values() if "get" in item) > 0.6, "most operations need a typed JSON response"
+    for item in paths.values():
+        for operation in (item[method] for method in HTTP_METHODS if method in item):
+            headers = {name: value for response in operation["responses"].values() for name, value in response.get("headers", {}).items()}
+            for name, ref in (("RateLimit-Policy", "RateLimitPolicy"), ("RateLimit", "RateLimit"), ("Retry-After", "RetryAfter")):
+                if name in headers:
+                    assert headers[name] == {"$ref": f"#/components/headers/{ref}"}, name
+    for path in ("/api/v1/catalog", "/.well-known/search", "/api/v1/resource", "/api/v1"):
+        success = paths[path]["get"]["responses"]["200"]["headers"]
+        assert {"RateLimit-Policy", "RateLimit"} <= set(success), f"{path} documents live quota headers"
+        assert paths[path]["get"]["responses"]["429"]["headers"]["Retry-After"] == {"$ref": "#/components/headers/RetryAfter"}
     assert {"200", "400", "404", "405", "406", "503"} == set(representation["get"]["responses"])
     for response in representation["head"]["responses"].values():
         assert "content" not in response, "HEAD must not advertise a response body"
