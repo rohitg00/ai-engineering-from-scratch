@@ -3,7 +3,7 @@
 Abbreviations: S = manuals/sglang-101/sections, R = manuals/sglang-101, C = manuals/sglang-101/capture, O = manuals/sglang-101/capture/gpu/out-l4.
 
 ## Start a server (annotated-code, 3 lines)
-- HF_HUB_OFFLINE=1 for offline runs: C/README.md:51
+- HF_HUB_OFFLINE=1 for offline runs: C/README.md:52
 - sglang serve flags --model-path, --host, --port: O/server-default.command.txt:1
 - --enable-cache-report, --enable-metrics, --mem-fraction-static 0.85: O/server-default.command.txt:1
 - /ready returns 200 when ready: S/7-1-operating-sglang.md:16
@@ -45,7 +45,7 @@ Abbreviations: S = manuals/sglang-101/sections, R = manuals/sglang-101, C = manu
 - [METAL] Command buffer execution failed, 87 percent pool, 0.4 fix: S/3-2-mem-fraction-static-and-startup-sizing.md:22, 60
 - Median TTFT near 28 s, admission queue: S/2-3-admission-and-retraction.md:72
 - KV cache pool is full. Retract requests. with max_new_tokens: S/2-3-admission-and-retraction.md:97
-- The memory capacity is unbalanced, no flag disables it: S/6-1-tp-size-dp-size-and-attn-dp-size.md:152
+- The memory capacity is unbalanced, no flag disables it: S/6-1-tp-size-dp-size-and-attn-dp-size.md:115
 - cuda graph: False under load, --cuda-graph-max-bs-decode: S/4-1-forwardmode-and-cuda-graphs.md:72
 - ambiguous option --cuda-graph-max-bs, split flags: S/4-1-forwardmode-and-cuda-graphs.md:162
 - #cached-token: 0 with random ID at start: S/3-4-prefix-friendly-prompts.md:12

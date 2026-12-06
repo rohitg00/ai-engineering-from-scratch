@@ -83,7 +83,9 @@ Field reports tell you which mechanism to test. We tested them on a DGX Spark wi
 | L4, SGLang 0.5.22 | the same pair at 4 requests per second, Poisson arrivals | 257.5 against 286.6 tok/s, P99 TPOT 127 against 187 ms, [below](#s-reading-other-peoples-benchmarks) | the same admission choice under a fixed rate |
 | L4, SGLang 0.5.22 | the same pair with mixed prompt lengths at 16 users | 159.6 against 169.6 tok/s, P99 ITL 363 against 191 ms, [below](#s-reading-other-peoples-benchmarks) | how each engine mixes prefill into the stream |
 | L4 pair, SGLang 0.5.22 | `--tp-size 2` with one shared card | refused at startup, [section 6.1](#s-tp-size-dp-size-and-attn-dp-size) | the memory balance check |
+| L4 pair, SGLang 1.0.0 | `--tp-size 2` with both cards free | stopped in NCCL initialization, no result, [section 6.1](#s-tp-size-dp-size-and-attn-dp-size) | the two ranks never finished their setup |
 | L4 pair, SGLang 0.5.22 | prefill and decode split over TCP | every request after minute three came back empty with HTTP 200, [section 6.3](#s-prefill-decode-disaggregation) | the transfer session failed and did not recover |
+| L4 pair, SGLang 1.0.0 | prefill and decode split over TCP, through `sgl-router` | every request returned text, 246 against 255 tok/s at 64 users, [section 6.3](#s-prefill-decode-disaggregation) | a steadier stream for a slower first token |
 
 Most rows follow one pattern. A mechanism wins by a large factor when it removes repeated work, in either engine. Examples are the prefill of a shared prompt and the bytes of each cached token. It loses when a feature spends memory that the batch needs, or when two parts of a deployment are not the same size. None of the losses at runtime printed an error that a dashboard would show. Two of them looked like success in the benchmark summary.
 

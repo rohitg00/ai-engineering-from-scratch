@@ -1,6 +1,6 @@
 title: which rates kept up, which met the target, and which row the manual refuses to compare
 source: manuals/sglang-101/sections/5-3-reading-other-peoples-benchmarks.md
-lines: 243-251
+lines: 245-253
 lang: text
 note: Find the rate from which no request met the target, then the reason the row at 16 is not compared.
 ---

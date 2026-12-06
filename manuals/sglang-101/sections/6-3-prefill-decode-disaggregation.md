@@ -181,6 +181,8 @@ c64-s1: Total generated tokens (retokenized): 32766
 
 **We measured** a working split on SGLang 1.0.0. At every point, the retokenized tokens were within 0.03 percent of the generated tokens, and no transfer failed. At 64 users the split gave 246.4 tok/s against 255.4 on one card, and 241.7 against 271.2 at 32. The decode stream got steadier. At 64 users the median time per token was 76.8 against 107.0 ms, and the P99 ITL 80 against 114 ms. The first token got slower at every load, 835 against 167 ms at 8 users and 21.6 against 18.3 seconds at 64.
 
+We also swapped the roles of the two cards, with one run per point on 1.0. Every request came back with text again, and the output stayed within 8 percent of the first direction, 228.2 against 246.4 tok/s at 64 users.
+
 On this pair, over TCP, the split traded the first token for a steadier stream. It served less than one card at high load, and less than half of the 541.9 tok/s of the data parallel pair in [section 6.1](#s-tp-size-dp-size-and-attn-dp-size).
 
 ## What to measure

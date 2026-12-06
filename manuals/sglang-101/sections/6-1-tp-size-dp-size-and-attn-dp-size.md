@@ -6,7 +6,7 @@ You have eight GPUs and one large model. The first command most people type is `
 
 When you finish this section, you can choose `--tp-size`, `--dp-size`, and `--attn-dp-size` for a model and a GPU count. You can also say which GPUs share which work, and read an old recipe that uses `--enable-dp-attention`.
 
-**Measured on SGLang 0.5.22 and 1.0.0.** The shared-card runs and their incidents come from SGLang 0.5.22. The equal-pool runs at the end come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+**Measured on SGLang 0.5.22 and 1.0.0.** The shared-card runs and their incidents come from SGLang 0.5.22. The tensor-parallel start on free cards and the equal-pool runs at the end come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
 
 ## One world, many ways to split it
 
@@ -116,6 +116,22 @@ Before it loads weights, each rank measures its free memory, and the group keeps
 
 The check is right to stop. Each rank of a TP group holds the same share of weights and the same pool. The smallest card sets the size for all of them. On a shared machine, give a TP group whole GPUs. `--dp-size 2` does not have this check, because each copy sizes its own pool, so it started on the same pair.
 
+On SGLang 1.0.0, with both cards free, the memory check passed. The two ranks then started NCCL and made no more progress. After 30 minutes the sweep stopped waiting, and a second start with `NCCL_DEBUG=INFO` stopped at the same point.
+
+```listing
+title: tensor parallelism on two free L4s, SGLang 1.0.0
+source: capture/gpu/incidents/l4-tp2-nccl-init-hang-1.0.txt
+lang: text
+note: The last lines of the server log, then the error of the sweep.
+---
+[2026-12-06 17:48:37 TP1 PID3157931] Init parallel begin.
+[2026-12-06 17:48:37 TP0 PID3157866] Init parallel begin.
+[2026-12-06 17:48:38 TP0 PID3157866] sglang is using nccl==2.30.7
+RuntimeError: server did not become healthy, see /data/sglang/kit-1.0/capture/gpu/runs/l4/load/tp2/server.log
+```
+
+So this pair gave no tensor-parallel result on either version. Run a two-rank NCCL test on a new pair of cards before you start a TP group on it.
+
 ## Data parallelism on the same pair lost
 
 We expected two copies to serve about twice as much as one. They served less than one. We ran the closed-loop sweep of [section 4.3](#s-quantization) with three seeds per point. Each request had 512 input tokens and 128 output tokens. The first run used one L4, and the second used `--dp-size 2` on both.
@@ -204,4 +220,4 @@ The open-loop sweep agreed. The pair served 1.84 requests per second inside our 
 - Send requests to node 0 and keep each TP group inside one machine.
 ```
 
-Sources: capture/gpu/out-l4/server-dp2-equal-pools.log and capture/gpu/summary/l4.json (SGLang 1.0.0), python/sglang/srt/distributed/parallel_state.py (initialize_model_parallel), python/sglang/srt/distributed/bootstrap.py (_check_tp_memory_balance), capture/gpu/incidents/l4-tp-unbalanced-memory.txt, capture/gpu/out-l4/server-dp2.log, capture/gpu/summary/l4.json, python/sglang/srt/arg_groups/fields/parallel.py, python/sglang/srt/arg_groups/parallel_hook.py (handle_deprecated_dp_attention, handle_data_parallelism), python/sglang/srt/server_args.py, python/sglang/srt/entrypoints/engine.py, and python/sglang/srt/managers/data_parallel_controller.py, all at v1.0.0. capture/out/metrics.txt. Pull request #41818, issue #19953. LMSYS, "SGLang v0.4", 2024-12-04. Luca Lowndes, "SGLang optimisations", 2025-11-07. Ant Group on the LMSYS blog, 2025-09-26; capture/gpu/out-l4/server-dp2-tokens.log, capture/gpu/summary/l4.json (load.dp2-tokens); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
+Sources: capture/gpu/incidents/l4-tp2-nccl-init-hang-1.0.txt (SGLang 1.0.0), capture/gpu/out-l4/server-dp2-equal-pools.log and capture/gpu/summary/l4.json (SGLang 1.0.0), python/sglang/srt/distributed/parallel_state.py (initialize_model_parallel), python/sglang/srt/distributed/bootstrap.py (_check_tp_memory_balance), capture/gpu/incidents/l4-tp-unbalanced-memory.txt, capture/gpu/out-l4/server-dp2.log, capture/gpu/summary/l4.json, python/sglang/srt/arg_groups/fields/parallel.py, python/sglang/srt/arg_groups/parallel_hook.py (handle_deprecated_dp_attention, handle_data_parallelism), python/sglang/srt/server_args.py, python/sglang/srt/entrypoints/engine.py, and python/sglang/srt/managers/data_parallel_controller.py, all at v1.0.0. capture/out/metrics.txt. Pull request #41818, issue #19953. LMSYS, "SGLang v0.4", 2024-12-04. Luca Lowndes, "SGLang optimisations", 2025-11-07. Ant Group on the LMSYS blog, 2025-09-26; capture/gpu/out-l4/server-dp2-tokens.log, capture/gpu/summary/l4.json (load.dp2-tokens); capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
