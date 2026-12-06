@@ -34,6 +34,7 @@ export function runOf(record, line) {
   const input = Math.round(record.total_input_tokens / completed);
   const output = Math.round(record.total_output_tokens / completed);
   if (input < 1 || output < 1) throw C.fail(`${where}: fewer than one input or output token per request.`);
+  if (input + output > pool) warnings.push(`The average request needs ${n(input + output)} tokens, more than the ${n(pool)}-token pool. Request lengths must have varied, so the replay shows no admission estimate; the measured numbers still hold.`);
   const range = C.finite(C.own(record, "random_range_ratio"));
   if (C.own(record, "dataset_name") !== "random" || range !== 1) warnings.push(`Requests in this run had different lengths. The replay uses the averages: ${n(input)} tokens in, ${n(output)} out.`);
   if (String(C.own(record, "dataset_name") || "").includes("prefix")) warnings.push("The record does not say how many prompt tokens the radix cache matched, so the replay shows no match step.");
@@ -62,8 +63,9 @@ export function runOf(record, line) {
 
 export function simulateRun(run, gpu, cells, bandwidth) {
   const need = run.input + run.output;
-  const fits = Math.floor(run.pool / need);
-  const running = Math.min(run.users, fits);
+  const estimated = run.pool >= need;
+  const fits = estimated ? Math.floor(run.pool / need) : null;
+  const running = estimated ? Math.min(run.users, fits) : run.users;
   const queued = run.users - running;
   const others = Math.max(0, running - 1);
   const events = [];
@@ -74,10 +76,7 @@ export function simulateRun(run, gpu, cells, bandwidth) {
   push("tokenize", "tokenizer", `the tokenizer turns the text into ${n(run.input)} token ids (the run's average)`, { lamp: "ok" });
   const othersUsed = others * need;
   state.poolUsed = othersUsed;
-  if (fits < 1) {
-    state.waiting = run.users;
-    push("queue", "scheduler", `one request needs ${n(need)} tokens but the pool holds ${n(run.pool)}: it can never be admitted`, { lamp: "bad", poolFull: true });
-  } else if (queued > 0) {
+  if (queued > 0) {
     state.waiting = queued;
     state.poolUsed = running * need;
     push("queue", "scheduler", `the ${n(run.pool)}-token pool holds ${n(fits)} requests of ${n(need)} tokens, so ${n(running)} run and ${n(queued)} wait: this request waits for a slot`, { lamp: "bad", poolFull: true });
@@ -85,8 +84,9 @@ export function simulateRun(run, gpu, cells, bandwidth) {
   }
   state.waiting = 0;
   state.mine = Math.min(need, run.pool);
-  state.poolUsed = Math.min(run.pool, othersUsed + need);
-  push("admit", "scheduler", `admitted: ${n(need)} tokens reserved, ${n(state.poolUsed)} of ${n(run.pool)} pool tokens in use (${Math.round((state.poolUsed / run.pool) * 100)}%), ${n(Math.max(1, running))} running`, { lamp: queued > 0 || fits < 1 ? "bad" : "ok" });
+  state.poolUsed = estimated ? Math.min(run.pool, othersUsed + need) : run.pool;
+  if (estimated) push("admit", "scheduler", `admitted: ${n(need)} tokens reserved, ${n(state.poolUsed)} of ${n(run.pool)} pool tokens in use (${Math.round((state.poolUsed / run.pool) * 100)}%), ${n(Math.max(1, running))} running`, { lamp: queued > 0 ? "bad" : "ok" });
+  else push("admit", "scheduler", `admitted: the average request needs ${n(need)} tokens, more than the ${n(run.pool)}-token pool, yet the run completed, so the page does not estimate how many ran at once`, { lamp: "bad" });
   push("send", "link", `the ${n(run.input)} token ids go to the GPU`, { lamp: "ok" });
   const chunks = run.chunk ? Math.max(1, Math.ceil(run.input / run.chunk)) : 1;
   for (let i = 0; i < chunks; i++) {
@@ -112,8 +112,11 @@ export function simulateRun(run, gpu, cells, bandwidth) {
     push("decode-rest", "weights", `decode steps ${shown + 1} to ${run.output - 1}: the same step ${n(run.output - 1 - shown)} more times`, { lamp: "ok" });
   }
   push("detok", "detok", `the detokenizer turns ${n(run.output)} token ids back into text`, { lamp: "ok" });
-  const status = queued > 0 || fits < 1 ? "queued" : "served";
-  const text = `${status === "served" ? "Served without a wait." : `The pool of ${n(run.pool)} tokens holds ${n(fits)} requests, so ${n(queued)} of ${n(run.users)} waited.`} Your run: ${run.tokS.toLocaleString("en-US")} output tok/s, median first token ${ms(run.ttft)}, median ${ms(run.tpot)} per token, ${n(run.completed)} requests.`;
+  const status = queued > 0 ? "queued" : "served";
+  let summary = "Served without a wait.";
+  if (!estimated) summary = "The average request is larger than the pool, so the page does not estimate admission.";
+  else if (status === "queued") summary = `The pool of ${n(run.pool)} tokens holds ${n(fits)} requests, so ${n(queued)} of ${n(run.users)} waited.`;
+  const text = `${summary} Your run: ${run.tokS.toLocaleString("en-US")} output tok/s, median first token ${ms(run.ttft)}, median ${ms(run.tpot)} per token, ${n(run.completed)} requests.`;
   const outcome = { status, flags: status === "queued" ? ["queued"] : [], measured: true, text };
   state.poolUsed = othersUsed;
   state.mine = 0;

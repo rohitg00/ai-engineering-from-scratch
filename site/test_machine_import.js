@@ -277,8 +277,13 @@ test('the GPU reader explains what is missing and refuses traces', async () => {
   const rate = G.parse(JSON.stringify({ ...good, max_concurrency: null, concurrency: 5.6 }));
   assert.equal(rate.run.users, 6);
   assert.match(rate.warnings.join(' '), /measured average concurrency, 6/);
-  const huge = G.simulateRun({ ...G.parse(JSON.stringify(good)).run, pool: 100 }, 'l4', 288, 300);
-  assert.match(huge.events.find((event) => event.type === 'queue').trace, /can never be admitted/);
+  const small = G.parse(JSON.stringify({ ...good, server_info: { ...good.server_info, max_total_num_tokens: 512 } }));
+  assert.match(small.warnings.join(' '), /more than the 512-token pool/);
+  const huge = G.simulateRun(small.run, 'l4', 288, 300);
+  assert.equal(types(huge), 'arrive tokenize admit send prefill first decode decode decode decode-rest detok exit');
+  assert.match(huge.events.find((event) => event.type === 'admit').trace, /does not estimate how many ran at once/);
+  assert.equal(huge.outcome.status, 'served');
+  assert.match(huge.outcome.text, /^The average request is larger than the pool/);
   const short = G.simulateRun({ ...G.parse(JSON.stringify(good)).run, output: 1 }, 'l4', 288, 300);
   assert.equal(types(short), 'arrive tokenize admit send prefill first detok exit');
 });
@@ -364,4 +369,64 @@ test('both machine pages ship the import button, the samples and the worker, bui
     assert.ok(html.includes('const MI_SAMPLES = '), page);
     assert.ok(html.includes('.mi-dialog'), page);
   }
+});
+
+test('a verify span past the replay cap still decides the outcome', async () => {
+  const A = await agent();
+  const rows = [span('r', { end: 1000 })];
+  for (let i = 0; i < A.REPLAY; i++) rows.push(span(`m${i}`, { parent: 'r', start: i, end: i + 1, op: 'chat' }));
+  rows.push(span('v', { parent: 'r', start: 900, end: 910, op: 'verify' }));
+  const run = A.parse(lines(...rows));
+  assert.equal(run.outcome.status, 'verified');
+  assert.match(run.events.find((event) => event.type === 'bypass').trace, /come after the replayed spans/);
+  assert.equal(run.config.verification, true);
+});
+
+test('overlapping calls to the same tool are separate calls, not retries', async () => {
+  const A = await agent();
+  const run = A.parse(lines(
+    span('r', { end: 100 }),
+    span('a', { parent: 'r', name: 'search', start: 10, end: 30, status: 'error', op: 'execute_tool' }),
+    span('b', { parent: 'r', name: 'search', start: 15, end: 40, op: 'execute_tool' }),
+  ));
+  assert.equal(types(run), 'intake tool-error observe execute observe bypass exit');
+  assert.deepEqual([run.totals.calls, run.totals.attempts], [2, 2]);
+  const retry = A.parse(lines(
+    span('r', { end: 100 }),
+    span('a', { parent: 'r', name: 'search', start: 10, end: 30, status: 'error', op: 'execute_tool' }),
+    span('b', { parent: 'r', name: 'search', start: 35, end: 40, op: 'execute_tool' }),
+  ));
+  assert.equal(types(retry), 'intake tool-error backoff execute observe bypass exit');
+  assert.deepEqual([retry.totals.calls, retry.totals.attempts], [1, 2]);
+});
+
+test('a model call nested in a model call keeps its own usage', async () => {
+  const A = await agent();
+  const run = A.parse(otlp([
+    ospan('m1', 0, 100, { attributes: [op('chat'), ...usage(60, 40)] }),
+    ospan('m2', 10, 50, { parentSpanId: 'm1', attributes: [op('chat'), ...usage(150, 50)] }),
+  ]));
+  assert.equal(run.source.tokens, 300);
+  assert.deepEqual(run.warnings, []);
+});
+
+test('a failed nested agent span shows on the trace list', async () => {
+  const A = await agent();
+  const run = A.parse(otlp([
+    ospan('r', 0, 100, { attributes: [op('invoke_agent')] }),
+    ospan('s', 10, 40, { parentSpanId: 'r', name: 'invoke_agent helper', status: { code: 2, message: 'helper crashed' }, attributes: [op('invoke_agent')] }),
+    ospan('w', 50, 90, { parentSpanId: 'r', name: 'invoke_workflow sub', status: { code: 2 }, attributes: [op('invoke_workflow')] }),
+    ospan('c', 55, 60, { parentSpanId: 'w', attributes: [op('chat')] }),
+  ]));
+  const spans = run.events.filter((event) => event.type === 'span').map((event) => event.trace);
+  assert.equal(spans.length, 2);
+  assert.match(spans[0], /invoke_agent helper .* error: helper crashed/);
+  assert.match(spans[1], /invoke_workflow sub/);
+  assert.equal(run.source.replayed, 4);
+});
+
+test('wall time counts only the time top-level spans cover, as the trace debugger does', async () => {
+  const A = await agent();
+  assert.equal(A.parse(lines(span('a', { start: 0, end: 10 }), span('b', { start: 100, end: 110 }))).source.wallMs, 20);
+  assert.equal(A.parse(otlp([ospan('a', 0, 10), ospan('b', 100, 110)])).source.wallMs, 20);
 });

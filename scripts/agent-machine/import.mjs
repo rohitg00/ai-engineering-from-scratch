@@ -224,23 +224,24 @@ export function analyze(input) {
   for (const span of spans) {
     const kids = children.get(span.id) || [];
     span.own = C.round(Math.max(0, span.end - span.start - union(kids.map((kid) => [Math.max(kid.start, span.start), Math.min(kid.end, span.end)]))), 3);
-    span.container = CONTAINER.includes(span.op) || (!span.op && kids.length > 0);
-    if (strict || !hasUsageBelow(span, children)) span.tokens = span.usage;
+    const grouping = kids.length > 0 && (CONTAINER.includes(span.op) || !span.op);
+    span.container = grouping && !(span.status === "error" && span.parent !== undefined);
+    if (strict || !grouping || !hasUsageBelow(span, children)) span.tokens = span.usage;
     else {
       span.tokens = 0;
       if (span.usage) skippedUsage++;
     }
   }
   if (skippedUsage) warnings.push(`${C.plural(skippedUsage, "parent span")} carried token usage that repeats usage on spans below it, so the total counts the lower spans only.`);
-  const wallMs = C.round(Math.max(...spans.map((span) => span.end)) - Math.min(...spans.map((span) => span.start)), 3);
+  const wallMs = C.round(union(spans.filter((span) => span.parent === undefined).map((span) => [span.start, span.end])), 3);
   const tokens = spans.reduce((sum, span) => sum + span.tokens, 0);
   const errors = spans.filter((span) => span.status === "error");
   const slowest = spans.reduce((best, span) => (!best || span.own > best.own ? span : best), null);
   return { children, wallMs, tokens, errors, slowest };
 }
 
-function toolKey(span) {
-  return `${span.parent || ""}|${span.tool || span.name}`;
+function isRetry(failed, next) {
+  return Boolean(failed && next && failed.op === "execute_tool" && next.op === "execute_tool" && failed.status === "error" && failed.parent === next.parent && (failed.tool || failed.name) === (next.tool || next.name) && next.start >= failed.end);
 }
 
 export function compile(input) {
@@ -304,7 +305,7 @@ export function compile(input) {
       if (turn > 1) laps += 1;
       push("model", "model", span, `turn ${turn}: ${span.name} · ${ms(span)}${tok(span)}${err(span)}`);
     } else if (op === "execute_tool") {
-      const retry = previous && previous.op === "execute_tool" && previous.status === "error" && toolKey(previous) === toolKey(span);
+      const retry = isRetry(previous, span);
       const attempt = retry ? previous.attempt + 1 : 1;
       span.attempt = attempt;
       if (attempt === 1) calls += 1;
@@ -320,9 +321,7 @@ export function compile(input) {
       } else {
         const timedOut = /time ?out|deadline/i.test(`${span.errorType} ${span.error}`);
         push(timedOut ? "timeout" : "tool-error", "calculator", span, `attempt ${attempt}: ${label} failed after ${ms(span)}${err(span)}`, { attempt });
-        const next = replay[i + 1];
-        const retried = next && next.op === "execute_tool" && toolKey(next) === toolKey(span);
-        if (!retried) {
+        if (!isRetry(span, replay[i + 1])) {
           card("err", `${label} error`);
           push("observe", "tools", null, `${label} error returned to the context`, { observation: "failed" });
         }
@@ -340,8 +339,8 @@ export function compile(input) {
     }
     previous = span;
   });
-  const verifies = replay.filter((span) => span.op === "verify");
-  if (!verifies.length) push("bypass", "verifier", null, "no verify span in this trace: nothing checked the answer");
+  const verifies = steps.filter((span) => span.op === "verify");
+  if (!replay.some((span) => span.op === "verify")) push("bypass", "verifier", null, verifies.length ? "the verify spans come after the replayed spans: the outcome below still counts them" : "no verify span in this trace: nothing checked the answer");
   const rootFailed = roots.some((span) => span.status === "error");
   const lastVerify = verifies[verifies.length - 1];
   let status = "unchecked";
@@ -361,7 +360,7 @@ export function compile(input) {
     labels,
     warnings,
     totals: { steps: events.length, turns: turn, calls, attempts, laps, clock: events[events.length - 1].clock },
-    source: { format: input.format, request, service: input.service, traces: input.traces, spans: spans.length, replayed: spans.length - (steps.length - replay.length), wallMs: C.round(facts.wallMs, 1), tokens: facts.tokens, errors: facts.errors.length, errorTokens: facts.errors.reduce((sum, span) => sum + span.tokens, 0), slowest: facts.slowest ? `${facts.slowest.name} (${C.round(facts.slowest.own, 1).toLocaleString("en-US")} ms own)` : "none" },
+    source: { format: input.format, request, service: input.service, traces: input.traces, spans: spans.length, replayed: replay.length + roots.filter((span) => span.container).length, wallMs: C.round(facts.wallMs, 1), tokens: facts.tokens, errors: facts.errors.length, errorTokens: facts.errors.reduce((sum, span) => sum + span.tokens, 0), slowest: facts.slowest ? `${facts.slowest.name} (${C.round(facts.slowest.own, 1).toLocaleString("en-US")} ms own)` : "none" },
   };
 }
 
