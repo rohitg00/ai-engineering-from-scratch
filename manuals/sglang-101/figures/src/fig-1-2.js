@@ -4,7 +4,7 @@ const { figure } = require('../../../_shared/figkit.js');
 
 const layers = [
   { hue: 'olive', title: 'client', sub: 'curl, the OpenAI SDK, sglang.benchmark.serving', owner: 'yours' },
-  { hue: 'grey', title: 'sgl-model-gateway', sub: 'routes requests across servers, section 6.4', owner: 'separate', dash: 'dashed' },
+  { hue: 'grey', title: 'sgl-router', sub: 'routes requests across servers, section 6.4', owner: 'separate', dash: 'dashed' },
   { hue: 'blue', title: 'TokenizerManager', sub: 'HTTP and OpenAI API, text to token ids', owner: 'SGLang' },
   { hue: 'blue', title: 'Scheduler', sub: 'batches, admission, retraction, overlap', owner: 'SGLang' },
   { hue: 'green', title: 'KV pool and UnifiedRadixCache', sub: '181,574 slots, cached prefixes', owner: 'SGLang' },
@@ -17,7 +17,7 @@ const layers = [
 module.exports = figure('fig-1-2', {
   height: 470,
   title: 'What SGLang owns',
-  desc: 'A stack of nine layers from the client at the top to the hardware at the bottom. SGLang owns the tokenizer manager, the scheduler, the KV pool with its radix cache, the forward pass, and the detokenizer. The model gateway is a separate component. The model weights decide answer quality, and the operator decides the memory budget.',
+  desc: 'A stack of nine layers from the client at the top to the hardware at the bottom. SGLang owns the tokenizer manager, the scheduler, the KV pool with its radix cache, the forward pass, and the detokenizer. The router, sgl-router, is a separate component. The model weights decide answer quality, and the operator decides the memory budget.',
 }, f => {
   f.kicker(20, 18, 'layer');
   f.kicker(540, 18, 'owner');

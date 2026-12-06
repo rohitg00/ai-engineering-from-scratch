@@ -36,7 +36,7 @@ The cooled runs are not at full speed either. Their median SM clock was 1,080 to
 
 ### Overload heats the card
 
-Under a fixed arrival rate the L4 completed fewer requests the more were offered: 2.01 per second at 4 offered, 1.91 at 8 and 1.62 at 16. The median SM clock fell from 1,320 MHz at 4 offered to 465 MHz at 16, and at 16 the thermal bit was set in 70 percent of the samples. On a passively cooled card overload costs throughput as well as latency. The GB10 showed the same at 16 offered per second: 89 C and 7.3 percent of the samples in thermal slowdown, while its clock stayed at 2,496 MHz up to 4 per second.
+Under a fixed arrival rate the L4 completed fewer requests the more were offered: 2.02 per second at 4 offered, 1.94 at 8 and 1.68 at 16. The median SM clock fell from 1,320 MHz at 4 offered to 540 MHz at 16, and at 16 the thermal bit was set in 70 percent of the samples. On a passively cooled card overload costs throughput as well as latency. The GB10 showed the same at 16 offered per second: 89 C and 7.3 percent of the samples in thermal slowdown, while its clock stayed at 2,496 MHz up to 4 per second.
 
 ### Lock or record
 
@@ -48,7 +48,7 @@ The manual's position: a benchmark without the clock and the temperature of each
 
 - **Level 2:** Which two columns do you add to every result row? Expected: the median SM clock and the highest temperature or the share of samples with the thermal flag, so that a reader can set aside hot runs.
 - **Level 3:** You locked the clock at 900 MHz and one run still reports 210 MHz. How? Expected: a lock sets the highest clock and cannot stop the GPU from throttling below it; set that run aside, repeat it after a cool-down, and compare only runs at the same clock.
-- **Level 3:** Under an open-loop overload the card finished fewer requests as you offered more. Why? Expected: the queue grew and the card heated, so the clock fell from 1,320 to 465 MHz and 70 percent of the samples showed thermal slowdown at 16 per second; on a passively cooled card overload costs throughput as well as latency.
+- **Level 3:** Under an open-loop overload the card finished fewer requests as you offered more. Why? Expected: the queue grew and the card heated, so the clock fell from 1,320 to 540 MHz and 70 percent of the samples showed thermal slowdown at 16 per second; on a passively cooled card overload costs throughput as well as latency.
 - **Level 4:** Your chassis cannot cool the card below 72 C. How do you still compare two configs? Expected: run both in one session and alternate them, record the clock for every run, set aside runs under a floor and repeat them, read ratios between runs at similar clocks rather than absolute times, and print the clock next to every number.
 
 ## Wrong answers
@@ -56,7 +56,7 @@ The manual's position: a benchmark without the clock and the temperature of each
 - "The GPU shows 100 percent utilization, so it runs at full speed." Utilization says the GPU was busy, not how fast; the same card read 100 percent at 360 MHz of 2040 with the thermal flag active.
 - "A spread of half the median between seeds is normal noise." On a cool card the bands were inside about 10 percent of their medians; a spread of half the median is a sign of a changing clock, so read the telemetry.
 - "A clock lock makes every run comparable." It caps the clock and cannot stop a throttle; a run under the lock fell to 210 MHz and had to be set aside.
-- "Record the clock once at the start of the sweep." The clock fell from 1,320 to 465 MHz across one open-loop sweep as the queue grew; sample it once a second during every run and report the median per run.
+- "Record the clock once at the start of the sweep." The clock fell from 1,320 to 540 MHz across one open-loop sweep as the queue grew; sample it once a second during every run and report the median per run.
 
 ## Taught in
 

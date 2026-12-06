@@ -6,6 +6,8 @@ You sent two requests in [section 1.1](#s-install-sglang-and-serve-your-first-mo
 
 When you finish this section, you can name the two phases of a request and the four numbers a server is judged by. You can also say what SGLang controls and what stays with the model and with you.
 
+**Measured on SGLang 0.5.22 and 1.0.0.** The Mac logs and numbers in this section come from our runs on SGLang 0.5.22. The L4 log and numbers come from SGLang 1.0.0. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## Two phases with two different costs
 
 **Prefill:** the forward pass over the whole prompt. It computes the keys and values of every prompt token in one batch and produces the first output token. **Decode:** the loop that produces each next token, one forward pass per token per request.
@@ -30,7 +32,7 @@ Median TTFT (ms):                        162.98
 Mean TPOT (ms):                          4.38      
 ```
 
-That is at most about 0.32 ms per prompt token against 4.38 ms per output token, a factor of about 14 on this Mac. The 0.32 ms is an upper bound, because the TTFT also holds the queue and the first decode step. On our L4 with Qwen3-8B the factor was about 160: 189 ms for a 512-token prompt, against 60 ms per output token. A serving engine can share and skip prefill work. It mostly batches decode work, so that one read of the weights serves many requests. [Section 4.4](#s-speculative-decoding) shows the other way to cut decode steps.
+That is at most about 0.32 ms per prompt token against 4.38 ms per output token, a factor of about 14 on this Mac. The 0.32 ms is an upper bound, because the TTFT also holds the queue and the first decode step. On our L4 with Qwen3-8B and SGLang 1.0.0 the factor was about 160: 188 ms for a 512-token prompt, against 60 ms per output token. A serving engine can share and skip prefill work. It mostly batches decode work, so that one read of the weights serves many requests. [Section 4.4](#s-speculative-decoding) shows the other way to cut decode steps.
 
 ```figure
 id: fig-1-1
@@ -51,7 +53,7 @@ Judge a server by four numbers together. A report that gives one of them tells y
 
 The first three trade against each other. A larger batch raises throughput and makes the tokens of each user slower. A large prefill chunk finishes a long prompt sooner and stalls every decode in the batch while it runs. [Section 5.1](#s-sglang-benchmark-serving) shows the trade on a real sweep.
 
-The SGLang benchmark tool prints TTFT, TPOT, ITL, and throughput. It does not print goodput at version 0.5.22, so compute it from the records of each request. The [inference metrics lesson](phases/17-infrastructure-and-production/08-inference-metrics-goodput) builds that calculation.
+The SGLang benchmark tool prints TTFT, TPOT, ITL, and throughput. At 1.0.0 it also prints goodput when you pass your targets, such as `--goodput ttft:1000 tpot:100`, in milliseconds {{code}}. Version 0.5.22 had no such option, so for our runs we computed goodput from the records of each request. The [inference metrics lesson](phases/17-infrastructure-and-production/08-inference-metrics-goodput) builds that calculation.
 
 ## What SGLang owns, and what it does not
 
@@ -62,7 +64,7 @@ id: fig-1-2
 kind: layers
 title: what SGLang owns
 claim: SGLang owns tokenizing, scheduling, the KV cache, and the forward pass, while the model and the operator own quality, memory, and routing.
-caption: Read top to bottom, from the client to the weights. Grey layers are outside SGLang. From the v0.5.22 source and capture/out/server-default.log.
+caption: Read top to bottom, from the client to the weights. Grey layers are outside SGLang. From the v1.0.0 source and capture/out/server-default.log.
 ```
 
 Three things stay outside. The model decides what the answer says. On our Mac, a 0.6B model asked to name a planet answered "Ardens", which is no planet. SGLang served that answer correctly and fast, and no serving engine can make a model right.
@@ -81,8 +83,8 @@ source: capture/gpu/out-l4/server-default.log
 lang: text
 note: The prefill line and the response line of the /generate request from section 1.1.
 ---
-[2026-10-17 14:43:41] Prefill batch, #new-seq: 1, #new-token: 3, #cached-token: 2, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2.82
-[2026-10-17 14:43:41] INFO:     127.0.0.1:58314 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-05 15:31:16 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3, #cached-token: 2, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2.76
+[2026-12-05 15:31:17] INFO:     127.0.0.1:38556 - "POST /generate HTTP/1.1" 200 OK
 ```
 
 `#new-token: 3` and `#cached-token: 2` add up to the five prompt tokens. This pair is the most useful line that SGLang prints. [Section 3.4](#s-prefix-friendly-prompts) uses it alone to find a prompt that misses the cache.
@@ -110,4 +112,4 @@ To see how the scheduler, the cache, and each forward pass do this work, read Pa
 - Choose SGLang when your prompts share prefixes, and measure it when they do not.
 ```
 
-Sources: capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py and python/sglang/srt/entrypoints/http_server.py at v0.5.22; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default)
+Sources: capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py and python/sglang/srt/entrypoints/http_server.py at v1.0.0; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default); Mac capture files recorded on SGLang 0.5.22 and L4 capture files recorded on SGLang 1.0.0; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.

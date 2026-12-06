@@ -240,7 +240,7 @@ test('the GPU sample replays the last benchmark record with the measured numbers
   const G = await gpu();
   const result = G.parse(read('scripts', 'gpu-machine', 'samples', 'sglang-bench-l4.jsonl'));
   const run = result.run;
-  assert.deepEqual([run.pool, run.chunk, run.users, run.input, run.output, run.ttft, run.tpot, run.tokS], [22939, 4096, 64, 512, 128, 30146.64, 136.91, 170.4]);
+  assert.deepEqual([run.pool, run.chunk, run.users, run.input, run.output, run.ttft, run.tpot, run.tokS], [22939, 4096, 64, 512, 128, 29557.66, 128.42, 174.08]);
   assert.match(result.warnings[0], /2 benchmark records/);
   const sim = G.simulateRun(run, 'l4', 288, 300);
   assert.equal(types(sim), 'arrive tokenize queue admit send prefill first decode decode decode decode-rest detok exit');
@@ -253,7 +253,7 @@ test('the GPU sample replays the last benchmark record with the measured numbers
 test('the GPU reader matches the captured record it was trimmed from', async () => {
   const G = await gpu();
   const raw = read('manuals', 'sglang-101', 'capture', 'gpu', 'out-l4', 'bench-random-c8.jsonl');
-  const first = raw.split('\n')[0];
+  const first = raw.trim().split('\n').filter((line) => line.includes('"version": "1.0.0"')).pop();
   const run = G.parse(first).run;
   const record = JSON.parse(first.replace(/Infinity/g, 'null'));
   assert.equal(run.users, record.max_concurrency);

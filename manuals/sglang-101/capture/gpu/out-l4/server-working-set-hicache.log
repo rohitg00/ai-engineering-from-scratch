@@ -1,3 +1,3 @@
-[2026-10-17 17:35:15] Allocating kv hierarchical KV host pool: 96377 tokens, 14.21 GB host memory.
-[2026-10-17 18:19:03] Prefill batch, #new-seq: 4, #new-token: 4096, #cached-token: 2196, token usage: 0.65, #running-req: 2, #queue-req: 0, #pending-token: 5234, cuda graph: True, input throughput (token/s): 1431.87
-[2026-10-17 18:19:03] Prefill batch, #new-seq: 3, #new-token: 953, #cached-token: 4281, token usage: 0.65, #running-req: 5, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1251.76
+[2026-12-05 22:29:06 PID2754908] Allocating kv hierarchical KV host pool: 96377 tokens, 14.21 GB host memory.
+[2026-12-05 23:07:40 PID2754908] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 2148, token usage: 0.74, #running-req: 1, #queue-req: 0, #pending-token: 9290, cuda graph: True, input throughput (token/s): 3043.86
+[2026-12-05 23:07:41 PID2754908] Prefill batch, #new-seq: 5, #new-token: 2804, #cached-token: 6486, token usage: 0.65, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3017.12

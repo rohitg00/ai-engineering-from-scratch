@@ -15,6 +15,8 @@ We ran vLLM 0.31.0 and SGLang 0.5.22 with their defaults on two machines:
 
 Each point is the median of three seeds, from [one benchmark client](#s-benchmark-your-server-in-15-minutes) for both engines. This is two models on two cards. Treat the results as a guide to what you should measure, not as a rule.
 
+SGLang 1.0.0 was released on 2026-12-04, after these runs. Every SGLang number on this page was measured on SGLang 0.5.22, and we have not run the comparison on 1.0 yet. Version 1.0 removes some 0.5.22 flags and adds new kernel packages, so measure again before you rely on a gap.
+
 ## Read the result for your traffic
 
 | Your traffic | What we measured | Pick |
@@ -74,4 +76,4 @@ Then run [the sweep](#s-benchmark-your-server-in-15-minutes) on your own traffic
 - Pick on model support, startup, and hardware first, then measure your own traffic.
 ```
 
-Sources: capture/gpu/summary/l4.json (load, rate, waves, and prefix for vllm and sglang), capture/gpu/summary/gb10.json (load, mixed, and waves for vllm and sglang), capture/gpu/out-l4/server-h2h-vllm.log, capture/gpu/out-gb10/server-load-vllm.log, capture/gpu/out-l4/load-flushed-vs-unflushed.txt.
+Sources: capture/gpu/summary/l4.json (load, rate, waves, and prefix for vllm and sglang), capture/gpu/summary/gb10.json (load, mixed, and waves for vllm and sglang), capture/gpu/out-l4/server-h2h-vllm.log, capture/gpu/out-gb10/server-load-vllm.log, capture/gpu/out-l4/load-flushed-vs-unflushed.txt. The SGLang v1.0.0 release notes, github.com/sgl-project/sglang/releases/tag/v1.0.0 (2026-12-04).

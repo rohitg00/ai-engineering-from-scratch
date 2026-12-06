@@ -6,6 +6,8 @@ Your dashboard says the GPU has free memory, yet new requests wait 28 seconds fo
 
 When you finish this section, you can explain the token budget that decides admission and compute how many requests fit in a pool. You can also tell a healthy queue from a retraction problem in the log.
 
+**Measured on SGLang 0.5.22.** The logs and numbers in this section come from our runs on SGLang 0.5.22. The commands and the behaviour that the text describes are those of SGLang 1.0.0.
+
 ## The cost: memory you will need later
 
 A request needs KV cache for its prompt now, and for every token it generates later. The scheduler does not know how many tokens a request will generate. It knows only `max_new_tokens`, the upper limit.
@@ -79,7 +81,7 @@ The forecast can be too bold, because the ratio decays to 0.098. Requests that r
 
 **Retraction:** removing running requests from the decode batch to free their KV slots, and putting them back in the waiting queue. They prefill again later.
 
-When the check fails, SGLang logs `KV cache pool is full. Retract requests.`. It retracts the requests with the fewest output tokens first, and among those the longest prompts first, because they lost the least work {{code}}. It resets the ratio to a new estimate: tokens decoded so far plus 20 per request, divided by the total `max_new_tokens`. At v0.5.22, if even the last request cannot fit, it aborts that request with "Out of memory even after retracting all other requests" instead of looping.
+When the check fails, SGLang logs `KV cache pool is full. Retract requests.`. It retracts the requests with the fewest output tokens first, and among those the longest prompts first, because they lost the least work {{code}}. It resets the ratio to a new estimate: tokens decoded so far plus 20 per request, divided by the total `max_new_tokens`. At 1.0.0, if even the last request cannot fit, it aborts that request with "Out of memory even after retracting all other requests" instead of looping.
 
 Our small-pool run had no retractions at all. Its server log has no `Retract requests` line. The metrics endpoint agrees, with one limit. `num_retracted_reqs` is a gauge that the scheduler resets after each log interval. So a reading of 0 covers only the last interval. The counter `num_retracted_requests_total` covers the whole run.
 
@@ -98,12 +100,12 @@ id: fig-2-3b
 kind: timeline
 title: the new token ratio over 600 decode steps
 claim: The ratio starts at 0.7, falls to 0.098 after 600 decode steps, and jumps back up after a retraction, so admission grows bolder until it fails.
-caption: Read left to right over decode steps. The amber line is the default ratio for requests without ignore_eos. The rose mark is a retraction. Constants from new_token_ratio_tracker.py at v0.5.22.
+caption: Read left to right over decode steps. The amber line is the default ratio for requests without ignore_eos. The rose mark is a retraction. Constants from new_token_ratio_tracker.py at v1.0.0, the same as at v0.5.22.
 ```
 
 ## Incidents: when retraction is the problem
 
-A server running DeepSeek-R1 on eight H20 GPUs logged `KV cache pool is full. Retract requests.` on every rank, again and again, and then stopped answering health checks {{issue #8463}}. A commenter traced it to retraction that could not free enough memory and repeated forever. The issue closed without a fix. At v0.5.22 the scheduler aborts the last request when it is still out of memory after it retracts all the others. That abort is meant to end the loop. We did not reproduce the issue.
+A server running DeepSeek-R1 on eight H20 GPUs logged `KV cache pool is full. Retract requests.` on every rank, again and again, and then stopped answering health checks {{issue #8463}}. A commenter traced it to retraction that could not free enough memory and repeated forever. The issue closed without a fix. At 1.0.0 the scheduler aborts the last request when it is still out of memory after it retracts all the others. That abort is meant to end the loop. We did not reproduce the issue.
 
 Another user saw decode throughput fall from about 429 to between 20 and 38 tokens per second after a retraction, and stay there {{issue #26248}}. That issue closed for inactivity with no recorded cause. The lesson stands: a retraction in the log is a performance alarm.
 
@@ -123,4 +125,4 @@ Set realistic `max_new_tokens` in your clients. A client that asks for 4,096 tok
 - Send realistic max_new_tokens from clients so admission sizes requests correctly.
 ```
 
-Sources: python/sglang/srt/managers/schedule_policy.py (PrefillAdder.add_one_req, _get_running_request_total_token_offset, CLIP_MAX_NEW_TOKENS), python/sglang/srt/managers/scheduler_components/new_token_ratio_tracker.py, python/sglang/srt/managers/schedule_batch.py (check_decode_mem, retract_decode, _get_decode_retraction_order), python/sglang/srt/managers/scheduler.py (update_running_batch), python/sglang/srt/environ.py, python/sglang/benchmark/serving.py (ignore_eos default) at v0.5.22; docs/docs/advanced_features/hyperparameter_tuning.mdx at v0.5.22; capture/out/server-small-pool.command.txt, server-small-pool.log, small-pool-bench-long-output-c16.txt, small-pool-metrics.txt; issues https://github.com/sgl-project/sglang/issues/8463 and https://github.com/sgl-project/sglang/issues/26248.
+Sources: python/sglang/srt/managers/schedule_policy.py (PrefillAdder.add_one_req, _get_running_request_total_token_offset, CLIP_MAX_NEW_TOKENS), python/sglang/srt/managers/scheduler_components/new_token_ratio_tracker.py, python/sglang/srt/managers/schedule_batch.py (check_decode_mem, retract_decode, _get_decode_retraction_order), python/sglang/srt/managers/scheduler.py (update_running_batch), python/sglang/srt/environ.py, python/sglang/benchmark/serving.py (ignore_eos default) at v1.0.0; docs/docs/advanced_features/hyperparameter_tuning.mdx at v1.0.0; capture/out/server-small-pool.command.txt, server-small-pool.log, small-pool-bench-long-output-c16.txt, small-pool-metrics.txt; issues https://github.com/sgl-project/sglang/issues/8463 and https://github.com/sgl-project/sglang/issues/26248; capture files recorded on SGLang 0.5.22; where the text names 0.5.22 behaviour, the same files at v0.5.22; the SGLang v1.0.0 release notes.
