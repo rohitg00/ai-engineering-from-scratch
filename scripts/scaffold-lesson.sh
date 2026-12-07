@@ -10,7 +10,7 @@ Examples:
   scripts/scaffold-lesson.sh 05-nlp-foundations-to-advanced 03-tokenizers "Tokenizers from Scratch"
 
 Creates phases/<phase-dir>/<lesson-slug>/ with code/, notebook/, docs/, outputs/
-and a docs/en.md skeleton prefilled from LESSON_TEMPLATE.md.
+and a docs/en.md skeleton.
 USAGE
   exit 2
 fi

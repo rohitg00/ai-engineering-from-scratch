@@ -1312,9 +1312,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | 目標 | 読み |
 |---|---|
-| レッスンの追加・修正に貢献する | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| チームや学校のためのフォーク | [FORKING.md](../../FORKING.md) |
-| レッスンのテンプレート | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| レッスンの追加・修正に貢献する | [AGENTS.md](../../AGENTS.md) |
 | 進捗を確認する | [ROADMAP.md](../../ROADMAP.md) |
 | 用語集 | [glossary/terms.md](../../glossary/terms.md) |
 | 行動規範 | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

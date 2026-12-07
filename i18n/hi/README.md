@@ -1309,9 +1309,7 @@ Python 3.10 या नया संस्करण और केवल मान
 
 | आपका लक्ष्य | यह पढ़ें |
 |---|---|
-| पाठ जोड़ें या सुधारें | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| अपनी टीम या स्कूल के लिए फ़ोर्क बनाएँ | [FORKING.md](../../FORKING.md) |
-| पाठ का साँचा देखें | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| पाठ जोड़ें या सुधारें | [AGENTS.md](../../AGENTS.md) |
 | प्रगति देखें | [ROADMAP.md](../../ROADMAP.md) |
 | शब्दावली देखें | [glossary/terms.md](../../glossary/terms.md) |
 | आचार संहिता पढ़ें | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

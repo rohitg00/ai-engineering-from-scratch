@@ -1311,9 +1311,7 @@ Standard library lamang, Python 3.10+. Itakda ang `LINK_CHECK_SKIP=domain1,domai
 
 | Layunin | Basahin |
 |---|---|
-| Mag-ambag ng aralin o pag-aayos | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| I-fork para sa pangkat o paaralan mo | [FORKING.md](../../FORKING.md) |
-| Template ng aralin | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Mag-ambag ng aralin o pag-aayos | [AGENTS.md](../../AGENTS.md) |
 | Subaybayan ang progreso | [ROADMAP.md](../../ROADMAP.md) |
 | Talasalitaan | [glossary/terms.md](../../glossary/terms.md) |
 | Mga tuntunin ng asal | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

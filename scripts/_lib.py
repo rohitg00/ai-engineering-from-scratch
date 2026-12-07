@@ -4,6 +4,7 @@ Currently provides:
 - parse_frontmatter: minimal YAML-subset parser for `--- ... ---` blocks in markdown.
 - validate_repository_directory/file: containment checks for lesson artifacts.
 - validate_skill_bundle: safe, deterministic file discovery for skill bundles.
+- script_spans: comment, string, template and regex spans in JS/TS source.
 
 No external dependencies. Python 3.10+ (PEP 604 unions in type hints).
 """
@@ -11,7 +12,13 @@ No external dependencies. Python 3.10+ (PEP 604 unions in type hints).
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
+
+REGEX_AFTER = set("(,=:[!&|?{};+-*/%<>~^")
+REGEX_KEYWORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await", "instanceof", "default"}
+WORD_RE = re.compile(r"[\w$]+")
+CONTROL_KEYWORDS = {"if", "while", "for", "with"}
 
 
 class BundleValidationError(ValueError):
@@ -151,3 +158,104 @@ def parse_frontmatter(text: str) -> dict[str, object] | None:
         else:
             result[key] = value
     return result
+
+
+def skip_quoted(text: str, i: int, quote: str) -> int:
+    i += 1
+    while i < len(text) and text[i] != quote and text[i] != "\n":
+        i += 2 if text[i] == "\\" else 1
+    return i + 1
+
+
+def skip_regex(text: str, i: int) -> int:
+    i, in_class = i + 1, False
+    while i < len(text) and text[i] != "\n":
+        char = text[i]
+        if char == "\\":
+            i += 2
+            continue
+        if char == "[":
+            in_class = True
+        elif char == "]":
+            in_class = False
+        elif char == "/" and not in_class:
+            i += 1
+            break
+        i += 1
+    while i < len(text) and (text[i].isalnum() or text[i] == "_"):
+        i += 1
+    return i
+
+
+def skip_template(text: str, i: int) -> tuple[int, bool]:
+    while i < len(text):
+        char = text[i]
+        if char == "\\":
+            i += 2
+        elif char == "`":
+            return i + 1, False
+        elif text.startswith("${", i):
+            return i + 2, True
+        else:
+            i += 1
+    return i, False
+
+
+def script_spans(text: str) -> list[tuple[str, int, int]]:
+    spans: list[tuple[str, int, int]] = []
+    depths: list[int] = []
+    parens: list[bool] = []
+    regex_ok, last, i = True, "", 0
+    while i < len(text):
+        char = text[i]
+        if char.isspace():
+            i += 1
+            continue
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+            spans.append(("comment", i, end))
+            i = end
+            continue
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = len(text) if end < 0 else end + 2
+            spans.append(("comment", i, end))
+            i = end
+            continue
+        token = char
+        if char in "'\"":
+            end = skip_quoted(text, i, char)
+            spans.append(("string", i, end))
+            regex_ok = False
+        elif char == "`" or (char == "}" and depths and depths[-1] == 0):
+            if char == "}":
+                depths.pop()
+            end, opened = skip_template(text, i + 1)
+            spans.append(("template", i, end))
+            if opened:
+                depths.append(0)
+            regex_ok = opened
+        elif char == "/" and regex_ok:
+            end = skip_regex(text, i)
+            spans.append(("regex", i, end))
+            regex_ok = False
+        elif match := WORD_RE.match(text, i):
+            end, token = match.end(), match.group()
+            regex_ok = last not in (".", "#") and token in REGEX_KEYWORDS
+        elif text.startswith(("++", "--"), i):
+            end, token = i + 2, text[i:i + 2]
+        elif char == "!" and not regex_ok and not text.startswith("!=", i):
+            end = i + 1
+        else:
+            end = i + 1
+            if char == "(":
+                parens.append(last in CONTROL_KEYWORDS)
+            elif char == ")":
+                regex_ok = parens.pop() if parens else False
+            elif depths and char in "{}":
+                depths[-1] += 1 if char == "{" else -1
+            if char != ")":
+                regex_ok = char in REGEX_AFTER
+        last, i = token, end
+    return spans

@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | هدف | مطالعه |
 |---|---|
-| افزودن درس یا اصلاح | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| فورک برای تیم یا مدرسه | [FORKING.md](../../FORKING.md) |
-| الگوی درس | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| افزودن درس یا اصلاح | [AGENTS.md](../../AGENTS.md) |
 | پیگیری پیشرفت | [ROADMAP.md](../../ROADMAP.md) |
 | واژه‌نامه | [glossary/terms.md](../../glossary/terms.md) |
 | آیین‌نامهٔ رفتاری | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

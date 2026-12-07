@@ -60,4 +60,4 @@ node site/build-manuals.js
 node scripts/audit_manuals.js --manual sglang-101
 ```
 
-On a host with the kit installed, the audit runs the capture check, which takes about 25 minutes. Pass `--skip-capture` to skip it. The audit must report `TOTAL 0`. See [manuals/AUTHORING.md](../AUTHORING.md) for the contract.
+On a host with the kit installed, the audit runs the capture check, which takes about 25 minutes. Pass `--skip-capture` to skip it. The audit must report `TOTAL 0`. See [AGENTS.md](../../AGENTS.md) for the checks.

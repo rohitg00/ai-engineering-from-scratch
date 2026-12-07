@@ -1311,9 +1311,7 @@ Das Skript benötigt nur die Standardbibliothek und Python 3.10 oder höher. Set
 
 | Ziel | Lesen Sie |
 |---|---|
-| Eine Lektion oder eine Lösung | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Fork für Ihr Team oder Ihre Schule | [FORKING.md](../../FORKING.md) |
-| Lehrvorlage | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Eine Lektion oder eine Lösung | [AGENTS.md](../../AGENTS.md) |
 | Verfolgung der Fortschritte | [ROADMAP.md](../../ROADMAP.md) |
 | Glossar | [Glossar/terms.md](../../glossary/terms.md) |
 | Verhaltenskodex | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |

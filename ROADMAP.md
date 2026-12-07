@@ -654,4 +654,4 @@ Total estimated time: ~332 hours, at your own pace.
 
 **Total: 20 phases, 523 lessons | 523 complete | ~1,081 hours estimated**
 
-Want to help? Pick any ⬚ lesson and submit a PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Want to help? Pick any ⬚ lesson and submit a PR. See [AGENTS.md](AGENTS.md).

@@ -1311,9 +1311,7 @@ python3 scripts/lesson_run.py --execute        # actually run, 10s timeout per l
 
 | Στόχος | Διάβασε |
 |---|---|
-| Συνεισφορά μαθήματος ή διόρθωσης | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Δημιουργία fork για την ομάδα ή τη σχολή σου | [FORKING.md](../../FORKING.md) |
-| Πρότυπο μαθήματος | [LESSON_TEMPLATE.md](../../LESSON_TEMPLATE.md) |
+| Συνεισφορά μαθήματος ή διόρθωσης | [AGENTS.md](../../AGENTS.md) |
 | Παρακολούθηση προόδου | [ROADMAP.md](../../ROADMAP.md) |
 | Γλωσσάρι | [glossary/terms.md](../../glossary/terms.md) |
 | Κώδικας δεοντολογίας | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) |
