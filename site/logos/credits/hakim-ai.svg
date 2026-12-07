@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+>
+  <title>Hakim</title>
+  <rect width="64" height="64" rx="12" fill="#0A0A0A"/>
+  <path
+    d="M22 18 V46 M42 18 V46 M22 32 H42"
+    stroke="#FFFFFF"
+    stroke-width="6"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>
