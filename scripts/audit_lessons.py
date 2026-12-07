@@ -330,6 +330,18 @@ def mask_script(text: str) -> str:
     return "".join(masked)
 
 
+def member_call(before: str) -> bool:
+    before = before.rstrip()
+    if not before.endswith(".") or before.endswith(".."):
+        return False
+    head = before[:-2] if before.endswith("?.") else before[:-1]
+    head = head.rstrip()
+    word = re.search(r"[\w$]+$", head)
+    if word:
+        return not word.group()[0].isdigit()
+    return head.endswith((")", "]", "}"))
+
+
 def imported_modules(path: Path) -> set[str]:
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     found: set[str] = set()
@@ -347,7 +359,7 @@ def imported_modules(path: Path) -> set[str]:
         masked = mask_script(text)
         for match in TS_IMPORT_RE.finditer(masked):
             group = 1 if match.group(1) else 2
-            if group == 2 and masked[:match.start()].rstrip().endswith("."):
+            if group == 2 and member_call(masked[:match.start()]):
                 continue
             spec = text[match.start(group):match.end(group)]
             if spec.startswith((".", "/", "node:")):

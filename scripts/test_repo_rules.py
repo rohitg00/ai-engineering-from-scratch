@@ -326,6 +326,8 @@ class LessonContract(unittest.TestCase):
         main = self.lesson / "code" / "main.ts"
         main.write_text('registry.import ("express");\nobj?.require("lodash");\nclass C { #default = 2; f() { return this.#default / 2 + require("axios").n; } }\n', encoding="utf-8")
         self.assertEqual(audit_lessons.imported_modules(main), {"axios"})
+        main.write_text('const c = { ...require("eslint") };\nconst n = 1.\nrequire("lodash");\nconst m = fn().import("x") + list[0].require("y") + obj ?. require("z");\n', encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(main), {"eslint", "lodash"})
 
     def test_tests_saved_with_a_bom_count(self):
         tests = "".join(f"    def test_{i}(self):\n        pass\n" for i in range(5))
