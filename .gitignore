@@ -146,6 +146,7 @@ site/manuals-data.js
 site/manuals.html
 site/pagefind/
 site/lesson-code/
+site/ard.json
 
 !manuals/*/capture/out/*.log
 !manuals/*/capture/gpu/out-*/*.log

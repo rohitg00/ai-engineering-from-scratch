@@ -9,5 +9,9 @@
     "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
     "source": "github"
   },
+  "icons": [
+    { "src": "https://aiengineeringfromscratch.com/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://aiengineeringfromscratch.com/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }
+  ],
   "remotes": [{ "type": "streamable-http", "url": "https://aiengineeringfromscratch.com/mcp" }]
 }
