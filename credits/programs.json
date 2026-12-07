@@ -136,11 +136,11 @@
         "No region, institution or career-stage limits are stated"
       ],
       "apply": "Submit the application form on the page with your research background, task, data and how you will use and evaluate Kimi. Only your latest submission is reviewed; results are emailed.",
-      "deadline": "2026-12-08",
+      "deadline": null,
       "status": "open",
       "url": "https://www.kimi.ai/news/kimi-for-science-program",
       "checked_on": "2026-12-07",
-      "notes": "The page says \"Apply by Dec 8 for the first cohort. More cohorts will open soon.\" It gives no year or time zone; we read it as 8 December 2026. Later cohorts have no dates yet.",
+      "notes": "The page says \"Apply by Dec 8 for the first cohort. More cohorts will open soon.\" It gives no year or time zone; we read it as 8 December 2026. That date closes the first cohort only, and later cohorts have no dates yet.",
       "logo": { "file": "kimi.svg", "source": "https://www.kimi.ai/news/kimi-for-science-program" }
     },
     {
@@ -2081,7 +2081,7 @@
       "audience": ["startups"],
       "offer": "A 12-month grant plan with 33,000,000 characters (the page says over 680 hours of Agents usage and more than $5,500+ in value), plus community access to founder events. After the 12 months, or once 10,000 credits are left, the plan converts to Free unless you choose otherwise.",
       "summary": "12-month ElevenLabs grant plan with 33 million characters, over $5,500 in value",
-      "max_usd": 5500,
+      "max_usd": null,
       "access": "direct",
       "eligibility": [
         "Startups or companies with fewer than 25 employees; no agencies, consulting firms or SMBs",
@@ -2376,7 +2376,7 @@
       "audience": ["startups"],
       "offer": "6 months of Gradium's M plan free: 54 million credits worth over $2,000 (about 1,200 hours of TTS or 4,998 hours of STT), with full API access, engineering support and early access to new models. Other grant options for faster-scaling businesses on request.",
       "summary": "6 months of Gradium's M plan free, 54 million credits worth over $2,000",
-      "max_usd": 2000,
+      "max_usd": null,
       "access": "direct",
       "eligibility": [
         "Raised a Seed or Series A round and has fewer than 25 employees",
@@ -2469,7 +2469,7 @@
       "audience": ["startups"],
       "offer": "Make Teams plan free for up to 6 months with nearly 500K credits included (valued at over $1,200; the FAQ says 80K operations a month), then 50% off any plan for the following 3 months, plus startup workshops and priority support.",
       "summary": "Make Teams plan free for up to 6 months with nearly 500K credits included (valued at over $1,200",
-      "max_usd": 1200,
+      "max_usd": null,
       "access": "direct",
       "eligibility": [
         "Funding of up to $5 million",
@@ -4637,8 +4637,8 @@
       "provider": "SnappyFlow",
       "category": "other-perks",
       "audience": ["startups"],
-      "offer": "A guaranteed $500 in SnappyFlow credits valid for six months, and selected startups can request an additional $1,500 at the end of the program (up to $2,000 total). Also free advisory sessions and go-to-market tips.",
-      "summary": "A guaranteed $500 in SnappyFlow credits valid for six months",
+      "offer": "Up to $2,000 in SnappyFlow credits. One section promises a guaranteed $500 valid for six months, with an additional $1,500 that select startups can request at the end of the program; the closing section says $200 in free credits. Also free advisory sessions and go-to-market tips.",
+      "summary": "Up to $2,000 in SnappyFlow credits; the page gives the base amount as both $500 and $200",
       "max_usd": 2000,
       "access": "direct",
       "eligibility": [
@@ -5886,7 +5886,7 @@
       "offer": "Up to 2 years of the Zendesk Resolution Platform free for up to 50 agents (depending on funding profile and partner). Baseline program length for all accepted startups is 6 months; 1 or 2 year terms are tied to VC and accelerator partners.",
       "summary": "Up to 2 years of Zendesk free for up to 50 agents; 6 months baseline",
       "max_usd": null,
-      "access": "investor",
+      "access": "direct",
       "eligibility": [
         "Brand new Zendesk subscriber (previous or active paid customers excluded)",
         "Fewer than 250 employees; if 50-249 employees, must be referred by a partner",
@@ -6290,7 +6290,7 @@
       "offer": "Free U.S. Payroll for founders for life: \"First 5 seats free for life for venture-backed startups\". No USD value or credit amount is stated on the page.",
       "summary": "Free U.S. payroll for life for the first 5 seats at venture-backed startups",
       "max_usd": null,
-      "access": "direct",
+      "access": "investor",
       "eligibility": [
         "Must have raised at least $500k in funding, verifiable on Crunchbase",
         "Venture-backed startups"
