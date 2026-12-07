@@ -285,6 +285,50 @@ def assert_legacy_redirect(paths: dict, route: str, parameter_name: str) -> None
         assert "Location" in operation["responses"]["308"]["headers"]
 
 
+def assert_ard_and_webmcp(config: dict) -> None:
+    rewrites = {r["source"]: r["destination"] for r in config["rewrites"] if "has" not in r}
+    assert rewrites["/.well-known/ard.json"] == "/ard.json"
+    manifest = json.loads((SITE / "ard.json").read_text(encoding="utf-8"))
+    urn = re.compile(r"^urn:air:aiengineeringfromscratch\.com:[a-z]+:[a-z0-9-]+$")
+    types = set()
+    for entry in manifest["entries"]:
+        assert urn.match(entry["identifier"]), entry["identifier"]
+        assert entry["displayName"] and ("url" in entry) != ("data" in entry)
+        assert entry["url"].startswith(ORIGIN + "/"), entry["url"]
+        assert 2 <= len(entry["representativeQueries"]) <= 5, entry["identifier"]
+        types.add(entry["type"])
+    assert {"application/mcp-server-card+json", "application/agent-skills+md"} <= types
+    for name in ("index.html", "lesson.html", "about.html"):
+        text = (SITE / name).read_text(encoding="utf-8")
+        head = text[: text.lower().index("</head>")]
+        assert head.count('<link rel="ard" href="/.well-known/ard.json">') == 1, name
+        assert len(re.findall(r'<script src="/webmcp\.js(?:\?v=[a-f0-9]+)?" defer></script>', head)) == 1, name
+    script = (SITE / "webmcp.js").read_text(encoding="utf-8")
+    for name in ("document.modelContext", "navigator.modelContext", ".registerTool("):
+        assert name in script, f"webmcp.js must name {name} so scanners find the registration"
+    assert not re.search(r"https?://", script), "WebMCP tools must call same-origin paths only"
+
+
+def assert_mcp_icons() -> None:
+    server = json.loads((SITE / "server.json").read_text(encoding="utf-8"))
+    mime = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}
+    assert server["icons"], "mcp.json needs registry branding icons"
+    for icon in server["icons"]:
+        src = icon["src"]
+        assert src.startswith(ORIGIN + "/") and len(src) <= 255, src
+        local = SITE / urlsplit(src).path.lstrip("/")
+        assert local.is_file(), f"{src} is not published"
+        assert icon["mimeType"] == mime[local.suffix], src
+        for size in icon["sizes"]:
+            assert re.fullmatch(r"\d+x\d+|any", size), size
+        if local.suffix == ".png":
+            data = local.read_bytes()
+            width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+            assert icon["sizes"] == [f"{width}x{height}"], src
+        else:
+            assert icon["sizes"] == ["any"], src
+
+
 def main() -> None:
     config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
     rewrites = config["rewrites"]
@@ -321,6 +365,8 @@ def main() -> None:
     assert_markdown_urls(config, markdown_pages, suffix_pages)
     assert_llms_index(config)
     assert_site_skill(config)
+    assert_ard_and_webmcp(config)
+    assert_mcp_icons()
 
     route_rewrites = {rewrite["source"]: rewrite["destination"] for rewrite in rewrites}
     assert route_rewrites["/lesson"] == "/api/lesson"

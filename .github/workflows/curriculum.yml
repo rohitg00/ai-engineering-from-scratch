@@ -232,6 +232,8 @@ jobs:
         run: node --test site/test_code_render.js site/test_lesson_code.js
       - name: llms.txt keeps one discovery section after the summary
         run: node --test site/test_build_agents.js
+      - name: WebMCP tools register only when the browser exposes a model context
+        run: node --test site/test_webmcp.js
       - name: build the static site
         run: node site/build.js && node site/build-projects.js --strict && node site/build-agents.js && node site/build-agents.js && node site/build-manuals.js && node site/build-search.js && test "$(grep -c '^## API and MCP$' site/llms.txt)" = 1
       - name: deployment bundles stay small and preserve runtime assets
