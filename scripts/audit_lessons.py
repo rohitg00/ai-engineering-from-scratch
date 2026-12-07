@@ -339,7 +339,7 @@ def member_call(before: str) -> bool:
     word = re.search(r"[\w$]+$", head)
     if word:
         return not word.group()[0].isdigit()
-    return head.endswith((")", "]", "}"))
+    return head.endswith((")", "]", "}", "!"))
 
 
 def imported_modules(path: Path) -> set[str]:
