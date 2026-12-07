@@ -118,8 +118,10 @@ class NewCodeComments(unittest.TestCase):
             "const f = typeof /re/; // seven\n"
             "const g = 12 / /[/*]/.source.length;\n"
             "const h = 1; // nine\n"
+            "export default /[/*]/;\n"
+            "const \u03c0return = 8; const i = \u03c0return / 2; // eleven\n"
         )
-        self.assertEqual(self.problems("site/x.ts", source), [1, 3, 4, 5, 6, 7, 9])
+        self.assertEqual(self.problems("site/x.ts", source), [1, 3, 4, 5, 6, 7, 9, 11])
 
     def test_out_of_scope_files_pass(self):
         for path in ("docs/x.py", "site/data.js", "scripts/run.sh", "phases/03-deep-learning-core/07-dropout/docs/en.py"):
@@ -314,6 +316,11 @@ class LessonContract(unittest.TestCase):
         (self.lesson / "code" / "main.py").write_bytes(b"\xef\xbb\xbfimport pandas\n")
         (self.lesson / "code" / "pandas.md").write_text("# notes\n", encoding="utf-8")
         self.assertEqual(self.rules(), ["L022"])
+
+    def test_spaced_and_same_line_imports_are_found(self):
+        main = self.lesson / "code" / "main.ts"
+        main.write_text('import { z } from "zod"; import express from "express";\nconst m = await import ("lodash");\n', encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(main), {"zod", "express", "lodash"})
 
     def test_tests_saved_with_a_bom_count(self):
         tests = "".join(f"    def test_{i}(self):\n        pass\n" for i in range(5))

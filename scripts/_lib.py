@@ -16,8 +16,8 @@ import re
 from pathlib import Path
 
 REGEX_AFTER = set("(,=:[!&|?{};+-*/%<>~^")
-REGEX_KEYWORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await", "instanceof"}
-WORD_RE = re.compile(r"[A-Za-z0-9_$]+")
+REGEX_KEYWORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await", "instanceof", "default"}
+WORD_RE = re.compile(r"[\w$]+")
 CONTROL_KEYWORDS = {"if", "while", "for", "with"}
 
 
