@@ -174,3 +174,11 @@ test('all page links use clean production URLs and remain usable in static previ
   production.mutate({ type: 'childList', addedNodes: [link] });
   assert.equal(link.value(), 'project?id=dataset-split-auditor&stage=03-split-groups');
 });
+
+test('the free credits link opens its generated page in a static preview and stays clean in production', () => {
+  const preview = loadRouteRuntime('http://127.0.0.1:8080/index.html');
+  const production = loadRouteRuntime('https://aiengineeringfromscratch.com/');
+  assert.equal(preview.api.adaptHref('/free-credits'), '/hubs/index/free-credits.html');
+  assert.equal(preview.api.adaptHref('/free-credits#program-aws-activate'), '/hubs/index/free-credits.html#program-aws-activate');
+  assert.equal(production.api.adaptHref('/free-credits'), '/free-credits');
+});

@@ -26,6 +26,7 @@ const { writePlayground } = require('./build-playground.js');
 const { writeLessonCode } = require('./build-lessons.js');
 const { writeInterviews } = require('./build-interviews.js');
 const { writeCompare } = require('./build-compare.js');
+const { writeCredits } = require('./build-credits.js');
 const { lessonNumber } = require('./catalog.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -2311,6 +2312,8 @@ function build() {
   hubs.interviewPages = interviews.pages;
   hubs.interviews = interviews;
   hubs.comparePages = comparisons.pages;
+  hubs.credits = writeCredits({ siteDir: __dirname }).page;
+  console.log(`   wrote the free credits page with ${hubs.credits.count} programs`);
   fs.writeFileSync(path.join(__dirname, 'lesson-terms.json'), JSON.stringify({ lessons: hubs.lessonTerms, interviews: interviews.map.lessons, comparisons: comparisons.map.lessons }) + '\n', 'utf8');
   console.log(`   wrote ${interviews.questions.length} interview questions and ${interviews.scenarios.length} scenarios`);
   const glossaryPage = path.join(__dirname, 'glossary.html');
@@ -2441,6 +2444,7 @@ function writeHubSitemaps(hubs, siteDir = __dirname, latest = () => '') {
     ['sitemap-practice.xml', entries('practice', hubs.practicePages, '0.6')],
     ['sitemap-interviews.xml', entries('interviews', hubs.interviewPages, '0.6')],
     ['sitemap-compare.xml', (hubs.comparePages || []).map(page => ({ loc: page.href, priority: '0.7', freq: 'monthly', lastmod: page.lastmod }))],
+    ['sitemap-credits.xml', hubs.credits ? [{ loc: hubs.credits.href, priority: '0.6', freq: 'weekly', lastmod: hubs.credits.lastmod }] : []],
   ].filter(([, urls]) => urls.length).map(([name, urls]) => {
     fs.writeFileSync(path.join(siteDir, name), urlsetXml(urls), 'utf8');
     return name;
@@ -2694,6 +2698,7 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, lessonM
   if (glossaryCount > 0) out += `- [Glossary](${SITE_ORIGIN}/glossary.html) — plain-language definitions of ${glossaryCount} terms\n`;
   out += `- [Sponsor the project](${SITE_ORIGIN}/sponsors.html) — sponsorship tiers, rules, and current sponsors from SPONSORS.md\n`;
   out += `- [AI Engineering Landscape](${SITE_ORIGIN}/landscape.html) - open and closed source AI engineering tools by category, with the data in landscape/entries\n`;
+  if (hubs.credits) out += `- [Free credits for builders](${SITE_ORIGIN}${hubs.credits.href}) - ${hubs.credits.count} free credit and perk programs for startups, open-source maintainers and researchers, each checked against the provider's page, with the data in credits/programs.json\n`;
   if (certifications && certifications.programs && certifications.programs.length) {
     out += `\n## Certification preparation\n`;
     out += `Independent, open-source practice material. Practice scores are not official exam scores and completion does not guarantee certification.\n\n`;

@@ -61,6 +61,7 @@ on:
       - "ROADMAP.md"
       - "glossary/**"
       - "compare/**"
+      - "credits/**"
       - "site/build.js"
       - "site/**"
       - "scripts/agent-machine/**"
@@ -137,6 +138,7 @@ on:
       - "ROADMAP.md"
       - "glossary/**"
       - "compare/**"
+      - "credits/**"
       - "site/build.js"
       - "site/**"
       - "scripts/agent-machine/**"
@@ -260,6 +262,8 @@ jobs:
         run: node --test site/test_clean_urls.js
       - name: comparison and how-to pages follow their contract and link to real pages
         run: node --test site/test_compare.js && node site/build-compare.js --check
+      - name: the free credits page lists only checked programs with clean links
+        run: node site/build-credits.js --check && node --test site/test_credits.js
       - name: every sitemap lists only canonical clean URLs
         run: node --test site/test_sitemap_urls.js
       - name: synced writing keeps full articles and canonical metadata

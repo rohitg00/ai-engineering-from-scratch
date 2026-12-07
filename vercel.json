@@ -563,6 +563,17 @@
       "destination": "/hubs/project/:id.html"
     },
     {
+      "source": "/free-credits",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?i)(^|.*,)\\s*text/markdown\\s*(;\\s*([^q;,\\s][^;,]*|q\\s*=\\s*(1(\\.0*)?|0?\\.\\d*[1-9]\\d*)\\s*))*(,.*)?$"
+        }
+      ],
+      "destination": "/agent-pages/free-credits/index.md"
+    },
+    {
       "source": "/compare",
       "has": [
         {
@@ -605,6 +616,10 @@
         }
       ],
       "destination": "/agent-pages/how-to/:page.md"
+    },
+    {
+      "source": "/free-credits",
+      "destination": "/hubs/index/free-credits.html"
     },
     {
       "source": "/compare",
@@ -747,7 +762,7 @@
       "destination": "/api/blogs?format=md"
     },
     {
-      "source": "/:index(practice|interviews|cheatsheets|compare|how-to).md",
+      "source": "/:index(practice|interviews|cheatsheets|compare|how-to|free-credits).md",
       "destination": "/agent-pages/:index/index.md"
     },
     {
@@ -1118,7 +1133,7 @@
       ]
     },
     {
-      "source": "/(compare|how-to)",
+      "source": "/(compare|how-to|free-credits)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -1230,7 +1245,7 @@
       ]
     },
     {
-      "source": "/agent-pages/(compare|how-to)/:path*",
+      "source": "/agent-pages/(compare|how-to|free-credits)/:path*",
       "headers": [
         {
           "key": "Content-Type",
@@ -1484,6 +1499,11 @@
     {
       "source": "/hubs/index/:page(compare|how-to).html",
       "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/hubs/index/free-credits.html",
+      "destination": "/free-credits",
       "permanent": true
     },
     {
