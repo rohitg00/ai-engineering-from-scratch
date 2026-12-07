@@ -120,8 +120,9 @@ function beatsFor(sim) {
     const added = context.filter((id) => !before.includes(id));
     const mark = beats.length;
     const kindOf = (id) => (id.startsWith("req") ? "request" : id.startsWith("mem") ? "memory" : id.startsWith("inv") || id.startsWith("doc") ? "doc" : id.startsWith("res") ? "result" : id.startsWith("err") ? "tool-error" : id.startsWith("fb") ? "feedback" : "plain");
-    if (before.some((id, i) => context[i] !== id && context.includes(id))) {
-      b(0.01, {}, { start: (pose) => relayout(pose, context, kindOf) });
+    const eventContext = context;
+    if (before.some((id, i) => eventContext[i] !== id && eventContext.includes(id))) {
+      b(0.01, {}, { start: (pose) => relayout(pose, eventContext, kindOf) });
     }
     const chute = (id, from, lip, hot) => {
       const i = slotOf(id);
@@ -365,7 +366,10 @@ const state = {
 };
 D.ASSEMBLIES.forEach((asm) => (state.explode.shares[asm] = { x: 0, v: 0 }));
 
+let importGen = 0;
+
 function load(config, { autoplay = false } = {}) {
+  importGen += 1;
   state.config = M.configOf(config);
   state.traceSource = null;
   state.rawTrace = null;
@@ -834,7 +838,7 @@ const STAGE_NAMES = {
 const SIM_HONEST =
   "This is a simulation. The model step is a fixed script that reads the cards on the carriage and picks the next move. No model runs in your browser. The invoices, the arithmetic and every check are real. Times are fixed costs set by the simulation, not measurements.";
 const TRACE_HONEST =
-  "Replaying your local trace in the browser. Nothing was uploaded. Spans are mapped onto stations by operation and name, with exclusive timing and per-span token totals.";
+  "Replaying your local trace in the browser. Nothing was uploaded. Replay cost sums each replayed span's inclusive duration; wall time uses interval union across overlapping spans, and slowest uses exclusive (own) time.";
 
 function formatClock(ms, isTrace) {
   if (isTrace && ms < 1000) return `${Math.round(ms)} ms`;
@@ -879,7 +883,7 @@ function renderPanels(index, final = false) {
   const turnMax = src ? Math.max(sim.totals.turns, 1) : M.LIMITS.turns;
   $("[data-am-steps]").textContent = ev ? `${ev.index + 1} / ${sim.events.length} · turn ${ev.turn} of ${turnMax}` : `0 / ${sim.events.length}`;
   const clockLabel = $("[data-am-clock-label]");
-  if (clockLabel) clockLabel.textContent = src ? "Trace time" : "Simulated time";
+  if (clockLabel) clockLabel.textContent = src ? "Replay cost" : "Simulated time";
   $("[data-am-clock]").textContent = formatClock(ev ? ev.clock : 0, Boolean(src));
   const reqNode = $("[data-am-request]");
   if (reqNode) reqNode.textContent = src ? src.request : M.REQUEST.text;
@@ -1011,7 +1015,9 @@ function openTraceDialog() {
   if (!traceDialog.open) traceDialog.showModal();
 }
 
-function submitTrace(raw, filename) {
+function submitTrace(raw, filename, expectedGen) {
+  if (expectedGen !== undefined && expectedGen !== importGen) return;
+  if (expectedGen === undefined) importGen += 1;
   setTraceError("");
   try {
     loadTrace(raw, { filename, autoplay: true });
@@ -1027,15 +1033,25 @@ function submitTrace(raw, filename) {
 
 async function readTraceFile(file) {
   if (!file) return;
+  const gen = ++importGen;
   if (file.size > T.TRACE_LIMITS.maxBytes) {
     setTraceError("File exceeds 2 MB browser limit. Trim to a single agent run.");
     if (traceDialog && !traceDialog.open) traceDialog.showModal();
     return;
   }
-  const text = await file.text();
+  let text;
+  try {
+    text = await file.text();
+  } catch (err) {
+    if (gen !== importGen) return;
+    setTraceError(err instanceof Error ? err.message : "Could not read trace file.");
+    if (traceDialog && !traceDialog.open) traceDialog.showModal();
+    return;
+  }
+  if (gen !== importGen) return;
   pendingFilename = file.name || "";
   traceInput.value = text;
-  submitTrace(text, pendingFilename);
+  submitTrace(text, pendingFilename, gen);
 }
 
 const loadTraceBtn = $("[data-am-load-trace]");
@@ -1046,6 +1062,7 @@ const submitTraceBtn = $("[data-am-trace-submit]");
 if (submitTraceBtn) submitTraceBtn.addEventListener("click", () => submitTrace(traceInput.value, pendingFilename));
 if (traceInput) {
   traceInput.addEventListener("input", () => {
+    importGen += 1;
     pendingFilename = "";
     setTraceError("");
   });
@@ -1060,10 +1077,12 @@ $$("[data-am-trace-sample]").forEach((button) => {
   button.addEventListener("click", () => {
     const sample = T.TRACE_SAMPLES.find((item) => item.id === button.dataset.amTraceSample);
     if (!sample) return;
+    importGen += 1;
+    const gen = importGen;
     pendingFilename = sample.id + (sample.format === "otlp" ? ".json" : ".jsonl");
     traceInput.value = sample.content;
     setTraceError("");
-    submitTrace(sample.content, pendingFilename);
+    submitTrace(sample.content, pendingFilename, gen);
   });
 });
 if (traceFile) {
@@ -1113,6 +1132,7 @@ if (appSection) {
 }
 if (traceDialog) {
   traceDialog.addEventListener("close", () => {
+    if (traceDialog.returnValue !== "loaded") importGen += 1;
     traceDialog.returnValue = "";
   });
   if (!("closedBy" in HTMLDialogElement.prototype)) {

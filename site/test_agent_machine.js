@@ -142,7 +142,7 @@ test('the published page is the output of the build script', () => {
 
 test('the page carries every control, readout and social tag', () => {
   const html = fs.readFileSync(page, 'utf8');
-  for (const hook of ['data-am-run', 'data-am-step', 'data-am-break', 'data-am-repair', 'data-am-explode', 'data-am-reset', 'data-am-load-trace', 'id="am-trace-dialog"', 'closedby="any"', 'data-am-trace-input', 'data-am-dropzone', 'data-am-trace-banner', 'id="am-retrieval"', 'id="am-tools"', 'id="am-verify"', 'id="am-fault"', 'data-am-speed', 'data-am-stage-name', 'data-am-evidence', 'data-am-calls', 'data-am-verdict', 'data-am-steps', 'data-am-clock', 'data-am-trace']) {
+  for (const hook of ['data-am-run', 'data-am-step', 'data-am-break', 'data-am-repair', 'data-am-explode', 'data-am-reset', 'data-am-load-trace', 'id="am-trace-dialog"', 'closedby="any"', 'data-am-trace-input', 'data-am-dropzone', 'data-am-trace-banner', 'Replay cost', 'id="am-retrieval"', 'id="am-tools"', 'id="am-verify"', 'id="am-fault"', 'data-am-speed', 'data-am-stage-name', 'data-am-evidence', 'data-am-calls', 'data-am-verdict', 'data-am-steps', 'data-am-clock', 'data-am-trace']) {
     assert.ok(html.includes(hook), hook);
   }
   assert.match(html, /This is a simulation\./);
@@ -243,4 +243,92 @@ test('trace importer enforces context rack bounds and rejects invalid input clea
   );
   assert.throws(() => T.compileTrace('{"id":"a","name":"x","start":20,"end":10,"status":"ok","tokens":0}'), /end before start/i);
   assert.throws(() => T.compileTrace('{"id":"a","name":"x","start":0,"end":10,"status":"ok","tokens":-5}'), /negative/i);
+});
+
+test('trace importer preserves status reasons, explicit operation kinds, and failed wrappers', async () => {
+  const T = await loadTraceModule();
+
+  const deniedRun = T.compileTrace(JSON.stringify({ id: 't1', name: 'Tool sql.query', start: 0, end: 25, status: 'denied', tokens: 0 }));
+  assert.ok(deniedRun.events.some((ev) => ev.type === 'permit' && ev.ok === false));
+  assert.ok(!deniedRun.events.some((ev) => ev.type === 'timeout'));
+
+  const schemaRun = T.compileTrace(JSON.stringify({ id: 't1', name: 'Tool sql.query', start: 0, end: 25, status: 'schema_error', tokens: 0 }));
+  assert.ok(schemaRun.events.some((ev) => ev.type === 'schema' && ev.ok === false));
+  assert.ok(!schemaRun.events.some((ev) => ev.type === 'timeout'));
+
+  const otlpChatNamedSearch = JSON.stringify({
+    resourceSpans: [{
+      scopeSpans: [{
+        spans: [{
+          traceId: 't1',
+          spanId: 's1',
+          name: 'Search docs',
+          startTimeUnixNano: '1780000000000000000',
+          endTimeUnixNano: '1780000000040000000',
+          status: { code: 1 },
+          attributes: [
+            { key: 'gen_ai.operation.name', value: { stringValue: 'chat' } },
+            { key: 'gen_ai.usage.input_tokens', value: { intValue: '10' } },
+          ],
+        }],
+      }],
+    }],
+  });
+  const chatRun = T.compileTrace(otlpChatNamedSearch);
+  assert.equal(chatRun.totals.turns, 1);
+  assert.ok(chatRun.events.some((ev) => ev.type === 'model'));
+  assert.ok(!chatRun.events.some((ev) => ev.type === 'retrieve'));
+
+  const failedWrapperRun = T.compileTrace([
+    '{"id":"root","name":"Agent run","start":0,"end":100,"status":"error","tokens":0}',
+    '{"id":"m1","parent":"root","name":"Model draft","start":10,"end":80,"status":"ok","tokens":120}',
+  ].join('\n'));
+  assert.equal(failedWrapperRun.outcome.status, 'failed');
+  assert.equal(failedWrapperRun.outcome.proposal, null);
+});
+
+test('trace importer handles retry denials, overlapping tool spans, empty tool keys, and stale verdicts', async () => {
+  const T = await loadTraceModule();
+
+  const retryDenied = T.compileTrace([
+    '{"id":"t1","name":"Tool sql.query (timeout)","start":0,"end":50,"status":"error","tokens":0}',
+    '{"id":"t2","name":"Tool sql.query","start":60,"end":90,"status":"error","errorMessage":"permission denied","tokens":0}',
+  ].join('\n'));
+  assert.ok(retryDenied.events.some((ev) => ev.type === 'backoff'));
+  assert.ok(retryDenied.events.some((ev) => ev.type === 'permit' && ev.ok === false));
+  assert.equal(retryDenied.events.filter((ev) => ev.type === 'timeout').length, 1);
+
+  const retrySchema = T.compileTrace([
+    '{"id":"t1","name":"Tool sql.query (timeout)","start":0,"end":50,"status":"error","tokens":0}',
+    '{"id":"t2","name":"Tool sql.query","start":60,"end":90,"status":"schema_error","tokens":0}',
+  ].join('\n'));
+  assert.ok(retrySchema.events.some((ev) => ev.type === 'backoff'));
+  assert.ok(retrySchema.events.some((ev) => ev.type === 'schema' && ev.ok === false));
+  assert.equal(retrySchema.events.filter((ev) => ev.type === 'timeout').length, 1);
+
+  const overlapping = T.compileTrace([
+    '{"id":"t1","name":"Tool sql.query","start":10,"end":50,"status":"error","tokens":0}',
+    '{"id":"t2","name":"Tool sql.query","start":20,"end":60,"status":"ok","tokens":0}',
+  ].join('\n'));
+  assert.equal(overlapping.totals.calls, 2);
+  assert.ok(!overlapping.events.some((ev) => ev.type === 'backoff'));
+  assert.equal(overlapping.events.filter((ev) => ev.type === 'schema').length, 2);
+  assert.equal(overlapping.outcome.status, 'failed');
+
+  const emptyKeys = T.compileTrace([
+    '{"id":"t1","name":"timeout","start":0,"end":20,"status":"error","tokens":0}',
+    '{"id":"t2","name":"timeout","start":30,"end":50,"status":"ok","tokens":0}',
+  ].join('\n'));
+  assert.equal(emptyKeys.totals.calls, 2);
+  assert.ok(emptyKeys.events.some((ev) => ev.type === 'observe' && ev.observation === 'failed'));
+  assert.equal(emptyKeys.outcome.status, 'failed');
+
+  const staleVerdict = T.compileTrace([
+    '{"id":"m1","name":"Model draft A","start":0,"end":40,"status":"ok","tokens":50,"output":"Answer A"}',
+    '{"id":"v1","name":"Verify A","start":45,"end":55,"status":"ok","tokens":10}',
+    '{"id":"m2","name":"Model draft B","start":60,"end":100,"status":"ok","tokens":60,"output":"Answer B"}',
+  ].join('\n'));
+  assert.equal(staleVerdict.outcome.status, 'unchecked');
+  assert.equal(staleVerdict.outcome.text, 'Answer B');
+  assert.ok(staleVerdict.events.some((ev) => ev.type === 'bypass'));
 });

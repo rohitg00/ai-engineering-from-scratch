@@ -251,7 +251,9 @@ function normalizeGenericSpans(entries) {
     const tokens = extractTokens(entry);
     if (!Number.isFinite(tokens) || tokens < 0) throw new Error(`Span "${id}" has negative or invalid tokens.`);
     const status = extractStatus(entry);
-    const errorMessage = String(entry.errorMessage ?? entry.error_message ?? (typeof entry.error === "string" ? entry.error : "") ?? (typeof entry.status === "string" && status === "error" && entry.status !== "error" ? entry.status : ""));
+    const explicitError = entry.errorMessage ?? entry.error_message ?? (typeof entry.error === "string" && entry.error ? entry.error : undefined);
+    const statusReason = typeof entry.status === "string" && status === "error" && entry.status.trim().toLowerCase() !== "error" ? entry.status.trim() : "";
+    const errorMessage = String(explicitError ?? statusReason);
     return {
       id,
       ...(parent ? { parent } : {}),
@@ -403,16 +405,26 @@ function validateAndAnalyze(spans) {
 }
 
 export function classifySpan(span) {
-  const kind = String(span.kind || "").toLowerCase();
-  const name = `${span.name} ${span.tool || ""}`.toLowerCase();
+  const kind = String(span.kind || "").trim().toLowerCase();
   if (kind === "intake" || kind === "request") return "intake";
-  if (kind === "memory" || /\b(memory|mem\b|recall|preference|profile|session)/.test(name)) return "memory";
-  if (kind === "retrieval" || kind === "retrieve" || kind === "embeddings" || /\b(retriev|search|rag\b|vector|embed|rerank|index|lookup|kb\b|knowledge|docs?\b|corpus|chunk)/.test(name)) return "retrieval";
-  if (kind === "verifier" || kind === "verify" || kind === "guardrail" || /\b(verif|guard|check|validat|judge|eval|audit|critic|safety|ground|fact|cit(e|ation))/.test(name)) return "verifier";
-  if (kind === "execute_tool" || kind === "tool" || kind === "tools" || kind === "function" || span.tool || /\b(tool|calc|sql\b|http\b|api\b|fetch|web\b|browser|bash|shell|mcp\b|exec|command|query|read_file|write_file|grep|code_run)/.test(name)) return "tool";
-  if (kind === "model" || kind === "llm" || kind === "chat" || kind === "text_completion" || kind === "generate_content" || /\b(model|llm\b|chat|complet|draft|plan|think|reason|generat|infer|prompt|answer|summar|synth|claude|gpt|gemini|llama|retry)/.test(name)) return "model";
+  if (kind === "memory") return "memory";
+  if (kind === "retrieval" || kind === "retrieve" || kind === "embeddings") return "retrieval";
+  if (kind === "verifier" || kind === "verify" || kind === "guardrail") return "verifier";
+  if (kind === "execute_tool" || kind === "tool" || kind === "tools" || kind === "function") return "tool";
+  if (kind === "model" || kind === "llm" || kind === "chat" || kind === "text_completion" || kind === "generate_content") return "model";
+  if (span.tool) return "tool";
+  const name = String(span.name || "").toLowerCase();
+  if (/\b(memory|mem\b|recall|preference|profile|session)/.test(name)) return "memory";
+  if (/\b(retriev|search|rag\b|vector|embed|rerank|index|lookup|kb\b|knowledge|docs?\b|corpus|chunk)/.test(name)) return "retrieval";
+  if (/\b(verif|guard|check|validat|judge|eval|audit|critic|safety|ground|fact|cit(e|ation))/.test(name)) return "verifier";
+  if (/\b(tool|calc|sql\b|http\b|api\b|fetch|web\b|browser|bash|shell|mcp\b|exec|command|query|read_file|write_file|grep|code_run)/.test(name)) return "tool";
+  if (/\b(model|llm\b|chat|complet|draft|plan|think|reason|generat|infer|prompt|answer|summar|synth|claude|gpt|gemini|llama|retry)/.test(name)) return "model";
   if (span.tokens > 0) return "model";
   return "tool";
+}
+
+function normalizeToolKey(span) {
+  return String(span.tool || span.name || "").replace(/\s*\(?(timeout|retry|error|attempt\s*\d+)\)?/gi, "").trim().toLowerCase();
 }
 
 function classifyToolError(span) {
@@ -437,6 +449,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
       .filter((root) => root.childCount > 0 && root.tokens === 0 && !root.kind && !root.tool)
       .map((root) => root.id),
   );
+  const failedWrapper = analysis.roots.some((root) => wrapperRoots.has(root.id) && root.status === "error");
   const requestTitle =
     analysis.roots.find((r) => r.input)?.input ||
     (analysis.roots.length === 1 ? analysis.roots[0].name : "") ||
@@ -459,11 +472,13 @@ export function compileTrace(raw, { filename = "" } = {}) {
   let attempts = 0;
   let laps = 0;
   let verdict = null;
+  let verifiedCurrentAnswer = false;
   let sawRetrieval = false;
   let sawTools = false;
   let sawVerifier = false;
   let lastToolError = false;
   let lastToolName = "";
+  let lastToolEnd = -Infinity;
   let consecutiveAttempts = 0;
   let unrecoveredErrors = 0;
   let finalOutputText = "";
@@ -516,9 +531,18 @@ export function compileTrace(raw, { filename = "" } = {}) {
     const tokSuffix = span.tokens > 0 ? ` · ${span.tokens} tok` : "";
     const errSuffix = span.status === "error" ? (span.errorMessage ? ` · error: ${span.errorMessage}` : " · error") : "";
 
-    if (span.output) finalOutputText = span.output;
+    if (span.output) {
+      finalOutputText = span.output;
+      if (role !== "verifier") {
+        verifiedCurrentAnswer = false;
+        if (verdict && verdict.ok) verdict = null;
+      }
+    }
 
-    if (role !== "tool") lastToolError = false;
+    if (role !== "tool") {
+      lastToolError = false;
+      lastToolEnd = -Infinity;
+    }
     if (role === "intake") continue;
 
     if (role === "memory") {
@@ -558,6 +582,8 @@ export function compileTrace(raw, { filename = "" } = {}) {
     if (role === "model") {
       turn += 1;
       if (turn > 1) laps += 1;
+      verifiedCurrentAnswer = false;
+      if (verdict && verdict.ok) verdict = null;
       const proposal = {
         kind: "answer",
         mode: span.status === "error" ? "error" : "trace",
@@ -583,8 +609,8 @@ export function compileTrace(raw, { filename = "" } = {}) {
 
     if (role === "tool") {
       sawTools = true;
-      const toolKey = (span.tool || span.name).replace(/\s*\(?(timeout|retry|error|attempt\s*\d+)\)?/gi, "").trim().toLowerCase();
-      const isRetry = lastToolError && toolKey && toolKey === lastToolName && consecutiveAttempts < 3;
+      const toolKey = normalizeToolKey(span);
+      const isRetry = Boolean(lastToolError && toolKey && toolKey === lastToolName && span.start >= lastToolEnd && consecutiveAttempts < 3);
       if (!isRetry) {
         calls += 1;
         consecutiveAttempts = 0;
@@ -596,7 +622,15 @@ export function compileTrace(raw, { filename = "" } = {}) {
       const schemaOk = errKind !== "schema";
       const permitOk = errKind !== "denied";
 
-      if (!isRetry) {
+      if (isRetry) {
+        push("backoff", "calculator", 0, {
+          attempt: consecutiveAttempts - 1,
+          spanId: span.id,
+          trace: `retrying ${span.name} (attempt ${consecutiveAttempts})`,
+        });
+      }
+
+      if (!isRetry || !schemaOk || !permitOk) {
         push("schema", "schema", 0, {
           ok: schemaOk,
           spanId: span.id,
@@ -612,6 +646,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
             trace: `schema error returned (${dur} ms${tokSuffix})`,
           });
           lastToolError = false;
+          lastToolEnd = -Infinity;
           continue;
         }
         push("permit", "permit", 0, {
@@ -629,14 +664,9 @@ export function compileTrace(raw, { filename = "" } = {}) {
             trace: `denial returned (${dur} ms${tokSuffix})`,
           });
           lastToolError = false;
+          lastToolEnd = -Infinity;
           continue;
         }
-      } else {
-        push("backoff", "calculator", 0, {
-          attempt: consecutiveAttempts - 1,
-          spanId: span.id,
-          trace: `retrying ${span.name} (attempt ${consecutiveAttempts})`,
-        });
       }
 
       if (span.status === "error") {
@@ -647,12 +677,16 @@ export function compileTrace(raw, { filename = "" } = {}) {
           trace: `${span.name} failed (attempt ${consecutiveAttempts}, ${dur} ms${tokSuffix})`,
         });
         const nextSpan = stepsToRun[i + 1];
-        const nextIsSameTool =
+        const nextIsSameTool = Boolean(
           nextSpan &&
+          toolKey &&
           classifySpan(nextSpan) === "tool" &&
-          (nextSpan.tool || nextSpan.name).replace(/\s*\(?(timeout|retry|error|attempt\s*\d+)\)?/gi, "").trim().toLowerCase() === toolKey &&
-          consecutiveAttempts < 3;
+          normalizeToolKey(nextSpan) === toolKey &&
+          nextSpan.start >= span.end &&
+          consecutiveAttempts < 3,
+        );
         lastToolError = true;
+        lastToolEnd = span.end;
         if (!nextIsSameTool) {
           unrecoveredErrors += 1;
           addCard("err", `${span.name} failed`);
@@ -662,6 +696,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
             trace: `tool error returned to model`,
           });
           lastToolError = false;
+          lastToolEnd = -Infinity;
         }
       } else {
         push("execute", "calculator", dur, {
@@ -679,6 +714,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
           trace: `observation added: ${shortTag(span.name, 32)}`,
         });
         lastToolError = false;
+        lastToolEnd = -Infinity;
       }
       continue;
     }
@@ -686,6 +722,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
     if (role === "verifier") {
       sawVerifier = true;
       const ok = span.status === "ok";
+      verifiedCurrentAnswer = ok;
       verdict = {
         ok,
         code: ok ? "passed" : "rejected",
@@ -711,15 +748,18 @@ export function compileTrace(raw, { filename = "" } = {}) {
   }
 
   const lastActive = stepsToRun[stepsToRun.length - 1];
-  const unrecoveredFailure = (lastActive && lastActive.status === "error") || (unrecoveredErrors > 0 && (!verdict || !verdict.ok));
+  const unrecoveredFailure =
+    failedWrapper ||
+    (lastActive && lastActive.status === "error") ||
+    (unrecoveredErrors > 0 && !verifiedCurrentAnswer);
 
   let status;
-  if (verdict && verdict.ok && (!lastActive || lastActive.status === "ok")) status = "verified";
+  if (!failedWrapper && verifiedCurrentAnswer && (!lastActive || lastActive.status === "ok")) status = "verified";
   else if (unrecoveredFailure) status = "failed";
   else status = "unchecked";
 
-  if (!sawVerifier && status === "unchecked") {
-    push("bypass", "verifier", 0, { trace: "no verifier span in trace · output unchecked" });
+  if (!verifiedCurrentAnswer && status === "unchecked") {
+    push("bypass", "verifier", 0, { trace: sawVerifier ? "later output not verified · unchecked" : "no verifier span in trace · output unchecked" });
   }
 
   const errorSummary = analysis.errorSpans.length
