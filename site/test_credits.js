@@ -397,11 +397,20 @@ test('a pure discount offer carries no dollar maximum', () => {
   for (const entry of discounts) assert.equal(entry.max_usd, null, entry.slug);
 });
 
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit += 1) crc = crc & 1 ? 0xedb88320 ^ (crc >>> 1) : crc >>> 1;
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
 function pngChunk(type, body) {
   const length = Buffer.alloc(4);
   length.writeUInt32BE(body.length);
   const crc = Buffer.alloc(4);
-  crc.writeUInt32BE(zlib.crc32(Buffer.concat([Buffer.from(type), body])));
+  crc.writeUInt32BE(crc32(Buffer.concat([Buffer.from(type), body])));
   return Buffer.concat([length, Buffer.from(type), body, crc]);
 }
 
@@ -413,6 +422,11 @@ function pngBytes(data) {
   header[9] = 0;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), pngChunk('IHDR', header), pngChunk('IDAT', data), pngChunk('IEND', Buffer.alloc(0))]);
 }
+
+test('the PNG fixture checksum needs no zlib.crc32, which Node 20 before 20.15 lacks', () => {
+  assert.equal(crc32(Buffer.from('IEND')), 0xae426082);
+  assert.doesNotMatch(fs.readFileSync(__filename, 'utf8').replace(/test\('the PNG fixture[\s\S]*?\n\}\);/, ''), /zlib\.crc32\(/);
+});
 
 test('a PNG logo whose image data does not decode is rejected', () => {
   const dir = emptyLogoDir();
