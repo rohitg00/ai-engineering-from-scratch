@@ -181,4 +181,8 @@ test('the free credits link opens its generated page in a static preview and sta
   assert.equal(preview.api.adaptHref('/free-credits'), '/hubs/index/free-credits.html');
   assert.equal(preview.api.adaptHref('/free-credits#program-aws-activate'), '/hubs/index/free-credits.html#program-aws-activate');
   assert.equal(production.api.adaptHref('/free-credits'), '/free-credits');
+  const rootPreview = loadRouteRuntime('http://localhost:8000/site/index.html');
+  assert.equal(rootPreview.api.adaptHref('/free-credits#program-aws-activate'), '/site/hubs/index/free-credits.html#program-aws-activate');
+  const filePreview = loadRouteRuntime('file:///tmp/ai-engineering-from-scratch/site/catalog.html');
+  assert.equal(filePreview.api.adaptHref('/free-credits'), '/tmp/ai-engineering-from-scratch/site/hubs/index/free-credits.html');
 });

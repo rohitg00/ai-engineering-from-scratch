@@ -59,6 +59,11 @@
     return base + 'learn/' + match[1].replace(/^\d+-/, '') + '/' + match[2].replace(/^\d+-/, '') + (query ? '?' + query : '') + hash;
   }
 
+  function previewRoot(locationValue) {
+    var match = /^(.*\/site)\//.exec(String((locationValue || window.location).pathname || ''));
+    return match ? match[1] : '';
+  }
+
   function adaptRouteHref(href, locationValue) {
     if (typeof href !== 'string') return href;
     if (/^[a-z][a-z\d+.-]*:/i.test(href) || href.indexOf('//') === 0) {
@@ -74,7 +79,7 @@
     var suffix = boundary < 0 ? '' : href.slice(boundary);
     var pages = '(index|about|catalog|glossary|roadmap|developer|contact|privacy|sponsors|projects|project|learning-paths|certifications|certification|assessment|lesson|blogs|manuals|manual-[a-z0-9-]+|inside-an-ai-agent|inside-a-decompiler|inside-an-llm-serving-gpu|skills|how-to-learn|highlights|playground|whats-new|landscape)';
     if (isStaticPreview(locationValue)) {
-      if (pathname === '/free-credits') return '/hubs/index/free-credits.html' + suffix;
+      if (pathname === '/free-credits') return previewRoot(locationValue) + '/hubs/index/free-credits.html' + suffix;
       return pathname.replace(new RegExp('(^|/)' + pages + '$'), '$1$2.html') + suffix;
     }
     var cleanPathname = pathname.replace(new RegExp('(^|/)' + pages + '\\.html$'), function (_, prefix, page) {

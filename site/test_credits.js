@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
+const zlib = require('node:zlib');
 const path = require('node:path');
 const test = require('node:test');
 const credits = require('./build-credits');
@@ -222,7 +223,8 @@ test('the page gets its own sitemap with its last check date', () => {
   assert.deepEqual(writeHubSitemaps({ credits: page }, dir), ['sitemap-credits.xml']);
   const xml = fs.readFileSync(path.join(dir, 'sitemap-credits.xml'), 'utf8');
   assert.match(xml, new RegExp(`<loc>${ORIGIN}/free-credits</loc>`));
-  assert.ok(xml.includes(`<lastmod>${newestCheck()}</lastmod>`));
+  assert.ok(xml.includes(`<lastmod>${page.lastmod}</lastmod>`));
+  assert.ok(page.lastmod >= newestCheck());
 });
 
 test('/free-credits serves the HTML page, and Markdown by Accept header or .md', () => {
@@ -378,12 +380,13 @@ test('the header states the computed total honestly and links to suggest a progr
   const confirmed = page.view.open.filter(entry => entry.status !== 'unclear');
   const total = confirmed.reduce((sum, entry) => sum + (entry.max_usd || 0), 0);
   assert.ok(html.includes(`<p class="cr-total">${credits.money(total)}</p><p class="cr-caption">in free credits across ${data().programs.length} programs</p>`));
-  assert.match(html, /<p class="cr-basis">The sum of each confirmed program&#39;s stated maximum, not an amount any one company gets · /);
+  const counted = confirmed.filter(entry => entry.max_usd).length;
+  assert.ok(html.includes(`<p class="cr-basis">The sum of the stated maximums of the ${counted} confirmed programs that name an amount, free plan time included at the provider&#39;s own value, not an amount any one company gets · `));
   const suggest = 'https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?title=Free%20credits%3A%20';
   assert.ok(html.includes(`<a class="cr-suggest" href="${suggest}" target="_blank" rel="noopener">Suggest a program`));
   assert.ok(html.indexOf('class="cr-suggest"') < html.indexOf('id="creditsTools"'));
   const markdown = page.files.get(credits.MARKDOWN_FILE);
-  assert.ok(markdown.includes(`**${credits.money(total)}** in free credits across ${data().programs.length} programs. The sum of each confirmed program's stated maximum, not an amount any one company gets`));
+  assert.ok(markdown.includes(`**${credits.money(total)}** in free credits across ${data().programs.length} programs. The sum of the stated maximums of the ${counted} confirmed programs that name an amount, free plan time included at the provider's own value, not an amount any one company gets`));
   assert.ok(markdown.indexOf(`[Suggest a program on GitHub](${suggest})`) < markdown.indexOf('| Company |'));
   assert.doesNotMatch(fs.readFileSync(path.join(__dirname, 'credits.js'), 'utf8'), /requestAnimationFrame|countUp|setInterval/);
 });
@@ -392,4 +395,53 @@ test('a pure discount offer carries no dollar maximum', () => {
   const discounts = data().programs.filter(entry => /^\d+% off\b/.test(entry.summary));
   assert.ok(discounts.length > 0);
   for (const entry of discounts) assert.equal(entry.max_usd, null, entry.slug);
+});
+
+function pngChunk(type, body) {
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(body.length);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(zlib.crc32(Buffer.concat([Buffer.from(type), body])));
+  return Buffer.concat([length, Buffer.from(type), body, crc]);
+}
+
+function pngBytes(data) {
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(48, 0);
+  header.writeUInt32BE(48, 4);
+  header[8] = 8;
+  header[9] = 0;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), pngChunk('IHDR', header), pngChunk('IDAT', data), pngChunk('IEND', Buffer.alloc(0))]);
+}
+
+test('a PNG logo whose image data does not decode is rejected', () => {
+  const dir = emptyLogoDir();
+  const logo = { file: 'acme.png', source: 'https://acme.example/logo.png' };
+  fs.writeFileSync(path.join(dir, 'acme.png'), pngBytes(zlib.deflateSync(Buffer.alloc(48 * 49))));
+  assert.deepEqual(problemsFor(program({ logo }), { logoDir: dir }), []);
+  fs.writeFileSync(path.join(dir, 'acme.png'), pngBytes(Buffer.from('not deflate data at all')));
+  assert.match(problemsFor(program({ logo }), { logoDir: dir }).join('\n'), /image data is damaged/);
+});
+
+test('Markdown rows stay on one line and apply links stay valid link destinations', () => {
+  const page = buildFixture([program({ summary: 'Credits for inference\nApproval required', url: 'https://acme.example/start(ups)' })]);
+  const markdown = page.files.get(credits.MARKDOWN_FILE);
+  assert.match(markdown, /\| Credits for inference Approval required \| Apply directly \| \$1K \|/);
+  assert.ok(markdown.includes('- [Apply on Acme](https://acme.example/start%28ups%29)'));
+});
+
+test('the page modification date follows a deadline that has passed, not only the check date', () => {
+  const entries = [program(), program({ slug: 'late', name: 'Late', url: 'https://late.example/', deadline: '2026-12-08', checked_on: '2026-12-01' })];
+  const before = credits.buildCredits({ data: fixture(entries), version: false, today: '2026-12-08', logoDir: emptyLogoDir() });
+  const after = credits.buildCredits({ data: fixture(entries), version: false, today: '2026-12-09', logoDir: emptyLogoDir() });
+  assert.equal(before.page.lastmod, TODAY);
+  assert.equal(after.page.lastmod, '2026-12-09');
+  assert.equal(jsonLd(after.files.get(credits.HTML_FILE)).find(node => node['@type'] === 'CollectionPage').dateModified, '2026-12-09');
+  assert.match(after.files.get(credits.MARKDOWN_FILE), new RegExp(`Last checked: ${TODAY}`));
+});
+
+test('the browser sort compares names the way the build does, and access labels can wrap', () => {
+  assert.match(fs.readFileSync(path.join(__dirname, 'credits.js'), 'utf8'), /localeCompare\(b\.name, 'en', \{ sensitivity: 'base' \}\) \|\| a\.index - b\.index/);
+  const css = fs.readFileSync(path.join(__dirname, 'credits.css'), 'utf8');
+  assert.doesNotMatch(css.match(/\.cr-access \{[^}]*\}/)[0], /nowrap/);
 });

@@ -387,7 +387,7 @@
 .cr-access {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .cr-access-direct {

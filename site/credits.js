@@ -2,7 +2,7 @@
   'use strict';
 
   function byName(a, b) {
-    return a.name.localeCompare(b.name) || a.index - b.index;
+    return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || a.index - b.index;
   }
 
   var SORTERS = {

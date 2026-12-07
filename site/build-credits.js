@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const rules = require('./landscape-rules.js');
+const { logoProblems: imageProblems } = require('./build-landscape');
 const { SITE_HEADER, breadcrumbJsonLd, longDate } = require('./build-hubs');
 const { versionHtml } = require('./version-assets');
 const { agentFrontMatter } = require('../lib/agent-search');
@@ -130,10 +131,10 @@ function logoProblems(logo, label, logoDir) {
   const file = path.join(logoDir, logo.file);
   if (!fs.existsSync(file)) return [`${label}: logo file site/logos/credits/${logo.file} is missing`];
   const bytes = fs.readFileSync(file);
-  if (logo.file.endsWith('.svg')) return rules.svgErrors(bytes.toString('utf8')).map(problem => `${label}: ${problem}`);
-  const png = rules.pngErrors(bytes).map(problem => `${label}: ${problem}`);
-  if (bytes.length > MAX_PNG_BYTES) png.push(`${label}: PNG logo is larger than ${MAX_PNG_BYTES / 1024} KB`);
-  return png;
+  const type = logo.file.endsWith('.svg') ? 'svg' : 'png';
+  const image = imageProblems(type, bytes).map(problem => `${label}: ${problem}`);
+  if (type === 'png' && bytes.length > MAX_PNG_BYTES) image.push(`${label}: PNG logo is larger than ${MAX_PNG_BYTES / 1024} KB`);
+  return image;
 }
 
 function programProblems(program, index, { today, logoDir }) {
@@ -206,8 +207,18 @@ function arrange(data, today) {
   const confirmed = open.filter(program => !unconfirmed(program));
   const total = confirmed.reduce((sum, program) => sum + (program.max_usd || 0), 0);
   const top = confirmed.reduce((best, program) => Math.max(best, program.max_usd || 0), 0);
+  const counted = confirmed.filter(program => program.max_usd).length;
   const direct = open.filter(program => program.access === 'direct').length;
-  return { programs: open.concat(closed), open, closed, total, top, direct, oldest: dates[0], newest: dates[dates.length - 1] };
+  const newest = dates[dates.length - 1];
+  const lapsed = data.programs.filter(program => program.deadline && program.deadline < today).map(program => dayAfter(program.deadline));
+  const modified = lapsed.concat(newest).filter(date => date <= today).sort().pop() || newest;
+  return { programs: open.concat(closed), open, closed, total, top, counted, direct, oldest: dates[0], newest, modified };
+}
+
+function dayAfter(date) {
+  const next = new Date(`${date}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10);
 }
 
 function byValue(a, b) {
@@ -238,7 +249,7 @@ function captionText(view) {
 }
 
 function basisText(view) {
-  return `The sum of each confirmed program's stated maximum, not an amount any one company gets · ${checkedText(view)}`;
+  return `The sum of the stated maximums of the ${view.counted} confirmed programs that name an amount, free plan time included at the provider's own value, not an amount any one company gets · ${checkedText(view)}`;
 }
 
 function monogram(provider) {
@@ -345,7 +356,7 @@ function jsonLd(view, crumbs) {
       description: DESCRIPTION,
       url,
       inLanguage: 'en',
-      dateModified: view.newest,
+      dateModified: view.modified,
       isAccessibleForFree: true,
       isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${ORIGIN}/` },
       mainEntity: {
@@ -417,7 +428,11 @@ ${assets.body}
 }
 
 function cell(value) {
-  return String(value).replace(/\|/g, '\\|');
+  return String(value).replace(/\s*[\r\n]+\s*/g, ' ').replace(/\|/g, '\\|');
+}
+
+function markdownUrl(url) {
+  return new URL(url).href.replace(/\(/g, '%28').replace(/\)/g, '%29');
 }
 
 function programMarkdown(program) {
@@ -430,7 +445,7 @@ function programMarkdown(program) {
     `- Deadline: ${deadlineText(program)}`,
     `- Status: ${program.state.label}`];
   if (program.notes) lines.push(`- Note: ${program.notes}`);
-  lines.push(`- Checked: ${longDate(program.checked_on)}`, `- [Apply on ${program.provider}](${program.url})`);
+  lines.push(`- Checked: ${longDate(program.checked_on)}`, `- [Apply on ${program.provider}](${markdownUrl(program.url)})`);
   return lines.join('\n');
 }
 
@@ -458,7 +473,7 @@ function buildCredits({ data = loadCredits(), siteDir = __dirname, version = tru
   const assets = version ? { head: versionHtml(HEAD_ASSETS, siteDir), body: versionHtml(BODY_ASSETS, siteDir) } : { head: HEAD_ASSETS, body: BODY_ASSETS };
   const view = arrange(data, today);
   const files = new Map([[HTML_FILE, pageHtml(data, { today, assets })], [MARKDOWN_FILE, pageMarkdown(data, { today })]]);
-  return { files, page: { href: HREF, lastmod: view.newest, count: view.programs.length, open: view.open.length }, view };
+  return { files, page: { href: HREF, lastmod: view.modified, count: view.programs.length, open: view.open.length }, view };
 }
 
 function writeCredits(options = {}) {
