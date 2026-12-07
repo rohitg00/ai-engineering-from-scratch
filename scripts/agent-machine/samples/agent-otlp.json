@@ -1,0 +1,147 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "invoice-agent" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "agent" },
+          "spans": [
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "eee19b7ec3c1b174",
+              "name": "invoke_agent invoice-agent",
+              "kind": 1,
+              "startTimeUnixNano": "1781596800000000000",
+              "endTimeUnixNano": "1781596804312000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "invoke_agent" } },
+                { "key": "gen_ai.agent.name", "value": { "stringValue": "invoice-agent" } }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "0b41a7d3c9e2f511",
+              "parentSpanId": "eee19b7ec3c1b174",
+              "name": "retrieval invoices",
+              "kind": 3,
+              "startTimeUnixNano": "1781596800012000000",
+              "endTimeUnixNano": "1781596800198000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "retrieval" } },
+                { "key": "gen_ai.data_source.id", "value": { "stringValue": "invoices" } }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "7c2d90aa1e4b3f02",
+              "parentSpanId": "eee19b7ec3c1b174",
+              "name": "chat qwen3-8b",
+              "kind": 3,
+              "startTimeUnixNano": "1781596800205000000",
+              "endTimeUnixNano": "1781596801120000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "qwen3-8b" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "742" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "38" } }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "a3f1c08d55e2b917",
+              "parentSpanId": "eee19b7ec3c1b174",
+              "name": "execute_tool get_invoice_total",
+              "kind": 1,
+              "startTimeUnixNano": "1781596801125000000",
+              "endTimeUnixNano": "1781596801425000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "get_invoice_total" } },
+                { "key": "error.type", "value": { "stringValue": "PermissionDenied" } }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1781596801425000000",
+                  "name": "exception",
+                  "attributes": [
+                    { "key": "exception.type", "value": { "stringValue": "PermissionDenied" } },
+                    { "key": "exception.message", "value": { "stringValue": "billing scope not granted" } }
+                  ]
+                }
+              ],
+              "status": { "code": 2, "message": "billing scope not granted" }
+            },
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "c9e4b2a7f0d13865",
+              "parentSpanId": "eee19b7ec3c1b174",
+              "name": "chat qwen3-8b",
+              "kind": 3,
+              "startTimeUnixNano": "1781596801430000000",
+              "endTimeUnixNano": "1781596802210000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "qwen3-8b" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "805" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "41" } }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "1d8f6e2b4a9c7035",
+              "parentSpanId": "eee19b7ec3c1b174",
+              "name": "execute_tool percent_change",
+              "kind": 1,
+              "startTimeUnixNano": "1781596802215000000",
+              "endTimeUnixNano": "1781596804215000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "percent_change" } },
+                { "key": "error.type", "value": { "stringValue": "timeout" } }
+              ],
+              "status": { "code": 2, "message": "no reply in 2000 ms" }
+            },
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "6b0e3d9a2c5f8147",
+              "parentSpanId": "eee19b7ec3c1b174",
+              "name": "execute_tool percent_change",
+              "kind": 1,
+              "startTimeUnixNano": "1781596804216000000",
+              "endTimeUnixNano": "1781596804252000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "percent_change" } }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "f2a7c4e19b3d0586",
+              "parentSpanId": "eee19b7ec3c1b174",
+              "name": "chat qwen3-8b",
+              "kind": 3,
+              "startTimeUnixNano": "1781596804255000000",
+              "endTimeUnixNano": "1781596804310000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "qwen3-8b" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "866" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "52" } }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

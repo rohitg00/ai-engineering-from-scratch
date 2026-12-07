@@ -1,0 +1,10 @@
+{"id": "run", "name": "Compare April and May cloud invoices", "start": 0, "end": 5910, "status": "ok", "tokens": 0}
+{"id": "mem", "parent": "run", "name": "Load saved preference", "start": 5, "end": 32, "status": "ok", "tokens": 0, "op": "memory"}
+{"id": "ret", "parent": "run", "name": "Search invoices", "start": 40, "end": 215, "status": "ok", "tokens": 0, "op": "retrieval"}
+{"id": "m1", "parent": "run", "name": "Plan the calculation", "start": 220, "end": 1130, "status": "ok", "tokens": 812, "op": "chat"}
+{"id": "t1", "parent": "run", "name": "percent_change", "tool": "calculator.percent_change", "start": 1135, "end": 3135, "status": "error", "error": "timeout after 2000 ms", "tokens": 0, "op": "execute_tool"}
+{"id": "t2", "parent": "run", "name": "percent_change", "tool": "calculator.percent_change", "start": 3635, "end": 3675, "status": "ok", "tokens": 0, "op": "execute_tool"}
+{"id": "m2", "parent": "run", "name": "Draft the answer", "start": 3680, "end": 4580, "status": "ok", "tokens": 655, "op": "chat"}
+{"id": "v1", "parent": "run", "name": "Recompute from cited invoices", "start": 4585, "end": 4600, "status": "error", "error": "percent used the May total as the base", "tokens": 0, "op": "verify"}
+{"id": "m3", "parent": "run", "name": "Revise the answer", "start": 4605, "end": 5885, "status": "ok", "tokens": 701, "op": "chat"}
+{"id": "v2", "parent": "run", "name": "Recompute from cited invoices", "start": 5890, "end": 5905, "status": "ok", "tokens": 0, "op": "verify"}
