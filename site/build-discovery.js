@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ORIGIN, SEARCH_PATH, agentMeta, withAgentDirective, withMarkdownDirective } = require('../lib/agent-search');
+const { ARD_LINK, ardManifest } = require('../lib/agent-ard');
 
 const SITE = __dirname;
 const ROOT = path.join(SITE, '..');
@@ -11,6 +12,7 @@ const SEARCH_HEADING = '## Search and full index';
 const HTML_ONLY = new Set(['404.html', 'assessment.html', 'highlights.html', 'playground.html', 'project.html']);
 const SKIPPED_SECTIONS = /^(?:exercises?|further reading|references)$/i;
 const KINDS = { Practice: 'practice', 'Cheat sheet': 'cheatsheet', Phase: 'phase', Glossary: 'glossary', Manual: 'manual' };
+const WEBMCP_SCRIPT = '<script src="/webmcp.js" defer></script>';
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&#39;': "'", '&nbsp;': ' ' };
 
 function chunks(text, size = CHUNK) {
@@ -161,6 +163,37 @@ function injectAgentMeta(siteDir = SITE) {
   return changed;
 }
 
+function withAgentHead(html) {
+  const at = html.search(/<\/head>/i);
+  if (at < 0) return html;
+  const tags = [];
+  if (!/<link\b[^>]*\brel="ard"/i.test(html)) tags.push(ARD_LINK);
+  if (!/<script\b[^>]*\bsrc="\/webmcp\.js(?:\?[^"]*)?"/i.test(html)) tags.push(WEBMCP_SCRIPT);
+  return tags.length ? html.slice(0, at) + tags.map(tag => `  ${tag}\n`).join('') + html.slice(at) : html;
+}
+
+function injectAgentHead(siteDir = SITE) {
+  let changed = 0;
+  for (const file of htmlFiles(siteDir)) {
+    const source = fs.readFileSync(file, 'utf8');
+    const output = withAgentHead(source);
+    if (output !== source) { fs.writeFileSync(file, output); changed += 1; }
+  }
+  return changed;
+}
+
+function writeArdManifest({ root = ROOT, siteDir = SITE } = {}) {
+  const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const manifest = ardManifest({
+    server: read(path.join(siteDir, 'server.json')),
+    tools: require(path.join(root, 'api/mcp')).TOOLS,
+    openapi: read(path.join(siteDir, 'openapi.json')),
+    skills: read(path.join(siteDir, 'agent-skills/index.json')),
+  });
+  fs.writeFileSync(path.join(siteDir, 'ard.json'), JSON.stringify(manifest, null, 2) + '\n');
+  return manifest.entries.length;
+}
+
 function injectAgentDirective(siteDir = SITE) {
   let changed = 0;
   for (const file of htmlFiles(siteDir)) {
@@ -198,12 +231,15 @@ function build() {
   const passages = writeSearchIndex();
   const split = splitLlms();
   const pages = injectAgentMeta();
+  const heads = injectAgentHead();
+  const ard = writeArdManifest();
   const directives = injectAgentDirective();
   const markdown = injectMarkdownDirective();
   console.log(`Wrote ${passages} search passages to generated/agent-search.json, ${split ? 'split llms.txt into a short index and llms-full.txt' : 'kept the split llms.txt'}, and added agent search metadata to ${pages} pages.`);
   console.log(`Added the agent directive to ${directives} HTML pages and ${markdown} Markdown pages.`);
+  console.log(`Wrote ${ard} ARD entries to ard.json and linked it with the WebMCP script from ${heads} pages.`);
 }
 
-module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, injectAgentDirective, injectMarkdownDirective, build, SEARCH_HEADING };
+module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, withAgentHead, injectAgentHead, writeArdManifest, injectAgentDirective, injectMarkdownDirective, build, SEARCH_HEADING };
 
 if (require.main === module) build();

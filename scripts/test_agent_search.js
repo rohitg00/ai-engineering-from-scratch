@@ -5,7 +5,8 @@ const os = require('node:os');
 const path = require('node:path');
 const { createLimiter } = require('../lib/agent-http');
 const { ORIGIN, SEARCH_ENDPOINT, SearchInputError, tokenize, createIndex, searchIndex, resultsMarkdown, agentFrontMatter, agentMeta } = require('../lib/agent-search');
-const { chunks, markdownSections, htmlSections, collectPassages, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, SEARCH_HEADING } = require('../site/build-discovery');
+const { chunks, markdownSections, htmlSections, collectPassages, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, withAgentHead, injectAgentHead, writeArdManifest, SEARCH_HEADING } = require('../site/build-discovery');
+const { ARD_PATH, PUBLISHER, ardManifest } = require('../lib/agent-ard');
 const { pageMarkdown } = require('../site/build-agents');
 const { markdownText } = require('../site/build-search');
 const handler = require('../api/v1/search');
@@ -253,4 +254,70 @@ test('the built lesson index answers questions with the lesson that covers them'
     const urls = searchIndex(built, { q, limit: 5 }).results.map(result => result.url);
     assert.ok(urls.some(url => expected.test(url)), `${q}: ${urls.join(' ')}`);
   }
+});
+
+const ARD_URN = /^urn:air:(?<publisher>[a-zA-Z0-9.-]+):(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+(?::(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+)?$/;
+const ARD_TYPES = new Set(['application/mcp-server-card+json', 'application/agent-skills+md']);
+
+test('every page links the ARD manifest and loads the WebMCP script once', () => {
+  const html = '<!DOCTYPE html><html><head><title>T</title></head><body></body></html>';
+  const tagged = withAgentHead(html);
+  assert.equal(tagged.split('<link rel="ard" href="/.well-known/ard.json">').length - 1, 1);
+  assert.equal(tagged.split('<script src="/webmcp.js" defer></script>').length - 1, 1);
+  assert.ok(tagged.indexOf('rel="ard"') < tagged.indexOf('</head>'));
+  assert.equal(withAgentHead(tagged), tagged);
+  assert.equal(withAgentHead(tagged.replace('/webmcp.js', '/webmcp.js?v=0123456789abcdef')), tagged.replace('/webmcp.js', '/webmcp.js?v=0123456789abcdef'));
+  assert.equal(withAgentHead('<p>fragment</p>'), '<p>fragment</p>');
+
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-head-'));
+  for (const dir of ['hubs/glossary', 'pagefind']) fs.mkdirSync(path.join(site, dir), { recursive: true });
+  for (const file of ['index.html', 'lesson.html', 'hubs/glossary/x.html', 'pagefind/skip.html']) fs.writeFileSync(path.join(site, file), html);
+  assert.equal(injectAgentHead(site), 3);
+  assert.equal(injectAgentHead(site), 0);
+  assert.equal(fs.readFileSync(path.join(site, 'pagefind/skip.html'), 'utf8'), html);
+});
+
+test('the ARD manifest describes the MCP server, the OpenAPI document, and the skill per ARD v0.91', () => {
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-ard-'));
+  fs.mkdirSync(path.join(site, 'agent-skills'));
+  for (const file of ['server.json', 'openapi.json', 'agent-skills/index.json']) fs.copyFileSync(path.join(ROOT, 'site', file), path.join(site, file));
+  assert.equal(writeArdManifest({ siteDir: site }), 3);
+  const manifest = JSON.parse(fs.readFileSync(path.join(site, 'ard.json'), 'utf8'));
+  const server = require('../site/server.json');
+  const skills = require('../site/agent-skills/index.json');
+  assert.deepEqual(manifest, ardManifest({ server, tools: require('../api/mcp').TOOLS, openapi: spec, skills }));
+  assert.ok(Array.isArray(manifest.entries));
+  for (const entry of manifest.entries) {
+    const label = entry.displayName;
+    assert.equal(ARD_URN.exec(entry.identifier).groups.publisher, PUBLISHER, label);
+    assert.ok(entry.displayName && entry.type, label);
+    assert.ok(('url' in entry) !== ('data' in entry), label);
+    assert.ok(entry.url.startsWith(`${ORIGIN}/`), label);
+    assert.ok(ARD_TYPES.has(entry.type) || /^application\/[\w.+-]+$/.test(entry.type), label);
+    assert.ok(entry.representativeQueries.length >= 2 && entry.representativeQueries.length <= 5, label);
+    assert.ok(entry.representativeQueries.every(query => typeof query === 'string' && query.length > 10), label);
+    assert.ok(Object.values(entry.metadata).every(value => typeof value === 'string'), label);
+  }
+  assert.equal(new Set(manifest.entries.map(entry => entry.identifier)).size, manifest.entries.length);
+  const [mcp, api, skill] = manifest.entries;
+  assert.equal(mcp.type, 'application/mcp-server-card+json');
+  assert.equal(mcp.url, `${ORIGIN}/.well-known/mcp.json`);
+  assert.deepEqual(mcp.capabilities, ['search_curriculum', 'read_resource']);
+  assert.equal(mcp.metadata.endpoint, server.remotes[0].url);
+  assert.equal(api.url, `${ORIGIN}/openapi.json`);
+  assert.ok(api.capabilities.includes('searchSiteV1') && !api.capabilities.some(name => name.startsWith('redirect')));
+  assert.equal(api.metadata.search, SEARCH_ENDPOINT);
+  assert.equal(skill.url, `${ORIGIN}/.well-known/agent-skills/ai-engineering-from-scratch/SKILL.md`);
+  assert.equal(skill.metadata.digest, skills.skills[0].digest);
+});
+
+test('the deployment serves the ARD manifest as cross-origin JSON at its well-known path', () => {
+  assert.equal(ARD_PATH, '/.well-known/ard.json');
+  assert.deepEqual(config.rewrites.find(rule => rule.source === ARD_PATH), { source: ARD_PATH, destination: '/ard.json' });
+  const rule = config.headers.find(entry => new RegExp(`^${entry.source}$`).test(ARD_PATH));
+  assert.ok(new RegExp(`^${rule.source}$`).test('/ard.json'));
+  const values = Object.fromEntries(rule.headers.map(header => [header.key.toLowerCase(), header.value]));
+  assert.equal(values['content-type'], 'application/json; charset=utf-8');
+  assert.equal(values['access-control-allow-origin'], '*');
+  assert.ok(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n').includes('site/ard.json'));
 });
