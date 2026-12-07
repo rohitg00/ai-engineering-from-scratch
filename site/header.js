@@ -16,12 +16,39 @@
   var COMPACT_HEADER_QUERY = '(max-width: 1180px)';
   var PRIORITY_LABELS = ['catalog', 'learning paths', 'projects', 'practice', 'interviews'];
   var COMPACT_PRIORITY_COUNT = 3;
-  var NAV_ORDER = [
-    'how-to-learn.html', 'skills.html', 'catalog.html', 'learning-paths.html', 'index.html#contents',
-    'roadmap.html', 'projects.html', 'practice.html', 'interviews.html', 'manuals.html',
-    'cheatsheets.html', 'highlights.html', 'glossary.html', 'index.html#books', 'certifications.html',
-    'blogs.html', 'landscape.html', 'free-credits.html', 'whats-new.html', 'about.html', 'sponsors.html'
+  var FREE_CREDITS_TOTAL = '$4.8M';
+  var NAV_GROUPS = [
+    { label: 'Learn', keys: ['how-to-learn.html', 'skills.html', 'catalog.html', 'learning-paths.html', 'index.html#contents', 'roadmap.html', 'projects.html', 'practice.html', 'interviews.html'] },
+    { label: 'Reference', keys: ['manuals.html', 'cheatsheets.html', 'glossary.html', 'index.html#books', 'certifications.html', 'landscape.html', 'blogs.html'] },
+    { label: 'Yours', keys: ['highlights.html'] },
+    { label: '', keys: ['free-credits.html', 'whats-new.html', 'about.html', 'sponsors.html', 'newsletter'] }
   ];
+  var NAV_ORDER = NAV_GROUPS.reduce(function (all, group) { return all.concat(group.keys); }, []);
+  var NAV_ICONS = {
+    'how-to-learn.html': 'M5.5 10.5a3.5 3.5 0 1 1 5 0v2h-5zM6.5 14.5h3M8 1.5v1M2.5 7h1M12.5 7h1',
+    'skills.html': 'M1.5 2.5h13v11h-13zM4.5 6l2.5 2-2.5 2M8.5 10.5h3',
+    'catalog.html': 'M2.5 2.5h4.5v11H2.5zM9 2.5h4.5v11H9z',
+    'learning-paths.html': 'M3.5 13.5V6.5M3.5 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12.5 2.5v6M12.5 13.5a2 2 0 1 0 0-4M3.5 13.5h4a5 5 0 0 0 5-5',
+    'index.html#contents': 'M5.5 3.5h9M5.5 8h9M5.5 12.5h9M1.5 3.5h1.5M1.5 8h1.5M1.5 12.5h1.5',
+    'roadmap.html': 'M3.5 14.5v-13M3.5 2.5h9l-2 3 2 3h-9',
+    'projects.html': 'M2 14l5.5-5.5M9.5 2l4.5 4.5-5 5-4.5-4.5z',
+    'practice.html': 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    'interviews.html': 'M1.5 2.5h13v8.5H8l-3.5 3v-3h-3z',
+    'manuals.html': 'M8 4v10M8 4C6.5 2.8 4.5 2.5 1.5 2.5v10c3 0 5 .3 6.5 1.5 1.5-1.2 3.5-1.5 6.5-1.5v-10c-3 0-5 .3-6.5 1.5z',
+    'cheatsheets.html': 'M3 1.5h7l3 3v10H3zM10 1.5v3h3M5.5 8h5M5.5 11h5',
+    'glossary.html': 'M6 1.5l-1.5 13M11.5 1.5l-1.5 13M2 5.5h12.5M1.5 10.5h12.5',
+    'index.html#books': 'M1.5 14.5h13M2.5 14.5v-11h3v11M7 14.5v-9h3v9M11 5.5l2.5-.7 1.6 9.3',
+    'certifications.html': 'M8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5.5 9l-1 5.5L8 13l3.5 1.5-1-5.5',
+    'landscape.html': 'M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z',
+    'blogs.html': 'M10.5 2l3.5 3.5-8 8H2.5V10zM9 3.5L12.5 7',
+    'highlights.html': 'M3.5 1.5h9v13L8 11l-4.5 3.5z',
+    'free-credits.html': 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM10 5.5H7.25a1.25 1.25 0 0 0 0 2.5h1.5a1.25 1.25 0 0 1 0 2.5H6M8 4v1.5M8 10.5V12',
+    'whats-new.html': 'M8 1.5v4M8 10.5v4M1.5 8h4M10.5 8h4M3.5 3.5l2 2M10.5 10.5l2 2M12.5 3.5l-2 2M5.5 10.5l-2 2',
+    'about.html': 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM8 7v4.5M8 4.5V5.5',
+    'sponsors.html': 'M8 13.5c-2-1.3-6.5-4.2-6.5-8a3.25 3.25 0 0 1 6.5-.8 3.25 3.25 0 0 1 6.5.8c0 3.8-4.5 6.7-6.5 8z',
+    newsletter: 'M1.5 3.5h13v9h-13zM1.5 3.5L8 9l6.5-5.5',
+    other: 'M2.5 8h10M9 4.5L12.5 8 9 11.5'
+  };
   var TAB_ITEMS = [
     { href: 'catalog.html', label: 'Learn', icon: 'M3 4h7v16H3zM14 4h7v16h-7z' },
     { href: 'learning-paths.html', label: 'Paths', icon: 'M5 19V9M5 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 5v10M19 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 19h8a6 6 0 0 0 6-6' },
@@ -338,6 +365,48 @@
     ensureNavigationLink(nav, 'sponsors.html', 'Sponsor us', 'header-mobile-only');
   }
 
+  function linkKey(link) {
+    return link.hasAttribute('data-newsletter-open') ? 'newsletter' : navigationKey(link.href);
+  }
+
+  function groupIndex(key) {
+    for (var i = 0; i < NAV_GROUPS.length; i++) {
+      if (NAV_GROUPS[i].keys.indexOf(key) >= 0) return i;
+    }
+    return NAV_GROUPS.length - 1;
+  }
+
+  function iconHtml(key) {
+    return '<svg class="header-nav-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="'
+      + (NAV_ICONS[key] || NAV_ICONS.other) + '"/></svg>';
+  }
+
+  function decorateLink(link) {
+    if (link.tagName !== 'A' || link.classList.contains('header-github') || link.querySelector('.header-nav-icon')) return;
+    var key = linkKey(link);
+    link.insertAdjacentHTML('afterbegin', iconHtml(key));
+    if (key === 'free-credits.html') link.insertAdjacentHTML('beforeend', ' <span class="header-nav-pill">' + FREE_CREDITS_TOTAL + '</span>');
+  }
+
+  function labelGroups(nav) {
+    Array.prototype.slice.call(nav.querySelectorAll('.header-nav-group')).forEach(function (label) {
+      label.parentNode.removeChild(label);
+    });
+    var previous = -1;
+    Array.prototype.slice.call(nav.children).forEach(function (child) {
+      if (child.tagName !== 'A' || child.classList.contains('header-github')) return;
+      decorateLink(child);
+      var index = groupIndex(linkKey(child));
+      if (index === previous) return;
+      previous = index;
+      var label = document.createElement('span');
+      label.className = NAV_GROUPS[index].label ? 'header-nav-group' : 'header-nav-group header-nav-group--rule';
+      label.setAttribute('aria-hidden', 'true');
+      label.textContent = NAV_GROUPS[index].label;
+      nav.insertBefore(label, child);
+    });
+  }
+
   function navigationKey(href) {
     var file = pageFile(href);
     if (file !== 'index.html') return file;
@@ -376,6 +445,7 @@
     addNavigationLinks(nav);
     orderNavigationLinks(nav);
     syncCurrentPage(header);
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), decorateLink);
 
     navId += 1;
     if (!nav.id) nav.id = 'siteNavigation' + navId;
@@ -467,9 +537,10 @@
       priorityNav.hidden = true;
     }
 
-    function setOpen(next, restoreFocus) {
+    function setOpen(next, restoreFocus, animate) {
       open = !!next;
       header.classList.toggle('header-nav-open', open);
+      nav.classList.toggle('header-nav-animate', open && !!animate);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       nav.hidden = !open;
@@ -484,10 +555,11 @@
       if (isNarrow) restorePriorityLinks();
       else movePriorityLinksOut();
       moveToolsIntoMenu();
+      labelGroups(nav);
       setOpen(false, menuHadFocus || (isNarrow && priorityHadFocus));
     }
 
-    toggle.addEventListener('click', function () { setOpen(!open, false); });
+    toggle.addEventListener('click', function (event) { setOpen(!open, false, event.detail > 0); });
     toggle.addEventListener('keydown', function (event) {
       if (event.key !== 'ArrowDown') return;
       event.preventDefault();
@@ -527,6 +599,14 @@
         }
       });
       observer.observe(inner, { childList: true });
+      new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            if (added[j].tagName === 'A') return labelGroups(nav);
+          }
+        }
+      }).observe(nav, { childList: true });
     }
     syncLayout();
   }
@@ -659,6 +739,7 @@
   }
 
   setupRouteLinks();
+  window.AIFSNavigation = { groups: NAV_GROUPS, order: NAV_ORDER, total: FREE_CREDITS_TOTAL, groupIndex: groupIndex, iconHtml: iconHtml };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', load);
