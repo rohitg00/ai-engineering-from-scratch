@@ -344,8 +344,11 @@ def imported_modules(path: Path) -> set[str]:
             elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
                 found.add(node.module.split(".")[0])
     elif path.suffix == ".ts":
-        for match in TS_IMPORT_RE.finditer(mask_script(text)):
+        masked = mask_script(text)
+        for match in TS_IMPORT_RE.finditer(masked):
             group = 1 if match.group(1) else 2
+            if group == 2 and masked[:match.start()].rstrip().endswith("."):
+                continue
             spec = text[match.start(group):match.end(group)]
             if spec.startswith((".", "/", "node:")):
                 continue

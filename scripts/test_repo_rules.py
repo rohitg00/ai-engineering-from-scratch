@@ -322,6 +322,11 @@ class LessonContract(unittest.TestCase):
         main.write_text('import { z } from "zod"; import express from "express";\nconst m = await import ("lodash");\n', encoding="utf-8")
         self.assertEqual(audit_lessons.imported_modules(main), {"zod", "express", "lodash"})
 
+    def test_member_calls_are_not_imports(self):
+        main = self.lesson / "code" / "main.ts"
+        main.write_text('registry.import ("express");\nobj?.require("lodash");\nclass C { #default = 2; f() { return this.#default / 2 + require("axios").n; } }\n', encoding="utf-8")
+        self.assertEqual(audit_lessons.imported_modules(main), {"axios"})
+
     def test_tests_saved_with_a_bom_count(self):
         tests = "".join(f"    def test_{i}(self):\n        pass\n" for i in range(5))
         (self.lesson / "code" / "tests" / "test_main.py").write_bytes(b"\xef\xbb\xbf" + ("import unittest\nclass T(unittest.TestCase):\n" + tests).encode())

@@ -242,7 +242,7 @@ def script_spans(text: str) -> list[tuple[str, int, int]]:
             regex_ok = False
         elif match := WORD_RE.match(text, i):
             end, token = match.end(), match.group()
-            regex_ok = last != "." and token in REGEX_KEYWORDS
+            regex_ok = last not in (".", "#") and token in REGEX_KEYWORDS
         elif text.startswith(("++", "--"), i):
             end, token = i + 2, text[i:i + 2]
         elif char == "!" and not regex_ok and not text.startswith("!=", i):
