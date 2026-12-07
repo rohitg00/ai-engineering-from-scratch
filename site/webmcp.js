@@ -115,7 +115,7 @@
           required: ['url'],
           additionalProperties: false
         },
-        annotations: ANNOTATIONS,
+        annotations: { readOnlyHint: false },
         execute: function (input) {
           var url = sameOrigin(win, input.url);
           win.location.assign(url.href);

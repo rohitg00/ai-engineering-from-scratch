@@ -89,7 +89,7 @@ test('document.modelContext receives read-only tools with valid names and JSON s
   for (const tool of context.tools) {
     assert.match(tool.name, TOOL_NAME);
     assert.ok(tool.title && tool.description.length > 40, tool.name);
-    assert.equal(tool.annotations.readOnlyHint, true, tool.name);
+    assert.equal(tool.annotations.readOnlyHint, tool.name !== 'open_course_page', tool.name);
     assert.notEqual(tool.annotations.consequentialHint, true, tool.name);
     assert.equal(tool.inputSchema.type, 'object', tool.name);
     assert.equal(tool.inputSchema.additionalProperties, false, tool.name);

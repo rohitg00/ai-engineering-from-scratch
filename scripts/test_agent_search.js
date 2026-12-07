@@ -316,6 +316,7 @@ test('the deployment serves the ARD manifest as cross-origin JSON at its well-kn
   assert.deepEqual(config.rewrites.find(rule => rule.source === ARD_PATH), { source: ARD_PATH, destination: '/ard.json' });
   const rule = config.headers.find(entry => new RegExp(`^${entry.source}$`).test(ARD_PATH));
   assert.ok(new RegExp(`^${rule.source}$`).test('/ard.json'));
+  assert.doesNotMatch(rule.source, /\/\([^)]*\)\?/, 'path-to-regexp makes the slash before an optional group optional too');
   const values = Object.fromEntries(rule.headers.map(header => [header.key.toLowerCase(), header.value]));
   assert.equal(values['content-type'], 'application/json; charset=utf-8');
   assert.equal(values['access-control-allow-origin'], '*');

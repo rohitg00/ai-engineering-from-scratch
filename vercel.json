@@ -1297,7 +1297,7 @@
       ]
     },
     {
-      "source": "/(\\.well-known/)?ard\\.json",
+      "source": "/(ard\\.json|\\.well-known/ard\\.json)",
       "headers": [
         {
           "key": "Content-Type",
