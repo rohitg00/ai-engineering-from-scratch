@@ -20,7 +20,7 @@ _ARITHMETIC_OPS = {
     ast.UAdd: operator.pos,
     ast.USub: operator.neg,
 }
-MAX_EXPONENT = 100
+MAX_INT_POWER_BITS = 400
 MAX_MAGNITUDE = 1e100
 
 
@@ -32,11 +32,18 @@ def safe_arithmetic(expression):
             value = node.value
         elif isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC_OPS:
             left, right = walk(node.left), walk(node.right)
-            if isinstance(node.op, ast.Pow) and abs(right) > MAX_EXPONENT:
-                raise ValueError(f"exponent {right} is larger than {MAX_EXPONENT}")
-            value = _ARITHMETIC_OPS[type(node.op)](left, right)
+            if (
+                isinstance(node.op, ast.Pow)
+                and isinstance(left, int)
+                and isinstance(right, int)
+                and right * abs(left).bit_length() > MAX_INT_POWER_BITS
+            ):
+                raise ValueError("result is out of range")
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(left, right)
         elif isinstance(node, ast.UnaryOp) and type(node.op) in _ARITHMETIC_OPS:
-            value = _ARITHMETIC_OPS[type(node.op)](walk(node.operand))
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(walk(node.operand))
         else:
             raise ValueError(f"not allowed in arithmetic: {type(node).__name__}")
         if isinstance(value, complex) or abs(value) > MAX_MAGNITUDE:
@@ -273,8 +280,11 @@ def simulate_model_decision(user_message, tools, conversation_history):
                 continue
             if not any(c in expr for c in "+-*/"):
                 continue
-            if "error" not in calculator(expr):
-                return [{"name": "calculator", "arguments": {"expression": expr}}]
+            try:
+                ast.parse(expr, mode="eval")
+            except SyntaxError:
+                continue
+            return [{"name": "calculator", "arguments": {"expression": expr}}]
         for token in msg.split():
             if any(c in token for c in "+-*/"):
                 return [{"name": "calculator", "arguments": {"expression": token}}]

@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from function_calling import run_code, calculator, read_file, safe_arithmetic
+from function_calling import run_code, calculator, read_file, safe_arithmetic, simulate_model_decision
 
 
 class RunCodeGuardTests(unittest.TestCase):
@@ -50,6 +50,14 @@ class OtherToolGuardTests(unittest.TestCase):
         self.assertEqual(calculator("(10 + 5) * 3 / 2")["result"], 22.5)
         self.assertEqual(calculator("2 ** 10 + 100 // 7")["result"], 1038.0)
 
+    def test_calculator_handles_large_float_powers(self):
+        self.assertEqual(calculator("1000*1.01 ** 365")["result"], 37783.43)
+
+    def test_model_sends_the_whole_expression(self):
+        calls = simulate_model_decision("Calculate 9**9**9**9 please", [], [])
+        self.assertEqual(calls[0]["arguments"]["expression"], "9**9**9**9")
+        self.assertTrue(calculator(calls[0]["arguments"]["expression"]).get("error"))
+
     def test_calculator_reports_division_by_zero(self):
         out = calculator("1 / 0")
         self.assertTrue(out.get("error"))
@@ -80,7 +88,7 @@ class SafeArithmeticTests(unittest.TestCase):
 
     def test_size_limits(self):
         with self.assertRaises(ValueError):
-            safe_arithmetic("2 ** 101")
+            safe_arithmetic("2 ** 401")
         with self.assertRaises(ValueError):
             safe_arithmetic("1e300 * 1e300")
 

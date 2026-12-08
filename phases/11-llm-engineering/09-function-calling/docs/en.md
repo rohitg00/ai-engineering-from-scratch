@@ -210,9 +210,56 @@ def register_tool(name, description, parameters, function):
 
 Build a calculator, weather lookup, web search simulator, file reader, and code runner.
 
-The calculator never calls `eval()`. The expression comes from the model, and `eval()` with empty `__builtins__` still runs any Python expression: `().__class__.__base__.__subclasses__()` needs no builtins, and `9**9**9**9` passes the character allowlist and never finishes. `safe_arithmetic()` in `code/function_calling.py` walks the expression's syntax tree instead and accepts only numbers, `+ - * / // % **` and parentheses, with limits on exponents and result size.
+The calculator never calls `eval()`. The expression comes from the model, and `eval()` with empty `__builtins__` still runs any Python expression: `().__class__.__base__.__subclasses__()` needs no builtins, and `9**9**9**9` passes the character allowlist and never finishes. `safe_arithmetic()` in `code/function_calling.py` walks the expression's syntax tree instead and accepts only numbers, `+ - * / // % **` and parentheses, with limits on the size of the result.
 
 ```python
+import ast
+import operator
+
+_ARITHMETIC_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+MAX_INT_POWER_BITS = 400
+MAX_MAGNITUDE = 1e100
+
+
+def safe_arithmetic(expression):
+    """Evaluate numbers, + - * / // % ** and parentheses without running code."""
+
+    def walk(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            value = node.value
+        elif isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC_OPS:
+            left, right = walk(node.left), walk(node.right)
+            if (
+                isinstance(node.op, ast.Pow)
+                and isinstance(left, int)
+                and isinstance(right, int)
+                and right * abs(left).bit_length() > MAX_INT_POWER_BITS
+            ):
+                raise ValueError("result is out of range")
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(left, right)
+        elif isinstance(node, ast.UnaryOp) and type(node.op) in _ARITHMETIC_OPS:
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(walk(node.operand))
+        else:
+            raise ValueError(f"not allowed in arithmetic: {type(node).__name__}")
+        if isinstance(value, complex) or abs(value) > MAX_MAGNITUDE:
+            raise ValueError("result is out of range")
+        return value
+
+    return walk(ast.parse(expression.strip(), mode="eval").body)
+
+
 def calculator(expression, precision=2):
     allowed = set("0123456789+-*/.() ")
     if not all(c in allowed for c in expression):
