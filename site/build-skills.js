@@ -342,7 +342,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
         <a href="catalog.html">Catalog</a>
         <a href="skills.html">Skills</a>
         <a href="glossary.html">Glossary</a>
-        <a href="${GITHUB}/issues/new/choose" target="_blank" rel="noopener">Report</a>
+        <a href="${GITHUB}/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20skills%20page%3A%20" target="_blank" rel="noopener">Report</a>
         <a href="sponsors.html">Sponsor us</a>
       </div>
     </div>

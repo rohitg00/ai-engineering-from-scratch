@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/rohitg00/ai-engineering-from-scratch/discussions
+    about: Learning questions, study approaches and ideas that need community input first.
+  - name: Report a security vulnerability privately
+    url: https://github.com/rohitg00/ai-engineering-from-scratch/security/advisories/new
+    about: Do not open a public issue for a vulnerability, a leaked secret or private learner data.
+  - name: Add a tool to the landscape with the site form
+    url: https://aiengineeringfromscratch.com/landscape#add
+    about: The fastest way to list a tool. It opens a pull request for you.
+  - name: Contributor guide
+    url: https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/AGENTS.md
+    about: The repository layout, the rules and the check commands to run before a pull request.

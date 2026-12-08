@@ -1,0 +1,91 @@
+name: New lesson proposal
+description: Pitch a lesson before you write it.
+title: "[lesson] Phase NN · "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every lesson builds the idea from raw math or plain code first, then runs it through the production library. It ships `docs/en.md`, runnable code with 5 or more tests, a 6-question `quiz.json`, and usually an artifact in `outputs/`. `python3 scripts/audit_lessons.py` checks the layout.
+  - type: input
+    id: phase
+    attributes:
+      label: Phase
+      description: The phase folder the lesson belongs in.
+      placeholder: "phases/05-nlp-foundations-to-advanced"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Working title
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Lesson type
+      options:
+        - Build
+        - Learn
+        - Reference
+    validations:
+      required: true
+  - type: dropdown
+    id: languages
+    attributes:
+      label: Languages
+      multiple: true
+      options:
+        - Python
+        - TypeScript
+        - Rust
+        - Julia
+        - Go
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs
+      description: What can a learner not do without this lesson? Which existing lessons come close, and what do they miss?
+    validations:
+      required: true
+  - type: textarea
+    id: prerequisites
+    attributes:
+      label: Prerequisite lessons
+      placeholder: "phases/03-deep-learning-core/04-activation-functions"
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: Outline
+      description: What the from-scratch build does, which library the lesson runs it through afterwards, and what the learner ships.
+      placeholder: |
+        - Problem:
+        - Build it from scratch:
+        - Use it with:
+        - Ships (prompt, skill, agent, MCP server, tool):
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources
+      description: Papers, RFCs, specifications or official documentation the lesson rests on, each with the date you checked it.
+      placeholder: "https://arxiv.org/abs/1706.03762 (checked 2026-12-08)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues and the existing lessons in `ROADMAP.md`.
+          required: true
+        - label: I read [AGENTS.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/AGENTS.md). The lesson uses only the allowed dependencies and original code, and cites no other course.
+          required: true
+        - label: I plan to write this lesson myself.
+          required: false

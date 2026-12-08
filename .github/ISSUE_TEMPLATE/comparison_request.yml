@@ -1,0 +1,55 @@
+name: Comparison or guide request
+description: Ask for an "X vs Y" page or a how-to guide built from the lessons.
+title: "[compare] X vs Y"
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Comparison pages and guides live in `compare/`. Each one is built from existing lessons, states only facts that official sources support, and ranks nothing it has not measured.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Comparison (X vs Y)
+        - Guide (how to)
+    validations:
+      required: true
+  - type: input
+    id: sides
+    attributes:
+      label: What to compare, or the guide topic
+      placeholder: "vLLM vs SGLang"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The question a reader has
+      description: The decision the page helps someone make.
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: Lessons that teach each side
+      placeholder: "phases/17-infrastructure-and-production/04-vllm-serving-internals"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources for each side
+      description: Official documentation or specifications, each with the date you checked it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched `compare/` and the open issues for this page.
+          required: true
+        - label: I read [AGENTS.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/AGENTS.md). I have no commercial tie to either side, or I state it above.
+          required: true

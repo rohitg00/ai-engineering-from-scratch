@@ -1,0 +1,78 @@
+name: Glossary term
+description: Add a term to the glossary or fix a definition.
+title: "[glossary] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A term joins `glossary/terms.md` when more than one lesson uses it. Each entry gives the common engineering meaning, why it matters, how it shows up in practice, a common confusion, related terms and sources.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - Add a new term
+        - Fix an existing definition
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The exact term, with any common alias in brackets.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Math & training
+        - Models & inference
+        - Data & representations
+        - Retrieval & generation
+        - Prompting & context
+        - Agents & tools
+        - Evaluation & safety
+        - AI-native development
+        - Infrastructure & serving
+        - Reliability & operations
+        - Security & governance
+        - Multimodal systems
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Proposed definition
+      description: Two or three plain sentences. For a fix, quote the current text first.
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: Lessons that use the term
+      description: At least two lesson paths for a new term.
+      placeholder: |
+        phases/07-transformers-deep-dive/02-self-attention-from-scratch
+        phases/11-llm-engineering/15-prompt-caching
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Papers, specifications or official documentation, each with the date you checked it.
+      placeholder: "https://arxiv.org/abs/... (checked YYYY-MM-DD)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched [glossary/terms.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/glossary/terms.md) and the open issues for this term.
+          required: true
+        - label: I read the entry format at the top of `glossary/terms.md`. The definition is in my own words.
+          required: true

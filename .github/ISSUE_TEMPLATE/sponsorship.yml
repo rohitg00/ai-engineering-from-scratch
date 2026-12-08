@@ -1,0 +1,51 @@
+name: Sponsorship enquiry
+description: Ask about sponsoring the course or becoming a Hardware Lab Partner.
+title: "[sponsor] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [SPONSORS.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/SPONSORS.md) first. It has the tiers, what each one includes, and the hard rules. Sponsorship never buys a place inside a lesson or a recommendation. A landscape listing is free and separate from sponsorship.
+        This issue is public. Put billing, invoice and contract details in an email to the maintainer instead, as SPONSORS.md describes.
+  - type: input
+    id: organization
+    attributes:
+      label: Company or person
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: interest
+    attributes:
+      label: Interest
+      options:
+        - A tier from SPONSORS.md through GitHub Sponsors
+        - Hardware Lab Partner
+        - A question about the policy
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What you have in mind
+      description: The tier you are looking at and the term, or the hardware you would gift.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues for an earlier enquiry from us.
+          required: true
+        - label: I read the [hard rules](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/SPONSORS.md#hard-rules). Any sponsorship I propose follows them.
+          required: true
+        - label: This issue holds no private billing or contract details.
+          required: true

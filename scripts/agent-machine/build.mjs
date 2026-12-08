@@ -292,7 +292,7 @@ ${STUDIO ? STUDIO_PANEL : `          <a class="am-btn am-poster" href="anatomy/i
         <a href="about.html">About</a>
         <a href="catalog.html">Catalog</a>
         <a href="glossary.html">Glossary</a>
-        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new/choose" target="_blank" rel="noopener">Report</a>
+        <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20inside-an-ai-agent%3A%20" target="_blank" rel="noopener">Report</a>
         <a href="sponsors.html">Sponsor us</a>
       </div>
     </div>

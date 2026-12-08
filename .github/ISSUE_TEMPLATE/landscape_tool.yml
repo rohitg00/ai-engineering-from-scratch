@@ -1,23 +1,26 @@
 name: Add a tool to the landscape
 description: Ask a maintainer to list your tool on the AI Engineering Landscape.
 title: "landscape: add <tool name>"
-labels: ["landscape"]
+labels: ["landscape", "enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
         The fastest path is the [form on the site](https://aiengineeringfromscratch.com/landscape#add). It opens a pull request for you in about two minutes.
-        Use this issue only when you cannot open a pull request. Listing is free.
+        Use this issue only when you cannot open a pull request. Listing is free and separate from sponsorship.
+        Links must be plain: no affiliate, referral or tracking parameters. Open source tools need 2,500 or more stars on their public repository. Closed source tools need a live product on their own domain and public documentation.
   - type: input
     id: name
     attributes:
       label: Tool name
+      description: 60 characters or fewer.
     validations:
       required: true
   - type: input
     id: url
     attributes:
       label: Website
+      description: The product's own https:// domain. No affiliate, referral or tracking parameters, and no preview hosts such as vercel.app.
       placeholder: https://
     validations:
       required: true
@@ -88,7 +91,7 @@ body:
     id: description
     attributes:
       label: What it does, in one sentence
-      description: 200 characters or fewer. Say what the tool does. No rankings and no claims.
+      description: 200 characters or fewer, ending with a period. Say what the tool does. No rankings and no claims.
     validations:
       required: true
   - type: dropdown
@@ -104,13 +107,44 @@ body:
     id: repo
     attributes:
       label: Source repository
-      description: Open source tools only.
+      description: Open source tools only. A public repository on GitHub, GitLab or Codeberg.
       placeholder: https://github.com/owner/name
+  - type: input
+    id: x
+    attributes:
+      label: X handle
+      description: Optional. Without the @.
   - type: input
     id: logo
     attributes:
       label: Link to your logo (SVG or PNG)
+      description: 100 KB or smaller. An SVG has no scripts, embedded images or outside links.
       placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: For open source, the star count. For closed source, the public documentation URL. For both, the date of the latest release or commit.
+      placeholder: |
+        Stars: 3,100
+        Docs: https://
+        Latest release: 2026-11-30
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the evidence
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs in this category
+      description: One or two sentences. Name the job it does that the other tools in the category also do.
     validations:
       required: true
   - type: checkboxes
@@ -118,7 +152,11 @@ body:
     attributes:
       label: Confirm
       options:
+        - label: I searched the open and closed issues and `landscape/entries/` for this tool.
+          required: true
         - label: I work on this tool, and I have the right to share its logo.
           required: true
         - label: I have read the [listing rules](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/landscape/README.md#listing-rules).
+          required: true
+        - label: The links carry no affiliate, referral or tracking parameters.
           required: true

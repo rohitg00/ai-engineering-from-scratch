@@ -1,0 +1,82 @@
+name: Bug report
+description: Lesson code that fails, or a page on the site that breaks.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when something does not run or does not render. For a wrong fact, a typo or an outdated explanation, use the [Lesson or content error](https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=content_error.yml) form instead.
+        Do not paste API keys, tokens or private data. Report a security problem privately, not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the bug?
+      options:
+        - Lesson code (phases/)
+        - Certification lesson code (certifications/)
+        - Project or practice problem code
+        - Website page
+        - Playground (run in browser)
+        - Build or CI scripts
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Lesson path or page URL
+      description: A repository path or the full page address.
+      placeholder: "phases/04-computer-vision/06-object-detection-yolo or https://aiengineeringfromscratch.com/..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands you ran and the folder you ran them from, or the clicks on the page.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Paste the full error or traceback. A screenshot helps for page bugs.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, language runtime version, how you ran it (local, Colab, Docker), and the browser for page bugs.
+      placeholder: "macOS 15, Python 3.12.4, local venv"
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Commit or date checked
+      description: The commit you ran (`git rev-parse --short HEAD`) or the date you saw the bug on the site.
+      placeholder: "abc1234 or 2026-12-08"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues and this is not a duplicate.
+          required: true
+        - label: I ran the lesson the way its `docs/en.md` shows, from the folder it names.
+          required: false
+        - label: The report holds no secrets, tokens or private data.
+          required: true
