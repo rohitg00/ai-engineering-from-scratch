@@ -1,0 +1,63 @@
+name: Interview question or practice problem
+description: Submit an interview question, an incident scenario, or a practice problem.
+title: "[interview/practice] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Interview items name the lessons and manual sections that teach the answer, and every number of 10 or more in an answer comes from a file in this repository. Practice problems come from one lesson that builds the same code from scratch. No company names, and no questions copied from a real interview loop.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Interview question
+        - Incident scenario
+        - Practice problem
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: The question, scenario or task
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: Expected answer or reference solution outline
+      description: The points a strong answer covers, or what the function returns.
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: Lessons and manual sections that teach it
+      placeholder: |
+        phases/11-llm-engineering/15-prompt-caching
+        sglang-101#s-sglang-benchmark-serving
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Evidence
+      description: The repository file or official source behind each number or fact in the answer, with the date you checked it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched `interviews/`, `practice/` and the open issues for this item.
+          required: true
+        - label: I read [interviews/AUTHORING.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/interviews/AUTHORING.md) or [practice/AUTHORING.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/practice/AUTHORING.md). The item is original and names no company.
+          required: true

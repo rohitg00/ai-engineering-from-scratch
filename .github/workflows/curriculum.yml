@@ -38,6 +38,11 @@ on:
       - "scripts/test_function_bundles.js"
       - "scripts/test_skill_artifact_bundles.py"
       - "scripts/test_translate_workflow.py"
+      - "scripts/test_issue_templates.py"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+      - ".github/PULL_REQUEST_TEMPLATE/**"
+      - "landscape/categories.json"
       - "scripts/translate_matrix.py"
       - "scripts/translation_freshness.py"
       - "scripts/translate_lessons.py"
@@ -115,6 +120,11 @@ on:
       - "scripts/test_function_bundles.js"
       - "scripts/test_skill_artifact_bundles.py"
       - "scripts/test_translate_workflow.py"
+      - "scripts/test_issue_templates.py"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+      - ".github/PULL_REQUEST_TEMPLATE/**"
+      - "landscape/categories.json"
       - "scripts/translate_matrix.py"
       - "scripts/translation_freshness.py"
       - "scripts/translate_lessons.py"
@@ -184,6 +194,8 @@ jobs:
         run: python3 scripts/test_check_mcpa_wire.py
       - name: external link-checker extraction tests
         run: python3 -m unittest scripts.test_link_check
+      - name: issue forms, PR templates and the links that open them
+        run: python3 scripts/test_issue_templates.py
       - name: MCPA lesson transcripts match the 2026-07-28 wire shape
         run: python3 scripts/check_mcpa_wire.py
       - name: skill artifact bundles install without losing companion files
