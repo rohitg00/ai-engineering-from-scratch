@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 ইনস্টলার জানতে চাইলে হোস্ট ও পরিসর বেছে নিন। Codex-এ `start-learning`, Claude Code-এ `/start-learning` ব্যবহার করুন, অথবা হোস্টকে নাম দিয়ে স্কিলটি ব্যবহার করতে বলুন।
 
+এই দক্ষতাগুলো একটি প্লাগইন মার্কেটপ্লেস (`.agents/plugins/marketplace.json`) হিসেবেও প্রকাশিত, তাই যে এজেন্টরা প্লাগইন মার্কেটপ্লেস সমর্থন করে তারা এক ধাপেই সবগুলো ইনস্টল করতে পারে:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>শিক্ষকের সেটআপ ও হোস্ট কমান্ড</summary>
 

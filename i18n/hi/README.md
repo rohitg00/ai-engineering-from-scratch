@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 इंस्टॉलर के पूछने पर होस्ट और दायरा चुनें। Codex में `start-learning`, Claude Code में `/start-learning` इस्तेमाल करें या अपने होस्ट से नाम के आधार पर स्किल उपयोग करने को कहें।
 
+ये कौशल एक प्लगइन मार्केटप्लेस (`.agents/plugins/marketplace.json`) के रूप में भी प्रकाशित हैं, इसलिए जो एजेंट प्लगइन मार्केटप्लेस का समर्थन करते हैं वे इन्हें एक ही चरण में स्थापित कर सकते हैं:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>शिक्षक का सेटअप और होस्ट कमांड</summary>
 

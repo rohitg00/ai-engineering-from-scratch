@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 เลือกโฮสต์และขอบเขตเมื่อตัวติดตั้งถาม ใช้ `start-learning` ใน Codex, `/start-learning` ใน Claude Code หรือขอให้โฮสต์ใช้สกิลตามชื่อ
 
+ทักษะเหล่านี้ยังเผยแพร่เป็นตลาดปลั๊กอิน (`.agents/plugins/marketplace.json`) ด้วย ดังนั้นเอเจนต์ที่รองรับตลาดปลั๊กอินจึงติดตั้งทั้งหมดได้ในขั้นตอนเดียว:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>การตั้งค่าติวเตอร์และคำสั่งของโฮสต์</summary>
 

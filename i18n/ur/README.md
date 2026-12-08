@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 انسٹالر کے پوچھنے پر ہوسٹ اور دائرہ منتخب کریں۔ Codex میں `start-learning`، Claude Code میں `/start-learning` استعمال کریں یا ہوسٹ سے نام کے ذریعے اسکل استعمال کرنے کو کہیں۔
 
+یہ مہارتیں ایک پلگ اِن مارکیٹ پلیس (`.agents/plugins/marketplace.json`) کے طور پر بھی شائع ہوتی ہیں، تاکہ جو ایجنٹ پلگ اِن مارکیٹ پلیسز کو سپورٹ کرتے ہیں وہ انہیں ایک ہی قدم میں انسٹال کر سکیں:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>استاد کا سیٹ اپ اور ہوسٹ کمانڈز</summary>
 

@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 Chọn host và phạm vi khi trình cài đặt hỏi. Dùng `start-learning` trong Codex, `/start-learning` trong Claude Code hoặc yêu cầu host dùng skill theo tên.
 
+Các skill cũng được xuất bản dưới dạng marketplace plugin (`.agents/plugins/marketplace.json`), nên các agent hỗ trợ marketplace plugin có thể cài đặt tất cả chỉ trong một bước:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>Thiết lập gia sư và lệnh của môi trường chủ</summary>
 

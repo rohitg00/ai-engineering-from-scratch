@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 Válassz gazdakörnyezetet és hatókört, amikor a telepítő kéri. Codexben a `start-learning`, Claude Code-ban a `/start-learning` parancsot használd, vagy kérd a gazdát, hogy név szerint használja a készséget.
 
+A skillek plugin-piactérként is megjelennek (`.agents/plugins/marketplace.json`), így a plugin-piactereket támogató ügynökök egy lépésben telepíthetik mindet:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>Az oktató beállítása és a gazdakörnyezet parancsai</summary>
 

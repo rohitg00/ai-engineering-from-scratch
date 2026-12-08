@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 Vælg vært og omfang, når installationsprogrammet spørger. Brug `start-learning` i Codex, `/start-learning` i Claude Code, eller bed værten om at bruge færdigheden ved navn.
 
+Skills udgives også som et plugin-markedsplads (`.agents/plugins/marketplace.json`), så agenter der understøtter plugin-markedspladser kan installere dem alle i ét trin:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>Opsætning af vejleder og værtskommandoer</summary>
 

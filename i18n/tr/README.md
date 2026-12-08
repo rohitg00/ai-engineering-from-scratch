@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 Yükleyici sorduğunda host ve kapsamı seçin. Codex'te `start-learning`, Claude Code'da `/start-learning` kullanın veya hostunuzdan beceriyi adıyla kullanmasını isteyin.
 
+Beceriler ayrıca bir eklenti pazaryeri (`.agents/plugins/marketplace.json`) olarak da yayımlanır; böylece eklenti pazaryerlerini destekleyen aracılar hepsini tek adımda kurabilir:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>Eğitmen kurulumu ve ana ortam komutları</summary>
 

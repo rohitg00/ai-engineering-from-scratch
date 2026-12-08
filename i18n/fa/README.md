@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 هنگام پرسش نصب‌کننده، میزبان و دامنه را انتخاب کنید. در Codex از `start-learning`، در Claude Code از `/start-learning` استفاده کنید یا از میزبان بخواهید مهارت را با نامش به کار ببرد.
 
+مهارت‌ها همچنین به‌صورت یک بازارچه افزونه (`.agents/plugins/marketplace.json`) منتشر می‌شوند تا عامل‌هایی که از بازارچه‌های افزونه پشتیبانی می‌کنند بتوانند همه را در یک گام نصب کنند:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>راه‌اندازی آموزگار و فرمان‌های محیط میزبان</summary>
 

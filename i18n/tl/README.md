@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 Piliin ang host at saklaw kapag tinanong ng installer. Gamitin ang `start-learning` sa Codex, `/start-learning` sa Claude Code, o hilingin sa host na gamitin ang skill ayon sa pangalan.
 
+Ang mga skill ay inilalathala rin bilang isang plugin marketplace (`.agents/plugins/marketplace.json`), kaya ang mga ahente na sumusuporta sa mga plugin marketplace ay maaaring i-install ang lahat nang isang hakbang:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>Pag-setup ng gabay at mga utos ng host</summary>
 

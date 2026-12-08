@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 Выберите среду и область установки по запросу установщика. Используйте `start-learning` в Codex, `/start-learning` в Claude Code или попросите среду применить навык по имени.
 
+Навыки также опубликованы как маркетплейс плагинов (`.agents/plugins/marketplace.json`), поэтому агенты, поддерживающие маркетплейсы плагинов, могут установить их все за один шаг:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>Настройка наставника и команды среды</summary>
 

@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 Επιλέξτε εφαρμογή φιλοξενίας και πεδίο όταν το ζητήσει ο εγκαταστάτης. Χρησιμοποιήστε `start-learning` στο Codex, `/start-learning` στο Claude Code ή ζητήστε από την εφαρμογή να χρησιμοποιήσει τη δεξιότητα με το όνομά της.
 
+Οι δεξιότητες δημοσιεύονται επίσης ως αγορά προσθηκών (`.agents/plugins/marketplace.json`), ώστε οι πράκτορες που υποστηρίζουν αγορές προσθηκών να μπορούν να τις εγκαταστήσουν όλες σε ένα βήμα:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>Ρύθμιση εκπαιδευτή και εντολές περιβάλλοντος</summary>
 

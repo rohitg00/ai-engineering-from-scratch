@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 安装程序询问时，选择宿主和安装范围。在 Codex 中使用 `start-learning`，在 Claude Code 中使用 `/start-learning`，或让宿主按名称使用该技能。
 
+这些技能也以插件市场的形式发布（`.agents/plugins/marketplace.json`），因此支持插件市场的智能体可以一步安装全部技能：
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>导师设置与宿主命令</summary>
 

@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 בחרו מארח והיקף כאשר תוכנית ההתקנה שואלת. השתמשו ב-`start-learning` ב-Codex, ב-`/start-learning` ב-Claude Code או בקשו מהמארח להשתמש במיומנות בשמה.
 
+הכישורים מתפרסמים גם כשוק תוספים (`.agents/plugins/marketplace.json`), כך שסוכנים התומכים בשוקי תוספים יכולים להתקין את כולם בשלב אחד:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>הגדרת המדריך ופקודות סביבת האירוח</summary>
 

@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 설치 프로그램이 물으면 호스트와 범위를 선택하세요. Codex에서는 `start-learning`, Claude Code에서는 `/start-learning`을 사용하거나 호스트에 스킬 이름으로 사용을 요청하세요.
 
+이 스킬들은 플러그인 마켓플레이스(`.agents/plugins/marketplace.json`)로도 게시되므로, 플러그인 마켓플레이스를 지원하는 에이전트는 한 번에 모두 설치할 수 있습니다:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>튜터 설정과 호스트 명령어</summary>
 

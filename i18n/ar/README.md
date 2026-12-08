@@ -203,6 +203,18 @@ npx skills add rohitg00/ai-engineering-from-scratch
 
 اختر المضيف والنطاق عندما يطلب برنامج التثبيت ذلك. استخدم `start-learning` في Codex أو `/start-learning` في Claude Code أو اطلب من المضيف استخدام المهارة باسمها.
 
+تُنشَر المهارات أيضاً كسوق إضافات (`.agents/plugins/marketplace.json`)، بحيث تستطيع الوكلاء التي تدعم أسواق الإضافات تثبيتها جميعاً في خطوة واحدة:
+
+```bash
+# Codex
+codex plugin marketplace add rohitg00/ai-engineering-from-scratch
+codex plugin add ai-engineering-from-scratch@ai-engineering-from-scratch
+
+# Claude Code
+claude plugin marketplace add rohitg00/ai-engineering-from-scratch
+claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
+```
+
 <details>
 <summary>إعداد المعلّم وأوامر البيئة المضيفة</summary>
 
