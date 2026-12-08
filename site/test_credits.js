@@ -382,8 +382,10 @@ test('the header states the computed total honestly and links to suggest a progr
   assert.ok(html.includes(`<p class="cr-total">${credits.money(total)}</p><p class="cr-caption">in free credits across ${data().programs.length} programs</p>`));
   const counted = confirmed.filter(entry => entry.max_usd).length;
   assert.ok(html.includes(`<p class="cr-basis">The sum of the stated maximums of the ${counted} confirmed programs that name an amount, free plan time included at the provider&#39;s own value, not an amount any one company gets · `));
-  const suggest = 'https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?title=Free%20credits%3A%20';
-  assert.ok(html.includes(`<a class="cr-suggest" href="${suggest}" target="_blank" rel="noopener">Suggest a program`));
+  const suggest = 'https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=free-credits.yml&title=Free+credits%3A+';
+  const suggestHtml = suggest.replace('&', '&amp;');
+  assert.ok(html.includes(`<a class="cr-suggest" href="${suggestHtml}" target="_blank" rel="noopener">Suggest a program`));
+  assert.ok(html.includes(`<a href="${suggestHtml}" target="_blank" rel="noopener">Suggest a program on GitHub</a>`));
   assert.ok(html.indexOf('class="cr-suggest"') < html.indexOf('id="creditsTools"'));
   const markdown = page.files.get(credits.MARKDOWN_FILE);
   assert.ok(markdown.includes(`**${credits.money(total)}** in free credits across ${data().programs.length} programs. The sum of the stated maximums of the ${counted} confirmed programs that name an amount, free plan time included at the provider's own value, not an amount any one company gets`));
@@ -471,4 +473,76 @@ test('the build rewrites the menu total from the data', () => {
   const view = buildFixture([program({ max_usd: 2500 }), program({ slug: 'two', name: 'Two', url: 'https://two.example/', max_usd: 1000 })]).view;
   assert.equal(credits.syncMenuTotal(view, dir), '$3.5K');
   assert.equal(fs.readFileSync(path.join(dir, 'header.js'), 'utf8'), "var FREE_CREDITS_TOTAL = '$3.5K';");
+});
+
+function parseYaml(text) {
+  const lines = text.split('\n').map(line => line.replace(/\s+$/, '')).filter(line => line && !/^\s*#/.test(line));
+  let at = 0;
+  const indentOf = line => line.match(/^ */)[0].length;
+  const scalar = raw => {
+    if (/^".*"$/.test(raw)) return JSON.parse(raw);
+    if (/^\[.*\]$/.test(raw)) return JSON.parse(raw);
+    if (raw === 'true' || raw === 'false') return raw === 'true';
+    return raw;
+  };
+  function block(indent) {
+    const text = [];
+    while (at < lines.length && indentOf(lines[at]) >= indent) text.push(lines[at++].slice(indent));
+    return text.join('\n') + '\n';
+  }
+  function node(indent) {
+    if (lines[at].trimStart().startsWith('- ')) return list(indent);
+    return map(indent);
+  }
+  function entry(target, rest, indent) {
+    const match = /^([A-Za-z_][\w-]*):(?: (.*))?$/.exec(rest);
+    assert.ok(match, `cannot parse "${rest}"`);
+    const [, key, value] = match;
+    if (value === '|') target[key] = block(indent + 2);
+    else if (value !== undefined) target[key] = scalar(value);
+    else target[key] = node(indentOf(lines[at]));
+  }
+  function map(indent) {
+    const out = {};
+    while (at < lines.length && indentOf(lines[at]) === indent && !lines[at].trimStart().startsWith('- ')) entry(out, lines[at++].trim(), indent);
+    return out;
+  }
+  function list(indent) {
+    const out = [];
+    while (at < lines.length && indentOf(lines[at]) === indent && lines[at].trimStart().startsWith('- ')) {
+      const first = lines[at++].slice(indent + 2);
+      if (!/^[A-Za-z_][\w-]*:(?: |$)/.test(first)) {
+        out.push(scalar(first));
+        continue;
+      }
+      const item = {};
+      entry(item, first, indent + 2);
+      Object.assign(item, map(indent + 2));
+      out.push(item);
+    }
+    return out;
+  }
+  const result = map(0);
+  assert.equal(at, lines.length, `unparsed line: ${lines[at]}`);
+  return result;
+}
+
+test('the suggest link opens an issue form whose fields match the listing data', () => {
+  const form = parseYaml(fs.readFileSync(path.join(__dirname, '..', '.github', 'ISSUE_TEMPLATE', 'free-credits.yml'), 'utf8'));
+  assert.equal(form.name, 'Free credits: suggest a program');
+  assert.equal(form.title, 'Free credits: ');
+  assert.equal(form.labels, undefined);
+  const fields = Object.fromEntries(form.body.filter(item => item.id).map(item => [item.id, item]));
+  const required = id => fields[id].validations && fields[id].validations.required === true;
+  for (const id of ['name', 'provider', 'url', 'offer', 'eligibility', 'apply', 'access', 'category', 'checked_on']) assert.ok(required(id), id);
+  for (const id of ['deadline', 'report']) assert.ok(!required(id), id);
+  assert.equal(fields.url.attributes.label, 'Official program URL');
+  assert.match(fields.url.attributes.description, /No referral, affiliate or tracking parameters/);
+  assert.deepEqual(fields.access.attributes.options, Object.values(credits.ACCESS));
+  assert.deepEqual(fields.category.attributes.options, credits.CATEGORIES.map(category => category.name));
+  assert.equal(fields.checks.type, 'checkboxes');
+  assert.deepEqual(fields.checks.attributes.options.map(option => option.required), [true, true, true]);
+  assert.deepEqual(fields.checks.attributes.options.map(option => option.label), ["The offer is on the provider's own page.", 'This is not a discount on a paid plan.', 'The URL is not a referral or affiliate link.']);
+  assert.match(fields.report.attributes.label, /wrong or outdated listing/);
+  assert.match(fields.report.attributes.description, /Which listing, what changed, and the source URL/);
 });

@@ -25,7 +25,7 @@ const IMAGE = `${ORIGIN}/og/page/free-credits.png`;
 const TITLE = 'Free Credits for Startups and Open Source Builders';
 const HEADING = 'Free credits for builders';
 const DESCRIPTION = 'Free cloud, AI and developer tool credits for startups, open-source maintainers and researchers, each checked against the provider\'s own page.';
-const SUGGEST_URL = `${REPO}/issues/new?title=${encodeURIComponent('Free credits: ')}`;
+const SUGGEST_URL = `${REPO}/issues/new?template=free-credits.yml&title=Free+credits%3A+`;
 const DATA_URL = `${REPO}/blob/main/credits/programs.json`;
 const CONFIRM = 'Terms change often. Confirm the amount and the rules on the provider\'s page before you apply.';
 const DISCLOSURE = 'There are no affiliate or referral links on this page. Logos only identify each provider next to its own listing; a listing does not mean the provider endorses this site, or the reverse. Know a program that belongs here?';
