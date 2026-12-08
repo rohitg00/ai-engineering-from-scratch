@@ -235,7 +235,7 @@ Ang host ang nagtatakda ng sintaks ng pagtawag, hindi ang portable na format na 
 | Host na aplikasyon | Simulan ang kurso | Simulan ang Model Context Protocol (MCP) | Simulan ang Agent Skills | Sagutan ang pagsusulit ng yugto |
 |---|---|---|---|---|
 | Codex | `start-learning`, o piliin mula sa `/skills` | `learn-mcp`, o piliin mula sa `/skills` | `learn-agent-skills`, o piliin mula sa `/skills` | `check-understanding 13`, o piliin mula sa `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Ibang katugmang host | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Itinutugma ng sampung-tanong na pagsusulit ang alam mo na sa angkop na panimulang yugto at nagse-save ng personal na plano sa `LEARNING.md`. Mula roon, nagtuturo ang skill na `learn` ng isang aralin bawat session: konsepto, matematika, code, pagsusulit. Kinukuha nito ang mga aralin nang direkta sa repository na ito, at dinadala ka ng skill na `course-guide` sa mismong araling tumatalakay sa bahaging hindi mo maintindihan. Sa Codex, gamitin ang `learn` at `course-guide`; sa Claude Code, gamitin ang `/learn` at `/course-guide`; sa ibang katugmang host, hilinging gamitin ang skill ayon sa pangalan.

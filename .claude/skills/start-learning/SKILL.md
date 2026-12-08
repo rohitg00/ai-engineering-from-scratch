@@ -30,13 +30,18 @@ showing a next command, use the correct form:
 
 - Codex: `start-learning`, `learn`, `course-guide`, and other `skill-name`
   forms, or tell the learner to choose the skill from `/skills`.
-- Claude Code: `/start-learning`, `/learn`, `/course-guide`, and other
-  `/skill-name` forms.
+- Claude Code (standalone install, e.g. `npx skills add`): `/start-learning`,
+  `/learn`, `/course-guide`, and other `/skill-name` forms.
+- Claude Code (plugin install): `/ai-engineering-from-scratch:start-learning`,
+  `/ai-engineering-from-scratch:learn`,
+  `/ai-engineering-from-scratch:course-guide`, and other
+  `/ai-engineering-from-scratch:skill-name` forms.
 - Other compatible hosts: natural language such as `Use learn to start my
   first lesson.`
 
 Never present a Claude Code slash command as universal syntax. When the host is
-unknown, use the natural-language form.
+unknown, use the natural-language form. Prefer natural-language handoffs when
+you cannot tell whether Claude Code is using a standalone or plugin install.
 
 ## Resume routing across course modes
 

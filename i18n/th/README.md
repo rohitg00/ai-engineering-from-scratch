@@ -235,7 +235,7 @@ python3 --version
 | แอปโฮสต์ | เริ่มหลักสูตร | เริ่ม Model Context Protocol (MCP) | เริ่ม Agent Skills | ทำแบบทดสอบประจำระยะ |
 |---|---|---|---|---|
 | Codex | `start-learning`, หรือเลือกจาก `/skills` | `learn-mcp`, หรือเลือกจาก `/skills` | `learn-agent-skills`, หรือเลือกจาก `/skills` | `check-understanding 13`, หรือเลือกจาก `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | โฮสต์อื่นที่รองรับ | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 แบบทดสอบจัดระดับสิบข้อจะจับคู่ความรู้ที่มีอยู่กับระยะเริ่มต้น และบันทึกแผนเรียนส่วนตัวใน `LEARNING.md` จากนั้นสกิล `learn` จะสอนครั้งละหนึ่งบทเรียน: แนวคิด คณิตศาสตร์ โค้ด และแบบทดสอบ โดยดึงบทเรียนจากที่เก็บโค้ดนี้โดยตรง ส่วน `course-guide` จะพาไปยังบทเรียนที่ตรงกับเรื่องที่คุณติดขัด ใน Codex ให้เรียก `learn` และ `course-guide`; ใน Claude Code ให้ใช้ `/learn` และ `/course-guide`; สำหรับโฮสต์อื่นที่รองรับ ให้ขอใช้สกิลตามชื่อ

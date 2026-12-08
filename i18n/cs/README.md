@@ -235,7 +235,7 @@ Syntaxe vyvolání závisí na hostiteli, nikoli na přenositelném formátu `SK
 | Hostitelská aplikace | Začít kurz | Začít Model Context Protocol (MCP) | Začít Agent Skills | Spustit kvíz fáze |
 |---|---|---|---|---|
 | Codex | `start-learning`, nebo vyberte z `/skills` | `learn-mcp`, nebo vyberte z `/skills` | `learn-agent-skills`, nebo vyberte z `/skills` | `check-understanding 13`, nebo vyberte z `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Jiní kompatibilní hostitelé | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Rozřazovací kvíz s deseti otázkami přiřadí vaše znalosti k počáteční fázi a uloží osobní studijní plán do `LEARNING.md`. Dovednost `learn` potom vyučuje jednu lekci na sezení: koncept, matematiku, kód a kvíz. Lekce načítá přímo z tohoto repozitáře a `course-guide` odkáže na přesnou lekci k tématu, na kterém jste se zasekli. V Codexu vyvolávejte `learn` a `course-guide`; v Claude Code používejte `/learn` a `/course-guide`; u ostatních kompatibilních hostitelů požádejte o dovednost jejím názvem.

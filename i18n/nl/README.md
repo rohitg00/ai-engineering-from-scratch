@@ -235,7 +235,7 @@ De aanroepsyntaxis wordt door de host bepaald, niet door het overdraagbare `SKIL
 | Uitvoeromgeving | Begin de cursus | Begin met Model Context Protocol (MCP) | Begin met Agent Skills | Doe een fasequiz |
 |---|---|---|---|---|
 | Codex | `start-learning`, of kies deze uit `/skills` | `learn-mcp`, of kies deze uit `/skills` | `learn-agent-skills`, of kies deze uit `/skills` | `check-understanding 13`, of kies deze uit `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Andere compatibele hosts | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Een plaatsingstoets met tien vragen koppelt je bestaande kennis aan een beginfase en bewaart een persoonlijk studieplan in `LEARNING.md`. Daarna behandelt de skill `learn` één les per sessie: concept, wiskunde, code en quiz. De lessen worden rechtstreeks uit deze repository geladen. De skill `course-guide` verwijst naar de precieze les voor het onderwerp waarop je vastloopt. In Codex roep je deze skills aan met `learn` en `course-guide`; in Claude Code gebruik je `/learn` en `/course-guide`; bij andere compatibele hosts vraag je om de skill bij naam te gebruiken.

@@ -235,7 +235,7 @@ python3 --version
 | المضيف | ابدأ الدورة | ابدأ Model Context Protocol (MCP) | ابدأ Agent Skills | اختبر مرحلة |
 |---|---|---|---|---|
 | Codex | `start-learning`، أو اختره من `/skills` | `learn-mcp`، أو اختره من `/skills` | `learn-agent-skills`، أو اختره من `/skills` | `check-understanding 13`، أو اختره من `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | مضيفون متوافقون آخرون | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 يربط اختبار تحديد المستوى المكوّن من عشرة أسئلة ما تعرفه بالفعل بمرحلة مناسبة للبدء، ويحفظ خطة دراسة مخصصة في `LEARNING.md`. بعد ذلك يعلّمك skill `learn` درسًا واحدًا في كل جلسة: المفهوم والرياضيات والشيفرة والاختبار القصير. وينقلك `course-guide` إلى الدرس المحدد الذي يشرح ما توقفت عنده. في Codex استخدم `learn` و`course-guide`؛ وفي Claude Code استخدم `/learn` و`/course-guide`؛ أما في المضيفين المتوافقين الآخرين فاطلب استخدام المهارة باسمها.

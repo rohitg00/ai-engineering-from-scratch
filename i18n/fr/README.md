@@ -235,7 +235,7 @@ La syntaxe d’invocation dépend de l’hôte, et non du format portable `SKILL
 | Hôte | Démarrer le cours | Démarrer le parcours Model Context Protocol (MCP) | Démarrer le parcours Agent Skills | Faire le quiz de phase |
 |---|---|---|---|---|
 | Codex | `start-learning` ou sélectionnez-le dans `/skills` | `learn-mcp` ou sélectionnez-le dans `/skills` | `learn-agent-skills` ou sélectionnez-le dans `/skills` | `check-understanding 13` ou sélectionnez-le dans `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Autres hôtes compatibles | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Un quiz d’orientation de dix questions détermine votre phase de départ à partir de vos connaissances et enregistre un plan personnalisé dans `LEARNING.md`. Ensuite, le skill `learn` enseigne une leçon par séance selon quatre étapes : concept, mathématiques, code et quiz. Il diffuse les leçons directement depuis ce dépôt ; le skill `course-guide` vous indique précisément quelle leçon consulter lorsque vous êtes bloqué. Dans Codex, lancez-les avec `learn` et `course-guide` ; dans Claude Code, utilisez `/learn` et `/course-guide`. Sur les autres hôtes compatibles, demandez le skill par son nom.

@@ -235,7 +235,7 @@ python3 --version
 | Ana uygulama | Müfredata başlama | Model Context Protocol (MCP) yoluna başlama | Agent Skills yoluna başlama | Aşama sınavını yapma |
 |---|---|---|---|---|
 | Codex | `start-learning` yazın veya `/skills` içinden seçin | `learn-mcp` yazın veya `/skills` içinden seçin | `learn-agent-skills` yazın veya `/skills` içinden seçin | `check-understanding 13` yazın veya `/skills` içinden seçin |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Diğer uyumlu hostlar | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 On soruluk seviye belirleme sınavı, bildiklerinizi değerlendirerek uygun başlangıç aşamasını seçer ve kişiselleştirilmiş çalışma planını `LEARNING.md` dosyasına kaydeder. Sonrasında `learn` becerisi her oturumda sizi bir dersten geçirir: kavram, matematik, kod ve sınav. İçeriği bu depodan doğrudan aktarır; `course-guide` becerisi ise takıldığınız konuyu işleyen dersi bulur. Codex’te `learn` ve `course-guide`, Claude Code’da `/learn` ve `/course-guide` komutlarını kullanın. Diğer uyumlu hostlarda beceriyi adıyla isteyin.

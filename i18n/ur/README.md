@@ -235,7 +235,7 @@ python3 --version
 | ہوسٹ | کورس شروع کریں | Model Context Protocol (MCP) شروع کریں | Agent Skills شروع کریں | مرحلے کا امتحان دیں |
 |---|---|---|---|---|
 | Codex | `start-learning`، یا یہاں سے منتخب کریں: `/skills` | `learn-mcp`، یا یہاں سے منتخب کریں: `/skills` | `learn-agent-skills`، یا یہاں سے منتخب کریں: `/skills` | `check-understanding 13`، یا یہاں سے منتخب کریں: `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | دوسرے موافق ہوسٹ | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 دس سوالوں کا سطح جانچنے والا امتحان آپ کے موجودہ علم کو مناسب ابتدائی مرحلے سے ملاتا ہے اور `LEARNING.md` میں ذاتی مطالعے کا منصوبہ محفوظ کرتا ہے۔ اس کے بعد `learn` اسکل ہر سیشن میں ایک سبق پڑھاتی ہے: تصور، ریاضی، کوڈ، سوالات۔ یہ اسباق براہ راست اس ریپوزٹری سے لیتی ہے، اور `course-guide` اسکل آپ کو اس مخصوص سبق تک پہنچاتی ہے جس میں آپ کی مشکل کا حل ہے۔ Codex میں `learn` اور `course-guide`؛ Claude Code میں `/learn` اور `/course-guide` استعمال کریں؛ دوسرے موافق ہوسٹ میں اسکل کا نام لے کر اسے استعمال کرنے کو کہیں۔

@@ -235,7 +235,7 @@ Sintaxa invocării aparține gazdei, nu formatului portabil `SKILL.md`:
 | Aplicația gazdă | Începe cursul | Începe Model Context Protocol (MCP) | Începe Agent Skills | Rulează testul etapei |
 |---|---|---|---|---|
 | Codex | `start-learning`, sau alege din `/skills` | `learn-mcp`, sau alege din `/skills` | `learn-agent-skills`, sau alege din `/skills` | `check-understanding 13`, sau alege din `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Alte gazde compatibile | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Un test de plasare cu zece întrebări îți mapează cunoștințele la etapa de pornire și salvează un plan personalizat în `LEARNING.md`. De acolo, abilitatea `learn` predă câte o lecție pe sesiune: concept, matematică, cod și test. Preia lecțiile direct din acest depozit, iar `course-guide` te duce la lecția exactă pentru subiectul la care te-ai blocat. În Codex invocă `learn` și `course-guide`; în Claude Code folosește `/learn` și `/course-guide`; în alte gazde compatibile cere abilitatea după nume.

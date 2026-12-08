@@ -235,7 +235,7 @@ python3 --version
 | Περιβάλλον εκτέλεσης | Ξεκίνα το πρόγραμμα μαθημάτων | Ξεκίνα το Model Context Protocol (MCP) | Ξεκίνα τις δεξιότητες πρακτόρων | Κάνε ένα κουίζ φάσης |
 |---|---|---|---|---|
 | Codex | `start-learning`, ή επίλεξέ το από `/skills` | `learn-mcp`, ή επίλεξέ το από `/skills` | `learn-agent-skills`, ή επίλεξέ το από `/skills` | `check-understanding 13`, ή επίλεξέ το από `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Άλλα συμβατά περιβάλλοντα | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Ένα τεστ κατάταξης δέκα ερωτήσεων αντιστοιχίζει τις γνώσεις σου σε αρχική φάση και αποθηκεύει προσωπικό σχέδιο στο `LEARNING.md`. Στη συνέχεια η δεξιότητα `learn` διδάσκει ένα μάθημα ανά συνεδρία: έννοια, μαθηματικά, κώδικας, τεστ. Αντλεί μαθήματα απευθείας από το αποθετήριο, ενώ το `course-guide` σε οδηγεί στο ακριβές μάθημα για ό,τι σε δυσκολεύει. Στο Codex κάλεσε `learn` και `course-guide`, στο Claude Code χρησιμοποίησε `/learn` και `/course-guide`, ενώ σε άλλες συμβατές εφαρμογές ζήτησε τη δεξιότητα με το όνομά της.

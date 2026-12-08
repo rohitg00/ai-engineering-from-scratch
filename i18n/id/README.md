@@ -235,7 +235,7 @@ Sintaks pemanggilan ditentukan oleh host, bukan oleh format portabel `SKILL.md`:
 | Aplikasi host | Mulai kursus | Mulai Model Context Protocol (MCP) | Mulai Agent Skills | Jalankan kuis tahap |
 |---|---|---|---|---|
 | Codex | `start-learning`, atau pilih dari `/skills` | `learn-mcp`, atau pilih dari `/skills` | `learn-agent-skills`, atau pilih dari `/skills` | `check-understanding 13`, atau pilih dari `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Host lain yang kompatibel | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Kuis penempatan berisi sepuluh pertanyaan memetakan pengetahuan Anda ke tahap awal yang sesuai dan menyimpan rencana belajar pribadi di `LEARNING.md`. Setelah itu, skill `learn` mengajarkan satu pelajaran per sesi: konsep, matematika, kode, kuis. Pelajaran diambil langsung dari repositori ini, dan skill `course-guide` mengarahkan Anda ke pelajaran yang membahas bagian yang belum Anda pahami. Di Codex, panggil skill ini dengan `learn` dan `course-guide`; di Claude Code, gunakan `/learn` dan `/course-guide`; di host lain yang kompatibel, minta penggunaan skill berdasarkan namanya.

@@ -235,7 +235,7 @@ A sintaxe de invocação pertence ao host, não ao formato portátil `SKILL.md`:
 | Aplicação hospedeira | Comece o curso | Inicie Model Context Protocol (MCP) | Inicie Agent Skills | Faça o quiz de uma fase |
 |---|---|---|---|---|
 | Codex | `start-learning`, ou escolher entre `/skills` | `learn-mcp`, ou escolher entre `/skills` | `learn-agent-skills`, ou escolher entre `/skills` | `check-understanding 13`, ou escolher entre `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Outros hosts compatíveis | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Um questionário de nivelamento com dez perguntas identifica a fase inicial adequada ao que você já sabe e salva um plano de estudos personalizado em `LEARNING.md`. Depois, a skill `learn` ensina uma lição por sessão: conceito, matemática, código e questionário. A skill `course-guide` leva você à lição exata sobre o que está causando dificuldade. No Codex, invoque essas skills com `learn` e `course-guide`; no Claude Code, use `/learn` e `/course-guide`; em outros hosts compatíveis, peça a skill pelo nome.

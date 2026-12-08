@@ -235,7 +235,7 @@ python3 --version
 | होस्ट | कोर्स शुरू करें | Model Context Protocol (MCP) शुरू करें | Agent Skills शुरू करें | चरण की क्विज़ लें |
 |---|---|---|---|---|
 | Codex | `start-learning`, या `/skills` से चुनें | `learn-mcp`, या `/skills` से चुनें | `learn-agent-skills`, या `/skills` से चुनें | `check-understanding 13`, या `/skills` से चुनें |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | अन्य संगत होस्ट | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 दस सवालों की स्तर-जाँच क्विज़ आपके मौजूदा ज्ञान के अनुसार शुरुआती चरण चुनती है और व्यक्तिगत अध्ययन-योजना `LEARNING.md` में सहेजती है। इसके बाद `learn` स्किल हर सत्र में एक पाठ पढ़ाती है: अवधारणा, गणित, कोड और क्विज़। `course-guide` स्किल उस विषय का सही पाठ बताती है जहाँ आप अटक गए हैं। Codex में `learn` और `course-guide`, Claude Code में `/learn` और `/course-guide` चलाएँ; दूसरे संगत होस्ट में स्किल का नाम लेकर उसका उपयोग करने को कहें।

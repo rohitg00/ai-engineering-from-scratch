@@ -235,7 +235,7 @@ Syntaksen for at kalde færdigheder bestemmes af værtsprogrammet, ikke af det p
 | Værtsprogram | Start kurset | Start med Model Context Protocol (MCP) | Start med Agent Skills | Tag en test for en fase |
 |---|---|---|---|---|
 | Codex | `start-learning`, eller vælg den fra `/skills` | `learn-mcp`, eller vælg den fra `/skills` | `learn-agent-skills`, eller vælg den fra `/skills` | `check-understanding 13`, eller vælg den fra `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Andre kompatible værtsprogrammer | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 En niveauprøve med ti spørgsmål kobler din baggrund til en passende startfase og gemmer en personlig læringsplan i `LEARNING.md`. Derefter underviser færdigheden `learn` i én lektion pr. session: begreb, matematik, kode og test. Den henter lektionerne direkte fra dette arkiv, og `course-guide` fører dig til netop den lektion, der behandler det, du sidder fast i. Brug `learn` og `course-guide` i Codex, `/learn` og `/course-guide` i Claude Code, eller bed et andet kompatibelt værtsprogram om at bruge færdigheden ved navn.

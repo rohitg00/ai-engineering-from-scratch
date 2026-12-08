@@ -235,7 +235,7 @@ Składnia wywołania zależy od hosta, a nie od przenośnego formatu `SKILL.md`:
 | Aplikacja hosta | Rozpocznij kurs | Rozpocznij Model Context Protocol (MCP) | Rozpocznij Agent Skills | Uruchom quiz etapu |
 |---|---|---|---|---|
 | Codex | `start-learning`, lub wybierz z `/skills` | `learn-mcp`, lub wybierz z `/skills` | `learn-agent-skills`, lub wybierz z `/skills` | `check-understanding 13`, lub wybierz z `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Inne zgodne hosty | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Test poziomujący z dziesięcioma pytaniami przypisuje Twoją wiedzę do etapu początkowego i zapisuje osobisty plan nauki w `LEARNING.md`. Następnie umiejętność `learn` prowadzi jedną lekcję na sesję: pojęcie, matematyka, kod i quiz. Pobiera lekcje bezpośrednio z tego repozytorium, a `course-guide` wskazuje dokładną lekcję dotyczącą problemu, na którym utkniesz. W Codex wywołuj `learn` i `course-guide`; w Claude Code używaj `/learn` i `/course-guide`; w innych zgodnych hostach poproś o użycie umiejętności po nazwie.

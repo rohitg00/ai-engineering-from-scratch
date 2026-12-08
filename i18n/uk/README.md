@@ -235,7 +235,7 @@ python3 --version
 | Застосунок-хост | Почати курс | Почати Model Context Protocol (MCP) | Почати Agent Skills | Пройти тест етапу |
 |---|---|---|---|---|
 | Codex | `start-learning`, або виберіть її з `/skills` | `learn-mcp`, або виберіть її з `/skills` | `learn-agent-skills`, або виберіть її з `/skills` | `check-understanding 13`, або виберіть її з `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Інші сумісні хости | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Вступний тест із десяти запитань визначає початковий етап за вашими знаннями та зберігає особистий навчальний план у `LEARNING.md`. Далі навичка `learn` викладає один урок за сеанс: поняття, математика, код і тест. Вона завантажує уроки безпосередньо з цього репозиторію, а `course-guide` знаходить саме той урок, що допоможе подолати труднощі. У Codex викликайте `learn` і `course-guide`; у Claude Code використовуйте `/learn` і `/course-guide`; в інших сумісних хостах попросіть застосувати навичку за назвою.

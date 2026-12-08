@@ -235,7 +235,7 @@ Cú pháp gọi do host quyết định, không phải do định dạng `SKILL.
 | Ứng dụng host | Bắt đầu khóa học | Bắt đầu Model Context Protocol (MCP) | Bắt đầu Agent Skills | Làm bài kiểm tra giai đoạn |
 |---|---|---|---|---|
 | Codex | `start-learning`, hoặc chọn trong `/skills` | `learn-mcp`, hoặc chọn trong `/skills` | `learn-agent-skills`, hoặc chọn trong `/skills` | `check-understanding 13`, hoặc chọn trong `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Host tương thích khác | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Bài kiểm tra trình độ gồm mười câu hỏi đối chiếu kiến thức hiện có của bạn với giai đoạn bắt đầu phù hợp, rồi lưu kế hoạch học cá nhân vào `LEARNING.md`. Từ đó, skill `learn` dạy một bài mỗi phiên: khái niệm, toán, mã, câu hỏi kiểm tra. Nội dung được lấy trực tiếp từ kho mã này, còn skill `course-guide` đưa bạn đến đúng bài giải thích phần đang vướng. Trong Codex, gọi bằng `learn` và `course-guide`; trong Claude Code, dùng `/learn` và `/course-guide`; với host tương thích khác, yêu cầu dùng skill theo tên.

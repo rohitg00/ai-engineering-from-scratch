@@ -235,7 +235,7 @@ python3 --version
 | 宿主 | 开始课程 | 开始模型上下文协议（MCP）路线 | 开始 Agent Skills 路线 | 进行阶段测验 |
 |---|---|---|---|---|
 | Codex | 输入 `start-learning`，或在 `/skills` 中选择 | 输入 `learn-mcp`，或在 `/skills` 中选择 | 输入 `learn-agent-skills`，或在 `/skills` 中选择 | 输入 `check-understanding 13`，或在 `/skills` 中选择 |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | 其他兼容宿主 | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 入门测评有十道题，会根据你已掌握的知识推荐起始阶段，并将个性化学习计划保存到 `LEARNING.md`。之后，`learn` 技能每次带你学一节课：概念、数学、代码、测验；`course-guide` 则帮你定位当前问题对应的具体课程。Codex 中输入 `learn` 或 `course-guide`；Claude Code 中使用 `/learn` 或 `/course-guide`；其他兼容宿主可直接要求使用相应技能。

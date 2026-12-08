@@ -235,7 +235,7 @@ Kutsusyntaksi riippuu isäntäsovelluksesta, ei siirrettävästä `SKILL.md`-muo
 | Isäntäsovellus | Aloita kurssi | Aloita Model Context Protocol (MCP) | Aloita Agent Skills | Tee vaiheen tietotesti |
 |---|---|---|---|---|
 | Codex | `start-learning`, tai valitse se kohteesta `/skills` | `learn-mcp`, tai valitse se kohteesta `/skills` | `learn-agent-skills`, tai valitse se kohteesta `/skills` | `check-understanding 13`, tai valitse se kohteesta `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Muut yhteensopivat isäntäsovellukset | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 Kymmenen kysymyksen tasotesti määrittää lähtövaiheen osaamisesi perusteella ja tallentaa henkilökohtaisen opiskelusuunnitelman tiedostoon `LEARNING.md`. Sen jälkeen `learn`-taito opettaa yhden oppitunnin istuntoa kohden: käsitteen, matematiikan, koodin ja testin. Se hakee oppitunnit suoraan tästä tietovarastosta, ja `course-guide` ohjaa täsmälleen siihen oppituntiin, joka käsittelee ongelmaasi. Kutsu taitoja Codexissa nimillä `learn` ja `course-guide`, Claude Codessa komennoilla `/learn` ja `/course-guide`, tai pyydä muuta yhteensopivaa isäntäsovellusta käyttämään taitoa nimeltä.

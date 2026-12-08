@@ -235,7 +235,7 @@ python3 --version
 | יישום מארח | התחילו את הקורס | התחילו ללמוד Model Context Protocol (MCP) | התחילו ללמוד Agent Skills | הפעילו בוחן לשלב |
 |---|---|---|---|---|
 | Codex | `start-learning`, או בחרו אותה מתוך `/skills` | `learn-mcp`, או בחרו אותה מתוך `/skills` | `learn-agent-skills`, או בחרו אותה מתוך `/skills` | `check-understanding 13`, או בחרו אותה מתוך `/skills` |
-| Claude Code | `/start-learning` | `/learn-mcp` | `/learn-agent-skills` | `/check-understanding 13` |
+| Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | יישומים מארחים תואמים אחרים | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
 מבחן מיקום בן עשר שאלות ממפה את הידע שלכם לשלב התחלה ושומר תוכנית לימוד אישית בקובץ `LEARNING.md`. משם, המיומנות `learn` מלמדת שיעור אחד בכל מפגש: מושג, מתמטיקה, קוד ובוחן. היא טוענת שיעורים ישירות מהמאגר, והמיומנות `course-guide` מפנה לשיעור המדויק שעונה על הקושי שלכם. ב-Codex הפעילו באמצעות `learn` ו-`course-guide`; ב-Claude Code השתמשו ב-`/learn` וב-`/course-guide`; ביישומים מארחים תואמים אחרים בקשו להשתמש במיומנות בשמה.
