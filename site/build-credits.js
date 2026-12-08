@@ -486,7 +486,7 @@ function writeCredits(options = {}) {
   return built;
 }
 
-function syncMenuTotal(view, siteDir = __dirname) {
+function syncMenuTotal(view = arrange(loadCredits(), todayIso()), siteDir = __dirname) {
   const total = money(view.total);
   const file = path.join(siteDir, 'header.js');
   if (!fs.existsSync(file)) return total;
