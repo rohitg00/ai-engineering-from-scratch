@@ -226,7 +226,10 @@
     @media (max-width: 768px) { .sponsors-page { padding: 80px 0 48px; } }
     @media (max-width: 480px) {
       .sponsor-proof { padding: 12px; }
-      .proof-pill { padding: 8px 6px 9px; }
+      .sponsor-proof-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proof-pill { flex-direction: row; align-items: center; gap: 8px; padding: 7px 8px; }
+      .proof-pill strong { font-size: 1.5rem; }
+      .proof-pill span { letter-spacing: 0.02em; }
     }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="48x48">

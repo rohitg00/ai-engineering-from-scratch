@@ -148,13 +148,21 @@ function renderSponsorCard(sponsor) {
   ].join('\n');
 }
 
-function renderOpenSlot(tier) {
+function isCapped(tier) {
+  return /\bmax\s+1\b/i.test(tier.term);
+}
+
+function renderTierCard(tier) {
+  const term = `${tier.term.charAt(0).toUpperCase()}${tier.term.slice(1)}.`;
+  const [modifier, name, line] = isCapped(tier)
+    ? ['tier', headlinePerk(tier.perks), `${term} See the tier ladder.`]
+    : ['open', 'Your logo here', `${headlinePerk(tier.perks)}. ${term}`];
   return [
     `            <li class="home-sponsor-cell">`,
-    `              <a class="home-sponsor-card home-sponsor-card--open" href="sponsors.html#tier-ladder">`,
+    `              <a class="home-sponsor-card home-sponsor-card--${modifier}" href="sponsors.html#tier-ladder">`,
     `                <span class="home-sponsor-tier">${escapeHtml(tier.name)}<span class="home-sponsor-price">${escapeHtml(tier.price)}/mo</span></span>`,
-    `                <span class="home-sponsor-name">Your logo here</span>`,
-    `                <span class="home-sponsor-line">${escapeHtml(headlinePerk(tier.perks))}. ${escapeHtml(tier.term.charAt(0).toUpperCase() + tier.term.slice(1))}.</span>`,
+    `                <span class="home-sponsor-name">${escapeHtml(name)}</span>`,
+    `                <span class="home-sponsor-line">${escapeHtml(line)}</span>`,
     `              </a>`,
     `            </li>`,
   ].join('\n');
@@ -162,12 +170,12 @@ function renderOpenSlot(tier) {
 
 function renderHomeSponsors(markdown) {
   const cells = parseSponsors(markdown).map(renderSponsorCard)
-    .concat(logoTiers(parseTiers(markdown)).map(renderOpenSlot));
+    .concat(logoTiers(parseTiers(markdown)).map(renderTierCard));
   cells.push([
     `            <li class="home-sponsor-cell">`,
     `              <a class="home-sponsor-card home-sponsor-card--cta" href="sponsors.html">`,
-    `                <span class="home-sponsor-tier">Open slots</span>`,
-    `                <span class="home-sponsor-name">Want one of these slots?</span>`,
+    `                <span class="home-sponsor-tier">Sponsor the course</span>`,
+    `                <span class="home-sponsor-name">Want your logo here?</span>`,
     `                <span class="home-sponsor-line">Become a sponsor <span aria-hidden="true">→</span></span>`,
     `              </a>`,
     `            </li>`,
@@ -222,6 +230,7 @@ function syncHomeProof({ lessons, phases, manuals, siteDir = __dirname, root = R
 }
 
 module.exports = {
+  isCapped,
   MARKERS,
   formatCount,
   headlinePerk,

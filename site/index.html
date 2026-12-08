@@ -469,6 +469,13 @@
       .home-proof { grid-template-columns: repeat(8, auto); }
     }
 
+    @media (max-width: 480px) {
+      .home-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-proof .proof-pill { flex-direction: row; align-items: center; gap: 8px; padding: 7px 8px; text-align: left; }
+      .home-proof .proof-pill strong { font-size: 1.5rem; }
+      .home-proof .proof-pill span { letter-spacing: 0.02em; }
+    }
+
     .proof-pill {
       display: flex;
       flex-direction: column;
@@ -2513,17 +2520,17 @@
               </a>
             </li>
             <li class="home-sponsor-cell">
-              <a class="home-sponsor-card home-sponsor-card--open" href="sponsors.html#tier-ladder">
+              <a class="home-sponsor-card home-sponsor-card--tier" href="sponsors.html#tier-ladder">
                 <span class="home-sponsor-tier">Diamond / Title Partner<span class="home-sponsor-price">$10,000/mo</span></span>
-                <span class="home-sponsor-name">Your logo here</span>
-                <span class="home-sponsor-line">Sole title-partner placement in the README sponsor block and sponsor page. 12 months, max 1 partner.</span>
+                <span class="home-sponsor-name">Sole title-partner placement in the README sponsor block and sponsor page</span>
+                <span class="home-sponsor-line">12 months, max 1 partner. See the tier ladder.</span>
               </a>
             </li>
             <li class="home-sponsor-cell">
-              <a class="home-sponsor-card home-sponsor-card--open" href="sponsors.html#tier-ladder">
+              <a class="home-sponsor-card home-sponsor-card--tier" href="sponsors.html#tier-ladder">
                 <span class="home-sponsor-tier">Platinum<span class="home-sponsor-price">$5,000/mo</span></span>
-                <span class="home-sponsor-name">Your logo here</span>
-                <span class="home-sponsor-line">Hero logo above the fold. 12 months, max 1 partner.</span>
+                <span class="home-sponsor-name">Hero logo above the fold</span>
+                <span class="home-sponsor-line">12 months, max 1 partner. See the tier ladder.</span>
               </a>
             </li>
             <li class="home-sponsor-cell">
@@ -2542,8 +2549,8 @@
             </li>
             <li class="home-sponsor-cell">
               <a class="home-sponsor-card home-sponsor-card--cta" href="sponsors.html">
-                <span class="home-sponsor-tier">Open slots</span>
-                <span class="home-sponsor-name">Want one of these slots?</span>
+                <span class="home-sponsor-tier">Sponsor the course</span>
+                <span class="home-sponsor-name">Want your logo here?</span>
                 <span class="home-sponsor-line">Become a sponsor <span aria-hidden="true">→</span></span>
               </a>
             </li>

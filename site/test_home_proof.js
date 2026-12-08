@@ -8,7 +8,7 @@ const test = require('node:test');
 const { parseReadme, parseRoadmap } = require('./build.js');
 const { programmingLanguages } = require('./course-facts.js');
 const {
-  formatCount, parseSponsors, parseTiers, logoTiers, proofStats, quizQuestionCount,
+  formatCount, isCapped, parseSponsors, parseTiers, logoTiers, proofStats, quizQuestionCount,
   readRepoStats, renderHomeSponsors, MARKERS,
 } = require('./home-proof.js');
 const { collectRepoStats, countHumanContributors } = require('./fetch-repo-stats.js');
@@ -120,7 +120,7 @@ test('the homepage sponsor block renders from SPONSORS.md with sponsored links',
     assert.ok(block.includes(`>${tier.name}<`), tier.name);
     assert.ok(block.includes(`${tier.price}/mo`), tier.name);
   }
-  assert.match(block, /href="sponsors\.html">[\s\S]*Want one of these slots\?/);
+  assert.match(block, /href="sponsors\.html">[\s\S]*Want your logo here\?/);
   const jsonLd = homepage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
   assert.doesNotMatch(jsonLd, /"sponsor"|interactionStatistic|Organization/);
 });
@@ -196,4 +196,24 @@ test('the primary call to action stays before the new blocks and sponsor logos r
     assert.match(tag, /\bwidth="\d+"/, tag);
     assert.match(tag, /\balt=""/, tag);
   }
+});
+
+test('tier cards never claim a capped tier is open', () => {
+  const tiers = logoTiers(parseTiers(sponsorsMarkdown));
+  assert.deepEqual(tiers.filter(isCapped).map(tier => tier.name), ['Diamond / Title Partner', 'Platinum']);
+  const block = between(homepage, MARKERS.sponsors);
+  const cards = [...block.matchAll(/<li class="home-sponsor-cell">([\s\S]*?)<\/li>/g)].map(match => match[1]);
+  for (const tier of tiers) {
+    const card = cards.find(text => text.includes(`>${tier.name}<`));
+    assert.ok(card, tier.name);
+    if (isCapped(tier)) {
+      assert.doesNotMatch(card, /your logo here|open|available|vacant/i, tier.name);
+      assert.match(card, /home-sponsor-card--tier" href="sponsors\.html#tier-ladder"/, tier.name);
+    } else {
+      assert.match(card, /Your logo here/, tier.name);
+    }
+  }
+  assert.doesNotMatch(block, /Open slots/);
+  const fake = '## Tier ladder\n\n| Tier | $/mo | Min term | What you get |\n|---|---|---|---|\n| **Solo** | $9 | 12 months, max 1 partner | Hero logo above the fold |\n';
+  assert.doesNotMatch(renderHomeSponsors(fake), /Your logo here/);
 });
