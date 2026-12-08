@@ -129,108 +129,30 @@
       background: var(--blueprint);
       color: var(--bg);
     }
-    .sponsor-proof {
-      margin: 0 0 36px;
-      padding: 18px;
-      border: 1px solid var(--rule-soft);
-      background: var(--bg-surface);
-    }
-    .sponsor-proof-lede,
-    .sponsor-proof-note,
-    .sponsor-proof-rules {
-      margin: 0;
-      font-family: var(--font-body);
+    .sponsor-views {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      margin: 0 0 28px;
+      font-family: var(--font-mono);
       color: var(--ink-soft);
     }
-    .sponsor-proof-lede { font-size: 1rem; }
-    .sponsor-proof-note { margin-top: 8px; font-size: 0.82rem; }
-    .sponsor-proof-rules { margin-top: 14px; font-size: 0.95rem; }
-    .sponsor-proof-rules a { color: var(--blueprint); }
-    .sponsor-proof-pills {
-      display: grid;
-      grid-template-columns: repeat(4, auto);
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--rule-soft);
-      border-left: 1px solid var(--rule-soft);
-    }
-    .sponsor-proof-pills li {
-      min-width: 0;
-      border-right: 1px solid var(--rule-soft);
-      border-bottom: 1px solid var(--rule-soft);
-    }
-    .proof-pill {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      height: 100%;
-      padding: 8px 10px 9px;
-      background: var(--bg);
-      color: var(--ink);
-      text-decoration: none;
-      transition:
-        transform var(--motion-press) var(--ease-out),
-        background-color var(--motion-feedback) ease;
-    }
-    .proof-pill strong {
+    .sponsor-views abbr {
       font-family: var(--font-display);
-      font-size: 1.7rem;
-      font-weight: 400;
+      font-size: 2.6rem;
       line-height: 1;
       color: var(--blueprint);
+      text-decoration: none;
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
     }
-    .proof-pill span {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      line-height: 1.3;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-    .proof-pill:active { transform: scale(0.97); }
-    .proof-pill:focus-visible { outline: 2px solid var(--blueprint); outline-offset: -2px; }
-    .sponsor-proof-tiers {
-      display: grid;
-      gap: 6px;
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
-      font-family: var(--font-body);
-      font-size: 0.98rem;
-      color: var(--ink);
-    }
-    .sponsor-proof-tiers strong {
-      font-family: var(--font-mono);
+    .sponsor-views span {
       font-size: 0.78rem;
-      font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--blueprint);
     }
-    .sponsor-proof-price {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      font-variant-numeric: tabular-nums;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .proof-pill:hover { background: var(--bg-surface); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .proof-pill { transition-property: background-color; }
-      .proof-pill:active { transform: none; }
-    }
+    .sponsor-views small { font-size: 0.72rem; }
     @media (max-width: 768px) { .sponsors-page { padding: 80px 0 48px; } }
-    @media (max-width: 480px) {
-      .sponsor-proof { padding: 12px; }
-      .sponsor-proof-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .proof-pill { flex-direction: row; align-items: center; gap: 8px; padding: 7px 8px; }
-      .proof-pill strong { font-size: 1.5rem; }
-      .proof-pill span { letter-spacing: 0.02em; }
-    }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -273,29 +195,9 @@
   <main class="container" id="main">
     <article class="sponsors-page">
       <div class="sponsors-eyebrow">Sponsor us · rendered from <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/SPONSORS.md" target="_blank" rel="noopener">SPONSORS.md</a></div>
-      <section class="sponsor-proof" aria-label="Reach and what a sponsor gets">
-        <p class="sponsor-proof-lede">Reach and course size, pulled from GitHub and the repository when the site is built.</p>
-        <!-- GENERATED:SPONSOR-PROOF:START -->
-        <ul class="sponsor-proof-pills" aria-label="Reach and course size">
-          <li><a class="proof-pill" href="https://github.com/rohitg00/ai-engineering-from-scratch/stargazers" target="_blank" rel="noopener"><strong data-proof="stars">82,071</strong> <span>GitHub stars</span></a></li>
-          <li><a class="proof-pill" href="https://github.com/rohitg00/ai-engineering-from-scratch/forks" target="_blank" rel="noopener"><strong data-proof="forks">14,814</strong> <span>forks</span></a></li>
-          <li><a class="proof-pill" href="https://github.com/rohitg00/ai-engineering-from-scratch/graphs/contributors" target="_blank" rel="noopener"><strong data-proof="contributors">32</strong> <span>contributors</span></a></li>
-          <li><a class="proof-pill" href="catalog.html"><strong data-proof="lessons">542</strong> <span>lessons</span></a></li>
-          <li><a class="proof-pill" href="index.html#contents"><strong data-proof="phases">20</strong> <span>phases</span></a></li>
-          <li><a class="proof-pill" href="catalog.html"><strong data-proof="languages">5</strong> <span>code languages</span></a></li>
-          <li><a class="proof-pill" href="catalog.html"><strong data-proof="quiz-questions">2,362</strong> <span>quiz questions</span></a></li>
-          <li><a class="proof-pill" href="manuals.html"><strong data-proof="manuals">8</strong> <span>manuals</span></a></li>
-        </ul>
-        <p class="sponsor-proof-note">GitHub counts from the GitHub API on 2026-12-08. Course counts come from the repository at build time.</p>
-        <ul class="sponsor-proof-tiers">
-          <li><strong>Silver</strong> <span class="sponsor-proof-price">$750/mo</span> Small logo (max 120×40) in the README sponsor row.</li>
-          <li><strong>Gold</strong> <span class="sponsor-proof-price">$2,000/mo</span> Medium logo (max 200×60) in README.</li>
-          <li><strong>Platinum</strong> <span class="sponsor-proof-price">$5,000/mo</span> Hero logo above the fold.</li>
-          <li><strong>Diamond / Title Partner</strong> <span class="sponsor-proof-price">$10,000/mo</span> Sole title-partner placement in the README sponsor block and sponsor page.</li>
-        </ul>
-        <!-- GENERATED:SPONSOR-PROOF:END -->
-        <p class="sponsor-proof-rules">Cash tiers are paid through <a href="https://github.com/sponsors/rohitg00" target="_blank" rel="noopener">GitHub Sponsors</a>. Sponsor logos never appear inside a lesson, and the maintainer writes every lesson. <a href="#tier-ladder">Full tier ladder</a> · <a href="#hard-rules">Hard rules</a></p>
-      </section>
+      <!-- GENERATED:SPONSOR-VIEWS:START -->
+      <p class="sponsor-views"><abbr title="6,723,000 page views, all time, as of 2026-12-08">6.7M</abbr> <span>page views, all time</span> <small>as of 2026-12-08</small></p>
+      <!-- GENERATED:SPONSOR-VIEWS:END -->
       <div class="sponsors-content">
           <!-- GENERATED:SPONSORS:START -->
 <h1 id="sponsorship">Sponsorship</h1>

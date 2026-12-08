@@ -2374,7 +2374,7 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
   writeSponsorsPage();
   writeLandscape();
   syncCertificationStats(certifications);
-  syncHomeProof({ lessons: totalLessons, phases: phases.length, manuals: readyManualIds().length });
+  syncHomeProof();
   syncReadme(totalLessons);
   const projects = buildProjectData().projects;
   hubs.projects = projects;

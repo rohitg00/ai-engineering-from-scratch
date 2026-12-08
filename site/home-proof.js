@@ -2,16 +2,13 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { programmingLanguages } = require('./course-facts.js');
 
 const ROOT = path.join(__dirname, '..');
-const REPO_STATS_PATH = path.join(__dirname, 'repo-stats.json');
-const REPO_URL = 'https://github.com/rohitg00/ai-engineering-from-scratch';
 const HTTPS_URL = /^https:\/\/[^\s"'<>]+$/;
 const MARKERS = {
-  proof: ['<!-- GENERATED:HOME-PROOF:START -->', '<!-- GENERATED:HOME-PROOF:END -->'],
+  views: ['<!-- GENERATED:HOME-VIEWS:START -->', '<!-- GENERATED:HOME-VIEWS:END -->'],
   sponsors: ['<!-- GENERATED:HOME-SPONSORS:START -->', '<!-- GENERATED:HOME-SPONSORS:END -->'],
-  pitch: ['<!-- GENERATED:SPONSOR-PROOF:START -->', '<!-- GENERATED:SPONSOR-PROOF:END -->'],
+  pitch: ['<!-- GENERATED:SPONSOR-VIEWS:START -->', '<!-- GENERATED:SPONSOR-VIEWS:END -->'],
 };
 
 function escapeHtml(value) {
@@ -22,56 +19,25 @@ function formatCount(value) {
   return Number(value).toLocaleString('en-US');
 }
 
-function isCount(value) {
-  return Number.isSafeInteger(value) && value >= 0;
+function compactCount(value) {
+  if (value >= 1e6) return `${(value / 1e6).toFixed(1).replace(/\.0$/, '')}M`;
+  if (value >= 1e3) return `${Math.round(value / 1e3)}K`;
+  return String(value);
 }
 
-function readRepoStats(file = REPO_STATS_PATH) {
+function readPageViews(file = path.join(__dirname, 'stats.json')) {
   if (!fs.existsSync(file)) return null;
   const stats = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const valid = ['stars', 'forks', 'contributors'].every(key => isCount(stats[key])) && /^\d{4}-\d{2}-\d{2}$/.test(stats.fetched || '');
-  return valid ? stats : null;
+  const views = stats.pageViewsAllTime;
+  const updated = stats.pageViewsAllTimeUpdated;
+  if (!Number.isSafeInteger(views) || views <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(updated || '')) return null;
+  return { views, updated };
 }
 
-function quizQuestionCount(root = ROOT) {
-  const phases = path.join(root, 'phases');
-  let total = 0;
-  for (const phase of fs.readdirSync(phases, { withFileTypes: true }).filter(entry => entry.isDirectory())) {
-    for (const lesson of fs.readdirSync(path.join(phases, phase.name), { withFileTypes: true }).filter(entry => entry.isDirectory())) {
-      const file = path.join(phases, phase.name, lesson.name, 'quiz.json');
-      if (!fs.existsSync(file)) continue;
-      const quiz = JSON.parse(fs.readFileSync(file, 'utf8'));
-      const questions = Array.isArray(quiz) ? quiz : quiz.questions;
-      if (Array.isArray(questions)) total += questions.length;
-    }
-  }
-  return total;
-}
-
-function proofStats({ lessons, phases, manuals, root = ROOT, repo = readRepoStats() }) {
-  const stats = [];
-  if (repo) {
-    stats.push(
-      { key: 'stars', value: repo.stars, label: 'GitHub stars', href: `${REPO_URL}/stargazers` },
-      { key: 'forks', value: repo.forks, label: 'forks', href: `${REPO_URL}/forks` },
-      { key: 'contributors', value: repo.contributors, label: 'contributors', href: `${REPO_URL}/graphs/contributors` },
-    );
-  }
-  stats.push(
-    { key: 'lessons', value: lessons, label: 'lessons', href: 'catalog.html' },
-    { key: 'phases', value: phases, label: 'phases', href: 'index.html#contents' },
-    { key: 'languages', value: programmingLanguages(root).length, label: 'code languages', href: 'catalog.html' },
-    { key: 'quiz-questions', value: quizQuestionCount(root), label: 'quiz questions', href: 'catalog.html' },
-    { key: 'manuals', value: manuals, label: 'manuals', href: 'manuals.html' },
-  );
-  return stats;
-}
-
-function renderProofItems(stats, indent = '          ') {
-  return stats.map(stat => {
-    const external = /^https:/.test(stat.href) ? ' target="_blank" rel="noopener"' : '';
-    return `${indent}<li><a class="proof-pill" href="${escapeHtml(stat.href)}"${external}><strong data-proof="${stat.key}">${formatCount(stat.value)}</strong> <span>${escapeHtml(stat.label)}</span></a></li>`;
-  }).join('\n');
+function renderViews(data, className, indent) {
+  if (!data) return '';
+  const exact = `${formatCount(data.views)} page views, all time, as of ${data.updated}`;
+  return `${indent}<p class="${className}"><abbr title="${escapeHtml(exact)}">${compactCount(data.views)}</abbr> <span>page views, all time</span> <small>as of ${escapeHtml(data.updated)}</small></p>`;
 }
 
 function markdownSection(markdown, heading) {
@@ -114,87 +80,24 @@ function parseSponsors(markdown) {
   }).filter(Boolean);
 }
 
-function parseTiers(markdown) {
-  return tableRows(markdownSection(markdown, 'Tier ladder')).map(([name, price, term, perks]) => ({
-    name: String(name || '').replace(/\*\*/g, '').trim(),
-    price: String(price || '').trim(),
-    term: String(term || '').trim(),
-    perks: String(perks || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim(),
-  })).filter(tier => tier.name && /^\$[\d,]+$/.test(tier.price));
-}
-
-function logoTiers(tiers) {
-  return tiers.filter(tier => /\blogo\b/i.test(tier.perks)).reverse();
-}
-
-function headlinePerk(perks) {
-  return perks.split(/\s+\+\s+|,\s+/)[0];
-}
-
 function renderSponsorCard(sponsor) {
   const width = sponsor.width ? ` width="${sponsor.width}"` : '';
-  const dark = sponsor.logoDark
-    ? `<img class="home-sponsor-logo-dark" src="${escapeHtml(sponsor.logoDark)}" alt=""${width} loading="lazy" decoding="async">`
-    : '';
-  const lightClass = sponsor.logoDark ? ' class="home-sponsor-logo-light"' : '';
+  const image = (src, className) => `<img${className ? ` class="${className}"` : ''} src="${escapeHtml(src)}" alt=""${width} loading="lazy" decoding="async">`;
+  const logos = sponsor.logoDark
+    ? image(sponsor.logo, 'home-sponsor-logo-light') + image(sponsor.logoDark, 'home-sponsor-logo-dark')
+    : image(sponsor.logo, '');
   return [
-    `            <li class="home-sponsor-cell">`,
-    `              <a class="home-sponsor-card" href="${escapeHtml(sponsor.url)}" target="_blank" rel="sponsored noopener">`,
-    `                <span class="home-sponsor-logo"><img${lightClass} src="${escapeHtml(sponsor.logo)}" alt=""${width} loading="lazy" decoding="async">${dark}</span>`,
-    `                <span class="home-sponsor-name">${escapeHtml(sponsor.name)}</span>`,
-    `                <span class="home-sponsor-line">${escapeHtml(sponsor.description)}</span>`,
-    `              </a>`,
-    `            </li>`,
-  ].join('\n');
-}
-
-function isCapped(tier) {
-  return /\bmax\s+1\b/i.test(tier.term);
-}
-
-function renderTierCard(tier) {
-  const term = `${tier.term.charAt(0).toUpperCase()}${tier.term.slice(1)}.`;
-  const [modifier, name, line] = isCapped(tier)
-    ? ['tier', headlinePerk(tier.perks), `${term} See the tier ladder.`]
-    : ['open', 'Your logo here', `${headlinePerk(tier.perks)}. ${term}`];
-  return [
-    `            <li class="home-sponsor-cell">`,
-    `              <a class="home-sponsor-card home-sponsor-card--${modifier}" href="sponsors.html#tier-ladder">`,
-    `                <span class="home-sponsor-tier">${escapeHtml(tier.name)}<span class="home-sponsor-price">${escapeHtml(tier.price)}/mo</span></span>`,
-    `                <span class="home-sponsor-name">${escapeHtml(name)}</span>`,
-    `                <span class="home-sponsor-line">${escapeHtml(line)}</span>`,
-    `              </a>`,
-    `            </li>`,
+    `          <a class="home-sponsor-card" href="${escapeHtml(sponsor.url)}" target="_blank" rel="sponsored noopener">`,
+    `            <span class="home-sponsor-logo">${logos}</span>`,
+    `            <span class="home-sponsor-text"><span class="home-sponsor-name">${escapeHtml(sponsor.name)}</span> <span class="home-sponsor-line">${escapeHtml(sponsor.description)}</span></span>`,
+    `          </a>`,
   ].join('\n');
 }
 
 function renderHomeSponsors(markdown) {
-  const cells = parseSponsors(markdown).map(renderSponsorCard)
-    .concat(logoTiers(parseTiers(markdown)).map(renderTierCard));
-  cells.push([
-    `            <li class="home-sponsor-cell">`,
-    `              <a class="home-sponsor-card home-sponsor-card--cta" href="sponsors.html">`,
-    `                <span class="home-sponsor-tier">Sponsor the course</span>`,
-    `                <span class="home-sponsor-name">Want your logo here?</span>`,
-    `                <span class="home-sponsor-line">Become a sponsor <span aria-hidden="true">→</span></span>`,
-    `              </a>`,
-    `            </li>`,
-  ].join('\n'));
-  return cells.join('\n');
-}
-
-function renderSponsorPitch(stats, markdown, repo) {
-  const tiers = logoTiers(parseTiers(markdown)).reverse();
-  const asOf = repo ? `<p class="sponsor-proof-note">GitHub counts from the GitHub API on ${escapeHtml(repo.fetched)}. Course counts come from the repository at build time.</p>` : '';
-  return [
-    `        <ul class="sponsor-proof-pills" aria-label="Reach and course size">`,
-    renderProofItems(stats, '          '),
-    `        </ul>`,
-    asOf ? `        ${asOf}` : '',
-    `        <ul class="sponsor-proof-tiers">`,
-    tiers.map(tier => `          <li><strong>${escapeHtml(tier.name)}</strong> <span class="sponsor-proof-price">${escapeHtml(tier.price)}/mo</span> ${escapeHtml(headlinePerk(tier.perks))}.</li>`).join('\n'),
-    `        </ul>`,
-  ].filter(Boolean).join('\n');
+  return parseSponsors(markdown).map(renderSponsorCard).concat([
+    `          <a class="home-sponsor-slot" href="sponsors.html">Your logo here <span aria-hidden="true">·</span> Become a sponsor <span aria-hidden="true">→</span></a>`,
+  ]).join('\n');
 }
 
 function replaceBetween(source, [start, end], content, file) {
@@ -202,21 +105,16 @@ function replaceBetween(source, [start, end], content, file) {
   const to = source.indexOf(end);
   if (from < 0 || to < from) throw new Error(`${file} is missing ${start}`);
   const lineStart = source.lastIndexOf('\n', to) + 1;
-  return `${source.slice(0, from + start.length)}\n${content}\n${source.slice(lineStart)}`;
+  return `${source.slice(0, from + start.length)}\n${content ? `${content}\n` : ''}${source.slice(lineStart)}`;
 }
 
-function syncHomeProof({ lessons, phases, manuals, siteDir = __dirname, root = ROOT, repo = readRepoStats(path.join(siteDir, 'repo-stats.json')) }) {
+function syncHomeProof({ siteDir = __dirname, root = ROOT, views = readPageViews(path.join(siteDir, 'stats.json')) } = {}) {
   const markdown = fs.readFileSync(path.join(root, 'SPONSORS.md'), 'utf8');
-  const stats = proofStats({ lessons, phases, manuals, root, repo });
   const pages = {
-    'index.html': html => {
-      const withProof = replaceBetween(html, MARKERS.proof, renderProofItems(stats), 'index.html');
-      const withSponsors = replaceBetween(withProof, MARKERS.sponsors, renderHomeSponsors(markdown), 'index.html');
-      return repo
-        ? withSponsors.replace(/(<span class="home-sponsors-reach" data-proof="stars">)[^<]*(<\/span>)/, `$1${formatCount(repo.stars)} GitHub stars$2`)
-        : withSponsors;
-    },
-    'sponsors.html': html => replaceBetween(html, MARKERS.pitch, renderSponsorPitch(stats, markdown, repo), 'sponsors.html'),
+    'index.html': html => replaceBetween(
+      replaceBetween(html, MARKERS.views, renderViews(views, 'home-views reveal', '      '), 'index.html'),
+      MARKERS.sponsors, renderHomeSponsors(markdown), 'index.html'),
+    'sponsors.html': html => replaceBetween(html, MARKERS.pitch, renderViews(views, 'sponsor-views', '      '), 'sponsors.html'),
   };
   for (const [name, render] of Object.entries(pages)) {
     const file = path.join(siteDir, name);
@@ -224,22 +122,18 @@ function syncHomeProof({ lessons, phases, manuals, siteDir = __dirname, root = R
     const after = render(before);
     if (after === before) continue;
     fs.writeFileSync(file, after, 'utf8');
-    console.log(`   synced proof numbers and sponsors in ${name}`);
+    console.log(`   synced page views and sponsors in ${name}`);
   }
-  return stats;
+  return views;
 }
 
 module.exports = {
-  isCapped,
   MARKERS,
+  compactCount,
   formatCount,
-  headlinePerk,
-  logoTiers,
   parseSponsors,
-  parseTiers,
-  proofStats,
-  quizQuestionCount,
-  readRepoStats,
+  readPageViews,
   renderHomeSponsors,
+  renderViews,
   syncHomeProof,
 };
