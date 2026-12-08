@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PyAI">
+  <rect width="64" height="64" rx="14" fill="#0b0d10"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#3a5bd0" stroke-opacity="0.30" stroke-width="3.5"/>
+  <circle cx="32" cy="32" r="13" fill="#3a5bd0"/>
+</svg>
