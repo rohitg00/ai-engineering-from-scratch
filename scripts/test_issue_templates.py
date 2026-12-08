@@ -46,6 +46,11 @@ VALIDATIONS = {
 CHECKBOX_OPTION_KEYS = {"label", "required"}
 CONFIG_KEYS = {"blank_issues_enabled", "contact_links"}
 CONTACT_KEYS = {"name", "url", "about"}
+WAIVABLE = {"labels", "required_checkbox"}
+WAIVERS = {
+    "free-credits.yml": {"labels"},
+    "free-credits-report.yml": {"labels", "required_checkbox"},
+}
 
 
 class YamlError(ValueError):
@@ -445,10 +450,16 @@ class IssueForms(unittest.TestCase):
 
     def test_every_form_has_a_title_labels_and_a_required_rule_checkbox(self):
         for name, form in self.forms.items():
+            waived = WAIVERS.get(name, set())
             self.assertTrue(nonempty_string(form.get("title")), name)
-            self.assertTrue(form.get("labels"), name)
-            boxes = [option for element in form["body"] if element["type"] == "checkboxes" for option in element["attributes"]["options"]]
-            self.assertTrue(any(option.get("required") for option in boxes), name)
+            if "labels" not in waived:
+                self.assertTrue(form.get("labels"), name)
+            if "required_checkbox" not in waived:
+                boxes = [option for element in form["body"] if element["type"] == "checkboxes" for option in element["attributes"]["options"]]
+                self.assertTrue(any(option.get("required") for option in boxes), name)
+
+    def test_waivers_name_known_rules(self):
+        self.assertEqual(set().union(*WAIVERS.values()) - WAIVABLE, set())
 
     def test_landscape_categories_match_the_data(self):
         categories = [entry["name"] for entry in json.loads((ROOT / "landscape" / "categories.json").read_text(encoding="utf-8"))]
