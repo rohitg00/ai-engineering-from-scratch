@@ -1,0 +1,66 @@
+{
+  "name": "ai-engineering-from-scratch",
+  "description": "Eighteen agent skills that turn your coding agent into an AI engineering tutor: placement quiz, lesson tutor, phase quizzes, focused MCP, Agent Skills and reverse-engineering paths, certification prep and course authoring helpers.",
+  "author": {
+    "name": "rohitg00",
+    "url": "https://aiengineeringfromscratch.com"
+  },
+  "homepage": "https://aiengineeringfromscratch.com",
+  "repository": "https://github.com/rohitg00/ai-engineering-from-scratch",
+  "license": "MIT",
+  "keywords": [
+    "ai-engineering",
+    "tutor",
+    "learning",
+    "curriculum",
+    "llm",
+    "mcp",
+    "agent-skills",
+    "quiz",
+    "coding-agents"
+  ],
+  "skills": [
+    "./blueprint-figure",
+    "./build-project",
+    "./check-understanding",
+    "./claude-certification",
+    "./course-guide",
+    "./course-style",
+    "./find-your-level",
+    "./interview-prep",
+    "./isometric-explainer",
+    "./learn",
+    "./learn-agent-skills",
+    "./learn-mcp",
+    "./learn-reverse-engineering",
+    "./lesson-screen",
+    "./mcpa-certification",
+    "./motion-figure",
+    "./start-learning",
+    "./write-manual"
+  ],
+  "interface": {
+    "displayName": "AI Engineering from Scratch",
+    "shortDescription": "Learn AI engineering with your coding agent as the tutor",
+    "longDescription": "AI Engineering from Scratch is a free, open-source curriculum of 500+ lessons across 20 phases. This plugin packages the repository's agent skills so your coding agent becomes the tutor: take a placement quiz, get a personalized plan, learn one lesson per session with recall, code and quizzes, jump to the lesson that covers what you are stuck on, follow focused Model Context Protocol, Agent Skills and reverse-engineering paths, and prepare for the Claude and MCPA certifications.\n\nLessons stream from the repository, so no clone is needed. Runnable labs need python3.",
+    "developerName": "rohitg00",
+    "category": "Education",
+    "capabilities": [
+      "Interactive lessons",
+      "Placement quiz",
+      "Phase quizzes",
+      "MCP learning path",
+      "Agent Skills learning path",
+      "Certification prep"
+    ],
+    "websiteURL": "https://aiengineeringfromscratch.com",
+    "defaultPrompt": [
+      "Use start-learning to begin the course",
+      "Teach me the next lesson",
+      "Where do I learn attention in this course?"
+    ],
+    "brandColor": "#3553FF",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}
