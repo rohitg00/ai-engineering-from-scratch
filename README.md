@@ -232,7 +232,7 @@ If Node.js, `npx`, and a skill-capable coding agent are already installed, your 
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Choose the host and scope when the installer asks. Use `$start-learning` in Codex for a standalone install (or choose it from `/skills`), `/start-learning` in Claude Code, or ask your host to use the skill by name.
+Choose the host and scope when the installer asks. In Codex, use `$start-learning` (standalone install) or `$ai-engineering-from-scratch:start-learning` (plugin install), or choose it from `/skills`; in Claude Code, use `/start-learning`, or ask your host to use the skill by name.
 
 The skills are also published as a plugin marketplace (`.agents/plugins/marketplace.json`), so agents that support plugin marketplaces can install all of them in one step:
 
@@ -1242,10 +1242,10 @@ diagnostic, capstone work, and a full-length original practice exam.
 
 Use the [AI-native GitHub onboarding guide](certifications/claude/GETTING_STARTED.md)
 with Claude Code, Codex, ChatGPT, Cursor, or another agent. Run
-`$claude-certification` in Codex for a standalone install, or
-`$ai-engineering-from-scratch:claude-certification` after a plugin install (or choose it from `/skills`), `/claude-certification` in Claude Code, or
-`/ai-engineering-from-scratch:claude-certification` after a plugin install, or ask
-another host to use `claude-certification`. It chooses a track, creates a
+`$claude-certification` in Codex (`$ai-engineering-from-scratch:claude-certification`
+after a plugin install, or choose it from `/skills`), `/claude-certification` in
+Claude Code (`/ai-engineering-from-scratch:claude-certification` after a plugin
+install), or ask another host to use `claude-certification`. It chooses a track, creates a
 persistent route in `CLAUDE-CERTIFICATION.md`, teaches one step at a time, runs
 the real labs, and gives artifact-based feedback. The same curriculum remains
 available on the [certification website](https://aiengineeringfromscratch.com/certifications.html).
@@ -1271,9 +1271,9 @@ original practice exams whose question mix follows the published blueprint weigh
 
 Use the [AI-native GitHub onboarding guide](certifications/mcpa/GETTING_STARTED.md) with
 Claude Code, Codex, ChatGPT, Cursor, or another agent. Run `$mcpa-certification` in Codex
-for a standalone install, or `$ai-engineering-from-scratch:mcpa-certification` after a plugin install
-(or choose it from `/skills`), `/mcpa-certification` in Claude Code, or
-`/ai-engineering-from-scratch:mcpa-certification` after a plugin install, or ask
+(`$ai-engineering-from-scratch:mcpa-certification` after a plugin install, or
+choose it from `/skills`), `/mcpa-certification` in Claude Code
+(`/ai-engineering-from-scratch:mcpa-certification` after a plugin install), or ask
 another host to use `mcpa-certification`. It
 creates a persistent route in `MCPA-CERTIFICATION.md`, teaches one step at a time, runs
 the real labs, and gives artifact-based feedback. The same curriculum is available on the
