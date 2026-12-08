@@ -16,6 +16,26 @@ curriculum (20 phases, 542 lessons). Your job is to figure out where the
 learner should begin so they skip material they already know and land right
 where the challenge starts. Works with any agent.
 
+## Host invocation contract
+
+Skill names are portable, but invocation syntax belongs to the host. Render
+every suggested next action in the correct form:
+
+- Codex: `start-learning`, `learn`, `find-your-level`, and other `skill-name`
+  forms, or tell the learner to choose the skill from `/skills`.
+- Claude Code (standalone install, e.g. `npx skills add`): `/start-learning`,
+  `/learn`, `/find-your-level`, and other `/skill-name` forms.
+- Claude Code (plugin install): `/ai-engineering-from-scratch:start-learning`,
+  `/ai-engineering-from-scratch:learn`,
+  `/ai-engineering-from-scratch:find-your-level`, and other
+  `/ai-engineering-from-scratch:skill-name` forms.
+- Other compatible hosts: natural language such as `Use start-learning to
+  save my placement.`
+
+Never present a slash command as universal syntax. If the host is unknown,
+use the natural-language form. Prefer natural-language handoffs when you
+cannot tell whether Claude Code is using a standalone or plugin install.
+
 ## Quiz Structure
 
 There are 5 knowledge areas, 2 questions each, 10 questions total. Present
@@ -223,6 +243,6 @@ path: ~X hours across Y phases."
 Then add a brief recommendation: which phase to start with, and what to focus
 on first based on their weakest area.
 
-Finally, offer the next step: `/start-learning` saves this placement into a
-persistent `LEARNING.md` study plan, and `/learn` starts the first lesson,
-taught interactively.
+Finally, offer the next step, rendered with the host invocation contract:
+`start-learning` saves this placement into a persistent `LEARNING.md` study
+plan, and `learn` starts the first lesson, taught interactively.

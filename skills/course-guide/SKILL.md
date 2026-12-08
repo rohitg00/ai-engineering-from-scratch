@@ -25,13 +25,18 @@ every recommended next action in the correct form:
 
 - Codex: `learn`, `start-learning`, `course-guide`, and other `skill-name`
   forms, or tell the learner to choose the skill from `/skills`.
-- Claude Code: `/learn`, `/start-learning`, `/course-guide`, and other
-  `/skill-name` forms.
+- Claude Code (standalone install, e.g. `npx skills add`): `/learn`,
+  `/start-learning`, `/course-guide`, and other `/skill-name` forms.
+- Claude Code (plugin install): `/ai-engineering-from-scratch:learn`,
+  `/ai-engineering-from-scratch:start-learning`,
+  `/ai-engineering-from-scratch:course-guide`, and other
+  `/ai-engineering-from-scratch:skill-name` forms.
 - Other compatible hosts: natural language such as `Use learn to teach this
   lesson.`
 
 Never present a slash command as universal syntax. If the host is unknown,
-use natural language.
+use natural language. Prefer natural-language handoffs when you cannot tell
+whether Claude Code is using a standalone or plugin install.
 
 ## Routing table
 
