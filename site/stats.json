@@ -4,5 +4,8 @@
   "period": "30 days",
   "updated": "2026-08-29",
   "source": "Vercel Web Analytics (Production)",
-  "note": "Refresh these values from the production Web Analytics dashboard, then run `node site/build.js` to propagate them to README + site."
+  "note": "Refresh these values from the production Web Analytics dashboard, then run `node site/build.js` to propagate them to README + site.",
+  "pageViewsAllTime": 6723000,
+  "pageViewsAllTimeUpdated": "2026-12-08",
+  "pageViewsAllTimeSource": "Maintainer's all-time page view figure, entered by hand. Update it here, then run `node site/build.js` to refresh the homepage and sponsor page."
 }

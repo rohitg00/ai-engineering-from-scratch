@@ -111,7 +111,8 @@
           "attribution curiosity"
           "actions curiosity"
           "install curiosity"
-          "caption curiosity";
+          "caption curiosity"
+          "views curiosity";
         column-gap: clamp(32px, 4vw, 48px);
         align-items: start;
       }
@@ -127,6 +128,7 @@
       .masthead-cta { grid-area: actions; min-width: 0; }
       .masthead-install { grid-area: install; width: 100%; min-width: 0; }
       .masthead-install-caption { grid-area: caption; }
+      .home-views { grid-area: views; }
       .masthead-start { margin-top: 0; align-self: center; justify-self: end; max-width: 440px; }
     }
 
@@ -489,6 +491,176 @@
     }
 
     .masthead-install-caption a { color: var(--blueprint); white-space: nowrap; }
+
+    .home-views {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      margin: 18px 0 0;
+      font-family: var(--font-mono);
+      color: var(--ink-soft);
+    }
+
+    .home-views abbr {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--blueprint);
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-views span {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .home-views small {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .home-sponsors {
+      padding: 28px 0 32px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .home-sponsors-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 16px;
+      margin-bottom: 14px;
+    }
+
+    .home-sponsors-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blueprint);
+    }
+
+    .home-sponsors-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .home-sponsors-note a { color: var(--blueprint); white-space: nowrap; }
+
+    .home-sponsors-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .home-sponsor-card,
+    .home-sponsor-slot {
+      transition:
+        transform var(--motion-press) var(--ease-out),
+        background-color var(--motion-feedback) ease,
+        border-color var(--motion-feedback) ease,
+        color var(--motion-feedback) ease;
+    }
+
+    .home-sponsor-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 420px;
+      max-width: 640px;
+      padding: 12px 16px;
+      border: 1px solid var(--rule-soft);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .home-sponsor-logo {
+      display: flex;
+      flex: none;
+      align-items: center;
+      height: 32px;
+    }
+
+    .home-sponsor-logo img {
+      display: block;
+      width: auto;
+      height: 28px;
+    }
+
+    .home-sponsor-logo .home-sponsor-logo-dark,
+    [data-theme="dark"] .home-sponsor-logo .home-sponsor-logo-light { display: none; }
+    [data-theme="dark"] .home-sponsor-logo .home-sponsor-logo-dark { display: block; }
+
+    .home-sponsor-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .home-sponsor-name {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+    }
+
+    .home-sponsor-line {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .home-sponsor-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px dashed var(--rule-soft);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .home-sponsor-card:active,
+    .home-sponsor-slot:active { transform: scale(0.97); }
+
+    .home-sponsor-card:focus-visible,
+    .home-sponsor-slot:focus-visible {
+      outline: 2px solid var(--blueprint);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .home-sponsors { padding: 24px 18px 28px; }
+      .home-sponsor-card { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .home-sponsor-card:hover { background: var(--bg-surface); }
+      .home-sponsor-slot:hover {
+        border-color: var(--blueprint);
+        color: var(--blueprint);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-sponsor-card,
+      .home-sponsor-slot { transition-property: background-color, border-color, color; }
+      .home-sponsor-card:active,
+      .home-sponsor-slot:active { transform: none; }
+    }
 
     .agent-tutor {
       padding: 56px 0;
@@ -2229,6 +2401,25 @@
         </div>
       </div>
       <p class="masthead-install-caption reveal" style="--stagger-delay: 160ms;">Your agent becomes your tutor: placement quiz, personalized path, lessons taught interactively in your terminal. <a href="skills.html">How it works <span aria-hidden="true">→</span></a></p>
+      <!-- GENERATED:HOME-VIEWS:START -->
+      <p class="home-views reveal"><abbr title="6,723,000 page views, all time, as of 2026-12-08">6.7M</abbr> <span>page views, all time</span> <small>as of 2026-12-08</small></p>
+      <!-- GENERATED:HOME-VIEWS:END -->
+    </section>
+
+    <section class="home-sponsors container" id="sponsored-by" aria-labelledby="homeSponsorsTitle">
+      <div class="home-sponsors-head">
+        <h2 class="home-sponsors-title" id="homeSponsorsTitle">Sponsored by</h2>
+        <p class="home-sponsors-note">Sponsors keep every lesson free. <a href="sponsors.html">How sponsorship works <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="home-sponsors-row">
+          <!-- GENERATED:HOME-SPONSORS:START -->
+          <a class="home-sponsor-card" href="https://serpapi.com/ai-engineering-from-scratch" target="_blank" rel="sponsored noopener">
+            <span class="home-sponsor-logo"><img class="home-sponsor-logo-light" src="https://serpapi.com/assets/media_kit/logo-with-wordmark.svg" alt="" width="180" loading="lazy" decoding="async"><img class="home-sponsor-logo-dark" src="https://serpapi.com/assets/media_kit/logo-with-wordmark-white.svg" alt="" width="180" loading="lazy" decoding="async"></span>
+            <span class="home-sponsor-text"><span class="home-sponsor-name">SerpApi</span> <span class="home-sponsor-line">Web Search API for your AI apps. Available in Markdown and JSON for any integration.</span></span>
+          </a>
+          <a class="home-sponsor-slot" href="sponsors.html">Your logo here <span aria-hidden="true">·</span> Become a sponsor <span aria-hidden="true">→</span></a>
+          <!-- GENERATED:HOME-SPONSORS:END -->
+      </div>
     </section>
 
     <section class="colophon container" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">

@@ -286,6 +286,8 @@ jobs:
         run: node --test site/test_placement.js site/test_next_step.js
       - name: sponsor placement preserves approved artwork and ownership
         run: node --test site/test_sponsors.js
+      - name: homepage proof numbers, agent tiles, and sponsor slots come from their sources
+        run: node --test site/test_home_proof.js
       - name: site chrome translations cover every CI language and match the pages
         run: node --test site/test_ui_i18n.js
       - name: quiz answer positions are de-biased

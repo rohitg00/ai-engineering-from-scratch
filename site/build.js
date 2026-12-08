@@ -19,6 +19,7 @@ const { phaseHubPath, phaseLabel, glossaryLookupKey, lessonCleanPath } = require
 const { writeHubs } = require('./build-hubs.js');
 const { lessonDates, pathDates, headingDates } = require('./build-dates.js');
 const { courseFacts, syncFacts } = require('./course-facts.js');
+const { syncHomeProof } = require('./home-proof.js');
 const { writeLandscape } = require('./build-landscape.js');
 const { writeCheatsheets, loadTopics, coverage } = require('./build-cheatsheets.js');
 const { writePractice } = require('./build-practice.js');
@@ -2372,6 +2373,7 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
   writeSponsorsPage();
   writeLandscape();
   syncCertificationStats(certifications);
+  syncHomeProof();
   syncReadme(totalLessons);
   const projects = buildProjectData().projects;
   hubs.projects = projects;
