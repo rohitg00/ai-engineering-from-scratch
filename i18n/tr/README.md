@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Claude Code eklentisini kurduktan sonra `/ai-engineering-from-scratch:start-learning` komutunu çalıştırın. Diğer eklenti becerileri de aynı `/ai-engineering-from-scratch:` önekini kullanır.
+
 <details>
 <summary>Eğitmen kurulumu ve ana ortam komutları</summary>
 

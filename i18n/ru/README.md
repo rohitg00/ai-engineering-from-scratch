@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+После установки плагина Claude Code выполните `/ai-engineering-from-scratch:start-learning`. Остальные навыки плагина используют тот же префикс `/ai-engineering-from-scratch:`.
+
 <details>
 <summary>Настройка наставника и команды среды</summary>
 

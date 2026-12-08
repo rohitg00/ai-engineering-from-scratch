@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+安裝 Claude Code 外掛後，執行 `/ai-engineering-from-scratch:start-learning`。此外掛的其他技能使用相同的 `/ai-engineering-from-scratch:` 前綴。
+
 <details>
 <summary>導師設定與宿主命令</summary>
 

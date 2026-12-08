@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Na het installeren van de Claude Code-plugin voer je `/ai-engineering-from-scratch:start-learning` uit. Andere pluginskills gebruiken hetzelfde voorvoegsel `/ai-engineering-from-scratch:`.
+
 <details>
 <summary>Tutor instellen en hostcommando’s</summary>
 

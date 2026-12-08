@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+A Claude Code bővítmény telepítése után futtasd a `/ai-engineering-from-scratch:start-learning` parancsot. A bővítmény többi skillje ugyanezt a `/ai-engineering-from-scratch:` előtagot használja.
+
 <details>
 <summary>Az oktató beállítása és a gazdakörnyezet parancsai</summary>
 

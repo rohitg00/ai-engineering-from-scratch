@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Claude Code プラグインをインストールしたら、`/ai-engineering-from-scratch:start-learning` を実行します。他のプラグインスキルも同じ `/ai-engineering-from-scratch:` 接頭辞を使います。
+
 <details>
 <summary>チューターの設定とホストのコマンド</summary>
 

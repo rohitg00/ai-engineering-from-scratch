@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+หลังติดตั้งปลั๊กอิน Claude Code ให้รัน `/ai-engineering-from-scratch:start-learning` สกิลอื่นของปลั๊กอินใช้คำนำหน้า `/ai-engineering-from-scratch:` เดียวกัน
+
 <details>
 <summary>การตั้งค่าติวเตอร์และคำสั่งของโฮสต์</summary>
 

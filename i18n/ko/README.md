@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Claude Code 플러그인을 설치한 뒤 `/ai-engineering-from-scratch:start-learning`을 실행하세요. 다른 플러그인 스킬도 같은 `/ai-engineering-from-scratch:` 접두사를 사용합니다.
+
 <details>
 <summary>튜터 설정과 호스트 명령어</summary>
 

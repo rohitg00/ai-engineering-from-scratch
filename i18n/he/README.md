@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+אחרי התקנת תוסף Claude Code, הריצו `/ai-engineering-from-scratch:start-learning`. שאר מיומנויות התוסף משתמשות באותה קידומת `/ai-engineering-from-scratch:`.
+
 <details>
 <summary>הגדרת המדריך ופקודות סביבת האירוח</summary>
 

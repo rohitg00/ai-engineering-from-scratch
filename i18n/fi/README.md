@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Claude Code -lisäosan asennuksen jälkeen suorita `/ai-engineering-from-scratch:start-learning`. Muut lisäosan skillit käyttävät samaa `/ai-engineering-from-scratch:`-etuliitettä.
+
 <details>
 <summary>Tutorin käyttöönotto ja isäntäympäristön komennot</summary>
 

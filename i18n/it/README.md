@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Dopo aver installato il plugin di Claude Code, esegui `/ai-engineering-from-scratch:start-learning`. Le altre skill del plugin usano lo stesso prefisso `/ai-engineering-from-scratch:`.
+
 <details>
 <summary>Configurazione del tutor e comandi dell’ambiente</summary>
 

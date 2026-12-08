@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+پس از نصب افزونه Claude Code، دستور `/ai-engineering-from-scratch:start-learning` را اجرا کنید. سایر مهارت‌های افزونه از همان پیشوند `/ai-engineering-from-scratch:` استفاده می‌کنند.
+
 <details>
 <summary>راه‌اندازی آموزگار و فرمان‌های محیط میزبان</summary>
 

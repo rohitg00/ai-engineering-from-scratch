@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Sau khi cài plugin Claude Code, chạy `/ai-engineering-from-scratch:start-learning`. Các skill plugin khác cũng dùng cùng tiền tố `/ai-engineering-from-scratch:`.
+
 <details>
 <summary>Thiết lập gia sư và lệnh của môi trường chủ</summary>
 

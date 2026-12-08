@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Claude Code प्लगिन इंस्टॉल करने के बाद `/ai-engineering-from-scratch:start-learning` चलाएँ। अन्य प्लगिन स्किल भी उसी `/ai-engineering-from-scratch:` उपसर्ग का उपयोग करती हैं।
+
 <details>
 <summary>शिक्षक का सेटअप और होस्ट कमांड</summary>
 

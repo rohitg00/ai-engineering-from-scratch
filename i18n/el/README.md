@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Μετά την εγκατάσταση του πρόσθετου Claude Code, εκτελέστε `/ai-engineering-from-scratch:start-learning`. Οι υπόλοιπες δεξιότητες του πρόσθετου χρησιμοποιούν το ίδιο πρόθεμα `/ai-engineering-from-scratch:`.
+
 <details>
 <summary>Ρύθμιση εκπαιδευτή και εντολές περιβάλλοντος</summary>
 

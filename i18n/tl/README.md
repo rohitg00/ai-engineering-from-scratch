@@ -215,6 +215,8 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Pagkatapos i-install ang Claude Code plugin, patakbuhin ang `/ai-engineering-from-scratch:start-learning`. Ang ibang plugin skills ay gumagamit ng parehong `/ai-engineering-from-scratch:` prefix.
+
 <details>
 <summary>Pag-setup ng gabay at mga utos ng host</summary>
 
