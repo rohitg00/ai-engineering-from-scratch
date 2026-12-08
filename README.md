@@ -1240,7 +1240,8 @@ diagnostic, capstone work, and a full-length original practice exam.
 
 Use the [AI-native GitHub onboarding guide](certifications/claude/GETTING_STARTED.md)
 with Claude Code, Codex, ChatGPT, Cursor, or another agent. Run
-`claude-certification` in Codex, `/claude-certification` in Claude Code, or ask
+`claude-certification` in Codex, `/claude-certification` in Claude Code, or
+`/ai-engineering-from-scratch:claude-certification` after a plugin install, or ask
 another host to use `claude-certification`. It chooses a track, creates a
 persistent route in `CLAUDE-CERTIFICATION.md`, teaches one step at a time, runs
 the real labs, and gives artifact-based feedback. The same curriculum remains
@@ -1267,7 +1268,9 @@ original practice exams whose question mix follows the published blueprint weigh
 
 Use the [AI-native GitHub onboarding guide](certifications/mcpa/GETTING_STARTED.md) with
 Claude Code, Codex, ChatGPT, Cursor, or another agent. Run `mcpa-certification` in Codex,
-`/mcpa-certification` in Claude Code, or ask another host to use `mcpa-certification`. It
+`/mcpa-certification` in Claude Code, or
+`/ai-engineering-from-scratch:mcpa-certification` after a plugin install, or ask
+another host to use `mcpa-certification`. It
 creates a persistent route in `MCPA-CERTIFICATION.md`, teaches one step at a time, runs
 the real labs, and gives artifact-based feedback. The same curriculum is available on the
 [MCPA track page](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
