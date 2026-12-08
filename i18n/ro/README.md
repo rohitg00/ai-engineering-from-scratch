@@ -201,7 +201,7 @@ Dacă ai deja Node.js, `npx` și un agent de programare care acceptă abilităț
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Alege gazda și domeniul când instalatorul solicită acest lucru. Folosește `start-learning` în Codex, `/start-learning` în Claude Code sau cere gazdei să folosească abilitatea după nume.
+Alege gazda și domeniul când instalatorul solicită acest lucru. Folosește `$start-learning` în Codex, `/start-learning` în Claude Code sau cere gazdei să folosească abilitatea după nume.
 
 Skill-urile sunt publicate și ca un marketplace de pluginuri (`.agents/plugins/marketplace.json`), astfel încât agenții care suportă marketplace-uri de pluginuri le pot instala pe toate într-un singur pas:
 
@@ -234,11 +234,11 @@ Sintaxa invocării aparține gazdei, nu formatului portabil `SKILL.md`:
 
 | Aplicația gazdă | Începe cursul | Începe Model Context Protocol (MCP) | Începe Agent Skills | Rulează testul etapei |
 |---|---|---|---|---|
-| Codex | `start-learning`, sau alege din `/skills` | `learn-mcp`, sau alege din `/skills` | `learn-agent-skills`, sau alege din `/skills` | `check-understanding 13`, sau alege din `/skills` |
+| Codex | `$start-learning`, sau alege din `/skills` | `$learn-mcp`, sau alege din `/skills` | `$learn-agent-skills`, sau alege din `/skills` | `$check-understanding 13`, sau alege din `/skills` |
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Alte gazde compatibile | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-Un test de plasare cu zece întrebări îți mapează cunoștințele la etapa de pornire și salvează un plan personalizat în `LEARNING.md`. De acolo, abilitatea `learn` predă câte o lecție pe sesiune: concept, matematică, cod și test. Preia lecțiile direct din acest depozit, iar `course-guide` te duce la lecția exactă pentru subiectul la care te-ai blocat. În Codex invocă `learn` și `course-guide`; în Claude Code folosește `/learn` și `/course-guide` (`/ai-engineering-from-scratch:learn` și `/ai-engineering-from-scratch:course-guide`); în alte gazde compatibile cere abilitatea după nume.
+Un test de plasare cu zece întrebări îți mapează cunoștințele la etapa de pornire și salvează un plan personalizat în `LEARNING.md`. De acolo, abilitatea `learn` predă câte o lecție pe sesiune: concept, matematică, cod și test. Preia lecțiile direct din acest depozit, iar `course-guide` te duce la lecția exactă pentru subiectul la care te-ai blocat. În Codex invocă `$learn` și `$course-guide`; în Claude Code folosește `/learn` și `/course-guide` (`/ai-engineering-from-scratch:learn` și `/ai-engineering-from-scratch:course-guide`); în alte gazde compatibile cere abilitatea după nume.
 
 Vrei doar Model Context Protocol (MCP)? Folosește invocarea MCP pentru gazda ta. Aceasta creează `MCP-LEARNING.md` și urmează un traseu de 17 lecții despre cereri fără stare, transporturi, lucru bidirecțional, securitate, fiabilitate, guvernanța registrului și dovezi de conformitate. Ordinea exactă și punctele de control se află în [manifestul Model Context Protocol (MCP)](../../learning-paths/model-context-protocol.json).
 
@@ -1156,7 +1156,7 @@ Cartea este o fotografie de moment; depozitul este ediția vie. Fiecare capitol 
 
 [Academia de certificare Claude](../../certifications/claude/README.md) este un program gratuit, cu sursă deschisă, pentru toate cele patru trasee oficiale: Associate Foundations, Developer Foundations, Architect Foundations și Architect Professional. Fiecare combină lecții aliniate programei examenului, laboratoare executabile, un diagnostic, un proiect final și un examen de practică original, complet.
 
-Folosește [ghidul de pornire GitHub cu AI](../../certifications/claude/GETTING_STARTED.md) în Claude Code, Codex, ChatGPT, Cursor sau alt agent. Rulează `claude-certification` în Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) în Claude Code sau cere altei gazde să folosească `claude-certification`. Alege un traseu, creează un plan persistent în `CLAUDE-CERTIFICATION.md`, predă pas cu pas, rulează laboratoarele reale și oferă feedback bazat pe rezultate. Același program este disponibil pe [site-ul de certificare](https://aiengineeringfromscratch.com/certifications.html).
+Folosește [ghidul de pornire GitHub cu AI](../../certifications/claude/GETTING_STARTED.md) în Claude Code, Codex, ChatGPT, Cursor sau alt agent. Rulează `$claude-certification` în Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) în Claude Code sau cere altei gazde să folosească `$claude-certification`. Alege un traseu, creează un plan persistent în `CLAUDE-CERTIFICATION.md`, predă pas cu pas, rulează laboratoarele reale și oferă feedback bazat pe rezultate. Același program este disponibil pe [site-ul de certificare](https://aiengineeringfromscratch.com/certifications.html).
 
 Academia este material de studiu independent bazat pe obiective publice de examen. Nu este afiliată cu Anthropic, nu reproduce întrebări din examene reale și nu poate garanta promovarea.
 
@@ -1167,7 +1167,7 @@ Academia este material de studiu independent bazat pe obiective publice de exame
 
 [Programul de certificare MCPA](../../certifications/mcpa/README.md) este o pregătire gratuită, cu sursă deschisă, pentru examenul Model Context Protocol Associate al Agentic AI Foundation, oferit prin Linux Foundation Training. Cele 34 de lecții predau protocolul fără stare 2026-07-28 în cele cinci domenii de examen: `_meta` per cerere și `server/discover` în locul vechii negocieri, cereri cu mai multe runde, abonamente, cache, extensiile de sarcini și MCP Apps, autorizare OAuth și nivelurile de registru și SDK. Fiecare lecție livrează un laborator executabil numai cu biblioteca standard, al cărui transcript este verificat pentru formatul actual al comunicației. Traseul adaugă un diagnostic, un proiect final și trei examene originale complete, cu distribuția întrebărilor conform ponderilor publicate.
 
-Folosește [ghidul de pornire GitHub cu AI](../../certifications/mcpa/GETTING_STARTED.md) în Claude Code, Codex, ChatGPT, Cursor sau alt agent. Rulează `mcpa-certification` în Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) în Claude Code sau cere altei gazde să folosească `mcpa-certification`. Creează un traseu persistent în `MCPA-CERTIFICATION.md`, predă pas cu pas, rulează laboratoarele reale și oferă feedback pe baza rezultatelor. Același program este pe [pagina traseului MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
+Folosește [ghidul de pornire GitHub cu AI](../../certifications/mcpa/GETTING_STARTED.md) în Claude Code, Codex, ChatGPT, Cursor sau alt agent. Rulează `$mcpa-certification` în Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) în Claude Code sau cere altei gazde să folosească `$mcpa-certification`. Creează un traseu persistent în `MCPA-CERTIFICATION.md`, predă pas cu pas, rulează laboratoarele reale și oferă feedback pe baza rezultatelor. Același program este pe [pagina traseului MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
 
 Acest program este material de studiu independent bazat pe obiective publice de examen. Nu este afiliat cu Agentic AI Foundation sau Linux Foundation, nu reproduce întrebări din examene reale și nu poate garanta promovarea.
 

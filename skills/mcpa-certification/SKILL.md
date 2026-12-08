@@ -24,8 +24,8 @@ exists.
 Skill names are portable, but invocation syntax belongs to the host. Render
 every suggested next action in the correct form:
 
-- Codex: `mcpa-certification`, and other `skill-name` forms, or tell the
-  learner to choose the skill from `/skills`.
+- Codex: `$mcpa-certification` (or pick it from `/skills`), and other
+  `$skill-name` forms.
 - Claude Code (standalone install, e.g. `npx skills add`):
   `/mcpa-certification`, and other `/skill-name` forms.
 - Claude Code (plugin install):

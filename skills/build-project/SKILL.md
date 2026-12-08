@@ -22,7 +22,7 @@ the code. You read, ask, hint, run the grader with them, and record progress.
 | Host | Start or resume |
 |---|---|
 | Claude Code | `/build-project` or `/build-project <project-id>` |
-| Codex | `build-project`, or choose it from `/skills` |
+| Codex | `$build-project` (or pick it from `/skills`) |
 | Other compatible hosts | `Use build-project to start or resume my project.` |
 
 Never present one host's syntax as universal.

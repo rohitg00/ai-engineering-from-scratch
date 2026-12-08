@@ -201,7 +201,7 @@ Als Node.js, `npx` en een programmeeragent die skills ondersteunt al zijn geïns
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Kies de host en het bereik wanneer het installatieprogramma erom vraagt. Gebruik `start-learning` in Codex, `/start-learning` in Claude Code of vraag je host de skill bij naam te gebruiken.
+Kies de host en het bereik wanneer het installatieprogramma erom vraagt. Gebruik `$start-learning` in Codex, `/start-learning` in Claude Code of vraag je host de skill bij naam te gebruiken.
 
 De skills worden ook gepubliceerd als een plugin-marketplace (`.agents/plugins/marketplace.json`), zodat agents die plugin-marketplaces ondersteunen ze allemaal in één stap kunnen installeren:
 
@@ -234,11 +234,11 @@ De aanroepsyntaxis wordt door de host bepaald, niet door het overdraagbare `SKIL
 
 | Uitvoeromgeving | Begin de cursus | Begin met Model Context Protocol (MCP) | Begin met Agent Skills | Doe een fasequiz |
 |---|---|---|---|---|
-| Codex | `start-learning`, of kies deze uit `/skills` | `learn-mcp`, of kies deze uit `/skills` | `learn-agent-skills`, of kies deze uit `/skills` | `check-understanding 13`, of kies deze uit `/skills` |
+| Codex | `$start-learning`, of kies deze uit `/skills` | `$learn-mcp`, of kies deze uit `/skills` | `$learn-agent-skills`, of kies deze uit `/skills` | `$check-understanding 13`, of kies deze uit `/skills` |
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Andere compatibele hosts | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-Een plaatsingstoets met tien vragen koppelt je bestaande kennis aan een beginfase en bewaart een persoonlijk studieplan in `LEARNING.md`. Daarna behandelt de skill `learn` één les per sessie: concept, wiskunde, code en quiz. De lessen worden rechtstreeks uit deze repository geladen. De skill `course-guide` verwijst naar de precieze les voor het onderwerp waarop je vastloopt. In Codex roep je deze skills aan met `learn` en `course-guide`; in Claude Code gebruik je `/learn` en `/course-guide` (`/ai-engineering-from-scratch:learn` en `/ai-engineering-from-scratch:course-guide`); bij andere compatibele hosts vraag je om de skill bij naam te gebruiken.
+Een plaatsingstoets met tien vragen koppelt je bestaande kennis aan een beginfase en bewaart een persoonlijk studieplan in `LEARNING.md`. Daarna behandelt de skill `learn` één les per sessie: concept, wiskunde, code en quiz. De lessen worden rechtstreeks uit deze repository geladen. De skill `course-guide` verwijst naar de precieze les voor het onderwerp waarop je vastloopt. In Codex roep je deze skills aan met `$learn` en `$course-guide`; in Claude Code gebruik je `/learn` en `/course-guide` (`/ai-engineering-from-scratch:learn` en `/ai-engineering-from-scratch:course-guide`); bij andere compatibele hosts vraag je om de skill bij naam te gebruiken.
 
 Wil je alleen Model Context Protocol (MCP)? Gebruik de MCP-aanroep voor je host. Die maakt `MCP-LEARNING.md` aan en volgt een route van 17 lessen langs toestandsloze verzoeken, transporten, tweerichtingsverkeer, beveiliging, betrouwbaarheid, registerbeheer en conformiteitsbewijs. De precieze volgorde en controlepunten staan in het [Model Context Protocol (MCP)-manifest](../../learning-paths/model-context-protocol.json).
 
@@ -1168,7 +1168,7 @@ Het boek is een momentopname; deze repository is de levende editie. Elk hoofdstu
 
 De [Claude-certificeringsacademie](../../certifications/claude/README.md) is een gratis, open voorbereidingsprogramma voor alle vier officiële Claude-certificeringstrajecten: Associate Foundations, Developer Foundations, Architect Foundations en Architect Professional. Elke route combineert lessen gekoppeld aan de exameneisen, uitvoerbare practica, een diagnostische toets, eindwerk en een volledig origineel oefenexamen.
 
-Gebruik de [AI-gerichte GitHub-startgids](../../certifications/claude/GETTING_STARTED.md) met Claude Code, Codex, ChatGPT, Cursor of een andere agent. Voer `claude-certification` uit in Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) in Claude Code of vraag een andere host om `claude-certification` te gebruiken. De skill kiest een traject, maakt een blijvende route in `CLAUDE-CERTIFICATION.md`, onderwijst stap voor stap, voert de echte practica uit en geeft feedback op je resultaten. Hetzelfde leerprogramma staat op de [certificeringswebsite](https://aiengineeringfromscratch.com/certifications.html).
+Gebruik de [AI-gerichte GitHub-startgids](../../certifications/claude/GETTING_STARTED.md) met Claude Code, Codex, ChatGPT, Cursor of een andere agent. Voer `$claude-certification` uit in Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) in Claude Code of vraag een andere host om `$claude-certification` te gebruiken. De skill kiest een traject, maakt een blijvende route in `CLAUDE-CERTIFICATION.md`, onderwijst stap voor stap, voert de echte practica uit en geeft feedback op je resultaten. Hetzelfde leerprogramma staat op de [certificeringswebsite](https://aiengineeringfromscratch.com/certifications.html).
 
 De academie is onafhankelijk studiemateriaal op basis van openbare examendoelen. Zij is niet verbonden aan Anthropic, bevat geen echte examenvragen en kan geen voldoende garanderen.
 
@@ -1179,7 +1179,7 @@ De academie is onafhankelijk studiemateriaal op basis van openbare examendoelen.
 
 Het [MCPA-certificeringsprogramma](../../certifications/mcpa/README.md) is een gratis, open voorbereiding op het Model Context Protocol Associate-examen van de Agentic AI Foundation, aangeboden via Linux Foundation Training. De 34 lessen behandelen het toestandsloze protocol van 2026-07-28 in de vijf examendomeinen: `_meta` per verzoek en `server/discover` in plaats van de oude handshake, verzoeken met meerdere rondes, abonnementen, caching, de uitbreidingen voor taken en MCP Apps, OAuth-autorisatie en de register- en SDK-niveaus. Elke les bevat een uitvoerbaar practicum met alleen de standaardbibliotheek, waarvan het transcript op het actuele wire-formaat wordt gecontroleerd. Het traject bevat ook een diagnostische toets, een eindproject en drie volledige originele oefenexamens met de gepubliceerde verdeling van onderwerpen.
 
-Gebruik de [AI-gerichte GitHub-startgids](../../certifications/mcpa/GETTING_STARTED.md) met Claude Code, Codex, ChatGPT, Cursor of een andere agent. Voer `mcpa-certification` uit in Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) in Claude Code of vraag een andere host om `mcpa-certification` te gebruiken. De skill maakt een blijvende route in `MCPA-CERTIFICATION.md`, onderwijst stap voor stap, voert de echte practica uit en geeft feedback op je resultaten. Hetzelfde leerprogramma staat op de [MCPA-trajectpagina](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
+Gebruik de [AI-gerichte GitHub-startgids](../../certifications/mcpa/GETTING_STARTED.md) met Claude Code, Codex, ChatGPT, Cursor of een andere agent. Voer `$mcpa-certification` uit in Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) in Claude Code of vraag een andere host om `$mcpa-certification` te gebruiken. De skill maakt een blijvende route in `MCPA-CERTIFICATION.md`, onderwijst stap voor stap, voert de echte practica uit en geeft feedback op je resultaten. Hetzelfde leerprogramma staat op de [MCPA-trajectpagina](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
 
 Dit leerprogramma is onafhankelijk studiemateriaal op basis van openbare examendoelen. Het is niet verbonden aan de Agentic AI Foundation of de Linux Foundation, bevat geen echte examenvragen en kan geen voldoende garanderen.
 

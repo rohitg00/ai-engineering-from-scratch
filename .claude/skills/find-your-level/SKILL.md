@@ -21,8 +21,8 @@ where the challenge starts. Works with any agent.
 Skill names are portable, but invocation syntax belongs to the host. Render
 every suggested next action in the correct form:
 
-- Codex: `start-learning`, `learn`, `find-your-level`, and other `skill-name`
-  forms, or tell the learner to choose the skill from `/skills`.
+- Codex: `$start-learning`, `$learn`, `$find-your-level` (or pick one from
+  `/skills`), and other `$skill-name` forms.
 - Claude Code (standalone install, e.g. `npx skills add`): `/start-learning`,
   `/learn`, `/find-your-level`, and other `/skill-name` forms.
 - Claude Code (plugin install): `/ai-engineering-from-scratch:start-learning`,

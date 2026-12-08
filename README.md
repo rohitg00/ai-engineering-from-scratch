@@ -232,7 +232,7 @@ If Node.js, `npx`, and a skill-capable coding agent are already installed, your 
 npx skills add rohitg00/ai-engineering-from-scratch
 ```
 
-Choose the host and scope when the installer asks. Use `start-learning` in Codex, `/start-learning` in Claude Code, or ask your host to use the skill by name.
+Choose the host and scope when the installer asks. Use `$start-learning` in Codex (or choose it from `/skills`), `/start-learning` in Claude Code, or ask your host to use the skill by name.
 
 The skills are also published as a plugin marketplace (`.agents/plugins/marketplace.json`), so agents that support plugin marketplaces can install all of them in one step:
 
@@ -267,7 +267,7 @@ Invocation syntax belongs to the host, not to the portable `SKILL.md` format:
 
 | Host | Start the course | Start Model Context Protocol (MCP) | Start Agent Skills | Run a phase quiz |
 |---|---|---|---|---|
-| Codex | `start-learning`, or choose it from `/skills` | `learn-mcp`, or choose it from `/skills` | `learn-agent-skills`, or choose it from `/skills` | `check-understanding 13`, or choose it from `/skills` |
+| Codex | `$start-learning` (or choose it from `/skills`) | `$learn-mcp` (or choose it from `/skills`) | `$learn-agent-skills` (or choose it from `/skills`) | `$check-understanding 13` (or choose it from `/skills`) |
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | Other compatible hosts | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
@@ -276,7 +276,7 @@ saves a personalized study plan to `LEARNING.md`. From there, the `learn` skill
 teaches one lesson per session: concept, math, code, quiz. It streams lessons
 straight from this repo, and the `course-guide` skill jumps you to the exact
 lesson that covers anything you are stuck on. In Codex, invoke these skills with
-`learn` and `course-guide`; in Claude Code, use `/learn` and `/course-guide`, or
+`$learn` and `$course-guide` (or choose them from `/skills`); in Claude Code, use `/learn` and `/course-guide`, or
 `/ai-engineering-from-scratch:learn` and `/ai-engineering-from-scratch:course-guide`
 after a plugin install; in other compatible hosts, ask to use the skill by name.
 
@@ -1240,7 +1240,7 @@ diagnostic, capstone work, and a full-length original practice exam.
 
 Use the [AI-native GitHub onboarding guide](certifications/claude/GETTING_STARTED.md)
 with Claude Code, Codex, ChatGPT, Cursor, or another agent. Run
-`claude-certification` in Codex, `/claude-certification` in Claude Code, or
+`$claude-certification` in Codex (or choose it from `/skills`), `/claude-certification` in Claude Code, or
 `/ai-engineering-from-scratch:claude-certification` after a plugin install, or ask
 another host to use `claude-certification`. It chooses a track, creates a
 persistent route in `CLAUDE-CERTIFICATION.md`, teaches one step at a time, runs
@@ -1267,8 +1267,8 @@ the current wire shape, and the track adds a diagnostic, a capstone, and three f
 original practice exams whose question mix follows the published blueprint weights.
 
 Use the [AI-native GitHub onboarding guide](certifications/mcpa/GETTING_STARTED.md) with
-Claude Code, Codex, ChatGPT, Cursor, or another agent. Run `mcpa-certification` in Codex,
-`/mcpa-certification` in Claude Code, or
+Claude Code, Codex, ChatGPT, Cursor, or another agent. Run `$mcpa-certification` in Codex
+(or choose it from `/skills`), `/mcpa-certification` in Claude Code, or
 `/ai-engineering-from-scratch:mcpa-certification` after a plugin install, or ask
 another host to use `mcpa-certification`. It
 creates a persistent route in `MCPA-CERTIFICATION.md`, teaches one step at a time, runs

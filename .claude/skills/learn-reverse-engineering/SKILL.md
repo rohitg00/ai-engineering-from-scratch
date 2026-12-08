@@ -30,7 +30,7 @@ command syntax as universal.
 
 | Host | Start or resume |
 |---|---|
-| Codex | `learn-reverse-engineering`, or choose it from `/skills` |
+| Codex | `$learn-reverse-engineering` (or pick it from `/skills`) |
 | Claude Code | `/learn-reverse-engineering` |
 | Other compatible hosts | `Use learn-reverse-engineering to start or resume the Reverse Engineering path.` |
 
