@@ -34,7 +34,7 @@ body:
     attributes:
       label: Proposed stages
       description: Four to eight stages, one line each, each adding a distinct behavior.
-      value: |
+      placeholder: |
         1.
         2.
         3.

@@ -8,7 +8,7 @@ body:
       value: |
         The fastest path is the [form on the site](https://aiengineeringfromscratch.com/landscape#add). It opens a pull request for you in about two minutes.
         Use this issue only when you cannot open a pull request. Listing is free and separate from sponsorship.
-        Links must be plain: no affiliate, referral or tracking parameters. Open source tools need 2,500 or more GitHub stars. Closed source tools need a live product on their own domain and public documentation.
+        Links must be plain: no affiliate, referral or tracking parameters. Open source tools need 2,500 or more stars on their public repository. Closed source tools need a live product on their own domain and public documentation.
   - type: input
     id: name
     attributes:
@@ -152,6 +152,8 @@ body:
     attributes:
       label: Confirm
       options:
+        - label: I searched the open and closed issues and `landscape/entries/` for this tool.
+          required: true
         - label: I work on this tool, and I have the right to share its logo.
           required: true
         - label: I have read the [listing rules](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/landscape/README.md#listing-rules).

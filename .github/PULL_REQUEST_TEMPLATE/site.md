@@ -4,7 +4,8 @@
 
 ## Checks I ran
 
-- [ ] `node site/build.js && node --test site/test_*.js`
+- [ ] `node site/build.js && node site/build-projects.js --strict`, then `node --test site/test_*.js`
+- [ ] `build-agents.js`, `build-manuals.js` and `build-search.js` rewrite pages the tests read, so I ran them after the tests
 - [ ] The test for the page I changed, as `.github/workflows/curriculum.yml` runs it
 - [ ] I opened the changed pages locally at desktop and phone width
 

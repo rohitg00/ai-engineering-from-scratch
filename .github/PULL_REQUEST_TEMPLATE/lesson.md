@@ -10,7 +10,7 @@
 - [ ] The code runs as `docs/en.md` shows, and `python3 -m unittest discover -s code/tests` passes from the lesson folder (or the language's own runner)
 - [ ] `python3 scripts/run_lesson_tests.py --phase NN-phase-name`
 - [ ] `quiz.json` changed: `python3 scripts/check_quiz_bias.py --check` and `python3 scripts/debias_quizzes.py --check`
-- [ ] New lesson: `node site/build-cheatsheets.js --check` (the lesson needs a topic in `cheatsheets/topics.yaml`)
+- [ ] `node site/build-cheatsheets.js --check` and `node site/build-cheatsheets.js --check-quality` (a new lesson needs a topic in `cheatsheets/topics.yaml`)
 
 ## Checklist
 

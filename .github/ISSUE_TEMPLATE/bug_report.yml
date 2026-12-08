@@ -34,7 +34,7 @@ body:
     attributes:
       label: Steps to reproduce
       description: The exact commands you ran and the folder you ran them from, or the clicks on the page.
-      value: |
+      placeholder: |
         1.
         2.
         3.

@@ -43,7 +43,9 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: I read the [hard rules](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/SPONSORS.md#hard-rules). We offer cash or approved hardware only, with no service credits, equity or sponsor-written content.
+        - label: I searched the open and closed issues for an earlier enquiry from us.
+          required: true
+        - label: I read the [hard rules](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/SPONSORS.md#hard-rules). Any sponsorship I propose follows them.
           required: true
         - label: This issue holds no private billing or contract details.
           required: true

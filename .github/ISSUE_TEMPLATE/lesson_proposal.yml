@@ -63,7 +63,7 @@ body:
     attributes:
       label: Outline
       description: What the from-scratch build does, which library the lesson runs it through afterwards, and what the learner ships.
-      value: |
+      placeholder: |
         - Problem:
         - Build it from scratch:
         - Use it with:
