@@ -209,14 +209,14 @@ The revise function is a stand-in. With a real LLM it would be a second prompt: 
 
 ### Step 3: Rule-Based Rewards
 
-For verifiable tasks, replace the critic entirely. This checker grades arithmetic answers.
+For verifiable tasks, replace the critic entirely. This checker grades arithmetic answers. The prompt is input, so it is never passed to `eval()`: `safe_arithmetic()` in `code/main.py` walks the expression's syntax tree and accepts only numbers and arithmetic operators.
 
 ```python
 import re
 
 def reward_math(prompt: str, response: str) -> float:
     try:
-        expected = eval(prompt.replace("What is ", "").replace("?", "").strip())
+        expected = safe_arithmetic(prompt.replace("What is ", "").replace("?", "").strip())
     except Exception:
         return 0.0
     numbers = re.findall(r"-?\d+", response)

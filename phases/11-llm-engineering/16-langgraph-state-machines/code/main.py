@@ -22,6 +22,8 @@ Run:
 
 from __future__ import annotations
 
+import ast
+import operator
 import os
 from typing import Annotated, TypedDict
 
@@ -45,6 +47,43 @@ class State(TypedDict):
 # Tools ----------------------------------------------------------------------
 
 
+_ARITHMETIC_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+MAX_EXPONENT = 100
+MAX_MAGNITUDE = 1e100
+
+
+def safe_arithmetic(expression):
+    """Evaluate numbers, + - * / // % ** and parentheses without running code."""
+
+    def walk(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            value = node.value
+        elif isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC_OPS:
+            left, right = walk(node.left), walk(node.right)
+            if isinstance(node.op, ast.Pow) and abs(right) > MAX_EXPONENT:
+                raise ValueError(f"exponent {right} is larger than {MAX_EXPONENT}")
+            value = _ARITHMETIC_OPS[type(node.op)](left, right)
+        elif isinstance(node, ast.UnaryOp) and type(node.op) in _ARITHMETIC_OPS:
+            value = _ARITHMETIC_OPS[type(node.op)](walk(node.operand))
+        else:
+            raise ValueError(f"not allowed in arithmetic: {type(node).__name__}")
+        if isinstance(value, complex) or abs(value) > MAX_MAGNITUDE:
+            raise ValueError("result is out of range")
+        return value
+
+    return walk(ast.parse(expression.strip(), mode="eval").body)
+
+
 @tool
 def calculator(expression: str) -> str:
     """Evaluate a Python arithmetic expression like '2 + 2 * 3'. Returns the
@@ -53,7 +92,7 @@ def calculator(expression: str) -> str:
     if not set(expression) <= allowed:
         return "ERROR: only digits and + - * / ( ) are allowed"
     try:
-        return str(eval(expression, {"__builtins__": {}}, {}))
+        return str(safe_arithmetic(expression))
     except Exception as exc:
         return f"ERROR: {exc!r}"
 

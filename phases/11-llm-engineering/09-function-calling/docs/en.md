@@ -210,13 +210,15 @@ def register_tool(name, description, parameters, function):
 
 Build a calculator, weather lookup, web search simulator, file reader, and code runner.
 
+The calculator never calls `eval()`. The expression comes from the model, and `eval()` with empty `__builtins__` still runs any Python expression: `().__class__.__base__.__subclasses__()` needs no builtins, and `9**9**9**9` passes the character allowlist and never finishes. `safe_arithmetic()` in `code/function_calling.py` walks the expression's syntax tree instead and accepts only numbers, `+ - * / // % **` and parentheses, with limits on exponents and result size.
+
 ```python
 def calculator(expression, precision=2):
     allowed = set("0123456789+-*/.() ")
     if not all(c in allowed for c in expression):
         return {"error": True, "message": f"Invalid characters in expression: {expression}"}
     try:
-        result = eval(expression, {"__builtins__": {}}, {"math": math})
+        result = safe_arithmetic(expression)
         return {"result": round(float(result), precision), "expression": expression}
     except Exception as e:
         return {"error": True, "message": str(e)}
