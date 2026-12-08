@@ -109,6 +109,7 @@
           "title curiosity"
           "tagline curiosity"
           "attribution curiosity"
+          "proof curiosity"
           "actions curiosity"
           "install curiosity"
           "caption curiosity";
@@ -124,6 +125,7 @@
       }
       .manual-tagline { grid-area: tagline; }
       .manual-attribution { grid-area: attribution; }
+      .home-proof { grid-area: proof; }
       .masthead-cta { grid-area: actions; min-width: 0; }
       .masthead-install { grid-area: install; width: 100%; min-width: 0; }
       .masthead-install-caption { grid-area: caption; }
@@ -447,48 +449,296 @@
     .masthead-install .cmd-prompt { color: var(--ink-mute); user-select: none; }
     .masthead-install .cmd-skill { color: var(--blueprint); }
 
-    .masthead-install-agents {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 16px;
-      padding: 8px 14px 9px;
+    .home-proof {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
       border-top: 1px solid var(--rule-soft);
-      color: var(--ink-mute);
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      border-left: 1px solid var(--rule-soft);
     }
 
-    .agent-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .home-proof li {
+      min-width: 0;
+      border-right: 1px solid var(--rule-soft);
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    @media (min-width: 761px) {
+      .home-proof { grid-template-columns: repeat(8, auto); }
+    }
+
+    .proof-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      height: 100%;
+      padding: 8px 10px 9px;
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      transition:
+        transform var(--motion-press) var(--ease-out),
+        background-color var(--motion-feedback) ease;
+    }
+
+    .proof-pill strong {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--blueprint);
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    .agent-chip .glyph {
-      display: inline-block;
-      width: 13px;
-      height: 13px;
-      fill: currentColor;
-      color: var(--ink);
-      transition: transform var(--motion-feedback) var(--ease-out), color var(--motion-feedback) ease;
+    .proof-pill span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
     }
 
-    .masthead-install:hover .agent-chip .glyph { color: var(--blueprint); }
+    .proof-pill:active { transform: scale(0.97); }
+
+    .proof-pill:focus-visible {
+      outline: 2px solid var(--blueprint);
+      outline-offset: -2px;
+    }
+
+    .masthead-install-caption.home-agents { margin-top: 14px; }
+
+    .home-agents-line {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .home-agents-line a { color: var(--blueprint); white-space: nowrap; }
+    .home-agents-line strong { color: var(--ink); font-weight: 600; }
+
+    .home-agents-tiles {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 72px));
+      gap: 10px 8px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .home-agents .home-agent-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      text-align: center;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: normal;
+      transition:
+        transform var(--motion-press) var(--ease-out),
+        color var(--motion-feedback) ease;
+    }
+
+    .home-agent-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--rule-soft);
+      background: var(--bg-surface);
+      color: var(--ink);
+      transition:
+        background-color var(--motion-feedback) ease,
+        border-color var(--motion-feedback) ease,
+        color var(--motion-feedback) ease;
+    }
+
+    .home-agent-icon svg { display: block; fill: currentColor; }
+
+    .home-agents .home-agent-tile:active { transform: scale(0.97); }
+
+    .home-agents .home-agent-tile:focus-visible {
+      outline: 2px solid var(--blueprint);
+      outline-offset: 2px;
+    }
+
+    .home-sponsors {
+      padding-top: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .home-sponsors-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 14px;
+      margin-bottom: 18px;
+    }
+
+    .home-sponsors-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blueprint);
+    }
+
+    .home-sponsors-reach {
+      padding: 2px 8px;
+      border: 1px solid var(--rule-soft);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-sponsors-reach:empty { display: none; }
+
+    .home-sponsors-note {
+      flex-basis: 100%;
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .home-sponsors-note a { color: var(--blueprint); white-space: nowrap; }
+
+    .home-sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule-soft);
+      border-left: 1px solid var(--rule-soft);
+    }
+
+    @media (min-width: 761px) {
+      .home-sponsors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .home-sponsor-cell {
+      min-width: 0;
+      border-right: 1px solid var(--rule-soft);
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .home-sponsor-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      transition:
+        transform var(--motion-press) var(--ease-out),
+        background-color var(--motion-feedback) ease;
+    }
+
+    .home-sponsor-card:active { transform: scale(0.97); }
+
+    .home-sponsor-card:focus-visible {
+      outline: 2px solid var(--blueprint);
+      outline-offset: -2px;
+    }
+
+    .home-sponsor-logo {
+      display: flex;
+      align-items: center;
+      height: 40px;
+    }
+
+    .home-sponsor-logo img {
+      display: block;
+      width: auto;
+      height: 32px;
+      max-width: 100%;
+    }
+
+    .home-sponsor-logo .home-sponsor-logo-dark,
+    [data-theme="dark"] .home-sponsor-logo .home-sponsor-logo-light { display: none; }
+    [data-theme="dark"] .home-sponsor-logo .home-sponsor-logo-dark { display: block; }
+
+    .home-sponsor-name {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+    }
+
+    .home-sponsor-line {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .home-sponsor-tier {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 40px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blueprint);
+    }
+
+    .home-sponsor-price {
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .home-sponsor-card--open .home-sponsor-name { color: var(--ink-soft); }
+
+    .home-sponsor-card--cta {
+      background: var(--blueprint);
+      color: var(--bg);
+    }
+
+    .home-sponsor-card--cta .home-sponsor-tier,
+    .home-sponsor-card--cta .home-sponsor-line { color: var(--bg); }
+
+    @media (max-width: 480px) {
+      .home-sponsor-card { padding: 12px; }
+      .home-sponsor-tier { flex-direction: column; gap: 2px; }
+    }
 
     @media (hover: hover) and (pointer: fine) {
-      .masthead-install:hover .agent-chip:nth-child(1) .glyph { transform: rotate(-4deg) translateX(-1px) scale(1.04); }
-      .masthead-install:hover .agent-chip:nth-child(2) .glyph { transform: rotate(3deg) scale(1.04); }
-      .masthead-install:hover .agent-chip:nth-child(3) .glyph { transform: translateY(-1px) rotate(-3deg) scale(1.04); }
-      .masthead-install:hover .agent-chip:nth-child(4) .glyph { transform: rotate(4deg) translateX(1px) scale(1.03); }
+      .proof-pill:hover { background: var(--bg-surface); }
+      .home-agents .home-agent-tile:hover { color: var(--blueprint); }
+      .home-agents .home-agent-tile:hover .home-agent-icon {
+        border-color: var(--blueprint);
+        color: var(--blueprint);
+      }
+      .home-sponsor-card:hover { background: var(--bg-surface); }
+      .home-sponsor-card--cta:hover { background: var(--ink); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .masthead-install:hover .agent-chip .glyph { transform: none; }
+      .proof-pill,
+      .home-agents .home-agent-tile,
+      .home-sponsor-card { transition-property: background-color, color; }
+      .proof-pill:active,
+      .home-agents .home-agent-tile:active,
+      .home-sponsor-card:active { transform: none; }
     }
-
-    .masthead-install-caption a { color: var(--blueprint); white-space: nowrap; }
 
     .agent-tutor {
       padding: 56px 0;
@@ -2162,6 +2412,18 @@
       <h1 class="manual-title">AI Engineering<br>from Scratch</h1>
       <p class="manual-tagline reveal" dir="auto"><span id="mastheadLessonCount">Every published lesson</span>. <span id="mastheadPhaseCount">Every phase</span>. Every algorithm built from raw math before a single framework gets imported.</p>
       <p class="manual-attribution reveal" style="--stagger-delay: 40ms;">Maintained by Rohit Ghumare and contributors. Run on your own machine.</p>
+      <ul class="home-proof reveal" style="--stagger-delay: 60ms;" aria-label="The project in numbers">
+          <!-- GENERATED:HOME-PROOF:START -->
+          <li><a class="proof-pill" href="https://github.com/rohitg00/ai-engineering-from-scratch/stargazers" target="_blank" rel="noopener"><strong data-proof="stars">82,071</strong> <span>GitHub stars</span></a></li>
+          <li><a class="proof-pill" href="https://github.com/rohitg00/ai-engineering-from-scratch/forks" target="_blank" rel="noopener"><strong data-proof="forks">14,814</strong> <span>forks</span></a></li>
+          <li><a class="proof-pill" href="https://github.com/rohitg00/ai-engineering-from-scratch/graphs/contributors" target="_blank" rel="noopener"><strong data-proof="contributors">32</strong> <span>contributors</span></a></li>
+          <li><a class="proof-pill" href="catalog.html"><strong data-proof="lessons">542</strong> <span>lessons</span></a></li>
+          <li><a class="proof-pill" href="index.html#contents"><strong data-proof="phases">20</strong> <span>phases</span></a></li>
+          <li><a class="proof-pill" href="catalog.html"><strong data-proof="languages">5</strong> <span>code languages</span></a></li>
+          <li><a class="proof-pill" href="catalog.html"><strong data-proof="quiz-questions">2,362</strong> <span>quiz questions</span></a></li>
+          <li><a class="proof-pill" href="manuals.html"><strong data-proof="manuals">8</strong> <span>manuals</span></a></li>
+          <!-- GENERATED:HOME-PROOF:END -->
+      </ul>
       <div class="masthead-cta reveal" style="--stagger-delay: 80ms;">
         <a class="masthead-btn masthead-btn--primary" id="mastheadStart" href="lesson?path=phases/00-setup-and-tooling/01-dev-environment">
           <span id="mastheadStartLabel">Start the Course</span>
@@ -2221,14 +2483,72 @@
         </div>
         <pre id="installCmd">npx skills add rohitg00/ai-engineering-from-scratch
 <span class="cmd-prompt">&gt;</span> <span class="cmd-skill">Use start-learning to begin the course.</span></pre>
-        <div class="masthead-install-agents" aria-label="Works with any coding agent">
-          <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</span>
-          <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg>Cursor</span>
-          <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>Codex</span>
-          <span class="agent-chip">+ any SKILL.md agent</span>
         </div>
       </div>
-      <p class="masthead-install-caption reveal" style="--stagger-delay: 160ms;">Your agent becomes your tutor: placement quiz, personalized path, lessons taught interactively in your terminal. <a href="skills.html">How it works <span aria-hidden="true">→</span></a></p>
+      <div class="masthead-install-caption home-agents reveal" style="--stagger-delay: 160ms;">
+        <p class="home-agents-line"><strong>Everything here works with your AI agent too.</strong> Your agent becomes your tutor: placement quiz, personalized path, lessons taught interactively in your terminal. <a href="skills.html">See how <span aria-hidden="true">→</span></a></p>
+        <ul class="home-agents-tiles" aria-label="Agents that can teach the course">
+          <li><a class="home-agent-tile" href="skills.html#start" aria-label="Claude Code: install the course skills"><span class="home-agent-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="home-agent-name">Claude Code</span></a></li>
+          <li><a class="home-agent-tile" href="skills.html#start" aria-label="Codex: install the course skills"><span class="home-agent-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span class="home-agent-name">Codex</span></a></li>
+          <li><a class="home-agent-tile" href="skills.html#start" aria-label="Cursor: install the course skills"><span class="home-agent-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></span><span class="home-agent-name">Cursor</span></a></li>
+          <li><a class="home-agent-tile" href="skills.html" aria-label="Any SKILL.md agent: see every course skill"><span class="home-agent-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 4h20v16H2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m6 9 3.5 3L6 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/><path d="M11 15.2h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="home-agent-name">Any SKILL.md agent</span></a></li>
+          <li><a class="home-agent-tile" href="developer.html#mcp" aria-label="MCP clients: connect to the hosted MCP server"><span class="home-agent-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15.688 2.343a2.588 2.588 0 00-3.61 0l-9.626 9.44a.863.863 0 01-1.203 0 .823.823 0 010-1.18l9.626-9.44a4.313 4.313 0 016.016 0 4.116 4.116 0 011.204 3.54 4.3 4.3 0 013.609 1.18l.05.05a4.115 4.115 0 010 5.9l-8.706 8.537a.274.274 0 000 .393l1.788 1.754a.823.823 0 010 1.18.863.863 0 01-1.203 0l-1.788-1.753a1.92 1.92 0 010-2.754l8.706-8.538a2.47 2.47 0 000-3.54l-.05-.049a2.588 2.588 0 00-3.607-.003l-7.172 7.034-.002.002-.098.097a.863.863 0 01-1.204 0 .823.823 0 010-1.18l7.273-7.133a2.47 2.47 0 00-.003-3.537z"/><path d="M14.485 4.703a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a4.115 4.115 0 000 5.9 4.314 4.314 0 006.016 0l7.12-6.982a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a2.588 2.588 0 01-3.61 0 2.47 2.47 0 010-3.54l7.12-6.982z"/></svg></span><span class="home-agent-name">MCP clients</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="home-sponsors container" id="sponsored-by" aria-labelledby="homeSponsorsTitle">
+      <div class="home-sponsors-head">
+        <h2 class="home-sponsors-title" id="homeSponsorsTitle">Sponsored by</h2>
+        <span class="home-sponsors-reach" data-proof="stars">82,071 GitHub stars</span>
+        <p class="home-sponsors-note">Sponsors keep every lesson free. Sponsor logos never appear inside a lesson. <a href="sponsors.html">How sponsorship works <span aria-hidden="true">→</span></a></p>
+      </div>
+      <ul class="home-sponsors-grid">
+          <!-- GENERATED:HOME-SPONSORS:START -->
+            <li class="home-sponsor-cell">
+              <a class="home-sponsor-card" href="https://serpapi.com/ai-engineering-from-scratch" target="_blank" rel="sponsored noopener">
+                <span class="home-sponsor-logo"><img class="home-sponsor-logo-light" src="https://serpapi.com/assets/media_kit/logo-with-wordmark.svg" alt="" width="180" loading="lazy" decoding="async"><img class="home-sponsor-logo-dark" src="https://serpapi.com/assets/media_kit/logo-with-wordmark-white.svg" alt="" width="180" loading="lazy" decoding="async"></span>
+                <span class="home-sponsor-name">SerpApi</span>
+                <span class="home-sponsor-line">Web Search API for your AI apps. Available in Markdown and JSON for any integration.</span>
+              </a>
+            </li>
+            <li class="home-sponsor-cell">
+              <a class="home-sponsor-card home-sponsor-card--open" href="sponsors.html#tier-ladder">
+                <span class="home-sponsor-tier">Diamond / Title Partner<span class="home-sponsor-price">$10,000/mo</span></span>
+                <span class="home-sponsor-name">Your logo here</span>
+                <span class="home-sponsor-line">Sole title-partner placement in the README sponsor block and sponsor page. 12 months, max 1 partner.</span>
+              </a>
+            </li>
+            <li class="home-sponsor-cell">
+              <a class="home-sponsor-card home-sponsor-card--open" href="sponsors.html#tier-ladder">
+                <span class="home-sponsor-tier">Platinum<span class="home-sponsor-price">$5,000/mo</span></span>
+                <span class="home-sponsor-name">Your logo here</span>
+                <span class="home-sponsor-line">Hero logo above the fold. 12 months, max 1 partner.</span>
+              </a>
+            </li>
+            <li class="home-sponsor-cell">
+              <a class="home-sponsor-card home-sponsor-card--open" href="sponsors.html#tier-ladder">
+                <span class="home-sponsor-tier">Gold<span class="home-sponsor-price">$2,000/mo</span></span>
+                <span class="home-sponsor-name">Your logo here</span>
+                <span class="home-sponsor-line">Medium logo (max 200×60) in README. 6 months.</span>
+              </a>
+            </li>
+            <li class="home-sponsor-cell">
+              <a class="home-sponsor-card home-sponsor-card--open" href="sponsors.html#tier-ladder">
+                <span class="home-sponsor-tier">Silver<span class="home-sponsor-price">$750/mo</span></span>
+                <span class="home-sponsor-name">Your logo here</span>
+                <span class="home-sponsor-line">Small logo (max 120×40) in the README sponsor row. 6 months.</span>
+              </a>
+            </li>
+            <li class="home-sponsor-cell">
+              <a class="home-sponsor-card home-sponsor-card--cta" href="sponsors.html">
+                <span class="home-sponsor-tier">Open slots</span>
+                <span class="home-sponsor-name">Want one of these slots?</span>
+                <span class="home-sponsor-line">Become a sponsor <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          <!-- GENERATED:HOME-SPONSORS:END -->
+      </ul>
     </section>
 
     <section class="colophon container" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">
