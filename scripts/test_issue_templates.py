@@ -46,49 +46,67 @@ VALIDATIONS = {
 CHECKBOX_OPTION_KEYS = {"label", "required"}
 CONFIG_KEYS = {"blank_issues_enabled", "contact_links"}
 CONTACT_KEYS = {"name", "url", "about"}
-WAIVABLE = {"labels", "required_checkbox"}
+WAIVABLE = {"labels", "required_checkbox", "searched_checkbox"}
 WAIVERS = {
-    "free-credits.yml": {"labels"},
-    "free-credits-report.yml": {"labels", "required_checkbox"},
+    "free-credits.yml": {"labels", "searched_checkbox"},
+    "free-credits-report.yml": {"labels", "required_checkbox", "searched_checkbox"},
 }
+SEARCHED = re.compile(r"\bsearched\b", re.I)
 
 
 class YamlError(ValueError):
     pass
 
 
+def _quote_end(text: str, start: int) -> int:
+    quote = text[start]
+    index = start + 1
+    while index < len(text):
+        char = text[index]
+        if quote == '"' and char == "\\":
+            index += 2
+            continue
+        if char == quote:
+            if quote == "'" and text[index + 1 : index + 2] == "'":
+                index += 2
+                continue
+            return index + 1
+        index += 1
+    return -1
+
+
 def _strip_comment(text: str) -> str:
-    quote = ""
-    for index, char in enumerate(text):
-        if quote:
-            if char == quote:
-                quote = ""
-        elif char in "\"'" and (index == 0 or text[index - 1] in " [,"):
-            quote = char
-        elif char == "#" and (index == 0 or text[index - 1] == " "):
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if char in "\"'" and (index == 0 or text[index - 1] in " [,"):
+            end = _quote_end(text, index)
+            if end < 0:
+                return text
+            index = end
+            continue
+        if char == "#" and (index == 0 or text[index - 1] == " "):
             return text[:index].rstrip()
+        index += 1
     return text
 
 
 def _split_flow(inner: str, where: str) -> list[str]:
-    parts, current, quote = [], "", ""
-    for char in inner:
-        if quote:
-            current += char
-            if char == quote:
-                quote = ""
-        elif char in "\"'":
-            quote = char
-            current += char
-        elif char == ",":
-            parts.append(current.strip())
-            current = ""
-        else:
-            current += char
-    if quote:
-        raise YamlError(f"{where}: unclosed quote in a flow list")
-    if current.strip():
-        parts.append(current.strip())
+    parts, start, index = [], 0, 0
+    while index < len(inner):
+        char = inner[index]
+        if char in "\"'":
+            end = _quote_end(inner, index)
+            if end < 0:
+                raise YamlError(f"{where}: unclosed quote in a flow list")
+            index = end
+            continue
+        if char == ",":
+            parts.append(inner[start:index].strip())
+            start = index + 1
+        index += 1
+    if inner[start:].strip():
+        parts.append(inner[start:].strip())
     return parts
 
 
@@ -104,7 +122,10 @@ def scalar(text: str, where: str):
     if text.startswith("'"):
         if not text.endswith("'") or len(text) < 2:
             raise YamlError(f"{where}: unclosed single quote")
-        return text[1:-1].replace("''", "'")
+        inner = text[1:-1]
+        if "'" in inner.replace("''", ""):
+            raise YamlError(f"{where}: an apostrophe inside single quotes must be doubled")
+        return inner.replace("''", "'")
     if text.startswith("["):
         if not text.endswith("]"):
             raise YamlError(f"{where}: a flow list must end with ]")
@@ -401,6 +422,15 @@ class YamlSubset(unittest.TestCase):
         text = 'a: 1\nb: "x: y"\nc: [one, "two"]\nd:\n  - k: v\n    n: true\n  - plain\ne: |\n  line one\n\n  line two\nf: z # note\n'
         self.assertEqual(parse_yaml(text), {"a": 1, "b": "x: y", "c": ["one", "two"], "d": [{"k": "v", "n": True}, "plain"], "e": "line one\n\nline two\n", "f": "z"})
 
+    def test_quotes_and_comments_match_a_yaml_parser(self):
+        text = "a: 'it''s # here'\nb: 'it''s' # note\nc: \"say \\\"hi\\\" # x\"\ndescription: Report # note\ne: ['x''y', \"z\"]\nf: ''\ng: '#'\n"
+        self.assertEqual(parse_yaml(text), {"a": "it's # here", "b": "it's", "c": 'say "hi" # x', "description": "Report", "e": ["x'y", "z"], "f": "", "g": "#"})
+
+    def test_rejects_an_undoubled_apostrophe(self):
+        for text in ("a: 'it's'\n", "a: 'x' 'y'\n"):
+            with self.assertRaises(YamlError, msg=text):
+                parse_yaml(text)
+
     def test_list_at_key_indent(self):
         self.assertEqual(parse_yaml("body:\n- type: input\n  id: x\n"), {"body": [{"type": "input", "id": "x"}]})
 
@@ -448,15 +478,21 @@ class IssueForms(unittest.TestCase):
         names = [form["name"] for form in self.forms.values()]
         self.assertEqual(len(names), len(set(names)))
 
-    def test_every_form_has_a_title_labels_and_a_required_rule_checkbox(self):
+    def test_every_form_has_a_title_labels_and_required_checkboxes(self):
         for name, form in self.forms.items():
             waived = WAIVERS.get(name, set())
+            required = [option["label"] for element in form["body"] if element["type"] == "checkboxes" for option in element["attributes"]["options"] if option.get("required")]
             self.assertTrue(nonempty_string(form.get("title")), name)
             if "labels" not in waived:
                 self.assertTrue(form.get("labels"), name)
             if "required_checkbox" not in waived:
-                boxes = [option for element in form["body"] if element["type"] == "checkboxes" for option in element["attributes"]["options"]]
-                self.assertTrue(any(option.get("required") for option in boxes), name)
+                self.assertTrue(required, name)
+            if "searched_checkbox" not in waived:
+                self.assertTrue(any(SEARCHED.search(label) for label in required), f"{name}: needs a required 'I searched' checkbox")
+
+    def test_required_text_fields_start_empty(self):
+        prefilled = [f"{name}: {element.get('id')}" for name, form in self.forms.items() for element in form["body"] if element["type"] in ("input", "textarea") and (element.get("validations") or {}).get("required") and element["attributes"].get("value")]
+        self.assertEqual(prefilled, [])
 
     def test_waivers_name_known_rules(self):
         self.assertEqual(set().union(*WAIVERS.values()) - WAIVABLE, set())
