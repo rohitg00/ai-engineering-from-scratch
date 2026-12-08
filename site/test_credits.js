@@ -535,7 +535,8 @@ test('the suggest link opens an issue form whose fields match the listing data',
   const fields = Object.fromEntries(form.body.filter(item => item.id).map(item => [item.id, item]));
   const required = id => fields[id].validations && fields[id].validations.required === true;
   for (const id of ['name', 'provider', 'url', 'offer', 'eligibility', 'apply', 'access', 'category', 'checked_on']) assert.ok(required(id), id);
-  for (const id of ['deadline', 'report']) assert.ok(!required(id), id);
+  assert.ok(!required('deadline'));
+  assert.equal(fields.report, undefined);
   assert.equal(fields.url.attributes.label, 'Official program URL');
   assert.match(fields.url.attributes.description, /No referral, affiliate or tracking parameters/);
   assert.deepEqual(fields.access.attributes.options, Object.values(credits.ACCESS));
@@ -543,6 +544,34 @@ test('the suggest link opens an issue form whose fields match the listing data',
   assert.equal(fields.checks.type, 'checkboxes');
   assert.deepEqual(fields.checks.attributes.options.map(option => option.required), [true, true, true]);
   assert.deepEqual(fields.checks.attributes.options.map(option => option.label), ["The offer is on the provider's own page.", 'This is not a discount on a paid plan.', 'The URL is not a referral or affiliate link.']);
-  assert.match(fields.report.attributes.label, /wrong or outdated listing/);
-  assert.match(fields.report.attributes.description, /Which listing, what changed, and the source URL/);
+  assert.match(form.body[0].attributes.value, /issues\/new\?template=free-credits-report\.yml&title=Free\+credits\+fix%3A\+/);
+});
+
+test('a separate report form lets readers correct a listing without the new-program checks', () => {
+  const form = parseYaml(fs.readFileSync(path.join(__dirname, '..', '.github', 'ISSUE_TEMPLATE', 'free-credits-report.yml'), 'utf8'));
+  assert.equal(form.name, 'Free credits: report a listing problem');
+  assert.equal(form.title, 'Free credits fix: ');
+  assert.equal(form.labels, undefined);
+  const fields = Object.fromEntries(form.body.filter(item => item.id).map(item => [item.id, item]));
+  assert.deepEqual(Object.keys(fields), ['listing', 'problem', 'change', 'source', 'checked_on']);
+  for (const id of ['listing', 'problem', 'change', 'source']) assert.equal(fields[id].validations.required, true, id);
+  assert.equal(fields.checked_on.validations.required, false);
+  assert.ok(fields.problem.attributes.options.includes('The program has ended'));
+  assert.ok(form.body.every(item => item.type !== 'checkboxes'));
+  const page = built();
+  const report = 'https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=free-credits-report.yml&title=Free+credits+fix%3A+';
+  const html = page.files.get(credits.HTML_FILE);
+  assert.ok(html.includes(`<a class="cr-report" href="${report.replace('&', '&amp;')}" target="_blank" rel="noopener">Report a problem<span class="sr-only cr-sr"> on GitHub (opens in a new tab)</span></a>`));
+  assert.ok(html.includes(`Spotted a wrong or outdated listing? <a href="${report.replace('&', '&amp;')}" target="_blank" rel="noopener">Report a problem on GitHub</a>.`));
+  const markdown = page.files.get(credits.MARKDOWN_FILE);
+  assert.equal(markdown.split(`[Report a problem on GitHub](${report})`).length, 3);
+});
+
+test('the build syncs the menu total before any page hashes header.js', () => {
+  const source = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
+  const body = source.slice(source.indexOf('function build() {'));
+  const sync = body.indexOf('syncMenuTotal();');
+  assert.ok(sync > 0);
+  for (const writer of ['writeCompare(', 'writeHubs(', 'writeCheatsheets(', 'writeCredits(']) assert.ok(sync < body.indexOf(writer), writer);
+  assert.equal((source.match(/syncMenuTotal\(/g) || []).length, 1);
 });

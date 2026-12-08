@@ -127,9 +127,28 @@
   transform: scale(0.97);
 }
 
+.cr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.cr-report {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cr-suggest:hover {
     background-color: var(--bg-surface);
+  }
+
+  .cr-report:hover {
+    color: var(--ink);
   }
 }
 
@@ -261,6 +280,7 @@
 .cr-chip:focus-visible,
 .cr-sort select:focus-visible,
 .cr-suggest:focus-visible,
+.cr-report:focus-visible,
 .cr-toggle:focus-visible,
 .cr-apply:focus-visible {
   outline: 2px solid var(--blueprint);

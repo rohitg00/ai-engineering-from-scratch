@@ -2240,6 +2240,7 @@ function build() {
   writeBuildMeta();
   writeLangs();
   writeFigureManifest();
+  syncMenuTotal();
 
   const readme = fs.readFileSync(README_PATH, 'utf8');
   const roadmap = fs.readFileSync(ROADMAP_PATH, 'utf8');
@@ -2312,9 +2313,7 @@ function build() {
   hubs.interviewPages = interviews.pages;
   hubs.interviews = interviews;
   hubs.comparePages = comparisons.pages;
-  const credits = writeCredits({ siteDir: __dirname });
-  hubs.credits = credits.page;
-  syncMenuTotal(credits.view);
+  hubs.credits = writeCredits({ siteDir: __dirname }).page;
   console.log(`   wrote the free credits page with ${hubs.credits.count} programs`);
   fs.writeFileSync(path.join(__dirname, 'lesson-terms.json'), JSON.stringify({ lessons: hubs.lessonTerms, interviews: interviews.map.lessons, comparisons: comparisons.map.lessons }) + '\n', 'utf8');
   console.log(`   wrote ${interviews.questions.length} interview questions and ${interviews.scenarios.length} scenarios`);

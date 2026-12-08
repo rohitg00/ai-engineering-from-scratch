@@ -1255,7 +1255,7 @@ body.js-anim .toc-row.in-view {
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 10px;
   transform-origin: center;
 }

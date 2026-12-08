@@ -1,12 +1,12 @@
 name: "Free credits: suggest a program"
-description: Suggest a free credit program for the /free-credits directory, or report a listing that is wrong or out of date.
+description: Suggest a free credit program for the /free-credits directory.
 title: "Free credits: "
 body:
   - type: markdown
     attributes:
       value: |
         Every listing on [/free-credits](https://aiengineeringfromscratch.com/free-credits) is checked against the provider's own program page. Copy the offer and the rules in the page's own words.
-        To report a wrong or outdated listing, fill in the fields below with what the page says today and describe the change in the last box.
+        To report a listing that is wrong or out of date, use the [report form](https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=free-credits-report.yml&title=Free+credits+fix%3A+) instead.
   - type: input
     id: name
     attributes:
@@ -95,10 +95,3 @@ body:
           required: true
         - label: The URL is not a referral or affiliate link.
           required: true
-  - type: textarea
-    id: report
-    attributes:
-      label: Report a wrong or outdated listing
-      description: Optional. Which listing, what changed, and the source URL that shows it.
-    validations:
-      required: false

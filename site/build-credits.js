@@ -26,6 +26,8 @@ const TITLE = 'Free Credits for Startups and Open Source Builders';
 const HEADING = 'Free credits for builders';
 const DESCRIPTION = 'Free cloud, AI and developer tool credits for startups, open-source maintainers and researchers, each checked against the provider\'s own page.';
 const SUGGEST_URL = `${REPO}/issues/new?template=free-credits.yml&title=Free+credits%3A+`;
+const REPORT_URL = `${REPO}/issues/new?template=free-credits-report.yml&title=Free+credits+fix%3A+`;
+const REPORT_ASK = 'Spotted a wrong or outdated listing?';
 const DATA_URL = `${REPO}/blob/main/credits/programs.json`;
 const CONFIRM = 'Terms change often. Confirm the amount and the rules on the provider\'s page before you apply.';
 const DISCLOSURE = 'There are no affiliate or referral links on this page. Logos only identify each provider next to its own listing; a listing does not mean the provider endorses this site, or the reverse. Know a program that belongs here?';
@@ -332,7 +334,7 @@ function tableHtml(view) {
 function notesHtml() {
   return `<section class="cr-notes" aria-labelledby="about-this-list"><h2 id="about-this-list">About this list</h2><p>${CONFIRM}</p>`
     + `<ul>${METHOD.map(item => `<li>${item}</li>`).join('')}<li>${METHOD_DATA} <a href="${DATA_URL}" target="_blank" rel="noopener">credits/programs.json</a>.</li></ul>`
-    + `<p>${DISCLOSURE} <a href="${escapeHtml(SUGGEST_URL)}" target="_blank" rel="noopener">Suggest a program on GitHub</a>.</p></section>`;
+    + `<p>${DISCLOSURE} <a href="${escapeHtml(SUGGEST_URL)}" target="_blank" rel="noopener">Suggest a program on GitHub</a>. ${REPORT_ASK} <a href="${escapeHtml(REPORT_URL)}" target="_blank" rel="noopener">Report a problem on GitHub</a>.</p></section>`;
 }
 
 function footer() {
@@ -377,7 +379,8 @@ function pageHtml(data, { today, assets }) {
     + `<header class="cr-head"><h1>${HEADING}</h1><p class="cr-sub">${SUBTITLE}</p>`
     + `<div class="cr-hero"><div class="cr-stat"><p class="cr-total">${money(view.total)}</p><p class="cr-caption">${escapeHtml(captionText(view))}</p><p class="cr-basis">${escapeHtml(basisText(view))}</p></div>`
     + `<div class="cr-side"><ul class="cr-figures"><li><strong>${view.programs.length}</strong> programs</li><li><strong>${view.direct}</strong> apply directly</li><li>top offer <strong>${money(view.top)}</strong></li></ul>`
-    + `<a class="cr-suggest" href="${escapeHtml(SUGGEST_URL)}" target="_blank" rel="noopener">Suggest a program<span class="sr-only cr-sr"> on GitHub (opens in a new tab)</span></a></div></div></header>`
+    + `<div class="cr-actions"><a class="cr-suggest" href="${escapeHtml(SUGGEST_URL)}" target="_blank" rel="noopener">Suggest a program<span class="sr-only cr-sr"> on GitHub (opens in a new tab)</span></a>`
+    + `<a class="cr-report" href="${escapeHtml(REPORT_URL)}" target="_blank" rel="noopener">Report a problem<span class="sr-only cr-sr"> on GitHub (opens in a new tab)</span></a></div></div></div></header>`
     + toolsHtml(view)
     + tableHtml(view)
     + notesHtml()
@@ -454,7 +457,7 @@ function pageMarkdown(data, { today }) {
   const lines = [`${agentFrontMatter()}# ${HEADING}`, '', `Canonical page: ${CANONICAL}`, `Last checked: ${view.newest}`, '',
     SUBTITLE, '',
     `**${money(view.total)}** ${captionText(view)}. ${basisText(view)}.`, '',
-    `${view.programs.length} programs · ${view.direct} apply directly · top offer ${money(view.top)} · [Suggest a program on GitHub](${SUGGEST_URL})`, '',
+    `${view.programs.length} programs · ${view.direct} apply directly · top offer ${money(view.top)} · [Suggest a program on GitHub](${SUGGEST_URL}) · [Report a problem on GitHub](${REPORT_URL})`, '',
     '| Company | Offer | Access | Up to |', '| --- | --- | --- | --- |',
     ...view.programs.map(program => `| **${cell(program.provider)}** ${cell(program.name)} | ${cell(program.summary)} | ${cell(accessText(program))}${unconfirmed(program) ? ' (status not confirmed)' : ''} | ${valueText(program)} |`),
     '', '## Details'];
@@ -462,7 +465,7 @@ function pageMarkdown(data, { today }) {
   lines.push('', '## About this list', '', CONFIRM, '',
     ...METHOD.map(item => `- ${item}`),
     `- ${METHOD_DATA} [credits/programs.json](${DATA_URL}).`, '',
-    `${DISCLOSURE} [Suggest a program on GitHub](${SUGGEST_URL}).`);
+    `${DISCLOSURE} [Suggest a program on GitHub](${SUGGEST_URL}). ${REPORT_ASK} [Report a problem on GitHub](${REPORT_URL}).`);
   lines.push('', `[AI Engineering Landscape](${ORIGIN}/landscape) | [Course catalog](${ORIGIN}/catalog) | [Curriculum index](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }
@@ -486,7 +489,7 @@ function writeCredits(options = {}) {
   return built;
 }
 
-function syncMenuTotal(view, siteDir = __dirname) {
+function syncMenuTotal(view = arrange(loadCredits(), todayIso()), siteDir = __dirname) {
   const total = money(view.total);
   const file = path.join(siteDir, 'header.js');
   if (!fs.existsSync(file)) return total;

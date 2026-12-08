@@ -463,7 +463,7 @@ function writeMarkdown(file, { name, description, version }) {
 
 test('shared site asset families use the expected cache keys on every page', () => {
   const release = '20260822a';
-  const styleRelease = '20261207a';
+  const styleRelease = '20261208a';
   const navigationRelease = '20261207a';
   const narrationRelease = '20260829a';
   const homepageRelease = '20261114a';
