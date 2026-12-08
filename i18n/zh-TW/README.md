@@ -215,6 +215,7 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+安裝 Codex 外掛後，執行 `$ai-engineering-from-scratch:start-learning`。此外掛的其他技能使用相同的 `$ai-engineering-from-scratch:` 前綴。
 安裝 Claude Code 外掛後，執行 `/ai-engineering-from-scratch:start-learning`。此外掛的其他技能使用相同的 `/ai-engineering-from-scratch:` 前綴。
 
 <details>
@@ -234,11 +235,11 @@ python3 --version
 
 | 主機 | 開始課程 | 開始模型上下文協定（MCP）路線 | 開始 Agent Skills 路線 | 進行階段測驗 |
 |---|---|---|---|---|
-| Codex | 輸入 `$start-learning`，或在 `/skills` 中選擇 | 輸入 `$learn-mcp`，或在 `/skills` 中選擇 | 輸入 `$learn-agent-skills`，或在 `/skills` 中選擇 | 輸入 `$check-understanding 13`，或在 `/skills` 中選擇 |
+| Codex | 輸入 `$start-learning`; `$ai-engineering-from-scratch:start-learning`，或在 `/skills` 中選擇 | 輸入 `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp`，或在 `/skills` 中選擇 | 輸入 `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills`，或在 `/skills` 中選擇 | 輸入 `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13`，或在 `/skills` 中選擇 |
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | 其他相容主機 | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-入門測評有十道題，會根據你已掌握的知識推薦起始階段，並將個性化學習計劃保存到 `LEARNING.md`。之後，`learn` 技能每次帶你學一堂課：概念、數學、程式碼、測驗；`course-guide` 則幫你定位當前問題對應的具體課程。Codex 中輸入 `$learn` 或 `$course-guide`；Claude Code 中使用 `/learn` 或 `/course-guide` (`/ai-engineering-from-scratch:learn` 或 `/ai-engineering-from-scratch:course-guide`)；其他相容主機可直接要求使用相應技能。
+入門測評有十道題，會根據你已掌握的知識推薦起始階段，並將個性化學習計劃保存到 `LEARNING.md`。之後，`learn` 技能每次帶你學一堂課：概念、數學、程式碼、測驗；`course-guide` 則幫你定位當前問題對應的具體課程。Codex 中輸入 `$learn` (`$ai-engineering-from-scratch:learn`) 或 `$course-guide` (`$ai-engineering-from-scratch:course-guide`)；Claude Code 中使用 `/learn` 或 `/course-guide` (`/ai-engineering-from-scratch:learn` 或 `/ai-engineering-from-scratch:course-guide`)；其他相容主機可直接要求使用相應技能。
 
 只想學習 MCP？使用上表中對應主機的呼叫方式。它會創建 `MCP-LEARNING.md`，帶你沿著 17 堂課的路線學習無狀態請求、傳輸方式、雙向交互、安全、可靠性、註冊表治理和一致性證據。順序與檢查點見 [MCP 路線清單](../../learning-paths/model-context-protocol.json)。
 
@@ -1156,7 +1157,7 @@ flowchart TB
 
 [Claude 認證學院](../../certifications/claude/README.md)是一套免費、開源的備考課程，覆蓋四條官方認證路線：Associate Foundations、Developer Foundations、Architect Foundations 和 Architect Professional。每條路線都結合考試藍圖對應的課程、可執行實驗、診斷測驗、綜合專案，以及一套原創的完整模擬試卷。
 
-可在 Claude Code、Codex、ChatGPT、Cursor 或其他代理程式中使用 [GitHub 入門指南](../../certifications/claude/GETTING_STARTED.md)。在 Codex 中輸入 `$claude-certification`，在 Claude Code 中使用 `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`)，其他主機則可直接要求使用 `claude-certification` 技能。它會幫你選路線，在 `CLAUDE-CERTIFICATION.md` 中保存持續更新的學習計劃，逐步講解課程、執行真實實驗，並根據成果檔案給出反饋。你也可以在[認證課程網站](https://aiengineeringfromscratch.com/certifications.html)學習同一套內容。
+可在 Claude Code、Codex、ChatGPT、Cursor 或其他代理程式中使用 [GitHub 入門指南](../../certifications/claude/GETTING_STARTED.md)。在 Codex 中輸入 `$claude-certification` (`$ai-engineering-from-scratch:claude-certification`)，在 Claude Code 中使用 `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`)，其他主機則可直接要求使用 `claude-certification` 技能。它會幫你選路線，在 `CLAUDE-CERTIFICATION.md` 中保存持續更新的學習計劃，逐步講解課程、執行真實實驗，並根據成果檔案給出反饋。你也可以在[認證課程網站](https://aiengineeringfromscratch.com/certifications.html)學習同一套內容。
 
 這是一套依據公開考試目標編寫的獨立學習資料，與 Anthropic 沒有關聯；它不復現真實考試題目，也不能保證通過考試。
 
@@ -1167,7 +1168,7 @@ flowchart TB
 
 [MCPA 認證課程](../../certifications/mcpa/README.md)是針對 Agentic AI Foundation 的 Model Context Protocol Associate 考試編寫的免費開源備考資料，該考試通過 Linux Foundation Training 提供。34 堂課覆蓋五個考試領域，並圍繞 2026-07-28 版無狀態協定展開：以每次請求的 `_meta` 和 `server/discover` 替代舊握手、多輪請求、訂閱、快取、tasks 與 MCP Apps 擴展、OAuth 授權，以及註冊表和 SDK 分層。每堂課都附有可執行的標準函式庫實驗，檢查執行記錄是否符合當前協定格式；整條路線還包含診斷測驗、綜合專案和三套按公開藍圖權重編排的原創完整模擬試卷。
 
-可在 Claude Code、Codex、ChatGPT、Cursor 或其他代理程式中使用 [GitHub 入門指南](../../certifications/mcpa/GETTING_STARTED.md)。在 Codex 中輸入 `$mcpa-certification`，在 Claude Code 中使用 `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`)，其他主機則可直接要求使用 `mcpa-certification` 技能。它會在 `MCPA-CERTIFICATION.md` 中保存學習路線，逐步講解、執行實驗，並根據成果給出反饋。[MCPA 網站路線](https://aiengineeringfromscratch.com/certification?id=mcpa-f)也提供相同課程。
+可在 Claude Code、Codex、ChatGPT、Cursor 或其他代理程式中使用 [GitHub 入門指南](../../certifications/mcpa/GETTING_STARTED.md)。在 Codex 中輸入 `$mcpa-certification` (`$ai-engineering-from-scratch:mcpa-certification`)，在 Claude Code 中使用 `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`)，其他主機則可直接要求使用 `mcpa-certification` 技能。它會在 `MCPA-CERTIFICATION.md` 中保存學習路線，逐步講解、執行實驗，並根據成果給出反饋。[MCPA 網站路線](https://aiengineeringfromscratch.com/certification?id=mcpa-f)也提供相同課程。
 
 這是一套依據公開考試目標編寫的獨立資料，與 Agentic AI Foundation 或 Linux Foundation 沒有關聯；它不復現真實考試題目，也不能保證通過考試。
 

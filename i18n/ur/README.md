@@ -215,6 +215,7 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+Codex پلگ اِن انسٹال کرنے کے بعد `$ai-engineering-from-scratch:start-learning` چلائیں۔ پلگ اِن کی دیگر مہارتیں بھی وہی `$ai-engineering-from-scratch:` سابقہ استعمال کرتی ہیں۔
 Claude Code پلگ اِن انسٹال کرنے کے بعد `/ai-engineering-from-scratch:start-learning` چلائیں۔ پلگ اِن کی دیگر مہارتیں بھی وہی `/ai-engineering-from-scratch:` سابقہ استعمال کرتی ہیں۔
 
 <details>
@@ -234,11 +235,11 @@ python3 --version
 
 | ہوسٹ | کورس شروع کریں | Model Context Protocol (MCP) شروع کریں | Agent Skills شروع کریں | مرحلے کا امتحان دیں |
 |---|---|---|---|---|
-| Codex | `$start-learning`، یا یہاں سے منتخب کریں: `/skills` | `$learn-mcp`، یا یہاں سے منتخب کریں: `/skills` | `$learn-agent-skills`، یا یہاں سے منتخب کریں: `/skills` | `$check-understanding 13`، یا یہاں سے منتخب کریں: `/skills` |
+| Codex | `$start-learning`; `$ai-engineering-from-scratch:start-learning`، یا یہاں سے منتخب کریں: `/skills` | `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp`، یا یہاں سے منتخب کریں: `/skills` | `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills`، یا یہاں سے منتخب کریں: `/skills` | `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13`، یا یہاں سے منتخب کریں: `/skills` |
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | دوسرے موافق ہوسٹ | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-دس سوالوں کا سطح جانچنے والا امتحان آپ کے موجودہ علم کو مناسب ابتدائی مرحلے سے ملاتا ہے اور `LEARNING.md` میں ذاتی مطالعے کا منصوبہ محفوظ کرتا ہے۔ اس کے بعد `learn` اسکل ہر سیشن میں ایک سبق پڑھاتی ہے: تصور، ریاضی، کوڈ، سوالات۔ یہ اسباق براہ راست اس ریپوزٹری سے لیتی ہے، اور `course-guide` اسکل آپ کو اس مخصوص سبق تک پہنچاتی ہے جس میں آپ کی مشکل کا حل ہے۔ Codex میں `$learn` اور `$course-guide`؛ Claude Code میں `/learn` اور `/course-guide` (`/ai-engineering-from-scratch:learn` اور `/ai-engineering-from-scratch:course-guide`) استعمال کریں؛ دوسرے موافق ہوسٹ میں اسکل کا نام لے کر اسے استعمال کرنے کو کہیں۔
+دس سوالوں کا سطح جانچنے والا امتحان آپ کے موجودہ علم کو مناسب ابتدائی مرحلے سے ملاتا ہے اور `LEARNING.md` میں ذاتی مطالعے کا منصوبہ محفوظ کرتا ہے۔ اس کے بعد `learn` اسکل ہر سیشن میں ایک سبق پڑھاتی ہے: تصور، ریاضی، کوڈ، سوالات۔ یہ اسباق براہ راست اس ریپوزٹری سے لیتی ہے، اور `course-guide` اسکل آپ کو اس مخصوص سبق تک پہنچاتی ہے جس میں آپ کی مشکل کا حل ہے۔ Codex میں `$learn` (`$ai-engineering-from-scratch:learn`) اور `$course-guide` (`$ai-engineering-from-scratch:course-guide`)؛ Claude Code میں `/learn` اور `/course-guide` (`/ai-engineering-from-scratch:learn` اور `/ai-engineering-from-scratch:course-guide`) استعمال کریں؛ دوسرے موافق ہوسٹ میں اسکل کا نام لے کر اسے استعمال کرنے کو کہیں۔
 
 صرف Model Context Protocol (MCP) سیکھنا چاہتے ہیں؟ اپنے ہوسٹ کے لیے MCP بلانے کا طریقہ استعمال کریں۔ یہ `MCP-LEARNING.md` بناتا ہے اور بے حالت درخواستوں، ٹرانسپورٹ، دو طرفہ کام، سلامتی، قابل اعتمادی، رجسٹری کے انتظام اور مطابقت کے ثبوت پر مشتمل 17 اسباق کا ایک راستہ اپناتا ہے۔ درست ترتیب اور چیک پوائنٹ [Model Context Protocol (MCP) مینی فیسٹ](../../learning-paths/model-context-protocol.json) میں ہیں۔
 
@@ -1156,7 +1157,7 @@ flowchart TB
 
 [Claude Certification Academy](../../certifications/claude/README.md) Claude کی چاروں سرکاری سرٹیفیکیشن راہوں کے لیے مفت، اوپن سورس تیاری کا پروگرام ہے: Associate Foundations، Developer Foundations، Architect Foundations اور Architect Professional۔ ہر راستے میں امتحانی خاکے کے مطابق اسباق، قابل اجرا مشقیں، تشخیصی امتحان، آخری منصوبہ اور مکمل طوالت کا اصل مشقی امتحان شامل ہیں۔
 
-Claude Code، Codex، ChatGPT، Cursor یا دوسرے ایجنٹ کے ساتھ [AI کے ساتھ GitHub پر آغاز کی رہنمائی](../../certifications/claude/GETTING_STARTED.md) استعمال کریں۔ Codex میں `$claude-certification`، Claude Code میں `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) چلائیں، یا دوسرے ہوسٹ سے `claude-certification` استعمال کرنے کو کہیں۔ یہ راستہ چنتا ہے، `CLAUDE-CERTIFICATION.md` میں مستقل روٹ بناتا ہے، ایک وقت میں ایک قدم سکھاتا ہے، حقیقی مشقیں چلاتا ہے اور تیار کردہ چیزوں پر رائے دیتا ہے۔ یہی نصاب [سرٹیفیکیشن ویب سائٹ](https://aiengineeringfromscratch.com/certifications.html) پر بھی دستیاب ہے۔
+Claude Code، Codex، ChatGPT، Cursor یا دوسرے ایجنٹ کے ساتھ [AI کے ساتھ GitHub پر آغاز کی رہنمائی](../../certifications/claude/GETTING_STARTED.md) استعمال کریں۔ Codex میں `$claude-certification` (`$ai-engineering-from-scratch:claude-certification`)، Claude Code میں `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) چلائیں، یا دوسرے ہوسٹ سے `claude-certification` استعمال کرنے کو کہیں۔ یہ راستہ چنتا ہے، `CLAUDE-CERTIFICATION.md` میں مستقل روٹ بناتا ہے، ایک وقت میں ایک قدم سکھاتا ہے، حقیقی مشقیں چلاتا ہے اور تیار کردہ چیزوں پر رائے دیتا ہے۔ یہی نصاب [سرٹیفیکیشن ویب سائٹ](https://aiengineeringfromscratch.com/certifications.html) پر بھی دستیاب ہے۔
 
 یہ اکیڈمی عام دستیاب امتحانی مقاصد پر مبنی آزاد مطالعاتی مواد ہے۔ یہ Anthropic سے وابستہ نہیں، اصل جاری امتحان کے سوالات نقل نہیں کرتی اور کامیابی کی ضمانت نہیں دیتی۔
 
@@ -1167,7 +1168,7 @@ Claude Code، Codex، ChatGPT، Cursor یا دوسرے ایجنٹ کے ساتھ 
 
 [MCPA سرٹیفیکیشن نصاب](../../certifications/mcpa/README.md) Agentic AI Foundation کے Model Context Protocol Associate امتحان کی مفت، اوپن سورس تیاری ہے، جو Linux Foundation Training کے ذریعے پیش ہوتا ہے۔ اس کے 34 اسباق امتحان کے پانچ شعبوں میں بے حالت 2026-07-28 پروٹوکول سکھاتے ہیں: پرانے ہینڈ شیک کی جگہ ہر درخواست کا `_meta` اور `server/discover`، کئی چکروں والی درخواستیں، سبسکرپشن، کیشنگ، tasks اور MCP Apps ایکسٹینشن، OAuth اجازت دہی، اور رجسٹری و SDK کی سطحیں۔ ہر سبق میں معیاری لائبریری سے قابل اجرا مشق ہے جس کا ریکارڈ موجودہ مواصلاتی شکل کے مطابق جانچا جاتا ہے۔ راستے میں تشخیصی امتحان، آخری منصوبہ اور مکمل طوالت کے تین اصل مشقی امتحان بھی ہیں، جن میں سوالات کا تناسب شائع شدہ خاکے کے وزنوں کے مطابق ہے۔
 
-Claude Code، Codex، ChatGPT، Cursor یا دوسرے ایجنٹ کے ساتھ [AI کے ساتھ GitHub پر آغاز کی رہنمائی](../../certifications/mcpa/GETTING_STARTED.md) استعمال کریں۔ Codex میں `$mcpa-certification`، Claude Code میں `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) چلائیں، یا دوسرے ہوسٹ سے `mcpa-certification` استعمال کرنے کو کہیں۔ یہ `MCPA-CERTIFICATION.md` میں مستقل روٹ بناتا ہے، ایک وقت میں ایک قدم سکھاتا ہے، حقیقی مشقیں چلاتا ہے اور تیار کردہ چیزوں پر رائے دیتا ہے۔ یہی نصاب [MCPA راستے کے صفحے](https://aiengineeringfromscratch.com/certification?id=mcpa-f) پر دستیاب ہے۔
+Claude Code، Codex، ChatGPT، Cursor یا دوسرے ایجنٹ کے ساتھ [AI کے ساتھ GitHub پر آغاز کی رہنمائی](../../certifications/mcpa/GETTING_STARTED.md) استعمال کریں۔ Codex میں `$mcpa-certification` (`$ai-engineering-from-scratch:mcpa-certification`)، Claude Code میں `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) چلائیں، یا دوسرے ہوسٹ سے `mcpa-certification` استعمال کرنے کو کہیں۔ یہ `MCPA-CERTIFICATION.md` میں مستقل روٹ بناتا ہے، ایک وقت میں ایک قدم سکھاتا ہے، حقیقی مشقیں چلاتا ہے اور تیار کردہ چیزوں پر رائے دیتا ہے۔ یہی نصاب [MCPA راستے کے صفحے](https://aiengineeringfromscratch.com/certification?id=mcpa-f) پر دستیاب ہے۔
 
 یہ نصاب عام دستیاب امتحانی مقاصد پر مبنی آزاد مطالعاتی مواد ہے۔ یہ Agentic AI Foundation یا Linux Foundation سے وابستہ نہیں، اصل جاری امتحان کے سوالات نقل نہیں کرتا اور کامیابی کی ضمانت نہیں دیتا۔
 

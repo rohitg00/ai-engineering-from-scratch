@@ -30,9 +30,11 @@ command syntax as universal.
 
 | Host | Start or resume |
 |---|---|
-| Codex | `$learn-reverse-engineering` (or pick it from `/skills`) |
-| Claude Code | `/learn-reverse-engineering` |
+| Codex | `$learn-reverse-engineering` (standalone); `$ai-engineering-from-scratch:learn-reverse-engineering` (plugin); or pick it from `/skills` |
+| Claude Code | `/learn-reverse-engineering`; `/ai-engineering-from-scratch:learn-reverse-engineering` |
 | Other compatible hosts | `Use learn-reverse-engineering to start or resume the Reverse Engineering path.` |
+
+Prefer natural-language handoffs when you cannot tell whether Claude Code is using a standalone or plugin install.
 
 ## Sources
 

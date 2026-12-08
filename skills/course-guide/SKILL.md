@@ -23,8 +23,13 @@ lives and which command to run next. Works with any agent.
 Skill names are portable, but invocation syntax belongs to the host. Render
 every recommended next action in the correct form:
 
-- Codex: `$learn`, `$start-learning`, `$course-guide` (or pick one from
-  `/skills`), and other `$skill-name` forms.
+- Codex (standalone install, e.g. `npx skills add`): `$learn`,
+  `$start-learning`, `$course-guide` (or pick one from `/skills`), and other
+  `$skill-name` forms.
+- Codex (plugin/marketplace install): `$ai-engineering-from-scratch:learn`,
+  `$ai-engineering-from-scratch:start-learning`,
+  `$ai-engineering-from-scratch:course-guide`, and other
+  `$ai-engineering-from-scratch:skill-name` forms.
 - Claude Code (standalone install, e.g. `npx skills add`): `/learn`,
   `/start-learning`, `/course-guide`, and other `/skill-name` forms.
 - Claude Code (plugin install): `/ai-engineering-from-scratch:learn`,
@@ -36,7 +41,7 @@ every recommended next action in the correct form:
 
 Never present a slash command as universal syntax. If the host is unknown,
 use natural language. Prefer natural-language handoffs when you cannot tell
-whether Claude Code is using a standalone or plugin install.
+whether the host is using a standalone or plugin install.
 
 ## Routing table
 
@@ -140,8 +145,10 @@ selected skill with the host invocation contract above.
 Use `learn-agent-skills` for the focused Agent Skills route and its
 `AGENT-SKILLS-LEARNING.md` state.
 Use `learn-mcp` for the focused MCP route and its
-`MCP-LEARNING.md` state. Use the host invocation recorded in the
-manifest.
+`MCP-LEARNING.md` state. Render the next action with that manifest's host
+invocation: `$learn-mcp` or `$ai-engineering-from-scratch:learn-mcp` in
+Codex; `/learn-mcp` or `/ai-engineering-from-scratch:learn-mcp` in Claude
+Code.
 Use `claude-certification` for a certification route, lab, diagnostic, mock,
 or remediation session.
 Use `interview-prep` for interview practice and its `INTERVIEW-LEARNING.md`

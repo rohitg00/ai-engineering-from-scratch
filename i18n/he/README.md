@@ -215,6 +215,7 @@ claude plugin marketplace add rohitg00/ai-engineering-from-scratch
 claude plugin install ai-engineering-from-scratch@ai-engineering-from-scratch
 ```
 
+אחרי התקנת תוסף Codex, הריצו `$ai-engineering-from-scratch:start-learning`. שאר מיומנויות התוסף משתמשות באותה קידומת `$ai-engineering-from-scratch:`.
 אחרי התקנת תוסף Claude Code, הריצו `/ai-engineering-from-scratch:start-learning`. שאר מיומנויות התוסף משתמשות באותה קידומת `/ai-engineering-from-scratch:`.
 
 <details>
@@ -234,11 +235,11 @@ python3 --version
 
 | יישום מארח | התחילו את הקורס | התחילו ללמוד Model Context Protocol (MCP) | התחילו ללמוד Agent Skills | הפעילו בוחן לשלב |
 |---|---|---|---|---|
-| Codex | `$start-learning`, או בחרו אותה מתוך `/skills` | `$learn-mcp`, או בחרו אותה מתוך `/skills` | `$learn-agent-skills`, או בחרו אותה מתוך `/skills` | `$check-understanding 13`, או בחרו אותה מתוך `/skills` |
+| Codex | `$start-learning`; `$ai-engineering-from-scratch:start-learning`, או בחרו אותה מתוך `/skills` | `$learn-mcp`; `$ai-engineering-from-scratch:learn-mcp`, או בחרו אותה מתוך `/skills` | `$learn-agent-skills`; `$ai-engineering-from-scratch:learn-agent-skills`, או בחרו אותה מתוך `/skills` | `$check-understanding 13`; `$ai-engineering-from-scratch:check-understanding 13`, או בחרו אותה מתוך `/skills` |
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | יישומים מארחים תואמים אחרים | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-מבחן מיקום בן עשר שאלות ממפה את הידע שלכם לשלב התחלה ושומר תוכנית לימוד אישית בקובץ `LEARNING.md`. משם, המיומנות `learn` מלמדת שיעור אחד בכל מפגש: מושג, מתמטיקה, קוד ובוחן. היא טוענת שיעורים ישירות מהמאגר, והמיומנות `course-guide` מפנה לשיעור המדויק שעונה על הקושי שלכם. ב-Codex הפעילו באמצעות `$learn` ו-`$course-guide`; ב-Claude Code השתמשו ב-`/learn` וב-`/course-guide` (`/ai-engineering-from-scratch:learn` וב-`/ai-engineering-from-scratch:course-guide`); ביישומים מארחים תואמים אחרים בקשו להשתמש במיומנות בשמה.
+מבחן מיקום בן עשר שאלות ממפה את הידע שלכם לשלב התחלה ושומר תוכנית לימוד אישית בקובץ `LEARNING.md`. משם, המיומנות `learn` מלמדת שיעור אחד בכל מפגש: מושג, מתמטיקה, קוד ובוחן. היא טוענת שיעורים ישירות מהמאגר, והמיומנות `course-guide` מפנה לשיעור המדויק שעונה על הקושי שלכם. ב-Codex הפעילו באמצעות `$learn` (`$ai-engineering-from-scratch:learn`) ו-`$course-guide` (`$ai-engineering-from-scratch:course-guide`); ב-Claude Code השתמשו ב-`/learn` וב-`/course-guide` (`/ai-engineering-from-scratch:learn` וב-`/ai-engineering-from-scratch:course-guide`); ביישומים מארחים תואמים אחרים בקשו להשתמש במיומנות בשמה.
 
 רוצים ללמוד רק Model Context Protocol (MCP)? השתמשו בהפעלת MCP המתאימה ליישום המארח שלכם. היא יוצרת `MCP-LEARNING.md` ועוקבת אחרי מסלול אחד בן 17 שיעורים על בקשות חסרות מצב, תעבורה, עבודה דו-כיוונית, אבטחה, אמינות, ממשל רישום וראיות לתאימות לפרוטוקול. הסדר המדויק ונקודות הבדיקה נמצאים ב[מניפסט Model Context Protocol (MCP)](../../learning-paths/model-context-protocol.json).
 
@@ -1156,7 +1157,7 @@ flowchart TB
 
 [האקדמיה להסמכת Claude](../../certifications/claude/README.md) היא תוכנית הכנה חינמית בקוד פתוח לכל ארבעת מסלולי ההסמכה הרשמיים: Associate Foundations, Developer Foundations, Architect Foundations ו-Architect Professional. כל מסלול משלב שיעורים הממופים לתוכנית הבחינה, מעבדות שניתן להריץ, מבחן אבחון, פרויקט מסכם ובחינת תרגול מקורית באורך מלא.
 
-השתמשו ב[מדריך ההתחלה ב-GitHub בעזרת AI](../../certifications/claude/GETTING_STARTED.md) עם Claude Code, Codex, ChatGPT, Cursor או סוכן אחר. הפעילו `$claude-certification` ב-Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) ב-Claude Code, או בקשו מיישום מארח אחר להשתמש ב-`claude-certification`. המיומנות בוחרת מסלול, יוצרת מסלול מתמשך בקובץ `CLAUDE-CERTIFICATION.md`, מלמדת צעד אחד בכל פעם, מריצה את המעבדות האמיתיות ונותנת משוב המבוסס על תוצרים. אותה תוכנית זמינה גם ב[אתר ההסמכות](https://aiengineeringfromscratch.com/certifications.html).
+השתמשו ב[מדריך ההתחלה ב-GitHub בעזרת AI](../../certifications/claude/GETTING_STARTED.md) עם Claude Code, Codex, ChatGPT, Cursor או סוכן אחר. הפעילו `$claude-certification` (`$ai-engineering-from-scratch:claude-certification`) ב-Codex, `/claude-certification` (`/ai-engineering-from-scratch:claude-certification`) ב-Claude Code, או בקשו מיישום מארח אחר להשתמש ב-`claude-certification`. המיומנות בוחרת מסלול, יוצרת מסלול מתמשך בקובץ `CLAUDE-CERTIFICATION.md`, מלמדת צעד אחד בכל פעם, מריצה את המעבדות האמיתיות ונותנת משוב המבוסס על תוצרים. אותה תוכנית זמינה גם ב[אתר ההסמכות](https://aiengineeringfromscratch.com/certifications.html).
 
 האקדמיה היא חומר לימוד עצמאי המבוסס על מטרות בחינה ציבוריות. היא אינה קשורה ל-Anthropic, אינה משחזרת שאלות בחינה אמיתיות ואינה יכולה להבטיח ציון עובר.
 
@@ -1167,7 +1168,7 @@ flowchart TB
 
 [תוכנית ההכנה להסמכת MCPA](../../certifications/mcpa/README.md) היא תוכנית חינמית בקוד פתוח לבחינת Model Context Protocol Associate של Agentic AI Foundation, המוצעת באמצעות Linux Foundation Training. 34 השיעורים מלמדים את הפרוטוקול חסר המצב מ-2026-07-28 בחמשת תחומי הבחינה: `_meta` לכל בקשה ו-`server/discover` במקום לחיצת היד הישנה, בקשות מרובות סבבים, מינויים, מטמון, הרחבות Tasks ו-MCP Apps, הרשאת OAuth ושכבות הרישום וה-SDK. כל שיעור כולל מעבדה שניתנת להרצה בעזרת הספרייה הסטנדרטית בלבד, ותמליל ההרצה שלה נבדק מול מבנה ההודעות העדכני. המסלול מוסיף מבחן אבחון, פרויקט מסכם ושלוש בחינות תרגול מקוריות באורך מלא, עם תמהיל שאלות לפי המשקלים בתוכנית הבחינה שפורסמה.
 
-השתמשו ב[מדריך ההתחלה ב-GitHub בעזרת AI](../../certifications/mcpa/GETTING_STARTED.md) עם Claude Code, Codex, ChatGPT, Cursor או סוכן אחר. הפעילו `$mcpa-certification` ב-Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) ב-Claude Code, או בקשו מיישום מארח אחר להשתמש ב-`mcpa-certification`. המיומנות יוצרת מסלול מתמשך בקובץ `MCPA-CERTIFICATION.md`, מלמדת צעד אחד בכל פעם, מריצה את המעבדות האמיתיות ונותנת משוב המבוסס על תוצרים. אותה תוכנית זמינה ב[עמוד מסלול MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
+השתמשו ב[מדריך ההתחלה ב-GitHub בעזרת AI](../../certifications/mcpa/GETTING_STARTED.md) עם Claude Code, Codex, ChatGPT, Cursor או סוכן אחר. הפעילו `$mcpa-certification` (`$ai-engineering-from-scratch:mcpa-certification`) ב-Codex, `/mcpa-certification` (`/ai-engineering-from-scratch:mcpa-certification`) ב-Claude Code, או בקשו מיישום מארח אחר להשתמש ב-`mcpa-certification`. המיומנות יוצרת מסלול מתמשך בקובץ `MCPA-CERTIFICATION.md`, מלמדת צעד אחד בכל פעם, מריצה את המעבדות האמיתיות ונותנת משוב המבוסס על תוצרים. אותה תוכנית זמינה ב[עמוד מסלול MCPA](https://aiengineeringfromscratch.com/certification?id=mcpa-f).
 
 תוכנית הלימודים היא חומר עצמאי המבוסס על מטרות בחינה ציבוריות. היא אינה קשורה ל-Agentic AI Foundation או ל-Linux Foundation, אינה משחזרת שאלות בחינה אמיתיות ואינה יכולה להבטיח ציון עובר.
 

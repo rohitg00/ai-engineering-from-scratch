@@ -22,8 +22,13 @@ answer, and run things — never just scroll. Works with any agent.
 Skill names are portable, but invocation syntax belongs to the host. Render
 every suggested next action in the correct form:
 
-- Codex: `$learn`, `$start-learning`, `$check-understanding 13` (or pick one
-  from `/skills`), and other `$skill-name` forms.
+- Codex (standalone install, e.g. `npx skills add`): `$learn`,
+  `$start-learning`, `$check-understanding 13` (or pick one from `/skills`),
+  and other `$skill-name` forms.
+- Codex (plugin/marketplace install): `$ai-engineering-from-scratch:learn`,
+  `$ai-engineering-from-scratch:start-learning`,
+  `$ai-engineering-from-scratch:check-understanding 13`, and other
+  `$ai-engineering-from-scratch:skill-name` forms.
 - Claude Code (standalone install, e.g. `npx skills add`): `/learn`,
   `/start-learning`, `/check-understanding 13`, and other `/skill-name` forms.
 - Claude Code (plugin install): `/ai-engineering-from-scratch:learn`,
@@ -35,7 +40,7 @@ every suggested next action in the correct form:
 
 Never present a slash command as universal syntax. If the host is unknown,
 use the natural-language form. Prefer natural-language handoffs when you
-cannot tell whether Claude Code is using a standalone or plugin install.
+cannot tell whether the host is using a standalone or plugin install.
 
 ## Content sources
 

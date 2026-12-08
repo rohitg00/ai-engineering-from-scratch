@@ -24,8 +24,11 @@ exists.
 Skill names are portable, but invocation syntax belongs to the host. Render
 every suggested next action in the correct form:
 
-- Codex: `$mcpa-certification` (or pick it from `/skills`), and other
-  `$skill-name` forms.
+- Codex (standalone install, e.g. `npx skills add`): `$mcpa-certification`
+  (or pick it from `/skills`), and other `$skill-name` forms.
+- Codex (plugin/marketplace install):
+  `$ai-engineering-from-scratch:mcpa-certification`, and other
+  `$ai-engineering-from-scratch:skill-name` forms.
 - Claude Code (standalone install, e.g. `npx skills add`):
   `/mcpa-certification`, and other `/skill-name` forms.
 - Claude Code (plugin install):
@@ -36,7 +39,7 @@ every suggested next action in the correct form:
 
 Never present a slash command as universal syntax. If the host is unknown,
 use the natural-language form. Prefer natural-language handoffs when you
-cannot tell whether Claude Code is using a standalone or plugin install.
+cannot tell whether the host is using a standalone or plugin install.
 
 ## Load the source of truth
 
