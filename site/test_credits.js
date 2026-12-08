@@ -546,3 +546,12 @@ test('the suggest link opens an issue form whose fields match the listing data',
   assert.match(fields.report.attributes.label, /wrong or outdated listing/);
   assert.match(fields.report.attributes.description, /Which listing, what changed, and the source URL/);
 });
+
+test('the build syncs the menu total before any page hashes header.js', () => {
+  const source = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
+  const body = source.slice(source.indexOf('function build() {'));
+  const sync = body.indexOf('syncMenuTotal();');
+  assert.ok(sync > 0);
+  for (const writer of ['writeCompare(', 'writeHubs(', 'writeCheatsheets(', 'writeCredits(']) assert.ok(sync < body.indexOf(writer), writer);
+  assert.equal((source.match(/syncMenuTotal\(/g) || []).length, 1);
+});
