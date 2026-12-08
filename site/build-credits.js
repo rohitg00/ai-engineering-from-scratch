@@ -486,6 +486,16 @@ function writeCredits(options = {}) {
   return built;
 }
 
+function syncMenuTotal(view, siteDir = __dirname) {
+  const total = money(view.total);
+  const file = path.join(siteDir, 'header.js');
+  if (!fs.existsSync(file)) return total;
+  const before = fs.readFileSync(file, 'utf8');
+  const after = before.replace(/var FREE_CREDITS_TOTAL = '[^']*';/, `var FREE_CREDITS_TOTAL = '${total}';`);
+  if (after !== before) fs.writeFileSync(file, after, 'utf8');
+  return total;
+}
+
 function main(argv) {
   if (argv.includes('--check')) {
     const problems = validateCredits(loadCredits());
@@ -500,4 +510,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { CATEGORIES, AUDIENCES, ACCESS, HREF, HTML_FILE, MARKDOWN_FILE, LOGO_DIR, validateCredits, loadCredits, effectiveStatus, money, buildCredits, writeCredits, pageHtml, pageMarkdown };
+module.exports = { syncMenuTotal, CATEGORIES, AUDIENCES, ACCESS, HREF, HTML_FILE, MARKDOWN_FILE, LOGO_DIR, validateCredits, loadCredits, effectiveStatus, money, buildCredits, writeCredits, pageHtml, pageMarkdown };

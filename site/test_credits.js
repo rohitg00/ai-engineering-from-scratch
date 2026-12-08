@@ -445,3 +445,16 @@ test('the browser sort compares names the way the build does, and access labels 
   const css = fs.readFileSync(path.join(__dirname, 'credits.css'), 'utf8');
   assert.doesNotMatch(css.match(/\.cr-access \{[^}]*\}/)[0], /nowrap/);
 });
+
+test('the menu pill carries the computed total', () => {
+  const header = fs.readFileSync(path.join(__dirname, 'header.js'), 'utf8');
+  assert.ok(header.includes(`var FREE_CREDITS_TOTAL = '${credits.money(built().view.total)}';`));
+});
+
+test('the build rewrites the menu total from the data', () => {
+  const dir = emptyLogoDir();
+  fs.writeFileSync(path.join(dir, 'header.js'), "var FREE_CREDITS_TOTAL = '$1';");
+  const view = buildFixture([program({ max_usd: 2500 }), program({ slug: 'two', name: 'Two', url: 'https://two.example/', max_usd: 1000 })]).view;
+  assert.equal(credits.syncMenuTotal(view, dir), '$3.5K');
+  assert.equal(fs.readFileSync(path.join(dir, 'header.js'), 'utf8'), "var FREE_CREDITS_TOTAL = '$3.5K';");
+});
