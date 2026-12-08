@@ -238,7 +238,7 @@ python3 --version
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | 其他兼容宿主 | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-入门测评有十道题，会根据你已掌握的知识推荐起始阶段，并将个性化学习计划保存到 `LEARNING.md`。之后，`learn` 技能每次带你学一节课：概念、数学、代码、测验；`course-guide` 则帮你定位当前问题对应的具体课程。Codex 中输入 `learn` 或 `course-guide`；Claude Code 中使用 `/learn`; `/ai-engineering-from-scratch:learn` 或 `/course-guide`; `/ai-engineering-from-scratch:course-guide`；其他兼容宿主可直接要求使用相应技能。
+入门测评有十道题，会根据你已掌握的知识推荐起始阶段，并将个性化学习计划保存到 `LEARNING.md`。之后，`learn` 技能每次带你学一节课：概念、数学、代码、测验；`course-guide` 则帮你定位当前问题对应的具体课程。Codex 中输入 `learn` 或 `course-guide`；Claude Code 中使用 `/learn` 或 `/course-guide` (`/ai-engineering-from-scratch:learn` 或 `/ai-engineering-from-scratch:course-guide`)；其他兼容宿主可直接要求使用相应技能。
 
 只想学习 MCP？使用上表中对应宿主的调用方式。它会创建 `MCP-LEARNING.md`，带你沿着 17 节课的路线学习无状态请求、传输方式、双向交互、安全、可靠性、注册表治理和一致性证据。顺序与检查点见 [MCP 路线清单](../../learning-paths/model-context-protocol.json)。
 
