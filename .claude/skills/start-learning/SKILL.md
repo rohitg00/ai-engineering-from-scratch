@@ -81,8 +81,10 @@ full course, do not run placement and do not create `LEARNING.md`. Route to
 the portable skill `learn-mcp`, whose source is
 `learning-paths/model-context-protocol.json` and whose state file is
 `MCP-LEARNING.md`. Use `learn-mcp` in Codex,
-`/learn-mcp` in Claude Code, or ask another compatible host to use
-`learn-mcp`. The dedicated tutor owns lesson selection, wire
+`/learn-mcp` or `/ai-engineering-from-scratch:learn-mcp` in Claude Code,
+or ask another compatible host to use `learn-mcp`. Prefer natural-language
+handoffs when you cannot tell whether Claude Code is using a standalone or
+plugin install. The dedicated tutor owns lesson selection, wire
 evidence, and the public-deployment security gate.
 
 ## Focused Agent Skills handoff
@@ -92,9 +94,11 @@ If the learner explicitly wants Agent Skills instead of the full course, or
 placement and do not create `LEARNING.md`. Route to the portable skill
 `learn-agent-skills`, whose source is `learning-paths/agent-skills.json` and
 whose state file is `AGENT-SKILLS-LEARNING.md`. Use `learn-agent-skills` in
-Codex, `/learn-agent-skills` in Claude Code, or ask another compatible host to
-use `learn-agent-skills`. The dedicated tutor owns the five-lesson order,
-real-host evidence, sandbox boundaries, the Lesson 25 and tool-poisoning
+Codex, `/learn-agent-skills` or `/ai-engineering-from-scratch:learn-agent-skills`
+in Claude Code, or ask another compatible host to use `learn-agent-skills`.
+Prefer natural-language handoffs when you cannot tell whether Claude Code is
+using a standalone or plugin install. The dedicated tutor owns the five-lesson
+order, real-host evidence, sandbox boundaries, the Lesson 25 and tool-poisoning
 prerequisite gate before Lesson 26, and the release gate.
 
 ## Focused Reverse Engineering handoff
@@ -105,8 +109,11 @@ do not run placement and do not create `LEARNING.md`. Route to the portable
 skill `learn-reverse-engineering`, whose source is
 `learning-paths/reverse-engineering.json` and whose state file is
 `REVERSE-ENGINEERING-LEARNING.md`. Use `learn-reverse-engineering` in Codex,
-`/learn-reverse-engineering` in Claude Code, or ask another compatible host to
-use `learn-reverse-engineering`.
+`/learn-reverse-engineering` or
+`/ai-engineering-from-scratch:learn-reverse-engineering` in Claude Code, or
+ask another compatible host to use `learn-reverse-engineering`. Prefer
+natural-language handoffs when you cannot tell whether Claude Code is using a
+standalone or plugin install.
 
 If `LEARNING.md` already exists, do not overwrite it. Summarize what it says
 (mission, entry point, progress so far) and offer exactly three paths:

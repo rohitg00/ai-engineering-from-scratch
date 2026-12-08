@@ -276,8 +276,9 @@ saves a personalized study plan to `LEARNING.md`. From there, the `learn` skill
 teaches one lesson per session: concept, math, code, quiz. It streams lessons
 straight from this repo, and the `course-guide` skill jumps you to the exact
 lesson that covers anything you are stuck on. In Codex, invoke these skills with
-`learn` and `course-guide`; in Claude Code, use `/learn` and `/course-guide`;
-in other compatible hosts, ask to use the skill by name.
+`learn` and `course-guide`; in Claude Code, use `/learn` and `/course-guide`, or
+`/ai-engineering-from-scratch:learn` and `/ai-engineering-from-scratch:course-guide`
+after a plugin install; in other compatible hosts, ask to use the skill by name.
 
 Only want Model Context Protocol (MCP)? Use the MCP invocation for your host. It creates
 `MCP-LEARNING.md` and follows one 17-lesson route through stateless

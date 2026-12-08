@@ -238,7 +238,7 @@ python3 --version
 | Claude Code | `/start-learning`; `/ai-engineering-from-scratch:start-learning` | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` | `/learn-agent-skills`; `/ai-engineering-from-scratch:learn-agent-skills` | `/check-understanding 13`; `/ai-engineering-from-scratch:check-understanding 13` |
 | 其他相容主機 | `Use start-learning to begin the course.` | `Use learn-mcp to start the Model Context Protocol (MCP) path.` | `Use learn-agent-skills to start the Agent Skills Engineering path.` | `Use check-understanding to quiz me on Phase 13.` |
 
-入門測評有十道題，會根據你已掌握的知識推薦起始階段，並將個性化學習計劃保存到 `LEARNING.md`。之後，`learn` 技能每次帶你學一堂課：概念、數學、程式碼、測驗；`course-guide` 則幫你定位當前問題對應的具體課程。Codex 中輸入 `learn` 或 `course-guide`；Claude Code 中使用 `/learn` 或 `/course-guide`；其他相容主機可直接要求使用相應技能。
+入門測評有十道題，會根據你已掌握的知識推薦起始階段，並將個性化學習計劃保存到 `LEARNING.md`。之後，`learn` 技能每次帶你學一堂課：概念、數學、程式碼、測驗；`course-guide` 則幫你定位當前問題對應的具體課程。Codex 中輸入 `learn` 或 `course-guide`；Claude Code 中使用 `/learn`; `/ai-engineering-from-scratch:learn` 或 `/course-guide`; `/ai-engineering-from-scratch:course-guide`；其他相容主機可直接要求使用相應技能。
 
 只想學習 MCP？使用上表中對應主機的呼叫方式。它會創建 `MCP-LEARNING.md`，帶你沿著 17 堂課的路線學習無狀態請求、傳輸方式、雙向交互、安全、可靠性、註冊表治理和一致性證據。順序與檢查點見 [MCP 路線清單](../../learning-paths/model-context-protocol.json)。
 
