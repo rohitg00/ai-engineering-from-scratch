@@ -233,6 +233,7 @@ test('the menu opens with a short animation only for pointer clicks and honours 
   assert.ok(reduced > styles.indexOf(animation[0]));
   assert.match(styles, /\.header-nav a \{\n  transition: transform var\(--motion-press\) var\(--ease-out\)/);
   assert.match(styles, /\.header-nav a:active \{\n  transform: scale\(0\.97\);/);
+  assert.match(styles, /\.header-nav a,\n\.header-nav \.header-github \{[^}]*min-height: 44px;/);
   assert.doesNotMatch(styles, /^\.header-nav a:hover/m);
   assert.match(styles, /@media \(hover: hover\) and \(pointer: fine\) \{\n  \.header-nav a:hover \{\n    background: var\(--blueprint-tint\);/);
 });
