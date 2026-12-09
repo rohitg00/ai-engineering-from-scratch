@@ -9,7 +9,7 @@ searches: 320
 difficulty: 18
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-22. The three-way comparison phrase returned no row, so this is the nearest measured phrase."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/01-math-foundations/05-chain-rule-and-autodiff
   - phases/03-deep-learning-core/03-backpropagation
@@ -41,7 +41,7 @@ faq:
     a: "No. AI Engineering from Scratch, which we publish, is a written curriculum with runnable code, not a video course. It overlaps with both on backpropagation, PyTorch and a small GPT, then continues into retrieval, tools, agents and production. Many topics are easier to learn from a video first and a written lesson second."
 ---
 
-Take Karpathy's Neural Networks: Zero to Hero if you want to understand a neural network and a GPT by typing each one out yourself. Take fast.ai's Practical Deep Learning for Coders if you want working models first and theory second. Use AI Engineering from Scratch for written lessons that continue into retrieval, agents and production.
+Take Karpathy's Neural Networks: Zero to Hero if you want to understand a neural network and a GPT by typing each one out yourself. Take fast.ai's Practical Deep Learning for Coders if you want working models first and theory second. Take AI Engineering from Scratch, which publishes this page, if you want written lessons that continue into retrieval, agents and production.
 
 This page is written by the maintainers of AI Engineering from Scratch.
 
