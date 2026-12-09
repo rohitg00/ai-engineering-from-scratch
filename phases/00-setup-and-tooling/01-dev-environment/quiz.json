@@ -17,7 +17,7 @@
       "question": "What does CUDA provide for AI workloads?",
       "options": [
         "Parallel computing on NVIDIA GPUs for matrix operations",
-        "A Python package manager for ML libraries",
+        "A Python package manager for ML libraries and data-science packages",
         "A web framework for deploying models",
         "A container runtime for model serving"
       ],
