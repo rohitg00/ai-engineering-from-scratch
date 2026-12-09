@@ -9,7 +9,7 @@ searches: 590
 difficulty: 4
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-20"
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/11-llm-engineering/01-prompt-engineering
   - phases/11-llm-engineering/06-rag
@@ -35,24 +35,24 @@ sources:
   - https://github.com/rohitg00/ai-engineering-from-scratch
 faq:
   - q: "Is there a free AI engineering bootcamp?"
-    a: "The closest thing is DataTalks.Club's LLM Zoomcamp. It is free, runs for ten weeks, and its live cohort has deadlines, scored homework, peer review and a certificate. Its lectures are pre-recorded, so there are no live classes. Full Stack Deep Learning also publishes free recordings of a two-day LLM bootcamp it ran in April 2023."
+    a: "The closest thing is DataTalks.Club's LLM Zoomcamp. It is free, runs six weeks of modules plus a final project, and its live cohort has deadlines, scored homework, peer review and a certificate. Its lectures are pre-recorded, so there are no live classes. Full Stack Deep Learning also publishes free recordings of a two-day LLM bootcamp it ran in April 2023."
   - q: "How much does a paid AI engineering bootcamp cost?"
     a: "Prices vary, and we read only one page, on 4 December 2026. AI Makerspace listed its ten-week AI FDE Certification at $5,250 per individual, with a group rate of $3,200 per student. For a different kind of paid option, DeepLearning.AI Pro is a subscription at $25 a month billed annually or $30 billed monthly."
   - q: "Can I get a certificate without paying?"
-    a: "Yes, from three courses here. LLM Zoomcamp certifies people who complete its live cohort. The Hugging Face Agents Course gives two free certificates with no deadline. CS50 AI gives a free CS50 Certificate for scoring at least 70% on every project; its edX verified certificate is separate. Our own curriculum offers only self-attested project certificates."
+    a: "Yes, from three courses here. LLM Zoomcamp certifies people who complete its live cohort. The Hugging Face Agents Course gives two free certificates with no deadline. CS50 AI gives a free CS50 Certificate for scoring at least 70% on every project; its edX verified certificate is separate. AI Engineering from Scratch, which publishes this page, offers only self-attested project certificates."
   - q: "What do I lose by choosing free courses over a bootcamp?"
     a: "Mostly people and pressure. The paid program we read includes three hours in class per module with instructors and peers, a capstone and a cohort that starts on a fixed date. Free self-paced courses give you the material and leave the schedule, the feedback and the motivation to you."
   - q: "Which free alternative should a working software engineer start with?"
-    a: "If you want structure, join the next LLM Zoomcamp cohort; it asks for confident Python, the command line and basic Docker, and no machine learning. If you want to start today at your own pace, pick the Hugging Face Agents Course or the applied lessons listed at the end of this page."
+    a: "If you want structure, join the next LLM Zoomcamp cohort; it asks for confident Python, the command line and basic Docker, and no machine learning. If you want to start today at your own pace, pick the Hugging Face Agents Course or the applied lessons from AI Engineering from Scratch, which publishes this page, listed at the end."
 ---
 
-Free courses can cover what a paid AI engineering bootcamp teaches, but you give up live instruction, fixed deadlines and feedback from staff. The closest free substitute is DataTalks.Club's LLM Zoomcamp, which keeps cohorts, scored homework and a certificate. The other seven below are self-paced, and one of them is published by us.
+Free courses can cover what a paid AI engineering bootcamp teaches, but you give up live instruction, fixed deadlines and feedback from staff. The closest free substitute is DataTalks.Club's LLM Zoomcamp, which keeps cohorts, scored homework and a certificate. The other seven below are self-paced, and one of them, AI Engineering from Scratch, is published by us.
 
 ## Free alternatives to an AI engineering bootcamp at a glance
 
 | Course | Best for | Cost | Length | Deadlines and feedback | Certificate |
 |---|---|---|---|---|---|
-| LLM Zoomcamp (DataTalks.Club) | The structure of a bootcamp without the fee | Free; about $1 to $5 in API credits | 10 weeks | Live cohort: deadlines, scored homework, peer review. Self-paced: homework not scored | Live cohort only |
+| LLM Zoomcamp (DataTalks.Club) | The structure of a bootcamp without the fee | Free; about $1 to $5 in API credits | Six weeks of modules plus a final project | Live cohort: deadlines, scored homework, peer review. Self-paced: homework not scored | Live cohort only |
 | Hugging Face Agents Course | A free certificate on building agents | Free | 4 units plus 3 bonus units, about 3 to 4 hours a week each | No deadline; assignments and a final challenge with a leaderboard | Two, both free |
 | fast.ai Practical Deep Learning for Coders | Deep learning foundations on video | Free | Part 1: 9 lessons of about 90 minutes. Part 2: over 30 hours | None stated; a forum for questions | Not stated |
 | MIT 6.S191 Introduction to Deep Learning | A short, intense university introduction | Free; materials under the MIT licence | 9 lectures and 3 software labs in the 2026 edition | Released weekly; grading is for MIT students | Not stated for online learners |
@@ -81,7 +81,7 @@ That list shows what the money buys: scheduled time with instructors, a group mo
 ### Choose LLM Zoomcamp when
 
 - You want cohort pressure for free. Its README says "live cohort" means deadlines, scored homework, peer review and a certificate, with pre-recorded lectures.
-- You can already write Python and want retrieval, vector search, agents, evaluation and monitoring in ten weeks.
+- You can already write Python and want retrieval, vector search, agents, evaluation and monitoring in six weeks of modules plus a final project.
 - You have no GPU. The course says any laptop works.
 
 ### Choose a self-paced video course when

@@ -9,7 +9,7 @@ searches: 210
 difficulty: 37
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-19. The same pull measured 'free ai engineering courses' at 70 searches and 'best free ai engineering courses' at 10."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/00-setup-and-tooling/01-dev-environment
   - phases/03-deep-learning-core/03-backpropagation
@@ -39,24 +39,24 @@ sources:
   - https://github.com/rohitg00/ai-engineering-from-scratch
 faq:
   - q: "What is the best free AI engineering course in 2026?"
-    a: "There is no single answer, because the ten courses here teach different things. For building LLM applications with deadlines and a certificate, LLM Zoomcamp is the one on this list with both. For understanding how models work, Karpathy's Zero to Hero and fast.ai are the usual starting points. Pick by the gap you have, not by rank."
+    a: "There is no single answer, because the ten courses here teach different things. For building LLM applications with deadlines and a certificate, LLM Zoomcamp is the one on this list with both. For understanding how models work, Karpathy's Zero to Hero and fast.ai are the usual starting points. For both in written lessons instead of video, AI Engineering from Scratch is free; its maintainers publish this list and place it fifth. Pick by the gap you have, not by rank."
   - q: "Are these AI engineering courses really free?"
     a: "Six of the ten state that they are free. Four state no price on the page we read on 4 December 2026. Free can still cost something: LLM Zoomcamp estimates $1 to $5 in API credits, CS336 lists GPU rental prices for self-study, and DeepLearning.AI keeps certificates on its paid plan."
   - q: "Which free AI engineering courses give a certificate?"
-    a: "Two do without payment. LLM Zoomcamp gives a certificate to people who finish its live cohort, and the Hugging Face Agents Course issues two free certificates with no deadline. DeepLearning.AI certificates need its Pro plan. The others state none. Ours offers only self-attested project certificates, which are not proctored."
+    a: "Two do without payment. LLM Zoomcamp gives a certificate to people who finish its live cohort, and the Hugging Face Agents Course issues two free certificates with no deadline. DeepLearning.AI certificates need its Pro plan. The others state none. AI Engineering from Scratch, which publishes this list, offers only self-attested project certificates, which are not proctored."
   - q: "Why is AI Engineering from Scratch fifth on its own list?"
     a: "Because the four above it have things it lacks. LLM Zoomcamp has cohorts and a certificate. The Hugging Face courses come from the maintainers of the libraries and include free certificates. fast.ai and Zero to Hero teach on video with one instructor throughout. This curriculum is text only, and its only certificates are self-attested project ones."
   - q: "Do I need math or machine learning before taking these courses?"
     a: "It depends on the course. LLM Zoomcamp says machine learning is not required. fast.ai asks for a year of coding and high school math. Zero to Hero asks for solid Python and introductory math. Stanford CS336 expects deep learning, systems experience, calculus, linear algebra and probability before you start."
 ---
 
-There is no single best free AI engineering course; the right one depends on whether you need to build LLM applications or understand the models. For applications, start with LLM Zoomcamp or the Hugging Face courses. For internals, start with fast.ai or Karpathy's Zero to Hero. This list is published by the maintainers of AI Engineering from Scratch, placed fifth.
+There is no single best free AI engineering course; the right one depends on whether you need to build LLM applications or understand the models. For applications, start with LLM Zoomcamp or the Hugging Face courses. For internals, start with fast.ai or Karpathy's Zero to Hero. For both in written lessons instead of video, AI Engineering from Scratch is free; this list is published by its maintainers, who place it fifth.
 
 ## The 10 free AI engineering courses at a glance
 
 | # | Course | Best for | Cost | Length and format | Certificate |
 |---|---|---|---|---|---|
-| 1 | LLM Zoomcamp (DataTalks.Club) | Building LLM applications with a cohort | Free; about $1 to $5 in API credits | 10 weeks; pre-recorded lectures, homework, a project | Live cohort only |
+| 1 | LLM Zoomcamp (DataTalks.Club) | Building LLM applications with a cohort | Free; about $1 to $5 in API credits | Six weeks of modules plus a final project; pre-recorded lectures, homework | Live cohort only |
 | 2 | Hugging Face LLM Course and Agents Course | Open models and agents on Hugging Face libraries | Free | LLM: 12 written chapters with embedded videos, 6 to 8 hours each. Agents: about 3 to 4 hours a unit | LLM: none. Agents: two, free |
 | 3 | fast.ai Practical Deep Learning for Coders | Deep learning, starting from working models | Free | Part 1: 9 video lessons of about 90 minutes. Part 2: over 30 hours | Not stated |
 | 4 | Neural Networks: Zero to Hero (Andrej Karpathy) | Understanding backpropagation and GPT by building them | Not stated; public YouTube videos | 8 videos, 14h32m in total | Not stated |
@@ -113,7 +113,7 @@ Rows 1 to 4 sit above our own curriculum because each has something it lacks: a 
 - **No course certificate and no cohort.** Row 1 offers both for free, and row 2 offers free certificates. Ours are self-attested project certificates, not proctored or independently verified.
 - **No graded work by people.** Every lesson has code to run and most have a short quiz (392 of 542 on 4 December 2026); nobody reviews it.
 - **Single maintainer plus contributors.** Most of the others come from universities, companies or course teams that have run for years.
-- **Size.** 542 lessons with no deadlines is easy to abandon. A ten-week cohort is easier to finish.
+- **Size.** 542 lessons with no deadlines is easy to abandon. A cohort of six weeks of modules plus a final project is easier to finish.
 
 If you want a paid, instructor-led route instead, see [free alternatives to an AI engineering bootcamp](/compare/free-alternatives-to-ai-engineering-bootcamps) for what the fee buys.
 
