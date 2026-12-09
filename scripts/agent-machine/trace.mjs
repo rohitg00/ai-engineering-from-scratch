@@ -480,8 +480,8 @@ export function compileTrace(raw, { filename = "" } = {}) {
   let lastToolName = "";
   let lastToolEnd = -Infinity;
   let consecutiveAttempts = 0;
-  let unrecoveredErrors = 0;
-  let finalOutputText = "";
+  let unresolvedErrors = 0;
+  let finalAnswerText = "";
 
   const addCard = (prefix, label) => {
     const id = `${prefix}-${events.length + 1}`;
@@ -531,14 +531,6 @@ export function compileTrace(raw, { filename = "" } = {}) {
     const tokSuffix = span.tokens > 0 ? ` · ${span.tokens} tok` : "";
     const errSuffix = span.status === "error" ? (span.errorMessage ? ` · error: ${span.errorMessage}` : " · error") : "";
 
-    if (span.output) {
-      finalOutputText = span.output;
-      if (role !== "verifier") {
-        verifiedCurrentAnswer = false;
-        if (verdict && verdict.ok) verdict = null;
-      }
-    }
-
     if (role !== "tool") {
       lastToolError = false;
       lastToolEnd = -Infinity;
@@ -559,7 +551,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
     if (role === "retrieval") {
       sawRetrieval = true;
       if (span.status === "error") {
-        unrecoveredErrors += 1;
+        unresolvedErrors += 1;
         push("retrieve-off", "retrieval", dur, {
           tokens: span.tokens,
           docs: [],
@@ -584,6 +576,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
       if (turn > 1) laps += 1;
       verifiedCurrentAnswer = false;
       if (verdict && verdict.ok) verdict = null;
+      finalAnswerText = span.output || "";
       const proposal = {
         kind: "answer",
         mode: span.status === "error" ? "error" : "trace",
@@ -598,7 +591,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
         trace: `turn ${turn}: ${span.name}${tokSuffix}${errSuffix}`,
       });
       if (span.status === "error") {
-        unrecoveredErrors += 1;
+        unresolvedErrors += 1;
         push("limit", "controller", 0, {
           spanId: span.id,
           trace: `model span failed (${span.tokens} failed tok)${span.errorMessage ? ": " + span.errorMessage : ""}`,
@@ -637,7 +630,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
           trace: schemaOk ? `${span.name}: schema ok` : `${span.name}: schema rejected${errSuffix}`,
         });
         if (!schemaOk) {
-          unrecoveredErrors += 1;
+          unresolvedErrors += 1;
           addCard("err", `${span.name} schema`);
           push("observe", "tools", dur, {
             tokens: span.tokens,
@@ -655,7 +648,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
           trace: permitOk ? `${span.name}: permitted` : `${span.name}: permission denied`,
         });
         if (!permitOk) {
-          unrecoveredErrors += 1;
+          unresolvedErrors += 1;
           addCard("err", `${span.name} denied`);
           push("observe", "tools", dur, {
             tokens: span.tokens,
@@ -688,7 +681,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
         lastToolError = true;
         lastToolEnd = span.end;
         if (!nextIsSameTool) {
-          unrecoveredErrors += 1;
+          unresolvedErrors += 1;
           addCard("err", `${span.name} failed`);
           push("observe", "tools", 0, {
             observation: "failed",
@@ -735,8 +728,10 @@ export function compileTrace(raw, { filename = "" } = {}) {
         spanId: span.id,
         trace: `${span.name}: ${ok ? "passed" : "rejected"}${tokSuffix}`,
       });
-      if (!ok) {
-        unrecoveredErrors += 1;
+      if (ok) {
+        unresolvedErrors = 0;
+      } else {
+        unresolvedErrors += 1;
         addCard("fb", span.name);
         push("observe", "verifier", 0, {
           observation: "feedback",
@@ -748,13 +743,10 @@ export function compileTrace(raw, { filename = "" } = {}) {
   }
 
   const lastActive = stepsToRun[stepsToRun.length - 1];
-  const unrecoveredFailure =
-    failedWrapper ||
-    (lastActive && lastActive.status === "error") ||
-    (unrecoveredErrors > 0 && !verifiedCurrentAnswer);
+  const unrecoveredFailure = failedWrapper || (lastActive && lastActive.status === "error") || unresolvedErrors > 0;
 
   let status;
-  if (!failedWrapper && verifiedCurrentAnswer && (!lastActive || lastActive.status === "ok")) status = "verified";
+  if (!failedWrapper && verifiedCurrentAnswer && unresolvedErrors === 0 && (!lastActive || lastActive.status === "ok")) status = "verified";
   else if (unrecoveredFailure) status = "failed";
   else status = "unchecked";
 
@@ -766,7 +758,7 @@ export function compileTrace(raw, { filename = "" } = {}) {
     ? `${analysis.errorSpans.length} error span${analysis.errorSpans.length === 1 ? "" : "s"} (${analysis.errorTokens.toLocaleString("en-US")} failed tokens)`
     : "0 errors";
   const outputText =
-    finalOutputText ||
+    finalAnswerText ||
     `Replayed ${analysis.rows.length} spans · ${analysis.wallTime} ms wall time · ${analysis.totalTokens.toLocaleString("en-US")} tokens · ${errorSummary}.`;
   const outcome = {
     status,

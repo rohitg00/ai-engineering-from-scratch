@@ -3,6 +3,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 const { lessonCleanPath } = require('../lib/hub-routes');
 
 const root = path.resolve(__dirname, '..');
@@ -142,7 +143,7 @@ test('the published page is the output of the build script', () => {
 
 test('the page carries every control, readout and social tag', () => {
   const html = fs.readFileSync(page, 'utf8');
-  for (const hook of ['data-am-run', 'data-am-step', 'data-am-break', 'data-am-repair', 'data-am-explode', 'data-am-reset', 'data-am-load-trace', 'id="am-trace-dialog"', 'closedby="any"', 'data-am-trace-input', 'data-am-dropzone', 'data-am-trace-banner', 'Replay cost', 'id="am-retrieval"', 'id="am-tools"', 'id="am-verify"', 'id="am-fault"', 'data-am-speed', 'data-am-stage-name', 'data-am-evidence', 'data-am-calls', 'data-am-verdict', 'data-am-steps', 'data-am-clock', 'data-am-trace']) {
+  for (const hook of ['data-am-run', 'data-am-step', 'data-am-break', 'data-am-repair', 'data-am-explode', 'data-am-reset', 'data-am-load-trace', 'id="am-trace-dialog"', 'closedby="any"', 'data-am-trace-input', 'data-am-dropzone', 'data-am-trace-banner', 'data-am-clock-label', 'id="am-retrieval"', 'id="am-tools"', 'id="am-verify"', 'id="am-fault"', 'data-am-speed', 'data-am-stage-name', 'data-am-evidence', 'data-am-calls', 'data-am-verdict', 'data-am-steps', 'data-am-clock', 'data-am-trace']) {
     assert.ok(html.includes(hook), hook);
   }
   assert.match(html, /This is a simulation\./);
@@ -331,4 +332,106 @@ test('trace importer handles retry denials, overlapping tool spans, empty tool k
   assert.equal(staleVerdict.outcome.status, 'unchecked');
   assert.equal(staleVerdict.outcome.text, 'Answer B');
   assert.ok(staleVerdict.events.some((ev) => ev.type === 'bypass'));
+
+  const postVerifyTool = T.compileTrace([
+    '{"id":"m1","name":"Model answer","start":0,"end":40,"status":"ok","tokens":50,"output":"Approved"}',
+    '{"id":"v1","name":"Verify answer","start":45,"end":55,"status":"ok","tokens":10}',
+    '{"id":"t1","name":"Tool sql.query","start":60,"end":80,"status":"ok","tokens":0,"output":"{\\"rows\\":[]}"}',
+  ].join('\n'));
+  assert.equal(postVerifyTool.outcome.status, 'verified');
+  assert.equal(postVerifyTool.outcome.text, 'Approved');
+
+  const resolvedThenNewDraft = T.compileTrace([
+    '{"id":"m0","name":"Model draft 0","start":0,"end":20,"status":"error","tokens":30}',
+    '{"id":"m1","name":"Model draft A","start":25,"end":50,"status":"ok","tokens":40,"output":"Draft A"}',
+    '{"id":"v1","name":"Verify A","start":55,"end":65,"status":"ok","tokens":10}',
+    '{"id":"m2","name":"Model draft B","start":70,"end":100,"status":"ok","tokens":45,"output":"Draft B"}',
+  ].join('\n'));
+  assert.equal(resolvedThenNewDraft.outcome.status, 'unchecked');
+  assert.equal(resolvedThenNewDraft.outcome.text, 'Draft B');
+  assert.ok(resolvedThenNewDraft.outcome.proposal);
+  assert.ok(resolvedThenNewDraft.events.some((ev) => ev.type === 'bypass'));
+
+  const errorAfterPass = T.compileTrace([
+    '{"id":"m1","name":"Model draft A","start":0,"end":40,"status":"ok","tokens":40,"output":"Draft A"}',
+    '{"id":"v1","name":"Verify A","start":45,"end":55,"status":"ok","tokens":10}',
+    '{"id":"t1","name":"Tool sql.query","start":60,"end":80,"status":"error","tokens":0}',
+    '{"id":"m2","name":"Model draft B","start":85,"end":110,"status":"ok","tokens":45,"output":"Draft B"}',
+  ].join('\n'));
+  assert.equal(errorAfterPass.outcome.status, 'failed');
+
+  const failedWrapperAfterPass = T.compileTrace([
+    '{"id":"root","name":"Agent run","start":0,"end":100,"status":"error","tokens":0}',
+    '{"id":"m1","parent":"root","name":"Model draft A","start":10,"end":50,"status":"ok","tokens":40,"output":"Draft A"}',
+    '{"id":"v1","parent":"root","name":"Verify A","start":55,"end":75,"status":"ok","tokens":10}',
+  ].join('\n'));
+  assert.equal(failedWrapperAfterPass.outcome.status, 'failed');
+});
+
+test('the published page updates [data-am-clock-label] between Replay cost and Simulated time', async () => {
+  const T = await loadTraceModule();
+  const html = fs.readFileSync(page, 'utf8');
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  const bundle = scripts.at(-1)[1];
+  const nodes = new Map();
+  const makeNode = () => {
+    const node = {
+      style: {},
+      dataset: {},
+      textContent: '',
+      innerHTML: '',
+      value: 'none',
+      checked: true,
+      hidden: false,
+      open: false,
+      returnValue: '',
+      scrollTop: 0,
+      scrollHeight: 0,
+      classList: { toggle() {}, add() {}, remove() {} },
+      addEventListener() {},
+      setAttribute() {},
+      removeAttribute() {},
+      showModal() { this.open = true; },
+      close(val = '') { this.open = false; this.returnValue = val; },
+      querySelector(sel) { return getNode(`child:${sel}`); },
+      querySelectorAll() { return []; },
+      appendChild() {},
+      closest() { return null; },
+    };
+    return node;
+  };
+  const getNode = (sel) => {
+    if (!nodes.has(sel)) nodes.set(sel, makeNode());
+    return nodes.get(sel);
+  };
+  const sandbox = {
+    document: {
+      querySelector: getNode,
+      querySelectorAll: () => [],
+      createDocumentFragment: () => ({ appendChild() {} }),
+      documentElement: { hasAttribute: () => false },
+      body: { dataset: {} },
+    },
+    matchMedia: () => ({ matches: false }),
+    location: { pathname: '/inside-an-ai-agent.html', search: '', hash: '', href: 'http://localhost/inside-an-ai-agent.html' },
+    history: { replaceState() {} },
+    IntersectionObserver: class { observe() {} },
+    HTMLDialogElement: function () {},
+    URLSearchParams,
+    requestAnimationFrame: () => 0,
+    setTimeout: () => 0,
+    clearTimeout() {},
+    navigator: { clipboard: { writeText: async () => {} } },
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(bundle, sandbox);
+
+  const clockLabel = nodes.get('[data-am-clock-label]');
+  assert.equal(clockLabel.textContent, 'Simulated time');
+
+  sandbox.__agentMachine.loadTrace(T.TRACE_SAMPLES[0].content, { filename: 'trace.jsonl', autoplay: false });
+  assert.equal(clockLabel.textContent, 'Replay cost');
+
+  sandbox.__agentMachine.exitTrace({ autoplay: false });
+  assert.equal(clockLabel.textContent, 'Simulated time');
 });
