@@ -41,7 +41,7 @@ faq:
   - q: "Does the DataCamp AI engineer track give a certificate?"
     a: "The track page offers a Statement of Accomplishment when you complete it, and says the track prepares you for the AI Engineer for Developers Associate certification, which is a separate step. DataCamp's pricing page lists certificates and certifications under Premium, not the free plan."
   - q: "What does DataCamp do better than the free alternatives?"
-    a: "Setup. DataCamp says every course, exercise and project runs in the browser with nothing to install. The free alternatives expect you to run Python yourself, and LLM Zoomcamp also asks for basic Docker. DataCamp also orders ten courses and two projects into one track with no prerequisites."
+    a: "Setup. DataCamp says every course, exercise and project runs in the browser with nothing to install. Most of the free alternatives expect you to run Python yourself, and LLM Zoomcamp also asks for basic Docker. The Hugging Face Agents Course is the exception: its hands-on parts run in hosted Spaces. DataCamp also orders ten courses and two projects into one track with no prerequisites."
   - q: "Is there a paid alternative with a better-known certificate?"
     a: "IBM's professional certificates on Coursera came up in six of the seven AI answers we checked, under a few different program names. We read the Generative AI Engineering one. Its page lists 16 courses at about 6 months and 6 hours a week, covering PyTorch, RAG, LangChain, vector databases and agents, and offers a shareable certificate from IBM. It is included with a Coursera Plus subscription, and financial aid is available."
 ---
@@ -121,9 +121,9 @@ AI assistants asked this question also named Codecademy, Dataquest, Udacity, Scr
 
 ## Where this curriculum is weaker
 
-- **Setup is on you.** DataCamp runs in the browser. Here you install Python and run code yourself.
+- **Setup is on you.** DataCamp runs in the browser. Here you install Python and run lesson and project code yourself. Only the 51 short practice problems run in the browser.
 - **No certificate and no course platform.** There is no Statement of Accomplishment and no certification exam. Graded projects offer only a self-attested completion certificate.
-- **No video and no in-browser exercises.** Lessons are text and code. Quizzes cover concepts; nobody reviews your project.
+- **No video and few in-browser exercises.** Lessons are text and code. The practice problems check Python and numpy answers in the browser; lessons and projects do not run there. Quizzes cover concepts; nobody reviews your project.
 - **No schedule.** LLM Zoomcamp's cohort sets deadlines. This curriculum does not.
 - **Harder start for a beginner.** Lessons build from math up. If you have never written Python, DataCamp or a Python course first is the easier road.
 

@@ -105,7 +105,7 @@ They also differ in how much they plan for you. Dataquest and AI Engineer Insigh
 ## Where this curriculum is weaker
 
 - **It is not a map.** A one-page roadmap shows the field faster. Ours has 542 lessons, and you have to choose a path through them.
-- **No job-search help.** Dataquest and Codebasics cover portfolios, resumes and interviews. Outcome School has an interview step. We have none.
+- **No coaching or resume help.** Dataquest and Codebasics cover portfolios, resumes and interviews. Outcome School has an interview step. We have a written [interview question bank](/interviews) and nothing for resumes, portfolio review or coaching.
 - **Fewer product names.** roadmap.sh names many tools by brand. Our lessons explain the mechanism first and name fewer products.
 - **No video, no cohort, no certificate beyond self-attested project ones.** See [the free course list](/compare/best-free-ai-engineering-courses) for options that have them.
 - **Smaller audience.** roadmap.sh reports more than 3.2 million registered users and Labonne's repository shows 85.6k stars, so more people can help when you are stuck.

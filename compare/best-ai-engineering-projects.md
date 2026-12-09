@@ -57,7 +57,7 @@ The best AI engineering portfolio projects are a retrieval (RAG) system that cit
 | Deployed service behind an API | That you can ship software, not a notebook | 3 | None; every graded project runs locally | A lesson and capstone briefs only |
 | Evaluation or regression harness | Golden sets, release gates, comparing versions | 3 | Prompt Regression Tester; Local Model Evaluation Harness; Report Judge | Levels 1, 2 and 3; Python; about 8 hours each |
 | Data analyst or text-to-SQL | Safe query generation and a record of what ran | 4 | CSV Question Workbench | Level 2, Python, about 8 hours |
-| Voice assistant | Audio handling, streaming and latency | 3 | Voice Note Transcriber Pipeline, which is offline transcription and not live conversation | Level 3, Python, about 8 hours |
+| Voice assistant | Audio handling, streaming and latency | 3 | Voice Note Transcriber Pipeline, which processes recorded notes and is not live conversation. Its offline demo runs on a supplied transcript fixture; recognizing your own audio needs a transcription endpoint you provide | Level 3, Python, about 8 hours |
 | Code review agent | Reading diffs, combining several reviewers | 2 | Multi-Agent Code Review Panel; PR Review Reporter | Level 3, TypeScript; level 2, Python and TypeScript |
 | Fine-tuning a small model | Training data, LoRA, comparison with the base model | 1 | None; a capstone brief only | Not graded |
 | MCP server | Tool discovery and a standard protocol boundary | 1 | MCP Tool Discovery Workbench; Persistent Memory Server | Level 4, Python and TypeScript, about 10 hours; level 3, TypeScript and Rust |
