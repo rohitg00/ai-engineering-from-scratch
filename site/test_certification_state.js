@@ -190,10 +190,10 @@ test('the catalog shows planned programs without counting them as available trac
   assert.match(tab.el('certProgramNotice').innerHTML, /Not affiliated with the provider\./);
 });
 
-test('the Google catalog preview shows both official exam guides', () => {
+test('the Google catalog preview shows both official exam guides when planned', () => {
   const certifications = certificationData(5);
   const google = require('../certifications/google/program.json');
-  certifications.programs.push({ ...google, learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
+  certifications.programs.push({ ...google, status: 'planned', tracks: [], learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
   const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
   const html = tab.el('certProgramSections').innerHTML;
   const preview = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];

@@ -1,0 +1,100 @@
+{
+  "id": "google-gai-l",
+  "slug": "gai-l",
+  "examCode": "GAI-L",
+  "credential": "Google Cloud Generative AI Leader",
+  "shortName": "Generative AI Leader",
+  "level": "Foundational",
+  "accent": "blue",
+  "summary": "Lead generative AI adoption on Google Cloud by matching business workflows to the right product tier, grounding outputs, and governing risk and ROI.",
+  "audience": "Business leaders, product managers, operations leads, consultants, and technology stakeholders guiding generative AI strategy on Google Cloud. No coding or cloud-architecture background is required.",
+  "recommendedExperience": [
+    "Familiarity with business workflows, KPIs, and cross-functional change management",
+    "Basic experience using a generative AI assistant for drafting, research, or summarization",
+    "No technical or Google Cloud prerequisites required"
+  ],
+  "exam": {
+    "items": 50,
+    "timeLimitMinutes": 90,
+    "feeUsd": 99,
+    "validityMonths": 36,
+    "format": "Multiple-choice (50-60 questions)",
+    "delivery": "Online-proctored or onsite-proctored at a testing center",
+    "guideVersion": "2026 English PDF",
+    "effective": "Verified December 2026",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "fundamentals-of-generative-ai",
+      "name": "Fundamentals of Generative AI",
+      "weight": 30,
+      "objectives": [
+        "Explain core AI, machine learning, deep learning, and generative AI concepts",
+        "Differentiate foundation models, modalities, and the five-layer AI landscape",
+        "Evaluate data types, data quality dimensions, and foundation model limitations",
+        "Match business needs to supervised ML, unsupervised ML, reinforcement learning, or generative AI"
+      ]
+    },
+    {
+      "id": "google-cloud-genai-offerings",
+      "name": "Google Cloud's Generative AI Offerings",
+      "weight": 35,
+      "objectives": [
+        "Match scenarios to Google Workspace with Gemini, NotebookLM, Gemini Enterprise, pre-trained APIs, and Gemini Enterprise Agent Platform",
+        "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+        "Apply Google Cloud grounding offerings including Agent Search, RAG APIs, and Grounding with Google Search",
+        "Distinguish off-the-shelf SaaS, no-code builders, pre-trained APIs, and custom platform engineering"
+      ]
+    },
+    {
+      "id": "improving-genai-output",
+      "name": "Techniques to Improve Generative AI Model Output",
+      "weight": 20,
+      "objectives": [
+        "Apply prompt patterns including zero-shot, few-shot, role prompting, chaining, chain-of-thought, and ReAct",
+        "Control output behavior with temperature, top-p, token budgets, context hygiene, and safety settings",
+        "Use grounding and RAG versus fine-tuning to improve factuality, freshness, and citations",
+        "Design output evaluation metrics, drift monitoring, versioning, and human-in-the-loop review gates"
+      ]
+    },
+    {
+      "id": "business-strategies-genai",
+      "name": "Business Strategies for a Successful Generative AI Solution",
+      "weight": 15,
+      "objectives": [
+        "Prioritize generative AI use cases by business impact, data readiness, feasibility, and risk",
+        "Apply Google's Secure AI Framework (SAIF), IAM least privilege, privacy controls, and responsible AI principles",
+        "Lead adoption, acceptable-use policies, role-based training, and shadow-AI mitigation",
+        "Connect technical metrics to business KPIs, total cost of ownership, FinOps guardrails, and phased rollout gates"
+      ]
+    }
+  ],
+  "lessons": [
+    {"path": "certifications/google/lessons/00-generative-ai-and-model-limits", "domains": ["fundamentals-of-generative-ai"], "role": "orientation", "required": true},
+    {"path": "certifications/google/lessons/01-gemini-models-and-model-selection", "domains": ["fundamentals-of-generative-ai", "google-cloud-genai-offerings"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/02-prompts-and-context", "domains": ["improving-genai-output"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/03-grounding-and-retrieval", "domains": ["improving-genai-output", "google-cloud-genai-offerings"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/04-output-evaluation-and-human-review", "domains": ["improving-genai-output", "business-strategies-genai"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/05-responsible-ai-and-data-governance", "domains": ["business-strategies-genai", "fundamentals-of-generative-ai"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/30-google-cloud-product-selection", "domains": ["google-cloud-genai-offerings"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/31-use-case-and-workflow-prioritization", "domains": ["business-strategies-genai", "google-cloud-genai-offerings"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/32-adoption-and-change-management", "domains": ["business-strategies-genai"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/33-business-value-and-success-metrics", "domains": ["business-strategies-genai", "improving-genai-output"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/34-leader-rollout-strategy-capstone", "domains": ["fundamentals-of-generative-ai", "google-cloud-genai-offerings", "improving-genai-output", "business-strategies-genai"], "role": "capstone", "required": true}
+  ],
+  "deepDives": [
+    {"path": "phases/11-llm-engineering/01-prompt-engineering", "label": "Prompt Engineering", "reason": "Explore prompt design patterns and failure modes from first principles"},
+    {"path": "phases/11-llm-engineering/06-rag", "label": "RAG", "reason": "See how retrieval, chunking, and grounding work under the hood"},
+    {"path": "phases/11-llm-engineering/10-evaluation", "label": "LLM Evaluation", "reason": "Turn output quality judgment into automated regression tests"},
+    {"path": "phases/18-ethics-safety-alignment/20-bias-representational-harm", "label": "Bias and Representational Harm", "reason": "Examine how historical bias enters datasets and evaluation metrics"}
+  ],
+  "assessments": [
+    {"id": "google-gai-l-diagnostic", "path": "certifications/google/assessments/gai-l/diagnostic.json", "kind": "diagnostic", "title": "Generative AI Leader Diagnostic", "timeLimitMinutes": 20},
+    {"id": "google-gai-l-mock-01", "path": "certifications/google/assessments/gai-l/mock-01.json", "kind": "mock", "title": "Generative AI Leader Full Mock", "timeLimitMinutes": 90}
+  ],
+  "studyPlans": [
+    {"id": "gai-l-14-day", "label": "14-day focused plan", "durationDays": 14, "hoursPerWeek": 6, "milestones": ["Days 1-2: diagnostic and generative AI fundamentals (lessons 00-01)", "Days 3-5: prompting, grounding, and evaluation (lessons 02-04)", "Days 6-9: responsible AI, Google Cloud product tiers, and prioritization (lessons 05, 30-31)", "Days 10-12: adoption, ROI, and rollout capstone (lessons 32-34)", "Days 13-14: 50-question full mock and weak-domain review"]},
+    {"id": "gai-l-28-day", "label": "28-day steady plan", "durationDays": 28, "hoursPerWeek": 3, "milestones": ["Week 1: diagnostic, foundations, and Google model families", "Week 2: prompting, grounding/RAG, evaluation, and SAIF governance", "Week 3: Google Cloud product selection, prioritization, and change management", "Week 4: business value, executive rollout capstone, and full mock"]}
+  ]
+}
