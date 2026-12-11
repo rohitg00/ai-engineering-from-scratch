@@ -19,6 +19,28 @@ One invocation handles one of four modes: onboarding, one lesson, an
 assessment, or remediation. Resume from `MCPA-CERTIFICATION.md` when it
 exists.
 
+## Host invocation contract
+
+Skill names are portable, but invocation syntax belongs to the host. Render
+every suggested next action in the correct form:
+
+- Codex (standalone install, e.g. `npx skills add`): `$mcpa-certification`
+  (or pick it from `/skills`), and other `$skill-name` forms.
+- Codex (plugin/marketplace install):
+  `$ai-engineering-from-scratch:mcpa-certification`, and other
+  `$ai-engineering-from-scratch:skill-name` forms.
+- Claude Code (standalone install, e.g. `npx skills add`):
+  `/mcpa-certification`, and other `/skill-name` forms.
+- Claude Code (plugin install):
+  `/ai-engineering-from-scratch:mcpa-certification`, and other
+  `/ai-engineering-from-scratch:skill-name` forms.
+- Other compatible hosts: natural language such as `Use mcpa-certification
+  to resume my track.`
+
+Never present a slash command as universal syntax. If the host is unknown,
+use the natural-language form. Prefer natural-language handoffs when you
+cannot tell whether the host is using a standalone or plugin install.
+
 ## Load the source of truth
 
 Prefer a local clone. Locate the nearest parent containing
@@ -333,4 +355,5 @@ End with four compact facts:
 - what decision the learner can now defend;
 - lab and artifact verification state;
 - quiz score or assessment domain result;
-- the exact next lesson path and `/mcpa-certification` to resume.
+- the exact next lesson path and `mcpa-certification` to resume, rendered
+  with the host invocation contract.

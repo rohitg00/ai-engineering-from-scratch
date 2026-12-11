@@ -1,0 +1,42 @@
+{
+  "name": "ai-engineering-from-scratch",
+  "description": "Eighteen agent skills that turn your coding agent into an AI engineering tutor: placement quiz, lesson tutor, phase quizzes, focused MCP, Agent Skills and reverse-engineering paths, certification prep and course authoring helpers.",
+  "author": {
+    "name": "rohitg00",
+    "url": "https://aiengineeringfromscratch.com"
+  },
+  "homepage": "https://aiengineeringfromscratch.com",
+  "repository": "https://github.com/rohitg00/ai-engineering-from-scratch",
+  "license": "MIT",
+  "keywords": [
+    "ai-engineering",
+    "tutor",
+    "learning",
+    "curriculum",
+    "llm",
+    "mcp",
+    "agent-skills",
+    "quiz",
+    "coding-agents"
+  ],
+  "skills": [
+    "./blueprint-figure",
+    "./build-project",
+    "./check-understanding",
+    "./claude-certification",
+    "./course-guide",
+    "./course-style",
+    "./find-your-level",
+    "./interview-prep",
+    "./isometric-explainer",
+    "./learn",
+    "./learn-agent-skills",
+    "./learn-mcp",
+    "./learn-reverse-engineering",
+    "./lesson-screen",
+    "./mcpa-certification",
+    "./motion-figure",
+    "./start-learning",
+    "./write-manual"
+  ]
+}

@@ -21,9 +21,11 @@ syntax as a protocol rule.
 
 | Host | Start or resume |
 |---|---|
-| Codex | `learn-mcp`, or choose it from `/skills` |
-| Claude Code | `/learn-mcp` |
+| Codex | `$learn-mcp` (standalone); `$ai-engineering-from-scratch:learn-mcp` (plugin); or pick it from `/skills` |
+| Claude Code | `/learn-mcp`; `/ai-engineering-from-scratch:learn-mcp` |
 | Other compatible hosts | `Use learn-mcp to start or resume the Model Context Protocol (MCP) path.` |
+
+Prefer natural-language handoffs when you cannot tell whether Claude Code is using a standalone or plugin install.
 
 ## Read the route before selecting a lesson
 
