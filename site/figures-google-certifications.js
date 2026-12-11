@@ -281,4 +281,102 @@
   });
 
   LF.register(figures);
+  LF.register({
+    'google-00-gen-ai-limits': makeThreshold({
+      title: 'FIG_G00 · Model Limit Mitigation Gate',
+      hint: 'freshness and consequence decide the control',
+      caption: 'Higher freshness need and higher decision consequence push a raw foundation model toward grounding and mandatory human review.',
+      signal: { label: 'Freshness need', defaultValue: 65 },
+      impact: { label: 'Consequence', defaultValue: 55 },
+      signalWeight: 0.5,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Grounding threshold',
+      scoreLabel: 'limit risk',
+      decisions: ['Prompting only', 'Grounding + RAG', 'RAG + HITL gate'],
+      reasons: [
+        'Low freshness need and low consequence fit direct prompting with standard checks.',
+        'Dynamic or private facts exceed the knowledge cutoff and require grounded retrieval.',
+        'High-consequence decisions require grounded evidence plus human-in-the-loop approval.'
+      ],
+      formula: 'risk = 0.5 * freshness + 0.5 * consequence'
+    }),
+    'google-01-gemini-model-fit': makeDecision({
+      title: 'FIG_G01 · Google Foundation Model Fit',
+      hint: 'match modality and open-weight control',
+      caption: 'Select the model family from workload modality and hosting control rather than defaulting to one model for every task.',
+      a: { label: 'Visual / media focus', defaultValue: 30 },
+      b: { label: 'Open-weight control', defaultValue: 35 },
+      choices: [
+        { name: 'Gemini', base: 72, a: -25, b: -30, why: 'Multimodal reasoning across text, code, docs, audio, and video.' },
+        { name: 'Gemma', base: 52, a: -20, b: 42, why: 'Lightweight open weights for custom, edge, or isolated hosting.' },
+        { name: 'Imagen / Veo', base: 46, a: 46, b: -15, why: 'Dedicated high-fidelity image (Imagen) or video (Veo) generation.' }
+      ],
+      formula: 'family = argmax(modality fit, hosting control)'
+    }),
+    'google-02-prompt-sampling': makeDecision({
+      title: 'FIG_G02 · Prompt Pattern and Sampling Fit',
+      hint: 'determinism and reasoning depth shape parameters',
+      caption: 'High determinism calls for few-shot examples and low temperature; multi-step logic shifts to chaining, CoT, or ReAct.',
+      a: { label: 'Determinism need', defaultValue: 70 },
+      b: { label: 'Multi-step depth', defaultValue: 45 },
+      choices: [
+        { name: 'Few-shot (T<=0.2)', base: 64, a: 30, b: -15, why: 'Examples plus low temperature lock format and label consistency.' },
+        { name: 'Chain / CoT / ReAct', base: 58, a: 10, b: 36, why: 'Decompose complex logic or interleave reasoning with tool calls.' },
+        { name: 'Role (T=0.7-0.9)', base: 52, a: -35, b: -15, why: 'Higher temperature and role framing widen creative options.' }
+      ],
+      formula: 'pattern = f(determinism, multi-step depth)'
+    }),
+    'google-03-grounding-rag': makeDecision({
+      title: 'FIG_G03 · Google Cloud Grounding Selector',
+      hint: 'data tier and customization select the offering',
+      caption: 'Private enterprise data uses Agent Search or RAG APIs; live public world data uses Grounding with Google Search.',
+      a: { label: 'Private enterprise data', defaultValue: 75 },
+      b: { label: 'Custom pipeline need', defaultValue: 35 },
+      choices: [
+        { name: 'Agent Search RAG', base: 64, a: 28, b: -28, why: 'Turnkey managed enterprise RAG with built-in indexing and ACLs.' },
+        { name: 'RAG APIs', base: 54, a: 24, b: 38, why: 'Custom chunking, embeddings, and retrieval orchestration.' },
+        { name: 'Google Search', base: 56, a: -42, b: -12, why: 'Real-time world data grounding with verifiable web citations.' }
+      ],
+      formula: 'offering = argmax(data tier, pipeline customization)'
+    }),
+    'google-04-eval-hitl-gate': makeThreshold({
+      title: 'FIG_G04 · Evaluation and HITL Escalation Gate',
+      hint: 'drift and consequence raise human oversight',
+      caption: 'Low drift and low impact can deliver with citations; rising drift or high impact triggers sampled audits or mandatory HITL.',
+      signal: { label: 'Drift / uncertainty', defaultValue: 45 },
+      impact: { label: 'Decision impact', defaultValue: 65 },
+      signalWeight: 0.45,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Audit threshold',
+      scoreLabel: 'oversight score',
+      decisions: ['Auto-approve', 'Sampled audit', 'Mandatory HITL'],
+      reasons: [
+        'Low drift and reversible impact allow automated delivery with source citations.',
+        'Moderate risk requires weekly SME sampling plus automated eval checks.',
+        'High consequence or quality drift requires mandatory human sign-off.'
+      ],
+      formula: 'oversight = 0.45 * drift + 0.55 * impact'
+    }),
+    'google-05-saif-governance': makeThreshold({
+      title: 'FIG_G05 · SAIF and Privacy Governance Gate',
+      hint: 'PII exposure and risk drive mandatory controls',
+      caption: 'Sensitive records and high operational impact escalate from baseline IAM to pseudonymization, fairness audits, and full SAIF monitoring.',
+      signal: { label: 'PII sensitivity', defaultValue: 60 },
+      impact: { label: 'Regulatory impact', defaultValue: 65 },
+      signalWeight: 0.5,
+      cut: 30,
+      escalationBand: 30,
+      thresholdLabel: 'Privacy threshold',
+      scoreLabel: 'governance load',
+      decisions: ['Baseline IAM', 'Mask + Audit', 'Full SAIF Gate'],
+      reasons: [
+        'Public, low-risk data still requires least-privilege IAM and logging.',
+        'Sensitive data requires anonymization or pseudonymization plus fairness checks.',
+        'Regulated workloads require full SAIF controls, SCC monitoring, and named ownership.'
+      ],
+      formula: 'governance = 0.5 * PII + 0.5 * regulatory impact'
+    })
+  });
 })();

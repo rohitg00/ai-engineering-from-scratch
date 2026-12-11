@@ -159,6 +159,12 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "commonFacts": {},
         "examFacts": {},
         "expectedFigures": {
+            "00": "google-00-gen-ai-limits",
+            "01": "google-01-gemini-model-fit",
+            "02": "google-02-prompt-sampling",
+            "03": "google-03-grounding-rag",
+            "04": "google-04-eval-hitl-gate",
+            "05": "google-05-saif-governance",
             "20": "google-20-agent-patterns",
             "21": "google-21-low-code-workflow",
             "22": "google-22-enterprise-data",

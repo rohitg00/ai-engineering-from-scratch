@@ -1,0 +1,29 @@
+{
+  "verifiedOn": "2026-12-11",
+  "workload": "Enterprise Claims Triage Assistant",
+  "accountableOwner": "VP of Claims Operations",
+  "containsPii": true,
+  "privacyControl": "pseudonymization",
+  "iam": {
+    "leastPrivilege": true,
+    "usesBroadOwnerRole": false
+  },
+  "securityTools": {
+    "securityCommandCenter": true,
+    "workloadMonitoring": true,
+    "secureByDesignInfra": true
+  },
+  "saifElementsCovered": [
+    "strong-foundations",
+    "detection-and-response",
+    "automated-defenses",
+    "harmonized-controls",
+    "adaptive-feedback-loops",
+    "business-risk-context"
+  ],
+  "responsibleAi": {
+    "transparencyNotice": true,
+    "fairnessAuditCompleted": true,
+    "explainabilityEnabled": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "04-output-evaluation-and-human-review",
+  "title": "Evaluate Model Outputs and Design Human-in-the-Loop Controls",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A bank deploys an AI assistant that drafts regulated credit memos with legally binding financial ratios. Which human-in-the-loop design is most appropriate?",
+      "options": [
+        "Quarterly random review of five memos after loans have already funded",
+        "Removing all source citations so reviewers read shorter summary paragraphs",
+        "Mandatory human-in-the-loop sign-off by a qualified underwriter",
+        "Auto-approve drafts to maximize branch speed"
+      ],
+      "correct": 2,
+      "explanation": "High-consequence, regulated, or irreversible outputs require mandatory human-in-the-loop approval by a named owner before action."
+    },
+    {
+      "stage": "check",
+      "question": "Three months after launch, a support assistant's accuracy drops quietly because product manuals changed format and customer phrasing shifted. Which operational practice detects this earliest?",
+      "options": [
+        "Disabling prompt and dataset versioning to reduce monthly storage cost",
+        "Relying on informal executive demos conducted once per fiscal year",
+        "Raising sampling temperature on live requests",
+        "Continuous drift monitoring and automated performance tracking"
+      ],
+      "correct": 3,
+      "explanation": "Drift monitoring and continuous performance tracking detect shifts in input distributions and output quality before users abandon the system."
+    },
+    {
+      "stage": "check",
+      "question": "Why should teams version prompts, model snapshots, retrieval indexes, and evaluation datasets together?",
+      "options": [
+        "So quality regressions can be traced to exact changes and rolled back",
+        "So unstructured PDF handbooks are converted into relational SQL tables",
+        "So end users can bypass IAM permissions on enterprise retrieval stores",
+        "So models skip security patches and updates"
+      ],
+      "correct": 0,
+      "explanation": "Coordinated versioning makes evaluation runs reproducible and enables fast, clean rollback when an update degrades accuracy or latency."
+    },
+    {
+      "stage": "check",
+      "question": "Which Google Cloud service helps keep structured features and embeddings consistent between training and live serving on Gemini Enterprise Agent Platform?",
+      "options": [
+        "Google Workspace Docs meeting templates",
+        "Feature Store on Gemini Enterprise Agent Platform for governed features",
+        "Cloud Translation API designed for multilingual website localization",
+        "Veo managed endpoints built for creative promotional video generation"
+      ],
+      "correct": 1,
+      "explanation": "Feature Store on Gemini Enterprise Agent Platform manages and serves consistent features and embeddings across training and inference."
+    },
+    {
+      "stage": "post",
+      "question": "Google Cloud announces a newer model version for an endpoint your team uses in production. What is the safest upgrade workflow?",
+      "options": [
+        "Replace automated evaluation metrics with higher top-p nucleus sampling",
+        "Cut over 100% of traffic immediately without tests",
+        "Run your versioned evaluation suite against the candidate model first",
+        "Freeze the old model indefinitely and ignore all critical security updates"
+      ],
+      "correct": 2,
+      "explanation": "Testing candidate model upgrades against your versioned evaluation suite verifies that accuracy, formatting, and latency remain within gates."
+    },
+    {
+      "stage": "post",
+      "question": "Which metric pair best connects technical output quality to real business value for a customer-service drafting assistant?",
+      "options": [
+        "Random seed count paired with total files stored in archival buckets",
+        "GPU temperature paired with brochure word count",
+        "Context window ceiling paired with number of slides in the kickoff deck",
+        "Groundedness score paired with agent acceptance rate and handle time"
+      ],
+      "correct": 3,
+      "explanation": "Pairing technical groundedness with business KPIs like agent acceptance rate and handle time confirms both accuracy and real impact."
+    }
+  ]
+}
