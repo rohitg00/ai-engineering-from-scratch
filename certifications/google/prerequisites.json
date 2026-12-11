@@ -36,6 +36,26 @@
     ],
     "certifications/google/lessons/25-mcp-tool-contracts": [
       "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+    ],
+    "certifications/google/lessons/30-google-cloud-product-selection": [
+      "certifications/google/lessons/01-gemini-models-and-model-selection",
+      "certifications/google/lessons/03-grounding-and-retrieval"
+    ],
+    "certifications/google/lessons/31-use-case-and-workflow-prioritization": [
+      "certifications/google/lessons/00-generative-ai-and-model-limits",
+      "certifications/google/lessons/30-google-cloud-product-selection"
+    ],
+    "certifications/google/lessons/32-adoption-and-change-management": [
+      "certifications/google/lessons/05-responsible-ai-and-data-governance",
+      "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+    ],
+    "certifications/google/lessons/33-business-value-and-success-metrics": [
+      "certifications/google/lessons/04-output-evaluation-and-human-review",
+      "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+    ],
+    "certifications/google/lessons/34-leader-rollout-strategy-capstone": [
+      "certifications/google/lessons/32-adoption-and-change-management",
+      "certifications/google/lessons/33-business-value-and-success-metrics"
     ]
   }
 }

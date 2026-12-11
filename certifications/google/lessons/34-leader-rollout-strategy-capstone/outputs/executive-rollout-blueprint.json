@@ -1,0 +1,43 @@
+{
+  "organization": "Aurelia Financial Services",
+  "acceptableUsePolicyPublished": true,
+  "projectedNetMonthlyValueUsd": 34500,
+  "stakeholderSignoffs": {
+    "executive-sponsor": "Chief Operating Officer",
+    "security-legal": "CISO & Deputy General Counsel",
+    "data-platform": "VP of Data & Cloud Platform",
+    "department-champions": "Operations & Support Enablement Leads"
+  },
+  "saifControls": [
+    "iam-least-privilege",
+    "security-command-center",
+    "privacy-controls",
+    "hitl-accountability"
+  ],
+  "waves": [
+    {
+      "order": 1,
+      "id": "wave-1-workspace-productivity",
+      "productTier": "workspace-gemini",
+      "riskTier": "low",
+      "mandatoryHitl": false,
+      "exitGateKpi": "70% weekly active usage and zero shadow-AI policy violations"
+    },
+    {
+      "order": 2,
+      "id": "wave-2-enterprise-policy-rag",
+      "productTier": "gemini-enterprise",
+      "riskTier": "medium",
+      "mandatoryHitl": false,
+      "exitGateKpi": "92% groundedness with 100% ACL parity across Drive and Confluence"
+    },
+    {
+      "order": 3,
+      "id": "wave-3-claims-triage-platform",
+      "productTier": "agent-platform",
+      "riskTier": "high",
+      "mandatoryHitl": true,
+      "exitGateKpi": "25% faster triage cycle with 100% underwriter sign-off and drift alerts"
+    }
+  ]
+}

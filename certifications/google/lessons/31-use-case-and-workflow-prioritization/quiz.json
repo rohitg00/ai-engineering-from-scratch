@@ -1,0 +1,78 @@
+{
+  "lesson": "31-use-case-and-workflow-prioritization",
+  "title": "Prioritize High-Value Generative AI Use Cases and Workflows",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A leadership team has four generative AI proposals. One has high business impact, clean governed data, low risk, and fits Gemini Enterprise out of the box. How should it be classified?",
+      "options": [
+        "Deprioritize it until next year",
+        "Rewrite the workflow as a custom TPU pre-training project from scratch",
+        "Classify it as a quick win to ship first and build momentum",
+        "Block it permanently because generative AI only works for high-risk tasks"
+      ],
+      "correct": 2,
+      "explanation": "High-impact, high-readiness, feasible workflows are classic quick wins that deliver measurable early value and organizational learning."
+    },
+    {
+      "stage": "check",
+      "question": "A finance team proposes using an LLM to compute exact regional sales tax rates from deterministic statutory tables. What is the strongest recommendation?",
+      "options": [
+        "Fine-tune a multimodal video model on scanned spreadsheets of tax brackets",
+        "Raise temperature to improve arithmetic",
+        "Deploy an ungrounded chatbot directly into the customer billing pipeline",
+        "Use deterministic rules software rather than generative AI"
+      ],
+      "correct": 3,
+      "explanation": "Exact statutory math is deterministic and should be solved with conventional code rather than probabilistic text generation."
+    },
+    {
+      "stage": "check",
+      "question": "A proposed RAG assistant has strong executive sponsorship, but its source documents are duplicated, outdated, and lack access controls. What should happen before building the assistant?",
+      "options": [
+        "Fix data hygiene, ownership, and access controls first",
+        "Switch to a larger foundation model so it guesses which policies are current",
+        "Disable citations so users cannot notice outdated policy references",
+        "Launch immediately to all employees"
+      ],
+      "correct": 0,
+      "explanation": "Poor data readiness directly causes hallucinated or unauthorized answers; teams must remediate data hygiene and ACLs before launching."
+    },
+    {
+      "stage": "check",
+      "question": "Why should every prioritized generative AI initiative record a baseline KPI before the pilot starts?",
+      "options": [
+        "So models use fewer context tokens",
+        "So teams can prove measurable improvement after launch",
+        "Because Google Cloud IAM blocks deployments that omit spreadsheet formulas",
+        "So pilots can skip human review and governance sign-off completely"
+      ],
+      "correct": 1,
+      "explanation": "A baseline KPI enables objective before-and-after measurement of cycle time, quality, or cost impact rather than relying on anecdotes."
+    },
+    {
+      "stage": "post",
+      "question": "A legal contract review workflow has high business value and strong data readiness, but high compliance risk and moderate technical complexity. How should leaders treat it?",
+      "options": [
+        "Reject it permanently because every legal workflow forbids AI assistance",
+        "Ship it autonomously on day one",
+        "Fund it as a staged strategic bet with named human-in-the-loop review",
+        "Move it to a personal consumer account without enterprise governance"
+      ],
+      "correct": 2,
+      "explanation": "High-impact, higher-complexity, high-risk initiatives belong in the strategic-bet tier with phased validation and mandatory human review."
+    },
+    {
+      "stage": "post",
+      "question": "A retail analytics group wants to forecast next-quarter store demand from structured historical sales tables. Which approach is usually the strongest primary fit?",
+      "options": [
+        "Audio transcription APIs configured for warehouse shift announcements",
+        "Zero-shot chat prompting over raw numbers",
+        "Image diffusion models trained on storefront photographs from last winter",
+        "Supervised tabular ML such as BigQuery ML rather than pure text generation"
+      ],
+      "correct": 3,
+      "explanation": "Structured numeric forecasting is a classic supervised ML problem where BigQuery ML or tabular models outperform general-purpose text LLMs."
+    }
+  ]
+}
