@@ -15,6 +15,7 @@ from typing import Any
 ARTIFACT = Path(__file__).resolve().parents[1] / "outputs" / "data-integration-manifest.json"
 REQUIRED_PROVENANCE = {"source_uri", "updated_at", "acl_scope"}
 RETRIEVAL_SERVICES = {"Agent Search", "Agent Retrieval", "Vector Search", "RAG Engine"}
+ALLOWED_SERVICES = RETRIEVAL_SERVICES | {"BigQuery", "Cloud SQL", "Firestore", "Cloud Storage"}
 
 
 def validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
@@ -31,6 +32,8 @@ def validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     for conn in connectors:
         cid = conn.get("id", "<unknown>")
         service = conn.get("service", "")
+        if service not in ALLOWED_SERVICES:
+            findings.append(f"connector {cid} must specify an approved service")
         if not conn.get("registry_entry"):
             findings.append(f"connector {cid} missing Agent Registry entry")
         if not conn.get("query_time_acl"):

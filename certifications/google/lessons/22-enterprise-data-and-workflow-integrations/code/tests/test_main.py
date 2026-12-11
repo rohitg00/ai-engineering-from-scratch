@@ -51,6 +51,13 @@ class DataIntegrationManifestTests(unittest.TestCase):
         result = main.validate_manifest(broken)
         self.assertEqual(result["status"], "blocked")
 
+    def test_missing_service_fails(self):
+        broken = copy.deepcopy(self.manifest)
+        broken["connectors"][2].pop("service", None)
+        result = main.validate_manifest(broken)
+        self.assertEqual(result["status"], "blocked")
+        self.assertTrue(any("approved service" in f for f in result["findings"]))
+
 
 if __name__ == "__main__":
     unittest.main()
