@@ -56,8 +56,11 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
         ttl = tier.get("ttl_hours", 0)
         if not isinstance(ttl, int) or ttl <= 0:
             findings.append(f"tier {name} must set a positive ttl_hours")
-        if "tenant_id" not in tier.get("scope_keys", []):
+        scope_keys = set(tier.get("scope_keys", []))
+        if "tenant_id" not in scope_keys:
             findings.append(f"tier {name} must include tenant_id in scope_keys")
+        if service in {"Agent Platform Sessions", "Memory Bank"} and "user_id" not in scope_keys:
+            findings.append(f"tier {name} ({service}) must include user_id in scope_keys")
 
     score = max(0, 100 - 15 * len(findings))
     return {
