@@ -1156,8 +1156,17 @@ function renderCertificationDiscovery(certifications, certificationManifest) {
       .join('\n');
     if (!cards && program.status !== 'planned') return '';
     const headingId = `certProgram-${program.id}`;
+    const sourceLinks = program.status === 'planned' && Array.isArray(program.officialLinks)
+      ? program.officialLinks.filter(link => link && link.url).map(link =>
+        `<a href="${htmlEscape(link.url)}" target="_blank" rel="noopener">${htmlEscape(link.label || 'Official source')} ↗</a>`
+      ).join('')
+      : '';
+    const sources = program.accessNotice && sourceLinks
+      ? `          <aside class="cert-access-notice" aria-label="${htmlEscape((program.shortName || program.name || 'Certification') + ' official exam access')}"><div><strong>${htmlEscape(program.accessNoticeTitle || 'Official exam access')}</strong><p>${htmlEscape(program.accessNotice)}</p></div><div class="cert-source-links" aria-label="Official certification sources">${sourceLinks}</div></aside>\n`
+      : '';
     return `        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="${htmlEscape(headingId)}">\n` +
       `          <div class="cert-section-heading"><div><div class="cert-eyebrow">${htmlEscape(program.provider || 'Certification program')}</div><h2 id="${htmlEscape(headingId)}">${htmlEscape(program.name || program.id)}</h2></div><p>${htmlEscape(program.summary || '')}</p></div>\n` +
+      sources +
       renderCertificationProgramLinks(program) +
       (cards ? `          <div class="cert-track-grid">\n${cards}\n          </div>\n` : '') +
       `        </section>`;

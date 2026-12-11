@@ -10,6 +10,8 @@
   "guideVersion": "English PDFs linked from the official exam pages",
   "guideEffective": "Not pinned to an effective date in this preview",
   "summary": "Professional Agentic Architect and Generative AI Leader are planned. No Google lessons or practice exams are published yet.",
+  "accessNoticeTitle": "Official Google Cloud exam guides",
+  "accessNotice": "Use Google's current exam guides to start preparing while the AEFS tracks are in development.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
   "scoringNotice": "Future practice scores will be raw curriculum scores, not official exam results or a prediction of a pass.",
   "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions must be original.",

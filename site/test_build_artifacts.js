@@ -672,6 +672,8 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   const googleDiscovery = certificationDiscovery.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
   assert.match(googleDiscovery, /Professional Agentic Architect and Generative AI Leader are planned/);
   assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);
+  assert.match(googleDiscovery, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
+  assert.match(googleDiscovery, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
   assert.doesNotMatch(googleDiscovery, /cert-track-grid|href="certification\?id=/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);

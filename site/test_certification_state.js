@@ -190,6 +190,18 @@ test('the catalog shows planned programs without counting them as available trac
   assert.match(tab.el('certProgramNotice').innerHTML, /Not affiliated with the provider\./);
 });
 
+test('the Google catalog preview shows both official exam guides', () => {
+  const certifications = certificationData(5);
+  const google = require('../certifications/google/program.json');
+  certifications.programs.push({ ...google, learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = tab.el('certProgramSections').innerHTML;
+  const preview = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+  assert.match(preview, /class="cert-source-links"/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }
