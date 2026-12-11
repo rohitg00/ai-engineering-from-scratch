@@ -55,6 +55,18 @@ def validate_pipeline(spec: dict[str, Any]) -> dict[str, Any]:
             fps = mod.get("sampling_fps", 0)
             if not isinstance(fps, (int, float)) or fps <= 0 or fps > 5:
                 findings.append("video sampling_fps must be bounded between 0 and 5")
+        elif kind == "audio":
+            mins = mod.get("max_chunk_minutes", 0)
+            if not isinstance(mins, (int, float)) or mins <= 0 or mins > 30:
+                findings.append("audio max_chunk_minutes must be bounded between 1 and 30")
+        elif kind == "pdf":
+            pages = mod.get("max_pages_per_chunk", 0)
+            if not isinstance(pages, int) or pages <= 0 or pages > 50:
+                findings.append("pdf max_pages_per_chunk must be bounded between 1 and 50")
+        elif kind == "image":
+            imgs = mod.get("max_images_per_call", 0)
+            if not isinstance(imgs, int) or imgs <= 0 or imgs > 16:
+                findings.append("image max_images_per_call must be bounded between 1 and 16")
 
     missing_kinds = set(REQUIRED_PROVENANCE) - seen
     if missing_kinds:
