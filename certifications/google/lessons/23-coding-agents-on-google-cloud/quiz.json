@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why should headless CI coding-agent jobs run in ephemeral GKE sandboxes instead of a shared VM?",
       "options": [
-        "Ephemeral sandboxes isolate untrusted builds, block lateral movement, and reset state",
-        "Shared VMs cannot install Python or Go compilers required by Antigravity CLI",
+        "Ephemeral sandboxes isolate untrusted builds and reset state per job",
+        "Shared VMs cannot install Python compilers for Antigravity",
         "GKE sandboxes automatically approve and merge pull requests without human review",
-        "Shared VMs disable MCP server discovery for Claude Code on Google Cloud"
+        "Shared VMs disable MCP server discovery for Claude Code"
       ],
       "correct": 0,
       "explanation": "Ephemeral GKE sandboxes contain untrusted package scripts and generated code while preventing credential or state leakage across jobs."
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "A coding agent is tasked with patching a SQL injection bug in a Cloud Run service. What verification proves the fix works?",
       "options": [
-        "Confirming the agent reduced total lines of code in the handler file",
+        "Confirming the agent reduced total lines of code in the request handler file",
         "Allowing the agent to suppress the static-analysis rule with an inline comment",
-        "A regression test reproducing the injection before the patch and blocking it after",
+        "A regression test reproducing the bug before the patch and passing after",
         "Checking that the pull request description summarizes the vulnerability clearly"
       ],
       "correct": 2,
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "When using a coding agent to optimize a service runtime on Google Cloud, what evidence should gate the merge?",
       "options": [
-        "Repeatable before-and-after benchmarks alongside passing functional tests",
-        "A model self-assessment estimating that the refactored loop looks faster",
-        "Removal of logging and tracing spans to shorten handler execution paths",
+        "Repeatable before-and-after benchmarks alongside passing functional unit tests",
+        "A model self-assessment claiming the refactored loop is faster",
+        "Removing logging and tracing spans from handler paths",
         "Deployment directly to 100 percent of production traffic without canary checks"
       ],
       "correct": 0,

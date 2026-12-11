@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "When should you add a second agent context to a Google Cloud workflow?",
       "options": [
-        "Whenever the prompt template exceeds one thousand tokens of instructions",
-        "When isolation, parallelism, or independent review measurably improves results",
-        "Whenever a deterministic parser or JSON validator runs between model calls",
-        "When the team wants every specialist to share one broad service account"
+        "Whenever a prompt template exceeds one thousand tokens of system instructions",
+        "When isolation, parallelism, or independent review clearly improves output",
+        "Whenever a deterministic parser runs between model calls",
+        "When every specialist shares one broad service account"
       ],
       "correct": 1,
       "explanation": "A new context must justify its latency and coordination overhead through isolation, parallel execution, or independent review rather than replacing deterministic code."
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "Which concern belongs in deterministic workflow code rather than a coordinator prompt?",
       "options": [
-        "Deciding which ambiguous customer symptom needs a follow-up question",
-        "Drafting an executive summary of three conflicting architecture reports",
-        "Enforcing that security review runs only after all analysts finish or mark partial",
+        "Deciding which ambiguous customer symptom requires an immediate follow-up question",
+        "Drafting an executive summary of three conflicting architecture review reports",
+        "Enforcing that security review runs after analysts finish or mark partial",
         "Ranking two equally valid prose phrasings for an internal migration memo"
       ],
       "correct": 2,
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "A parallel IAM specialist times out during a migration assessment. What should the reducer emit?",
       "options": [
-        "A complete report that omits the IAM section so downstream tasks continue",
-        "An automatic retry loop with no turn cap until the IAM tool responds",
-        "A synthetic clean IAM score based on the cost analyst's historical data",
+        "A complete report that omits the IAM section so downstream tasks continue smoothly",
+        "An automatic retry loop with no turn cap until the IAM service responds",
+        "A synthetic clean IAM score inferred from the cost analyst's historical data",
         "A partial result naming the timed-out specialist and missing IAM evidence"
       ],
       "correct": 3,

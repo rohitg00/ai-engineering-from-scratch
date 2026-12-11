@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why should an MCP server expose 5 to 15 role-scoped tools instead of 60 general endpoints?",
       "options": [
-        "MCP transport headers reject JSON manifests containing more than twenty keys",
-        "Smaller scoped catalogs improve tool selection accuracy and limit blast radius",
+        "MCP transport headers reject manifests over twenty keys",
+        "Smaller catalogs improve tool selection accuracy and limit blast radius",
         "Gemini models cannot parse JSON Schema enums when tool counts exceed ten",
-        "Agent Registry charges a separate flat monthly fee for each read-only tool"
+        "Agent Registry charges a flat fee per read-only tool"
       ],
       "correct": 1,
       "explanation": "Progressive discovery and role-scoped catalogs reduce prompt bloat, improve model tool selection, and enforce least privilege."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What prevents an agent from creating duplicate tickets when retrying a timed-out mutating MCP tool?",
       "options": [
-        "Increasing the model temperature so the retry generates a different summary",
+        "Increasing the model temperature so retries change",
         "Removing required fields from the JSON Schema so partial payloads succeed",
         "Requiring a client-generated idempotency_key enforced by the MCP server",
-        "Returning raw Python stack traces so the model parses the database row ID"
+        "Returning raw Python stack traces so the model parses row IDs"
       ],
       "correct": 2,
       "explanation": "An idempotency key ensures that retrying an ambiguous timeout executes the mutation at most once."
@@ -43,9 +43,9 @@
       "question": "Why should MCP input schemas set additionalProperties to false?",
       "options": [
         "To reject unexpected or hallucinated fields before calling backend systems",
-        "To allow agents to pass arbitrary undocumented flags to downstream APIs",
+        "To allow agents to pass arbitrary undocumented flags to downstream enterprise APIs",
         "To disable OAuth 2.0 scope checks on read-only enterprise query tools",
-        "To bypass Agent Registry schema validation during local development"
+        "To bypass Agent Registry schema validation during local developer testing"
       ],
       "correct": 0,
       "explanation": "Setting additionalProperties to false catches hallucinated or injected parameters deterministically at the MCP boundary."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why should an MCP server return structured JSON with source_uri and fetched_at instead of raw multi-megabyte logs?",
       "options": [
-        "Because Cloud Run cannot stream UTF-8 text responses larger than 4 KB",
+        "Because Cloud Run cannot stream UTF-8 responses over 4 KB",
         "Because Gemini models ignore JSON payloads unless every key is numeric",
-        "To protect context budgets and preserve verifiable provenance for citations",
-        "To eliminate the need for unit tests on downstream agent parsing code"
+        "To protect context budgets and preserve verifiable citation provenance",
+        "To remove the need for unit tests on parsing code"
       ],
       "correct": 2,
       "explanation": "Compact structured outputs with provenance keep context windows focused and enable deterministic citation and freshness checks."

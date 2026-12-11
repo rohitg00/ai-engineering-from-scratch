@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Where must access control filtering happen when an agent queries confidential enterprise documents?",
       "options": [
-        "Inside the system prompt by instructing the model to hide restricted text",
-        "At query time in the retrieval layer using caller identity and chunk ACLs",
-        "In a post-processing regex that redacts names after generation finishes",
-        "Inside the client UI by collapsing sections that contain private keywords"
+        "Inside the system prompt by instructing the model to hide restricted enterprise text",
+        "At query time in the retrieval layer using caller identity and ACLs",
+        "In a post-processing regex that redacts names",
+        "Inside the client UI by collapsing private sections"
       ],
       "correct": 1,
       "explanation": "Permission trimming must happen before chunks enter model context so prompt injection or summarization cannot leak unauthorized records."
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "Why should a custom RAG pipeline include a reranking step after initial vector retrieval?",
       "options": [
-        "To improve top-k precision before passing limited chunks into the model window",
-        "To replace query-time ACL checks with semantic similarity thresholds",
-        "To eliminate the need for updating vector indexes when source PDFs change",
+        "To improve top-k precision before passing chunks into the model window",
+        "To replace query-time ACL enforcement with semantic similarity score thresholds",
+        "To eliminate the need for updating vector indexes whenever source PDFs change",
         "To convert unstructured Cloud Storage videos directly into BigQuery tables"
       ],
       "correct": 0,
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "When is Agent Search preferred over building a custom Vector Search pipeline from scratch?",
       "options": [
-        "When the team must execute custom C++ ANN kernels on bare-metal GPUs",
-        "When every query requires multi-table ACID transactions in Cloud SQL",
-        "When managed document ingestion, indexing, and ACL-aware grounding fit the need",
+        "When the team must execute custom C++ ANN kernels on bare-metal GPU hosts",
+        "When every query requires multi-table ACID transactions inside Cloud SQL",
+        "When managed document indexing and ACL-aware grounding fit the workload",
         "When the workload has no enterprise documents and only calls math functions"
       ],
       "correct": 2,
