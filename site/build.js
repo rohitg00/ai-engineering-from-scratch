@@ -1137,7 +1137,9 @@ function renderCertificationProgramLinks(program) {
   const label = program.shortName || program.name;
   const links = [];
   if (program.learnerGuidePath) {
-    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.learnerGuidePath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`Learn ${label} with an AI tutor on GitHub, opens in a new tab`)}">Learn with an AI tutor on GitHub</a>`);
+    const action = program.status === 'planned' ? 'Read the onboarding guide' : 'Learn with an AI tutor on GitHub';
+    const accessLabel = program.status === 'planned' ? `Read the ${label} onboarding guide, opens in a new tab` : `Learn ${label} with an AI tutor on GitHub, opens in a new tab`;
+    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.learnerGuidePath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(accessLabel)}">${action}</a>`);
   }
   if (program.tutorSkillPath) {
     links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.tutorSkillPath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`Read the ${label} tutor skill on GitHub, opens in a new tab`)}">Read the tutor skill</a>`);
@@ -1152,12 +1154,12 @@ function renderCertificationDiscovery(certifications, certificationManifest) {
       .map(track => renderCertificationTrackDiscovery(track, certificationManifest))
       .filter(Boolean)
       .join('\n');
-    if (!cards) return '';
+    if (!cards && program.status !== 'planned') return '';
     const headingId = `certProgram-${program.id}`;
     return `        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="${htmlEscape(headingId)}">\n` +
       `          <div class="cert-section-heading"><div><div class="cert-eyebrow">${htmlEscape(program.provider || 'Certification program')}</div><h2 id="${htmlEscape(headingId)}">${htmlEscape(program.name || program.id)}</h2></div><p>${htmlEscape(program.summary || '')}</p></div>\n` +
       renderCertificationProgramLinks(program) +
-      `          <div class="cert-track-grid">\n${cards}\n          </div>\n` +
+      (cards ? `          <div class="cert-track-grid">\n${cards}\n          </div>\n` : '') +
       `        </section>`;
   }).filter(Boolean).join('\n');
 }

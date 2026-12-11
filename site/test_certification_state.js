@@ -169,6 +169,27 @@ function certificationData(timeLimitMinutes) {
   };
 }
 
+test('the catalog shows planned programs without counting them as available tracks', () => {
+  const certifications = certificationData(5);
+  certifications.programs.push({
+    id: 'preview',
+    name: 'Preview Program',
+    status: 'planned',
+    summary: 'Two tracks are planned.',
+    learnerGuidePath: 'certifications/preview/GETTING_STARTED.md',
+    disclaimer: 'Not affiliated with the provider.',
+  });
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = tab.el('certProgramSections').innerHTML;
+  const preview = html.split('id="certProgram-preview"')[1];
+  assert.match(preview, /Two tracks are planned\./);
+  assert.match(preview, /Read the onboarding guide/);
+  assert.doesNotMatch(preview, /cert-track-grid|certification\?id=/);
+  assert.match(tab.el('certProgramMeta').innerHTML, /Program available now/);
+  assert.doesNotMatch(tab.el('certProgramMeta').innerHTML, /Preview/);
+  assert.match(tab.el('certProgramNotice').innerHTML, /Not affiliated with the provider\./);
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }
