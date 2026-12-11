@@ -4,7 +4,7 @@
 
 **Type:** Learn
 **Languages:** Python
-**Prerequisites:** [Separate Generative AI Capabilities from Foundation Model Limits](../00-generative-ai-and-model-limits/)
+**Prerequisites:** [Separate Generative AI Capabilities from Foundation Model Limits](../../00-generative-ai-and-model-limits/)
 **Time:** ~60 minutes
 
 ## Learning Objectives

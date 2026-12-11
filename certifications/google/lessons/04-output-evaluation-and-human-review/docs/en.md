@@ -4,7 +4,7 @@
 
 **Type:** Learn
 **Languages:** Python
-**Prerequisites:** [Control Model Behavior with Prompt Design, Context, and Sampling](../02-prompts-and-context/), [Anchor Outputs in Verified Evidence with Grounding and RAG](../03-grounding-and-retrieval/)
+**Prerequisites:** [Control Model Behavior with Prompt Design, Context, and Sampling](../../02-prompts-and-context/), [Anchor Outputs in Verified Evidence with Grounding and RAG](../../03-grounding-and-retrieval/)
 **Time:** ~60 minutes
 
 ## Learning Objectives
