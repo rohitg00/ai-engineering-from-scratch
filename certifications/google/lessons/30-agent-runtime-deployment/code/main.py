@@ -9,11 +9,14 @@ observability, staging evaluation gates, and rollback targets.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 
 ARTIFACT = Path(__file__).resolve().parents[1] / "outputs" / "agent-runtime-deploy.json"
+SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+VALID_ENVS = {"dev", "staging", "prod"}
 
 
 def validate_deployment(manifest: dict[str, Any]) -> dict[str, Any]:
@@ -28,8 +31,8 @@ def validate_deployment(manifest: dict[str, Any]) -> dict[str, Any]:
     pkg = manifest.get("packaging", {})
     if not pkg.get("dependencies_pinned"):
         findings.append("dependencies_pinned must be true")
-    if not str(pkg.get("artifact_digest", "")).startswith("sha256:"):
-        findings.append("artifact_digest must be a pinned sha256 digest")
+    if not SHA256_RE.fullmatch(str(pkg.get("artifact_digest", ""))):
+        findings.append("artifact_digest must be a 64-hex-character sha256 digest")
 
     sec = manifest.get("security", {})
     if sec.get("uses_default_compute_sa"):
@@ -44,7 +47,10 @@ def validate_deployment(manifest: dict[str, Any]) -> dict[str, Any]:
         findings.append("cloud_trace_enabled and structured_logging_enabled must both be true")
 
     promo = manifest.get("promotion", {})
-    if promo.get("environment") == "prod":
+    env = promo.get("environment")
+    if env not in VALID_ENVS:
+        findings.append(f"promotion.environment must be one of {sorted(VALID_ENVS)}, got {env!r}")
+    elif env == "prod":
         if not promo.get("staging_eval_gate_passed"):
             findings.append("staging_eval_gate_passed must be true before prod promotion")
         if not promo.get("previous_stable_version"):
