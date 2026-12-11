@@ -25,6 +25,10 @@ VALID_PRODUCTS = {
 def expected_product(scenario: dict[str, Any]) -> str:
     use_pattern = scenario.get("usePattern")
     customization = scenario.get("customization")
+    if scenario.get("requiresProductionApi"):
+        if use_pattern == "structured-domain-extraction" and customization in {"none", "low"}:
+            return "pretrained-api"
+        return "agent-platform"
     if use_pattern == "office-productivity":
         return "workspace-gemini"
     if use_pattern == "source-research":
