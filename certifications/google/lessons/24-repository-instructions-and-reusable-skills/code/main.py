@@ -20,6 +20,8 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 def validate_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
     findings: list[str] = []
     rules = bundle.get("rules", {})
+    if rules.get("always_on") is not True:
+        findings.append("rules.always_on must be true so core repository guardrails always load")
     max_lines = rules.get("max_lines", 0)
     if not isinstance(max_lines, int) or max_lines <= 0 or max_lines > 250:
         findings.append("always-on rules.max_lines must be kept concise (1 to 250 lines)")

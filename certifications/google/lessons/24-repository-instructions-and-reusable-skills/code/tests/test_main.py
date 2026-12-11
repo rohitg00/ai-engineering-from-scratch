@@ -50,6 +50,13 @@ class CustomizationBundleTests(unittest.TestCase):
         result = main.validate_bundle(broken)
         self.assertEqual(result["status"], "blocked")
 
+    def test_disabled_always_on_rules_fails(self):
+        broken = copy.deepcopy(self.bundle)
+        broken["rules"]["always_on"] = False
+        result = main.validate_bundle(broken)
+        self.assertEqual(result["status"], "blocked")
+        self.assertTrue(any("always_on" in f for f in result["findings"]))
+
 
 if __name__ == "__main__":
     unittest.main()
