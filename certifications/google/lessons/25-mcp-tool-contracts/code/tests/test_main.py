@@ -50,6 +50,13 @@ class McpToolCatalogTests(unittest.TestCase):
         result = main.validate_catalog(broken)
         self.assertEqual(result["status"], "blocked")
 
+    def test_required_field_missing_from_properties_is_rejected(self):
+        broken = copy.deepcopy(self.catalog)
+        broken["tools"][0]["input_schema"]["properties"] = {}
+        result = main.validate_catalog(broken)
+        self.assertEqual(result["status"], "blocked")
+        self.assertTrue(any("missing from properties" in f for f in result["findings"]))
+
 
 if __name__ == "__main__":
     unittest.main()

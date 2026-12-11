@@ -44,6 +44,10 @@ def validate_catalog(catalog: dict[str, Any]) -> dict[str, Any]:
         required = set(schema.get("required", []))
         if not required:
             findings.append(f"tool {tname} input_schema must declare required fields")
+        props = schema.get("properties", {})
+        if not isinstance(props, dict) or not required.issubset(props.keys()):
+            missing_props = sorted(required - set(props.keys() if isinstance(props, dict) else []))
+            findings.append(f"tool {tname} required fields missing from properties: {', '.join(missing_props)}")
         if not tool.get("read_only", False):
             if "idempotency_key" not in required:
                 findings.append(f"mutating tool {tname} must require idempotency_key")
