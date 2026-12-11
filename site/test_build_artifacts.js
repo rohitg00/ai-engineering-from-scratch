@@ -466,7 +466,7 @@ test('shared site asset families use the expected cache keys on every page', () 
   const styleRelease = '20261208a';
   const navigationRelease = '20261207a';
   const narrationRelease = '20260829a';
-  const homepageRelease = '20261114a';
+  const homepageRelease = '20261211a';
   const pages = [
     'about.html',
     'assessment.html',
@@ -503,7 +503,9 @@ test('shared site asset families use the expected cache keys on every page', () 
     }
   }
 
-  assert.equal(versionFor(sourceFor('index.html'), 'app.js'), homepageRelease);
+  for (const asset of ['app.js', 'descent.js', 'course-home.css']) {
+    assert.equal(versionFor(sourceFor('index.html'), asset), homepageRelease);
+  }
   assert.equal(versionFor(sourceFor('roadmap.html'), 'roadmap.css'), release);
   assert.equal(versionFor(sourceFor('roadmap.html'), 'roadmap.js'), release);
   assert.match(
@@ -1475,8 +1477,7 @@ test('repository exposes the four core AI engineering learning paths', () => {
 test('homepage preserves live GitHub CTAs and the motion-aware learner marquee', () => {
   const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const headerSource = fs.readFileSync(path.join(__dirname, 'header.js'), 'utf8');
-  const mastheadCta = homepage.match(/<div class="masthead-cta[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<nav class="masthead-start[\s\S]*?<\/nav>\s*<div class="masthead-install/);
-  const wideMasthead = homepage.match(/@media \(min-width: 1280px\) \{([\s\S]*?)\n    \}\n\n    @media \(min-width: 1440px\)/);
+  const mastheadCta = homepage.match(/<div class="masthead-cta">([\s\S]*?)<\/div>/);
   const learnerStrip = homepage.match(/<section class="learners-strip"[\s\S]*?<\/section>/);
   const learnerStyles = homepage.match(/\/\* Learner organization index \*\/([\s\S]*?)\.masthead-install-caption/);
 
@@ -1485,11 +1486,11 @@ test('homepage preserves live GitHub CTAs and the motion-aware learner marquee',
   assert.match(mastheadCta[0], /href="learning-paths\.html"[\s\S]*?<span>Explore Learning Paths<\/span>/);
   assert.doesNotMatch(mastheadCta[0], /Start (?:MCP Engineering|Agent Skills)/i);
   assert.match(
-    mastheadCta[0],
+    homepage,
     /<a class="masthead-btn masthead-btn--quiet" href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch"[^>]*aria-label="Star ai-engineering-from-scratch on GitHub"[^>]*>[\s\S]*?<span>Star on GitHub<\/span>[\s\S]*?<span class="masthead-btn-count" data-gh-stars="rohitg00\/ai-engineering-from-scratch" data-loading="true">/
   );
   assert.match(
-    mastheadCta[0],
+    homepage,
     /<a class="masthead-btn masthead-btn--quiet" href="https:\/\/github\.com\/rohitg00"[^>]*aria-label="Follow Rohit Ghumare on GitHub"[^>]*>[\s\S]*?<span>Follow @rohitg00<\/span>/
   );
   assert.match(homepage, /<script src="header\.js\?v=[^"]+" defer><\/script>/);
@@ -1497,14 +1498,9 @@ test('homepage preserves live GitHub CTAs and the motion-aware learner marquee',
   assert.match(headerSource, /fetch\('https:\/\/api\.github\.com\/repos\/' \+ REPO/);
   assert.match(headerSource, /var n = data\.stargazers_count;[\s\S]*?paint\(n\)/);
 
-  assert.doesNotMatch(homepage, /data-masthead-figure/);
-  assert.match(homepage, /@media \(min-width: 601px\) and \(max-width: 1279px\) \{[\s\S]*?\.manual-masthead\.container\s*\{[\s\S]*?padding-left: clamp\(24px, 2\.5vw, 32px\);[\s\S]*?padding-right: clamp\(24px, 2\.5vw, 32px\);/);
-  assert.ok(wideMasthead, 'wide-screen masthead layout is missing');
-  assert.match(wideMasthead[0], /grid-template-columns: minmax\(0, 1fr\) minmax\(360px, 400px\)/);
-  assert.match(wideMasthead[0], /"title curiosity"/);
-  assert.match(wideMasthead[0], /"install curiosity"/);
-  assert.match(wideMasthead[0], /\.masthead-install\s*\{\s*grid-area: install;/);
-  assert.match(homepage, /\.masthead-cta\s*\{\s*display: grid;\s*grid-template-columns: 1fr/);
+  assert.match(homepage, /<section class="manual-masthead[^"]*"[^>]*>[\s\S]*?<figure class="descent" data-descent/);
+  assert.match(homepage, /<script src="descent\.js\?v=[^"]+" defer><\/script>/);
+  assert.match(homepage, /id="descentTitle" href="lesson\?path=phases\/01-math-foundations\/08-optimization"/);
 
   assert.ok(learnerStrip, 'institution and company learner strip is missing');
   assert.match(learnerStrip[0], /data-marquee/);
@@ -1530,22 +1526,45 @@ test('homepage preserves live GitHub CTAs and the motion-aware learner marquee',
   assert.match(homepage, /reducedMotion\.addEventListener\('change', buildAll\)/);
 });
 
-test('homepage uses consistent responsive grids for controls, routes, and curriculum rows', () => {
+test('curriculum filters cover each published phase exactly once and start unfiltered', () => {
   const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const root = path.resolve(__dirname, '..');
+  const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
+  const phases = parseReadme(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), roadmap);
+  const filters = [...homepage.matchAll(/<button [^>]*data-phases="([^"]+)" aria-pressed="([^"]+)"/g)];
+  assert.deepEqual(filters[0].slice(1), ['all', 'true']);
+  assert.ok(filters.slice(1).every(([, , pressed]) => pressed === 'false'));
+  assert.deepEqual(filters.slice(1).flatMap(([, ids]) => ids.split(' ').map(Number)), phases.map(p => p.id));
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  assert.match(app, /<button type="button" class="phase-card" [^>]*aria-haspopup="dialog"/);
+  assert.doesNotMatch(app, /isLessonComplete\(/, 'render from the progress snapshot instead of re-reading storage for each lesson');
+});
 
-  assert.match(
-    homepage,
-    /\.masthead-cta\s*\{[\s\S]*?display: grid;[\s\S]*?grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\) minmax\(0, 1\.28fr\) minmax\(0, 1\.12fr\)/
-  );
-  assert.match(homepage, /@media \(min-width: 761px\) \{[\s\S]*?\.masthead-cta\s*\{[\s\S]*?height: 44px;/);
-  assert.match(
-    homepage,
-    /@media \(min-width: 601px\) and \(max-width: 1279px\) \{[\s\S]*?\.masthead-install,[\s\S]*?\.masthead-install-caption\s*\{[\s\S]*?max-width: none;/
-  );
-  assert.match(
-    homepage,
-    /@media \(max-width: 600px\) \{[\s\S]*?\.toc-row\s*\{[\s\S]*?grid-template-columns: 3\.5rem minmax\(0, 1fr\) auto;[\s\S]*?\.toc-row \.toc-meta\s*\{[\s\S]*?grid-column: 3;[\s\S]*?grid-row: 1;/
-  );
+test('each learning rate follows the displayed loss surface and stays on the plot', () => {
+  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const { loss, minimum, descent, project, steps } = require('./descent');
+  const rates = [...homepage.matchAll(/<option value="([\d.]+)" data-hint/g)].map(match => Number(match[1]));
+  assert.deepEqual(rates, [0.08, 0.3, 1.5]);
+  assert.equal(loss(minimum.x, minimum.y), 0);
+  for (const rate of rates) {
+    const path = descent(rate);
+    assert.equal(path.length, steps + 1);
+    for (const [i, point] of path.entries()) {
+      const { x, y } = point;
+      assert.equal(point.loss, loss(x, y));
+      assert.ok(Math.abs(x) <= 2.4 && Math.abs(y) <= 1.95);
+      const [u, v] = project(point);
+      assert.ok(u > 0 && u < 620 && v > 0 && v < 355);
+      if (i === steps) continue;
+      const delta = 1e-6;
+      assert.ok(Math.abs(path[i + 1].x - x + rate * (loss(x + delta, y) - point.loss) / delta) < 1e-5);
+      assert.ok(Math.abs(path[i + 1].y - y + rate * (loss(x, y + delta) - point.loss) / delta) < 1e-5);
+    }
+  }
+  const [slow, normal, fast] = rates.map(descent);
+  assert.ok(normal.every((p, i) => !i || p.loss < normal[i - 1].loss));
+  assert.ok(normal[steps].loss < 0.02 && slow[steps].loss > 1);
+  assert.ok(fast[4].loss > fast[3].loss, 'the example calls out overshooting at step 4');
 });
 
 test('reader prose stays ragged-right without browser-inserted hyphens', () => {
@@ -1606,17 +1625,19 @@ test('shared header keeps its menu at desktop widths without hiding GitHub stars
 });
 
 test('website motion contracts keep interaction state stable and compositor-friendly', () => {
-  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const appSource = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
   const agentSource = fs.readFileSync(path.join(__dirname, 'figures-agents-alignment.js'), 'utf8');
   const ttsSource = fs.readFileSync(path.join(__dirname, 'tts.js'), 'utf8');
   const roadmapSource = fs.readFileSync(path.join(__dirname, 'roadmap.js'), 'utf8');
 
-  const homepageStatBar = homepage.match(/\.stat-row-bar::before\s*\{[\s\S]*?\n\s*\}/);
-  assert.ok(homepageStatBar, 'homepage stat bar rule is missing');
-  assert.match(homepageStatBar[0], /transform: scaleX\(var\(--bar-scale, 0\)\)/);
-  assert.match(homepageStatBar[0], /transition: transform/);
-  assert.doesNotMatch(homepageStatBar[0], /transition:\s*width/);
+  const styles = fs.readFileSync(path.join(__dirname, 'course-home.css'), 'utf8');
+  const animation = fs.readFileSync(path.join(__dirname, 'descent.js'), 'utf8');
+  assert.match(styles, /\.phase-card-bar span\s*\{[^}]*transform-origin: left center/);
+  assert.match(appSource, /phase-card-bar[^;]*transform:scaleX\(/);
+  assert.match(animation, /marker\.style\.transform = 'translate\('/);
+  assert.match(animation, /prefers-reduced-motion: reduce/);
+  assert.match(animation, /if \(document\.hidden\) pause\(\)/);
+  assert.match(animation, /if \(!entries\[0\]\.isIntersecting\) pause\(\)/);
   assert.match(appSource, /barFill\.style\.transform = 'scaleX\('/);
   assert.doesNotMatch(appSource, /barFill\.style\.width\s*=/);
 

@@ -61,11 +61,15 @@ test('homepage nodes open the expanded learning paths domains', () => {
   }
 });
 
-test('homepage actions switch to two columns when the masthead column narrows', () => {
-  assert.match(
-    homepage,
-    /@media \(min-width: 761px\) and \(max-width: 1023px\),\s*\(min-width: 1280px\) \{[\s\S]*?\.masthead-cta\s*\{(?=[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);)(?=[^}]*height: auto;)[^}]*\}/
-  );
+test('homepage starting points link directly to four lessons and stack on phones', () => {
+  const css = fs.readFileSync(path.join(__dirname, 'course-home.css'), 'utf8');
+  assert.match(homepage, /href="course-home\.css\?v=/);
+  assert.match(css, /\.masthead-cta\s*\{[^}]*flex-wrap: wrap/);
+  assert.match(css, /@media \(max-width: 768px\)[\s\S]*?\.manual-masthead\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
+  assert.match(css, /@media \(max-width: 600px\)[\s\S]*?\.masthead-start-list\s*\{[^}]*grid-template-columns: 1fr;/);
+  const starts = [...homepage.matchAll(/class="masthead-start-row" href="lesson\?path=(phases\/(\d+)-[^"]+)"/g)];
+  assert.deepEqual(starts.map(match => match[2]), ['00', '01', '10', '14']);
+  for (const [, lesson] of starts) assert.ok(fs.existsSync(path.join(root, lesson, 'docs', 'en.md')), lesson);
 });
 
 test('every core learning path exposes clickable child competencies', () => {

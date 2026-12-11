@@ -616,8 +616,7 @@
   var BANNER_HTML = '<div class="site-banner-inner">'
     + '<span class="site-banner-tag">New</span>'
     + '<p class="site-banner-text">'
-    + '<span class="site-banner-long">Detailed manuals for LangChain, Agent Substrate, vLLM, Miles, SGLang, A2A, Docker Sandboxes and Reverse Engineering. </span>'
-    + '<span class="site-banner-short">Detailed manuals. </span>'
+    + '<span class="site-banner-long">Go inside vLLM, SGLang, and Docker Sandboxes. </span>'
     + '<a class="site-banner-link" href="manuals.html">Read the manuals<span aria-hidden="true"> →</span></a>'
     + '</p>'
     + '<button type="button" class="site-banner-close" aria-label="Dismiss the manuals announcement">'
@@ -654,14 +653,18 @@
 
     var height = 0;
     var frame = 0;
+    var previousOffset = -1;
 
     function syncOffset() {
       frame = 0;
       var offset = Math.max(0, height - (window.pageYOffset || root.scrollTop || 0));
+      if (offset === previousOffset) return;
+      previousOffset = offset;
       root.style.setProperty('--site-banner-offset', offset + 'px');
     }
 
     function requestSync() {
+      if (previousOffset === 0 && window.pageYOffset >= height) return;
       if (!frame) frame = window.requestAnimationFrame(syncOffset);
     }
 
