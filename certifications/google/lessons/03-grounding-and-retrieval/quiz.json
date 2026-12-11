@@ -1,0 +1,78 @@
+{
+  "lesson": "03-grounding-and-retrieval",
+  "title": "Anchor Outputs in Verified Evidence with Grounding and RAG",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A company updates its product pricing and return policies weekly and needs a customer assistant to cite the exact policy page. Which approach fits best?",
+      "options": [
+        "Fine-tuning a new checkpoint every Friday",
+        "Training a diffusion model on exported screenshots of the pricing handbook",
+        "Increasing model temperature so responses reflect recent seasonal promotions",
+        "Retrieval-augmented generation (RAG) over the live policy store"
+      ],
+      "correct": 3,
+      "explanation": "RAG retrieves current policy passages at query time and supports source citations without expensive weekly model retraining."
+    },
+    {
+      "stage": "check",
+      "question": "An enterprise wants turnkey RAG over internal HR handbooks and intranet pages with minimal custom engineering and built-in access controls. Which Google Cloud offering fits best?",
+      "options": [
+        "Pre-built RAG with Agent Search on Gemini Enterprise Agent Platform",
+        "Custom pre-training on dedicated TPU clusters from raw corporate text",
+        "Imagen managed endpoints configured for internal document illustration",
+        "Grounding with Google Search over public web pages"
+      ],
+      "correct": 0,
+      "explanation": "Pre-built RAG with Agent Search provides managed enterprise indexing, retrieval, ACL awareness, and citations with minimal engineering."
+    },
+    {
+      "stage": "check",
+      "question": "A quantitative research team needs custom table-aware document chunking, specialized embeddings, and hybrid ranking over licensed filings. Which grounding option fits best?",
+      "options": [
+        "Grounding with Google Search for private licensed institutional research",
+        "RAG APIs on Gemini Enterprise Agent Platform for custom pipelines",
+        "Consumer Gemini app chats with manual file pasting",
+        "Zero-shot prompting without any external document retrieval or indexing"
+      ],
+      "correct": 1,
+      "explanation": "RAG APIs expose modular ingestion, chunking, embedding, and retrieval controls for teams building custom enterprise RAG pipelines."
+    },
+    {
+      "stage": "check",
+      "question": "Which grounding source tier describes public news articles, live weather alerts, and newly published government announcements?",
+      "options": [
+        "First-party enterprise data inside corporate drives",
+        "Third-party licensed datasets governed by paid external vendor contracts",
+        "World data accessed via Grounding with Google Search",
+        "Labeled tabular training sets stored strictly for supervised ML models"
+      ],
+      "correct": 2,
+      "explanation": "Public web facts and live global events belong to the world data tier, which Grounding with Google Search connects to Gemini."
+    },
+    {
+      "stage": "post",
+      "question": "What is the primary security risk of indexing confidential internal documents into a shared RAG store without enforcing document access controls?",
+      "options": [
+        "The model shrinks its context window limit",
+        "The model will switch from text generation to image diffusion outputs",
+        "Public Google Search will immediately index the company's private intranet",
+        "Users may retrieve answers from restricted files they cannot open"
+      ],
+      "correct": 3,
+      "explanation": "Without per-user ACL enforcement during retrieval, a RAG assistant can surface confidential HR, finance, or legal content to unauthorized employees."
+    },
+    {
+      "stage": "post",
+      "question": "When is fine-tuning a stronger fit than RAG alone?",
+      "options": [
+        "When a model must adopt specialized domain style and formatting",
+        "When every response must link directly to a live internal policy paragraph",
+        "When product prices change hourly across regional e-commerce catalogs",
+        "When answers need yesterday's breaking news"
+      ],
+      "correct": 0,
+      "explanation": "Fine-tuning adapts model behavior, tone, and specialized formatting, whereas RAG supplies dynamic, private, and citable facts."
+    }
+  ]
+}

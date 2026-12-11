@@ -1,0 +1,47 @@
+{
+  "verifiedOn": "2026-12-11",
+  "profiles": [
+    {
+      "id": "support-ticket-triage",
+      "mode": "deterministic",
+      "technique": "few-shot",
+      "exampleCount": 4,
+      "chainSteps": 1,
+      "temperature": 0.1,
+      "topP": 0.85,
+      "maxOutputTokens": 256,
+      "estimatedInputTokens": 2400,
+      "contextWindowTokens": 128000,
+      "safetyLevel": "block-low-and-above",
+      "fallbackRule": "Return NEEDS_HUMAN_TRIAGE when priority evidence is ambiguous."
+    },
+    {
+      "id": "contract-compliance-chain",
+      "mode": "deterministic",
+      "technique": "prompt-chaining",
+      "exampleCount": 2,
+      "chainSteps": 3,
+      "temperature": 0.2,
+      "topP": 0.9,
+      "maxOutputTokens": 1024,
+      "estimatedInputTokens": 18000,
+      "contextWindowTokens": 128000,
+      "safetyLevel": "block-medium-and-above",
+      "fallbackRule": "Flag clause as UNVERIFIED and escalate to legal counsel."
+    },
+    {
+      "id": "campaign-headline-ideation",
+      "mode": "creative",
+      "technique": "role-prompting",
+      "exampleCount": 1,
+      "chainSteps": 1,
+      "temperature": 0.8,
+      "topP": 0.95,
+      "maxOutputTokens": 512,
+      "estimatedInputTokens": 1500,
+      "contextWindowTokens": 128000,
+      "safetyLevel": "block-low-and-above",
+      "fallbackRule": "Exclude any claim not backed by the approved product brief."
+    }
+  ]
+}

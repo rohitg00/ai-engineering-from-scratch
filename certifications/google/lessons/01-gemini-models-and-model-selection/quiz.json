@@ -1,0 +1,78 @@
+{
+  "lesson": "01-gemini-models-and-model-selection",
+  "title": "Select the Right Google Foundation Model for the Workload",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A creative agency wants to generate short promotional video clips from written campaign storyboards on Google Cloud. Which model family is designed for this modality?",
+      "options": [
+        "Gemma for lightweight edge text classification",
+        "BigQuery ML for tabular regression on historical media spend metrics",
+        "Veo for high-definition video generation from creative prompts",
+        "Imagen for static high-resolution image synthesis and photo editing"
+      ],
+      "correct": 2,
+      "explanation": "Veo is Google's foundation model family built specifically for high-definition video generation workflows."
+    },
+    {
+      "stage": "check",
+      "question": "A logistics firm needs a lightweight open-weight model it can customize and host inside an isolated regional runtime with full control over model weights. Which family fits best?",
+      "options": [
+        "Imagen because it focuses on photorealistic brand image synthesis and editing",
+        "Gemini Enterprise because it replaces all self-hosted regional runtimes",
+        "Veo for high-definition promotional video generation",
+        "Gemma for customizable lightweight open weights and local hosting"
+      ],
+      "correct": 3,
+      "explanation": "Gemma is Google's open-weight model family built for teams that need customization, edge deployment, or direct control over hosting."
+    },
+    {
+      "stage": "check",
+      "question": "An engineering team wants to compare Google's Gemini models alongside open models and third-party partner models under one Google Cloud IAM and billing boundary. Which surface provides this?",
+      "options": [
+        "Model Garden on Gemini Enterprise Agent Platform for unified access",
+        "Security Command Center dashboards built for cloud posture and alert triage",
+        "Google Workspace Docs extensions designed for individual memo drafting tasks",
+        "Cloud Storage buckets for static media archives"
+      ],
+      "correct": 0,
+      "explanation": "Model Garden on Gemini Enterprise Agent Platform unifies first-party, open, and partner models under Google Cloud IAM and billing."
+    },
+    {
+      "stage": "check",
+      "question": "A product team benchmarks two Gemini tiers on 200 catalog extraction tasks. The faster tier hits 91% accuracy at one-third the cost, while the target gate is 88%. What should the team select?",
+      "options": [
+        "Switch to an image generation model to improve structured catalog text recall",
+        "Select the faster tier that clears every measured quality and latency gate",
+        "Select the expensive tier to avoid future tuning",
+        "Skip benchmarking and default to the newest preview model release automatically"
+      ],
+      "correct": 1,
+      "explanation": "Model selection should pick the lowest-cost model that satisfies measured quality, latency, context, and governance gates."
+    },
+    {
+      "stage": "post",
+      "question": "A marketing team needs to generate photorealistic product mockups and edit seasonal campaign backgrounds at scale. Which Google model family matches this requirement?",
+      "options": [
+        "Gemma for lightweight tabular classification",
+        "Natural Language API for entity extraction on historical customer product reviews",
+        "Imagen for high-fidelity image generation and visual editing",
+        "Veo for multi-second motion video synthesis from written creative storyboards"
+      ],
+      "correct": 2,
+      "explanation": "Imagen is Google's dedicated model family for high-fidelity image generation and editing."
+    },
+    {
+      "stage": "post",
+      "question": "An older architecture document references Vertex AI Model Garden and Vertex AI Studio. How should a team interpret those names under Google Cloud's current naming?",
+      "options": [
+        "Assume every existing API endpoint and IAM role was deleted during the platform rename",
+        "Replace both with consumer Gemini app seats for production enterprise API traffic",
+        "Treat both services as retired with no replacement",
+        "Map them to Model Garden and Agent Studio on Gemini Enterprise Agent Platform"
+      ],
+      "correct": 3,
+      "explanation": "Google renamed Vertex AI Platform to Gemini Enterprise Agent Platform, with Model Garden and Agent Studio continuing under the new naming."
+    }
+  ]
+}
