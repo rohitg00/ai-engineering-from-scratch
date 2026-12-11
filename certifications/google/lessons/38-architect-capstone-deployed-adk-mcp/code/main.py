@@ -30,6 +30,8 @@ def validate_capstone(bundle: dict[str, Any]) -> dict[str, Any]:
     d2 = bundle.get("domain_2_coding_and_skills", {})
     if not d2.get("skill_registry_pinned") or not d2.get("blocking_pre_tool_hook"):
         findings.append("Domain 2: Skill Registry versions must be pinned with blocking pre-tool hooks")
+    if not isinstance(d2.get("ci_sandbox"), str) or not d2["ci_sandbox"].strip():
+        findings.append("Domain 2: ci_sandbox must specify an isolated build/test sandbox")
 
     d3 = bundle.get("domain_3_adk_mcp_a2a", {})
     for key in (
@@ -49,10 +51,14 @@ def validate_capstone(bundle: dict[str, Any]) -> dict[str, Any]:
         findings.append("Domain 4: Cloud Run MCP server must not allow unauthenticated traffic")
     if not d4.get("cloud_trace_propagated") or not d4.get("canary_auto_rollback"):
         findings.append("Domain 4: Cloud Trace propagation and canary auto-rollback are required")
-    if d4.get("safety_invariant_pass_rate", 0.0) < 1.0:
+    if not d4.get("context_caching_enabled"):
+        findings.append("Domain 4: context_caching_enabled must be true")
+    safety = d4.get("safety_invariant_pass_rate", 0.0)
+    if not isinstance(safety, (int, float)) or isinstance(safety, bool) or safety != 1.0:
         findings.append("Domain 4: safety_invariant_pass_rate must be 1.0")
-    if d4.get("trajectory_pass_rate", 0.0) < 0.95:
-        findings.append("Domain 4: trajectory_pass_rate must be >= 0.95")
+    traj = d4.get("trajectory_pass_rate", 0.0)
+    if not isinstance(traj, (int, float)) or isinstance(traj, bool) or traj < 0.95 or traj > 1.0:
+        findings.append("Domain 4: trajectory_pass_rate must be between 0.95 and 1.0")
 
     d5 = bundle.get("domain_5_security_and_governance", {})
     for key in (

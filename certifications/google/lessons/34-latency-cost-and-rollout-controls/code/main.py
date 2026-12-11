@@ -28,13 +28,16 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
 
     b = policy.get("budgets", {})
     turns = b.get("max_turns_per_request", 0)
-    if not isinstance(turns, int) or turns < 1 or turns > 20:
+    if not isinstance(turns, int) or isinstance(turns, bool) or turns < 1 or turns > 20:
         findings.append("max_turns_per_request must be bounded between 1 and 20")
+    max_tokens = b.get("max_output_tokens_per_turn", 0)
+    if not isinstance(max_tokens, int) or isinstance(max_tokens, bool) or max_tokens < 1 or max_tokens > 16384:
+        findings.append("max_output_tokens_per_turn must be bounded between 1 and 16384")
     cost = b.get("max_cost_usd_per_request", 0)
-    if not isinstance(cost, (int, float)) or cost <= 0 or cost > 5.0:
+    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost <= 0 or cost > 5.0:
         findings.append("max_cost_usd_per_request must be bounded between 0 and 5.0")
     cb = b.get("circuit_breaker_failure_threshold", 0)
-    if not isinstance(cb, int) or cb < 1 or cb > 20:
+    if not isinstance(cb, int) or isinstance(cb, bool) or cb < 1 or cb > 20:
         findings.append("circuit_breaker_failure_threshold must be between 1 and 20")
 
     mon = policy.get("monitoring", {})
@@ -46,12 +49,15 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
 
     roll = policy.get("rollout", {})
     pct = roll.get("canary_percent", 0)
-    if not isinstance(pct, int) or pct < 1 or pct > 25:
+    if not isinstance(pct, int) or isinstance(pct, bool) or pct < 1 or pct > 25:
         findings.append("canary_percent must be bounded between 1 and 25")
     if not roll.get("auto_rollback"):
         findings.append("rollout.auto_rollback must be true")
-    if not roll.get("rollback_triggers"):
-        findings.append("rollout.rollback_triggers must list concrete SLO breach conditions")
+    triggers = [str(t).lower() for t in roll.get("rollback_triggers", [])]
+    if not triggers or not all(
+        any(kind in trigger for trigger in triggers) for kind in ("error", "latency", "cost")
+    ):
+        findings.append("rollout.rollback_triggers must cover error, latency, and cost breaches")
 
     score = max(0, 100 - 15 * len(findings))
     return {

@@ -9,12 +9,16 @@ in prompts, CMEK encryption, and deterministic tool callbacks.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 
 ARTIFACT = Path(__file__).resolve().parents[1] / "outputs" / "model-armor-defense.json"
 REQUIRED_DETECTORS = {"prompt_injection", "jailbreak", "malicious_uri", "sdp_sensitive_data"}
+KMS_KEY_URI_RE = re.compile(
+    r"^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+$"
+)
 
 
 def validate_defense(manifest: dict[str, Any]) -> dict[str, Any]:
@@ -42,7 +46,7 @@ def validate_defense(manifest: dict[str, Any]) -> dict[str, Any]:
         findings.append("secrets_in_prompt must be false")
 
     cmek = manifest.get("cmek", {})
-    if not cmek.get("enabled") or not str(cmek.get("kms_key_uri", "")).startswith("projects/"):
+    if not cmek.get("enabled") or not KMS_KEY_URI_RE.fullmatch(str(cmek.get("kms_key_uri", ""))):
         findings.append("cmek must be enabled with a valid Cloud KMS kms_key_uri")
 
     if not manifest.get("deterministic_tool_callback_enforced"):

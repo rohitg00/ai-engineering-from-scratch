@@ -14,7 +14,7 @@ from typing import Any
 
 
 ARTIFACT = Path(__file__).resolve().parents[1] / "outputs" / "trace-regression-policy.json"
-REQUIRED_HOPS = {"ADK", "MCP", "A2A"}
+REQUIRED_HOPS = {"ADK", "Agent Search", "MCP", "A2A"}
 REQUIRED_LAYERS = {"retrieval", "model", "tool", "infrastructure"}
 
 

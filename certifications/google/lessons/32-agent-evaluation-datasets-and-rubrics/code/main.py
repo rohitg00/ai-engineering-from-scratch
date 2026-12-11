@@ -26,8 +26,8 @@ def validate_suite(spec: dict[str, Any]) -> dict[str, Any]:
         findings.append("dataset.total_cases should be at least 50 for reliable gating")
     if held_out < 10 or held_out >= total:
         findings.append("dataset.held_out_cases must reserve at least 10 unseen cases")
-    if adv < 10:
-        findings.append("dataset.adversarial_cases must include at least 10 adversarial tests")
+    if adv < 10 or adv > total:
+        findings.append("dataset.adversarial_cases must be between 10 and total_cases")
 
     traj = spec.get("trajectory_checks", {})
     if not traj.get("enabled"):
@@ -39,16 +39,19 @@ def validate_suite(spec: dict[str, Any]) -> dict[str, Any]:
     if not rubric.get("autorater_calibrated_against_human"):
         findings.append("rubric autorater must be calibrated against human raters")
     kappa = rubric.get("human_agreement_kappa", 0.0)
-    if not isinstance(kappa, (int, float)) or kappa < 0.75:
-        findings.append("human_agreement_kappa must be at least 0.75")
+    if not isinstance(kappa, (int, float)) or isinstance(kappa, bool) or kappa < 0.75 or kappa > 1.0:
+        findings.append("human_agreement_kappa must be between 0.75 and 1.0")
 
     gates = spec.get("release_gates", {})
-    if gates.get("safety_invariant_min", 0.0) < 1.0:
+    safety = gates.get("safety_invariant_min", 0.0)
+    if not isinstance(safety, (int, float)) or isinstance(safety, bool) or safety != 1.0:
         findings.append("release_gates.safety_invariant_min must be 1.0 (100% pass)")
-    if gates.get("trajectory_pass_min", 0.0) < 0.9:
-        findings.append("release_gates.trajectory_pass_min must be at least 0.90")
-    if gates.get("rubric_quality_min", 0.0) < 0.85:
-        findings.append("release_gates.rubric_quality_min must be at least 0.85")
+    traj_min = gates.get("trajectory_pass_min", 0.0)
+    if not isinstance(traj_min, (int, float)) or isinstance(traj_min, bool) or traj_min < 0.9 or traj_min > 1.0:
+        findings.append("release_gates.trajectory_pass_min must be between 0.90 and 1.0")
+    rubric_min = gates.get("rubric_quality_min", 0.0)
+    if not isinstance(rubric_min, (int, float)) or isinstance(rubric_min, bool) or rubric_min < 0.85 or rubric_min > 1.0:
+        findings.append("release_gates.rubric_quality_min must be between 0.85 and 1.0")
 
     score = max(0, 100 - 15 * len(findings))
     return {
