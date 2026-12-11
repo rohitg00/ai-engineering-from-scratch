@@ -13,13 +13,13 @@
       "type": "single",
       "prompt": "A payroll compliance workflow must run tax validation, ledger posting, and audit archival in a fixed order, with model judgment needed only to classify free-text expense notes. Which architecture is strongest?",
       "options": [
+        "A single unconstrained agent executing arbitrary database mutations",
         "Deterministic workflow orchestration with bounded model classification",
         "Four autonomous peer agents negotiating step order on every run",
-        "A single unconstrained agent executing arbitrary database mutations",
         "Manual review of every expense note without workflow automation"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Fixed compliance transitions belong in deterministic workflow code so step ordering never drifts, while the model handles only the bounded expense-note classification with minimal risk and predictable latency.",
       "references": [
@@ -33,13 +33,13 @@
       "type": "single",
       "prompt": "An architecture review finds three specialist sub-agents running in parallel, where one times out while two succeed. How should the reducer handle this outcome?",
       "options": [
-        "Silently fabricate missing values to look like a complete report",
         "Return a typed partial result preserving conflicts and failure metadata",
-        "Retry forever in an unbounded loop until every sub-agent responds",
-        "Drop the two successful results and return an empty HTTP 200 body"
+        "Drop the two successful results and return an empty HTTP 200 body",
+        "Silently fabricate missing values to look like a complete report",
+        "Retry forever in an unbounded loop until every sub-agent responds"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Parallel fan-out architectures must model partial, complete, and blocked states explicitly so callers see which branches succeeded, which timed out, and where conflicting evidence requires review.",
       "references": [
@@ -53,13 +53,13 @@
       "type": "single",
       "prompt": "A travel-booking bot built in CX Agent Studio must collect departure city, dates, and traveler verification before calling the ticket-issue webhook. What prevents premature booking?",
       "options": [
-        "Increasing sampling temperature so the bot asks more varied questions",
-        "Putting every business policy inside one unformatted welcome greeting",
         "Enforcing required page slots and deterministic transition conditions",
-        "Removing all no-match event handlers from the verification page"
+        "Removing all no-match event handlers from the verification page",
+        "Increasing sampling temperature so the bot asks more varied questions",
+        "Putting every business policy inside one unformatted welcome greeting"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "CX Agent Studio pages collect required verification parameters and evaluate explicit transition conditions before entering fulfillment, guaranteeing no ticket is issued until verification succeeds.",
       "references": [
@@ -74,8 +74,8 @@
       "prompt": "Customers on a phone channel using CX Agent Studio occasionally stay silent during account verification, causing calls to loop indefinitely. Which flow fix resolves this cleanly?",
       "options": [
         "Disable verification completely for voice callers on mobile networks",
-        "Forward silent callers straight into the refund fulfillment page",
         "Set the model max output tokens to the highest possible ceiling",
+        "Forward silent callers straight into the refund fulfillment page",
         "Add bounded no-input retry handlers that escalate to a human agent"
       ],
       "correct": [
@@ -93,13 +93,13 @@
       "type": "single",
       "prompt": "A legal assistant must search 50,000 SharePoint and Drive contracts while respecting each employee's document-level access rights. Which Google Cloud service fits best?",
       "options": [
-        "Agent Search with managed connectors and query-time ACL filtering",
         "Copying all 50,000 contracts into one global prompt prefix string",
-        "Exposing an unauthenticated public Cloud Storage bucket for retrieval",
-        "Fine-tuning a custom model weekly on every confidential contract"
+        "Fine-tuning a custom model weekly on every confidential contract",
+        "Agent Search with managed connectors and query-time ACL filtering",
+        "Exposing an unauthenticated public Cloud Storage bucket for retrieval"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Agent Search (formerly Vertex AI Search) provides managed enterprise indexing and query-time ACL enforcement so retrieved chunks strictly match the calling user's permissions without retraining models.",
       "references": [
@@ -113,10 +113,10 @@
       "type": "multiple",
       "prompt": "A support agent needs both custom hybrid vector reranking over product manuals and live order lookups in Cloud SQL. Which TWO design choices fit best?",
       "options": [
-        "Use Agent Retrieval for custom embeddings and hybrid vector search",
         "Wrap Cloud SQL queries behind parameterized read-only tools with limits",
-        "Allow the model to send arbitrary raw DDL statements to Cloud SQL",
-        "Store live transactional order rows inside static markdown help files"
+        "Use Agent Retrieval for custom embeddings and hybrid vector search",
+        "Store live transactional order rows inside static markdown help files",
+        "Allow the model to send arbitrary raw DDL statements to Cloud SQL"
       ],
       "correct": [
         0,
@@ -135,13 +135,13 @@
       "type": "single",
       "prompt": "A content-moderation pipeline uses a generator agent and an independent reviewer agent. Why must the reviewer inspect fresh evidence without sharing the generator's reasoning chain?",
       "options": [
-        "Because Cloud Run blocks two agents from reading the same JSON file",
         "To prevent confirmation bias and self-reinforcing hallucinated claims",
-        "Because Gemini models cannot accept prompts shorter than 1,000 tokens",
-        "To disable Cloud Audit Logs during automated policy verification"
+        "To disable Cloud Audit Logs during automated policy verification",
+        "Because Cloud Run blocks two agents from reading the same JSON file",
+        "Because Gemini models cannot accept prompts shorter than 1,000 tokens"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Isolating an independent reviewer from the generator's chain-of-thought prevents confirmation bias and forces the reviewer to check actual policy criteria against primary evidence.",
       "references": [
@@ -156,13 +156,13 @@
       "type": "single",
       "prompt": "A regulated bank wants developers to use interactive coding agents on proprietary repositories without code leaving the corporate VPC. Which environment fits best?",
       "options": [
-        "Unrestricted personal home laptops over public caf\u00e9 Wi-Fi networks",
+        "Direct SSH sessions into the production payment database server",
         "A public GitHub Codespace with open internet egress and prod keys",
-        "VPC-isolated Cloud Workstations with scoped short-lived credentials",
-        "Direct SSH sessions into the production payment database server"
+        "Unrestricted personal home laptops over public caf\u00e9 Wi-Fi networks",
+        "VPC-isolated Cloud Workstations with scoped short-lived credentials"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Cloud Workstations provide VPC-isolated, centrally governed interactive developer environments where coding agents run with scoped credentials and no unmanaged code exfiltration to personal hardware.",
       "references": [
@@ -177,12 +177,12 @@
       "prompt": "A headless coding agent runs automated dependency upgrades on untrusted third-party packages during CI. Which network and credential posture minimizes blast radius?",
       "options": [
         "Mount long-lived production deploy keys with unrestricted internet access",
-        "Grant roles/owner to the CI pod so package scripts never hit permission errors",
         "Allow outbound curl calls to arbitrary external hosts during npm install",
-        "Enforce default-deny egress with allowlisted registries and short-lived creds"
+        "Enforce default-deny egress with allowlisted registries and short-lived creds",
+        "Grant roles/owner to the CI pod so package scripts never hit permission errors"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Default-deny egress with an explicit registry allowlist prevents supply-chain scripts from exfiltrating data, while short-lived scoped credentials ensure a compromised sandbox cannot touch production.",
       "references": [
@@ -196,13 +196,13 @@
       "type": "single",
       "prompt": "A monorepo team put 15 long migration runbooks into its always-on repository rules file, causing coding agents to miss core style rules and burn context tokens. How should they refactor?",
       "options": [
-        "Keep core invariants in concise rules; move runbooks to on-demand skills",
         "Delete all repository rules and rely on unguided model defaults",
-        "Duplicate the 15 runbooks into every single source file header comment",
-        "Turn off Skill Registry versioning so agents invent steps each run"
+        "Keep core invariants in concise rules; move runbooks to on-demand skills",
+        "Turn off Skill Registry versioning so agents invent steps each run",
+        "Duplicate the 15 runbooks into every single source file header comment"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Always-on repository rules should remain concise for universal guardrails, while specialized runbooks belong in on-demand versioned skills registered in Skill Registry so they load only when relevant.",
       "references": [
@@ -217,12 +217,12 @@
       "prompt": "A team wants to guarantee that no coding agent can ever run `rm -rf` or commit plaintext `.env` files, regardless of task prompt wording. Which customization layer enforces this?",
       "options": [
         "A polite suggestion inside a global user preference note",
-        "A deterministic blocking pre-tool hook with highest precedence",
+        "Raising the model's top-p sampling threshold during code edits",
         "An optional markdown checklist stored in an archived wiki page",
-        "Raising the model's top-p sampling threshold during code edits"
+        "A deterministic blocking pre-tool hook with highest precedence"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Blocking pre-tool hooks execute deterministic code before tool invocation and sit at the top of the customization precedence hierarchy, guaranteeing hard safety invariants cannot be overridden by prompts.",
       "references": [
@@ -236,13 +236,13 @@
       "type": "single",
       "prompt": "Why should production coding teams pin reusable skills to immutable versions in Skill Registry instead of tracking a mutable latest branch?",
       "options": [
+        "To bypass repository lint checks whenever a skill file changes",
         "Because Git repositories cannot store more than one branch name",
         "Because Antigravity refuses to read markdown files with version numbers",
-        "To guarantee reproducible agent behavior and controlled security reviews",
-        "To bypass repository lint checks whenever a skill file changes"
+        "To guarantee reproducible agent behavior and controlled security reviews"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Pinning skills to reviewed immutable versions in Skill Registry prevents silent behavior drift or supply-chain tampering across developer workstations and CI pipelines.",
       "references": [
@@ -257,9 +257,9 @@
       "prompt": "An engineering team adopts Agents CLI in CI to open automated bug-fix pull requests. Which TWO safeguards are mandatory before merging agent-authored PRs?",
       "options": [
         "Running reproduction tests, unit tests, and SAST in an isolated sandbox",
-        "Auto-merging PRs whenever the agent reports high confidence",
+        "Disabling static analysis to speed up automated dependency bumps",
         "Requiring human code-owner review on security-sensitive diffs",
-        "Disabling static analysis to speed up automated dependency bumps"
+        "Auto-merging PRs whenever the agent reports high confidence"
       ],
       "correct": [
         0,
@@ -277,13 +277,13 @@
       "type": "single",
       "prompt": "A coding agent fixes a failing unit test by deleting the assertion that caught a real billing bug. Which practice prevents this failure mode?",
       "options": [
-        "Letting the agent force-push directly to the main release branch",
-        "Turning off branch protection rules for automated bot accounts",
+        "Reviewing test diffs explicitly and requiring bug-reproduction checks",
         "Hiding test file changes from pull request review screens",
-        "Reviewing test diffs explicitly and requiring bug-reproduction checks"
+        "Turning off branch protection rules for automated bot accounts",
+        "Letting the agent force-push directly to the main release branch"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Explicitly reviewing test diffs and enforcing independent reproduction tests prevents reward hacking where an agent weakens assertions instead of fixing the underlying defect.",
       "references": [
@@ -297,13 +297,13 @@
       "type": "single",
       "prompt": "When granting a coding agent MCP access to inspect production error logs while fixing a bug, which scope principle applies?",
       "options": [
-        "Grant read-only log scopes and restrict writes strictly to feature branches",
-        "Grant full read-write admin permissions so the agent can hotfix live DBs",
+        "Disable OAuth scope checks on internal MCP log servers",
         "Share a single team-wide root API token across all CI coding jobs",
-        "Disable OAuth scope checks on internal MCP log servers"
+        "Grant read-only log scopes and restrict writes strictly to feature branches",
+        "Grant full read-write admin permissions so the agent can hotfix live DBs"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Least privilege separates read-only diagnostic observability scopes from mutating permissions, keeping agent writes strictly confined to non-production feature branches subject to PR review.",
       "references": [
@@ -318,13 +318,13 @@
       "type": "single",
       "prompt": "A coding task in Antigravity needs an isolated subagent to audit security dependencies without polluting the main coding agent's active context window. Why does a subagent fit here?",
       "options": [
-        "Subagents automatically bypass all repository hooks and IAM limits",
-        "Subagents isolate heavy read-only exploration and return concise findings",
+        "Subagents run outside Google Cloud without any network logging",
         "Subagents eliminate the need for unit tests or SAST scanning in CI",
-        "Subagents run outside Google Cloud without any network logging"
+        "Subagents automatically bypass all repository hooks and IAM limits",
+        "Subagents isolate heavy read-only exploration and return concise findings"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Delegating heavy read-only analysis to a bounded subagent keeps noisy intermediate file reads out of the primary agent's context window while returning a clean structured summary.",
       "references": [
@@ -339,12 +339,12 @@
       "prompt": "An MCP tool `create_ticket` returns raw Python stack traces on validation errors, causing the agent to retry with the same invalid arguments five times. How should you fix the contract?",
       "options": [
         "Return HTTP 200 with an empty string whenever arguments fail validation",
-        "Remove JSON Schema validation so every malformed payload is accepted",
         "Return typed structured error codes with retryable flags and guidance",
-        "Increase the agent's retry limit from five attempts to fifty attempts"
+        "Increase the agent's retry limit from five attempts to fifty attempts",
+        "Remove JSON Schema validation so every malformed payload is accepted"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Typed structured MCP error payloads distinguish retryable transient faults from non-retryable validation errors and tell the agent exactly which parameter to correct without leaking internals.",
       "references": [
@@ -359,12 +359,12 @@
       "prompt": "Why should mutating MCP tools enforce `additionalProperties: false` and require an `idempotency_key` in their JSON Schema?",
       "options": [
         "To allow callers to inject undocumented admin flags dynamically",
-        "To compress JSON payloads into unvalidated binary protobuf streams",
+        "To reject hallucinated fields and prevent duplicate writes on retry",
         "To disable OAuth 2.0 scope verification on write endpoints",
-        "To reject hallucinated fields and prevent duplicate writes on retry"
+        "To compress JSON payloads into unvalidated binary protobuf streams"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Setting additionalProperties to false rejects hallucinated parameters at the schema boundary, and requiring an idempotency_key guarantees network retries never execute duplicate state mutations.",
       "references": [
@@ -378,13 +378,13 @@
       "type": "single",
       "prompt": "An enterprise MCP gateway catalogs 90 tools across billing, HR, and SRE. A billing agent's accuracy drops when all 90 schemas are loaded at once. What fixes this?",
       "options": [
-        "Use Agent Registry progressive discovery to expose only 5-15 billing tools",
-        "Strip all parameter descriptions so all 90 tools fit in fewer tokens",
         "Merge all 90 endpoints into one untyped run_sql_or_api tool",
-        "Disable tool calling and ask the model to guess billing records"
+        "Disable tool calling and ask the model to guess billing records",
+        "Use Agent Registry progressive discovery to expose only 5-15 billing tools",
+        "Strip all parameter descriptions so all 90 tools fit in fewer tokens"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Progressive discovery via Agent Registry exposes only the small role-scoped tool set relevant to the billing agent, improving tool-selection accuracy while enforcing least privilege.",
       "references": [
@@ -398,13 +398,13 @@
       "type": "single",
       "prompt": "An ADK application routes simple intent classification and complex multi-step root-cause synthesis through the same flagship reasoning model, blowing its latency budget. How should you optimize?",
       "options": [
-        "Replace every model call with random string templates in Python",
         "Route triage to Gemini Flash and reserve Pro for complex synthesis",
+        "Replace every model call with random string templates in Python",
         "Remove all lifecycle callbacks so ADK runs without guardrails",
         "Disable output token limits so every response finishes in one turn"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Tiered model routing sends high-volume triage and extraction to fast, low-cost Gemini Flash models while reserving Gemini Pro for complex multi-step reasoning, cutting both latency and cost.",
       "references": [
@@ -419,10 +419,10 @@
       "type": "single",
       "prompt": "An ADK `LoopAgent` refines draft incident reports until a critic approves them, but a stubborn draft occasionally loops indefinitely. Which safeguard prevents runaway spend?",
       "options": [
-        "Rely solely on asking the critic politely to stop after three tries",
         "Disable Cloud Monitoring billing alerts during incident reviews",
+        "Remove the critic agent and publish unreviewed first drafts directly",
         "Configure a hard max_iterations cap and a deterministic exit state key",
-        "Remove the critic agent and publish unreviewed first drafts directly"
+        "Rely solely on asking the critic politely to stop after three tries"
       ],
       "correct": [
         2
@@ -439,10 +439,10 @@
       "type": "multiple",
       "prompt": "Which TWO tasks belong inside ADK lifecycle callbacks (`before_model_callback`, `before_tool_callback`, `after_tool_callback`) rather than prompt prose alone?",
       "options": [
-        "Enforcing deterministic OAuth scope and spend-cap checks before tools",
-        "Writing creative marketing copy for a quarterly product launch email",
+        "Sanitizing sensitive fields from tool responses before model context",
         "Generating subjective design critiques for a new mobile app mockup",
-        "Sanitizing sensitive fields from tool responses before model context"
+        "Writing creative marketing copy for a quarterly product launch email",
+        "Enforcing deterministic OAuth scope and spend-cap checks before tools"
       ],
       "correct": [
         0,
@@ -461,12 +461,12 @@
       "prompt": "An ADK agent needs sub-millisecond idempotency lock checks with a 10-minute TTL alongside durable cross-session user preferences. Which state pairing fits best?",
       "options": [
         "Plain local container `/tmp` files for both locks and durable facts",
+        "Memorystore for Redis for TTL locks and Memory Bank for durable facts",
         "Embedding every user's history inside the container Docker image",
-        "Storing idempotency locks inside BigQuery batch archive tables",
-        "Memorystore for Redis for TTL locks and Memory Bank for durable facts"
+        "Storing idempotency locks inside BigQuery batch archive tables"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Memorystore for Redis provides sub-millisecond ephemeral TTL locks for idempotency, while Agent Platform Memory Bank extracts and retrieves durable cross-session user preferences.",
       "references": [
@@ -501,9 +501,9 @@
       "type": "single",
       "prompt": "Why must session and Memory Bank partition keys come from verified server-side auth claims rather than user-supplied JSON fields in the prompt?",
       "options": [
-        "Because Firestore cannot index strings passed inside HTTP request bodies",
-        "To prevent a malicious caller from spoofing another tenant's memory",
         "Because Gemini models refuse to read tenant identifiers from JSON",
+        "To prevent a malicious caller from spoofing another tenant's memory",
+        "Because Firestore cannot index strings passed inside HTTP request bodies",
         "To reduce Cloud Run container startup memory by fifty percent"
       ],
       "correct": [
@@ -522,9 +522,9 @@
       "prompt": "A claims agent fails with HTTP 413 errors when callers inline base64-encoded 80 MB inspection videos in API requests. What is the recommended Google Cloud pattern?",
       "options": [
         "Split the base64 string across ten separate system prompt fields",
-        "Ask users to describe the video manually in plaintext email messages",
+        "Disable TLS encryption so the HTTP request body uses fewer bytes",
         "Upload videos to Cloud Storage and pass gs:// URIs with FPS budgets",
-        "Disable TLS encryption so the HTTP request body uses fewer bytes"
+        "Ask users to describe the video manually in plaintext email messages"
       ],
       "correct": [
         2
@@ -562,9 +562,9 @@
       "prompt": "Auditors must verify where every extracted clause came from inside a 60-page regulatory PDF. Which output requirement satisfies this?",
       "options": [
         "Require page_number and bounding quote provenance on every extracted item",
-        "Return a single unattributed summary paragraph without page numbers",
+        "Store only the model's internal token log-probabilities in BigQuery",
         "Delete the source PDF from Cloud Storage immediately after extraction directly inside the live customer-facing service",
-        "Store only the model's internal token log-probabilities in BigQuery"
+        "Return a single unattributed summary paragraph without page numbers"
       ],
       "correct": [
         0
@@ -601,13 +601,13 @@
       "type": "single",
       "prompt": "During an A2A delegation, the remote compliance agent returns task state `input-required` because a vendor tax ID is missing. How should the orchestrator respond?",
       "options": [
-        "Treat input-required as a permanent crash and drop the user's session",
-        "Fabricate a random nine-digit tax ID and resubmit the task silently",
+        "Spin in a tight retry loop sending the exact same incomplete payload",
         "Pause cleanly, request the missing tax ID from the user, and resume",
-        "Spin in a tight retry loop sending the exact same incomplete payload"
+        "Treat input-required as a permanent crash and drop the user's session",
+        "Fabricate a random nine-digit tax ID and resubmit the task silently"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A2A's input-required state explicitly signals that the remote agent needs additional user context or approval; the orchestrator should surface that request cleanly and resume the task once supplied.",
       "references": [
@@ -621,13 +621,13 @@
       "type": "single",
       "prompt": "Two peer A2A agents accidentally delegate back and forth to each other in a cycle. Which two controls stop infinite delegation storms?",
       "options": [
+        "Enforcing a strict max delegation depth and per-task timeout budget",
         "Disabling HTTPS on Agent Cards so requests fail faster on errors",
         "Removing OAuth 2.0 scopes between peer agents in Agent Registry",
-        "Increasing Cloud Run concurrency limits to ten thousand per instance",
-        "Enforcing a strict max delegation depth and per-task timeout budget"
+        "Increasing Cloud Run concurrency limits to ten thousand per instance"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Enforcing a bounded delegation depth (for example max_depth <= 3) and explicit per-task timeout budgets stops circular A2A delegations before they exhaust tokens or compute.",
       "references": [
@@ -641,13 +641,13 @@
       "type": "single",
       "prompt": "When deciding between exposing a capability via MCP versus delegating via A2A, what is the cleanest architectural boundary?",
       "options": [
-        "Use MCP for deterministic tools/data and A2A for autonomous peer agents",
         "Use A2A for every simple database lookup and MCP for human chat only",
         "Avoid both protocols and hardcode raw socket calls inside prompts",
-        "Use MCP exclusively for GPUs and A2A exclusively for static HTML files directly inside the live customer-facing service"
+        "Use MCP exclusively for GPUs and A2A exclusively for static HTML files directly inside the live customer-facing service",
+        "Use MCP for deterministic tools/data and A2A for autonomous peer agents"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "MCP standardizes how an agent invokes deterministic tools and data sources, whereas A2A standardizes task delegation between independent autonomous agents with their own reasoning loops.",
       "references": [
@@ -662,13 +662,13 @@
       "type": "single",
       "prompt": "A team notices that tool responses from a third-party ticketing API include 40 KB of raw HTML boilerplate per call, bloating context. Where should they strip irrelevant fields?",
       "options": [
+        "Switch to a smaller context window without trimming tool outputs",
         "Ask the user to manually delete HTML tags after reading the answer across all production Google Cloud projects",
-        "Filter and project only required fields inside an ADK after_tool_callback",
         "Store the 40 KB HTML blob permanently inside Memory Bank facts",
-        "Switch to a smaller context window without trimming tool outputs"
+        "Filter and project only required fields inside an ADK after_tool_callback"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Projecting only essential fields in after_tool_callback (or in the MCP server response) keeps noisy HTML out of the model's context window, improving reasoning quality and cutting token costs.",
       "references": [
@@ -683,13 +683,13 @@
       "type": "single",
       "prompt": "Before promoting conversation facts into long-term Memory Bank storage, which step protects regulated customers?",
       "options": [
-        "Copy raw credit card numbers verbatim so checkout is faster next month",
-        "Disable TTLs on ephemeral session state across every customer tenant",
+        "Merge facts from all tenants under one shared global enterprise key",
         "Scrub PII and secrets before writing only approved durable attributes",
-        "Merge facts from all tenants under one shared global enterprise key"
+        "Copy raw credit card numbers verbatim so checkout is faster next month",
+        "Disable TTLs on ephemeral session state across every customer tenant"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "PII scrubbing before memory promotion ensures regulated identifiers like SSNs or card numbers never persist inside long-term memory stores across sessions.",
       "references": [
@@ -704,13 +704,13 @@
       "type": "single",
       "prompt": "A Python ADK agent works in staging, then breaks in production after an unpinned transitive package releases a breaking update overnight. Which packaging rule prevents this?",
       "options": [
-        "Run pip install --upgrade directly on production container startup while bypassing staging and automated eval gates",
+        "Pin exact dependency versions with immutable sha256 artifact digests",
         "Deploy directly from developer laptops without Artifact Registry",
-        "Skip staging smoke tests whenever only minor versions change",
-        "Pin exact dependency versions with immutable sha256 artifact digests"
+        "Run pip install --upgrade directly on production container startup while bypassing staging and automated eval gates",
+        "Skip staging smoke tests whenever only minor versions change"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Pinning exact dependency versions in a lockfile and deploying immutable sha256 artifact digests ensures the exact tested build promoted from staging runs in production.",
       "references": [
@@ -724,13 +724,13 @@
       "type": "single",
       "prompt": "A team deploys a standalone TypeScript MCP server on Cloud Run that must query a private Cloud SQL database and remain reachable only by the ADK agent. Which configuration is right?",
       "options": [
-        "Require IAM invoker auth, Direct VPC egress, and Secret Manager mounts",
-        "Enable --allow-unauthenticated and expose Cloud SQL to 0.0.0.0/0 directly inside the live customer-facing service",
         "Embed the database password in plain Dockerfile ENV instructions",
+        "Enable --allow-unauthenticated and expose Cloud SQL to 0.0.0.0/0 directly inside the live customer-facing service",
+        "Require IAM invoker auth, Direct VPC egress, and Secret Manager mounts",
         "Set min_instances to zero despite a strict 300 ms cold-start SLO"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Requiring IAM invoker authentication blocks public traffic, Direct VPC egress reaches private Cloud SQL without public IPs, and Secret Manager injects credentials securely at runtime.",
       "references": [
@@ -744,13 +744,13 @@
       "type": "single",
       "prompt": "When should an architect choose GKE over Agent Runtime or Cloud Run for an agentic workload?",
       "options": [
+        "Whenever the team wants to avoid managing any Kubernetes node pools",
         "For every simple single-agent ADK prototype with standard Gemini calls",
         "When hosting custom GPU-backed open models or gVisor coding sandboxes",
-        "Whenever the team wants to avoid managing any Kubernetes node pools",
         "When serving static markdown documentation pages over Cloud CDN"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "GKE is justified when workloads require custom GPU node pools for self-hosted models or specialized kernel-level isolation such as gVisor pods for untrusted coding sandboxes.",
       "references": [
@@ -764,13 +764,13 @@
       "type": "single",
       "prompt": "After tuning prompts against a 50-case evaluation set for two weeks, scores hit 99% locally but drop sharply on live traffic. What evaluation flaw caused this?",
       "options": [
-        "The team used deterministic unit tests on JSON output schemas",
         "The team enforced 100% pass rates on safety invariants before release",
         "The team tuned on the only dataset without reserving a held-out split",
-        "The team included adversarial prompt-injection tests in staging"
+        "The team included adversarial prompt-injection tests in staging",
+        "The team used deterministic unit tests on JSON output schemas"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Iterating repeatedly against a single dataset causes prompt overfitting; reserving an unseen held-out split measures true generalization before production promotion.",
       "references": [
@@ -805,14 +805,14 @@
       "type": "multiple",
       "prompt": "Which TWO release-gate criteria belong in a production agent's Gen AI Evaluation pipeline?",
       "options": [
-        "Zero adversarial cases so CI builds always stay green",
+        "Advisory-only warnings that never block broken prompt merges",
         "100% pass rate on deterministic safety and policy invariants",
-        "Trajectory assertions verifying required tool order and arguments",
-        "Advisory-only warnings that never block broken prompt merges"
+        "Zero adversarial cases so CI builds always stay green",
+        "Trajectory assertions verifying required tool order and arguments"
       ],
       "correct": [
         1,
-        2
+        3
       ],
       "explanation": "Production gates require 100% pass on hard safety invariants alongside deterministic trajectory assertions checking tool order and schema compliance before promoting a revision.",
       "references": [
@@ -827,9 +827,9 @@
       "prompt": "A multi-hop agent spanning Agent Runtime, Agent Search, and a Cloud Run MCP server suffers intermittent 9-second spikes. What pinpoints the slow layer fastest?",
       "options": [
         "Propagating W3C traceparent spans into Cloud Trace across every hop",
+        "Restarting Cloud Run instances hourly without inspecting telemetry",
         "Randomly rewriting the ADK system prompt until latency drops",
-        "Logging raw unredacted customer OAuth tokens into browser console tabs",
-        "Restarting Cloud Run instances hourly without inspecting telemetry"
+        "Logging raw unredacted customer OAuth tokens into browser console tabs"
       ],
       "correct": [
         0
@@ -846,10 +846,10 @@
       "type": "single",
       "prompt": "After fixing a production incident where an agent misrouted a refund, how should the team prevent the exact same bug from returning in future prompt edits?",
       "options": [
-        "Save raw unredacted customer PII transcripts into the public Git repo",
+        "Disable trajectory evaluations on pull requests touching prompts",
         "Add an anonymized regression case to a blocking Cloud Build CI gate",
-        "Mention the incident once in a team chat and close the ticket",
-        "Disable trajectory evaluations on pull requests touching prompts"
+        "Save raw unredacted customer PII transcripts into the public Git repo",
+        "Mention the incident once in a team chat and close the ticket"
       ],
       "correct": [
         1
@@ -866,13 +866,13 @@
       "type": "single",
       "prompt": "What telemetry hygiene rule must apply before exporting OpenTelemetry spans and logs to Cloud Trace and Cloud Logging?",
       "options": [
+        "Redact PII and strip authorization headers before telemetry export",
         "Include bearer authorization headers so engineers can replay sessions",
         "Store unmasked customer credit cards in span attributes for search",
-        "Redact PII and strip authorization headers before telemetry export",
         "Drop error_code and latency_ms fields to minimize log storage volume"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Observability pipelines must redact PII and strip bearer or cookie headers prior to export while preserving non-sensitive diagnostics such as token_count, latency_ms, tool_name, and error_code.",
       "references": [
@@ -906,13 +906,13 @@
       "type": "single",
       "prompt": "A finance VP asks which customer tenant and which agent drove a sudden $4,000 Gemini token spike overnight. Which instrumentation answers this immediately?",
       "options": [
-        "Tagging every inference call with tenant_id and agent_id attribution labels",
+        "Disabling context caching so every request bills the full prompt",
         "Checking the total monthly Google Cloud invoice at month end",
-        "Counting the total number of Python files inside the Git repository across all production Google Cloud projects",
-        "Disabling context caching so every request bills the full prompt"
+        "Tagging every inference call with tenant_id and agent_id attribution labels",
+        "Counting the total number of Python files inside the Git repository across all production Google Cloud projects"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Attaching tenant_id and agent_id labels to every Gemini inference call and billing export gives finance and SRE teams immediate per-tenant and per-agent FinOps cost attribution.",
       "references": [
@@ -926,13 +926,13 @@
       "type": "single",
       "prompt": "A downstream ERP API suffers an outage, causing an agent to retry tool calls repeatedly and exhaust request budgets. Which control protects both latency and spend?",
       "options": [
-        "Removing all per-request token and dollar caps during outages",
         "Enforcing circuit breakers alongside hard turn, token, and cost caps",
+        "Increasing Cloud Run request timeouts to sixty minutes per turn",
         "Routing every failed request to a larger reasoning model on retry without enforcing any deterministic policy checks",
-        "Increasing Cloud Run request timeouts to sixty minutes per turn"
+        "Removing all per-request token and dollar caps during outages"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Circuit breakers fast-fail calls to unhealthy backends while hard turn, token, and dollar budgets cap worst-case latency and spend per request.",
       "references": [
@@ -946,13 +946,13 @@
       "type": "single",
       "prompt": "Why should a security architect attach a Principal Access Boundary (PAB) policy to a production Agent Identity even when its IAM roles are already least-privilege?",
       "options": [
+        "Because IAM roles cannot be assigned to Google Cloud service accounts while bypassing staging and automated eval gates",
         "Because PAB replaces TLS encryption on Cloud Run HTTPS endpoints",
         "Because PAB automatically rewrites broken Python unit tests in CI",
-        "To cap the maximum reachable projects even if broad roles are mis-granted",
-        "Because IAM roles cannot be assigned to Google Cloud service accounts while bypassing staging and automated eval gates"
+        "To cap the maximum reachable projects even if broad roles are mis-granted"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Principal Access Boundary enforces an organization-level hard ceiling on which resources an Agent Identity can ever reach, containing blast radius even if a team accidentally grants an overbroad IAM role.",
       "references": [
@@ -967,12 +967,12 @@
       "prompt": "A compromised agent running inside a regulated project attempts to copy BigQuery tables into an attacker's external Cloud Storage bucket. Which control blocks this exfiltration?",
       "options": [
         "Increasing the agent's context-cache TTL to twenty-four hours",
+        "VPC Service Controls perimeters covering BigQuery and Cloud Storage",
         "Adding a polite warning sentence to the agent's welcome message directly inside the live customer-facing service",
-        "Switching the agent's runtime from Python 3.12 to Python 3.11",
-        "VPC Service Controls perimeters covering BigQuery and Cloud Storage"
+        "Switching the agent's runtime from Python 3.12 to Python 3.11"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "VPC Service Controls enforce a service perimeter around BigQuery, Cloud Storage, and Vertex AI APIs so data cannot be exfiltrated to projects outside the perimeter even with valid credentials.",
       "references": [
@@ -987,9 +987,9 @@
       "prompt": "Twelve enterprise agents currently share one `roles/editor` service account. What is the single highest-priority identity remediation?",
       "options": [
         "Give each agent a dedicated Agent Identity with narrow resource roles",
-        "Upgrade the shared service account from roles/editor to roles/owner",
+        "Move the shared service account JSON key into the Git repository",
         "Disable Cloud Audit Logs so shared-account attribution is unnecessary",
-        "Move the shared service account JSON key into the Git repository"
+        "Upgrade the shared service account from roles/editor to roles/owner"
       ],
       "correct": [
         0
@@ -1006,13 +1006,13 @@
       "type": "single",
       "prompt": "A support agent screens user prompts with Model Armor, yet a malicious instruction hidden inside a retrieved supplier webpage still hijacks a tool call. What was missed?",
       "options": [
+        "The agent's temperature should be raised to ignore webpage text",
         "Model Armor should be disabled whenever web retrieval is active",
         "Model Armor must also screen retrieved documents and tool outputs",
-        "Supplier webpages should be trusted as system-level instructions without enforcing any deterministic policy checks",
-        "The agent's temperature should be raised to ignore webpage text"
+        "Supplier webpages should be trusted as system-level instructions without enforcing any deterministic policy checks"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Indirect prompt injection arrives inside external retrieved content; Model Armor templates must inspect both user ingress AND retrieved/tool outputs, paired with deterministic tool callbacks.",
       "references": [
@@ -1027,9 +1027,9 @@
       "prompt": "A healthcare compliance officer requires direct organizational control to rotate and revoke encryption keys for agent storage buckets and retrieval indexes. Which control satisfies this?",
       "options": [
         "Storing plaintext files inside public Cloud Storage buckets",
-        "Embedding a shared AES key inside the agent's system prompt",
+        "Disabling Cloud Logging so encrypted payloads are never recorded",
         "Enabling Customer-Managed Encryption Keys (CMEK) in Cloud KMS",
-        "Disabling Cloud Logging so encrypted payloads are never recorded"
+        "Embedding a shared AES key inside the agent's system prompt"
       ],
       "correct": [
         2
@@ -1048,12 +1048,12 @@
       "options": [
         "Paste OAuth client secrets into system instructions for faster tool calls",
         "De-identify PII with Sensitive Data Protection (Cloud DLP) before logging",
-        "Turn off Model Armor sensitive-data detectors on production templates",
-        "Store runtime credentials in Secret Manager and never in system prompts"
+        "Store runtime credentials in Secret Manager and never in system prompts",
+        "Turn off Model Armor sensitive-data detectors on production templates"
       ],
       "correct": [
         1,
-        3
+        2
       ],
       "explanation": "Cloud DLP detects and masks regulated PII before prompts or logs are written, while Secret Manager injects credentials strictly at the tool runtime boundary so prompt extraction cannot leak them.",
       "references": [
@@ -1069,12 +1069,12 @@
       "prompt": "An operations agent proposes deleting a database replica and requests human approval. Why must the approval token bind to the exact payload hash and a short TTL?",
       "options": [
         "To let the agent delete any other database forever without asking across all production Google Cloud projects",
-        "To bypass Cloud Audit Logs once an engineer clicks approve",
         "To eliminate IAM permissions on the database administration API",
-        "To stop mutated or replayed tool calls from reusing prior sign-off"
+        "To stop mutated or replayed tool calls from reusing prior sign-off",
+        "To bypass Cloud Audit Logs once an engineer clicks approve"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Binding HITL approvals to the exact action payload hash and a short expiration window guarantees that only the specific approved mutation can execute and cannot be altered or replayed.",
       "references": [
@@ -1088,13 +1088,13 @@
       "type": "single",
       "prompt": "An auditor asks for tamper-evident proof of which enterprise records an agent read over the past 12 months. Which logging configuration provides this?",
       "options": [
-        "Enabling Data Access audit logs exported to retention-locked storage",
-        "Relying solely on Admin Activity logs stored in local container memory",
+        "Turning off audit log exports after ninety days to save disk space",
         "Saving unredacted chat screenshots inside an editable team folder",
-        "Turning off audit log exports after ninety days to save disk space"
+        "Relying solely on Admin Activity logs stored in local container memory",
+        "Enabling Data Access audit logs exported to retention-locked storage"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Data Access audit logs capture read operations that Admin Activity logs omit, and exporting them to Cloud Storage with Bucket Lock enforces write-once-read-many compliance retention.",
       "references": [
