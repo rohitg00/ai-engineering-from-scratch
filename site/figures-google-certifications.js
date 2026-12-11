@@ -187,7 +187,7 @@
         var value = Math.round(state.signal * config.signalWeight + state.impact * (1 - config.signalWeight));
         var band = state.cut + config.escalationBand;
         var top = Math.min(100, band);
-        var index = value < state.cut ? 0 : value < band ? 1 : 2;
+        var index = value < state.cut ? 0 : value < top ? 1 : 2;
         lanes.forEach(function (lane, laneIndex) { lane.classList.toggle('is-active', laneIndex === index); });
         flowIn(svg, [state.signal, state.impact], 36);
         gauge(svg, config.scoreLabel, value, index === 2 ? WARN : BP, [state.cut, top], [[0, state.cut, RULE], [state.cut, top, BP], [top, 100, WARN]]);
