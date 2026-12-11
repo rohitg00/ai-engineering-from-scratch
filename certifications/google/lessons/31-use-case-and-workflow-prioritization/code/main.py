@@ -12,7 +12,7 @@ from typing import Any
 
 ARTIFACT_PATH = Path(__file__).resolve().parent.parent / "outputs" / "use-case-portfolio.json"
 
-VALID_BUCKETS = {"quick-win", "strategic-bet", "fix-data-first", "use-non-genai"}
+VALID_BUCKETS = {"quick-win", "strategic-bet", "fix-data-first", "use-non-genai", "defer"}
 
 
 def classify_candidate(item: dict[str, Any]) -> str:
@@ -24,6 +24,8 @@ def classify_candidate(item: dict[str, Any]) -> str:
     feasibility = item.get("feasibility", 0)
     if impact >= 4 and feasibility >= 4:
         return "quick-win"
+    if impact < 4 and feasibility < 4:
+        return "defer"
     return "strategic-bet"
 
 

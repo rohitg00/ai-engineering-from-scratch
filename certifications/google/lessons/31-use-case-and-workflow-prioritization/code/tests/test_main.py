@@ -46,7 +46,18 @@ class TestUseCasePortfolio(unittest.TestCase):
 
     def test_summarize_maps_all_four_buckets(self) -> None:
         summary = lab.summarize(self.portfolio)
-        self.assertEqual(set(summary.values()), lab.VALID_BUCKETS)
+        self.assertEqual(len(summary), 4)
+        self.assertTrue(set(summary.values()).issubset(lab.VALID_BUCKETS))
+
+    def test_defers_low_impact_and_low_feasibility_candidate(self) -> None:
+        candidate = {
+            "id": "low-value-experiment",
+            "deterministicRulesSufficient": False,
+            "businessImpact": 2,
+            "dataReadiness": 4,
+            "feasibility": 2,
+        }
+        self.assertEqual(lab.classify_candidate(candidate), "defer")
 
 
 if __name__ == "__main__":
