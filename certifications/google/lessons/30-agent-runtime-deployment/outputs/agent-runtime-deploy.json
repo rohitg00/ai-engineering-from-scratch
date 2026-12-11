@@ -1,0 +1,29 @@
+{
+  "service_name": "incident-triage-adk",
+  "runtime": "Agent Runtime",
+  "legacy_name": "Vertex AI Agent Engine",
+  "workload_profile": {
+    "needs_gpu_self_hosting": false,
+    "needs_custom_k8s_sandbox": false,
+    "uses_adk_managed_sessions": true
+  },
+  "packaging": {
+    "dependencies_pinned": true,
+    "artifact_digest": "sha256:9f86d081884c7d659a2feaa0c55ad015"
+  },
+  "security": {
+    "agent_identity": "agent-id-incident-triage@prod-project.iam.gserviceaccount.com",
+    "uses_default_compute_sa": false,
+    "registered_in_agent_registry": true
+  },
+  "observability": {
+    "cloud_trace_enabled": true,
+    "structured_logging_enabled": true
+  },
+  "promotion": {
+    "environment": "prod",
+    "staging_eval_gate_passed": true,
+    "previous_stable_version": "v1.4.2",
+    "auto_rollback_on_slo_breach": true
+  }
+}

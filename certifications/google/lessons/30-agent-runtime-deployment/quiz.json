@@ -1,0 +1,78 @@
+{
+  "lesson": "30-agent-runtime-deployment",
+  "title": "Deploying Agents on Agent Runtime",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A team built an ADK agent using Gemini, managed Sessions, and Memory Bank and wants minimal infrastructure management. Which runtime fits best?",
+      "options": [
+        "Agent Runtime on Gemini Enterprise Agent Platform",
+        "A self-managed Compute Engine VM group with manual scripts",
+        "A multi-region GKE cluster with custom GPU node pools",
+        "A static Cloud Storage bucket serving client-side HTML"
+      ],
+      "correct": 0,
+      "explanation": "Agent Runtime (formerly Vertex AI Agent Engine) provides native ADK deployment with managed scaling, Sessions, Memory Bank, and tracing."
+    },
+    {
+      "stage": "check",
+      "question": "Which workload requirement justifies choosing GKE over Agent Runtime?",
+      "options": [
+        "Calling Gemini Flash over HTTPS with managed Memory Bank",
+        "Running GPU-backed self-hosted OSS models or custom K8s sandboxes",
+        "Logging structured JSON events to Cloud Logging and Cloud Trace",
+        "Registering a Python agent endpoint inside Agent Registry"
+      ],
+      "correct": 1,
+      "explanation": "GKE is warranted when you need GPU node pools for self-hosted OSS models, gVisor sandboxes, or custom Kubernetes networking."
+    },
+    {
+      "stage": "check",
+      "question": "Why should a production Agent Runtime deployment reject the default Compute Engine service account?",
+      "options": [
+        "Because default service accounts cannot write entries to Cloud Trace",
+        "Because Agent Runtime refuses to scale containers using IAM roles",
+        "Because default service accounts grant overly broad permissions",
+        "Because Memory Bank only authenticates human developer accounts"
+      ],
+      "correct": 2,
+      "explanation": "Using a dedicated least-privilege Agent Identity prevents excessive blast radius and preserves per-agent audit trails."
+    },
+    {
+      "stage": "check",
+      "question": "What protects production users before promoting a newly packaged Agent Runtime revision?",
+      "options": [
+        "Unpinning all Python dependencies so the latest SDK installs live",
+        "Deleting the previous stable revision immediately before deployment",
+        "Disabling Cloud Trace to reduce request overhead during rollout",
+        "Passing an automated staging evaluation gate with a rollback target"
+      ],
+      "correct": 3,
+      "explanation": "A staging evaluation gate paired with a known-good rollback version catches regressions before traffic shifts and enables instant recovery."
+    },
+    {
+      "stage": "post",
+      "question": "What was Agent Runtime previously named in Google Cloud documentation?",
+      "options": [
+        "Vertex AI Agent Engine",
+        "Cloud Build Agent Runner",
+        "BigQuery Agent Warehouse",
+        "Cloud SQL Session Engine"
+      ],
+      "correct": 0,
+      "explanation": "Per Google Cloud's Vertex AI name changes crosswalk, Vertex AI Agent Engine was renamed to Agent Runtime."
+    },
+    {
+      "stage": "post",
+      "question": "Why should an Agent Runtime package pin exact dependency versions and record an immutable sha256 digest?",
+      "options": [
+        "To eliminate the need for unit tests or staging evaluations",
+        "To guarantee staging and production execute identical code",
+        "To allow unauthenticated callers to invoke the agent publicly",
+        "To bypass VPC Service Controls when calling external APIs"
+      ],
+      "correct": 1,
+      "explanation": "Pinned dependencies and immutable digests prevent silent SDK drift between tested staging artifacts and production."
+    }
+  ]
+}

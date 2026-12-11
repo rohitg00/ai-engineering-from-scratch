@@ -1,0 +1,78 @@
+{
+  "lesson": "27-state-and-sessions",
+  "title": "Sessions, Memory Bank, and Context Management",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which Google Cloud service is purpose-built for extracting and retrieving durable user preferences across separate agent sessions?",
+      "options": [
+        "Memory Bank on Gemini Enterprise Agent Platform",
+        "Cloud Load Balancing regional health check cache",
+        "Cloud Build ephemeral workspace scratch disk",
+        "Artifact Registry container vulnerability scanner"
+      ],
+      "correct": 0,
+      "explanation": "Memory Bank extracts, consolidates, and retrieves durable cross-session facts without replaying raw transcripts."
+    },
+    {
+      "stage": "check",
+      "question": "Where should a multi-tenant agent obtain the tenant_id and user_id used to scope Memory Bank lookups?",
+      "options": [
+        "From a free-text organization name typed inside the user's first prompt",
+        "From verified authentication claims injected by the runtime middleware",
+        "From an unauthenticated query parameter echoed by the LLM tool call",
+        "From a shared global environment variable reused across every customer"
+      ],
+      "correct": 1,
+      "explanation": "Deriving tenant_id and user_id from verified auth claims prevents prompt injection from reading another tenant's memory."
+    },
+    {
+      "stage": "check",
+      "question": "A payment workflow needs sub-millisecond idempotency key checks that expire automatically after one hour. Which store fits best?",
+      "options": [
+        "BigQuery partitioned analytics tables",
+        "Cloud Storage Archive class buckets",
+        "Memorystore for Redis with a 1-hour TTL",
+        "Cloud Logging sink exports to Pub/Sub"
+      ],
+      "correct": 2,
+      "explanation": "Memorystore for Redis provides sub-millisecond ephemeral lookups and native TTL expiration for idempotency keys."
+    },
+    {
+      "stage": "check",
+      "question": "Why should context compaction preserve structured entity IDs and verified tool outcomes while dropping raw JSON tool blobs?",
+      "options": [
+        "Because Gemini models cannot parse JSON syntax in any prompt context",
+        "Because dropping structured IDs removes session TTLs",
+        "Because raw tool blobs are required for Firestore index builds",
+        "Because keeping compact verified facts cuts tokens and drift"
+      ],
+      "correct": 3,
+      "explanation": "Preserving verified IDs and tool statuses prevents drift after summarization while removing bloated raw payloads."
+    },
+    {
+      "stage": "post",
+      "question": "What must happen before conversation insights are promoted into long-term Memory Bank storage?",
+      "options": [
+        "Deterministic PII scrubbing strips regulated secrets and payment fields",
+        "All tenant_id predicates are removed to maximize cross-company recall",
+        "Every raw PDF and video transcript is embedded verbatim into memory",
+        "Session TTLs are disabled so historical chat turns never expire"
+      ],
+      "correct": 0,
+      "explanation": "Scrubbing PII before memory promotion prevents sensitive credentials or card numbers from persisting long term."
+    },
+    {
+      "stage": "post",
+      "question": "Which service best fits auditable, queryable multi-step approval checkpoints that outlive an individual chat session?",
+      "options": [
+        "In-process Python list stored in container RAM",
+        "Firestore with tenant-scoped workflow documents",
+        "Browser localStorage without server verification",
+        "Temporary /tmp files inside a stateless container"
+      ],
+      "correct": 1,
+      "explanation": "Firestore provides durable, strongly consistent, queryable document storage suitable for auditable approval checkpoints."
+    }
+  ]
+}

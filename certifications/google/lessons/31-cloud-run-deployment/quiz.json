@@ -1,0 +1,78 @@
+{
+  "lesson": "31-cloud-run-deployment",
+  "title": "Deploying Custom Agents and MCP Servers on Cloud Run",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which Cloud Run setting eliminates cold-start latency spikes for an interactive MCP tool gateway?",
+      "options": [
+        "Setting min_instances to 1 or higher for warm containers",
+        "Enabling allow_unauthenticated on the public Cloud Run URL",
+        "Removing max_instances so containers scale without any ceiling",
+        "Storing OAuth client secrets inside plaintext environment variables"
+      ],
+      "correct": 0,
+      "explanation": "Keeping min_instances >= 1 maintains warm container instances so interactive calls do not stall on cold starts."
+    },
+    {
+      "stage": "check",
+      "question": "How should an Agent Runtime service authenticate when invoking an internal MCP server hosted on Cloud Run?",
+      "options": [
+        "By opening the Cloud Run URL publicly with no IAM authentication",
+        "By granting the Agent Identity roles/run.invoker with IAM auth",
+        "By passing a shared developer password inside the request query string",
+        "By disabling HTTPS and calling the container IP directly"
+      ],
+      "correct": 1,
+      "explanation": "Cloud Run IAM authentication with roles/run.invoker restricts invocation strictly to authorized Agent Identities."
+    },
+    {
+      "stage": "check",
+      "question": "Where should a Cloud Run MCP server retrieve its ERP OAuth client secret at runtime?",
+      "options": [
+        "Hardcoded inside the Dockerfile ENV instruction for fast builds",
+        "Committed in plaintext inside the repository's cloudrun.yaml",
+        "Mounted or injected at runtime from Google Cloud Secret Manager",
+        "Passed from the end user's browser inside a custom HTTP header"
+      ],
+      "correct": 2,
+      "explanation": "Secret Manager provides IAM-controlled, versioned secret injection without exposing plaintext credentials in metadata or git."
+    },
+    {
+      "stage": "check",
+      "question": "Why should a team roll out a new Cloud Run MCP server revision with a 90/10 traffic split before full promotion?",
+      "options": [
+        "Because Cloud Run forbids serving 100% traffic to a single revision",
+        "Because Direct VPC egress only activates when two revisions run",
+        "Because Secret Manager requires two revisions to rotate API keys",
+        "Because canary traffic limits blast radius while validating SLOs"
+      ],
+      "correct": 3,
+      "explanation": "Revision traffic splitting exposes only a small canary slice to the new revision, allowing instant rollback if errors or latency spike."
+    },
+    {
+      "stage": "post",
+      "question": "Which networking feature lets a Cloud Run MCP container reach private Cloud SQL and Memorystore endpoints without a separate connector VM?",
+      "options": [
+        "Direct VPC egress configured for private IP ranges",
+        "Public Cloud CDN edge caching with anonymous access",
+        "Global external HTTP load balancing with open ingress",
+        "Unrestricted internet egress with static public IP NAT"
+      ],
+      "correct": 0,
+      "explanation": "Direct VPC egress routes Cloud Run traffic straight into a VPC subnet for private database and cache access."
+    },
+    {
+      "stage": "post",
+      "question": "Why should max_instances be explicitly bounded on a Cloud Run MCP server?",
+      "options": [
+        "To force cold starts on every tenth incoming request",
+        "To protect downstream databases and API quotas from traffic storms",
+        "To disable Cloud Logging for high-concurrency containers",
+        "To allow unauthenticated callers to bypass IAM checks"
+      ],
+      "correct": 1,
+      "explanation": "Bounding max_instances prevents runaway autoscaling from exhausting downstream connection pools or LLM quotas."
+    }
+  ]
+}

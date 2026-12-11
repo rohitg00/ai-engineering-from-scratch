@@ -1,0 +1,78 @@
+{
+  "lesson": "26-adk-agent-development",
+  "title": "Custom Agent Development With ADK and Model Selection",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A high-volume triage stage classifies incoming tickets into five categories under a 500 ms budget. Which model choice fits best?",
+      "options": [
+        "An SLM or fast Flash-tier Gemini model sized for bounded classification",
+        "The largest reasoning LLM with maximum thinking tokens on every ticket",
+        "An unvalidated prompt chain that calls three frontier models sequentially",
+        "A static regex script that skips all natural-language ticket descriptions"
+      ],
+      "correct": 0,
+      "explanation": "Bounded high-volume classification is best served by a fast SLM or Flash tier, saving frontier LLMs for complex reasoning."
+    },
+    {
+      "stage": "check",
+      "question": "Where should an ADK agent enforce a $500 approval limit before calling a shipment-reroute tool?",
+      "options": [
+        "Inside a welcome banner shown to the user before the session starts",
+        "Inside a deterministic before_tool_callback inspecting arguments",
+        "Inside an optional post-session summary written directly to Cloud Storage",
+        "Inside the model temperature parameter passed to Gemini Pro"
+      ],
+      "correct": 1,
+      "explanation": "ADK before_tool_callback runs deterministic Python code before side effects, preventing prompt injection from bypassing spend limits."
+    },
+    {
+      "stage": "check",
+      "question": "When should an architect select a self-hosted open-source model from Model Garden over a managed SaaS endpoint?",
+      "options": [
+        "When the team wants zero infrastructure management for bursty public chat",
+        "When the workload needs native Google Search grounding out of the box",
+        "When custom weight control, version freeze, or strict VPC residency is required",
+        "When the team has no GPU quota and wants pay-per-token serverless billing"
+      ],
+      "correct": 2,
+      "explanation": "Self-hosted Model Garden OSS models trade managed convenience for weight control, custom tuning, and strict private residency."
+    },
+    {
+      "stage": "check",
+      "question": "What prevents an ADK LoopAgent from burning tokens indefinitely when a reviewer keeps requesting minor edits?",
+      "options": [
+        "Raising the model temperature after every failed review iteration",
+        "Removing all structured output schemas from the generator subagent",
+        "Disabling after_tool_callback logging so each loop executes faster",
+        "Setting an explicit max_iterations cap and deterministic exit condition"
+      ],
+      "correct": 3,
+      "explanation": "LoopAgent requires both an explicit iteration cap and a deterministic convergence check to guarantee termination."
+    },
+    {
+      "stage": "post",
+      "question": "What is the role of after_tool_callback in an ADK agent lifecycle?",
+      "options": [
+        "Validating tool schemas and redacting sensitive fields",
+        "Bypassing IAM permission checks whenever a backend enterprise database times out",
+        "Deploying the Python agent container directly to a production GKE cluster",
+        "Replacing unit tests by auto-generating synthetic answers on failure"
+      ],
+      "correct": 0,
+      "explanation": "after_tool_callback lets deterministic code sanitize, validate, or truncate tool responses before they re-enter the LLM context."
+    },
+    {
+      "stage": "post",
+      "question": "Which ADK workflow agent executes three fixed stages in strict order without spending model tokens on routing?",
+      "options": [
+        "ParallelAgent",
+        "SequentialAgent",
+        "LoopAgent",
+        "ModelGardenAgent"
+      ],
+      "correct": 1,
+      "explanation": "SequentialAgent runs its child agents in deterministic order, ensuring prerequisites execute before downstream stages."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "29-a2a-delegation",
+  "title": "Agent2Agent (A2A) Delegation and Discovery",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When should an architect choose A2A instead of MCP between two services?",
+      "options": [
+        "When delegating tasks to another autonomous agent with hidden internals",
+        "When executing a parameterized read-only SQL query against BigQuery",
+        "When reading a static JSON configuration object from Cloud Storage",
+        "When enforcing a local JSON Schema check on a deterministic REST API"
+      ],
+      "correct": 0,
+      "explanation": "A2A connects autonomous peer agents with Agent Cards and asynchronous task lifecycles, whereas MCP connects agents to tools and data."
+    },
+    {
+      "stage": "check",
+      "question": "What does the A2A task state input-required signal to the calling orchestrator?",
+      "options": [
+        "The remote agent has permanently crashed and must be deleted from Registry",
+        "The remote agent needs additional user context or approval to continue",
+        "The remote agent finished all work and returned its final binary artifact",
+        "The caller's OAuth token has unlimited administrative privileges globally"
+      ],
+      "correct": 1,
+      "explanation": "input-required pauses the task cleanly so the caller can supply missing information or human approval without timing out."
+    },
+    {
+      "stage": "check",
+      "question": "How should an enterprise orchestrator discover remote A2A peer agents and verify their capabilities?",
+      "options": [
+        "By scraping arbitrary public GitHub repositories at request runtime",
+        "By letting the LLM invent peer hostnames from natural-language prompts",
+        "By looking up governed Agent Cards published inside Agent Registry",
+        "By hardcoding internal IP addresses inside prompt templates"
+      ],
+      "correct": 2,
+      "explanation": "Agent Registry provides governed discovery of approved Agent Cards, skills, and auth requirements."
+    },
+    {
+      "stage": "check",
+      "question": "Why must an A2A orchestrator enforce a max_delegation_depth limit across peer handoffs?",
+      "options": [
+        "Because OAuth 2.0 tokens cannot traverse HTTPS more than once per hour",
+        "Because Agent Cards only support a single skill per remote service",
+        "Because Cloud Storage buckets reject writes from depth-two requests",
+        "Because unbounded peer handoffs can form circular loops and deadlocks"
+      ],
+      "correct": 3,
+      "explanation": "Bounding delegation depth prevents circular A2A loops when peer agents advertise overlapping skills."
+    },
+    {
+      "stage": "post",
+      "question": "Which authentication approach preserves per-agent auditability and least privilege across A2A calls?",
+      "options": [
+        "Agent Identity with scoped OAuth 2.0 tokens per remote skill",
+        "A single shared static API key copied into every peer container",
+        "Anonymous unauthenticated HTTPS requests inside a flat VPC subnet",
+        "Passing the end user's plaintext password inside the task prompt"
+      ],
+      "correct": 0,
+      "explanation": "Agent Identity and narrow OAuth 2.0 scopes ensure every cross-agent call is authenticated, authorized, and auditable."
+    },
+    {
+      "stage": "post",
+      "question": "What information does an A2A Agent Card advertise to callers?",
+      "options": [
+        "The remote agent's raw system prompt and private training weights",
+        "The endpoint URL, skills, capabilities, and required auth schemes",
+        "Every database password used internally by the remote team",
+        "Unbounded shell access commands for debugging the peer host"
+      ],
+      "correct": 1,
+      "explanation": "An Agent Card advertises public contract metadata—endpoint, skills, capabilities, and auth—while keeping internals opaque."
+    }
+  ]
+}

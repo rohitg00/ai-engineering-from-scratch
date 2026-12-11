@@ -1,0 +1,78 @@
+{
+  "lesson": "28-multimodal-and-structured-agent-inputs",
+  "title": "Multimodal Ingestion and Structured Agent Inputs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How should an agent pass a 200 MB dashcam video to Gemini without hitting gateway payload limits or bloating session history?",
+      "options": [
+        "By referencing its Cloud Storage URI (gs://...) with IAM access",
+        "By base64-encoding the entire MP4 file inside the chat prompt",
+        "By pasting raw binary bytes into a Firestore session document",
+        "By emailing the video link to an external unauthenticated proxy"
+      ],
+      "correct": 0,
+      "explanation": "Passing a gs:// Cloud Storage URI avoids inline payload limits, keeps session history small, and preserves Cloud IAM access controls."
+    },
+    {
+      "stage": "check",
+      "question": "Why should an insurance-claims extractor require page_number for PDFs and timestamp_range_sec for video?",
+      "options": [
+        "Because Cloud Storage deletes objects unless provenance is stored",
+        "Because auditors and downstream agents need verifiable claim coordinates",
+        "Because Gemini rejects all PDFs that lack video timestamp ranges",
+        "Because JSON Schema forbids string fields without numeric timestamps"
+      ],
+      "correct": 1,
+      "explanation": "Modality-specific provenance coordinates let reviewers and downstream checks verify extracted claims directly against source media."
+    },
+    {
+      "stage": "check",
+      "question": "What is the best control for bounding multimodal token cost on a 45-minute inspection video?",
+      "options": [
+        "Sending every frame at 60 FPS in a single unchunked prompt request",
+        "Converting the video to an uncompressed BMP archive in Memorystore",
+        "Applying frame-rate sampling and chunking long clips",
+        "Disabling structured schemas so the model writes prose"
+      ],
+      "correct": 2,
+      "explanation": "Frame-rate sampling and bounded clip chunking keep token consumption and latency predictable on long videos."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen if a multimodal extraction fails deterministic post-validation after two bounded repair retries?",
+      "options": [
+        "Silently substitute zero values for all missing invoice amounts",
+        "Disable schema validation and approve the claim automatically",
+        "Keep retrying indefinitely until the model eventually returns JSON",
+        "Escalate the case to a human reviewer with the validation findings"
+      ],
+      "correct": 3,
+      "explanation": "Bounded repair retries followed by explicit human escalation prevent infinite loops and silent financial corruption."
+    },
+    {
+      "stage": "post",
+      "question": "Why is deterministic post-validation still needed even when Gemini uses a strict response_schema?",
+      "options": [
+        "Schema syntax alone cannot verify semantic invariants like line-item sums",
+        "Strict response_schema only works on plain-text inputs, never PDFs",
+        "Cloud Storage URIs automatically strip JSON keys during model inference",
+        "Post-validation replaces the need for IAM permissions on media buckets"
+      ],
+      "correct": 0,
+      "explanation": "JSON Schema enforces structure and types, while deterministic code checks domain invariants such as arithmetic sums and valid ranges."
+    },
+    {
+      "stage": "post",
+      "question": "Which provenance field best grounds a claim extracted from a 120-page repair estimate PDF?",
+      "options": [
+        "sampling_fps",
+        "page_number",
+        "audio_bitrate",
+        "container_id"
+      ],
+      "correct": 1,
+      "explanation": "Recording page_number alongside the gs:// URI lets reviewers jump directly to the supporting page."
+    }
+  ]
+}

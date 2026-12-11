@@ -1,0 +1,32 @@
+{
+  "service_name": "mcp-incident-tools",
+  "runtime": "Cloud Run",
+  "latency_tier": "interactive",
+  "auth": {
+    "allow_unauthenticated": false,
+    "service_account": "sa-mcp-incident-tools@prod-project.iam.gserviceaccount.com",
+    "allowed_invokers": [
+      "serviceAccount:agent-id-incident-triage@prod-project.iam.gserviceaccount.com"
+    ]
+  },
+  "scaling": {
+    "min_instances": 2,
+    "max_instances": 20,
+    "concurrency": 16,
+    "timeout_seconds": 120
+  },
+  "network": {
+    "ingress": "internal",
+    "vpc_egress": "direct-vpc-private-ranges"
+  },
+  "secrets": {
+    "plaintext_secret_env_vars": [],
+    "secret_manager_mounts": [
+      "projects/prod-project/secrets/erp-oauth-client/versions/latest"
+    ]
+  },
+  "traffic_split": [
+    {"revision": "mcp-incident-tools-00012", "percent": 90},
+    {"revision": "mcp-incident-tools-00013", "percent": 10}
+  ]
+}
