@@ -1109,14 +1109,14 @@
       "prompt": "A production agent begins issuing erroneous account suspensions after an upstream schema change. What governance control halts mutations within 30 seconds?",
       "options": [
         "Waiting fifteen minutes for a full CI/CD code rebuild and redeploy",
-        "Activating a centralized Agent Registry or IAM deny kill switch",
+        "Flipping a runtime tool circuit breaker and Agent Registry kill switch",
         "Sending a reminder email asking users not to open the chat widget",
         "Deleting the organization's entire Google Cloud billing account"
       ],
       "correct": [
         1
       ],
-      "explanation": "A centralized kill switch via Agent Registry disablement or IAM deny halts an agent's mutating tools within seconds without waiting for a full build and redeploy cycle.",
+      "explanation": "A runtime tool circuit breaker or feature-flag kill switch halts mutating calls within seconds, while Agent Registry disablement and IAM deny backstop the stop once policy propagation completes.",
       "references": [
         "certifications/google/lessons/37-human-approval-auditability-and-governance",
         "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp"
