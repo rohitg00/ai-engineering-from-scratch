@@ -1,0 +1,41 @@
+{
+  "organization": "Meridian Global Logistics",
+  "scenarios": [
+    {
+      "id": "sales-email-drafting",
+      "usePattern": "office-productivity",
+      "customization": "none",
+      "engineeringCapacity": "none",
+      "requiresProductionApi": false,
+      "selectedProduct": "workspace-gemini",
+      "rationale": "Account reps draft proposals and summarize Meet calls inside existing Workspace apps with admin controls."
+    },
+    {
+      "id": "company-policy-search",
+      "usePattern": "enterprise-search-agents",
+      "customization": "low",
+      "engineeringCapacity": "low",
+      "requiresProductionApi": false,
+      "selectedProduct": "gemini-enterprise",
+      "rationale": "Employees need ACL-aware multimodal search and no-code agents across Drive, Jira, and Confluence."
+    },
+    {
+      "id": "customs-invoice-parsing",
+      "usePattern": "structured-domain-extraction",
+      "customization": "low",
+      "engineeringCapacity": "medium",
+      "requiresProductionApi": true,
+      "selectedProduct": "pretrained-api",
+      "rationale": "Document AI extracts standardized customs fields accurately without training or managing custom foundation models."
+    },
+    {
+      "id": "claims-triage-api",
+      "usePattern": "custom-multimodal-app",
+      "customization": "high",
+      "engineeringCapacity": "high",
+      "requiresProductionApi": true,
+      "selectedProduct": "agent-platform",
+      "rationale": "Custom RAG pipelines, pinned Gemini versions, and evaluation gates require Gemini Enterprise Agent Platform."
+    }
+  ]
+}

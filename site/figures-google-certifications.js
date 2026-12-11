@@ -377,6 +377,89 @@
         'Regulated workloads require full SAIF controls, SCC monitoring, and named ownership.'
       ],
       formula: 'governance = 0.5 * PII + 0.5 * regulatory impact'
+    }),
+    'google-30-product-selection': makeDecision({
+      title: 'FIG_G30 · Google Cloud Gen AI Product Tier',
+      hint: 'match customization need and engineering capacity',
+      caption: 'Use Workspace with Gemini or Gemini Enterprise when off-the-shelf SaaS fits; move to Agent Platform only when custom APIs or pipelines are needed.',
+      a: { label: 'Customization need', defaultValue: 40 },
+      b: { label: 'Engineering capacity', defaultValue: 45 },
+      choices: [
+        { name: 'Workspace / NB', base: 74, a: -42, b: -26, why: 'Turnkey productivity and source-grounded research with zero custom code.' },
+        { name: 'Gemini Ent. / APIs', base: 62, a: 8, b: 6, why: 'Enterprise search, no-code agents, or pre-trained APIs with minimal engineering.' },
+        { name: 'Agent Platform', base: 44, a: 44, b: 36, why: 'Custom multimodal apps, bespoke RAG APIs, and governed production endpoints.' }
+      ],
+      formula: 'tier = argmax(customization fit, engineering capacity)'
+    }),
+    'google-31-use-case-priority': makeDecision({
+      title: 'FIG_G31 · Use-Case Portfolio Classifier',
+      hint: 'impact and data readiness decide launch order',
+      caption: 'Ship high-impact, data-ready workflows as quick wins first; remediate data hygiene before funding complex strategic bets.',
+      a: { label: 'Business impact', defaultValue: 75 },
+      b: { label: 'Data readiness', defaultValue: 70 },
+      choices: [
+        { name: 'Quick Win', base: 54, a: 28, b: 34, why: 'High business value with clean, governed data ready to ship in Wave 1.' },
+        { name: 'Fix Data First', base: 56, a: 20, b: -44, why: 'Strong value but stale or unowned data must be cleaned before launch.' },
+        { name: 'Defer / Non-GenAI', base: 52, a: -38, b: -10, why: 'Low impact or deterministic rules belong in standard software or later waves.' }
+      ],
+      formula: 'bucket = f(business impact, data readiness)'
+    }),
+    'google-32-adoption-change': makeThreshold({
+      title: 'FIG_G32 · Adoption & Change Readiness Gate',
+      hint: 'sponsorship and enablement determine rollout readiness',
+      caption: 'Weak policy or training stalls pilots and invites shadow AI; strong sponsorship and role-based enablement unlock broad rollout.',
+      signal: { label: 'Training & champions', defaultValue: 65 },
+      impact: { label: 'Policy & sponsorship', defaultValue: 70 },
+      signalWeight: 0.45,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Pilot readiness',
+      scoreLabel: 'adoption readiness',
+      decisions: ['Hold (shadow AI risk)', 'Pilot cohort only', 'Scale across org'],
+      reasons: [
+        'Missing acceptable-use rules or training exposes the org to shadow AI and stalled pilots.',
+        'Core sponsorship is present; validate prompt libraries with a pilot cohort and champions.',
+        'Policy, approved tools, role-based training, and feedback loops support broad rollout.'
+      ],
+      formula: 'readiness = 0.45 * enablement + 0.55 * sponsorship'
+    }),
+    'google-33-business-value': makeThreshold({
+      title: 'FIG_G33 · Business Value & FinOps Viability',
+      hint: 'acceptance rate and cost discipline drive net ROI',
+      caption: 'Technical quality only delivers net ROI when frontline acceptance is high and model-tier FinOps controls keep TCO bounded.',
+      signal: { label: 'Draft acceptance', defaultValue: 72 },
+      impact: { label: 'FinOps efficiency', defaultValue: 68 },
+      signalWeight: 0.5,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Viability cut',
+      scoreLabel: 'ROI score',
+      decisions: ['Negative ROI (rework)', 'Break-even (optimize)', 'Positive net ROI'],
+      reasons: [
+        'Low acceptance or unoptimized token spend prevents recovering operating costs.',
+        'Workflow shows promise; route routine calls to Flash and trim context to hit target payback.',
+        'Strong frontline adoption and FinOps guardrails deliver clear net monthly value.'
+      ],
+      formula: 'roi = 0.50 * acceptance + 0.50 * finops efficiency'
+    }),
+    'google-34-leader-capstone': makeThreshold({
+      title: 'FIG_G34 · Executive Rollout Board Gate',
+      hint: 'governance maturity and value proof unlock funding',
+      caption: 'Board approval requires both verified SAIF/HITL governance and measurable wave-level business value.',
+      signal: { label: 'SAIF & HITL maturity', defaultValue: 75 },
+      impact: { label: 'Value & KPI proof', defaultValue: 72 },
+      signalWeight: 0.5,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Board gate',
+      scoreLabel: 'readiness score',
+      decisions: ['Remediate gaps', 'Conditional Wave 1', 'Board-ready rollout'],
+      reasons: [
+        'Unresolved SAIF, privacy, or baseline KPI gaps block executive sign-off.',
+        'Approve a bounded Wave 1 pilot while completing security and ROI exit gates.',
+        'All four domains—product fit, evals, SAIF governance, and ROI—clear board review.'
+      ],
+      formula: 'board = 0.50 * governance + 0.50 * value proof'
     })
   });
 })();

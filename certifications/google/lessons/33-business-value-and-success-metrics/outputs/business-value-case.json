@@ -1,0 +1,27 @@
+{
+  "initiative": "Support Reply Drafting & Policy Grounding",
+  "monthlyHoursSaved": 650,
+  "blendedHourlyRateUsd": 45,
+  "draftAcceptanceRate": 0.78,
+  "implementationCostUsd": 42000,
+  "maxPaybackMonths": 6,
+  "monthlyCostsUsd": {
+    "inferenceApi": 2400,
+    "groundingSearch": 950,
+    "evalAndOps": 1600,
+    "hitlReviewOverhead": 2200
+  },
+  "technicalMetrics": [
+    "Groundedness score >= 92%",
+    "p95 response latency <= 2.2s"
+  ],
+  "businessKpis": [
+    "Average ticket handle time reduced by 22%",
+    "Customer satisfaction (CSAT) >= 4.6/5.0"
+  ],
+  "finopsGuardrails": [
+    "Route routine tickets to lower-cost Gemini Flash tier",
+    "Cache shared system prompts and policy headers",
+    "Alert at 80% of monthly token budget"
+  ]
+}
