@@ -1,0 +1,157 @@
+{
+  "id": "google-paa",
+  "slug": "google-paa",
+  "examCode": "PAA",
+  "credential": "Google Cloud Certified - Professional Agentic Architect",
+  "shortName": "Agentic Architect",
+  "level": "Professional architecture",
+  "accent": "blue",
+  "summary": "Design, build, evaluate, deploy, secure, and govern production agentic systems on Google Cloud using ADK, MCP, A2A, Agent Runtime, Cloud Run, and Model Armor.",
+  "audience": "Cloud architects, AI engineers, and technical leads who design, implement, evaluate, deploy, and govern enterprise agentic solutions on Google Cloud.",
+  "recommendedExperience": [
+    "3+ years of industry experience building, testing, deploying, and managing cloud solutions",
+    "1+ year building agentic solutions on Google Cloud with Gemini, ADK, MCP, or A2A",
+    "Practical experience securing cloud workloads with IAM, VPC Service Controls, and Secret Manager",
+    "Ability to defend runtime, latency, cost, evaluation, and governance tradeoffs"
+  ],
+  "exam": {
+    "items": 55,
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 12,
+    "format": "50-60 multiple-choice and multiple-select questions",
+    "delivery": "Online-proctored or onsite-proctored at a test center",
+    "guideVersion": "English PDF (checked 2026-12-11)",
+    "effective": "2026",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "low-code-agents",
+      "name": "Designing and developing low-code agents",
+      "weight": 13,
+      "objectives": [
+        "Choose between workflow, single-agent, and multi-agent architectures",
+        "Design low-code conversational flows with Workflow Builder and CX Agent Studio",
+        "Integrate enterprise data sources with Agent Search, Agent Retrieval, and connectors"
+      ]
+    },
+    {
+      "id": "coding-agents",
+      "name": "Developing and managing coding agents",
+      "weight": 17,
+      "objectives": [
+        "Configure isolated coding-agent environments across Antigravity, Cloud Workstations, and GKE",
+        "Author repository rules, reusable skills, hooks, and Skill Registry catalogs",
+        "Enforce automated testing, SAST, and human review gates for agent-authored code"
+      ]
+    },
+    {
+      "id": "custom-agents",
+      "name": "Architecting and developing custom agents",
+      "weight": 33,
+      "objectives": [
+        "Design strict MCP tool contracts with progressive discovery and idempotency",
+        "Build custom ADK agents with tiered model routing and deterministic callbacks",
+        "Architect tenant-isolated Sessions, Memory Bank, Firestore, and Redis state",
+        "Process multimodal inputs via Cloud Storage URIs with structured schemas and provenance",
+        "Orchestrate cross-agent delegation with A2A, Agent Cards, and Agent Registry"
+      ]
+    },
+    {
+      "id": "evaluation-deployment",
+      "name": "Evaluating and deploying agentic solutions",
+      "weight": 22,
+      "objectives": [
+        "Deploy agents to Agent Runtime, Cloud Run, or GKE with pinned dependencies and staging gates",
+        "Build golden, held-out, and adversarial evaluation suites with trajectory assertions and calibrated rubrics",
+        "Debug production regressions with OpenTelemetry, Cloud Trace, and blocking Cloud Build gates",
+        "Optimize latency and cost with context caching, hard budgets, SLOs, and canary auto-rollback"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Securing and governing agentic solutions",
+      "weight": 15,
+      "objectives": [
+        "Enforce dedicated Agent Identity, least-privilege IAM, PAB, VPC-SC, and caller permission intersection",
+        "Defend against prompt injection and data leakage with Model Armor, Cloud DLP, Secret Manager, and CMEK",
+        "Implement payload-bound HITL approvals, retention-locked Cloud Audit Logs, and emergency kill switches"
+      ]
+    }
+  ],
+  "lessons": [
+    {"path": "certifications/google/lessons/00-generative-ai-and-model-limits", "domains": ["low-code-agents", "custom-agents"], "role": "orientation", "required": true},
+    {"path": "certifications/google/lessons/01-gemini-models-and-model-selection", "domains": ["custom-agents", "evaluation-deployment"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/02-prompts-and-context", "domains": ["custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/03-grounding-and-retrieval", "domains": ["low-code-agents", "custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/04-output-evaluation-and-human-review", "domains": ["evaluation-deployment", "security-governance"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/05-responsible-ai-and-data-governance", "domains": ["security-governance"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/20-agent-patterns-and-orchestration", "domains": ["low-code-agents", "custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/21-low-code-agent-design", "domains": ["low-code-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/22-enterprise-data-and-workflow-integrations", "domains": ["low-code-agents", "custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/23-coding-agents-on-google-cloud", "domains": ["coding-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/24-repository-instructions-and-reusable-skills", "domains": ["coding-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/25-mcp-tool-contracts", "domains": ["custom-agents", "coding-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/26-adk-agent-development", "domains": ["custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/27-state-and-sessions", "domains": ["custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/28-multimodal-and-structured-agent-inputs", "domains": ["custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/29-a2a-delegation", "domains": ["custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/30-agent-runtime-deployment", "domains": ["evaluation-deployment"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/31-cloud-run-deployment", "domains": ["evaluation-deployment", "custom-agents"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics", "domains": ["evaluation-deployment"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/33-regression-testing-and-trace-debugging", "domains": ["evaluation-deployment"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/34-latency-cost-and-rollout-controls", "domains": ["evaluation-deployment"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/35-agent-identity-and-policy-boundaries", "domains": ["security-governance"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries", "domains": ["security-governance"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/37-human-approval-auditability-and-governance", "domains": ["security-governance"], "role": "core", "required": true},
+    {"path": "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp", "domains": ["low-code-agents", "coding-agents", "custom-agents", "evaluation-deployment", "security-governance"], "role": "capstone", "required": true}
+  ],
+  "deepDives": [
+    {"path": "phases/11-llm-engineering/14-model-context-protocol", "label": "Model Context Protocol (MCP)", "reason": "Go deeper on MCP transport, schema negotiation, and tool servers"},
+    {"path": "phases/11-llm-engineering/17-agent-framework-tradeoffs", "label": "Agent Framework Tradeoffs", "reason": "Compare custom loops, graph orchestrators, and managed agent SDKs"},
+    {"path": "phases/11-llm-engineering/10-evaluation", "label": "LLM Evaluation", "reason": "Deepen statistical grading, rubric design, and regression harness patterns"},
+    {"path": "phases/11-llm-engineering/07-advanced-rag", "label": "Advanced RAG", "reason": "Explore hybrid retrieval, reranking, and enterprise grounding tradeoffs"},
+    {"path": "phases/17-infrastructure-and-production/13-llm-observability", "label": "LLM Observability", "reason": "Instrument distributed agent trajectories and span budgets at scale"},
+    {"path": "phases/17-infrastructure-and-production/20-shadow-canary-progressive", "label": "Shadow and Canary Rollouts", "reason": "Design progressive delivery and automated rollback triggers"},
+    {"path": "phases/17-infrastructure-and-production/25-security-secrets-audit", "label": "Security, Secrets, and Audit", "reason": "Harden secret injection, least-privilege IAM, and tamper-evident audit logs"}
+  ],
+  "assessments": [
+    {"id": "google-paa-diagnostic", "path": "certifications/google/assessments/google-paa/diagnostic.json", "kind": "diagnostic", "title": "Professional Agentic Architect Diagnostic", "timeLimitMinutes": 30},
+    {"id": "google-paa-mock-01", "path": "certifications/google/assessments/google-paa/mock-01.json", "kind": "mock", "title": "Professional Agentic Architect Full Mock 1", "timeLimitMinutes": 120},
+    {"id": "google-paa-mock-02", "path": "certifications/google/assessments/google-paa/mock-02.json", "kind": "mock", "title": "Professional Agentic Architect Full Mock 2", "timeLimitMinutes": 120}
+  ],
+  "studyPlans": [
+    {
+      "id": "google-paa-28-day",
+      "label": "28-day architect sprint",
+      "durationDays": 28,
+      "hoursPerWeek": 14,
+      "milestones": [
+        "Days 1-4: shared foundations (00-05) and diagnostic baseline",
+        "Days 5-8: orchestration, low-code agents, and enterprise data (20-22)",
+        "Days 9-12: coding agents, skills, and MCP contracts (23-25)",
+        "Days 13-17: ADK, sessions/memory, multimodal inputs, and A2A (26-29)",
+        "Days 18-21: Agent Runtime, Cloud Run, evals, traces, and cost/rollout (30-34)",
+        "Days 22-25: Agent Identity/PAB/VPC-SC, Model Armor/DLP, and governance/HITL (35-37)",
+        "Days 26-28: deployed ADK+MCP capstone (38), Full Mock 1, remediation, and Full Mock 2"
+      ]
+    },
+    {
+      "id": "google-paa-56-day",
+      "label": "56-day production plan",
+      "durationDays": 56,
+      "hoursPerWeek": 7,
+      "milestones": [
+        "Week 1: shared foundations (00-05) and diagnostic",
+        "Week 2: orchestration, low-code flows, and enterprise grounding (20-22)",
+        "Week 3: coding-agent sandboxes, skills, and MCP contracts (23-25)",
+        "Week 4: ADK callbacks, sessions, Memory Bank, and multimodal inputs (26-28)",
+        "Week 5: A2A delegation, Agent Runtime, and Cloud Run MCP deployment (29-31)",
+        "Week 6: evaluation suites, Cloud Trace debugging, and cost/rollout controls (32-34)",
+        "Week 7: Agent Identity, PAB, VPC-SC, Model Armor, DLP, and governance (35-37)",
+        "Week 8: capstone sign-off (38), Full Mock 1, targeted review, and Full Mock 2"
+      ]
+    }
+  ]
+}

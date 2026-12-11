@@ -1,0 +1,1121 @@
+{
+  "id": "google-paa-mock-02",
+  "version": 1,
+  "track": "google-paa",
+  "kind": "mock",
+  "title": "Professional Agentic Architect Full Mock 2",
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "id": "google-paa-m2-001",
+      "domain": "low-code-agents",
+      "objective": "Choose between workflow, single-agent, and multi-agent architectures",
+      "type": "single",
+      "prompt": "A logistics company needs to run customs lookup, tariff math, and carrier booking in a fixed legal order, using Gemini only to extract HS codes from messy supplier notes. What topology is best?",
+      "options": [
+        "Deterministic workflow with a bounded model extraction step",
+        "Six autonomous agents debating step order during every shipment",
+        "One open-ended agent given unrestricted carrier booking access",
+        "Replacing tariff formulas with unverified model mental arithmetic"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Legal order and tariff arithmetic belong in deterministic workflow code so calculations and sequence never drift, while Gemini handles only the bounded semantic extraction from unstructured supplier notes.",
+      "references": [
+        "certifications/google/lessons/20-agent-patterns-and-orchestration"
+      ]
+    },
+    {
+      "id": "google-paa-m2-002",
+      "domain": "low-code-agents",
+      "objective": "Choose between workflow, single-agent, and multi-agent architectures",
+      "type": "single",
+      "prompt": "Two parallel specialist agents return conflicting warranty eligibility verdicts for the same serial number. How must the coordinator reducer merge their outputs?",
+      "options": [
+        "Silently overwrite the first verdict with whichever response arrived last",
+        "Preserve both conflicting verdicts and flag the record for resolution",
+        "Drop both specialist outputs and guess eligibility from memory",
+        "Loop indefinitely until both agents randomly agree on one answer"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Conflict-preserving reducers surface disagreements explicitly instead of silently overwriting evidence, allowing deterministic policy rules or human reviewers to resolve contradictory findings safely.",
+      "references": [
+        "certifications/google/lessons/20-agent-patterns-and-orchestration"
+      ]
+    },
+    {
+      "id": "google-paa-m2-003",
+      "domain": "low-code-agents",
+      "objective": "Design low-code conversational flows with Workflow Builder and CX Agent Studio",
+      "type": "single",
+      "prompt": "A telecom support agent built in Workflow Builder must route billing disputes only after verifying account PINs and must never allow an error handler to jump into credit issuance. What enforces this?",
+      "options": [
+        "Removing all conditional routes so every page connects to credit issuance",
+        "Hiding the credit-issuance page inside a long unformatted prompt",
+        "Explicit pin_verified == true routes and safe escalation fallbacks",
+        "Disabling parameter validation on the account verification page"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Requiring explicit pin_verified == true transition guards and preventing error fallbacks from targeting fulfillment pages guarantees no unverified caller can ever reach credit issuance.",
+      "references": [
+        "certifications/google/lessons/21-low-code-agent-design"
+      ]
+    },
+    {
+      "id": "google-paa-m2-004",
+      "domain": "low-code-agents",
+      "objective": "Design low-code conversational flows with Workflow Builder and CX Agent Studio",
+      "type": "single",
+      "prompt": "When should an enterprise choose Workflow Builder / CX Agent Studio over writing a custom ADK service from scratch?",
+      "options": [
+        "When hosting custom GPU inference kernels for self-hosted open models",
+        "When building an autonomous CI coding agent inside gVisor pods",
+        "When bypassing IAM authentication and Cloud Audit Logs in production",
+        "When business teams need governed low-code omnichannel flows quickly"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Workflow Builder and CX Agent Studio accelerate governed low-code conversational and contact-center workflows with built-in page state, slot collection, and enterprise connectors without custom server boilerplate.",
+      "references": [
+        "certifications/google/lessons/21-low-code-agent-design"
+      ]
+    },
+    {
+      "id": "google-paa-m2-005",
+      "domain": "low-code-agents",
+      "objective": "Integrate enterprise data sources with Agent Search, Agent Retrieval, and connectors",
+      "type": "single",
+      "prompt": "A biotech research assistant needs custom domain embeddings, hybrid dense-plus-sparse retrieval, and custom reranking over millions of lab records. Which Google Cloud retrieval service fits?",
+      "options": [
+        "Agent Retrieval (Vertex AI Vector Search 2.0) with custom embeddings",
+        "Pasting all lab records into a single unindexed system prompt",
+        "Running unparameterized wildcard LIKE queries across Cloud SQL",
+        "Storing raw lab PDFs inside browser cookies on user workstations"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Agent Retrieval (formerly Vertex AI Vector Search 2.0) is purpose-built for custom embeddings, hybrid vector retrieval, and tailored reranking at scale beyond turnkey document search.",
+      "references": [
+        "certifications/google/lessons/22-enterprise-data-and-workflow-integrations"
+      ]
+    },
+    {
+      "id": "google-paa-m2-006",
+      "domain": "low-code-agents",
+      "objective": "Integrate enterprise data sources with Agent Search, Agent Retrieval, and connectors",
+      "type": "single",
+      "prompt": "An analytics agent queries a 20 TB BigQuery warehouse on behalf of product managers. Which guardrail prevents accidental full-table scans that burn thousands of dollars?",
+      "options": [
+        "Letting the model emit arbitrary SELECT * queries without limits",
+        "Parameterized read-only tools with partition filters and max_bytes_billed",
+        "Disabling BigQuery IAM checks so queries finish before timeouts",
+        "Copying the entire 20 TB warehouse into a local CSV file nightly"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Exposing BigQuery through parameterized read-only tools that enforce required partition predicates, row caps, and maximum_bytes_billed prevents runaway warehouse scans and SQL injection.",
+      "references": [
+        "certifications/google/lessons/22-enterprise-data-and-workflow-integrations"
+      ]
+    },
+    {
+      "id": "google-paa-m2-007",
+      "domain": "low-code-agents",
+      "objective": "Integrate enterprise data sources with Agent Search, Agent Retrieval, and connectors",
+      "type": "multiple",
+      "prompt": "Which TWO enterprise controls must accompany connectors registered for a low-code customer-service agent?",
+      "options": [
+        "Query-time ACL enforcement matching the calling user's permissions",
+        "Cataloging approved connectors and versions inside Agent Registry",
+        "Sharing one unrestricted admin database password across all connectors",
+        "Turning off connector audit logging to lower storage overhead"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Query-time ACL enforcement prevents unauthorized data exposure across callers, while registering approved connectors in Agent Registry gives security and platform teams centralized lifecycle visibility.",
+      "references": [
+        "certifications/google/lessons/22-enterprise-data-and-workflow-integrations"
+      ]
+    },
+    {
+      "id": "google-paa-m2-008",
+      "domain": "coding-agents",
+      "objective": "Configure isolated coding-agent environments across Antigravity, Cloud Workstations, and GKE",
+      "type": "single",
+      "prompt": "A developer uses Antigravity locally to refactor a microservice. Which local safety posture prevents accidental damage to production infrastructure?",
+      "options": [
+        "Loading production root kubeconfig and billing admin tokens locally",
+        "Allowing the coding agent to SSH directly into live database primaries",
+        "Workspace-scoped sandbox with no production credentials mounted",
+        "Disabling all terminal command approval prompts for destructive ops"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Keeping local coding agents inside a workspace-scoped sandbox with zero production credentials mounted ensures a mistaken command or prompt injection cannot impact live systems.",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m2-009",
+      "domain": "coding-agents",
+      "objective": "Configure isolated coding-agent environments across Antigravity, Cloud Workstations, and GKE",
+      "type": "single",
+      "prompt": "Why should ephemeral GKE coding sandboxes mount Git credentials via short-lived scoped tokens rather than long-lived static PATs?",
+      "options": [
+        "Because GitHub forbids short-lived tokens on automated CI branches",
+        "Because long-lived static PATs cannot push commits to feature branches",
+        "To bypass pull request branch-protection checks automatically",
+        "To limit blast radius and auto-expire access if a sandbox is compromised"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Short-lived, branch-scoped credentials automatically expire and restrict writes to non-protected branches, minimizing damage if an untrusted build script compromises a CI sandbox.",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m2-010",
+      "domain": "coding-agents",
+      "objective": "Author repository rules, reusable skills, hooks, and Skill Registry catalogs",
+      "type": "single",
+      "prompt": "A developer asks a coding agent in chat to skip running the repository's secret-scanner before committing. Under proper customization precedence, what must happen?",
+      "options": [
+        "The blocking pre-tool hook still executes and blocks secret leaks",
+        "The chat request overrides everything and commits plaintext secrets",
+        "Global user preferences disable the repository's security hooks",
+        "The agent deletes the secret-scanner configuration file automatically"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Blocking hooks hold the highest authority in the customization precedence hierarchy so hard security invariants like secret scanning cannot be bypassed by conversational prompts.",
+      "references": [
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m2-011",
+      "domain": "coding-agents",
+      "objective": "Author repository rules, reusable skills, hooks, and Skill Registry catalogs",
+      "type": "single",
+      "prompt": "Multiple microservices share an identical Terraform module-upgrade procedure. What is the cleanest way to distribute that procedure to coding agents across 25 repositories?",
+      "options": [
+        "Copy-paste 800 lines of prose into every repo's always-on rules file",
+        "Publish a versioned on-demand skill in Skill Registry and pin it",
+        "Ask developers to dictate the upgrade steps verbally during standups",
+        "Store unversioned markdown snippets inside personal laptop folders"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Publishing a single versioned skill in Skill Registry avoids duplicating hundreds of lines across 25 repos, loads context only when Terraform upgrades run, and allows controlled version updates.",
+      "references": [
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m2-012",
+      "domain": "coding-agents",
+      "objective": "Enforce automated testing, SAST, and human review gates for agent-authored code",
+      "type": "single",
+      "prompt": "An automated coding agent opens a PR that introduces a subtle SQL injection while fixing a UI bug. Which CI stage catches this before human review?",
+      "options": [
+        "Checking only that the pull request title is under fifty characters",
+        "Trusting the agent's PR description claiming no security issues exist",
+        "Automated SAST scanning and dependency vulnerability checks in CI",
+        "Skipping static security scanners on PRs smaller than 30 lines"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Automated SAST scanning in CI deterministically flags injection sinks and unsafe patterns in agent-authored diffs before a human reviewer even inspects the pull request.",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m2-013",
+      "domain": "coding-agents",
+      "objective": "Enforce automated testing, SAST, and human review gates for agent-authored code",
+      "type": "single",
+      "prompt": "Why should coding agents in CI run against a dedicated reproduction test written from the bug report before modifying production code?",
+      "options": [
+        "Because Python unittest refuses to run without at least fifty tests",
+        "To eliminate the need for human code review on production PRs",
+        "To prevent Git from recording commit authorship on bug-fix branches",
+        "To prove the failure exists before the patch and passes afterward"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A failing-then-passing reproduction test provides objective proof that the agent's patch actually resolves the reported defect rather than making an unrelated edit.",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m2-014",
+      "domain": "coding-agents",
+      "objective": "Author repository rules, reusable skills, hooks, and Skill Registry catalogs",
+      "type": "single",
+      "prompt": "A team notices its always-on repository rules file grew to 12,000 tokens and agents frequently ignore critical naming rules near the middle. What is the best fix?",
+      "options": [
+        "Trim always-on rules to concise invariants; offload tasks to skills",
+        "Double the file length by repeating every naming rule three times",
+        "Turn off repository rules completely so agents guess conventions",
+        "Convert the markdown rules into an unindexed PNG screenshot file"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Keeping always-on repository rules concise preserves high instruction adherence across every coding turn, while offloading specialized workflows into on-demand versioned skills prevents context dilution.",
+      "references": [
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m2-015",
+      "domain": "coding-agents",
+      "objective": "Configure isolated coding-agent environments across Antigravity, Cloud Workstations, and GKE",
+      "type": "multiple",
+      "prompt": "Which TWO controls belong in an enterprise policy for headless CI coding agents?",
+      "options": [
+        "Restricting writes strictly to non-protected feature branches via PRs",
+        "Granting direct push access to the protected production main branch",
+        "Enforcing isolated ephemeral containers with allowlisted network egress",
+        "Allowing unrestricted outbound internet access to arbitrary IPs"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Restricting writes to feature branches preserves PR review gates, while ephemeral sandboxes with allowlisted egress prevent compromised builds from persisting or exfiltrating source code.",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m2-016",
+      "domain": "coding-agents",
+      "objective": "Enforce automated testing, SAST, and human review gates for agent-authored code",
+      "type": "single",
+      "prompt": "A team runs Agents CLI in headless mode during nightly maintenance. Which mode setting ensures destructive shell commands cannot execute unattended?",
+      "options": [
+        "Unrestricted auto-approve mode with root privileges on the host",
+        "Restricted allowlist mode with blocking pre-tool command hooks",
+        "Disabling command logging so nightly runs produce smaller logs",
+        "Sharing production database admin credentials inside CI env vars"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Running headless CLI agents under a strict command allowlist paired with blocking pre-tool hooks prevents unattended runs from executing destructive or unauthorized shell operations.",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud",
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m2-017",
+      "domain": "custom-agents",
+      "objective": "Design strict MCP tool contracts with progressive discovery and idempotency",
+      "type": "single",
+      "prompt": "An MCP server mixes read-only customer lookups and mutating account-deletion tools under one shared OAuth scope `crm.all`. Why is this risky?",
+      "options": [
+        "Because MCP JSON-RPC cannot transmit scope strings longer than four chars",
+        "Because Cloud Run rejects OAuth tokens containing lowercase letters",
+        "Because read-only agents inherit destructive delete permissions",
+        "Because Gemini models refuse to invoke tools that share a scope"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Separating read-only scopes from mutating scopes enforces least privilege so a triage or reporting agent can never invoke destructive account-deletion tools even if prompt-injected.",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m2-018",
+      "domain": "custom-agents",
+      "objective": "Design strict MCP tool contracts with progressive discovery and idempotency",
+      "type": "single",
+      "prompt": "An MCP tool schema lists `account_id` in `required`, but omits `account_id` from `properties`. What goes wrong at runtime?",
+      "options": [
+        "Cloud Trace automatically generates a valid schema for missing keys",
+        "The model invents fewer errors because schemas become shorter",
+        "Secret Manager blocks the container from starting on Cloud Run",
+        "Clients and models lack type constraints, causing malformed calls"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Every required field must be defined in JSON Schema properties with explicit types, formats, or enums so models and schema validators enforce valid structured arguments.",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m2-019",
+      "domain": "custom-agents",
+      "objective": "Design strict MCP tool contracts with progressive discovery and idempotency",
+      "type": "single",
+      "prompt": "A payment MCP server experiences a transient 503 timeout right after charging a card, so the ADK client retries the call. What prevents double-charging the customer?",
+      "options": [
+        "Enforcing a caller-supplied idempotency_key deduplicated server-side",
+        "Disabling HTTP timeouts so connections stay open indefinitely",
+        "Asking the model in prose to remember whether it already paid",
+        "Switching the MCP server transport from HTTPS to plaintext HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Requiring a deterministic idempotency_key that the MCP server deduplicates in Redis or a transactional store ensures network retries return the original result instead of charging twice.",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m2-020",
+      "domain": "custom-agents",
+      "objective": "Build custom ADK agents with tiered model routing and deterministic callbacks",
+      "type": "single",
+      "prompt": "In ADK, a `SequentialAgent` runs intake, policy verification, and fulfillment in order. Why choose `SequentialAgent` over a single free-form `LlmAgent` for these three stages?",
+      "options": [
+        "It disables all IAM and Model Armor checks to lower latency",
+        "It enforces exact stage ordering deterministically outside model memory",
+        "It lets the model skip policy verification whenever prompts are short",
+        "It removes the need for structured schemas on downstream MCP tools"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ADK workflow agents such as SequentialAgent enforce fixed execution order deterministically in code, guaranteeing policy verification always runs before fulfillment.",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development"
+      ]
+    },
+    {
+      "id": "google-paa-m2-021",
+      "domain": "custom-agents",
+      "objective": "Build custom ADK agents with tiered model routing and deterministic callbacks",
+      "type": "single",
+      "prompt": "Where in an ADK agent should you redact sensitive PII from user messages before they ever reach Gemini inference?",
+      "options": [
+        "Only inside the frontend HTML footer after the response renders",
+        "Inside an optional weekly batch job running on archived logs",
+        "Inside before_model_callback paired with Model Armor / Cloud DLP",
+        "Inside the agent's welcome greeting shown to new callers"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Running PII inspection and redaction inside before_model_callback alongside Model Armor and Cloud DLP ensures sensitive tokens are masked before model inference.",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development",
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m2-022",
+      "domain": "custom-agents",
+      "objective": "Build custom ADK agents with tiered model routing and deterministic callbacks",
+      "type": "single",
+      "prompt": "An ADK system uses a lightweight model for intent routing and a flagship model for complex legal synthesis. What should trigger escalation from the fast tier to the flagship tier?",
+      "options": [
+        "Randomly escalating fifty percent of all greeting messages",
+        "Escalating every single turn regardless of task complexity",
+        "Escalating only when Cloud Run CPU usage drops below five percent",
+        "Explicit complexity, ambiguity, or low-confidence routing rules"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Deterministic routing criteria based on task type, ambiguity, or confidence thresholds keep fast turns on Gemini Flash while sending genuinely complex reasoning to Gemini Pro.",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development",
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "google-paa-m2-023",
+      "domain": "custom-agents",
+      "objective": "Architect tenant-isolated Sessions, Memory Bank, Firestore, and Redis state",
+      "type": "single",
+      "prompt": "A multi-step claims workflow needs auditable, durable checkpoints so a human adjuster can resume an approval flow three days later. Which Google Cloud store fits checkpoints best?",
+      "options": [
+        "Firestore keyed by tenant_id and workflow_id with audit timestamps",
+        "Unpersisted local container RAM inside a single Cloud Run instance",
+        "A 60-second volatile cache without disk durability guarantees",
+        "Plain browser sessionStorage inside the adjuster's Chrome tab"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Firestore provides durable, strongly consistent document checkpoints keyed by verified tenant_id and workflow_id so long-running human-in-the-loop workflows resume reliably days later.",
+      "references": [
+        "certifications/google/lessons/27-state-and-sessions"
+      ]
+    },
+    {
+      "id": "google-paa-m2-024",
+      "domain": "custom-agents",
+      "objective": "Architect tenant-isolated Sessions, Memory Bank, Firestore, and Redis state",
+      "type": "multiple",
+      "prompt": "Which TWO safeguards are required when deploying Agent Platform Sessions and Memory Bank in a multi-tenant SaaS application?",
+      "options": [
+        "Scoping every lookup by verified tenant_id and user_id claims",
+        "Sharing one global Memory Bank namespace across all tenants",
+        "Accepting unverified tenant_id strings typed by end users in chat",
+        "Enabling PII scrubbing and explicit retention TTL policies"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Keying Sessions and Memory Bank by server-verified tenant_id plus user_id prevents cross-tenant leakage, while PII scrubbing and TTLs enforce data-minimization compliance.",
+      "references": [
+        "certifications/google/lessons/27-state-and-sessions"
+      ]
+    },
+    {
+      "id": "google-paa-m2-025",
+      "domain": "custom-agents",
+      "objective": "Architect tenant-isolated Sessions, Memory Bank, Firestore, and Redis state",
+      "type": "single",
+      "prompt": "Why should ephemeral turn-by-turn scratchpad state be separated from long-term Memory Bank records?",
+      "options": [
+        "Because Memory Bank can only store integer counters and never strings",
+        "To stop noisy transient errors from polluting durable user preferences",
+        "Because Sessions automatically delete every file in Cloud Storage",
+        "To disable tenant isolation on short customer support chats"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Separating ephemeral turn state from curated Memory Bank facts prevents temporary tool errors, retries, or one-off requests from corrupting durable cross-session personalization.",
+      "references": [
+        "certifications/google/lessons/27-state-and-sessions"
+      ]
+    },
+    {
+      "id": "google-paa-m2-026",
+      "domain": "custom-agents",
+      "objective": "Process multimodal inputs via Cloud Storage URIs with structured schemas and provenance",
+      "type": "single",
+      "prompt": "A compliance agent processes 120-minute customer call recordings uploaded to Cloud Storage. What budget control keeps token spend and latency predictable?",
+      "options": [
+        "Inlining the entire uncompressed WAV file as base64 in one JSON call",
+        "Disabling structured schemas so Gemini outputs free-form essays",
+        "Enforcing audio MIME validation and bounded chunk-minute limits",
+        "Uploading every recording to a public unauthenticated CDN bucket"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Validating allowed MIME types and bounding audio chunk duration (for example <= 30 minutes per chunk) keeps multimodal ingestion within predictable latency and token budgets.",
+      "references": [
+        "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+      ]
+    },
+    {
+      "id": "google-paa-m2-027",
+      "domain": "custom-agents",
+      "objective": "Process multimodal inputs via Cloud Storage URIs with structured schemas and provenance",
+      "type": "single",
+      "prompt": "A document agent parses scanned receipts with strict `response_schema`, and semantic validation fails twice on a blurry scan. What should happen after the repair retry cap is reached?",
+      "options": [
+        "Retry forever until the monthly Gemini billing quota is exhausted",
+        "Fabricate zero-dollar line items and auto-approve the expense report",
+        "Disable semantic validation permanently for all future receipts",
+        "Stop retrying and escalate the blurry receipt for human review"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Bounded repair retries (for example max 2 attempts) recover occasional extraction slips, and escalating unreadable inputs to human review prevents infinite loops and silent financial errors.",
+      "references": [
+        "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+      ]
+    },
+    {
+      "id": "google-paa-m2-028",
+      "domain": "custom-agents",
+      "objective": "Process multimodal inputs via Cloud Storage URIs with structured schemas and provenance",
+      "type": "single",
+      "prompt": "Why should multimodal ingestion pipelines reject unexpected MIME types and oversized files before invoking Gemini?",
+      "options": [
+        "To prevent denial-of-wallet attacks and unsupported parser failures",
+        "Because Cloud Storage refuses to store files larger than ten kilobytes",
+        "Because Gemini models ignore all PDF documents unless converted to HTML",
+        "To increase input token bills during peak production traffic hours"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Validating MIME types, file sizes, page counts, and image counts deterministically before inference prevents denial-of-wallet token spikes and malformed media errors.",
+      "references": [
+        "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+      ]
+    },
+    {
+      "id": "google-paa-m2-029",
+      "domain": "custom-agents",
+      "objective": "Orchestrate cross-agent delegation with A2A, Agent Cards, and Agent Registry",
+      "type": "single",
+      "prompt": "What information does an A2A Agent Card publish so a calling orchestrator can delegate tasks safely?",
+      "options": [
+        "Plaintext database passwords and internal container SSH keys",
+        "Verified HTTPS endpoint, advertised skills, and OAuth 2.0 auth schemes",
+        "Full unredacted chat histories from every prior customer session",
+        "Wildcard IAM owner credentials for every project in the organization"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An A2A Agent Card advertises the remote agent's HTTPS endpoint, structured skills/capabilities, and OAuth 2.0 authentication requirements without exposing internal prompts or secrets.",
+      "references": [
+        "certifications/google/lessons/29-a2a-delegation"
+      ]
+    },
+    {
+      "id": "google-paa-m2-030",
+      "domain": "custom-agents",
+      "objective": "Orchestrate cross-agent delegation with A2A, Agent Cards, and Agent Registry",
+      "type": "single",
+      "prompt": "Why should an orchestrator discover peer A2A Agent Cards through Agent Registry rather than trusting arbitrary URLs provided in user prompts?",
+      "options": [
+        "Because HTTP clients in Python cannot parse URLs longer than 40 chars",
+        "Because Agent Registry disables HTTPS certificate verification",
+        "To prevent SSRF and delegation to unapproved or malicious endpoints",
+        "To allow remote agents to inherit the caller's project-owner role"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Restricting A2A discovery to vetted entries in Agent Registry prevents prompt-injected SSRF attacks and guarantees peers meet enterprise auth, ownership, and security standards.",
+      "references": [
+        "certifications/google/lessons/29-a2a-delegation"
+      ]
+    },
+    {
+      "id": "google-paa-m2-031",
+      "domain": "custom-agents",
+      "objective": "Orchestrate cross-agent delegation with A2A, Agent Cards, and Agent Registry",
+      "type": "single",
+      "prompt": "A remote A2A specialist agent fails mid-task because an upstream tax service is down. Which A2A lifecycle state should it return to the calling orchestrator?",
+      "options": [
+        "Return completed with fabricated tax numbers to hide the outage",
+        "Hang open indefinitely without sending any status update or error",
+        "Silently redirect the orchestrator to an unauthenticated public URL",
+        "Return a typed failed state with structured retryable error context"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Returning a typed failed state with structured error metadata lets the calling orchestrator handle fallback, partial results, or bounded retry cleanly instead of hanging or hallucinating.",
+      "references": [
+        "certifications/google/lessons/29-a2a-delegation"
+      ]
+    },
+    {
+      "id": "google-paa-m2-032",
+      "domain": "custom-agents",
+      "objective": "Build custom ADK agents with tiered model routing and deterministic callbacks",
+      "type": "single",
+      "prompt": "An ADK research workflow fans out three independent read-only lookups (docs, tickets, metrics) before synthesizing a report. Which ADK workflow agent cuts wall-clock latency most cleanly?",
+      "options": [
+        "ParallelAgent for the three independent lookups followed by synthesis",
+        "Running all three lookups sequentially in a 50-iteration LoopAgent",
+        "Asking the user to run all three searches manually and paste outputs",
+        "Disabling tool calls and generating metrics from model pretraining"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ADK ParallelAgent runs independent read-only sub-agents concurrently so total latency matches the slowest branch instead of the sum of all three before the synthesis step runs.",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development",
+        "certifications/google/lessons/20-agent-patterns-and-orchestration"
+      ]
+    },
+    {
+      "id": "google-paa-m2-033",
+      "domain": "custom-agents",
+      "objective": "Design strict MCP tool contracts with progressive discovery and idempotency",
+      "type": "single",
+      "prompt": "An MCP server adds a breaking rename to a required parameter on `create_escalation_ticket`. How should the platform team roll out the contract change without breaking live agents?",
+      "options": [
+        "Rename the parameter live in production without telling agent owners",
+        "Version the tool contract and run compatibility checks before cutover",
+        "Disable JSON Schema validation so broken requests fail silently",
+        "Delete the old tool immediately during peak business hours"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Versioning MCP tool contracts in Agent Registry and validating compatibility in staging lets live agents migrate smoothly without sudden schema-validation outages.",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m2-034",
+      "domain": "custom-agents",
+      "objective": "Process multimodal inputs via Cloud Storage URIs with structured schemas and provenance",
+      "type": "single",
+      "prompt": "A retail QA agent inspects up to 40 product photos per listing. How should it stay within multimodal input budgets while maintaining accuracy?",
+      "options": [
+        "Stuff all 40 high-res photos into one base64 payload without limits",
+        "Skip image inspection completely and guess defects from product titles",
+        "Cap images per call, pass gs:// URIs, and aggregate structured batches",
+        "Disable Cloud Storage IAM so any public user can view listing photos"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Enforcing a bounded max_images_per_call cap over gs:// URIs and aggregating structured batch outputs keeps token spend and latency bounded while preserving per-image provenance.",
+      "references": [
+        "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+      ]
+    },
+    {
+      "id": "google-paa-m2-035",
+      "domain": "evaluation-deployment",
+      "objective": "Deploy agents to Agent Runtime, Cloud Run, or GKE with pinned dependencies and staging gates",
+      "type": "single",
+      "prompt": "An ADK agent deployed on Agent Runtime must pass automated staging verification before production promotion. Which promotion gate is required?",
+      "options": [
+        "Promoting directly from dev to prod whenever local unit tests pass",
+        "Skipping rollback plans because Agent Runtime handles all bugs",
+        "Deploying unpinned latest tags directly from developer workstations",
+        "Passing staging integration and eval gates with a verified rollback target"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Production promotion on Agent Runtime requires pinned immutable artifacts, passing staging integration and evaluation gates, and a documented previous version ready for instant rollback.",
+      "references": [
+        "certifications/google/lessons/30-agent-runtime-deployment"
+      ]
+    },
+    {
+      "id": "google-paa-m2-036",
+      "domain": "evaluation-deployment",
+      "objective": "Deploy agents to Agent Runtime, Cloud Run, or GKE with pinned dependencies and staging gates",
+      "type": "single",
+      "prompt": "A Cloud Run MCP server has a strict p95 latency SLO of 400 ms, yet users see 3-second spikes every morning after idle periods. What Cloud Run setting fixes this?",
+      "options": [
+        "Setting min_instances >= 1 to keep warm instances ready for traffic",
+        "Setting max_instances to one to conserve container memory",
+        "Enabling --allow-unauthenticated to skip IAM token validation",
+        "Lowering CPU allocation so containers start more slowly on demand directly inside the live customer-facing service"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Configuring min_instances >= 1 eliminates cold-start latency spikes after idle periods on latency-sensitive Cloud Run MCP servers while autoscaling handles bursts up to max_instances.",
+      "references": [
+        "certifications/google/lessons/31-cloud-run-deployment"
+      ]
+    },
+    {
+      "id": "google-paa-m2-037",
+      "domain": "evaluation-deployment",
+      "objective": "Deploy agents to Agent Runtime, Cloud Run, or GKE with pinned dependencies and staging gates",
+      "type": "single",
+      "prompt": "During a Cloud Run canary deployment, traffic is split 90% to `rev-001` and 10% to `rev-002`. Why must `rev-001` and `rev-002` be distinct immutable revisions?",
+      "options": [
+        "Because Cloud Run deletes the prior revision whenever a canary starts across all production Google Cloud projects",
+        "So rollback shifts 100% back to the untouched stable revision instantly",
+        "Because Secret Manager requires two copies of every API key",
+        "So public unauthenticated traffic can test rev-002 without IAM"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Immutable revisions let Cloud Run shift traffic between the known-good stable revision and the new canary instantaneously, enabling sub-minute rollback if metrics regress.",
+      "references": [
+        "certifications/google/lessons/31-cloud-run-deployment"
+      ]
+    },
+    {
+      "id": "google-paa-m2-038",
+      "domain": "evaluation-deployment",
+      "objective": "Build golden, held-out, and adversarial evaluation suites with trajectory assertions and calibrated rubrics",
+      "type": "single",
+      "prompt": "Why must an enterprise agent evaluation dataset include a dedicated adversarial split alongside golden and held-out user queries?",
+      "options": [
+        "To inflate total test counts without checking security boundaries without enforcing any deterministic policy checks",
+        "To replace human calibration on open-ended customer tone rubrics",
+        "To verify resilience against prompt injection, spoofing, and policy abuse",
+        "To slow down Cloud Build pipelines before every minor release"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Adversarial test cases actively probe prompt injection, indirect data poisoning, and boundary violations so security regressions are caught deterministically before production rollout.",
+      "references": [
+        "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics"
+      ]
+    },
+    {
+      "id": "google-paa-m2-039",
+      "domain": "evaluation-deployment",
+      "objective": "Build golden, held-out, and adversarial evaluation suites with trajectory assertions and calibrated rubrics",
+      "type": "single",
+      "prompt": "A team relaxes its `safety_invariant_min` release gate from `1.0` to `0.95` because one policy test is flaky. Why is this unacceptable for production promotion?",
+      "options": [
+        "Because Gen AI Evaluation Service only accepts numbers above 2.0",
+        "Because lowering safety gates increases Gemini Flash inference speed",
+        "Because trajectory assertions stop running when safety is below 1.0",
+        "Because allowing 5% safety failures permits policy breaches in prod"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Hard safety invariants must hold at 100% (1.0); relaxing the gate to mask a failing or flaky check allows unauthorized actions or policy breaches to ship directly to production.",
+      "references": [
+        "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics"
+      ]
+    },
+    {
+      "id": "google-paa-m2-040",
+      "domain": "evaluation-deployment",
+      "objective": "Debug production regressions with OpenTelemetry, Cloud Trace, and blocking Cloud Build gates",
+      "type": "single",
+      "prompt": "Cloud Trace reveals that Agent Search returned outdated runbook chunks while the model followed its prompt faithfully. Which fault layer should engineers fix?",
+      "options": [
+        "Fix the retrieval indexing pipeline and freshness schedule in Agent Search",
+        "Rewrite the ADK system prompt to guess missing runbook steps",
+        "Switch from Gemini Flash to Gemini Pro without touching the index directly inside the live customer-facing service",
+        "Disable OpenTelemetry tracing on Agent Search to cut span volume"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fault-layer localization separates retrieval failures from model or tool bugs; when traces show stale chunks returned by Agent Search, fixing index freshness solves the root cause directly.",
+      "references": [
+        "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+      ]
+    },
+    {
+      "id": "google-paa-m2-041",
+      "domain": "evaluation-deployment",
+      "objective": "Debug production regressions with OpenTelemetry, Cloud Trace, and blocking Cloud Build gates",
+      "type": "multiple",
+      "prompt": "Which TWO span attributes are essential on OpenTelemetry spans exported to Cloud Trace for debugging multi-hop agents?",
+      "options": [
+        "Raw customer authorization bearer tokens for replay convenience across all production Google Cloud projects",
+        "tool_name and error_code to localize failing external tool calls",
+        "token_count and latency_ms to diagnose cost and speed regressions",
+        "Unredacted customer SSNs and credit card numbers for log search"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Recording tool_name, error_code, token_count, and latency_ms pinpoints cost, latency, and tool failures rapidly while keeping secrets and PII completely out of telemetry exports.",
+      "references": [
+        "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+      ]
+    },
+    {
+      "id": "google-paa-m2-042",
+      "domain": "evaluation-deployment",
+      "objective": "Debug production regressions with OpenTelemetry, Cloud Trace, and blocking Cloud Build gates",
+      "type": "single",
+      "prompt": "Why must Cloud Build run unit and trajectory evaluations as a blocking pull-request check rather than an advisory comment?",
+      "options": [
+        "Because Cloud Trace cannot store spans from repositories with advisory CI without enforcing any deterministic policy checks",
+        "To enforce quality and safety invariants consistently under deadline pressure",
+        "Because GitHub deletes pull requests that do not have blocking builds",
+        "To eliminate the need for staging environments and canary rollouts"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Advisory checks are routinely ignored during urgent releases; blocking Cloud Build gates guarantee broken tool trajectories or policy regressions cannot merge into main.",
+      "references": [
+        "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+      ]
+    },
+    {
+      "id": "google-paa-m2-043",
+      "domain": "evaluation-deployment",
+      "objective": "Optimize latency and cost with context caching, hard budgets, SLOs, and canary auto-rollback",
+      "type": "single",
+      "prompt": "A support agent caches a 35,000-token product handbook with Gemini context caching, but sets TTL to 30 days even though policies update daily. What is the risk?",
+      "options": [
+        "Gemini Flash stops returning valid JSON after 24 hours of caching",
+        "Cloud Run automatically scales to zero when cache TTL exceeds one day",
+        "Stale cached policy instructions persist and cause compliance drift",
+        "Secret Manager revokes OAuth tokens whenever context caching is on"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Context-cache TTLs must align with document update cadence (typically 15 to 1440 minutes) and versioned cache keys so updated compliance policies take effect promptly.",
+      "references": [
+        "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+      ]
+    },
+    {
+      "id": "google-paa-m2-044",
+      "domain": "evaluation-deployment",
+      "objective": "Optimize latency and cost with context caching, hard budgets, SLOs, and canary auto-rollback",
+      "type": "single",
+      "prompt": "Which three breach categories should trigger automatic canary rollback in Cloud Monitoring for a production agent?",
+      "options": [
+        "Font color changes, README word count, and Git branch length",
+        "Only container disk size while ignoring latency and token bills",
+        "Manual monthly invoice reviews conducted thirty days after release directly inside the live customer-facing service",
+        "Error-rate spikes, p95 latency SLO breaches, and per-request cost spikes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Agentic regressions can manifest as higher error rates, slower tool loops, or runaway token spend; monitoring all three categories enables automatic rollback before wide user impact.",
+      "references": [
+        "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+      ]
+    },
+    {
+      "id": "google-paa-m2-045",
+      "domain": "evaluation-deployment",
+      "objective": "Optimize latency and cost with context caching, hard budgets, SLOs, and canary auto-rollback",
+      "type": "single",
+      "prompt": "Why must a production agent enforce `max_output_tokens_per_turn` in addition to `max_turns_per_request` and `max_cost_usd_per_request`?",
+      "options": [
+        "To stop a single runaway generation turn from stalling latency and budget",
+        "Because Gemini cannot generate JSON unless output tokens are unbounded",
+        "Because Cloud Trace only records spans shorter than fifty output tokens across all production Google Cloud projects",
+        "To force every customer answer to fit inside a single SMS text message"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Capping max_output_tokens_per_turn prevents a single repetitive or verbose generation from blowing per-request latency SLOs and token budgets even on turn one.",
+      "references": [
+        "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+      ]
+    },
+    {
+      "id": "google-paa-m2-046",
+      "domain": "evaluation-deployment",
+      "objective": "Deploy agents to Agent Runtime, Cloud Run, or GKE with pinned dependencies and staging gates",
+      "type": "single",
+      "prompt": "An architecture team hardens an ADK orchestrator on Agent Runtime with PAB and Model Armor, but leaves its downstream Cloud Run MCP server public (`--allow-unauthenticated`). What is the failure?",
+      "options": [
+        "Cloud Run will automatically copy the Agent Runtime PAB policy over",
+        "A seam failure allowing public callers to invoke MCP tools directly",
+        "No risk exists because the ADK orchestrator already screens prompts",
+        "Model Armor automatically blocks all external internet traffic to Cloud Run"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Security must hold across every service seam; an unauthenticated Cloud Run MCP server lets attackers bypass the ADK orchestrator, Model Armor, and PAB completely.",
+      "references": [
+        "certifications/google/lessons/31-cloud-run-deployment",
+        "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp"
+      ]
+    },
+    {
+      "id": "google-paa-m2-047",
+      "domain": "security-governance",
+      "objective": "Enforce dedicated Agent Identity, least-privilege IAM, PAB, VPC-SC, and caller permission intersection",
+      "type": "single",
+      "prompt": "Why does propagating the calling user's OAuth token alone\u2014without least-privilege IAM on the Agent Identity\u2014still leave a risk?",
+      "options": [
+        "Because OAuth tokens expire before BigQuery can finish read queries",
+        "Because Google Cloud IAM ignores OAuth tokens on Vertex AI endpoints",
+        "Because an admin caller's prompt-injected session could abuse broad access",
+        "Because VPC Service Controls only work when every agent uses roles/owner while bypassing staging and automated eval gates"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "True caller-agent permission intersection caps actions to what BOTH the caller and the narrow Agent Identity allow, preventing a hijacked admin session from invoking unrelated admin APIs.",
+      "references": [
+        "certifications/google/lessons/35-agent-identity-and-policy-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m2-048",
+      "domain": "security-governance",
+      "objective": "Enforce dedicated Agent Identity, least-privilege IAM, PAB, VPC-SC, and caller permission intersection",
+      "type": "single",
+      "prompt": "Which three core Google Cloud APIs should a regulated analytics agent's VPC Service Controls perimeter protect to stop data exfiltration?",
+      "options": [
+        "Cloud DNS, Public Static Fonts, and Marketing Redirect APIs only",
+        "Only local laptop localhost ports without cloud API restrictions",
+        "Only Cloud Build notifications while leaving BigQuery unrestricted",
+        "BigQuery, Cloud Storage, and Vertex AI (aiplatform.googleapis.com)"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Including bigquery.googleapis.com, storage.googleapis.com, and aiplatform.googleapis.com inside the VPC Service Controls perimeter blocks unauthorized cross-project data movement across analytics, files, and AI models.",
+      "references": [
+        "certifications/google/lessons/35-agent-identity-and-policy-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m2-049",
+      "domain": "security-governance",
+      "objective": "Defend against prompt injection and data leakage with Model Armor, Cloud DLP, Secret Manager, and CMEK",
+      "type": "single",
+      "prompt": "A vendor email contains a phishing link disguised as an invoice download. Which Model Armor detector helps block that link before the agent follows or echoes it?",
+      "options": [
+        "The malicious_uri detector alongside prompt_injection screening",
+        "Only spell-checking and markdown heading indentation checks",
+        "Disabling Cloud DLP so external URLs load faster in chat",
+        "Raising top-k sampling so the agent rewrites unfamiliar URLs across all production Google Cloud projects"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Enabling malicious_uri alongside prompt_injection, jailbreak, and sdp_sensitive_data in a strict Model Armor template catches malicious links embedded in user prompts or retrieved external content.",
+      "references": [
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m2-050",
+      "domain": "security-governance",
+      "objective": "Defend against prompt injection and data leakage with Model Armor, Cloud DLP, Secret Manager, and CMEK",
+      "type": "single",
+      "prompt": "An engineer stores a third-party CRM API key in a Cloud Run plaintext environment variable literal committed to Terraform. What is the secure Google Cloud replacement?",
+      "options": [
+        "Move the API key into the agent's system prompt markdown file",
+        "Store the key in Secret Manager and mount it via least-privilege IAM",
+        "Base64-encode the API key and commit it to the public Git README without enforcing any deterministic policy checks",
+        "Hardcode the API key inside the Python validator unit test suite"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Secret Manager stores credentials encrypted with audit logging and version rotation, injecting them into Cloud Run or Agent Runtime strictly via least-privilege IAM without committing literals.",
+      "references": [
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries",
+        "certifications/google/lessons/31-cloud-run-deployment"
+      ]
+    },
+    {
+      "id": "google-paa-m2-051",
+      "domain": "security-governance",
+      "objective": "Defend against prompt injection and data leakage with Model Armor, Cloud DLP, Secret Manager, and CMEK",
+      "type": "single",
+      "prompt": "Why is a CMEK configuration pointing only to `projects/fin-prod` invalid for encrypting a regulated Cloud Storage bucket?",
+      "options": [
+        "Because Cloud KMS keys can only be created in public buckets",
+        "Because Cloud Storage ignores encryption keys on production projects",
+        "Because CMEK requires a full Cloud KMS cryptoKey resource URI",
+        "Because CMEK disables IAM authentication on protected buckets"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CMEK bindings must reference a full Cloud KMS cryptoKey URI (projects/.../locations/.../keyRings/.../cryptoKeys/...) so Google Cloud knows the exact customer-managed key governing encryption and revocation.",
+      "references": [
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m2-052",
+      "domain": "security-governance",
+      "objective": "Implement payload-bound HITL approvals, retention-locked Cloud Audit Logs, and emergency kill switches",
+      "type": "single",
+      "prompt": "Which action tier should run autonomously under deterministic policy limits versus requiring mandatory human-in-the-loop (HITL) approval?",
+      "options": [
+        "Run IAM policy edits autonomously and require HITL for FAQ reads",
+        "Run every database deletion autonomously to minimize ticket queues directly inside the live customer-facing service",
+        "Require manual human approval before every single read-only search",
+        "Automate read-only and low-risk ops; gate irreversible mutations with HITL"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Risk-tiered autonomy keeps read-only lookups and reversible low-impact actions fast under deterministic guardrails while gating high-impact or irreversible mutations behind payload-bound HITL approval.",
+      "references": [
+        "certifications/google/lessons/37-human-approval-auditability-and-governance"
+      ]
+    },
+    {
+      "id": "google-paa-m2-053",
+      "domain": "security-governance",
+      "objective": "Implement payload-bound HITL approvals, retention-locked Cloud Audit Logs, and emergency kill switches",
+      "type": "multiple",
+      "prompt": "Which TWO fields must every immutable decision audit record link together for end-to-end accountability on a high-impact tool call?",
+      "options": [
+        "Unmasked customer passwords for faster post-incident log replay",
+        "trace_id, caller_id, and agent_identity linking user to agent",
+        "Editable local notes stored outside Cloud Audit Logs retention",
+        "tool_name, payload_hash, and approver_id proving exact human sign-off"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Linking trace_id, caller_id, agent_identity, tool_name, payload_hash, and approver_id in retention-locked Cloud Audit Logs gives auditors complete non-repudiable attribution from prompt to execution.",
+      "references": [
+        "certifications/google/lessons/37-human-approval-auditability-and-governance"
+      ]
+    },
+    {
+      "id": "google-paa-m2-054",
+      "domain": "security-governance",
+      "objective": "Implement payload-bound HITL approvals, retention-locked Cloud Audit Logs, and emergency kill switches",
+      "type": "single",
+      "prompt": "An enterprise discovers three undocumented shadow agents running in non-production projects with stale dependencies. Which governance control prevents orphaned agents?",
+      "options": [
+        "Mandatory Agent Registry registration with owner team and review cadence",
+        "Deleting Cloud Audit Logs for any agent older than thirty days",
+        "Allowing anonymous unreviewed deployments without ownership tags without enforcing any deterministic policy checks",
+        "Sharing one generic team password across all experimental agents"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Requiring every agent and MCP server to register in Agent Registry with an explicit owner team, risk tier, version, and periodic review cycle eliminates undocumented shadow agents.",
+      "references": [
+        "certifications/google/lessons/37-human-approval-auditability-and-governance"
+      ]
+    },
+    {
+      "id": "google-paa-m2-055",
+      "domain": "security-governance",
+      "objective": "Enforce dedicated Agent Identity, least-privilege IAM, PAB, VPC-SC, and caller permission intersection",
+      "type": "single",
+      "prompt": "In an end-to-end Google Cloud production architecture, what makes the capstone release bundle defensible under enterprise security review?",
+      "options": [
+        "Relying exclusively on system-prompt wording without IAM or eval gates",
+        "Aligning all five domains: ACLs, ADK/MCP, evals, PAB/Armor, and HITL",
+        "Deploying unauthenticated MCP endpoints to simplify integration testing",
+        "Skipping Cloud Trace propagation and retention-locked audit logging"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Production readiness requires defense in depth across all five exam domains simultaneously\u2014query-time ACLs, governed ADK/MCP/A2A, trajectory/safety evals, PAB/VPC-SC/Model Armor, and HITL/kill-switch governance.",
+      "references": [
+        "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp"
+      ]
+    }
+  ]
+}
