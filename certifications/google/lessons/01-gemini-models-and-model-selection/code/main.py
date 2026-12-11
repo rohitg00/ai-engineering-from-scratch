@@ -26,6 +26,8 @@ def _passes_gates(candidate: dict[str, Any], req: dict[str, Any]) -> bool:
         return False
     if candidate.get("latencyMs", 10**9) > req.get("maxLatencyMs", 0):
         return False
+    if "maxCostUnits" in req and candidate.get("costUnits", 10**9) > req["maxCostUnits"]:
+        return False
     return True
 
 
@@ -47,6 +49,9 @@ def validate_matrix(record: dict[str, Any]) -> list[str]:
         candidates = item.get("candidates")
         if not isinstance(req, dict) or not isinstance(candidates, list) or len(candidates) < 2:
             errors.append(f"{wid}: requires requirements and at least two candidates")
+            continue
+        if not isinstance(req.get("requireOpenWeights"), bool):
+            errors.append(f"{wid}: requireOpenWeights must be an explicit boolean")
             continue
         for cand in candidates:
             if cand.get("family") not in VALID_FAMILIES:

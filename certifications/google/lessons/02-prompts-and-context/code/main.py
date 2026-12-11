@@ -40,6 +40,8 @@ def validate_spec(spec: dict[str, Any]) -> list[str]:
         if not isinstance(top_p, (int, float)) or not 0.0 < float(top_p) <= 1.0:
             errors.append(f"{pid}: topP must be in (0.0, 1.0]")
         examples = item.get("exampleCount", 0)
+        if technique == "zero-shot" and examples != 0:
+            errors.append(f"{pid}: zero-shot technique must have 0 examples")
         if technique == "few-shot" and examples < 2:
             errors.append(f"{pid}: few-shot technique requires at least 2 examples")
         if technique == "one-shot" and examples != 1:
