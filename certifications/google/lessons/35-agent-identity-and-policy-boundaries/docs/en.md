@@ -17,7 +17,7 @@
 
 ## The Problem
 
-A finance-reporting agent runs under a shared project-level `roles/editor` service account. A junior analyst with read-only access to the `eu-sales` dataset asks the agent to summarize `global-payroll`—and because the agent queries BigQuery using its own broad service account without intersecting the caller's permissions, it leaks executive compensation records. Worse, a misconfigured IAM binding accidentally grants that service account access to a second project outside the regulated finance perimeter.
+A finance-reporting agent runs under a shared project-level `roles/editor` service account. A junior analyst with read-only access to the `eu-sales` dataset asks the agent to summarize `global-payroll` - and because the agent queries BigQuery using its own broad service account without intersecting the caller's permissions, it leaks executive compensation records. Worse, a misconfigured IAM binding accidentally grants that service account access to a second project outside the regulated finance perimeter.
 
 Section 5.1 of the Professional Agentic Architect exam guide centers on **securing agent identities and access boundaries** using **Agent Identity**, **IAM least privilege**, **Principal Access Boundary (PAB)**, and **VPC Service Controls (VPC-SC)**.
 
@@ -36,7 +36,7 @@ flowchart LR
 
 Four Google Cloud controls work together:
 
-1. **Dedicated Agent Identity + IAM least privilege**: Each agent gets its own identity with narrow custom or predefined roles (for example, `roles/bigquery.dataViewer` on one specific dataset)—never `roles/owner`, `roles/editor`, or `*` wildcards.
+1. **Dedicated Agent Identity + IAM least privilege**: Each agent gets its own identity with narrow custom or predefined roles (for example, `roles/bigquery.dataViewer` on one specific dataset) - never `roles/owner`, `roles/editor`, or `*` wildcards.
 2. **Confused-deputy defense (permission intersection)**: For user-delegated queries, enforce the **intersection** of the calling user's identity and the agent's permissions (via OAuth delegation or query-time ACL filters) so an agent never amplifies a caller's privileges.
 3. **Principal Access Boundary (PAB)**: Even if someone mistakenly grants an agent principal a role on an unrelated project, a **PAB policy** caps the exact resource set (projects/folders) that principal is allowed to access.
 4. **VPC Service Controls (VPC-SC)**: Places a service perimeter around sensitive Google Cloud APIs (BigQuery, Cloud Storage, Gemini Enterprise Agent Platform) so data cannot be exfiltrated to external projects or unauthorized networks even with valid credentials.
@@ -77,7 +77,7 @@ The Lesson 38 capstone applies this exact Agent Identity, PAB, and VPC-SC checkl
 
 - Use **Principal Access Boundary (PAB)** when you need a hard ceiling limiting which Google Cloud projects or folders an Agent Identity can access, even if future IAM bindings are misconfigured.
 - Use **VPC Service Controls (VPC-SC)** to prevent **data exfiltration** across project boundaries from BigQuery, Cloud Storage, and Gemini Enterprise Agent Platform APIs.
-- Prevent **confused-deputy escalation** by enforcing the **intersection** of caller permissions and agent permissions—never running user requests solely under a broad service account.
+- Prevent **confused-deputy escalation** by enforcing the **intersection** of caller permissions and agent permissions - never running user requests solely under a broad service account.
 - Ban primitive roles (`roles/owner`, `roles/editor`) and shared human credentials on all production agents.
 
 ## Common Traps
@@ -92,7 +92,7 @@ VPC firewall rules control VM/pod network packets; **VPC Service Controls** enfo
 
 ### Running User-Delegated Tool Calls Under a Shared Admin Service Account
 
-If the backend checks only the agent's service account, a low-privilege user can ask the agent to read restricted records—a classic confused-deputy vulnerability.
+If the backend checks only the agent's service account, a low-privilege user can ask the agent to read restricted records - a classic confused-deputy vulnerability.
 
 ## Key Terms
 

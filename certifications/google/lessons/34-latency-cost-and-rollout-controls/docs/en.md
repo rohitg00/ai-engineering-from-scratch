@@ -74,7 +74,7 @@ The Lesson 38 capstone binds these exact token budgets, Cloud Monitoring SLOs, a
 ## Exam Decision Patterns
 
 - Use **Gemini context caching** when agents repeatedly reference large, stable prefixes (policy handbooks, schemas, or reference corpora) to cut both TTFT latency and token cost.
-- Enforce **hard per-request turn, token, and dollar budgets** in deterministic runtime middleware—never rely on prompts to stop loops.
+- Enforce **hard per-request turn, token, and dollar budgets** in deterministic runtime middleware - never rely on prompts to stop loops.
 - Emit **Cloud Monitoring SLO metrics** (p95 latency, error rate, cost per request) tagged by `tenant_id` and `agent_id` for showback/chargeback.
 - Gate production changes with **canary rollouts** that **automatically roll back** when latency, error, or cost burn rates breach thresholds.
 

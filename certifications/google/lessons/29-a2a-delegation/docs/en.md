@@ -17,7 +17,7 @@
 
 ## The Problem
 
-A procurement orchestrator built in ADK needs to delegate supplier risk assessment to a separate compliance team's agent written in another framework, and contract redlining to a legal team's agent hosted in a different Google Cloud project. The teams first try exposing entire autonomous agents as flat synchronous MCP tools—causing HTTP timeouts after 30 seconds, losing multi-turn `input-required` clarifications, and forcing the procurement team to know internal prompt and tool details of the legal agent.
+A procurement orchestrator built in ADK needs to delegate supplier risk assessment to a separate compliance team's agent written in another framework, and contract redlining to a legal team's agent hosted in a different Google Cloud project. The teams first try exposing entire autonomous agents as flat synchronous MCP tools - causing HTTP timeouts after 30 seconds, losing multi-turn `input-required` clarifications, and forcing the procurement team to know internal prompt and tool details of the legal agent.
 
 **MCP connects an agent to tools and data; A2A connects autonomous agents to other autonomous agents** as opaque peers with discoverable **Agent Cards** and asynchronous **task lifecycles**.
 

@@ -17,7 +17,7 @@
 
 ## The Problem
 
-An insurance claims agent lets adjusters upload 45-minute dashcam videos, 120-page repair PDFs, and high-resolution damage photos. The initial prototype base64-encodes entire files directly into inline prompt payloads, blows past request size limits, extracts damage totals as unvalidated free text, and drops page numbers and timestamps—so auditors cannot trace where a $14,200 estimate came from.
+An insurance claims agent lets adjusters upload 45-minute dashcam videos, 120-page repair PDFs, and high-resolution damage photos. The initial prototype base64-encodes entire files directly into inline prompt payloads, blows past request size limits, extracts damage totals as unvalidated free text, and drops page numbers and timestamps - so auditors cannot trace where a $14,200 estimate came from.
 
 Production multimodal agents treat media as **Cloud Storage artifacts passed by URI**, bound frame and page budgets deterministically, and extract **schema-validated JSON with provenance coordinates**.
 

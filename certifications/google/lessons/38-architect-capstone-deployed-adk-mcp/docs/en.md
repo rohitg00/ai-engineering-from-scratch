@@ -17,7 +17,7 @@
 
 ## The Problem
 
-Individual architectural patterns—ADK callbacks, MCP strict schemas, Memory Bank scoping, Agent Runtime deployment, Gen AI Evaluation Service, Model Armor, PAB, and HITL approvals—are easy to pass in isolation and easy to drop when systems integrate. Production incidents almost always happen at the **seams**: an ADK agent passes a trace header that the Cloud Run MCP server drops, a Model Armor template screens user input but forgets retrieved runbooks, or a mutating tool ships with strict schemas but no human approval gate or kill switch.
+Individual architectural patterns - ADK callbacks, MCP strict schemas, Memory Bank scoping, Agent Runtime deployment, Gen AI Evaluation Service, Model Armor, PAB, and HITL approvals - are easy to pass in isolation and easy to drop when systems integrate. Production incidents almost always happen at the **seams**: an ADK agent passes a trace header that the Cloud Run MCP server drops, a Model Armor template screens user input but forgets retrieved runbooks, or a mutating tool ships with strict schemas but no human approval gate or kill switch.
 
 This capstone unites every layer of the Professional Agentic Architect track into a single **credential-free, verifiable architecture release bundle** for an enterprise **Incident Response & Remediation Agent** on Google Cloud.
 
@@ -58,7 +58,7 @@ Step through the five capstone readiness gates above to verify how architecture,
 
 ## Practice Lab
 
-Audit and refine the complete architecture sign-off bundle for the **Enterprise Incident Response & Remediation Agent** so every cross-domain invariant—from ADK callbacks and MCP idempotency to Model Armor, PAB, Cloud Trace, and kill-switch SLA—passes deterministic verification with zero findings.
+Audit and refine the complete architecture sign-off bundle for the **Enterprise Incident Response & Remediation Agent** so every cross-domain invariant - from ADK callbacks and MCP idempotency to Model Armor, PAB, Cloud Trace, and kill-switch SLA - passes deterministic verification with zero findings.
 
 ## Shipped Artifact
 
@@ -74,7 +74,7 @@ python3 code/main.py
 python3 -m unittest discover -s code/tests -v
 ```
 
-Break any single domain invariant—such as removing `pab_enforced`, disabling Model Armor on retrieved outputs, dropping `idempotency_key` on mutating MCP tools, or setting `safety_invariant_pass_rate` below `1.0`—and verify the capstone gate blocks go-live.
+Break any single domain invariant - such as removing `pab_enforced`, disabling Model Armor on retrieved outputs, dropping `idempotency_key` on mutating MCP tools, or setting `safety_invariant_pass_rate` below `1.0` - and verify the capstone gate blocks go-live.
 
 ## Capstone Connection
 

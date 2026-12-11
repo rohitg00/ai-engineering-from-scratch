@@ -19,7 +19,7 @@
 
 A platform team deploys a custom TypeScript MCP server and a polyglot agent gateway to Cloud Run using default settings: `--allow-unauthenticated`, `min-instances=0`, `concurrency=80` on a single vCPU, database credentials baked into plaintext environment variables, and 100% traffic cutover on every deploy. Under peak load, cold starts breach the 2-second interactive SLO, concurrent streaming tool calls exhaust memory, and an unauthenticated endpoint exposes internal CRM tools to the public internet.
 
-Cloud Run is an ideal serverless host for **custom containerized agents and standalone MCP servers**—provided concurrency, IAM invoker controls, Secret Manager bindings, and canary traffic splits are configured explicitly.
+Cloud Run is an ideal serverless host for **custom containerized agents and standalone MCP servers** - provided concurrency, IAM invoker controls, Secret Manager bindings, and canary traffic splits are configured explicitly.
 
 ## The Concept
 
@@ -44,7 +44,7 @@ Five production invariants for Cloud Run agent and MCP services:
 2. **Cold-start and concurrency tuning**: Set `min_instances >= 1` for latency-sensitive interactive agents and MCP gateways; bound `max_instances` to protect downstream databases and LLM quotas; tune `concurrency` to match streaming/CPU profiles rather than leaving high defaults blindly.
 3. **Secret Manager instead of plaintext env vars**: Mount API keys, OAuth client secrets, and DB credentials from **Secret Manager** with pinned or managed secret versions, never committed in YAML or plaintext environment variables.
 4. **Private VPC egress**: Route calls to Cloud SQL, Memorystore for Redis, or internal ERPs through **Direct VPC egress** with egress restricted to private ranges or approved gateways.
-5. **Revision traffic splitting**: Roll out new prompts, tool contracts, or container images to a 5–10% canary revision first, verify latency and error metrics in Cloud Monitoring, and route 100% back to the prior revision if SLOs breach.
+5. **Revision traffic splitting**: Roll out new prompts, tool contracts, or container images to a 5-10% canary revision first, verify latency and error metrics in Cloud Monitoring, and route 100% back to the prior revision if SLOs breach.
 
 ## Interactive Lab
 
