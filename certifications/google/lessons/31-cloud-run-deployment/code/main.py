@@ -56,8 +56,9 @@ def validate_service(spec: dict[str, Any]) -> dict[str, Any]:
     total = sum(s.get("percent", 0) for s in splits)
     if total != 100:
         findings.append(f"traffic_split percentages must sum to 100, got {total}")
-    if len(splits) >= 2 and max(s.get("percent", 0) for s in splits) == 100:
-        findings.append("canary rollout must allocate non-zero traffic to the canary revision")
+    distinct_revs = {s.get("revision") for s in splits if s.get("revision")}
+    if len(distinct_revs) < 2 or any(s.get("percent", 0) <= 0 for s in splits):
+        findings.append("canary rollout must split positive traffic across at least two distinct revisions")
 
     score = max(0, 100 - 15 * len(findings))
     return {
