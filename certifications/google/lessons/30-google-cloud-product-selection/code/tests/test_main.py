@@ -47,6 +47,19 @@ class TestProductSelection(unittest.TestCase):
         self.assertEqual(len(summary), 4)
         self.assertEqual(summary["sales-email-drafting"], "workspace-gemini")
 
+    def test_routes_production_api_office_workload_to_agent_platform(self) -> None:
+        scenario = {
+            "id": "embedded-doc-api",
+            "usePattern": "office-productivity",
+            "customization": "low",
+            "engineeringCapacity": "high",
+            "requiresProductionApi": True,
+            "selectedProduct": "agent-platform",
+            "rationale": "Embedded customer-facing API requires Agent Platform governance.",
+        }
+        self.assertEqual(lab.expected_product(scenario), "agent-platform")
+        self.assertEqual(lab.validate_plan({"scenarios": [scenario]}), [])
+
 
 if __name__ == "__main__":
     unittest.main()
