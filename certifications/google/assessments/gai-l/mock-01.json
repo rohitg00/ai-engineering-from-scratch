@@ -1,0 +1,1019 @@
+{
+  "id": "google-gai-l-mock-01",
+  "version": 1,
+  "track": "google-gai-l",
+  "kind": "mock",
+  "title": "Generative AI Leader Full Mock",
+  "timeLimitMinutes": 90,
+  "questions": [
+    {
+      "id": "gai-l-mock-001",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Explain core AI, machine learning, deep learning, and generative AI concepts",
+      "type": "single",
+      "prompt": "A business executive asks how generative AI relates to deep learning and traditional machine learning during a board briefing. Which description is most accurate?",
+      "options": [
+        "Deep learning is a narrow subset of generative AI limited to text chatbots",
+        "Traditional machine learning operates strictly outside artificial intelligence",
+        "Generative AI is a subset of deep learning within machine learning",
+        "Generative AI replaces all machine learning"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Artificial intelligence is the broad field, machine learning learns patterns from data, deep learning uses multi-layer neural networks, and generative AI is a subset of deep learning that creates new content.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-002",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Explain core AI, machine learning, deep learning, and generative AI concepts",
+      "type": "single",
+      "prompt": "What distinguishes a foundation model from a narrow, single-task machine learning model trained from scratch?",
+      "options": [
+        "It guarantees zero hallucinations across every private corporate database",
+        "It can only process structured SQL columns inside relational warehouses",
+        "It requires zero training data",
+        "It is pre-trained on broad data and adapts to many downstream tasks"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Foundation models are pre-trained at scale on broad corpora so they can be adapted via prompting, grounding, or fine-tuning to handle many different downstream tasks without training from scratch.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-003",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Match business needs to supervised ML, unsupervised ML, reinforcement learning, or generative AI",
+      "type": "single",
+      "prompt": "An e-commerce analytics team wants to group 2 million unlabeled shopper journeys into natural behavioral segments before designing campaigns. Which ML paradigm fits best?",
+      "options": [
+        "Unsupervised learning to discover clusters in unlabeled behavioral data",
+        "Video generation models prompted with seasonal product catalog slogans",
+        "Reinforcement learning trained by physical warehouse robot collisions",
+        "Supervised regression on labeled prices"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Unsupervised learning discovers hidden patterns and natural clusters inside unlabeled datasets without requiring pre-assigned target labels for each customer journey.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-004",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Match business needs to supervised ML, unsupervised ML, reinforcement learning, or generative AI",
+      "type": "single",
+      "prompt": "A bank has 500,000 historical credit-card transactions labeled as legitimate or fraudulent and wants to score incoming transactions for fraud risk. Which approach fits best?",
+      "options": [
+        "Manual keyword search across archived customer service phone transcripts",
+        "Supervised classification trained on labeled historical fraud examples",
+        "Unsupervised image generation",
+        "Zero-shot creative storytelling prompted inside a general office document"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "When rich historical examples carry explicit ground-truth labels (fraud versus legitimate), supervised classification is the most accurate and cost-effective primary machine learning paradigm.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-005",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Match business needs to supervised ML, unsupervised ML, reinforcement learning, or generative AI",
+      "type": "single",
+      "prompt": "An autonomous warehouse robot learns optimal picking paths by receiving positive rewards for completed orders and penalties for collisions over simulated trials. Which paradigm is this?",
+      "options": [
+        "Zero-shot text summarization",
+        "Static rule-based spreadsheet formatting across quarterly audit tables",
+        "Reinforcement learning driven by iterative actions and reward feedback",
+        "Unsupervised document clustering over scanned supplier shipping labels"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Reinforcement learning trains an agent through trial-and-error interaction with an environment using reward and penalty signals rather than static labeled input-output pairs.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-006",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Match business needs to supervised ML, unsupervised ML, reinforcement learning, or generative AI",
+      "type": "single",
+      "prompt": "A legal operations team wants to draft tailored first-pass vendor summaries from lengthy unstructured PDF agreements in seconds. Which paradigm is best suited to this task?",
+      "options": [
+        "Linear regression on numeric rows",
+        "Deterministic arithmetic calculators built for regional payroll tax tables",
+        "Network packet inspection filters configured for cloud firewall rules",
+        "Generative AI capable of synthesizing unstructured long-form text"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Generative AI excels at reading unstructured text such as contracts and producing coherent, audience-tailored summaries that traditional tabular ML or rigid rules cannot synthesize.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-007",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Differentiate foundation models, modalities, and the five-layer AI landscape",
+      "type": "single",
+      "prompt": "Which capability defines a multimodal foundation model compared with a text-only language model?",
+      "options": [
+        "It processes and reasons across text, images, audio, and video together",
+        "It runs without cloud storage",
+        "It eliminates the need for evaluation suites and security access controls",
+        "It restricts inputs strictly to single-line comma-separated numeric tables"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Multimodal foundation models such as Gemini natively understand and reason across multiple input and output modalities including text, code, images, audio, and video in one workflow.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-008",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Differentiate foundation models, modalities, and the five-layer AI landscape",
+      "type": "single",
+      "prompt": "In the five-layer generative AI landscape, where do Cloud TPUs, GPUs, and high-speed cloud networking reside?",
+      "options": [
+        "The end-user applications layer",
+        "The infrastructure layer supporting model training and serving compute",
+        "The acceptable-use policy layer written by corporate legal departments",
+        "The prompt library layer managed by frontline marketing teams daily"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cloud TPUs, GPUs, storage, and networking form the infrastructure layer at the bottom of the five-layer generative AI landscape, powering model training and inference.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-009",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Differentiate foundation models, modalities, and the five-layer AI landscape",
+      "type": "single",
+      "prompt": "Which layer of the five-layer generative AI landscape represents ready-to-use SaaS tools such as Google Workspace with Gemini for everyday employees?",
+      "options": [
+        "The base pre-training tokenizer layer inside custom model research",
+        "The low-level container kernel layer inside regional data centers",
+        "The applications layer delivering turnkey AI directly to end users",
+        "The raw hardware compute layer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Turnkey end-user SaaS products such as Google Workspace with Gemini sit at the applications layer, delivering immediate productivity without requiring custom platform development.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-010",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Evaluate data types, data quality dimensions, and foundation model limitations",
+      "type": "single",
+      "prompt": "Which pair accurately contrasts structured data with unstructured data in enterprise AI projects?",
+      "options": [
+        "Unstructured data can only be stored inside relational SQL foreign keys",
+        "Structured data requires diffusion models while unstructured data uses SQL",
+        "Structured data is always public",
+        "Structured data fits fixed tables; unstructured data includes PDFs and audio"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Structured data follows predefined schemas such as relational tables and spreadsheets, whereas unstructured data includes free-form documents, emails, images, audio recordings, and video.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-011",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Evaluate data types, data quality dimensions, and foundation model limitations",
+      "type": "single",
+      "prompt": "Why does inconsistent, incomplete, or stale corporate source data degrade generative AI outputs even when using a top-tier foundation model?",
+      "options": [
+        "Model quality depends heavily on the completeness and accuracy of inputs",
+        "Foundation models automatically repair missing database records by guessing",
+        "Top-tier models ignore all context",
+        "Data quality only affects hardware billing and never alters answer accuracy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Foundation models amplify the quality of the data they receive. Incomplete, conflicting, or outdated documents directly cause inaccurate summaries and unreliable RAG answers.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-012",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Evaluate data types, data quality dimensions, and foundation model limitations",
+      "type": "single",
+      "prompt": "A customer asks an ungrounded chatbot for today's live stock price of a supplier, and the model replies with a plausible but completely invented number. What caused this failure?",
+      "options": [
+        "The browser disabled dark-mode stylesheets during the chat session",
+        "The model lacked real-time grounding and hallucinated beyond its cutoff",
+        "The model ran on a regional GPU cluster instead of a desktop laptop",
+        "The prompt used too few emojis"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Static foundation models cannot know real-time facts past their training cutoff; without live grounding or tool calls, they predict plausible-looking tokens that result in hallucinations.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-013",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Evaluate data types, data quality dimensions, and foundation model limitations",
+      "type": "single",
+      "prompt": "Which statement best describes how generative AI models produce text responses?",
+      "options": [
+        "They copy verbatim paragraphs from a single hardcoded company textbook",
+        "They look up fixed SQL answers",
+        "They predict probable next tokens from learned patterns and input context",
+        "They verify every generated claim against live government ledgers by default"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Generative language models operate probabilistically by predicting the next token conditioned on pre-trained patterns and the supplied context, which explains both their fluency and their need for grounding.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-014",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Explain core AI, machine learning, deep learning, and generative AI concepts",
+      "type": "single",
+      "prompt": "Which four high-level enterprise value categories are commonly used to group generative AI business use cases?",
+      "options": [
+        "Compiling, cabling, cooling, and shipping",
+        "Printing, laminating, archiving, and manual envelope stuffing",
+        "Networking, subnetting, DNS routing, and physical data-center racking",
+        "Creation, summarization, discovery, and workflow automation"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Enterprise generative AI use cases map cleanly to four core capabilities: content creation, summarization, information discovery, and workflow automation across business teams.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-mock-015",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "Evaluate data types, data quality dimensions, and foundation model limitations",
+      "type": "single",
+      "prompt": "A team notices that their AI recruiting assistant consistently scores candidates from older legacy institutions higher than equally qualified graduates from newer programs. What risk has materialized?",
+      "options": [
+        "Historical training bias perpetuating unfair candidate outcomes",
+        "Network packet loss between regional cloud availability zones",
+        "Token truncation caused by strict JSON output formatting rules",
+        "Context window overflow from short resumes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Models trained or prompted with skewed historical records inherit and amplify institutional biases, requiring dataset auditing, subgroup fairness testing, and human accountability.",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-016",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Match scenarios to Google Workspace with Gemini, NotebookLM, Gemini Enterprise, pre-trained APIs, and Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "A marketing director wants staff to draft campaign briefs in Docs, summarize client calls in Meet, and generate quick formulas in Sheets with zero custom software engineering. Which offering fits best?",
+      "options": [
+        "Building bespoke REST microservices on Gemini Enterprise Agent Platform",
+        "Google Workspace with Gemini embedded across everyday office apps",
+        "Pre-training a proprietary language model on raw company video archives",
+        "Custom Kubernetes GPU node pools"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Google Workspace with Gemini brings generative AI directly into Docs, Gmail, Sheets, Slides, Meet, and Vids with administrative governance and zero custom engineering.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-017",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Match scenarios to Google Workspace with Gemini, NotebookLM, Gemini Enterprise, pre-trained APIs, and Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "A policy researcher uploads 20 regulatory PDFs and wants Q&A, study briefs, and audio overviews grounded strictly in those uploaded files. Which Google offering fits best?",
+      "options": [
+        "Cloud Vision API for image tags",
+        "BigQuery ML linear regression over structured financial ledger tables",
+        "NotebookLM for source-grounded research over uploaded documents",
+        "Security Command Center for real-time cloud firewall threat triage"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "NotebookLM specializes in synthesizing, querying, and generating audio overviews grounded strictly in the specific sources a user uploads to a notebook.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-018",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Match scenarios to Google Workspace with Gemini, NotebookLM, Gemini Enterprise, pre-trained APIs, and Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "An enterprise wants employees to run multimodal search across Google Drive, Jira, Salesforce, and Confluence with source permissions respected and launch no-code workflow agents. Which offering fits best?",
+      "options": [
+        "Consumer chat sessions on personal phones",
+        "Manual CSV exports emailed across departments every Monday morning",
+        "Training a custom diffusion model on internal office floor plans",
+        "Gemini Enterprise for ACL-aware enterprise search and no-code agents"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Gemini Enterprise connects enterprise SaaS systems under unified search with document-level access controls and no-code agents, avoiding heavy custom platform builds.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-019",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Match scenarios to Google Workspace with Gemini, NotebookLM, Gemini Enterprise, pre-trained APIs, and Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "A customs broker processes 80,000 standardized shipping invoices monthly and needs reliable structured JSON extraction without designing prompts or training custom models. Which Google Cloud option fits best?",
+      "options": [
+        "Pre-trained Document AI processors built for structured form parsing",
+        "Google Workspace Slides templates",
+        "NotebookLM shared notebooks for manual analyst reading sessions",
+        "Custom pre-training on dedicated multi-region TPU compute pods"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Document AI provides pre-trained processors purpose-built for high-volume structured extraction from invoices, receipts, and forms with minimal engineering and predictable accuracy.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-020",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Match scenarios to Google Workspace with Gemini, NotebookLM, Gemini Enterprise, pre-trained APIs, and Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "A software team needs to build a customer-facing multimodal API with pinned Gemini versions, custom RAG ranking, automated evaluations, and strict latency SLAs. Which Google Cloud tier fits best?",
+      "options": [
+        "Personal NotebookLM workspaces embedded inside public checkout pages",
+        "Gemini Enterprise Agent Platform with Model Garden and RAG APIs",
+        "Cloud Translation API configured strictly for static navigation labels",
+        "Google Workspace Docs extensions only"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gemini Enterprise Agent Platform (formerly Vertex AI Platform) provides custom API endpoints, Model Garden, Agent Studio, RAG APIs, and evaluation pipelines for production software.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-021",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+      "type": "single",
+      "prompt": "A studio wants to generate high-definition promotional video clips from written creative storyboards on Google Cloud. Which model family is built for this task?",
+      "options": [
+        "Gemma for lightweight edge text",
+        "BigQuery ML for tabular regression on historical media spend tables",
+        "Veo for high-definition video generation from creative prompts",
+        "Cloud Speech-to-Text for transcribing recorded customer phone calls"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Veo is Google's foundation model family designed specifically for high-definition video generation from text and visual prompts, whereas Gemma, BigQuery ML, and Speech-to-Text serve text, tabular, and audio tasks.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-022",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+      "type": "single",
+      "prompt": "An e-commerce brand wants to generate photorealistic product backdrops and edit seasonal campaign visuals at scale. Which Google foundation model family fits best?",
+      "options": [
+        "Natural Language API for entity sentiment scoring on product reviews",
+        "Gemma for compact SQL query generation inside edge warehouse devices",
+        "Veo for long audio podcasts",
+        "Imagen for high-fidelity image generation and visual editing"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Imagen is Google's dedicated model family for photorealistic image generation, inpainting, and visual editing across creative and marketing workflows, unlike video, text, or entity-sentiment services.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-023",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+      "type": "single",
+      "prompt": "A global insurer wants one model family to analyze PDFs, inspect accident photos, transcribe voice notes, and summarize claims in a single workflow. Which Google family fits best?",
+      "options": [
+        "Gemini for native multimodal reasoning across docs, images, and audio",
+        "Imagen for static banners only",
+        "Cloud Translation API for single-sentence website menu localization",
+        "Gemma tiny checkpoints limited to offline single-word keyword tagging"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Gemini is Google's natively multimodal foundation model family capable of reasoning jointly across text, documents, images, audio, video, and code.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-024",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+      "type": "single",
+      "prompt": "A platform team wants to evaluate Gemini models alongside open-weight models and third-party partner models under one Google Cloud IAM and billing boundary. Which surface provides this?",
+      "options": [
+        "Cloud DNS zones configured for public corporate domain routing",
+        "Model Garden on Gemini Enterprise Agent Platform for unified discovery",
+        "Cloud Storage archive buckets",
+        "Google Workspace Gmail sidebars built for personal inbox drafting"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Model Garden on Gemini Enterprise Agent Platform lets teams discover, test, customize, and deploy first-party Google, open, and third-party partner models under unified IAM and billing.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-025",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+      "type": "single",
+      "prompt": "An architecture review deck from last year refers to Vertex AI Model Garden, Vertex AI Studio, and Vertex AI Search. How do those map to Google Cloud's current naming?",
+      "options": [
+        "They were replaced by static Cloud Storage buckets without model APIs",
+        "All three services were permanently deleted",
+        "Model Garden, Agent Studio, and Agent Search on Agent Platform",
+        "They were merged into consumer Gmail accounts with no enterprise SLA"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Google renamed Vertex AI Platform to Gemini Enterprise Agent Platform, with Model Garden, Agent Studio, and Agent Search continuing as its core capabilities under the updated naming.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection",
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-026",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Apply Google Cloud grounding offerings including Agent Search, RAG APIs, and Grounding with Google Search",
+      "type": "single",
+      "prompt": "An enterprise wants turnkey managed RAG over internal HR handbooks and intranet sites with minimal custom engineering and built-in document access controls. Which offering fits best?",
+      "options": [
+        "Imagen managed endpoints built for visual marketing asset generation",
+        "Grounding with public web search",
+        "Pre-training a new foundation model from raw employee email threads",
+        "Pre-built RAG with Agent Search on Gemini Enterprise Agent Platform"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Pre-built RAG with Agent Search provides managed enterprise document indexing, retrieval, ACL enforcement, and citations without building a custom retrieval stack from scratch.",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-027",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Apply Google Cloud grounding offerings including Agent Search, RAG APIs, and Grounding with Google Search",
+      "type": "single",
+      "prompt": "A quantitative research firm needs custom table-aware chunking, domain-specific embeddings, and hybrid reranking over licensed financial filings. Which grounding option fits best?",
+      "options": [
+        "RAG APIs on Gemini Enterprise Agent Platform for custom pipelines",
+        "Zero-shot prompting with no retrieval store or external citations",
+        "Grounding with Google Search over public social media announcements",
+        "Consumer chat with manual pasting"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RAG APIs expose modular ingestion, chunking, embedding, and retrieval controls so engineering teams can customize retrieval pipelines for complex domain documents.",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-028",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Apply Google Cloud grounding offerings including Agent Search, RAG APIs, and Grounding with Google Search",
+      "type": "single",
+      "prompt": "A newsroom assistant must verify breaking public regulatory announcements and cite authoritative public web pages. Which grounding tier and offering fit best?",
+      "options": [
+        "Static local spreadsheets uploaded manually by regional office clerks",
+        "World data grounded through Grounding with Google Search",
+        "Offline fine-tuning run once every six months on archived press clips",
+        "First-party private payroll tables"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Public web news and live regulatory announcements belong to the world-data tier, which Grounding with Google Search connects directly to Gemini with verifiable web citations.",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-029",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Distinguish off-the-shelf SaaS, no-code builders, pre-trained APIs, and custom platform engineering",
+      "type": "single",
+      "prompt": "A retail chain wants a quick prototype of a customer FAQ agent built by operations analysts without writing Python code, while keeping enterprise governance. Which tier fits best?",
+      "options": [
+        "Personal consumer chatbots shared across employees via one password",
+        "Custom GPU kernel development",
+        "No-code and low-code agent builders in Gemini Enterprise",
+        "Building a bespoke transformer architecture from raw cloud storage"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "No-code and low-code builders let business and operations teams assemble governed agents rapidly without committing software engineering teams to custom infrastructure.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-030",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Distinguish off-the-shelf SaaS, no-code builders, pre-trained APIs, and custom platform engineering",
+      "type": "single",
+      "prompt": "A call center wants to transcribe 100,000 recorded customer support calls per week into searchable text with speaker diarization. Which Google Cloud option fits with minimal effort?",
+      "options": [
+        "Pre-training a custom multimodal video model on regional TPU clusters",
+        "Manual listening and note-taking inside personal browser chat tabs",
+        "Google Workspace Slides decks",
+        "Pre-trained Cloud Speech-to-Text API built for scalable transcription"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud Speech-to-Text is a pre-trained domain API optimized for high-volume audio transcription and diarization without custom model training or prompt engineering.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-031",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Distinguish off-the-shelf SaaS, no-code builders, pre-trained APIs, and custom platform engineering",
+      "type": "single",
+      "prompt": "A data analytics team already keeps all customer churn tables in BigQuery and wants analysts to train and run churn-prediction models using SQL. Which Google Cloud service fits best?",
+      "options": [
+        "BigQuery ML for in-warehouse SQL machine learning workflows",
+        "NotebookLM for audio overviews",
+        "Imagen studio endpoints configured for marketing banner generation",
+        "Google Workspace Meet summaries exported into weekly email digests"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "BigQuery ML enables analysts to build, evaluate, and run tabular ML models directly inside BigQuery using SQL without exporting sensitive data to separate compute clusters.",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection",
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-mock-032",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Compare Google's foundation model families (Gemini, Gemma, Imagen, Veo) and Model Garden",
+      "type": "single",
+      "prompt": "A product team benchmarks two Gemini tiers on 300 invoice-classification cases. The faster Flash tier reaches 92% accuracy at one-third the cost, exceeding the 88% target gate. Which should they pick?",
+      "options": [
+        "An image generation model to increase structured text recall accuracy",
+        "The faster Flash tier that clears all measured quality and latency gates",
+        "Skip benchmarking and rotate randomly across preview models every week",
+        "The priciest tier by default"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Disciplined model selection chooses the lowest-cost, lowest-latency model that clears measured quality, context, and governance gates rather than overpaying for flagship models.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-033",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "Distinguish off-the-shelf SaaS, no-code builders, pre-trained APIs, and custom platform engineering",
+      "type": "single",
+      "prompt": "Why does Google Cloud emphasize an open ecosystem across first-party, open-weight, and partner models in Model Garden?",
+      "options": [
+        "Because open models automatically eliminate all cloud compute billing",
+        "Because Gemini cannot process text",
+        "So teams match each workload to the best model without lock-in",
+        "So enterprises disable IAM authentication when calling partner models"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An open model ecosystem lets enterprises balance quality, latency, cost, residency, and specialization across Gemini, Gemma, and partner models under consistent Google Cloud governance.",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection",
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-034",
+      "domain": "improving-genai-output",
+      "objective": "Apply prompt patterns including zero-shot, few-shot, role prompting, chaining, chain-of-thought, and ReAct",
+      "type": "single",
+      "prompt": "A support ticket classifier mislabels borderline refund requests when given only a one-sentence instruction. What is the strongest low-cost prompting upgrade to try first?",
+      "options": [
+        "Remove the task instructions so the model relies solely on pre-training",
+        "Raise temperature to maximum",
+        "Fine-tune a custom model from scratch before testing prompt examples",
+        "Add few-shot prompting with labeled examples of borderline tickets"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Few-shot prompting supplies concrete input-output demonstrations directly in the prompt, clarifying edge-case boundaries and output structure at minimal cost before teams spend money on fine-tuning.",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-035",
+      "domain": "improving-genai-output",
+      "objective": "Apply prompt patterns including zero-shot, few-shot, role prompting, chaining, chain-of-thought, and ReAct",
+      "type": "single",
+      "prompt": "An operations analyst wants a model to verify a five-rule compliance checklist step by step so reviewers can inspect the reasoning before approving. Which prompting technique fits best?",
+      "options": [
+        "Chain-of-thought prompting requesting explicit intermediate reasoning steps",
+        "Capping responses to ten tokens",
+        "Zero-shot brainstorming with maximum temperature and wide top-p",
+        "Removing all context delimiters so unrelated policies blend together"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Chain-of-thought prompting guides the model to show intermediate reasoning steps, improving accuracy on multi-constraint logic and letting human reviewers audit each step.",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-036",
+      "domain": "improving-genai-output",
+      "objective": "Apply prompt patterns including zero-shot, few-shot, role prompting, chaining, chain-of-thought, and ReAct",
+      "type": "single",
+      "prompt": "Which prompting pattern interleaves step-by-step reasoning with external tool calls and observations so an assistant can fetch live order status mid-task?",
+      "options": [
+        "High-temperature nucleus sampling configured for creative brand slogans",
+        "ReAct prompting combining reasoning traces with external tool actions",
+        "One-shot JSON formatting with no external lookups or tool observations",
+        "Zero-shot role framing only"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ReAct (Reason + Act) alternates reasoning steps with external tool invocations and observations, allowing the model to gather live facts before finalizing its answer.",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-037",
+      "domain": "improving-genai-output",
+      "objective": "Control output behavior with temperature, top-p, token budgets, context hygiene, and safety settings",
+      "type": "single",
+      "prompt": "A finance pipeline extracts structured invoice fields into JSON and needs identical inputs to yield repeatable, consistent outputs. Which temperature setting is most appropriate?",
+      "options": [
+        "Removing every output length cap so extra narrative fills the JSON",
+        "Disabling safety filters so the parser ignores schema field types",
+        "A low temperature near 0.0 to 0.2 for deterministic repeatable output",
+        "High temperature near 1.2"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Low temperature concentrates sampling probability on the highest-likelihood tokens, minimizing randomness and making structured JSON field extraction repeatable and consistent across identical production runs.",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-038",
+      "domain": "improving-genai-output",
+      "objective": "Control output behavior with temperature, top-p, token budgets, context hygiene, and safety settings",
+      "type": "single",
+      "prompt": "What does the top-p (nucleus sampling) parameter control when generating a response?",
+      "options": [
+        "The maximum input context length",
+        "The retention duration for enterprise security audit log records",
+        "The number of cloud storage buckets indexed during RAG ingestion",
+        "The cumulative probability cutoff restricting candidate next tokens"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Top-p limits token sampling to the smallest subset of highest-probability tokens whose cumulative probability reaches p, trimming improbable tail tokens.",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-039",
+      "domain": "improving-genai-output",
+      "objective": "Use grounding and RAG versus fine-tuning to improve factuality, freshness, and citations",
+      "type": "single",
+      "prompt": "When is fine-tuning a stronger fit than retrieval-augmented generation (RAG) alone?",
+      "options": [
+        "When a model must learn specialized domain style, tone, or structure",
+        "When every response must link to an updated internal HR policy file",
+        "When product prices change hourly across regional e-commerce stores",
+        "When answers need live news"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fine-tuning excels at teaching consistent domain style, jargon, or specialized output structures, whereas RAG supplies dynamic, private, and citable facts at query time.",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-040",
+      "domain": "improving-genai-output",
+      "objective": "Use grounding and RAG versus fine-tuning to improve factuality, freshness, and citations",
+      "type": "single",
+      "prompt": "What is the primary security risk of indexing confidential HR and finance folders into a shared RAG store without enforcing document access controls?",
+      "options": [
+        "The model switches automatically from text answers to video clips",
+        "Unauthorized employees can retrieve answers from restricted documents",
+        "The context window shrinks to zero",
+        "Public web search immediately indexes every private intranet folder"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "If a retrieval pipeline ignores per-user document ACLs, employees can indirectly read restricted salary, legal, or M&A information through the RAG assistant.",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval",
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-041",
+      "domain": "improving-genai-output",
+      "objective": "Design output evaluation metrics, drift monitoring, versioning, and human-in-the-loop review gates",
+      "type": "single",
+      "prompt": "Four months after launching a support assistant, answer accuracy quietly drops because product manuals changed layout and customer terminology evolved. Which practice catches this earliest?",
+      "options": [
+        "Raising sampling temperature live",
+        "Disabling prompt and model versioning to save monthly cloud storage",
+        "Continuous drift monitoring paired with automated evaluation suites",
+        "Waiting for annual executive review meetings to sample ten transcripts"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Continuous drift monitoring and automated regression evaluations detect shifting inputs and declining output quality early, letting teams remediate prompt or retrieval regressions before user trust erodes.",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-mock-042",
+      "domain": "improving-genai-output",
+      "objective": "Design output evaluation metrics, drift monitoring, versioning, and human-in-the-loop review gates",
+      "type": "single",
+      "prompt": "Google Cloud releases a newer Gemini model snapshot for an endpoint your team runs in production. What is the safest upgrade workflow?",
+      "options": [
+        "Freeze the legacy model forever and ignore all security advisories",
+        "Cut over 100% traffic immediately",
+        "Replace automated regression tests with higher nucleus sampling values",
+        "Benchmark the candidate model on your versioned eval suite first"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Running your versioned evaluation suite against the candidate model snapshot verifies that accuracy, formatting, safety, and latency meet gates before shifting production traffic.",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-mock-043",
+      "domain": "improving-genai-output",
+      "objective": "Design output evaluation metrics, drift monitoring, versioning, and human-in-the-loop review gates",
+      "type": "single",
+      "prompt": "Why should engineering and product teams version prompts, model snapshots, retrieval indexes, and evaluation datasets together?",
+      "options": [
+        "So quality regressions trace to exact changes and roll back cleanly",
+        "So unstructured PDF manuals automatically convert into SQL tables",
+        "So users can disable safety settings on production customer traffic",
+        "So endpoints bypass IAM checks"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Coordinated versioning makes every evaluation run reproducible and allows teams to pinpoint which prompt, model, or index edit caused a regression and roll back fast.",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-mock-044",
+      "domain": "business-strategies-genai",
+      "objective": "Prioritize generative AI use cases by business impact, data readiness, feasibility, and risk",
+      "type": "single",
+      "prompt": "A payroll team asks to replace its exact statutory tax-withholding calculator with a generative AI prompt. What should a generative AI leader recommend?",
+      "options": [
+        "Raise temperature so payroll calculations explore creative deductions",
+        "Keep deterministic code because exact statutory math needs zero drift",
+        "Deploy an ungrounded chatbot",
+        "Fine-tune a video generation model on scanned quarterly tax tables"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Deterministic rules and statutory arithmetic belong in conventional software rather than probabilistic generative models, which introduce unnecessary hallucination and compliance risk.",
+      "references": [
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-mock-045",
+      "domain": "business-strategies-genai",
+      "objective": "Apply Google's Secure AI Framework (SAIF), IAM least privilege, privacy controls, and responsible AI principles",
+      "type": "single",
+      "prompt": "Which Google Cloud service gives security teams centralized visibility into misconfigurations, vulnerabilities, and active threats across AI workloads?",
+      "options": [
+        "Imagen endpoints configured for seasonal product banner generation",
+        "Google Workspace Docs sidebars",
+        "Security Command Center for centralized posture and threat monitoring",
+        "NotebookLM notebooks built for summarizing uploaded policy articles"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Security Command Center provides centralized cloud security posture management, vulnerability detection, and active threat monitoring across Google Cloud AI deployments, unlike productivity or image tools.",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-046",
+      "domain": "business-strategies-genai",
+      "objective": "Apply Google's Secure AI Framework (SAIF), IAM least privilege, privacy controls, and responsible AI principles",
+      "type": "single",
+      "prompt": "During a fast pilot, a project lead grants every business analyst project-owner IAM permissions so they can upload datasets faster. Which security principle does this violate?",
+      "options": [
+        "Context window token budgeting for long multimodal video transcripts",
+        "Prompt chaining decomposition",
+        "Nucleus sampling tuning for creative enterprise marketing campaigns",
+        "Least-privilege access control enforced through Google Cloud IAM"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Granting broad project-owner permissions to every pilot analyst violates least-privilege IAM, needlessly expanding the blast radius of compromised credentials, misconfigurations, or accidental data exposure.",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-047",
+      "domain": "business-strategies-genai",
+      "objective": "Apply Google's Secure AI Framework (SAIF), IAM least privilege, privacy controls, and responsible AI principles",
+      "type": "single",
+      "prompt": "Which combination best satisfies responsible AI transparency, explainability, and human accountability for an external customer-facing benefits assistant?",
+      "options": [
+        "Disclosing AI use, showing source citations, and naming a human owner",
+        "Hiding AI use and cutting logs",
+        "Disabling safety filters and skipping pre-launch fairness evaluation",
+        "Pasting raw customer records into shared prompts with no access rules"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Disclosing AI participation provides transparency, source citations and clear rationales support explainability, and assigning a named business owner establishes human accountability.",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-048",
+      "domain": "business-strategies-genai",
+      "objective": "Lead adoption, acceptable-use policies, role-based training, and shadow-AI mitigation",
+      "type": "single",
+      "prompt": "A company rolls out Google Workspace with Gemini, but weekly active usage falls sharply after one month because staff struggle to write useful prompts. What remedy works best?",
+      "options": [
+        "Force employees to write custom Python API scripts for daily emails",
+        "Deliver role-based workshops, department champions, and prompt libraries",
+        "Disable feedback channels so product owners stop receiving complaints",
+        "Cancel all governance policies"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Sustained adoption depends on practical enablement: role-based workshops, peer AI champions, and curated workflow prompt libraries that eliminate early skill friction.",
+      "references": [
+        "certifications/google/lessons/32-adoption-and-change-management"
+      ]
+    },
+    {
+      "id": "gai-l-mock-049",
+      "domain": "business-strategies-genai",
+      "objective": "Connect technical metrics to business KPIs, total cost of ownership, FinOps guardrails, and phased rollout gates",
+      "type": "single",
+      "prompt": "A support drafting assistant hits 95% groundedness in offline testing, yet agents delete most drafts before sending replies. Which metric pair exposes this gap and guides improvement?",
+      "options": [
+        "Maximum context window ceiling paired with archival bucket file count",
+        "GPU wattage paired with slide count",
+        "Draft acceptance rate paired with average ticket handle time and CSAT",
+        "Random seed count paired with total lines in the kickoff presentation"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Pairing technical groundedness with workflow acceptance rate, average handle time, and CSAT reveals whether high offline scores actually translate into frontline productivity and customer value.",
+      "references": [
+        "certifications/google/lessons/33-business-value-and-success-metrics"
+      ]
+    },
+    {
+      "id": "gai-l-mock-050",
+      "domain": "business-strategies-genai",
+      "objective": "Connect technical metrics to business KPIs, total cost of ownership, FinOps guardrails, and phased rollout gates",
+      "type": "single",
+      "prompt": "An executive steering committee asks for a multi-quarter Google Cloud generative AI roadmap. Which rollout sequence best balances early value, governance, and engineering complexity?",
+      "options": [
+        "Autonomous high-risk credit decisions before acceptable-use policies",
+        "Custom TPU pre-training on day one",
+        "Buying every license tier without baseline KPIs or stakeholder owners",
+        "Workspace quick wins first, then enterprise RAG, then custom APIs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A phased rollout starting with governed Workspace quick wins, advancing to ACL-aware Gemini Enterprise RAG, and finally building custom Agent Platform workflows maximizes value while controlling risk.",
+      "references": [
+        "certifications/google/lessons/34-leader-rollout-strategy-capstone"
+      ]
+    }
+  ]
+}

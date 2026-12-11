@@ -1,18 +1,17 @@
 # Start preparing for a Google Cloud certification
 
-AEFS is building two independent study paths. Neither path has published
-lessons, labs, diagnostics, or mocks yet.
+AEFS provides independent study paths for Google Cloud's AI credentials:
 
-| If your goal is… | Start with Google's official materials |
-|---|---|
-| Design, build, evaluate, and deploy agents on Google Cloud | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
-| Choose generative AI products and lead adoption | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
+| If your goal is… | AEFS status | Official Google page |
+|---|---|---|
+| Choose generative AI products, govern risk, and lead adoption | **Live:** [Generative AI Leader (`gai-l`)](tracks/gai-l.json) — 11 lessons, diagnostic, 50-question mock, and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
+| Design, build, evaluate, and deploy agents on Google Cloud | **In development** (shared foundation lessons `00`–`05` are live) | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
 Use [the Google certification tutor](../../skills/google-certification/SKILL.md)
-to choose a route and find a first study task. In a compatible agent, ask it to
-use `google-certification`; in Claude Code, run `/google-certification`.
+to choose a route and work through lessons interactively. In a compatible agent,
+ask it to use `google-certification`; in Claude Code, run `/google-certification`.
 See the [source verification ledger](research/source-verification-ledger.md)
-for the guide links and product naming notes.
+for the guide links and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
 
 AEFS is not affiliated with Google. Check Google's official pages for current
 exam details.
