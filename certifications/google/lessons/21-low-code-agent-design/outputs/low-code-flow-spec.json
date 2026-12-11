@@ -29,6 +29,7 @@
       ],
       "event_handlers": {
         "no-match": {"max_retries": 2, "fallback_target": "EscalateHuman"},
+        "no-input": {"max_retries": 2, "fallback_target": "EscalateHuman"},
         "tool-error": {"max_retries": 1, "fallback_target": "EscalateHuman"}
       }
     },

@@ -57,6 +57,22 @@ class LowCodeFlowTests(unittest.TestCase):
         result = main.validate_flow(broken)
         self.assertEqual(result["status"], "blocked")
 
+    def test_failed_verification_guard_and_label_fallback_fail(self):
+        broken = copy.deepcopy(self.spec)
+        broken["pages"][2]["routes"][0]["condition"] = "order_verified == false && eligible == true"
+        broken["pages"][1]["event_handlers"]["no-match"]["fallback_target"] = "IssueLabel"
+        result = main.validate_flow(broken)
+        self.assertEqual(result["status"], "blocked")
+        self.assertTrue(any("order_verified == true" in f for f in result["findings"]))
+        self.assertTrue(any("cannot fall back directly to IssueLabel" in f for f in result["findings"]))
+
+    def test_missing_no_input_on_verify_order_fails(self):
+        broken = copy.deepcopy(self.spec)
+        del broken["pages"][1]["event_handlers"]["no-input"]
+        result = main.validate_flow(broken)
+        self.assertEqual(result["status"], "blocked")
+        self.assertTrue(any("no-input" in f for f in result["findings"]))
+
 
 if __name__ == "__main__":
     unittest.main()

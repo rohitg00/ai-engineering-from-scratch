@@ -8,12 +8,14 @@ and verification guards before fulfillment pages.
 from __future__ import annotations
 
 import json
+import re
 from collections import deque
 from pathlib import Path
 from typing import Any
 
 
 ARTIFACT = Path(__file__).resolve().parents[1] / "outputs" / "low-code-flow-spec.json"
+VERIFIED_TRUE_RE = re.compile(r"\border_verified\s*==\s*true\b")
 
 
 def reachable_pages(entry: str, pages_by_name: dict[str, dict[str, Any]]) -> set[str]:
@@ -61,12 +63,14 @@ def validate_flow(spec: dict[str, Any]) -> dict[str, Any]:
             findings.append(f"non-terminal page {name} has no transition routes")
         if not is_terminal and not handlers:
             findings.append(f"non-terminal page {name} has no event_handlers")
+        if not is_terminal and "no-match" in handlers and "no-input" not in handlers:
+            findings.append(f"input page {name} must define a no-input silence fallback handler")
         for route in routes:
             target = route.get("target")
             if target not in pages_by_name:
                 findings.append(f"page {name} routes to unknown target {target!r}")
-            if target == "IssueLabel" and "order_verified" not in route.get("condition", ""):
-                findings.append(f"route from {name} to IssueLabel must guard on order_verified")
+            if target == "IssueLabel" and not VERIFIED_TRUE_RE.search(route.get("condition", "")):
+                findings.append(f"route from {name} to IssueLabel must require order_verified == true")
         for event_name, handler in handlers.items():
             retries = handler.get("max_retries", 0)
             fallback = handler.get("fallback_target")
@@ -74,6 +78,8 @@ def validate_flow(spec: dict[str, Any]) -> dict[str, Any]:
                 findings.append(f"page {name} handler {event_name} must cap max_retries between 1 and 3")
             if fallback not in pages_by_name:
                 findings.append(f"page {name} handler {event_name} targets unknown fallback {fallback!r}")
+            if fallback == "IssueLabel":
+                findings.append(f"page {name} handler {event_name} cannot fall back directly to IssueLabel")
 
     if entry in pages_by_name:
         reached = reachable_pages(entry, pages_by_name)
