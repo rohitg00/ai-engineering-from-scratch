@@ -14,6 +14,8 @@ ARTIFACT_PATH = Path(__file__).resolve().parent.parent / "outputs" / "executive-
 
 REQUIRED_STAKEHOLDERS = {"executive-sponsor", "security-legal", "data-platform", "department-champions"}
 REQUIRED_SAIF = {"iam-least-privilege", "security-command-center", "privacy-controls", "hitl-accountability"}
+VALID_PRODUCT_TIERS = {"workspace-gemini", "notebooklm", "gemini-enterprise", "pretrained-api", "agent-platform"}
+GROUNDED_TIERS = {"gemini-enterprise", "agent-platform"}
 
 
 def validate_blueprint(record: dict[str, Any]) -> list[str]:
@@ -40,10 +42,15 @@ def validate_blueprint(record: dict[str, Any]) -> list[str]:
             errors.append("waves must be ordered sequentially starting at 1")
         for w in waves:
             wid = w.get("id", "wave")
-            if not w.get("productTier"):
-                errors.append(f"{wid}: productTier is required")
-            if not w.get("exitGateKpi"):
+            tier = w.get("productTier")
+            if tier not in VALID_PRODUCT_TIERS:
+                errors.append(f"{wid}: productTier must be one of {sorted(VALID_PRODUCT_TIERS)}")
+            if not str(w.get("exitGateKpi", "")).strip():
                 errors.append(f"{wid}: exitGateKpi is required")
+            if not str(w.get("evaluationGate", "")).strip():
+                errors.append(f"{wid}: evaluationGate is required")
+            if tier in GROUNDED_TIERS and not str(w.get("groundingStrategy", "")).strip():
+                errors.append(f"{wid}: groundingStrategy is required for {tier}")
             if w.get("riskTier") == "high" and not w.get("mandatoryHitl"):
                 errors.append(f"{wid}: high-risk wave requires mandatoryHitl=true")
     if float(record.get("projectedNetMonthlyValueUsd", 0)) <= 0:

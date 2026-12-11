@@ -43,6 +43,16 @@ class TestLeaderCapstone(unittest.TestCase):
         bad["projectedNetMonthlyValueUsd"] = 0
         self.assertTrue(any("projectedNetMonthlyValueUsd" in e for e in lab.validate_blueprint(bad)))
 
+    def test_rejects_unknown_product_tier_and_missing_eval_or_grounding(self) -> None:
+        bad = copy.deepcopy(self.blueprint)
+        bad["waves"][0]["productTier"] = "custom-tier"
+        bad["waves"][1]["groundingStrategy"] = ""
+        bad["waves"][2]["evaluationGate"] = ""
+        errors = lab.validate_blueprint(bad)
+        self.assertTrue(any("productTier" in e for e in errors))
+        self.assertTrue(any("groundingStrategy" in e for e in errors))
+        self.assertTrue(any("evaluationGate" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
