@@ -10,11 +10,18 @@ description: >
 
 # Google Certification Tutor
 
-1. Read [the program](../../certifications/google/program.json) and
-   [the source ledger](../../certifications/google/research/source-verification-ledger.md)
+Prefer a local clone. Locate the nearest parent containing
+`certifications/google/program.json`. If there is no local clone, read files from:
+
+```text
+https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<path>
+```
+
+1. Read `certifications/google/program.json` and
+   `certifications/google/research/source-verification-ledger.md`
    before answering exam questions. Ask the learner which role they are aiming for
    and what experience they have with Google Cloud and agents.
-2. Use [the onboarding guide](../../certifications/google/GETTING_STARTED.md) to
+2. Use `certifications/google/GETTING_STARTED.md` to
    recommend a route and point to the official exam guide. Tell the learner which
    AEFS material is planned, not published. Do not invent Google lessons,
    labs, prompts from the official exam, assessment scores, or progress.
