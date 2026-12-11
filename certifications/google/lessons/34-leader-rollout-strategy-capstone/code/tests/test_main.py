@@ -45,7 +45,7 @@ class TestLeaderCapstone(unittest.TestCase):
 
     def test_rejects_unknown_product_tier_and_missing_eval_or_grounding(self) -> None:
         bad = copy.deepcopy(self.blueprint)
-        bad["waves"][0]["productTier"] = "custom-tier"
+        bad["waves"][0]["productTier"] = ["workspace-gemini", "agent-platform"]
         bad["waves"][1]["groundingStrategy"] = ""
         bad["waves"][2]["evaluationGate"] = ""
         errors = lab.validate_blueprint(bad)
