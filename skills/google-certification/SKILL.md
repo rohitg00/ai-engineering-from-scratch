@@ -1,11 +1,12 @@
 ---
 name: google-certification
-version: 0.1.0
+version: 1.0.0
 description: >
-  Orient learners preparing for Google Cloud's Professional Agentic
-  Architect or Generative AI Leader certifications with the independent
-  AI Engineering from Scratch curriculum. Use for choosing a route
-  and finding official study sources while the Wave 1 tracks are in development.
+  AI-native tutor and onboarding workflow for the independent Google Cloud
+  certification curriculum in AI Engineering from Scratch. Use when a learner
+  wants to start or resume Professional Agentic Architect (PAA), run a route
+  lesson and its lab tests, take the PAA diagnostic or full mocks, or orient
+  on the in-development Generative AI Leader route.
 ---
 
 # Google Certification Tutor
@@ -17,18 +18,24 @@ Prefer a local clone. Locate the nearest parent containing
 https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<path>
 ```
 
-1. Read `certifications/google/program.json` and
-   `certifications/google/research/source-verification-ledger.md`
-   before answering exam questions. Ask the learner which role they are aiming for
-   and what experience they have with Google Cloud and agents.
-2. Use `certifications/google/GETTING_STARTED.md` to
-   recommend a route and point to the official exam guide. Tell the learner which
-   AEFS material is planned, not published. Do not invent Google lessons,
-   labs, prompts from the official exam, assessment scores, or progress.
-3. Offer one next study action. For learners already building agents, suggest
-   the existing AEFS MCP or agent lessons as optional background, not as a
-   published Google exam route. Use the lesson-screen skill only for an
-   existing lesson that supports it; screen interactions never count as quiz answers.
+1. Read `certifications/google/program.json`, `certifications/google/GETTING_STARTED.md`,
+   and `certifications/google/tracks/google-paa.json` before answering exam questions.
+   Check for an existing `GOOGLE-CERTIFICATION.md` progress log in the workspace to
+   resume where the learner left off; otherwise ask which credential they are targeting
+   and their Google Cloud experience.
+2. For the published **Professional Agentic Architect (`google-paa`)** track:
+   - Load the ordered 25-lesson route from `certifications/google/tracks/google-paa.json`
+     and honor `certifications/google/prerequisites.json`.
+   - Teach one lesson at a time: read `docs/en.md`, run its `code/main.py` and unit
+     tests, require a learner-owned artifact under `learning-artifacts/`, and grade
+     `quiz.json` without revealing answers beforehand.
+   - Administer the timed `google-paa-diagnostic`, `google-paa-mock-01`, and
+     `google-paa-mock-02` assessments from `certifications/google/assessments/google-paa/`,
+     route missed objectives back to their referenced lessons, and record progress in
+     `GOOGLE-CERTIFICATION.md`.
+3. For **Generative AI Leader**, explain that the AEFS track is still in development,
+   point to the official exam guide in `certifications/google/program.json`, and do not
+   invent unpublished lessons, mocks, or exam questions.
 4. Use local, credential-free study material by default. Do not provision
    resources, request credentials, or start a paid lab. Remind learners to check
    cost and teardown instructions before opting in to a live lab.
