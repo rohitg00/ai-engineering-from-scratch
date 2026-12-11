@@ -166,8 +166,8 @@
       ], [el('div', { class: 'cf-lanes' }, lanes)], function (svg, out) {
         var value = Math.round(state.signal * config.signalWeight + state.impact * (1 - config.signalWeight));
         var band = state.cut + config.escalationBand;
-        var top = Math.min(100, band);
-        var index = value < state.cut ? 0 : value < band ? 1 : 2;
+        var top = Math.min(99, band);
+        var index = value < state.cut ? 0 : value < top ? 1 : 2;
         lanes.forEach(function (lane, laneIndex) { lane.classList.toggle('is-active', laneIndex === index); });
         flowIn(svg, [state.signal, state.impact], 36);
         gauge(svg, config.scoreLabel, value, index === 2 ? WARN : BP, [state.cut, top], [[0, state.cut, RULE], [state.cut, top, BP], [top, 100, WARN]]);
@@ -207,7 +207,7 @@
       choices: [
         { name: 'Gemini', base: 72, a: -25, b: -30, why: 'Multimodal reasoning across text, code, docs, audio, and video.' },
         { name: 'Gemma', base: 52, a: -20, b: 42, why: 'Lightweight open weights for custom, edge, or isolated hosting.' },
-        { name: 'Imagen / Veo', base: 46, a: 46, b: -15, why: 'Dedicated high-fidelity image (Imagen) or video (Veo) generation.' }
+        { name: 'Imagen / Veo', base: 46, a: 46, b: -45, why: 'Dedicated high-fidelity image (Imagen) or video (Veo) generation.' }
       ],
       formula: 'family = argmax(modality fit, hosting control)'
     }),
@@ -243,7 +243,7 @@
       caption: 'Low drift and low impact can deliver with citations; rising drift or high impact triggers sampled audits or mandatory HITL.',
       signal: { label: 'Drift / uncertainty', defaultValue: 45 },
       impact: { label: 'Decision impact', defaultValue: 65 },
-      signalWeight: 0.45,
+      signalWeight: 0.3,
       cut: 35,
       escalationBand: 30,
       thresholdLabel: 'Audit threshold',
@@ -254,7 +254,7 @@
         'Moderate risk requires weekly SME sampling plus automated eval checks.',
         'High consequence or quality drift requires mandatory human sign-off.'
       ],
-      formula: 'oversight = 0.45 * drift + 0.55 * impact'
+      formula: 'oversight = 0.30 * drift + 0.70 * impact'
     }),
     'google-05-saif-governance': makeThreshold({
       title: 'FIG_G05 · SAIF and Privacy Governance Gate',
