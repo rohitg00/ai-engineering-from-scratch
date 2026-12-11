@@ -1,0 +1,65 @@
+{
+  "flow_id": "cx-returns-assistant",
+  "surface": "CX Agent Studio",
+  "entry_page": "Greeting",
+  "terminal_pages": ["IssueLabel", "ExplainDenial", "EscalateHuman"],
+  "system_instruction": "Verify order ownership before checking return eligibility. Cite only tool outputs and never invent confirmation IDs.",
+  "prompt_template": {
+    "technique": "few-shot",
+    "examples_count": 3,
+    "reasoning_mode": "structured-cot"
+  },
+  "pages": [
+    {
+      "name": "Greeting",
+      "required_params": ["intent"],
+      "routes": [
+        {"condition": "intent == 'return_request'", "target": "VerifyOrder"}
+      ],
+      "event_handlers": {
+        "no-match": {"max_retries": 2, "fallback_target": "EscalateHuman"},
+        "no-input": {"max_retries": 2, "fallback_target": "EscalateHuman"}
+      }
+    },
+    {
+      "name": "VerifyOrder",
+      "required_params": ["order_id", "verification_code"],
+      "routes": [
+        {"condition": "order_verified == true", "target": "PolicyCheck"}
+      ],
+      "event_handlers": {
+        "no-match": {"max_retries": 2, "fallback_target": "EscalateHuman"},
+        "tool-error": {"max_retries": 1, "fallback_target": "EscalateHuman"}
+      }
+    },
+    {
+      "name": "PolicyCheck",
+      "required_params": ["eligibility_result"],
+      "routes": [
+        {"condition": "order_verified == true && eligible == true", "target": "IssueLabel"},
+        {"condition": "order_verified == true && eligible == false", "target": "ExplainDenial"}
+      ],
+      "event_handlers": {
+        "tool-error": {"max_retries": 1, "fallback_target": "EscalateHuman"}
+      }
+    },
+    {
+      "name": "IssueLabel",
+      "required_params": [],
+      "routes": [],
+      "event_handlers": {}
+    },
+    {
+      "name": "ExplainDenial",
+      "required_params": [],
+      "routes": [],
+      "event_handlers": {}
+    },
+    {
+      "name": "EscalateHuman",
+      "required_params": [],
+      "routes": [],
+      "event_handlers": {}
+    }
+  ]
+}

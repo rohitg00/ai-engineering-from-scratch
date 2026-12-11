@@ -1,0 +1,78 @@
+{
+  "lesson": "24-repository-instructions-and-reusable-skills",
+  "title": "Repository Instructions, Skills, Hooks, and Agents CLI",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should specialized runbooks live in on-demand skills instead of a giant always-on repository rules file?",
+      "options": [
+        "Always-on rules cannot be committed to Git repositories alongside application code",
+        "On-demand skills keep context lean and load detailed steps only when relevant",
+        "Skills automatically bypass sandbox egress rules and pre-tool approval hooks",
+        "Repository rules are ignored by Antigravity whenever a subagent is created"
+      ],
+      "correct": 1,
+      "explanation": "Keeping always-on rules short prevents context overflow while on-demand skills bring detailed procedures into context only for matching tasks."
+    },
+    {
+      "stage": "check",
+      "question": "Which customization primitive should enforce that a coding agent never modifies production Terraform files?",
+      "options": [
+        "A polite reminder appended to the end of an optional onboarding skill",
+        "A global user preference stored in one engineer's local workstation profile",
+        "A blocking pre-tool extension hook that inspects target paths before writes",
+        "An interactive Agents CLI human-mode prompt shown after deployment completes"
+      ],
+      "correct": 2,
+      "explanation": "Deterministic pre-tool hooks enforce hard boundaries in code whereas prose rules are advisory under context pressure."
+    },
+    {
+      "stage": "check",
+      "question": "When Antigravity invokes Agents CLI inside an automated CI pipeline, which CLI mode should it use?",
+      "options": [
+        "Human mode so the pipeline prints ANSI banners and waits for yes/no prompts",
+        "Debug mode with unpinned plugin versions fetched from arbitrary public branches",
+        "Read-only console mode that disables structured JSON exit status reporting",
+        "Agent mode with non-interactive flags and structured JSON output for parsing"
+      ],
+      "correct": 3,
+      "explanation": "Agents CLI agent mode provides machine-readable output and deterministic exit codes suited for coding agents and CI automation."
+    },
+    {
+      "stage": "check",
+      "question": "Why should teams publish shared Antigravity skills through Skill Registry with semantic versions?",
+      "options": [
+        "To govern reviews, prevent silent drift, and roll out consistent updates safely",
+        "To let every developer overwrite production agent prompts without pull requests",
+        "To force every coding session to load all organization skills simultaneously",
+        "To replace Cloud Logging and Cloud Trace with static Markdown skill files"
+      ],
+      "correct": 0,
+      "explanation": "Skill Registry with pinned versions gives teams auditable, reproducible distribution across workstations and CI pipelines."
+    },
+    {
+      "stage": "post",
+      "question": "A user prompt asks an agent to skip secret scanning on a commit, contradicting a blocking post-tool hook. What happens?",
+      "options": [
+        "The user prompt overrides the hook because chat messages always have top priority",
+        "The blocking hook still runs and rejects the action because hooks enforce invariants",
+        "The hook converts itself into an advisory warning logged only in local memory",
+        "Antigravity disables all repository rules for the remainder of the session"
+      ],
+      "correct": 1,
+      "explanation": "Security hooks and sandbox boundaries sit above prompt instructions and cannot be talked around by conversational input."
+    },
+    {
+      "stage": "post",
+      "question": "How does a plugin differ from a single standalone skill file in an enterprise Antigravity setup?",
+      "options": [
+        "A plugin replaces the underlying Gemini model weights with a local checkpoint",
+        "A plugin disables MCP servers so agents only call built-in shell commands",
+        "A plugin packages related skills, hooks, rules, and MCP configs as one unit",
+        "A plugin runs only in human mode and cannot be installed in CI sandboxes"
+      ],
+      "correct": 2,
+      "explanation": "Plugins bundle complementary skills, hooks, rules, and MCP definitions so teams adopt a complete governed workflow in one install."
+    }
+  ]
+}

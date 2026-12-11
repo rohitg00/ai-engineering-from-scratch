@@ -1,0 +1,78 @@
+{
+  "lesson": "20-agent-patterns-and-orchestration",
+  "title": "Agent Patterns and Orchestration on Google Cloud",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When should you add a second agent context to a Google Cloud workflow?",
+      "options": [
+        "Whenever the prompt template exceeds one thousand tokens of instructions",
+        "When isolation, parallelism, or independent review measurably improves results",
+        "Whenever a deterministic parser or JSON validator runs between model calls",
+        "When the team wants every specialist to share one broad service account"
+      ],
+      "correct": 1,
+      "explanation": "A new context must justify its latency and coordination overhead through isolation, parallel execution, or independent review rather than replacing deterministic code."
+    },
+    {
+      "stage": "check",
+      "question": "Which concern belongs in deterministic workflow code rather than a coordinator prompt?",
+      "options": [
+        "Deciding which ambiguous customer symptom needs a follow-up question",
+        "Drafting an executive summary of three conflicting architecture reports",
+        "Enforcing that security review runs only after all analysts finish or mark partial",
+        "Ranking two equally valid prose phrasings for an internal migration memo"
+      ],
+      "correct": 2,
+      "explanation": "Mandatory stage order and prerequisites are invariants that workflow code must enforce so context pressure cannot skip required gates."
+    },
+    {
+      "stage": "check",
+      "question": "A parallel IAM specialist times out during a migration assessment. What should the reducer emit?",
+      "options": [
+        "A complete report that omits the IAM section so downstream tasks continue",
+        "An automatic retry loop with no turn cap until the IAM tool responds",
+        "A synthetic clean IAM score based on the cost analyst's historical data",
+        "A partial result naming the timed-out specialist and missing IAM evidence"
+      ],
+      "correct": 3,
+      "explanation": "Preserving partial state keeps valid work while preventing downstream reviewers from mistaking missing evidence for a clean security check."
+    },
+    {
+      "stage": "check",
+      "question": "Why should specialists in a multi-agent Google Cloud topology use distinct Agent Identity principals?",
+      "options": [
+        "To enforce least privilege so read-only analysts cannot invoke mutation tools",
+        "To bypass Agent Registry verification for internally deployed subagents",
+        "To allow every subagent to share one cached OAuth token across tenants",
+        "To eliminate the need for Cloud Trace correlation across agent handoffs"
+      ],
+      "correct": 0,
+      "explanation": "Distinct Agent Identity principals confine each specialist to its minimum required tools even if prompt injection targets a read-only agent."
+    },
+    {
+      "stage": "post",
+      "question": "Three independent analysts read BigQuery, Cloud Run, and IAM policies before synthesis. Which ADK topology fits best?",
+      "options": [
+        "A single unbounded loop that passes raw transcripts between three roles",
+        "ParallelAgent fan-out into a deterministic reducer and isolated reviewer",
+        "A peer swarm where every analyst edits the shared deployment plan directly",
+        "A sequential chain where each analyst re-queries the prior analyst's data"
+      ],
+      "correct": 1,
+      "explanation": "Independent read-only lookups benefit from parallel execution, while a deterministic reducer and isolated reviewer preserve provenance and check quality."
+    },
+    {
+      "stage": "post",
+      "question": "Why must an independent reviewer receive a fresh context instead of the generator's transcript?",
+      "options": [
+        "Because Agent Runtime refuses to serialize transcripts longer than five turns",
+        "Because fresh contexts bypass Model Armor checks on the reviewed artifact",
+        "To prevent the reviewer from inheriting the generator's framing and assumptions",
+        "To let the reviewer rewrite the artifact directly without returning findings"
+      ],
+      "correct": 2,
+      "explanation": "An isolated context forces the reviewer to evaluate the artifact against evidence and rubric criteria instead of continuing the generator's reasoning."
+    }
+  ]
+}

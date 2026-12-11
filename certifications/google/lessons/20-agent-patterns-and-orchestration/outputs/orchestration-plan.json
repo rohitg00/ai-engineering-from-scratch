@@ -1,0 +1,59 @@
+{
+  "workflow_id": "gcp-migration-readiness",
+  "topology": "parallel-then-review",
+  "coordinator_runtime": "Agent Runtime",
+  "max_total_turns": 18,
+  "result_states": ["complete", "partial", "blocked"],
+  "merge_policy": {
+    "key_field": "finding_id",
+    "preserve_conflicts": true,
+    "propagate_partial_as_partial": true
+  },
+  "nodes": [
+    {
+      "id": "cost-analyst",
+      "role": "specialist",
+      "depends_on": [],
+      "agent_identity": "sa-migration-cost-ro",
+      "allowed_tools": ["bigquery_export_read"],
+      "max_turns": 4,
+      "isolated_context": true
+    },
+    {
+      "id": "runtime-analyst",
+      "role": "specialist",
+      "depends_on": [],
+      "agent_identity": "sa-migration-runtime-ro",
+      "allowed_tools": ["cloud_run_manifest_read"],
+      "max_turns": 4,
+      "isolated_context": true
+    },
+    {
+      "id": "iam-analyst",
+      "role": "specialist",
+      "depends_on": [],
+      "agent_identity": "sa-migration-iam-ro",
+      "allowed_tools": ["iam_policy_read"],
+      "max_turns": 4,
+      "isolated_context": true
+    },
+    {
+      "id": "plan-synthesizer",
+      "role": "synthesizer",
+      "depends_on": ["cost-analyst", "runtime-analyst", "iam-analyst"],
+      "agent_identity": "sa-migration-synthesizer",
+      "allowed_tools": ["artifact_draft_write"],
+      "max_turns": 3,
+      "isolated_context": true
+    },
+    {
+      "id": "independent-reviewer",
+      "role": "reviewer",
+      "depends_on": ["plan-synthesizer"],
+      "agent_identity": "sa-migration-reviewer-ro",
+      "allowed_tools": ["rubric_check_read"],
+      "max_turns": 3,
+      "isolated_context": true
+    }
+  ]
+}

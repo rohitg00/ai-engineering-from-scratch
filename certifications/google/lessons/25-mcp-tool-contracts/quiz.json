@@ -1,0 +1,78 @@
+{
+  "lesson": "25-mcp-tool-contracts",
+  "title": "MCP Tool Contracts, Schemas, and Progressive Discovery",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should an MCP server expose 5 to 15 role-scoped tools instead of 60 general endpoints?",
+      "options": [
+        "MCP transport headers reject JSON manifests containing more than twenty keys",
+        "Smaller scoped catalogs improve tool selection accuracy and limit blast radius",
+        "Gemini models cannot parse JSON Schema enums when tool counts exceed ten",
+        "Agent Registry charges a separate flat monthly fee for each read-only tool"
+      ],
+      "correct": 1,
+      "explanation": "Progressive discovery and role-scoped catalogs reduce prompt bloat, improve model tool selection, and enforce least privilege."
+    },
+    {
+      "stage": "check",
+      "question": "What prevents an agent from creating duplicate tickets when retrying a timed-out mutating MCP tool?",
+      "options": [
+        "Increasing the model temperature so the retry generates a different summary",
+        "Removing required fields from the JSON Schema so partial payloads succeed",
+        "Requiring a client-generated idempotency_key enforced by the MCP server",
+        "Returning raw Python stack traces so the model parses the database row ID"
+      ],
+      "correct": 2,
+      "explanation": "An idempotency key ensures that retrying an ambiguous timeout executes the mutation at most once."
+    },
+    {
+      "stage": "check",
+      "question": "How should an MCP server report a forbidden resource call to a calling ADK agent?",
+      "options": [
+        "Return HTTP 200 with an empty list so the agent assumes no records exist",
+        "Return a full backend stack trace including internal service account names",
+        "Silently fall back to a higher-privilege admin credential on the server",
+        "Return a typed permission_denied error marked non-retryable for escalation"
+      ],
+      "correct": 3,
+      "explanation": "Typed, non-retryable permission errors stop pointless retry loops and signal the agent to escalate or inform the user safely."
+    },
+    {
+      "stage": "check",
+      "question": "Why should MCP input schemas set additionalProperties to false?",
+      "options": [
+        "To reject unexpected or hallucinated fields before calling backend systems",
+        "To allow agents to pass arbitrary undocumented flags to downstream APIs",
+        "To disable OAuth 2.0 scope checks on read-only enterprise query tools",
+        "To bypass Agent Registry schema validation during local development"
+      ],
+      "correct": 0,
+      "explanation": "Setting additionalProperties to false catches hallucinated or injected parameters deterministically at the MCP boundary."
+    },
+    {
+      "stage": "post",
+      "question": "Where should enterprise teams register approved Google Cloud and third-party MCP servers for agent discovery?",
+      "options": [
+        "Inside hardcoded system prompts pasted into every individual developer repo",
+        "In Agent Registry with governed metadata, scopes, and versioned entries",
+        "In public Cloud Storage buckets readable without authentication tokens",
+        "Inside client-side browser localStorage keys shared across end users"
+      ],
+      "correct": 1,
+      "explanation": "Agent Registry provides centralized governance and vetted capability discovery for both Google Cloud and custom MCP servers."
+    },
+    {
+      "stage": "post",
+      "question": "Why should an MCP server return structured JSON with source_uri and fetched_at instead of raw multi-megabyte logs?",
+      "options": [
+        "Because Cloud Run cannot stream UTF-8 text responses larger than 4 KB",
+        "Because Gemini models ignore JSON payloads unless every key is numeric",
+        "To protect context budgets and preserve verifiable provenance for citations",
+        "To eliminate the need for unit tests on downstream agent parsing code"
+      ],
+      "correct": 2,
+      "explanation": "Compact structured outputs with provenance keep context windows focused and enable deterministic citation and freshness checks."
+    }
+  ]
+}
