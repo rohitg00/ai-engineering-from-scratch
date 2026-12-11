@@ -1,0 +1,35 @@
+{
+  "verifiedOn": "2026-12-11",
+  "pipelines": [
+    {
+      "id": "benefits-policy-search",
+      "dataTier": "first-party",
+      "customPipelineNeeded": false,
+      "factsChangeFrequently": true,
+      "offering": "prebuilt-rag-agent-search",
+      "enforcesAcl": true,
+      "requiresCitations": true,
+      "freshnessHours": 24
+    },
+    {
+      "id": "financial-filings-analyzer",
+      "dataTier": "third-party",
+      "customPipelineNeeded": true,
+      "factsChangeFrequently": true,
+      "offering": "rag-apis",
+      "enforcesAcl": true,
+      "requiresCitations": true,
+      "freshnessHours": 12
+    },
+    {
+      "id": "regulatory-news-tracker",
+      "dataTier": "world",
+      "customPipelineNeeded": false,
+      "factsChangeFrequently": true,
+      "offering": "grounding-google-search",
+      "enforcesAcl": false,
+      "requiresCitations": true,
+      "freshnessHours": 1
+    }
+  ]
+}

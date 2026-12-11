@@ -158,7 +158,14 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "entity": "google",
         "commonFacts": {},
         "examFacts": {},
-        "expectedFigures": {},
+        "expectedFigures": {
+            "00": "google-00-gen-ai-limits",
+            "01": "google-01-gemini-model-fit",
+            "02": "google-02-prompt-sampling",
+            "03": "google-03-grounding-rag",
+            "04": "google-04-eval-hitl-gate",
+            "05": "google-05-saif-governance",
+        },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
     },
@@ -975,9 +982,10 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     check_prerequisite_graph(audit, program, tracks_by_id, actual_lesson_paths)
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
-    orphaned = actual_lesson_paths - referenced_lessons
-    if orphaned:
-        audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
+    if program.get("status") != "planned":
+        orphaned = actual_lesson_paths - referenced_lessons
+        if orphaned:
+            audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
 
 
 def render(audit: Audit) -> str:

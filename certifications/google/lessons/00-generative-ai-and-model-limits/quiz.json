@@ -1,0 +1,78 @@
+{
+  "lesson": "00-generative-ai-and-model-limits",
+  "title": "Separate Generative AI Capabilities from Foundation Model Limits",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A retailer wants to predict next quarter's unit demand from five years of clean tabular sales records in BigQuery. Which ML approach fits best?",
+      "options": [
+        "Prompting a general text foundation model to guess next quarter's numeric rows",
+        "Supervised machine learning trained on historical labeled sales records",
+        "Unsupervised clustering without any historical target demand values",
+        "Diffusion modeling applied to charts exported from the warehouse database"
+      ],
+      "correct": 1,
+      "explanation": "Forecasting numeric demand from historical labeled tabular data is a classic supervised learning task rather than an unstructured generative task."
+    },
+    {
+      "stage": "check",
+      "question": "An internal assistant confidently cites a travel reimbursement cap that was updated two months ago, after the model finished pre-training. Which limitation caused the error?",
+      "options": [
+        "A diffusion noise schedule misconfiguration during text generation",
+        "Insufficient GPU throughput during the model deployment lifecycle stage",
+        "A knowledge cutoff that excluded policies published after pre-training",
+        "An unsupervised clustering mismatch across structured relational schemas"
+      ],
+      "correct": 2,
+      "explanation": "Pre-trained model weights freeze world knowledge at the training cutoff; recent or private policy updates require grounding or retrieval."
+    },
+    {
+      "stage": "check",
+      "question": "Which data pair correctly describes raw PDF policy handbooks and customer support call transcripts?",
+      "options": [
+        "Unstructured and labeled data containing verified target classes on every line",
+        "Structured and labeled data ready for direct tabular SQL forecasting",
+        "Structured and unlabeled data stored strictly in fixed-schema rows",
+        "Unstructured and unlabeled data lacking a rigid tabular schema or tags"
+      ],
+      "correct": 3,
+      "explanation": "PDF handbooks and raw call transcripts lack a fixed row-and-column schema (unstructured) and do not carry ground-truth classification tags (unlabeled)."
+    },
+    {
+      "stage": "check",
+      "question": "A finance team wants employees to summarize documents and draft memos immediately without engineering custom pipelines. Which layer of the generative AI landscape fits best?",
+      "options": [
+        "The applications layer using prebuilt productivity and enterprise tools",
+        "The models layer pre-training a new foundation model from scratch",
+        "The infrastructure layer managing custom TPU clusters and data centers",
+        "The platforms layer building custom fine-tuning jobs and endpoints"
+      ],
+      "correct": 0,
+      "explanation": "Prebuilt offerings at the applications layer deliver immediate employee productivity with minimal engineering overhead."
+    },
+    {
+      "stage": "post",
+      "question": "During data readiness review, a team finds that two business units define active customers differently and half the regional records lack timestamps. Which data-quality dimensions failed?",
+      "options": [
+        "Token context window length and output temperature configuration",
+        "Consistency across definitions and completeness of required record fields",
+        "Model latency scaling and inference endpoint regional availability",
+        "Reinforcement learning reward shaping and diffusion sampling stability"
+      ],
+      "correct": 1,
+      "explanation": "Conflicting definitions violate consistency, while missing timestamp fields violate completeness, both of which degrade downstream AI reliability."
+    },
+    {
+      "stage": "post",
+      "question": "A legal assistant must answer contract questions from live internal agreements where fabricated clauses carry regulatory risk. Which mitigation pair addresses the dominant limits?",
+      "options": [
+        "Increasing model temperature and expanding unsupervised clustering jobs",
+        "Relying solely on a larger pre-trained model without external retrieval",
+        "Grounding answers in approved repositories plus human-in-the-loop review",
+        "Replacing all text retrieval with diffusion models for document rendering"
+      ],
+      "correct": 2,
+      "explanation": "Grounding in authoritative internal agreements counters knowledge cutoffs and hallucinations, while human-in-the-loop review guards high-consequence legal outputs."
+    }
+  ]
+}

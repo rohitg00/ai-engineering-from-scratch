@@ -1,0 +1,78 @@
+{
+  "lesson": "05-responsible-ai-and-data-governance",
+  "title": "Govern AI Systems with Responsible AI, Privacy Controls, and SAIF",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the key difference between data anonymization and data pseudonymization when preparing enterprise records for AI workflows?",
+      "options": [
+        "Anonymization applies only to images while pseudonymization applies to audio",
+        "Pseudonymization deletes every column immediately",
+        "Anonymization is irreversible while pseudonymization is reversible",
+        "Both techniques require publishing customer names inside public cloud buckets"
+      ],
+      "correct": 2,
+      "explanation": "Anonymization irreversibly removes identifying links, whereas pseudonymization substitutes reversible tokens backed by a separately protected mapping key."
+    },
+    {
+      "stage": "check",
+      "question": "Which Google framework provides six core elements for securing AI systems across infrastructure, detection, automation, platform controls, and business risk?",
+      "options": [
+        "Prompt chaining workflows for multi-step enterprise document summarization",
+        "Model Garden catalog search for open models",
+        "Nucleus sampling (top-p) for trimming low-probability output token tails",
+        "Google's Secure AI Framework (SAIF) for end-to-end AI security"
+      ],
+      "correct": 3,
+      "explanation": "Google's Secure AI Framework (SAIF) defines six core security elements tailored to AI threats and surrounding business processes."
+    },
+    {
+      "stage": "check",
+      "question": "A security architect wants centralized visibility into cloud misconfigurations, vulnerabilities, and active threats across Google Cloud AI workloads. Which tool fits best?",
+      "options": [
+        "Security Command Center for centralized posture and threat monitoring",
+        "Google Workspace Gems for custom memo drafting",
+        "Imagen studio endpoints for generating marketing campaign banners",
+        "Zero-shot role prompting for structuring customer support replies"
+      ],
+      "correct": 0,
+      "explanation": "Security Command Center provides centralized security posture management, vulnerability discovery, and threat detection across Google Cloud."
+    },
+    {
+      "stage": "check",
+      "question": "During a pilot, every analyst is granted project-owner permissions so they can test prompts and upload files faster. Which governance principle does this violate?",
+      "options": [
+        "Multimodal context window sizing for long video and audio files",
+        "Least-privilege access control enforced through Google Cloud IAM",
+        "Diffusion model noise scheduling for high-resolution brand visuals",
+        "Chain-of-thought clarity in financial prompts"
+      ],
+      "correct": 1,
+      "explanation": "Granting broad project-owner access violates least-privilege IAM, unnecessarily expanding the blast radius of compromised credentials or mistakes."
+    },
+    {
+      "stage": "post",
+      "question": "A hiring screening assistant trained on ten years of historical evaluations systematically ranks qualified candidates from newer universities lower. Which responsible AI risk has surfaced?",
+      "options": [
+        "Output truncation from a narrow token cap",
+        "Hardware latency spikes caused by multi-region TPU provisioning",
+        "Historical data bias creating unfair outcomes across applicant groups",
+        "Knowledge cutoff failure caused by missing public weather updates"
+      ],
+      "correct": 2,
+      "explanation": "Skewed historical data reproduces bias and unfairness, requiring dataset auditing, subgroup fairness testing, and human accountability."
+    },
+    {
+      "stage": "post",
+      "question": "Which combination best satisfies responsible AI transparency, explainability, and accountability for a customer-facing benefits assistant?",
+      "options": [
+        "Raising sampling temperature, removing safety filters, and skipping audits",
+        "Hiding AI use and disabling all audit logs",
+        "Copying raw customer records into shared prompts without access controls",
+        "Disclosing AI use, showing source citations, and naming an owner"
+      ],
+      "correct": 3,
+      "explanation": "Disclosing AI use delivers transparency, citations and rationales support explainability, and a named human owner establishes accountability."
+    }
+  ]
+}
