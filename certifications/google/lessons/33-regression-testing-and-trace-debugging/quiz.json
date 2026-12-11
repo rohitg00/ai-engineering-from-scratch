@@ -1,0 +1,78 @@
+{
+  "lesson": "33-regression-testing-and-trace-debugging",
+  "title": "Regression Testing, OpenTelemetry Traces, and CI Gates",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should an engineer inspect first when an agent's resolution rate drops 12% overnight?",
+      "options": [
+        "Distributed OpenTelemetry spans in Cloud Trace",
+        "The model temperature inside a notebook",
+        "The CSS font colors rendered on the public documentation portal",
+        "A manual rewrite of the system prompt before checking logs"
+      ],
+      "correct": 0,
+      "explanation": "Distributed traces in Cloud Trace immediately show whether retrieval, model, tool, or infrastructure caused the regression."
+    },
+    {
+      "stage": "check",
+      "question": "What must happen before agent prompts and tool payloads are exported to Cloud Trace and Cloud Logging?",
+      "options": [
+        "All numeric latency fields must be deleted from every span",
+        "PII and authentication headers must be redacted before export",
+        "Every raw customer PDF must be base64-encoded into span tags",
+        "Trace IDs must be randomized per hop to hide call graphs"
+      ],
+      "correct": 1,
+      "explanation": "Redacting PII and stripping auth headers prevents sensitive data from leaking into observability backends."
+    },
+    {
+      "stage": "check",
+      "question": "How should a confirmed production agent failure be prevented from recurring in future releases?",
+      "options": [
+        "By pasting raw customer transcripts directly into the README",
+        "By disabling automated CI checks whenever deadlines are tight",
+        "By adding an anonymized regression test to the blocking CI gate",
+        "By restarting the Cloud Run container once every twenty-four hours"
+      ],
+      "correct": 2,
+      "explanation": "Converting the incident into an anonymized regression case inside a blocking Cloud Build gate prevents recurrence safely."
+    },
+    {
+      "stage": "check",
+      "question": "Which header standard correlates a single user request across ADK, Agent Search, Cloud Run MCP, and A2A peers?",
+      "options": [
+        "X-Forwarded-Prompt-Length",
+        "Accept-Language-Agent",
+        "Cache-Control-Max-Turns",
+        "W3C traceparent / OpenTelemetry trace_id"
+      ],
+      "correct": 3,
+      "explanation": "Propagating W3C traceparent / OpenTelemetry trace_id links all downstream spans into one Cloud Trace waterfall."
+    },
+    {
+      "stage": "post",
+      "question": "A trace shows Agent Search returned zero chunks due to an expired ACL index, causing the model to say it lacks data. Which layer failed?",
+      "options": [
+        "The retrieval layer rather than the model or prompt",
+        "The frontend CSS stylesheet rendering the chat bubble",
+        "The Python unit test runner inside local developer laptops",
+        "The Gemini model weights requiring full retraining from scratch"
+      ],
+      "correct": 0,
+      "explanation": "Fault localization from span outputs shows the retrieval layer failed to supply context, so fixing the index—not the prompt—solves it."
+    },
+    {
+      "stage": "post",
+      "question": "Why should Cloud Build evaluation gates block merge rather than run as advisory warnings?",
+      "options": [
+        "Because Cloud Trace deletes spans when CI runs in advisory mode",
+        "Because advisory gates get bypassed under release pressure",
+        "Because Python unittest cannot exit with status code zero in CI",
+        "Because Agent Runtime refuses deployments with passing unit tests"
+      ],
+      "correct": 1,
+      "explanation": "Blocking CI gates enforce quality and safety invariants consistently before broken code reaches staging or production."
+    }
+  ]
+}

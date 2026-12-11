@@ -1,0 +1,26 @@
+{
+  "agent_id": "finance-reporting-adk",
+  "agent_identity": "agent-id-finance-reporting@fin-prod.iam.gserviceaccount.com",
+  "iam_roles": [
+    "roles/bigquery.jobUser",
+    "roles/aiplatform.user"
+  ],
+  "caller_authorization": {
+    "mode": "intersection_of_caller_and_agent",
+    "propagate_user_oauth": true
+  },
+  "pab_policy": {
+    "enforced": true,
+    "policy_id": "organizations/123456/locations/global/principalAccessBoundaryPolicies/finance-agents-pab",
+    "allowed_projects": ["projects/fin-prod"]
+  },
+  "vpc_service_controls": {
+    "enforced": true,
+    "perimeter_name": "accessPolicies/98765/servicePerimeters/fin_prod_perimeter",
+    "restricted_services": [
+      "bigquery.googleapis.com",
+      "storage.googleapis.com",
+      "aiplatform.googleapis.com"
+    ]
+  }
+}

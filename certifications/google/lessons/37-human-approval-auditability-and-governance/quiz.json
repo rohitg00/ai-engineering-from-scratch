@@ -1,0 +1,78 @@
+{
+  "lesson": "37-human-approval-auditability-and-governance",
+  "title": "Human Approval, Cloud Audit Logs, and Agent Governance",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should a human-in-the-loop approval record bind to the exact payload hash and an expiration TTL?",
+      "options": [
+        "To prevent a mutated or replayed tool call from abusing approval",
+        "To let any future agent reuse the approval forever without expiry",
+        "To disable Cloud Audit Logs once a human clicks approve once",
+        "To replace IAM roles on the underlying Cloud Run service"
+      ],
+      "correct": 0,
+      "explanation": "Binding approval to the exact payload hash and a short TTL ensures only the approved action executes within a bounded window."
+    },
+    {
+      "stage": "check",
+      "question": "Which Cloud Audit Log type must be enabled explicitly to record what enterprise records an agent read?",
+      "options": [
+        "Browser Console Logs",
+        "Data Access Audit Logs",
+        "Local Git Commit Logs",
+        "Static CSS Build Logs"
+      ],
+      "correct": 1,
+      "explanation": "Admin Activity logs capture configuration writes, whereas Data Access audit logs record read operations against protected data."
+    },
+    {
+      "stage": "check",
+      "question": "What ensures exported Cloud Audit Logs cannot be altered or deleted during a 365-day compliance window?",
+      "options": [
+        "Storing JSON log files on a developer laptop",
+        "Turning off Cloud Trace spans after each deploy",
+        "Cloud Storage Bucket Lock with retention policy",
+        "Pasting audit summaries into an editable wiki"
+      ],
+      "correct": 2,
+      "explanation": "Cloud Storage Bucket Lock enforces write-once-read-many (WORM) retention so audit records stay tamper-evident."
+    },
+    {
+      "stage": "check",
+      "question": "How should an operations team stop a misbehaving production agent within 30 seconds?",
+      "options": [
+        "Wait for a full 15-minute CI/CD code rebuild and redeploy",
+        "Email developers asking them to pause local chat sessions",
+        "Delete the entire Google Cloud billing account immediately",
+        "Trigger a centralized Agent Registry or IAM deny kill switch"
+      ],
+      "correct": 3,
+      "explanation": "A centralized kill switch via Agent Registry or IAM deny halts mutating actions immediately without waiting for a code redeploy."
+    },
+    {
+      "stage": "post",
+      "question": "Which governance metadata belongs on every production entry in Agent Registry?",
+      "options": [
+        "Owner team, risk tier, version tag, and scheduled review date",
+        "Plaintext database passwords and private SSH keys for debugging",
+        "Unbounded wildcard IAM roles shared across unrelated projects",
+        "Raw customer credit card numbers from recent support sessions"
+      ],
+      "correct": 0,
+      "explanation": "Recording owner team, risk tier, version, and review cadence ensures accountability across an enterprise agent fleet."
+    },
+    {
+      "stage": "post",
+      "question": "Which agent action requires a mandatory human-in-the-loop approval gate rather than full autonomy?",
+      "options": [
+        "Reading a public product FAQ document via Agent Search",
+        "Deleting a database replica or modifying production IAM",
+        "Formatting a read-only summary table of public status codes",
+        "Checking the current health status of a staging endpoint"
+      ],
+      "correct": 1,
+      "explanation": "Irreversible or high-blast-radius mutations such as deleting replicas or changing IAM policies must be gated by HITL approval."
+    }
+  ]
+}

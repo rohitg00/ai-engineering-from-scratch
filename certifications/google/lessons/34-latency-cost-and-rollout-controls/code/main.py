@@ -1,0 +1,69 @@
+"""Validate a latency, cost, context-caching, and canary rollout policy.
+
+Companion validator for
+certifications/google/lessons/34-latency-cost-and-rollout-controls/docs/en.md.
+Checks context caching for large static prefixes, bounded request budgets,
+Cloud Monitoring SLOs, tenant cost attribution, and automated rollback.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+
+ARTIFACT = Path(__file__).resolve().parents[1] / "outputs" / "cost-rollout-policy.json"
+
+
+def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
+    findings: list[str] = []
+    cache = policy.get("context_caching", {})
+    prefix_tokens = cache.get("static_prefix_tokens", 0)
+    if prefix_tokens >= 10000 and not cache.get("enabled"):
+        findings.append("context_caching.enabled must be true for static prefixes >= 10000 tokens")
+    ttl = cache.get("ttl_minutes", 0)
+    if cache.get("enabled") and (not isinstance(ttl, int) or ttl < 5 or ttl > 1440):
+        findings.append("context_caching.ttl_minutes must be between 5 and 1440")
+
+    b = policy.get("budgets", {})
+    turns = b.get("max_turns_per_request", 0)
+    if not isinstance(turns, int) or turns < 1 or turns > 20:
+        findings.append("max_turns_per_request must be bounded between 1 and 20")
+    cost = b.get("max_cost_usd_per_request", 0)
+    if not isinstance(cost, (int, float)) or cost <= 0 or cost > 5.0:
+        findings.append("max_cost_usd_per_request must be bounded between 0 and 5.0")
+    cb = b.get("circuit_breaker_failure_threshold", 0)
+    if not isinstance(cb, int) or cb < 1 or cb > 20:
+        findings.append("circuit_breaker_failure_threshold must be between 1 and 20")
+
+    mon = policy.get("monitoring", {})
+    if mon.get("p95_latency_ms_slo", 0) <= 0:
+        findings.append("p95_latency_ms_slo must be positive")
+    labels = set(mon.get("cost_attribution_labels", []))
+    if not {"tenant_id", "agent_id"}.issubset(labels):
+        findings.append("cost_attribution_labels must include tenant_id and agent_id")
+
+    roll = policy.get("rollout", {})
+    pct = roll.get("canary_percent", 0)
+    if not isinstance(pct, int) or pct < 1 or pct > 25:
+        findings.append("canary_percent must be bounded between 1 and 25")
+    if not roll.get("auto_rollback"):
+        findings.append("rollout.auto_rollback must be true")
+    if not roll.get("rollback_triggers"):
+        findings.append("rollout.rollback_triggers must list concrete SLO breach conditions")
+
+    score = max(0, 100 - 15 * len(findings))
+    return {
+        "status": "approved" if not findings else "blocked",
+        "score": score,
+        "findings": findings,
+    }
+
+
+def load_and_validate(path: Path = ARTIFACT) -> dict[str, Any]:
+    return validate_policy(json.loads(path.read_text(encoding="utf-8")))
+
+
+if __name__ == "__main__":
+    print(json.dumps(load_and_validate(), indent=2))

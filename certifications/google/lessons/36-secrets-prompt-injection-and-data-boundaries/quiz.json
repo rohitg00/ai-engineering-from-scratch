@@ -1,0 +1,78 @@
+{
+  "lesson": "36-secrets-prompt-injection-and-data-boundaries",
+  "title": "Model Armor, Prompt Injection Defense, and Data Boundaries",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A vendor PDF contains hidden text trying to hijack an agent into wiring a refund. Which screening boundary catches this attack?",
+      "options": [
+        "Model Armor screening on retrieved and tool outputs",
+        "Client-side CSS font rules in the web browser",
+        "Raising Gemini temperature to maximize output variety",
+        "Disabling Cloud Logging for incoming PDF uploads"
+      ],
+      "correct": 0,
+      "explanation": "Indirect prompt injection arrives inside retrieved documents; screening retrieved and tool outputs with Model Armor intercepts it before model reasoning."
+    },
+    {
+      "stage": "check",
+      "question": "Which Google Cloud service inspects and de-identifies credit cards and SSNs before data enters prompts or logs?",
+      "options": [
+        "Cloud CDN Edge Cache",
+        "Sensitive Data Protection (Cloud DLP)",
+        "Artifact Registry Docker Cache",
+        "Cloud DNS Managed Zones"
+      ],
+      "correct": 1,
+      "explanation": "Sensitive Data Protection (Cloud DLP) detects and redacts regulated infoTypes such as SSNs and payment card numbers."
+    },
+    {
+      "stage": "check",
+      "question": "Why should API keys and OAuth client secrets never be placed inside an agent's system prompt?",
+      "options": [
+        "Because Gemini cannot read ASCII letters in prompts",
+        "Because Cloud Run blocks containers that have system prompts",
+        "Because prompt extraction leaks embedded credentials",
+        "Because Secret Manager charges extra when keys stay private"
+      ],
+      "correct": 2,
+      "explanation": "System prompts can be extracted via adversarial inputs; secrets must live in Secret Manager and be injected only at the tool runtime boundary."
+    },
+    {
+      "stage": "check",
+      "question": "When should an enterprise enable Customer-Managed Encryption Keys (CMEK) on agent storage and indexes?",
+      "options": [
+        "When the team wants public anonymous access to all storage buckets",
+        "When developers want to disable IAM checks during local test runs",
+        "When latency SLOs require unencrypted plaintext disk writes",
+        "When compliance requires direct key rotation and revocation"
+      ],
+      "correct": 3,
+      "explanation": "CMEK via Cloud KMS gives regulated organizations direct control over key lifecycle, rotation, and revocation."
+    },
+    {
+      "stage": "post",
+      "question": "Why must Model Armor be paired with deterministic before_tool_callback checks and least-privilege IAM?",
+      "options": [
+        "Defense in depth ensures no single bypass allows unsafe actions",
+        "Model Armor only runs on local laptops and never on Google Cloud",
+        "IAM roles automatically rewrite malicious PDFs into clean JSON",
+        "Tool callbacks eliminate the need for HTTPS transport encryption"
+      ],
+      "correct": 0,
+      "explanation": "Prompt-screening filters reduce risk significantly, while deterministic callbacks and least-privilege IAM guarantee hard boundaries if a novel attack slips past."
+    },
+    {
+      "stage": "post",
+      "question": "Which detector set should a strict Model Armor template enable for an enterprise document agent?",
+      "options": [
+        "Only spell-checking and markdown heading formatting",
+        "Prompt injection, jailbreak, malicious URI, and SDP sensitive data",
+        "Only image brightness and audio volume normalization",
+        "Only CSS selector validation and HTML minification"
+      ],
+      "correct": 1,
+      "explanation": "Enabling prompt_injection, jailbreak, malicious_uri, and sdp_sensitive_data covers the primary adversarial and leakage vectors."
+    }
+  ]
+}

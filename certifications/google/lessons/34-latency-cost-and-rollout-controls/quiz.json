@@ -1,0 +1,78 @@
+{
+  "lesson": "34-latency-cost-and-rollout-controls",
+  "title": "Latency, Cost, Context Caching, and Rollout Controls",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "An agent resends a static 40,000-token policy handbook on every request, driving up latency and spend. Which optimization fits best?",
+      "options": [
+        "Enable Gemini context caching for the shared static prefix",
+        "Remove all policy checks so prompts contain only one sentence",
+        "Switch from HTTPS to unencrypted HTTP for faster handshakes",
+        "Disable Cloud Monitoring alerts so spend spikes stop paging"
+      ],
+      "correct": 0,
+      "explanation": "Context caching stores large immutable prompt prefixes on Gemini Enterprise Agent Platform, reducing both TTFT latency and token cost."
+    },
+    {
+      "stage": "check",
+      "question": "Why must per-request turn, token, and dollar budgets be enforced in runtime middleware instead of system prompts?",
+      "options": [
+        "Because Gemini models reject numeric digits inside system instructions",
+        "Because deterministic middleware guarantees termination even during loops",
+        "Because Cloud Monitoring cannot count HTTP requests without middleware",
+        "Because context caching only activates after twenty failed turns"
+      ],
+      "correct": 1,
+      "explanation": "Prompts are probabilistic; only deterministic runtime caps guarantee a looping agent stops before burning budget."
+    },
+    {
+      "stage": "check",
+      "question": "Which telemetry labels let finance and platform teams attribute Gemini and tool spend across enterprise customers?",
+      "options": [
+        "css_theme and browser_viewport",
+        "git_branch and local_hostname",
+        "tenant_id and agent_id",
+        "font_size and cookie_banner"
+      ],
+      "correct": 2,
+      "explanation": "Tagging requests with tenant_id and agent_id enables accurate cost showback, quotas, and anomaly alerts."
+    },
+    {
+      "stage": "check",
+      "question": "What protects users when a 10% canary revision causes p95 latency and cost per request to triple?",
+      "options": [
+        "Increasing max_turns_per_request to fifty on the canary revision",
+        "Promoting the canary to 100% traffic so averages smooth out",
+        "Turning off Cloud Trace spans to free container CPU cycles",
+        "Automated rollback shifting traffic back to the prior revision"
+      ],
+      "correct": 3,
+      "explanation": "Automated rollback tied to Cloud Monitoring SLO breaches restores service immediately without waiting for manual intervention."
+    },
+    {
+      "stage": "post",
+      "question": "What is the role of a circuit breaker on an agent's downstream MCP tool calls?",
+      "options": [
+        "Stopping cascading retries when an upstream tool fails repeatedly",
+        "Deleting cached policy handbooks from Gemini context storage",
+        "Granting broader IAM scopes whenever a tool returns HTTP 403",
+        "Bypassing staging evaluations during emergency hotfix deploys"
+      ],
+      "correct": 0,
+      "explanation": "A circuit breaker trips open after consecutive failures, protecting both the upstream service and the agent's latency budget."
+    },
+    {
+      "stage": "post",
+      "question": "Why is monitoring HTTP 5xx rates alone insufficient for production agentic systems?",
+      "options": [
+        "Because Cloud Run never emits HTTP 5xx codes on container crashes",
+        "Because looping agents can return HTTP 200 while burning cost SLOs",
+        "Because HTTP 200 responses are excluded from Cloud Logging retention",
+        "Because Gemini endpoints only return HTTP 418 on token exhaustion"
+      ],
+      "correct": 1,
+      "explanation": "An agent can return HTTP 200 slowly after excessive retries; tracking p95 latency and cost per request catches silent degradation."
+    }
+  ]
+}

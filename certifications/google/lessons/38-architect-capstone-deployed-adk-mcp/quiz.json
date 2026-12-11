@@ -1,0 +1,78 @@
+{
+  "lesson": "38-architect-capstone-deployed-adk-mcp",
+  "title": "Architect Capstone: Deployed ADK Agent With Governed MCP",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In the capstone architecture, why is the ADK orchestrator deployed on Agent Runtime while the standalone MCP server runs on Cloud Run?",
+      "options": [
+        "Agent Runtime manages ADK sessions; Cloud Run hosts MCP",
+        "Cloud Run refuses HTTP traffic from Gemini",
+        "Agent Runtime cannot call internal HTTPS endpoints inside Google Cloud",
+        "MCP servers only execute inside browser client JavaScript tabs"
+      ],
+      "correct": 0,
+      "explanation": "Agent Runtime gives ADK native managed sessions, Memory Bank, and tracing, while Cloud Run excels at standalone containerized MCP servers."
+    },
+    {
+      "stage": "check",
+      "question": "Why is an incident agent still vulnerable if Agent Runtime enforces PAB but the downstream Cloud Run MCP server enables allow_unauthenticated?",
+      "options": [
+        "Because Cloud Trace stops recording latency spans on authenticated calls",
+        "Because public callers can invoke MCP tools directly",
+        "Because Secret Manager deletes mounted keys",
+        "Because Gemini Flash cannot parse JSON responses from private URLs"
+      ],
+      "correct": 1,
+      "explanation": "Securing only the orchestrator leaves a seam failure: anyone on the internet could invoke the unauthenticated MCP server directly."
+    },
+    {
+      "stage": "check",
+      "question": "What combination prevents indirect prompt injection in retrieved runbooks from executing an unauthorized remediation tool?",
+      "options": [
+        "Higher model temperature and unpinned Python dependencies",
+        "Disabling Data Access audit logs and removing schema limits",
+        "Model Armor on retrieved text plus deterministic callbacks and HITL",
+        "Sharing one project-owner service account across all agents"
+      ],
+      "correct": 2,
+      "explanation": "Screening retrieved content with Model Armor plus deterministic tool callbacks and payload-bound HITL approval creates true defense in depth."
+    },
+    {
+      "stage": "check",
+      "question": "Before shifting production traffic to a new capstone revision, which evaluation and rollout controls must hold?",
+      "options": [
+        "Manual smoke testing on two prompts with 100% instant cutover",
+        "Advisory CI checks with all trajectory assertions turned off",
+        "Skipping Cloud Trace propagation to save network bandwidth",
+        "100% safety invariants, trajectory evals, and canary auto-rollback"
+      ],
+      "correct": 3,
+      "explanation": "Production promotion requires 100% safety invariant pass rates, trajectory verification, and a canary split backed by automated rollback."
+    },
+    {
+      "stage": "post",
+      "question": "Which two controls ensure an enterprise can investigate and immediately halt a misbehaving capstone agent?",
+      "options": [
+        "Retention-locked audit logs and a sub-minute kill switch",
+        "Editable local log files and a manual weekly code redeploy",
+        "Unredacted console prints and anonymous public MCP endpoints",
+        "Hardcoded API keys in prompts and disabled IAM invoker checks"
+      ],
+      "correct": 0,
+      "explanation": "Retention-locked Cloud Audit Logs preserve tamper-evident evidence while a centralized kill switch halts mutations in <= 60 seconds."
+    },
+    {
+      "stage": "post",
+      "question": "How does the capstone prevent a low-privilege caller from abusing the agent to read restricted incident runbooks?",
+      "options": [
+        "By hiding restricted paragraphs with CSS inside the chat interface",
+        "By enforcing query-time ACLs and caller-agent intersection",
+        "By asking the model in prose to forget unauthorized paragraphs",
+        "By caching every tenant's private runbooks in one global prompt"
+      ],
+      "correct": 1,
+      "explanation": "Query-time ACL filtering and caller-agent permission intersection block unauthorized chunks before they ever enter model context."
+    }
+  ]
+}

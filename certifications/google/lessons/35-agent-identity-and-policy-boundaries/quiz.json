@@ -1,0 +1,78 @@
+{
+  "lesson": "35-agent-identity-and-policy-boundaries",
+  "title": "Agent Identity, IAM Least Privilege, and Policy Boundaries",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which Google Cloud control caps the maximum projects an Agent Identity can reach even if an admin accidentally grants it a role elsewhere?",
+      "options": [
+        "Principal Access Boundary (PAB) policy",
+        "Cloud CDN public edge caching",
+        "Cloud Build artifact retention",
+        "Gemini prompt temperature cap"
+      ],
+      "correct": 0,
+      "explanation": "A Principal Access Boundary defines the hard ceiling of resources a principal can access, overriding accidental allow grants outside that set."
+    },
+    {
+      "stage": "check",
+      "question": "How do you prevent a confused-deputy vulnerability when a low-privilege user asks an agent to query BigQuery?",
+      "options": [
+        "Run every query under a shared project-owner enterprise account",
+        "Enforce the intersection of caller and agent permissions",
+        "Ask the model in the prompt not to reveal restricted rows",
+        "Disable BigQuery audit logging for interactive chat requests"
+      ],
+      "correct": 1,
+      "explanation": "Intersecting caller permissions with the agent's permissions ensures the agent can never access data the calling user is not authorized to see."
+    },
+    {
+      "stage": "check",
+      "question": "Which control blocks data exfiltration from BigQuery and Cloud Storage APIs to an external Google Cloud project?",
+      "options": [
+        "A static Markdown disclaimer in README.md",
+        "A higher Cloud Run max_instances ceiling",
+        "A VPC Service Controls (VPC-SC) perimeter",
+        "An unauthenticated public Load Balancer"
+      ],
+      "correct": 2,
+      "explanation": "VPC Service Controls creates an API-level data perimeter around managed Google Cloud services to prevent unauthorized exfiltration."
+    },
+    {
+      "stage": "check",
+      "question": "Why must production agents avoid primitive IAM roles like roles/owner and roles/editor?",
+      "options": [
+        "Because primitive roles cannot invoke Gemini Flash model endpoints",
+        "Because Cloud Trace ignores primitive roles",
+        "Because Agent Registry only supports personal human Gmail accounts",
+        "Because primitive roles grant excessive blast radius"
+      ],
+      "correct": 3,
+      "explanation": "Primitive roles violate least privilege by granting broad read/write permissions across almost every resource in a project."
+    },
+    {
+      "stage": "post",
+      "question": "What is the key difference between VPC firewall rules and VPC Service Controls?",
+      "options": [
+        "Firewalls filter network packets; VPC-SC enforces API data perimeters",
+        "Firewalls encrypt BigQuery tables; VPC-SC compiles Python ADK code",
+        "Firewalls replace IAM roles; VPC-SC manages OAuth 2.0 refresh tokens",
+        "Firewalls run on Cloud Run; VPC-SC only applies to local laptops"
+      ],
+      "correct": 0,
+      "explanation": "VPC firewalls operate on VM/pod IP traffic, whereas VPC Service Controls enforces API-level perimeters across managed Google Cloud services."
+    },
+    {
+      "stage": "post",
+      "question": "Why should each enterprise agent use its own dedicated Agent Identity instead of sharing one service account?",
+      "options": [
+        "To disable Cloud Audit Logs on read-only retrieval calls",
+        "To isolate least-privilege roles and audit trails",
+        "To share OAuth tokens freely across unrelated business units",
+        "To bypass Principal Access Boundary limits during emergencies"
+      ],
+      "correct": 1,
+      "explanation": "Dedicated Agent Identities isolate blast radius per agent and let security teams attribute every API call in Cloud Audit Logs."
+    }
+  ]
+}
