@@ -21,6 +21,7 @@
       "productTier": "workspace-gemini",
       "riskTier": "low",
       "mandatoryHitl": false,
+      "evaluationGate": "Pilot cohort draft-acceptance >= 70% with zero policy incidents",
       "exitGateKpi": "70% weekly active usage and zero shadow-AI policy violations"
     },
     {
@@ -29,6 +30,8 @@
       "productTier": "gemini-enterprise",
       "riskTier": "medium",
       "mandatoryHitl": false,
+      "groundingStrategy": "ACL-aware Agent Search over governed Drive and Confluence corpora",
+      "evaluationGate": "Golden policy Q&A suite >= 92% groundedness and 100% ACL parity",
       "exitGateKpi": "92% groundedness with 100% ACL parity across Drive and Confluence"
     },
     {
@@ -37,6 +40,8 @@
       "productTier": "agent-platform",
       "riskTier": "high",
       "mandatoryHitl": true,
+      "groundingStrategy": "RAG APIs over versioned underwriting guidelines with source citations",
+      "evaluationGate": "Pinned Gemini regression suite >= 95% accuracy with continuous drift alerts",
       "exitGateKpi": "25% faster triage cycle with 100% underwriter sign-off and drift alerts"
     }
   ]
