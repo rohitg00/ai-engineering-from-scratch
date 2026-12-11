@@ -4,7 +4,7 @@
 
 **Type:** Learn
 **Languages:** Python
-**Prerequisites:** [Separate Generative AI Capabilities from Foundation Model Limits](../00-generative-ai-and-model-limits/), [Control Model Behavior with Prompt Design, Context, and Sampling](../02-prompts-and-context/)
+**Prerequisites:** [Separate Generative AI Capabilities from Foundation Model Limits](../../00-generative-ai-and-model-limits/), [Control Model Behavior with Prompt Design, Context, and Sampling](../../02-prompts-and-context/)
 **Time:** ~60 minutes
 
 ## Learning Objectives
