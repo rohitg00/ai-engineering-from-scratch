@@ -4,7 +4,7 @@
 
 **Type:** Learn
 **Languages:** Python
-**Prerequisites:** [Separate Generative AI Capabilities from Foundation Model Limits](../00-generative-ai-and-model-limits/), [Evaluate Model Outputs and Design Human-in-the-Loop Controls](../04-output-evaluation-and-human-review/)
+**Prerequisites:** [Separate Generative AI Capabilities from Foundation Model Limits](../../00-generative-ai-and-model-limits/), [Evaluate Model Outputs and Design Human-in-the-Loop Controls](../../04-output-evaluation-and-human-review/)
 **Time:** ~60 minutes
 
 ## Learning Objectives
