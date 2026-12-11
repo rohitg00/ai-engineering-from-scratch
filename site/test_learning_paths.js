@@ -279,7 +279,7 @@ test('learning paths shares the site theme preference', () => {
   assert.match(learningPathsJs, /addEventListener\('storage'/);
 });
 
-function loadCareerPage(initialHash) {
+function loadLearningPathsPage(initialHash, { beginner = false, hostname = 'aiengineeringfromscratch.com' } = {}) {
   const vm = require('node:vm');
   const listeners = { document: {}, window: {} };
   const attrs = el => ({
@@ -296,15 +296,27 @@ function loadCareerPage(initialHash) {
     querySelector: () => null,
     scrollIntoView() {},
   };
-  const location = { pathname: '/learning-paths.html', search: '', hash: initialHash };
+  const location = { hostname, pathname: '/learning-paths.html', search: '', hash: initialHash };
   const history = { state: null, length: 1, calls: [], replaceState(state, title, url) { this.calls.push(url); location.hash = url.includes('#') ? url.slice(url.indexOf('#')) : ''; } };
-  const documentElement = { attributes: {} };
-  Object.assign(documentElement, attrs(documentElement));
+  function createElement(tag) {
+    const node = { tag, attributes: {}, children: [], appendChild(child) { this.children.push(child); } };
+    return Object.assign(node, attrs(node));
+  }
+  const documentElement = createElement('html');
+  const beginnerBody = createElement('div');
+  beginnerBody.setAttribute('data-door-render', 'new');
   const document = {
     documentElement,
+    createElement,
+    createTextNode: text => text,
     addEventListener: (type, fn) => { listeners.document[type] = fn; },
     getElementById: id => (id === guide.id ? guide : null),
-    querySelectorAll: selector => (selector === 'details.career-guide' ? [guide] : []),
+    querySelector: () => null,
+    querySelectorAll: selector => {
+      if (selector === 'details.career-guide') return [guide];
+      if (selector === '[data-door-render]' && beginner) return [beginnerBody];
+      return [];
+    },
   };
   const window = {
     location,
@@ -313,13 +325,19 @@ function loadCareerPage(initialHash) {
     requestAnimationFrame: () => 0,
     addEventListener: (type, fn) => { listeners.window[type] = fn; },
   };
-  vm.runInContext(learningPathsJs, vm.createContext({ window, document, localStorage: { getItem: () => null, setItem() {} } }));
+  const context = vm.createContext({ window, document, localStorage: { getItem: () => null, setItem() {} } });
+  if (beginner) {
+    for (const file of ['progress.js', 'start-guide.js']) {
+      vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
+    }
+  }
+  vm.runInContext(learningPathsJs, context);
   listeners.document.DOMContentLoaded();
-  return { guide, location, history, documentElement };
+  return { guide, location, history, documentElement, beginnerBody };
 }
 
 test('opening and closing a career guide keeps the hash in step without new history entries', () => {
-  const page = loadCareerPage('');
+  const page = loadLearningPathsPage('');
   page.guide.open = true;
   page.guide.listeners.toggle();
   assert.equal(page.location.hash, '#career-route-ai-data-engineer');
@@ -331,7 +349,7 @@ test('opening and closing a career guide keeps the hash in step without new hist
 });
 
 test('closing a guide that is not the current hash leaves the hash alone', () => {
-  const page = loadCareerPage('#overview');
+  const page = loadLearningPathsPage('#overview');
   page.guide.open = false;
   page.guide.listeners.toggle();
   assert.equal(page.location.hash, '#overview');
@@ -339,7 +357,7 @@ test('closing a guide that is not the current hash leaves the hash alone', () =>
 });
 
 test('a career route hash opens the builder door and the guide without saving the level', () => {
-  const page = loadCareerPage('#career-route-ai-data-engineer');
+  const page = loadLearningPathsPage('#career-route-ai-data-engineer');
   assert.equal(page.documentElement.getAttribute('data-lp-door'), 'builder');
   assert.equal(page.documentElement.getAttribute('data-lp-js'), '');
   assert.equal(page.guide.open, true);
@@ -369,10 +387,22 @@ test('door choice is applied before first paint and persisted through the shared
   assert.match(learningPathsJs, /showDoor\(null, true\)/);
   assert.match(learningPathsJs, /Start\.setGoal\(goal\.id\)/);
   assert.match(learningPathsJs, /var keyboard = event\.detail === 0;/);
-  assert.match(learningPathsJs, /lessonHref\(first\.path\) \+ '&playground=1'/);
   const head = learningPaths.slice(0, learningPaths.indexOf('</head>'));
   assert.ok(head.indexOf('start-guide.js') < head.indexOf('learning-paths.js'), 'start guide loads before the page script');
   assert.doesNotMatch(head, /learning-paths\.js[^"]*" (?:defer|async)/);
+});
+
+test('the first beginner lesson links to Playground on the hosted site and in local preview', () => {
+  for (const [hostname, expected] of [
+    ['aiengineeringfromscratch.com', '/learn/ml-fundamentals/what-is-machine-learning?playground=1'],
+    ['localhost', 'lesson?path=phases%2F02-ml-fundamentals%2F01-what-is-machine-learning&playground=1'],
+  ]) {
+    const { beginnerBody } = loadLearningPathsPage('#door-new', { beginner: true, hostname });
+    const firstLesson = beginnerBody.children.find(node => node.className === 'lp-first');
+    const link = firstLesson.children.find(node => node.tag === 'a');
+    assert.equal(link.children[0].textContent, 'Run your first lesson');
+    assert.equal(link.getAttribute('href'), expected);
+  }
 });
 
 test('builder door holds goals, the placement mount, and the career routes', () => {

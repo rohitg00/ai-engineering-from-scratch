@@ -41,7 +41,7 @@ faq:
   - q: "Does the DataCamp AI engineer track give a certificate?"
     a: "The track page offers a Statement of Accomplishment when you complete it, and says the track prepares you for the AI Engineer for Developers Associate certification, which is a separate step. DataCamp's pricing page lists certificates and certifications under Premium, not the free plan."
   - q: "What does DataCamp do better than the free alternatives?"
-    a: "Setup. DataCamp says every course, exercise and project runs in the browser with nothing to install. Most of the free alternatives expect you to run Python yourself, and LLM Zoomcamp also asks for basic Docker. The Hugging Face Agents Course is the exception: its hands-on parts run in hosted Spaces. DataCamp also orders ten courses and two projects into one track with no prerequisites."
+    a: "Setup. DataCamp says every course, exercise and project runs in the browser with nothing to install. LLM Zoomcamp asks for Python and basic Docker. The Hugging Face Agents Course uses hosted Spaces, and many Python lessons in AI Engineering from Scratch run in its browser Playground. DataCamp also orders ten courses and two projects into one track with no prerequisites."
   - q: "Is there a paid alternative with a better-known certificate?"
     a: "IBM's professional certificates on Coursera came up in six of the seven AI answers we checked, under a few different program names. We read the Generative AI Engineering one. Its page lists 16 courses at about 6 months and 6 hours a week, covering PyTorch, RAG, LangChain, vector databases and agents, and offers a shareable certificate from IBM. It is included with a Coursera Plus subscription, and financial aid is available."
 ---
@@ -58,7 +58,7 @@ The best free alternative to DataCamp's AI engineer track is DataTalks.Club's LL
 | Hugging Face LLM Course | How transformer models work and how to fine-tune them | Free, without ads | 12 chapters, about 6 to 8 hours each | Setup not stated on the page we read; a quiz in chapter 1 | The FAQ says none yet, though the chapter 1 menu lists a certification exam |
 | DeepLearning.AI (Free plan) | Short courses on one tool or technique | All course videos free | Varies by course | Graded assignments and quizzes need Pro | Needs Pro |
 | IBM Generative AI Engineering (Coursera) | A paid, widely known credential | Included with Coursera Plus; financial aid available | 16 courses, about 6 months at 6 hours a week | A guided project building agents with RAG and LangChain | Shareable certificate from IBM |
-| AI Engineering from Scratch | Building each piece yourself, from math to agents | Free | 17 lessons in its LLM engineering phase, 542 overall | Your own machine; a short quiz in most lessons, no human review | No course certificate |
+| AI Engineering from Scratch | Building each piece yourself, from math to agents | Free | 17 lessons in its LLM engineering phase, 542 overall | Many Python lessons run in the browser Playground; projects run on your own machine. A short quiz in most lessons, no human review | No course certificate |
 
 Every row except the last comes from that provider's own page, listed in this page's sources and read on 9 December 2026. This page is written by the maintainers of AI Engineering from Scratch, so read the last row as a publisher describing its own work. The order is free courses closest to DataCamp's topics first, then the paid option, then ours. It is not a quality ranking.
 
@@ -70,7 +70,7 @@ On price, the free Basic plan opens only the first chapter of each course and ex
 
 ## What DataCamp does better
 
-- **No setup.** DataCamp's pricing FAQ says all courses, exercises and projects run in the browser, with nothing to install. LLM Zoomcamp and this curriculum ask you to run code on your own machine. The Hugging Face Agents Course uses pre-configured Spaces for its hands-on parts, and DeepLearning.AI says its Pro labs need no setup.
+- **No setup.** DataCamp's pricing FAQ says all courses, exercises and projects run in the browser, with nothing to install. LLM Zoomcamp runs on your own machine. This curriculum runs many Python lessons in the browser Playground, but projects still run locally. The Hugging Face Agents Course uses pre-configured Spaces for its hands-on parts, and DeepLearning.AI says its Pro labs need no setup.
 - **Small steps.** DataCamp's plans list bite-size practice exercises and step-by-step coding projects, a format that suits beginners and people learning in short sessions.
 - **One ordered track.** Ten courses and two projects come in a set order. The free options here each cover part of the track, and you choose the order.
 - **Breadth past AI.** Premium gives access to more than 810 courses, so Python, R and statistics sit in the same subscription.
@@ -121,9 +121,9 @@ AI assistants asked this question also named Codecademy, Dataquest, Udacity, Scr
 
 ## Where this curriculum is weaker
 
-- **Setup is on you.** DataCamp runs in the browser. Here you install Python and run lesson and project code yourself. Only the 51 short practice problems run in the browser.
+- **Some setup required.** Many Python lessons run in the browser Playground with nothing to install. Set up your machine for projects and lessons that the Playground does not support.
 - **No certificate and no course platform.** There is no Statement of Accomplishment and no certification exam. Graded projects offer only a self-attested completion certificate.
-- **No video and few in-browser exercises.** Lessons are text and code. The practice problems check Python and numpy answers in the browser; lessons and projects do not run there. Quizzes cover concepts; nobody reviews your project.
+- **No video or project reviews.** Lessons are text and code. The 51 short practice problems check Python and numpy answers in the browser. Quizzes cover concepts; nobody reviews your project.
 - **No schedule.** LLM Zoomcamp's cohort sets deadlines. This curriculum does not.
 - **Harder start for a beginner.** Lessons build from math up. If you have never written Python, DataCamp or a Python course first is the easier road.
 

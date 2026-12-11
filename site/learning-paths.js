@@ -263,7 +263,7 @@
       ]);
     }));
     body.appendChild(el('div', { className: 'lp-first' }, [
-      el('a', { className: 'lp-primary', href: lessonHref(first.path) + '&playground=1' }, [
+      el('a', { className: 'lp-primary', href: Start.lessonUrl(first.path, { playground: '1' }) }, [
         el('span', { className: 'lp-primary-label', text: 'Run your first lesson' }),
         el('strong', { text: first.title })
       ]),
