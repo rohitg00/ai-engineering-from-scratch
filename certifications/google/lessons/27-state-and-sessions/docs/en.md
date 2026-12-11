@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [Custom Agent Development With ADK and Model Selection](../26-adk-agent-development/)
+**Prerequisites:** [Custom Agent Development With ADK and Model Selection](../../26-adk-agent-development/docs/en.md)
 **Time:** ~125 minutes
 
 ## Learning Objectives

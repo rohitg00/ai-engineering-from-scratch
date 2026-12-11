@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [MCP Tool Contracts, Schemas, and Progressive Discovery](../25-mcp-tool-contracts/)
+**Prerequisites:** [MCP Tool Contracts, Schemas, and Progressive Discovery](../../25-mcp-tool-contracts/docs/en.md)
 **Time:** ~130 minutes
 
 ## Learning Objectives

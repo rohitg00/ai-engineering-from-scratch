@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [Custom Agent Development With ADK and Model Selection](../26-adk-agent-development/), [Sessions, Memory Bank, and Context Management](../27-state-and-sessions/)
+**Prerequisites:** [Custom Agent Development With ADK and Model Selection](../../26-adk-agent-development/docs/en.md), [Sessions, Memory Bank, and Context Management](../../27-state-and-sessions/docs/en.md)
 **Time:** ~120 minutes
 
 ## Learning Objectives

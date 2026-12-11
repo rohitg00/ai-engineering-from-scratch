@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [Deploying Agents on Agent Runtime](../30-agent-runtime-deployment/)
+**Prerequisites:** [Deploying Agents on Agent Runtime](../../30-agent-runtime-deployment/docs/en.md)
 **Time:** ~120 minutes
 
 ## Learning Objectives

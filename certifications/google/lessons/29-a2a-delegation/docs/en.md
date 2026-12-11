@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [MCP Tool Contracts, Schemas, and Progressive Discovery](../25-mcp-tool-contracts/), [Custom Agent Development With ADK and Model Selection](../26-adk-agent-development/)
+**Prerequisites:** [MCP Tool Contracts, Schemas, and Progressive Discovery](../../25-mcp-tool-contracts/docs/en.md), [Custom Agent Development With ADK and Model Selection](../../26-adk-agent-development/docs/en.md)
 **Time:** ~125 minutes
 
 ## Learning Objectives

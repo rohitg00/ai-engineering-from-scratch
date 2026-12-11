@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [Sessions, Memory Bank, and Context Management](../27-state-and-sessions/)
+**Prerequisites:** [Sessions, Memory Bank, and Context Management](../../27-state-and-sessions/docs/en.md)
 **Time:** ~120 minutes
 
 ## Learning Objectives
