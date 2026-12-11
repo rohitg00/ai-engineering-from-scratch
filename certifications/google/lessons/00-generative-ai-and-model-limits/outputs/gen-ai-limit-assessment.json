@@ -1,0 +1,94 @@
+{
+  "verifiedOn": "2026-12-11",
+  "organization": "Northwind Retail Operations",
+  "workloads": [
+    {
+      "id": "hr-policy-assistant",
+      "name": "Internal HR Policy Q&A Assistant",
+      "category": "discover",
+      "mlApproach": "generative-ai",
+      "landscapeLayer": "applications",
+      "dataProfile": {
+        "structure": "unstructured",
+        "labeling": "unlabeled",
+        "qualityScores": {
+          "completeness": 4,
+          "consistency": 4,
+          "relevance": 5,
+          "availability": 4,
+          "cost": 4,
+          "format": 4
+        }
+      },
+      "identifiedLimits": [
+        {
+          "limit": "knowledge-cutoff",
+          "mitigation": "grounding-rag",
+          "owner": "HR Knowledge Manager"
+        },
+        {
+          "limit": "hallucination",
+          "mitigation": "human-in-the-loop",
+          "owner": "HR Compliance Lead"
+        }
+      ]
+    },
+    {
+      "id": "quarterly-inventory-forecast",
+      "name": "Quarterly Warehouse Inventory Forecasting",
+      "category": "automate",
+      "mlApproach": "supervised-ml",
+      "landscapeLayer": "platforms",
+      "dataProfile": {
+        "structure": "structured",
+        "labeling": "labeled",
+        "qualityScores": {
+          "completeness": 5,
+          "consistency": 4,
+          "relevance": 5,
+          "availability": 5,
+          "cost": 4,
+          "format": 5
+        }
+      },
+      "identifiedLimits": [
+        {
+          "limit": "data-dependency",
+          "mitigation": "drift-monitoring",
+          "owner": "Supply Chain Analytics Lead"
+        }
+      ]
+    },
+    {
+      "id": "product-launch-emails",
+      "name": "Product Launch Email Drafting",
+      "category": "create",
+      "mlApproach": "generative-ai",
+      "landscapeLayer": "applications",
+      "dataProfile": {
+        "structure": "unstructured",
+        "labeling": "unlabeled",
+        "qualityScores": {
+          "completeness": 4,
+          "consistency": 4,
+          "relevance": 4,
+          "availability": 5,
+          "cost": 5,
+          "format": 4
+        }
+      },
+      "identifiedLimits": [
+        {
+          "limit": "bias-fairness",
+          "mitigation": "human-in-the-loop",
+          "owner": "Brand Marketing Manager"
+        },
+        {
+          "limit": "edge-cases",
+          "mitigation": "prompt-engineering",
+          "owner": "Marketing Operations Lead"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,25 @@
 {
   "version": 1,
-  "lessons": {}
+  "lessons": {
+    "certifications/google/lessons/00-generative-ai-and-model-limits": [],
+    "certifications/google/lessons/01-gemini-models-and-model-selection": [
+      "certifications/google/lessons/00-generative-ai-and-model-limits"
+    ],
+    "certifications/google/lessons/02-prompts-and-context": [
+      "certifications/google/lessons/00-generative-ai-and-model-limits",
+      "certifications/google/lessons/01-gemini-models-and-model-selection"
+    ],
+    "certifications/google/lessons/03-grounding-and-retrieval": [
+      "certifications/google/lessons/00-generative-ai-and-model-limits",
+      "certifications/google/lessons/02-prompts-and-context"
+    ],
+    "certifications/google/lessons/04-output-evaluation-and-human-review": [
+      "certifications/google/lessons/02-prompts-and-context",
+      "certifications/google/lessons/03-grounding-and-retrieval"
+    ],
+    "certifications/google/lessons/05-responsible-ai-and-data-governance": [
+      "certifications/google/lessons/00-generative-ai-and-model-limits",
+      "certifications/google/lessons/04-output-evaluation-and-human-review"
+    ]
+  }
 }
