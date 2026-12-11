@@ -164,7 +164,7 @@
         ['impact', config.impact.label, 0, 100, 1],
         ['cut', config.thresholdLabel, 20, 80, 1]
       ], [el('div', { class: 'cf-lanes' }, lanes)], function (svg, out) {
-        var value = Math.round(state.signal * config.signalWeight + state.impact * (1 - config.signalWeight));
+        var value = Math.round(state.signal * config.signalWeight + state.impact * (1 - config.signalWeight) + 1e-9);
         var band = state.cut + config.escalationBand;
         var top = Math.min(99, band);
         var index = value < state.cut ? 0 : value < top ? 1 : 2;
@@ -244,7 +244,7 @@
       signal: { label: 'Drift / uncertainty', defaultValue: 45 },
       impact: { label: 'Decision impact', defaultValue: 65 },
       signalWeight: 0.3,
-      cut: 35,
+      cut: 30,
       escalationBand: 30,
       thresholdLabel: 'Audit threshold',
       scoreLabel: 'oversight score',
