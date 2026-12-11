@@ -27,8 +27,9 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
    - Load the ordered 25-lesson route from `certifications/google/tracks/google-paa.json`
      and honor `certifications/google/prerequisites.json`.
    - Teach one lesson at a time: read `docs/en.md`, run its `code/main.py` and unit
-     tests, require a learner-owned artifact under `learning-artifacts/`, and grade
-     `quiz.json` without revealing answers beforehand.
+     tests, require a learner-owned artifact under `learning-artifacts/`, grade
+     `quiz.json` without revealing answers beforehand, and record the completed
+     lesson, artifact path, and quiz score in `GOOGLE-CERTIFICATION.md`.
    - Administer the timed `google-paa-diagnostic`, `google-paa-mock-01`, and
      `google-paa-mock-02` assessments from `certifications/google/assessments/google-paa/`,
      route missed objectives back to their referenced lessons, and record progress in
