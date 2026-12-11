@@ -43,13 +43,13 @@ def validate_blueprint(record: dict[str, Any]) -> list[str]:
         for w in waves:
             wid = w.get("id", "wave")
             tier = w.get("productTier")
-            if tier not in VALID_PRODUCT_TIERS:
+            if not isinstance(tier, str) or tier not in VALID_PRODUCT_TIERS:
                 errors.append(f"{wid}: productTier must be one of {sorted(VALID_PRODUCT_TIERS)}")
             if not str(w.get("exitGateKpi", "")).strip():
                 errors.append(f"{wid}: exitGateKpi is required")
             if not str(w.get("evaluationGate", "")).strip():
                 errors.append(f"{wid}: evaluationGate is required")
-            if tier in GROUNDED_TIERS and not str(w.get("groundingStrategy", "")).strip():
+            if isinstance(tier, str) and tier in GROUNDED_TIERS and not str(w.get("groundingStrategy", "")).strip():
                 errors.append(f"{wid}: groundingStrategy is required for {tier}")
             if w.get("riskTier") == "high" and not w.get("mandatoryHitl"):
                 errors.append(f"{wid}: high-risk wave requires mandatoryHitl=true")
