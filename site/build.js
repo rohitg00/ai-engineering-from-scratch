@@ -2380,7 +2380,11 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
     phases: phases.length,
     updated: Object.values(seoManifests.lessonManifest.lessons).map(entry => entry.dateModified || '').sort().pop() || '',
   });
-  syncCourseFacts(facts);
+  syncCourseFacts({
+    ...facts,
+    'glossary-terms': String(glossaryTerms.length),
+    'glossary-categories': String(new Set(glossaryTerms.map(term => term.category)).size),
+  });
   writeSponsorsPage();
   writeLandscape();
   syncCertificationStats(certifications);
@@ -2780,7 +2784,7 @@ function syncReadme(lessons) {
 
 // ─── Keep marketing counts in sync (single source of truth = this build) ──
 function syncCourseFacts(facts, siteDir = __dirname) {
-  for (const name of ['index.html', 'about.html', 'catalog.html']) {
+  for (const name of ['index.html', 'about.html', 'catalog.html', 'glossary.html']) {
     const file = path.join(siteDir, name);
     if (!fs.existsSync(file)) continue;
     const before = fs.readFileSync(file, 'utf8');

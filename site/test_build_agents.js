@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { withDiscovery } = require('./build-agents');
+const { pageMarkdown, withDiscovery } = require('./build-agents');
 
 const HEADING = '## API and MCP';
 const source = [
@@ -18,6 +18,18 @@ const source = [
 
 const lines = (text) => text.split('\n');
 const count = (text, line) => lines(text).filter((value) => value === line).length;
+
+test('reference Markdown keeps one title, the worked example and canonical lesson links', () => {
+  const lessons = new Map([['phases/01-math/02-vectors', '/learn/math/vectors']]);
+  const html = '<title>Course reference</title><main><h1>Reference</h1><details><summary>Where to start</summary>'
+    + '<p>Score two documents.</p></details><a href="lesson?path=phases%2F01-math%2F02-vectors">Vectors</a></main>';
+  for (const filename of ['catalog.html', 'glossary.html']) {
+    const markdown = pageMarkdown(html, filename, lessons);
+    assert.deepEqual(lines(markdown).filter(line => line.startsWith('# ')), ['# Course reference']);
+    assert.match(markdown, /Score two documents\./);
+    if (filename === 'catalog.html') assert.ok(markdown.includes('[Vectors](https://aiengineeringfromscratch.com/learn/math/vectors)'));
+  }
+});
 
 test('the discovery section follows the summary and precedes the first file list', () => {
   const out = withDiscovery(source);

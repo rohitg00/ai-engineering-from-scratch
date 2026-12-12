@@ -296,7 +296,19 @@ test('every real comparison and guide builds into a complete page', () => {
       assert.ok(compare.visibleText(mainOf(index.html)).includes(page.entry.data.description), page.href);
       assert.ok(built.files.has(`agent-pages${page.href}.md`), page.href);
     }
-    assert.ok(built.files.has(`agent-pages${kind.base}/index.md`));
+    const markdown = built.files.get(`agent-pages${kind.base}/index.md`);
+    assert.ok(markdown, kind.base);
+    for (const [id, label, example] of kind.picks) {
+      const href = `${kind.base}/${id}`;
+      assert.ok(members.some(page => page.href === href), href);
+      assert.ok(compare.visibleText(mainOf(index.html)).includes(label), label);
+      assert.ok(compare.visibleText(mainOf(index.html)).includes(example), example);
+      assert.ok(markdown.includes(`[${label}](${ORIGIN}${href}) · ${example}`), href);
+    }
+    for (const group of kind.groups) {
+      assert.ok(index.html.includes(`href="${kind.base}#${group.id}"`), group.id);
+      assert.ok(index.html.includes(`id="${group.id}"`), group.id);
+    }
   }
   const comparisons = entries.filter(page => page.type === 'comparison');
   const courses = comparisons.filter(page => page.entry.data.group === 'courses');
@@ -438,6 +450,29 @@ test('routes serve the new pages without colliding with existing ones', async t 
   const guides = await fetch(`${base}/guides`, { redirect: 'manual' });
   assert.equal(guides.status, 308);
   assert.equal(guides.headers.get('location'), '/blogs');
+});
+
+test('the worked search, classification and agent examples print the published results', { skip: spawnSync('python3', ['--version']).status !== 0 }, () => {
+  const examples = {
+    'bm25-vs-vector-search': 2,
+    'cosine-similarity-vs-dot-product': 2,
+    'precision-vs-recall': 2,
+    'guides/how-to-build-a-rag-pipeline': 1,
+    'guides/how-to-chunk-documents-for-rag': 1,
+    'guides/how-to-evaluate-rag': 1,
+    'guides/how-to-choose-a-classification-threshold': 1,
+    'guides/how-to-test-an-ai-agent': 1,
+  };
+  for (const [slug, count] of Object.entries(examples)) {
+    const source = fs.readFileSync(path.join(ROOT, 'compare', `${slug}.md`), 'utf8');
+    const pairs = Array.from(source.matchAll(/```python\n([^`]+)```\n\n```text\n([^`]+)```/g));
+    assert.equal(pairs.length, count, slug);
+    for (const [, program, output] of pairs) {
+      const result = spawnSync('python3', ['-I', '-c', program], { encoding: 'utf8', timeout: 5000 });
+      assert.equal(result.status, 0, `${slug} ${result.stderr}`);
+      assert.equal(result.stdout, output, slug);
+    }
+  }
 });
 
 test('the calculator examples print what their pages show, report tool errors and keep precision', { skip: spawnSync('python3', ['--version']).status !== 0 }, () => {
