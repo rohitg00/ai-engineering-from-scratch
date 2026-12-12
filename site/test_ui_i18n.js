@@ -69,6 +69,16 @@ test('a {n} key translates the same text with any count and keeps the count', ()
   assert.ok(KEYS.includes('Every lesson across all {n} phases. Search, filter, sort.'));
 });
 
+test('the gradient slider announces the current step and decimal loss in the selected language', () => {
+  const key = 'Step {n1} of {n2}, loss {n3}';
+  assert.ok(i18n.ATTRS.includes('aria-valuetext'));
+  assert.ok(KEYS.includes(key) && KEYS.includes('Gradient descent step'));
+  const dict = { [key]: 'Pérdida {n3}, paso {n1} de {n2}' };
+  assert.equal(i18n.translateText('Step 4 of 10, loss 1.803', dict), 'Pérdida 1.803, paso 4 de 10');
+  assert.equal(i18n.translateText('Step 0 of 10, loss 0.000', dict), 'Pérdida 0.000, paso 0 de 10');
+  assert.equal(i18n.translateText('Step 10 of 10, loss 0.004', {}), 'Step 10 of 10, loss 0.004');
+});
+
 test('translateText swaps only the trimmed core and keeps surrounding whitespace', () => {
   const dict = { Contents: '目录', 'On this page': '本页内容' };
   assert.equal(i18n.translateText('\n  Contents\n', dict), '\n  目录\n');

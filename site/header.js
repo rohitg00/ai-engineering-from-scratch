@@ -10,7 +10,7 @@
   var CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
   var NARROW_HEADER_QUERY = '(max-width: 820px)';
   var NARRATION_VERSION = '20260829a';
-  var UI_I18N_VERSION = '20261010a';
+  var UI_I18N_VERSION = '20261212a';
   var STAR_NUDGE_VERSION = '20261013a';
   var THEME_MENU_VERSION = '20261029a';
   var COMPACT_HEADER_QUERY = '(max-width: 1180px)';
@@ -641,27 +641,38 @@
 
   function setupBanner() {
     var header = document.querySelector('.site-header');
-    if (!header || !header.parentNode || document.documentElement.hasAttribute('data-poster') || document.querySelector('.site-banner') || bannerDismissed()) return;
-
     var root = document.documentElement;
-    var banner = document.createElement('aside');
-    banner.className = 'site-banner';
-    banner.setAttribute('aria-label', 'Announcement');
+    var banner = document.querySelector('.site-banner');
+    if (!header || !header.parentNode || (banner && !banner.hasAttribute('data-announcement'))) return;
+    if (root.hasAttribute('data-poster') || bannerDismissed()) {
+      if (banner) banner.remove();
+      return;
+    }
+    if (!banner) {
+      banner = document.createElement('aside');
+      banner.className = 'site-banner';
+      banner.setAttribute('aria-label', 'Announcement');
+      header.parentNode.insertBefore(banner, header);
+    }
+    banner.removeAttribute('data-announcement');
     banner.innerHTML = BANNER_HTML;
     adaptRouteTree(banner);
-    header.parentNode.insertBefore(banner, header);
     root.classList.add('has-site-banner');
 
     var height = 0;
     var frame = 0;
+    var previousOffset = -1;
 
     function syncOffset() {
       frame = 0;
       var offset = Math.max(0, height - (window.pageYOffset || root.scrollTop || 0));
+      if (offset === previousOffset) return;
+      previousOffset = offset;
       root.style.setProperty('--site-banner-offset', offset + 'px');
     }
 
     function requestSync() {
+      if (previousOffset === 0 && window.pageYOffset >= height) return;
       if (!frame) frame = window.requestAnimationFrame(syncOffset);
     }
 
