@@ -35,7 +35,8 @@
   }
 
   function lessonDestination(lessonPath, query) {
-    var lessonUrl = typeof window !== 'undefined' && window.AIFSLessonUrl || require('./progress.js').lessonUrl;
+    var lessonUrl = typeof window === 'undefined' ? require('./progress.js').lessonUrl : window.AIFSLessonUrl;
+    if (!lessonUrl) return 'lesson.html?' + new URLSearchParams(Object.assign({ path: lessonPath }, query));
     return lessonUrl(lessonPath, query);
   }
 
@@ -405,7 +406,7 @@
             '<line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
           '</svg>' +
           '<input class="cp-input" id="cpInput" type="search"' +
-          ' placeholder="Search paths, lessons, and glossary…"' +
+          ' placeholder="Search the course…"' +
           ' autocomplete="off" autocorrect="off"' +
           ' autocapitalize="off" spellcheck="false"' +
           ' role="combobox" aria-label="Search" aria-autocomplete="list"' +
@@ -527,7 +528,7 @@
   }
 
   // ── Render results ───────────────────────────────────────────────────
-  function renderResults(results, keepActive) {
+  function renderResults(results, keepActive, finished) {
     var list = _listEl();
     if (!list) return;
     var previous = keepActive && _activeIdx >= 0 ? list.querySelectorAll('.cp-item')[_activeIdx] : null;
@@ -536,35 +537,21 @@
     var query = (_inputEl() ? _inputEl().value : '').trim();
 
     if (!query) {
-      var inventory = buildIndex();
-      var lessonCount = inventory.filter(function (item) { return item.kind === 'lesson'; }).length;
-      var certificationLessonCount = inventory.filter(function (item) { return item.kind === 'certification-lesson'; }).length;
-      var learningPathCount = inventory.filter(function (item) { return item.kind === 'learning-path'; }).length;
-      var artifactCount = inventory.filter(function (item) { return item.kind === 'artifact'; }).length;
-      var glossaryCount = inventory.filter(function (item) { return item.kind === 'glossary'; }).length;
-      var inventoryParts = [countLabel(lessonCount, 'lesson', 'lessons')];
-      if (learningPathCount) {
-        inventoryParts.push(countLabel(learningPathCount, 'focused learning path', 'focused learning paths'));
-      }
-      if (certificationLessonCount) {
-        inventoryParts.push(countLabel(certificationLessonCount, 'certification lesson', 'certification lessons'));
-      }
-      inventoryParts.push(countLabel(artifactCount, 'output', 'outputs'));
-      inventoryParts.push(countLabel(glossaryCount, 'glossary term', 'glossary terms'));
-      list.innerHTML =
-        '<li class="cp-empty" role="option" aria-disabled="true">' +
-        'Search ' + inventoryParts.slice(0, -1).join(', ') + ', and ' +
-        inventoryParts[inventoryParts.length - 1] +
-        '</li>';
-      _activeIdx = -1;
-      _clearActiveDescendant();
-      return;
+      results = [
+        { name: 'Explore the lesson catalog', url: 'catalog.html', pageType: 'Learn' },
+        { name: 'Choose a learning path', url: 'learning-paths.html', pageType: 'Plan' },
+        { name: 'Solve a Python problem', url: '/practice', pageType: 'Practice' },
+        { name: 'Build a project', url: 'projects.html', pageType: 'Build' },
+        { name: 'Prepare for an interview', url: '/interviews', pageType: 'Review' },
+        { name: 'Find a glossary term', url: 'glossary.html', pageType: 'Reference' },
+        { name: 'Open my highlights', url: 'highlights.html', pageType: 'Saved' }
+      ].map(function (item) { return Object.assign({ kind: 'page' }, item); });
     }
 
     if (results.length === 0) {
       list.innerHTML =
         '<li class="cp-empty" role="option" aria-disabled="true">' +
-        'No results for <em>' + escHtml(query) + '</em>' +
+        (finished ? 'No results for <em>' + escHtml(query) + '</em>' : 'Searching the course…') +
         '</li>';
       _activeIdx = -1;
       _clearActiveDescendant();
@@ -774,7 +761,10 @@
   function searchPages(query) {
     _pageQuery = query;
     if (!query.trim()) return;
-    function isCurrent() { return _pageQuery === query; }
+    function isCurrent() { return _pageQuery === query && _isOpen; }
+    function finishEmptySearch() {
+      if (isCurrent() && !_listEl().querySelector('.cp-item')) renderResults([], false, true);
+    }
     loadPagefind().then(function (pagefind) {
       if (!pagefind || !isCurrent()) return null;
       return pagefind.debouncedSearch(query, {}, 160);
@@ -785,9 +775,10 @@
         return { local: local, pages: pages };
       });
     }).then(function (merged) {
-      if (!merged || !merged.pages.length || !isCurrent() || !_isOpen) return;
+      if (!isCurrent()) return;
+      if (!merged || !merged.pages.length) return finishEmptySearch();
       renderResults(mergePages(merged.local, merged.pages, PAGE_RESULTS), true);
-    }).catch(function () {});
+    }).catch(finishEmptySearch);
   }
 
   // ── Event handlers ───────────────────────────────────────────────────
@@ -814,7 +805,7 @@
       case 'ArrowUp':
         e.preventDefault();
         if (!count) return;
-        _activeIdx = (_activeIdx - 1 + count) % count;
+        _activeIdx = _activeIdx < 0 ? count - 1 : (_activeIdx - 1 + count) % count;
         _updateActive(items);
         break;
 

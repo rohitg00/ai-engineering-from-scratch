@@ -219,3 +219,20 @@ test('the leftover id from an old project link leaves the address bar and the re
   assert.match(other.nodes.pjProjectHero.innerHTML, /<h1>Mini RAG<\/h1>/);
   assert.match(other.nodes.pjStage.innerHTML, /<h2 id="pjStageTitle">Search<\/h2>/);
 });
+
+test('the project preview links to stages and search works within a role', () => {
+  const { nodes } = page('catalog', '?role=builder');
+  assert.match(nodes.pjPreview.innerHTML, /href="\/projects\/mini-rag\?stage=ingest"/);
+  nodes.pjSearch.value = '  RAG ';
+  nodes.pjSearch.fire('input');
+  assert.match(nodes.pjLadder.innerHTML, /Mini RAG/);
+  assert.equal(nodes.pjCount.textContent, '1 project');
+  nodes.pjSearch.value = 'later';
+  nodes.pjSearch.fire('input');
+  assert.equal(nodes.pjCount.textContent, '0 projects');
+  assert.match(nodes.pjLadder.innerHTML, /No matches/);
+  nodes.pjSearch.value = '';
+  nodes.pjSearch.fire('input');
+  assert.match(nodes.pjLadder.innerHTML, /Mini RAG/);
+  assert.doesNotMatch(nodes.pjLadder.innerHTML, /is-planned/);
+});

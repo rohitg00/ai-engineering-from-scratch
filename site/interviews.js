@@ -32,8 +32,17 @@
     var rows = Array.prototype.slice.call(page.querySelectorAll('[data-item]'));
     var cards = Array.prototype.slice.call(page.querySelectorAll('[data-card]'));
     var groups = Array.prototype.slice.call(page.querySelectorAll('[data-group-section]'));
+    var rowsByCard = Object.create(null);
+    rows.forEach(function (row) {
+      var id = row.getAttribute('data-card-id');
+      if (!rowsByCard[id]) rowsByCard[id] = [];
+      rowsByCard[id].push(row);
+    });
     var count = page.querySelector('[data-count]');
     var empty = page.querySelector('[data-empty]');
+    var roleLabel = form.querySelector('.iv-roles summary');
+    var list = page.querySelector('.iv-all');
+    var directory = page.querySelector('[data-groups]');
     var params = new URLSearchParams(location.search);
 
     ['q', 'level', 'role'].forEach(function (name) {
@@ -55,6 +64,10 @@
       var q = value('q');
       var level = value('level');
       var role = value('role');
+      if (roleLabel) {
+        var selected = form.querySelector('[name="role"]:checked');
+        roleLabel.textContent = role && selected ? selected.parentElement.textContent.trim() : 'Choose a role';
+      }
       var shown = 0;
       rows.forEach(function (row) {
         var ok = (!q || row.getAttribute('data-search').indexOf(q) >= 0)
@@ -65,7 +78,7 @@
       });
       cards.forEach(function (card) {
         var id = card.getAttribute('data-card');
-        var own = rows.filter(function (row) { return row.getAttribute('data-card-id') === id; });
+        var own = rowsByCard[id] || [];
         var shownRows = own.filter(function (row) { return !row.hidden; }).length;
         card.hidden = !cardVisible({ search: card.getAttribute('data-search'), roles: card.getAttribute('data-roles') }, { q: q, level: level, role: role }, shownRows, own.length);
       });
@@ -77,6 +90,12 @@
         count.textContent = shown + (shown === 1 ? ' item' : ' items') + (cards.length ? ' in ' + cardsShown + (cardsShown === 1 ? ' card' : ' cards') : '');
       }
       if (empty) empty.hidden = shown > 0;
+      if (list && directory) {
+        var filtered = Boolean(q || level || role);
+        if (filtered && directory.nextElementSibling === list) directory.before(list);
+        if (!filtered && list.nextElementSibling === directory) directory.after(list);
+        list.querySelector('h2').textContent = filtered ? 'Matching items' : 'All items';
+      }
       var next = new URLSearchParams();
       if (q) next.set('q', q);
       if (level) next.set('level', level);
@@ -87,6 +106,7 @@
 
     form.addEventListener('input', apply);
     form.addEventListener('change', apply);
+    form.addEventListener('reset', function () { setTimeout(apply, 0); });
     apply();
   }
 

@@ -55,6 +55,14 @@
       will-change: transform;
     }
 
+    @supports (animation-timeline: scroll(root)) {
+      .scroll-progress {
+        animation: read-lesson linear both;
+        animation-timeline: scroll(root);
+      }
+      @keyframes read-lesson { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    }
+
     .lesson-layout {
       display: flex;
       padding-top: 64px;
@@ -246,7 +254,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 56px 32px 96px;
+      padding: 34px 32px 96px;
     }
 
     .lesson-hub-links {
@@ -702,31 +710,62 @@
       text-align: left;
     }
 
+    .lesson-location {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+      font: 500 0.78rem/1.45 var(--font-mono);
+    }
+
+    .lesson-location a {
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--rule-soft);
+    }
+
+    .lesson-location a:hover { color: var(--blueprint); }
+    .lesson-jump { display: none; }
+    @media (max-width: 1279px) {
+      .lesson-jump {
+        display: flex;
+        align-items: stretch;
+        max-width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--rule-soft);
+      }
+      .lesson-jump select, .lesson-jump button {
+        min-width: 0;
+        padding: 8px;
+        min-height: 42px;
+        font: inherit;
+        background: transparent;
+        color: var(--ink);
+        border: 0;
+        border-radius: 0;
+      }
+      .lesson-jump select { width: 200px; font-size: 1rem; }
+      .lesson-jump button { min-width: 44px; border-left: 1px solid var(--rule-soft); color: var(--blueprint); cursor: pointer; }
+    }
+
     .lesson-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 28px;
-      padding: 14px 0;
-      border-top: 1px solid var(--rule-soft);
-      border-bottom: 1px solid var(--rule-soft);
+      gap: 5px 20px;
+      margin: 0 0 16px;
     }
 
     .lesson-meta-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border: 1px solid var(--rule-soft);
+      font: 0.95rem/1.5 var(--font-body);
       color: var(--ink-soft);
-      background: transparent;
     }
 
-    .lesson-meta-tag.time-tag {
-      border-color: var(--blueprint);
-      color: var(--blueprint);
-      background: var(--blueprint-tint);
+    .lesson-meta-tag strong {
+      margin-right: 2px;
+      color: var(--ink);
     }
 
     .lesson-action-panel {
@@ -2666,7 +2705,7 @@
     }
 
     @media (max-width: 768px) {
-      .lesson-main { padding: 40px 16px 60px; }
+      .lesson-main { padding: 22px 16px 80px; }
       .lesson-article { max-width: 100%; }
       .lesson-article h1 {
         font-size: min(11vw, 3rem);
@@ -2707,15 +2746,10 @@
       .quiz-container {
         padding: 18px 16px;
       }
-      .lesson-meta {
-        gap: 6px;
-        margin-bottom: 24px;
-      }
-      .lesson-meta-tag {
-        font-size: 0.66rem;
-        letter-spacing: 0.07em;
-        padding: 3px 8px;
-      }
+      .lesson-location { margin-bottom: 12px; }
+      .lesson-jump { width: 100%; }
+      .lesson-jump select { flex: 1; }
+      .lesson-meta { gap: 4px 16px; }
       .lesson-action-head {
         flex-direction: column;
         padding: 16px;
@@ -4070,6 +4104,7 @@
       }
 
       function initScrollProgress() {
+        if (window.CSS && CSS.supports('animation-timeline: scroll(root)')) return;
         var bar = document.getElementById('scrollProgress');
         if (!bar) return;
         var frame = 0;
@@ -4472,6 +4507,13 @@
         updateLessonSeo(extractTitle(md), md);
 
         var article = el.querySelector('.lesson-article');
+        var facts = article.querySelectorAll(':scope > .lesson-meta-tag');
+        if (facts.length) {
+          var meta = document.createElement('div');
+          meta.className = 'lesson-meta';
+          facts[0].before(meta);
+          facts.forEach(function (fact) { meta.appendChild(fact); });
+        }
         renderLessonActionPanel(article);
         renderLessonNextStep(article);
         addPlaygroundRunButtons(article);
@@ -4684,8 +4726,7 @@
           try { window.localStorage.setItem('aifs:lesson-checklist-open', next ? '1' : '0'); } catch (_) {}
         });
 
-        var metaTags = article.querySelectorAll('.lesson-meta-tag');
-        var anchor = metaTags.length ? metaTags[metaTags.length - 1] : article.querySelector('.learning-objectives, .motto, h1');
+        var anchor = article.querySelector('.lesson-meta') || article.querySelector('.learning-objectives, .motto, h1');
         if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
         else article.insertBefore(panel, article.firstChild);
 
@@ -4758,6 +4799,36 @@
         }
         breadcrumb += '<span>/</span><span>' + (certificationSupplementalMode ? 'Supplemental lesson' : 'Lesson') + '</span></div>';
         return breadcrumb + '<aside class="cert-notice lesson-cert-notice" aria-label="Independent certification preparation"><strong>Independent preparation</strong><p>' + escapeHtml(disclaimer) + '</p><p>' + escapeHtml(scoring) + '</p></aside>';
+      }
+
+      function addLessonLocation(article, sidebar) {
+        var entry = flatLessons[currentLessonIndex];
+        var nav = document.createElement('nav');
+        nav.className = 'lesson-location';
+        nav.setAttribute('aria-label', 'Lesson navigation');
+        nav.setAttribute('data-markdown-ignore', '');
+        if (entry && entry.phaseId != null) {
+          var phase = document.createElement('a');
+          phase.href = 'catalog.html?phase=' + encodeURIComponent(entry.phaseId);
+          phase.textContent = 'Phase ' + String(entry.phaseId).padStart(2, '0') + ' / ' + entry.phaseName;
+          nav.appendChild(phase);
+        }
+        var links = sidebar.querySelectorAll('.toc-link:not([data-toc-id="lessonActionTitle"])');
+        if (links.length) {
+          var jump = document.createElement('form');
+          jump.className = 'lesson-jump';
+          jump.innerHTML = '<select required aria-label="Jump to section"><option value="">On this page</option></select><button type="submit">Go</button>';
+          var select = jump.querySelector('select');
+          links.forEach(function (link, index) {
+            select.add(new Option(link.textContent, String(index)));
+          });
+          jump.addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (select.value !== '') links[Number(select.value)].click();
+          });
+          nav.appendChild(jump);
+        }
+        article.before(nav);
       }
 
       function buildTOC() {
@@ -4843,6 +4914,7 @@
           });
         });
 
+        addLessonLocation(article, sidebar);
         initScrollspy(headings, sidebar);
       }
 

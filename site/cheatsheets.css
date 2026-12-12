@@ -690,8 +690,8 @@
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 1em;
-  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 1rem;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .cs-search-count {
@@ -828,7 +828,7 @@
 }
 
 .cs-filter-kinds button {
-  min-height: 36px;
+  min-height: 42px;
   padding: 0 10px;
   border: 1.5px solid var(--ink);
   background: var(--bg);
@@ -850,6 +850,16 @@
   opacity: 0.7;
 }
 
+.cs-track-menu summary {
+  width: fit-content;
+  padding: 12px 0;
+  font: 0.87rem var(--font-mono);
+  color: var(--blueprint);
+  cursor: pointer;
+}
+
+.cs-search-count:empty, .cs-filter-count:empty { display: none; }
+.cs-index-section { scroll-margin-top: var(--header-offset); }
 .cs-track-nav {
   display: flex;
   flex-wrap: wrap;
@@ -860,6 +870,7 @@
 }
 
 .cs-track-nav a {
+  padding-block: 10px;
   color: var(--ink);
 }
 

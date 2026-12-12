@@ -1,14 +1,14 @@
 .writing-page {
-  padding-top: 132px;
+  padding-top: 110px;
   padding-bottom: 88px;
 }
 
 .writing-hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
   align-items: end;
-  padding-bottom: 40px;
+  padding-bottom: 24px;
   border-bottom: 2px solid var(--rule);
 }
 
@@ -30,8 +30,8 @@
 }
 
 .writing-hero h1 {
-  max-width: 9ch;
-  font-size: clamp(min(3.4rem, 17vw), 7vw, 5.4rem);
+  font-size: clamp(2.4rem, 5.5vw, 4.7rem);
+  line-height: 0.98;
 }
 
 .writing-intro p {
@@ -67,8 +67,8 @@
   align-items: end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 18px;
 }
 
 .writing-filters {
@@ -101,7 +101,7 @@
 }
 
 .writing-search-field {
-  width: 300px;
+  width: min(100%, 440px);
   max-width: 100%;
 }
 
@@ -120,7 +120,7 @@
   border-radius: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 0.85rem var(--font-mono);
+  font: 1rem var(--font-body);
 }
 
 #writing-search::placeholder { color: var(--ink-soft); }
@@ -173,6 +173,11 @@
   text-decoration: none;
 }
 
+.writing-card:focus-within { border-color: var(--blueprint); }
+@media (hover: hover) and (pointer: fine) {
+  .writing-card:hover { border-color: var(--blueprint); }
+}
+
 .writing-card h2 a:hover {
   color: var(--blueprint);
   text-decoration: underline;
@@ -215,10 +220,12 @@
 
 @media (max-width: 720px) {
   .writing-page { padding-top: 108px; }
-  .writing-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .writing-hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .writing-intro p { font-size: 1rem; }
   .writing-hero h1 { max-width: none; }
   .writing-list { grid-template-columns: minmax(0, 1fr); }
-  .writing-card { padding: 24px; }
+  .writing-card { padding: 20px; }
+  .writing-search-field { order: -1; }
   .writing-search-field { width: 100%; }
 }
 

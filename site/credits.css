@@ -15,7 +15,7 @@
   --cr-muted: var(--ink-mute);
   --cr-row-hover: color-mix(in oklab, var(--blueprint) 6%, transparent);
   --cr-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --cr-control: 34px;
+  --cr-control: 40px;
   --cr-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234a4a4a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme: light;
 }
@@ -35,12 +35,11 @@
 }
 
 .cr-head h1 {
-  font-family: var(--font-body);
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: 0;
-  text-transform: none;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
 }
 
 .cr-sub {
@@ -153,6 +152,9 @@
 }
 
 @media (max-width: 600px) {
+  .cr-page { --cr-control: 44px; }
+  .cr-head { padding-block: 14px; }
+  .cr-search input { font-size: 1rem; }
   .cr-side {
     align-items: flex-start;
   }

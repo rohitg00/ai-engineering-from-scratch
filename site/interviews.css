@@ -74,7 +74,7 @@
 .iv-meta,
 .iv-roles,
 .iv-filter legend,
-.iv-stats dt,
+.iv-totals,
 .iv-card-count,
 .iv-plan,
 .iv-mix-legend,
@@ -91,7 +91,7 @@
 
 .iv-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 48px;
   align-items: end;
   padding-bottom: 28px;
@@ -110,15 +110,58 @@
 
 .iv-lede { font-size: 1.12rem; color: var(--iv-soft); max-width: 38em; margin: 0; }
 
-.iv-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border: 1px solid var(--iv-ink); box-shadow: 3px 3px 0 var(--iv-ink); background: var(--iv-paper); }
-.iv-stats div { padding: 14px 16px; min-width: 0; }
-.iv-stats div:nth-child(odd) { border-right: 1px solid var(--iv-rule); }
-.iv-stats div:nth-child(-n+2) { border-bottom: 1px solid var(--iv-rule); }
-.iv-stats dt { color: var(--iv-mute); }
-.iv-stats dd { margin: 0; font-family: var(--font-display); font-size: 44px; line-height: 1; }
+.iv-totals { margin: 16px 0 0; color: var(--iv-soft); }
 
-.iv-controls { display: grid; gap: 14px; padding: 24px 0 8px; position: sticky; top: calc(var(--header-offset, 92px) - 28px); z-index: 2; background: var(--iv-paper); border-bottom: 1px solid var(--iv-rule); }
-.iv-controls-slim { position: static; padding-top: 16px; }
+.iv-sample {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  background-color: var(--iv-paper);
+  background-image: repeating-linear-gradient(0deg, transparent 0 27px, var(--iv-tint) 27px 28px);
+  border: 1px solid var(--iv-ink);
+  box-shadow: var(--shadow-hard);
+  color: var(--iv-ink);
+  text-decoration: none;
+}
+
+.iv-sample strong {
+  font: 600 clamp(1.35rem, 2vw, 1.8rem)/1.22 var(--font-body);
+  text-wrap: balance;
+}
+
+.iv-start {
+  font: 500 0.9rem var(--font-mono);
+  color: var(--iv-accent);
+}
+
+.iv-start span { display: inline-block; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .iv-start span { transition: transform var(--motion-press) var(--ease-out); }
+  .iv-sample:hover .iv-start span { transform: translateX(4px); }
+}
+
+.iv-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 22px 0 12px;
+  border-bottom: 1px solid var(--iv-rule);
+}
+
+.iv-search { flex: 1 1 100%; min-width: 0; }
+.iv-roles { min-width: 0; }
+.iv-roles[open] { flex-basis: 100%; }
+.iv-roles summary, .iv-reset {
+  font: 0.8rem var(--font-mono);
+  color: var(--iv-accent);
+  padding: 12px 0;
+  cursor: pointer;
+}
+.iv-reset { border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.iv-controls .iv-count { margin-left: auto; }
+.iv-controls-slim { padding-top: 16px; }
 .iv-search input {
   width: 100%;
   font: inherit;
@@ -138,6 +181,7 @@
 .iv-chip { position: relative; display: inline-flex; }
 .iv-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .iv-chip span {
+  min-height: 36px;
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -349,7 +393,7 @@
   .iv-card-head h1 { font-size: 52px; }
   .iv-group-head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .iv-card-facts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .iv-controls { position: static; }
+  .iv-controls { gap: 6px 14px; }
 }
 
 @media (max-width: 560px) {
@@ -366,7 +410,8 @@
   .iv-pager { grid-template-columns: minmax(0, 1fr); }
   .iv-pager-up, .iv-pager a[rel="next"] { text-align: left; }
   .iv-answer-body { padding: 4px 14px 14px; }
-  .iv-stats dd { font-size: 36px; }
+  .iv-controls .iv-count { flex-basis: 100%; }
+  .iv-hero .iv-sample { gap: 10px; }
   .iv-grid { gap: 12px; }
   .iv-card-empty { padding: 12px 14px 10px; }
   .iv-card-empty .iv-card-sum { display: none; }

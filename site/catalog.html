@@ -48,11 +48,29 @@
     }
 
     .catalog-controls {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
       gap: 12px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .catalog-controls button {
+      min-height: 44px;
+      padding: 8px 16px;
+      color: var(--blueprint);
+      border: 1px solid currentColor;
+      background: var(--bg);
+      cursor: pointer;
+      font: 0.85rem var(--font-mono);
+    }
+
+    .catalog-controls button:disabled { color: var(--ink-mute); border-color: var(--rule-soft); cursor: default; }
+    .catalog-controls button[aria-expanded="true"] { background: var(--blueprint-tint); }
+    #catalogFilters:not([hidden]) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .catalog-search {
@@ -95,8 +113,7 @@
       color: var(--text);
       outline: none;
       cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
+      min-width: 0;
     }
 
     .catalog-filter--pending {
@@ -389,9 +406,7 @@
         padding: 80px 0 48px;
       }
 
-      .catalog-controls {
-        flex-direction: column;
-      }
+      #catalogFilters:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
       .catalog-search,
       .catalog-filter {
@@ -484,29 +499,33 @@
     <div class="container">
       <div class="catalog-header">
         <h1>Lesson Catalog</h1>
-        <p>Every lesson across all 20 phases. Search, filter, sort.</p>
+        <p><span>Every lesson across all 20 phases. Search, filter, sort.</span> <a href="learning-paths.html">Choose a guided path</a></p>
       </div>
       <div class="catalog-controls">
-        <input type="text" class="catalog-search" id="catalogSearch" placeholder="Search lessons..." aria-label="Search lessons">
-        <select class="catalog-filter" id="catalogPhase" aria-label="Filter by phase">
-          <option value="">All Phases</option>
-        </select>
-        <select class="catalog-filter" id="catalogStatus" aria-label="Filter by content status">
-          <option value="">All content</option>
-        </select>
-        <select class="catalog-filter" id="catalogProgress" aria-label="Filter by your progress">
-          <option value="">All progress</option>
-          <option value="done">Done</option>
-          <option value="todo">Not done</option>
-        </select>
-        <select class="catalog-filter" id="catalogLang" aria-label="Filter by language">
-          <option value="">All languages</option>
-        </select>
-        <select class="catalog-filter catalog-filter--pending" id="catalogRuns" aria-label="Where it runs" disabled>
-          <option value="">Where it runs</option>
-          <option value="browser">In the browser</option>
-          <option value="local">On your computer</option>
-        </select>
+        <input type="search" class="catalog-search" id="catalogSearch" placeholder="Search lessons..." aria-label="Search lessons">
+        <button type="button" id="catalogToggle" aria-expanded="false" aria-controls="catalogFilters">Filters</button>
+        <button type="button" id="catalogClear" disabled>Clear filters</button>
+        <div id="catalogFilters" hidden>
+          <select class="catalog-filter" id="catalogPhase" aria-label="Filter by phase">
+            <option value="">All Phases</option>
+          </select>
+          <select class="catalog-filter" id="catalogStatus" aria-label="Filter by content status">
+            <option value="">All content</option>
+          </select>
+          <select class="catalog-filter" id="catalogProgress" aria-label="Filter by your progress">
+            <option value="">All progress</option>
+            <option value="done">Done</option>
+            <option value="todo">Not done</option>
+          </select>
+          <select class="catalog-filter" id="catalogLang" aria-label="Filter by language">
+            <option value="">All languages</option>
+          </select>
+          <select class="catalog-filter catalog-filter--pending" id="catalogRuns" aria-label="Where it runs" disabled>
+            <option value="">Where it runs</option>
+            <option value="browser">In the browser</option>
+            <option value="local">On your computer</option>
+          </select>
+        </div>
       </div>
       <div class="catalog-count" id="catalogCount" role="status" aria-live="polite" tabindex="-1">Loading lesson index...</div>
       <noscript>
@@ -1284,7 +1303,30 @@
           return formatCount(value) + ' ' + (Number(value) === 1 ? singular : plural);
         }
 
+        var toggle = document.getElementById('catalogToggle');
+        var filterGroup = document.getElementById('catalogFilters');
+        var clear = document.getElementById('catalogClear');
+        var filters = [phaseSelect, statusSelect, progressSelect, langSelect, runsSelect];
+
+        function showFilters(open) {
+          filterGroup.hidden = !open;
+          toggle.setAttribute('aria-expanded', String(open));
+        }
+        showFilters(window.matchMedia('(min-width: 769px)').matches);
+        toggle.addEventListener('click', function () { showFilters(filterGroup.hidden); });
+        clear.addEventListener('click', function () {
+          filters.forEach(function (field) { field.value = ''; });
+          searchInput.value = '';
+          visibleLimit = PAGE_SIZE;
+          syncUrl('push');
+          render();
+          searchInput.focus();
+        });
+
         function render() {
+          var active = filters.filter(function (field) { return field.value; }).length;
+          toggle.textContent = active ? 'Filters (' + active + ')' : 'Filters';
+          clear.disabled = !active && !searchInput.value;
           var query = (searchInput.value || '').toLowerCase().trim();
           var phaseFilter = phaseSelect.value;
           var statusFilter = statusSelect.value;

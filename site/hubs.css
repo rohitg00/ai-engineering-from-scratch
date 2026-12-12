@@ -358,12 +358,37 @@
   }
 }
 
-.hub-sheet {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.hub-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+  margin-block: 18px 8px;
 }
+
+.hub-start a { padding-block: 10px; text-underline-offset: 4px; }
+.hub-start a:first-child {
+  padding: 12px 18px;
+  background: var(--blueprint);
+  color: var(--bg);
+  font: 0.9rem/1.45 var(--font-mono);
+  text-decoration: none;
+}
+
+.hub-start a:first-child:is(:hover, :focus-visible) { background: var(--accent-hover); }
+.hub-sheet { margin-top: 16px; border-block: 1px solid var(--rule-soft); }
+.hub-sheet summary { padding: 14px 0; cursor: pointer; font: 0.9rem var(--font-mono); }
+.hub-sheet ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px 18px;
+  list-style: none;
+  padding-bottom: 18px;
+}
+.hub-section[id], .hub-section > h2[id] { scroll-margin-top: var(--header-offset); }
+.hub-lessons li > div:only-child > a { font-size: 1.16rem; line-height: 1.35; }
+.hub-lessons li > div:only-child > a::after { content: " ↗"; font: 0.85em var(--font-mono); }
+.hub-lessons li > div:only-child p { line-height: 1.55; max-width: 72ch; }
 
 .hub-sheet a {
   color: var(--blueprint);

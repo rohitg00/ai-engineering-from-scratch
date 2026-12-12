@@ -114,14 +114,13 @@
       return data;
     }
 
-    function matches(row, data) {
+    function matches(row, data, status) {
       if (data.kind && row.getAttribute('data-kind') !== data.kind) return false;
       if (data.difficulty && row.getAttribute('data-difficulty') !== data.difficulty) return false;
       if (data.phase && row.getAttribute('data-phase') !== data.phase) return false;
       if (data.track && (' ' + row.getAttribute('data-tracks') + ' ').indexOf(' ' + data.track + ' ') < 0) return false;
       if (data.tag && (' ' + row.getAttribute('data-tags') + ' ').indexOf(' ' + data.tag + ' ') < 0) return false;
       if (data.status) {
-        var status = statusOf(row.getAttribute('data-id'));
         if (data.status === 'unsolved' && status === 'solved') return false;
         if (data.status === 'attempted' && status !== 'attempted') return false;
         if (data.status === 'solved' && status !== 'solved') return false;
@@ -136,14 +135,23 @@
 
     function apply(push) {
       var data = values();
+      var extraCount = ['status', 'phase', 'track', 'tag'].filter(function (name) { return data[name]; }).length;
+      $('[data-filter-total]', form).textContent = extraCount ? ' (' + extraCount + ')' : '';
       var shown = 0;
+      var open = 0;
       rows.forEach(function (row) {
-        var ok = matches(row, data);
+        var status = $('[data-status-for]', row).getAttribute('data-status');
+        var ok = matches(row, data, status);
         row.hidden = !ok;
-        if (ok) shown += 1;
+        if (ok) {
+          shown += 1;
+          if (status !== 'solved') open += 1;
+        }
       });
       count.textContent = shown === rows.length ? rows.length + ' problems' : shown + ' of ' + rows.length + ' problems';
       empty.hidden = shown > 0;
+      random.disabled = !open;
+      random.textContent = !shown ? 'No matches' : open ? 'Random unsolved' : 'All solved';
       if (push) {
         var params = new URLSearchParams();
         fields.forEach(function (name) { if (data[name]) params.set(name, data[name]); });
@@ -179,7 +187,11 @@
       ['easy', 'medium', 'hard'].forEach(function (level) {
         var group = rows.filter(function (row) { return row.getAttribute('data-difficulty') === level; }).map(function (row) { return row.getAttribute('data-id'); });
         var node = $('[data-stat="' + level + '"]', box);
-        if (node) node.textContent = store.counts(group).solved + ' / ' + group.length;
+        if (node) {
+          var solved = store.counts(group).solved;
+          node.textContent = solved + ' / ' + group.length;
+          $('progress', node.parentNode).value = solved;
+        }
       });
       var next = store.continueTarget(ids);
       var link = $('[data-continue]', main);
@@ -188,33 +200,37 @@
         link.hidden = false;
         var row = rows[ids.indexOf(next)];
         var title = row ? $('.pr-row-title', row).textContent : '';
-        link.textContent = 'Continue: ' + title;
+        link.textContent = 'Continue';
+        link.setAttribute('aria-label', 'Continue ' + title);
+      } else if (link && rows.length) {
+        link.href = '/practice/' + ids[0];
+        link.removeAttribute('aria-label');
+        link.textContent = counts.solved === ids.length ? 'Review first problem' : 'Start first problem';
       }
     }
 
+    var random = $('[data-random]', main);
     restore();
     apply(false);
     stats();
     form.addEventListener('input', function () { apply(true); });
     form.addEventListener('change', function () { apply(true); });
     form.addEventListener('reset', function () { setTimeout(function () { apply(true); }, 0); });
-    var random = $('[data-random]', main);
     if (random) {
       random.addEventListener('click', function () {
         var visible = rows.filter(function (row) { return !row.hidden; }).map(function (row) { return row.getAttribute('data-id'); });
-        var pool = visible.length ? visible : ids;
-        var pick = store ? store.randomUnsolved(pool) : pool[Math.floor(Math.random() * pool.length)];
-        if (!pick) {
-          random.textContent = 'All solved';
-          return;
-        }
-        location.href = '/practice/' + pick;
+        var pick = store ? store.randomUnsolved(visible) : visible[Math.floor(Math.random() * visible.length)];
+        if (pick) location.href = '/practice/' + pick;
       });
     }
-    window.addEventListener('storage', function () {
+    function refreshProgress() {
       paintStatuses();
       stats();
       apply(false);
+    }
+    window.addEventListener('storage', refreshProgress);
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) refreshProgress();
     });
   }
 
@@ -731,7 +747,7 @@
     if (main.hasAttribute('data-practice-index')) initIndex(main);
     if (main.hasAttribute('data-practice-problem')) initProblem(main);
     window.addEventListener('pageshow', function (event) {
-      if (event.persisted) paintStatuses();
+      if (event.persisted && !main.hasAttribute('data-practice-index')) paintStatuses();
     });
   }
 
