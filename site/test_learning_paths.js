@@ -66,7 +66,9 @@ test('homepage starting points link directly to four lessons and stack on phones
   assert.match(homepage, /href="course-home\.css\?v=/);
   assert.match(css, /\.masthead-cta\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 768px\)[\s\S]*?\.manual-masthead\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
-  assert.match(css, /grid-template-areas: "intro" "kit" "starts" "plot"/);
+  assert.match(css, /grid-template-areas: "intro" "kit" "plot" "starts"/);
+  assert.match(homepage, /class="course-intro"[\s\S]*?class="course-kit"[\s\S]*?class="descent"[\s\S]*?class="masthead-start"/,
+    'the tab order should follow the stack on phones');
   assert.doesNotMatch(css, /\.next-step--new\s*\{[^}]*display: none/);
   const starts = [...homepage.matchAll(/class="masthead-start-row" href="lesson\?path=(phases\/(\d+)-[^"]+)"/g)];
   assert.deepEqual(starts.map(match => match[2]), ['00', '01', '10', '14']);

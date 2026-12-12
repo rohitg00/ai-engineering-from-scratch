@@ -31,7 +31,7 @@
   padding-inline: 0;
 }
 
-.course-home :is(button, a, input, select):focus-visible {
+.course-home :is(button, a, input, select, summary):focus-visible {
   outline: 2px solid var(--blueprint);
   outline-offset: 3px;
 }
@@ -348,6 +348,28 @@
 .masthead-start-time span { display: block; color: var(--blueprint); }
 .masthead-start-row:active { transform: scale(.985); }
 
+.course-definition { border-bottom: 1px solid var(--rule-soft); }
+.course-definition summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.course-definition summary::-webkit-details-marker { display: none; }
+.course-definition h2 { font: 600 1.08rem/1.45 var(--font-body); text-transform: none; }
+.course-definition svg { flex-shrink: 0; color: var(--blueprint); }
+.course-definition[open] path:last-child { display: none; }
+.course-definition > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 14px 6%;
+  padding-block: 10px 24px;
+}
+.course-definition #course-facts { color: var(--ink-soft); font-size: .95rem; }
+
 /* Curriculum */
 .toc { padding-block: var(--space); border-bottom: 1px solid var(--rule-soft); }
 .toc-summary {
@@ -422,13 +444,12 @@
 .course-home .agent-machine-copy { display: flex; flex-direction: column; flex: 1; }
 .course-home .agent-machine-cta { margin-top: auto; }
 .course-home .colophon p + p { margin-top: 12px; }
-.course-home #course-facts { color: var(--ink-soft); font-size: .95rem; }
 .course-home .toc-title { margin-bottom: 20px; }
 .course-home .lesson-loop-intro { column-count: auto; max-width: 72ch; }
 .course-home .lesson-loop-intro p:first-of-type::first-letter { float: none; font: inherit; padding: 0; color: inherit; }
 
 @media (hover: hover) and (pointer: fine) {
-  .masthead-btn:hover, .manual-attribution a:hover { color: var(--blueprint); border-color: var(--blueprint); }
+  .course-definition summary:hover, .masthead-btn:hover, .manual-attribution a:hover { color: var(--blueprint); border-color: var(--blueprint); }
   .masthead-btn--primary:hover, .descent-controls button[data-play]:hover { color: var(--bg); background: var(--accent-hover); border-color: var(--accent-hover); }
   .masthead-start-row:hover { background: var(--blueprint-tint); }
   .masthead-start-row:hover::after { transform: translateX(3px); }
@@ -476,7 +497,7 @@
   .course-home #main { padding-top: 56px; }
   .manual-masthead {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "intro" "kit" "starts" "plot";
+    grid-template-areas: "intro" "kit" "plot" "starts";
     gap: 24px;
     padding-block: 26px;
   }

@@ -136,6 +136,8 @@
     "Works with any coding agent",
     "Progress not saved. Check browser storage and try again.",
     "Free & open source",
+    "What is AI engineering?",
+    "AI engineering is the practice of building and testing software that uses machine learning models. When you build a support agent, you decide which documents it can read, test its answers against past tickets, and set rules for when a person takes over.",
     "Build a neural net, a tokenizer, and an AI agent in Python. Work through the math before you use a library.",
     "Gradient descent",
     "Learning rate",
