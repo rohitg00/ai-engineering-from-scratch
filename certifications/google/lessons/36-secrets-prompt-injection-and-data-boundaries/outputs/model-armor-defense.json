@@ -1,0 +1,24 @@
+{
+  "service_id": "invoice-agent-defense",
+  "model_armor": {
+    "enabled": true,
+    "template_id": "projects/fin-prod/locations/us-central1/templates/strict-agent-armor",
+    "screen_user_prompts": true,
+    "screen_tool_and_retrieval_outputs": true,
+    "detectors": ["prompt_injection", "jailbreak", "malicious_uri", "sdp_sensitive_data"]
+  },
+  "dlp": {
+    "enabled": true,
+    "redact_before_logging": true,
+    "info_types": ["CREDIT_CARD_NUMBER", "US_SOCIAL_SECURITY_NUMBER", "EMAIL_ADDRESS"]
+  },
+  "secrets": {
+    "provider": "Secret Manager",
+    "secrets_in_prompt": false
+  },
+  "cmek": {
+    "enabled": true,
+    "kms_key_uri": "projects/fin-prod/locations/us-central1/keyRings/agent-ring/cryptoKeys/agent-cmek"
+  },
+  "deterministic_tool_callback_enforced": true
+}

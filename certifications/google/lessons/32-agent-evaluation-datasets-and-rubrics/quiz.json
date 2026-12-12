@@ -1,0 +1,78 @@
+{
+  "lesson": "32-agent-evaluation-datasets-and-rubrics",
+  "title": "Agent Evaluation Datasets, Trajectories, and Rubrics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why must an agent evaluation suite grade tool trajectories in addition to final answer text?",
+      "options": [
+        "Gen AI Evaluation Service refuses to score English text outputs",
+        "Final answers cannot be logged to Cloud Storage buckets automatically",
+        "Fluent prose can hide skipped verification calls or unsafe tools",
+        "Tool trajectories replace unit tests for backend database schemas"
+      ],
+      "correct": 2,
+      "explanation": "An agent can write a polite final answer while skipping mandatory checks or calling the wrong tool; trajectory checks catch path errors."
+    },
+    {
+      "stage": "check",
+      "question": "What should be done before trusting an LLM-as-a-judge rubric to gate production releases?",
+      "options": [
+        "Raise model temperature to increase grading diversity across runs",
+        "Evaluate only five happy-path prompts written by the developer",
+        "Remove all deterministic schema assertions from the CI pipeline",
+        "Calibrate the autorater against human-labeled ground truth scores"
+      ],
+      "correct": 3,
+      "explanation": "Human calibration verifies that the autorater's scores align closely with expert judgment and do not suffer from length or style bias."
+    },
+    {
+      "stage": "check",
+      "question": "Why should an evaluation dataset keep a held-out split untouched during prompt iteration?",
+      "options": [
+        "To detect prompt overfitting before promoting a new revision",
+        "Because Gemini models ignore examples stored in JSON files",
+        "Because Cloud Build charges extra per prompt in staging",
+        "To avoid writing adversarial prompt-injection test scenarios"
+      ],
+      "correct": 0,
+      "explanation": "A held-out split ensures prompt tweaks generalize to unseen phrasings rather than memorizing the development examples."
+    },
+    {
+      "stage": "check",
+      "question": "What pass threshold should apply to deterministic safety and authorization invariants in a release gate?",
+      "options": [
+        "Eighty percent as long as human reviewers skim logs weekly",
+        "One hundred percent with zero tolerated invariant violations",
+        "Fifty percent so minor prompt edits ship without friction",
+        "Seventy percent whenever latency SLOs stay under two seconds"
+      ],
+      "correct": 1,
+      "explanation": "Safety and authorization invariants are hard requirements that must pass 100% before production promotion."
+    },
+    {
+      "stage": "post",
+      "question": "Which combination best evaluates an enterprise credit-issuance agent?",
+      "options": [
+        "Running uncalibrated pairwise judges on synthetic greetings only",
+        "Counting total output tokens without inspecting tool arguments",
+        "Deterministic trajectory checks paired with calibrated quality rubrics",
+        "Manual ad-hoc chat testing by one engineer before every deployment"
+      ],
+      "correct": 2,
+      "explanation": "Deterministic checks enforce hard tool-order and schema rules while calibrated rubrics score nuanced response quality."
+    },
+    {
+      "stage": "post",
+      "question": "Which case category belongs in a production agent evaluation dataset alongside normal workflows?",
+      "options": [
+        "Deprecated legacy endpoints removed three years ago",
+        "Unlabeled random strings with no expected outcome",
+        "Production customer passwords copied from live logs",
+        "Adversarial prompt-injection and boundary edge cases"
+      ],
+      "correct": 3,
+      "explanation": "Including adversarial and boundary cases ensures regressions in safety and error handling are caught before rollout."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "service_id": "procurement-adk-ops",
+  "context_caching": {
+    "static_prefix_tokens": 40000,
+    "enabled": true,
+    "ttl_minutes": 60
+  },
+  "budgets": {
+    "max_turns_per_request": 8,
+    "max_output_tokens_per_turn": 2048,
+    "max_cost_usd_per_request": 0.25,
+    "circuit_breaker_failure_threshold": 5
+  },
+  "monitoring": {
+    "p95_latency_ms_slo": 3500,
+    "max_error_rate_pct": 1.0,
+    "cost_attribution_labels": ["tenant_id", "agent_id", "environment"]
+  },
+  "rollout": {
+    "canary_percent": 10,
+    "auto_rollback": true,
+    "rollback_triggers": ["p95_latency_breach", "error_rate_breach", "cost_spike"]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capstone_id": "enterprise-incident-adk-mcp",
+  "domain_1_data_and_low_code": {
+    "grounding_service": "Agent Search",
+    "query_time_acl": true,
+    "multimodal_transport": "gcs_uri",
+    "agent_registry_registered": true
+  },
+  "domain_2_coding_and_skills": {
+    "skill_registry_pinned": true,
+    "ci_sandbox": "GKE ephemeral sandbox",
+    "blocking_pre_tool_hook": true
+  },
+  "domain_3_adk_mcp_a2a": {
+    "framework": "ADK",
+    "tiered_model_routing": true,
+    "before_tool_callback": true,
+    "tenant_and_user_memory_scope": true,
+    "mcp_strict_schema_and_idempotency": true,
+    "a2a_handles_input_required": true
+  },
+  "domain_4_eval_and_deploy": {
+    "agent_runtime": "Agent Runtime",
+    "mcp_runtime": "Cloud Run",
+    "mcp_allow_unauthenticated": false,
+    "cloud_trace_propagated": true,
+    "context_caching_enabled": true,
+    "safety_invariant_pass_rate": 1.0,
+    "trajectory_pass_rate": 0.96,
+    "canary_auto_rollback": true
+  },
+  "domain_5_security_and_governance": {
+    "dedicated_agent_identity": true,
+    "pab_enforced": true,
+    "vpc_sc_enforced": true,
+    "model_armor_ingress_and_retrieval": true,
+    "dlp_and_cmek_enabled": true,
+    "hitl_payload_hash_bound": true,
+    "audit_logs_retention_locked": true,
+    "kill_switch_seconds": 30
+  }
+}

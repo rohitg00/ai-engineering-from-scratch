@@ -268,12 +268,26 @@
       ],
       formula: 'runtime choice balances managed agent features against container and GPU control',
       caption: 'Pick Agent Runtime for managed ADK, Cloud Run for MCP gateways, and GKE for GPUs or custom sandboxes.'
+    },
+    'google-32-eval-rubric': {
+      title: 'EVALUATION LAYER FIT', hint: 'change invariant strictness and nuance',
+      a: { label: 'hard invariant need', defaultValue: 65 }, b: { label: 'open-ended prose nuance', defaultValue: 50 },
+      choices: [
+        { name: 'Trajectory assertions', base: 76, a: 26, b: -20, why: 'Enforce 100% pass on required tool order, schemas, and safety bounds.' },
+        { name: 'Calibrated autorater', base: 68, a: -14, b: 32, why: 'Use Gen AI Evaluation Service rubrics aligned to human raters for prose quality.' },
+        { name: 'Held-out + adversarial', base: 70, a: 12, b: 14, why: 'Gate promotion on unseen and adversarial splits to stop prompt overfitting.' }
+      ],
+      formula: 'release confidence combines deterministic trajectory gates with calibrated rubrics',
+      caption: 'Never judge an agent by final prose alone; grade both tool trajectory and calibrated response quality.'
     }
   };
 
   var thresholds = {
     'google-23-coding-sandbox': ['CODING SANDBOX RISK', 'untrusted code exposure', 'credential sensitivity', ['Antigravity sandbox', 'Cloud Workstations', 'GKE isolated pod'], ['Local workspace sandbox handles bounded edits with no prod secrets.', 'Use VPC-isolated Cloud Workstations for interactive enterprise sessions.', 'Run headless builds and patches in ephemeral GKE sandboxes with egress deny.']],
-    'google-31-cloud-run-scale': ['CLOUD RUN CANARY RISK', 'concurrency load', 'change blast radius', ['Direct promotion', '10% canary split', 'Hold + rollback'], ['Low load and minor config change can promote after staging checks.', 'Route 10% traffic to the new revision and watch latency and error SLOs.', 'High load or schema break: hold promotion and keep traffic on prior revision.']]
+    'google-31-cloud-run-scale': ['CLOUD RUN CANARY RISK', 'concurrency load', 'change blast radius', ['Direct promotion', '10% canary split', 'Hold + rollback'], ['Low load and minor config change can promote after staging checks.', 'Route 10% traffic to the new revision and watch latency and error SLOs.', 'High load or schema break: hold promotion and keep traffic on prior revision.']],
+    'google-34-cost-rollout': ['COST & ROLLOUT RISK', 'token burn spike', 'canary error delta', ['Promote canary', 'Hold at 10% + cache', 'Auto rollback'], ['Within latency and spend SLOs; safe to step up traffic gradually.', 'Enable context caching and hold canary traffic while monitoring burn rate.', 'SLO or spend cap breached; roll back immediately to prior stable revision.']],
+    'google-35-identity-pab': ['IDENTITY BLAST RADIUS', 'role breadth', 'cross-project reach', ['Least-privilege OK', 'Attach PAB ceiling', 'Block + VPC-SC'], ['Dedicated Agent Identity with narrow dataset roles and caller intersection.', 'Add Principal Access Boundary to cap maximum reachable projects.', 'Broad role or exfiltration path detected; enforce PAB and VPC Service Controls.']],
+    'google-36-model-armor': ['INJECTION & PII RISK', 'untrusted retrieval input', 'PII / secret exposure', ['Standard template', 'Model Armor + DLP', 'Block + HITL gate'], ['Low untrusted input; enforce baseline Model Armor ingress screening.', 'Screen both user prompts and retrieved chunks with Model Armor and Cloud DLP.', 'High injection or PII exposure; block mutation and require deterministic callback + HITL.']]
   };
 
   var pipelines = {
@@ -281,7 +295,10 @@
     'google-24-skills-precedence': ['CUSTOMIZATION PRECEDENCE', 'authority layer', ['Hooks', 'Task', 'Repo rules', 'Skill', 'Defaults'], ['Blocking pre-tool and post-tool hooks enforce hard invariants.', 'Explicit authorized task instructions guide current scope.', 'Concise always-on repository rules set project invariants.', 'On-demand versioned skills from Skill Registry load procedures.', 'Global user preferences apply only when nothing above overrides.']],
     'google-26-adk-lifecycle': ['ADK CALLBACK RAIL', 'lifecycle hook', ['before_model', 'LlmAgent', 'before_tool', 'Tool / MCP', 'after_tool'], ['Inspect prompt context, redact PII, and enforce input policy.', 'Run routed model tier (SLM/Flash for triage, LLM for planning).', 'Enforce spend caps, OAuth scopes, and approval gates deterministically.', 'Execute scoped backend tool or MCP server with strict schema.', 'Validate tool response schema and sanitize fields before model context.']],
     'google-28-multimodal-pipeline': ['MULTIMODAL INTAKE RAIL', 'pipeline stage', ['GCS URI', 'Budget gate', 'Gemini', 'Schema check', 'Provenance'], ['Pass gs:// Cloud Storage URI rather than inline base64 blobs.', 'Enforce MIME, file size, video FPS, and PDF page-chunk limits.', 'Run Gemini multimodal extraction with strict response_schema.', 'Validate semantic invariants in code with bounded repair retries.', 'Attach page_number or timestamp_range_sec before downstream use.']],
-    'google-29-a2a-handoff': ['A2A TASK LIFECYCLE', 'delegation stage', ['Registry', 'Agent Card', 'working', 'input-required', 'completed'], ['Discover approved peer agents through Agent Registry.', 'Verify HTTPS endpoint, advertised skills, and OAuth 2.0 scopes.', 'Submit task with Agent Identity and bounded delegation depth.', 'Pause cleanly when remote agent requests missing context or approval.', 'Consume typed artifacts or handle typed failure without hanging.']]
+    'google-29-a2a-handoff': ['A2A TASK LIFECYCLE', 'delegation stage', ['Registry', 'Agent Card', 'working', 'input-required', 'completed'], ['Discover approved peer agents through Agent Registry.', 'Verify HTTPS endpoint, advertised skills, and OAuth 2.0 scopes.', 'Submit task with Agent Identity and bounded delegation depth.', 'Pause cleanly when remote agent requests missing context or approval.', 'Consume typed artifacts or handle typed failure without hanging.']],
+    'google-33-trace-debug': ['TRACE-TO-REGRESSION LOOP', 'debug stage', ['Trace ID', 'Span tree', 'Localize', 'Anonymize', 'CI gate'], ['Propagate W3C traceparent across ADK, Agent Search, MCP, and A2A.', 'Inspect Cloud Trace spans with PII redacted before export.', 'Separate retrieval, model, tool, and infrastructure faults.', 'Convert the incident into a minimal anonymized regression case.', 'Run unit and trajectory evals as a blocking Cloud Build check.']],
+    'google-37-governance-audit': ['GOVERNANCE & HITL RAIL', 'control stage', ['Classify', 'Payload hash', 'HITL sign', 'Audit lock', 'Kill switch'], ['Score action blast radius (read-only vs. reversible vs. irreversible).', 'Bind approval request to exact tool payload hash and short TTL.', 'Require verified human approver before executing high-impact mutation.', 'Write Admin Activity and Data Access trails to retention-locked storage.', 'Keep Agent Registry / IAM deny kill switch ready in <= 60 seconds.']],
+    'google-38-capstone-adk-mcp': ['CAPSTONE GO-LIVE GATES', 'domain gate', ['Data/ACL', 'Skills/CI', 'ADK/MCP', 'Eval/Run', 'Sec/Gov'], ['Agent Search query-time ACLs, GCS URIs, and Agent Registry entry.', 'Pinned Skill Registry versions, sandboxed CI, and blocking hooks.', 'ADK callbacks, tiered models, tenant memory, strict MCP, and A2A.', 'Agent Runtime + authenticated Cloud Run MCP, Cloud Trace, and evals.', 'Agent Identity, PAB, VPC-SC, Model Armor, DLP, HITL, and kill switch.']]
   };
 
   var figures = {};
