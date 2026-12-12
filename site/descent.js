@@ -105,7 +105,8 @@
     position(point);
     slider.value = step;
     slider.style.setProperty('--position', step * 100 / steps + '%');
-    slider.setAttribute('aria-valuetext', 'Step ' + step + ' of ' + steps + ', loss ' + value);
+    const numbers = [step, steps, value];
+    slider.setAttribute('aria-valuetext', 'Step {n} of {n}, loss {n}'.replace(/\{n\}/g, () => numbers.shift()));
     select('[data-loss]').textContent = value;
     select('[data-index]').textContent = step;
     const label = step === steps ? 'Replay descent' : 'Play descent';

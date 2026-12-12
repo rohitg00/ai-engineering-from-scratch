@@ -1,12 +1,12 @@
 (function () {
   var root = document.documentElement;
+  initCopyButton();
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initStartLink();
     populateCurriculumSummary();
     initCurriculum();
     initModal();
-    initCopyButton();
   });
 
   function initStartLink() {
@@ -82,6 +82,8 @@
     var lessonLabel = countLabel(lessonTotal, 'lesson', 'lessons');
     var phaseLabel = countLabel(PHASES.length, 'phase', 'phases');
     var values = {
+      mastheadLessonCount: lessonLabel,
+      mastheadPhaseCount: phaseLabel,
       prefacePhaseCount: phaseLabel,
       tocLessonCount: lessonLabel,
       tocPhaseCount: phaseLabel
@@ -191,8 +193,12 @@
       var button = e.target.closest('.modal-lesson-toggle');
       if (!button || !window.AIFSProgress) return;
       var path = button.dataset.path;
-      if (completed.has(path)) window.AIFSProgress.unmarkLessonComplete(path);
+      var wasDone = completed.has(path);
+      if (wasDone) window.AIFSProgress.unmarkLessonComplete(path);
       else window.AIFSProgress.markLessonComplete(path);
+      document.getElementById('modalSaveStatus').textContent = completed.has(path) === wasDone
+        ? 'Progress not saved. Check browser storage and try again.'
+        : 'Progress saved in browser only';
     });
 
     closeBtn.addEventListener('click', function () { closeModal(false); });
@@ -263,6 +269,7 @@
 
     document.getElementById('modalPhaseNum').textContent = 'PHASE ' + String(p.id).padStart(2, '0');
     document.getElementById('modalTitle').textContent = p.name;
+    document.getElementById('modalSaveStatus').textContent = 'Progress saved in browser only';
     document.getElementById('modalDesc').textContent = p.desc;
     var searchInput = document.getElementById('modalSearch');
     if (searchInput) searchInput.value = '';
@@ -368,10 +375,7 @@
 
   if (window.AIFSProgress) {
     function refreshProgress(state) {
-      var paths = state ? Object.keys(state.lessons).filter(function (path) {
-        return state.lessons[path].completedAt;
-      }) : window.AIFSProgress.completedLessonPaths();
-      completed = new Set(paths);
+      completed = new Set(window.AIFSProgress.completedLessonPaths(state));
       if (currentPhaseIdx >= 0 && PHASES[currentPhaseIdx]) {
         var focused = document.activeElement;
         var focusedPath = focused && focused.classList && focused.classList.contains('modal-lesson-toggle') ? focused.getAttribute('data-path') : '';

@@ -154,7 +154,12 @@
   }
 
   function persistWithoutNotification(state) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   function read() {
@@ -177,8 +182,7 @@
   function write(state) {
     state.schemaVersion = 2;
     state.updatedAt = Date.now();
-    persistWithoutNotification(state);
-    notify(state);
+    notify(persistWithoutNotification(state) ? state : read());
   }
 
   function ensureLesson(state, path) {
@@ -304,8 +308,8 @@
     return match ? match[1] : '';
   }
 
-  function completedLessonPaths() {
-    var state = read();
+  function completedLessonPaths(snapshot) {
+    var state = snapshot || read();
     var paths = [];
     for (var path in state.lessons) {
       if (state.lessons[path].completedAt) paths.push(path);
@@ -343,7 +347,7 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch (_) {}
-    notify(emptyState());
+    notify(read());
   }
 
   function onChange(fn) {

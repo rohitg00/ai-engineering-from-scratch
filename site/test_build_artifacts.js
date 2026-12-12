@@ -466,7 +466,7 @@ test('shared site asset families use the expected cache keys on every page', () 
   const styleRelease = '20261208a';
   const navigationRelease = '20261207a';
   const narrationRelease = '20260829a';
-  const homepageRelease = '20261211a';
+  const homepageRelease = '20261212a';
   const pages = [
     'about.html',
     'assessment.html',
@@ -1481,16 +1481,21 @@ test('homepage preserves live GitHub CTAs and the motion-aware learner marquee',
   const learnerStrip = homepage.match(/<section class="learners-strip"[\s\S]*?<\/section>/);
   const learnerStyles = homepage.match(/\/\* Learner organization index \*\/([\s\S]*?)\.masthead-install-caption/);
 
-  assert.ok(mastheadCta, 'prominent masthead CTA row is missing');
+  assert.match(homepage, /<nav class="header-nav" hidden>/, 'menu must start closed before the header script loads');
+  const masthead = homepage.match(/<section class="manual-masthead [\s\S]*?<\/section>/)[0];
+  assert.ok(mastheadCta && masthead.includes(mastheadCta[0]), 'prominent masthead CTA row is missing');
+  assert.match(masthead, /id="installCopy"[\s\S]*?data-cmd="npx skills add rohitg00\/ai-engineering-from-scratch"[\s\S]*?id="installCmd">/);
+  assert.match(masthead, /id="homeNextStep">[\s\S]*?New here\? Pick where to start/);
+  assert.match(masthead, /id="mastheadLessonCount">\d+ lessons[\s\S]*?id="mastheadPhaseCount">\d+ phases/);
   assert.match(mastheadCta[0], /<span id="mastheadStartLabel">Start the Course<\/span>/);
   assert.match(mastheadCta[0], /href="learning-paths\.html"[\s\S]*?<span>Explore Learning Paths<\/span>/);
   assert.doesNotMatch(mastheadCta[0], /Start (?:MCP Engineering|Agent Skills)/i);
   assert.match(
-    homepage,
+    mastheadCta[0],
     /<a class="masthead-btn masthead-btn--quiet" href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch"[^>]*aria-label="Star ai-engineering-from-scratch on GitHub"[^>]*>[\s\S]*?<span>Star on GitHub<\/span>[\s\S]*?<span class="masthead-btn-count" data-gh-stars="rohitg00\/ai-engineering-from-scratch" data-loading="true">/
   );
   assert.match(
-    homepage,
+    mastheadCta[0],
     /<a class="masthead-btn masthead-btn--quiet" href="https:\/\/github\.com\/rohitg00"[^>]*aria-label="Follow Rohit Ghumare on GitHub"[^>]*>[\s\S]*?<span>Follow @rohitg00<\/span>/
   );
   assert.match(homepage, /<script src="header\.js\?v=[^"]+" defer><\/script>/);
@@ -2154,6 +2159,25 @@ test('new figure provider modules are appended deterministically without disturb
     'figures-agent-skills.js',
     'figures-zeta.js',
   ]);
+});
+
+test('completion listeners see only saved work and can retry after a failed write', () => {
+  const { api, storage } = loadProgressRuntime();
+  const lesson = 'phases/00-setup-and-tooling/01-dev-environment';
+  const snapshots = [];
+  api.onChange(state => snapshots.push([...api.completedLessonPaths(state)]));
+  const fail = () => { throw new Error('Storage unavailable'); };
+  storage.set = fail;
+  api.markLessonComplete(lesson);
+  delete storage.set;
+  api.markLessonComplete(lesson);
+  storage.set = fail;
+  api.unmarkLessonComplete(lesson);
+  storage.delete = fail;
+  api.reset();
+  delete storage.set;
+  api.unmarkLessonComplete(lesson);
+  assert.deepEqual(snapshots, [[], [lesson], [lesson], [lesson], []]);
 });
 
 test('progress v2 migrates quiz completion and keeps workflow checkpoints distinct', () => {
