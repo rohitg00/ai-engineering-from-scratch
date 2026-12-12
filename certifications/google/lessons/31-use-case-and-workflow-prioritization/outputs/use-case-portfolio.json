@@ -1,0 +1,49 @@
+{
+  "quarter": "2026-Q4",
+  "initiatives": [
+    {
+      "id": "support-reply-drafts",
+      "businessImpact": 5,
+      "dataReadiness": 4,
+      "feasibility": 5,
+      "riskTier": "medium",
+      "deterministicRulesSufficient": false,
+      "hitlOwner": "Support Team Leads",
+      "baselineKpi": "Average ticket handle time (9.4 min)",
+      "bucket": "quick-win"
+    },
+    {
+      "id": "contract-clause-review",
+      "businessImpact": 5,
+      "dataReadiness": 4,
+      "feasibility": 3,
+      "riskTier": "high",
+      "deterministicRulesSufficient": false,
+      "hitlOwner": "Associate General Counsel",
+      "baselineKpi": "Contract redline turnaround (4.2 days)",
+      "bucket": "strategic-bet"
+    },
+    {
+      "id": "legacy-archive-qa",
+      "businessImpact": 4,
+      "dataReadiness": 2,
+      "feasibility": 3,
+      "riskTier": "medium",
+      "deterministicRulesSufficient": false,
+      "hitlOwner": "Records Manager",
+      "baselineKpi": "Analyst document lookup time (45 min)",
+      "bucket": "fix-data-first"
+    },
+    {
+      "id": "regional-sales-tax-calc",
+      "businessImpact": 4,
+      "dataReadiness": 5,
+      "feasibility": 5,
+      "riskTier": "high",
+      "deterministicRulesSufficient": true,
+      "hitlOwner": "Tax Controller",
+      "baselineKpi": "Invoice tax calculation error rate (0.0%)",
+      "bucket": "use-non-genai"
+    }
+  ]
+}

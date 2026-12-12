@@ -1,0 +1,78 @@
+{
+  "lesson": "32-adoption-and-change-management",
+  "title": "Drive Generative AI Adoption and Change Management",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "An internal audit discovers employees pasting confidential client proposals into personal consumer chatbots because no approved tool exists. What is the most effective leadership response?",
+      "options": [
+        "Ask every department to train an isolated open-weight model on local laptops",
+        "Ban all AI discussion internally",
+        "Ignore the audit because personal consumer tools automatically enforce corporate IAM",
+        "Provide an approved enterprise AI tool paired with clear acceptable-use rules"
+      ],
+      "correct": 3,
+      "explanation": "Shadow AI thrives when workers lack safe, sanctioned tools. Providing an approved enterprise workspace with clear acceptable-use guidance removes the incentive."
+    },
+    {
+      "stage": "check",
+      "question": "Why does embedding generative AI inside existing daily applications like Gmail, Docs, and ticketing systems drive higher adoption than launching a separate standalone portal?",
+      "options": [
+        "It reduces workflow friction by meeting employees where they work",
+        "Embedded applications never require human review or prompt verification checks",
+        "Standalone portals cannot connect to enterprise identity providers or audit logs",
+        "It eliminates all token billing"
+      ],
+      "correct": 0,
+      "explanation": "Lower workflow friction increases sustained daily usage because staff do not have to copy data back and forth across disconnected tools."
+    },
+    {
+      "stage": "check",
+      "question": "What role do department AI champions play during a phased enterprise rollout?",
+      "options": [
+        "Approving custom TPU hardware purchases without finance or legal review",
+        "Coaching peers, curating prompt libraries, and relaying feedback to owners",
+        "Replacing the security team's IAM controls",
+        "Deleting historical evaluation baselines once the pilot reaches twenty users"
+      ],
+      "correct": 1,
+      "explanation": "Department champions accelerate peer learning, share working workflow templates, and surface frontline quality issues back to product teams."
+    },
+    {
+      "stage": "check",
+      "question": "Several customer support agents resist a new AI drafting assistant because they fear it will silently grade or replace them. Which leadership action addresses this barrier best?",
+      "options": [
+        "Mandate 100% blind auto-sending of drafts during the first week of rollout",
+        "Skip training sessions so staff discover the interface purely through trial and error",
+        "Communicate augmentation goals transparently and involve agents in pilot design",
+        "Hide the tool inside a background script"
+      ],
+      "correct": 2,
+      "explanation": "Transparent communication about human augmentation, combined with frontline co-design and training, builds trust and sustained adoption."
+    },
+    {
+      "stage": "post",
+      "question": "Why should change-management training be tailored by role rather than delivered as one generic slide deck for the whole company?",
+      "options": [
+        "Only software engineers are permitted to learn about acceptable-use policies",
+        "Generic slides fail to load in Workspace",
+        "Google Cloud licenses require separate classrooms for every regional office",
+        "Executives, practitioners, champions, and reviewers have distinct responsibilities"
+      ],
+      "correct": 3,
+      "explanation": "Different roles make different decisions—portfolio governance for executives, daily prompting for practitioners, and risk escalation for reviewers."
+    },
+    {
+      "stage": "post",
+      "question": "A pilot launches with strong initial curiosity, but active usage falls by 60% after six weeks. What governance mechanism helps diagnose and fix the drop fastest?",
+      "options": [
+        "Recurring biweekly feedback loops combining usage telemetry with champion interviews",
+        "Disabling acceptable-use guidelines so users experiment with restricted data",
+        "Purchasing additional model licenses immediately",
+        "Raising sampling temperature across all enterprise prompts to create variety"
+      ],
+      "correct": 0,
+      "explanation": "Structured feedback cadences pairing usage metrics with frontline interviews reveal friction points and quality gaps so teams can iterate."
+    }
+  ]
+}

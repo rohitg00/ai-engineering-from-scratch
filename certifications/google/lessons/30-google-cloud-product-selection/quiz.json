@@ -1,0 +1,78 @@
+{
+  "lesson": "30-google-cloud-product-selection",
+  "title": "Choose the Right Google Cloud Generative AI Product Tier",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A sales organization wants reps to summarize customer calls in Meet, draft follow-up emails in Gmail, and clean tables in Sheets with zero custom software development. Which offering fits best?",
+      "options": [
+        "Building bespoke container clusters on Google Kubernetes Engine from scratch",
+        "Custom TPU training pipelines",
+        "Writing a custom Document AI parser for every individual calendar invite",
+        "Google Workspace with Gemini enabled across existing office apps"
+      ],
+      "correct": 3,
+      "explanation": "Google Workspace with Gemini embeds generative AI directly inside Gmail, Docs, Sheets, Slides, and Meet without custom engineering."
+    },
+    {
+      "stage": "check",
+      "question": "An operations team needs employees to search across Google Drive, Confluence, and ServiceNow with source permissions preserved and launch simple no-code agents. Which Google Cloud offering fits best?",
+      "options": [
+        "Gemini Enterprise for ACL-aware enterprise search and no-code agents",
+        "Cloud Vision API for image labels",
+        "Raw BigQuery SQL views exported weekly into static spreadsheet attachments",
+        "Self-hosted Gemma checkpoints deployed manually on dedicated edge hardware"
+      ],
+      "correct": 0,
+      "explanation": "Gemini Enterprise connects enterprise SaaS repositories with access-controlled search and no-code agent workflows."
+    },
+    {
+      "stage": "check",
+      "question": "A shipping company receives 50,000 standardized PDF bills of lading each month and needs structured JSON field extraction with minimal prompt maintenance. Which option is the strongest fit?",
+      "options": [
+        "NotebookLM audio overviews for analysts",
+        "Pre-trained Document AI processors built for structured form extraction",
+        "Manual copy-pasting inside consumer chat windows by regional office clerks",
+        "Pre-training a proprietary language model from raw corporate email archives"
+      ],
+      "correct": 1,
+      "explanation": "Document AI is a pre-trained Google Cloud API optimized for high-volume structured document extraction without custom model training."
+    },
+    {
+      "stage": "check",
+      "question": "A strategy analyst uploads 15 PDF market reports and wants source-grounded synthesis and Q&A strictly limited to those uploaded documents. Which Google tool is designed for this workflow?",
+      "options": [
+        "Custom Kubernetes GPU node pools provisioned for distributed model training",
+        "Cloud Run container autoscaling",
+        "NotebookLM for source-grounded synthesis over uploaded documents",
+        "Security Command Center dashboards built for cloud network posture alerts"
+      ],
+      "correct": 2,
+      "explanation": "NotebookLM grounds answers strictly in the user's uploaded sources, making it ideal for focused research and synthesis."
+    },
+    {
+      "stage": "post",
+      "question": "A software team needs to build a customer-facing multimodal API with pinned Gemini versions, custom RAG ranking, and automated evaluation gates. Which tier fits best?",
+      "options": [
+        "Google Workspace Docs templates only",
+        "NotebookLM shared notebooks embedded directly inside public mobile checkouts",
+        "Cloud Translation API configured strictly for static website menu strings",
+        "Gemini Enterprise Agent Platform with Model Garden and RAG APIs"
+      ],
+      "correct": 3,
+      "explanation": "Gemini Enterprise Agent Platform provides the custom APIs, model management, RAG controls, and evaluation gates required for production apps."
+    },
+    {
+      "stage": "post",
+      "question": "Why should a generative AI leader avoid defaulting to custom platform engineering for every business request?",
+      "options": [
+        "Custom platforms add build time, cost, and maintenance where SaaS fits",
+        "Custom platforms cannot connect to IAM roles or regional cloud storage",
+        "SaaS products never use foundation models",
+        "Google Cloud prohibits enterprises from calling custom APIs in production"
+      ],
+      "correct": 0,
+      "explanation": "Choosing off-the-shelf SaaS or pre-trained APIs when customization is unnecessary delivers faster value with far lower engineering overhead."
+    }
+  ]
+}

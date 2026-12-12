@@ -1,0 +1,78 @@
+{
+  "lesson": "33-business-value-and-success-metrics",
+  "title": "Measure Generative AI Business Value, Cost Drivers, and ROI",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A customer support pilot achieves 94% groundedness in offline testing, yet support agents delete and rewrite most AI drafts before replying. What does this indicate?",
+      "options": [
+        "Technical quality alone has not yet translated into workflow adoption",
+        "Offline groundedness scores automatically guarantee immediate net ROI savings",
+        "Support agents should be blocked from editing any generated draft message",
+        "The model needs a larger GPU"
+      ],
+      "correct": 0,
+      "explanation": "High offline technical metrics must pair with real workflow adoption metrics like draft acceptance rate to confirm actual business value."
+    },
+    {
+      "stage": "check",
+      "question": "Which FinOps practice reduces recurring API spend without degrading quality on routine classification and summarization workloads?",
+      "options": [
+        "Removing evaluation suites so engineering stops running monthly regression checks",
+        "Routing routine tasks to lower-cost Gemini Flash tiers with caching",
+        "Running the largest frontier reasoning model for every single-word label",
+        "Disabling all output token caps"
+      ],
+      "correct": 1,
+      "explanation": "Model tier routing and context caching lower token costs significantly while preserving accuracy on well-scoped routine tasks."
+    },
+    {
+      "stage": "check",
+      "question": "A CFO compares per-seat licenses for Google Workspace with Gemini against pay-as-you-go API pricing. When is per-seat SaaS licensing usually preferred?",
+      "options": [
+        "When an application needs custom low-level weights hosted on private GPUs",
+        "When an engineering team must expose a custom public REST microservice",
+        "For broad daily knowledge-worker productivity with predictable budget needs",
+        "For sporadic midnight batch jobs"
+      ],
+      "correct": 2,
+      "explanation": "Per-seat SaaS pricing provides predictable monthly budgets and turnkey value for broad everyday office productivity."
+    },
+    {
+      "stage": "check",
+      "question": "Which hidden cost is most often left out of early generative AI ROI spreadsheets, causing production total cost of ownership to exceed estimates?",
+      "options": [
+        "Printing physical copies of public cloud documentation for regional teams",
+        "Renaming slide templates after the initial executive sponsorship meeting",
+        "One-time kickoff meeting snacks",
+        "Ongoing data curation, evaluation maintenance, and human-in-the-loop review"
+      ],
+      "correct": 3,
+      "explanation": "Total cost of ownership includes ongoing data hygiene, eval updates, drift monitoring, and human review hours—not just raw API token fees."
+    },
+    {
+      "stage": "post",
+      "question": "A pilot saves 400 analyst hours per month at $50/hour, with a 70% acceptance rate and $6,000 in monthly operating costs. What is its net monthly value?",
+      "options": [
+        "$8,000 net monthly value after operating costs",
+        "$26,000 because monthly operating costs are added to gross analyst savings",
+        "$20,000 gross savings before costs",
+        "$2,000 because acceptance rates are subtracted twice from operating expenses"
+      ],
+      "correct": 0,
+      "explanation": "Gross realized value is 400 * $50 * 0.70 = $14,000; subtracting $6,000 in operating costs yields $8,000 net monthly value."
+    },
+    {
+      "stage": "post",
+      "question": "Why should a generative AI leader set automated budget alerts and output token caps before opening a custom API to all departments?",
+      "options": [
+        "Because Google Cloud deletes projects that lack custom spreadsheet budgets",
+        "To prevent runaway prompt loops or verbose responses from spiking spend",
+        "To force higher sampling temperature",
+        "To replace IAM access controls with monthly finance review emails"
+      ],
+      "correct": 1,
+      "explanation": "Output caps and budget alerts act as FinOps circuit breakers against unexpected traffic surges, long prompts, or runaway loops."
+    }
+  ]
+}
