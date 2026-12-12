@@ -34,6 +34,27 @@
     ],
     "certifications/google/lessons/31-cloud-run-deployment": [
       "certifications/google/lessons/30-agent-runtime-deployment"
+    ],
+    "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics": [
+      "certifications/google/lessons/31-cloud-run-deployment"
+    ],
+    "certifications/google/lessons/33-regression-testing-and-trace-debugging": [
+      "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics"
+    ],
+    "certifications/google/lessons/34-latency-cost-and-rollout-controls": [
+      "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+    ],
+    "certifications/google/lessons/35-agent-identity-and-policy-boundaries": [
+      "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+    ],
+    "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries": [
+      "certifications/google/lessons/35-agent-identity-and-policy-boundaries"
+    ],
+    "certifications/google/lessons/37-human-approval-auditability-and-governance": [
+      "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+    ],
+    "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp": [
+      "certifications/google/lessons/37-human-approval-auditability-and-governance"
     ]
   }
 }
