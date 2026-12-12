@@ -2004,7 +2004,7 @@ test('facts are written into marked elements, code sentences and the course date
 
 test('the home page answers what AI engineering is and states one set of course facts in its HTML', () => {
   assert.match(homePage, /<title>AI Engineering from Scratch \| Free AI Engineering Course<\/title>/);
-  const section = homePage.slice(homePage.indexOf('id="what-is-ai-engineering"'), homePage.indexOf('class="learners-strip"'));
+  const section = homePage.slice(homePage.indexOf('id="what-is-ai-engineering"'), homePage.indexOf('id="contents"'));
   assert.ok(homePage.indexOf('id="what-is-ai-engineering"') > homePage.indexOf('<main id="main">'));
   assert.ok(homePage.indexOf('id="what-is-ai-engineering"') < homePage.indexOf('id="contents"'));
   assert.match(section, /<h2 [^>]*>What is AI engineering\?<\/h2>/);
@@ -2155,8 +2155,37 @@ test('the lesson page keeps server-rendered structured data, refreshes its own, 
   assert.equal(otherLesson.block.hasAttribute('data-client'), true, 'a graph for another lesson is replaced');
   assert.equal(otherLesson.graph()[0].name, 'Backpropagation');
   assert.equal('timeRequired' in otherLesson.graph()[0], false);
+});
 
-  assert.ok(homePage.indexOf('<script src="progress.js') < homePage.indexOf('window.AIFSLessonUrl(last)'));
+test('the home page resumes the latest published lesson at its canonical URL', () => {
+  const vm = require('node:vm');
+  const saved = JSON.stringify({ schemaVersion: 2, lessons: {
+    [PERCEPTRON]: { visitedAt: 1 },
+    'phases/03-deep-learning-core/99-removed': { visitedAt: 2 },
+    'certifications/claude/lessons/01-models': { visitedAt: 3 },
+  } });
+  const link = { getAttribute(name) { return this[name]; }, setAttribute(name, value) { this[name] = value; } };
+  const label = { textContent: 'Start the Course' };
+  const elements = { mastheadStart: link, mastheadStartLabel: label };
+  const context = vm.createContext({
+    document: {
+      getElementById: id => elements[id] || null,
+      addEventListener(name, listener) { if (name === 'DOMContentLoaded') this.ready = listener; },
+    },
+    window: { addEventListener() {} },
+    localStorage: { getItem: key => key === 'aifs:progress:v2' ? saved : null },
+    PHASES: [{ lessons: [{ url: PERCEPTRON }] }],
+  });
+  const scripts = [...homePage.matchAll(/<script src="(progress|start-guide|next-step|app)\.js[^"]*"([^>]*)>/g)];
+  assert.equal(scripts.length, 4);
+  for (const deferred of [false, true]) {
+    for (const [, name, attrs] of scripts) {
+      if (attrs.includes('defer') === deferred) vm.runInContext(readSite(name + '.js'), context);
+    }
+  }
+  context.document.ready();
+  assert.equal(label.textContent, 'Resume lesson');
+  assert.equal(link.href, PERCEPTRON_CLEAN);
 });
 
 test('a language switch gives each language its own lesson URL and brings the served structured data back', () => {
