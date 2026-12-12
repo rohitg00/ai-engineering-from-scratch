@@ -1,0 +1,58 @@
+{
+  "server_id": "incident-ops-mcp",
+  "registry_entry": "projects/ops-prod/locations/us-central1/mcpServers/incident-ops",
+  "auth_protocol": "OAuth 2.0",
+  "max_tools_exposed": 12,
+  "error_taxonomy": [
+    "validation_error",
+    "permission_denied",
+    "not_found",
+    "rate_limited",
+    "upstream_timeout"
+  ],
+  "tools": [
+    {
+      "name": "get_incident",
+      "read_only": true,
+      "oauth_scope": "incidents.read",
+      "input_schema": {
+        "type": "object",
+        "required": ["incident_id"],
+        "additionalProperties": false,
+        "properties": {
+          "incident_id": {"type": "string"}
+        }
+      }
+    },
+    {
+      "name": "search_runbooks",
+      "read_only": true,
+      "oauth_scope": "runbooks.read",
+      "input_schema": {
+        "type": "object",
+        "required": ["service", "query"],
+        "additionalProperties": false,
+        "properties": {
+          "service": {"type": "string"},
+          "query": {"type": "string"}
+        }
+      }
+    },
+    {
+      "name": "create_escalation_ticket",
+      "read_only": false,
+      "oauth_scope": "tickets.write",
+      "requires_human_approval": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["incident_id", "severity", "idempotency_key"],
+        "additionalProperties": false,
+        "properties": {
+          "incident_id": {"type": "string"},
+          "severity": {"type": "string", "enum": ["P1", "P2", "P3"]},
+          "idempotency_key": {"type": "string"}
+        }
+      }
+    }
+  ]
+}

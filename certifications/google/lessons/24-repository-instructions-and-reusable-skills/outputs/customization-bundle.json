@@ -1,0 +1,39 @@
+{
+  "bundle_id": "platform-antigravity-standard",
+  "rules": {
+    "file": "AGENTS.md",
+    "max_lines": 120,
+    "always_on": true
+  },
+  "skills": [
+    {
+      "name": "adk-service-deploy",
+      "registry": "Skill Registry",
+      "version": "1.4.0",
+      "load_mode": "on-demand"
+    },
+    {
+      "name": "bigquery-cost-audit",
+      "registry": "Skill Registry",
+      "version": "2.1.0",
+      "load_mode": "on-demand"
+    }
+  ],
+  "hooks": [
+    {
+      "event": "pre-tool",
+      "name": "block-protected-paths",
+      "blocking": true
+    },
+    {
+      "event": "post-tool",
+      "name": "scan-diff-secrets",
+      "blocking": true
+    }
+  ],
+  "agents_cli": {
+    "interactive_mode": "human",
+    "automation_mode": "agent",
+    "structured_json_in_agent_mode": true
+  }
+}

@@ -1,4 +1,21 @@
 {
   "version": 1,
-  "lessons": {}
+  "lessons": {
+    "certifications/google/lessons/20-agent-patterns-and-orchestration": [],
+    "certifications/google/lessons/21-low-code-agent-design": [
+      "certifications/google/lessons/20-agent-patterns-and-orchestration"
+    ],
+    "certifications/google/lessons/22-enterprise-data-and-workflow-integrations": [
+      "certifications/google/lessons/21-low-code-agent-design"
+    ],
+    "certifications/google/lessons/23-coding-agents-on-google-cloud": [
+      "certifications/google/lessons/22-enterprise-data-and-workflow-integrations"
+    ],
+    "certifications/google/lessons/24-repository-instructions-and-reusable-skills": [
+      "certifications/google/lessons/23-coding-agents-on-google-cloud"
+    ],
+    "certifications/google/lessons/25-mcp-tool-contracts": [
+      "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+    ]
+  }
 }

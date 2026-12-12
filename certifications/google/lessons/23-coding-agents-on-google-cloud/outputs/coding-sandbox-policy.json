@@ -1,0 +1,23 @@
+{
+  "policy_id": "gke-vuln-patch-sandbox",
+  "agent_surface": "Antigravity SDK + Claude Code on Google Cloud",
+  "sandbox": {
+    "runtime": "GKE",
+    "ephemeral": true,
+    "gvisor_enabled": true,
+    "allow_internet_egress": false,
+    "egress_allowlist": ["pypi-mirror.internal", "artifactregistry.googleapis.com"],
+    "mount_prod_credentials": false
+  },
+  "mcp_servers": [
+    {"name": "repo-search-mcp", "mode": "read-only"},
+    {"name": "security-advisory-mcp", "mode": "read-only"}
+  ],
+  "allowed_write_paths": ["services/checkout/", "tests/checkout/"],
+  "verification_gates": {
+    "require_repro_test": true,
+    "require_unit_tests": true,
+    "require_sast_clean": true,
+    "require_human_pr_approval": true
+  }
+}
