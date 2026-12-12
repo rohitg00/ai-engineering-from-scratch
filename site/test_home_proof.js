@@ -105,6 +105,12 @@ test('the sponsor row renders from SPONSORS.md with sponsored links, no prices, 
   assert.match(homepage, /\.home-sponsor-logo\s*\{[^}]*height: 32px;/);
 });
 
+test('the scrolling company and university logos sit between the introduction and curriculum', () => {
+  const intro = between(homepage, ['id="what-is-ai-engineering"', 'id="contents"']);
+  assert.ok(intro.includes('data-marquee'), 'the logo strip must appear before the curriculum');
+  assert.equal(homepage.match(/\sdata-marquee\b/g)?.length, 1);
+});
+
 test('the agents row is the original chip row and caption', () => {
   const install = homepage.match(/<div class="masthead-install-agents" aria-label="Works with any coding agent">([\s\S]*?)<\/div>/);
   assert.ok(install);

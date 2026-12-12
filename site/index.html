@@ -26,6 +26,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (_) {}
+  </script>
+  <script src="header.js?v=20261207a" defer></script>
   <link rel="stylesheet" href="style.css?v=20261208a">
   <link rel="stylesheet" href="next-step.css?v=20261130a">
   <script type="application/ld+json">
@@ -82,62 +91,6 @@
   }
   </script>
   <style>
-    .manual-masthead {
-      padding: 128px 0 40px;
-      border-bottom: 1px solid var(--rule-soft);
-      position: relative;
-    }
-
-    @media (min-width: 601px) and (max-width: 1279px) {
-      .manual-masthead.container {
-        padding-left: clamp(24px, 2.5vw, 32px);
-        padding-right: clamp(24px, 2.5vw, 32px);
-      }
-
-      .masthead-install,
-      .masthead-install-caption {
-        max-width: none;
-      }
-    }
-
-    @media (min-width: 1280px) {
-      .manual-masthead {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(360px, 400px);
-        grid-template-areas:
-          "meta meta"
-          "title curiosity"
-          "tagline curiosity"
-          "attribution curiosity"
-          "actions curiosity"
-          "install curiosity"
-          "caption curiosity"
-          "views curiosity";
-        column-gap: clamp(32px, 4vw, 48px);
-        align-items: start;
-      }
-
-      .manual-meta-row { grid-area: meta; }
-      .manual-title {
-        grid-area: title;
-        min-width: 0;
-        font-size: clamp(3.4rem, 4.6vw, 4.6rem);
-      }
-      .manual-tagline { grid-area: tagline; }
-      .manual-attribution { grid-area: attribution; }
-      .masthead-cta { grid-area: actions; min-width: 0; }
-      .masthead-install { grid-area: install; width: 100%; min-width: 0; }
-      .masthead-install-caption { grid-area: caption; }
-      .home-views { grid-area: views; }
-      .masthead-start { margin-top: 0; align-self: center; justify-self: end; max-width: 440px; }
-    }
-
-    @media (min-width: 1440px) {
-      .manual-masthead {
-        grid-template-columns: minmax(0, 1fr) minmax(400px, 430px);
-      }
-    }
-
     .learners-quote {
       margin: 18px auto 0;
       max-width: 640px;
@@ -158,235 +111,7 @@
       white-space: nowrap;
     }
 
-    .manual-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-mute);
-    }
-
-    .manual-meta-row .right {
-      color: var(--blueprint);
-    }
-
-    .manual-title {
-      display: block;
-      font-family: var(--font-display);
-      font-size: clamp(min(3rem, 15vw), 9vw, 5.6rem);
-      line-height: 0.86;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--blueprint);
-    }
-
-    .manual-tagline {
-      max-width: 720px;
-      margin: 28px 0 8px;
-      font-family: var(--font-body);
-      font-size: clamp(1.05rem, 1.7vw, 1.25rem);
-      line-height: 1.55;
-      color: var(--ink);
-    }
-
-    .manual-attribution {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      font-style: italic;
-    }
-
-    .masthead-cta {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, 1.12fr);
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .masthead-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-width: 0;
-      min-height: 44px;
-      padding: 9px 14px;
-      border: 1px solid var(--ink);
-      background: var(--bg);
-      color: var(--ink);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-      text-align: center;
-      overflow-wrap: anywhere;
-      transition:
-        transform var(--motion-press) var(--ease-out),
-        background-color var(--motion-feedback) ease,
-        color var(--motion-feedback) ease,
-        border-color var(--motion-feedback) ease;
-    }
-
-    .masthead-btn:active { transform: scale(0.97); }
-
-    .masthead-btn:hover,
-    .masthead-btn:focus-visible {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .masthead-btn--primary {
-      border-color: var(--blueprint);
-      background: var(--blueprint);
-      color: var(--bg);
-    }
-
-    .masthead-btn--quiet,
-    .certification-actions .masthead-btn--quiet {
-      justify-content: flex-start;
-      min-height: 32px;
-      padding: 4px 0;
-      border-color: transparent;
-      background: transparent;
-      color: var(--ink-soft);
-      box-shadow: none;
-    }
-
-    .masthead-btn--quiet:hover,
-    .masthead-btn--quiet:focus-visible {
-      background: transparent;
-      color: var(--blueprint);
-    }
-
-    .masthead-btn--primary:hover,
-    .masthead-btn--primary:focus-visible {
-      background: var(--blueprint);
-      color: var(--bg);
-    }
-
-    .masthead-btn-count {
-      padding-left: 8px;
-      margin-left: 4px;
-      border-left: 1px solid currentColor;
-      opacity: 0.85;
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (min-width: 601px) and (max-width: 760px) {
-      .masthead-cta {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 761px) {
-      .masthead-cta {
-        min-height: 44px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .masthead-btn { font-size: 0.78rem; padding: 8px 12px; }
-    }
-
-    .masthead-start {
-      grid-area: curiosity;
-      width: 100%;
-      min-width: 0;
-      margin-top: 28px;
-      border: 1px solid var(--ink);
-      background: var(--bg);
-      box-shadow: var(--shadow-hard);
-    }
-
-    .masthead-start-title {
-      margin: 0;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--rule-soft);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--blueprint);
-    }
-
-    .masthead-start-list { margin: 0; padding: 0; list-style: none; }
-
-    .masthead-start-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 2px 12px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--rule-soft);
-      color: var(--ink);
-      text-decoration: none;
-      transition: background-color var(--motion-feedback) ease;
-    }
-
-    .masthead-start-row:hover { background: var(--blueprint-tint); }
-
-    .masthead-start-row:focus-visible {
-      outline: 2px solid var(--blueprint);
-      outline-offset: -2px;
-    }
-
-    .masthead-start-who {
-      grid-column: 1;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .masthead-start-lesson {
-      grid-column: 1;
-      font-family: var(--font-body);
-      font-size: 1.05rem;
-      line-height: 1.3;
-    }
-
-    .masthead-start-phase {
-      margin-right: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--blueprint);
-    }
-
-    .masthead-start-time {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--blueprint);
-      white-space: nowrap;
-    }
-
-    .masthead-start-row:hover .masthead-start-lesson { color: var(--blueprint); }
-
-    .masthead-start-more {
-      display: block;
-      padding: 12px 16px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      text-decoration: none;
-    }
-
-    .masthead-start-more:hover,
-    .masthead-start-more:focus-visible { color: var(--blueprint); }
-
-
     .masthead-install {
-      margin-top: 26px;
       max-width: none;
       border: 1px solid var(--rule-soft);
       background: var(--bg-surface);
@@ -398,9 +123,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 12px;
+      padding: 2px 12px;
       border-bottom: 1px solid var(--rule-soft);
-      color: var(--ink-mute);
+      color: var(--ink-soft);
       font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -410,6 +135,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-width: 7.4em;
+      min-height: 32px;
+      justify-content: center;
       border: 1px solid var(--blueprint);
       background: var(--bg);
       color: var(--blueprint);
@@ -423,7 +151,10 @@
       transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease, transform var(--motion-press) var(--ease-out);
     }
 
-    .copy-chip:hover,
+    @media (hover: hover) and (pointer: fine) {
+      .copy-chip:hover { background: var(--blueprint); color: var(--bg); }
+    }
+
     .copy-chip:focus-visible {
       background: var(--blueprint);
       color: var(--bg);
@@ -432,6 +163,7 @@
     .copy-chip:active { transform: scale(0.97); }
 
     .copy-chip svg { flex-shrink: 0; }
+    .copy-chip span { min-width: 6.6ch; text-align: start; }
 
     .copy-chip.copied {
       background: var(--blueprint);
@@ -440,7 +172,7 @@
 
     .masthead-install pre {
       margin: 0;
-      padding: 12px 14px;
+      padding: 10px 14px;
       overflow-x: auto;
       line-height: 1.7;
       color: var(--ink);
@@ -477,9 +209,8 @@
       transition: transform var(--motion-feedback) var(--ease-out), color var(--motion-feedback) ease;
     }
 
-    .masthead-install:hover .agent-chip .glyph { color: var(--blueprint); }
-
     @media (hover: hover) and (pointer: fine) {
+      .masthead-install:hover .agent-chip .glyph { color: var(--blueprint); }
       .masthead-install:hover .agent-chip:nth-child(1) .glyph { transform: rotate(-4deg) translateX(-1px) scale(1.04); }
       .masthead-install:hover .agent-chip:nth-child(2) .glyph { transform: rotate(3deg) scale(1.04); }
       .masthead-install:hover .agent-chip:nth-child(3) .glyph { transform: translateY(-1px) rotate(-3deg) scale(1.04); }
@@ -912,42 +643,6 @@
       max-width: none;
     }
 
-    @media (min-width: 601px) and (max-width: 1279px) {
-      .masthead-install,
-      .masthead-install-caption {
-        max-width: none;
-      }
-    }
-
-    @media (min-width: 761px) and (max-width: 900px) {
-      .masthead-btn {
-        padding-left: 10px;
-        padding-right: 10px;
-        font-size: 0.72rem;
-        white-space: nowrap;
-      }
-    }
-
-    @media (min-width: 761px) and (max-width: 1023px),
-           (min-width: 1280px) {
-      .masthead-cta {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        height: auto;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .masthead-install { font-size: 0.74rem; }
-      /* wrap the command instead of showing a horizontal scrollbar */
-      .masthead-install pre { white-space: pre-wrap; word-break: break-all; }
-    }
-
-
-    .preface {
-      padding: 48px 0 32px;
-      border-bottom: 1px solid var(--rule-soft);
-    }
-
     .agent-machine-feature { padding: 44px 0; border-bottom: 1px solid var(--rule-soft); }
     .agent-machine-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px; align-items: center; color: inherit; text-decoration: none; }
     .agent-machine-copy .preface-eyebrow { margin-bottom: 12px; }
@@ -959,13 +654,14 @@
     .agent-machine-dark { display: none !important; mix-blend-mode: screen; }
     [data-theme="dark"] .agent-machine-dark { display: block !important; }
     [data-theme="dark"] .agent-machine-light { display: none !important; }
-    .agent-machine-link:hover img, .agent-machine-link:focus-visible img { transform: translateY(-2px); }
     @media (max-width: 760px) { .agent-machine-link { grid-template-columns: 1fr; gap: 18px; } }
     .machine-row { padding: 44px 0 52px; border-bottom: 1px solid var(--rule-soft); }
     .machine-row-title { margin-bottom: 20px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blueprint); }
     .machine-row-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .machine-row .agent-machine-feature { padding: 0; border: 1px solid var(--rule-soft); background: var(--bg-surface); }
-    .machine-row .agent-machine-feature:hover { border-color: var(--blueprint); }
+    @media (hover: hover) and (pointer: fine) {
+      .machine-row .agent-machine-feature:hover { border-color: var(--blueprint); }
+    }
     .machine-row .agent-machine-link { display: flex; flex-direction: column; height: 100%; }
     .machine-row .agent-machine-link img { order: -1; border-bottom: 1px solid var(--rule-soft); }
     .machine-row .agent-machine-copy { padding: 16px; }
@@ -1124,8 +820,6 @@
 
 
 
-    @media (max-width: 900px) {
-    }
 
     @media (max-width: 600px) {
       .course-paths { padding: 34px 18px 40px; }
@@ -1204,12 +898,6 @@
         letter-spacing: 0.025em;
         text-transform: uppercase;
       }
-    }
-
-    .preface-grid {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 48px;
     }
 
     .preface-eyebrow {
@@ -1460,45 +1148,6 @@
       }
     }
 
-    .figure-demo {
-      padding: 24px 0 0;
-      border-bottom: 1px solid var(--rule-soft);
-    }
-
-    .figure-demo-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--blueprint);
-      margin-bottom: 6px;
-    }
-
-    .figure-demo-caption {
-      max-width: 640px;
-      font-family: var(--font-body);
-      font-size: 0.96rem;
-      line-height: 1.5;
-      color: var(--ink-soft);
-      margin-bottom: 0;
-    }
-
-    .figure-demo-svg {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .figure-demo-svg svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      .figure-demo { padding: 16px 0 0; }
-    }
-
     .stat-block {
       padding: 32px 0 40px;
       border-bottom: 1px solid var(--rule-soft);
@@ -1534,276 +1183,6 @@
     @media (max-width: 720px) {
       .lesson-loop-wide { display: none; }
       .lesson-loop-narrow { display: block; }
-    }
-
-    .stat-rows {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      max-width: 760px;
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-    }
-
-    .stat-row {
-      display: grid;
-      grid-template-columns: 200px minmax(0, 360px) 8rem;
-      align-items: center;
-      gap: 16px;
-      padding: 4px 0;
-    }
-
-    .stat-row-label {
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .stat-row-bar {
-      position: relative;
-      height: 14px;
-      background: var(--rule-soft);
-      overflow: hidden;
-      font-size: 0;
-      line-height: 0;
-      text-indent: -9999px;
-    }
-
-    .stat-row-bar::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      background: var(--blueprint);
-      transform: scaleX(var(--bar-scale, 0));
-      transform-origin: left center;
-      transition: transform var(--motion-enter) var(--ease-out);
-    }
-
-    .stat-row-value {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
-    .toc {
-      padding: 56px 0 80px;
-      border-bottom: 1px solid var(--rule-soft);
-    }
-
-    .toc-title {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--blueprint);
-      margin-bottom: 8px;
-    }
-
-    .toc-subtitle {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      margin-bottom: 32px;
-    }
-
-    .toc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      border-top: 1px solid var(--rule-soft);
-    }
-
-    .toc-row {
-      display: grid;
-      grid-template-columns: 3.5rem 1fr auto auto;
-      align-items: baseline;
-      padding: 14px 0;
-      gap: 16px;
-      border-bottom: 1px solid var(--rule-soft);
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .toc-row:hover {
-      background: var(--blueprint-tint);
-    }
-
-    .toc-list.phase-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-      border-top: 0;
-    }
-
-    .phase-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 190px;
-      padding: 16px 16px 14px;
-      border: 1px solid var(--rule-soft);
-      background: var(--bg-surface);
-      cursor: pointer;
-      transition: border-color var(--motion-feedback) var(--ease-out), transform 120ms var(--ease-out);
-    }
-
-    .phase-card:hover,
-    .phase-card:focus-visible {
-      border-color: var(--blueprint);
-    }
-
-    .phase-card:focus-visible {
-      outline: 2px solid var(--blueprint);
-      outline-offset: 3px;
-    }
-
-    .phase-card:active { transform: scale(0.99); }
-
-    .phase-card.is-next {
-      border-color: var(--blueprint);
-      box-shadow: var(--shadow-hard);
-    }
-
-    .phase-card-top,
-    .phase-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .phase-card-top .toc-status { display: none; }
-
-    .phase-card-name {
-      margin: 12px 0 6px;
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      line-height: 1.1;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .phase-card-desc {
-      flex: 1;
-      margin: 0 0 14px;
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      line-height: 1.4;
-      color: var(--ink-soft);
-    }
-
-    .phase-card-bar {
-      height: 3px;
-      margin-bottom: 10px;
-      background: var(--rule-soft);
-    }
-
-    .phase-card-bar span {
-      display: block;
-      height: 100%;
-      background: var(--blueprint);
-    }
-
-    .phase-card-action { color: var(--ink-mute); }
-
-    .phase-card.is-next .phase-card-action,
-    .phase-card.is-started .phase-card-action,
-    .phase-card.is-done .phase-card-action { color: var(--blueprint); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .phase-card { transition: none; }
-    }
-
-    .toc-empty {
-      padding: 24px 0;
-      color: var(--ink-mute);
-      font-size: 0.95rem;
-    }
-
-    .toc-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      color: var(--blueprint);
-    }
-
-    .toc-name {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      line-height: 1.05;
-    }
-
-    .toc-leader {
-      flex: 1;
-      border-bottom: 1px dotted var(--rule-soft);
-      margin: 0 12px;
-      transform: translateY(-4px);
-    }
-
-    .toc-meta {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-mute);
-      font-variant-numeric: tabular-nums;
-      min-width: 80px;
-      text-align: right;
-    }
-
-    .toc-status {
-      width: 12px;
-      height: 12px;
-      border: 1px solid var(--ink);
-      flex-shrink: 0;
-      margin-right: 6px;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    .toc-status.complete {
-      background: var(--blueprint);
-      border-color: var(--blueprint);
-    }
-
-    .toc-status.in-progress {
-      background: linear-gradient(135deg, var(--blueprint) 0%, var(--blueprint) 50%, transparent 50%, transparent 100%);
-      border-color: var(--blueprint);
-    }
-
-    .toc-status.planned {
-      background: transparent;
-      border-style: dashed;
-      border-color: var(--ink-mute);
-    }
-
-    .legend {
-      padding: 32px 0 72px;
-      display: flex;
-      gap: 28px;
-      flex-wrap: wrap;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .colophon {
@@ -1849,7 +1228,7 @@
     .colophon-cmd code {
       display: block;
       min-width: 0;
-      padding: 12px 14px;
+      padding: 10px 14px;
       overflow-x: auto;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
@@ -1946,361 +1325,41 @@
     }
 
     @media (max-width: 900px) {
-      .manual-masthead { padding: 80px 0 16px; }
-      .preface { padding: 32px 0; }
-      .stat-block { padding: 32px 0; }
-      .toc { padding: 32px 0 40px; }
-      .colophon { padding: 32px 0; }
-
-      .manual-meta-row { margin-bottom: 20px; }
-      .manual-tagline { margin: 20px 0 6px; font-size: 1rem; }
-      .manual-attribution { font-size: 0.9rem; }
-
-      .preface-grid,
-      .colophon-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .preface-body {
-        column-count: 1;
-        font-size: 0.98rem;
-        line-height: 1.65;
-      }
-
-      .preface-body p:first-of-type::first-letter {
-        font-size: 3.2rem;
-      }
-
-      .stat-rows { gap: 8px; }
-      .stat-row {
-        grid-template-columns: 160px minmax(0, 1fr) 7rem;
-        gap: 12px;
-        font-size: 0.82rem;
-      }
-      .stat-block-title,
-      .toc-title { margin-bottom: 16px; }
-      .toc-subtitle { margin-bottom: 20px; }
-
-      .toc-row {
-        grid-template-columns: 3.5rem 1fr auto;
-        padding: 11px 0;
-      }
-
-      .toc-row .toc-meta + .toc-meta {
-        display: none;
-      }
-
-      .toc-leader {
-        display: none;
-      }
-
-      .toc-name {
-        font-size: 1.1rem;
-      }
-
-      .colophon-cmd {
-        max-width: 100%;
-        overflow: hidden;
-      }
-    }
-
-    @media (max-width: 600px) {
-      html,
-      body {
-        overflow-x: hidden;
-      }
-
-      .manual-masthead.container,
-      .course-paths.container,
-      .preface.container,
-      .stat-block.container,
-      .toc.container,
-      .colophon.container {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-
-      .manual-masthead {
-        padding-top: 76px;
-      }
-
-      .manual-meta-row {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-bottom: 20px;
-        gap: 6px;
-      }
-
-      .manual-title {
-        font-size: clamp(min(2.45rem, 12.25vw), 12vw, 3.7rem);
-        line-height: 0.98;
-        letter-spacing: 0;
-      }
-
-      .manual-tagline {
-        max-width: 34ch;
-        line-height: 1.48;
-        hyphens: none;
-        -webkit-hyphens: none;
-      }
-
-      .manual-attribution {
-        line-height: 1.45;
-      }
-
-      .masthead-cta {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .masthead-btn {
-        width: 100%;
-        justify-content: center;
-        min-width: 0;
-      }
-
-      .masthead-btn svg {
-        flex-shrink: 0;
-      }
-
-      .masthead-btn span {
-        min-width: 0;
-      }
-
-      .masthead-btn-count {
-        flex-shrink: 0;
-      }
-
-      .preface-body {
-        font-size: 1rem;
-        line-height: 1.62;
-        text-align: left;
-        hyphens: none;
-        -webkit-hyphens: none;
-      }
-
-      .preface-body p:first-of-type::first-letter {
-        float: none !important;
-        font-family: inherit !important;
-        font-size: inherit !important;
-        line-height: inherit !important;
-        padding: 0 !important;
-        color: inherit !important;
-      }
-
-      .stat-row {
-        grid-template-columns: minmax(0, 1fr) auto;
-      }
-
-      .stat-row-bar {
-        grid-column: 1 / -1;
-      }
-
-      .toc-row {
-        grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 12px;
-        padding: 13px 12px;
-        margin-bottom: 8px;
-        border: 1px solid var(--rule-soft);
-        background: rgba(107, 142, 255, 0.04);
-      }
-
-      .toc-row > div {
-        display: flex;
-        align-items: center;
-        min-width: 0;
-      }
-
-      .toc-row .toc-meta {
-        grid-column: 3;
-        grid-row: 1;
-        min-width: 58px;
-        text-align: right;
-      }
-
-      .toc-status {
-        margin: 0 8px 0 0;
-        vertical-align: 0;
-      }
-
-      .toc-list {
-        border-top: none;
-      }
-
-      .toc-name {
-        font-size: 1.12rem;
-        line-height: 1.1;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .manual-masthead { padding: 70px 0 12px; }
-      .preface { padding: 24px 0; }
-      .stat-block { padding: 24px 0; }
-      .toc { padding: 24px 0 32px; }
-      .colophon { padding: 24px 0; }
-
-      .manual-masthead.container,
-      .course-paths.container,
-      .preface.container,
-      .stat-block.container,
-      .toc.container,
-      .colophon.container {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-
-      .manual-title {
-        font-size: min(11vw, 2.75rem);
-        line-height: 1;
-      }
-
-      .manual-meta-row {
-        font-size: 0.6rem;
-        letter-spacing: 0.12em;
-        margin-bottom: 16px;
-        gap: 8px;
-      }
-
-      .manual-tagline {
-        font-size: 1rem;
-        line-height: 1.45;
-        margin: 16px 0 4px;
-      }
-
-      .manual-attribution {
-        font-size: 0.9rem;
-        line-height: 1.45;
-      }
-
-      .ascii-rule {
-        margin: 18px 0 !important;
-      }
-
-      .preface-eyebrow,
-      .stat-block-title,
-      .toc-title,
-      .colophon-eyebrow { font-size: 0.7rem; }
-
-      .preface-body {
-        font-size: 0.94rem;
-        line-height: 1.6;
-        text-align: left;
-      }
-
-      .preface-body p:first-of-type::first-letter {
-        float: none !important;
-        font-family: inherit !important;
-        font-size: inherit !important;
-        line-height: inherit !important;
-        padding: 0 !important;
-        color: inherit !important;
-      }
-
-      .stat-row {
-        grid-template-columns: 1fr;
-        gap: 2px;
-        padding: 6px 0;
-      }
-
-      .stat-row-bar {
-        order: 3;
-      }
-
-      .stat-row-value {
-        order: 2;
-        text-align: left;
-      }
-
-      .toc-row {
-        grid-template-columns: min(3rem, 15vw) minmax(0, 1fr) auto;
-        gap: 10px;
-        padding: 12px 10px;
-      }
-
-      .toc-name {
-        font-size: min(0.96rem, 4.8vw);
-        white-space: normal;
-      }
-
-      .toc-num {
-        font-size: min(0.7rem, 3.5vw);
-      }
-
-      .toc-meta {
-        font-size: min(0.74rem, 3.7vw);
-      }
-
-      .colophon-cmd {
-        align-items: stretch;
-      }
-
-      .colophon-cmd code {
-        padding: 12px;
-        overflow-x: visible;
-        overflow-wrap: anywhere;
-        white-space: normal;
-        line-height: 1.55;
-      }
-
-      .colophon-cmd .copy-chip {
-        align-self: stretch;
-        min-width: 70px;
-        margin: 8px 8px 8px 0;
-      }
-    }
-
-
-    /* Figure card */
-    .figure-card {
-      border: 1px solid var(--rule-soft);
-      background: var(--bg);
-      padding: 0;
-      margin: 24px 0 36px;
-      background-image: radial-gradient(circle at 4px 4px, rgba(0,0,0,0.05) 1px, transparent 1.5px);
-      background-size: 16px 16px;
-    }
-    .figure-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--rule-soft);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .figure-head .left { color: var(--blueprint); }
-    .figure-head .right { color: var(--ink-mute); }
-    .figure-body {
-      padding: 32px 24px;
-      overflow-x: auto;
-    }
-    .figure-body svg { display: block; width: 100%; height: auto; max-width: 1100px; margin: 0 auto; color: var(--blueprint); }
-    .figure-foot {
-      padding: 14px 24px;
-      border-top: 1px solid var(--rule-soft);
-      font-family: var(--font-body);
-      font-size: 0.96rem;
-      color: var(--ink-soft);
-      line-height: 1.5;
+      .colophon-grid { grid-template-columns: 1fr; gap: 12px; }
+      .colophon-cmd code { white-space: normal; overflow-wrap: anywhere; }
     }
   </style>
+  <link rel="stylesheet" href="course-home.css?v=20261212a">
+  <noscript>
+    <style>
+      .course-home :is(.descent-plot, .descent-heading label, .descent-controls, .descent-hint,
+        .search-toggle, .theme-toggle, .copy-chip, .masthead-btn-count) { display: none; }
+    </style>
+  </noscript>
 </head>
-<body>
+<body class="course-home">
 
   <a href="#main" class="skip-link">Skip to content</a>
 
+  <aside class="site-banner" aria-label="Announcement" data-announcement="manuals-20261114">
+    <div class="site-banner-inner">
+      <span class="site-banner-tag">New</span>
+      <p class="site-banner-text"><span class="site-banner-short">Detailed manuals. </span><a class="site-banner-link" href="manuals.html">Read the manuals<span aria-hidden="true"> →</span></a></p>
+    </div>
+  </aside>
+  <script>
+    try {
+      const announcement = document.querySelector('[data-announcement]');
+      if (localStorage.getItem('aifs:banner:dismissed') === announcement.dataset.announcement) announcement.remove();
+    } catch (_) {}
+  </script>
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="logo">
         <span class="logo-icon" aria-hidden="true"></span> AI / FROM SCRATCH
       </a>
-      <nav class="header-nav">
+      <noscript><a href="catalog.html">Catalog</a></noscript>
+      <nav class="header-nav" hidden>
         <a href="#contents">Contents</a>
         <a href="#books">Books</a>
         <a href="catalog.html">Catalog</a>
@@ -2330,80 +1389,189 @@
 
   <main id="main">
 
-    <section class="manual-masthead container">
-      <h1 class="manual-title">AI Engineering<br>from Scratch</h1>
-      <p class="manual-tagline reveal" dir="auto"><span id="mastheadLessonCount">Every published lesson</span>. <span id="mastheadPhaseCount">Every phase</span>. Every algorithm built from raw math before a single framework gets imported.</p>
-      <p class="manual-attribution reveal" style="--stagger-delay: 40ms;">Maintained by Rohit Ghumare and contributors. Run on your own machine.</p>
-      <div class="masthead-cta reveal" style="--stagger-delay: 80ms;">
-        <a class="masthead-btn masthead-btn--primary" id="mastheadStart" href="lesson?path=phases/00-setup-and-tooling/01-dev-environment">
-          <span id="mastheadStartLabel">Start the Course</span>
-        </a>
-        <a class="masthead-btn" href="learning-paths.html">
-          <span>Explore Learning Paths</span>
-        </a>
-        <a class="masthead-btn masthead-btn--quiet" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener" aria-label="Star ai-engineering-from-scratch on GitHub">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.896l-7.416 3.517 1.48-8.279L0 9.306l8.332-1.151z"/></svg>
-          <span>Star on GitHub</span>
-          <span class="masthead-btn-count" data-gh-stars="rohitg00/ai-engineering-from-scratch" data-loading="true">…</span>
-        </a>
-        <a class="masthead-btn masthead-btn--quiet" href="https://github.com/rohitg00" target="_blank" rel="noopener" aria-label="Follow Rohit Ghumare on GitHub">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          <span>Follow @rohitg00</span>
-        </a>
-      </div>
-      <nav class="masthead-start reveal" style="--stagger-delay: 100ms;" aria-labelledby="mastheadStartTitle">
-        <div class="next-step next-step--inset" id="homeNextStep" hidden></div>
-        <p class="masthead-start-title" id="mastheadStartTitle">Start where you are</p>
-        <ul class="masthead-start-list">
-          <li><a class="masthead-start-row" href="lesson?path=phases/00-setup-and-tooling/01-dev-environment">
-            <span class="masthead-start-who">New to AI</span>
-            <span class="masthead-start-lesson"><span class="masthead-start-phase">Phase 0</span>Set up your dev environment</span>
-            <span class="masthead-start-time">45 min <span aria-hidden="true">→</span></span>
-          </a></li>
-          <li><a class="masthead-start-row" href="lesson?path=phases/01-math-foundations/01-linear-algebra-intuition">
-            <span class="masthead-start-who">I know Python</span>
-            <span class="masthead-start-lesson"><span class="masthead-start-phase">Phase 1</span>Linear algebra intuition</span>
-            <span class="masthead-start-time">60 min <span aria-hidden="true">→</span></span>
-          </a></li>
-          <li><a class="masthead-start-row" href="lesson?path=phases/10-llms-from-scratch/01-tokenizers">
-            <span class="masthead-start-who">Build an LLM from scratch</span>
-            <span class="masthead-start-lesson"><span class="masthead-start-phase">Phase 10</span>Tokenizers, the first step to a GPT</span>
-            <span class="masthead-start-time">90 min <span aria-hidden="true">→</span></span>
-          </a></li>
-          <li><a class="masthead-start-row" href="lesson?path=phases/14-agent-engineering/31-agent-workbench-why-models-fail">
-            <span class="masthead-start-who">Build your own agent harness</span>
-            <span class="masthead-start-lesson"><span class="masthead-start-phase">Phase 14</span>Why capable models still fail</span>
-            <span class="masthead-start-time">45 min <span aria-hidden="true">→</span></span>
-          </a></li>
-        </ul>
-        <a class="masthead-start-more" href="#contents">Browse all 20 phases <span aria-hidden="true">↓</span></a>
-      </nav>
-      <div class="masthead-install reveal" style="--stagger-delay: 120ms;">
-        <div class="masthead-install-bar">
-          <span>Learn in your terminal</span>
-          <button class="copy-chip" type="button" id="installCopy"
-                  data-cmd="npx skills add rohitg00/ai-engineering-from-scratch"
-                  aria-label="Copy the install command">
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-              <rect x="3.5" y="3.5" width="7" height="7"/>
-              <path d="M8.5 3.5v-2h-7v7h2"/>
-            </svg>
-            <span id="installCopyLabel" role="status" aria-live="polite">copy</span>
-          </button>
+    <section class="manual-masthead container" aria-label="Course introduction">
+      <div class="course-intro">
+        <p class="course-edition"><span id="mastheadLessonCount">542 lessons</span><span id="mastheadPhaseCount">20 phases</span><span>Free &amp; open source</span></p>
+        <h1 class="manual-title">AI Engineering<br>from Scratch</h1>
+        <p class="manual-tagline" dir="auto">Build a neural net, a tokenizer, and an AI agent in Python. Work through the math before you use a library.</p>
+        <p class="manual-attribution">By <a href="https://github.com/rohitg00">Rohit Ghumare</a> and <a href="https://github.com/rohitg00/ai-engineering-from-scratch/graphs/contributors">contributors</a>.</p>
+        <div class="masthead-cta">
+          <a class="masthead-btn masthead-btn--primary" id="mastheadStart" href="lesson?path=phases/00-setup-and-tooling/01-dev-environment">
+            <span id="mastheadStartLabel">Start the Course</span>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="masthead-btn" href="learning-paths.html">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="4" r="2"/><circle cx="16" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><path d="M4 6v8m12-8c0 7-12 1-12 8"/></svg>
+            <span>Explore Learning Paths</span>
+          </a>
+          <a class="masthead-btn masthead-btn--quiet" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener" aria-label="Star ai-engineering-from-scratch on GitHub">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.896l-7.416 3.517 1.48-8.279L0 9.306l8.332-1.151z"/></svg>
+            <span>Star on GitHub</span>
+            <span class="masthead-btn-count" data-gh-stars="rohitg00/ai-engineering-from-scratch" data-loading="true">…</span>
+          </a>
+          <a class="masthead-btn masthead-btn--quiet" href="https://github.com/rohitg00" target="_blank" rel="noopener" aria-label="Follow Rohit Ghumare on GitHub">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>Follow @rohitg00</span>
+          </a>
         </div>
-        <pre id="installCmd">npx skills add rohitg00/ai-engineering-from-scratch
+        <div class="next-step next-step--inset next-step--new" id="homeNextStep">
+          <a class="next-step-new" href="learning-paths.html"><span>New here? Pick where to start</span><span class="next-step-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="course-kit">
+        <div class="masthead-install">
+          <div class="masthead-install-bar">
+            <span>Learn in your terminal</span>
+            <button class="copy-chip" type="button" id="installCopy"
+                    data-cmd="npx skills add rohitg00/ai-engineering-from-scratch"
+                    aria-label="Copy the install command">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="7" height="7"/>
+                <path d="M8.5 3.5v-2h-7v7h2"/>
+              </svg>
+              <span id="installCopyLabel" role="status" aria-live="polite">copy</span>
+            </button>
+          </div>
+          <pre id="installCmd">npx skills add <span class="cmd-package">rohitg00/ai-engineering-from-scratch</span>
 <span class="cmd-prompt">&gt;</span> <span class="cmd-skill">Use start-learning to begin the course.</span></pre>
-        <div class="masthead-install-agents" aria-label="Works with any coding agent">
-          <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</span>
-          <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg>Cursor</span>
-          <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>Codex</span>
-          <span class="agent-chip">+ any SKILL.md agent</span>
+          <div class="masthead-install-agents" aria-label="Works with any coding agent">
+            <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</span>
+            <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg>Cursor</span>
+            <span class="agent-chip"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>Codex</span>
+            <span class="agent-chip">+ any SKILL.md agent</span>
+          </div>
         </div>
-      </div>
-      <p class="masthead-install-caption reveal" style="--stagger-delay: 160ms;">Your agent becomes your tutor: placement quiz, personalized path, lessons taught interactively in your terminal. <a href="skills.html">How it works <span aria-hidden="true">→</span></a></p>
+        <p class="masthead-install-caption reveal" style="--stagger-delay: 160ms;">Your agent becomes your tutor: placement quiz, personalized path, lessons taught interactively in your terminal. <a href="skills.html">How it works <span aria-hidden="true">→</span></a></p>
       <!-- GENERATED:HOME-VIEWS:START -->
       <p class="home-views reveal"><abbr title="6,723,000 page views, all time, as of 2026-12-08">6.7M</abbr> <span>page views, all time</span> <small>as of 2026-12-08</small></p>
       <!-- GENERATED:HOME-VIEWS:END -->
+      </div>
+      <figure class="descent" data-descent aria-labelledby="descentTitle">
+        <div class="descent-plot">
+          <svg viewBox="0 0 620 355" role="img" aria-labelledby="surfaceTitle surfaceDesc" focusable="false">
+            <title id="surfaceTitle">Gradient descent on a loss surface</title>
+            <desc id="surfaceDesc">The height shows the error for two model weights. The orange dots show successive updates to those weights. The lowest point has zero error.</desc>
+            <defs>
+              <radialGradient id="bead" cx=".34" cy=".25" r=".8"><stop stop-color="#ffb56e"/><stop offset=".43" stop-color="#ff6327"/><stop offset="1" stop-color="#da3610"/></radialGradient>
+              <linearGradient id="terrain" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="300">
+                <stop stop-color="var(--bg)"/><stop offset="1" stop-color="var(--mesh-fill)"/>
+              </linearGradient>
+              <path id="descentPath" data-trajectory/>
+            </defs>
+            <g aria-hidden="true" class="descent-axes">
+              <path d="M34 190V63m-4 6 4-7 4 7M34 190l360 86 191-125m-551 39L224 65l360 86" stroke-dasharray="3 5"/>
+              <path d="M34 190l360 86 191-125" transform="translate(0 51)"/>
+              <path d="M34 190v51m360 35v51m191-176v51" stroke-dasharray="3 4"/>
+            </g>
+            <g data-mesh stroke-width=".93" stroke-linejoin="round" fill="url(#terrain)"></g>
+            <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <use href="#descentPath" stroke="var(--bg)" stroke-width="6"/>
+              <use href="#descentPath" stroke="var(--trace)" stroke-width="2.8"/>
+            </g>
+            <g data-dots fill="var(--trace)" stroke="var(--bg)" stroke-width="1.4"></g>
+            <g class="descent-notes" aria-hidden="true">
+              <path d="M141 34l24-23h38M338 263v59h-45"/>
+              <text x="213" y="17">Start</text>
+              <text x="282" y="328" text-anchor="end">Minimum</text>
+            </g>
+            <g data-marker fill="url(#bead)" stroke="var(--bg)" stroke-width="2.5"><circle r="11"/></g>
+          </svg>
+          <div class="descent-loss">Loss <span data-loss></span></div>
+        </div>
+        <figcaption>
+          <div class="descent-heading">
+            <a id="descentTitle" href="lesson?path=phases/01-math-foundations/08-optimization"><span>Fig. 01</span> Gradient descent <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg></a>
+            <label>Learning rate
+              <select aria-label="Learning rate">
+                <option value="0.08" data-hint="Small steps reduce loss slowly. Compare step 10 at a rate of 0.30.">0.08</option>
+                <option value="0.30" data-hint="Press play to see how changing two weights reduces the error." selected>0.30</option>
+                <option value="1.50" data-hint="The steps overshoot the minimum. Watch loss rise at step 4.">1.50</option>
+              </select>
+            </label>
+          </div>
+          <div class="descent-controls" hidden>
+            <button type="button" data-play aria-label="Play descent">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path class="descent-play" d="M5 3v14l12-7z"/>
+                <path class="descent-pause" d="M5 4h3.5v12H5zM12 4h3.5v12H12z"/>
+              </svg>
+            </button>
+            <input type="range" min="0" max="10" value="3" step="1" aria-label="Gradient descent step">
+            <span class="descent-index" aria-hidden="true">Step <span data-index>3</span>/10</span>
+            <button type="button" data-reset aria-label="Reset to the first step" title="Reset to the first step">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 9a6.5 6.5 0 1 1 1 5m-1-10v5h5"/></svg>
+            </button>
+          </div>
+          <p class="descent-hint" data-explain aria-live="polite">Press play to see how changing two weights reduces the error.</p>
+        </figcaption>
+      </figure>
+      <nav class="masthead-start" aria-labelledby="mastheadStartTitle">
+        <div class="home-heading">
+          <h2 id="mastheadStartTitle">Start where you are</h2>
+          <a class="masthead-start-more" href="#contents">Browse all 20 phases <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="masthead-start-list">
+          <li>
+            <a class="masthead-start-row" href="lesson?path=phases/00-setup-and-tooling/01-dev-environment">
+              <svg viewBox="0 0 80 58" class="start-drawing" aria-hidden="true">
+                <path d="m12 14 47-9 7 5v34l-47 9-7-5Z" fill="var(--blueprint-tint-strong)"/>
+                <path d="M19 53V19l47-9v34Z" fill="var(--bg)"/>
+                <path d="m12 14 7 5m0 7 47-9m-42 4.5.2 0m4-1h.2m4-.8h.2" stroke-linecap="round"/>
+                <path d="m28 33 6 3-6 6m11-2 10-2" stroke-width="2"/>
+                <path d="m14 19 3 2v28l-3-2Z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="masthead-start-who">New to AI</span>
+              <span class="masthead-start-lesson">Set up your dev environment</span>
+              <span class="masthead-start-time">Phase 00 <span>45 min</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="masthead-start-row" href="lesson?path=phases/01-math-foundations/01-linear-algebra-intuition">
+              <svg viewBox="0 0 80 58" class="start-drawing" aria-hidden="true">
+                <path d="m6 39 29-14 37 14-29 15Z" fill="var(--blueprint-tint)"/>
+                <path d="m13 36 37 14M20 32l37 14M28 29l37 13m-50 1 29-15M24 46l29-14M34 50l29-15" opacity=".5"/>
+                <path d="M39 49V4m-3 5 3-5 3 5M9 54l59-29m-6-1 6 1-3 5M11 28l60 23m-3-5 3 5-6 1"/>
+                <path d="M39 39 58 9v20Z" fill="var(--blueprint-tint-strong)" stroke-dasharray="2 2"/>
+                <path d="M39 39 58 9m-6 2 6-2v6" stroke-width="2.2"/>
+              </svg>
+              <span class="masthead-start-who">I know Python</span>
+              <span class="masthead-start-lesson">Build intuition for linear algebra</span>
+              <span class="masthead-start-time">Phase 01 <span>60 min</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="masthead-start-row" href="lesson?path=phases/10-llms-from-scratch/01-tokenizers">
+              <svg viewBox="0 0 80 58" class="start-drawing" aria-hidden="true">
+                <path d="m8 40 30-15 32 14-31 16Z" fill="var(--blueprint-tint-strong)"/>
+                <path d="m8 29 30-15 32 14-31 16Z" fill="var(--bg)"/>
+                <path d="m8 18 30-15 32 14-31 16Z" fill="var(--bg)"/>
+                <path d="M8 18v22m62-23v22M39 33v22" stroke-dasharray="2 3"/>
+                <path d="m18 13 31 15M28 8l32 14m-42 1L49 8M28 28l32-15"/>
+                <path d="m18 23 10-5 11 5-11 5zm21-10 10-5 11 5-11 5z" fill="currentColor"/>
+                <path d="M8 29 39 44l31-16" stroke-width="2"/>
+              </svg>
+              <span class="masthead-start-who">Build an LLM</span>
+              <span class="masthead-start-lesson">Write your first tokenizer</span>
+              <span class="masthead-start-time">Phase 10 <span>90 min</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="masthead-start-row" href="lesson?path=phases/14-agent-engineering/31-agent-workbench-why-models-fail">
+              <svg viewBox="0 0 80 58" class="start-drawing" aria-hidden="true">
+                <path d="M11 19 39 6l29 13-29 14zM11 39l28 14 29-14-29-14zM11 19v20m57-20v20" stroke-dasharray="3 3"/>
+                <path d="M11 19l28 10 29-10M39 6v23m-28 10 28-10 29 10M39 29v24"/>
+                <g fill="var(--bg)"><circle cx="11" cy="19" r="4"/><circle cx="39" cy="6" r="4"/><circle cx="68" cy="19" r="4"/><circle cx="11" cy="39" r="4"/><circle cx="39" cy="53" r="4"/><circle cx="68" cy="39" r="4"/></g>
+                <path d="m27 23 12-6 12 6v12l-12 6-12-6Z" fill="var(--bg)"/>
+                <path d="m27 23 12 6v12l-12-6Z" fill="var(--blueprint-tint-strong)"/>
+                <path d="m51 23-12 6v12l12-6Z" fill="currentColor"/>
+              </svg>
+              <span class="masthead-start-who">Build an AI agent</span>
+              <span class="masthead-start-lesson">Find out why capable models fail</span>
+              <span class="masthead-start-time">Phase 14 <span>45 min</span></span>
+            </a>
+          </li>
+        </ul>
+      </nav>
     </section>
 
     <section class="home-sponsors container" id="sponsored-by" aria-labelledby="homeSponsorsTitle">
@@ -2422,15 +1590,21 @@
       </div>
     </section>
 
-    <section class="colophon container" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">
-      <div class="colophon-grid">
-        <h2 class="stat-block-title" id="whatIsAiEngineeringTitle">What is AI engineering?</h2>
-        <div>
-          <p>AI engineering is the practice of building reliable software on top of machine learning models: training, fine-tuning, evaluating and serving them, then wiring them into agents and products. AI Engineering from Scratch is a free, open-source course that teaches it in 542 lessons across 20 phases, building every algorithm from raw math before any framework.</p>
-          <p id="course-facts">Course facts. Lessons: <span data-fact="lessons">542</span>. Phases: <span data-fact="phases">20</span>. Programming languages: <span data-fact="languages">Python, TypeScript, Rust, Julia, Go</span>. License: <span data-fact="license">MIT</span>. Price: free, with no paywall and no signup. Lesson translations: <span data-fact="translations">10</span> languages. Lessons last updated: <span data-fact="updated">9 November 2026</span>.</p>
-        </div>
+    <details class="course-definition container" id="what-is-ai-engineering">
+      <summary>
+        <h2 id="whatIsAiEngineeringTitle">What is AI engineering?</h2>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 9h16"/><path d="M9 1v16"/></svg>
+      </summary>
+      <div>
+        <p>AI engineering is the practice of building and testing software that uses machine learning models. When you build a support agent, you decide which documents it can read, test its answers against past tickets, and set rules for when a person takes over.</p>
+        <p id="course-facts">
+          <span data-fact="lessons">542</span> lessons across <span data-fact="phases">20</span> phases, with translations in <span data-fact="translations">10</span> languages.<br>
+          Code in <span data-fact="languages">Python, TypeScript, Rust, Julia, Go</span>.<br>
+          Price: free, with no signup. Licensed under <span data-fact="license">MIT</span>.<br>
+          Lessons last updated on <span data-fact="updated">9 November 2026</span>.
+        </p>
       </div>
-    </section>
+    </details>
 
     <section class="learners-strip" aria-label="Where readers learn and where the course is discussed">
       <div class="learners-eyebrow">Read by engineers and students at</div>
@@ -2461,54 +1635,94 @@
       <p class="learners-quote">&ldquo;Obsessed with the AI Engineering from Scratch repo.&rdquo; <span class="learners-quote-attr">- AI engineer at Google</span></p>
     </section>
 
-    <section class="agent-tutor container" id="agent-tutor" aria-labelledby="agentTutorTitle">
-      <div class="agent-tutor-head">
-        <div>
-        <p class="agent-tutor-eyebrow">Your agent is the tutor</p>
-        <h2 class="agent-tutor-title" id="agentTutorTitle">You don't navigate this course. Your agent teaches it.</h2>
-        </div>
-        <p class="agent-tutor-lede">Most courses make you find your own way through them. This one ships its own tutor. Install the course skills into the coding agent you already use, and that agent places you, writes your study plan, and teaches each lesson in your terminal. You do not need to understand the curriculum to start.</p>
+    <section class="toc container" id="contents" aria-labelledby="curriculumTitle">
+      <div class="home-heading">
+        <h2 id="curriculumTitle">Curriculum</h2>
+        <p class="toc-summary"><span id="tocPhaseCount">20 phases</span> · <span id="tocLessonCount">542 lessons</span> <a href="catalog.html">Search the catalog <span aria-hidden="true">→</span></a></p>
       </div>
-      <ol class="tutor-steps">
-        <li class="tutor-step">
-          <span class="tutor-step-num">01</span>
-          <code class="tutor-step-cmd">npx skills add rohitg00/ai-engineering-from-scratch</code>
-          <h3 class="tutor-step-title">Install the skills</h3>
-          <p class="tutor-step-text">No clone needed. Works in Claude Code, Codex, Cursor, and any agent that reads SKILL.md.</p>
-        </li>
-        <li class="tutor-step">
-          <span class="tutor-step-num">02</span>
-          <code class="tutor-step-cmd">/find-your-level</code>
-          <h3 class="tutor-step-title">Find your level</h3>
-          <p class="tutor-step-text">Ten questions. Your agent maps what you already know to a starting phase, marks what you can skip, and estimates the hours.</p>
-        </li>
-        <li class="tutor-step">
-          <span class="tutor-step-num">03</span>
-          <code class="tutor-step-cmd">/start-learning</code>
-          <h3 class="tutor-step-title">Get your plan</h3>
-          <p class="tutor-step-text">Your agent saves your goal and placement to LEARNING.md, a study plan that lives next to your code.</p>
-        </li>
-        <li class="tutor-step">
-          <span class="tutor-step-num">04</span>
-          <code class="tutor-step-cmd">/learn</code>
-          <h3 class="tutor-step-title">Learn every session</h3>
-          <p class="tutor-step-text">A warm-up on the last lesson, the next lesson taught section by section in your terminal, a quiz, and your progress recorded.</p>
-        </li>
-      </ol>
-      <p class="agent-tutor-foot">Stuck on a topic or a bug? <code>/course-guide</code> points you to the exact lesson. Commands are shown for Claude Code. In Codex, type the skill name. In other agents, ask to use the skill by name. <a href="skills.html">See every skill <span aria-hidden="true">→</span></a></p>
+      <div class="toc-subtitle">Tap a phase to expand its lessons. Each one ships when its math, code, and test are all written.</div>
+      <div class="phase-filters" role="group" aria-label="Filter curriculum" hidden>
+        <button type="button" data-phases="all" aria-pressed="true">All phases</button>
+        <button type="button" data-phases="0 1 2" aria-pressed="false">Foundations</button>
+        <button type="button" data-phases="3 4 5 6 7 8 9" aria-pressed="false">Deep learning</button>
+        <button type="button" data-phases="10 11 12" aria-pressed="false">Language models</button>
+        <button type="button" data-phases="13 14 15 16" aria-pressed="false">Agents</button>
+        <button type="button" data-phases="17 18 19" aria-pressed="false">Production</button>
+      </div>
+      <div class="toc-list" id="phasesGrid"></div>
+      <noscript><a href="catalog.html">Browse every lesson in the catalog</a></noscript>
     </section>
 
-    <section class="toc container" id="contents">
-      <div class="toc-title">Curriculum · <span id="tocPhaseCount">20 phases</span> · <span id="tocLessonCount">542 lessons</span></div>
-      <div class="toc-subtitle" style="--stagger-delay: 80ms;">Tap a phase to expand its lessons. Each one ships when its math, code, and test are all written.</div>
-      <div class="toc-list" id="phasesGrid"></div>
+    <div class="machine-row container" id="machines">
+      <h2 class="machine-row-title">Interactive simulations</h2>
+      <div class="machine-row-grid">
+    <section class="agent-machine-feature" aria-labelledby="agentMachineTitle">
+      <a class="agent-machine-link" href="inside-an-ai-agent.html">
+        <div class="agent-machine-copy">
+          <div class="preface-eyebrow">FIG_AGT · Interactive simulation</div>
+          <h2 id="agentMachineTitle">Inside an AI Agent</h2>
+          <p>An AI agent is more than an LLM call. Run one request through a working machine, switch off retrieval, tools or the verifier, and watch what fails.</p>
+          <span class="agent-machine-cta">Break the machine →</span>
+        </div>
+        <img class="agent-machine-light" src="anatomy/inside-an-ai-agent-machine.png" width="2400" height="1260" loading="lazy" decoding="async" alt="An isometric card-processing machine with a nameplate on each station: request, memory, retrieval, model, tools, verifier, output, trace and the runtime loop.">
+        <img class="agent-machine-dark" src="anatomy/inside-an-ai-agent-machine-dark.png" width="2400" height="1260" loading="lazy" decoding="async" alt="">
+      </a>
     </section>
+    <section class="agent-machine-feature" aria-labelledby="decompilerMachineTitle">
+      <a class="agent-machine-link" href="inside-a-decompiler.html">
+        <div class="agent-machine-copy">
+          <div class="preface-eyebrow">FIG_DEC · Interactive simulation</div>
+          <h2 id="decompilerMachineTitle">Inside a Decompiler</h2>
+          <p>A decompiler turns bytes into code you can read. Run one small function through nine stations, strip the symbols or switch the decoder, and watch the ledger split what was observed from what was inferred.</p>
+          <span class="agent-machine-cta">Break the machine →</span>
+        </div>
+        <img class="agent-machine-light" src="anatomy/inside-a-decompiler-machine.png" width="2400" height="1260" loading="lazy" decoding="async" alt="An isometric bench with a carriage on one rail and nine stations, each with a nameplate: header, sections, disassembly, CFG, lift, types, structure, pseudocode and ledger.">
+        <img class="agent-machine-dark" src="anatomy/inside-a-decompiler-machine-dark.png" width="2400" height="1260" loading="lazy" decoding="async" alt="">
+      </a>
+    </section>
+    <section class="agent-machine-feature" aria-labelledby="gpuMachineTitle">
+      <a class="agent-machine-link" href="inside-an-llm-serving-gpu.html">
+        <div class="agent-machine-copy">
+          <div class="preface-eyebrow">FIG_GPU · Interactive simulation</div>
+          <h2 id="gpuMachineTitle">Inside an LLM Serving GPU</h2>
+          <p>Decode reads every weight for every token. Follow one request through an NVIDIA L4 or GB10, fill the KV pool, switch to FP8, and watch memory bandwidth set the speed with numbers from the SGLang 101 runs.</p>
+          <span class="agent-machine-cta">Break the machine →</span>
+        </div>
+        <img class="agent-machine-light" src="anatomy/inside-an-llm-serving-gpu-machine.png" width="2400" height="1260" loading="lazy" decoding="async" alt="An isometric NVIDIA L4 card on a host board: a host CPU, a PCIe riser, the GPU die with its SMs and L2 band, six GDDR6 packages with colored memory cells, and a see-through heatsink.">
+        <img class="agent-machine-dark" src="anatomy/inside-an-llm-serving-gpu-machine-dark.png" width="2400" height="1260" loading="lazy" decoding="async" alt="">
+      </a>
+    </section>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose" type="button">×</button>
+        <div class="modal-header">
+          <span class="modal-phase-num" id="modalPhaseNum"></span>
+          <h2 class="modal-title" id="modalTitle" dir="auto"></h2>
+          <p class="modal-desc" id="modalDesc" dir="auto"></p>
+          <a class="modal-phase-link" id="modalPhaseLink" href="catalog.html" hidden></a>
+          <div class="modal-progress" id="modalProgress" style="display:none;"></div>
+          <div class="modal-progress-bar" id="modalProgressBar" style="display:none;"><div class="modal-progress-bar-fill" id="modalProgressBarFill"></div></div>
+          <label class="modal-search-wrap" id="modalSearchWrap" for="modalSearch">
+            <span class="modal-search-label">Search lessons</span>
+            <input type="search" class="modal-search" id="modalSearch" placeholder="Search by lesson name" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div class="modal-lessons" id="modalLessons"></div>
+        <div class="modal-footer">
+          <span class="modal-footer-note" id="modalSaveStatus" role="status">Progress saved in browser only</span>
+          <button class="modal-reset" id="modalReset" type="button">Reset progress</button>
+        </div>
+      </div>
+    </div>
+
 
     <section class="stat-block lesson-loop container" aria-labelledby="lessonLoopTitle">
       <h2 class="stat-block-title" id="lessonLoopTitle">How every lesson works</h2>
       <div class="preface-body lesson-loop-intro">
-        <p>Most AI material teaches in scattered pieces. A paper here, a fine-tuning post there, a flashy agent demo somewhere else. The pieces rarely line up. You ship a chatbot but can't explain its loss curve. You hook a function to an agent but can't say what attention does inside the model that's calling it.</p>
-        <p>This curriculum is the spine. <span id="prefacePhaseCount">Every phase</span>, <span id="prefaceLessonCount">every published lesson</span>, <span data-fact="language-count">five</span> languages: <span data-fact="languages">Python, TypeScript, Rust, Julia, Go</span>. Linear algebra at one end, autonomous swarms at the other. Every algorithm gets built from raw math first. Backprop. Tokenizer. Attention. Agent loop. By the time PyTorch shows up, you already know what it's doing under the hood.</p>
+        <p>This curriculum is the spine. In <span id="prefacePhaseCount">every phase</span>, you build the small version before you use a library. Take the agent loop. A language model can ask to call a function. Your code has to run it, check the result, and decide when to stop.</p>
       </div>
       <figure class="lesson-loop-art" style="--stagger-delay: 100ms;">
 <svg class="lesson-loop-figure lesson-loop-wide" xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="45 24 1200 290" aria-hidden="true" focusable="false">
@@ -2607,6 +1821,43 @@
       </figure>
     </section>
 
+    <section class="agent-tutor container" id="agent-tutor" aria-labelledby="agentTutorTitle">
+      <div class="agent-tutor-head">
+        <div>
+          <p class="agent-tutor-eyebrow">Your agent is the tutor</p>
+          <h2 class="agent-tutor-title" id="agentTutorTitle">Study in your terminal</h2>
+        </div>
+        <p class="agent-tutor-lede">Install the course skills in your coding agent. It can check your starting level, plan a route through the lessons, and quiz you on the code you write.</p>
+      </div>
+      <ol class="tutor-steps">
+        <li class="tutor-step">
+          <span class="tutor-step-num">01</span>
+          <code class="tutor-step-cmd">npx skills add rohitg00/ai-engineering-from-scratch</code>
+          <h3 class="tutor-step-title">Install the skills</h3>
+          <p class="tutor-step-text">No clone needed. Works in Claude Code, Codex, Cursor, and any agent that reads SKILL.md.</p>
+        </li>
+        <li class="tutor-step">
+          <span class="tutor-step-num">02</span>
+          <code class="tutor-step-cmd">/find-your-level</code>
+          <h3 class="tutor-step-title">Find your level</h3>
+          <p class="tutor-step-text">Ten questions. Your agent maps what you already know to a starting phase, marks what you can skip, and estimates the hours.</p>
+        </li>
+        <li class="tutor-step">
+          <span class="tutor-step-num">03</span>
+          <code class="tutor-step-cmd">/start-learning</code>
+          <h3 class="tutor-step-title">Get your plan</h3>
+          <p class="tutor-step-text">Your agent saves your goal and placement to LEARNING.md, a study plan that lives next to your code.</p>
+        </li>
+        <li class="tutor-step">
+          <span class="tutor-step-num">04</span>
+          <code class="tutor-step-cmd">/learn</code>
+          <h3 class="tutor-step-title">Learn every session</h3>
+          <p class="tutor-step-text">A warm-up on the last lesson, the next lesson taught section by section in your terminal, a quiz, and your progress recorded.</p>
+        </li>
+      </ol>
+      <p class="agent-tutor-foot">Stuck on a topic or a bug? <code>/course-guide</code> points you to the exact lesson. Commands are shown for Claude Code. In Codex, type the skill name. In other agents, ask to use the skill by name. <a href="skills.html">See every skill <span aria-hidden="true">→</span></a></p>
+    </section>
+
     <section class="course-paths container" id="choose-path" aria-labelledby="coursePathsTitle">
       <header class="course-paths-header">
         <h2 id="coursePathsTitle">Choose the work you want to do</h2>
@@ -2642,74 +1893,8 @@
       </figure>
     </section>
 
-    <div class="machine-row container" id="machines">
-      <div class="machine-row-title">Interactive machines · run one, then break it</div>
-      <div class="machine-row-grid">
-    <section class="agent-machine-feature" aria-labelledby="agentMachineTitle">
-      <a class="agent-machine-link" href="inside-an-ai-agent.html">
-        <div class="agent-machine-copy">
-          <div class="preface-eyebrow">FIG_AGT · Interactive simulation</div>
-          <h2 id="agentMachineTitle">Inside an AI Agent</h2>
-          <p>An AI agent is more than an LLM call. Run one request through a working machine, switch off retrieval, tools or the verifier, and watch what fails.</p>
-          <span class="agent-machine-cta">Break the machine →</span>
-        </div>
-        <img class="agent-machine-light" src="anatomy/inside-an-ai-agent-machine.png" width="2400" height="1260" loading="lazy" decoding="async" alt="An isometric card-processing machine with a nameplate on each station: request, memory, retrieval, model, tools, verifier, output, trace and the runtime loop.">
-        <img class="agent-machine-dark" src="anatomy/inside-an-ai-agent-machine-dark.png" width="2400" height="1260" loading="lazy" decoding="async" alt="">
-      </a>
-    </section>
-    <section class="agent-machine-feature" aria-labelledby="decompilerMachineTitle">
-      <a class="agent-machine-link" href="inside-a-decompiler.html">
-        <div class="agent-machine-copy">
-          <div class="preface-eyebrow">FIG_DEC · Interactive simulation</div>
-          <h2 id="decompilerMachineTitle">Inside a Decompiler</h2>
-          <p>A decompiler turns bytes into code you can read. Run one small function through nine stations, strip the symbols or switch the decoder, and watch the ledger split what was observed from what was inferred.</p>
-          <span class="agent-machine-cta">Break the machine →</span>
-        </div>
-        <img class="agent-machine-light" src="anatomy/inside-a-decompiler-machine.png" width="2400" height="1260" loading="lazy" decoding="async" alt="An isometric bench with a carriage on one rail and nine stations, each with a nameplate: header, sections, disassembly, CFG, lift, types, structure, pseudocode and ledger.">
-        <img class="agent-machine-dark" src="anatomy/inside-a-decompiler-machine-dark.png" width="2400" height="1260" loading="lazy" decoding="async" alt="">
-      </a>
-    </section>
-    <section class="agent-machine-feature" aria-labelledby="gpuMachineTitle">
-      <a class="agent-machine-link" href="inside-an-llm-serving-gpu.html">
-        <div class="agent-machine-copy">
-          <div class="preface-eyebrow">FIG_GPU · Interactive simulation</div>
-          <h2 id="gpuMachineTitle">Inside an LLM Serving GPU</h2>
-          <p>Decode reads every weight for every token. Follow one request through an NVIDIA L4 or GB10, fill the KV pool, switch to FP8, and watch memory bandwidth set the speed with numbers from the SGLang 101 runs.</p>
-          <span class="agent-machine-cta">Break the machine →</span>
-        </div>
-        <img class="agent-machine-light" src="anatomy/inside-an-llm-serving-gpu-machine.png" width="2400" height="1260" loading="lazy" decoding="async" alt="An isometric NVIDIA L4 card on a host board: a host CPU, a PCIe riser, the GPU die with its SMs and L2 band, six GDDR6 packages with colored memory cells, and a see-through heatsink.">
-        <img class="agent-machine-dark" src="anatomy/inside-an-llm-serving-gpu-machine-dark.png" width="2400" height="1260" loading="lazy" decoding="async" alt="">
-      </a>
-    </section>
-      </div>
-    </div>
-
-    <div class="modal-overlay" id="modalOverlay">
-      <div class="modal" id="modal">
-        <button class="modal-close" id="modalClose" type="button">×</button>
-        <div class="modal-header">
-          <span class="modal-phase-num" id="modalPhaseNum"></span>
-          <h2 class="modal-title" id="modalTitle" dir="auto"></h2>
-          <p class="modal-desc" id="modalDesc" dir="auto"></p>
-          <a class="modal-phase-link" id="modalPhaseLink" href="catalog.html" hidden></a>
-          <div class="modal-progress" id="modalProgress" style="display:none;"></div>
-          <div class="modal-progress-bar" id="modalProgressBar" style="display:none;"><div class="modal-progress-bar-fill" id="modalProgressBarFill"></div></div>
-          <label class="modal-search-wrap" id="modalSearchWrap" for="modalSearch">
-            <span class="modal-search-label">Search lessons</span>
-            <input type="search" class="modal-search" id="modalSearch" placeholder="Search by lesson name" autocomplete="off" spellcheck="false">
-          </label>
-        </div>
-        <div class="modal-lessons" id="modalLessons"></div>
-        <div class="modal-footer">
-          <span class="modal-footer-note">Progress saved in browser only</span>
-          <button class="modal-reset" id="modalReset" type="button">Reset progress</button>
-        </div>
-      </div>
-    </div>
-
-
     <section class="books container" id="books">
-      <div class="toc-title">The book edition · six volumes</div>
+      <h2 class="toc-title">The book edition · six volumes</h2>
       <div class="toc-subtitle" style="--stagger-delay: 80ms;">The course, compiled. EPUB and PDF built from the same lessons and attached to every GitHub release. The site stays the living edition. Every chapter links back here for the animated figures, quizzes, and code.</div>
       <div class="books-grid" id="booksGrid"></div>
       <div class="books-note">Links resolve to the newest <a href="https://github.com/rohitg00/ai-engineering-from-scratch/releases" target="_blank" rel="noopener">GitHub release</a> · rebuilt by CI from the lessons on every release · <a href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/book/README.md" target="_blank" rel="noopener">how it's made</a></div>
@@ -2781,6 +1966,7 @@
       <div class="colophon-grid">
         <div class="colophon-eyebrow">Colophon</div>
         <div style="--stagger-delay: 80ms;">
+          <p>Maintained by Rohit Ghumare and contributors. Run on your own machine.</p>
           <p>The entire curriculum is on GitHub. Clone it, fork it, learn at your own pace. No paywall, no signup. Every lesson has runnable code in <span data-fact="languages-or">Python, TypeScript, Rust, Julia or Go</span>, depending on what fits the concept best.</p>
           <div class="colophon-cmd">
             <code id="cloneCmd">git clone https://github.com/rohitg00/ai-engineering-from-scratch.git</code>
@@ -2829,27 +2015,31 @@
       var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       var resizeTimer = null;
 
-      function build(marquee) {
-        var track = marquee.querySelector('.marquee-track');
-        var half = track && track.querySelector('.marquee-half:not([aria-hidden="true"])');
-        if (!track || !half) return;
-
+      function clearTrack(marquee, track) {
         track.querySelectorAll('.marquee-half[aria-hidden="true"]').forEach(function (node) {
           node.remove();
         });
         marquee.classList.remove('is-ready');
+      }
 
-        if (reducedMotion.matches || !half.offsetWidth) return;
+      function build(marquee) {
+        var track = marquee.querySelector('.marquee-track');
+        var half = track && track.querySelector('.marquee-half:not([aria-hidden="true"])');
+        if (!track || !half) return;
+        if (reducedMotion.matches || !half.offsetWidth) return clearTrack(marquee, track);
 
         var groupSize = Math.max(1, Math.ceil(marquee.clientWidth / half.offsetWidth));
+        var groupWidth = half.offsetWidth * groupSize;
+        marquee.style.setProperty('--marquee-dur', Math.max(20, Math.round(groupWidth / 42)) + 's');
+
+        // Late logo loads must not restart a running loop.
+        if (track.childElementCount === groupSize * 2) return;
+        clearTrack(marquee, track);
         for (var i = 0; i < groupSize * 2 - 1; i += 1) {
           var clone = half.cloneNode(true);
           clone.setAttribute('aria-hidden', 'true');
           track.appendChild(clone);
         }
-
-        var groupWidth = half.offsetWidth * groupSize;
-        marquee.style.setProperty('--marquee-dur', Math.max(20, Math.round(groupWidth / 42)) + 's');
         marquee.classList.add('is-ready');
       }
 
@@ -2866,6 +2056,11 @@
         ? new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+              if (entry.isIntersecting) {
+                entry.target.querySelectorAll('img[loading="lazy"]').forEach(function (image) {
+                  image.loading = 'eager';
+                });
+              }
             });
           }, { rootMargin: '80px 0px' })
         : null;
@@ -2891,70 +2086,15 @@
     })();
   </script>
 
+  <script src="descent.js?v=20261212a" defer></script>
   <script src="langs.js?v=20260802a"></script>
   <script src="lang-picker.js?v=20261010a" defer></script>
-  <script src="data.js?v=20260821c"></script>
+  <script src="app.js?v=20261212a" defer></script>
+  <script src="data.js?v=20260821c" defer></script>
   <script src="progress.js?v=20260822a"></script>
   <script src="start-guide.js?v=20261130a"></script>
   <script src="next-step.js?v=20261130a"></script>
-  <script>
-    (function () {
-      var link = document.getElementById('mastheadStart');
-      var label = document.getElementById('mastheadStartLabel');
-      if (!link || !label) return;
-      var startHref = link.getAttribute('href');
-      var startLabel = label.textContent;
-
-      function publishedLessons() {
-        var published = {};
-        if (typeof PHASES === 'undefined' || !Array.isArray(PHASES) || !window.AIFSProgress) return null;
-        for (var i = 0; i < PHASES.length; i++) {
-          var lessons = PHASES[i].lessons || [];
-          for (var j = 0; j < lessons.length; j++) {
-            var path = lessons[j].url ? window.AIFSProgress.extractPath(lessons[j].url) : '';
-            if (path) published[path] = true;
-          }
-        }
-        return published;
-      }
-
-      function lastVisitedLesson() {
-        var state = null;
-        try { state = JSON.parse(localStorage.getItem('aifs:progress:v2') || 'null'); } catch (_) {}
-        var lessons = state && state.lessons || {};
-        var published = publishedLessons();
-        var last = '';
-        var at = 0;
-        for (var path in lessons) {
-          var visited = lessons[path] && lessons[path].visitedAt || 0;
-          if (visited <= at || !/^phases\/[a-z0-9-]+\/[a-z0-9-]+$/.test(path)) continue;
-          if (published && !published[path]) continue;
-          at = visited;
-          last = path;
-        }
-        return last;
-      }
-
-      function syncStartLink() {
-        var step = window.AIFSNextStep ? window.AIFSNextStep.step() : null;
-        if (step && step.path) {
-          link.setAttribute('href', step.href);
-          label.textContent = 'Go to your next step';
-          return;
-        }
-        var last = lastVisitedLesson();
-        link.setAttribute('href', last ? (window.AIFSLessonUrl ? window.AIFSLessonUrl(last) : 'lesson?path=' + encodeURIComponent(last)) : startHref);
-        label.textContent = last ? 'Continue where you left off' : startLabel;
-      }
-
-      syncStartLink();
-      if (window.AIFSProgress) window.AIFSProgress.onChange(syncStartLink);
-      if (window.AIFSNextStep) window.AIFSNextStep.render(document.getElementById('homeNextStep'), { onRender: syncStartLink });
-    })();
-  </script>
-  <script src="header.js?v=20261207a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
-  <script src="app.js?v=20261114a"></script>
   <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
 </body>
 </html>
