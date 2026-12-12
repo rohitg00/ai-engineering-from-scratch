@@ -37,7 +37,7 @@ flowchart LR
 
 Defense in depth requires four coordinated controls:
 
-1. **Model Armor**: Managed Google Cloud security service that inspects prompts AND model/tool responses against configurable templates—blocking prompt injection, jailbreaks, malicious URLs, and sensitive data leakage before text reaches or leaves the model.
+1. **Model Armor**: Managed Google Cloud security service that inspects prompts AND model/tool responses against configurable templates - blocking prompt injection, jailbreaks, malicious URLs, and sensitive data leakage before text reaches or leaves the model.
 2. **Sensitive Data Protection (Cloud DLP)**: Detects and de-identifies PII (SSNs, credit cards, emails, phone numbers) across ingestion pipelines, session history, and observability exports.
 3. **Indirect prompt injection isolation**: Treat every retrieved document, web snippet, and tool output as **untrusted data**, screen it with Model Armor, separate data delimiters from system instructions, and never allow untrusted text to trigger high-impact mutating tools without deterministic authorization and human approval.
 4. **Secret Manager + CMEK**: Store all API keys and OAuth client secrets in Secret Manager (never in prompts or env literals) and encrypt Cloud Storage buckets, BigQuery datasets, and agent state with **Customer-Managed Encryption Keys (CMEK)** via Cloud KMS when compliance requires key revocation control.
@@ -78,7 +78,7 @@ The Lesson 38 capstone integrates Model Armor screening and Cloud DLP redaction 
 
 - Deploy **Model Armor** on **both user prompts and untrusted tool/retrieval outputs** so indirect prompt injections hidden in PDFs or emails are caught.
 - Use **Sensitive Data Protection (Cloud DLP)** to detect and mask PII/PCI before inference, memory promotion, or Cloud Logging export.
-- Never rely on prompt wording alone to defeat prompt injection—pair Model Armor with **deterministic `before_tool_callback` checks** and **human approval** on mutating actions.
+- Never rely on prompt wording alone to defeat prompt injection - pair Model Armor with **deterministic `before_tool_callback` checks** and **human approval** on mutating actions.
 - Use **CMEK (Cloud KMS)** when regulatory requirements demand customer-controlled encryption key rotation and revocation.
 
 ## Common Traps

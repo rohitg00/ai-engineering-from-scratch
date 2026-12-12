@@ -93,7 +93,7 @@ Admin Activity logs do not record read/data operations; enable **Data Access aud
 
 ### Requiring a Full CI/CD Redeploy to Stop a Misbehaving Agent
 
-Incident response needs a sub-minute kill switch via Agent Registry or IAM deny—waiting 15 minutes for a build pipeline amplifies damage.
+Incident response needs a sub-minute kill switch via Agent Registry or IAM deny - waiting 15 minutes for a build pipeline amplifies damage.
 
 ## Key Terms
 

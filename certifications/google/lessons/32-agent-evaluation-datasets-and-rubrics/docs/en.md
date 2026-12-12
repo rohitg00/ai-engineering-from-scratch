@@ -36,7 +36,7 @@ flowchart LR
     F --> G
 ```
 
-1. **Deterministic trajectory checks**: Verify exact tool-call invariants—did `verify_customer` run before `issue_credit`? Were required schema fields populated? Did tool calls stay within the step budget?
+1. **Deterministic trajectory checks**: Verify exact tool-call invariants - did `verify_customer` run before `issue_credit`? Were required schema fields populated? Did tool calls stay within the step budget?
 2. **Final-response checks**:
    - **Deterministic assertions** for JSON schema validity, required citations, and forbidden PII patterns.
    - **Model-based rubric grading** (Gen AI Evaluation Service autoraters) for groundedness, helpfulness, and policy adherence, calibrated against a human-labeled validation set.
