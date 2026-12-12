@@ -870,6 +870,8 @@
 }
 
 .cs-track-nav a {
+  min-height: 44px;
+  align-content: center;
   padding-block: 10px;
   color: var(--ink);
 }

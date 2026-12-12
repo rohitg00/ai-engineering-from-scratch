@@ -391,5 +391,8 @@
 .hub-lessons li > div:only-child p { line-height: 1.55; max-width: 72ch; }
 
 .hub-sheet a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--blueprint);
 }

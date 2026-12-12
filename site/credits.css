@@ -151,15 +151,6 @@
   }
 }
 
-@media (max-width: 600px) {
-  .cr-page { --cr-control: 44px; }
-  .cr-head { padding-block: 14px; }
-  .cr-search input { font-size: 1rem; }
-  .cr-side {
-    align-items: flex-start;
-  }
-}
-
 .cr-tools {
   display: flex;
   flex-wrap: wrap;
@@ -189,6 +180,15 @@
   color: var(--ink);
   font: inherit;
   font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+  .cr-page { --cr-control: 44px; }
+  .cr-head { padding-block: 14px; }
+  .cr-search input { font-size: 1rem; }
+  .cr-side {
+    align-items: flex-start;
+  }
 }
 
 .cr-search kbd {

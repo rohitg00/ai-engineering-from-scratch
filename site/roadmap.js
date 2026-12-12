@@ -1174,7 +1174,7 @@
 
   function lessonPageUrl(lesson) {
     var path = lessonPath(lesson && lesson.url);
-    return path ? window.AIFSLessonUrl(path) : '';
+    return path && typeof window.AIFSLessonUrl === 'function' ? window.AIFSLessonUrl(path) : '';
   }
 
   function lessonPath(url) {
