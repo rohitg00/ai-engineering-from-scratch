@@ -244,6 +244,18 @@
     setText('roadmapProgressCount', formatCount(completedLessons) + ' / ' + formatCount(totalLessons));
     var recommendation = recommendedPhase();
     setText('roadmapNextPhase', recommendation ? 'Phase ' + formatPhase(recommendation.id) : 'Complete');
+    var meter = document.getElementById('roadmapMeter');
+    if (meter) {
+      meter.max = totalLessons || 1;
+      meter.value = completedLessons;
+    }
+    var resume = document.getElementById('roadmapResume');
+    var lesson = recommendation && nextLessonForPhase(recommendation);
+    var url = lesson && lessonPageUrl(lesson);
+    if (resume) {
+      resume.href = url || 'catalog.html';
+      resume.textContent = url ? (completedLessons ? 'Continue with ' : 'Start with ') + lesson.name : 'Review lessons';
+    }
   }
 
   function renderGraph() {
@@ -1162,7 +1174,7 @@
 
   function lessonPageUrl(lesson) {
     var path = lessonPath(lesson && lesson.url);
-    return path ? window.AIFSLessonUrl(path) : '';
+    return path && typeof window.AIFSLessonUrl === 'function' ? window.AIFSLessonUrl(path) : '';
   }
 
   function lessonPath(url) {

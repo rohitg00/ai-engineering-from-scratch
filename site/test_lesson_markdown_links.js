@@ -59,3 +59,14 @@ test('an escaped opening bracket does not start an inline link', () => {
 
   assert.equal(html, '[Example](https://example.com)');
 });
+
+test('lesson details accept both colon placements and stop at the first section', () => {
+  const html = parseMd([
+    '# Test lesson', '', '> Motto', '', '**Type:** Build', '**Languages**: Python, Go',
+    '**Time:** ~25 minutes', '', '## The Problem', '', '**Input:** a vector'
+  ].join('\n'));
+  assert.equal((html.match(/class="lesson-meta-tag"/g) || []).length, 3);
+  assert.match(html, /<strong>Type:<\/strong> Build/);
+  assert.match(html, /<strong>Languages:<\/strong> Python, Go/);
+  assert.match(html, /<p[^>]*><strong>Input:<\/strong> a vector<\/p>/);
+});

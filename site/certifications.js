@@ -369,6 +369,18 @@
         metaChip(countLabel(Object.keys(certs.lessonsByPath || {}).length, 'certification lesson', 'certification lessons')) +
         metaChip(verified ? 'Verified ' + formatDate(verified) : 'Versioned source material');
     }
+    var index = document.getElementById('certTrackIndex');
+    if (index) {
+      var routes = tracks().filter(function (track) {
+        return track.lessons && track.lessons.length;
+      });
+      index.hidden = !routes.length;
+      index.innerHTML = '<h2>Open a study path</h2>' + routes.map(function (track) {
+        var name = track.shortName || track.credential || track.title || track.id;
+        return '<a href="certification?id=' + encodeURIComponent(track.id) + '">' +
+          '<span>' + esc(name) + '</span><small>' + countLabel(track.lessons.length, 'lesson', 'lessons') + ' →</small></a>';
+      }).join('');
+    }
     var notice = document.getElementById('certProgramNotice');
     var disclaimed = visiblePrograms.filter(function (program) { return program.disclaimer; });
     if (notice && disclaimed.length) {

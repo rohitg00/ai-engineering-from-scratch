@@ -45,46 +45,55 @@
 
   <main id="main" class="pj-page">
     <section class="pj-container pj-hero" aria-labelledby="pjTitle">
-      <div class="pj-eyebrow">PROJECTS · SIMPLE TO ADVANCED</div>
-      <h1 id="pjTitle">Build things people actually use.</h1>
-      <p class="pj-lede">Each project turns course lessons into a working artifact: a report generator, a memory server, a task queue, an agent. You build it stage by stage, a grader checks every stage, and a tutor walks you through it.</p>
-      <div class="pj-hero-stats" id="pjStats"></div>
-      <div class="pj-actions">
-        <a class="pj-action" id="pjStartLink" href="#ladder">Start the first project</a>
-        <a class="pj-action secondary" href="#submit">Submit your project</a>
+      <div class="pj-intro">
+        <div class="pj-eyebrow">Project workshop</div>
+        <h1 id="pjTitle">Build a working AI project.</h1>
+        <p class="pj-lede">Pick a project, build it in stages and run the grader after each change. Start with a small tool or take on an agent from end to end.</p>
+        <div class="pj-hero-stats" id="pjStats"></div>
+        <div class="pj-actions">
+          <a class="pj-action" id="pjStartLink" href="#ladder">Start the first project</a>
+          <a class="pj-action secondary" href="#ladder">Browse projects</a>
+          <a href="#submit">Submit your project</a>
+        </div>
       </div>
+      <aside class="pj-preview" id="pjPreview" aria-label="Project preview" hidden></aside>
     </section>
 
-    <section class="pj-container pj-section" aria-labelledby="howTitle">
-      <div class="pj-section-heading"><div><div class="pj-eyebrow">HOW IT WORKS</div><h2 id="howTitle">Three commands, one project</h2></div><p>Choose Python, Rust, TypeScript, or Go for the job. Core tests run offline; optional framework labs list their dependencies.</p></div>
-      <ol class="pj-steps">
-        <li>
-          <div class="pj-step-head"><span class="pj-step-n" aria-hidden="true">01</span><h3>Create your workspace</h3></div>
-          <p>Copy the starter files. Each stub gives you the exact signature to implement.</p>
-          <pre class="pj-cmd" data-copy-label="Copy starter command"><code>python3 scripts/project_test.py research-report-agent --init my-report-agent</code></pre>
-        </li>
-        <li>
-          <div class="pj-step-head"><span class="pj-step-n" aria-hidden="true">02</span><h3>Run the grader</h3></div>
-          <p>Build one stage at a time. The grader checks your work and every earlier stage.</p>
-          <pre class="pj-cmd" data-copy-label="Copy grader command"><code>python3 scripts/project_test.py research-report-agent --stage 1 --path my-report-agent</code></pre>
-        </li>
-        <li>
-          <div class="pj-step-head"><span class="pj-step-n" aria-hidden="true">03</span><h3>Learn with the tutor</h3></div>
-          <p>Want guidance? In Claude Code, work through each stage with hints and feedback.</p>
-          <pre class="pj-cmd" data-command-label="Claude Code" data-copy-label="Copy tutor command"><code>/build-project research-report-agent</code></pre>
-        </li>
-      </ol>
-    </section>
+    <details class="pj-container pj-setup">
+      <summary>How it works with the Research Report Agent</summary>
+      <section aria-labelledby="howTitle">
+        <div class="pj-section-heading"><div><div class="pj-eyebrow">HOW IT WORKS</div><h2 id="howTitle">Three commands, one project</h2></div><p>Choose Python, Rust, TypeScript, or Go for the job. Core tests run offline; optional framework labs list their dependencies.</p></div>
+        <ol class="pj-steps">
+          <li>
+            <div class="pj-step-head"><span class="pj-step-n" aria-hidden="true">01</span><h3>Create your workspace</h3></div>
+            <p>Copy the starter files. Each stub gives you the exact signature to implement.</p>
+            <pre class="pj-cmd" data-copy-label="Copy starter command"><code>python3 scripts/project_test.py research-report-agent --init my-report-agent</code></pre>
+          </li>
+          <li>
+            <div class="pj-step-head"><span class="pj-step-n" aria-hidden="true">02</span><h3>Run the grader</h3></div>
+            <p>Build one stage at a time. The grader checks your work and every earlier stage.</p>
+            <pre class="pj-cmd" data-copy-label="Copy grader command"><code>python3 scripts/project_test.py research-report-agent --stage 1 --path my-report-agent</code></pre>
+          </li>
+          <li>
+            <div class="pj-step-head"><span class="pj-step-n" aria-hidden="true">03</span><h3>Learn with the tutor</h3></div>
+            <p>Want guidance? In Claude Code, work through each stage with hints and feedback.</p>
+            <pre class="pj-cmd" data-command-label="Claude Code" data-copy-label="Copy tutor command"><code>/build-project research-report-agent</code></pre>
+          </li>
+        </ol>
+      </section>
+    </details>
 
     <section class="pj-container pj-section" id="ladder" aria-labelledby="ladderTitle">
       <div class="pj-section-heading"><div><div class="pj-eyebrow">THE LADDER</div><h2 id="ladderTitle">Pick your level</h2></div><p>Five levels. Each adds one new kind of engineering. New projects join a level as they are written or submitted.</p></div>
       <div class="pj-filters" role="toolbar" aria-label="Filter projects">
+        <input id="pjSearch" type="search" aria-label="Search projects" placeholder="Search projects or languages">
         <div class="pj-filter-group" id="pjSourceFilter"></div>
         <label class="pj-role-pick" for="pjRole"><span>Pick by role</span><select id="pjRole"></select></label>
         <label class="pj-toggle"><input type="checkbox" id="pjShowPlanned" checked> Show planned</label>
       </div>
       <p class="pj-role-note" id="pjRoleNote" role="status" hidden></p>
-      <div class="pj-ladder" id="pjLadder" aria-live="polite"></div>
+      <p class="pj-count" id="pjCount" role="status"></p>
+      <div class="pj-ladder" id="pjLadder"></div>
     </section>
 
     <section class="pj-container pj-section" id="submit" aria-labelledby="submitTitle">

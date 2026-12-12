@@ -3,10 +3,10 @@
 .sk-eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blueprint); margin: 0 0 12px; }
 .sk h1 { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 6rem); line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 18px; color: var(--ink); }
 .sk-lede { max-width: 58ch; font-size: 1.15rem; line-height: 1.55; margin: 0 0 24px; color: var(--ink); }
-.sk-install { max-width: 720px; border: 1px solid var(--rule-soft); background: var(--bg-surface); font-family: var(--font-mono); font-size: 0.84rem; }
+.sk-install { max-width: 720px; border: 1px solid var(--rule); box-shadow: var(--shadow-hard); background: var(--bg); font-family: var(--font-mono); font-size: 0.84rem; }
 .sk-install-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--rule-soft); color: var(--ink-mute); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .sk-install pre { margin: 0; padding: 14px 12px; overflow-x: auto; background: none; border: 0; }
-.sk-install pre code { font-size: 0.95rem; color: var(--ink); }
+.sk-install pre code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; color: var(--ink); }
 .sk-install p { margin: 0; padding: 10px 12px 12px; border-top: 1px solid var(--paper-rule); font-family: var(--font-body); font-size: 0.9rem; color: var(--ink-soft); }
 .sk-index { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .sk-index a { display: inline-flex; gap: 8px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); text-decoration: none; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; transition: border-color var(--motion-feedback) ease; }
@@ -33,7 +33,7 @@
 .sk-card footer { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--paper-rule); font-family: var(--font-mono); font-size: 0.74rem; }
 .sk-card footer a { color: var(--blueprint); text-decoration: none; }
 .sk-card footer a:hover { text-decoration: underline; }
-.sk-copy { min-height: 30px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease; }
+.sk-copy { min-height: 40px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease; }
 .sk-copy:hover, .sk-copy:focus-visible { background: var(--ink); color: var(--bg); }
 .sk-copy:active { transform: scale(0.97); }
 
@@ -111,7 +111,11 @@
 .sk-btn--primary:hover, .sk-btn--primary:focus-visible { background: var(--accent-hover); color: #fff; }
 
 @media (max-width: 760px) {
-  .sk { padding-top: 88px; }
+  .sk { padding-top: 84px; }
+  .sk-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr)); }
+  .sk-index a { min-height: 44px; align-items: center; padding: 6px 8px; }
+  .sk-lede { font-size: 1.02rem; margin-bottom: 18px; }
+  .sl-head button, .sk-copy { min-height: 44px; }
   .sk-card--example { display: flex; }
   .sk-group-head { grid-template-columns: 48px 1fr; }
   .sk-num { font-size: 2rem; }

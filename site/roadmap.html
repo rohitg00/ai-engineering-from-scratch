@@ -63,11 +63,16 @@
   <main class="roadmap-page" id="main">
     <section class="roadmap-hero roadmap-container" aria-labelledby="roadmapTitle">
       <div class="roadmap-hero-copy">
-        <span class="roadmap-eyebrow">Curriculum navigation</span>
-        <h1 id="roadmapTitle">From first principles to production AI.</h1>
-        <p class="roadmap-lede">Twenty connected phases form one top-to-bottom dependency graph. Follow the route downward, illuminate the prerequisites behind any phase, and continue exactly where your local progress left off.</p>
+        <span class="roadmap-eyebrow">Your progress</span>
+        <h1 id="roadmapTitle">Learning roadmap</h1>
+        <p class="roadmap-lede">Choose a phase to see its prerequisites and what it unlocks. Your progress in this browser determines where to pick up.</p>
+        <div class="roadmap-entry">
+          <a class="roadmap-action roadmap-action-primary" id="roadmapResume" href="catalog.html">Browse lessons</a>
+          <a href="#learningMapTitle">Explore the map</a>
+        </div>
       </div>
       <div class="roadmap-hero-stats" aria-label="Roadmap summary">
+        <progress aria-label="Lessons completed" id="roadmapMeter" value="0" max="1"></progress>
         <div class="roadmap-hero-stat"><strong class="roadmap-hero-stat-value" id="roadmapPhaseCount">20</strong><span class="roadmap-hero-stat-label">Phases</span></div>
         <div class="roadmap-hero-stat"><strong class="roadmap-hero-stat-value" id="roadmapLessonCount">...</strong><span class="roadmap-hero-stat-label">Lessons</span></div>
         <div class="roadmap-hero-stat"><strong class="roadmap-hero-stat-value" id="roadmapProgressCount">0 / ...</strong><span class="roadmap-hero-stat-label">Your progress</span></div>

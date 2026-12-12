@@ -68,6 +68,36 @@
   transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
+.lp-door[data-door="new"] {
+  --diagram: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 56'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M4 7h69v43H4zM4 18h69M9 13h4m4 0h4m4 0h4M15 27l8 7-8 7m14 0h14M78 35h12m-5-5 5 5-5 5'/%3E%3C/svg%3E");
+}
+
+.lp-door[data-door="builder"] {
+  --diagram: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 56'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M3 20h20v18H3zM36 6h21v17H36zM36 35h21v17H36zM70 20h22v18H70zM23 29h6V14h7M29 29v15h7M57 14h7v30h-7M64 29h6M8 26h10m-10 6h6M76 28l4 4 7-7'/%3E%3C/svg%3E");
+}
+
+.lp-door[data-door="advanced"] {
+  --diagram: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 56'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M7 4v45h83M6 14h4M6 28h4M6 41h4M23 47v4m18-4v4m18-4v4m18-4v4M12 9l9 17 8-4 7 12 8-4 7 8 9-3 9 4 18 1M12 9l10 7 6-4 8 11 7-3 9 5 9-6 12 3 14-7'/%3E%3C/svg%3E");
+}
+
+.lp-door::before {
+  content: "";
+  width: 96px;
+  height: 56px;
+  margin-bottom: 8px;
+  background: var(--blueprint);
+  mask: var(--diagram) no-repeat center / contain;
+}
+
+.lp-door-label::after {
+  content: "→";
+  float: right;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.lp-door[aria-pressed="true"] .lp-door-label::after { content: "↓"; }
+
 .lp-door-label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -1478,9 +1508,17 @@ html:not([data-lp-js]) [data-door-render] {
     gap: 8px;
   }
 
+  .lp-door::before {
+    width: min(17vw, 70px);
+    height: 46px;
+    grid-row: 1 / 4;
+    align-self: center;
+    margin: 0;
+  }
   .lp-door {
-    padding: 14px 16px 16px;
-    gap: 5px;
+    padding: 14px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px 14px;
   }
 }
 
@@ -1495,7 +1533,7 @@ html:not([data-lp-js]) [data-door-render] {
   }
 
   .lp-hero h1 {
-    font-size: min(13vw, 3.4rem);
+    font-size: min(10.5vw, 3.1rem);
   }
 
   .lp-question {

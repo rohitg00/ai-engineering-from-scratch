@@ -70,7 +70,7 @@
 
     .glossary-masthead h1 {
       max-width: 780px;
-      font-size: clamp(min(3rem, 15vw), 7vw, 5.6rem);
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
       line-height: 0.88;
       text-wrap: balance;
     }
@@ -82,6 +82,16 @@
       font-size: clamp(1rem, 2vw, 1.2rem);
       line-height: 1.55;
     }
+
+    .glossary-examples {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 14px;
+      font: 0.83rem var(--font-mono);
+      color: var(--ink-mute);
+    }
+    .glossary-examples a { padding-block: 10px; text-underline-offset: 4px; }
 
     .glossary-stats {
       display: grid;
@@ -793,28 +803,12 @@
         padding-block: 84px 48px;
       }
 
-      .glossary-masthead {
-        gap: 24px;
-        padding-block-end: 24px;
-      }
-
-      .glossary-masthead h1 {
-        font-size: min(16vw, 4.4rem);
-      }
-
-      .glossary-stats {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .glossary-stat {
-        grid-template-columns: 3.5rem minmax(0, 1fr);
-      }
-
-      .glossary-stat + .glossary-stat {
-        border-inline-start: 0;
-        border-block-start: 1px solid var(--rule-soft);
-      }
-
+      .glossary-masthead { gap: 12px; padding-block-end: 16px; }
+      .glossary-masthead h1 { font-size: min(11vw, 3rem); }
+      .glossary-deck { margin-block-start: 10px; }
+      .glossary-examples { gap: 0 9px; font-size: 0.75rem; }
+      .glossary-stat { padding: 8px; }
+      .glossary-stat-label { font-size: 0.61rem; letter-spacing: 0.03em; }
       .glossary-ledger-header {
         align-items: start;
         flex-direction: column;
@@ -912,10 +906,15 @@
     <div class="container">
       <header class="glossary-masthead">
         <div>
-          <p class="glossary-kicker">Reference ledger · curriculum v1.0</p>
+          <p class="glossary-kicker">Course reference</p>
           <h1>AI Engineering Glossary</h1>
-          <p class="glossary-deck">Precise working definitions for the systems you build. Start with the meaning, then use the examples, distinctions, and lesson links to turn vocabulary into judgment.</p>
-          <p class="glossary-deck">Each entry separates a term's working definition from why it matters in an AI system, how it appears in practice, and what engineers commonly confuse it with. Search by term, alias, or idea; narrow the ledger by learning area; then follow the linked course lesson or primary source when you need the full derivation. Every entry has a stable fragment link, so you can cite one definition directly without sending someone through the entire index.</p>
+          <p class="glossary-deck">Look up a term, see it in context and open the lesson that uses it.</p>
+          <nav class="glossary-examples" aria-label="Example searches">
+            <span>Try</span>
+            <a href="?q=attention">attention</a>
+            <a href="?q=embeddings">embeddings</a>
+            <a href="?q=KV%20cache">KV cache</a>
+          </nav>
         </div>
         <div class="glossary-stats" aria-label="Glossary statistics">
           <div class="glossary-stat">
@@ -928,7 +927,7 @@
           </div>
           <div class="glossary-stat">
             <strong>A-Z</strong>
-            <span class="glossary-stat-label">Stable deep links</span>
+            <span class="glossary-stat-label">Direct links</span>
           </div>
         </div>
       </header>
@@ -936,7 +935,7 @@
       <div class="glossary-explorer">
         <aside class="glossary-rail" aria-label="Glossary filters">
           <div class="glossary-search-control">
-            <label class="glossary-field-label" for="glossarySearch">Search the ledger</label>
+            <label class="glossary-field-label" for="glossarySearch">Find a term</label>
             <div class="glossary-search-row">
               <input type="search" class="glossary-search" id="glossarySearch" placeholder="Term, alias, or idea" autocomplete="off" aria-describedby="glossaryCount">
               <button class="glossary-clear" id="glossaryClear" type="button">Clear</button>
