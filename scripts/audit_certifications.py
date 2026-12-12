@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Claude certification curriculum sources and assessments.
+"""Validate certification curriculum sources and assessments.
 
 Usage:
     python3 scripts/audit_certifications.py
@@ -153,6 +153,14 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         },
         "figureRuntime": "site/figures-mcpa-certifications.js",
         "lessonRefPrefix": "certifications/mcpa/lessons/",
+    },
+    "google": {
+        "entity": "google",
+        "commonFacts": {},
+        "examFacts": {},
+        "expectedFigures": {},
+        "figureRuntime": "site/figures-google-certifications.js",
+        "lessonRefPrefix": "certifications/google/lessons/",
     },
 }
 
@@ -924,10 +932,16 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     disclaimer = str(program.get("disclaimer", "")).lower()
     if "not affiliated" not in disclaimer or "not" not in disclaimer or PROVIDER_ENTITY not in disclaimer:
         audit.add("C007", PROGRAM_PATH, f"disclaimer must state that the curriculum is not affiliated with {PROVIDER_ENTITY}")
+    if not FIGURE_RUNTIME_PATH.is_file():
+        audit.add("C029", FIGURE_RUNTIME_PATH, "missing certification figure runtime")
 
     declared_tracks = program.get("tracks")
-    if not isinstance(declared_tracks, list) or not declared_tracks:
+    if program.get("status") == "planned":
+        if declared_tracks != []:
+            audit.add("C005", PROGRAM_PATH, "planned programs must declare an empty tracks array")
+    elif not isinstance(declared_tracks, list) or not declared_tracks:
         audit.add("C005", PROGRAM_PATH, "tracks must be a non-empty array")
+    if not isinstance(declared_tracks, list):
         declared_tracks = []
     track_files = sorted(TRACKS_DIR.glob("*.json")) if TRACKS_DIR.is_dir() else []
     global_ids: set[str] = set()

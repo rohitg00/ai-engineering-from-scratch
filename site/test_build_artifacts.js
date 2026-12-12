@@ -538,9 +538,14 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.equal(certificationManifest.version, 1);
   assert.deepEqual(
     certifications.programs.map(program => program.id).sort(),
-    ['claude-certifications', 'mcpa-certification']
+    ['claude-certifications', 'google-certifications', 'mcpa-certification']
   );
   const programsById = new Map(certifications.programs.map(program => [program.id, program]));
+  const google = programsById.get('google-certifications');
+  assert.equal(google.status, 'planned');
+  assert.equal(google.tutorSkillPath, 'skills/google-certification/SKILL.md');
+  assert.ok(!certifications.tracks.some(track => track.programId === google.id));
+  assert.ok(!expectedCertificationPaths.some(lessonPath => lessonPath.startsWith('certifications/google/')));
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
@@ -666,6 +671,12 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   for (const program of certifications.programs) {
     assert.ok(certificationDiscovery.includes(program.learnerGuidePath), `${program.id} discovery lacks its learner guide`);
   }
+  const googleDiscovery = certificationDiscovery.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+  assert.match(googleDiscovery, /Professional Agentic Architect and Generative AI Leader are planned/);
+  assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);
+  assert.match(googleDiscovery, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
+  assert.match(googleDiscovery, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
+  assert.doesNotMatch(googleDiscovery, /cert-track-grid|href="certification\?id=/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 

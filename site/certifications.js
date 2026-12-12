@@ -306,7 +306,9 @@
     var label = program.shortName || program.name || 'this certification';
     var links = [];
     if (program.learnerGuidePath) {
-      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Learn ' + label + ' with an AI tutor on GitHub, opens in a new tab') + '">Learn with an AI tutor on GitHub ↗</a>');
+      var action = program.status === 'planned' ? 'Read the onboarding guide' : 'Learn with an AI tutor on GitHub';
+      var accessLabel = program.status === 'planned' ? 'Read the ' + label + ' onboarding guide, opens in a new tab' : 'Learn ' + label + ' with an AI tutor on GitHub, opens in a new tab';
+      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr(accessLabel) + '">' + action + ' ↗</a>');
     }
     if (program.tutorSkillPath) {
       links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Read the ' + label + ' tutor skill on GitHub, opens in a new tab') + '">Read the tutor skill ↗</a>');
@@ -349,6 +351,9 @@
     var available = programs().filter(function (program) {
       return tracks().some(function (track) { return track.programId === program.id; });
     });
+    var visiblePrograms = programs().filter(function (program) {
+      return program.status === 'planned' || available.indexOf(program) !== -1;
+    });
     if (!available.length) {
       mount.innerHTML = '<div class="cert-container cert-section"><div class="cert-empty">Certification tracks are being assembled. Run <code>node site/build.js</code> after adding the program manifests.</div></div>';
       if (summary) summary.textContent = 'The local certification catalog has not been generated yet.';
@@ -365,13 +370,13 @@
         metaChip(verified ? 'Verified ' + formatDate(verified) : 'Versioned source material');
     }
     var notice = document.getElementById('certProgramNotice');
-    var disclaimed = available.filter(function (program) { return program.disclaimer; });
+    var disclaimed = visiblePrograms.filter(function (program) { return program.disclaimer; });
     if (notice && disclaimed.length) {
       notice.innerHTML = '<strong>Independent preparation</strong>' + disclaimed.map(disclaimerParagraphsHtml).join('');
     }
 
     var cardIndex = 0;
-    mount.innerHTML = available.map(function (program) {
+    mount.innerHTML = visiblePrograms.map(function (program) {
       var headingId = 'certProgram-' + program.id;
       var access = accessNoticeHtml(program, true);
       var cards = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
@@ -381,7 +386,7 @@
         '<div class="cert-section-heading"><div><div class="cert-eyebrow">' + esc(program.provider || 'Certification program') + '</div><h2 id="' + attr(headingId) + '">' + esc(program.name || program.id) + '</h2></div><p>' + esc(program.summary || '') + '</p></div>' +
         (access ? '<aside class="cert-access-notice" aria-label="' + attr((program.shortName || program.name || 'Certification') + ' official exam access') + '">' + access + '</aside>' : '') +
         programLinksHtml(program) +
-        '<div class="cert-track-grid">' + cards + '</div>' +
+        (cards ? '<div class="cert-track-grid">' + cards + '</div>' : '') +
       '</section>';
     }).join('');
   }

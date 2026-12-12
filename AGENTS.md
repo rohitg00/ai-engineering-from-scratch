@@ -200,6 +200,11 @@ website and is intentionally outside the book-generation pipeline.
 It remains English-only and is intentionally outside the machine-translation
 pipeline as well.
 
+For Google Cloud certification preparation, follow
+`skills/google-certification/SKILL.md`. The preview helps learners choose a
+credential and find the official sources; it does not offer AEFS exam routes
+or assessments yet.
+
 ### Interview practice learner mode
 
 When a user asks for a mock interview, an interview question, an incident

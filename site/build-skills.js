@@ -55,6 +55,7 @@ const GROUPS = [
     skills: {
       'claude-certification': { line: 'Tutor for the four independent Claude certification tracks: choose a track, learn lesson by lesson, run labs, and take practice exams.', say: ['prepare for the Claude certification', 'resume my certification'], writes: 'CLAUDE-CERTIFICATION.md' },
       'mcpa-certification': { line: 'Tutor for the Model Context Protocol Associate exam: lessons, practical labs, and practice questions with feedback.', say: ['prepare for MCPA', 'MCPA practice exam'], writes: 'MCPA-CERTIFICATION.md' },
+      'google-certification': { line: 'Onboarding for the planned Google Cloud tracks: choose a credential and find the official study sources.', say: ['prepare for a Google Cloud certification', 'choose a Google Cloud certification'], writes: 'Nothing during the program preview.' },
     },
   },
   {
@@ -207,8 +208,7 @@ function card(name, info, meta) {
             <dt>Say</dt><dd>${info.say.map((phrase) => `<q>${escape(phrase)}</q>`).join(' ')}</dd>
             <dt>Writes</dt><dd>${escape(info.writes)}</dd>
           </dl>
-          ${example}
-          <footer>
+          ${example ? example + '\n          ' : ''}<footer>
             <button type="button" class="sk-copy" data-copy="${escape(install)}" aria-label="Copy the install command for ${name}">Copy install</button>
             <a href="${GITHUB}/blob/main/skills/${name}/SKILL.md" target="_blank" rel="noopener">Read SKILL.md ↗</a>
           </footer>

@@ -1,0 +1,42 @@
+{
+  "id": "google-certifications",
+  "name": "Google Cloud Certification Curriculum",
+  "shortName": "Google Cloud",
+  "provider": "Google Cloud",
+  "publisher": "AI Engineering from Scratch",
+  "version": "0.1.0",
+  "status": "planned",
+  "lastVerified": "2026-12-11",
+  "guideVersion": "English PDFs linked from the official exam pages",
+  "guideEffective": "Not pinned to an effective date in this preview",
+  "summary": "Professional Agentic Architect and Generative AI Leader are planned. No Google lessons or practice exams are published yet.",
+  "accessNoticeTitle": "Official Google Cloud exam guides",
+  "accessNotice": "Use Google's current exam guides to start preparing while the AEFS tracks are in development.",
+  "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
+  "scoringNotice": "Future practice scores will be raw curriculum scores, not official exam results or a prediction of a pass.",
+  "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions must be original.",
+  "prerequisitesPath": "certifications/google/prerequisites.json",
+  "officialLinks": [
+    {
+      "label": "Professional Agentic Architect",
+      "url": "https://cloud.google.com/learn/certification/agentic-architect"
+    },
+    {
+      "label": "Professional Agentic Architect exam guide",
+      "url": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf"
+    },
+    {
+      "label": "Generative AI Leader",
+      "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
+    },
+    {
+      "label": "Generative AI Leader exam guide",
+      "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+    },
+    {
+      "label": "Vertex AI name changes",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
+    }
+  ],
+  "tracks": []
+}
