@@ -1,0 +1,37 @@
+{
+  "pipeline_id": "claims-multimodal-intake",
+  "transport": "gcs_uri",
+  "allowed_uri_prefix": "gs://claims-intake-prod/",
+  "schema_validation": {
+    "strict_json_schema": true,
+    "deterministic_post_check": true,
+    "max_repair_retries": 2,
+    "on_exhausted": "escalate_to_human"
+  },
+  "modalities": [
+    {
+      "kind": "video",
+      "max_size_mb": 250,
+      "sampling_fps": 1,
+      "provenance_field": "timestamp_range_sec"
+    },
+    {
+      "kind": "audio",
+      "max_size_mb": 100,
+      "max_chunk_minutes": 15,
+      "provenance_field": "timestamp_range_sec"
+    },
+    {
+      "kind": "pdf",
+      "max_size_mb": 50,
+      "max_pages_per_chunk": 25,
+      "provenance_field": "page_number"
+    },
+    {
+      "kind": "image",
+      "max_size_mb": 15,
+      "max_images_per_call": 8,
+      "provenance_field": "image_id"
+    }
+  ]
+}

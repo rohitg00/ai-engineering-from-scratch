@@ -1,0 +1,37 @@
+{
+  "agent_id": "shipment-exception-adk",
+  "framework": "ADK",
+  "workflow_type": "SequentialAgent",
+  "model_routing": [
+    {
+      "stage": "triage_classifier",
+      "model_class": "SLM",
+      "hosting": "SaaS",
+      "model_family": "Gemini Flash",
+      "max_latency_ms": 600
+    },
+    {
+      "stage": "customs_compliance",
+      "model_class": "OSS",
+      "hosting": "self-hosted",
+      "model_family": "Model Garden OSS",
+      "max_latency_ms": 1500
+    },
+    {
+      "stage": "recovery_planner",
+      "model_class": "LLM",
+      "hosting": "SaaS",
+      "model_family": "Gemini Pro",
+      "max_latency_ms": 3500
+    }
+  ],
+  "callbacks": {
+    "before_model_callback": "redact_pii_and_check_policy",
+    "before_tool_callback": "enforce_spend_cap_and_scope",
+    "after_tool_callback": "validate_tool_response_schema"
+  },
+  "loop_controls": {
+    "max_iterations": 4,
+    "deterministic_exit_key": "plan_approved"
+  }
+}
