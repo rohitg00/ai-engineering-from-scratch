@@ -1,4 +1,39 @@
 {
   "version": 1,
-  "lessons": {}
+  "lessons": {
+    "certifications/google/lessons/20-agent-patterns-and-orchestration": [],
+    "certifications/google/lessons/21-low-code-agent-design": [
+      "certifications/google/lessons/20-agent-patterns-and-orchestration"
+    ],
+    "certifications/google/lessons/22-enterprise-data-and-workflow-integrations": [
+      "certifications/google/lessons/21-low-code-agent-design"
+    ],
+    "certifications/google/lessons/23-coding-agents-on-google-cloud": [
+      "certifications/google/lessons/22-enterprise-data-and-workflow-integrations"
+    ],
+    "certifications/google/lessons/24-repository-instructions-and-reusable-skills": [
+      "certifications/google/lessons/23-coding-agents-on-google-cloud"
+    ],
+    "certifications/google/lessons/25-mcp-tool-contracts": [
+      "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+    ],
+    "certifications/google/lessons/26-adk-agent-development": [
+      "certifications/google/lessons/25-mcp-tool-contracts"
+    ],
+    "certifications/google/lessons/27-state-and-sessions": [
+      "certifications/google/lessons/26-adk-agent-development"
+    ],
+    "certifications/google/lessons/28-multimodal-and-structured-agent-inputs": [
+      "certifications/google/lessons/27-state-and-sessions"
+    ],
+    "certifications/google/lessons/29-a2a-delegation": [
+      "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+    ],
+    "certifications/google/lessons/30-agent-runtime-deployment": [
+      "certifications/google/lessons/29-a2a-delegation"
+    ],
+    "certifications/google/lessons/31-cloud-run-deployment": [
+      "certifications/google/lessons/30-agent-runtime-deployment"
+    ]
+  }
 }

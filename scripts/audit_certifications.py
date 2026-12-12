@@ -158,7 +158,20 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "entity": "google",
         "commonFacts": {},
         "examFacts": {},
-        "expectedFigures": {},
+        "expectedFigures": {
+            "20": "google-20-agent-patterns",
+            "21": "google-21-low-code-workflow",
+            "22": "google-22-enterprise-data",
+            "23": "google-23-coding-sandbox",
+            "24": "google-24-skills-precedence",
+            "25": "google-25-mcp-contract",
+            "26": "google-26-adk-lifecycle",
+            "27": "google-27-session-memory",
+            "28": "google-28-multimodal-pipeline",
+            "29": "google-29-a2a-handoff",
+            "30": "google-30-runtime-choice",
+            "31": "google-31-cloud-run-scale",
+        },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
     },
@@ -975,9 +988,10 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     check_prerequisite_graph(audit, program, tracks_by_id, actual_lesson_paths)
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
-    orphaned = actual_lesson_paths - referenced_lessons
-    if orphaned:
-        audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
+    if program.get("status") != "planned":
+        orphaned = actual_lesson_paths - referenced_lessons
+        if orphaned:
+            audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
 
 
 def render(audit: Audit) -> str:

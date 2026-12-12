@@ -545,7 +545,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.equal(google.status, 'planned');
   assert.equal(google.tutorSkillPath, 'skills/google-certification/SKILL.md');
   assert.ok(!certifications.tracks.some(track => track.programId === google.id));
-  assert.ok(!expectedCertificationPaths.some(lessonPath => lessonPath.startsWith('certifications/google/')));
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 12);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
