@@ -2180,6 +2180,47 @@ test('completion listeners see only saved work and can retry after a failed writ
   assert.deepEqual(snapshots, [[], [lesson], [lesson], [lesson], []]);
 });
 
+test('a completion already saved in another tab refreshes listeners without writing over it', () => {
+  const key = 'aifs:progress:v2';
+  const { api, storage } = loadProgressRuntime();
+  const lesson = 'phases/00-setup-and-tooling/01-dev-environment';
+  const updates = [];
+  api.onChange(state => updates.push([...api.completedLessonPaths(state)]));
+  const otherTab = JSON.stringify({ schemaVersion: 2, lessons: { [lesson]: { completedAt: 100 } } });
+  storage.set(key, otherTab);
+  assert.equal(api.markLessonComplete(lesson), true);
+  assert.equal(storage.get(key), otherTab);
+  storage.delete(key);
+  assert.equal(api.unmarkLessonComplete(lesson), true);
+  assert.equal(storage.has(key), false);
+  assert.deepEqual(updates, [[lesson], []]);
+});
+
+test('a temporary read error keeps the last good progress without overwriting newer work', () => {
+  const { api, storage } = loadProgressRuntime();
+  const key = 'aifs:progress:v2';
+  const first = 'phases/00-setup-and-tooling/01-dev-environment';
+  const next = 'phases/00-setup-and-tooling/02-terminal';
+  api.recordVisit(first);
+  assert.equal(api.markLessonComplete(first), true);
+  const otherTab = JSON.parse(storage.get(key));
+  otherTab.lessons[first].quizPassedAt = 123;
+  storage.set(key, JSON.stringify(otherTab));
+  const updates = [];
+  api.onChange(state => updates.push([...api.completedLessonPaths(state)]));
+  storage.get = () => { throw new Error('Read blocked'); };
+  assert.equal(api.markLessonComplete(next), false);
+  assert.equal(api.unmarkLessonComplete(first), false);
+  assert.deepEqual(updates, [[first], [first]]);
+  assert.equal(api.lastVisited('phases/'), first);
+  delete storage.get;
+  assert.equal(api.markLessonComplete(next), true);
+  assert.equal(api.getLessonProgress(first).quizPassedAt, 123);
+  assert.deepEqual([...api.completedLessonPaths()], [first, next]);
+  storage.delete(key);
+  assert.deepEqual([...api.completedLessonPaths()], []);
+});
+
 test('progress v2 migrates quiz completion and keeps workflow checkpoints distinct', () => {
   const lesson = 'phases/13-tools-and-protocols/06-mcp-fundamentals';
   const legacy = JSON.stringify({

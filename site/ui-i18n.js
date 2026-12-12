@@ -59,10 +59,16 @@
 
   function lookup(dict, key) {
     if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
-    var numbers = [];
-    var template = key.replace(NUMBER, function (number) { numbers.push(number); return '{n}'; });
-    if (!numbers.length || !Object.prototype.hasOwnProperty.call(dict, template)) return null;
-    return String(dict[template]).replace(/\{n\}/g, function () { return numbers.shift() || ''; });
+    var numbers = key.match(NUMBER);
+    if (!numbers) return null;
+    var index = 0;
+    var template = key.replace(NUMBER, function () {
+      return numbers.length === 1 ? '{n}' : '{n' + (++index) + '}';
+    });
+    if (!Object.prototype.hasOwnProperty.call(dict, template)) return null;
+    return String(dict[template]).replace(/\{n(\d*)\}/g, function (_, n) {
+      return numbers[(n || 1) - 1];
+    });
   }
 
   function translateText(text, dict) {

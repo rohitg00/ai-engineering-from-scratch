@@ -117,7 +117,7 @@
     "Phase {n}",
     "{n} min",
     "Gradient descent step",
-    "Step {n} of {n}, loss {n}",
+    "Step {n1} of {n2}, loss {n3}",
     "Step",
     "Loss",
     "Interactive simulations",

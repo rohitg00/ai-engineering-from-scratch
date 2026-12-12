@@ -108,6 +108,16 @@ class BuildLanguageTest(unittest.TestCase):
         self.assertEqual(strings["Open SKILL.md"], "OPEN SKILL.md")
         self.assertEqual(strings["Follow @rohitg00"], "FOLLOW @rohitg00")
 
+    def test_reordered_numbers_keep_their_indices(self):
+        def loss_first(text):
+            placeholders = ui.lessons.SENT_RE.findall(text)
+            self.assertEqual(len(placeholders), 3)
+            step, total, loss = (ui.lessons.SENTINEL.format(i) for i in range(3))
+            return f"Pérdida {loss}, paso {step} de {total}"
+
+        label = ui.translate_label("Step {n1} of {n2}, loss {n3}", loss_first)
+        self.assertEqual(label, "Pérdida {n3}, paso {n1} de {n2}")
+
     def test_placeholder_loss_leaves_the_key_english(self):
         strings, count = ui.build_language(["Open SKILL.md"], {}, {}, lambda s: "opened")
         self.assertEqual(strings, {})

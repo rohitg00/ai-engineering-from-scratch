@@ -31,20 +31,8 @@
       return paths;
     }
 
-    function lastVisitedLesson() {
-      var state = null;
-      try { state = JSON.parse(localStorage.getItem('aifs:progress:v2') || 'null'); } catch (_) {}
-      var lessons = state && state.lessons || {};
-      var last = '';
-      var at = 0;
-      for (var path in lessons) {
-        var visited = lessons[path] && lessons[path].visitedAt || 0;
-        if (visited <= at || !/^phases\/[a-z0-9-]+\/[a-z0-9-]+$/.test(path)) continue;
-        if (published && !published.has(path)) continue;
-        at = visited;
-        last = path;
-      }
-      return last;
+    function isPublished(path) {
+      return /^phases\/[a-z0-9-]+\/[a-z0-9-]+$/.test(path) && (!published || published.has(path));
     }
 
     function syncStartLink() {
@@ -54,7 +42,7 @@
         label.textContent = 'Next lesson';
         return;
       }
-      var last = lastVisitedLesson();
+      var last = window.AIFSProgress && window.AIFSProgress.lastVisited('phases/', isPublished);
       var href = startHref;
       if (last) href = window.AIFSLessonUrl ? window.AIFSLessonUrl(last) : 'lesson?path=' + encodeURIComponent(last);
       link.setAttribute('href', href);
@@ -193,12 +181,12 @@
       var button = e.target.closest('.modal-lesson-toggle');
       if (!button || !window.AIFSProgress) return;
       var path = button.dataset.path;
-      var wasDone = completed.has(path);
-      if (wasDone) window.AIFSProgress.unmarkLessonComplete(path);
-      else window.AIFSProgress.markLessonComplete(path);
-      document.getElementById('modalSaveStatus').textContent = completed.has(path) === wasDone
-        ? 'Progress not saved. Check browser storage and try again.'
-        : 'Progress saved in browser only';
+      var saved = completed.has(path)
+        ? window.AIFSProgress.unmarkLessonComplete(path)
+        : window.AIFSProgress.markLessonComplete(path);
+      document.getElementById('modalSaveStatus').textContent = saved
+        ? 'Progress saved in browser only'
+        : 'Progress not saved. Check browser storage and try again.';
     });
 
     closeBtn.addEventListener('click', function () { closeModal(false); });
