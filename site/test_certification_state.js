@@ -198,6 +198,27 @@ test('the directory keeps lesson search and shared foundations without loading p
   assert.match(tab.el('certProgramSections').innerHTML, /<h3>Shared foundations<\/h3><ol><li><a href="lesson\?path=/);
 });
 
+test('visible tutor labels start each accessible name in the directory, fallback and track', () => {
+  const certifications = certificationData(5);
+  certifications.programs[0].learnerGuidePath = 'certifications/demo/GETTING_STARTED.md';
+  certifications.programs[0].tutorSkillPath = 'skills/demo/SKILL.md';
+  const options = { storage: sharedStorage(), clock: makeClock(START), certifications };
+  const catalog = loadTab({ ...options, page: 'catalog' });
+  const track = loadTab({ ...options, page: 'track', search: '?id=t1' });
+  for (const html of [
+    fs.readFileSync(path.join(__dirname, 'certifications.html'), 'utf8'),
+    catalog.el('certProgramSections').innerHTML,
+    track.el('trackHero').innerHTML,
+  ]) {
+    const links = Array.from(html.matchAll(/aria-label="([^"]+)">([^<]*tutor[^<]*)<\/a>/gi));
+    assert.ok(links.length);
+    for (const [, name, text] of links) {
+      assert.ok(name.startsWith(text.replace(/ ↗$/, '')), name);
+      assert.match(name, /opens in a new tab/);
+    }
+  }
+});
+
 test('directory filters restore from the URL, combine, and clear without losing other parameters', () => {
   const certifications = certificationData(5);
   const index = fakeElement('certTrackIndex');

@@ -304,11 +304,11 @@
     var links = [];
     if (program.learnerGuidePath) {
       var action = program.status === 'planned' ? 'Read the onboarding guide' : 'Study with a GitHub tutor';
-      var accessLabel = program.status === 'planned' ? 'Read the ' + label + ' onboarding guide, opens in a new tab' : 'Learn ' + label + ' with an AI tutor on GitHub, opens in a new tab';
+      var accessLabel = action + ' for ' + label + ' (opens in a new tab)';
       links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr(accessLabel) + '">' + action + ' ↗</a>');
     }
     if (program.tutorSkillPath) {
-      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Read the ' + label + ' tutor skill on GitHub, opens in a new tab') + '">Read the tutor skill ↗</a>');
+      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Read the tutor skill for ' + label + ' on GitHub (opens in a new tab)') + '">Read the tutor skill ↗</a>');
     }
     return links.length ? '<div class="cert-track-hero-actions cert-program-actions">' + links.join('') + '</div>' : '';
   }
@@ -590,7 +590,7 @@
       '<div class="cert-track-hero-actions">' +
         (firstPath ? '<a class="cert-action" href="' + window.AIFSLessonUrl(firstPath, { track: track.id }) + '">' + (complete ? 'Continue path' : 'Start learning') + '</a>' : '') +
         '<a class="cert-action secondary" href="#trackAssessments">Practice exams</a>' +
-        (tutorUrl ? '<a class="cert-action secondary" href="' + attr(tutorUrl) + '" target="_blank" rel="noopener" aria-label="Learn with an AI tutor on GitHub (opens in a new tab)">GitHub tutor ↗</a>' : '') +
+        (tutorUrl ? '<a class="cert-action secondary" href="' + attr(tutorUrl) + '" target="_blank" rel="noopener" aria-label="GitHub tutor (opens in a new tab)">GitHub tutor ↗</a>' : '') +
         (track.exam && track.exam.officialGuideUrl ? '<a class="cert-action secondary" href="' + attr(track.exam.officialGuideUrl) + '" target="_blank" rel="noopener">Exam guide ↗</a>' : '') +
       '</div>' +
       '<div class="cert-exam-facts">' + examFacts(track).map(function (fact) {

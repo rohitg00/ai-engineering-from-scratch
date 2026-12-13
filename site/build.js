@@ -1149,12 +1149,12 @@ function renderCertificationProgramLinks(program) {
   const label = program.shortName || program.name;
   const links = [];
   if (program.learnerGuidePath) {
-    const action = program.status === 'planned' ? 'Read the onboarding guide' : 'Learn with an AI tutor on GitHub';
-    const accessLabel = program.status === 'planned' ? `Read the ${label} onboarding guide, opens in a new tab` : `Learn ${label} with an AI tutor on GitHub, opens in a new tab`;
+    const action = program.status === 'planned' ? 'Read the onboarding guide' : 'Study with a GitHub tutor';
+    const accessLabel = `${action} for ${label} (opens in a new tab)`;
     links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.learnerGuidePath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(accessLabel)}">${action}</a>`);
   }
   if (program.tutorSkillPath) {
-    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.tutorSkillPath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`Read the ${label} tutor skill on GitHub, opens in a new tab`)}">Read the tutor skill</a>`);
+    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.tutorSkillPath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`Read the tutor skill for ${label} on GitHub (opens in a new tab)`)}">Read the tutor skill</a>`);
   }
   return links.length ? `          <div class="cert-track-hero-actions cert-program-actions">${links.join('')}</div>\n` : '';
 }
