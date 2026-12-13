@@ -1,0 +1,79 @@
+{
+  "lesson": "144-container-images-and-orchestration",
+  "title": "Build Container Images and Deploy Them to ECS and EKS",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Production restarted with code QA never tested, although the task definition still says orders:latest. Why?",
+      "options": [
+        "The lifecycle policy renamed the tag",
+        "ECS rebuilt the image from the Dockerfile",
+        "The latest tag moved to a newer image",
+        "The execution role pulled the wrong Region"
+      ],
+      "correct": 2,
+      "explanation": "A mutable tag can be repointed by a later push; deploy by digest or an immutable tag."
+    },
+    {
+      "stage": "check",
+      "question": "A Fargate task must write to DynamoDB from application code. Which role grants that?",
+      "options": [
+        "The task execution role",
+        "The CodeBuild service role",
+        "The ECS service-linked role",
+        "The task role"
+      ],
+      "correct": 3,
+      "explanation": "The task role is assumed by the application; the execution role lets the agent pull images and write logs."
+    },
+    {
+      "stage": "check",
+      "question": "With 4 desired tasks, minimumHealthyPercent 50 and maximumPercent 200, how many tasks can run during a rolling update?",
+      "options": [
+        "Exactly 4 tasks",
+        "Between 2 and 4",
+        "Between 2 and 8",
+        "Between 4 and 8"
+      ],
+      "correct": 2,
+      "explanation": "50% of 4 is 2 and 200% of 4 is 8, so ECS may run between 2 and 8 tasks."
+    },
+    {
+      "stage": "check",
+      "question": "Untagged images accumulate in ECR and storage costs rise. What fixes it without touching current releases?",
+      "options": [
+        "A lifecycle rule that expires untagged images",
+        "Switching the service to the bridge mode",
+        "Deleting the repository and pushing again",
+        "Turning off image scanning on every push"
+      ],
+      "correct": 0,
+      "explanation": "Lifecycle policies expire images by rule, such as untagged images after a number of days."
+    },
+    {
+      "stage": "post",
+      "question": "Which network mode does a Fargate task definition use?",
+      "options": [
+        "none",
+        "awsvpc",
+        "host",
+        "bridge"
+      ],
+      "correct": 1,
+      "explanation": "Fargate tasks use awsvpc, which gives each task its own elastic network interface."
+    },
+    {
+      "stage": "post",
+      "question": "On EKS, which manifest setting limits how many pods may be unavailable during a rollout?",
+      "options": [
+        "serviceAccountName",
+        "imagePullPolicy",
+        "spec.replicas",
+        "maxUnavailable"
+      ],
+      "correct": 3,
+      "explanation": "strategy.rollingUpdate.maxUnavailable bounds unavailable pods; maxSurge bounds extra pods."
+    }
+  ]
+}

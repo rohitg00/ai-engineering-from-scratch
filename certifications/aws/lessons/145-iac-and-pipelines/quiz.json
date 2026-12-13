@@ -1,0 +1,79 @@
+{
+  "lesson": "145-iac-and-pipelines",
+  "title": "Release Through Infrastructure as Code and CodePipeline",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A console hotfix disappears after the next pipeline deployment. What is the root cause?",
+      "options": [
+        "The pipeline deployed a template without the fix",
+        "CodeBuild cached an older copy of the buildspec",
+        "The Lambda alias pointed at the $LATEST version",
+        "CloudFormation rolled back the function's memory"
+      ],
+      "correct": 0,
+      "explanation": "Changes made outside IaC are overwritten when the template deploys; fixes must go through the template and pipeline."
+    },
+    {
+      "stage": "check",
+      "question": "Before updating a stack, how do you see which resources CloudFormation will replace?",
+      "options": [
+        "Tag the release in Git",
+        "Create a change set",
+        "Run sam local invoke",
+        "Open the X-Ray map"
+      ],
+      "correct": 1,
+      "explanation": "A change set previews additions, modifications, and replacements before execution."
+    },
+    {
+      "stage": "check",
+      "question": "Which line marks a template as an AWS SAM template?",
+      "options": [
+        "Resources: with an AWS::Lambda::Function",
+        "Transform: AWS::Serverless-2016-10-31",
+        "Parameters: with a Stage default value",
+        "Runtime: python3 in the Globals section"
+      ],
+      "correct": 1,
+      "explanation": "The SAM transform tells CloudFormation to expand serverless shorthand into standard resources."
+    },
+    {
+      "stage": "check",
+      "question": "Production should deploy only from release tags such as v1.4.0. What enforces that?",
+      "options": [
+        "A Lambda layer pinned to the release tag",
+        "A DynamoDB TTL on old release records",
+        "A pipeline trigger filtered on tag patterns",
+        "An ECR lifecycle rule on untagged images"
+      ],
+      "correct": 2,
+      "explanation": "CodePipeline triggers can filter on branches and tags so only release tags start a production run."
+    },
+    {
+      "stage": "post",
+      "question": "An AI assistant summarizes a change set that replaces the orders table. What should happen next?",
+      "options": [
+        "The AI summary approves it on its own",
+        "The pipeline skips the test stage to save time",
+        "A person reviews and approves the replacement",
+        "The template is edited directly in production"
+      ],
+      "correct": 2,
+      "explanation": "AI can speed up review, but replacing a stateful resource needs a recorded human decision."
+    },
+    {
+      "stage": "post",
+      "question": "Why should the production stage use the build stage's artifact instead of rebuilding?",
+      "options": [
+        "Rebuilding is blocked by CodePipeline",
+        "Artifacts expire after one stage",
+        "Rebuilds cannot read the buildspec",
+        "Production then runs what was tested"
+      ],
+      "correct": 3,
+      "explanation": "Passing one artifact through every stage ensures production deploys exactly what passed the tests."
+    }
+  ]
+}

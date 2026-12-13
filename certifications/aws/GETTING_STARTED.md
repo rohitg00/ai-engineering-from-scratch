@@ -19,6 +19,10 @@ diagnostic, complete the shared core and lessons 10-39 in order, and use the two
 full mocks to find weak domains. Preparing for Security Specialty? Start the
 [SCS-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)
 with the diagnostic, then follow its ordered lessons and finish with the
-evidence bundle capstone and timed mock. Other AWS exam routes are not published
+evidence bundle capstone and timed mock. For Developer Associate (DVA-C03), follow
+[tracks/dva-c03.json](tracks/dva-c03.json): take the
+[diagnostic](assessments/dva-c03/diagnostic.json), study the shared core and
+lessons 130-149, then sit the 65-question [full mock](assessments/dva-c03/mock-01.json)
+in 130 minutes. Other AWS exam routes are not published
 yet; map those to the official guide and use the shared foundations. This independent curriculum is not affiliated with, endorsed by,
 sponsored by, or authorized by AWS; it does not issue AWS credentials.

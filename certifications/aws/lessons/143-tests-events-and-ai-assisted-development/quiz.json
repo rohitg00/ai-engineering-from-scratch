@@ -1,0 +1,79 @@
+{
+  "lesson": "143-tests-events-and-ai-assisted-development",
+  "title": "Test with Events, Mocks, and AI-Assisted Tools",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A handler passes unit tests but fails on its first real S3 event. What is the most likely gap?",
+      "options": [
+        "The S3 bucket had versioning turned off",
+        "The fixture did not match the real event shape",
+        "The unit tests ran in the wrong Region",
+        "The function memory was set too low for tests"
+      ],
+      "correct": 1,
+      "explanation": "Fixtures must mirror the documented event structure, such as Records[0].s3.object.key, or tests miss real failures."
+    },
+    {
+      "stage": "check",
+      "question": "Which command runs a handler locally against a saved JSON event?",
+      "options": [
+        "sam deploy --guided",
+        "sam logs --tail",
+        "sam local invoke -e event.json",
+        "sam build --use-container --cached"
+      ],
+      "correct": 2,
+      "explanation": "sam local invoke runs the function in a local container with the supplied event file."
+    },
+    {
+      "stage": "check",
+      "question": "How do you run deployed tests before production traffic moves?",
+      "options": [
+        "Run only unit tests with every call stubbed",
+        "Test against the live alias during release",
+        "Point a test alias at the new version first",
+        "Edit $LATEST in the console and test there"
+      ],
+      "correct": 2,
+      "explanation": "A test alias on the published version lets deployed tests run before the live alias moves."
+    },
+    {
+      "stage": "check",
+      "question": "An AI-generated test passes on both the real function and a deliberately broken one. What does that show?",
+      "options": [
+        "The mutant is identical to the code",
+        "The test cannot catch that defect",
+        "The function needs a larger timeout",
+        "The test is strong and ready to ship"
+      ],
+      "correct": 1,
+      "explanation": "A test that cannot fail on a broken implementation does not protect the behavior; strengthen its assertion."
+    },
+    {
+      "stage": "post",
+      "question": "What does Kiro's spec-driven workflow produce before implementation?",
+      "options": [
+        "Requirements, a design, and a task list",
+        "A CloudFormation change set only",
+        "A finished deployment pipeline and its stages",
+        "A signed release tag only"
+      ],
+      "correct": 0,
+      "explanation": "Kiro specs capture requirements, design, and tasks, then implementation proceeds against them."
+    },
+    {
+      "stage": "post",
+      "question": "A partner API you do not own is unavailable in the test account. What keeps integration tests running?",
+      "options": [
+        "Disabling the test suite",
+        "A larger function timeout",
+        "Retrying the partner API forever",
+        "An API Gateway mock integration"
+      ],
+      "correct": 3,
+      "explanation": "A mock integration returns a stable response for a dependency you cannot call during tests."
+    }
+  ]
+}

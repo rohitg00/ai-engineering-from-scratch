@@ -1,0 +1,79 @@
+{
+  "lesson": "142-packaging-and-environment-config",
+  "title": "Package Functions and Keep Configuration per Environment",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should one artifact move through dev, staging, and prod instead of a rebuild per environment?",
+      "options": [
+        "Each environment then runs the code that was tested",
+        "CodePipeline allows only a single build action",
+        "Rebuilds always cost more than image storage",
+        "Lambda rejects artifacts built more than once"
+      ],
+      "correct": 0,
+      "explanation": "Promoting one immutable artifact means production runs exactly what earlier stages tested; configuration varies, not code."
+    },
+    {
+      "stage": "check",
+      "question": "A function's dependencies unzip to 600 MB. Which packaging option fits?",
+      "options": [
+        "A .zip archive uploaded directly",
+        "A .zip archive with five layers",
+        "A container image stored in ECR",
+        "A .zip archive uploaded via S3"
+      ],
+      "correct": 2,
+      "explanation": "A .zip package plus layers is limited to 250 MB unzipped; container images allow up to 10 GB."
+    },
+    {
+      "stage": "check",
+      "question": "A team updates a shared layer, but running functions still use the old library. Why?",
+      "options": [
+        "The layer exceeded the 50 MB upload",
+        "Layers apply only to container images",
+        "Layers update only after a cold start",
+        "Each function pins a layer version ARN"
+      ],
+      "correct": 3,
+      "explanation": "Functions reference a specific layer version, so they need a configuration update to use a new version."
+    },
+    {
+      "stage": "check",
+      "question": "A feature flag must roll out gradually and roll back if an alarm fires. Which service fits?",
+      "options": [
+        "Parameter Store String",
+        "API Gateway stage variables",
+        "Lambda environment variables",
+        "AWS AppConfig"
+      ],
+      "correct": 3,
+      "explanation": "AppConfig deploys configuration with validators and deployment strategies and can roll back on an alarm."
+    },
+    {
+      "stage": "post",
+      "question": "Builds must pull private and proxied public packages from a repository the team controls. What fits?",
+      "options": [
+        "Amazon S3 Glacier",
+        "AWS CodeArtifact",
+        "AWS AppConfig",
+        "Amazon SQS FIFO"
+      ],
+      "correct": 1,
+      "explanation": "CodeArtifact hosts private packages and proxies public registries for controlled dependency resolution."
+    },
+    {
+      "stage": "post",
+      "question": "A dev function cannot find its table name and the resolver could fall back to the prod value. What should it do?",
+      "options": [
+        "Use the prod value so the call succeeds",
+        "Guess a name from the function name",
+        "Fail loudly with a missing-key error",
+        "Retry until a value appears in dev"
+      ],
+      "correct": 2,
+      "explanation": "A silent fallback to another environment's value causes cross-environment writes; a clear error is safer."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "148-observability-and-alerts",
+  "title": "Instrument Logs, Metrics, Traces, and Health Checks",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why emit custom metrics from Lambda with the embedded metric format instead of PutMetricData on each request?",
+      "options": [
+        "EMF metrics are stored in X-Ray rather than in CloudWatch metrics",
+        "EMF metrics are free and never count toward any CloudWatch charges",
+        "PutMetricData is not available to Lambda execution roles at all",
+        "EMF metrics are extracted from logs without a call on the request path"
+      ],
+      "correct": 3,
+      "explanation": "CloudWatch extracts EMF metrics asynchronously from log events, so the function avoids a synchronous API call."
+    },
+    {
+      "stage": "check",
+      "question": "You need to filter traces by tenant ID. Where should the tenant ID go?",
+      "options": [
+        "In the log group name",
+        "In an X-Ray annotation",
+        "In X-Ray metadata",
+        "In an EMF metric dimension field"
+      ],
+      "correct": 1,
+      "explanation": "Annotations are indexed for filter expressions; metadata is stored but not searchable."
+    },
+    {
+      "stage": "check",
+      "question": "An alarm uses 3 of 5 datapoints. The last five values are 0, 0, 9, 0, 0 against a threshold of 5. What is its state?",
+      "options": [
+        "OK",
+        "PENDING",
+        "INSUFFICIENT_DATA",
+        "ALARM"
+      ],
+      "correct": 0,
+      "explanation": "Only one of five datapoints breaches, so the 3 of 5 rule keeps the alarm in OK."
+    },
+    {
+      "stage": "check",
+      "question": "A container is warming its cache and cannot serve requests yet. Which check should fail?",
+      "options": [
+        "The liveness check",
+        "Neither of the checks",
+        "Both of the checks",
+        "The readiness check"
+      ],
+      "correct": 3,
+      "explanation": "Readiness holds traffic until the container can serve; failing liveness would restart it in a loop."
+    },
+    {
+      "stage": "post",
+      "question": "The team wants a notification whenever a CodeDeploy deployment fails. What fits?",
+      "options": [
+        "An EventBridge rule on deployment state changes to an SNS topic",
+        "An X-Ray annotation added to every trace of the deployment group",
+        "A lifecycle rule on the deployment artifact bucket",
+        "An EMF dimension named after the deployment ID"
+      ],
+      "correct": 0,
+      "explanation": "EventBridge matches CodeDeploy state-change events and can target SNS for notifications."
+    },
+    {
+      "stage": "post",
+      "question": "Which field is the worst choice for a custom metric dimension?",
+      "options": [
+        "Service name",
+        "Deployment stage name",
+        "Individual user ID",
+        "AWS Region code"
+      ],
+      "correct": 2,
+      "explanation": "A per-user dimension creates one metric per user, which multiplies metric count and cost."
+    }
+  ]
+}

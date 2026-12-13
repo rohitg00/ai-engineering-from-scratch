@@ -1,0 +1,79 @@
+{
+  "lesson": "131-decoupling-and-event-patterns",
+  "title": "Decouple Components with Queues, Topics, and Events",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A checkout call waits on payment, email, and loyalty services in sequence. What is the main risk?",
+      "options": [
+        "The event bus rejects unmatched patterns",
+        "Messages arrive out of order at the queue",
+        "A slow loyalty service slows the checkout",
+        "The topic drops copies for new subscribers"
+      ],
+      "correct": 2,
+      "explanation": "Every synchronous hop is on the customer's path, so the slowest downstream service sets checkout latency."
+    },
+    {
+      "stage": "check",
+      "question": "Three teams must each process every order at their own pace. Which integration fits?",
+      "options": [
+        "One SQS standard queue shared by all teams",
+        "A synchronous API call to each team in turn",
+        "One EventBridge rule targeting a single team",
+        "An SNS topic with one SQS queue for each team"
+      ],
+      "correct": 3,
+      "explanation": "SNS delivers a copy to each subscriber, and a queue per team buffers and retries independently."
+    },
+    {
+      "stage": "check",
+      "question": "Only orders over a value threshold should reach a fraud function. What avoids invoking it for every order?",
+      "options": [
+        "An SNS topic with no subscription filter",
+        "A larger timeout on the fraud function",
+        "An EventBridge rule with a content pattern",
+        "An SQS FIFO queue with one message group"
+      ],
+      "correct": 2,
+      "explanation": "EventBridge rules match event content and route only matching events to the target."
+    },
+    {
+      "stage": "check",
+      "question": "Messages for the same customer must be processed in order by one consumer. Which choice fits?",
+      "options": [
+        "SQS FIFO queue using the customer as group",
+        "EventBridge rule on a schedule each minute",
+        "SNS standard topic with an email target",
+        "SQS standard queue with a batch size of 1"
+      ],
+      "correct": 0,
+      "explanation": "FIFO queues preserve order within a message group, so using the customer as the group ID keeps their messages ordered."
+    },
+    {
+      "stage": "post",
+      "question": "A path is sync, async, sync. How many components does the caller wait on in the lesson's model?",
+      "options": [
+        "Three components",
+        "One component",
+        "Two components",
+        "No component"
+      ],
+      "correct": 1,
+      "explanation": "The caller waits on hops up to the first asynchronous boundary, which is after the first hop."
+    },
+    {
+      "stage": "post",
+      "question": "What new responsibility appears when you move email sending behind a queue?",
+      "options": [
+        "Consumers must tolerate duplicate messages",
+        "The topic must order messages per customer",
+        "The queue must keep a synchronous connection",
+        "The API must return the email body inline"
+      ],
+      "correct": 0,
+      "explanation": "Standard queues deliver at least once, so the consumer has to make processing safe to repeat."
+    }
+  ]
+}

@@ -2240,6 +2240,11 @@ test('figure manifest deterministically routes only providers needed by lesson f
     assert.equal(matches.length, 1, prefix);
     assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
   }
+  for (let number = 130; number < 150; number++) {
+    const matches = usedIds.filter(id => id.startsWith(`aws-${number}-`));
+    assert.equal(matches.length, 1, `aws-${number}-`);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));
     assert.deepEqual(indexes, [...indexes].sort((a, b) => a - b));

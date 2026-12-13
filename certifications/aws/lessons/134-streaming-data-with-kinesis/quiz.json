@@ -1,0 +1,79 @@
+{
+  "lesson": "134-streaming-data-with-kinesis",
+  "title": "Process Ordered Streams with Kinesis Data Streams",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Two teams must read the same events independently and one must replay yesterday's data. What fits?",
+      "options": [
+        "One SQS queue shared by both teams",
+        "An SNS topic with an email subscription",
+        "A Firehose stream with no destination set",
+        "A Kinesis data stream with two consumers"
+      ],
+      "correct": 3,
+      "explanation": "A stream retains records for replay and lets several consumers read the same shard data independently."
+    },
+    {
+      "stage": "check",
+      "question": "How does Kinesis decide which shard receives a record?",
+      "options": [
+        "It uses the sequence number of the prior record",
+        "It hashes the partition key with MD5 into shard ranges",
+        "It picks the shard with the lowest current load",
+        "It assigns records round robin in arrival order"
+      ],
+      "correct": 1,
+      "explanation": "Each shard owns a range of the 128-bit hash key space, and the MD5 hash of the partition key selects the range."
+    },
+    {
+      "stage": "check",
+      "question": "A provisioned stream must accept 4,500 records per second of small records. How many shards does the record rate require?",
+      "options": [
+        "Five shards",
+        "Three shards",
+        "Four shards",
+        "Nine shards"
+      ],
+      "correct": 0,
+      "explanation": "Each shard accepts up to 1,000 records per second of writes, so 4,500 records per second needs five shards."
+    },
+    {
+      "stage": "check",
+      "question": "Writes throttle on one shard while others are idle. The key is a region name with three values. What fixes it?",
+      "options": [
+        "Add shards so the region spreads across them",
+        "Switch consumers to enhanced fan-out reads",
+        "Use a higher-cardinality key such as device ID",
+        "Lower the batch size on the Lambda mapping"
+      ],
+      "correct": 2,
+      "explanation": "One key always maps to one shard, so only a key with more distinct values spreads the load."
+    },
+    {
+      "stage": "post",
+      "question": "Records must land in S3 with no custom consumer code. Which service fits best?",
+      "options": [
+        "Amazon Data Firehose",
+        "Amazon SNS topic",
+        "Kinesis Data Streams",
+        "Amazon SQS FIFO"
+      ],
+      "correct": 0,
+      "explanation": "Firehose delivers records to destinations such as S3 without you writing or running a consumer."
+    },
+    {
+      "stage": "post",
+      "question": "What ordering guarantee does Kinesis Data Streams give?",
+      "options": [
+        "No order guarantee for any of the records",
+        "Order within a shard, so per partition key",
+        "Order across every shard in the whole stream",
+        "Order only for records under one kilobyte"
+      ],
+      "correct": 1,
+      "explanation": "Records keep sequence order within a shard, and one key maps to one shard, so order holds per key."
+    }
+  ]
+}

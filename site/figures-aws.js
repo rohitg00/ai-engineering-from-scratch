@@ -318,6 +318,106 @@
       ["Detection entry only", "Weighted coverage 16, incomplete", "Five domains have no complete entry."],
       ["Data protection entry without evidence", "Entry rejected", "Entries need a control, negative test, evidence, and owner."],
       ["One complete entry per domain", "Weighted coverage 100, complete", "Ready for a reviewer to verify the evidence."]
+    ]),
+    'aws-130-dva-c03-exam-map': scenarios("DVA-C03 scope gate", "Proposed study task", [
+      ["Configure a DLQ for an SQS consumer", "In scope: Development with AWS Services", "Handling Lambda and queue errors is a developer task in Task 1.2."],
+      ["Design a multi-Region microservice architecture", "Out of scope", "The guide lists architecture design as out of scope for this candidate."],
+      ["Apply an existing guardrail to model calls", "In scope: Security", "Applying input and output filtering is Task 2.3; designing the safety framework is not."]
+    ]),
+    'aws-131-decoupling-and-event-patterns': scenarios("Integration choice", "Requirement", [
+      ["Caller needs the result now", "Synchronous API", "The response must carry the answer, so a queue would only add a wait."],
+      ["Three teams process every order", "SNS topic with an SQS queue per team", "Each team gets its own copy and its own buffer."],
+      ["Only orders above a threshold need review", "EventBridge rule with a content pattern", "The rule filters events before any consumer runs."]
+    ]),
+    'aws-132-sdk-retries-and-idempotency': scenarios("Retry decision", "Error on attempt 1 of 3", [
+      ["ThrottlingException, idempotent write", "Retry after backoff", "Throttling is transient and repeating the write is safe."],
+      ["AccessDeniedException", "Do not retry", "The same request will be denied again; fix the permission."],
+      ["Timeout, write without idempotency key", "Do not retry blindly", "The first write may have succeeded; add a key before retrying."]
+    ]),
+    'aws-133-api-gateway-validation-and-stages': scenarios("Front-door outcome", "Request", [
+      ["prod stage, valid token, missing quantity", "400 Bad Request", "The validator rejects the body before the function runs."],
+      ["prod stage, no token", "401 Unauthorized", "The authorizer has nothing to evaluate, so the integration never runs."],
+      ["dev stage, valid request", "200 via alias dev", "The stage variable selects the dev alias of the same function."]
+    ]),
+    'aws-134-streaming-data-with-kinesis': scenarios("Partition key effect", "Key choice for 4 shards", [
+      ["Device ID, 5,000 devices", "Load spreads across shards", "Each device keeps its order and no single shard carries most traffic."],
+      ["Region name, 3 values", "Hot shard likely", "Three keys can reach at most three shards, and one busy region dominates."],
+      ["Random value per record", "Even load, no per-device order", "Spreading is perfect but related records no longer share a shard."]
+    ]),
+    'aws-135-lambda-configuration-and-vpc': scenarios("Configuration review", "Function setup", [
+      ["VPC attached, calls DynamoDB, no endpoint or NAT", "SDK calls time out", "A VPC function has no public IP; add a gateway endpoint or a NAT route."],
+      ["Timeout 60 s, SQS visibility 120 s", "Visibility timeout too short", "Lambda recommends at least six times the function timeout, so 360 s here."],
+      ["DB_PASSWORD in environment variables", "Move to Secrets Manager", "Environment variables are configuration, not a secret store."]
+    ]),
+    'aws-136-lambda-event-sources-and-failures': scenarios("Failure path by invocation model", "Event source", [
+      ["S3 notification (asynchronous)", "Lambda retries, then on-failure destination", "Without a destination or DLQ, the exhausted event is discarded."],
+      ["SQS queue (event source mapping)", "Message returns; DLQ after maxReceiveCount", "The DLQ is set on the source queue's redrive policy."],
+      ["Kinesis stream (event source mapping)", "Shard waits while the batch retries", "Bisect the batch and set an on-failure destination to move on."]
+    ]),
+    'aws-137-dynamodb-keys-and-access-patterns': scenarios("Read plan", "Lookup (table key: customerId + orderDate)", [
+      ["customerId and orderDate known", "GetItem", "The full primary key identifies one item."],
+      ["customerId known, date range", "Query on the table", "Partition key equality plus a sort key condition."],
+      ["status = PENDING, strongly consistent", "Not supported on a GSI", "Use an eventually consistent GSI query or change the requirement."]
+    ]),
+    'aws-138-caching-and-data-lifecycle': scenarios("Cache and lifecycle outcome", "Scenario", [
+      ["Catalog item read again within TTL", "Cache hit", "The cached copy is returned without reading the table."],
+      ["Session item with TTL 10 minutes ago", "Filter it out", "TTL deletion runs in the background, so the item can still be read."],
+      ["Log object aged 120 days", "Glacier Flexible Retrieval", "Past the 90-day transition but before the 365-day expiration."]
+    ]),
+    'aws-139-application-auth-and-federation': scenarios("Token check", "Access token presented to the orders API", [
+      ["Right pool, right client, not expired, has orders/read", "Valid", "Authentication and authorization both pass."],
+      ["Right pool and client, expired one minute ago", "Expired", "A correct signature does not extend the expiry."],
+      ["Valid token without the orders/write scope on a POST", "Missing scope", "The user is known but this method needs another permission."]
+    ]),
+    'aws-140-encryption-and-sensitive-data': scenarios("Protection choice", "Data or requirement", [
+      ["Encrypt a 2 MB document", "GenerateDataKey envelope encryption", "KMS Encrypt accepts at most 4 KB, so encrypt locally with a data key."],
+      ["Database password rotated every 30 days", "AWS Secrets Manager", "Managed rotation and scoped access fit credentials."],
+      ["Storage must never see plaintext", "Client-side encryption", "Server-side encryption decrypts inside the service on read."]
+    ]),
+    'aws-141-securing-ai-service-integrations': scenarios("Agent tool call decision", "Tool call requested by the model", [
+      ["lookup_order on the user's own order", "Allow", "The session user owns the order and the tool is not sensitive."],
+      ["issue_refund on another user's order", "Deny: cross-user access", "The model's arguments cannot widen the user's permissions."],
+      ["issue_refund of 250 on own order, no approval", "Hold for human approval", "Refunds above the threshold need a recorded approval."]
+    ]),
+    'aws-142-packaging-and-environment-config': scenarios("Package choice", "Function build", [
+      ["12 MB zipped, 40 MB unzipped, managed runtime", ".zip archive", "Well inside the direct upload and unzipped limits."],
+      ["Dependencies 600 MB unzipped", "Container image", "Over the 250 MB unzipped limit for .zip plus layers."],
+      ["Same 30 MB library used by eight functions", ".zip with a shared layer", "One layer version is uploaded once and pinned by each function."]
+    ]),
+    'aws-143-tests-events-and-ai-assisted-development': scenarios("Test review", "Test or fixture", [
+      ["S3 fixture missing Records[0].s3.object.key", "Reject the fixture", "The handler reads that path, so the test would not match a real event."],
+      ["Generated test passes on real and broken code", "Weak test", "It cannot fail, so it does not protect the behavior."],
+      ["Deployed test against the test alias", "Integration evidence", "The live alias moves only after this passes."]
+    ]),
+    'aws-144-container-images-and-orchestration': scenarios("Container release check", "Setting", [
+      ["Image orders:latest, tag mutability on", "Pin by digest or immutable tag", "The tag can move after testing, so production may run untested code."],
+      ["App needs DynamoDB, only an execution role set", "Add a task role", "The execution role serves the agent, not application calls."],
+      ["Desired 4, minimum 50%, maximum 200%", "Between 2 and 8 tasks", "ECS may stop half the tasks and start up to double during the update."]
+    ]),
+    'aws-145-iac-and-pipelines': scenarios("Pipeline gate", "Change reaching production", [
+      ["Code change, tests passed, no replacements", "Auto-approve allowed", "Every check passed and no stateful resource is replaced."],
+      ["Change set replaces the orders table", "Manual approval required", "Replacing a table can delete data; a person must decide."],
+      ["Deploy stage placed before the Test stage", "Reject the pipeline", "Production must deploy only artifacts that passed tests."]
+    ]),
+    'aws-146-deployment-strategies-and-rollback': scenarios("Traffic shift and rollback", "Configuration, alarm at minute 3", [
+      ["LambdaCanary10Percent5Minutes", "Rolled back at 10%", "The alarm fired before the remaining 90% shifted at minute 5."],
+      ["LambdaLinear10PercentEvery1Minute", "Rolled back at 40%", "Linear added 10% at minutes 0 to 3 before the alarm."],
+      ["LambdaAllAtOnce", "Rolled back at 100%", "Every request reached the bad version before the alarm."]
+    ]),
+    'aws-147-root-cause-analysis': scenarios("Signal to first cause", "Evidence", [
+      ["Stack events: 5 failures, first is OrdersTable UPDATE_FAILED", "Read OrdersTable's reason", "Later failures say resource update cancelled."],
+      ["Trace: DynamoDB subsegment HTTP 400 ThrottlingException, 2.1 s of 2.4 s", "Capacity throttling", "X-Ray marks 429 throttles, and here retries consume the time."],
+      ["Logs: 120 AccessDeniedException after 14:00 deploy", "Missing permission in new role", "Errors start with the release and share one type."]
+    ]),
+    'aws-148-observability-and-alerts': scenarios("Signal design", "Need during an incident", [
+      ["Count failed payments per minute", "EMF metric PaymentsFailed", "Extracted from logs without a synchronous metric API call."],
+      ["Find traces for one tenant", "X-Ray annotation tenant", "Annotations are indexed; metadata is not searchable."],
+      ["Page only on sustained errors", "Alarm with 3 of 5 datapoints", "One spike does not page; a sustained problem does."]
+    ]),
+    'aws-149-performance-and-readiness-capstone': scenarios("Tuning decision", "Measurement", [
+      ["200 req/s at 0.3 s average", "About 60 concurrent executions", "Concurrency is roughly rate times duration."],
+      ["1024 MB meets 400 ms at lower GB-s than 512 MB", "Choose 1024 MB", "Duration fell faster than memory rose."],
+      ["New DB connection per invocation", "Reuse outside the handler or RDS Proxy", "Warm invocations should not reconnect."]
     ])
   });
 })();

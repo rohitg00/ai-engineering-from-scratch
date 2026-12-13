@@ -1,0 +1,79 @@
+{
+  "lesson": "149-performance-and-readiness-capstone",
+  "title": "Tune Concurrency and Performance, Then Prove Readiness",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A function receives 200 requests per second with an average duration of 0.3 seconds. About how much concurrency does it need?",
+      "options": [
+        "About 60",
+        "About 200",
+        "About 6",
+        "About 600"
+      ],
+      "correct": 0,
+      "explanation": "Concurrency is roughly requests per second times duration in seconds: 200 times 0.3 is 60."
+    },
+    {
+      "stage": "check",
+      "question": "A function must never use more than 50 concurrent executions so it does not overload a database. What fits?",
+      "options": [
+        "A batch size of 50 messages",
+        "A 50-second function timeout",
+        "Provisioned concurrency of 50",
+        "Reserved concurrency of 50"
+      ],
+      "correct": 3,
+      "explanation": "Reserved concurrency guarantees and caps a function's share of the account pool."
+    },
+    {
+      "stage": "check",
+      "question": "A latency-sensitive API has cold starts at a steady baseline load. Which setting removes them for that baseline?",
+      "options": [
+        "A smaller memory size",
+        "Reserved concurrency",
+        "Provisioned concurrency",
+        "A longer timeout value"
+      ],
+      "correct": 2,
+      "explanation": "Provisioned concurrency keeps execution environments initialized before requests arrive."
+    },
+    {
+      "stage": "check",
+      "question": "At 512 MB a function takes 820 ms; at 1024 MB it takes 380 ms. Which uses fewer GB-seconds per call?",
+      "options": [
+        "1024 MB uses fewer",
+        "512 MB uses fewer",
+        "It cannot be known",
+        "Both use the same"
+      ],
+      "correct": 0,
+      "explanation": "512 MB uses 0.5 times 0.82, about 0.41 GB-s; 1024 MB uses 1 times 0.38, about 0.38 GB-s."
+    },
+    {
+      "stage": "post",
+      "question": "Consumers keep receiving SNS fan-out messages they immediately discard. What reduces the waste?",
+      "options": [
+        "A larger function memory on each consumer",
+        "Subscription filter policies on each queue",
+        "A longer retention period on the topic",
+        "A shorter visibility timeout on each queue"
+      ],
+      "correct": 1,
+      "explanation": "Filter policies deliver only matching messages to each subscription."
+    },
+    {
+      "stage": "post",
+      "question": "Where should a Lambda function create its database connection or SDK client?",
+      "options": [
+        "In an environment variable value",
+        "Outside the handler for reuse",
+        "Inside the handler on every call",
+        "In a separate function per call"
+      ],
+      "correct": 1,
+      "explanation": "Initialization code outside the handler runs once per environment, so warm invocations reuse it."
+    }
+  ]
+}

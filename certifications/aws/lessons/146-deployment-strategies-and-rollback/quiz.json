@@ -1,0 +1,79 @@
+{
+  "lesson": "146-deployment-strategies-and-rollback",
+  "title": "Shift Traffic Safely and Roll Back Automatically",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which predefined configuration sends 10% of Lambda traffic first and the rest five minutes later?",
+      "options": [
+        "LambdaAllAtOnce",
+        "LambdaLinear10PercentEvery1Minute",
+        "ECSLinear10PercentEvery3Minutes",
+        "LambdaCanary10Percent5Minutes"
+      ],
+      "correct": 3,
+      "explanation": "Canary configurations shift one increment, wait the interval, then shift the remainder."
+    },
+    {
+      "stage": "check",
+      "question": "An error alarm fires at minute 3 of a LambdaLinear10PercentEvery1Minute deployment. Roughly how much traffic reached the new version?",
+      "options": [
+        "About 10 percent",
+        "All of the traffic",
+        "About 40 percent",
+        "About 90 percent"
+      ],
+      "correct": 2,
+      "explanation": "Linear shifted 10% at minutes 0, 1, 2, and 3, so about 40% before the rollback."
+    },
+    {
+      "stage": "check",
+      "question": "What makes CodeDeploy move traffic back without a person acting?",
+      "options": [
+        "A CloudWatch alarm with automatic rollback enabled",
+        "A Parameter Store value naming the old version",
+        "A larger function memory size set on the new version",
+        "An ECR lifecycle rule on the previous image"
+      ],
+      "correct": 0,
+      "explanation": "Deployment groups can roll back automatically when an attached alarm fires or the deployment fails."
+    },
+    {
+      "stage": "check",
+      "question": "A team must keep the old environment fully running so it can switch back instantly. Which strategy fits?",
+      "options": [
+        "Rolling",
+        "Canary",
+        "Blue/green",
+        "Linear"
+      ],
+      "correct": 2,
+      "explanation": "Blue/green keeps the original environment intact, so switching back is a traffic change, not a redeploy."
+    },
+    {
+      "stage": "post",
+      "question": "Which Lambda AppSpec hook runs validation before production traffic shifts?",
+      "options": [
+        "ValidateService",
+        "AfterAllowTestTraffic",
+        "ApplicationStop",
+        "BeforeAllowTraffic"
+      ],
+      "correct": 3,
+      "explanation": "BeforeAllowTraffic runs a validation function before CodeDeploy shifts traffic to the new version."
+    },
+    {
+      "stage": "post",
+      "question": "A stack update succeeds but an alarm fires ten minutes later. Which CloudFormation feature can roll it back?",
+      "options": [
+        "A stack policy that denies all future updates",
+        "A rollback trigger with a monitoring period",
+        "A change set created after the update",
+        "A drift detection run on the stack"
+      ],
+      "correct": 1,
+      "explanation": "Rollback triggers watch named alarms during a monitoring period and roll back if one fires."
+    }
+  ]
+}

@@ -3,8 +3,8 @@
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
 an SDK, or paid usage. The AWS Certified Generative AI Developer - Professional
-(AIP-C01) and Security Specialty (SCS-C03) routes are published with diagnostics
-and full mocks; other exam routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
+(AIP-C01), Security Specialty (SCS-C03) and Developer Associate (DVA-C03) routes
+are published with diagnostics and full mocks; other exam routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
 endorsed by, sponsored by, or authorized by AWS. It does not issue credentials
@@ -39,6 +39,7 @@ are in [prerequisites.json](prerequisites.json).
 |---|---|---|---|---|
 | AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
 | SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
+| DVA-C03 | AWS Certified Developer - Associate | Diagnostic (12) + Full Mock (65, 130 min) | [DVA-C03 guide](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html) | 26 lessons |
 
 The AIP-C01 route is the shared core (00-09) followed by lessons 10-39. All labs
 run offline against local fixtures. Optional live AWS exercises need your own
@@ -92,3 +93,29 @@ questions, a whole-question approximation of the official weights. All mock
 items count toward your raw practice score; the official exam includes 15
 unscored items. The official exam also uses ordering and matching items, which
 this mock does not reproduce.
+
+### Developer Associate (DVA-C03)
+
+The route starts with shared core lessons 00-03, 06, and 08, then follows the
+exam-specific lessons below in order. Each lab simulates AWS behavior locally.
+
+- [130 — Map the DVA-C03 Developer Blueprint](lessons/130-dva-c03-exam-map/)
+- [131 — Decouple Components with Queues, Topics, and Events](lessons/131-decoupling-and-event-patterns/)
+- [132 — Retry SDK Calls Safely with Backoff and Idempotency](lessons/132-sdk-retries-and-idempotency/)
+- [133 — Validate, Transform, and Stage APIs with API Gateway](lessons/133-api-gateway-validation-and-stages/)
+- [134 — Process Ordered Streams with Kinesis Data Streams](lessons/134-streaming-data-with-kinesis/)
+- [135 — Configure Lambda Functions and Reach Private Resources](lessons/135-lambda-configuration-and-vpc/)
+- [136 — Handle Lambda Invocation Failures by Event Source](lessons/136-lambda-event-sources-and-failures/)
+- [137 — Choose Data Stores and Query DynamoDB by Its Keys](lessons/137-dynamodb-keys-and-access-patterns/)
+- [138 — Cache Reads and Expire Data on Purpose](lessons/138-caching-and-data-lifecycle/)
+- [139 — Authenticate Users and Authorize Calls to AWS](lessons/139-application-auth-and-federation/)
+- [140 — Encrypt Data and Keep Secrets and PII Out of Reach](lessons/140-encryption-and-sensitive-data/)
+- [141 — Secure Applications That Call Managed AI Services](lessons/141-securing-ai-service-integrations/)
+- [142 — Package Functions and Keep Configuration per Environment](lessons/142-packaging-and-environment-config/)
+- [143 — Test with Events, Mocks, and AI-Assisted Tools](lessons/143-tests-events-and-ai-assisted-development/)
+- [144 — Build Container Images and Deploy Them to ECS and EKS](lessons/144-container-images-and-orchestration/)
+- [145 — Release Through Infrastructure as Code and CodePipeline](lessons/145-iac-and-pipelines/)
+- [146 — Shift Traffic Safely and Roll Back Automatically](lessons/146-deployment-strategies-and-rollback/)
+- [147 — Find Root Causes in Logs, Traces, and Deployment Output](lessons/147-root-cause-analysis/)
+- [148 — Instrument Logs, Metrics, Traces, and Health Checks](lessons/148-observability-and-alerts/)
+- [149 — Tune Concurrency and Performance, Then Prove Readiness](lessons/149-performance-and-readiness-capstone/)

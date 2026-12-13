@@ -1,0 +1,79 @@
+{
+  "lesson": "133-api-gateway-validation-and-stages",
+  "title": "Validate, Transform, and Stage APIs with API Gateway",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Where is the cheapest place to reject an order request that lacks a required field?",
+      "options": [
+        "In a CloudWatch error alarm",
+        "In the DynamoDB table's condition check",
+        "In an API Gateway request validator",
+        "Inside the Lambda handler after parsing"
+      ],
+      "correct": 2,
+      "explanation": "A request validator returns 400 before the integration runs, so no function time is billed for the bad request."
+    },
+    {
+      "stage": "check",
+      "question": "A request arrives with no credentials at a method protected by a Cognito authorizer. What does the client receive?",
+      "options": [
+        "429 Too Many Requests from throttling",
+        "401 Unauthorized from the gateway",
+        "502 Bad Gateway from the integration",
+        "400 Bad Request from validation"
+      ],
+      "correct": 1,
+      "explanation": "Missing credentials yield 401; a token that is present but denied yields 403."
+    },
+    {
+      "stage": "check",
+      "question": "The prod stage should invoke the live alias and dev the dev alias with one integration definition. What enables this?",
+      "options": [
+        "A mapping template that renames the stage",
+        "A stage variable used in the integration URI",
+        "Two copies of the Lambda function code",
+        "A usage plan that selects the alias name"
+      ],
+      "correct": 1,
+      "explanation": "Stage variables are resolved per stage, so an integration URI ending in the alias variable targets different aliases."
+    },
+    {
+      "stage": "check",
+      "question": "A front-end team needs a stable partner endpoint before the backend exists. Which feature fits?",
+      "options": [
+        "A Lambda authorizer that allows every call",
+        "A proxy integration to a placeholder function",
+        "A usage plan with no rate quota",
+        "An API Gateway mock integration response"
+      ],
+      "correct": 3,
+      "explanation": "A mock integration returns a fixed response without any backend, which suits contract testing."
+    },
+    {
+      "stage": "post",
+      "question": "A client sends orderId but the function expects id. Which REST API feature avoids changing either side?",
+      "options": [
+        "A mapping template",
+        "A stage deployment",
+        "A request validator",
+        "A usage plan key"
+      ],
+      "correct": 0,
+      "explanation": "A request mapping template reshapes the payload between the client contract and the backend contract."
+    },
+    {
+      "stage": "post",
+      "question": "After adding a stage variable that selects a new alias, invocations fail with a permissions error. What is missing?",
+      "options": [
+        "A CloudFront distribution in front of the stage URL",
+        "A request validator for the new stage variable value",
+        "A resource policy allowing API Gateway to invoke that alias",
+        "A usage plan that includes the new alias as a target"
+      ],
+      "correct": 2,
+      "explanation": "Each alias referenced through a stage variable needs a Lambda resource-based policy statement for API Gateway."
+    }
+  ]
+}

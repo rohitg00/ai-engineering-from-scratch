@@ -1,0 +1,79 @@
+{
+  "lesson": "135-lambda-configuration-and-vpc",
+  "title": "Configure Lambda Functions and Reach Private Resources",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A VPC-attached function in a public subnet cannot reach a public partner API. What is the usual cause?",
+      "options": [
+        "The function uses more than two Lambda layers",
+        "The function has no route through a NAT gateway",
+        "The handler string is missing its module part",
+        "The function memory is below the minimum value"
+      ],
+      "correct": 1,
+      "explanation": "VPC-attached functions do not receive public IP addresses, so outbound internet access needs a NAT gateway route."
+    },
+    {
+      "stage": "check",
+      "question": "A function in a private subnet must call DynamoDB without internet access. What should you add?",
+      "options": [
+        "A NAT gateway in the private subnet",
+        "An environment variable for the table",
+        "A DynamoDB gateway VPC endpoint",
+        "A larger function memory setting"
+      ],
+      "correct": 2,
+      "explanation": "A VPC endpoint gives private connectivity to the service without routing through the internet."
+    },
+    {
+      "stage": "check",
+      "question": "A function has a 60-second timeout and reads from SQS with no batch window. What minimum visibility timeout does Lambda recommend?",
+      "options": [
+        "360 seconds",
+        "120 seconds",
+        "60 seconds",
+        "900 seconds"
+      ],
+      "correct": 0,
+      "explanation": "Lambda recommends at least six times the function timeout, plus any batching window, which is 360 seconds here."
+    },
+    {
+      "stage": "check",
+      "question": "Where should a database password for a Lambda function be stored?",
+      "options": [
+        "In a plaintext Lambda environment variable",
+        "In the function's deployment package files",
+        "In AWS Secrets Manager, fetched at runtime",
+        "In a comment inside the handler source file"
+      ],
+      "correct": 2,
+      "explanation": "Secrets Manager stores and rotates secrets with scoped access; environment variables are visible configuration."
+    },
+    {
+      "stage": "post",
+      "question": "What happens if the visibility timeout is shorter than the function's processing time?",
+      "options": [
+        "The queue rejects new messages",
+        "The function memory is raised",
+        "The function receives smaller batches",
+        "The message can be processed twice"
+      ],
+      "correct": 3,
+      "explanation": "The message becomes visible again while still in progress, so another invocation can pick it up."
+    },
+    {
+      "stage": "post",
+      "question": "According to the Lambda quotas checked in December 2026, what is the maximum function timeout for standard functions?",
+      "options": [
+        "3,600 seconds",
+        "1,800 seconds",
+        "300 seconds",
+        "900 seconds"
+      ],
+      "correct": 1,
+      "explanation": "The current quotas page lists 1,800 seconds; older material quoting 900 seconds is out of date."
+    }
+  ]
+}

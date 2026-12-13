@@ -226,6 +226,82 @@
       "certifications/aws/lessons/253-secrets-integrity-and-retention",
       "certifications/aws/lessons/254-multi-account-governance",
       "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/130-dva-c03-exam-map": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/131-decoupling-and-event-patterns": [
+      "certifications/aws/lessons/130-dva-c03-exam-map"
+    ],
+    "certifications/aws/lessons/132-sdk-retries-and-idempotency": [
+      "certifications/aws/lessons/131-decoupling-and-event-patterns",
+      "certifications/aws/lessons/08-offline-simulator-harness"
+    ],
+    "certifications/aws/lessons/133-api-gateway-validation-and-stages": [
+      "certifications/aws/lessons/132-sdk-retries-and-idempotency",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/134-streaming-data-with-kinesis": [
+      "certifications/aws/lessons/131-decoupling-and-event-patterns"
+    ],
+    "certifications/aws/lessons/135-lambda-configuration-and-vpc": [
+      "certifications/aws/lessons/130-dva-c03-exam-map",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/136-lambda-event-sources-and-failures": [
+      "certifications/aws/lessons/135-lambda-configuration-and-vpc",
+      "certifications/aws/lessons/131-decoupling-and-event-patterns"
+    ],
+    "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns": [
+      "certifications/aws/lessons/130-dva-c03-exam-map"
+    ],
+    "certifications/aws/lessons/138-caching-and-data-lifecycle": [
+      "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns"
+    ],
+    "certifications/aws/lessons/139-application-auth-and-federation": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/133-api-gateway-validation-and-stages"
+    ],
+    "certifications/aws/lessons/140-encryption-and-sensitive-data": [
+      "certifications/aws/lessons/139-application-auth-and-federation"
+    ],
+    "certifications/aws/lessons/141-securing-ai-service-integrations": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/139-application-auth-and-federation",
+      "certifications/aws/lessons/140-encryption-and-sensitive-data"
+    ],
+    "certifications/aws/lessons/142-packaging-and-environment-config": [
+      "certifications/aws/lessons/135-lambda-configuration-and-vpc",
+      "certifications/aws/lessons/140-encryption-and-sensitive-data"
+    ],
+    "certifications/aws/lessons/143-tests-events-and-ai-assisted-development": [
+      "certifications/aws/lessons/142-packaging-and-environment-config",
+      "certifications/aws/lessons/133-api-gateway-validation-and-stages"
+    ],
+    "certifications/aws/lessons/144-container-images-and-orchestration": [
+      "certifications/aws/lessons/142-packaging-and-environment-config"
+    ],
+    "certifications/aws/lessons/145-iac-and-pipelines": [
+      "certifications/aws/lessons/142-packaging-and-environment-config",
+      "certifications/aws/lessons/143-tests-events-and-ai-assisted-development"
+    ],
+    "certifications/aws/lessons/146-deployment-strategies-and-rollback": [
+      "certifications/aws/lessons/145-iac-and-pipelines",
+      "certifications/aws/lessons/144-container-images-and-orchestration"
+    ],
+    "certifications/aws/lessons/147-root-cause-analysis": [
+      "certifications/aws/lessons/136-lambda-event-sources-and-failures",
+      "certifications/aws/lessons/146-deployment-strategies-and-rollback"
+    ],
+    "certifications/aws/lessons/148-observability-and-alerts": [
+      "certifications/aws/lessons/147-root-cause-analysis"
+    ],
+    "certifications/aws/lessons/149-performance-and-readiness-capstone": [
+      "certifications/aws/lessons/148-observability-and-alerts",
+      "certifications/aws/lessons/138-caching-and-data-lifecycle",
+      "certifications/aws/lessons/141-securing-ai-service-integrations",
+      "certifications/aws/lessons/146-deployment-strategies-and-rollback"
     ]
   }
 }

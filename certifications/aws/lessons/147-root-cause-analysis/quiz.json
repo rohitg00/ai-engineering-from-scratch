@@ -1,0 +1,79 @@
+{
+  "lesson": "147-root-cause-analysis",
+  "title": "Find Root Causes in Logs, Traces, and Deployment Output",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A stack update shows five failed events. Which one is most likely the root cause?",
+      "options": [
+        "The event on the stack resource itself",
+        "The last event in the rollback list",
+        "The earliest failure that is not a cancellation",
+        "Any event whose reason mentions IAM"
+      ],
+      "correct": 2,
+      "explanation": "Later failures are usually cancellations or rollbacks triggered by the first real failure."
+    },
+    {
+      "stage": "check",
+      "question": "How does X-Ray classify an HTTP 503 response from a downstream call?",
+      "options": [
+        "As a success",
+        "As a throttle",
+        "As a fault",
+        "As an error"
+      ],
+      "correct": 2,
+      "explanation": "X-Ray marks 5xx responses as faults, 4xx as errors, and 429 as throttles."
+    },
+    {
+      "stage": "check",
+      "question": "Which Logs Insights clause groups error counts by type?",
+      "options": [
+        "sort @timestamp desc",
+        "stats count(*) by errorType",
+        "display errorType only",
+        "parse @message by errorType pattern"
+      ],
+      "correct": 1,
+      "explanation": "stats with by aggregates matching records into groups."
+    },
+    {
+      "stage": "check",
+      "question": "A trace shows 2.1 of 2.4 seconds in a DynamoDB subsegment with throttles. What is the first hypothesis?",
+      "options": [
+        "A wrong Lambda handler string",
+        "Table capacity throttling and retries",
+        "A missing Cognito authorizer scope claim",
+        "A bug in the JSON serializer code"
+      ],
+      "correct": 1,
+      "explanation": "Throttled calls and retry time in the downstream subsegment point at capacity before code."
+    },
+    {
+      "stage": "post",
+      "question": "An AI tool suggests the cause is a missing IAM permission. What should you do next?",
+      "options": [
+        "Grant full admin to the role",
+        "Record it as the root cause",
+        "Roll back the last three releases now",
+        "Find log evidence that confirms it"
+      ],
+      "correct": 3,
+      "explanation": "Treat AI suggestions as hypotheses and confirm them with logs, traces, or metrics before acting."
+    },
+    {
+      "stage": "post",
+      "question": "A CodeBuild run fails. What in the build log narrows the failure first?",
+      "options": [
+        "The phase that failed and its exit code",
+        "The size of the source zip archive in MB",
+        "The name of the build project tag",
+        "The Region of the artifact bucket"
+      ],
+      "correct": 0,
+      "explanation": "The build log names the failing phase, such as BUILD or POST_BUILD, and the command's exit code."
+    }
+  ]
+}

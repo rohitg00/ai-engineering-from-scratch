@@ -1,0 +1,79 @@
+{
+  "lesson": "138-caching-and-data-lifecycle",
+  "title": "Cache Reads and Expire Data on Purpose",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In cache-aside, what happens on a cache miss?",
+      "options": [
+        "The database writes the value into the cache on its next update",
+        "The app reads the store, caches the value with a TTL, and returns it",
+        "The request fails until a write-through job fills the cached key",
+        "The cache reads the store on its own and pushes the value to clients"
+      ],
+      "correct": 1,
+      "explanation": "Lazy loading fills the cache only when a read misses, and the TTL bounds how stale the cached copy can be."
+    },
+    {
+      "stage": "check",
+      "question": "A DynamoDB-backed app needs microsecond reads with minimal code change. Which cache fits?",
+      "options": [
+        "Amazon CloudFront",
+        "Amazon S3 Glacier Deep Archive",
+        "DynamoDB Accelerator",
+        "Amazon SQS FIFO"
+      ],
+      "correct": 2,
+      "explanation": "DAX is a DynamoDB-compatible in-memory cache, so reads go through it with little code change."
+    },
+    {
+      "stage": "check",
+      "question": "An item's TTL passed ten minutes ago, yet a query still returns it. What should the code do?",
+      "options": [
+        "Switch the table to strongly consistent reads",
+        "Raise the write capacity so deletions run sooner",
+        "Treat it as a bug and open a ticket with support",
+        "Filter out items whose TTL timestamp has passed"
+      ],
+      "correct": 3,
+      "explanation": "TTL deletion runs in the background after expiry, so reads should filter expired items when correctness matters."
+    },
+    {
+      "stage": "check",
+      "question": "A log bucket rule transitions to Standard-IA at 30 days, Glacier at 90, and expires at 365. Where is a 120-day-old object?",
+      "options": [
+        "Deleted",
+        "S3 Glacier Flexible Retrieval",
+        "S3 Standard",
+        "S3 Standard-IA"
+      ],
+      "correct": 1,
+      "explanation": "The object has passed the 90-day transition but not the 365-day expiration."
+    },
+    {
+      "stage": "post",
+      "question": "Users worldwide download the same product images. Which service caches them closest to users?",
+      "options": [
+        "S3 Lifecycle rules",
+        "DynamoDB Accelerator",
+        "Amazon CloudFront",
+        "Amazon ElastiCache"
+      ],
+      "correct": 2,
+      "explanation": "CloudFront caches content at edge locations near viewers."
+    },
+    {
+      "stage": "post",
+      "question": "Why can a write-through cache waste memory compared with cache-aside?",
+      "options": [
+        "It caches data that may never be read",
+        "It never expires any of its cached entries",
+        "It skips writing the database at all",
+        "It caches only items after a miss"
+      ],
+      "correct": 0,
+      "explanation": "Write-through updates the cache on every write, including data no reader requests."
+    }
+  ]
+}
