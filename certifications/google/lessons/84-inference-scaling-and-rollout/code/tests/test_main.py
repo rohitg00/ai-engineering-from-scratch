@@ -24,6 +24,12 @@ class LabTests(unittest.TestCase):
         self.fixture["peak_rps"] = 161
         self.assertEqual(evaluate(self.fixture)["replica_floor"], 3)
 
+    def test_exact_capacity_with_high_headroom(self):
+        self.fixture.update(headroom_pct=90, peak_rps=30, replicas=3)
+        result = evaluate(self.fixture)
+        self.assertEqual(result["replica_floor"], 3)
+        self.assertTrue(result["promote"])
+
     def test_replicas_2(self):
         self.fixture["replicas"] = 2
         self.assertEqual(evaluate(self.fixture)["promote"], False)
