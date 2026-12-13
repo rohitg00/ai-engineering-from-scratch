@@ -55,6 +55,7 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(entry_problems(dict(entry("detection"), owner="Nakia")), [])
         self.assertEqual(entry_problems(dict(entry("detection"), evidence="Slovakia audit")), [])
         self.assertEqual(entry_problems(dict(entry("detection"), evidence="ASIAN REGION REVIEW")), [])
+        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence="_AKIAIOSFODNN7EXAMPLE_")))
         self.assertIn("contains forbidden content: ASIA", entry_problems(dict(entry("detection"), evidence="ASIAIOSFODNN7EXAMPLE")))
 
 if __name__ == "__main__":
