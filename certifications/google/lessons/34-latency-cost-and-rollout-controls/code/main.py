@@ -9,6 +9,7 @@ Cloud Monitoring SLOs, tenant cost attribution, and automated rollback.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -20,10 +21,11 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
     findings: list[str] = []
     cache = policy.get("context_caching", {})
     prefix_tokens = cache.get("static_prefix_tokens", 0)
-    if prefix_tokens >= 10000 and not cache.get("enabled"):
+    cache_enabled = cache.get("enabled") is True
+    if prefix_tokens >= 10000 and not cache_enabled:
         findings.append("context_caching.enabled must be true for static prefixes >= 10000 tokens")
     ttl = cache.get("ttl_minutes", 0)
-    if cache.get("enabled") and (not isinstance(ttl, int) or ttl < 5 or ttl > 1440):
+    if cache_enabled and (not isinstance(ttl, int) or isinstance(ttl, bool) or ttl < 5 or ttl > 1440):
         findings.append("context_caching.ttl_minutes must be between 5 and 1440")
 
     b = policy.get("budgets", {})
@@ -34,7 +36,7 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(max_tokens, int) or isinstance(max_tokens, bool) or max_tokens < 1 or max_tokens > 16384:
         findings.append("max_output_tokens_per_turn must be bounded between 1 and 16384")
     cost = b.get("max_cost_usd_per_request", 0)
-    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost <= 0 or cost > 5.0:
+    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or not math.isfinite(cost) or cost <= 0 or cost > 5.0:
         findings.append("max_cost_usd_per_request must be bounded between 0 and 5.0")
     cb = b.get("circuit_breaker_failure_threshold", 0)
     if not isinstance(cb, int) or isinstance(cb, bool) or cb < 1 or cb > 20:
@@ -51,14 +53,14 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
     pct = roll.get("canary_percent", 0)
     if not isinstance(pct, int) or isinstance(pct, bool) or pct < 1 or pct > 25:
         findings.append("canary_percent must be bounded between 1 and 25")
-    if not roll.get("auto_rollback"):
+    if roll.get("auto_rollback") is not True:
         findings.append("rollout.auto_rollback must be true")
     raw_triggers = roll.get("rollback_triggers")
     triggers = [str(t).lower() for t in raw_triggers] if isinstance(raw_triggers, list) else []
     required_trigger_groups = (
         ("error", "5xx", "failure", "fault"),
         ("latency", "response time", "p95", "p99", "timeout"),
-        ("cost", "spend", "usd", "billing"),
+        ("cost", "spend", "usd"),
     )
     if not triggers or not all(
         any(keyword in trigger for trigger in triggers for keyword in group)

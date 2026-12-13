@@ -75,6 +75,24 @@ class CostRolloutPolicyTests(unittest.TestCase):
         result = main.validate_policy(broken)
         self.assertEqual(result["status"], "blocked")
 
+    def test_string_false_booleans_and_nan_cost_fail(self):
+        broken = copy.deepcopy(self.policy)
+        broken["context_caching"]["enabled"] = "false"
+        broken["rollout"]["auto_rollback"] = "false"
+        broken["budgets"]["max_cost_usd_per_request"] = float("nan")
+        result = main.validate_policy(broken)
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(len(result["findings"]), 3)
+
+    def test_billing_api_error_does_not_satisfy_cost_trigger(self):
+        broken = copy.deepcopy(self.policy)
+        broken["rollout"]["rollback_triggers"] = [
+            "billing API 5xx rate above 1%",
+            "p95 latency > 2500ms",
+        ]
+        result = main.validate_policy(broken)
+        self.assertEqual(result["status"], "blocked")
+
 
 if __name__ == "__main__":
     unittest.main()
