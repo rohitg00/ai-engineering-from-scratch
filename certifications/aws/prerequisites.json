@@ -157,6 +157,56 @@
       "certifications/aws/lessons/27-bedrock-guardrails",
       "certifications/aws/lessons/36-rag-and-agent-evaluation"
     ],
+    "certifications/aws/lessons/40-exam-orientation": [],
+    "certifications/aws/lessons/41-ai-ml-use-cases": [
+      "certifications/aws/lessons/40-exam-orientation"
+    ],
+    "certifications/aws/lessons/42-ml-data-and-learning": [
+      "certifications/aws/lessons/41-ai-ml-use-cases"
+    ],
+    "certifications/aws/lessons/43-ml-lifecycle": [
+      "certifications/aws/lessons/42-ml-data-and-learning"
+    ],
+    "certifications/aws/lessons/44-generative-ai-fundamentals": [
+      "certifications/aws/lessons/40-exam-orientation"
+    ],
+    "certifications/aws/lessons/45-genai-value-and-limits": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
+    ],
+    "certifications/aws/lessons/46-aws-ai-service-selection": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
+    ],
+    "certifications/aws/lessons/47-foundation-model-design-and-rag": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals",
+      "certifications/aws/lessons/46-aws-ai-service-selection"
+    ],
+    "certifications/aws/lessons/48-prompt-engineering": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
+    ],
+    "certifications/aws/lessons/49-foundation-model-adaptation": [
+      "certifications/aws/lessons/47-foundation-model-design-and-rag",
+      "certifications/aws/lessons/48-prompt-engineering"
+    ],
+    "certifications/aws/lessons/50-foundation-model-evaluation": [
+      "certifications/aws/lessons/45-genai-value-and-limits",
+      "certifications/aws/lessons/48-prompt-engineering"
+    ],
+    "certifications/aws/lessons/51-responsible-ai-and-explainability": [
+      "certifications/aws/lessons/50-foundation-model-evaluation"
+    ],
+    "certifications/aws/lessons/52-ai-security-and-data-protection": [
+      "certifications/aws/lessons/47-foundation-model-design-and-rag"
+    ],
+    "certifications/aws/lessons/53-ai-governance-and-compliance": [
+      "certifications/aws/lessons/52-ai-security-and-data-protection"
+    ],
+    "certifications/aws/lessons/54-ai-practitioner-capstone": [
+      "certifications/aws/lessons/43-ml-lifecycle",
+      "certifications/aws/lessons/49-foundation-model-adaptation",
+      "certifications/aws/lessons/50-foundation-model-evaluation",
+      "certifications/aws/lessons/51-responsible-ai-and-explainability",
+      "certifications/aws/lessons/53-ai-governance-and-compliance"
+    ],
     "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan": [],
     "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting": [
       "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
