@@ -9,9 +9,11 @@ Run MCP release capstone.
 
 **Professional Cloud Architect (`PCA`)** is published with seven lessons, a
 12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
+
 **Professional Cloud DevOps Engineer (`DEVOPS`)** is published with seven
 lessons, a 12-question diagnostic, a 50-question full mock, and an offline
 production release rehearsal.
+
 **Professional Agentic Architect** is in active development using the six shared
 foundation lessons (`00`–`05`).
 
