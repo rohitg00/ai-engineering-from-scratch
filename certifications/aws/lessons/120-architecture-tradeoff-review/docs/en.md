@@ -30,7 +30,7 @@ failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
 
-Reject candidates that lose accepted inference requests or the required model revision during recovery before comparing spend.
+Before comparing spend, run a separate recovery check: reconcile accepted inference requests against recovered results and verify that the restored endpoint serves the required model revision. The fixture measures recovery time and data-loss windows; it does not check either outcome. Reject the design if either separate check fails, even if the fixture passes.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic

@@ -30,7 +30,7 @@ failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
 
-Treat TLS, restricted origin access, and a blocked synthetic request as separate observations. Do not cache personalized inference responses in this static-file lab.
+Require four separate observations: viewer TLS works, direct public origin access is blocked, WAF blocks the synthetic request, and the origin is healthy. Do not cache personalized inference responses in this static-file lab.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
