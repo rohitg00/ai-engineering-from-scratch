@@ -19,6 +19,10 @@ class ReviewTests(unittest.TestCase):
         self.plan['candidate']['successes'] = 0
         self.assertIn("Unit cost needs successful work in both windows", evaluate(self.plan))
 
+    def test_zero_successes_holds_even_without_latency(self):
+        self.plan['candidate'].update(successes=0, p95_ms=None)
+        self.assertEqual(evaluate(self.plan), ["Unit cost needs successful work in both windows"])
+
     def test_rejects_no_unit_cost_gain(self):
         self.plan['candidate']['cost_cents'] = 2000
         self.assertIn("No improvement in cost per successful operation", evaluate(self.plan))

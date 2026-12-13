@@ -20,14 +20,14 @@ def evaluate(plan):
     baseline, candidate = plan["baseline"], plan["candidate"]
     baseline_successes = finite_number(baseline, "successes")
     candidate_successes = finite_number(candidate, "successes")
+    if min(baseline_successes, candidate_successes) <= 0:
+        return ["Unit cost needs successful work in both windows"]
     baseline_cost = finite_number(baseline, "cost_cents")
     candidate_cost = finite_number(candidate, "cost_cents")
     latency = finite_number(candidate, "p95_ms")
     latency_limit = finite_number(plan, "latency_limit_ms")
     quality = finite_number(candidate, "quality_bps")
     quality_floor = finite_number(plan, "quality_floor_bps")
-    if min(baseline_successes, candidate_successes) <= 0:
-        return ["Unit cost needs successful work in both windows"]
     if candidate_cost * baseline_successes >= baseline_cost * candidate_successes:
         findings.append("No improvement in cost per successful operation")
     if latency > latency_limit:
