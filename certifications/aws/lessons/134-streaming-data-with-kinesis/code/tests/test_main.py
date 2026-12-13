@@ -8,11 +8,11 @@ from main import choose_service, shard_for, shard_load, shards_needed
 
 class LessonTests(unittest.TestCase):
     def test_same_key_same_shard(self):
-        self.assertEqual(shard_for("device-9", 8), shard_for("device-9", 8))
+        self.assertEqual(shard_for("conv-9", 8), shard_for("conv-9", 8))
 
     def test_shard_bounds(self):
         for index in range(200):
-            self.assertIn(shard_for(f"device-{index}", 5), range(5))
+            self.assertIn(shard_for(f"conv-{index}", 5), range(5))
 
     def test_single_shard(self):
         self.assertEqual(shard_for("anything", 1), 0)

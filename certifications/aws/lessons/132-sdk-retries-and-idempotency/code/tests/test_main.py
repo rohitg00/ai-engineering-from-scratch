@@ -47,6 +47,10 @@ class LessonTests(unittest.TestCase):
         payload["amount"]["value"] = "2"
         self.assertEqual(handler.handle("k", payload), "conflict: key reused with a different payload")
 
+    def test_model_errors(self):
+        self.assertTrue(should_retry("ModelNotReadyException", 1, 3, idempotent=True))
+        self.assertFalse(should_retry("ValidationException", 1, 3, idempotent=True))
+
 
 if __name__ == "__main__":
     unittest.main()

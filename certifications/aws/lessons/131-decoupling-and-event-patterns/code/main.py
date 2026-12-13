@@ -32,8 +32,24 @@ def waited_dependencies(modes):
     return len(modes)
 
 
+RAG_ASSISTANT = {
+    "chat answer": {"caller_waits_for_result": True},
+    "scorer, analytics, feedback per answer": {"consumers": 3, "buffer_each_consumer": True},
+    "low-confidence answers to review": {"route_by_content": True},
+    "edits to one document in order": {"strict_order": True},
+    "parse, chunk, embed, index": {"multi_step_with_state": True},
+}
+
+CHAT_PATH = [
+    ("embed question", "sync"),
+    ("vector search", "sync"),
+    ("generate answer", "sync"),
+    ("publish answer event", "async"),
+    ("grounding score", "sync"),
+]
+
+
 if __name__ == "__main__":
-    print(choose_integration({"caller_waits_for_result": True}))
-    print(choose_integration({"consumers": 3, "buffer_each_consumer": True}))
-    print(choose_integration({"route_by_content": True}))
-    print(waited_dependencies(["sync", "sync", "async", "sync"]))
+    for name, need in RAG_ASSISTANT.items():
+        print(f"{name}: {choose_integration(need)}")
+    print(f"chat path waits on {waited_dependencies([mode for _, mode in CHAT_PATH])} components")

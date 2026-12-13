@@ -5,75 +5,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Production restarted with code QA never tested, although the task definition still says orders:latest. Why?",
+      "question": "Production restarted with a reranker model nobody evaluated, although the task definition still says rag-reranker:latest. Why?",
       "options": [
         "The lifecycle policy renamed the tag",
-        "ECS rebuilt the image from the Dockerfile",
+        "The execution role pulled the wrong Region",
         "The latest tag moved to a newer image",
-        "The execution role pulled the wrong Region"
+        "ECS rebuilt the image from the Dockerfile"
       ],
       "correct": 2,
-      "explanation": "A mutable tag can be repointed by a later push; deploy by digest or an immutable tag."
+      "explanation": "A mutable tag can point at a new image after testing; deploy by digest or an immutable tag."
     },
     {
       "stage": "check",
-      "question": "A Fargate task must write to DynamoDB from application code. Which role grants that?",
+      "question": "A model-serving task requests one GPU and its task definition uses the Fargate launch type. What must change?",
       "options": [
-        "The task execution role",
-        "The CodeBuild service role",
-        "The ECS service-linked role",
-        "The task role"
+        "Switch the network mode to bridge mode",
+        "Add a second task execution role to it",
+        "Raise the task-level memory to 30 GB",
+        "Run it on EC2 GPU container instances instead"
       ],
       "correct": 3,
-      "explanation": "The task role is assumed by the application; the execution role lets the agent pull images and write logs."
+      "explanation": "Fargate does not support the gpu parameter, so GPU tasks run on EC2 container instances with GPU instance types."
     },
     {
       "stage": "check",
-      "question": "With 4 desired tasks, minimumHealthyPercent 50 and maximumPercent 200, how many tasks can run during a rolling update?",
+      "question": "With 4 desired GPU tasks, minimumHealthyPercent 50 and maximumPercent 200, how many tasks can run during a rolling update?",
       "options": [
-        "Exactly 4 tasks",
+        "Between 4 and 8",
         "Between 2 and 4",
         "Between 2 and 8",
-        "Between 4 and 8"
+        "Exactly 4 tasks"
       ],
       "correct": 2,
-      "explanation": "50% of 4 is 2 and 200% of 4 is 8, so ECS may run between 2 and 8 tasks."
+      "explanation": "The minimum gives ceil(4 x 0.5) = 2 and the maximum gives floor(4 x 2) = 8, so the cluster may need GPUs for 8 tasks at the peak."
     },
     {
       "stage": "check",
-      "question": "Untagged images accumulate in ECR and storage costs rise. What fixes it without touching current releases?",
+      "question": "Old multi-gigabyte model-serving images accumulate in ECR and storage costs rise. What fixes it without touching current releases?",
       "options": [
         "A lifecycle rule that expires untagged images",
-        "Switching the service to the bridge mode",
         "Deleting the repository and pushing again",
+        "Switching the service to the bridge mode",
         "Turning off image scanning on every push"
       ],
       "correct": 0,
-      "explanation": "Lifecycle policies expire images by rule, such as untagged images after a number of days."
+      "explanation": "Lifecycle rules expire images by age, count, or tag status while keeping the releases you name."
     },
     {
       "stage": "post",
-      "question": "Which network mode does a Fargate task definition use?",
+      "question": "A model server must read weights from S3 from application code. Which role grants that?",
       "options": [
-        "none",
-        "awsvpc",
-        "host",
-        "bridge"
+        "The ECS service-linked role",
+        "The task role",
+        "The task execution role",
+        "The CodeBuild service role"
       ],
       "correct": 1,
-      "explanation": "Fargate tasks use awsvpc, which gives each task its own elastic network interface."
+      "explanation": "The task role supplies credentials to application code; the execution role serves the ECS agent."
     },
     {
       "stage": "post",
-      "question": "On EKS, which manifest setting limits how many pods may be unavailable during a rollout?",
+      "question": "On EKS, which manifest setting limits how many model-serving pods may be unavailable during a rollout?",
       "options": [
         "serviceAccountName",
-        "imagePullPolicy",
         "spec.replicas",
+        "imagePullPolicy",
         "maxUnavailable"
       ],
       "correct": 3,
-      "explanation": "strategy.rollingUpdate.maxUnavailable bounds unavailable pods; maxSurge bounds extra pods."
+      "explanation": "strategy.rollingUpdate.maxUnavailable bounds the pods that can be down during the rollout."
     }
   ]
 }

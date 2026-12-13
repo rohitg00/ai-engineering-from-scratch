@@ -59,5 +59,11 @@ if __name__ == "__main__":
     for name in names:
         steps = schedule(name)
         print(name, steps, evaluate(steps, alarm_minute=3))
-    for need in ({"small_share_first": True}, {"gradual_steps": True}, {"instant_switch_back": True}, {}):
-        print(choose_strategy(need))
+    releases = {
+        "new model behind the answer function": {"small_share_first": True},
+        "prompt rewrite checked at each step": {"gradual_steps": True},
+        "GPU reranker fleet with instant switch-back": {"instant_switch_back": True},
+        "embedding workers in batches": {},
+    }
+    for release, need in releases.items():
+        print(f"{release}: {choose_strategy(need)}")

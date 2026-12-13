@@ -6,7 +6,14 @@
 import re
 
 REQUIRED_ORDER = ["Source", "Build", "Test", "Approval", "Production"]
-STATEFUL = {"AWS::DynamoDB::Table", "AWS::S3::Bucket", "AWS::RDS::DBInstance", "AWS::RDS::DBCluster"}
+STATEFUL = {
+    "AWS::DynamoDB::Table",
+    "AWS::S3::Bucket",
+    "AWS::RDS::DBInstance",
+    "AWS::RDS::DBCluster",
+    "AWS::OpenSearchService::Domain",
+    "AWS::OpenSearchServerless::Collection",
+}
 RELEASE_TAG = re.compile(r"^refs/tags/v\d+\.\d+\.\d+$")
 
 
@@ -45,6 +52,7 @@ if __name__ == "__main__":
     print(check_order(["Source", "Build", "Production", "Test", "Approval"]))
     for ref in ("refs/heads/main", "refs/tags/v1.4.0", "refs/heads/feature-x"):
         print(ref, "->", target_for(ref))
-    checks = {"unit": True, "deployed": True}
-    print(gate([{"logical_id": "OrdersFunction", "type": "AWS::Lambda::Function", "action": "Modify"}], checks))
-    print(gate([{"logical_id": "OrdersTable", "type": "AWS::DynamoDB::Table", "action": "Replace"}], checks))
+    checks = {"unit": True, "deployed": True, "rag_eval": True}
+    print(gate([{"logical_id": "AnswerFunction", "type": "AWS::Lambda::Function", "action": "Modify"}], checks))
+    print(gate([{"logical_id": "VectorDomain", "type": "AWS::OpenSearchService::Domain", "action": "Replace"}], checks))
+    print(gate([], dict(checks, rag_eval=False)))

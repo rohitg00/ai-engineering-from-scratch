@@ -5,75 +5,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Why emit custom metrics from Lambda with the embedded metric format instead of PutMetricData on each request?",
+      "question": "Why emit token-count metrics from a Lambda answer function with the embedded metric format instead of PutMetricData on each request?",
       "options": [
-        "EMF metrics are stored in X-Ray rather than in CloudWatch metrics",
         "EMF metrics are free and never count toward any CloudWatch charges",
         "PutMetricData is not available to Lambda execution roles at all",
+        "EMF metrics are stored in X-Ray rather than in CloudWatch metrics",
         "EMF metrics are extracted from logs without a call on the request path"
       ],
       "correct": 3,
-      "explanation": "CloudWatch extracts EMF metrics asynchronously from log events, so the function avoids a synchronous API call."
+      "explanation": "CloudWatch extracts EMF metrics from log events asynchronously, so the request path makes no metric API call."
     },
     {
       "stage": "check",
-      "question": "You need to filter traces by tenant ID. Where should the tenant ID go?",
+      "question": "You need to filter /ask traces by tenant ID. Where should the tenant ID go?",
       "options": [
-        "In the log group name",
+        "In an EMF metric dimension field",
         "In an X-Ray annotation",
-        "In X-Ray metadata",
-        "In an EMF metric dimension field"
+        "In the log group name",
+        "In X-Ray metadata"
       ],
       "correct": 1,
-      "explanation": "Annotations are indexed for filter expressions; metadata is stored but not searchable."
+      "explanation": "Annotations are indexed and filterable; metadata is not."
     },
     {
       "stage": "check",
-      "question": "An alarm uses 3 of 5 datapoints. The last five values are 0, 0, 9, 0, 0 against a threshold of 5. What is its state?",
+      "question": "A token-spend alarm uses 3 of 5 datapoints. The last five values are 0, 0, 9, 0, 0 against a threshold of 5. What is its state?",
       "options": [
         "OK",
-        "PENDING",
+        "ALARM",
         "INSUFFICIENT_DATA",
-        "ALARM"
+        "PENDING"
       ],
       "correct": 0,
-      "explanation": "Only one of five datapoints breaches, so the 3 of 5 rule keeps the alarm in OK."
+      "explanation": "Only one of five datapoints breaches, below the three required."
     },
     {
       "stage": "check",
-      "question": "A container is warming its cache and cannot serve requests yet. Which check should fail?",
+      "question": "A model-serving container is still loading weights onto its GPU and cannot serve requests yet. Which check should fail?",
       "options": [
         "The liveness check",
-        "Neither of the checks",
         "Both of the checks",
+        "Neither of the checks",
         "The readiness check"
       ],
       "correct": 3,
-      "explanation": "Readiness holds traffic until the container can serve; failing liveness would restart it in a loop."
+      "explanation": "It is alive but not ready; failing liveness would restart it before loading finishes."
     },
     {
       "stage": "post",
-      "question": "The team wants a notification whenever a CodeDeploy deployment fails. What fits?",
+      "question": "The team wants a notification whenever a CodeDeploy deployment of the answer function fails. What fits?",
       "options": [
         "An EventBridge rule on deployment state changes to an SNS topic",
-        "An X-Ray annotation added to every trace of the deployment group",
+        "An EMF dimension named after the deployment ID",
         "A lifecycle rule on the deployment artifact bucket",
-        "An EMF dimension named after the deployment ID"
+        "An X-Ray annotation added to every trace of the deployment group"
       ],
       "correct": 0,
-      "explanation": "EventBridge matches CodeDeploy state-change events and can target SNS for notifications."
+      "explanation": "EventBridge receives CodeDeploy state change events and can route them to SNS."
     },
     {
       "stage": "post",
-      "question": "Which field is the worst choice for a custom metric dimension?",
+      "question": "Which field is the worst choice for a token-count metric dimension?",
       "options": [
-        "Service name",
-        "Deployment stage name",
-        "Individual user ID",
-        "AWS Region code"
+        "Deployment stage",
+        "AWS Region code",
+        "Conversation ID",
+        "Model ID"
       ],
       "correct": 2,
-      "explanation": "A per-user dimension creates one metric per user, which multiplies metric count and cost."
+      "explanation": "A conversation ID has unbounded cardinality and creates a separate metric per conversation."
     }
   ]
 }

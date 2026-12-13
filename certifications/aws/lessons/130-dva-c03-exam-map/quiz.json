@@ -17,11 +17,11 @@
     },
     {
       "stage": "check",
-      "question": "A practice scenario asks you to design the company-wide event architecture. How should you treat it?",
+      "question": "A practice scenario asks you to design the company's RAG architecture. How should you treat it?",
       "options": [
-        "As a Troubleshooting task about root causes",
-        "As out of scope; architecture design is excluded",
         "As core Domain 1 practice that the exam weights most",
+        "As out of scope; architecture design is excluded",
+        "As a Troubleshooting task about root causes",
         "As a Security domain task about access"
       ],
       "correct": 1,

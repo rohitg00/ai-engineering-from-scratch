@@ -25,12 +25,12 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(choose_package(5, 20, needs_os_packages=True), "container image")
 
     def test_resolve_order(self):
-        self.assertEqual(resolve(PARAMETERS, "orders", "prod", "table"), ("/orders/prod/table", "orders-prod"))
-        self.assertEqual(resolve(PARAMETERS, "orders", "dev", "timeout")[0], "/orders/shared/timeout")
+        self.assertEqual(resolve(PARAMETERS, "rag", "prod", "model_id"), ("/rag/prod/model_id", "example-large-text-model"))
+        self.assertEqual(resolve(PARAMETERS, "rag", "dev", "max_tokens")[0], "/rag/shared/max_tokens")
 
     def test_missing_key(self):
         with self.assertRaises(KeyError):
-            resolve(PARAMETERS, "orders", "dev", "model")
+            resolve(PARAMETERS, "rag", "dev", "index_name")
 
 
 if __name__ == "__main__":

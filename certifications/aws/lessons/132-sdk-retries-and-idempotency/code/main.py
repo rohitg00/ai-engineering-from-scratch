@@ -11,6 +11,8 @@ RETRYABLE = {
     "ThrottlingException",
     "TooManyRequestsException",
     "ProvisionedThroughputExceededException",
+    "ModelNotReadyException",
+    "ServiceUnavailableException",
     "ServiceUnavailable",
     "InternalServerError",
     "RequestTimeout",
@@ -66,7 +68,9 @@ if __name__ == "__main__":
     print(backoff_delays(100, 800, [0.5, 0.5, 1.0, 0.25]))
     print(should_retry("ThrottlingException", 1, 3, idempotent=True))
     print(should_retry("AccessDeniedException", 1, 3, idempotent=True))
-    handler = IdempotentHandler(lambda payload: f"order created for {payload['amount']}")
-    print(handler.handle("order-7", {"amount": "12.50"}))
-    print(handler.handle("order-7", {"amount": "12.50"}), handler.calls)
-    print(encode({"total": Decimal("12.50"), "id": "order-7"}))
+    print(should_retry("ValidationException", 1, 3, idempotent=True))
+    handler = IdempotentHandler(lambda payload: f"answer generated for {payload['question']!r}")
+    request = {"question": "How do I reset the router?", "model": "example-text-model"}
+    print(handler.handle("chat-req-7", request))
+    print(handler.handle("chat-req-7", request), handler.calls)
+    print(encode({"input_tokens": 812, "cost_usd": Decimal("0.0042"), "id": "chat-req-7"}))

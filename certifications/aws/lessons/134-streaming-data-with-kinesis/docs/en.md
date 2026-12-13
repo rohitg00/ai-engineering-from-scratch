@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A telemetry service sends readings from thousands of devices. Each device's readings must be processed in order, and two teams consume the same data: one computes live alerts and one replays a day of data after a bug fix. A queue deletes a message once a consumer processes it, so replay and multiple independent readers point to a stream.
+A model-serving platform emits an inference event for every chat turn: conversation ID, model name, input and output tokens, latency, and the retrieval score. Each conversation's events must be processed in order, and two teams consume the same data: one computes live token spend and latency alerts per tenant, and one replays a day of events to recompute grounding scores after fixing an evaluation bug. A queue deletes a message once a consumer processes it, so replay and multiple independent readers point to a stream.
 
 ### Shards, keys, and order
 
@@ -26,7 +26,7 @@ In provisioned mode, each shard supports up to 1 MB per second or 1,000 records 
 
 ### Hot shards
 
-If most traffic shares one key, such as a region name with three values, most records hash to one shard. That shard throttles writes with `ProvisionedThroughputExceededException` even though the stream has spare capacity elsewhere. The fix is a higher-cardinality key, such as a device ID, which spreads load while keeping each device's order. Adding shards does not help a single hot key, because one key always maps to one shard.
+If most traffic shares one key, such as a model name with three values where one popular model serves most chats, most records hash to one shard. That shard throttles writes with `ProvisionedThroughputExceededException` even though the stream has spare capacity elsewhere. The fix is a higher-cardinality key, such as a conversation ID, which spreads load while keeping each conversation's order. Adding shards does not help a single hot key, because one key always maps to one shard.
 
 ### Consumers and failure
 
@@ -37,8 +37,8 @@ A Lambda event source mapping reads each shard in order. If a batch fails, Lambd
 | Need | Fit |
 |---|---|
 | Ordered per key, several independent consumers, replay within retention | Kinesis Data Streams |
-| Deliver records to Amazon S3, Amazon OpenSearch Service, or another destination without writing consumer code | Amazon Data Firehose |
-| Work items processed once by a pool of workers, no replay | Amazon SQS |
+| Land raw inference events in Amazon S3 for offline evaluation without writing consumer code | Amazon Data Firehose |
+| Embedding jobs processed once by a pool of workers, no replay | Amazon SQS |
 
 ### Limits of the model
 
@@ -50,7 +50,7 @@ The fixture splits the hash key space evenly across shards, which matches a fres
 aws-134-streaming-data-with-kinesis
 ```
 
-Choose each partition key and predict both the load pattern and the ordering guarantee. A key that fixes load can break ordering, so name which requirement each choice gives up.
+Choose each partition key for the inference event stream and predict both the load pattern and the ordering guarantee. A key that fixes load can break ordering, so name which requirement each choice gives up.
 
 ## Practice Lab
 
@@ -60,7 +60,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo maps sample keys to four shards, sizes a stream for 3.5 MB per second, and counts records per shard for a skewed key set. Change the skewed keys to device IDs and rerun. Then compute by hand how many shards 4,500 records per second need.
+The demo maps sample conversation IDs to four shards, sizes the inference event stream for 3.5 MB per second, and counts records per shard when events are keyed by model name. Change the skewed keys to conversation IDs and rerun. Then compute by hand how many shards 4,500 records per second need.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -87,7 +87,7 @@ If a result differs, restore the original fixture and change one field at a time
 
 ## Capstone Connection
 
-The capstone records model usage events for later analysis. Decide whether they belong on a stream or a Firehose delivery stream, and record the partition key you would use if per-tenant order matters.
+The capstone records an inference event with token counts and latency for every answer. Decide whether they belong on a stream or a Firehose delivery stream, and record the partition key you would use if per-tenant order matters.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

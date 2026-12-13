@@ -1,9 +1,10 @@
 import sys
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import Handler, concurrency, pick_memory, readiness, send_calls
+from main import cheaper_serving, monthly_gpu_cost, monthly_token_cost, Handler, concurrency, pick_memory, readiness, send_calls
 
 
 class LessonTests(unittest.TestCase):
@@ -38,6 +39,14 @@ class LessonTests(unittest.TestCase):
     def test_concurrency_decimal_boundary(self):
         self.assertEqual(concurrency(100, 0.07), 7)
         self.assertEqual(concurrency(100, 0.0700001), 8)
+
+    def test_inference_cost_comparison(self):
+        tokens = monthly_token_cost(2000, 1500, 300, "0.50", "1.50")
+        self.assertEqual(tokens, Decimal("72"))
+        self.assertEqual(monthly_gpu_cost("1.00", 1), Decimal("730"))
+        self.assertEqual(cheaper_serving(tokens, monthly_gpu_cost("1.00", 1)), "on-demand tokens")
+        busy = monthly_token_cost(100000, 1500, 300, "0.50", "1.50")
+        self.assertEqual(cheaper_serving(busy, monthly_gpu_cost("1.00", 1)), "dedicated GPU")
 
 
 if __name__ == "__main__":

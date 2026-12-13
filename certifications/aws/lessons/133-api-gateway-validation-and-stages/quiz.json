@@ -5,43 +5,43 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Where is the cheapest place to reject an order request that lacks a required field?",
+      "question": "Where is the cheapest place to reject an /ask request to a RAG API that lacks the required question field?",
       "options": [
         "In a CloudWatch error alarm",
-        "In the DynamoDB table's condition check",
+        "In the conversation table's condition check",
         "In an API Gateway request validator",
-        "Inside the Lambda handler after parsing"
+        "Inside the Lambda handler before the model call"
       ],
       "correct": 2,
-      "explanation": "A request validator returns 400 before the integration runs, so no function time is billed for the bad request."
+      "explanation": "A validator rejects the request before the function or the model runs, so nothing is billed and the client learns which field is missing."
     },
     {
       "stage": "check",
-      "question": "A request arrives with no credentials at a method protected by a Cognito authorizer. What does the client receive?",
+      "question": "A chat request arrives with no credentials at a method protected by a Cognito authorizer. What does the client receive?",
       "options": [
-        "429 Too Many Requests from throttling",
-        "401 Unauthorized from the gateway",
         "502 Bad Gateway from the integration",
+        "401 Unauthorized from the gateway",
+        "429 Too Many Requests from throttling",
         "400 Bad Request from validation"
       ],
       "correct": 1,
-      "explanation": "Missing credentials yield 401; a token that is present but denied yields 403."
+      "explanation": "With no token, the Cognito authorizer has nothing to evaluate and API Gateway returns 401 before the integration runs."
     },
     {
       "stage": "check",
-      "question": "The prod stage should invoke the live alias and dev the dev alias with one integration definition. What enables this?",
+      "question": "The prod stage should invoke the alias with the approved prompt, and dev the alias under test, with one integration definition. What enables this?",
       "options": [
-        "A mapping template that renames the stage",
+        "A usage plan that selects the alias name",
         "A stage variable used in the integration URI",
-        "Two copies of the Lambda function code",
-        "A usage plan that selects the alias name"
+        "A mapping template that renames the stage",
+        "Two copies of the inference function code"
       ],
       "correct": 1,
-      "explanation": "Stage variables are resolved per stage, so an integration URI ending in the alias variable targets different aliases."
+      "explanation": "An integration URI ending in ${stageVariables.alias} lets each stage select a different Lambda alias."
     },
     {
       "stage": "check",
-      "question": "A front-end team needs a stable partner endpoint before the backend exists. Which feature fits?",
+      "question": "A front-end team needs a stable /ask endpoint that returns a canned answer before the inference function exists. Which feature fits?",
       "options": [
         "A Lambda authorizer that allows every call",
         "A proxy integration to a placeholder function",
@@ -49,11 +49,11 @@
         "An API Gateway mock integration response"
       ],
       "correct": 3,
-      "explanation": "A mock integration returns a fixed response without any backend, which suits contract testing."
+      "explanation": "A mock integration returns a fixed response with no backend, so no function runs and no model is called."
     },
     {
       "stage": "post",
-      "question": "A client sends orderId but the function expects id. Which REST API feature avoids changing either side?",
+      "question": "A client sends question but the inference function expects prompt. Which REST API feature avoids changing either side?",
       "options": [
         "A mapping template",
         "A stage deployment",
@@ -61,19 +61,19 @@
         "A usage plan key"
       ],
       "correct": 0,
-      "explanation": "A request mapping template reshapes the payload between the client contract and the backend contract."
+      "explanation": "A request mapping template renames fields between the public contract and the backend contract."
     },
     {
       "stage": "post",
-      "question": "After adding a stage variable that selects a new alias, invocations fail with a permissions error. What is missing?",
+      "question": "One API key floods the /ask endpoint and burns model quota for everyone. Which feature limits that key before any inference runs?",
       "options": [
-        "A CloudFront distribution in front of the stage URL",
-        "A request validator for the new stage variable value",
-        "A resource policy allowing API Gateway to invoke that alias",
-        "A usage plan that includes the new alias as a target"
+        "A stage variable that points to a new alias",
+        "A request validator on the question field",
+        "A usage plan with throttling for that API key",
+        "A response mapping that drops the answer"
       ],
       "correct": 2,
-      "explanation": "Each alias referenced through a stage variable needs a Lambda resource-based policy statement for API Gateway."
+      "explanation": "Usage plans set rate and burst limits per API key, so the gateway returns 429 before the function or the model is invoked."
     }
   ]
 }

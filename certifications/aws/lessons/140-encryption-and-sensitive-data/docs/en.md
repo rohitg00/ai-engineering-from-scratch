@@ -16,11 +16,11 @@
 
 ## Build the Decision
 
-A health-adjacent app stores uploaded documents in S3, keeps a database password, serves an HTTPS API, and logs every request. Each part needs a different protection: encryption at rest for the documents, a secret store for the password, a certificate for the API, and masking for the logs.
+A RAG assistant for a benefits team indexes uploaded policy documents, some with employee PII. It stores the source files in S3 and their embeddings in a vector store, keeps the vector store password and a third-party reranker API key, serves an HTTPS `/ask` API, and logs every prompt and answer. Each part needs a different protection: encryption at rest for the documents and the embeddings, a secret store for the password and the key, a certificate for the API, and masking for the prompt logs. Treat embeddings and retrieved chunks as sensitive as the documents they came from: chunks are copies of the text, and embeddings can leak information about it.
 
 ### Envelope encryption
 
-AWS KMS keys never leave KMS unencrypted. The `Encrypt` API accepts up to 4 KB of plaintext, which suits small values such as a token. For larger data, call `GenerateDataKey`: KMS returns a plaintext data key and the same key encrypted under your KMS key. Encrypt the data locally with the plaintext key, store the ciphertext next to the encrypted data key, and discard the plaintext key. To decrypt, send the encrypted data key to KMS `Decrypt` and use the result locally. A record that stores the plaintext data key has defeated the scheme. See [AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html).
+AWS KMS keys never leave KMS unencrypted. The `Encrypt` API accepts up to 4 KB of plaintext, which suits small values such as a token. For larger data, such as a 2 MB policy PDF or a batch of chunks, call `GenerateDataKey`: KMS returns a plaintext data key and the same key encrypted under your KMS key. Encrypt the data locally with the plaintext key, store the ciphertext next to the encrypted data key, and discard the plaintext key. To decrypt, send the encrypted data key to KMS `Decrypt` and use the result locally. A record that stores the plaintext data key has defeated the scheme. See [AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html).
 
 ### Client-side or server-side
 
@@ -30,9 +30,9 @@ Server-side encryption lets the service encrypt at rest: SSE-S3 with S3-managed 
 
 | Item | Service |
 |---|---|
-| Database credentials or API keys that need rotation | AWS Secrets Manager |
+| Vector store credentials or a model provider API key that need rotation | AWS Secrets Manager |
 | Encrypted value without managed rotation | Systems Manager Parameter Store SecureString |
-| Plain configuration such as a table name | Parameter Store String or an environment variable |
+| Plain configuration such as a model ID or a table name | Parameter Store String or an environment variable |
 | Public TLS certificate for a load balancer, CloudFront, or API Gateway | AWS Certificate Manager (ACM) |
 | Private certificates for internal services | AWS Private CA, issued through ACM |
 
@@ -40,7 +40,7 @@ For local development, a self-signed certificate from `openssl` or an SSH key pa
 
 ### Sensitive data
 
-Identify fields that hold PII or PHI, limit who can read them with IAM, and mask them where full values are not needed. CloudWatch Logs data protection policies can detect and mask sensitive data such as email addresses in log events, with unmasking restricted to principals who hold a specific permission. The cheapest protection is still not logging the value.
+Identify fields that hold PII or PHI, limit who can read them with IAM, and mask them where full values are not needed. In an AI application, prompts and model answers are fields too: a user can paste an email address or an account number into a question, and the model can repeat it in the answer. CloudWatch Logs data protection policies can detect and mask sensitive data such as email addresses in log events, with unmasking restricted to principals who hold a specific permission. The cheapest protection is still not logging the value, or redacting it before it reaches the prompt at all.
 
 ### Limits of the model
 
@@ -52,7 +52,7 @@ The fixture inspects record shapes and value patterns; it does not perform crypt
 aws-140-encryption-and-sensitive-data
 ```
 
-For each item, predict the service or technique, then state the one requirement word that ruled out the closest alternative.
+For each item in the RAG assistant, predict the service or technique, then state the one requirement word that ruled out the closest alternative.
 
 ## Practice Lab
 
@@ -62,7 +62,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo plans encryption for two payload sizes, validates two envelope records, picks stores for four items, and masks a log line. Add a record that keeps `plaintext_data_key` and confirm the validator rejects it. Then add a phone number to the log line and extend the masking rule.
+The demo plans encryption for a 1 KB chunk and a 2 MB policy document, validates two envelope records, picks stores for four items, and masks a prompt log line. Add a record that keeps `plaintext_data_key` and confirm the validator rejects it. Then add a phone number to the prompt and extend the masking rule.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -89,7 +89,7 @@ If a result differs, restore the original fixture and change one field at a time
 
 ## Capstone Connection
 
-The capstone stores request text encrypted with a KMS key, keeps a partner API key in Secrets Manager, and masks emails in logs. Record the key policy owner and the masking rule.
+The capstone stores conversation turns encrypted with a KMS key, keeps the vector store password in Secrets Manager, and masks emails in prompt logs. Record the key policy owner and the masking rule.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

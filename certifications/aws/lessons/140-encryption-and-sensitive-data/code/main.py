@@ -43,8 +43,8 @@ def mask_emails(text):
 
 if __name__ == "__main__":
     print(encryption_plan(1024), "|", encryption_plan(2 * 1024 * 1024))
-    good = {"ciphertext": "c", "encrypted_data_key": "k", "key_id": "alias/docs"}
+    good = {"ciphertext": "c", "encrypted_data_key": "k", "key_id": "alias/rag-documents"}
     print(validate_envelope(good), validate_envelope(dict(good, plaintext_data_key="p")))
     for item in ({"secret": True, "rotation": True}, {"secret": True}, {"certificate": "public"}, {"certificate": "private"}):
         print(choose_store(item))
-    print(mask_emails("upload by jordan.lee@example.com accepted"))
+    print(mask_emails("prompt: what leave applies to jordan.lee@example.com?"))

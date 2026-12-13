@@ -38,6 +38,11 @@ class LessonTests(unittest.TestCase):
         cluster = [{"logical_id": "OrdersCluster", "type": "AWS::RDS::DBCluster", "action": "Replace"}]
         self.assertEqual(gate(cluster, {"unit": True}), "hold: manual approval for replacing OrdersCluster")
 
+    def test_vector_index_and_eval_gate(self):
+        domain = [{"logical_id": "VectorDomain", "type": "AWS::OpenSearchService::Domain", "action": "Replace"}]
+        self.assertEqual(gate(domain, OK), "hold: manual approval for replacing VectorDomain")
+        self.assertEqual(gate([], {"unit": True, "rag_eval": False}), "reject: failed rag_eval")
+
 
 if __name__ == "__main__":
     unittest.main()

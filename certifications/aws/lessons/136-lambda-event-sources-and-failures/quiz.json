@@ -5,31 +5,31 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "A function invoked by API Gateway throws an error. Who decides whether to retry?",
+      "question": "A chat answer function invoked by API Gateway throws an error. Who decides whether to retry?",
       "options": [
+        "The on-failure destination target",
         "The SQS redrive policy on the queue",
-        "Lambda retries twice before answering",
         "The caller that received the error",
-        "The on-failure destination target"
+        "Lambda retries twice before answering"
       ],
       "correct": 2,
-      "explanation": "Synchronous invocations return the error to the caller; Lambda does not retry them on its own."
+      "explanation": "Synchronous invocations return the error to the caller, which owns any retry."
     },
     {
       "stage": "check",
-      "question": "An S3-triggered function fails every attempt and has no destination or DLQ. What happens to the event?",
+      "question": "A function triggered by a manual upload to S3 fails every attempt and has no destination or DLQ. What happens to the event?",
       "options": [
-        "It moves to the SQS redrive DLQ",
         "It blocks other S3 notifications",
         "It waits in the bucket until the next upload",
+        "It moves to the SQS redrive DLQ",
         "It is retried, then discarded"
       ],
       "correct": 3,
-      "explanation": "Asynchronous events that exhaust retries are discarded unless an on-failure destination or a DLQ is configured."
+      "explanation": "Asynchronous events are retried and then discarded unless a destination or DLQ is configured, so the manual is never indexed."
     },
     {
       "stage": "check",
-      "question": "An SQS batch of ten has one bad message. How do you avoid reprocessing the nine good ones?",
+      "question": "An SQS batch of ten document chunks has one chunk the embedding model rejects. How do you avoid re-embedding the nine good ones?",
       "options": [
         "Raise the function timeout above the visibility timeout",
         "Set the queue's maxReceiveCount to exactly one",
@@ -37,31 +37,31 @@
         "Switch the trigger to an asynchronous SNS topic"
       ],
       "correct": 2,
-      "explanation": "A partial batch response makes only the reported failed messages visible again."
+      "explanation": "A partial batch response returns only the failed message to the queue, so the good chunks are not embedded and billed again."
     },
     {
       "stage": "check",
-      "question": "Where is the dead-letter queue configured for messages that repeatedly fail an SQS event source mapping?",
+      "question": "Where is the dead-letter queue configured for chunks that repeatedly fail an SQS event source mapping?",
       "options": [
-        "On the function's asynchronous config",
+        "On the API Gateway stage settings",
         "On the source queue's redrive policy",
-        "On the event source mapping filter",
-        "On the API Gateway stage settings"
+        "On the function's asynchronous config",
+        "On the event source mapping filter"
       ],
       "correct": 1,
-      "explanation": "For SQS sources, the source queue's redrive policy moves messages to its DLQ after maxReceiveCount receives."
+      "explanation": "For poll-based SQS sources, the DLQ belongs to the source queue's redrive policy."
     },
     {
       "stage": "post",
-      "question": "Why can a single bad record stop a Kinesis consumer?",
+      "question": "Why can a single malformed inference event stop a Kinesis consumer that feeds a token spend dashboard?",
       "options": [
-        "Kinesis deletes the shard after one failure",
-        "Shards are read in order, so later records wait",
         "The stream switches into on-demand mode",
+        "Shards are read in order, so later records wait",
+        "Kinesis deletes the shard after one failure",
         "Lambda lowers the function memory setting"
       ],
       "correct": 1,
-      "explanation": "The mapping retries the failing batch in order, so later records on that shard wait until it is resolved or skipped."
+      "explanation": "The mapping retries the failing batch and later records on that shard wait until it succeeds, expires, or hits a retry limit."
     },
     {
       "stage": "post",
@@ -73,7 +73,7 @@
         "An S3 bucket target"
       ],
       "correct": 0,
-      "explanation": "Lambda documents FIFO queues and FIFO topics as unsupported destination types."
+      "explanation": "FIFO queues and FIFO topics are not supported destinations for asynchronous invocation records."
     }
   ]
 }

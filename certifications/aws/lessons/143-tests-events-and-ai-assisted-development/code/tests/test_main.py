@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import S3_PATHS, broken_discount, check_fixture, classify, discount, generated_test_a, generated_test_b, mutation_check
+from main import S3_PATHS, stub_model, broken_fit_context, check_fixture, classify, fit_context, generated_test_a, generated_test_b, mutation_check
 
 
 class LessonTests(unittest.TestCase):
@@ -24,12 +24,16 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(classify({"target_alias": "test", "sam_local": True}), "deployed integration")
 
     def test_mutation(self):
-        self.assertEqual(mutation_check(generated_test_a, discount, broken_discount), "strong")
-        self.assertEqual(mutation_check(generated_test_b, discount, broken_discount), "weak")
+        self.assertEqual(mutation_check(generated_test_a, fit_context, broken_fit_context), "strong")
+        self.assertEqual(mutation_check(generated_test_b, fit_context, broken_fit_context), "weak")
 
-    def test_discount_boundary(self):
-        self.assertEqual(discount(100), 90.0)
-        self.assertEqual(discount(99.99), 99.99)
+    def test_fit_context_boundary(self):
+        self.assertEqual(fit_context(3800), 3800)
+        self.assertEqual(fit_context(3801), 3800)
+
+    def test_stub_model_is_deterministic(self):
+        self.assertEqual(stub_model("same prompt"), stub_model("same prompt"))
+        self.assertEqual(stub_model("two words")["input_tokens"], 2)
 
 
 if __name__ == "__main__":

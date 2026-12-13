@@ -38,18 +38,18 @@ def first_failure(events):
 LOGS = [
     {"level": "ERROR", "errorType": "AccessDeniedException"},
     {"level": "ERROR", "errorType": "AccessDeniedException"},
-    {"level": "ERROR", "errorType": "TimeoutError"},
+    {"level": "ERROR", "errorType": "ThrottlingException"},
     {"level": "INFO", "errorType": None},
 ]
 TRACE = {"subsegments": [
     {"name": "Lambda init", "start": 0.0, "end": 0.2},
-    {"name": "DynamoDB PutItem", "start": 0.2, "end": 2.3},
-    {"name": "SNS Publish", "start": 2.3, "end": 2.4},
+    {"name": "Bedrock InvokeModel", "start": 0.2, "end": 2.3},
+    {"name": "DynamoDB PutItem", "start": 2.3, "end": 2.4},
 ]}
 EVENTS = [
-    {"time": 3, "logical_id": "OrdersFunction", "status": "UPDATE_FAILED", "reason": "Resource update cancelled"},
-    {"time": 2, "logical_id": "OrdersTable", "status": "UPDATE_FAILED", "reason": "Cannot update attribute definitions without replacement"},
-    {"time": 5, "logical_id": "OrdersStack", "status": "UPDATE_ROLLBACK_IN_PROGRESS", "reason": None},
+    {"time": 3, "logical_id": "AnswerFunction", "status": "UPDATE_FAILED", "reason": "Resource update cancelled"},
+    {"time": 2, "logical_id": "ConversationsTable", "status": "UPDATE_FAILED", "reason": "Cannot update attribute definitions without replacement"},
+    {"time": 5, "logical_id": "RagStack", "status": "UPDATE_ROLLBACK_IN_PROGRESS", "reason": None},
 ]
 
 

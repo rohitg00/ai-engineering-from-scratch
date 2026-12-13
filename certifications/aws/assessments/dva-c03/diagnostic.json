@@ -12,11 +12,11 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "Order events must reach several targets, including a SaaS partner, based on rules that match fields in each event. Which service fits best?",
+      "prompt": "Answer events from a RAG assistant must reach several targets, including a SaaS analytics partner, based on rules that match fields such as the model ID and grounding score. Which service fits best?",
       "options": [
         "A Kinesis stream that every target reads from directly",
         "Amazon EventBridge with rules that match event patterns",
-        "A Step Functions workflow started for each new order",
+        "A Step Functions workflow started for each new answer",
         "An SQS standard queue that every target polls in turn"
       ],
       "correct": [
@@ -33,7 +33,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "Which SDK error should a client not retry automatically?",
+      "prompt": "An answer function calls Amazon Bedrock Runtime through the SDK. Which error should the client not retry automatically?",
       "options": [
         "ServiceUnavailable",
         "AccessDeniedException",
@@ -53,7 +53,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "single",
-      "prompt": "By default, how many times does Lambda retry a failed asynchronous invocation before discarding the event or sending it to a destination?",
+      "prompt": "S3 upload notifications invoke a document-embedding function asynchronously. By default, how many times does Lambda retry a failed asynchronous invocation before discarding the event or sending it to a destination?",
       "options": [
         "Two more times",
         "Five more times",
@@ -73,7 +73,7 @@
       "domain": "development-with-aws-services",
       "objective": "Use data stores during application development",
       "type": "single",
-      "prompt": "A user saves a profile and immediately reloads it through GetItem on the base table. The reload sometimes shows old data. What should the developer change?",
+      "prompt": "A user renames a chat conversation and immediately reloads it through GetItem on the base table. The reload sometimes shows the old name. What should the developer change?",
       "options": [
         "Increase the table's write capacity mode setting",
         "Read the item through a global secondary index",
@@ -93,7 +93,7 @@
       "domain": "security",
       "objective": "Implement encryption and manage sensitive data by using AWS services",
       "type": "single",
-      "prompt": "A Lambda function fetches a secret from Secrets Manager on every invocation, adding latency and cost. What should it do?",
+      "prompt": "An answer function fetches its vector store password from Secrets Manager on every invocation, adding latency and cost. What should it do?",
       "options": [
         "Store the secret in a plain environment variable set at deploy time",
         "Fetch the secret once a day with a cron job and email it to the team",
@@ -114,7 +114,7 @@
       "domain": "security",
       "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
       "type": "single",
-      "prompt": "An internal API is called only by other AWS workloads that run with IAM roles. Which API Gateway authorization fits?",
+      "prompt": "An internal embedding API is called only by other AWS workloads that run with IAM roles. Which API Gateway authorization fits?",
       "options": [
         "A resource policy allowing any principal",
         "A Cognito user pool authorizer for sign-in",
@@ -156,7 +156,7 @@
       "domain": "testing-and-deployment",
       "objective": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services",
       "type": "single",
-      "prompt": "Production invokes a Lambda alias named live. A new version misbehaves after release. What is the fastest rollback?",
+      "prompt": "Production invokes a Lambda alias named live for a RAG answer function. A new version with a rewritten prompt misbehaves after release. What is the fastest rollback?",
       "options": [
         "Edit the $LATEST code in the console to the old code",
         "Remove the alias so callers fall back to $LATEST",
@@ -176,7 +176,7 @@
       "domain": "testing-and-deployment",
       "objective": "Implement and automate application testing in AWS environments",
       "type": "single",
-      "prompt": "Where should unit tests run in a CodePipeline release so failures stop a bad change?",
+      "prompt": "Where should unit tests, including those that stub the model call, run in a CodePipeline release so failures stop a bad change?",
       "options": [
         "In a CodeBuild action before any deploy stage",
         "In the production stage after the deployment",
@@ -197,7 +197,7 @@
       "domain": "testing-and-deployment",
       "objective": "Prepare application artifacts to be deployed to AWS",
       "type": "single",
-      "prompt": "Which network mode must an ECS task definition use for tasks on AWS Fargate?",
+      "prompt": "A small inference API that calls a hosted model runs as an ECS task on AWS Fargate. Which network mode must its task definition use?",
       "options": [
         "bridge",
         "host",
@@ -217,7 +217,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Optimize applications by using AWS services and features",
       "type": "single",
-      "prompt": "A function returns TooManyRequestsException under load while account concurrency is mostly unused. Its reserved concurrency is set to 5. What is the cause?",
+      "prompt": "An embedding function returns TooManyRequestsException during a bulk document upload while account concurrency is mostly unused. Its reserved concurrency is set to 5. What is the cause?",
       "options": [
         "Reserved concurrency of 5 caps the function at five executions",
         "The function's memory is too small to start new environments fast",
@@ -238,7 +238,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Optimize applications by using AWS services and features",
       "type": "single",
-      "prompt": "An SNS topic fans out to several SQS queues, but each subscriber needs only some message types and discards the rest. How can the team reduce wasted processing?",
+      "prompt": "An SNS topic fans out inference events to several SQS queues, but each subscriber needs only some event types and discards the rest. How can the team reduce wasted processing?",
       "options": [
         "Send each message type to every queue in a larger batch",
         "Add a subscription filter policy on each subscription",

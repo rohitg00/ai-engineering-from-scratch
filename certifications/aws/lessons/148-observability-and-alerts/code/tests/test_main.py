@@ -45,6 +45,10 @@ class LessonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             log_event("INFO", "responses", counts={200: 3, "200": 1})
 
+    def test_token_counts_survive_and_credentials_do_not(self):
+        record = json.loads(log_event("INFO", "m", inputTokens=10, outputTokens=2, token="t", apiKey="k", sessionToken="s"))
+        self.assertEqual(set(record), {"level", "message", "inputTokens", "outputTokens"})
+
 
 if __name__ == "__main__":
     unittest.main()

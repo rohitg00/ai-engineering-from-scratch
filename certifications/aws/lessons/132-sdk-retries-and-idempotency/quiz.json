@@ -5,27 +5,27 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "An SDK write returns AccessDeniedException. What should the code do?",
+      "question": "A Bedrock InvokeModel call returns AccessDeniedException because the role lacks model access. What should the code do?",
       "options": [
-        "Switch the SDK to the adaptive retry mode",
+        "Resend the same request at once with a new client",
         "Retry with exponential backoff and full jitter",
         "Surface the error so the permission is fixed",
-        "Resend the same request with a new client"
+        "Switch the SDK to the adaptive retry mode"
       ],
       "correct": 2,
-      "explanation": "A permission error repeats on every attempt; the fix is a policy change, not another retry."
+      "explanation": "An access error repeats on every attempt; the fix is a policy change, so retrying only delays it."
     },
     {
       "stage": "check",
-      "question": "Why add jitter to exponential backoff?",
+      "question": "Hundreds of chat functions are throttled by the same model quota at once. Why add jitter to their backoff?",
       "options": [
         "It removes the need to cap the maximum retry delay",
-        "It makes each retry send a smaller request payload to the API",
         "It lets the service skip throttling for new clients",
-        "It keeps clients that failed together from retrying together"
+        "It makes each retry send a shorter prompt to the model",
+        "Clients that failed together retry at different times"
       ],
       "correct": 3,
-      "explanation": "Random delays spread retries out, so synchronized clients stop colliding on each attempt."
+      "explanation": "Full jitter spreads retries across the window, so callers that failed together do not collide again on the same quota."
     },
     {
       "stage": "check",
@@ -37,43 +37,43 @@
         "400 ms"
       ],
       "correct": 2,
-      "explanation": "The uncapped value is 100 times 2 to the 4th, or 1,600 ms, so the cap of 800 ms applies."
+      "explanation": "The ceiling doubles to 1,600 ms but the cap limits it to 800 ms."
     },
     {
       "stage": "check",
-      "question": "A timed-out write has no idempotency key. Why is a blind retry risky?",
+      "question": "A model call timed out after the answer may already have been stored, and the request has no idempotency key. Why is a blind retry risky?",
       "options": [
-        "The first write may have succeeded already",
-        "The table drops writes that arrive twice",
-        "The retry always fails with a throttling error",
-        "The SDK refuses to retry timed-out calls"
+        "The first answer may be stored already",
+        "The idempotency key expires on a timeout",
+        "Model throttling always clears on retry",
+        "The SDK forbids retrying a timed-out request"
       ],
       "correct": 0,
-      "explanation": "A timeout hides whether the side effect happened, so a repeat can duplicate it unless a key deduplicates it."
+      "explanation": "The outcome of the first attempt is unknown, so a retry can store a second answer and bill a second set of tokens; a request ID key makes the repeat harmless."
     },
     {
       "stage": "post",
-      "question": "The same idempotency key arrives with a different amount. What should the handler return?",
+      "question": "A prompt exceeds the model's context window and the call returns ValidationException. What is the right handling?",
       "options": [
-        "A new result for the second amount",
-        "A conflict that exposes the client bug",
-        "A retryable throttling error message",
-        "The stored result for the first amount"
+        "Retry once with the adaptive retry mode on",
+        "Do not retry; shorten or chunk the input",
+        "Retry three times with exponential backoff",
+        "Switch the retry mode to legacy and resend"
       ],
       "correct": 1,
-      "explanation": "Reusing a key with a different payload is a client error; returning either result would hide it."
+      "explanation": "The same oversized input fails every time, so the code must change the request, such as trimming retrieved context, before calling again."
     },
     {
       "stage": "post",
-      "question": "Why does json.dumps fail on a value read from DynamoDB with the Python SDK resource layer?",
+      "question": "Why does json.dumps fail on token counts read from DynamoDB with the Python SDK resource layer?",
       "options": [
         "Numbers arrive as Decimal objects",
-        "Maps arrive as frozen tuples",
-        "Booleans arrive as integers",
-        "Strings arrive as raw byte arrays"
+        "Booleans arrive as integers 0 and 1",
+        "Strings arrive as raw bytes",
+        "Maps arrive as frozen tuples"
       ],
       "correct": 0,
-      "explanation": "The resource layer returns DynamoDB numbers as Decimal, which the standard JSON encoder does not handle without a default."
+      "explanation": "The resource layer returns DynamoDB numbers as Decimal, which json.dumps does not serialize without a custom encoder."
     }
   ]
 }

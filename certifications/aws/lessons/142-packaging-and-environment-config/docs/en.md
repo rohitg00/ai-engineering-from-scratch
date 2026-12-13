@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A team rebuilds its function for each environment, swapping a config file each time. A bug appears in production that nobody can reproduce in staging, because staging ran a different build. The fix is to build one artifact, record its digest, and promote that exact artifact while configuration changes around it.
+A team rebuilds its RAG answer function for each environment, swapping a config file that holds the model ID and the prompt version each time. Production starts returning answers in the wrong format, and nobody can reproduce it in staging, because staging ran a different build with a different tokenizer version and a different prompt. The fix is to build one artifact, record its digest, and promote that exact artifact while configuration changes around it.
 
 ### Packaging options and current limits
 
@@ -24,11 +24,11 @@ The [Lambda quotas page](https://docs.aws.amazon.com/lambda/latest/dg/gettingsta
 
 | Package | Limit | Fits when |
 |---|---|---|
-| .zip archive | 50 MB zipped for direct upload (larger through S3); 250 MB unzipped including layers | Small dependency sets on a managed runtime |
-| Layers | Up to 5 per function, counted in the 250 MB unzipped limit | Shared libraries reused by several functions |
-| Container image | 10 GB uncompressed including all image layers | Large dependencies, a custom OS package, or an existing container toolchain |
+| .zip archive | 50 MB zipped for direct upload (larger through S3); 250 MB unzipped including layers | A handler that calls a hosted model through the SDK |
+| Layers | Up to 5 per function, counted in the 250 MB unzipped limit | A tokenizer or PDF parser reused by several functions |
+| Container image | 10 GB uncompressed including all image layers | A small local reranker or embedding model with its runtime, a custom OS package, or an existing container toolchain |
 
-Layers reduce duplicated uploads but add a version to manage: a function pins a specific layer version ARN, so updating the layer does not change running functions until you redeploy them. Container images are stored in Amazon ECR and suit teams that already build images; lesson 144 covers image management.
+Model weights change the arithmetic: even a small reranker plus its inference runtime can pass the 250 MB unzipped limit, which is why local models in Lambda usually ship as container images. Layers reduce duplicated uploads but add a version to manage: a function pins a specific layer version ARN, so updating the layer does not change running functions until you redeploy them. Container images are stored in Amazon ECR and suit teams that already build images; lesson 144 covers image management.
 
 ### Dependencies
 
@@ -42,13 +42,13 @@ The source of a release is a commit in a Git repository linked to CodePipeline. 
 
 | Need | Service |
 |---|---|
-| Hierarchical values per environment, such as `/orders/prod/table` | Systems Manager Parameter Store, read with `GetParametersByPath` |
-| Feature flags or configuration rolled out gradually, validated, and rolled back on an alarm | AWS AppConfig |
-| Credentials | AWS Secrets Manager |
+| Hierarchical values per environment, such as `/rag/prod/model_id` | Systems Manager Parameter Store, read with `GetParametersByPath` |
+| A new prompt version or model switch rolled out gradually, validated, and rolled back on an alarm | AWS AppConfig |
+| Vector store credentials or a model provider API key | AWS Secrets Manager |
 | A value an API stage passes to its integration | API Gateway stage variables |
 | A small non-secret value read at startup | Lambda environment variables |
 
-The demo resolves a key by checking the environment's own path first, then a shared default path, and fails loudly when neither exists. A silent fallback to production values from a development function is exactly the incident this pattern prevents.
+The demo resolves a key by checking the environment's own path first, then a shared default path, and fails loudly when neither exists. A silent fallback to production values from a development function, such as a dev function calling the expensive production model, is exactly the incident this pattern prevents.
 
 ### Limits of the model
 
@@ -60,7 +60,7 @@ The fixture sizes packages from numbers you supply and stores parameters in a di
 aws-142-packaging-and-environment-config
 ```
 
-For each build, choose the package type, then say which limit or reuse need decided it. Note what you would change if the library needed an OS package the managed runtime lacks.
+For each RAG function build, choose the package type, then say which limit or reuse need decided it. Note what you would change if the library needed an OS package the managed runtime lacks.
 
 ## Practice Lab
 
@@ -70,7 +70,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo chooses packages for three builds and resolves three configuration keys for `dev` and `prod`. Delete the shared default for `timeout` and confirm the resolver raises an error instead of guessing. Then add a sixth layer and read the result.
+The demo chooses packages for three AI function builds and resolves the model ID and token limit for `dev` and `prod`. Delete the shared default for `max_tokens` and confirm the resolver raises an error instead of guessing. Then add a sixth layer and read the result.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -91,7 +91,7 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run prints `.zip`, `container image`, and `.zip with layers`, then resolves `table` from each environment path and `timeout` from the shared default. The tests cover the 250 MB boundary, the layer count, and a missing key.
+The default run prints `.zip`, `container image`, and `.zip with layers`, then resolves `model_id` from each environment path and `max_tokens` from the shared default. The tests cover the 250 MB boundary, the layer count, and a missing key.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 

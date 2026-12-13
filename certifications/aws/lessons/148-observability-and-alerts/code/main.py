@@ -5,12 +5,22 @@
 
 import json
 
-SECRET_FIELDS = ("password", "token", "secret", "authorization")
+SECRET_WORDS = (
+    "password", "secret", "authorization", "api_key", "apikey",
+    "access_token", "accesstoken", "refresh_token", "refreshtoken",
+    "session_token", "sessiontoken", "id_token", "idtoken",
+)
+
+
+def is_secret(key):
+    """Drop credentials but keep usage fields such as inputTokens."""
+    name = str(key).lower()
+    return name == "token" or any(word in name for word in SECRET_WORDS)
 
 
 def scrub(value):
     if isinstance(value, dict):
-        kept = [(str(key), item) for key, item in value.items() if not any(word in str(key).lower() for word in SECRET_FIELDS)]
+        kept = [(str(key), item) for key, item in value.items() if not is_secret(key)]
         clean = {key: scrub(item) for key, item in kept}
         if len(clean) != len(kept):
             raise ValueError("log field names collide after converting keys to strings")
@@ -57,7 +67,8 @@ def probe_action(alive, ready):
 
 
 if __name__ == "__main__":
-    print(log_event("INFO", "order.placed", requestId="r-1", orderId="o-1", token="abc"))
-    print(json.dumps(emf("Orders", {"Service": "checkout"}, {"PaymentsFailed": (1, "Count")}, 1765600000000), sort_keys=True))
+    print(log_event("INFO", "answer.generated", requestId="r-1", conversationId="c-1", inputTokens=1850, outputTokens=240, token="abc"))
+    metrics = {"InputTokens": (1850, "Count"), "OutputTokens": (240, "Count"), "UngroundedAnswers": (0, "Count")}
+    print(json.dumps(emf("RagAssistant", {"ModelId": "example-text-model"}, metrics, 1765600000000), sort_keys=True))
     print(alarm_state([1, 9, 8, 0, 7], threshold=5, m=3, n=5), alarm_state([0, 0, 9, 0, 0], threshold=5, m=3, n=5))
     print(probe_action(False, False), probe_action(True, False), probe_action(True, True))

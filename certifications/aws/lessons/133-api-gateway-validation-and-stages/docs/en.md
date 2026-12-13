@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A mobile client sends an order without a quantity. If the API forwards it, the Lambda function starts, parses, fails, logs an error, and bills for the time. If the API rejects it with `400 Bad Request`, the function never runs and the client learns exactly which field is missing. Validation at the edge is cheaper, faster, and clearer.
+A mobile client sends a request to the RAG assistant's `/ask` endpoint without a `question` field. If the API forwards it, the Lambda function starts, loads its model client, fails, logs an error, and bills for the time. If a client floods the endpoint, every forwarded request can also consume model quota and tokens. If the API rejects a bad request with `400 Bad Request` and an over-limit client with `429`, the function and the model never run. Validation and throttling at the edge are cheaper, faster, and clearer than paying for inference to discover a bad request.
 
 ### The parts of a REST API request path
 
@@ -34,15 +34,15 @@ The fixture checks these in a fixed order: stage, authorizer, throttle, validati
 
 ### Transformations keep contracts stable
 
-A mapping step lets the public contract differ from the backend contract. If the client sends `orderId` and the function expects `id`, a request mapping renames it. If the function returns an internal field, a response mapping can drop it. REST APIs use mapping templates for this; HTTP APIs offer parameter mapping with a smaller feature set. Proxy integrations pass the request through unchanged, so the function must do its own validation and shaping.
+A mapping step lets the public contract differ from the backend contract. If the client sends `question` and the inference function expects `prompt`, a request mapping renames it. If the function returns an internal field, such as the raw retrieved passages or the model ID, a response mapping can drop it. REST APIs use mapping templates for this; HTTP APIs offer parameter mapping with a smaller feature set. Proxy integrations pass the request through unchanged, so the function must do its own validation and shaping.
 
 ### Stages and aliases
 
-A stage, such as `dev` or `prod`, is a named deployment of the API with its own invoke URL, for example `https://{api-id}.execute-api.{region}.amazonaws.com/prod`. Stage variables let one integration definition point at different backends. A common pattern is an integration URI that ends in `:${stageVariables.alias}`, so the `prod` stage invokes the `live` Lambda alias and `dev` invokes the `dev` alias. The function's resource policy must allow API Gateway to invoke each alias you reference.
+A stage, such as `dev` or `prod`, is a named deployment of the API with its own invoke URL, for example `https://{api-id}.execute-api.{region}.amazonaws.com/prod`. Stage variables let one integration definition point at different backends. A common pattern is an integration URI that ends in `:${stageVariables.alias}`, so the `prod` stage invokes the `live` Lambda alias, which uses the approved prompt and model version, and `dev` invokes the `dev` alias, where a new prompt is under test. The function's resource policy must allow API Gateway to invoke each alias you reference.
 
 ### Mock integrations for testing
 
-Skill 3.2.2 covers mocking external dependencies. An API Gateway mock integration returns a fixed response without a backend, so a front-end team can build against the contract before the function exists, and a test can call a stable fake partner endpoint.
+Skill 3.2.2 covers mocking external dependencies. An API Gateway mock integration returns a fixed response without a backend, so a front-end team can build the chat screen against a canned answer before the inference function exists, and a test can call a stable fake endpoint without paying for model calls.
 
 ### Limits of the model
 
@@ -54,7 +54,7 @@ The fixture represents tokens as strings in a set, represents throttling as a si
 aws-133-api-gateway-validation-and-stages
 ```
 
-For each request, name the first layer that acts and the status code you expect. Then explain what the function would have logged if that layer were missing.
+For each request to the `/ask` endpoint, name the first layer that acts and the status code you expect. Then explain what the function would have logged, and what model usage it would have paid for, if that layer were missing.
 
 ## Practice Lab
 
@@ -64,7 +64,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo sends four synthetic requests through the fixture API. Lower the `prod` rate limit to 5 and resend the valid request at rate 8. Then add `"currency"` to the required fields and predict which request fails validation.
+The demo sends four synthetic requests through the fixture `/ask` API. Lower the `prod` rate limit to 5 and resend the valid request at rate 8. Then add `"max_tokens"` to the required fields and predict which request fails validation.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -85,13 +85,13 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run prints `200` for the valid `prod` request through the `live` alias, `401` with no token, `403` with an unknown token, and `400` naming the missing `quantity`. The tests also cover throttling, unknown stages, and field renames.
+The default run prints `200` for the valid `prod` request through the `live` alias, `401` with no token, `403` with an unknown token, and `400` naming the missing `question`. The tests also cover throttling, unknown stages, and field renames.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 
 ## Capstone Connection
 
-The capstone API validates its summarize request at the front door and uses stage variables so that `dev` and `prod` point at different aliases. Record the four status codes in your release evidence.
+The capstone RAG API validates its `/ask` request and throttles each client at the front door and uses stage variables so that `dev` and `prod` point at different aliases. Record the four status codes in your release evidence.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

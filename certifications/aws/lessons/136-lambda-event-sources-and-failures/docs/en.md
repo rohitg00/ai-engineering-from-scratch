@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-The same handler bug produces different symptoms depending on the caller. Behind API Gateway, the client sees an error immediately. Behind an S3 notification, the event quietly retries and then disappears unless you configured somewhere for it to go. Behind an SQS queue, the whole batch reappears and successful messages are processed again. Behind a Kinesis stream, the shard stops moving. To fix failures you first need to know which invocation model is in play.
+A RAG assistant's pipeline runs the same kind of handler behind four callers, and one bug produces four different symptoms. Behind API Gateway, the chat client sees an error immediately. Behind an S3 notification for an uploaded manual, the event quietly retries and then disappears unless you configured somewhere for it to go, so the document is never indexed. Behind the SQS chunk queue, the whole batch reappears and chunks that already succeeded are embedded and billed again. Behind the Kinesis stream of inference events, the shard stops moving and the token spend dashboard goes stale. To fix failures you first need to know which invocation model is in play.
 
 ### Three invocation models
 
@@ -50,7 +50,7 @@ The fixture reduces each model to who retries and where exhausted failures land.
 aws-136-lambda-event-sources-and-failures
 ```
 
-Pick each event source and say who retries and where a permanently failing event ends up. Then name the one setting that would make the failure visible to an operator.
+Pick each event source in the RAG pipeline and say who retries and where a permanently failing event ends up. Then name the one setting that would make the failure visible to an operator.
 
 ## Practice Lab
 
@@ -60,7 +60,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo prints the failure path for each invocation model and builds a partial batch response for a batch with one bad message. Add a second bad message and confirm both IDs appear. Then remove the on-failure destination from the asynchronous configuration and read the new outcome.
+The demo prints the failure path for each stage of the RAG pipeline and builds a partial batch response for a chunk batch with one chunk the model rejected. Add a second bad chunk and confirm both IDs appear. Then remove the on-failure destination from the asynchronous configuration and read the new outcome.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -81,13 +81,13 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run reports the caller for synchronous calls, an on-failure destination for asynchronous calls, the queue redrive policy for SQS, and a waiting shard for streams. The partial batch response lists only `m2`. The tests cover discarded asynchronous events and the empty response for a clean batch.
+The default run reports the caller for synchronous calls, an on-failure destination for asynchronous calls, the queue redrive policy for SQS, and a waiting shard for streams. The partial batch response lists only `chunk-2`. The tests cover discarded asynchronous events and the empty response for a clean batch.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 
 ## Capstone Connection
 
-The capstone summarizer reads from SQS. Enable partial batch responses, set a redrive policy with a receive count of at least five, and record the alarm on the dead-letter queue depth.
+The capstone embedding worker reads chunks from SQS. Enable partial batch responses, set a redrive policy with a receive count of at least five, and record the alarm on the dead-letter queue depth.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

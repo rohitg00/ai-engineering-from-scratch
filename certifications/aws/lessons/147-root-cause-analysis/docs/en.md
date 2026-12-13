@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-At 14:05 checkout latency triples and 5% of orders fail. The on-call developer has logs, metrics, traces, and the output of a deployment that finished at 14:00. Root cause analysis is a search that narrows from symptom to the first thing that went wrong, using each signal for what it is good at.
+At 14:05 the RAG assistant's answer latency triples and 5% of questions fail. The on-call developer has logs, metrics, traces, and the output of a deployment that finished at 14:00 and switched the answer function to a new model. Root cause analysis is a search that narrows from symptom to the first thing that went wrong, using each signal for what it is good at.
 
 ### Query logs
 
@@ -33,7 +33,7 @@ Structured JSON fields, such as `errorType` and `requestId`, turn this into a on
 
 ### Read traces
 
-AWS X-Ray groups segments and subsegments for one request. X-Ray marks 4xx client errors as errors, 429 responses as throttles, and 5xx server errors as faults. A trace where the DynamoDB subsegment shows a throttle and the function's total time is mostly retries points at capacity, not code. The slowest subsegment is the first place to look for latency, and the service map shows which downstream node turned red first.
+AWS X-Ray groups segments and subsegments for one request. X-Ray marks 4xx client errors as errors, 429 responses as throttles, and 5xx server errors as faults. A trace where the Bedrock `InvokeModel` subsegment shows a throttle and the function's total time is mostly SDK retries points at the model's tokens-per-minute or requests-per-minute quota, not at your code. The same pattern on a DynamoDB subsegment points at table capacity. The slowest subsegment is the first place to look for latency, and the service map shows which downstream node turned red first.
 
 ### Deployment failures
 
@@ -41,7 +41,7 @@ When a CloudFormation update fails, the stack events list many failures, but mos
 
 ### Debug the integration, then the code
 
-Skill 4.1.1 covers code defects and integration issues. Check the cheap integration causes first: a permission denied in the log (`AccessDeniedException`), a timeout that matches a configured value exactly, a throttle code, or a malformed event shape. Then reproduce with the saved event from lesson 143.
+Skill 4.1.1 covers code defects and integration issues. Check the cheap integration causes first: a permission denied in the log (`AccessDeniedException`, for example a role allowed to invoke the old model ARN but not the new one), a timeout that matches a configured value exactly, a throttle code such as `ThrottlingException` from the model, a `ValidationException` from a prompt over the model's context window, or a malformed event shape. Then reproduce with the saved event from lesson 143.
 
 ### AI-assisted troubleshooting
 
@@ -67,7 +67,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo counts errors by type, classifies four status codes, finds the slowest subsegment of a trace, and picks the first real failure from stack events. Add an earlier event with reason `Resource creation cancelled` and confirm the result does not change.
+The demo counts the answer function's errors by type, classifies four status codes, finds the slowest subsegment of an `/ask` trace, and picks the first real failure from the RAG stack's events. Add an earlier event with reason `Resource creation cancelled` and confirm the result does not change.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -88,13 +88,13 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run prints counts per error type, `error`, `throttle`, `fault`, and `ok` for the four codes, the DynamoDB subsegment as slowest, and `OrdersTable` as the first real failure. The tests cover cancellations and empty inputs.
+The default run prints counts per error type, `error`, `throttle`, `fault`, and `ok` for the four codes, the Bedrock subsegment as slowest, and `ConversationsTable` as the first real failure. The tests cover cancellations and empty inputs.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 
 ## Capstone Connection
 
-Break the capstone on purpose by removing one permission in a test environment, then record the query, trace, and log evidence that led you back to it.
+Break the capstone on purpose by removing the answer function's permission to invoke its model in a test environment, then record the query, trace, and log evidence that led you back to it.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

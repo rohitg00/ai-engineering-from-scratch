@@ -52,7 +52,9 @@ LOG_RULES = [(30, "STANDARD_IA"), (90, "GLACIER"), (365, "expire")]
 
 
 if __name__ == "__main__":
-    cache = CacheAside(lambda key: f"item {key}", ttl_seconds=60)
-    print(cache.get("sku-1", 0)[0], cache.get("sku-1", 30)[0], cache.get("sku-1", 61)[0])
-    print(live_items([{"id": "s1", "expiresAt": 100}, {"id": "s2", "expiresAt": 300}], now=200))
+    cache = CacheAside(lambda key: f"generated answer for {key}", ttl_seconds=60)
+    key = "q=reset-password|prompt=v4|model=example-text-model|index=2026-12-01"
+    print(cache.get(key, 0)[0], cache.get(key, 30)[0], cache.get(key, 61)[0])
+    turns = [{"id": "turn-1", "expiresAt": 100}, {"id": "turn-2", "expiresAt": 300}]
+    print(live_items(turns, now=200))
     print([lifecycle_state(age, LOG_RULES) for age in (10, 45, 120, 400)])

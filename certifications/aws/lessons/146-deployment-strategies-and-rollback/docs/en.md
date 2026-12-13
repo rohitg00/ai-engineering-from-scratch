@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A new function version has a bug that only appears on 2% of requests. With an all-at-once release, every user meets it at once. With a canary that sends 10% of traffic for five minutes and an alarm on errors, a tenth of users meet it for a few minutes and CodeDeploy moves traffic back without anyone touching a console.
+A RAG assistant's new answer function version switches to a newer model and a rewritten prompt. On 2% of questions it returns malformed JSON that the client cannot render, and its latency is higher. With an all-at-once release, every user meets the regression at once. With a canary that sends 10% of traffic for five minutes and alarms on errors and p99 latency, a tenth of users meet it for a few minutes and CodeDeploy moves traffic back without anyone touching a console. Model and prompt changes deserve the same staged release as code, because their failures show up only on real questions.
 
 ### Versions, aliases, and weighted routing
 
@@ -36,7 +36,7 @@ ECS has matching `ECSCanary10Percent5Minutes`, `ECSCanary10Percent15Minutes`, `E
 
 ### Hooks and alarms
 
-A Lambda AppSpec file can name `BeforeAllowTraffic` and `AfterAllowTraffic` hook functions that run validation tests; a failing hook stops the deployment. Attach CloudWatch alarms to the deployment group and enable automatic rollback when an alarm fires or the deployment fails. ECS blue/green adds hooks such as `AfterAllowTestTraffic`, which lets you test the green task set through a test listener before production traffic moves.
+A Lambda AppSpec file can name `BeforeAllowTraffic` and `AfterAllowTraffic` hook functions that run validation tests, such as sending ten known questions to the new version and checking that each answer parses and cites a retrieved passage; a failing hook stops the deployment. Attach CloudWatch alarms to the deployment group and enable automatic rollback when an alarm fires or the deployment fails. For an AI function, alarm on what users feel: error rate, p99 latency, model throttling, and a custom metric such as the share of answers that fail to parse. ECS blue/green adds hooks such as `AfterAllowTestTraffic`, which lets you test the green task set through a test listener before production traffic moves.
 
 ### Rollback beyond CodeDeploy
 
@@ -61,7 +61,7 @@ The schedule ignores the time hooks take, and the exposure estimate assumes even
 aws-146-deployment-strategies-and-rollback
 ```
 
-For each configuration, predict the share of traffic on the new version when the alarm fires at minute 3. Then pick the configuration you would use for a payment function and say why.
+For each configuration, predict the share of traffic on the new model version when the alarm fires at minute 3. Then pick the configuration you would use for a model upgrade on a customer-facing assistant and say why.
 
 ## Practice Lab
 
@@ -98,7 +98,7 @@ If a result differs, restore the original fixture and change one field at a time
 
 ## Capstone Connection
 
-The capstone releases through a Lambda canary with an error alarm and automatic rollback. Record the configuration, the alarm, and the rollback you rehearsed.
+The capstone releases model and prompt changes through a Lambda canary with error and latency alarms and automatic rollback. Record the configuration, the alarm, and the rollback you rehearsed.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

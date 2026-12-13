@@ -42,8 +42,8 @@ def choose_service(need):
 
 
 if __name__ == "__main__":
-    for key in ("device-1", "device-2", "device-3"):
+    for key in ("conv-1", "conv-2", "conv-3"):
         print(key, shard_for(key, 4))
     print(shards_needed(3.5, 2000))
-    skewed = ["eu"] * 90 + ["us"] * 8 + ["ap"] * 2
+    skewed = ["model-large"] * 90 + ["model-small"] * 8 + ["model-embed"] * 2
     print(dict(shard_load(skewed, 4)))

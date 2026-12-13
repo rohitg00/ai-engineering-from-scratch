@@ -17,7 +17,7 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(review(clean()), [])
 
     def test_sample_findings(self):
-        self.assertEqual(len(review(SAMPLE)), 4)
+        self.assertEqual(len(review(SAMPLE)), 5)
 
     def test_memory_bounds(self):
         self.assertIn("memory outside 128-10240 MB", review(clean(memory_mb=10241)))

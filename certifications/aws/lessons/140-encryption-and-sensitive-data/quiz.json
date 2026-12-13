@@ -5,75 +5,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Why does an app call GenerateDataKey instead of Encrypt for a 2 MB document?",
+      "question": "Why does an indexing function call GenerateDataKey instead of Encrypt for a 2 MB policy document?",
       "options": [
         "Encrypt accepts at most 4 KB of plaintext",
         "GenerateDataKey avoids the key policy check",
-        "Encrypt cannot use customer managed keys",
-        "GenerateDataKey never needs a Decrypt call"
+        "GenerateDataKey never needs a Decrypt call",
+        "Encrypt cannot use customer managed keys"
       ],
       "correct": 0,
-      "explanation": "Direct KMS encryption is limited to 4 KB, so larger data is encrypted locally with a data key."
+      "explanation": "KMS Encrypt takes up to 4 KB, so larger data is encrypted locally with a data key."
     },
     {
       "stage": "check",
-      "question": "What should an envelope-encrypted record store next to the ciphertext?",
+      "question": "What should an envelope-encrypted chunk record store next to the ciphertext?",
       "options": [
-        "The plaintext data key",
         "The KMS key material",
         "The IAM user password",
+        "The plaintext data key",
         "The encrypted data key"
       ],
       "correct": 3,
-      "explanation": "Store the encrypted data key and discard the plaintext key; KMS decrypts the data key when needed."
+      "explanation": "The encrypted data key is stored with the ciphertext and decrypted by KMS when needed."
     },
     {
       "stage": "check",
-      "question": "A requirement says the storage layer must never hold plaintext. Which approach fits?",
+      "question": "A requirement says the vector store host must never hold plaintext chunks. Which approach fits?",
       "options": [
         "A bucket policy requiring TLS",
         "Client-side encryption first",
-        "SSE-S3 with S3-managed keys",
-        "SSE-KMS with a customer key"
+        "SSE-KMS with a customer key",
+        "SSE-S3 with S3-managed keys"
       ],
       "correct": 1,
-      "explanation": "Client-side encryption encrypts before upload; server-side options decrypt inside the service on read."
+      "explanation": "Only client-side encryption keeps plaintext from reaching the storage layer."
     },
     {
       "stage": "check",
-      "question": "A database credential must rotate automatically. Which service fits best?",
+      "question": "A third-party model provider API key must rotate automatically. Which service fits best?",
       "options": [
-        "Parameter Store String",
-        "AWS Secrets Manager",
         "AWS Certificate Manager",
-        "A Lambda environment value"
+        "AWS Secrets Manager",
+        "A Lambda environment value",
+        "Parameter Store String"
       ],
       "correct": 1,
-      "explanation": "Secrets Manager stores secrets with managed rotation; the others either lack rotation or are not secret stores."
+      "explanation": "Secrets Manager stores secrets encrypted and supports managed rotation."
     },
     {
       "stage": "post",
-      "question": "Internal services need private TLS certificates that browsers do not trust publicly. What issues them?",
+      "question": "An internal embedding service needs private TLS certificates that browsers do not trust publicly. What issues them?",
       "options": [
+        "A public ACM certificate",
         "A KMS asymmetric key",
-        "An SSH key pair on disk",
         "AWS Private CA via ACM",
-        "A public ACM certificate"
+        "An SSH key pair on disk"
       ],
       "correct": 2,
-      "explanation": "AWS Private CA issues private certificates, which ACM can manage for integrated services."
+      "explanation": "AWS Private CA issues private certificates, managed through ACM."
     },
     {
       "stage": "post",
-      "question": "Emails appear in application log events. What reduces exposure without removing the logs?",
+      "question": "Users paste email addresses into questions, and they appear in prompt log events. What reduces exposure without removing the logs?",
       "options": [
         "A bucket policy that requires TLS for log export",
-        "A larger Lambda memory setting for the logger",
         "A longer log retention period on the log group",
+        "A larger Lambda memory setting for the logger",
         "A CloudWatch Logs data protection policy that masks them"
       ],
       "correct": 3,
-      "explanation": "Data protection policies detect and mask sensitive values, with unmasking limited to authorized principals."
+      "explanation": "Data protection policies detect and mask sensitive data in log events, with unmasking limited to permitted principals."
     }
   ]
 }

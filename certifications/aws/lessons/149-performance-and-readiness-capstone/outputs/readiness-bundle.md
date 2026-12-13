@@ -10,6 +10,8 @@
 |---|---|---|
 | | | |
 
+- Inference cost per month, on-demand tokens vs dedicated GPU, and the choice:
+- Token reductions (context trimming, answer cache, output cap):
 - Messaging changes (batching, long polling, filter policies):
 - Connection reuse or RDS Proxy:
 

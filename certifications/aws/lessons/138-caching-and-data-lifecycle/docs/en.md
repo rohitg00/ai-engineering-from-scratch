@@ -16,19 +16,19 @@
 
 ## Build the Decision
 
-A product page reads the same catalog item thousands of times a minute. A table of session records grows forever. An S3 bucket of logs keeps every object in the Standard storage class. Each is a data lifecycle decision: how long data stays hot, when it moves to cheaper storage, and when it is deleted.
+A RAG assistant answers the same popular question, "How do I reset my password?", thousands of times a day, and each answer costs a retrieval and a model call. Its conversation memory table grows forever, even though the privacy policy keeps turns for 30 days. Its S3 bucket of prompt and response logs keeps every object in the Standard storage class. Each is a data lifecycle decision: how long data stays hot, when it moves to cheaper storage, and when it is deleted.
 
 ### Cache-aside with a TTL
 
-In cache-aside (lazy loading), the application checks the cache first. On a miss it reads the database, stores the result with a time to live, and returns it. Stale data is bounded by the TTL. Write-through updates the cache whenever the database is written, which keeps the cache fresh but writes data that may never be read. The demo implements cache-aside with an explicit clock so tests can step past the TTL.
+In cache-aside (lazy loading), the application checks the cache first. On a miss it runs the expensive path, here retrieval plus a model call, stores the result with a time to live, and returns it. Stale data is bounded by the TTL. For an answer cache, the key should include everything that changes the answer: a hash of the normalized question, the prompt version, the model ID, and the index version, so a re-indexed manual or a new prompt does not serve old answers. Never share cached answers across tenants or users whose documents differ. Write-through updates the cache whenever the database is written, which keeps the cache fresh but writes data that may never be read. The demo implements cache-aside with an explicit clock so tests can step past the TTL.
 
 ### Pick the cache for the store
 
 | Situation | Cache |
 |---|---|
 | DynamoDB reads need microsecond latency with minimal code change | DynamoDB Accelerator (DAX) |
-| Any data store, shared sessions, leaderboards, or computed results | Amazon ElastiCache (Valkey, Redis OSS, or Memcached) |
-| Static assets or cacheable API responses for users worldwide | Amazon CloudFront |
+| Generated answers, embeddings of frequent queries, or shared sessions | Amazon ElastiCache (Valkey, Redis OSS, or Memcached) |
+| Static assets, such as the chat widget, or cacheable API responses for users worldwide | Amazon CloudFront |
 
 DAX is API-compatible with DynamoDB for reads, so it fits when the store is already DynamoDB. ElastiCache works with any backend, but your code manages keys and invalidation. CloudFront caches at edge locations by URL and headers you choose, and it can restrict S3 content with CloudFront signed URLs; lesson 139 covers the related S3 presigned URLs.
 
@@ -38,7 +38,7 @@ DynamoDB TTL deletes an item after the epoch-seconds timestamp in a chosen attri
 
 ### S3 Lifecycle
 
-An S3 Lifecycle configuration transitions objects between storage classes and expires them by age. A typical log bucket moves objects to S3 Standard-IA after 30 days, to S3 Glacier Flexible Retrieval after 90 days, and deletes them after 365. S3 requires objects to stay at least 30 days in Standard before a transition to Standard-IA. Read the [S3 Lifecycle guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html) for the full transition rules and minimum storage durations, because early deletion of some classes is still billed for the minimum period.
+An S3 Lifecycle configuration transitions objects between storage classes and expires them by age. A typical prompt and response log bucket moves objects to S3 Standard-IA after 30 days, when the evaluation team stops reading them daily, to S3 Glacier Flexible Retrieval after 90 days, and deletes them after 365. S3 requires objects to stay at least 30 days in Standard before a transition to Standard-IA. Read the [S3 Lifecycle guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html) for the full transition rules and minimum storage durations, because early deletion of some classes is still billed for the minimum period.
 
 ### Limits of the model
 
@@ -50,7 +50,7 @@ The fixture's cache is a dictionary, its clock is an integer, and its lifecycle 
 aws-138-caching-and-data-lifecycle
 ```
 
-Predict each outcome before you read it. For the expired session, name the read-side check that keeps it out of the response.
+Predict each outcome before you read it. For the expired conversation turn, name the read-side check that keeps it out of the model's context.
 
 ## Practice Lab
 
@@ -60,7 +60,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo reads one key three times across a TTL boundary, filters expired sessions, and applies a log lifecycle to four ages. Change the TTL to 5 seconds and count the misses. Then add a rule that expires objects at 180 days and rerun the lifecycle.
+The demo asks the same question three times across an answer cache TTL boundary, filters expired conversation turns, and applies the prompt log lifecycle to four ages. Change the TTL to 5 seconds and count the misses, which are the model calls you pay for. Then add a rule that expires objects at 180 days and rerun the lifecycle.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -81,13 +81,13 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run prints miss, hit, miss for the three reads, removes the expired session, and maps ages 10, 45, 120, and 400 to Standard, Standard-IA, Glacier Flexible Retrieval, and expired. The tests also reject a Standard-IA transition before 30 days.
+The default run prints miss, hit, miss for the three reads, removes the expired conversation turn, and maps ages 10, 45, 120, and 400 to Standard, Standard-IA, Glacier Flexible Retrieval, and expired. The tests also reject a Standard-IA transition before 30 days.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 
 ## Capstone Connection
 
-The capstone caches model summaries by a hash of the input text. Record the TTL, why stale summaries are acceptable for that long, and the TTL attribute on stored requests.
+The capstone caches answers by a hash of the normalized question, prompt version, model ID, and index version. Record the TTL, why a stale answer is acceptable for that long, and the TTL attribute on stored conversation turns.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

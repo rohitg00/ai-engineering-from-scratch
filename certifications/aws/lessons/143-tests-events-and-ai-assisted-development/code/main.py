@@ -39,26 +39,36 @@ def mutation_check(test, real, mutant):
 S3_PATHS = [("Records", 0, "s3", "bucket", "name"), ("Records", 0, "s3", "object", "key")]
 
 
-def discount(total):
-    return round(total * 0.9, 2) if total >= 100 else total
+CONTEXT_BUDGET_TOKENS = 3800
 
 
-def broken_discount(total):
-    return total
+def fit_context(tokens):
+    """Cap retrieved context so the prompt stays inside the model's window."""
+    return min(tokens, CONTEXT_BUDGET_TOKENS)
+
+
+def broken_fit_context(tokens):
+    return tokens
+
+
+def stub_model(prompt):
+    """Deterministic stand-in for a model call in unit tests."""
+    return {"answer": f"stub answer to {prompt[:24]!r}", "input_tokens": len(prompt.split())}
 
 
 def generated_test_a(fn):
-    return fn(200) == 180.0
+    return fn(6000) == 3800
 
 
 def generated_test_b(fn):
-    return fn(50) == 50
+    return fn(500) == 500
 
 
 if __name__ == "__main__":
-    good = {"Records": [{"s3": {"bucket": {"name": "uploads"}, "object": {"key": "a.png"}}}]}
-    partial = {"Records": [{"s3": {"bucket": {"name": "uploads"}}}]}
+    good = {"Records": [{"s3": {"bucket": {"name": "rag-manuals"}, "object": {"key": "manuals/router.pdf"}}}]}
+    partial = {"Records": [{"s3": {"bucket": {"name": "rag-manuals"}}}]}
     print(check_fixture(good, S3_PATHS), check_fixture(partial, S3_PATHS))
     for test in ({}, {"sam_local": True}, {"target_alias": "test"}, {"drives_public_interface": True}):
         print(classify(test))
-    print(mutation_check(generated_test_a, discount, broken_discount), mutation_check(generated_test_b, discount, broken_discount))
+    print(mutation_check(generated_test_a, fit_context, broken_fit_context), mutation_check(generated_test_b, fit_context, broken_fit_context))
+    print(stub_model("How do I reset the router to factory settings?"))

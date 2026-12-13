@@ -41,11 +41,11 @@ POOL = "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_example"
 
 
 if __name__ == "__main__":
-    base = {"iss": POOL, "token_use": "access", "client_id": "app-1", "exp": 1000, "scope": "orders/read"}
-    print(check_token(base, 500, POOL, "app-1", "orders/read"))
+    base = {"iss": POOL, "token_use": "access", "client_id": "app-1", "exp": 1000, "scope": "rag/ask"}
+    print(check_token(base, 500, POOL, "app-1", "rag/ask"))
     print(check_token(base, 1000, POOL, "app-1"))
     print(check_token(dict(base, client_id="app-2"), 500, POOL, "app-1"))
-    print(check_token(base, 500, POOL, "app-1", "orders/write"))
+    print(check_token(base, 500, POOL, "app-1", "rag/ingest"))
     for need in ("workload", "cross_account", "developer_cli", "browser_upload"):
         print(need, "->", credential_path(need))
     print(presigned_expiry(900, 3600), presigned_expiry(900, 300))

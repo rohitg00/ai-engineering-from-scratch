@@ -37,6 +37,10 @@ The guide lists job tasks the target candidate is not expected to perform. Desig
 
 This matters during practice. When a scenario tempts you toward a sweeping redesign, look for the smaller developer action that satisfies the stated requirement: a retry setting, a permission, an alias, a query, a log field. The exam guide also lists in-scope services, such as Lambda, API Gateway, DynamoDB, SQS, SNS, EventBridge, Step Functions, Kinesis, ECR, ECS, EKS, CodePipeline, CodeBuild, CodeDeploy, X-Ray, Amazon Bedrock, Amazon Bedrock AgentCore, and Kiro, and out-of-scope services such as Amazon SageMaker AI and Strands Agents.
 
+### Why the scenarios are AI workloads
+
+This route teaches every DVA-C03 objective through AI applications: a RAG support assistant, an embedding pipeline that indexes uploaded documents, and a model-serving container. Retries are taught on model throttling, idempotency on duplicate model charges, caching on generated answers, packaging on model weights, rolling updates on GPU capacity, metrics on token counts, and the capstone on inference cost. The objectives stay the developer objectives in the guide. Designing the RAG architecture, selecting the model, and engineering prompts remain out of scope; the lessons give you those decisions as fixed inputs and ask for the developer action around them.
+
 ### What changed from DVA-C02
 
 DVA-C03 adds AI-assisted development across every domain. Skill 1.1.9 covers using AI tools to generate, review, and optimize code. Skill 1.1.10 covers integrating managed AWS AI services. Task 2.3 is new and covers access to AI services, private connectivity, input and output filtering, agent tool authorization, session isolation, human approval, and sensitive content in logs. Testing, CI/CD, troubleshooting, and optimization each gained an AI-tool skill. Container image builds, ECR tagging, and ECS or EKS deployments are also named explicitly.

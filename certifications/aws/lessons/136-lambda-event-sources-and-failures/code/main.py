@@ -51,8 +51,8 @@ def partial_batch_response(results):
 
 
 if __name__ == "__main__":
-    print(failure_path("api_gateway", {}))
-    print(failure_path("s3", {"on_failure_destination": "failed-events-queue"}))
-    print(failure_path("sqs", {"max_receive_count": 5}))
-    print(failure_path("kinesis", {}))
-    print(partial_batch_response({"m1": True, "m2": False, "m3": True}))
+    print("chat answer:", failure_path("api_gateway", {}))
+    print("manual upload:", failure_path("s3", {"on_failure_destination": "unindexed-documents"}))
+    print("chunk queue:", failure_path("sqs", {"max_receive_count": 5}))
+    print("inference events:", failure_path("kinesis", {}))
+    print(partial_batch_response({"chunk-1": True, "chunk-2": False, "chunk-3": True}))

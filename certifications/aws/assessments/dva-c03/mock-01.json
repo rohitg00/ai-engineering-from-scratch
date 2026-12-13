@@ -12,11 +12,11 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "An order service must notify inventory, email, and analytics consumers. Each consumer may be offline for an hour and must process every order independently. Which design fits?",
+      "prompt": "A RAG service publishes an event for every generated answer. Grounding-score, feedback, and analytics consumers may each be offline for an hour and must process every answer independently. Which design fits?",
       "options": [
         "Invoke one Lambda function that calls each consumer in a fixed sequence",
-        "Send every order to one shared SQS queue that all three consumers poll",
-        "Call each consumer's HTTPS API synchronously from the order service",
+        "Send every answer to one shared SQS queue that all three consumers poll",
+        "Call each consumer's HTTPS API synchronously from the answer service",
         "Publish to an SNS topic that fans out to one SQS queue per consumer"
       ],
       "correct": [
@@ -33,17 +33,17 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "A payments queue must keep events for each customer in order while processing different customers in parallel, and must drop duplicate sends within five minutes. What should the producer use?",
+      "prompt": "A document-indexing queue must keep edits for each document in order while processing different documents in parallel, and must drop duplicate sends within five minutes. What should the producer use?",
       "options": [
-        "An SQS FIFO queue with the customer ID as the message group ID and a deduplication ID",
+        "An SQS FIFO queue with the document ID as the message group ID and a deduplication ID",
         "An SQS FIFO queue that puts every message into one shared message group ID",
-        "An SNS standard topic with a subscription filter policy keyed on the customer ID attribute",
+        "An SNS standard topic with a subscription filter policy keyed on the document ID attribute",
         "An SQS standard queue with long polling and a 20-second receive wait time"
       ],
       "correct": [
         0
       ],
-      "explanation": "FIFO queues order messages within a message group and deduplicate within a five-minute interval. One group per customer keeps per-customer order while other groups proceed in parallel; a single group serializes everything.",
+      "explanation": "FIFO queues order messages within a message group and deduplicate within a five-minute interval. One group per document keeps each document's edits in order while other groups proceed in parallel; a single group serializes everything.",
       "references": [
         "certifications/aws/lessons/131-decoupling-and-event-patterns"
       ]
@@ -53,12 +53,12 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "A client receives ThrottlingException errors from DynamoDB during short traffic bursts. Which client behavior is most appropriate?",
+      "prompt": "A client receives ThrottlingException errors from Amazon Bedrock Runtime during short traffic bursts. Which client behavior is most appropriate?",
       "options": [
         "Retry immediately in a tight loop until the request finally succeeds",
-        "Switch every read to strongly consistent mode to reduce throttling",
+        "Switch every call to a larger model so that throttling stops",
         "Retry with capped exponential backoff and jitter for a bounded number of attempts",
-        "Catch the exception, log it, and drop the request so that the table is protected from load"
+        "Catch the exception, log it, and drop the request so that the model quota is protected from load"
       ],
       "correct": [
         2
@@ -73,11 +73,11 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "A checkout client retries a charge request after a network timeout, and some customers are charged twice. How should the handler prevent this?",
+      "prompt": "A chat client retries an /ask request after a network timeout, and some answers are generated and billed twice. How should the handler prevent this?",
       "options": [
         "Lower the client timeout so the first request always finishes before any retry can be sent",
-        "Disable SDK retries for the charge call so every request is sent exactly once",
-        "Add a random delay before each charge so that duplicate requests rarely overlap",
+        "Disable SDK retries for the model call so every request is sent exactly once",
+        "Add a random delay before each model call so that duplicate requests rarely overlap",
         "Store an idempotency key with a conditional write and return the saved result on repeats"
       ],
       "correct": [
@@ -94,7 +94,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "A REST API in Amazon API Gateway invokes a Lambda function. Requests with a missing required body field should be rejected before the function runs. What should the developer configure?",
+      "prompt": "A REST API in Amazon API Gateway invokes a RAG answer function. Requests with a missing question field should be rejected before the function runs or any model is called. What should the developer configure?",
       "options": [
         "A request validator on the method with a JSON schema model for the body",
         "A usage plan with an API key that is required for each client request",
@@ -114,7 +114,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "multiple",
-      "prompt": "Which statements about Amazon Kinesis Data Streams in provisioned mode are true? (Choose two.)",
+      "prompt": "A team streams inference events, with model ID, token counts, and latency, into Amazon Kinesis Data Streams in provisioned mode. Which statements are true? (Choose two.)",
       "options": [
         "Records across all shards are delivered in one global order of their arrival",
         "Records with the same partition key go to the same shard and stay ordered there",
@@ -135,7 +135,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for applications that are hosted on AWS",
       "type": "single",
-      "prompt": "One API Gateway REST API must send its test stage to a Lambda alias named test and its prod stage to an alias named prod. How should the developer configure this with one API definition?",
+      "prompt": "One API Gateway REST API for a RAG assistant must send its test stage to a Lambda alias named test, which uses an experimental prompt, and its prod stage to an alias named prod. How should the developer configure this with one API definition?",
       "options": [
         "Reference a stage variable for the alias name in the Lambda integration ARN",
         "Set an API Gateway environment variable that the integration reads",
@@ -156,7 +156,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "single",
-      "prompt": "A Lambda function runs in private VPC subnets and must reach Amazon S3 and DynamoDB without any internet path. What should the developer add?",
+      "prompt": "An embedding function runs in private VPC subnets and must reach Amazon S3 for source documents and DynamoDB for chunk metadata without any internet path. What should the developer add?",
       "options": [
         "A route from the private subnets to an internet gateway attached to the VPC",
         "Gateway VPC endpoints for S3 and DynamoDB with routes in the subnet route tables",
@@ -176,7 +176,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "single",
-      "prompt": "An SQS queue triggers a Lambda function whose timeout is 120 seconds. The queue's visibility timeout is 60 seconds, and some messages are processed twice. What is the best fix?",
+      "prompt": "An SQS queue of document chunks triggers an embedding function whose timeout is 120 seconds. The queue's visibility timeout is 60 seconds, and some chunks are embedded twice. What is the best fix?",
       "options": [
         "Raise the batch size so that each message is returned to the queue less",
         "Raise the visibility timeout to at least six times the function timeout",
@@ -197,7 +197,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "single",
-      "prompt": "A Lambda function processes SQS messages in batches of 10. When one message fails, all 10 return to the queue and are processed again. What should the developer do?",
+      "prompt": "An embedding function processes SQS chunk messages in batches of 10. When one chunk fails, all 10 return to the queue and are embedded again, paying for nine model calls twice. What should the developer do?",
       "options": [
         "Enable ReportBatchItemFailures and return the failed message IDs in batchItemFailures",
         "Increase the maximum receive count on the redrive policy for the queue",
@@ -217,7 +217,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "single",
-      "prompt": "S3 events invoke a Lambda function asynchronously. After Lambda's retries are exhausted, the team needs the original event plus the error details in one place. What should they configure?",
+      "prompt": "S3 uploads of manuals invoke an indexing function asynchronously. After Lambda's retries are exhausted, the team needs the original event plus the error details in one place. What should they configure?",
       "options": [
         "A longer function timeout so that every retry has more time to finish",
         "Reserved concurrency so failed events are kept until capacity returns",
@@ -237,7 +237,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "multiple",
-      "prompt": "A function's environment variables exceed the 4 KB limit and include a database password. Which changes should the developer make? (Choose two.)",
+      "prompt": "An answer function's environment variables exceed the 4 KB limit because they hold long prompt templates, and they include a vector store password. Which changes should the developer make? (Choose two.)",
       "options": [
         "Move the larger, non-secret settings into Parameter Store or AWS AppConfig",
         "Store the password in Secrets Manager and read it once during initialization",
@@ -260,7 +260,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "single",
-      "prompt": "A Lambda function's dependencies, including native libraries, total 400 MB unzipped. How should the developer package it?",
+      "prompt": "A Lambda function bundles a small local reranker model. Its inference runtime, weights, and native libraries total 400 MB unzipped. How should the developer package it?",
       "options": [
         "Compress the libraries inside the .zip file so the upload is under 50 MB",
         "Build a container image, push it to Amazon ECR, and deploy the function from it",
@@ -280,7 +280,7 @@
       "domain": "development-with-aws-services",
       "objective": "Develop code for AWS Lambda",
       "type": "single",
-      "prompt": "A Lambda function reads a Kinesis stream. One malformed record makes every invocation fail, and the shard stops making progress. Which configuration addresses this?",
+      "prompt": "A Lambda function reads inference events from a Kinesis stream to update token-spend dashboards. One malformed record makes every invocation fail, and the shard stops making progress. Which configuration addresses this?",
       "options": [
         "Bisect failing batches, cap retry attempts or record age, and add an on-failure destination",
         "Add more shards to the stream so that other shards can carry the stalled traffic",
@@ -300,17 +300,17 @@
       "domain": "development-with-aws-services",
       "objective": "Use data stores during application development",
       "type": "single",
-      "prompt": "An application must list all orders for one customer, newest first. Which DynamoDB design supports this efficiently?",
+      "prompt": "A chat application must list all turns of one conversation, newest first, to build the model's context. Which DynamoDB design supports this efficiently?",
       "options": [
-        "Partition key customerId only, with sorting done by the client after Scan",
-        "Partition key orderDate, read with Query and filter results on customerId",
-        "Partition key customerId, sort key orderDate, read with Query in descending order",
-        "Partition key orderId, read with a parallel Scan and a filter expression on customerId"
+        "Partition key conversationId only, with sorting done by the client after Scan",
+        "Partition key turnAt, read with Query and filter results on conversationId",
+        "Partition key conversationId, sort key turnAt, read with Query in descending order",
+        "Partition key turnId, read with a parallel Scan and a filter expression on conversationId"
       ],
       "correct": [
         2
       ],
-      "explanation": "A Query on the partition key returns items sorted by the sort key, and ScanIndexForward=false reverses the order. Scans read the whole table, and keying on date scatters one customer's orders.",
+      "explanation": "A Query on the partition key returns items sorted by the sort key, and ScanIndexForward=false reverses the order. Scans read the whole table, and keying on time scatters one conversation's turns across partitions.",
       "references": [
         "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns"
       ]
@@ -320,9 +320,9 @@
       "domain": "development-with-aws-services",
       "objective": "Use data stores during application development",
       "type": "single",
-      "prompt": "A table uses orderId as its partition key. The support team now needs to look up orders by customer email, which is not part of any key. What should the developer add?",
+      "prompt": "A conversations table uses conversationId as its partition key. Support now needs to look up conversations by the user's email, which is not part of any key. What should the developer add?",
       "options": [
-        "A second table that copies every order, rewritten by a nightly job",
+        "A second table that copies every conversation, rewritten by a nightly job",
         "A local secondary index with the email attribute as its new sort key",
         "A Scan with a filter expression that matches the email attribute",
         "A global secondary index with the email attribute as its partition key"
@@ -340,7 +340,7 @@
       "domain": "development-with-aws-services",
       "objective": "Use data stores during application development",
       "type": "single",
-      "prompt": "Items are 6 KB. The application needs 100 strongly consistent reads per second. How many read capacity units are required?",
+      "prompt": "Conversation history items are 6 KB. The answer function needs 100 strongly consistent reads per second. How many read capacity units are required?",
       "options": [
         "300",
         "100",
@@ -360,11 +360,11 @@
       "domain": "development-with-aws-services",
       "objective": "Use data stores during application development",
       "type": "single",
-      "prompt": "Two workers update the same DynamoDB item, and one worker's change is silently overwritten. How can the developer prevent lost updates?",
+      "prompt": "Two admin tools update the same prompt-template item in DynamoDB, and one tool's change is silently overwritten. How can the developer prevent lost updates?",
       "options": [
-        "Add a global secondary index on the attribute that both workers update",
+        "Add a global secondary index on the attribute that both tools update",
         "Raise the table's write capacity so the two updates no longer overlap",
-        "Switch both workers to strongly consistent reads immediately before they write the item",
+        "Switch both tools to strongly consistent reads immediately before they write the item",
         "Write with a condition on a version attribute and retry after a conditional failure"
       ],
       "correct": [
@@ -380,7 +380,7 @@
       "domain": "development-with-aws-services",
       "objective": "Use data stores during application development",
       "type": "single",
-      "prompt": "A read-heavy DynamoDB workload needs microsecond read latency for repeated eventually consistent reads, with minimal changes to the data access code. Which service fits?",
+      "prompt": "A RAG application repeatedly reads the same conversation history items from DynamoDB and needs microsecond read latency for these eventually consistent reads, with minimal changes to the data access code. Which service fits?",
       "options": [
         "DynamoDB Accelerator (DAX) in front of the table",
         "An S3 export of the table that the readers query",
@@ -400,9 +400,9 @@
       "domain": "development-with-aws-services",
       "objective": "Use data stores during application development",
       "type": "multiple",
-      "prompt": "Session items should be removed automatically 24 hours after creation without the application spending write capacity on deletes. Which actions should the developer take? (Choose two.)",
+      "prompt": "Chat turns that may contain personal data should be removed automatically 24 hours after creation without the application spending write capacity on deletes. Which actions should the developer take? (Choose two.)",
       "options": [
-        "Run a Lambda function every minute that scans and deletes old sessions",
+        "Run a Lambda function every minute that scans and deletes old chat turns",
         "Filter out expired items in reads, because TTL deletion is not immediate",
         "Apply an S3 lifecycle rule to the table that expires items after a day",
         "Enable TTL on an attribute that holds the expiry time in epoch seconds"
@@ -421,7 +421,7 @@
       "domain": "security",
       "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
       "type": "single",
-      "prompt": "Mobile users sign in with an Amazon Cognito user pool. API Gateway must accept only valid user pool tokens without custom authorizer code. What should the developer configure?",
+      "prompt": "Users of a RAG assistant sign in with an Amazon Cognito user pool. API Gateway must accept only valid user pool tokens on the /ask method without custom authorizer code. What should the developer configure?",
       "options": [
         "A Cognito user pool authorizer on the REST API methods",
         "A resource policy that allows requests from known IP ranges",
@@ -442,7 +442,7 @@
       "domain": "security",
       "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
       "type": "single",
-      "prompt": "Signed-in mobile users must upload files directly to their own S3 prefix with temporary AWS credentials. Which approach fits?",
+      "prompt": "Signed-in knowledge admins must upload manuals for indexing directly to their own S3 prefix with temporary AWS credentials. Which approach fits?",
       "options": [
         "Make the bucket publicly writable and rename uploaded objects in a Lambda job",
         "Exchange the user pool token at an identity pool for credentials scoped to a role",
@@ -463,7 +463,7 @@
       "domain": "security",
       "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
       "type": "single",
-      "prompt": "A Lambda function must read items from one DynamoDB table. How should it get permissions?",
+      "prompt": "An answer function must read conversation items from one DynamoDB table. How should it get permissions?",
       "options": [
         "Store an IAM user's access keys in environment variables for the SDK",
         "Attach an execution role with read actions allowed only on that table's ARN",
@@ -484,7 +484,7 @@
       "domain": "security",
       "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
       "type": "single",
-      "prompt": "An application in account A must send messages to an SQS queue in account B. Which approach uses temporary credentials?",
+      "prompt": "A document-ingestion application in account A must send chunk messages to an SQS queue in account B. Which approach uses temporary credentials?",
       "options": [
         "An IAM user created in account B whose access keys are copied into account A",
         "A role in account B that trusts account A's role, assumed through STS AssumeRole",
@@ -506,7 +506,7 @@
       "domain": "security",
       "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
       "type": "single",
-      "prompt": "A Lambda function generates presigned S3 URLs that should be valid for seven days, but they stop working after a few hours. What is the likely cause?",
+      "prompt": "A function generates presigned S3 URLs, valid for seven days, for the source documents an answer cites, but they stop working after a few hours. What is the likely cause?",
       "options": [
         "Each presigned URL is limited to a single download and then disabled",
         "The bucket's default encryption setting invalidates the URL signatures",
@@ -526,7 +526,7 @@
       "domain": "security",
       "objective": "Implement authentication and authorization mechanisms for applications and AWS services",
       "type": "multiple",
-      "prompt": "A custom Lambda authorizer validates access tokens issued by a Cognito user pool. Which checks should it perform? (Choose two.)",
+      "prompt": "A custom Lambda authorizer on a RAG API validates access tokens issued by a Cognito user pool. Which checks should it perform? (Choose two.)",
       "options": [
         "Accept any token whose payload decodes, since HTTPS protected it in transit",
         "Skip expiry checks to save time, because Cognito revokes stale tokens itself",
@@ -547,7 +547,7 @@
       "domain": "security",
       "objective": "Implement encryption and manage sensitive data by using AWS services",
       "type": "single",
-      "prompt": "An application must encrypt 2 MB files with an AWS KMS key. What should it do?",
+      "prompt": "An indexing pipeline must encrypt 2 MB policy documents with an AWS KMS key before storing them. What should it do?",
       "options": [
         "Call GenerateDataKey, encrypt locally, and store the encrypted data key with the file",
         "Call the KMS Encrypt operation directly on each 2 MB file and store the returned ciphertext blob",
@@ -567,7 +567,7 @@
       "domain": "security",
       "objective": "Implement encryption and manage sensitive data by using AWS services",
       "type": "single",
-      "prompt": "Database credentials must rotate automatically on a schedule without a code change. Where should they be stored?",
+      "prompt": "Vector store credentials must rotate automatically on a schedule without a code change. Where should they be stored?",
       "options": [
         "AWS Secrets Manager with rotation enabled for the secret",
         "An encrypted environment variable set on each Lambda function",
@@ -587,7 +587,7 @@
       "domain": "security",
       "objective": "Implement encryption and manage sensitive data by using AWS services",
       "type": "single",
-      "prompt": "Application logs in CloudWatch contain customer email addresses. What should the developer do first?",
+      "prompt": "Prompt logs in CloudWatch contain customer email addresses that users typed into their questions. What should the developer do first?",
       "options": [
         "Increase the log group retention so that the records can be audited later",
         "Export the logs to S3 every night and delete the original log streams",
@@ -608,7 +608,7 @@
       "domain": "security",
       "objective": "Implement encryption and manage sensitive data by using AWS services",
       "type": "single",
-      "prompt": "A regulation requires that AWS never receive the plaintext of customer documents stored in S3. Which approach meets this?",
+      "prompt": "A regulation requires that AWS never receive the plaintext of the customer documents a RAG pipeline stores in S3 for indexing. Which approach meets this?",
       "options": [
         "Server-side encryption with AWS KMS keys (SSE-KMS) and a key policy",
         "Server-side encryption with Amazon S3 managed keys (SSE-S3) by default",
@@ -628,7 +628,7 @@
       "domain": "security",
       "objective": "Implement encryption and manage sensitive data by using AWS services",
       "type": "single",
-      "prompt": "An API needs a public TLS certificate for its custom domain name in API Gateway. Which service should issue and renew it?",
+      "prompt": "A RAG assistant's API needs a public TLS certificate for its custom domain name in API Gateway. Which service should issue and renew it?",
       "options": [
         "AWS Certificate Manager (ACM)",
         "AWS Key Management Service (KMS)",
@@ -773,7 +773,7 @@
       "domain": "testing-and-deployment",
       "objective": "Prepare application artifacts to be deployed to AWS",
       "type": "single",
-      "prompt": "A team wants the same tested build to reach production, while database names and feature flags differ per environment. Which approach fits?",
+      "prompt": "A team wants the same tested build of a RAG answer function to reach production, while model IDs and feature flags differ per environment. Which approach fits?",
       "options": [
         "Edit the configuration file inside the production package after the tests pass",
         "Build one immutable artifact and resolve per-environment settings at deploy or runtime",
@@ -793,7 +793,7 @@
       "domain": "testing-and-deployment",
       "objective": "Prepare application artifacts to be deployed to AWS",
       "type": "single",
-      "prompt": "An ECS task must pull its image from Amazon ECR and send logs to CloudWatch, and the application inside reads objects from S3. How should permissions be split?",
+      "prompt": "A model-serving ECS task must pull its image from Amazon ECR and send logs to CloudWatch, and the inference server inside reads model weights from S3. How should permissions be split?",
       "options": [
         "The task role covers image pulls and logs; the execution role covers S3 access",
         "The execution role covers image pulls and logs; the task role covers S3 access",
@@ -813,7 +813,7 @@
       "domain": "testing-and-deployment",
       "objective": "Prepare application artifacts to be deployed to AWS",
       "type": "single",
-      "prompt": "Deployments must always run exactly the image that passed testing, even if someone pushes a new image with the same tag. What should the developer do?",
+      "prompt": "Deployments must always run exactly the model-serving image whose answers passed evaluation, even if someone pushes a new image with the same tag. What should the developer do?",
       "options": [
         "Use the latest tag in the task definition so that deployments stay up to date",
         "Add a lifecycle policy that deletes untagged images older than seven days",
@@ -833,7 +833,7 @@
       "domain": "testing-and-deployment",
       "objective": "Prepare application artifacts to be deployed to AWS",
       "type": "single",
-      "prompt": "Several teams need to share private Python packages and cache approved public packages for their builds. Which service fits?",
+      "prompt": "Several teams building AI services need to share private Python packages, such as an internal embedding client, and cache approved public packages for their builds. Which service fits?",
       "options": [
         "Amazon ECR public",
         "AWS CodeArtifact",
@@ -853,7 +853,7 @@
       "domain": "testing-and-deployment",
       "objective": "Implement and automate application testing in AWS environments",
       "type": "single",
-      "prompt": "A developer wants to run a Lambda handler locally with the same event shape that API Gateway sends. Which approach fits?",
+      "prompt": "A developer wants to run a RAG answer handler locally with the same event shape that API Gateway sends for /ask. Which approach fits?",
       "options": [
         "Invoke the handler with an empty dictionary so that the test stays simple",
         "Generate a sample API Gateway event and run sam local invoke with that event file",
@@ -894,7 +894,7 @@
       "domain": "testing-and-deployment",
       "objective": "Implement and automate application testing in AWS environments",
       "type": "single",
-      "prompt": "A team needs to run integration tests against a deployed API without touching production traffic or data. Which approach fits?",
+      "prompt": "A team needs to run integration tests, including real model calls, against a deployed RAG API without touching production traffic or data. Which approach fits?",
       "options": [
         "Point the tests at production but roll back any data they create",
         "Mock every AWS service inside the test process and report the results as deployed integration tests",
@@ -915,7 +915,7 @@
       "domain": "testing-and-deployment",
       "objective": "Implement and automate application testing in AWS environments",
       "type": "multiple",
-      "prompt": "A Lambda handler writes to DynamoDB. Which practices make its unit tests reliable? (Choose two.)",
+      "prompt": "A Lambda handler builds a prompt, calls a model, and writes the answer to DynamoDB. Which practices make its unit tests reliable? (Choose two.)",
       "options": [
         "Sleep for a few seconds in each test so DynamoDB has time to become consistent",
         "Use stored event fixtures and check that they contain the required fields",
@@ -937,7 +937,7 @@
       "domain": "testing-and-deployment",
       "objective": "Implement and automate application testing in AWS environments",
       "type": "single",
-      "prompt": "A test calls the handler function in-process with a fake data store and a stored event file. No AWS endpoint is used. What kind of test is this?",
+      "prompt": "A test calls the answer handler in-process with a stub model, a fake data store, and a stored event file. No AWS endpoint is used. What kind of test is this?",
       "options": [
         "An end-to-end test",
         "A unit test",
@@ -957,7 +957,7 @@
       "domain": "testing-and-deployment",
       "objective": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services",
       "type": "single",
-      "prompt": "A Lambda alias should shift 10 percent of traffic to a new version, then the rest after 10 minutes if no alarm fires. Which CodeDeploy configuration matches?",
+      "prompt": "A Lambda alias for an answer function that is moving to a new model should shift 10 percent of traffic to the new version, then the rest after 10 minutes if no alarm fires. Which CodeDeploy configuration matches?",
       "options": [
         "CodeDeployDefault.LambdaAllAtOnce",
         "CodeDeployDefault.LambdaLinear10PercentEvery10Minutes",
@@ -977,7 +977,7 @@
       "domain": "testing-and-deployment",
       "objective": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services",
       "type": "single",
-      "prompt": "During a Lambda deployment through CodeDeploy, the team wants traffic to return to the old version automatically if errors rise. What should they configure?",
+      "prompt": "During a Lambda deployment of a new prompt version through CodeDeploy, the team wants traffic to return to the old version automatically if errors or latency rise. What should they configure?",
       "options": [
         "A longer function timeout so that slow errors have time to recover",
         "A manual approval action in the pipeline after the deploy stage completes",
@@ -997,7 +997,7 @@
       "domain": "testing-and-deployment",
       "objective": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services",
       "type": "single",
-      "prompt": "A CloudFormation change set for production shows Replacement: True on a DynamoDB table. What should happen next?",
+      "prompt": "A CloudFormation change set for the production RAG stack shows Replacement: True on the DynamoDB table that holds conversations. What should happen next?",
       "options": [
         "Run the change set in another Region first, because Regions share the table",
         "Execute the change set, because CloudFormation copies table data during replacement",
@@ -1037,7 +1037,7 @@
       "domain": "testing-and-deployment",
       "objective": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services",
       "type": "single",
-      "prompt": "An ECS service needs a new task set to receive test traffic on a separate listener before production traffic shifts over. Which deployment approach fits?",
+      "prompt": "An ECS service that serves a reranker model needs a new task set to receive test traffic on a separate listener before production traffic shifts over. Which deployment approach fits?",
       "options": [
         "A CodeDeploy blue/green deployment for the ECS service",
         "An ECS rolling update with minimum healthy percent of 100",
@@ -1058,7 +1058,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Assist in a root cause analysis",
       "type": "single",
-      "prompt": "A developer needs the most frequent error messages from a Lambda function's logs over the last hour. What is the fastest approach?",
+      "prompt": "A developer needs the most frequent error messages, such as model throttles, from an answer function's logs over the last hour. What is the fastest approach?",
       "options": [
         "Add print statements, redeploy, and watch the live tail of the log group",
         "Download every log stream and search the files with a local text editor",
@@ -1078,7 +1078,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Assist in a root cause analysis",
       "type": "single",
-      "prompt": "API latency rose, and the function calls DynamoDB, an external HTTP API, and S3. How can the developer find which call is slow?",
+      "prompt": "Latency on the /ask API rose, and the answer function calls DynamoDB, Amazon Bedrock, and S3. How can the developer find which call is slow?",
       "options": [
         "Check the API Gateway access log for the HTTP status of each request",
         "Read the function's average duration metric for the last few days",
@@ -1119,7 +1119,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Assist in a root cause analysis",
       "type": "single",
-      "prompt": "An API Gateway Lambda proxy integration returns 502 Bad Gateway, but the function's logs show no errors. What is the likely cause?",
+      "prompt": "An API Gateway Lambda proxy integration for /ask returns 502 Bad Gateway, but the function's logs show the model answered without errors. What is the likely cause?",
       "options": [
         "The Cognito token expired before the request reached the function",
         "The client sent too many requests and hit the stage throttling limit for the deployed API",
@@ -1160,7 +1160,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Apply logging, monitoring, and observability best practices",
       "type": "single",
-      "prompt": "A Lambda function must publish a custom latency metric without making a PutMetricData call on each invocation. What should it use?",
+      "prompt": "An answer function must publish custom token-count metrics without making a PutMetricData call on each invocation. What should it use?",
       "options": [
         "A CloudWatch dashboard widget that reads the function logs",
         "An SNS message for each invocation sent to a metrics topic",
@@ -1180,7 +1180,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Apply logging, monitoring, and observability best practices",
       "type": "single",
-      "prompt": "An error-rate alarm fires on single short spikes and then clears, paging the team many times. What change reduces noise while still catching real problems?",
+      "prompt": "A model error-rate alarm fires on single short spikes and then clears, paging the team many times. What change reduces noise while still catching real problems?",
       "options": [
         "Change the period to one day so spikes are averaged away",
         "Raise the threshold so far that one spike can never cross it",
@@ -1200,7 +1200,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Apply logging, monitoring, and observability best practices",
       "type": "single",
-      "prompt": "The team needs to filter X-Ray traces by customer tier. How should the tier be recorded?",
+      "prompt": "The team needs to filter X-Ray traces by the model ID that served each request. How should the model ID be recorded?",
       "options": [
         "As an annotation on the segment",
         "As a tag on the Lambda function",
@@ -1220,7 +1220,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Apply logging, monitoring, and observability best practices",
       "type": "multiple",
-      "prompt": "Which practices make Lambda logs easier to search and safer to keep? (Choose two.)",
+      "prompt": "Which practices make an answer function's logs easier to search and safer to keep? (Choose two.)",
       "options": [
         "Write JSON log lines that include the request ID and a correlation ID",
         "Use free-text messages only, so that each developer picks the wording",
@@ -1241,9 +1241,9 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Apply logging, monitoring, and observability best practices",
       "type": "single",
-      "prompt": "A container's process is healthy, but its database is temporarily unreachable. What should its health checks report?",
+      "prompt": "A model-serving container's process is healthy, but its vector store is temporarily unreachable. What should its health checks report?",
       "options": [
-        "Liveness fails so the orchestrator restarts the container straight away until the database returns",
+        "Liveness fails so the orchestrator restarts the container straight away until the vector store returns",
         "Both checks fail, so the container is replaced and also loses traffic",
         "Both checks pass, because the process itself is still running correctly",
         "Readiness fails so traffic stops, while liveness passes so it is not restarted"
@@ -1261,7 +1261,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Optimize applications by using AWS services and features",
       "type": "single",
-      "prompt": "A Lambda-backed API receives 200 requests per second, and each invocation takes 0.5 seconds on average. About how many concurrent executions does it need?",
+      "prompt": "A Lambda-backed RAG API receives 200 questions per second, and each invocation takes 0.5 seconds on average. About how many concurrent executions does it need?",
       "options": [
         "100",
         "400",
@@ -1282,7 +1282,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Optimize applications by using AWS services and features",
       "type": "single",
-      "prompt": "A latency-sensitive API has steady, predictable traffic, and cold starts break its latency target. What should the developer configure?",
+      "prompt": "A latency-sensitive /ask API has steady, predictable traffic, and cold starts break its latency target. What should the developer configure?",
       "options": [
         "A larger deployment package with more dependencies preloaded",
         "A shorter function timeout so that cold starts end sooner",
@@ -1302,7 +1302,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Optimize applications by using AWS services and features",
       "type": "single",
-      "prompt": "A Lambda function opens a new database connection on every invocation, and the RDS instance runs out of connections under load. Which fix fits?",
+      "prompt": "An answer function opens a new connection to an Aurora PostgreSQL vector store on every invocation, and the database runs out of connections under load. Which fix fits?",
       "options": [
         "Raise the function timeout so that connections have time to close cleanly",
         "Create the connection outside the handler and route it through RDS Proxy",
@@ -1322,7 +1322,7 @@
       "domain": "troubleshooting-and-optimization",
       "objective": "Optimize applications by using AWS services and features",
       "type": "single",
-      "prompt": "Measured durations: 256 MB 2,000 ms; 512 MB 800 ms; 1,024 MB 300 ms; 2,048 MB 160 ms. The latency target is 400 ms. Which setting gives the lowest GB-seconds that meets the target?",
+      "prompt": "An embedding function's measured durations: 256 MB 2,000 ms; 512 MB 800 ms; 1,024 MB 300 ms; 2,048 MB 160 ms. The latency target is 400 ms. Which setting gives the lowest GB-seconds that meets the target?",
       "options": [
         "1,024 MB",
         "2,048 MB",

@@ -48,16 +48,16 @@ def conditional_put(store, key, item, expected_version):
     return "written"
 
 
-ORDERS = {"pk": "customerId", "sk": "orderDate", "gsis": {"status-index": ("status", "orderDate")}}
+CONVERSATIONS = {"pk": "conversationId", "sk": "turnAt", "gsis": {"feedback-index": ("feedback", "turnAt")}}
 
 
 if __name__ == "__main__":
     for pattern in ({}, {"joins": True}, {"large_objects": True}, {"sub_millisecond_cache": True}):
         print(choose_store(pattern))
-    print(plan_read(ORDERS, {"customerId", "orderDate"}))
-    print(plan_read(ORDERS, {"customerId"}))
-    print(plan_read(ORDERS, {"status"}))
+    print(plan_read(CONVERSATIONS, {"conversationId", "turnAt"}))
+    print(plan_read(CONVERSATIONS, {"conversationId"}))
+    print(plan_read(CONVERSATIONS, {"feedback"}))
     print(read_capacity_units(6, 2, consistent=True))
-    store = {"o-1": {"status": "PENDING", "version": 3}}
-    print(conditional_put(store, "o-1", {"status": "SHIPPED"}, 3))
-    print(conditional_put(store, "o-1", {"status": "CANCELLED"}, 3))
+    prompts = {"support-answer": {"stage": "DRAFT", "version": 3}}
+    print(conditional_put(prompts, "support-answer", {"stage": "APPROVED"}, 3))
+    print(conditional_put(prompts, "support-answer", {"stage": "RETIRED"}, 3))

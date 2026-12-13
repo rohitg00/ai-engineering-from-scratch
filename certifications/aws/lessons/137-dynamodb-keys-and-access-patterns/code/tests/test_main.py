@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import ORDERS, choose_store, conditional_put, plan_read, read_capacity_units
+from main import CONVERSATIONS, choose_store, conditional_put, plan_read, read_capacity_units
 
 
 class LessonTests(unittest.TestCase):
@@ -12,20 +12,20 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(choose_store({}), "Amazon DynamoDB")
 
     def test_get_and_query(self):
-        self.assertEqual(plan_read(ORDERS, {"customerId", "orderDate"}), "GetItem")
-        self.assertEqual(plan_read(ORDERS, {"customerId"}), "Query table")
+        self.assertEqual(plan_read(CONVERSATIONS, {"conversationId", "turnAt"}), "GetItem")
+        self.assertEqual(plan_read(CONVERSATIONS, {"conversationId"}), "Query table")
 
     def test_gsi_consistency(self):
-        self.assertEqual(plan_read(ORDERS, {"status"}), "Query GSI status-index")
-        self.assertTrue(plan_read(ORDERS, {"status"}, consistent=True).startswith("error"))
+        self.assertEqual(plan_read(CONVERSATIONS, {"feedback"}), "Query GSI feedback-index")
+        self.assertTrue(plan_read(CONVERSATIONS, {"feedback"}, consistent=True).startswith("error"))
 
     def test_lsi_query(self):
-        table = dict(ORDERS, pk="customerId", lsis={"total-index": ("customerId", "total")})
-        self.assertEqual(plan_read(table, {"customerId", "total"}, consistent=True), "Query LSI total-index")
-        self.assertEqual(plan_read(table, {"customerId"}), "Query table")
+        table = dict(CONVERSATIONS, pk="conversationId", lsis={"tokens-index": ("conversationId", "tokenCount")})
+        self.assertEqual(plan_read(table, {"conversationId", "tokenCount"}, consistent=True), "Query LSI tokens-index")
+        self.assertEqual(plan_read(table, {"conversationId"}), "Query table")
 
     def test_scan_fallback(self):
-        self.assertTrue(plan_read(ORDERS, {"total"}).startswith("Scan"))
+        self.assertTrue(plan_read(CONVERSATIONS, {"tokenCount"}).startswith("Scan"))
 
     def test_capacity(self):
         self.assertEqual(read_capacity_units(6, 2, True), 4)

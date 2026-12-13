@@ -38,11 +38,11 @@ def mock_integration(status, body):
 
 
 API = {
-    "function": "orders",
+    "function": "rag-ask",
     "authorizer": "cognito",
     "valid_tokens": {"token-a"},
-    "required": ["orderId", "quantity"],
-    "mapping": {"orderId": "id"},
+    "required": ["conversationId", "question"],
+    "mapping": {"question": "prompt"},
     "stages": {
         "prod": {"rate_limit": 10, "variables": {"alias": "live"}},
         "dev": {"rate_limit": 2, "variables": {"alias": "dev"}},
@@ -51,8 +51,8 @@ API = {
 
 
 if __name__ == "__main__":
-    valid = {"orderId": "o-1", "quantity": 2}
+    valid = {"conversationId": "c-1", "question": "Which plans include SSO?"}
     print(handle({"stage": "prod", "token": "token-a", "rate": 1, "body": valid}, API))
     print(handle({"stage": "prod", "rate": 1, "body": valid}, API))
     print(handle({"stage": "prod", "token": "token-z", "rate": 1, "body": valid}, API))
-    print(handle({"stage": "prod", "token": "token-a", "rate": 1, "body": {"orderId": "o-1"}}, API))
+    print(handle({"stage": "prod", "token": "token-a", "rate": 1, "body": {"conversationId": "c-1"}}, API))

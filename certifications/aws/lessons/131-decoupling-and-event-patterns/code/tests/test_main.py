@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import choose_integration, waited_dependencies
+from main import CHAT_PATH, RAG_ASSISTANT, choose_integration, waited_dependencies
 
 
 class LessonTests(unittest.TestCase):
@@ -38,6 +38,12 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(choose_integration(need), "SNS FIFO topic with SQS FIFO subscriptions")
         self.assertEqual(choose_integration({}), "SQS standard queue")
         self.assertEqual(choose_integration({"strict_order": True}), "SQS FIFO queue")
+
+    def test_rag_assistant_fixture(self):
+        chosen = {name: choose_integration(need) for name, need in RAG_ASSISTANT.items()}
+        self.assertEqual(chosen["chat answer"], "synchronous API")
+        self.assertEqual(chosen["parse, chunk, embed, index"], "AWS Step Functions")
+        self.assertEqual(waited_dependencies([mode for _, mode in CHAT_PATH]), 3)
 
 
 if __name__ == "__main__":

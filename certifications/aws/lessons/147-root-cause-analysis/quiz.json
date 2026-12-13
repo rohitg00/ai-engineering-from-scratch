@@ -5,31 +5,31 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "A stack update shows five failed events. Which one is most likely the root cause?",
+      "question": "An update to the RAG stack shows five failed events. Which one is most likely the root cause?",
       "options": [
-        "The event on the stack resource itself",
         "The last event in the rollback list",
+        "The event on the stack resource itself",
         "The earliest failure that is not a cancellation",
         "Any event whose reason mentions IAM"
       ],
       "correct": 2,
-      "explanation": "Later failures are usually cancellations or rollbacks triggered by the first real failure."
+      "explanation": "Later failures are usually cancellations caused by the first real failure, so read the earliest non-cancelled one."
     },
     {
       "stage": "check",
-      "question": "How does X-Ray classify an HTTP 503 response from a downstream call?",
+      "question": "How does X-Ray classify an HTTP 503 response from a downstream model endpoint?",
       "options": [
-        "As a success",
+        "As an error",
         "As a throttle",
         "As a fault",
-        "As an error"
+        "As a success"
       ],
       "correct": 2,
-      "explanation": "X-Ray marks 5xx responses as faults, 4xx as errors, and 429 as throttles."
+      "explanation": "X-Ray records 5xx responses as faults, 4xx as errors, and 429 as throttles."
     },
     {
       "stage": "check",
-      "question": "Which Logs Insights clause groups error counts by type?",
+      "question": "Which Logs Insights clause groups the answer function's error counts by type?",
       "options": [
         "sort @timestamp desc",
         "stats count(*) by errorType",
@@ -37,23 +37,23 @@
         "parse @message by errorType pattern"
       ],
       "correct": 1,
-      "explanation": "stats with by aggregates matching records into groups."
+      "explanation": "stats count(*) by field aggregates matching records per value."
     },
     {
       "stage": "check",
-      "question": "A trace shows 2.1 of 2.4 seconds in a DynamoDB subsegment with throttles. What is the first hypothesis?",
+      "question": "An /ask trace shows 2.1 of 2.4 seconds in a Bedrock InvokeModel subsegment with throttles. What is the first hypothesis?",
       "options": [
-        "A wrong Lambda handler string",
-        "Table capacity throttling and retries",
         "A missing Cognito authorizer scope claim",
+        "Model quota throttling and retries",
+        "A wrong Lambda handler string",
         "A bug in the JSON serializer code"
       ],
       "correct": 1,
-      "explanation": "Throttled calls and retry time in the downstream subsegment point at capacity before code."
+      "explanation": "Throttles plus time spent in the model call point at the model quota and SDK retries, not at the handler code."
     },
     {
       "stage": "post",
-      "question": "An AI tool suggests the cause is a missing IAM permission. What should you do next?",
+      "question": "After a model switch, an AI tool suggests the cause is a missing IAM permission for the new model. What should you do next?",
       "options": [
         "Grant full admin to the role",
         "Record it as the root cause",
@@ -61,19 +61,19 @@
         "Find log evidence that confirms it"
       ],
       "correct": 3,
-      "explanation": "Treat AI suggestions as hypotheses and confirm them with logs, traces, or metrics before acting."
+      "explanation": "An AI suggestion is a hypothesis; an AccessDeniedException naming the new model ARN would confirm it."
     },
     {
       "stage": "post",
-      "question": "A CodeBuild run fails. What in the build log narrows the failure first?",
+      "question": "A CodeBuild run for the answer function fails. What in the build log narrows the failure first?",
       "options": [
         "The phase that failed and its exit code",
+        "The Region of the artifact bucket",
         "The size of the source zip archive in MB",
-        "The name of the build project tag",
-        "The Region of the artifact bucket"
+        "The name of the build project tag"
       ],
       "correct": 0,
-      "explanation": "The build log names the failing phase, such as BUILD or POST_BUILD, and the command's exit code."
+      "explanation": "The failed phase and exit code tell you which command to inspect."
     }
   ]
 }

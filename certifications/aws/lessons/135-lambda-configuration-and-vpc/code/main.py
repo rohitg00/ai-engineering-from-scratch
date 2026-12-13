@@ -49,10 +49,10 @@ SAMPLE = {
     "memory_mb": 512,
     "timeout_s": 60,
     "handler": "app.handler",
-    "layers": ["a", "b", "c", "d", "e", "f"],
-    "environment": {"TABLE_NAME": "orders", "DB_PASSWORD": "example"},
+    "layers": ["tokenizer", "pdf-parser", "numpy", "powertools", "otel", "retry-utils"],
+    "environment": {"MODEL_ID": "example-embedding-model", "EMBED_DIM": "1024", "VECTOR_DB_PASSWORD": "example"},
     "vpc": {"endpoints": [], "nat": False},
-    "calls": ["dynamodb"],
+    "calls": ["bedrock-runtime", "dynamodb"],
     "sqs_visibility_s": 120,
 }
 

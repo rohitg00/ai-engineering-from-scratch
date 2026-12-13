@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "A handler passes unit tests but fails on its first real S3 event. What is the most likely gap?",
+      "question": "A RAG ingestion handler passes unit tests but fails on the first manual uploaded to S3. What is the most likely gap?",
       "options": [
         "The S3 bucket had versioning turned off",
         "The fixture did not match the real event shape",
@@ -13,43 +13,43 @@
         "The function memory was set too low for tests"
       ],
       "correct": 1,
-      "explanation": "Fixtures must mirror the documented event structure, such as Records[0].s3.object.key, or tests miss real failures."
+      "explanation": "A fixture that does not match the documented S3 event shape lets the handler pass tests it would fail in production."
     },
     {
       "stage": "check",
-      "question": "Which command runs a handler locally against a saved JSON event?",
+      "question": "Which command runs the ingestion handler locally against a saved S3 JSON event?",
       "options": [
-        "sam deploy --guided",
         "sam logs --tail",
+        "sam build --use-container --cached",
         "sam local invoke -e event.json",
-        "sam build --use-container --cached"
+        "sam deploy --guided"
       ],
       "correct": 2,
-      "explanation": "sam local invoke runs the function in a local container with the supplied event file."
+      "explanation": "sam local invoke runs the function in a local container with the event file you pass."
     },
     {
       "stage": "check",
-      "question": "How do you run deployed tests before production traffic moves?",
+      "question": "How do you run deployed tests of a new prompt version before production traffic moves?",
       "options": [
+        "Edit $LATEST in the console and test there",
         "Run only unit tests with every call stubbed",
-        "Test against the live alias during release",
-        "Point a test alias at the new version first",
-        "Edit $LATEST in the console and test there"
+        "Point a test alias at the new version",
+        "Test on the live alias"
       ],
       "correct": 2,
-      "explanation": "A test alias on the published version lets deployed tests run before the live alias moves."
+      "explanation": "A test alias on the new version lets deployed tests run before the live alias shifts."
     },
     {
       "stage": "check",
-      "question": "An AI-generated test passes on both the real function and a deliberately broken one. What does that show?",
+      "question": "An AI-generated test for the context trimmer passes on both the real function and a broken one that never trims. What does that show?",
       "options": [
-        "The mutant is identical to the code",
+        "The test is strong and ready to ship",
         "The test cannot catch that defect",
-        "The function needs a larger timeout",
-        "The test is strong and ready to ship"
+        "The mutant is identical to the code",
+        "The function needs a larger timeout"
       ],
       "correct": 1,
-      "explanation": "A test that cannot fail on a broken implementation does not protect the behavior; strengthen its assertion."
+      "explanation": "A test that passes on the mutant cannot fail when that defect is introduced, so it is weak."
     },
     {
       "stage": "post",
@@ -61,19 +61,19 @@
         "A signed release tag only"
       ],
       "correct": 0,
-      "explanation": "Kiro specs capture requirements, design, and tasks, then implementation proceeds against them."
+      "explanation": "Kiro specs consist of requirements, a design, and implementation tasks."
     },
     {
       "stage": "post",
-      "question": "A partner API you do not own is unavailable in the test account. What keeps integration tests running?",
+      "question": "Unit tests for an answer function fail at random because the model words answers differently each run. What fixes the unit tests?",
       "options": [
-        "Disabling the test suite",
-        "A larger function timeout",
-        "Retrying the partner API forever",
-        "An API Gateway mock integration"
+        "Retry each failed test until the wording matches",
+        "Delete the assertions and keep only the model call",
+        "Raise the model temperature",
+        "Stub the model; assert on what the code owns"
       ],
       "correct": 3,
-      "explanation": "A mock integration returns a stable response for a dependency you cannot call during tests."
+      "explanation": "A deterministic stub removes cost and randomness; unit tests then check the prompt, trimming, and parsing the code owns."
     }
   ]
 }

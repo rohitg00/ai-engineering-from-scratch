@@ -17,15 +17,19 @@
 
 ## Build the Decision
 
-The capstone service summarizes support requests: an API takes a request, a queue buffers it, a function calls a model on Amazon Bedrock, and results land in DynamoDB. Before calling it ready, tune it with numbers and collect the evidence each domain asks for.
+The capstone is a RAG support assistant. An API Gateway `/ask` endpoint with a Cognito authorizer calls an answer function that embeds the question, retrieves passages from a vector index, calls a model on Amazon Bedrock with a guardrail, and stores the turn in DynamoDB. Uploaded manuals land in S3, an SQS queue buffers their chunks, and an embedding function indexes them. Before calling it ready, tune it with numbers, decide how to pay for inference, and collect the evidence each domain asks for.
 
 ### Concurrency
 
-Lambda concurrency is roughly requests per second times average duration in seconds: 200 requests per second at 0.3 seconds needs about 60 concurrent executions. Regions have an account concurrency quota, shown in Service Quotas, that functions share. Reserved concurrency guarantees a function that much of the pool and also caps it there, which protects a downstream database from a surge. Provisioned concurrency keeps environments initialized to remove cold-start latency for a known baseline, and you pay for it while configured. See [Lambda concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html). Outside Lambda, EC2 Auto Scaling adjusts instance counts, and thread pools in long-running services should be sized to the downstream limit, not the CPU count alone.
+Lambda concurrency is roughly requests per second times average duration in seconds: 200 requests per second at 0.3 seconds needs about 60 concurrent executions. Regions have an account concurrency quota, shown in Service Quotas, that functions share. Reserved concurrency guarantees a function that much of the pool and also caps it there, which protects a downstream dependency from a surge. For the embedding function that dependency is the model quota: capping it keeps a bulk upload of manuals from consuming the tokens per minute that live `/ask` traffic needs. Provisioned concurrency keeps environments initialized to remove cold-start latency for a known baseline, and you pay for it while configured. See [Lambda concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html). Outside Lambda, EC2 Auto Scaling adjusts instance counts, and thread pools in long-running services should be sized to the downstream limit, not the CPU count alone.
 
 ### Memory and compute
 
 Lambda allocates CPU in proportion to memory, so more memory can shorten duration. Compute cost scales with memory times duration (GB-seconds). Among the settings whose measured duration meets the latency target, the cheapest is the one with the lowest memory × duration, and sometimes a larger setting wins because duration drops faster than memory rises. Measure each setting with the same workload; the demo picks from measured results.
+
+### Inference cost
+
+Model calls are usually the largest line on an AI application's bill. On-demand model pricing charges per input and output token, so monthly cost is requests times tokens per request times the per-token price. A dedicated GPU or accelerator instance, for example one serving a self-hosted model on ECS or a SageMaker endpoint, charges for every hour it runs, busy or idle. At low or spiky traffic, per-token pricing wins because idle hours cost nothing; at sustained high traffic, a dedicated instance can win. The demo compares both with synthetic prices; use the current pricing pages for real numbers. Before either, cut tokens: trim retrieved context to what the question needs, cache repeated answers (lesson 138), and cap output length.
 
 ### Messaging
 
@@ -37,7 +41,7 @@ Create SDK clients and database connections outside the handler so warm invocati
 
 ### Find bottlenecks
 
-Use CloudWatch metrics such as `Duration`, `Throttles`, `ConcurrentExecutions`, and `IteratorAge`, plus X-Ray, to find where time goes before changing anything. AI tools can point at hot code paths and oversized resources; confirm each suggestion with a before-and-after measurement.
+Use CloudWatch metrics such as `Duration`, `Throttles`, `ConcurrentExecutions`, and `IteratorAge`, your token-count metrics from lesson 148, plus X-Ray, to find where time and money go before changing anything. AI tools can point at hot code paths and oversized resources; confirm each suggestion with a before-and-after measurement.
 
 ### Readiness evidence
 
@@ -45,7 +49,7 @@ Use the artifacts from lessons 130 to 148 as a readiness bundle. The script weig
 
 ### Limits of the model
 
-The concurrency estimate ignores bursts, and the memory picker trusts the measurements you give it.
+The concurrency estimate ignores bursts, the memory picker trusts the measurements you give it, and the cost comparison uses synthetic prices and ignores the engineering time to run a GPU fleet.
 
 ## Interactive Lab
 
@@ -63,7 +67,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo estimates concurrency, picks memory from four measured settings, compares batched and unbatched send calls, counts connections with and without reuse, and scores a readiness profile. Enter your own diagnostic scores per domain and read which lessons to revisit.
+The demo estimates concurrency for the answer function, picks memory from four measured settings, compares batched and unbatched chunk sends, counts connections with and without reuse, compares on-demand token cost with a dedicated GPU, and scores a readiness profile. Raise the traffic to 100,000 questions a day and find where the dedicated GPU becomes cheaper. Enter your own diagnostic scores per domain and read which lessons to revisit.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -74,6 +78,7 @@ Copy the [readiness bundle template](../outputs/readiness-bundle.md) into `learn
 - Concurrency estimate, reserved and provisioned settings, and why
 - Memory measurements and the chosen setting
 - Messaging and connection changes with before-and-after numbers
+- Monthly inference cost for on-demand tokens and for a dedicated GPU, and the choice
 - Evidence from each domain's lessons and the practice score per domain
 
 Hand the filled file to a teammate without explaining your setup aloud. Ask them to reproduce one result from the written inputs and to name any assumption they had to guess. Add that assumption to the file. Do not include account identifiers, credentials, customer data, or anything copied from a real exam.
@@ -84,13 +89,13 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run prints 60 concurrent executions, 1024 MB as the cheapest setting under 400 ms, 10 versus 1 send calls for ten messages, 3 versus 1 connections, and a weighted readiness score with Security flagged below 70%. The tests cover each function's edge cases.
+The default run prints 60 concurrent executions, 1024 MB as the cheapest setting under 400 ms, 10 versus 1 send calls for ten chunks, 3 versus 1 connections, 72 versus 730 dollars a month with on-demand tokens as the cheaper option, and a weighted readiness score with Security flagged below 70%. The tests cover each function's edge cases.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 
 ## Capstone Connection
 
-This lesson is the capstone. Complete the readiness bundle with real numbers from your offline runs, take the full mock, and revisit every lesson its references point to for missed items.
+This lesson is the capstone: the RAG support assistant described above. Complete the readiness bundle with real numbers from your offline runs, take the full mock, and revisit every lesson its references point to for missed items.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

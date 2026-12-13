@@ -16,34 +16,36 @@
 
 ## Build the Decision
 
-An order service calls a payment service, which calls an email service, which calls a loyalty service, all synchronously. When the loyalty service slows down, checkout slows down. The customer waits on work that has nothing to do with whether the order was accepted. That is tight coupling: the caller cannot finish until every downstream component finishes.
+A RAG assistant answers questions about product manuals. Its first version did everything inside the chat request: the API handler embedded the question, searched the vector index, called the model, wrote the conversation to DynamoDB, scored the answer for grounding, and emailed a weekly usage report. When the grounding scorer slowed down, every chat answer slowed down. The user waited on work that had nothing to do with the answer. That is tight coupling: the caller cannot finish until every downstream component finishes.
 
-Decoupling moves work that the caller does not need to wait for behind an asynchronous boundary. The order service still answers the customer synchronously, but it publishes an event and lets other components react on their own schedule. A failure behind the boundary no longer blocks the customer, and each consumer can retry without the caller holding a connection open.
+Decoupling moves work the caller does not need to wait for behind an asynchronous boundary. The chat API still answers synchronously, because the user needs the generated answer now, but it publishes an "answer produced" event and lets the grounding scorer, the analytics writer, and the feedback collector react on their own schedule. Document ingestion is asynchronous from the start: an upload to Amazon S3 starts chunking and embedding, and nobody holds a connection open while thousands of chunks are embedded.
 
 ### Pick the integration by the requirement
 
 | Requirement | Fit | Why |
 |---|---|---|
-| The caller needs the result now | Synchronous API, such as API Gateway invoking Lambda | The response carries the answer |
-| One consumer should absorb bursts | Amazon SQS standard queue | Messages wait until the consumer is ready |
-| Order matters within a group | Amazon SQS FIFO queue with a message group ID | Ordering is kept per group |
-| Several consumers react to one message | Amazon SNS topic, often with an SQS queue per subscriber | Each subscriber gets a copy; queues buffer each one |
-| Route by content, schedule, or a SaaS source | Amazon EventBridge rule | Rules match event patterns and route to targets |
-| Several steps with state, branching, or waits | AWS Step Functions | The workflow tracks state and retries per step |
+| The user needs the generated answer now | Synchronous API, such as API Gateway invoking Lambda | The response carries the answer |
+| An embedding worker should absorb upload bursts | Amazon SQS standard queue | Chunks wait until the worker and the model quota are ready |
+| Edits to one document must apply in order | Amazon SQS FIFO queue with the document ID as message group | Ordering is kept per document |
+| Scorer, analytics, and feedback all react to one answer | Amazon SNS topic with an SQS queue per subscriber | Each subscriber gets a copy; queues buffer each one |
+| Only low-confidence answers go to human review | Amazon EventBridge rule | Rules match event content and route to targets |
+| Parse, chunk, embed, and index with state and retries | AWS Step Functions | The workflow tracks state and retries per step |
 
-S3 Event Notifications are another common source. An object upload can notify SQS, SNS, Lambda, or EventBridge, which lets a processor react without polling the bucket.
+S3 Event Notifications start most ingestion pipelines. A document upload can notify SQS, SNS, Lambda, or EventBridge, which lets the chunker react without polling the bucket.
 
-The table is a starting point, not a rule. A scenario may name a constraint that changes the answer. If three teams must each process every order at their own pace, a single queue is wrong because one consumer would take each message. SNS fan-out to three SQS queues gives every team its own buffer and its own retry behavior. If only orders above a threshold should reach fraud review, an EventBridge rule with a content filter avoids sending every event to a function that discards most of them.
+The table is a starting point, not a rule. A scenario may name a constraint that changes the answer. If the grounding scorer, the analytics writer, and the feedback collector must each process every answer at their own pace, a single queue is wrong because one consumer would take each message. SNS fan-out to three SQS queues gives every consumer its own buffer and its own retry behavior. If only answers with a low retrieval score should reach human review, an EventBridge rule with a content filter avoids invoking a reviewer function that discards most events.
+
+A queue in front of an embedding or inference worker also protects the model quota. A bulk upload of 5,000 manuals becomes a backlog the worker drains at a rate the model endpoint accepts, instead of 5,000 concurrent calls that end in throttling errors.
 
 ### Count what the customer waits on
 
-The demo models a request path as a list of hops, each `sync` or `async`. The customer waits on every component up to the first asynchronous hop. Beyond it, failures affect throughput and freshness, not the customer's response. Counting these hops gives a quick measure of how many components can slow or fail a user-facing request.
+The demo models the chat request path as a list of hops, each `sync` or `async`. The user waits on every component up to the first asynchronous hop. Beyond it, failures affect throughput and freshness, not the chat response. Counting these hops gives a quick measure of how many components can slow or fail a user-facing request.
 
 This model ignores timeouts, partial failure inside a single hop, and the fact that a queue can fill up. It also assumes that everything after an asynchronous boundary is independent of the caller, which is false if the caller later polls for a result. It is a reasoning aid, not a reliability calculation.
 
 ### Trade-offs you accept
 
-Asynchronous paths introduce eventual consistency. The customer may see "order received" before the email is sent or the loyalty points appear. Consumers must handle duplicates, because standard queues and many event sources deliver at least once. You also need a place for messages that keep failing, such as a dead-letter queue, and an alarm that tells a person when that place fills. Lessons 132 and 136 build those pieces.
+Asynchronous paths introduce eventual consistency. A user may ask about a manual seconds after uploading it and get an answer that does not use it yet, because its chunks are still in the embedding queue. Consumers must handle duplicates, because standard queues and many event sources deliver at least once. You also need a place for messages that keep failing, such as a dead-letter queue, and an alarm that tells a person when that place fills. Lessons 132 and 136 build those pieces.
 
 ## Interactive Lab
 
@@ -51,7 +53,7 @@ Asynchronous paths introduce eventual consistency. The customer may see "order r
 aws-131-decoupling-and-event-patterns
 ```
 
-Select each requirement and name the service you expect before you read the answer. Then explain what would break if you used a single standard queue instead. The cases are synthetic.
+Select each requirement and name the service you expect before you read the answer. Then explain what would break if the RAG assistant used a single standard queue instead. The cases are synthetic.
 
 ## Practice Lab
 
@@ -61,7 +63,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo prints the integration chosen for three requirement dictionaries and counts the synchronous dependencies in a checkout path. Move the asynchronous hop one position earlier and confirm that the count drops. Then call `choose_integration({})`, add `"strict_order": True` to that empty requirement, and predict the new choice.
+The demo prints the integration chosen for five RAG assistant requirements and counts the synchronous dependencies in the chat request path. Move the asynchronous hop one position earlier and confirm that the count drops. Then call `choose_integration({})`, add `"strict_order": True` to that empty requirement, and predict the new choice.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -82,13 +84,13 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run chooses a synchronous API, an SNS topic with SQS subscriptions, and an EventBridge rule, then reports that the customer waits on two components. The tests cover FIFO ordering, workflows with state, the all-synchronous path, and a path that starts asynchronous.
+The default run chooses a synchronous API for chat answers, an SNS topic with SQS subscriptions for answer consumers, an EventBridge rule for low-confidence review, an SQS FIFO queue for document edits, and Step Functions for ingestion, then reports that the user waits on three components. The tests cover FIFO ordering, workflows with state, the all-synchronous path, and a path that starts asynchronous.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 
 ## Capstone Connection
 
-The capstone API answers synchronously and hands slow AI summarization to a queue. Record the dependency count for its request path and the queue that holds failed summaries.
+The capstone RAG API answers synchronously and hands embedding and grounding checks to queues. Record the dependency count for its chat path and the queue that holds chunks that failed to embed.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

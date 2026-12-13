@@ -16,32 +16,32 @@
 
 ## Build the Decision
 
-A support tool needs three lookups: an order by its ID, a customer's orders by date, and all orders currently `PENDING`. Before writing code, ask which data store fits each access pattern, and then which DynamoDB operation can answer it without reading the whole table.
+A RAG assistant stores its conversation history and needs three lookups: one turn by conversation and timestamp, the last turns of a conversation to rebuild the model's context window, and every answer users rated `DOWN` for the evaluation team. It also keeps source documents, billing reports, and cached answers. Before writing code, ask which data store fits each access pattern, and then which DynamoDB operation can answer it without reading the whole table.
 
 ### Pick the store by the access pattern
 
 | Access pattern | Store |
 |---|---|
-| Key-value or key-range lookups at any scale, predictable latency | Amazon DynamoDB |
-| Relational joins, ad hoc SQL, multi-table transactions | Amazon RDS or Amazon Aurora |
-| Large objects, files, and data lake storage | Amazon S3 |
-| Sub-millisecond reads of hot data, sessions, leaderboards | Amazon ElastiCache |
+| Conversation turns and prompt metadata by key or key range, predictable latency | Amazon DynamoDB |
+| Token billing reports with joins and ad hoc SQL | Amazon RDS or Amazon Aurora |
+| Source PDFs, chunk files, and evaluation datasets | Amazon S3 |
+| Sub-millisecond reads of cached answers and session state | Amazon ElastiCache |
 
-The guide excludes designing database schemas, but choosing a store for a stated access pattern and configuring a table for it are in scope.
+The guide excludes designing database schemas, but choosing a store for a stated access pattern and configuring a table for it are in scope. Storing embeddings for similarity search is a separate decision covered by vector-capable stores; this lesson keeps to the key-based lookups an AI application also needs.
 
 ### Keys and operations
 
-A DynamoDB table has a partition key and, optionally, a sort key. `GetItem` needs the full primary key and returns one item. `Query` needs an equality condition on the partition key and can add a condition on the sort key, such as a date range. `Scan` reads every item and filters afterward, so it consumes capacity for data you throw away. A global secondary index (GSI) has its own partition and sort keys and lets you query by another attribute, such as `status`. A local secondary index (LSI) shares the table's partition key with a different sort key and must be created with the table.
+A DynamoDB table has a partition key and, optionally, a sort key. `GetItem` needs the full primary key and returns one item. `Query` needs an equality condition on the partition key and can add a condition on the sort key, such as a date range. `Scan` reads every item and filters afterward, so it consumes capacity for data you throw away. A global secondary index (GSI) has its own partition and sort keys and lets you query by another attribute, such as `feedback`. A local secondary index (LSI) shares the table's partition key with a different sort key and must be created with the table.
 
-High-cardinality partition keys, such as customer or order IDs, spread traffic across partitions. A key with few values, such as `status`, concentrates traffic. Read the [partition key design guidance](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html) before you put a low-cardinality attribute in a GSI partition key for heavy traffic.
+High-cardinality partition keys, such as conversation IDs, spread traffic across partitions. A key with few values, such as `feedback` with `UP` and `DOWN`, concentrates traffic. Read the [partition key design guidance](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html) before you put a low-cardinality attribute in a GSI partition key for heavy traffic.
 
 ### Consistency and capacity
 
-Reads are eventually consistent by default. A strongly consistent read returns the latest committed write, but GSIs do not support strongly consistent reads. In provisioned capacity, one read capacity unit covers one strongly consistent read per second, or two eventually consistent reads per second, for an item up to 4 KB. Larger items consume more units in 4 KB steps.
+Reads are eventually consistent by default. A strongly consistent read returns the latest committed write, but GSIs do not support strongly consistent reads. In provisioned capacity, one read capacity unit covers one strongly consistent read per second, or two eventually consistent reads per second, for an item up to 4 KB. Larger items consume more units in 4 KB steps, so storing a full retrieved context or a long model answer in every turn raises the cost of each read.
 
 ### Conditional writes
 
-Two support agents load the same order at version 3 and both save changes. Without a condition the second write silently overwrites the first. A condition expression such as `version = :expected` makes the second write fail with `ConditionalCheckFailedException`, and the client reloads before trying again. This is optimistic locking.
+Two prompt engineers load the same prompt template record at version 3; one approves it for production and the other retires it. Without a condition the second write silently overwrites the first, and the assistant may serve a prompt nobody approved. A condition expression such as `version = :expected` makes the second write fail with `ConditionalCheckFailedException`, and the client reloads before trying again. This is optimistic locking.
 
 ### Limits of the model
 
@@ -63,7 +63,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo picks data stores for four access patterns, plans three reads against a synthetic orders table, computes capacity for 6 KB items, and shows a conditional write rejecting a stale version. Add an LSI on `customerId` and `total` and plan a strongly consistent query by total.
+The demo picks data stores for four access patterns, plans three reads against a synthetic conversation table, computes capacity for 6 KB turns, and shows a conditional write rejecting a stale prompt template version. Add an LSI on `conversationId` and `tokenCount` and plan a strongly consistent query by token count.
 
 Keep every experiment local. Before you change an input, write down the input, the result you expect, and the reason you expect it. Run the demo, compare the observed result with your note, and decide whether the difference is a gap in your reasoning or a case the simplified model does not represent. The fixture is deterministic, so a second run with the same input must print the same result.
 
@@ -90,7 +90,7 @@ If a result differs, restore the original fixture and change one field at a time
 
 ## Capstone Connection
 
-The capstone stores requests by `tenantId` and `requestId`. Record the access patterns your API needs and confirm none of them requires a Scan.
+The capstone stores conversation turns by `conversationId` and `turnAt`. Record the access patterns your API needs and confirm none of them requires a Scan.
 
 The local model is evidence of your reasoning, not proof that a cloud deployment behaves the same way. If you later try an optional live exercise, confirm the current AWS documentation, get separate approval, set a spending ceiling, and plan teardown before you create anything.
 

@@ -29,9 +29,9 @@ def resolve(parameters, app, environment, key):
 
 
 PARAMETERS = {
-    "/orders/dev/table": "orders-dev",
-    "/orders/prod/table": "orders-prod",
-    "/orders/shared/timeout": "10",
+    "/rag/dev/model_id": "example-small-text-model",
+    "/rag/prod/model_id": "example-large-text-model",
+    "/rag/shared/max_tokens": "512",
 }
 
 
@@ -40,4 +40,4 @@ if __name__ == "__main__":
     print(choose_package(180, 600))
     print(choose_package(20, 70, layers=1))
     for environment in ("dev", "prod"):
-        print(environment, resolve(PARAMETERS, "orders", environment, "table"), resolve(PARAMETERS, "orders", environment, "timeout"))
+        print(environment, resolve(PARAMETERS, "rag", environment, "model_id"), resolve(PARAMETERS, "rag", environment, "max_tokens"))
