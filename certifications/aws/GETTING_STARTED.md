@@ -28,6 +28,10 @@ For AWS Certified Security - Specialty, start the
 with the diagnostic, then follow its ordered lessons and finish with the
 evidence bundle capstone and timed mock.
 
+For AI Business Strategist (AIB-C01), start with the [published route](https://aiengineeringfromscratch.com/certification?id=aws-aib-c01)
+or [lesson 80](lessons/80-aib-exam-and-decision-brief/docs/en.md); the shared core is optional.
+Take the diagnostic first, complete the strategy memo, and use the timed beta mock to revisit weak objectives.
+
 If your target does not have a published route, use the shared foundations and
 its official guide.
 

@@ -1,9 +1,10 @@
 # AWS Certification Curriculum
 
-Build AWS foundations before studying an exam blueprint. These ten shared core
+Build AWS foundations or choose a published exam route. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
 an SDK, or paid usage. The [AI Practitioner (AIF-C01)](#ai-practitioner),
-[Generative AI Developer - Professional (AIP-C01)](#published-routes), and
+[Generative AI Developer - Professional (AIP-C01)](#published-routes),
+[AI Business Strategist (AIB-C01)](#published-routes), and
 [Security Specialty (SCS-C03)](#published-routes) routes
 each include a diagnostic and full mock exams. Use the
 [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html)
@@ -66,6 +67,7 @@ are in [prerequisites.json](prerequisites.json).
 |---|---|---|---|---|
 | AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
 | SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
+| AIB-C01 | AWS Certified AI Business Strategist | Diagnostic (13) + Beta Mock (85, 170 min) | [AIB-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 lessons |
 
 The AIP-C01 route is the shared core (00-09) followed by lessons 10-39. All labs
 run offline against local fixtures. Optional live AWS exercises need your own
@@ -119,3 +121,5 @@ questions, a whole-question approximation of the official weights. All mock
 items count toward your raw practice score; the official exam includes 15
 unscored items. The official exam also uses ordering and matching items, which
 this mock does not reproduce.
+
+The AIB-C01 route ([tracks/aib-c01.json](tracks/aib-c01.json), [interactive route](https://aiengineeringfromscratch.com/certification?id=aws-aib-c01)) starts with [lesson 80](lessons/80-aib-exam-and-decision-brief/docs/en.md) and includes a 13-question diagnostic, an original 85-question beta mock, and a strategy memo capstone. No AWS core lessons or service setup are required for this business-focused route. See the [AIB-C01 source ledger](research/aib-c01-source-verification.md) for the distinction between beta and general exam facts.

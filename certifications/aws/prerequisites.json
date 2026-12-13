@@ -276,6 +276,36 @@
       "certifications/aws/lessons/253-secrets-integrity-and-retention",
       "certifications/aws/lessons/254-multi-account-governance",
       "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/80-aib-exam-and-decision-brief": [],
+    "certifications/aws/lessons/81-ai-literacy-and-solution-fit": [
+      "certifications/aws/lessons/80-aib-exam-and-decision-brief"
+    ],
+    "certifications/aws/lessons/82-genai-adaptation-and-evaluation": [
+      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    ],
+    "certifications/aws/lessons/83-ai-portfolio-and-sourcing": [
+      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    ],
+    "certifications/aws/lessons/84-ai-business-value-and-roi": [
+      "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+    ],
+    "certifications/aws/lessons/85-responsible-ai-and-human-oversight": [
+      "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+    ],
+    "certifications/aws/lessons/86-ai-governance-and-risk": [
+      "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+    ],
+    "certifications/aws/lessons/87-ai-readiness-and-data-foundations": [
+      "certifications/aws/lessons/86-ai-governance-and-risk"
+    ],
+    "certifications/aws/lessons/88-ai-adoption-and-scaling": [
+      "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+    ],
+    "certifications/aws/lessons/89-ai-strategy-capstone": [
+      "certifications/aws/lessons/84-ai-business-value-and-roi",
+      "certifications/aws/lessons/86-ai-governance-and-risk",
+      "certifications/aws/lessons/88-ai-adoption-and-scaling"
     ]
   }
 }

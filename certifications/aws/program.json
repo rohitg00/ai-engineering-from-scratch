@@ -9,7 +9,7 @@
   "lastVerified": "2026-12-13",
   "guideVersion": "Exam-code editions in the official AWS Certification Exam Guides",
   "guideEffective": "Verified December 2026",
-  "summary": "Start with ten credential-free AWS foundations lessons, then follow a guided route with a diagnostic and full mocks for AI Practitioner (AIF-C01), Generative AI Developer - Professional (AIP-C01), or Security Specialty (SCS-C03).",
+  "summary": "Start with ten credential-free AWS foundations lessons, then follow a guided route with a diagnostic and full mocks for AI Practitioner (AIF-C01), Generative AI Developer - Professional (AIP-C01), Security Specialty (SCS-C03), or AI Business Strategist (AIB-C01).",
   "accessNoticeTitle": "Official AWS exam guides",
   "accessNotice": "Use the AWS guide for your exam code. Start with a published route or the shared AWS foundations.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by AWS. It does not issue credentials or reproduce confidential exam questions.",
@@ -36,12 +36,17 @@
     {
       "label": "Security - Specialty (SCS-C03) guide",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
+    },
+    {
+      "label": "AI Business Strategist (AIB-C01) guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html"
     }
   ],
   "tracks": [
     "aws-aif-c01",
     "aws-aip",
-    "aws-scs-c03"
+    "aws-scs-c03",
+    "aws-aib-c01"
   ],
   "sharedLessons": [
     "certifications/aws/lessons/00-exam-guides-and-versions",

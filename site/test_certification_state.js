@@ -422,6 +422,59 @@ test('publishing the AWS track keeps its shared foundations visible', () => {
   }
 });
 
+test('the AWS AI Business Strategist route publishes beta preparation alongside shared foundations', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const track = published.tracks.find(item => item.id === 'aws-aib-c01');
+  assert.ok(track);
+  const programs = published.programs.filter(program => program.id === track.programId);
+  const certifications = { ...published, tracks: [track], programs };
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = catalog.el('certProgramSections').innerHTML;
+  assert.match(html, /AI Business Strategist/);
+  assert.match(html, /certification\?id=aws-aib-c01/);
+  assert.match(html, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
+  assert.deepEqual(track.lessons.map(lesson => lesson.path.split('/').pop().slice(0, 2)),
+    ['80', '81', '82', '83', '84', '85', '86', '87', '88', '89']);
+  const mock = published.assessmentsById['aws-aib-c01-mock-01'];
+  assert.equal(mock.timeLimitMinutes, 170);
+  assert.equal(mock.questions.length, 85);
+  assert.equal(published.assessmentsById['aws-aib-c01-diagnostic'].questions.length, 13);
+});
+
+test('AIB-C01 answer keys are balanced without repeating a position cycle', () => {
+  const { parseCertifications } = require('./build');
+  const { assessmentsById, lessonsByPath, tracks } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-aib-c01');
+  const banks = [
+    ...track.assessments.map(({ id }) => assessmentsById[id]),
+    ...track.lessons.map(({ path }) => lessonsByPath[path].quiz),
+  ];
+  for (const bank of banks) {
+    const positions = bank.questions
+      .map(({ correct }) => Array.isArray(correct) ? (correct.length === 1 ? correct[0] : null) : correct)
+      .filter(position => position !== null);
+    const counts = [0, 1, 2, 3].map(position => positions.filter(answer => answer === position).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, bank.id || bank.lesson);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), bank.id || bank.lesson);
+  }
+});
+
+test('AIB-C01 practice inputs and capstone template are clickable in the lesson reader', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { lessonsByPath, tracks } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-aib-c01');
+  const baseUrl = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/';
+  for (const { path: lessonPath } of track.lessons) {
+    const html = parseMd(lessonsByPath[lessonPath].markdown);
+    assert.ok(html.includes('<a href="' + baseUrl + lessonPath + '/outputs/scenario.json"'), lessonPath);
+    if (lessonPath.endsWith('89-ai-strategy-capstone')) {
+      assert.ok(html.includes('<a href="' + baseUrl + lessonPath + '/outputs/decision-memo.md"'));
+    }
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

@@ -1169,7 +1169,7 @@ function renderCertificationDiscovery(certifications, certificationManifest) {
       .join('\n');
     if (!cards && program.status !== 'planned') return '';
     const headingId = `certProgram-${program.id}`;
-    const sourceLinks = program.status === 'planned' && Array.isArray(program.officialLinks)
+    const sourceLinks = (program.status === 'planned' || Array.isArray(program.sharedLessons)) && Array.isArray(program.officialLinks)
       ? program.officialLinks.filter(link => link && link.url).map(link =>
         `<a href="${htmlEscape(link.url)}" target="_blank" rel="noopener">${htmlEscape(link.label || 'Official source')} ↗</a>`
       ).join('')
