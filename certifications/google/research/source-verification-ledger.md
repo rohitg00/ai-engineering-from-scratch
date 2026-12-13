@@ -11,6 +11,7 @@ the date checked.
 | Professional Agentic Architect | [Exam page](https://cloud.google.com/learn/certification/agentic-architect) | [professional_agentic_architect_exam_guide_english.pdf](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) |
 | Generative AI Leader | [Exam page](https://cloud.google.com/learn/certification/generative-ai-leader) | [generative_ai_leader_exam_guide_english.pdf](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) |
 | Associate Cloud Engineer | [Exam page](https://cloud.google.com/learn/certification/cloud-engineer) | [Standard English exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) |
+| Professional Machine Learning Engineer | [Exam page](https://cloud.google.com/learn/certification/machine-learning-engineer) | [June 1, 2026 exam guide PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) |
 
 ## Associate Cloud Engineer standard exam
 
@@ -35,6 +36,34 @@ still showed a five-section blueprint when checked; the route follows the
 linked standard PDF, which covers Agent Runtime on Gemini Enterprise Agent
 Platform (formerly Vertex AI Agent Engine). The AEFS mock uses 50 items,
 the lower end of the official range.
+
+## Professional Machine Learning Engineer standard exam
+
+Checked December 13, 2026 via Exa against Google's official exam page and the
+English PDF it links. The PDF identifies its blueprint as of June 1, 2026,
+and uses the Gemini Enterprise Agent Platform names.
+
+| Section | Approximate weight |
+|---|---:|
+| Architecting low-code AI solutions | 13% |
+| Collaborating within and across teams to manage data and models | 16% |
+| Scaling prototypes into ML models | 21% |
+| Serving and scaling models | 20% |
+| Automating and orchestrating ML pipelines | 18% |
+| Monitoring AI solutions | 13% |
+
+The guide's approximate weights total 101%; the track preserves them as
+published. The 55-question AEFS mock distributes items as 7, 9, 11, 11, 10,
+and 7, respectively. AEFS items are original; the mock is not a reproduction
+of the live exam.
+
+Google lists the standard exam as 2 hours, 50–60 multiple-choice questions,
+US$200 plus applicable tax, in English and Japanese, online- or onsite-proctored.
+The credential is valid for two years. There are no formal prerequisites;
+Google recommends three or more years of industry experience including at least
+one year designing and managing solutions with Google Cloud. The exam does not
+directly assess coding, but basic Python and SQL help with snippets. Renewal is
+outside the scope of this track.
 
 ## Product name glossary
 

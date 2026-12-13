@@ -1,0 +1,15 @@
+{
+  "candidate": 80,
+  "baseline": 70,
+  "min_gain": 5,
+  "latency_ms": 40,
+  "latency_budget_ms": 50,
+  "required_slices": [
+    "central",
+    "outer"
+  ],
+  "observed_slices": [
+    "central",
+    "outer"
+  ]
+}

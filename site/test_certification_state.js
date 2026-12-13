@@ -220,6 +220,19 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('PMLE shows the official question range separately from the weighted mock', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-pmle', certifications });
+  assert.match(tab.el('trackHero').innerHTML, /Questions: 50–60/);
+  const mock = certifications.assessmentsById['google-pmle-mock-01'];
+  const domainCounts = certifications.tracks.find(track => track.id === 'google-pmle').domains.map(domain =>
+    mock.questions.filter(question => question.domain === domain.id).length
+  );
+  assert.deepEqual(domainCounts, [7, 9, 11, 11, 10, 7]);
+  assert.equal(certifications.assessmentsById['google-pmle-diagnostic'].questions.length, 12);
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

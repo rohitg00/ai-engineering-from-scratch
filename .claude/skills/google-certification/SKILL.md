@@ -2,9 +2,9 @@
 name: google-certification
 version: 0.2.0
 description: >
-  Teach the independent Google Cloud Associate Cloud Engineer and Generative AI
-  Leader study routes, or help learners find official study sources for
-  Professional Agentic Architect while that track is in development.
+  Teach the independent Google Cloud Associate Cloud Engineer, Generative AI
+  Leader, and Professional Machine Learning Engineer study routes, or help
+  learners find official sources for Professional Agentic Architect.
 ---
 
 # Google Certification Tutor
