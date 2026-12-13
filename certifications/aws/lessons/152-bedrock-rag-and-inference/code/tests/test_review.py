@@ -17,6 +17,9 @@ class ReviewTests(unittest.TestCase):
     def test_boundary_failure(self):
         self.assertFalse(can_release(*CASES[2]))
 
+    def test_insufficient_citation_coverage(self):
+        self.assertFalse(can_release(93, 100, 94, 0))
+
     def test_independent_failure(self):
         self.assertFalse(can_release(1, 0, 94, 0))
 

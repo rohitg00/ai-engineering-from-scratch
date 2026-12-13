@@ -40,10 +40,10 @@
     },
     {
       "stage": "check",
-      "question": "A model-deployment role has a permissions boundary but no identity permission for the new release action. Can it perform that action?",
+      "question": "A model-deployment role lacks an identity-policy allow for a release action, but its permissions boundary lists that action. Does the boundary itself grant it?",
       "options": [
-        "No; roles with boundaries cannot deploy",
         "Yes; role trust implies deployment access",
+        "No; roles with boundaries cannot deploy",
         "No; the boundary does not grant it",
         "Yes; a boundary grants listed actions"
       ],

@@ -272,7 +272,7 @@
       ],
       "explanation": "Independent queues retain work for each consumer. A shared queue distributes rather than broadcasts work, and synchronous delivery couples the publisher to availability.",
       "references": [
-        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/151-event-driven-and-container-platforms",
         "certifications/aws/lessons/00-exam-guides-and-versions",
         "certifications/aws/lessons/01-aws-service-glossary"
       ]

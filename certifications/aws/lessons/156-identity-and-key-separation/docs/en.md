@@ -28,7 +28,7 @@ The design review checks 2.1 Design identity security architectures; 2.2 Design 
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **temporary session duration in minutes** against the **maximum credential lifetime**. Its ordinary observation is 30; compare it with 20 and 90. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A valid training role session still needs object and KMS authorization. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **session age in minutes** against a **20-minute credential lifetime**. Ages 19 and 0 pass when object and key access are both allowed; age 20 fails. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A valid training role session still needs object and KMS authorization. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
 Review one steady case and one failure case separately. Test a legitimate training read, an expired assumed-role session and a metadata-only auditor; record denials without logging dataset contents. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
