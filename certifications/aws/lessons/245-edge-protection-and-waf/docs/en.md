@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A team puts an application behind Amazon CloudFront and attaches an AWS WAF web ACL. A partner IP set is allowed at priority 20 and a rate-based block is at priority 10. During an incident, the partner's address floods the login endpoint. The team expects the partner allow to win, but the rate rule blocks first. Meanwhile an attacker skips CloudFront entirely and sends requests directly to the load balancer's DNS name, where no web ACL applies. SCS-C03 Task 3.1 asks you to design, implement, and troubleshoot security controls for network edge services. Both failures are edge design mistakes.
+Put rate controls in front of the draft API, where bursts also spend inference tokens. Verify the intended priority of partner and rate rules, and test that the origin cannot be used to bypass the approved edge path. Use application quotas for tenant-specific cost controls rather than treating WAF as a billing cap.
+
+A team puts an application behind Amazon CloudFront and attaches an AWS WAF web ACL. A partner IP set is allowed at priority 20 and a rate-based block is at priority 10. During an incident, the partner's address floods the draft endpoint. The team expects the partner allow to win, but the rate rule blocks first. Meanwhile an attacker skips CloudFront entirely and sends requests directly to the load balancer's DNS name, where no web ACL applies. SCS-C03 Task 3.1 asks you to design, implement, and troubleshoot security controls for network edge services. Both failures are edge design mistakes.
 
 ### Rules run in priority order
 
@@ -55,7 +57,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo shows the partner flood blocked by the rate rule, with the admin path counted along the way. Move the partner allow to priority 1 and predict the new result before rerunning. Priorities must be unique, so `evaluate` rejects a web ACL where two rules share one, as AWS WAF does. Then decide which order you would actually ship, and write why. Finally, add `secret_header_checked=True` to the load balancer origin and confirm that `origin_exposure` returns no gaps.
+The demo shows the partner flood blocked by the rate rule, with the admin path counted along the way. Move the partner allow to priority 1 and predict the new result before rerunning. Priorities must be unique, so `evaluate` rejects a web ACL where two rules share one, as AWS WAF does. Then decide which order you would actually ship for the draft API and whether approved partners should be exempt from the rate rule. Finally, add `secret_header_checked=True` to the load balancer origin and confirm that `origin_exposure` returns no gaps.
 
 ## Shipped Artifact
 

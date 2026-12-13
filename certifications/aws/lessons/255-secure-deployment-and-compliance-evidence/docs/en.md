@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-An auditor asks a company to show that every production S3 bucket blocks public access and is encrypted, and that no security group allows SSH from the internet. The team runs a one-time script, pastes a screenshot into a document, and passes. Three months later a new stack creates an open security group, and nobody notices until a GuardDuty finding. SCS-C03 Task 6.2 asks you to implement a secure and consistent deployment strategy, and Task 6.3 asks you to evaluate compliance. This lesson connects prevention, detection, and evidence.
+Require the pipeline for the assistant's corpus and embedding workers to reject public buckets and exposed administrative ports. After delivery, keep dated configuration evidence and define who remediates drift. Review the model application controls separately; compliant infrastructure alone does not prove authorization at retrieval.
+
+An auditor asks a company to show that every production corpus bucket blocks public access and is encrypted, and that no security group allows SSH from the internet. The team runs a one-time script, pastes a screenshot into a document, and passes. Three months later a new stack creates an open security group, and nobody notices until a GuardDuty finding. SCS-C03 Task 6.2 asks you to implement a secure and consistent deployment strategy, and Task 6.3 asks you to evaluate compliance. This lesson connects prevention, detection, and evidence.
 
 ### Check templates before they deploy
 
@@ -55,7 +57,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo lists three violations, blocks the deploy, and summarizes one rule. Fix the template until `template_violations` returns an empty list. Then add one violation back and give it an approved exception; confirm the deploy proceeds. Write how that exception would expire and who reviews it.
+The demo lists three violations, blocks the deploy, and summarizes one rule. Fix the template until `template_violations` returns an empty list. Then add one violation back and give it an approved exception; confirm the deploy proceeds. Write how that exception would expire and who reviews it. Record how the next model image or corpus deployment would supply fresh evidence instead of inheriting a stale approval.
 
 ## Shipped Artifact
 

@@ -54,9 +54,10 @@ def weakest(scores):
 
 if __name__ == "__main__":
     bundle = [
-        {"domain": "detection", "control": "organization trail", "negative_test": "stop logging alarm fires",
-         "evidence": "trail settings export", "owner": "security"},
-        {"domain": "data-protection", "control": "TLS-only bucket", "negative_test": "HTTP request denied",
+        {"domain": "detection", "control": "organization trail with corpus data events",
+         "negative_test": "stopping the trail raises an alarm",
+         "evidence": "test alarm and corpus event selector export", "owner": "security operations"},
+        {"domain": "data-protection", "control": "TLS-only policy corpus", "negative_test": "HTTP request to corpus is denied",
          "evidence": "", "owner": "data"},
     ]
     result = grade(bundle)

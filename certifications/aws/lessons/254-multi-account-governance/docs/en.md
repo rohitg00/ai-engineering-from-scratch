@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A company runs its payments workload in the management account, has root user passwords for 30 member accounts in a shared vault, and asks each team to turn on GuardDuty. A new account created last month has no detection at all and allows public EBS snapshots. SCS-C03 Task 6.1 asks you to develop a strategy to centrally deploy and manage AWS accounts. The fix is structural.
+Separate AI sandbox, serving, log-archive and security administration accounts. Apply guardrails to the relevant member-account OUs, verify new accounts inherit detection, and test that a model-serving team cannot publish an unapproved snapshot.
+
+A company runs its model-serving workload in the management account, has root user passwords for 30 member accounts in a shared vault, and asks each team to turn on GuardDuty. A new account created last month has no detection at all and allows public EBS snapshots. SCS-C03 Task 6.1 asks you to develop a strategy to centrally deploy and manage AWS accounts. The fix is structural.
 
 ### Structure the organization
 

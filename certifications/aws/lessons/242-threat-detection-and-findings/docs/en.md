@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A platform team enables Amazon GuardDuty in every account. Within a week the on-call channel receives hundreds of low-severity port probe findings from an approved vulnerability scanner. Someone writes a suppression rule that archives every port probe finding in the organization. Two weeks later, a real probe against a public instance is archived too. SCS-C03 Task 1.1 asks you to design and implement monitoring and alerting. The design problem here is not turning on detection; it is routing and suppressing findings without creating blind spots.
+Route high-severity findings for embedding workers and model-serving accounts to an accountable on-call team. In the fixture, distinguish known scanner noise from a finding on an unrelated inference worker. Suppress narrowly enough that the second finding still reaches responders.
+
+A platform team enables Amazon GuardDuty in every account. Within a week the on-call channel receives hundreds of low-severity port probe findings from an approved vulnerability scanner. Someone writes a suppression rule that archives every port probe finding in the organization. Two weeks later, a real probe against a model-serving EC2 instance is archived too. SCS-C03 Task 1.1 asks you to design and implement monitoring and alerting. The design problem here is not turning on detection; it is routing and suppressing findings without creating blind spots.
 
 ### Know what each service detects
 
