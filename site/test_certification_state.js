@@ -255,10 +255,10 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const { parseCertifications } = require('./build');
   const published = parseCertifications();
   const program = published.programs.find(entry => entry.id === 'aws-certifications');
-  const [first, second, third] = program.plannedLessons;
+  const [first, second, third] = program.foundationLessons;
   const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
   const context = vm.createContext({
-    CERTIFICATIONS: { programs: [{ ...program, status: 'planned' }], tracks: [], lessonsByPath: published.lessonsByPath },
+    CERTIFICATIONS: { programs: [program], tracks: published.tracks, lessonsByPath: published.lessonsByPath },
     lessonPath: second,
     flatLessons: [],
     currentLessonIndex: -1,
@@ -290,13 +290,34 @@ test('the AWS shared foundation artifact templates render as clickable links', (
   const { parseMd } = require('./lesson-markdown');
   const { programs, lessonsByPath } = parseCertifications();
   const aws = programs.find(program => program.id === 'aws-certifications');
-  for (const lessonPath of aws.plannedLessons) {
+  for (const lessonPath of aws.foundationLessons) {
     const lesson = lessonsByPath[lessonPath];
     const html = parseMd(lesson.markdown);
     const match = html.match(/<a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/([^"]+)"[^>]*>[^<]+ template<\/a>/);
     assert.ok(match, lessonPath);
     assert.ok(match[1].startsWith(lessonPath + '/outputs/'), match[1]);
     assert.ok(fs.existsSync(path.join(__dirname, '..', match[1])), match[1]);
+  }
+});
+
+test('publishing the AWS track keeps its shared foundations visible', () => {
+  const { parseCertifications, renderCertificationDiscovery } = require('./build');
+  const published = parseCertifications();
+  const track = published.tracks.find(track => track.id === 'aws-aif-c01');
+  const aws = published.programs.find(program => program.id === track.programId);
+  assert.notEqual(aws.status, 'planned');
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications: published });
+  const certificationManifest = { tracks: Object.fromEntries(published.tracks.map(track => [
+    track.id, { title: track.credential, description: track.summary, lessons: [] },
+  ])) };
+  for (const html of [catalog.el('certProgramSections').innerHTML, renderCertificationDiscovery(published, certificationManifest)]) {
+    const section = html.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
+    assert.match(section, /certification\?id=aws-aif-c01/);
+    for (const lesson of Object.values(published.lessonsByPath).filter(lesson => lesson.programId === aws.id && /^0[0-9]-/.test(lesson.slug))) {
+      assert.ok(section.includes('lesson?path=' + encodeURIComponent(lesson.path)), lesson.path);
+    }
+    const googleSection = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+    assert.doesNotMatch(googleSection, /Shared foundations/);
   }
 });
 

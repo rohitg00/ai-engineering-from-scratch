@@ -3803,9 +3803,11 @@
         certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
         certificationFoundation = !certificationMode && !certificationSupplementalMode && certificationLesson && Array.isArray(certs.programs)
           ? certs.programs.find(function (program) {
-            return program.id === certificationLesson.programId && program.status === 'planned' &&
-              Array.isArray(program.plannedLessons) && program.plannedLessons.includes(lessonPath);
+            return program.id === certificationLesson.programId;
           }) || null : null;
+        var foundationPaths = certificationFoundation &&
+          (certificationFoundation.foundationLessons ?? (certificationFoundation.status === 'planned' ? certificationFoundation.plannedLessons : null));
+        if (!Array.isArray(foundationPaths) || !foundationPaths.includes(lessonPath)) certificationFoundation = null;
         learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation
           ? findLearningPath(requestedLearningPathId)
           : null;
@@ -3821,7 +3823,7 @@
         }
 
         if (certificationMode || certificationFoundation) {
-          var certRefs = certificationMode ? certificationTrack.lessons : certificationFoundation.plannedLessons;
+          var certRefs = certificationMode ? certificationTrack.lessons : foundationPaths;
           for (var ci = 0; ci < certRefs.length; ci++) {
             var certRef = certRefs[ci];
             var certPath = certificationRefPath(certRef);

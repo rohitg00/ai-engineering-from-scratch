@@ -36,7 +36,7 @@
   "tracks": [
     "aws-aif-c01"
   ],
-  "plannedLessons": [
+  "foundationLessons": [
     "certifications/aws/lessons/00-exam-guides-and-versions",
     "certifications/aws/lessons/01-aws-service-glossary",
     "certifications/aws/lessons/02-accounts-and-regions",
