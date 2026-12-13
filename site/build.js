@@ -803,8 +803,9 @@ function canonicalLessonUrl(lessonPathValue) {
   return `${SITE_ORIGIN}${lessonLocation(lessonPathValue)}`;
 }
 
-function lessonHref(lessonPathValue) {
-  return `lesson?path=${encodeURIComponent(lessonPathValue)}`;
+function lessonHref(lessonPathValue, trackId) {
+  return `lesson?path=${encodeURIComponent(lessonPathValue)}` +
+    (trackId ? `&track=${encodeURIComponent(trackId)}` : '');
 }
 
 function canonicalCertificationUrl(trackId) {
@@ -1124,7 +1125,7 @@ function renderCertificationTrackDiscovery(track, certificationManifest) {
   const seo = certificationManifest.tracks[track.id];
   if (!seo) return '';
   const links = seo.lessons.map(lesson =>
-    `                <li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.title)}</a></li>`
+    `                <li><a href="${htmlEscape(lessonHref(lesson.path, track.id))}">${htmlEscape(lesson.title)}</a></li>`
   ).join('\n');
   return `            <article class="cert-track-card" data-generated-discovery="certification">\n` +
     `              <h3><a href="${htmlEscape(certificationHref(track.id))}">${htmlEscape(seo.title)}</a></h3>\n` +
