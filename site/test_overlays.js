@@ -128,6 +128,19 @@ test('overlays close each other and the header steps aside for open popups', () 
   assert.match(header, /function syncLayout\(\) \{\s*if \(window\.AIFSThemeMenu && typeof window\.AIFSThemeMenu\.close === 'function'\) window\.AIFSThemeMenu\.close\(\);/);
 });
 
+test('the language chooser stays within the menu and scrolls its options independently', () => {
+  const css = read('style.css');
+  assert.match(css, /\.header-nav:has\(\.lang-panel:not\(\[hidden\]\)\)\s*\{[^}]*overflow: clip/);
+  assert.doesNotMatch(css, /\.lang-picker\s*\{[^}]*position: relative/);
+  assert.match(css, /\.lang-panel\s*\{[^}]*position: absolute;[^}]*inset: 0;/);
+  assert.match(css, /\.lang-list\s*\{[^}]*min-height: 0;[^}]*overflow-y: auto;[^}]*overscroll-behavior: contain/);
+
+  const picker = read('lang-picker.js');
+  assert.match(picker, /back\.addEventListener\('click', function \(\) \{ close\(true\);/);
+  assert.match(picker, /if \(returnFocus\) btn\.focus\(\)/);
+  assert.match(picker, /addEventListener\('focusin', dismissOutside\)/);
+});
+
 test('the palette retries Pagefind after a failed load and refreshes page results', () => {
   const source = read('cmdpalette.js');
   assert.match(source, /\.catch\(function \(\) \{\s*_pagefind = null;\s*return null;/);
