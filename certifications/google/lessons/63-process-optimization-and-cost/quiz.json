@@ -1,0 +1,79 @@
+{
+  "lesson": "63-process-optimization-and-cost",
+  "title": "Optimize Cloud Processes and Unit Economics",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which denominator suits cost per successful job?",
+      "options": [
+        "Workers allocated to the job",
+        "All records entering the queue",
+        "Every attempt including retries",
+        "Jobs passing all quality checks"
+      ],
+      "correct": 3,
+      "explanation": "The unit metric should represent delivered value rather than work attempted or capacity purchased."
+    },
+    {
+      "stage": "check",
+      "question": "How should a new workflow be compared to its baseline?",
+      "options": [
+        "Use comparable workload mixes",
+        "Count retries as new outcomes",
+        "Exclude frequent exception paths",
+        "Compare peak to quiet periods"
+      ],
+      "correct": 0,
+      "explanation": "Comparable windows and denominators isolate whether the workflow itself improved."
+    },
+    {
+      "stage": "check",
+      "question": "Which is usually a variable operating cost?",
+      "options": [
+        "A building bought outright",
+        "A one-time property acquisition",
+        "Variable data transfer fees",
+        "An upfront equipment purchase"
+      ],
+      "correct": 2,
+      "explanation": "Usage and transfer costs vary with operations rather than financing a purchased asset upfront."
+    },
+    {
+      "stage": "check",
+      "question": "What does a budget notification do by default?",
+      "options": [
+        "Cancel outstanding commitments",
+        "Notify at configured thresholds",
+        "Stop every API in all projects",
+        "Change application retry policy"
+      ],
+      "correct": 1,
+      "explanation": "Notifications inform an owner; actual limits require separate context-specific controls."
+    },
+    {
+      "stage": "post",
+      "question": "Which action improves continuity even if restore is not finished?",
+      "options": [
+        "Close the incident after status mail",
+        "Recompute monthly committed spend",
+        "Refresh standby database metrics only",
+        "Activate a staffed manual workflow"
+      ],
+      "correct": 3,
+      "explanation": "Business continuity includes keeping critical workflows usable before the technical restore completes."
+    },
+    {
+      "stage": "post",
+      "question": "Which incident follow-up is actionable?",
+      "options": [
+        "Ask responders to be careful",
+        "Delete dashboards with bad data",
+        "Assign a named owner and deadline",
+        "Mark all suspected changes final"
+      ],
+      "correct": 2,
+      "explanation": "An action with ownership and deadline can be verified in a later review."
+    }
+  ]
+}

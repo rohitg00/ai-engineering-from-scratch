@@ -58,7 +58,7 @@ Keep your experiments local. Before running your own scenario, put the input and
 
 ## Shipped Artifact
 
-Copy the [fixture-matrix template](../outputs/fixture-matrix.md) to `learning-artifacts/aws/` and fill it out using a new synthetic scenario.
+Copy the [fixture-matrix template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/08-offline-simulator-harness/outputs/fixture-matrix.md) to `learning-artifacts/aws/` and fill it out using a new synthetic scenario.
 
 - Case identifier and synthetic scenario description
 - Expected decision and normalized outcome

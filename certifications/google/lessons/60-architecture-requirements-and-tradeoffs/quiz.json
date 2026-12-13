@@ -1,0 +1,79 @@
+{
+  "lesson": "60-architecture-requirements-and-tradeoffs",
+  "title": "Turn Cloud Requirements into Architecture Decisions",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which item describes a hard architecture constraint?",
+      "options": [
+        "Allowed storage regions",
+        "Proposed dashboard color",
+        "Preferred diagram notation",
+        "Optional naming pattern"
+      ],
+      "correct": 0,
+      "explanation": "Location policy can rule out a design before any comparison of preferred implementation details."
+    },
+    {
+      "stage": "check",
+      "question": "Which measurement validates a p95 latency requirement?",
+      "options": [
+        "Storage growth at peak load",
+        "Tail latency at target load",
+        "Average latency at idle",
+        "Total requests over a month"
+      ],
+      "correct": 1,
+      "explanation": "The percentile and representative traffic conditions must match the requirement."
+    },
+    {
+      "stage": "check",
+      "question": "What does a restore completed in 30 minutes measure?",
+      "options": [
+        "Observed recovery time",
+        "Expected monthly downtime",
+        "Remaining error budget",
+        "Maximum data-loss interval"
+      ],
+      "correct": 0,
+      "explanation": "Time to restore tests RTO; verify the age of the restored data separately for RPO."
+    },
+    {
+      "stage": "check",
+      "question": "A team needs control of the guest operating system. What should it compare first?",
+      "options": [
+        "Cloud Run services",
+        "Cloud Run functions",
+        "BigQuery reservations",
+        "Compute Engine VMs"
+      ],
+      "correct": 3,
+      "explanation": "Compute Engine exposes the VM operating system; those other choices abstract that control."
+    },
+    {
+      "stage": "post",
+      "question": "Which event warrants revisiting a decision driven by storage locality?",
+      "options": [
+        "A meeting gets rescheduled",
+        "A dashboard label changes",
+        "New residency requirements",
+        "An ADR file moves folders"
+      ],
+      "correct": 2,
+      "explanation": "A locality change can invalidate a design assumption and warrants a new review."
+    },
+    {
+      "stage": "post",
+      "question": "What belongs in rollback planning after accepting destination writes?",
+      "options": [
+        "A refreshed monthly cost chart",
+        "A data reconciliation plan",
+        "A list of design preferences",
+        "A larger original subnet range"
+      ],
+      "correct": 1,
+      "explanation": "Routing traffic back does not reconcile data that changed on the destination."
+    }
+  ]
+}

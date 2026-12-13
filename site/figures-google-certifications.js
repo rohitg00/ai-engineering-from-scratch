@@ -213,6 +213,47 @@
     };
   }
 
+  function makeArchitectureReview(topic, metric, limit, budget, options) {
+    return function (host) {
+      var state = { limit: limit, budget: budget };
+      var highestCost = Math.max.apply(null, options.map(function (option) { return option[2]; }));
+      var highestValue = Math.max.apply(null, options.map(function (option) { return option[1]; }));
+      var lanes = options.map(function () { return el('div', { class: 'cf-lane' }); });
+      lab(host, {
+        title: topic,
+        hint: 'change the two hard limits',
+        caption: 'Synthetic observations and estimates; no cloud resources are provisioned.'
+      }, state, [
+        ['limit', 'Maximum: ' + metric, 0, highestValue, 1],
+        ['budget', 'Monthly budget (USD)', 0, highestCost, 100]
+      ], [el('div', { class: 'cf-lanes' }, lanes)], function (svg, out) {
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var choice = -1;
+        var scale = 204 / highestCost;
+        var marker = 35 + state.budget * scale;
+        options.forEach(function (option, i) {
+          var overLimit = option[1] > state.limit;
+          var overBudget = option[2] > state.budget;
+          var eligible = !overLimit && !overBudget;
+          var reason = eligible ? 'eligible' : overLimit && overBudget ? 'fails both gates' :
+            overLimit ? 'technical limit exceeded' : 'budget exceeded';
+          if (eligible && (choice === -1 || option[2] < options[choice][2])) choice = i;
+          lanes[i].textContent = option[0] + ': ' + option[1] + ' / $' + option[2] + ' — ' + reason;
+          var y = 12 + 19 * i;
+          txt(svg, 8, y + 8, String(i + 1), MUTE);
+          add(svg, 'rect', { x: 35, y: y, width: option[2] * scale, height: 8, fill: eligible ? BP : WARN });
+          txt(svg, 310, y + 8, '$' + option[2], MUTE, VALUE);
+        });
+        add(svg, 'path', { d: 'M' + marker + ' 5V65', stroke: INK, 'stroke-dasharray': '3 2' });
+        lanes.forEach(function (lane, i) { lane.classList.toggle('is-active', i === choice); });
+        out.say(choice === -1 ? 'No eligible design' : options[choice][0],
+          choice === -1 ? 'Revisit requirements and evidence before approving a design.' : 'Lowest monthly cost among eligible designs.');
+        out.meta.textContent = 'Budget marker: $' + state.budget + ' · ' + metric + ' limit: ' + state.limit;
+        out.formula.textContent = 'eligible = observation ≤ limit and monthly cost ≤ budget';
+      }, 70);
+    };
+  }
+
   var decisions = {
     'google-20-agent-patterns': {
       title: 'ORCHESTRATION TOPOLOGY', hint: 'change coupling and parallelism',
@@ -307,6 +348,29 @@
   });
 
   LF.register(figures);
+  LF.register({
+    'google-60-architecture-requirements-and-tradeoffs': makeArchitectureReview('Design and planning', 'Recovery time (min)', 45, 6500, [
+      ['Restore from backup', 90, 3200], ['Warm standby', 35, 4800], ['Active-active', 10, 9300]
+    ]),
+    'google-61-hybrid-infrastructure-and-ai-workloads': makeArchitectureReview('Infrastructure provisioning', 'Backlog drain time (min)', 50, 5100, [
+      ['Spot-only workers', 95, 2300], ['Baseline plus elastic pool', 42, 3900], ['All reserved capacity', 23, 6800]
+    ]),
+    'google-62-cloud-trust-boundaries-and-compliance': makeArchitectureReview('Security and compliance', 'Unapproved access paths', 0, 5000, [
+      ['Shared broad roles', 4, 2700], ['Scoped identities and perimeter', 0, 4100], ['Dedicated isolated stack', 0, 6400]
+    ]),
+    'google-63-process-optimization-and-cost': makeArchitectureReview('Process optimization', 'Cost per 1,000 successful jobs (USD)', 38, 5500, [
+      ['Manual review for every job', 52, 3500], ['Risk-tiered review', 34, 4400], ['Replatform the entire workflow', 26, 7100]
+    ]),
+    'google-64-migration-and-implementation-gates': makeArchitectureReview('Implementation', 'Unreconciled records', 0, 4800, [
+      ['Immediate write cutover', 42, 1900], ['Replication and reconciliation', 0, 3900], ['Multi-month dual operation', 0, 6900]
+    ]),
+    'google-65-reliability-and-operations': makeArchitectureReview('Operations excellence', 'Failed requests per 10,000', 10, 5200, [
+      ['Global release at once', 34, 2600], ['Bounded canary and rollback', 8, 4300], ['Parallel full production stacks', 3, 6200]
+    ]),
+    'google-66-cloud-architecture-packet-capstone': makeArchitectureReview('Architecture review', 'Minutes to tested service restoration', 60, 7500, [
+      ['Backup-only recovery', 110, 3500], ['Warm regional recovery', 44, 5700], ['Active-active topology', 20, 9900]
+    ])
+  });
   LF.register({
     'google-00-gen-ai-limits': makeThreshold({
       title: 'FIG_G00 · Model Limit Mitigation Gate',

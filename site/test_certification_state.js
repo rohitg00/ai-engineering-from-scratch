@@ -201,6 +201,7 @@ test('the Google catalog preview shows the official exam guides when planned', (
   assert.match(preview, /class="cert-source-links"/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_cloud_architect_exam_guide_english\.pdf"[^>]*>Professional Cloud Architect standard exam guide/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/associate_cloud_engineer_exam_guide_english\.pdf"[^>]*>Associate Cloud Engineer exam guide/);
 });
 
@@ -248,6 +249,55 @@ test('the AWS scaffold exposes the shared foundation and planned-program onboard
     tracks: published.tracks.filter(track => track.programId !== aws.id),
   } });
   assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
+});
+
+test('the lesson reader follows the shared foundation order without an exam track', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const program = published.programs.find(entry => entry.id === 'aws-certifications');
+  const [first, second, third] = program.plannedLessons;
+  const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const context = vm.createContext({
+    CERTIFICATIONS: { programs: [{ ...program, status: 'planned' }], tracks: [], lessonsByPath: published.lessonsByPath },
+    lessonPath: second,
+    flatLessons: [],
+    currentLessonIndex: -1,
+    originatingTrackId: '',
+    requestedTrackId: '',
+    requestedLearningPathId: '',
+    findLearningPath: () => null,
+    syncCertificationQuizProgressVersion() {},
+    document: { documentElement: {}, getElementById: () => null },
+    window: { AIFSLessonUrl: (lessonPath, query) => 'lesson?path=' + encodeURIComponent(lessonPath) + (query ? '&track=' + query.track : '') },
+    escapeHtml: value => value,
+  });
+  for (const name of ['certificationData', 'certificationRefPath', 'certificationTrackContains', 'findCertificationTrack', 'initializeLessonData', 'addBottomNav']) {
+    const start = source.indexOf('      function ' + name + '(');
+    assert.notEqual(start, -1, name);
+    const end = source.indexOf('\n      }', start);
+    vm.runInContext(source.slice(start, end + '\n      }'.length), context);
+  }
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, false);
+  assert.equal(context.currentLessonIndex, 1);
+  const nav = context.addBottomNav('');
+  assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
+  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+});
+
+test('the AWS shared foundation artifact templates render as clickable links', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { programs, lessonsByPath } = parseCertifications();
+  const aws = programs.find(program => program.id === 'aws-certifications');
+  for (const lessonPath of aws.plannedLessons) {
+    const lesson = lessonsByPath[lessonPath];
+    const html = parseMd(lesson.markdown);
+    const match = html.match(/<a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/([^"]+)"[^>]*>[^<]+ template<\/a>/);
+    assert.ok(match, lessonPath);
+    assert.ok(match[1].startsWith(lessonPath + '/outputs/'), match[1]);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', match[1])), match[1]);
+  }
 });
 
 function storedAttempts(storage) {
