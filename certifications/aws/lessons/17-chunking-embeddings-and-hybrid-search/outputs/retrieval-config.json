@@ -52,6 +52,11 @@
       "id": "q3",
       "query": "Do we cover delayed baggage?",
       "relevant": "travel#0"
+    },
+    {
+      "id": "q4",
+      "query": "Where is my CLM-4471 refund?",
+      "relevant": "errors#0"
     }
   ]
 }

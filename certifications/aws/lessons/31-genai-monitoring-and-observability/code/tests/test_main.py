@@ -48,6 +48,10 @@ class LessonTests(unittest.TestCase):
     def test_below_comparison_fires(self):
         self.assertEqual(firing(self.plan, {"sampled_grounding": 0.5}), ["grounding-drop"])
 
+    def test_unsupported_comparison_is_flagged(self):
+        self.plan["alarms"][0]["comparison"] = "abvoe"
+        self.assertIn(f'alarm {self.plan["alarms"][0]["name"]} needs an above or below comparison', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

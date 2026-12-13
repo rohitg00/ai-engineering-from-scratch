@@ -20,7 +20,8 @@ def validate(plan):
     for category in sorted(CATEGORIES):
         if counts.get(category, 0) < 10:
             issues.append(f"dataset needs at least 10 {category} cases")
-    if not data.get("version") or not data.get("holdout_fraction"):
+    holdout = data.get("holdout_fraction")
+    if not data.get("version") or isinstance(holdout, bool) or not isinstance(holdout, (int, float)) or not 0 < holdout < 1:
         issues.append("version the dataset and keep a holdout")
     judge = plan.get("judge", {})
     if judge.get("human_agreement", 0) < 0.8:
@@ -35,7 +36,10 @@ def validate(plan):
         score = scores.get(metric, 0)
         if score < minimum:
             issues.append(f"{metric} {score:.2f} is below threshold {minimum:.2f}")
-        if metric in baseline and score + tolerance < baseline[metric]:
+    for metric, previous in baseline.items():
+        if metric not in scores:
+            issues.append(f"candidate has no {metric} score to compare with the baseline")
+        elif scores[metric] + tolerance < previous:
             issues.append(f"{metric} regresses against baseline")
     return issues
 

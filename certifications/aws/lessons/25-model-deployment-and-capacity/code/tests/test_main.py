@@ -50,6 +50,11 @@ class LessonTests(unittest.TestCase):
     def test_short_busy_day_uses_standard(self):
         self.assertEqual(recommend({"interactive": True, "busy_hours_per_day": 4, "steady": True}), "standard")
 
+    def test_missing_capacity_values_are_flagged(self):
+        workload = next(w for w in self.plan["workloads"] if w.get("option") == "provisioned")
+        del workload["peak_tpm"], workload["provisioned_tpm"]
+        self.assertIn(f'workload {workload["id"]} needs peak and provisioned TPM values', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

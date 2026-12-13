@@ -60,6 +60,10 @@ class LessonTests(unittest.TestCase):
         self.plan["inference_profile"] = "global.example-text-model-v1"
         self.assertEqual(validate(self.plan), [])
 
+    def test_global_fallback_violates_residency(self):
+        self.plan["fallback_chain"] = ["global.example-small-model-v1"]
+        self.assertIn('fallback global.example-small-model-v1 violates the residency rule', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

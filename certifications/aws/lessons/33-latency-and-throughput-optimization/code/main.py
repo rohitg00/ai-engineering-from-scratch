@@ -11,30 +11,37 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "latency-budget.json"
 
 def finish_times(plan):
-    done = {}
+    first, complete = {}, {}
+    model = plan["model"]
     for stage in plan["stages"]:
-        start = max((done[d] for d in stage.get("after", [])), default=0)
-        ms = stage["ms"]
+        start = max((complete[d] for d in stage.get("after", [])), default=0)
         if stage.get("kind") == "generate":
-            ms = plan["model"]["prefill_ms_per_1k"] * plan["model"]["input_tokens"] / 1000
-        done[stage["name"]] = start + ms
-    return done
+            first[stage["name"]] = start + model["prefill_ms_per_1k"] * model["input_tokens"] / 1000
+            complete[stage["name"]] = first[stage["name"]] + model["max_output_tokens"] / model["output_tokens_per_second"] * 1000
+        else:
+            first[stage["name"]] = complete[stage["name"]] = start + stage["ms"]
+    return first, complete
 
 
 def latency(plan):
-    done = finish_times(plan)
-    ttft = done[plan["first_token_stage"]]
-    gen = plan["model"]["max_output_tokens"] / plan["model"]["output_tokens_per_second"] * 1000
-    return ttft, ttft + gen
+    first, complete = finish_times(plan)
+    return first[plan["first_token_stage"]], max(complete.values())
+
+
+def dependency_issue(plan):
+    names = [s["name"] for s in plan.get("stages", [])]
+    for stage in plan.get("stages", []):
+        if any(d not in names[:names.index(stage["name"])] for d in stage.get("after", [])):
+            return f"stage {stage['name']} depends on a later or unknown stage"
+    return None
 
 
 def validate(plan):
     issues = []
-    names = [s["name"] for s in plan.get("stages", [])]
-    for stage in plan.get("stages", []):
-        if any(d not in names[:names.index(stage["name"])] for d in stage.get("after", [])):
-            issues.append(f"stage {stage['name']} depends on a later or unknown stage")
-            return issues
+    problem = dependency_issue(plan)
+    if problem:
+        issues.append(problem)
+        return issues
     ttft, total = latency(plan)
     budget = plan.get("budget_ms", {})
     if ttft > budget.get("ttft", 0):
@@ -49,6 +56,9 @@ def validate(plan):
 
 
 def report(plan):
+    if dependency_issue(plan):
+        print("timings skipped until stage dependencies validate")
+        return
     ttft, total = latency(plan)
     print(f"TTFT {ttft:.0f} ms, total {total:.0f} ms")
 

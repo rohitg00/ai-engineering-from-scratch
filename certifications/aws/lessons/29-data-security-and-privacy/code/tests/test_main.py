@@ -48,6 +48,11 @@ class LessonTests(unittest.TestCase):
         self.plan["macie_scans_sources"] = False
         self.assertIn('scan source buckets with Macie', validate(self.plan))
 
+    def test_unknown_parent_is_flagged(self):
+        store = next(s for s in self.plan["stores"] if s.get("derived_from"))
+        store["derived_from"] = "source-bukcet"
+        self.assertIn(f'{store["name"]} derives from unknown store source-bukcet', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

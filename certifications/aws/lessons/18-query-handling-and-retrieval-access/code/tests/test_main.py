@@ -49,6 +49,15 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(check_arguments(schema, {"query": "x", "max_results": 50}), ["max_results out of range"])
         self.assertEqual(check_arguments(schema, {"query": "x", "tenant": "a"}), ["unknown tenant"])
 
+    def test_query_must_be_a_string(self):
+        self.plan["tool"]["inputSchema"]["json"]["properties"]["query"]["type"] = "number"
+        self.assertIn('query must be required and length-bounded', validate(self.plan))
+
+    def test_argument_types_and_lengths_are_enforced(self):
+        schema = self.plan["tool"]["inputSchema"]["json"]
+        self.assertIn('query must be a string', check_arguments(schema, {"query": 7}))
+        self.assertIn('max_results must be a integer', check_arguments(schema, {"query": "x", "max_results": "2"}))
+
 
 if __name__ == "__main__":
     unittest.main()

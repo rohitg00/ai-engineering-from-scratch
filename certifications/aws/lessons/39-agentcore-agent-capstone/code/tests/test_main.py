@@ -60,6 +60,14 @@ class LessonTests(unittest.TestCase):
         self.plan["live_run"] = {"ran": False}
         self.assertEqual(validate(self.plan), [])
 
+    def test_undeclared_scenario_tool_is_flagged(self):
+        self.plan["agent"]["tools"] = [t for t in self.plan["agent"]["tools"] if t["name"] != "verify_identity"]
+        self.assertIn('scenario tool verify_identity is not declared by the agent', validate(self.plan))
+
+    def test_missing_versions_are_flagged(self):
+        del self.plan["agent"]["prompt_version"], self.plan["governance"]["prompt_version"]
+        self.assertIn('agent prompt version differs from the governance record', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

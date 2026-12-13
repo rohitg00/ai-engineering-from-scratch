@@ -21,14 +21,27 @@ def decompose(question):
     return [p.strip() for p in parts if p.strip()]
 
 
+TYPES = {"string": str, "integer": int, "number": (int, float), "boolean": bool}
+
+
 def check_arguments(schema, args):
     props = schema["properties"]
     errors = [f"missing {name}" for name in schema.get("required", []) if name not in args]
     errors += [f"unknown {name}" for name in args if name not in props]
-    limit = props.get("max_results", {})
-    value = args.get("max_results", limit.get("minimum", 1))
-    if not limit.get("minimum", 1) <= value <= limit.get("maximum", 10):
-        errors.append("max_results out of range")
+    for name, value in args.items():
+        spec = props.get(name)
+        if spec is None:
+            continue
+        kind = spec.get("type")
+        if kind in TYPES and (not isinstance(value, TYPES[kind]) or (isinstance(value, bool) and kind != "boolean")):
+            errors.append(f"{name} must be a {kind}")
+            continue
+        if "maxLength" in spec and len(value) > spec["maxLength"]:
+            errors.append(f"{name} is too long")
+        if "enum" in spec and value not in spec["enum"]:
+            errors.append(f"{name} is not an allowed value")
+        if ("minimum" in spec and value < spec["minimum"]) or ("maximum" in spec and value > spec["maximum"]):
+            errors.append(f"{name} out of range")
     return errors
 
 
@@ -39,7 +52,8 @@ def validate(plan):
     props = schema.get("properties", {})
     if not tool.get("name") or len(tool.get("description", "")) < 40:
         issues.append("tool needs a name and a description the model can act on")
-    if "query" not in schema.get("required", []) or "maxLength" not in props.get("query", {}):
+    query = props.get("query", {})
+    if "query" not in schema.get("required", []) or query.get("type") != "string" or "maxLength" not in query:
         issues.append("query must be required and length-bounded")
     if props.get("max_results", {}).get("maximum", 1000) > 10:
         issues.append("max_results must be bounded at 10 or fewer")

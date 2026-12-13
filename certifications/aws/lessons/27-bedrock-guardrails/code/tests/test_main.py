@@ -57,6 +57,18 @@ class LessonTests(unittest.TestCase):
         self.plan["policy"]["pii"]["EMAIL"] = "block"
         self.assertIn('case a4 expected masked got blocked: EMAIL', validate(self.plan))
 
+    def test_unsupported_pii_action_is_flagged(self):
+        self.plan["policy"]["pii"]["EMAIL"] = "blok"
+        self.assertIn('PII entity EMAIL needs a supported type and a block or mask action', validate(self.plan))
+
+    def test_phrase_filter_matches(self):
+        self.plan["policy"]["words"].append("secret phrase")
+        self.assertEqual(apply(self.plan, {"id": "p1", "source": "input", "text": "the secret phrase is here"}), "blocked: word")
+
+    def test_non_numeric_version_is_flagged(self):
+        self.plan["production_version"] = "banana"
+        self.assertIn('production must use a numbered guardrail version', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

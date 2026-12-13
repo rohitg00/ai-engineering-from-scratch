@@ -51,6 +51,10 @@ class LessonTests(unittest.TestCase):
     def test_variables_are_parsed(self):
         self.assertEqual(variables("Hi {{ name }} from {{team}}"), {"name", "team"})
 
+    def test_uppercase_variable_is_detected(self):
+        self.plan["templates"][0]["task"] += " {{Tone}}"
+        self.assertIn(f'{self.plan["templates"][0]["id"]} declared variables do not match the template', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -49,6 +49,14 @@ class LessonTests(unittest.TestCase):
     def test_synonyms_let_vector_search_match_meaning(self):
         self.assertEqual(search(self.plan, "auto reimbursement timing")[0], "policy#0")
 
+    def test_negative_top_k_is_flagged(self):
+        self.plan["hybrid"]["top_k"] = -1
+        self.assertIn('top_k must be a positive integer', validate(self.plan))
+
+    def test_vector_only_misses_the_error_code_query(self):
+        self.plan["hybrid"]["keyword_weight"] = 0
+        self.assertIn('query q4 misses its relevant chunk in the top 1', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

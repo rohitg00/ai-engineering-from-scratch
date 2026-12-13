@@ -50,7 +50,15 @@ class LessonTests(unittest.TestCase):
     def test_variable_prefix_gets_no_cache_hits(self):
         self.plan["prompt_layout"] = ["timestamp", "system", "tools", "cache_point", "history", "retrieved", "user"]
         self.assertEqual(effective_hit_rate(self.plan), 0.0)
-        self.assertIn('estimated 6732 USD exceeds the monthly budget', validate(self.plan))
+        self.assertIn('estimated 7677 USD exceeds the monthly budget', validate(self.plan))
+
+    def test_only_prefix_tokens_are_discounted(self):
+        self.plan["prompt_layout"] = ["system", "cache_point", "tools", "history", "retrieved", "timestamp", "user"]
+        self.assertIn('estimated 4612 USD exceeds the monthly budget', validate(self.plan))
+
+    def test_hit_rate_outside_unit_range_is_flagged(self):
+        self.plan["caching"]["hit_rate"] = 1.5
+        self.assertIn('cache hit rate must be between 0 and 1', validate(self.plan))
 
     def test_budget_alert_required(self):
         self.plan["budget_alert"] = False

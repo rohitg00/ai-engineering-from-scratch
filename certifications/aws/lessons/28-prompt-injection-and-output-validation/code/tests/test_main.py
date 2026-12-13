@@ -47,9 +47,9 @@ class LessonTests(unittest.TestCase):
     def test_earliest_layer_is_reported(self):
         self.assertEqual(stopped_by(self.plan, {"kind": "indirect-document"}), "delimiters")
 
-    def test_refund_falls_back_to_schema(self):
+    def test_schema_alone_does_not_authorize_refund(self):
         self.plan["layers"]["human_approval"] = False
-        self.assertEqual(stopped_by(self.plan, {"kind": "unauthorized-refund"}), "output_schema")
+        self.assertEqual(stopped_by(self.plan, {"kind": "unauthorized-refund"}), None)
 
 
 if __name__ == "__main__":

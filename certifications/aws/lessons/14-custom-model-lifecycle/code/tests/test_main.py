@@ -52,6 +52,14 @@ class LessonTests(unittest.TestCase):
         self.plan["base_model_retirement"] = "2026-11-01"
         self.assertIn('base model is already retired', validate(self.plan))
 
+    def test_baseline_must_match_production_version(self):
+        self.plan["versions"][0]["eval_score"] = 0.95
+        self.assertIn("gate baseline must equal the production version's score", validate(self.plan))
+
+    def test_missing_as_of_is_flagged(self):
+        del self.plan["as_of"]
+        self.assertIn('record the as_of date for the retirement check', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

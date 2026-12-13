@@ -16,7 +16,7 @@ SECTIONS = ("role", "task", "output_format")
 
 
 def variables(text):
-    return set(re.findall(r"{{\s*([a-z_][a-z0-9_]*)\s*}}", text))
+    return set(re.findall(r"{{\s*([0-9A-Za-z][0-9A-Za-z_-]*)\s*}}", text))
 
 
 def validate(plan):
@@ -30,9 +30,9 @@ def validate(plan):
             issues.append(f"{name} declared variables do not match the template")
         if not template.get("guardrail_id"):
             issues.append(f"{name} must link a guardrail")
-        versions = {v["version"]: v for v in template.get("versions", [])}
+        versions = {v.get("version"): v for v in template.get("versions", [])}
         pinned = template.get("production_version")
-        if pinned == "DRAFT" or pinned not in versions:
+        if not isinstance(pinned, str) or not pinned.isdigit() or pinned not in versions:
             issues.append(f"{name} production must pin a numbered version")
         elif not versions[pinned].get("approved_by") or not versions[pinned].get("regression_passed"):
             issues.append(f"{name} version {pinned} lacks approval or a passing regression run")

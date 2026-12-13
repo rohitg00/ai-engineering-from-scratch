@@ -45,6 +45,15 @@ class LessonTests(unittest.TestCase):
         self.plan["baseline"]["correctness"] = 0.9
         self.assertIn('correctness regresses against baseline', validate(self.plan))
 
+    def test_baseline_regression_without_threshold(self):
+        del self.plan["thresholds"]["faithfulness"]
+        self.plan["candidate"]["scores"]["faithfulness"] = 0.5
+        self.assertIn('faithfulness regresses against baseline', validate(self.plan))
+
+    def test_holdout_bounds(self):
+        self.plan["dataset"]["holdout_fraction"] = 1
+        self.assertIn('version the dataset and keep a holdout', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

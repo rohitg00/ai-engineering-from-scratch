@@ -20,7 +20,11 @@ def validate(plan):
     if "access_label" not in plan.get("mandatory_filters", []):
         issues.append("every query must filter on access_label")
     for index in plan.get("indexes", []):
-        size = index.get("size_gib", 0) / max(index.get("primary_shards", 1), 1)
+        shards = index.get("primary_shards")
+        if isinstance(shards, bool) or not isinstance(shards, int) or shards < 1:
+            issues.append(f"index {index.get('name')} needs a positive shard count")
+            continue
+        size = index.get("size_gib", 0) / shards
         if not 10 <= size <= 30:
             issues.append(f"index {index.get('name')} shards are {size:.1f} GiB, outside 10-30 GiB")
     domains = [i.get("domain") for i in plan.get("indexes", [])]
@@ -38,7 +42,7 @@ def validate(plan):
 
 def report(plan):
     for index in plan.get("indexes", []):
-        print(f"{index.get('name'):<16} {index.get('size_gib')} GiB over {index.get('primary_shards')} shards")
+        print(f"{str(index.get('name')):<16} {index.get('size_gib')} GiB over {index.get('primary_shards')} shards")
 
 
 def main(argv=None):

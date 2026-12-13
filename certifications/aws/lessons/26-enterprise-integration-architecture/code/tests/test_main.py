@@ -52,6 +52,10 @@ class LessonTests(unittest.TestCase):
         self.plan["client_credentials"] = "long-lived"
         self.assertIn('clients must not hold long-lived AWS credentials', validate(self.plan))
 
+    def test_negative_throttle_is_flagged(self):
+        self.plan["apis"][0]["throttle_rps"] = -1
+        self.assertIn(f'api {self.plan["apis"][0]["name"]} needs throttling', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

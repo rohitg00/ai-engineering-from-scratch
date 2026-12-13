@@ -52,6 +52,10 @@ class LessonTests(unittest.TestCase):
         self.plan["approval"]["rollback_plan"] = ""
         self.assertIn('record the approver and rollback plan', validate(self.plan))
 
+    def test_empty_lineage_is_flagged(self):
+        self.plan["lineage"]["model_id"] = ""
+        self.assertTrue(any(i.startswith("lineage must record") for i in validate(self.plan)))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -45,9 +45,17 @@ class LessonTests(unittest.TestCase):
         self.assertIn('stage retrieve depends on a later or unknown stage', validate(self.plan))
 
     def test_parallel_stages_take_max(self):
-        done = finish_times(self.plan)
-        self.assertEqual(done["rerank"], 850)
-        self.assertEqual(done["generate"], 850 + 450)
+        first, complete = finish_times(self.plan)
+        self.assertEqual(complete["rerank"], 850)
+        self.assertEqual(first["generate"], 850 + 450)
+
+    def test_output_guardrail_adds_to_total(self):
+        self.plan["stages"].append({"name": "output-guardrail", "ms": 1000, "after": ["generate"]})
+        self.assertIn('total 6300 ms exceeds 6000 ms', validate(self.plan))
+
+    def test_bad_dependency_skips_timings(self):
+        self.plan["stages"][2]["after"] = ["rerank"]
+        self.assertEqual(validate(self.plan), ['stage retrieve depends on a later or unknown stage'])
 
 
 if __name__ == "__main__":

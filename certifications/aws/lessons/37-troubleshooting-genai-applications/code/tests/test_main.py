@@ -47,6 +47,9 @@ class LessonTests(unittest.TestCase):
     def test_generic_validation_maps_to_fix_request(self):
         self.assertEqual(diagnose("ValidationException:bad-role"), "fix-request")
 
+    def test_timeout_maps_to_shorter_request(self):
+        self.assertEqual(diagnose("ModelTimeoutException"), "shorten-request")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -51,6 +51,12 @@ class LessonTests(unittest.TestCase):
     def test_slow_service_call_is_queued(self):
         self.assertEqual(recommend({"waiting": "service", "expected_seconds": 30, "caller_timeout_seconds": 10}), "queue")
 
+    def test_long_batch_job_does_not_need_client_timeout(self):
+        for workload in self.plan["workloads"]:
+            if workload.get("pattern") == "batch":
+                workload["expected_seconds"] = 3600
+        self.assertNotIn('client timeout is shorter than the longest expected generation', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

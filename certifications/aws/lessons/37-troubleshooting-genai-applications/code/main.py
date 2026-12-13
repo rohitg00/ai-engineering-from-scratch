@@ -16,7 +16,7 @@ RUNBOOK = {
     "ValidationException:input-too-long": "trim-context",
     "ValidationException": "fix-request",
     "AccessDeniedException": "fix-permissions",
-    "ModelTimeoutException": "shorten-or-stream",
+    "ModelTimeoutException": "shorten-request",
     "stop_reason:max_tokens": "raise-max-tokens",
     "retrieval:miss": "fix-retrieval",
     "retrieval:hit-unfaithful": "fix-grounding",
@@ -50,7 +50,8 @@ def validate(plan):
 
 def report(plan):
     for incident in plan.get("incidents", []):
-        print(f"{incident.get('id')}: {incident.get('signal')} -> {diagnose(incident.get('signal', ''))}")
+        signal = incident.get("signal")
+        print(f"{incident.get('id')}: {signal} -> {diagnose(signal) if isinstance(signal, str) and signal else 'needs a signal'}")
 
 
 def main(argv=None):

@@ -35,7 +35,7 @@ def validate(plan):
     bad = set(retry.get("retry_on", [])) - RETRYABLE
     if bad:
         issues.append(f"do not retry {sorted(bad)}")
-    if plan.get("client_timeout_seconds", 0) < max((w["expected_seconds"] for w in plan.get("workloads", [])), default=0):
+    if plan.get("client_timeout_seconds", 0) < max((w.get("expected_seconds", 0) for w in plan.get("workloads", []) if w.get("pattern") != "batch"), default=0):
         issues.append("client timeout is shorter than the longest expected generation")
     if not plan.get("per_tenant_quota"):
         issues.append("set per-tenant quotas at the API front door")
@@ -44,7 +44,7 @@ def validate(plan):
 
 def report(plan):
     for workload in plan.get("workloads", []):
-        print(f"{workload.get('id'):<10} plan {workload.get('pattern'):<9} recommended {recommend(workload)}")
+        print(f"{str(workload.get('id')):<10} plan {str(workload.get('pattern')):<9} recommended {recommend(workload)}")
 
 
 def main(argv=None):

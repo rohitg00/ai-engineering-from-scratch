@@ -27,7 +27,10 @@ def firing(plan, sample):
 
 def validate(plan):
     issues = []
-    covered = {a.get("category") for a in plan.get("alarms", [])}
+    for alarm in plan.get("alarms", []):
+        if alarm.get("comparison") not in {"above", "below"}:
+            issues.append(f"alarm {alarm.get('name')} needs an above or below comparison")
+    covered = {a.get("category") for a in plan.get("alarms", []) if a.get("comparison") in {"above", "below"}}
     missing = REQUIRED - covered
     if missing:
         issues.append(f"add alarms for {sorted(missing)}")

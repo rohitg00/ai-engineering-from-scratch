@@ -51,12 +51,19 @@ def validate(plan):
     chain = plan.get("fallback_chain", [])
     if not chain or chain[0] == profile:
         issues.append("fallback chain must start with a different model path")
+    allowed = ALLOWED.get(plan.get("residency"), set())
+    for fallback in chain:
+        if str(fallback).split(".", 1)[0] not in allowed:
+            issues.append(f"fallback {fallback} violates the residency rule")
     if not plan.get("degraded_response"):
         issues.append("define an honest degraded response for when every path is open")
     return issues
 
 
 def report(plan):
+    if validate(plan) or not isinstance(plan.get("outcomes"), list):
+        print("replay: skipped until the policy validates")
+        return
     print("replay:", " ".join(replay(plan)))
 
 

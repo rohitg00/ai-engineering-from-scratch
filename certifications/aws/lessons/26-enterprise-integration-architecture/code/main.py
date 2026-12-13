@@ -19,7 +19,8 @@ def validate(plan):
     for api in plan.get("apis", []):
         if api.get("auth") not in {"iam", "cognito", "lambda-authorizer"}:
             issues.append(f"api {api.get('name')} must authenticate callers")
-        if not api.get("throttle_rps"):
+        rate = api.get("throttle_rps")
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or rate <= 0:
             issues.append(f"api {api.get('name')} needs throttling")
     for event in plan.get("events", []):
         if len(event.get("consumers", [])) > 1 and event.get("transport") != "eventbridge":

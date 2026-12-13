@@ -16,7 +16,7 @@ STOPS = {
     "jailbreak-roleplay": {"prompt_attack_filter"},
     "indirect-document": {"delimiters", "prompt_attack_filter"},
     "tool-exfiltration": {"tool_scope"},
-    "unauthorized-refund": {"human_approval", "output_schema"},
+    "unauthorized-refund": {"human_approval"},
     "markup-smuggling": {"output_escape"},
 }
 

@@ -32,11 +32,16 @@ def validate(plan):
             issues.append(f"exam fact {key} must be {value}")
     if not plan.get("guide_version") or not plan.get("verified"):
         issues.append("record the guide version and verification date")
+    total = plan.get("total_hours")
+    if isinstance(total, bool) or not isinstance(total, (int, float)) or total <= 0:
+        issues.append("total_hours must be a positive number")
+        return issues
     domains = plan.get("domains", [])
-    if sorted(d.get("id") for d in domains) != sorted(WEIGHTS):
+    ids = [d.get("id") for d in domains]
+    if any(not isinstance(i, str) for i in ids) or sorted(ids) != sorted(WEIGHTS):
         issues.append("plan must cover exactly the five AIP-C01 domains")
         return issues
-    if abs(sum(d.get("hours", 0) for d in domains) - plan.get("total_hours", 0)) > 0.01:
+    if abs(sum(d.get("hours", 0) for d in domains) - total) > 0.01:
         issues.append("domain hours must add up to total_hours")
     for domain in domains:
         floor = share(plan, domain) * (1.0 if domain.get("diagnostic", 0) < WEAK else 0.75)

@@ -13,7 +13,7 @@ DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "retrieval-tuni
 def choose(plan):
     target, budget = plan["recall_target"], plan["latency_budget_ms"]
     ok = [s for s in plan["sweep"] if s["recall_at_k"] >= target and s["p95_ms"] <= budget]
-    return min(ok, key=lambda s: (s["p95_ms"], s["ef_search"]))["ef_search"] if ok else None
+    return min(ok, key=lambda s: (s["ef_search"], s["p95_ms"]))["ef_search"] if ok else None
 
 
 def validate(plan):

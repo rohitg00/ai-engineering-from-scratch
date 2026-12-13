@@ -27,17 +27,23 @@ def validate(plan):
     if gateway.get("inbound_auth") not in {"oauth-jwt", "iam-sigv4"}:
         issues.append("production gateways need OAuth or IAM inbound authorization")
     for target in gateway.get("targets", []):
-        if target.get("type") == "lambda" and target.get("outbound") != "gateway-iam-role":
-            issues.append(f"lambda target {target.get('name')} must use the gateway service role")
-        if target.get("type") in {"openapi", "mcp"} and target.get("outbound") == "none":
-            issues.append(f"target {target.get('name')} needs outbound credentials")
+        outbound = target.get("outbound")
+        if target.get("type") == "lambda":
+            if outbound != "gateway-iam-role":
+                issues.append(f"lambda target {target.get('name')} must use the gateway service role")
+        elif target.get("type") in {"openapi", "mcp"}:
+            if not isinstance(outbound, str) or outbound.strip() in {"", "none"}:
+                issues.append(f"target {target.get('name')} needs outbound credentials")
+        else:
+            issues.append(f"target {target.get('name')} has an unsupported type")
     memory = plan.get("memory", {})
     for strategy in memory.get("strategies", []):
         if strategy.get("type") not in STRATEGIES:
             issues.append(f"unknown memory strategy {strategy.get('type')}")
         if "{actorId}" not in strategy.get("namespace", ""):
             issues.append(f"namespace for {strategy.get('type')} must include {{actorId}}")
-    if not memory.get("event_expiry_days"):
+    expiry = memory.get("event_expiry_days")
+    if isinstance(expiry, bool) or not isinstance(expiry, int) or not 3 <= expiry <= 3650:
         issues.append("set a memory event expiry that matches retention policy")
     if not plan.get("observability", {}).get("tracing"):
         issues.append("enable AgentCore Observability tracing")
@@ -46,7 +52,7 @@ def validate(plan):
 
 def report(plan):
     for target in plan.get("gateway", {}).get("targets", []):
-        print(f"gateway target {target.get('name'):<14} {target.get('type'):<8} outbound {target.get('outbound')}")
+        print(f"gateway target {str(target.get('name')):<14} {str(target.get('type')):<8} outbound {target.get('outbound')}")
 
 
 def main(argv=None):

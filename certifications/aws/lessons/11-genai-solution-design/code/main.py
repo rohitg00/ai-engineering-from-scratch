@@ -18,7 +18,7 @@ def validate(plan):
     decisions = {d.get("constraint"): d for d in plan.get("decisions", [])}
     for constraint in plan.get("constraints", []):
         decision = decisions.get(constraint.get("id"))
-        if not decision or not decision.get("evidence"):
+        if not decision or not decision.get("choice") or not decision.get("evidence"):
             issues.append(f"constraint {constraint.get('id')} has no decision with evidence")
     for constraint_id in decisions:
         if constraint_id not in {c.get("id") for c in plan.get("constraints", [])}:
@@ -31,16 +31,17 @@ def validate(plan):
     poc = plan.get("proof_of_concept", {})
     if not poc.get("baseline") or poc.get("threshold") is None or poc.get("eval_set_size", 0) < 30:
         issues.append("proof of concept needs a baseline, a threshold, and at least 30 fixed examples")
-    if len(poc.get("models", [])) < 2:
+    if len({m for m in poc.get("models", []) if isinstance(m, str) and m.strip()}) < 2:
         issues.append("compare at least two candidate models in the proof of concept")
-    if set(plan.get("lens_review", {})) != PILLARS:
+    review = plan.get("lens_review", {})
+    if set(review) != PILLARS or not all(isinstance(v, str) and v.strip() for v in review.values()):
         issues.append("lens review must record all six pillars")
     return issues
 
 
 def report(plan):
     for decision in plan.get("decisions", []):
-        print(f"{decision.get('constraint'):<16} -> {decision.get('choice')}")
+        print(f"{str(decision.get('constraint')):<16} -> {decision.get('choice')}")
 
 
 def main(argv=None):

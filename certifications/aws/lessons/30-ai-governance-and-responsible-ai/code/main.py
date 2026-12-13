@@ -19,7 +19,8 @@ def validate(plan):
     for field in ("intended_use", "out_of_scope", "limitations", "owner"):
         if not doc.get(field):
             issues.append(f"documentation needs {field}")
-    if not LINEAGE <= set(plan.get("lineage", {})):
+    lineage = plan.get("lineage", {})
+    if any(not lineage.get(k) or (isinstance(lineage.get(k), str) and not lineage[k].strip()) for k in LINEAGE):
         issues.append(f"lineage must record {sorted(LINEAGE)}")
     evaluation = plan.get("evaluation", {})
     threshold = evaluation.get("threshold", 1)

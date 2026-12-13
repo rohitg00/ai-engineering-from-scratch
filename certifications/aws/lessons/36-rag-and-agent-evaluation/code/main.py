@@ -10,6 +10,9 @@ from pathlib import Path
 
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "agent-eval-suite.json"
 
+MODES = {"exact", "in-order", "any"}
+
+
 def match(expected, observed, mode):
     if mode == "exact":
         return expected == observed
@@ -43,10 +46,18 @@ def validate(plan):
         sid = scenario.get("id")
         if not scenario.get("assertions"):
             issues.append(f"scenario {sid} needs goal assertions")
-        if not match(scenario["expected_trajectory"], scenario["observed_trajectory"], scenario.get("mode", "in-order")):
+        mode = scenario.get("mode", "in-order")
+        if mode not in MODES:
+            issues.append(f"scenario {sid} has unknown trajectory mode {mode!r}")
+        elif not match(scenario["expected_trajectory"], scenario["observed_trajectory"], mode):
             issues.append(f"scenario {sid} trajectory does not match ({scenario.get('mode', 'in-order')})")
         if len(scenario["observed_trajectory"]) > plan.get("max_steps", 6):
             issues.append(f"scenario {sid} uses too many steps")
+        required = {"goal_success"} if scenario.get("expects_refusal") else {"goal_success", "faithfulness"}
+        absent = sorted(required - set(scenario.get("scores", {})))
+        if absent:
+            issues.append(f"scenario {sid} is missing scores for {absent}")
+            continue
         verdict = diagnose(scenario.get("scores", {}), threshold)
         if verdict != "pass":
             issues.append(f"scenario {sid}: {verdict}")

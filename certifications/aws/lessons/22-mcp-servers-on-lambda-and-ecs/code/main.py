@@ -25,12 +25,14 @@ def placement(tool):
 def validate(plan):
     issues = []
     for tool in plan.get("tools", []):
-        expected = placement(tool)
-        if tool.get("host") != expected:
-            issues.append(f"tool {tool.get('name')} belongs on {expected}")
+        if tool.get("host") not in {"lambda", "ecs"}:
+            issues.append(f"tool {tool.get('name')} needs a lambda or ecs host")
+        elif placement(tool) == "ecs" and tool.get("host") == "lambda":
+            issues.append(f"tool {tool.get('name')} belongs on ecs")
         if not tool.get("input_schema"):
             issues.append(f"tool {tool.get('name')} needs an input schema")
-        if tool.get("max_result_kb", 0) > 256 or not tool.get("max_result_kb"):
+        limit = tool.get("max_result_kb")
+        if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not 0 < limit <= 256:
             issues.append(f"tool {tool.get('name')} must bound its result size")
     server = plan.get("server", {})
     if server.get("transport") != "streamable-http":
@@ -46,7 +48,7 @@ def validate(plan):
 
 def report(plan):
     for tool in plan.get("tools", []):
-        print(f"{tool.get('name'):<16} host {tool.get('host'):<7} recommended {placement(tool)}")
+        print(f"{str(tool.get('name')):<16} host {str(tool.get('host')):<7} recommended {placement(tool) if 'max_runtime_seconds' in tool else 'unknown'}")
 
 
 def main(argv=None):

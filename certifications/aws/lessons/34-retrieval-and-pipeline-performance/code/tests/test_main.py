@@ -45,6 +45,11 @@ class LessonTests(unittest.TestCase):
         self.plan["selected_ef_search"] = 128
         self.assertIn('measure at least three settings', validate(self.plan))
 
+    def test_smallest_qualifying_setting_is_chosen(self):
+        row = next(s for s in self.plan["sweep"] if s["ef_search"] == 64)
+        row["recall_at_k"], row["p95_ms"] = 0.96, 90
+        self.assertEqual(choose(self.plan), 64)
+
 
 if __name__ == "__main__":
     unittest.main()

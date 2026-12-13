@@ -33,7 +33,8 @@ def validate(plan):
     for tier in plan.get("tiers", {}):
         if route(plan, tier) is None:
             issues.append(f"tier {tier} has no qualified model")
-    if plan.get("rollout", {}).get("rollback_alarm") is None:
+    alarm = plan.get("rollout", {}).get("rollback_alarm")
+    if not isinstance(alarm, str) or not alarm.strip():
         issues.append("configuration rollout needs a rollback alarm")
     return issues
 

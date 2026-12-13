@@ -47,6 +47,18 @@ class LessonTests(unittest.TestCase):
     def test_scores_are_raw_fractions(self):
         self.assertEqual(domain_scores(self.plan)["ai-safety-security-governance"], 0.5)
 
+    def test_misses_reconcile_per_domain(self):
+        self.plan["misses"][0]["domain"] = "testing-validation-troubleshooting"
+        self.assertIn('fm-integration-data-compliance logs 0 misses but its results show 1', validate(self.plan))
+
+    def test_duplicate_miss_ids_are_flagged(self):
+        self.plan["misses"][1] = dict(self.plan["misses"][0])
+        self.assertIn('miss item IDs must be unique', validate(self.plan))
+
+    def test_unknown_lesson_path_is_flagged(self):
+        self.plan["misses"][0]["lesson"] = "certifications/aws/lessons/does-not-exist"
+        self.assertIn('miss d-03 needs the missed constraint and a lesson path', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

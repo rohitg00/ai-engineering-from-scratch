@@ -20,13 +20,24 @@ def effective_hit_rate(plan):
     return plan["caching"]["hit_rate"]
 
 
+STATIC_PARTS = {"system": "system_tokens", "tools": "tool_tokens"}
+
+
+def cached_tokens(plan):
+    layout = plan.get("prompt_layout", [])
+    if not plan["caching"]["enabled"] or "cache_point" not in layout:
+        return 0
+    return sum(plan["context"][STATIC_PARTS[part]] for part in layout[:layout.index("cache_point")] if part in STATIC_PARTS)
+
+
 def request_cost(plan):
     p, ctx = plan["prices_per_1k"], plan["context"]
     static = ctx["system_tokens"] + ctx["tool_tokens"]
     variable = ctx["chunk_tokens"] * ctx["chunks"] + ctx["turn_tokens"] * ctx["history_turns"] + ctx["user_tokens"]
+    cached = cached_tokens(plan)
     hit = effective_hit_rate(plan)
-    cost = static * (hit * p["cache_read"] + (1 - hit) * p["input"]) / 1000
-    cost += variable * p["input"] / 1000
+    cost = cached * (hit * p["cache_read"] + (1 - hit) * p.get("cache_write", p["input"])) / 1000
+    cost += (static - cached + variable) * p["input"] / 1000
     cost += ctx["max_output_tokens"] * p["output"] / 1000
     return cost
 
@@ -42,6 +53,10 @@ def validate(plan):
         issues.append("place a cache point after the static prefix")
     if "cache_point" in layout and any(layout.index(v) < layout.index("cache_point") for v in plan.get("variable_parts", []) if v in layout):
         issues.append("variable content must come after the cache point")
+    rate = plan.get("caching", {}).get("hit_rate")
+    if plan.get("caching", {}).get("enabled") and (isinstance(rate, bool) or not isinstance(rate, (int, float)) or not 0 <= rate <= 1):
+        issues.append("cache hit rate must be between 0 and 1")
+        return issues
     if plan.get("context", {}).get("history_turns", 0) > 8 and not plan.get("context", {}).get("summarize_history"):
         issues.append("summarize history beyond 8 turns")
     if not plan.get("context", {}).get("max_output_tokens"):

@@ -56,6 +56,14 @@ class LessonTests(unittest.TestCase):
         self.plan["observability"]["tracing"] = False
         self.assertIn('enable AgentCore Observability tracing', validate(self.plan))
 
+    def test_missing_outbound_is_flagged(self):
+        del self.plan["gateway"]["targets"][1]["outbound"]
+        self.assertIn('target policy-api needs outbound credentials', validate(self.plan))
+
+    def test_negative_expiry_is_flagged(self):
+        self.plan["memory"]["event_expiry_days"] = -1
+        self.assertIn('set a memory event expiry that matches retention policy', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

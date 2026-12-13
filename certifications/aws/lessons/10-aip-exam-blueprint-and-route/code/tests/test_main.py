@@ -45,6 +45,16 @@ class LessonTests(unittest.TestCase):
         self.plan["mocks"][1]["minutes"] = 120
         self.assertIn('schedule two full-length mocks at 75 items and 180 minutes', validate(self.plan))
 
+    def test_zero_hour_plan_is_flagged(self):
+        self.plan["total_hours"] = 0
+        for domain in self.plan["domains"]:
+            domain["hours"] = 0
+        self.assertIn('total_hours must be a positive number', validate(self.plan))
+
+    def test_missing_domain_id_is_reported(self):
+        del self.plan["domains"][0]["id"]
+        self.assertIn('plan must cover exactly the five AIP-C01 domains', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

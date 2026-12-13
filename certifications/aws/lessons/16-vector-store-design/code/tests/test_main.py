@@ -48,6 +48,10 @@ class LessonTests(unittest.TestCase):
         self.plan["sync"]["handles_deletes"] = False
         self.assertIn('deleted documents must leave the index', validate(self.plan))
 
+    def test_zero_shards_are_flagged(self):
+        self.plan["indexes"][0]["primary_shards"] = 0
+        self.assertIn(f'index {self.plan["indexes"][0]["name"]} needs a positive shard count', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

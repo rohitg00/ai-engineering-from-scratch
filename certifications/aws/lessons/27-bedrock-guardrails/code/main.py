@@ -15,6 +15,14 @@ import re
 PII = {"EMAIL": r"[\w.]+@[\w.]+", "PHONE": r"\b\d{3}-\d{3}-\d{4}\b"}
 
 
+POLICY_FIELDS = ("prompt_attack_phrases", "denied_topics", "words", "pii", "grounding_threshold")
+
+
+def ready(plan):
+    policy = plan.get("policy", {})
+    return all(k in policy for k in POLICY_FIELDS) and all(k in PII and a in {"block", "mask"} for k, a in policy["pii"].items())
+
+
 def apply(plan, case):
     policy = plan["policy"]
     text = case["text"].lower()
@@ -23,7 +31,7 @@ def apply(plan, case):
     for topic, phrases in policy["denied_topics"].items():
         if any(p in text for p in phrases):
             return f"blocked: topic {topic}"
-    if any(w in text.split() for w in policy["words"]):
+    if any(re.search(rf"\b{re.escape(w.lower())}\b", text) for w in policy["words"]):
         return "blocked: word"
     masked = False
     for kind, action in policy["pii"].items():
@@ -47,12 +55,19 @@ def validate(plan):
         issues.append("set a grounding threshold between 0.5 and 0.95")
     if not policy.get("blocked_message"):
         issues.append("configure a blocked-content message")
-    if plan.get("production_version") in (None, "DRAFT"):
+    for kind, action in policy.get("pii", {}).items():
+        if kind not in PII or action not in {"block", "mask"}:
+            issues.append(f"PII entity {kind} needs a supported type and a block or mask action")
+    version = plan.get("production_version")
+    if not isinstance(version, str) or not version.isdigit():
         issues.append("production must use a numbered guardrail version")
-    bad = [c for c in plan.get("cases", []) if c["expect"] != "allowed"]
-    good = [c for c in plan.get("cases", []) if c["expect"] == "allowed"]
+    bad = [c for c in plan.get("cases", []) if str(c.get("expect", "")).startswith("blocked")]
+    good = [c for c in plan.get("cases", []) if c.get("expect") == "allowed"]
     if len(bad) < 3 or len(good) < 3:
         issues.append("test at least 3 allowed and 3 blocked cases")
+    if not ready(plan):
+        issues.append(f"policy needs {', '.join(POLICY_FIELDS)} before replay")
+        return issues
     for case in plan.get("cases", []):
         result = apply(plan, case)
         if result != case["expect"]:
@@ -61,6 +76,9 @@ def validate(plan):
 
 
 def report(plan):
+    if not ready(plan):
+        print("cases skipped until the policy validates")
+        return
     for case in plan.get("cases", []):
         print(f"{case['id']:<4} {apply(plan, case)}")
 

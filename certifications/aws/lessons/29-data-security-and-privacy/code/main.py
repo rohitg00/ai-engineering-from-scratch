@@ -23,15 +23,18 @@ def validate(plan):
             issues.append(f"{name} needs a customer managed KMS key")
         if sensitive and (len(store.get("readers", [])) > 3 or "*" in store.get("readers", [])):
             issues.append(f"{name} readers must be narrow")
-        if store.get("may_contain_pii") and store.get("pii_handling") not in {"redact-before-store", "guardrail-mask", "restricted"}:
+        if (store.get("may_contain_pii") or store.get("classification") == "pii") and store.get("pii_handling") not in {"redact-before-store", "guardrail-mask", "restricted"}:
             issues.append(f"{name} needs PII handling")
-        if not store.get("retention_days"):
+        days = store.get("retention_days")
+        if isinstance(days, bool) or not isinstance(days, int) or days < 1:
             issues.append(f"{name} needs a retention period")
         if store.get("region") not in regions:
             issues.append(f"{name} is outside approved Regions")
     sources = {s.get("name"): s for s in plan.get("stores", [])}
     for store in plan.get("stores", []):
         parent = sources.get(store.get("derived_from"))
+        if store.get("derived_from") and parent is None:
+            issues.append(f"{store.get('name')} derives from unknown store {store.get('derived_from')}")
         if parent and parent.get("classification") in SENSITIVE and store.get("classification") not in SENSITIVE:
             issues.append(f"{store.get('name')} must inherit the classification of {parent.get('name')}")
     if not plan.get("macie_scans_sources"):
@@ -41,7 +44,7 @@ def validate(plan):
 
 def report(plan):
     for store in plan.get("stores", []):
-        print(f"{store.get('name'):<18} {store.get('classification'):<12} retention {store.get('retention_days')} days")
+        print(f"{str(store.get('name')):<18} {str(store.get('classification')):<12} retention {store.get('retention_days')} days")
 
 
 def main(argv=None):

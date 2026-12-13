@@ -62,6 +62,9 @@ def validate(plan):
     if not 0 < plan.get("hybrid", {}).get("keyword_weight", 0) < 1:
         issues.append("hybrid search needs both keyword and vector signals")
     k = plan.get("hybrid", {}).get("top_k", 3)
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        issues.append("top_k must be a positive integer")
+        return issues
     for item in plan.get("queries", []):
         if item["relevant"] not in search(plan, item["query"])[:k]:
             issues.append(f"query {item['id']} misses its relevant chunk in the top {k}")

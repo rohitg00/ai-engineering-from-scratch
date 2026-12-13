@@ -48,6 +48,14 @@ class LessonTests(unittest.TestCase):
         del self.plan["lens_review"]["sustainability"]
         self.assertIn('lens review must record all six pillars', validate(self.plan))
 
+    def test_duplicate_models_are_flagged(self):
+        self.plan["proof_of_concept"]["models"] = ["model-a", "model-a"]
+        self.assertIn('compare at least two candidate models in the proof of concept', validate(self.plan))
+
+    def test_empty_pillar_review_is_flagged(self):
+        self.plan["lens_review"]["security"] = ""
+        self.assertIn('lens review must record all six pillars', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

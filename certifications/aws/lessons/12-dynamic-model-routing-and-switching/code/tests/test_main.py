@@ -49,6 +49,10 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(route(self.plan, "standard"), "medium-text-model")
         self.assertEqual(route(self.plan, "complex"), "large-text-model")
 
+    def test_empty_rollback_alarm_is_flagged(self):
+        self.plan["rollout"]["rollback_alarm"] = " "
+        self.assertIn('configuration rollout needs a rollback alarm', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -31,7 +31,11 @@ def validate(plan):
             issues.append(f"version {name} training data has no PII review")
     gate = plan.get("gate", {})
     candidate = next((v for v in plan.get("versions", []) if v.get("version") == plan.get("candidate")), {})
-    if candidate.get("eval_score", 0) + gate.get("tolerance", 0) < gate.get("baseline_score", 1):
+    production = next((v for v in plan.get("versions", []) if v.get("version") == plan.get("previous_version")), {})
+    baseline = production.get("eval_score", 1)
+    if gate.get("baseline_score") != baseline:
+        issues.append("gate baseline must equal the production version's score")
+    if candidate.get("eval_score", 0) + gate.get("tolerance", 0) < baseline:
         issues.append("candidate regresses against the production baseline")
     rollout = plan.get("rollout", {})
     if rollout.get("strategy") not in {"canary", "linear"} or not rollout.get("alarms"):
@@ -41,7 +45,9 @@ def validate(plan):
     retire = plan.get("base_model_retirement")
     if not retire or not plan.get("migration_owner"):
         issues.append("record the base model retirement date and a migration owner")
-    elif date.fromisoformat(retire) <= date.fromisoformat(plan.get("as_of", retire)):
+    elif not plan.get("as_of"):
+        issues.append("record the as_of date for the retirement check")
+    elif date.fromisoformat(retire) <= date.fromisoformat(plan["as_of"]):
         issues.append("base model is already retired")
     return issues
 

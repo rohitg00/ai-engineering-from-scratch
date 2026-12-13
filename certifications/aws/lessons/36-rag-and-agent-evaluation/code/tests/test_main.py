@@ -54,6 +54,14 @@ class LessonTests(unittest.TestCase):
         self.assertFalse(match(["a", "b"], ["a", "x", "b"], "exact"))
         self.assertTrue(match(["a", "b"], ["b", "a"], "any"))
 
+    def test_unknown_mode_is_flagged(self):
+        self.plan["scenarios"][0]["mode"] = "exact "
+        self.assertIn("scenario t1 has unknown trajectory mode 'exact '", validate(self.plan))
+
+    def test_missing_scores_are_flagged(self):
+        self.plan["scenarios"][0]["scores"] = {}
+        self.assertIn("scenario t1 is missing scores for ['faithfulness', 'goal_success']", validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()

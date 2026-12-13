@@ -3,12 +3,17 @@
 # Product reference: https://aws.amazon.com/bedrock/service-tiers/
 # Credential-free capacity and deployment option checker.
 import argparse
+import math
 import json
 import sys
 from pathlib import Path
 
 
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "capacity-plan.json"
+
+def number(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+
 
 def recommend(workload):
     if workload.get("custom_model") and workload.get("custom_requires_provisioned"):
@@ -28,7 +33,10 @@ def validate(plan):
         if workload.get("option") != expected:
             issues.append(f"workload {name} should use {expected}")
         if workload.get("option") == "provisioned":
-            if workload.get("peak_tpm", 0) > 0.8 * workload.get("provisioned_tpm", 0):
+            peak, capacity = workload.get("peak_tpm"), workload.get("provisioned_tpm")
+            if not number(peak) or peak < 0 or not number(capacity) or capacity <= 0:
+                issues.append(f"workload {name} needs peak and provisioned TPM values")
+            elif peak > 0.8 * capacity:
                 issues.append(f"workload {name} needs 20% headroom over peak")
             if workload.get("term") not in {"none", "1-month", "6-month"}:
                 issues.append(f"workload {name} needs a valid commitment term")
@@ -39,7 +47,7 @@ def validate(plan):
 
 def report(plan):
     for workload in plan.get("workloads", []):
-        print(f"{workload.get('id'):<14} plan {workload.get('option'):<12} recommended {recommend(workload)}")
+        print(f"{str(workload.get('id')):<14} plan {str(workload.get('option')):<12} recommended {recommend(workload)}")
 
 
 def main(argv=None):

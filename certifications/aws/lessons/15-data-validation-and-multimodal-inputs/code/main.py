@@ -10,6 +10,9 @@ from pathlib import Path
 
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "input-pipeline.json"
 
+import math
+
+
 ROUTES = {"text": "normalize", "image": "multimodal", "audio": "transcribe", "table": "tabular"}
 
 
@@ -20,11 +23,19 @@ def decide(plan, record):
         return "quarantine: unsupported type"
     if any(not record.get(field) for field in rules["required_fields"]):
         return "quarantine: missing required field"
-    if record.get("size_mb", 0) > rules["max_size_mb"].get(kind, 0):
+    size = record.get("size_mb")
+    if isinstance(size, bool) or not isinstance(size, (int, float)) or not math.isfinite(size) or size < 0:
+        return "quarantine: invalid size"
+    if size > rules["max_size_mb"].get(kind, 0):
         return "quarantine: too large"
     if kind == "table" and set(rules["table_columns"]) - set(record.get("columns", [])):
         return "quarantine: schema mismatch"
     return "pass: " + plan["routes"][kind]
+
+
+def ready(plan):
+    rules = plan.get("rules", {})
+    return plan.get("routes") == ROUTES and all(k in rules for k in ("required_fields", "max_size_mb", "table_columns"))
 
 
 def to_converse(text, system):
@@ -33,14 +44,18 @@ def to_converse(text, system):
 
 def validate(plan):
     issues = []
-    if set(plan.get("routes", {})) != set(ROUTES) or plan.get("routes", {}).get("audio") != "transcribe":
-        issues.append("route every modality, and audio through transcription")
+    if plan.get("routes") != ROUTES:
+        issues.append("route every modality to its own path, and audio through transcription")
     if not plan.get("quarantine_prefix", "").startswith("s3://"):
         issues.append("failed records need an S3 quarantine location")
     if not {"pass_rate", "failure_reason"} <= set(plan.get("metrics", [])):
         issues.append("publish pass rate and failure reason metrics")
-    if plan.get("alarm_below_pass_rate", 0) < 0.9:
-        issues.append("alarm when the pass rate drops below at least 0.9")
+    threshold = plan.get("alarm_below_pass_rate")
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0.9 <= threshold <= 1:
+        issues.append("alarm when the pass rate drops below a fraction between 0.9 and 1")
+    if not ready(plan):
+        issues.append("define routes and rules before checking records")
+        return issues
     for record in plan.get("records", []):
         if decide(plan, record) != record.get("expected"):
             issues.append(f"record {record.get('id')} decision differs from expected")
@@ -48,6 +63,9 @@ def validate(plan):
 
 
 def report(plan):
+    if not ready(plan):
+        print("records skipped until routes and rules validate")
+        return
     for record in plan.get("records", []):
         print(f"{record.get('id'):<8} {decide(plan, record)}")
 

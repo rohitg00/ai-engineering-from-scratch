@@ -5,6 +5,7 @@
   "quality_threshold": 0.85,
   "prices_per_1k": {
     "input": 0.003,
+    "cache_write": 0.00375,
     "cache_read": 0.0003,
     "output": 0.015
   },

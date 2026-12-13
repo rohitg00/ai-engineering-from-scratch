@@ -24,9 +24,9 @@ class LessonTests(unittest.TestCase):
         self.plan["tools"][2]["host"] = "lambda"
         self.assertIn('tool bulk_reconcile belongs on ecs', validate(self.plan))
 
-    def test_simple_tool_on_ecs_is_flagged(self):
+    def test_simple_tool_on_ecs_is_allowed(self):
         self.plan["tools"][1]["host"] = "ecs"
-        self.assertIn('tool currency_convert belongs on lambda', validate(self.plan))
+        self.assertEqual(validate(self.plan), [])
 
     def test_schema_required(self):
         self.plan["tools"][0]["input_schema"] = {}
@@ -50,6 +50,10 @@ class LessonTests(unittest.TestCase):
 
     def test_stateful_short_tool_goes_to_ecs(self):
         self.assertEqual(placement({"max_runtime_seconds": 5, "stateful": True}), "ecs")
+
+    def test_negative_result_bound_is_flagged(self):
+        self.plan["tools"][0]["max_result_kb"] = -1
+        self.assertIn('tool claim_status must bound its result size', validate(self.plan))
 
 
 if __name__ == "__main__":

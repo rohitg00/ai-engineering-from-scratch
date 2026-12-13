@@ -56,6 +56,14 @@ class LessonTests(unittest.TestCase):
         self.plan["limits"]["token_budget"] = 4000
         self.assertIn('token budget exceeded', validate(self.plan))
 
+    def test_negative_timeouts_are_flagged(self):
+        self.plan["limits"]["workflow_timeout_seconds"] = -1
+        self.assertIn('set workflow and tool timeouts', validate(self.plan))
+
+    def test_missing_token_budget_does_not_crash(self):
+        del self.plan["limits"]["token_budget"]
+        self.assertIn('define token_budget before replaying the trace', validate(self.plan))
+
 
 if __name__ == "__main__":
     unittest.main()
