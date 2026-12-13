@@ -386,7 +386,7 @@
       ],
       "explanation": "Inspect the actual evidence supplied at inference. If a context budget or selection step removed the clause, changing the answer style will not recover it.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
@@ -466,7 +466,7 @@
       ],
       "explanation": "Holding cases and the scoring rubric fixed isolates the changed prompt more effectively than comparing different work, judges, or operating conditions.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
@@ -586,7 +586,7 @@
       ],
       "explanation": "A defined output contract lets reviewers check both the relevant rule and its qualifications. General appeals to quality do not specify a verifiable behavior.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
@@ -606,7 +606,7 @@
       ],
       "explanation": "Access restrictions belong upstream of context assembly. An output filter alone can fail to prevent exposure or inappropriate use of protected information.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
@@ -847,7 +847,7 @@
       ],
       "explanation": "The problem is the evidence reaching the model. Versioning and retrieval restrictions repair the context rather than increasing the volume or creativity of generation.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
@@ -1069,7 +1069,7 @@
       ],
       "explanation": "Citation presence alone tests formatting. A claim-level evidence check detects a misleading or irrelevant source even when the cited document is approved.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
@@ -1229,7 +1229,7 @@
       ],
       "explanation": "Tuning may adapt consistent behavior when suitable examples exist. Use an independent holdout to avoid judging quality on the examples that changed the model.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
@@ -1371,7 +1371,7 @@
       ],
       "explanation": "Recognizing missing evidence and providing a review path are both useful. Inferring an answer from unrelated policies undermines factual and operational safeguards.",
       "references": [
-        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
     },
     {
