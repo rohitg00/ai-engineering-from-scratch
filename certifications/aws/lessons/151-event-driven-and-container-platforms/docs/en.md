@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Hawtho
 
 ## Shipped Artifact
 
-Copy the [Consumer replay worksheet with offsets and ordering keys](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Event partitions and retained window**, **Consumer checkpoint and worst-case lag**, and **Ingress choice, scanning and rollback digest**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Consumer replay worksheet with offsets and ordering keys](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Event partitions and retained window**, **Consumer checkpoint and worst-case lag**, and **Ingress choice, scanning and rollback digest**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

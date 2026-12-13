@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Cedar 
 
 ## Shipped Artifact
 
-Copy the [Route matrix with resolver and isolation checks](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Route table, association and propagation**, **Approved DNS and reverse paths**, and **Normal and failover throughput**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Route matrix with resolver and isolation checks](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Route table, association and propagation**, **Approved DNS and reverse paths**, and **Normal and failover throughput**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

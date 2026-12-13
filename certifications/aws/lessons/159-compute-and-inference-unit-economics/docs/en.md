@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Grove 
 
 ## Shipped Artifact
 
-Copy the [Commitment and burst cost worksheet](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Stable floor and variable demand**, **Retries, unit rates and outcome denominator**, and **Commitment choice and capacity risk**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Commitment and burst cost worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/159-compute-and-inference-unit-economics/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Stable floor and variable demand**, **Retries, unit rates and outcome denominator**, and **Commitment choice and capacity risk**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

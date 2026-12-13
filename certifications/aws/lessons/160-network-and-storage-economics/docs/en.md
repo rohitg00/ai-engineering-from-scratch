@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Flint 
 
 ## Shipped Artifact
 
-Copy the [Delivery-path budget with cache and restore assumptions](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Origin, edge and transfer volumes**, **Storage retrieval and restore time**, and **Cheapest compliant delivery path**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Delivery-path budget with cache and restore assumptions](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Origin, edge and transfer volumes**, **Storage retrieval and restore time**, and **Cheapest compliant delivery path**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

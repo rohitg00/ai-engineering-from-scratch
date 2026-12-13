@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Slate 
 
 ## Shipped Artifact
 
-Copy the [Recovery exercise evidence and handoff sheet](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Designed and observed RTO and RPO**, **Backup and recovery identity access**, and **Traffic change, transaction test and failback**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Recovery exercise evidence and handoff sheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/163-disaster-recovery-and-backup/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Designed and observed RTO and RPO**, **Backup and recovery identity access**, and **Traffic change, transaction test and failback**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

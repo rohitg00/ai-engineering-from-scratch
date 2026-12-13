@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Brindl
 
 ## Shipped Artifact
 
-Copy the [Order and payment lifecycle with reconciliation actions](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **API acknowledgement and payload**, **Order states and durable write**, and **Settlement lookup and duplicate proof**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Order and payment lifecycle with reconciliation actions](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **API acknowledgement and payload**, **Order states and durable write**, and **Settlement lookup and duplicate proof**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

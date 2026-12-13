@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Junipe
 
 ## Shipped Artifact
 
-Copy the [Retrieval acceptance rubric with authorization cohorts](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Source cohort and revision**, **Authorized retrieval and abstention**, and **Predictive model endpoint and release quality**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Retrieval acceptance rubric with authorization cohorts](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/152-bedrock-rag-and-inference/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Source cohort and revision**, **Authorized retrieval and abstention**, and **Predictive model endpoint and release quality**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

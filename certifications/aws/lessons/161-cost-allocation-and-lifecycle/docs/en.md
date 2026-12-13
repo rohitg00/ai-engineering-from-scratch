@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Alder 
 
 ## Shipped Artifact
 
-Copy the [Versioned chargeback and lifecycle worksheet](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Direct, split and unknown charges**, **Source measurement and reconciliation total**, and **Lifecycle owner and cost alert response**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Versioned chargeback and lifecycle worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/161-cost-allocation-and-lifecycle/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Direct, split and unknown charges**, **Source measurement and reconciliation total**, and **Lifecycle owner and cost alert response**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Morrow
 
 ## Shipped Artifact
 
-Copy the [Cutover go/no-go and reverse-data decision sheet](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Wave dependencies and migration pattern**, **Replication, validation and freeze**, and **Rollback procedure before and after target writes**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Cutover go/no-go and reverse-data decision sheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Wave dependencies and migration pattern**, **Replication, validation and freeze**, and **Rollback procedure before and after target writes**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

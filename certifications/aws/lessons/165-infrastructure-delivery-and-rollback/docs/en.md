@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Osprey
 
 ## Shipped Artifact
 
-Copy the [Release promotion and rollback evidence sheet](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **IaC validation and immutable artifact**, **Per-wave policy and canary thresholds**, and **Rollback and write compatibility**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Release promotion and rollback evidence sheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/165-infrastructure-delivery-and-rollback/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **IaC validation and immutable artifact**, **Per-wave policy and canary thresholds**, and **Rollback and write compatibility**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

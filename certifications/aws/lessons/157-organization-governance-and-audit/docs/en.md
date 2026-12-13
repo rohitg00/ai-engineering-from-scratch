@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Rookwo
 
 ## Shipped Artifact
 
-Copy the [OU enrollment and tamper-resistant evidence plan](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Account OU and preventive ceiling**, **Evidence owner and retention**, and **Exception scope, tests and expiry**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [OU enrollment and tamper-resistant evidence plan](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/157-organization-governance-and-audit/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Account OU and preventive ceiling**, **Evidence owner and retention**, and **Exception scope, tests and expiry**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

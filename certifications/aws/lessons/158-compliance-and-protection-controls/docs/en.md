@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Tern R
 
 ## Shipped Artifact
 
-Copy the [Compliance obligation to verification matrix](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Policy clause and enforcing layer**, **Allowed aggregate and forbidden disclosure**, and **Owner, expiry and detection signal**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Compliance obligation to verification matrix](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/158-compliance-and-protection-controls/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Policy clause and enforcing layer**, **Allowed aggregate and forbidden disclosure**, and **Owner, expiry and detection signal**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

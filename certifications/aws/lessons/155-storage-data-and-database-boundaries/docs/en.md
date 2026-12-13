@@ -54,7 +54,7 @@ Then draft a test in business terms that this function cannot settle. For Kestre
 
 ## Shipped Artifact
 
-Copy the [Access pattern and consistency matrix for inventory](../outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Write invariant and conflict resolution**, **Analytics snapshot identity**, and **Partition choices and acceptable lag**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Access pattern and consistency matrix for inventory](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Write invariant and conflict resolution**, **Analytics snapshot identity**, and **Partition choices and acceptable lag**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 
