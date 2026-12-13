@@ -55,6 +55,11 @@ class ReviewTests(unittest.TestCase):
         self.plan['rollback_verified'] = False
         self.assertIn("Verify a named rollback release", evaluate(self.plan))
 
+    def test_requires_nonblank_rollback_name(self):
+        for name in ("", " ", True):
+            with self.subTest(name=name):
+                self.assertIn("Verify a named rollback release", evaluate({**self.plan, "rollback_release": name}))
+
     def test_requires_telemetry(self):
         self.plan['telemetry_clear'] = False
         self.assertIn("Pause promotion until reliability and telemetry clear", evaluate(self.plan))

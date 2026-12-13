@@ -27,7 +27,7 @@ def evaluate(plan):
         findings.append("Record staging and production approvals")
     if not isinstance(staged, str) or not SHA256_DIGEST.fullmatch(staged) or staged != production:
         findings.append("Production candidate does not match staging evidence")
-    if not rollback_verified or not rollback_release:
+    if not rollback_verified or not isinstance(rollback_release, str) or not rollback_release.strip():
         findings.append("Verify a named rollback release")
     if not slo_clear or not telemetry_clear:
         findings.append("Pause promotion until reliability and telemetry clear")
