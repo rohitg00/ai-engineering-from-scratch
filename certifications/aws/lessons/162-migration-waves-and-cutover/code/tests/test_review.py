@@ -8,13 +8,13 @@ from main import ready_to_promote, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_model_cutover_gate_passes(self):
         self.assertTrue(ready_to_promote(*CASES[0]))
 
-    def test_alternate(self):
+    def test_catalog_caught_up_before_cutover(self):
         self.assertTrue(ready_to_promote(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_knowledge_catalog_lag_blocks_promotion(self):
         self.assertFalse(ready_to_promote(*CASES[2]))
 
     def test_independent_failure(self):

@@ -15,17 +15,6 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
 
-## Published tracks
-
-| Exam | Track | Route |
-|---|---|---|
-| SAP-C03 | [Solutions Architect - Professional](https://aiengineeringfromscratch.com/certification?id=aws-sap-c03) | 28 lessons |
-
-The SAP-C03 route adds 18 architecture case studies (150–167), a 15-question
-[diagnostic](assessments/sap-c03/diagnostic.json), a 75-question
-[practice exam](assessments/sap-c03/mock-01.json), a [service-name glossary](research/sap-c03-service-glossary.md),
-and the [architecture packet capstone](lessons/167-solution-architecture-packet/docs/en.md).
-
 ## Shared core
 
 | Lesson | Focus |
@@ -50,6 +39,13 @@ are in [prerequisites.json](prerequisites.json).
 |---|---|---|---|---|
 | AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
 | SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
+| SAP-C03 | [AWS Certified Solutions Architect - Professional](https://aiengineeringfromscratch.com/certification?id=aws-sap-c03) | Diagnostic (15) + Full Mock (75, 180 min) | [SAP-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html) | 28 lessons |
+
+The SAP-C03 route adds 18 AI workload case studies (150–167) to the shared core.
+Take the [diagnostic](assessments/sap-c03/diagnostic.json), build the
+[RAG and agent architecture packet](lessons/167-solution-architecture-packet/docs/en.md),
+then take the [full mock](assessments/sap-c03/mock-01.json). Use the
+[service-name glossary](research/sap-c03-service-glossary.md) alongside the route.
 
 The AIP-C01 route is the shared core (00-09) followed by lessons 10-39. All labs
 run offline against local fixtures. Optional live AWS exercises need your own

@@ -1,6 +1,6 @@
 # Compliance and Protection Controls
 
-> Exceptions need an actual expiry and a repeatable check, not just an approval ticket.
+> An exception must expire even when the evaluation aggregate would otherwise be permitted.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Map each policy obligation to an enforcement point
 - Test aggregate access without releasing source records
-- Quantify exception age in days for the restricted study workspace scenario
+- Quantify exception age in days for the governed model evaluation scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Tern Research
 
-A study partner can run aggregate queries over contributed records but cannot browse row-level files. The compliance team must prove residency, evidence retention and a short exception lifetime.
+Tern Research wants partners to measure model quality on an approved slice of annotated examples without exposing raw rows. Results are limited to approved aggregates. Compliance requires a time-bound exception and separate checks for residency and source-file access.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 2.4 Design architectures to meet compliance requirement
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **exception age in days** against the **maximum allowed exception age**. Its ordinary observation is 14; compare it with 7 and 21. These are synthetic observations, not AWS prices, defaults, or measured guarantees. Exceptions need an actual expiry and a repeatable check, not just an approval ticket. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **exception age in days** against the **maximum allowed exception age**. Its ordinary observation is 14; compare it with 7 and 21. These are synthetic observations, not AWS prices, defaults, or measured guarantees. An exception must expire even when the evaluation aggregate would otherwise be permitted. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Attempt a row-level query and aggregate query as the partner, check access and disclosure scope, then register the policy owner and evidence retention interval. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Compare an approved model-evaluation aggregate with a rejected row-level query, then test the same aggregate after the exception expires. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Attempt a row-level quer
 aws-158-compliance-and-protection-controls
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “model-evaluation exception expired”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `exception_age`, `max_age`, `raw_rows`, `matched_region`. The exception remains valid through the stated final day in this fixture; review output limits separately. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(7, 14, 1, 1)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `exception_age`, `max_age`, `raw_rows`, `matched_region`. The exception remains valid through the stated final day in this fixture; review output limits separately. Keep each input in its stated unit; none refers to a live account. The demo compares three governed model evaluation cases: approved aggregate evaluation; fresh evaluation exception; model-evaluation exception expired. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(7, 14, 1, 1)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Tern Research, attempt a row-level query and aggregate query as the partner, check access and disclosure scope, then register the policy owner and evidence retention interval. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Tern Research, compare an approved model-evaluation aggregate with a rejected row-level query, then test the same aggregate after the exception expires. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Compliance obligation to verification matrix](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/158-compliance-and-protection-controls/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Policy clause and enforcing layer**, **Allowed aggregate and forbidden disclosure**, and **Owner, expiry and detection signal**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Partner model-evaluation controls worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/158-compliance-and-protection-controls/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Evaluation output and disclosure limits**, **Residency and expiring data exception**, and **Owner, expiry and detection signal**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

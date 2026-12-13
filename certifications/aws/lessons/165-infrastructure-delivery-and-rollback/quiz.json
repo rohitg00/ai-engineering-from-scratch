@@ -4,7 +4,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What makes a release artifact safe to promote?",
+      "question": "What makes an image, weights and tokenizer bundle safe to promote?",
       "options": [
         "The pipeline retries every failed step",
         "The build tag is shared across branches",
@@ -16,7 +16,7 @@
     },
     {
       "stage": "check",
-      "question": "An IaC construct generates resources differently for two Regions. What should reviewers inspect before deployment?",
+      "question": "A model serving construct synthesizes different network resources across two Regions. What should reviewers inspect before deployment?",
       "options": [
         "Only the commit diff between process runs",
         "Only the exported deployment role name",
@@ -28,23 +28,23 @@
     },
     {
       "stage": "check",
-      "question": "A standardized stack must roll out to 40 accounts with limited failure tolerance. Which choice fits?",
+      "question": "New model-serving stacks must roll out to 40 accounts with bounded failures per Region. Which choice fits?",
       "options": [
         "A staged CloudFormation StackSets operation",
-        "A broad cross-account administrator runbook",
+        "Manual recreation of resources in each Region",
         "One independent changed template per account",
-        "Manual recreation of resources in each Region"
+        "A broad cross-account administrator runbook"
       ],
       "correct": 0,
       "explanation": "StackSets supports multi-account deployment and bounded wave controls. Staging a standard stack makes failures observable without relying on divergent manual copies."
     },
     {
       "stage": "check",
-      "question": "A pipeline scans image A in test but rebuilds image B for production. Which fix ensures the approved image is deployed?",
+      "question": "A pipeline scans the container for a model endpoint in test but rebuilds it for production. Which fix ensures the approved image is deployed?",
       "options": [
-        "Rebuild from the branch on every deploy",
-        "Promote the verified artifact by digest",
         "Increase scanning concurrency for later jobs",
+        "Promote the verified artifact by digest",
+        "Rebuild from the branch on every deploy",
         "Scan any image under the same mutable tag"
       ],
       "correct": 1,
@@ -52,19 +52,19 @@
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Osprey Parks lab gate (errors / requests / max percent / same artifact / signed)?",
+      "question": "Which observed record meets the Osprey Parks model rollout gate (failed model probes / requests / max percent / same bundle / verified)?",
       "options": [
-        "-1 / 100 / 2 / 1 / 1",
+        "5 / 100 / 2 / 1 / 1",
         "1 / 100 / 2 / 0 / 1",
         "2 / 100 / 2 / 1 / 1",
-        "5 / 100 / 2 / 1 / 1"
+        "-1 / 100 / 2 / 1 / 1"
       ],
       "correct": 2,
       "explanation": "The baseline meets all fixture requirements. The immutable identity and verification signal are computed outside the lab."
     },
     {
       "stage": "post",
-      "question": "What should Osprey Parks do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the model rollout fixture blocks the change?",
       "options": [
         "Treat the failure as an automatic exception",
         "Remove the adverse scenario from the review",
@@ -72,7 +72,7 @@
         "Record the block and collect missing evidence"
       ],
       "correct": 3,
-      "explanation": "A passing alternate does not override the failed requirement. A syntactically valid stack and a successful deployment command do not prove healthy user behavior."
+      "explanation": "A passing alternate does not override the failed requirement. Static checks cannot substitute for an AI quality canary and verified model bundle."
     }
   ]
 }

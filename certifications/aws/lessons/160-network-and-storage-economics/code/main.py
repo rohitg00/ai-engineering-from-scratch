@@ -12,8 +12,10 @@ def rate_within_limit(origin_cents, cache_cents, delivered_gb, cents_per_gb):
 
 CASES = ((1400, 400, 100, 18), (900, 400, 100, 18), (2000, 400, 100, 18))
 
+SCENARIOS = ("model distribution meets blended budget", "cache absorbs model rollout", "cold-model traffic breaches budget")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if rate_within_limit(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

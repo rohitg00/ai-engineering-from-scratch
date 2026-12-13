@@ -12,8 +12,10 @@ def promote_artifact(errors, requests, max_percent, same_artifact, signed):
 
 CASES = ((2, 100, 2, 1, 1), (1, 100, 2, 1, 1), (5, 100, 2, 1, 1))
 
+SCENARIOS = ("approved bundle and quality canary pass", "lower canary failure rate", "model canary exceeds failure ceiling")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if promote_artifact(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

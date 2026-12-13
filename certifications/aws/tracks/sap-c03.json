@@ -6,7 +6,7 @@
   "shortName": "Solutions Architect - Professional",
   "level": "Professional",
   "accent": "orange",
-  "summary": "Design and review multi-account, hybrid, resilient, and AI-integrated AWS workloads, then ship an evidence-backed architecture packet.",
+  "summary": "Practice multi-account AWS architecture through model serving, RAG, agent tools, and accelerator economics, then ship an evidence-backed AI architecture packet.",
   "audience": "Architects and senior engineers who already design and implement solutions on AWS.",
   "recommendedExperience": [
     "AWS targets candidates with at least two years of experience designing and implementing AWS cloud solutions."

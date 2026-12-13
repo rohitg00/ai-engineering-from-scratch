@@ -1,6 +1,6 @@
 # Identity and Key Separation
 
-> Short-lived credentials still need correct trust, resource scope and decrypt permissions.
+> A valid training role session still needs object and KMS authorization.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Enumerate independent authorization decisions
 - Prove that an observed read does not imply decrypt authority
-- Quantify temporary session duration in minutes for the document evidence scenario
+- Quantify temporary session duration in minutes for the cross-account training data access scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Aspen Claims
 
-A claims service in a workload account reads evidence owned by another account. The auditor can see metadata and access logs but cannot decrypt the evidence. Rotation cannot interrupt the service during a release.
+Aspen Claims trains a model in one account against encrypted labels in another. An auditor can see lineage metadata but must never decrypt training examples. Model promotion must still work with rotated keys.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 2.1 Design identity security architectures; 2.2 Design 
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **temporary session duration in minutes** against the **maximum credential lifetime**. Its ordinary observation is 30; compare it with 20 and 90. These are synthetic observations, not AWS prices, defaults, or measured guarantees. Short-lived credentials still need correct trust, resource scope and decrypt permissions. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **temporary session duration in minutes** against the **maximum credential lifetime**. Its ordinary observation is 30; compare it with 20 and 90. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A valid training role session still needs object and KMS authorization. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Replay an authorized read and an unauthorized auditor read; log the policy layer responsible for each decision without capturing document content. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Test a legitimate training read, an expired assumed-role session and a metadata-only auditor; record denials without logging dataset contents. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Replay an authorized rea
 aws-156-identity-and-key-separation
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “training session expired”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `session_age`, `session_ttl`, `object_allow`, `key_allow`, `explicit_deny`. Each 0/1 authorization field represents a previously evaluated policy result; this does not interpret IAM JSON. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 20, 1, 0, 0)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `session_age`, `session_ttl`, `object_allow`, `key_allow`, `explicit_deny`. Each 0/1 authorization field represents a previously evaluated policy result; this does not interpret IAM JSON. Keep each input in its stated unit; none refers to a live account. The demo compares three cross-account training data access cases: training role can decrypt approved data; fresh training session; training session expired. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 20, 1, 0, 0)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Aspen Claims, replay an authorized read and an unauthorized auditor read; log the policy layer responsible for each decision without capturing document content. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Aspen Claims, test a legitimate training read, an expired assumed-role session and a metadata-only auditor; record denials without logging dataset contents. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Principal-to-resource evidence and key access table](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Caller trust, identity and resource policy**, **Key ownership and decryption conditions**, and **Auditor denial and recovery read**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Training principal and key access matrix](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Training role trust and dataset policy**, **Auditor denial and recovery dataset read**, and **Auditor denial and recovery read**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

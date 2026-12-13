@@ -1,4 +1,4 @@
-# Failure experiment worksheet with abort criteria
+# Inference failure experiment worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Steady-state hypothesis and bounded target:**
+**Prediction hypothesis and bounded target:**
 
-**Stop signal and accountable operator:**
+**Quality stop signal and accountable operator:**
 
 **Recovery and adverse drill evidence:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| prediction failures within stop budget | | PASS | | |
+| prediction failures trigger abort | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

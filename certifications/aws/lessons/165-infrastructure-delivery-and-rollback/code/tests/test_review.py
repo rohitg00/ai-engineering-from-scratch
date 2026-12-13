@@ -8,13 +8,13 @@ from main import promote_artifact, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_approved_bundle_and_quality_canary_pass(self):
         self.assertTrue(promote_artifact(*CASES[0]))
 
-    def test_alternate(self):
+    def test_lower_canary_failure_rate(self):
         self.assertTrue(promote_artifact(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_model_canary_exceeds_failure_ceiling(self):
         self.assertFalse(promote_artifact(*CASES[2]))
 
     def test_independent_failure(self):

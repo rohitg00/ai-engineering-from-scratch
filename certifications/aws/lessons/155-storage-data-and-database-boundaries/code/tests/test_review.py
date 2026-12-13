@@ -8,13 +8,13 @@ from main import meets_write_slo, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_dataset_assignments_stay_consistent(self):
         self.assertTrue(meets_write_slo(*CASES[0]))
 
-    def test_alternate(self):
+    def test_all_writes_within_latency_budget(self):
         self.assertTrue(meets_write_slo(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_training_run_uses_incorrect_revision(self):
         self.assertFalse(meets_write_slo(*CASES[2]))
 
     def test_independent_failure(self):

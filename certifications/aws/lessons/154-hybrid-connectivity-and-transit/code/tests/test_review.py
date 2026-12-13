@@ -8,13 +8,13 @@ from main import supports_failover, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_prediction_traffic_fits_backup(self):
         self.assertTrue(supports_failover(*CASES[0]))
 
-    def test_alternate(self):
+    def test_higher_capacity_backup_link(self):
         self.assertTrue(supports_failover(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test__saturates_under_inference_load(self):
         self.assertFalse(supports_failover(*CASES[2]))
 
     def test_independent_failure(self):

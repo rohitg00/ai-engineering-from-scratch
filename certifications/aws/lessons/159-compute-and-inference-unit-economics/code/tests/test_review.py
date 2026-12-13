@@ -8,13 +8,13 @@ from main import fits_budget, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_quality_passing_baseline(self):
         self.assertTrue(fits_budget(*CASES[0]))
 
-    def test_alternate(self):
+    def test_batching_reduces_forecast_cost(self):
         self.assertTrue(fits_budget(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_accelerator_retries_breach_cost_ceiling(self):
         self.assertFalse(fits_budget(*CASES[2]))
 
     def test_independent_failure(self):

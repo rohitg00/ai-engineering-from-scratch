@@ -1,4 +1,4 @@
-# Access pattern and consistency matrix for inventory
+# Training dataset consistency matrix
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Write invariant and conflict resolution:**
+**Run-to-revision write invariant:**
 
-**Analytics snapshot identity:**
+**Pinned feature snapshot identity:**
 
 **Partition choices and acceptable lag:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| dataset assignments stay consistent | | PASS | | |
+| training run uses incorrect revision | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

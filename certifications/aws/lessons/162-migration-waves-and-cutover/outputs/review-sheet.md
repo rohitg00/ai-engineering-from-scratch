@@ -1,4 +1,4 @@
-# Cutover go/no-go and reverse-data decision sheet
+# Model-serving fleet cutover worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Wave dependencies and migration pattern:**
+**GPU capacity, weights, index and client dependencies:**
 
-**Replication, validation and freeze:**
+**Catalog replication, citation parity and write freeze:**
 
 **Rollback procedure before and after target writes:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| model cutover gate passes | | PASS | | |
+| knowledge catalog lag blocks promotion | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

@@ -4,46 +4,46 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which component owns the online reservation decision?",
+      "question": "Which component enforces one approved dataset assignment per training run?",
       "options": [
-        "A conditional write or transaction",
+        "A conditional write",
+        "The latest report query output",
         "A daily warehouse export run",
-        "A historical data lake snapshot",
-        "The latest report query output"
+        "A historical data lake snapshot"
       ],
       "correct": 0,
-      "explanation": "A conditional write or transaction fits the stated boundary. A nightly ETL job cannot enforce a synchronous inventory write constraint."
+      "explanation": "A conditional write or transaction fits the stated boundary. A nightly feature export cannot enforce the one-revision-per-run rule."
     },
     {
       "stage": "check",
-      "question": "A customer needs inventory reservations and full-history scans without contention between them. Which design best fits?",
+      "question": "An AI platform must approve training dataset revisions transactionally while feature engineers run historical scans. Which data boundary fits?",
       "options": [
-        "Query the latest analytics export as the writer",
-        "Keep transactions on Aurora and export to S3",
-        "Choose snapshots as the only inventory update API",
-        "Run history scans and reservations in one query"
+        "Mix scans and approvals in each query",
+        "Keep approvals in Aurora and export to S3",
+        "Use the feature snapshot as the writer",
+        "Use only snapshots for dataset approval"
       ],
       "correct": 1,
-      "explanation": "Aurora preserves the transaction boundary, and S3 enables downstream analytics independently. An export or snapshot is not authoritative for new reservations."
+      "explanation": "Aurora can enforce the approval transaction while S3 backs downstream feature scans. A snapshot is reproducible, but cannot authorize a new dataset assignment."
     },
     {
       "stage": "check",
-      "question": "Two stores reserve the same last unit through DynamoDB. Which write enforces the rule at the data boundary?",
+      "question": "Two training orchestrators try to assign different approved dataset revisions to the same run. Which DynamoDB write protects the invariant?",
       "options": [
-        "Write both requests then choose by log timestamp",
-        "Read stock twice from an eventually consistent view",
-        "Condition the reservation on stock remaining",
-        "Use the larger stock count from a client cache"
+        "Select the newest revision on the client",
+        "Write both assignments and compare timestamps",
+        "Assign only if this run has no revision set",
+        "Read the previous revision from a local cache"
       ],
       "correct": 2,
-      "explanation": "A conditional write evaluates the condition with the write, rather than trusting a possibly stale stock observation made outside the operation."
+      "explanation": "The condition is evaluated with the write and prevents conflicting dataset assignments. Reads outside the write can both observe the same old state."
     },
     {
       "stage": "check",
-      "question": "Auditors must rerun a quarterly lakehouse report using exactly the prior published data. Which artifact should the report preserve?",
+      "question": "Auditors must rerun feature extraction on exactly the dataset that trained a prior model. Which artifact should they preserve?",
       "options": [
-        "The count of all backing buckets",
         "The most recently seen catalog tag",
+        "The count of all backing buckets",
         "The latest Athena query runtime",
         "The published Iceberg snapshot ID"
       ],
@@ -52,27 +52,27 @@
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Kestrel Market lab gate (requests / slow writes / bad reservations)?",
+      "question": "Which observed record meets the Kestrel Market training revision assignment gate (assignment writes / slow writes / incorrect assignments)?",
       "options": [
         "100 / 1 / 0",
+        "100 / 2 / 0",
         "-1 / 0 / 1",
-        "100 / 0 / 1",
-        "100 / 2 / 0"
+        "100 / 0 / 1"
       ],
       "correct": 0,
       "explanation": "The baseline meets all fixture requirements. The fixture counts writes above 75 ms and rejects wrong reservations even when latency passes."
     },
     {
       "stage": "post",
-      "question": "What should Kestrel Market do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the training revision assignment fixture blocks the change?",
       "options": [
         "Treat the failure as an automatic exception",
         "Record the block and collect missing evidence",
-        "Remove the adverse scenario from the review",
-        "Promote using the alternate case as proof"
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review"
       ],
       "correct": 1,
-      "explanation": "A passing alternate does not override the failed requirement. A nightly ETL job cannot enforce a synchronous inventory write constraint."
+      "explanation": "A passing alternate does not override the failed requirement. A nightly feature export cannot enforce the one-revision-per-run rule."
     }
   ]
 }

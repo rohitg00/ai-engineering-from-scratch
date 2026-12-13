@@ -1,6 +1,6 @@
 # Disaster Recovery and Backup
 
-> A restore is not complete until the workload's users can perform the required action.
+> End the recovery timer at an authorized, cited answer rather than a healthy database.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Compare recovery patterns against business tolerances
 - Measure end-to-end time and actual data loss independently
-- Quantify end-to-end recovery time in minutes for the dispatch recovery scenario
+- Quantify end-to-end recovery time in minutes for the RAG disaster recovery scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Slate Freight
 
-Dispatch can lose at most ten minutes of order updates and must restore useful service within forty minutes. Quotas, regional key access and delayed client reconnects have blocked earlier exercises.
+Slate Freight relies on an operator RAG assistant. It can lose at most ten minutes of source updates and must restore authorized cited answers within forty minutes. Vector snapshots, regional inference capacity and key access have blocked earlier exercises.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 4.2 Design disaster recovery architectures; 4.3 Design 
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **end-to-end recovery time in minutes** against the **maximum accepted restore duration**. Its ordinary observation is 40; compare it with 32 and 62. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A restore is not complete until the workload's users can perform the required action. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **end-to-end recovery time in minutes** against the **maximum accepted restore duration**. Its ordinary observation is 40; compare it with 32 and 62. These are synthetic observations, not AWS prices, defaults, or measured guarantees. End the recovery timer at an authorized, cited answer rather than a healthy database. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Restore isolated data, rotate traffic in a tabletop, validate a real transaction and measure both lost updates and total interruption. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Restore the vector snapshot and source data in the recovery account, replay later revisions, and verify a cited answer plus a denial for another tenant. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Restore isolated data, r
 aws-163-disaster-recovery-and-backup
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “vector restore exceeds RTO”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `detect_minutes`, `restore_minutes`, `validate_minutes`, `lost_minutes`, `rto`, `rpo`. A fast restore with excessive loss fails; simply reaching a healthy endpoint does not end validation. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(6, 20, 6, 11, 40, 10)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `detect_minutes`, `restore_minutes`, `validate_minutes`, `lost_minutes`, `rto`, `rpo`. A fast restore with excessive loss fails; the timer ends only when the assistant returns an authorized, cited answer. Keep each input in its stated unit; none refers to a live account. The demo compares three RAG disaster recovery cases: cited retrieval restored in time; warm vector recovery; vector restore exceeds RTO. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(6, 20, 6, 11, 40, 10)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Slate Freight, restore isolated data, rotate traffic in a tabletop, validate a real transaction and measure both lost updates and total interruption. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Slate Freight, restore the vector snapshot and source data in the recovery account, replay later revisions, and verify a cited answer plus a denial for another tenant. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Recovery exercise evidence and handoff sheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/163-disaster-recovery-and-backup/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Designed and observed RTO and RPO**, **Backup and recovery identity access**, and **Traffic change, transaction test and failback**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [RAG recovery exercise worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/163-disaster-recovery-and-backup/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Vector and source restore with recovery identity**, **Authorized citation probe, RTO and source-update RPO**, and **Traffic change, authorized citation probe and failback**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

@@ -12,8 +12,10 @@ def supports_failover(demand_mbps, headroom_mbps, capacity_mbps):
 
 CASES = ((400, 100, 500), (400, 100, 720), (400, 100, 320))
 
+SCENARIOS = ("prediction traffic fits backup", "higher-capacity backup link", "VPN saturates under inference load")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if supports_failover(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

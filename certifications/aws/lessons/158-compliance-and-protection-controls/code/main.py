@@ -12,8 +12,10 @@ def permit_partner_query(exception_age, max_age, raw_rows, matched_region):
 
 CASES = ((14, 14, 0, 1), (7, 14, 0, 1), (21, 14, 0, 1))
 
+SCENARIOS = ("approved aggregate evaluation", "fresh evaluation exception", "model-evaluation exception expired")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if permit_partner_query(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

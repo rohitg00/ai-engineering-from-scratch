@@ -1,6 +1,6 @@
 # Network and Storage Economics
 
-> Blended delivery cost includes the actual traffic path and the actual retrieval mix.
+> The model rollout cost includes origin and edge transfers; the archive budget also needs retrieval costs.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Trace metered network and storage paths
 - Compare blended retrieval and delivery rates under a burst
-- Quantify synthetic cost per GB in cents for the document downloads scenario
+- Quantify synthetic cost per GB in cents for the model weight distribution scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Flint Publishing
 
-Publishers replicate a catalog for recovery and serve large downloads. They want lower delivery cost without making the recovery copy too stale or changing release permissions.
+Flint Publishing distributes versioned public model weights to edge inference fleets and keeps restricted training snapshots for recovery. Each cold fleet rollout causes heavy transfers. The design must not trade an affordable serving path for unrecoverable training inputs.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 3.2 Optimize data transfer and network costs; 3.4 Optim
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **synthetic cost per GB in cents** against the **maximum blended delivery rate**. Its ordinary observation is 18; compare it with 13 and 24. These are synthetic observations, not AWS prices, defaults, or measured guarantees. Blended delivery cost includes the actual traffic path and the actual retrieval mix. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **synthetic cost per GB in cents** against the **maximum blended delivery rate**. Its ordinary observation is 18; compare it with 13 and 24. These are synthetic observations, not AWS prices, defaults, or measured guarantees. The model rollout cost includes origin and edge transfers; the archive budget also needs retrieval costs. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Compare a cold burst with a warmed cache, price each path, and record which objects still need the origin's access decision. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Compare a cold model rollout with a warmed cache; price artifact transfer and separately prove restricted snapshots are recoverable. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Compare a cold burst wit
 aws-160-network-and-storage-economics
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “cold-model traffic breaches budget”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `origin_cents`, `cache_cents`, `delivered_gb`, `cents_per_gb`. Include delivery costs from both origin and cache, regardless of their separate invoice lines. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 1, 0, 18)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `origin_cents`, `cache_cents`, `delivered_gb`, `cents_per_gb`. Include delivery costs from both origin and cache, regardless of their separate invoice lines. Keep each input in its stated unit; none refers to a live account. The demo compares three model weight distribution cases: model distribution meets blended budget; cache absorbs model rollout; cold-model traffic breaches budget. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 1, 0, 18)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Flint Publishing, compare a cold burst with a warmed cache, price each path, and record which objects still need the origin's access decision. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Flint Publishing, compare a cold model rollout with a warmed cache; price artifact transfer and separately prove restricted snapshots are recoverable. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Delivery-path budget with cache and restore assumptions](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Origin, edge and transfer volumes**, **Storage retrieval and restore time**, and **Cheapest compliant delivery path**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Model artifact transfer and restore worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Origin, edge and model-weight volumes**, **Training snapshot retrieval and restore time**, and **Cheapest compliant delivery path**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

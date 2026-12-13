@@ -1,4 +1,4 @@
-# Versioned chargeback and lifecycle worksheet
+# Inference chargeback and lifecycle worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Direct, split and unknown charges:**
+**Direct, split and unattributed model charges:**
 
-**Source measurement and reconciliation total:**
+**Token or accelerator driver and independent total:**
 
 **Lifecycle owner and cost alert response:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| inference bill reconciles | | PASS | | |
+| unknown inference usage exceeds ceiling | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

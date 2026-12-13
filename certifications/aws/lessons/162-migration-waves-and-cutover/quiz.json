@@ -4,7 +4,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "When does simple traffic reversal cease to be enough?",
+      "question": "When is simply redirecting model traffic back to the old site insufficient?",
       "options": [
         "After the first inventory interview",
         "As soon as source discovery starts",
@@ -16,46 +16,46 @@
     },
     {
       "stage": "check",
-      "question": "A migration wave includes a database plus dependent batch clients. What should determine the wave boundary?",
+      "question": "Migration includes GPU inference, a metadata database and dependent embedding workers. What should determine the wave boundary?",
       "options": [
         "Observed dependencies and rollback coupling",
-        "The newest servers by operating system date",
         "The alphabetical order of DNS names",
-        "The order of teams in the org chart"
+        "The order of teams in the org chart",
+        "The newest servers by operating system date"
       ],
       "correct": 0,
       "explanation": "Observed dependencies and rollback coupling determine which components can safely move together. Organizational or naming patterns can miss actual usage."
     },
     {
       "stage": "check",
-      "question": "A compatible database target is current enough to migrate, but the target has already accepted writes. What must happen before DNS reversion?",
+      "question": "The target RAG metadata database is current but accepted new document revisions. What must happen before DNS reversion?",
       "options": [
-        "Extend the original hostname's DNS TTL",
+        "Stop validating replication on both sides",
         "Reconcile target writes with the original source",
         "Retry the initial copy of stale source data",
-        "Stop validating replication on both sides"
+        "Extend the original hostname's DNS TTL"
       ],
       "correct": 1,
       "explanation": "Once target writes exist, moving traffic back alone can lose committed changes. Reconciliation or a tested reverse data path is needed before reversion."
     },
     {
       "stage": "check",
-      "question": "A VM must move with minimal application changes ahead of a separate modernization project. What strategy fits?",
+      "question": "An existing model-serving VM must move with minimal application changes ahead of separate container modernization. What strategy fits?",
       "options": [
-        "Refactor into event-driven functions immediately",
+        "Retain it indefinitely in its current network",
         "Replace it with a new SaaS application",
         "Rehost using a supported migration path",
-        "Retain it indefinitely in its current network"
+        "Refactor into event-driven functions immediately"
       ],
       "correct": 2,
       "explanation": "Rehosting meets the near-term relocation constraint. Refactoring or replacement changes the application and belongs in a separate decision."
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Morrow Library lab gate (lag seconds / max lag / mismatches / writes frozen)?",
+      "question": "Which observed record meets the Morrow Library model migration gate (lag seconds / max lag / mismatches / writes frozen)?",
       "options": [
-        "-1 / 30 / 0 / 1",
         "1 / 30 / 1 / 1",
+        "-1 / 30 / 0 / 1",
         "75 / 30 / 0 / 1",
         "30 / 30 / 0 / 1"
       ],
@@ -64,15 +64,15 @@
     },
     {
       "stage": "post",
-      "question": "What should Morrow Library do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the model migration fixture blocks the change?",
       "options": [
         "Record the block and collect missing evidence",
-        "Promote using the alternate case as proof",
         "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof",
         "Remove the adverse scenario from the review"
       ],
       "correct": 0,
-      "explanation": "A passing alternate does not override the failed requirement. A healthy target is not safe to promote while changes are still unaccounted for."
+      "explanation": "A passing alternate does not override the failed requirement. A healthy endpoint alone cannot establish catalog freshness or safe reversal."
     }
   ]
 }

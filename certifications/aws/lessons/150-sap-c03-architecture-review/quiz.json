@@ -4,47 +4,47 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What can be safely reported after a durable queue handoff?",
+      "question": "What can a GPU inference API safely report after a durable queue handoff?",
       "options": [
         "Accepted for processing",
-        "Paid at the payment service",
-        "Issued by a station worker",
-        "Reconciled with the ledger"
+        "Prediction validated and scored",
+        "Model inference completed",
+        "GPU capacity fully allocated"
       ],
       "correct": 0,
-      "explanation": "Accepted for processing fits the stated boundary. Response time is a property of the API boundary, not of a queue or payment provider."
+      "explanation": "Accepted for processing fits the stated boundary. The API acknowledgement includes gateway work and durable enqueue, not the model runtime."
     },
     {
       "stage": "check",
-      "question": "A ticket API hands off to a worker. A timeout does not tell the worker whether payment settled. What should happen before charging again?",
+      "question": "A GPU worker times out without knowing if the inference result was committed. What should it do before requesting another inference?",
       "options": [
-        "Publish a new order with a fresh key",
-        "Check the original payment reference",
-        "Increase the SQS visibility timeout",
-        "Route the request to a standby worker"
+        "Republish the job with a fresh key",
+        "Read the result by the original job key",
+        "Send a fresh request to a standby worker",
+        "Increase the SQS visibility timeout"
       ],
       "correct": 1,
-      "explanation": "The original payment reference lets the worker resolve ambiguity without creating a new charge. More time or new worker placement does not resolve settlement."
+      "explanation": "The durable record can resolve whether the worker committed its prediction. A longer timeout does not resolve uncertainty, and a new key may bypass deduplication."
     },
     {
       "stage": "check",
-      "question": "An order is queued and the gateway has 300 ms left. The order is not yet paid. What state should the client receive?",
+      "question": "An image-inference job is durable in the queue, but GPU warm-up exceeds the 300 ms left in the gateway budget. What should the client receive?",
       "options": [
         "Rejected as duplicate by the queue",
-        "Refunded by the payment processor",
+        "Completed with the GPU result",
         "Accepted for asynchronous processing",
-        "Paid and the new ticket issued"
+        "Failed because inference is pending"
       ],
       "correct": 2,
-      "explanation": "Acceptance reflects the durable handoff. Reporting payment or failure before reconciliation makes promises that the queue cannot enforce."
+      "explanation": "A durable handoff justifies reporting acceptance. GPU scheduling and model completion happen later; the client needs a status route rather than a fabricated result."
     },
     {
       "stage": "check",
-      "question": "A county workflow must wait hours for validation and resume from its last business step. Which option fits?",
+      "question": "A model validation workflow waits hours for a human decision and then resumes at its last durable step. Which option fits?",
       "options": [
-        "An HTTP request held by the client",
-        "A periodic job that restarts all steps",
         "A function sleeping between checks",
+        "A periodic job that restarts all steps",
+        "An HTTP request held by the client",
         "A durable Step Functions workflow"
       ],
       "correct": 3,
@@ -52,27 +52,27 @@
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Brindle Rail lab gate (work ms / overhead ms / limit ms)?",
+      "question": "Which observed record meets the Brindle Rail GPU inference handoff gate (gateway ms / queue handoff ms / acknowledgement limit ms)?",
       "options": [
         "500 / 300 / 800",
-        "-1 / 300 / 800",
         "1100 / 300 / 800",
-        "501 / 300 / 800"
+        "501 / 300 / 800",
+        "-1 / 300 / 800"
       ],
       "correct": 0,
-      "explanation": "The baseline meets all fixture requirements. Reconcile payment in a separate durable workflow; this lab only computes the synchronous response budget."
+      "explanation": "The baseline meets all fixture requirements. Reconcile ambiguous inference results against the durable job; this lab only computes the synchronous response budget."
     },
     {
       "stage": "post",
-      "question": "What should Brindle Rail do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the GPU inference handoff fixture blocks the change?",
       "options": [
-        "Treat the failure as an automatic exception",
-        "Record the block and collect missing evidence",
         "Promote using the alternate case as proof",
+        "Record the block and collect missing evidence",
+        "Treat the failure as an automatic exception",
         "Remove the adverse scenario from the review"
       ],
       "correct": 1,
-      "explanation": "A passing alternate does not override the failed requirement. Response time is a property of the API boundary, not of a queue or payment provider."
+      "explanation": "A passing alternate does not override the failed requirement. The API acknowledgement includes gateway work and durable enqueue, not the model runtime."
     }
   ]
 }

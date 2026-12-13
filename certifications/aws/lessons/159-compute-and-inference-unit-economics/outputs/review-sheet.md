@@ -1,4 +1,4 @@
-# Commitment and burst cost worksheet
+# Accelerator cost per valid forecast worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Stable floor and variable demand:**
+**GPU and Inferentia quality and throughput:**
 
-**Retries, unit rates and outcome denominator:**
+**Baseline, retry cost and capacity assumptions:**
 
 **Commitment choice and capacity risk:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| quality-passing baseline | | PASS | | |
+| accelerator retries breach cost ceiling | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

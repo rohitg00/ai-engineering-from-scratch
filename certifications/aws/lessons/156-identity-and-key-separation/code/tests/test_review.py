@@ -8,13 +8,13 @@ from main import permit_read, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_training_role_can_decrypt_approved_data(self):
         self.assertTrue(permit_read(*CASES[0]))
 
-    def test_alternate(self):
+    def test_fresh_training_session(self):
         self.assertTrue(permit_read(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_training_session_expired(self):
         self.assertFalse(permit_read(*CASES[2]))
 
     def test_independent_failure(self):

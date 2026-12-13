@@ -12,8 +12,10 @@ def permit_read(session_age, session_ttl, object_allow, key_allow, explicit_deny
 
 CASES = ((19, 20, 1, 1, 0), (0, 20, 1, 1, 0), (20, 20, 1, 1, 0))
 
+SCENARIOS = ("training role can decrypt approved data", "fresh training session", "training session expired")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if permit_read(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

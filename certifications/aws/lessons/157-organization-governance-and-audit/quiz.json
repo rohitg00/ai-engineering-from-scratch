@@ -4,11 +4,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What is an SCP's role in a member account?",
+      "question": "What is an SCP's role for a production inference account?",
       "options": [
         "Record every API operation",
-        "Restore an archived resource",
         "Grant a new deployment action",
+        "Restore an archived resource",
         "Set a permissions ceiling"
       ],
       "correct": 3,
@@ -16,23 +16,23 @@
     },
     {
       "stage": "check",
-      "question": "A company wants to restrict Regions for an OU while teams retain deployment autonomy. Which mechanism sets that ceiling?",
+      "question": "An AI platform wants to restrict its training OU to approved Regions while letting teams deploy locally. Which mechanism sets that ceiling?",
       "options": [
         "An Organizations service control policy",
         "An IAM Identity Center permission grant",
-        "A CloudWatch billing metric alarm",
-        "A CloudTrail account event selector"
+        "A CloudTrail account event selector",
+        "A CloudWatch billing metric alarm"
       ],
       "correct": 0,
       "explanation": "An SCP can set a permissions ceiling on affected principals in member accounts. Monitoring and permission grants do not impose that OU-wide boundary."
     },
     {
       "stage": "check",
-      "question": "A security team needs consistent account enrollment into its existing Organizations landing zone. Which mechanism is designed for it?",
+      "question": "A security team must enroll new independent training accounts in its existing Organizations landing zone. Which mechanism is designed for that?",
       "options": [
-        "AWS Backup cross-Region copy jobs",
-        "AWS Control Tower account enrollment",
         "Amazon CloudWatch cross-account metrics",
+        "AWS Control Tower account enrollment",
+        "AWS Backup cross-Region copy jobs",
         "Amazon EC2 Image Builder image recipes"
       ],
       "correct": 1,
@@ -40,23 +40,23 @@
     },
     {
       "stage": "check",
-      "question": "During an investigation the auditor needs to distinguish an API call from a resource configuration state. Which source records the API activity?",
+      "question": "During an inference deployment incident, an auditor must distinguish a deployment API call from the endpoint's resource configuration. Which source records API activity?",
       "options": [
+        "A Budgets notification for the organization",
         "A CloudWatch dashboard for fleet capacity",
-        "A Config aggregator current resource view",
         "A configured CloudTrail organization trail",
-        "A Budgets notification for the organization"
+        "A Config aggregator current resource view"
       ],
       "correct": 2,
       "explanation": "CloudTrail records supported API activity. AWS Config provides supported configuration history and evaluations, useful for different evidence questions."
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Rookwood Media lab gate (retention days / required days / independent archive)?",
+      "question": "Which observed record meets the Rookwood Media model audit retention gate (retention days / required days / independent archive)?",
       "options": [
+        "730 / 365 / 0",
         "-1 / 365 / 1",
         "90 / 365 / 1",
-        "730 / 365 / 0",
         "365 / 365 / 1"
       ],
       "correct": 3,
@@ -64,15 +64,15 @@
     },
     {
       "stage": "post",
-      "question": "What should Rookwood Media do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the model audit retention fixture blocks the change?",
       "options": [
         "Record the block and collect missing evidence",
-        "Remove the adverse scenario from the review",
         "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review",
         "Treat the failure as an automatic exception"
       ],
       "correct": 0,
-      "explanation": "A passing alternate does not override the failed requirement. An alert about deletion is not proof that immutable evidence survived deletion."
+      "explanation": "A passing alternate does not override the failed requirement. An alert is not evidence that the model audit records survived."
     }
   ]
 }

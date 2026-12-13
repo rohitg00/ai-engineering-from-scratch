@@ -1,4 +1,4 @@
-# OU enrollment and tamper-resistant evidence plan
+# AI platform OU and evidence worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Account OU and preventive ceiling:**
+**Training and inference OU design:**
 
-**Evidence owner and retention:**
+**Model API log custody and exception expiry:**
 
 **Exception scope, tests and expiry:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| model audit retention met | | PASS | | |
+| model audit history expires too early | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

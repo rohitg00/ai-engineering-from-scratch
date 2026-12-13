@@ -8,13 +8,13 @@ from main import rate_within_limit, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_model_distribution_meets_blended_budget(self):
         self.assertTrue(rate_within_limit(*CASES[0]))
 
-    def test_alternate(self):
+    def test_cache_absorbs_model_rollout(self):
         self.assertTrue(rate_within_limit(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_cold_model_traffic_breaches_budget(self):
         self.assertFalse(rate_within_limit(*CASES[2]))
 
     def test_independent_failure(self):

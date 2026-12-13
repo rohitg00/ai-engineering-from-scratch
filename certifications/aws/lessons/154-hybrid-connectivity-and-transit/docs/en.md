@@ -1,6 +1,6 @@
 # Hybrid Connectivity and Transit Routing
 
-> A backup route is not a recovery route if it cannot carry measured failover demand.
+> The backup must carry the measured prediction traffic while preserving route isolation.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Trace cross-network failure and return paths
 - Separate path reachability from failover throughput
-- Quantify tested failover bandwidth in Mbps for the hybrid scheduling scenario
+- Quantify tested failover bandwidth in Mbps for the hybrid GPU inference scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Cedar Clinics
 
-Clinics share a scheduler with hosted systems. Traffic to diagnostic devices must stay on premise while a second Region hosts read-only recovery. A failed connection must not divert the stream into an unapproved segment.
+Cedar Clinics keeps image inputs and GPU inference on premises. A cloud API sends eligible requests through a private path and receives predictions; a recovery VPC can reach only the approved inference service. During failover there is no public or raw-image fallback.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 1.3 Design hybrid cloud integration patterns; 1.4 Desig
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **tested failover bandwidth in Mbps** against the **minimum recovery traffic throughput**. Its ordinary observation is 500; compare it with 720 and 320. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A backup route is not a recovery route if it cannot carry measured failover demand. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **tested failover bandwidth in Mbps** against the **minimum recovery traffic throughput**. Its ordinary observation is 500; compare it with 720 and 320. These are synthetic observations, not AWS prices, defaults, or measured guarantees. The backup must carry the measured prediction traffic while preserving route isolation. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Remove the primary route, probe DNS and trace the return path for permitted traffic; verify a prohibited segment remains unreachable in both modes. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Remove the primary route, verify private DNS and the GPU return path, then load-test prediction traffic without letting a prohibited subnet reach the imaging network. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Remove the primary route
 aws-154-hybrid-connectivity-and-transit
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “VPN saturates under inference load”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `demand_mbps`, `headroom_mbps`, `capacity_mbps`. Capacity here means measured usable throughput on the approved alternate path. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(400, 101, 500)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `demand_mbps`, `headroom_mbps`, `capacity_mbps`. Capacity here means measured usable throughput on the approved alternate path. Keep each input in its stated unit; none refers to a live account. The demo compares three hybrid GPU inference cases: prediction traffic fits backup; higher-capacity backup link; VPN saturates under inference load. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(400, 101, 500)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Cedar Clinics, remove the primary route, probe DNS and trace the return path for permitted traffic; verify a prohibited segment remains unreachable in both modes. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Cedar Clinics, remove the primary route, verify private DNS and the GPU return path, then load-test prediction traffic without letting a prohibited subnet reach the imaging network. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Route matrix with resolver and isolation checks](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Route table, association and propagation**, **Approved DNS and reverse paths**, and **Normal and failover throughput**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Hybrid GPU route and failover worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **GPU endpoint DNS and reverse paths**, **Measured inference traffic and failover capacity**, and **Normal and failover throughput**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

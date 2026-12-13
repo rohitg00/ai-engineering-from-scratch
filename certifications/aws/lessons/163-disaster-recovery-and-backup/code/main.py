@@ -12,8 +12,10 @@ def recovery_passes(detect_minutes, restore_minutes, validate_minutes, lost_minu
 
 CASES = ((6, 28, 6, 10, 40, 10), (6, 20, 6, 3, 40, 10), (8, 46, 8, 4, 40, 10))
 
+SCENARIOS = ("cited retrieval restored in time", "warm vector recovery", "vector restore exceeds RTO")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if recovery_passes(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

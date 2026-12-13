@@ -1,6 +1,6 @@
 {
   "id": "aws-sap-c03-mock-01",
-  "version": 2,
+  "version": 3,
   "answerOrder": "balanced-shuffle",
   "track": "aws-sap-c03",
   "kind": "mock",
@@ -12,17 +12,17 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "An order is queued and the gateway has 300 ms left. The order is not yet paid. What state should the client receive?",
+      "prompt": "An image-inference job is durable in the queue, but GPU warm-up exceeds the 300 ms left in the gateway budget. What should the client receive?",
       "options": [
         "Rejected as duplicate by the queue",
-        "Paid and the new ticket issued",
+        "Completed with the GPU result",
         "Accepted for asynchronous processing",
-        "Refunded by the payment processor"
+        "Failed because inference is pending"
       ],
       "correct": [
         2
       ],
-      "explanation": "Acceptance reflects the durable handoff. Reporting payment or failure before reconciliation makes promises that the queue cannot enforce, because settlement happens asynchronously.",
+      "explanation": "A durable handoff justifies reporting acceptance. GPU scheduling and model completion happen later; the client needs a status route rather than a fabricated result.",
       "references": [
         "certifications/aws/lessons/150-sap-c03-architecture-review",
         "certifications/aws/lessons/00-exam-guides-and-versions",
@@ -34,7 +34,7 @@
       "domain": "operations-automation",
       "objective": "5.1 Design infrastructure as code",
       "type": "single",
-      "prompt": "A standardized stack must roll out to 40 accounts with limited failure tolerance. Which choice fits?",
+      "prompt": "New model-serving stacks must roll out to 40 accounts with bounded failures per Region. Which choice fits?",
       "options": [
         "Manual recreation of resources in each Region",
         "A staged CloudFormation StackSets operation",
@@ -54,7 +54,7 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A manifest service overwrites the image tag after security scanning. Which change makes a rollback dependable?",
+      "prompt": "An embedding worker overwrites the image tag used by its known-good release. Which change makes rollback dependable?",
       "options": [
         "Shorten the life of all older images",
         "Rebuild the earlier branch at rollback",
@@ -74,7 +74,7 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "multiple",
-      "prompt": "Which two controls address different layers in a restricted partner workspace? (Choose two.)",
+      "prompt": "Two teams collaborate on model evaluation without exposing raw labeled examples. Which two controls address different layers of the restricted workspace? (Choose two.)",
       "options": [
         "Application authorization for protected records",
         "Permanent exceptions for any partner query",
@@ -95,17 +95,17 @@
       "domain": "resilience-migration",
       "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
       "type": "single",
-      "prompt": "The application displays healthy status during a failure, but customers cannot renew passes. What should the drill measure?",
+      "prompt": "The inference endpoint health check passes during a feature-store failure, but predictions are unusable. What should the drill measure?",
       "options": [
         "The service's steady-state CPU limit",
         "The number of deployed health endpoints",
         "The frequency of successful DNS lookups",
-        "Synthetic user renewals under failure"
+        "Valid prediction probes under failure"
       ],
       "correct": [
         3
       ],
-      "explanation": "A synthetic renewal exercises the business path being protected. A green status endpoint and component metrics can remain healthy despite failed writes.",
+      "explanation": "Prediction probes exercise the feature lookup and model together. A green status endpoint can remain healthy even while a feature timeout makes predictions unusable.",
       "references": [
         "certifications/aws/lessons/164-continuity-and-failure-experiments"
       ]
@@ -115,7 +115,7 @@
       "domain": "cloud-architecture",
       "objective": "1.5 Design data, storage, and database architectures",
       "type": "single",
-      "prompt": "Auditors must rerun a quarterly lakehouse report using exactly the prior published data. Which artifact should the report preserve?",
+      "prompt": "Auditors must rerun feature extraction on exactly the dataset that trained a prior model. Which artifact should they preserve?",
       "options": [
         "The count of all backing buckets",
         "The most recently seen catalog tag",
@@ -181,7 +181,7 @@
       "options": [
         "An interactive error recovery dialog",
         "A voice menu that must answer now",
-        "A checkout policy check before payment",
+        "A release note listing model names",
         "A nightly offline classification job"
       ],
       "correct": [
@@ -199,17 +199,17 @@
       "domain": "cloud-architecture",
       "objective": "1.5 Design data, storage, and database architectures",
       "type": "single",
-      "prompt": "A customer needs inventory reservations and full-history scans without contention between them. Which design best fits?",
+      "prompt": "An AI platform must approve training dataset revisions transactionally while feature engineers run historical scans. Which data boundary fits?",
       "options": [
-        "Query the latest analytics export as the writer",
-        "Run history scans and reservations in one query",
-        "Choose snapshots as the only inventory update API",
-        "Keep transactions on Aurora and export to S3"
+        "Use only snapshots for dataset approval",
+        "Use the feature snapshot as the writer",
+        "Mix scans and approvals in each query",
+        "Keep approvals in Aurora and export to S3"
       ],
       "correct": [
         3
       ],
-      "explanation": "Aurora preserves the transaction boundary, and S3 enables downstream analytics independently. An export or snapshot is not authoritative for new reservations.",
+      "explanation": "Aurora can enforce the approval transaction while S3 backs downstream feature scans. A snapshot is reproducible, but cannot authorize a new dataset assignment.",
       "references": [
         "certifications/aws/lessons/155-storage-data-and-database-boundaries"
       ]
@@ -219,7 +219,7 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "single",
-      "prompt": "Developers want application-level authorization by user, action, and order. Which service is designed to help centralize those decisions?",
+      "prompt": "A RAG application needs rules for which principals may retrieve which document collections or invoke which actions. Which service centralizes application-level decisions?",
       "options": [
         "Amazon Inspector",
         "AWS Verified Access",
@@ -239,7 +239,7 @@
       "domain": "security-governance",
       "objective": "2.1 Design identity security architectures",
       "type": "single",
-      "prompt": "A deployment role gets a permissions boundary. Its policy does not otherwise allow the new release action. Can it perform that action?",
+      "prompt": "A model-deployment role has a permissions boundary but no identity permission for the new release action. Can it perform that action?",
       "options": [
         "No; roles with boundaries cannot deploy",
         "No; the boundary does not grant it",
@@ -261,7 +261,7 @@
       "domain": "cloud-architecture",
       "objective": "1.4 Design network architectures",
       "type": "single",
-      "prompt": "Two isolated VPCs need access to the same internal catalog API without routing to one another. Which option exposes the service without providing general network adjacency?",
+      "prompt": "Two isolated VPCs need the same private vision inference API without routing to one another. Which option exposes only that service?",
       "options": [
         "Create an internet gateway for each VPC",
         "Publish the service through AWS PrivateLink",
@@ -282,7 +282,7 @@
       "domain": "resilience-migration",
       "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
       "type": "single",
-      "prompt": "A planned AWS FIS experiment can increase real-user failures. What should be in place before any approved run?",
+      "prompt": "A bounded experiment will impair the feature store behind a production inference API. What should be in place before an approved run?",
       "options": [
         "An alarm-backed stop and bounded targets",
         "A daily script with no recovery ownership",
@@ -302,17 +302,17 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A restaurant system needs ordering per kitchen, replay and parallel processing across kitchens. What is the best partition key?",
+      "prompt": "A RAG indexer must replay in order for each source document while processing independent documents concurrently. Which partition key fits?",
       "options": [
-        "Restaurant fleet name",
-        "Fresh request UUID",
-        "Current epoch second",
-        "Kitchen identifier"
+        "The timestamp of the event",
+        "The name of the embedding fleet",
+        "A new UUID for every revision",
+        "The stable source document ID"
       ],
       "correct": [
         3
       ],
-      "explanation": "The kitchen identifier groups events by the required ordering unit without forcing independent kitchens through the same logical partition key.",
+      "explanation": "A stable document key groups revisions for the required ordering boundary. Independent documents can be processed in parallel without funneling all events through one key.",
       "references": [
         "certifications/aws/lessons/151-event-driven-and-container-platforms"
       ]
@@ -322,7 +322,7 @@
       "domain": "operations-automation",
       "objective": "5.2 Design CI/CD and DevSecOps pipelines",
       "type": "single",
-      "prompt": "A pipeline scans image A in test but rebuilds image B for production. Which fix ensures the approved image is deployed?",
+      "prompt": "A pipeline scans the container for a model endpoint in test but rebuilds it for production. Which fix ensures the approved image is deployed?",
       "options": [
         "Promote the verified artifact by digest",
         "Increase scanning concurrency for later jobs",
@@ -342,7 +342,7 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "single",
-      "prompt": "A data team suspects S3 objects contain sensitive information and wants discovery findings. Which service directly addresses that need?",
+      "prompt": "A team suspects an S3 training corpus contains sensitive data and needs discovery findings. Which service directly addresses that need?",
       "options": [
         "AWS Clean Rooms",
         "AWS Verified Access",
@@ -362,7 +362,7 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "Refrigeration sensors produce status events that an auditor must reread by time after processing. Which core component fits?",
+      "prompt": "RAG document revisions must be reread by time after an embedding worker outage. Which core component retains the event history?",
       "options": [
         "A public WebSocket endpoint without storage",
         "An SNS topic with a single HTTP target",
@@ -382,7 +382,7 @@
       "domain": "security-governance",
       "objective": "2.1 Design identity security architectures",
       "type": "single",
-      "prompt": "A data role permits decrypt and read. A different workload account cannot assume the role. Which policy layer should be checked first?",
+      "prompt": "A training data role permits read and decrypt, but its cross-account inference worker cannot assume it. Which policy layer should be checked first?",
       "options": [
         "The target role's trust policy",
         "The archive's object version history",
@@ -404,7 +404,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.4 Optimize storage and database costs",
       "type": "single",
-      "prompt": "Rarely accessed datasets get a cheaper tier, but monthly recovery drills retrieve many objects. What must the forecast include?",
+      "prompt": "Rarely accessed training datasets move to cheaper storage, but monthly model recovery drills retrieve many objects. What must the forecast include?",
       "options": [
         "Peak compute charges without the retrieval portion",
         "Retrieval volume plus storage and transition fees",
@@ -424,7 +424,7 @@
       "domain": "operations-automation",
       "objective": "5.4 Design operational automation and resilient systems",
       "type": "single",
-      "prompt": "A shared dependency becomes overloaded and five automated workers keep retrying. Which combination limits self-induced load?",
+      "prompt": "A model gateway is throttled while five embedding workers retry. Which combination limits retry amplification?",
       "options": [
         "Switch all waiting work to immediate retries",
         "Use periodic retries on the same second",
@@ -445,7 +445,7 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "single",
-      "prompt": "During an investigation the auditor needs to distinguish an API call from a resource configuration state. Which source records the API activity?",
+      "prompt": "During an inference deployment incident, an auditor must distinguish a deployment API call from the endpoint's resource configuration. Which source records API activity?",
       "options": [
         "A CloudWatch dashboard for fleet capacity",
         "A Budgets notification for the organization",
@@ -465,17 +465,17 @@
       "domain": "cloud-architecture",
       "objective": "1.5 Design data, storage, and database architectures",
       "type": "single",
-      "prompt": "Two stores reserve the same last unit through DynamoDB. Which write enforces the rule at the data boundary?",
+      "prompt": "Two training orchestrators try to assign different approved dataset revisions to the same run. Which DynamoDB write protects the invariant?",
       "options": [
-        "Read stock twice from an eventually consistent view",
-        "Condition the reservation on stock remaining",
-        "Write both requests then choose by log timestamp",
-        "Use the larger stock count from a client cache"
+        "Read the previous revision from a local cache",
+        "Assign only if this run has no revision set",
+        "Write both assignments and compare timestamps",
+        "Select the newest revision on the client"
       ],
       "correct": [
         1
       ],
-      "explanation": "A conditional write evaluates the condition with the write, rather than trusting a possibly stale stock observation made outside the operation.",
+      "explanation": "The condition is evaluated with the write and prevents conflicting dataset assignments. Reads outside the write can both observe the same old state.",
       "references": [
         "certifications/aws/lessons/155-storage-data-and-database-boundaries"
       ]
@@ -485,7 +485,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.3 Design cost allocation and visibility solutions",
       "type": "single",
-      "prompt": "Finance wants to group costs by division while preserving detailed line items. Which AWS mechanism fits the grouping?",
+      "prompt": "Finance needs to group accelerator, embedding and inference costs by business division without losing detailed billing line items. Which AWS mechanism fits?",
       "options": [
         "Map billing line items with Cost Categories",
         "Create more CloudWatch metrics per account",
@@ -505,7 +505,7 @@
       "domain": "operations-automation",
       "objective": "5.4 Design operational automation and resilient systems",
       "type": "single",
-      "prompt": "An alarm restarts four workers repeatedly even when a downstream service is unavailable. How should remediation be designed?",
+      "prompt": "An alarm restarts inference workers repeatedly even when the shared vector store is unavailable. How should remediation be designed?",
       "options": [
         "Restart every fleet instance at preset intervals",
         "Increase parallelism whenever dependency errors rise",
@@ -526,7 +526,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.4 Optimize storage and database costs",
       "type": "single",
-      "prompt": "An archive must return a selected regulation notice within five minutes. What belongs in storage-class selection?",
+      "prompt": "A recovery job must fetch the approved model weights within five minutes. What belongs in storage-class selection?",
       "options": [
         "Restore-time distribution and retrieval pricing",
         "Available storage classes in other Regions",
@@ -546,7 +546,7 @@
       "domain": "security-governance",
       "objective": "2.2 Design solutions to implement encryption and key management strategies",
       "type": "single",
-      "prompt": "An authorized cross-account read reaches an SSE-KMS object but decryption is denied. What should the architect evaluate together?",
+      "prompt": "A cross-account training job can reach an SSE-KMS object but cannot decrypt it. What should the architect evaluate together?",
       "options": [
         "External identity permissions and key policy",
         "Bucket caching rules and storage class",
@@ -611,7 +611,7 @@
       "domain": "operations-automation",
       "objective": "5.1 Design infrastructure as code",
       "type": "single",
-      "prompt": "An IaC construct generates resources differently for two Regions. What should reviewers inspect before deployment?",
+      "prompt": "A model serving construct synthesizes different network resources across two Regions. What should reviewers inspect before deployment?",
       "options": [
         "Only the commit diff between process runs",
         "The synthesized templates for both Regions",
@@ -631,7 +631,7 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "single",
-      "prompt": "A retailer wants approved cross-company aggregates without giving each partner all source records. What fits?",
+      "prompt": "Two partners need approved aggregate evaluation metrics without exchanging raw labeled examples. What fits?",
       "options": [
         "Cross-account roles with full S3 reads",
         "Private subnets around unrestricted SQL",
@@ -651,7 +651,7 @@
       "domain": "operations-automation",
       "objective": "5.2 Design CI/CD and DevSecOps pipelines",
       "type": "single",
-      "prompt": "A canary breaches its error threshold after writing new-format rows. Which prior design makes rollback safe?",
+      "prompt": "A model canary breaches its quality threshold after writing feature rows in a new format. Which prior design makes rollout reversal safe?",
       "options": [
         "Use unique pipeline names for each version",
         "Let the canary write using its own account",
@@ -671,17 +671,17 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A ticket API hands off to a worker. A timeout does not tell the worker whether payment settled. What should happen before charging again?",
+      "prompt": "A GPU worker times out without knowing if the inference result was committed. What should it do before requesting another inference?",
       "options": [
-        "Route the request to a standby worker",
-        "Query with the original payment reference",
+        "Send a fresh request to a standby worker",
+        "Check the durable result using the original job key",
         "Increase the SQS visibility timeout",
-        "Publish a new order with a fresh key"
+        "Republish the job with a fresh key"
       ],
       "correct": [
         1
       ],
-      "explanation": "The original payment reference lets the worker resolve ambiguity without creating a new charge. More time or new worker placement does not resolve settlement.",
+      "explanation": "The durable record can resolve whether the worker committed its prediction. A longer timeout does not resolve uncertainty, and a new key may bypass deduplication.",
       "references": [
         "certifications/aws/lessons/150-sap-c03-architecture-review",
         "certifications/aws/lessons/00-exam-guides-and-versions",
@@ -693,7 +693,7 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "single",
-      "prompt": "A workload administrator can disable local evidence export. What design protects access to evidence already collected?",
+      "prompt": "A training-account administrator can disable local evidence export. What protects model access evidence already collected?",
       "options": [
         "Store protected copies in another account",
         "Send a monthly summary to the workload role",
@@ -713,7 +713,7 @@
       "domain": "cloud-architecture",
       "objective": "1.3 Design hybrid cloud integration patterns",
       "type": "single",
-      "prompt": "Clinics lose their dedicated circuit during a busy hour. What should be verified before counting a VPN as adequate backup?",
+      "prompt": "An on-premises GPU inference service loses its primary circuit during peak demand. What should be measured before declaring its VPN adequate?",
       "options": [
         "Its billed hours under normal conditions",
         "Its tested capacity under failover demand",
@@ -734,18 +734,18 @@
       "domain": "cloud-architecture",
       "objective": "1.5 Design data, storage, and database architectures",
       "type": "multiple",
-      "prompt": "Which two choices separate inventory correctness from reproducible analytics? (Choose two.)",
+      "prompt": "Which two choices separate correct training-revision assignments from reproducible feature extraction? (Choose two.)",
       "options": [
-        "Use the latest table state for previous reports",
-        "Use nightly report totals to reserve new stock",
-        "Apply conditional writes at reservation time",
-        "Pin published reports to a retained dataset revision"
+        "Use the latest dataset for previous reports",
+        "Assign new runs from the nightly analytics export",
+        "Pin feature extraction to a retained data revision",
+        "Use conditional writes for run assignments"
       ],
       "correct": [
         2,
         3
       ],
-      "explanation": "Conditional writes protect the business invariant under concurrency. A retained revision makes past analysis reproducible without pretending the export is an operational source.",
+      "explanation": "Conditional writes prevent conflicting assignments. A pinned dataset snapshot makes feature extraction reproducible without turning the historical export into an operational database.",
       "references": [
         "certifications/aws/lessons/155-storage-data-and-database-boundaries"
       ]
@@ -755,7 +755,7 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A regional logistics UI needs route-by-path routing to HTTP container services. What should the ingress team configure?",
+      "prompt": "An inference gateway needs path routing to HTTP services for embeddings and generation. What should the ingress team configure?",
       "options": [
         "A Transit Gateway route association",
         "Network Load Balancer TCP listener groups",
@@ -795,7 +795,7 @@
       "domain": "operations-automation",
       "objective": "5.4 Design operational automation and resilient systems",
       "type": "single",
-      "prompt": "Two isolated recovery exercises succeeded, but neither occurred while migration writes were frozen. What should acceptance include?",
+      "prompt": "Vector-store recovery and model-serving migration passed separate drills, but never at the same time with ingestion writes frozen. What should acceptance include?",
       "options": [
         "Collect another basic monthly uptime report",
         "Run the cheaper of the old drills again",
@@ -805,7 +805,7 @@
       "correct": [
         2
       ],
-      "explanation": "The combined scenario can reveal interactions that isolated exercises cannot. Replaying the actual decision boundary provides evidence that intake and recovery still work.",
+      "explanation": "A combined exercise tests whether retrieval and model recovery still work with ingestion frozen. Separate drills do not expose dependencies that appear only during cutover.",
       "references": [
         "certifications/aws/lessons/167-solution-architecture-packet",
         "certifications/aws/lessons/05-teardown-and-evidence"
@@ -816,7 +816,7 @@
       "domain": "resilience-migration",
       "objective": "4.2 Design disaster recovery architectures",
       "type": "single",
-      "prompt": "A recovery Region runs a fully functioning reduced-capacity copy that scales after failover. Which pattern describes it?",
+      "prompt": "A recovery Region runs a fully functioning low-capacity copy of a RAG stack that scales on failover. Which pattern describes it?",
       "options": [
         "Multi-Region active-active",
         "Warm standby",
@@ -836,7 +836,7 @@
       "domain": "security-governance",
       "objective": "2.3 Design multi-account governance and compliance solutions",
       "type": "single",
-      "prompt": "An organization applies a Region SCP yet wants a controlled exception for an approved global-service dependency. What is the best rollout plan?",
+      "prompt": "An AI platform applies a Region SCP but an approved model workflow depends on a global service. What is the best rollout plan?",
       "options": [
         "Test scoped exceptions in a pilot OU",
         "Rely on support staff to name resources correctly",
@@ -856,7 +856,7 @@
       "domain": "security-governance",
       "objective": "2.2 Design solutions to implement encryption and key management strategies",
       "type": "multiple",
-      "prompt": "A delegated reader from another account uses SSE-KMS evidence. Which two permissions need separate checks? (Choose two.)",
+      "prompt": "A delegated cross-account training reader needs SSE-KMS labels from S3. Which two permissions need separate checks? (Choose two.)",
       "options": [
         "The reader can use the applicable KMS key",
         "The reader can approve a new service role",
@@ -879,17 +879,17 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A ticket processor sees the same event twice after worker recovery. What design prevents a second ticket?",
+      "prompt": "A GPU worker sees the same inference job twice. Which design prevents the duplicate publication of its prediction?",
       "options": [
-        "Extend the merchant API request deadline",
-        "Increase the worker's queue polling interval",
-        "Choose a new message ID on each receipt",
-        "Apply a conditional write keyed by order"
+        "Extend the inference API deadline",
+        "Increase the worker’s polling interval",
+        "Choose a new job key on each receipt",
+        "Condition the result write on the job key"
       ],
       "correct": [
         3
       ],
-      "explanation": "A conditional write guards the business record by testing whether the order was already issued. Changing polling or message identifiers does not make downstream side effects idempotent.",
+      "explanation": "A conditional result write makes duplicate delivery safe for publication. Polling changes and new identifiers cannot enforce that a logical job publishes once.",
       "references": [
         "certifications/aws/lessons/150-sap-c03-architecture-review",
         "certifications/aws/lessons/00-exam-guides-and-versions",
@@ -901,7 +901,7 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "One ECS team wants native service discovery and connection features for ECS services only. Which option is the most direct?",
+      "prompt": "ECS embedding and reranking workers need native service discovery and connections only within ECS. Which option is the most direct?",
       "options": [
         "Deploy an internal NAT gateway",
         "Configure ECS Service Connect",
@@ -921,7 +921,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.2 Optimize data transfer and network costs",
       "type": "single",
-      "prompt": "A static document is fetched worldwide hundreds of times per hour. Which action reduces repeated origin requests without affecting the document version?",
+      "prompt": "Versioned public model weights are repeatedly fetched worldwide by edge inference fleets. Which action reduces origin load without changing the served version?",
       "options": [
         "Replicate every fetch request to the origin",
         "Send every download through a NAT gateway",
@@ -983,7 +983,7 @@
       "domain": "resilience-migration",
       "objective": "4.1 Design migration strategies by using AWS frameworks",
       "type": "single",
-      "prompt": "A migration wave includes a database plus dependent batch clients. What should determine the wave boundary?",
+      "prompt": "Migration includes GPU inference, a metadata database and dependent embedding workers. What should determine the wave boundary?",
       "options": [
         "The alphabetical order of DNS names",
         "Observed dependencies and rollback coupling",
@@ -1003,7 +1003,7 @@
       "domain": "security-governance",
       "objective": "2.3 Design multi-account governance and compliance solutions",
       "type": "single",
-      "prompt": "A company wants to restrict Regions for an OU while teams retain deployment autonomy. Which mechanism sets that ceiling?",
+      "prompt": "An AI platform wants to restrict its training OU to approved Regions while letting teams deploy locally. Which mechanism sets that ceiling?",
       "options": [
         "An IAM Identity Center permission grant",
         "A CloudTrail account event selector",
@@ -1045,7 +1045,7 @@
       "domain": "resilience-migration",
       "objective": "4.1 Design migration strategies by using AWS frameworks",
       "type": "single",
-      "prompt": "A VM must move with minimal application changes ahead of a separate modernization project. What strategy fits?",
+      "prompt": "An existing model-serving VM must move with minimal application changes ahead of separate container modernization. What strategy fits?",
       "options": [
         "Retain it indefinitely in its current network",
         "Replace it with a new SaaS application",
@@ -1065,7 +1065,7 @@
       "domain": "resilience-migration",
       "objective": "4.2 Design disaster recovery architectures",
       "type": "single",
-      "prompt": "A drill recovers the app in 30 minutes, under a 40-minute RTO, but loses 11 minutes of updates against a 10-minute RPO. What is the result?",
+      "prompt": "A RAG stack serves cited answers after 30 minutes against a 40-minute RTO, but loses 11 minutes of document updates against a 10-minute RPO. What is the result?",
       "options": [
         "Both recovery objectives fail",
         "RTO fails; RPO passes",
@@ -1085,7 +1085,7 @@
       "domain": "resilience-migration",
       "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
       "type": "single",
-      "prompt": "An operations group must prove a backup can recover after the workload account cannot help. What evidence is strongest?",
+      "prompt": "The primary model platform account is unavailable and cannot assist recovery. What proves a recovery account can restore its RAG data?",
       "options": [
         "A list of copied snapshot names and sizes",
         "A validated restore using recovery account access",
@@ -1105,12 +1105,12 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "single",
-      "prompt": "A web API needs managed inspection of suspicious HTTP requests and also verifies order ownership inside its code. Which service fits the first requirement?",
+      "prompt": "A public inference API needs managed inspection of suspicious HTTP requests and also verifies corpus access inside its code. Which service fits the first requirement?",
       "options": [
         "AWS WAF on a supported front door",
-        "Amazon Macie as the order authorizer",
+        "Amazon Macie as the corpus authorizer",
         "Amazon GuardDuty as the HTTP router",
-        "AWS Config on the order database"
+        "AWS Config on the document catalog"
       ],
       "correct": [
         0
@@ -1125,7 +1125,7 @@
       "domain": "resilience-migration",
       "objective": "4.1 Design migration strategies by using AWS frameworks",
       "type": "single",
-      "prompt": "One function of a legacy application can move behind an existing API without moving the whole estate. What fits incremental modernization?",
+      "prompt": "A legacy prediction subsystem can move behind an existing API without moving the entire estate. What fits incremental modernization?",
       "options": [
         "Route one bounded slice using a strangler pattern",
         "Replace the database and all callers in one wave",
@@ -1145,7 +1145,7 @@
       "domain": "operations-automation",
       "objective": "5.2 Design CI/CD and DevSecOps pipelines",
       "type": "single",
-      "prompt": "A release pipeline's workload role can read every production secret even while testing. Which change best limits the blast radius?",
+      "prompt": "A model release pipeline's test role can read all production endpoint credentials. Which change best limits blast radius?",
       "options": [
         "Move every secret into pipeline environment logs",
         "Use scoped deployment roles per environment",
@@ -1165,7 +1165,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.4 Optimize storage and database costs",
       "type": "single",
-      "prompt": "A team pays to retain repetitive debug logs after its system is stable. Which policy preserves the useful monitoring signal while reducing cost?",
+      "prompt": "After an embedding pipeline stabilizes, repetitive debug logs dominate retention spend. Which policy preserves useful monitoring signals while reducing cost?",
       "options": [
         "Keep SLO metrics and shorten debug retention",
         "Publish every debug field as a new metric dimension",
@@ -1185,7 +1185,7 @@
       "domain": "security-governance",
       "objective": "2.2 Design solutions to implement encryption and key management strategies",
       "type": "single",
-      "prompt": "An audit role needs evidence metadata and API activity, but users must not read the document contents. Which separation directly protects the data?",
+      "prompt": "An audit role needs model-training data lineage and API activity but must not decrypt examples. Which separation protects the data?",
       "options": [
         "Allow unrestricted read for a shorter session",
         "Permit decrypt and mask names in audit logs",
@@ -1227,7 +1227,7 @@
       "domain": "resilience-migration",
       "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
       "type": "single",
-      "prompt": "A design is deployed in three AZs but depends on one regional state store. Which evidence is missing for Region-loss continuity?",
+      "prompt": "Inference is deployed across three AZs but depends on one regional vector store. Which evidence is missing for Region-loss continuity?",
       "options": [
         "CPU remaining steady in each local zone",
         "Recovery with the entire primary Region absent",
@@ -1247,7 +1247,7 @@
       "domain": "operations-automation",
       "objective": "5.4 Design operational automation and resilient systems",
       "type": "single",
-      "prompt": "A packet lists every managed service but omits rejected alternatives. What should the architect add?",
+      "prompt": "A RAG architecture packet lists the managed services but omits the rejected self-hosted serving alternative. What should it add?",
       "options": [
         "An expanded list of services in each subnet",
         "The code name of every launch milestone",
@@ -1268,7 +1268,7 @@
       "domain": "operations-automation",
       "objective": "5.4 Design operational automation and resilient systems",
       "type": "single",
-      "prompt": "The board sees passing cost, continuity and operations evidence, but tenant authorization was never validated. What is the release decision?",
+      "prompt": "An agent release packet passes cost, recovery and operations gates, but tenant retrieval authorization was never validated. What is the release decision?",
       "options": [
         "Average the scores and accept at 80 percent",
         "Downgrade the missing gate to informational",
@@ -1289,7 +1289,7 @@
       "domain": "security-governance",
       "objective": "2.3 Design multi-account governance and compliance solutions",
       "type": "single",
-      "prompt": "A security team needs consistent account enrollment into its existing Organizations landing zone. Which mechanism is designed for it?",
+      "prompt": "A security team must enroll new independent training accounts in its existing Organizations landing zone. Which mechanism is designed for that?",
       "options": [
         "AWS Control Tower account enrollment",
         "Amazon CloudWatch cross-account metrics",
@@ -1330,7 +1330,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.4 Optimize storage and database costs",
       "type": "single",
-      "prompt": "A database worker's uniform I/O need increases while its capacity remains constant. Which change avoids paying for unneeded block capacity?",
+      "prompt": "An embedding-index worker needs more provisioned EBS IOPS, but its existing storage size is sufficient. Which change avoids unneeded capacity?",
       "options": [
         "Grow every volume until capacity doubles",
         "Replace block storage with cold object storage",
@@ -1350,7 +1350,7 @@
       "domain": "resilience-migration",
       "objective": "4.1 Design migration strategies by using AWS frameworks",
       "type": "single",
-      "prompt": "A compatible database target is current enough to migrate, but the target has already accepted writes. What must happen before DNS reversion?",
+      "prompt": "The target RAG metadata database is current but accepted new document revisions. What must happen before DNS reversion?",
       "options": [
         "Retry the initial copy of stale source data",
         "Reconcile target writes with the original source",
@@ -1390,7 +1390,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.1 Design architectures based on AWS pricing models",
       "type": "single",
-      "prompt": "A telemetry fleet has predictable base compute and short bursts that can restart. Which purchase pattern minimizes risk of paying for unused capacity?",
+      "prompt": "GPU forecast workers have predictable base usage and checkpointable storm backfills. Which pattern limits idle accelerator spend?",
       "options": [
         "Reserve peak capacity for all queues indefinitely",
         "Commit to last year's peak and stop unused tasks",
@@ -1412,7 +1412,7 @@
       "domain": "cloud-architecture",
       "objective": "1.4 Design network architectures",
       "type": "single",
-      "prompt": "A hybrid workload resolves private names in both directions. What should the test include after route failover?",
+      "prompt": "A hybrid model-serving workload needs private DNS in both directions. What should the test include after route failover?",
       "options": [
         "DNS queries from each side and return traffic",
         "The expiration time of the service certificate",
@@ -1433,7 +1433,7 @@
       "domain": "security-governance",
       "objective": "2.4 Design architectures to meet compliance requirements",
       "type": "single",
-      "prompt": "A workforce app must check device and identity context before employees reach it. Which service addresses application access at that boundary?",
+      "prompt": "An internal agent portal needs employee identity and device context checked before access. Which service addresses the application entry boundary?",
       "options": [
         "Amazon S3 Object Lock",
         "AWS Verified Access",
@@ -1474,7 +1474,7 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A county workflow must wait hours for validation and resume from its last business step. Which option fits?",
+      "prompt": "A model validation workflow waits hours for a human decision and then resumes at its last durable step. Which option fits?",
       "options": [
         "A function sleeping between checks",
         "A durable Step Functions workflow",
@@ -1496,18 +1496,18 @@
       "domain": "resilience-migration",
       "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
       "type": "multiple",
-      "prompt": "Which two measurements belong in a regional recovery drill for a transaction system? (Choose two.)",
+      "prompt": "Which two measurements belong in a regional recovery drill for a RAG stack? (Choose two.)",
       "options": [
-        "Number of pages created for the meeting",
-        "Last durable update available after restore",
-        "Total objects listed in a staging account",
-        "Time until a real user action works again"
+        "Number of pages in the runbook",
+        "Last recovered source document update",
+        "Total objects listed in staging",
+        "Time until authorized cited answers return"
       ],
       "correct": [
         1,
         3
       ],
-      "explanation": "The timing measurement supports RTO, while the durable update lets the team estimate actual data loss against RPO. Artifact counts establish neither.",
+      "explanation": "The cited-answer probe measures interruption against RTO. The latest recovered update quantifies data loss against RPO. Object or runbook counts establish neither.",
       "references": [
         "certifications/aws/lessons/164-continuity-and-failure-experiments"
       ]
@@ -1517,7 +1517,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.2 Optimize data transfer and network costs",
       "type": "single",
-      "prompt": "A VPC's AWS-bound NAT usage is mostly Amazon S3 data access. What should the cost review consider first?",
+      "prompt": "Most AWS-bound NAT traffic is model weights moving from S3 to private inference instances. What should the cost review consider first?",
       "options": [
         "An S3 gateway endpoint for eligible paths",
         "A second Transit Gateway for the VPC",
@@ -1537,7 +1537,7 @@
       "domain": "operations-automation",
       "objective": "5.2 Design CI/CD and DevSecOps pipelines",
       "type": "multiple",
-      "prompt": "Which two conditions support safe application rollback after a canary fails? (Choose two.)",
+      "prompt": "Which two conditions support safe rollback of a model release after a quality canary fails? (Choose two.)",
       "options": [
         "Retain the previous approved deployable digest",
         "Keep new writes readable by the previous version",

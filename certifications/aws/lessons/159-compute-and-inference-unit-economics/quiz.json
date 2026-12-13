@@ -4,19 +4,19 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What must be measured before buying a compute commitment?",
+      "question": "What should the forecast team measure before committing to accelerator spend?",
       "options": [
         "The stable eligible usage floor",
         "The momentary top autoscaling value",
-        "The potential annual maximum burst",
-        "The number of unprocessed retries"
+        "The number of unprocessed retries",
+        "The potential annual maximum burst"
       ],
       "correct": 0,
       "explanation": "The stable eligible usage floor fits the stated boundary. The cheapest attempt is not the cheapest useful result if retries dominate."
     },
     {
       "stage": "check",
-      "question": "A telemetry fleet has predictable base compute and short bursts that can restart. Which purchase pattern minimizes risk of paying for unused capacity?",
+      "question": "GPU forecast workers have predictable base usage and checkpointable storm backfills. Which pattern limits idle accelerator spend?",
       "options": [
         "Commit to last year's peak and stop unused tasks",
         "Commit to measured baseline and test Spot for bursts",
@@ -52,19 +52,19 @@
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Grove Weather lab gate (attempt spend / retry spend / completions / unit ceiling)?",
+      "question": "Which observed record meets the Grove Weather accelerator unit cost gate (attempt spend / retry spend / completions / unit ceiling)?",
       "options": [
         "3200 / 800 / 100 / 40",
         "3200 / 2000 / 100 / 40",
-        "100 / 0 / 0 / 40",
-        "-1 / 2000 / 100 / 40"
+        "-1 / 2000 / 100 / 40",
+        "100 / 0 / 0 / 40"
       ],
       "correct": 0,
       "explanation": "The baseline meets all fixture requirements. The budget denominator excludes unsuccessful forecasts but their costs still count."
     },
     {
       "stage": "post",
-      "question": "What should Grove Weather do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the accelerator unit cost fixture blocks the change?",
       "options": [
         "Treat the failure as an automatic exception",
         "Record the block and collect missing evidence",
@@ -72,7 +72,7 @@
         "Remove the adverse scenario from the review"
       ],
       "correct": 1,
-      "explanation": "A passing alternate does not override the failed requirement. The cheapest attempt is not the cheapest useful result if retries dominate."
+      "explanation": "A passing alternate does not override the failed requirement. Measure total accelerator spend per valid forecast, including retries."
     }
   ]
 }

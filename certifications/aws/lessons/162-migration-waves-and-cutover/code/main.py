@@ -12,8 +12,10 @@ def ready_to_promote(lag_seconds, max_lag, mismatches, writes_frozen):
 
 CASES = ((30, 30, 0, 1), (12, 30, 0, 1), (75, 30, 0, 1))
 
+SCENARIOS = ("model cutover gate passes", "catalog caught up before cutover", "knowledge catalog lag blocks promotion")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if ready_to_promote(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

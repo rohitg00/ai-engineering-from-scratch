@@ -12,8 +12,10 @@ def reconciles(total_units, attributed_units, ceiling_percent):
 
 CASES = ((100, 95, 5), (100, 98, 5), (100, 89, 5))
 
+SCENARIOS = ("inference bill reconciles", "more calls tagged to tenants", "unknown inference usage exceeds ceiling")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if reconciles(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

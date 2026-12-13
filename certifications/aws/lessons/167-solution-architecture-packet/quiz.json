@@ -4,7 +4,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What happens when one mandatory decision gate fails?",
+      "question": "What happens when one mandatory gate in the RAG architecture packet fails?",
       "options": [
         "Other gates can outweigh it",
         "The deployment changes its Region",
@@ -16,11 +16,11 @@
     },
     {
       "stage": "check",
-      "question": "The board sees passing cost, continuity and operations evidence, but tenant authorization was never validated. What is the release decision?",
+      "question": "An agent release packet passes cost, recovery and operations gates, but tenant retrieval authorization was never validated. What is the release decision?",
       "options": [
+        "Downgrade the missing gate to informational",
         "Release after spending below the cost target",
         "Average the scores and accept at 80 percent",
-        "Downgrade the missing gate to informational",
         "Block release on the missing security gate"
       ],
       "correct": 3,
@@ -28,11 +28,11 @@
     },
     {
       "stage": "check",
-      "question": "A packet lists every managed service but omits rejected alternatives. What should the architect add?",
+      "question": "A RAG architecture packet lists the managed services but omits the rejected self-hosted serving alternative. What should it add?",
       "options": [
         "Constraints, alternatives and reconsideration triggers",
-        "A screenshot of the account's billing page",
         "The code name of every launch milestone",
+        "A screenshot of the account's billing page",
         "An expanded list of services in each subnet"
       ],
       "correct": 0,
@@ -40,22 +40,22 @@
     },
     {
       "stage": "check",
-      "question": "Two isolated recovery exercises succeeded, but neither occurred while migration writes were frozen. What should acceptance include?",
+      "question": "Vector-store recovery and model-serving migration passed separate drills, but never at the same time with ingestion writes frozen. What should acceptance include?",
       "options": [
-        "Collect another basic monthly uptime report",
-        "Replay recovery during the cutover window",
         "Wait until the migration has finished fully",
+        "Replay recovery during the cutover window",
+        "Collect another basic monthly uptime report",
         "Run the cheaper of the old drills again"
       ],
       "correct": 1,
-      "explanation": "The combined scenario can reveal interactions that isolated exercises cannot. Replaying the actual decision boundary provides evidence that intake and recovery still work."
+      "explanation": "A combined exercise tests whether retrieval and model recovery still work with ingestion frozen. Separate drills do not expose dependencies that appear only during cutover."
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Northbank Response lab gate (architecture / security / cost / continuity / operations)?",
+      "question": "Which observed record meets the Northbank Response RAG architecture packet gate (RAG design / agent security / inference cost / retrieval recovery / release operations)?",
       "options": [
-        "1 / 0 / 0 / 1 / 0",
         "-1 / 0 / 0 / 1 / 0",
+        "1 / 0 / 0 / 1 / 0",
         "1 / 1 / 1 / 1 / 1",
         "1 / 1 / 0 / 1 / 1"
       ],
@@ -64,15 +64,15 @@
     },
     {
       "stage": "post",
-      "question": "What should Northbank Response do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the RAG architecture packet fixture blocks the change?",
       "options": [
-        "Promote using the alternate case as proof",
         "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof",
         "Remove the adverse scenario from the review",
         "Record the block and collect missing evidence"
       ],
       "correct": 3,
-      "explanation": "A passing alternate does not override the failed requirement. A single failed mandatory gate blocks the packet regardless of strengths in the other domains."
+      "explanation": "A passing alternate does not override the failed requirement. The architecture packet stays blocked if even one mandatory gate is unresolved."
     }
   ]
 }

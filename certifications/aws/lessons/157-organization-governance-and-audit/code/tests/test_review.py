@@ -8,13 +8,13 @@ from main import accept_record, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_model_audit_retention_met(self):
         self.assertTrue(accept_record(*CASES[0]))
 
-    def test_alternate(self):
+    def test_longer_protected_trail_history(self):
         self.assertTrue(accept_record(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_model_audit_history_expires_too_early(self):
         self.assertFalse(accept_record(*CASES[2]))
 
     def test_independent_failure(self):

@@ -1,4 +1,4 @@
-# Release promotion and rollback evidence sheet
+# Model release and rollback worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**IaC validation and immutable artifact:**
+**IaC and immutable image, weights and tokenizer:**
 
-**Per-wave policy and canary thresholds:**
+**Quality canary and feature-schema rollback:**
 
 **Rollback and write compatibility:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| approved bundle and quality canary pass | | PASS | | |
+| model canary exceeds failure ceiling | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

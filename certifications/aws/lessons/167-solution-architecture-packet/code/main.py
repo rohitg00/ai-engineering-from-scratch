@@ -12,8 +12,10 @@ def approve_packet(architecture, security, cost, continuity, operations):
 
 CASES = ((1, 1, 1, 1, 1), (1, 1, 1, 1, 1), (1, 0, 0, 1, 0))
 
+SCENARIOS = ("RAG release evidence accepted", "approval budget and rollout evidence repaired", "tool approval, retry cost and cutover unproved")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if approve_packet(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

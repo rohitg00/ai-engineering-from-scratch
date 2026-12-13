@@ -1,4 +1,4 @@
-# Compliance obligation to verification matrix
+# Partner model-evaluation controls worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Policy clause and enforcing layer:**
+**Evaluation output and disclosure limits:**
 
-**Allowed aggregate and forbidden disclosure:**
+**Residency and expiring data exception:**
 
 **Owner, expiry and detection signal:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| approved aggregate evaluation | | PASS | | |
+| model-evaluation exception expired | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

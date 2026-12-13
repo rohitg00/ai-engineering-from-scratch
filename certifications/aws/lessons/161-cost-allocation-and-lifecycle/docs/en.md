@@ -1,6 +1,6 @@
 # Cost Allocation and Lifecycle
 
-> Allocation must reconcile to the shared bill without hiding unknown ownership.
+> Keep unknown inference spend visible and reconcile to the independent bill.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Allocate direct, shared and unknown usage
 - Reconcile charged units against independent totals
-- Quantify unallocated usage in percent for the business-line chargeback scenario
+- Quantify unallocated usage in percent for the shared inference chargeback scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Alder Robotics
 
-Three workspaces share an inference service and archive. Finance sees the total but cannot reproduce team charges. Some resources disappeared before a later report could recover their labels.
+Three workspaces share model inference and a training archive. Finance needs reproducible charges from per-team tokens and accelerator usage, even when a client omits its tenant label.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 3.3 Design cost allocation and visibility solutions; 3.
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **unallocated usage in percent** against the **maximum unattributed usage**. Its ordinary observation is 5; compare it with 2 and 11. These are synthetic observations, not AWS prices, defaults, or measured guarantees. Allocation must reconcile to the shared bill without hiding unknown ownership. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **unallocated usage in percent** against the **maximum unattributed usage**. Its ordinary observation is 5; compare it with 2 and 11. These are synthetic observations, not AWS prices, defaults, or measured guarantees. Keep unknown inference spend visible and reconcile to the independent bill. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Reconcile three teams plus an unlabeled usage bucket to the total, then remove one label and check that the exception becomes visible. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Reconcile three teams’ metered inference usage to the independent total, then remove a tenant dimension and expose the residual. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Reconcile three teams pl
 aws-161-cost-allocation-and-lifecycle
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “unknown inference usage exceeds ceiling”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `total_units`, `attributed_units`, `ceiling_percent`. A suspected overcount is an error, not a negative unallocated amount. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(100, 101, 5)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `total_units`, `attributed_units`, `ceiling_percent`. A suspected overcount is an error, not a negative unallocated amount. Keep each input in its stated unit; none refers to a live account. The demo compares three shared inference chargeback cases: inference bill reconciles; more calls tagged to tenants; unknown inference usage exceeds ceiling. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(100, 101, 5)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Alder Robotics, reconcile three teams plus an unlabeled usage bucket to the total, then remove one label and check that the exception becomes visible. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Alder Robotics, reconcile three teams’ metered inference usage to the independent total, then remove a tenant dimension and expose the residual. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Versioned chargeback and lifecycle worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/161-cost-allocation-and-lifecycle/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Direct, split and unknown charges**, **Source measurement and reconciliation total**, and **Lifecycle owner and cost alert response**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Inference chargeback and lifecycle worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/161-cost-allocation-and-lifecycle/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Direct, split and unattributed model charges**, **Token or accelerator driver and independent total**, and **Lifecycle owner and cost alert response**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

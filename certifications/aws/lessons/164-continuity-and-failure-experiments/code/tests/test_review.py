@@ -8,13 +8,13 @@ from main import continue_drill, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_prediction_failures_within_stop_budget(self):
         self.assertTrue(continue_drill(*CASES[0]))
 
-    def test_alternate(self):
+    def test_fewer_invalid_predictions(self):
         self.assertTrue(continue_drill(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_prediction_failures_trigger_abort(self):
         self.assertFalse(continue_drill(*CASES[2]))
 
     def test_independent_failure(self):

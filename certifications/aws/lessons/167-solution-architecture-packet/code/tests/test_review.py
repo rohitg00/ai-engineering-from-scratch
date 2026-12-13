@@ -8,13 +8,13 @@ from main import approve_packet, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test__release_evidence_accepted(self):
         self.assertTrue(approve_packet(*CASES[0]))
 
-    def test_alternate(self):
+    def test_approval_budget_and_rollout_evidence_repaired(self):
         self.assertTrue(approve_packet(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_tool_approval_retry_cost_and_cutover_unproved(self):
         self.assertFalse(approve_packet(*CASES[2]))
 
     def test_independent_failure(self):

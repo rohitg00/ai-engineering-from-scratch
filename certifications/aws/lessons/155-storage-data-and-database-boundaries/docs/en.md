@@ -1,6 +1,6 @@
 # Storage, Lakehouse, and Database Boundaries
 
-> A nightly ETL job cannot enforce a synchronous inventory write constraint.
+> A nightly feature export cannot enforce the one-revision-per-run rule.
 
 **Type:** Build
 **Languages:** Python
@@ -11,16 +11,16 @@
 
 - Separate transactional state from reporting state
 - Measure write latency without overlooking state correctness
-- Quantify reservation write p99 in ms for the retail inventory scenario
+- Quantify dataset assignment latency in ms for the training dataset publication scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Kestrel Market
 
-Stores need an authoritative inventory reservation and analysts need independent historical scans. An early design uses a daily export as the ordering database, then asks a dashboard refresh to prevent oversells.
+Kestrel Market maintains one approved dataset revision per model training run. A release service must publish assignments atomically while data scientists independently reproduce historical feature scans. An overnight export is too stale to decide which revision a job may read.
 
 ## Design the Decision
 
-Start from access patterns and correctness. DynamoDB supports key-oriented access and conditional writes for a modeled reservation; design partition keys around traffic, not a single busiest tenant. Aurora fits relational transactions and query patterns where referential constraints and existing SQL matter. Do not confuse a read replica with the writer or assume replicas have read-after-write consistency for the latest reservations. Keep a durable data handoff so analytics can be delayed without affecting writes.
+Use a DynamoDB conditional write to assign one approved revision to a run, or an Aurora transaction when the approval spans related entities. Design keys around the run or team and avoid treating a read replica as the writer. Keep the transaction independent of data-lake publication so a delayed snapshot cannot authorize a conflicting run.
 
 Use S3 objects for a versioned analytical dataset. A catalog describes tables; Lake Formation can govern supported analytical access, while query engines still need compatible permissions and underlying storage access. Iceberg can provide table snapshots for consumers that must reproduce analysis against a known dataset version. Glue jobs can transform records and Athena can query data in place. Distinguish a useful analytic snapshot from an operational restore point, and measure source lag, transform delay and publish time separately. Consider a file protocol only where clients actually depend on shared file semantics, not for a new object-native pipeline.
 
@@ -28,9 +28,9 @@ The design review checks 1.5 Design data, storage, and database architectures. T
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **reservation write p99 in ms** against the **maximum reservation latency**. Its ordinary observation is 75; compare it with 55 and 130. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A nightly ETL job cannot enforce a synchronous inventory write constraint. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **reservation write p99 in ms** against the **maximum assignment latency**. Allow at most one in 100 writes above 75 ms and zero incorrect run-to-revision assignments. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A nightly feature export cannot enforce the one-revision-per-run rule. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Race two reservations against one item and publish a delayed snapshot; verify that the authoritative count and reproducible report can both be explained. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Race two dataset assignments for one run, then rerun feature extraction against a pinned Iceberg snapshot. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Race two reservations ag
 aws-155-storage-data-and-database-boundaries
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “training run uses incorrect revision”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `requests`, `slow_writes`, `bad_reservations`. The fixture counts writes above 75 ms and rejects wrong reservations even when latency passes. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(100, 2, 0)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `requests`, `slow_writes`, `incorrect_assignments`. The fixture counts writes above 75 ms and rejects wrong dataset assignments even when latency passes. Keep each input in its stated unit; none refers to a live account. The demo compares three training dataset publication cases: dataset assignments stay consistent; all writes within latency budget; training run uses incorrect revision. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(100, 2, 0)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Kestrel Market, race two reservations against one item and publish a delayed snapshot; verify that the authoritative count and reproducible report can both be explained. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Kestrel Market, race two dataset assignments for one run, then rerun feature extraction against a pinned Iceberg snapshot. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Access pattern and consistency matrix for inventory](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Write invariant and conflict resolution**, **Analytics snapshot identity**, and **Partition choices and acceptable lag**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Training dataset consistency matrix](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Run-to-revision write invariant**, **Pinned feature snapshot identity**, and **Partition choices and acceptable lag**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

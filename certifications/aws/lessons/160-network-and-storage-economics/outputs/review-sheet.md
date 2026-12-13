@@ -1,4 +1,4 @@
-# Delivery-path budget with cache and restore assumptions
+# Model artifact transfer and restore worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Origin, edge and transfer volumes:**
+**Origin, edge and model-weight volumes:**
 
-**Storage retrieval and restore time:**
+**Training snapshot retrieval and restore time:**
 
 **Cheapest compliant delivery path:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| model distribution meets blended budget | | PASS | | |
+| cold-model traffic breaches budget | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

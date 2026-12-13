@@ -1,6 +1,6 @@
 {
   "id": "aws-sap-c03-diagnostic",
-  "version": 2,
+  "version": 3,
   "answerOrder": "balanced-shuffle",
   "track": "aws-sap-c03",
   "kind": "diagnostic",
@@ -74,7 +74,7 @@
       "domain": "operations-automation",
       "objective": "5.4 Design operational automation and resilient systems",
       "type": "single",
-      "prompt": "Finance wants to accept a design because storage is cheaper even though cutover sometimes loses orders. What should the decision record establish?",
+      "prompt": "An inference migration is cheaper but occasionally loses committed model jobs. What must the architecture packet establish?",
       "options": [
         "A weighted average across cost and data losses",
         "A price estimate including the backup account",
@@ -84,7 +84,7 @@
       "correct": [
         2
       ],
-      "explanation": "A mandatory correctness constraint disqualifies designs that lose committed orders. Cost comparison belongs among options that satisfy the nonnegotiable requirements.",
+      "explanation": "A committed model job is a correctness requirement, not a cost trade-off. Compare prices only among designs that pass the mandatory cutover gate.",
       "references": [
         "certifications/aws/lessons/167-solution-architecture-packet",
         "certifications/aws/lessons/05-teardown-and-evidence"
@@ -95,7 +95,7 @@
       "domain": "cloud-architecture",
       "objective": "1.4 Design network architectures",
       "type": "single",
-      "prompt": "A transit router should never advertise workload paths into a recovery-only network under normal operations. What should be modeled?",
+      "prompt": "A transit router must not advertise paths to a private GPU endpoint into a recovery-only VPC during normal operation. What should be modeled?",
       "options": [
         "Route tags without checking actual table contents",
         "Per-attachment association and route propagation",
@@ -116,7 +116,7 @@
       "domain": "security-governance",
       "objective": "2.2 Design solutions to implement encryption and key management strategies",
       "type": "single",
-      "prompt": "A recovery application starts successfully after failover, but cannot decrypt copied objects. What test should be added?",
+      "prompt": "A model recovery fleet starts but cannot decrypt training metadata copied to the recovery account. What test should be added?",
       "options": [
         "Read representative objects using the recovery identity",
         "Count objects copied before enabling recovery routes",
@@ -138,17 +138,17 @@
       "domain": "resilience-migration",
       "objective": "4.2 Design disaster recovery architectures",
       "type": "single",
-      "prompt": "A recovery runbook measures time until the database starts, not until customers can submit freight orders. What should end the timer?",
+      "prompt": "A RAG recovery drill currently stops its timer when the database starts. What should end the timer?",
       "options": [
         "An alert that rerouting has begun",
         "The moment a recovery server starts booting",
-        "A successful order from the recovery client path",
+        "An authorized answer with a verified citation",
         "The first healthy database instance status"
       ],
       "correct": [
         2
       ],
-      "explanation": "RTO tracks restoration of the needed business operation. Starting a database or routing change is only one component of the recovery timeline.",
+      "explanation": "RTO ends when the user can perform the required operation. Initial database or endpoint health does not prove authorized retrieval and cited inference work together.",
       "references": [
         "certifications/aws/lessons/163-disaster-recovery-and-backup"
       ]
@@ -158,7 +158,7 @@
       "domain": "cloud-architecture",
       "objective": "1.5 Design data, storage, and database architectures",
       "type": "single",
-      "prompt": "An analytical result must be reproducible months after a source export is replaced. Which evidence should the team keep?",
+      "prompt": "An evaluator must reproduce a model's historical feature analysis after the original export is replaced. Which evidence should the team keep?",
       "options": [
         "Versioned input and matching query revision",
         "Only the storage bucket's current size",
@@ -198,7 +198,7 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A release cleanup will delete all previous image versions after one hour. How should the team preserve rollback without turning off cleanup?",
+      "prompt": "Model serving now uses a new container build. Cleanup will remove the previous image within an hour. What preserves rollback without disabling cleanup?",
       "options": [
         "Delete every old tag after successful scanning",
         "Increase the number of mutable deployment tags",
@@ -218,7 +218,7 @@
       "domain": "resilience-migration",
       "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
       "type": "single",
-      "prompt": "During a simulated continuity drill, its stop alarm no longer receives metrics. What should happen first?",
+      "prompt": "During a fault drill on a model serving fleet, the alarm tracking invalid predictions stops receiving metrics. What should happen first?",
       "options": [
         "Repeat the same run until alarms resume",
         "Abort the drill and restore alarm visibility",
@@ -238,7 +238,7 @@
       "domain": "cost-optimized-design",
       "objective": "3.1 Design architectures based on AWS pricing models",
       "type": "single",
-      "prompt": "Forecast jobs target a predictable baseline. Finance asks whether a Savings Plan also guarantees EC2 capacity for the next storm. What is the answer?",
+      "prompt": "A GPU forecast fleet has predictable baseline usage. Does buying a Savings Plan also guarantee EC2 capacity for the next storm?",
       "options": [
         "Yes; any spend commitment reserves the servers",
         "No; capacity assurance is a separate decision",
@@ -260,7 +260,7 @@
       "domain": "cloud-architecture",
       "objective": "1.1 Design architectures built for the cloud",
       "type": "single",
-      "prompt": "A team uses SNS to notify a warehouse and a customer support system. One consumer is temporarily offline. What minimizes coupling while keeping both copies?",
+      "prompt": "A RAG pipeline publishes revisions through SNS to an embedding worker and an audit indexer. One consumer is offline. What minimizes coupling while preserving each copy?",
       "options": [
         "Have both consumers delete from one SQS queue",
         "Send each event to an endpoint chosen at random",
@@ -282,7 +282,7 @@
       "domain": "resilience-migration",
       "objective": "4.1 Design migration strategies by using AWS frameworks",
       "type": "single",
-      "prompt": "A data transfer includes existing file shares and ongoing database changes. Which division matches the data movement?",
+      "prompt": "A model-serving migration includes weights on file shares and ongoing metadata database changes. Which division matches the data movement?",
       "options": [
         "Use DataSync for files and DMS for supported CDC",
         "Use ECR for files and Route 53 for database changes",

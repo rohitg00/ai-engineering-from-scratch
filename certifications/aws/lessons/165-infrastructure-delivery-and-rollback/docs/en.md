@@ -1,6 +1,6 @@
 # Infrastructure Delivery and Rollback
 
-> A syntactically valid stack and a successful deployment command do not prove healthy user behavior.
+> Static checks cannot substitute for an AI quality canary and verified model bundle.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Select a staged delivery strategy
 - Distinguish artifact identity from runtime health
-- Quantify canary error rate in percent for the multi-account release scenario
+- Quantify canary error rate in percent for the model rollout and rollback scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Osprey Parks
 
-An agency releases the same service to multiple accounts. A configuration template passes static checks, but one account has a different implicit quota and a deployment pushed the wrong artifact.
+Osprey Parks promotes the same wildlife-classifier release across accounts. One account has less accelerator quota and another deployed a container that pointed at untested weights. The platform must gate the entire release, not only the image.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 5.1 Design infrastructure as code; 5.2 Design CI/CD and
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **canary error rate in percent** against the **maximum error rate for promotion**. Its ordinary observation is 2; compare it with 1 and 5. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A syntactically valid stack and a successful deployment command do not prove healthy user behavior. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **canary error rate in percent** against the **maximum error rate for promotion**. Its ordinary observation is 2; compare it with 1 and 5. These are synthetic observations, not AWS prices, defaults, or measured guarantees. Static checks cannot substitute for an AI quality canary and verified model bundle. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Promote one immutable artifact through two waves, simulate quota or canary failure and prove promotion stops before the next account. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Canary one pinned model bundle, inject quota pressure or a changed tokenizer, and prove that the staged rollout halts before the next account. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Promote one immutable ar
 aws-165-infrastructure-delivery-and-rollback
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “model canary exceeds failure ceiling”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `errors`, `requests`, `max_percent`, `same_artifact`, `signed`. The immutable identity and verification signal are computed outside the lab. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 100, 2, 0, 1)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `errors`, `requests`, `max_percent`, `same_artifact`, `signed`. The same-artifact check covers the image digest, weights and tokenizer; the canary counts invalid predictions as failures. Keep each input in its stated unit; none refers to a live account. The demo compares three model rollout and rollback cases: approved bundle and quality canary pass; lower canary failure rate; model canary exceeds failure ceiling. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 100, 2, 0, 1)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Osprey Parks, promote one immutable artifact through two waves, simulate quota or canary failure and prove promotion stops before the next account. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Osprey Parks, canary one pinned model bundle, inject quota pressure or a changed tokenizer, and prove that the staged rollout halts before the next account. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Release promotion and rollback evidence sheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/165-infrastructure-delivery-and-rollback/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **IaC validation and immutable artifact**, **Per-wave policy and canary thresholds**, and **Rollback and write compatibility**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Model release and rollback worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/165-infrastructure-delivery-and-rollback/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **IaC and immutable image, weights and tokenizer**, **Quality canary and feature-schema rollback**, and **Rollback and write compatibility**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 
@@ -66,4 +66,4 @@ Expect the first two fixtures to report `PASS` and the third `BLOCK`. The tests 
 
 ## Capstone Connection
 
-Attach the immutable artifact identity, release-role boundary, rollback evidence and schema compatibility decision. Do not claim reversibility without a replay. Keep the work offline by default; any optional AWS exercise starts with explicit approval, region and budget limits, and a verified teardown inventory. This independent community curriculum is not affiliated with, endorsed by, sponsored by, or authorized by AWS.
+Attach the immutable artifact identity, release-role boundary, rollback evidence and feature-schema compatibility decision. Do not claim reversibility without a replay. Keep the work offline by default; any optional AWS exercise starts with explicit approval, region and budget limits, and a verified teardown inventory. This independent community curriculum is not affiliated with, endorsed by, sponsored by, or authorized by AWS.

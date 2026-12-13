@@ -8,13 +8,13 @@ from main import reconciles, CASES
 
 class ReviewTests(unittest.TestCase):
 
-    def test_baseline(self):
+    def test_inference_bill_reconciles(self):
         self.assertTrue(reconciles(*CASES[0]))
 
-    def test_alternate(self):
+    def test_more_calls_tagged_to_tenants(self):
         self.assertTrue(reconciles(*CASES[1]))
 
-    def test_boundary_failure(self):
+    def test_unknown_inference_usage_exceeds_ceiling(self):
         self.assertFalse(reconciles(*CASES[2]))
 
     def test_independent_failure(self):

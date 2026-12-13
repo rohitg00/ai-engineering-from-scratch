@@ -1,6 +1,6 @@
 # Event-Driven and Container Platforms
 
-> A consumer offset is useful only while the original records remain available.
+> Replay can recover indexing only while the required document revisions still exist.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Choose delivery semantics for retained events
 - Distinguish replay, fan-out and immediate notification
-- Quantify retained history in hours for the cargo status processing scenario
+- Quantify retained history in hours for the embedding event replay scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Hawthorn Docks
 
-Cargo scanners publish duplicates and bursts. Customers need live status, but accounting needs to replay records from a known point. The container team also wants service-to-service discovery and centralized image scanning.
+Dock teams send bursts of revised manifests to a RAG indexer. Users need progress updates, while the embedding worker must replay missed revisions after GPU capacity returns. Older revisions must never overwrite newer indexed chunks.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 1.1 Design architectures built for the cloud. The task 
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **retained history in hours** against the **minimum replay window**. Its ordinary observation is 24; compare it with 72 and 8. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A consumer offset is useful only while the original records remain available. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **retained history in hours** against the **minimum replay window**. Its ordinary observation is 24; compare it with 72 and 8. These are synthetic observations, not AWS prices, defaults, or measured guarantees. Replay can recover indexing only while the required document revisions still exist. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Throttle one consumer and inject a duplicate scanner record; measure lag and verify a replay from the agreed checkpoint never duplicates the accounting entry. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Pause the embedding worker and replay duplicate manifest revisions; prove that an older revision cannot overwrite a newer chunk. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Throttle one consumer an
 aws-151-event-driven-and-container-platforms
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “embedding checkpoint expired”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `retention_hours`, `lag_hours`, `buffer_hours`. The lag is measured from the oldest record needed; the buffer covers time to recover before retention expires. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(36, 25, 12)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `retention_hours`, `lag_hours`, `buffer_hours`. The lag is measured from the oldest record needed; the buffer covers time to recover before retention expires. Keep each input in its stated unit; none refers to a live account. The demo compares three embedding event replay cases: embedding checkpoint still retained; longer revision retention; embedding checkpoint expired. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(36, 25, 12)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Hawthorn Docks, throttle one consumer and inject a duplicate scanner record; measure lag and verify a replay from the agreed checkpoint never duplicates the accounting entry. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Hawthorn Docks, pause the embedding worker and replay duplicate manifest revisions; prove that an older revision cannot overwrite a newer chunk. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Consumer replay worksheet with offsets and ordering keys](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Event partitions and retained window**, **Consumer checkpoint and worst-case lag**, and **Ingress choice, scanning and rollback digest**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Embedding consumer replay worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Revision partition and retained window**, **Embedding checkpoint and worst-case lag**, and **Ingress choice, scanning and rollback digest**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 

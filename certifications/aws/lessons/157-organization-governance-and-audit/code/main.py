@@ -12,8 +12,10 @@ def accept_record(retention_days, required_days, independent_archive):
 
 CASES = ((365, 365, 1), (730, 365, 1), (90, 365, 1))
 
+SCENARIOS = ("model audit retention met", "longer protected trail history", "model audit history expires too early")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if accept_record(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

@@ -1,4 +1,4 @@
-# Five-domain architecture decision and sign-off packet
+# Five-domain RAG and agent architecture packet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Service and data flow diagram:**
+**RAG flow, model versions and inference isolation:**
 
-**One ADR per five-domain gate and signoff:**
+**Per-domain ADR, rejected alternative and evidence owner:**
 
-**Cost model, migration runbook, SLO and drill results:**
+**Retry budget, citation recovery and cutover results:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| RAG release evidence accepted | | PASS | | |
+| tool approval, retry cost and cutover unproved | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**
@@ -24,11 +24,11 @@
 
 | Gate | Decision owner | Mandatory criterion | Evidence reference and timestamp | Approved / blocked |
 |---|---|---|---|---|
-| Architecture | Intake owner | Durable intake, no duplicate dispatch | | |
-| Security | Duty officer | Expired or changed approvals rejected by the executor | | |
-| Cost | Finance owner | Retry load stays within the documented unit ceiling | | |
-| Continuity | Recovery lead | Measured recovery and data loss within the agreed limits | | |
-| Operations | Release lead | Deployment stops or rolls back during a failed cutover drill | | |
+| Architecture | AI platform owner | Pinned retrieval and model versions; durable request acceptance without duplicate dispatch | | |
+| Security | Duty officer | Unauthorized retrieval and changed or expired agent-tool approvals are denied | | |
+| Cost | Finance owner | Spend per authorized, cited response stays within the ceiling with retries | | |
+| Continuity | Recovery lead | Authorized citation probe passes; source-update loss and restore time stay within limits | | |
+| Operations | Release lead | Canary stops or rolls back on a bad model or index revision | | |
 
 **Cutover rollback authority and communications:**
 

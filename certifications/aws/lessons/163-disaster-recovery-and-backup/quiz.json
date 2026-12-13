@@ -4,11 +4,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which recovery measurement measures interruption?",
+      "question": "What measures user-visible interruption for the RAG disaster-recovery exercise?",
       "options": [
-        "Minutes of lost source data",
-        "End-to-end restore time",
         "Duration of snapshot retention",
+        "End-to-end restore time",
+        "Minutes of lost source data",
         "Hours of archive storage usage"
       ],
       "correct": 1,
@@ -16,23 +16,23 @@
     },
     {
       "stage": "check",
-      "question": "A drill recovers the app in 30 minutes, under a 40-minute RTO, but loses 11 minutes of updates against a 10-minute RPO. What is the result?",
+      "question": "A RAG stack serves cited answers after 30 minutes against a 40-minute RTO, but loses 11 minutes of document updates against a 10-minute RPO. What is the result?",
       "options": [
         "RTO fails; RPO passes",
-        "Both recovery objectives fail",
+        "Both recovery objectives pass",
         "RTO passes; RPO fails",
-        "Both recovery objectives pass"
+        "Both recovery objectives fail"
       ],
       "correct": 2,
       "explanation": "RTO measures interruption and RPO measures tolerable data loss. Meeting the first bound does not offset one extra minute of lost updates."
     },
     {
       "stage": "check",
-      "question": "A recovery Region runs a fully functioning reduced-capacity copy that scales after failover. Which pattern describes it?",
+      "question": "A recovery Region runs a fully functioning low-capacity copy of a RAG stack that scales on failover. Which pattern describes it?",
       "options": [
+        "Multi-Region active-active",
         "Pilot light only",
         "Backup and restore",
-        "Multi-Region active-active",
         "Warm standby"
       ],
       "correct": 3,
@@ -40,11 +40,11 @@
     },
     {
       "stage": "check",
-      "question": "An operations group must prove a backup can recover after the workload account cannot help. What evidence is strongest?",
+      "question": "The primary model platform account is unavailable and cannot assist recovery. What proves a recovery account can restore its RAG data?",
       "options": [
         "A validated restore using recovery account access",
-        "A list of copied snapshot names and sizes",
         "A screenshot of successful source account backups",
+        "A list of copied snapshot names and sizes",
         "A runbook note claiming regional capacity"
       ],
       "correct": 0,
@@ -52,27 +52,27 @@
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Slate Freight lab gate (detect minutes / restore minutes / validate minutes / lost minutes / rto / rpo)?",
+      "question": "Which observed record meets the Slate Freight RAG recovery gate (detect minutes / restore minutes / validate minutes / lost minutes / rto / rpo)?",
       "options": [
-        "8 / 46 / 8 / 4 / 40 / 10",
+        "-1 / 46 / 8 / 4 / 40 / 10",
         "6 / 28 / 6 / 10 / 40 / 10",
-        "6 / 20 / 6 / 11 / 40 / 10",
-        "-1 / 46 / 8 / 4 / 40 / 10"
+        "8 / 46 / 8 / 4 / 40 / 10",
+        "6 / 20 / 6 / 11 / 40 / 10"
       ],
       "correct": 1,
       "explanation": "The baseline meets all fixture requirements. A fast restore with excessive loss fails; simply reaching a healthy endpoint does not end validation."
     },
     {
       "stage": "post",
-      "question": "What should Slate Freight do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the RAG recovery fixture blocks the change?",
       "options": [
-        "Promote using the alternate case as proof",
         "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review",
         "Record the block and collect missing evidence",
-        "Remove the adverse scenario from the review"
+        "Promote using the alternate case as proof"
       ],
       "correct": 2,
-      "explanation": "A passing alternate does not override the failed requirement. A restore is not complete until the workload's users can perform the required action."
+      "explanation": "A passing alternate does not override the failed requirement. End the recovery timer at an authorized, cited answer rather than a healthy database."
     }
   ]
 }

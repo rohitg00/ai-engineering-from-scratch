@@ -1,4 +1,4 @@
-# Order and payment lifecycle with reconciliation actions
+# GPU inference acknowledgement and replay worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**API acknowledgement and payload:**
+**Model execution and durable result:**
 
-**Order states and durable write:**
+**Inference status and duplicate prevention:**
 
 **Settlement lookup and duplicate proof:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| durable GPU-job handoff | | PASS | | |
+| waiting on inference exceeds deadline | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

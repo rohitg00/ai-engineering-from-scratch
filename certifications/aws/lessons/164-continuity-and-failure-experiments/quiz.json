@@ -4,34 +4,34 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which is a useful drill failure measurement?",
+      "question": "Which outcome measures the impact of a feature store fault on inference?",
       "options": [
-        "Failed renewals under the experiment",
+        "Invalid prediction count",
+        "Number of runbook headings per team",
         "Average age of the DNS zones",
-        "Count of cloud accounts outside scope",
-        "Number of runbook headings per team"
+        "Count of cloud accounts outside scope"
       ],
       "correct": 0,
-      "explanation": "Failed renewals under the experiment fits the stated boundary. A stop condition protects users only if it observes an indicator that changes when users fail."
+      "explanation": "The probe measures useful model output when a dependency fails, rather than endpoint reachability alone."
     },
     {
       "stage": "check",
-      "question": "The application displays healthy status during a failure, but customers cannot renew passes. What should the drill measure?",
+      "question": "The inference endpoint health check passes during a feature-store failure, but predictions are unusable. What should the drill measure?",
       "options": [
-        "The service's steady-state CPU limit",
-        "Synthetic user renewals under failure",
         "The number of deployed health endpoints",
+        "Valid prediction probes under failure",
+        "The service's steady-state CPU limit",
         "The frequency of successful DNS lookups"
       ],
       "correct": 1,
-      "explanation": "A synthetic renewal exercises the business path being protected. A green status endpoint and component metrics can remain healthy despite failed writes."
+      "explanation": "Prediction probes exercise the feature lookup and model together. A green status endpoint can remain healthy even while a feature timeout makes predictions unusable."
     },
     {
       "stage": "check",
-      "question": "A planned AWS FIS experiment can increase real-user failures. What should be in place before any approved run?",
+      "question": "A bounded experiment will impair the feature store behind a production inference API. What should be in place before an approved run?",
       "options": [
-        "Automatic repetition until all targets fail",
         "A single target list spanning all Regions",
+        "Automatic repetition until all targets fail",
         "An alarm-backed stop and bounded targets",
         "A daily script with no recovery ownership"
       ],
@@ -40,10 +40,10 @@
     },
     {
       "stage": "check",
-      "question": "A design is deployed in three AZs but depends on one regional state store. Which evidence is missing for Region-loss continuity?",
+      "question": "Inference is deployed across three AZs but depends on one regional vector store. Which evidence is missing for Region-loss continuity?",
       "options": [
-        "CPU remaining steady in each local zone",
         "Traffic surviving the loss of one instance",
+        "CPU remaining steady in each local zone",
         "Load balancing across three local zones",
         "Recovery with the entire primary Region absent"
       ],
@@ -52,27 +52,27 @@
     },
     {
       "stage": "post",
-      "question": "Which observed record meets the Heron Transit lab gate (failed requests / total requests / stop percent / alarm live)?",
+      "question": "Which observed record meets the Heron Transit inference continuity gate (failed prediction probes / total probes / stop percent / alarm live)?",
       "options": [
         "3 / 100 / 3 / 1",
-        "-1 / 100 / 3 / 1",
         "1 / 100 / 3 / 0",
-        "8 / 100 / 3 / 1"
+        "8 / 100 / 3 / 1",
+        "-1 / 100 / 3 / 1"
       ],
       "correct": 0,
       "explanation": "The baseline meets all fixture requirements. The fixture stops above the error ceiling and when its safety alarm is unavailable."
     },
     {
       "stage": "post",
-      "question": "What should Heron Transit do when the boundary-failure fixture returns?",
+      "question": "What should the team do when the inference continuity fixture blocks the change?",
       "options": [
         "Remove the adverse scenario from the review",
         "Record the block and collect missing evidence",
-        "Treat the failure as an automatic exception",
-        "Promote using the alternate case as proof"
+        "Promote using the alternate case as proof",
+        "Treat the failure as an automatic exception"
       ],
       "correct": 1,
-      "explanation": "A passing alternate does not override the failed requirement. A stop condition protects users only if it observes an indicator that changes when users fail."
+      "explanation": "A passing alternate does not override the failed requirement. A feature-store failure must stop the drill when valid prediction probes breach the limit."
     }
   ]
 }

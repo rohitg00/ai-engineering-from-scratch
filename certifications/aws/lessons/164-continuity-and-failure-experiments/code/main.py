@@ -12,8 +12,10 @@ def continue_drill(failed_requests, total_requests, stop_percent, alarm_live):
 
 CASES = ((3, 100, 3, 1), (1, 100, 3, 1), (8, 100, 3, 1))
 
+SCENARIOS = ("prediction failures within stop budget", "fewer invalid predictions", "prediction failures trigger abort")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if continue_drill(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

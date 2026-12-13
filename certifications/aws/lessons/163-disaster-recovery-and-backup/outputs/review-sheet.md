@@ -1,4 +1,4 @@
-# Recovery exercise evidence and handoff sheet
+# RAG recovery exercise worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Designed and observed RTO and RPO:**
+**Vector and source restore with recovery identity:**
 
-**Backup and recovery identity access:**
+**Authorized citation probe, RTO and source-update RPO:**
 
 **Traffic change, transaction test and failback:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| cited retrieval restored in time | | PASS | | |
+| vector restore exceeds RTO | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

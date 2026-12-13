@@ -1,4 +1,4 @@
-# Consumer replay worksheet with offsets and ordering keys
+# Embedding consumer replay worksheet
 
 **Workload / reviewer / date:**
 
@@ -6,16 +6,16 @@
 
 **Chosen design and rejected alternative:**
 
-**Event partitions and retained window:**
+**Revision partition and retained window:**
 
-**Consumer checkpoint and worst-case lag:**
+**Embedding checkpoint and worst-case lag:**
 
 **Ingress choice, scanning and rollback digest:**
 
 | Case | Inputs and source | Expected decision | Actual decision | Remaining uncertainty |
 |---|---|---|---|---|
-| Steady | | | | |
-| Forced failure | | | | |
+| embedding checkpoint still retained | | PASS | | |
+| embedding checkpoint expired | | BLOCK | | |
 | Independent adverse case | | | | |
 
 **Decision owner and reconsideration trigger:**

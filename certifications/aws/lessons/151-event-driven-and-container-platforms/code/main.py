@@ -12,8 +12,10 @@ def can_replay(retention_hours, lag_hours, buffer_hours):
 
 CASES = ((36, 24, 12), (72, 36, 12), (24, 24, 12))
 
+SCENARIOS = ("embedding checkpoint still retained", "longer revision retention", "embedding checkpoint expired")
+
 
 if __name__ == "__main__":
-    for label, case in zip(("Baseline", "Alternate", "Boundary failure"), CASES):
+    for label, case in zip(SCENARIOS, CASES):
         result = "PASS" if can_replay(*case) else "BLOCK"
         print(f"{label}: {result} {case}")

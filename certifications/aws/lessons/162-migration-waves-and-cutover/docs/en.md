@@ -1,6 +1,6 @@
 # Migration Waves and Cutover
 
-> A healthy target is not safe to promote while changes are still unaccounted for.
+> A healthy endpoint alone cannot establish catalog freshness or safe reversal.
 
 **Type:** Build
 **Languages:** Python
@@ -11,12 +11,12 @@
 
 - Sequence dependencies and migration waves
 - Distinguish preparation from post-write rollback
-- Quantify CDC lag in seconds for the catalog migration scenario
+- Quantify CDC lag in seconds for the model-serving fleet cutover scenario
 - Validate both normal and adverse evidence before proposing a change
 
 ## Case Study: Morrow Library
 
-A public library migrates a transaction database, a scanner workflow and a reporting feed. The maintenance window is short and two hidden clients still use an old catalog hostname.
+Morrow Library is moving its document assistant from a private GPU fleet to AWS. Chat clients require the query API, the inference fleet needs pinned weights, and the knowledge catalog still receives updates from two old ingestion clients.
 
 ## Design the Decision
 
@@ -28,9 +28,9 @@ The design review checks 4.1 Design migration strategies by using AWS frameworks
 
 ### Review the boundary
 
-Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **CDC lag in seconds** against the **maximum lag at the cutover gate**. Its ordinary observation is 30; compare it with 12 and 75. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A healthy target is not safe to promote while changes are still unaccounted for. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **CDC lag in seconds** against the **maximum lag at the cutover gate**. Its ordinary observation is 30; compare it with 12 and 75. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A healthy endpoint alone cannot establish catalog freshness or safe reversal. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
 
-Review one steady case and one failure case separately. Pause a migration wave on excessive lag, add an unknown client, and write a rollback decision for both before and after the first target write. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+Review one steady case and one failure case separately. Hold promotion on stalled catalog replication, replay a known RAG query against both versions and show what must reconcile before reverting a target that accepted writes. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
 
 ## Interactive Lab
 
@@ -38,7 +38,7 @@ Review one steady case and one failure case separately. Pause a migration wave o
 aws-162-migration-waves-and-cutover
 ```
 
-Read the fields in the order shown above the selector. Predict the verdict before switching to Boundary failure. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+Read the fields in the order shown above the selector. Predict the verdict before selecting “knowledge catalog lag blocks promotion”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
 
 ## Practice Lab
 
@@ -48,13 +48,13 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-The function receives `lag_seconds`, `max_lag`, `mismatches`, `writes_frozen`. This models the final readiness checkpoint under a source write freeze; it is not a reverse-migration algorithm. Keep each input in its stated unit; none refers to a live account. The demo compares the three reviewed cases. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 30, 1, 1)`; explain what it reveals beyond the supplied boundary failure.
+The function receives `lag_seconds`, `max_lag`, `mismatches`, `writes_frozen`. This models the final readiness checkpoint under a source write freeze; it is not a reverse-migration algorithm. Keep each input in its stated unit; none refers to a live account. The demo compares three model-serving fleet cutover cases: model cutover gate passes; catalog caught up before cutover; knowledge catalog lag blocks promotion. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(1, 30, 1, 1)`; explain what it reveals beyond the supplied boundary failure.
 
-Then draft a test in business terms that this function cannot settle. For Morrow Library, pause a migration wave on excessive lag, add an unknown client, and write a rollback decision for both before and after the first target write. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+Then draft a test in business terms that this function cannot settle. For Morrow Library, hold promotion on stalled catalog replication, replay a known RAG query against both versions and show what must reconcile before reverting a target that accepted writes. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
 
 ## Shipped Artifact
 
-Copy the [Cutover go/no-go and reverse-data decision sheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Wave dependencies and migration pattern**, **Replication, validation and freeze**, and **Rollback procedure before and after target writes**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+Copy the [Model-serving fleet cutover worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **GPU capacity, weights, index and client dependencies**, **Catalog replication, citation parity and write freeze**, and **Rollback procedure before and after target writes**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
 
 ## Verify It
 
