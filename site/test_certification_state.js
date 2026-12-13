@@ -250,6 +250,40 @@ test('the AWS scaffold exposes the shared foundation and planned-program onboard
   assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
 });
 
+test('the lesson reader follows the shared foundation order without an exam track', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const program = published.programs.find(entry => entry.id === 'aws-certifications');
+  const [first, second, third] = program.plannedLessons;
+  const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const context = vm.createContext({
+    CERTIFICATIONS: { programs: [{ ...program, status: 'planned' }], tracks: [], lessonsByPath: published.lessonsByPath },
+    lessonPath: second,
+    flatLessons: [],
+    currentLessonIndex: -1,
+    originatingTrackId: '',
+    requestedTrackId: '',
+    requestedLearningPathId: '',
+    findLearningPath: () => null,
+    syncCertificationQuizProgressVersion() {},
+    document: { documentElement: {}, getElementById: () => null },
+    window: { AIFSLessonUrl: (lessonPath, query) => 'lesson?path=' + encodeURIComponent(lessonPath) + (query ? '&track=' + query.track : '') },
+    escapeHtml: value => value,
+  });
+  for (const name of ['certificationData', 'certificationRefPath', 'certificationTrackContains', 'findCertificationTrack', 'initializeLessonData', 'addBottomNav']) {
+    const start = source.indexOf('      function ' + name + '(');
+    assert.notEqual(start, -1, name);
+    const end = source.indexOf('\n      }', start);
+    vm.runInContext(source.slice(start, end + '\n      }'.length), context);
+  }
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, false);
+  assert.equal(context.currentLessonIndex, 1);
+  const nav = context.addBottomNav('');
+  assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
+  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }
