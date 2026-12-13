@@ -1,0 +1,78 @@
+{
+  "lesson": "71-sagemaker-pipelines-and-orchestration",
+  "title": "Orchestrate Reproducible ML Work with SageMaker Pipelines",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should determine a pipeline step's inputs?",
+      "options": [
+        "The order in which tabs were opened",
+        "Declared artifact dependencies",
+        "The most recent notebook edit date",
+        "A mutable model name without lineage"
+      ],
+      "correct": 1,
+      "explanation": "Artifact dependencies explain when a step can run and which exact inputs it used. Mutable names alone make replay and audit uncertain."
+    },
+    {
+      "stage": "check",
+      "question": "What can route an approved dataset-arrival event to start orchestration?",
+      "options": [
+        "AWS Cost Explorer",
+        "Amazon EFS",
+        "Amazon EventBridge",
+        "AWS Lake Formation"
+      ],
+      "correct": 2,
+      "explanation": "EventBridge routes events to targets or scheduled actions. A separate workflow must validate the snapshot and coordinate its processing steps."
+    },
+    {
+      "stage": "check",
+      "question": "How should duplicate snapshot notifications be handled?",
+      "options": [
+        "Delete all previously generated metrics",
+        "Automatically approve the latest run",
+        "Generate a different snapshot ID for every retry",
+        "Use the snapshot ID to make starts idempotent"
+      ],
+      "correct": 3,
+      "explanation": "A stable snapshot identifier ties repeated events to one unit of work. It also improves lineage when a run is retried or reconciled."
+    },
+    {
+      "stage": "check",
+      "question": "What should a failed evaluation gate do before model release?",
+      "options": [
+        "Block promotion and keep the evidence",
+        "Publish the model anyway if training succeeded",
+        "Replace the stored failure with a success tag",
+        "Recalculate evaluation on training rows"
+      ],
+      "correct": 0,
+      "explanation": "Training completion is not quality approval. Preserve the failed metrics and stop promotion so reviewers can investigate the exact candidate."
+    },
+    {
+      "stage": "post",
+      "question": "With ten training minutes, when does the fixture complete?",
+      "options": [
+        "22 minutes",
+        "16 minutes",
+        "15 minutes",
+        "20 minutes"
+      ],
+      "correct": 1,
+      "explanation": "The main branch uses fourteen minutes, which is longer than the six-minute lag report. Add the two-minute evaluation after the branches join."
+    },
+    {
+      "stage": "post",
+      "question": "When might Step Functions complement SageMaker Pipelines?",
+      "options": [
+        "To grant deployment access through pipeline outputs",
+        "To turn every batch into live model responses",
+        "To coordinate broader AWS application workflow steps",
+        "To use endpoint logs as ground-truth labels"
+      ],
+      "correct": 2,
+      "explanation": "Step Functions can coordinate a broader service workflow while SageMaker Pipelines manages the ML-specific processing, training and evaluation graph."
+    }
+  ]
+}

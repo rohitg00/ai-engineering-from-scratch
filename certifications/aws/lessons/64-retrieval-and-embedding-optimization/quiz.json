@@ -1,0 +1,78 @@
+{
+  "lesson": "64-retrieval-and-embedding-optimization",
+  "title": "Optimize Retrieval Without Hiding Its Failure Modes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should be fixed when the needed source has never been indexed?",
+      "options": [
+        "Lower the endpoint retry count",
+        "Raise reranker output scores by hand",
+        "Ingest and verify the source revision",
+        "Increase the generator output budget"
+      ],
+      "correct": 2,
+      "explanation": "An absent source cannot be recovered by ranking the existing candidate set. Ingest it and check indexing status before comparing ranking options."
+    },
+    {
+      "stage": "check",
+      "question": "Queries use part numbers and paraphrases. What strategy is worth testing?",
+      "options": [
+        "Use document creation times alone",
+        "Use lexical search only for every query",
+        "Choose candidates by object path length",
+        "Combine lexical and semantic retrieval"
+      ],
+      "correct": 3,
+      "explanation": "Hybrid search can preserve exact identifier matches and handle semantic paraphrases. Measure it against representative queries rather than assuming it always wins."
+    },
+    {
+      "stage": "check",
+      "question": "Which metric indicates whether any relevant document entered the top k?",
+      "options": [
+        "Recall at k",
+        "Inference token throughput",
+        "Artifact upload duration",
+        "Training validation loss"
+      ],
+      "correct": 0,
+      "explanation": "Candidate recall measures whether relevant material reaches the examined set. Token rate and training loss answer different questions in the system."
+    },
+    {
+      "stage": "check",
+      "question": "A reranker cannot find a relevant item. Candidate logs show it never entered the set. What should change?",
+      "options": [
+        "Replace evaluation with a manual demo",
+        "Improve the upstream retrieval stage",
+        "Increase scores for the existing candidates",
+        "Rotate the model registry identifiers"
+      ],
+      "correct": 1,
+      "explanation": "The reranker can only reorder supplied candidates. Investigate indexing, filters, query strategies, and candidate recall before changing how candidates are sorted."
+    },
+    {
+      "stage": "post",
+      "question": "What is the largest candidate count within 70 ms in the lab?",
+      "options": [
+        "35",
+        "30",
+        "20",
+        "15"
+      ],
+      "correct": 2,
+      "explanation": "Subtract 30 ms of fixed overhead and divide the 40 ms remainder by two. The example permits twenty candidates at the exact boundary."
+    },
+    {
+      "stage": "post",
+      "question": "Which review catches duplicates masking poor source diversity?",
+      "options": [
+        "Count candidate rows without deduplication",
+        "Check only successful HTTP responses",
+        "Check total returned token count only",
+        "Compare unique relevant source revisions"
+      ],
+      "correct": 3,
+      "explanation": "Inspecting unique relevant sources distinguishes useful evidence from repeated copies. More returned rows do not imply broader evidence coverage."
+    }
+  ]
+}
