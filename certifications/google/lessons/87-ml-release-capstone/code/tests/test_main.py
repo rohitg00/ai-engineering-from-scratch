@@ -22,6 +22,17 @@ class LabTests(unittest.TestCase):
         self.fixture["snapshot"] = ""
         self.assertEqual(evaluate(self.fixture)["decision"], "hold")
 
+    def test_missing_candidate(self):
+        del self.fixture["candidate"]
+        result = evaluate(self.fixture)
+        self.assertEqual(result["decision"], "hold")
+        self.assertFalse(result["reversible"])
+
+    def test_failed_canary_without_candidate_escalates(self):
+        del self.fixture["candidate"]
+        self.fixture["canary_healthy"] = False
+        self.assertEqual(evaluate(self.fixture)["decision"], "declare incident")
+
     def test_worst_slice_69(self):
         self.fixture["worst_slice"] = 69
         self.assertEqual(evaluate(self.fixture)["decision"], "hold")
