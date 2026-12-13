@@ -16,15 +16,15 @@
     },
     {
       "stage": "check",
-      "question": "What groups a custom metric by workload?",
+      "question": "Which CloudWatch field separates an inference latency metric by workload?",
       "options": [
-        "Log retention policies",
-        "CloudTrail event names",
-        "Metric dimension names",
-        "Dashboard text widgets"
+        "Log group retention settings",
+        "Dashboard text widgets",
+        "Dimension name-value pairs",
+        "CloudTrail event names"
       ],
       "correct": 2,
-      "explanation": "Dimensions identify a metric series; choose the dimension set matching the impacted workload."
+      "explanation": "A dimension is a name-value pair. Within the same namespace and metric name, Workload=embeddings and Workload=generation identify separate time series."
     },
     {
       "stage": "check",
