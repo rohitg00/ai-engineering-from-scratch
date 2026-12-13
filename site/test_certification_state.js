@@ -221,6 +221,31 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('published AWS catalog keeps all shared foundations alongside DevOps', () => {
+  const { parseCertifications, renderCertificationDiscovery, buildSeoManifests, parseReadme, parseRoadmap } = require('./build');
+  const root = path.resolve(__dirname, '..');
+  const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
+  const phases = parseReadme(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), roadmap);
+  const certifications = parseCertifications();
+  const aws = certifications.programs.find(program => program.id === 'aws-certifications');
+  const { certificationManifest } = buildSeoManifests(phases, certifications);
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  for (const html of [
+    renderCertificationDiscovery(certifications, certificationManifest),
+    fs.readFileSync(path.join(__dirname, 'certifications.html'), 'utf8'),
+    catalog.el('certProgramSections').innerHTML,
+  ]) {
+    const section = html.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
+    assert.match(section, /href="certification\?id=aws-dop-c02"/);
+    const list = section.match(/<h3>Shared foundations<\/h3><ol>(.*?)<\/ol>/);
+    assert.ok(list);
+    assert.equal(aws.sharedLessons.length, 10);
+    assert.deepEqual(Array.from(list[1].matchAll(/href="lesson\?path=([^"]+)"/g), match => decodeURIComponent(match[1])), aws.sharedLessons);
+    const google = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+    assert.doesNotMatch(google, /<h3>Shared foundations<\/h3>/);
+  }
+});
+
 test('the Google catalog section renders both published tracks', () => {
   const certifications = certificationData(5);
   const google = require('../certifications/google/program.json');
@@ -545,6 +570,20 @@ test('the published AWS DEA-C01 route links the three-digit lessons and timed pr
   assert.equal(mock.timeLimitMinutes, 130);
   assert.equal(mock.questions.length, 65);
   assert.ok(mock.questions.some(question => question.type === 'multiple'));
+});
+
+test('AWS DevOps availability, recovery and capstone templates render as clickable links', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const devops = tracks.find(track => track.id === 'aws-dop-c02');
+  for (const prefix of ['226-', '227-', '233-']) {
+    const { path: lessonPath } = devops.lessons.find(lesson => path.basename(lesson.path).startsWith(prefix));
+    const template = lessonPath + '/outputs/decision-record.md';
+    const href = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + template;
+    assert.ok(parseMd(lessonsByPath[lessonPath].markdown).includes('<a href="' + href + '"'), lessonPath);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', template)), template);
+  }
 });
 
 function storedAttempts(storage) {

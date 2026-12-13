@@ -34,6 +34,10 @@ For AI Business Strategist (AIB-C01), start with the [published route](https://a
 or [lesson 80](lessons/80-aib-exam-and-decision-brief/docs/en.md); the shared core is optional.
 Take the diagnostic first, complete the strategy memo, and use the timed beta mock to revisit weak objectives.
 
+For [DOP-C02](https://aiengineeringfromscratch.com/certification?id=aws-dop-c02),
+start with the diagnostic, then practice operating an AI workload through the
+ordered lessons, capstone, and mock.
+
 If your target does not have a published route, use the shared foundations and
 its official guide.
 

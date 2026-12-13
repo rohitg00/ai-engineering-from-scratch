@@ -1,0 +1,79 @@
+{
+  "lesson": "224-infrastructure-lifecycle",
+  "title": "Infrastructure as Code and Drift",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does CDK synthesize for deployment?",
+      "options": [
+        "A CloudWatch metric stream",
+        "An Auto Scaling group",
+        "A CloudFormation template",
+        "An executable Systems Manager session"
+      ],
+      "correct": 2,
+      "explanation": "AWS CDK turns infrastructure definitions in code into CloudFormation templates."
+    },
+    {
+      "stage": "check",
+      "question": "What helps review the impact of an IaC update before execution?",
+      "options": [
+        "A CloudTrail identity lookup",
+        "A CloudWatch alarm history",
+        "A Secrets Manager rotation",
+        "A CloudFormation change set"
+      ],
+      "correct": 3,
+      "explanation": "The change set previews resource changes, including potential replacement."
+    },
+    {
+      "stage": "check",
+      "question": "Which CloudFormation attribute governs what happens to the old physical resource on replacement?",
+      "options": [
+        "UpdateReplacePolicy",
+        "DependsOn",
+        "DeletionPolicy alone",
+        "CreationPolicy"
+      ],
+      "correct": 0,
+      "explanation": "UpdateReplacePolicy can preserve or snapshot an old resource during an update replacement, where supported."
+    },
+    {
+      "stage": "check",
+      "question": "What does a non-drifted result establish?",
+      "options": [
+        "No future updates can replace resources",
+        "Nested resources were inspected",
+        "Checked settings match expectations",
+        "Every application dependency is healthy"
+      ],
+      "correct": 2,
+      "explanation": "Drift status is scoped to what was checked and does not certify unsupported settings or application health."
+    },
+    {
+      "stage": "post",
+      "question": "When should a parent stack use nested stacks?",
+      "options": [
+        "To create new accounts by OU policy",
+        "To compose reusable stack components",
+        "To publish audit API events in a trail",
+        "To route errors to different Regions"
+      ],
+      "correct": 1,
+      "explanation": "Nested stacks let a parent compose components managed as part of the parent lifecycle."
+    },
+    {
+      "stage": "post",
+      "question": "Which case needs a recovery plan before approval?",
+      "options": [
+        "Renaming a nonfunctional test label",
+        "Reading a generated template locally",
+        "Rewording a stack description only",
+        "Replacing a data-bearing resource"
+      ],
+      "correct": 3,
+      "explanation": "A stateful replacement can destroy or disconnect data, so preservation and recovery need explicit review."
+    }
+  ]
+}

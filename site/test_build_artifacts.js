@@ -601,6 +601,57 @@ test('shared site asset families use the expected cache keys on every page', () 
   );
 });
 
+test('AWS shared-core lessons keep their own order without an explicit track', () => {
+  const certs = parseCertifications();
+  const aws = certs.programs.find(program => program.id === 'aws-certifications');
+  const devops = certs.tracks.find(track => track.id === 'aws-dop-c02');
+  const lessonPath = 'certifications/aws/lessons/05-teardown-and-evidence';
+  const lessonHtml = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const initialize = lessonHtml.match(/^      function initializeLessonData\(\) \{[\s\S]*?^      \}/m);
+  assert.ok(initialize);
+
+  function neighbors(requestedTrackId) {
+    const context = {
+      lessonPath,
+      requestedTrackId,
+      originatingTrackId: '',
+      flatLessons: [],
+      document: { documentElement: {}, getElementById: () => null },
+      certificationData: () => certs,
+      findCertificationTrack: id => certs.tracks.find(track => track.id === id),
+      certificationTrackContains: (track, lesson) => track.lessons.some(ref => ref.path === lesson),
+      certificationRefPath: ref => typeof ref === 'string' ? ref : ref.path,
+      syncCertificationQuizProgressVersion: () => {},
+    };
+    vm.runInNewContext(initialize[0] + '\ninitializeLessonData();', context);
+    return context.flatLessons.slice(context.currentLessonIndex - 1, context.currentLessonIndex + 2).map(lesson => lesson.path);
+  }
+
+  const coreIndex = aws.sharedLessons.indexOf(lessonPath);
+  assert.deepEqual(neighbors(''), aws.sharedLessons.slice(coreIndex - 1, coreIndex + 2));
+  const devopsIndex = devops.lessons.findIndex(ref => ref.path === lessonPath);
+  assert.deepEqual(neighbors(devops.id), devops.lessons.slice(devopsIndex - 1, devopsIndex + 2).map(ref => ref.path));
+});
+
+test('AWS DevOps answer positions do not repeat a fixed cycle', () => {
+  const root = path.resolve(__dirname, '..');
+  const track = parseCertifications().tracks.find(entry => entry.id === 'aws-dop-c02');
+  const banks = [
+    ...track.assessments.map(entry => entry.path),
+    ...track.lessons.filter(entry => /\/2[23]\d-/.test(entry.path)).map(entry => entry.path + '/quiz.json'),
+  ];
+  assert.equal(banks.length, 16);
+  for (const bank of banks) {
+    const { questions } = JSON.parse(fs.readFileSync(path.join(root, bank), 'utf8'));
+    for (const size of [1, 2]) {
+      const keys = questions.map(question => [question.correct].flat()).filter(key => key.length === size).map(String);
+      if (!keys.length) continue;
+      const period = size === 1 ? 4 : 6;
+      assert.ok(keys.slice(period).some((key, i) => key !== keys[i]), `${bank} repeats its first ${period} answer positions`);
+    }
+  }
+});
+
 test('build-time SEO manifests cover every readable lesson and expose canonical no-JavaScript discovery links', () => {
   const root = path.resolve(__dirname, '..');
   const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
@@ -677,6 +728,13 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
     assert.ok(Math.max(...counts) - Math.min(...counts) <= 1);
     assert.ok(singles.slice(4).some((answer, index) => answer !== singles[index]), 'answer positions repeat every four questions');
   }
+  const devops = certifications.tracks.find(track => track.id === 'aws-dop-c02');
+  assert.ok(devops);
+  assert.equal(devops.programId, 'aws-certifications');
+  assert.deepEqual(devops.domains.map(domain => domain.weight), [22, 17, 15, 15, 14, 17]);
+  assert.equal(devops.exam.guideVersion, '1.6');
+  assert.equal(devops.lessons.filter(lesson => lesson.required).length, 21);
+  assert.match(devops.lessons.at(-1).path, /233-devops-release-capstone$/);
   assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 52);
   const pca = certifications.tracks.find(track => track.id === 'google-pca');
   assert.equal(pca.exam.questionCount, '50–60');
@@ -2372,6 +2430,12 @@ test('figure manifest deterministically routes only providers needed by lesson f
   }
 
   const manifestSource = serializeFigureProviderManifest(first);
+  for (let number = 220; number <= 233; number++) {
+    const prefix = `aws-${number}-`;
+    const matches = usedIds.filter(id => id.startsWith(prefix));
+    assert.equal(matches.length, 1, prefix);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
   const manifestVersion = crypto.createHash('sha256').update(manifestSource).digest('hex').slice(0, 12);
   const runtimeSource = fs.readFileSync(path.join(__dirname, 'lesson-figures.js'), 'utf8');
   const runtimeVersion = crypto.createHash('sha256').update(runtimeSource).digest('hex').slice(0, 12);
