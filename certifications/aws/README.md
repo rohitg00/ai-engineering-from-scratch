@@ -2,8 +2,8 @@
 
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
-an SDK, or paid usage. Exam-specific routes, diagnostics, and mocks are not yet
-published. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
+an SDK, or paid usage. Continue into Security Specialty below,
+or use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) to choose another credential.
 
 This is an independent community curriculum. It is not affiliated with,
 endorsed by, sponsored by, or authorized by AWS. It does not issue credentials
@@ -13,6 +13,23 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 [AWS tutor skill](../../skills/aws-certification/SKILL.md). Exam and product
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
+
+## Published tracks
+
+| Exam code | Route | Lessons |
+|---|---|---|
+| SCS-C03 | [Security Specialty](tracks/scs-c03.json) · [Interactive route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03) | 23 lessons |
+
+The SCS-C03 route contains six shared foundations and 17 security lessons
+(240–256). Take the [18-question diagnostic](assessments/scs-c03/diagnostic.json)
+first. Finish with the [evidence bundle capstone](lessons/256-security-specialty-capstone/docs/en.md)
+and the [65-question full mock](assessments/scs-c03/mock-01.json) in 170 minutes.
+The mock uses 10 detection, 9 incident response, 12 infrastructure security,
+13 identity and access management, 12 data protection, and 9 governance
+questions, a whole-question approximation of the official weights. All mock
+items count toward your raw practice score; the official exam includes 15
+unscored items. The official exam also uses ordering and matching items, which
+this mock does not reproduce.
 
 ## Shared core
 
