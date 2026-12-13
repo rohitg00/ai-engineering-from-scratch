@@ -25,10 +25,7 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
    AEFS material is planned, not published. Do not invent Google lessons,
    labs, prompts from the official exam, assessment scores, or progress.
 3. For a published track, read its manifest and offer one next study action
-   in route order. Teach one lesson. Before running its lab and tests, use a
-   local checkout or fetch the lesson's code, tests, and fixtures together,
-   preserving their relative paths. If neither is available, do not claim the
-   lab was run. Ask the
+   in route order. Teach one lesson, run the local lab and tests, and ask the
    learner to write their own artifact under `learning-artifacts/`. Grade
    against the stored quiz or assessment only after the learner answers. Save
    the lesson, evidence, practice results, and next action in

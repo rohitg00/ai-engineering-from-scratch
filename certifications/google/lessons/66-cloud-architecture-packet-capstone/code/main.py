@@ -65,7 +65,7 @@ def review_packet(packet, decision):
     if not (0 < slo["target_percent"] <= 100 and slo["window_days"] > 0
             and 0 <= slo["good"] <= slo["eligible"] and slo["eligible"] > 0 and slo["measurement_point"]):
         findings.append("SLO needs valid event counts, measurement point, window, and target")
-    elif Fraction(100 * slo["good"], slo["eligible"]) < Fraction(str(slo["target_percent"])):
+    elif 100 * Fraction(str(slo["good"])) / Fraction(str(slo["eligible"])) < Fraction(str(slo["target_percent"])):
         findings.append("Observed availability misses the SLO")
     recovery = packet["recovery"]
     if selected:

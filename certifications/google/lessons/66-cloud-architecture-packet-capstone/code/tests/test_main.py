@@ -115,6 +115,11 @@ class DecisionTest(unittest.TestCase):
         packet["slo"]["good"] -= 1
         self.assertEqual(review_packet(packet, decision), ["Observed availability misses the SLO"])
 
+    def test_availability_accepts_whole_valued_float_counts(self):
+        packet = self.fixture["architecture_packet"]
+        packet["slo"].update(good=9993.0, eligible=10000.0, target_percent=99.93)
+        self.assertEqual(review_packet(packet, evaluate(self.fixture)), [])
+
     def test_recovery_rejects_negative_values_but_accepts_zero_loss(self):
         packet = self.fixture["architecture_packet"]
         decision = evaluate(self.fixture)

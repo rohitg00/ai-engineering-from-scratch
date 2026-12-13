@@ -11,6 +11,12 @@ AEFS provides independent study paths for Google Cloud credentials:
 Use [the Google certification tutor](../../skills/google-certification/SKILL.md)
 to choose a route and work through lessons interactively. In a compatible agent,
 ask it to use `google-certification`; in Claude Code, run `/google-certification`.
+
+Before running a lab or its tests, use a local checkout or download the lesson's
+`code/` and `outputs/` directories together, keeping their relative paths. A raw
+Markdown link is enough to read the lesson, but not to run it. If the files are
+unavailable, continue with the reading and report the lab as not run.
+
 See the [source verification ledger](research/source-verification-ledger.md)
 for the guide links and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
 
