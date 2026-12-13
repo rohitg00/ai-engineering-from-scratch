@@ -198,6 +198,14 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "64": "google-64-migration-and-implementation-gates",
             "65": "google-65-reliability-and-operations",
             "66": "google-66-cloud-architecture-packet-capstone",
+            "80": "google-80-lifecycle",
+            "81": "google-81-low-code",
+            "82": "google-82-data-lineage",
+            "83": "google-83-training",
+            "84": "google-84-serving",
+            "85": "google-85-pipeline",
+            "86": "google-86-monitoring",
+            "87": "google-87-release",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
@@ -259,6 +267,18 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         },
         "figureRuntime": "site/figures-aws.js",
         "lessonRefPrefix": "certifications/aws/lessons/",
+    },
+}
+
+
+OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS = {
+    "google-pmle": {
+        "low-code-ai": 13,
+        "data-and-model-collaboration": 16,
+        "training-at-scale": 21,
+        "serving-and-scaling": 20,
+        "ml-orchestration": 18,
+        "ai-monitoring": 13,
     },
 }
 
@@ -776,7 +796,16 @@ def check_track(audit: Audit, path: Path, track: Any, global_ids: set[str]) -> t
         objectives = domain.get("objectives")
         if not isinstance(objectives, list) or not objectives or not all(isinstance(item, str) and item.strip() for item in objectives):
             audit.add("C015", path, f"domain[{index}].objectives must be a non-empty string array")
-    if abs(weight_total - 100.0) > 0.05:
+    guide_weights = OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS.get(track_id)
+    if guide_weights is not None:
+        actual_weights = {
+            domain.get("id"): domain.get("weight")
+            for domain in domains
+            if isinstance(domain, dict) and isinstance(domain.get("id"), str)
+        }
+        if actual_weights != guide_weights:
+            audit.add("C014", path, f"domain weights must match the approximate percentages published in the guide: {guide_weights}")
+    elif abs(weight_total - 100.0) > 0.05:
         audit.add("C014", path, f"domain weights must total 100; found {weight_total:g}")
     lesson_paths: set[str] = set()
     lessons = track.get("lessons")
