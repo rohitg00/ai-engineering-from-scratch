@@ -42,6 +42,24 @@ class DecisionTest(unittest.TestCase):
         self.assertEqual(review_packet(packet, evaluate(self.fixture)),
                          ["Tested restore time does not match the selected design's observation"])
 
+    def test_missing_sections_are_reported_together(self):
+        packet = self.fixture["architecture_packet"]
+        for key in ("selected", "recovery", "cost"):
+            del packet[key]
+        self.assertEqual(review_packet(packet, evaluate(self.fixture)),
+                         ["Missing evidence: selected", "Missing evidence: recovery", "Missing evidence: cost"])
+
+    def test_missing_nested_evidence_names_its_path(self):
+        packet = self.fixture["architecture_packet"]
+        del packet["adrs"][0]["decision"]
+        del packet["slo"]["measurement_point"]
+        del packet["recovery"]["tested_rto_minutes"]
+        del packet["cost"]["surge_usd"]
+        self.assertEqual(review_packet(packet, evaluate(self.fixture)), [
+            "Missing evidence: adrs[0].decision", "Missing evidence: slo.measurement_point",
+            "Missing evidence: recovery.tested_rto_minutes", "Missing evidence: cost.surge_usd",
+        ])
+
     def test_rpo_failure_is_independent_of_rto(self):
         packet = copy.deepcopy(self.fixture["architecture_packet"])
         packet["recovery"]["tested_rpo_minutes"] = 16

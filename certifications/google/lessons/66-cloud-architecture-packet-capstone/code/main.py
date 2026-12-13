@@ -25,8 +25,24 @@ def evaluate(fixture, *, limit=None, budget=None):
     return {"selected": selection["name"] if selection else None, "candidates": candidates}
 
 
+def missing_fields(record, prefix, fields):
+    return [f"Missing evidence: {prefix}{field}" for field in fields if record.get(field) is None]
+
+
 def review_packet(packet, decision):
-    findings = []
+    findings = missing_fields(packet, "", ("selected", "adrs", "boundaries", "slo", "recovery", "cost"))
+    for index, adr in enumerate(packet.get("adrs") or []):
+        findings.extend(missing_fields(adr, f"adrs[{index}].", ("decision", "reason", "alternative")))
+    for section, fields in (
+        ("slo", ("target_percent", "window_days", "good", "eligible", "measurement_point")),
+        ("recovery", ("tested_rto_minutes", "rto_minutes", "tested_rpo_minutes", "rpo_minutes",
+                      "owner", "restore_evidence", "cutover_rollback")),
+        ("cost", ("baseline_components_usd", "surge_usd", "owner", "surge_action")),
+    ):
+        if packet.get(section) is not None:
+            findings.extend(missing_fields(packet[section], f"{section}.", fields))
+    if findings:
+        return findings
     if not decision["selected"] or packet["selected"] != decision["selected"]:
         findings.append("Design selection does not match the eligible fixture decision")
     selected = next((option for option in decision["candidates"] if option["name"] == packet["selected"]), None)
