@@ -42,7 +42,7 @@ Source control features manage versions. A common scheme runs tests on every pul
 
 ### AI support in CI/CD
 
-Skill 3.3.9 covers AI tools that support CI/CD workflows: summarizing a change set for an approver, drafting environment provisioning templates, and checking post-deployment results against expectations. Keep the decision with a person or a deterministic rule. An AI summary can help the approver read a diff faster; it should not be the approval. The demo's gate approves automatically only when every check passed, including the `rag_eval` answer evaluation, and the change set replaces no stateful resource.
+Skill 3.3.9 covers AI tools that support CI/CD workflows: summarizing a change set for an approver, drafting environment provisioning templates, and checking post-deployment results against expectations. Keep the decision with a person or a deterministic rule. An AI summary can help the approver read a diff faster; it should not be the approval. The demo's gate approves automatically only when every check passed, including the `rag_eval` answer evaluation, and a check that was never reported counts as a failure, and the change set replaces no stateful resource.
 
 ### Limits of the model
 

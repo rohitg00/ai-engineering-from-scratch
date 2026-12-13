@@ -37,7 +37,13 @@ def target_for(ref):
     return None
 
 
+REQUIRED_CHECKS = ("unit", "deployed", "rag_eval")
+
+
 def gate(change_set, checks):
+    missing = [name for name in REQUIRED_CHECKS if name not in checks]
+    if missing:
+        return "reject: missing " + ", ".join(missing)
     if not all(checks.values()):
         failed = sorted(name for name, ok in checks.items() if not ok)
         return "reject: failed " + ", ".join(failed)
