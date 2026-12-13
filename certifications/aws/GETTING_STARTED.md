@@ -26,13 +26,30 @@ domains.
 For AWS Certified Security - Specialty, start the
 [SCS-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)
 with the diagnostic, then follow its ordered lessons and finish with the
-evidence bundle capstone and timed mock. For [SAP-C03](tracks/sap-c03.json),
-take the diagnostic, finish the AI workload labs and RAG architecture packet,
-then sit the timed mock.
+evidence bundle capstone and timed mock.
 
 For AI Business Strategist (AIB-C01), start with the [published route](https://aiengineeringfromscratch.com/certification?id=aws-aib-c01)
 or [lesson 80](lessons/80-aib-exam-and-decision-brief/docs/en.md); the shared core is optional.
 Take the diagnostic first, complete the strategy memo, and use the timed beta mock to revisit weak objectives.
+
+For [SAA-C03](https://aiengineeringfromscratch.com/certification?id=aws-saa-c03),
+take the diagnostic and study architecture through model serving, RAG pipelines,
+and accelerator cost decisions. Finish with the offline MCP retrieval capstone
+and timed mock.
+
+For [SAP-C03](https://aiengineeringfromscratch.com/certification?id=aws-sap-c03),
+take the diagnostic, finish the AI workload labs and RAG architecture packet,
+then sit the timed mock.
+
+For DEA-C01, take the [diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic),
+follow the [Data Engineer - Associate route](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01),
+and build the [offline RAG data pipeline](lessons/199-rag-data-pipeline-capstone/docs/en.md).
+Take the 130-minute mock after the capstone and revisit labs linked from missed questions.
+
+For [SOA-C03](https://aiengineeringfromscratch.com/certification?id=aws-soa-c03),
+take the diagnostic, practice operating GPU inference and retrieval pipelines
+in lessons 200–210, then complete the incident capstone (219) and timed mock.
+Keep the [service glossary](tracks/soa-c03-service-glossary.md) handy.
 
 For [DOP-C02](https://aiengineeringfromscratch.com/certification?id=aws-dop-c02),
 start with the diagnostic, then practice operating an AI workload through the
