@@ -56,7 +56,7 @@ def validate(plan):
             issues.append(f"write tool {tool} must be idempotent")
         if tool not in approval:
             issues.append(f"write tool {tool} needs an approval rule")
-    tokens = [step.get("tokens", 0) for step in plan.get("trace", [])]
+    tokens = [step.get("tokens") for step in plan.get("trace", [])]
     if any(isinstance(t, bool) or not isinstance(t, int) or t < 0 for t in tokens):
         issues.append("every trace step needs a nonnegative integer token count")
     missing = [k for k in ("max_iterations", "token_budget") if not positive(limits.get(k))]

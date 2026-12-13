@@ -73,9 +73,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn("write tool cancel_order needs an approval rule", issues)
         self.assertIn("every trace step needs a nonnegative integer token count", issues)
 
-    def test_step_without_tokens_still_replays(self):
+    def test_step_without_tokens_is_blocked(self):
         del self.plan["trace"][0]["tokens"]
-        self.assertEqual(validate(self.plan), [])
+        self.assertEqual(validate(self.plan), ["every trace step needs a nonnegative integer token count"])
 
 if __name__ == "__main__":
     unittest.main()
