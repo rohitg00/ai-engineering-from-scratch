@@ -20,7 +20,9 @@ Teams reach for multi-agent frameworks for problems that want a single function 
 
 ## The Concept
 
-### The difference between workflows and agents
+### Workflows vs agents
+
+The difference between workflows and agents is who controls the execution path.
 
 - **Workflow.** LLMs and tools orchestrated through predefined code paths. Engineers own the graph.
 - **Agent.** LLMs dynamically direct their own tools and take their own steps. The model owns the graph.
