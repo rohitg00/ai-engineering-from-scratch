@@ -11,7 +11,7 @@ Verified December 13, 2026. Guide version: AIB-C01 public exam guide (AWS does n
 
 The beta listing is the source of truth for the timed beta mock. The general exam guide separately lists 130 minutes and a 700 minimum on a 100-1,000 scale, with a link to AWS beta policy. Do not use either figure as a beta setting or convert raw practice scores to scaled exam scores. Recheck the booking page when the beta ends.
 
-The mock distributes its 85 practice items across the four domains as 20 / 24 / 20 / 21 and does not simulate unidentified unscored questions. The AEFS assessment schema uses four options even for multiple-response items; the AWS guide describes five or more in those items.
+The mock distributes its 85 practice items across the four domains as 20 / 24 / 20 / 21 and does not simulate unidentified unscored questions. It uses five options for each multiple-response item, in line with the AWS guide's requirement of five or more.
 
 The certification page says the exam does not assess AWS service knowledge. The guide recommends high-level awareness of example offerings and AWS frameworks, and rules out configuring or operating AWS services. Use the following names for business context only, not as material to memorize for exam answers.
 
