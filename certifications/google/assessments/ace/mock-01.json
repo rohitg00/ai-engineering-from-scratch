@@ -1,6 +1,6 @@
 {
   "id": "google-ace-mock-01",
-  "version": 1,
+  "version": 2,
   "answerOrder": "balanced-shuffle",
   "track": "google-ace",
   "kind": "mock",

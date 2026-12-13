@@ -1,6 +1,6 @@
 {
   "id": "google-ace-diagnostic",
-  "version": 1,
+  "version": 2,
   "answerOrder": "balanced-shuffle",
   "track": "google-ace",
   "kind": "diagnostic",
