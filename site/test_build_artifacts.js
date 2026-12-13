@@ -606,6 +606,18 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
     ['aws-certifications', 'claude-certifications', 'google-certifications', 'mcpa-certification']
   );
   const programsById = new Map(certifications.programs.map(program => [program.id, program]));
+  const practitioner = certifications.tracks.find(track => track.id === 'aws-aif-c01');
+  assert.ok(practitioner);
+  assert.deepEqual(practitioner.domains.map(domain => domain.weight), [20, 24, 28, 14, 14]);
+  assert.equal(practitioner.lessons.filter(lesson => lesson.required).length, 15);
+  assert.match(practitioner.lessons.at(-1).path, /54-ai-practitioner-capstone$/);
+  const securityControls = certifications.assessmentsById['aws-aif-c01-mock-01'].questions
+    .find(question => question.id === 'aws-aif-c01-mock-01-015');
+  assert.equal(securityControls.type, 'multiple');
+  assert.deepEqual(new Set(securityControls.correct.map(index => securityControls.options[index])), new Set([
+    'An authorization check on retrieval',
+    'A sensitive-information filter',
+  ]));
   const google = programsById.get('google-certifications');
   assert.equal(google.status, undefined);
   assert.equal(google.tutorSkillPath, 'skills/google-certification/SKILL.md');
@@ -2239,6 +2251,11 @@ test('figure manifest deterministically routes only providers needed by lesson f
     const matches = awsIds.filter(id => id.startsWith(prefix));
     assert.equal(matches.length, 1, prefix);
     assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
+  const practitionerIds = awsIds.filter(id => /^aws-(4[0-9]|5[0-4])-/.test(id));
+  assert.equal(practitionerIds.length, 15);
+  for (const id of practitionerIds) {
+    assert.deepEqual(first.providersByFigure[id], ['figures-aws-ai-practitioner.js']);
   }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));

@@ -5,6 +5,8 @@ booking details before publishing any track. USD fees below are listed US
 prices, not an estimate for other currencies or taxes. We do not use candidate
 recall, exam dumps, or private exam material.
 
+Track-specific verification: [AI Practitioner (AIF-C01)](aif-c01.md).
+
 | Verified | Source | Evidence used |
 |---|---|---|
 | 2026-12-13 | [AWS guide index](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html), [exam policies](https://aws.amazon.com/certification/policies/before-testing/) | Guide editions are identified by exam code; guides and booking details serve different purposes. |

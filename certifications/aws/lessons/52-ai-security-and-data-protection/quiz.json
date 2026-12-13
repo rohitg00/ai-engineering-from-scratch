@@ -1,0 +1,79 @@
+{
+  "lesson": "52-ai-security-and-data-protection",
+  "title": "Secure AI Data and Permissions",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which layer limits actions and resources for an AWS role?",
+      "options": [
+        "Output formatting",
+        "IAM permissions",
+        "A content rubric",
+        "Prompt wording"
+      ],
+      "correct": 1,
+      "explanation": "Permission checks decide which actions a role can perform on which resources."
+    },
+    {
+      "stage": "check",
+      "question": "What is the request allowed in fixture 1: requested action = read; resource = public; grants = {('read', 'public')}; data allowed = True?",
+      "options": [
+        "True",
+        "False",
+        "Not evaluated",
+        "Error"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns 'True' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "What does encryption in transit protect?",
+      "options": [
+        "The validity of a prior approval",
+        "Rights to use all stored data",
+        "Data moving over a connection",
+        "A model's intended use case"
+      ],
+      "correct": 2,
+      "explanation": "Transport encryption protects data while it is transferred; it does not authorize recipients."
+    },
+    {
+      "stage": "check",
+      "question": "What is the request allowed in fixture 2: requested action = write; resource = public; grants = {('read', 'public')}; data allowed = True?",
+      "options": [
+        "Not evaluated",
+        "True",
+        "Error",
+        "False"
+      ],
+      "correct": 3,
+      "explanation": "The lab rule returns 'False' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "What can a Bedrock sensitive-information filter do?",
+      "options": [
+        "Grant a permission to read data",
+        "Replace all compliance reviews",
+        "Verify ownership of every document",
+        "Reduce sensitive content exposure"
+      ],
+      "correct": 3,
+      "explanation": "Sensitive-information filtering is a supplementary content control rather than an authorization or compliance system."
+    },
+    {
+      "stage": "post",
+      "question": "What is the request allowed in fixture 5: requested action = read; resource = public; grants = {}; data allowed = True?",
+      "options": [
+        "Error",
+        "Not evaluated",
+        "False",
+        "True"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns 'False' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}

@@ -10,7 +10,7 @@ def replay(case_id, fixtures):
     if case_id not in fixtures:
         raise KeyError(f"unrecorded fixture: {case_id}")
     result = fixtures[case_id]
-    if result not in RESULTS:
+    if not isinstance(result, str) or result not in RESULTS:
         raise ValueError(f"unsupported fixture result: {result}")
     return {
         "case": case_id,
