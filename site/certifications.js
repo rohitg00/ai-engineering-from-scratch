@@ -394,8 +394,9 @@
       var cards = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
         return renderTrackCard(track, cardIndex++);
       }).join('');
-      var foundations = program.status === 'planned' && Array.isArray(program.plannedLessons)
-        ? program.plannedLessons.map(findKnownLesson).filter(function (lesson) {
+      var foundationPaths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+      var foundations = Array.isArray(foundationPaths)
+        ? foundationPaths.map(findKnownLesson).filter(function (lesson) {
           return lesson && lesson.programId === program.id;
         }).map(function (lesson) {
           return '<li><a href="lesson?path=' + encodeURIComponent(lesson.path) + '">' + esc(lesson.name) + '</a></li>';

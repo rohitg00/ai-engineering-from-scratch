@@ -3,8 +3,8 @@
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
 an SDK, or paid usage. The AWS Certified Generative AI Developer - Professional
-(AIP-C01) route is published with a diagnostic and two full mocks; other exam
-routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
+(AIP-C01) and Security Specialty (SCS-C03) routes are published with diagnostics
+and full mocks; other exam routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
 endorsed by, sponsored by, or authorized by AWS. It does not issue credentials
@@ -38,6 +38,7 @@ are in [prerequisites.json](prerequisites.json).
 | Exam | Credential | Assessments | Official guide | Route |
 |---|---|---|---|---|
 | AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
+| SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
 
 The AIP-C01 route is the shared core (00-09) followed by lessons 10-39. All labs
 run offline against local fixtures. Optional live AWS exercises need your own
@@ -80,3 +81,14 @@ Take the [diagnostic](assessments/aip/diagnostic.json) before lesson 10, the
 [first mock](assessments/aip/mock-01.json) after lesson 37, and the
 [second mock](assessments/aip/mock-02.json) after the capstone. The route,
 domain weights, and study plans are in [tracks/aip.json](tracks/aip.json).
+
+The SCS-C03 route ([tracks/scs-c03.json](tracks/scs-c03.json), [interactive route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)) contains six shared foundations and 17 security lessons
+(240–256). Take the [18-question diagnostic](assessments/scs-c03/diagnostic.json)
+first. Finish with the [evidence bundle capstone](lessons/256-security-specialty-capstone/docs/en.md)
+and the [65-question full mock](assessments/scs-c03/mock-01.json) in 170 minutes.
+The mock uses 10 detection, 9 incident response, 12 infrastructure security,
+13 identity and access management, 12 data protection, and 9 governance
+questions, a whole-question approximation of the official weights. All mock
+items count toward your raw practice score; the official exam includes 15
+unscored items. The official exam also uses ordering and matching items, which
+this mock does not reproduce.

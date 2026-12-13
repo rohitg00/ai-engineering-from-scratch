@@ -156,6 +156,76 @@
       "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
       "certifications/aws/lessons/27-bedrock-guardrails",
       "certifications/aws/lessons/36-rag-and-agent-evaluation"
+    ],
+    "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan": [],
+    "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting": [
+      "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/242-threat-detection-and-findings": [
+      "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+    ],
+    "certifications/aws/lessons/243-incident-response-readiness": [
+      "certifications/aws/lessons/242-threat-detection-and-findings",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/244-forensics-containment-and-recovery": [
+      "certifications/aws/lessons/243-incident-response-readiness"
+    ],
+    "certifications/aws/lessons/245-edge-protection-and-waf": [
+      "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan"
+    ],
+    "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management": [
+      "certifications/aws/lessons/244-forensics-containment-and-recovery",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/247-generative-ai-application-guardrails": [
+      "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management",
+      "certifications/aws/lessons/06-bedrock-fundamentals"
+    ],
+    "certifications/aws/lessons/248-network-security-controls": [
+      "certifications/aws/lessons/245-edge-protection-and-waf"
+    ],
+    "certifications/aws/lessons/249-authentication-and-temporary-credentials": [
+      "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/250-authorization-and-policy-evaluation": [
+      "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/251-data-in-transit-and-private-access": [
+      "certifications/aws/lessons/248-network-security-controls",
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+    ],
+    "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest": [
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+    ],
+    "certifications/aws/lessons/253-secrets-integrity-and-retention": [
+      "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+    ],
+    "certifications/aws/lessons/254-multi-account-governance": [
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence": [
+      "certifications/aws/lessons/254-multi-account-governance"
+    ],
+    "certifications/aws/lessons/256-security-specialty-capstone": [
+      "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting",
+      "certifications/aws/lessons/242-threat-detection-and-findings",
+      "certifications/aws/lessons/243-incident-response-readiness",
+      "certifications/aws/lessons/244-forensics-containment-and-recovery",
+      "certifications/aws/lessons/245-edge-protection-and-waf",
+      "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management",
+      "certifications/aws/lessons/247-generative-ai-application-guardrails",
+      "certifications/aws/lessons/248-network-security-controls",
+      "certifications/aws/lessons/249-authentication-and-temporary-credentials",
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation",
+      "certifications/aws/lessons/251-data-in-transit-and-private-access",
+      "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest",
+      "certifications/aws/lessons/253-secrets-integrity-and-retention",
+      "certifications/aws/lessons/254-multi-account-governance",
+      "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
     ]
   }
 }
