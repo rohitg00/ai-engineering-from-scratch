@@ -1,0 +1,78 @@
+{
+  "lesson": "07-model-selection",
+  "title": "Model Selection",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which comparison comes after checking hard requirements?",
+      "options": [
+        "Cost ranking",
+        "Quality filtering",
+        "Capability checking",
+        "Region check"
+      ],
+      "correct": 0,
+      "explanation": "The selector ranks candidates by cost only after eligibility."
+    },
+    {
+      "stage": "check",
+      "question": "Tiny is cheaper but below minimum quality. What should happen?",
+      "options": [
+        "Ignore quality",
+        "Exclude tiny from ranking",
+        "Rank tiny before checking cost",
+        "Select tiny and lower quality"
+      ],
+      "correct": 1,
+      "explanation": "A cheaper model cannot override an explicit hard requirement."
+    },
+    {
+      "stage": "check",
+      "question": "Which statistic describes a percentile rather than a mean?",
+      "options": [
+        "Total request volume",
+        "Mean tokens",
+        "p95 latency",
+        "Average latency"
+      ],
+      "correct": 2,
+      "explanation": "P95 summarizes the observed latency distribution at the 95th percentile."
+    },
+    {
+      "stage": "check",
+      "question": "Equal cost models both qualify. Which preference comes next in the fixture?",
+      "options": [
+        "Larger Region count",
+        "Longer model identifier",
+        "Lower required capability",
+        "Higher measured quality"
+      ],
+      "correct": 3,
+      "explanation": "Quality breaks a cost tie, followed by the stable identifier."
+    },
+    {
+      "stage": "post",
+      "question": "No candidate satisfies both thresholds. What is the right output?",
+      "options": [
+        "Report no eligible model",
+        "Choose the fastest anyway",
+        "Rank incompatible options first",
+        "Lower the floor"
+      ],
+      "correct": 0,
+      "explanation": "No match is the truthful output; a reviewer owns any requirement change."
+    },
+    {
+      "stage": "post",
+      "question": "What should accompany a reported latency result?",
+      "options": [
+        "An invented aggregate score",
+        "Workload and measurement scope",
+        "A model name without units",
+        "An unverified price example"
+      ],
+      "correct": 1,
+      "explanation": "Comparable latency requires shared workload and measurement definitions."
+    }
+  ]
+}

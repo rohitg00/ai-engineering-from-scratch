@@ -93,6 +93,15 @@ class CostRolloutPolicyTests(unittest.TestCase):
         result = main.validate_policy(broken)
         self.assertEqual(result["status"], "blocked")
 
+    def test_huge_int_cost_and_nonfinite_or_bool_latency_slo_fail(self):
+        for bad_slo in (float("nan"), float("inf"), True):
+            broken = copy.deepcopy(self.policy)
+            broken["budgets"]["max_cost_usd_per_request"] = 10**309
+            broken["monitoring"]["p95_latency_ms_slo"] = bad_slo
+            result = main.validate_policy(broken)
+            self.assertEqual(result["status"], "blocked")
+            self.assertEqual(len(result["findings"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

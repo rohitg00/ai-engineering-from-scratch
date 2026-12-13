@@ -36,14 +36,15 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(max_tokens, int) or isinstance(max_tokens, bool) or max_tokens < 1 or max_tokens > 16384:
         findings.append("max_output_tokens_per_turn must be bounded between 1 and 16384")
     cost = b.get("max_cost_usd_per_request", 0)
-    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or not math.isfinite(cost) or cost <= 0 or cost > 5.0:
+    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or not (0 < cost <= 5.0):
         findings.append("max_cost_usd_per_request must be bounded between 0 and 5.0")
     cb = b.get("circuit_breaker_failure_threshold", 0)
     if not isinstance(cb, int) or isinstance(cb, bool) or cb < 1 or cb > 20:
         findings.append("circuit_breaker_failure_threshold must be between 1 and 20")
 
     mon = policy.get("monitoring", {})
-    if mon.get("p95_latency_ms_slo", 0) <= 0:
+    slo = mon.get("p95_latency_ms_slo", 0)
+    if not isinstance(slo, (int, float)) or isinstance(slo, bool) or (isinstance(slo, float) and not math.isfinite(slo)) or slo <= 0:
         findings.append("p95_latency_ms_slo must be positive")
     labels = set(mon.get("cost_attribution_labels", []))
     if not {"tenant_id", "agent_id"}.issubset(labels):

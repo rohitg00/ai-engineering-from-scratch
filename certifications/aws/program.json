@@ -1,0 +1,50 @@
+{
+  "id": "aws-certifications",
+  "name": "AWS Certification Curriculum",
+  "shortName": "AWS",
+  "provider": "Amazon Web Services",
+  "publisher": "AI Engineering from Scratch",
+  "version": "1.0.0",
+  "status": "planned",
+  "lastVerified": "2026-12-13",
+  "guideVersion": "Exam-code editions in the official AWS Certification Exam Guides",
+  "guideEffective": "Verified December 2026",
+  "summary": "Start with ten credential-free AWS foundations lessons. Exam-specific routes and assessments are not yet published.",
+  "accessNoticeTitle": "Official AWS exam guides",
+  "accessNotice": "Use the guide matching your exam code and language. Start the offline shared core from the GitHub learner guide.",
+  "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by AWS. It does not issue credentials or reproduce confidential exam questions.",
+  "scoringNotice": "Practice scores are raw curriculum percentages, not AWS scaled scores or predictions of a pass.",
+  "sourcePolicy": "Verify exam facts against the current official AWS guide and booking page; use official AWS documentation for product behavior. All lessons and questions are original.",
+  "prerequisitesPath": "certifications/aws/prerequisites.json",
+  "officialLinks": [
+    {
+      "label": "AWS Certification",
+      "url": "https://aws.amazon.com/certification/"
+    },
+    {
+      "label": "AWS Certification Exam Guides",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html"
+    },
+    {
+      "label": "AI Practitioner (AIF-C01) guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+    },
+    {
+      "label": "Generative AI Developer - Professional (AIP-C01) guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"
+    }
+  ],
+  "tracks": [],
+  "plannedLessons": [
+    "certifications/aws/lessons/00-exam-guides-and-versions",
+    "certifications/aws/lessons/01-aws-service-glossary",
+    "certifications/aws/lessons/02-accounts-and-regions",
+    "certifications/aws/lessons/03-iam-and-temporary-credentials",
+    "certifications/aws/lessons/04-cost-guardrails",
+    "certifications/aws/lessons/05-teardown-and-evidence",
+    "certifications/aws/lessons/06-bedrock-fundamentals",
+    "certifications/aws/lessons/07-model-selection",
+    "certifications/aws/lessons/08-offline-simulator-harness",
+    "certifications/aws/lessons/09-shared-responsibility"
+  ]
+}

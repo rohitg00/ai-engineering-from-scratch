@@ -139,6 +139,15 @@ Choose a Google Cloud credential, find official sources, and study a published r
 - Install: `npx skills add rohitg00/ai-engineering-from-scratch --skill google-certification`
 - Source: https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/google-certification/SKILL.md
 
+### aws-certification (v1.0.0)
+
+Choose an AWS exam edition and study the offline AWS foundations one lesson at a time.
+
+- Say: "prepare for an AWS certification", "start the AWS foundations"
+- Writes: AWS-CERTIFICATION.md
+- Install: `npx skills add rohitg00/ai-engineering-from-scratch --skill aws-certification`
+- Source: https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/aws-certification/SKILL.md
+
 ## 05 Interview practice
 
 Use this to practise for an AI engineering interview, one question or one incident at a time.
