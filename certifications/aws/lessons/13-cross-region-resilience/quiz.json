@@ -1,0 +1,78 @@
+{
+  "lesson": "13-cross-region-resilience",
+  "title": "Build Resilient FM Calls Across Regions",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a Bedrock cross-Region inference profile do?",
+      "options": [
+        "Fine-tunes a model per Region",
+        "Routes requests across Regions for capacity",
+        "Copies your stored data to every enabled Region",
+        "Disables throttling limits"
+      ],
+      "correct": 1,
+      "explanation": "An inference profile lets Bedrock route requests to Regions within its scope to use available capacity."
+    },
+    {
+      "stage": "check",
+      "question": "EU personal data must be processed only in the EU. Which profile prefix fits?",
+      "options": [
+        "global.",
+        "us.",
+        "eu.",
+        "apac."
+      ],
+      "correct": 2,
+      "explanation": "An EU geographic profile keeps processing within the EU; a global profile can route worldwide."
+    },
+    {
+      "stage": "check",
+      "question": "What happens when a circuit breaker is open?",
+      "options": [
+        "The model is fine-tuned",
+        "Logging is disabled",
+        "Requests retry ten times against the primary",
+        "Requests go straight to the fallback"
+      ],
+      "correct": 3,
+      "explanation": "An open breaker skips the failing path so callers do not wait on a service that is failing."
+    },
+    {
+      "stage": "check",
+      "question": "Why add jitter to exponential backoff?",
+      "options": [
+        "To spread retries and avoid synchronized bursts",
+        "To skip the guardrail",
+        "To raise the account token limits for each retry",
+        "To encrypt the request"
+      ],
+      "correct": 0,
+      "explanation": "Jitter randomizes retry timing so many clients do not retry at the same moment."
+    },
+    {
+      "stage": "post",
+      "question": "Every model path is unavailable. What is the best user-facing behavior?",
+      "options": [
+        "Return a stale answer as current",
+        "Return an honest degraded response",
+        "Retry silently until the request times out",
+        "Return an empty string"
+      ],
+      "correct": 1,
+      "explanation": "Graceful degradation gives a useful, honest response and records it as a metric."
+    },
+    {
+      "stage": "post",
+      "question": "Which service offers visible state transitions and per-step retries for a breaker workflow?",
+      "options": [
+        "Amazon S3 Glacier vaults",
+        "Amazon Lightsail",
+        "AWS Step Functions",
+        "AWS Artifact"
+      ],
+      "correct": 2,
+      "explanation": "Step Functions provides retry and catch configuration per state and a visible execution history."
+    }
+  ]
+}

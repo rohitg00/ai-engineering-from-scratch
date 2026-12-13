@@ -1,0 +1,50 @@
+"""Tests for the offline lesson checker.
+
+Lesson: certifications/aws/lessons/34-retrieval-and-pipeline-performance/docs/en.md
+"""
+
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import DEFAULT_PLAN, validate, choose
+
+
+class LessonTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+
+    def test_reference_plan_passes(self):
+        self.assertEqual(validate(self.plan), [])
+
+    def test_oversized_ef_is_flagged(self):
+        self.plan["selected_ef_search"] = 256
+        self.assertIn('select ef_search 128', validate(self.plan))
+
+    def test_undersized_ef_is_flagged(self):
+        self.plan["selected_ef_search"] = 64
+        self.assertIn('select ef_search 128', validate(self.plan))
+
+    def test_impossible_target_is_flagged(self):
+        self.plan["recall_target"] = 0.99
+        self.assertIn('no setting meets the recall target within the latency budget', validate(self.plan))
+
+    def test_post_filter_is_flagged(self):
+        self.plan["filter_mode"] = "post-filter"
+        self.assertIn('query tenant-small returns too few results with post-filtering', validate(self.plan))
+
+    def test_cache_invalidation_required(self):
+        self.plan["cache"]["invalidate_on_sync"] = False
+        self.assertIn('retrieval cache needs a TTL and invalidation on sync', validate(self.plan))
+
+    def test_sweep_size_required(self):
+        self.plan["sweep"] = self.plan["sweep"][2:]
+        self.plan["selected_ef_search"] = 128
+        self.assertIn('measure at least three settings', validate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

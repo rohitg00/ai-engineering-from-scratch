@@ -1,0 +1,52 @@
+"""Tests for the offline lesson checker.
+
+Lesson: certifications/aws/lessons/38-aip-scenario-strategy-and-review/docs/en.md
+"""
+
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import DEFAULT_PLAN, validate, domain_scores
+
+
+class LessonTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+
+    def test_reference_plan_passes(self):
+        self.assertEqual(validate(self.plan), [])
+
+    def test_all_domains_required(self):
+        del self.plan["results"]["implementation-integration"]
+        self.assertIn('record results for all five domains', validate(self.plan))
+
+    def test_totals_must_match(self):
+        self.plan["items"] = 25
+        self.assertIn('domain totals must add up to the item count', validate(self.plan))
+
+    def test_every_miss_logged(self):
+        self.plan["misses"].pop()
+        self.assertIn('log every miss: expected 5', validate(self.plan))
+
+    def test_miss_needs_lesson(self):
+        self.plan["misses"][0]["lesson"] = ""
+        self.assertIn('miss d-03 needs the missed constraint and a lesson path', validate(self.plan))
+
+    def test_unknown_domain_is_flagged(self):
+        self.plan["misses"][0]["domain"] = "networking"
+        self.assertIn('miss d-03 has an unknown domain', validate(self.plan))
+
+    def test_weak_domain_needs_hours(self):
+        self.plan["planned_hours"] = {}
+        self.assertIn('ai-safety-security-governance is weak and needs at least 2.0 review hours', validate(self.plan))
+
+    def test_scores_are_raw_fractions(self):
+        self.assertEqual(domain_scores(self.plan)["ai-safety-security-governance"], 0.5)
+
+
+if __name__ == "__main__":
+    unittest.main()

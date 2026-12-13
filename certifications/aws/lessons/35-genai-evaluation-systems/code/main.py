@@ -1,0 +1,62 @@
+# certifications/aws/lessons/35-genai-evaluation-systems/docs/en.md
+# Exam guide: https://docs.aws.amazon.com/pdfs/aws-certification/latest/ai-professional-01/ai-professional-01.pdf
+# Product reference: https://aws.amazon.com/bedrock/evaluations/
+# Credential-free release gate for an evaluation run.
+import argparse
+import json
+import sys
+from pathlib import Path
+
+
+DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "evaluation-run.json"
+
+CATEGORIES = {"common", "edge", "safety"}
+
+
+def validate(plan):
+    issues = []
+    data = plan.get("dataset", {})
+    counts = data.get("counts", {})
+    for category in sorted(CATEGORIES):
+        if counts.get(category, 0) < 10:
+            issues.append(f"dataset needs at least 10 {category} cases")
+    if not data.get("version") or not data.get("holdout_fraction"):
+        issues.append("version the dataset and keep a holdout")
+    judge = plan.get("judge", {})
+    if judge.get("human_agreement", 0) < 0.8:
+        issues.append("calibrate the judge to at least 0.8 agreement with human labels")
+    if judge.get("family") == plan.get("candidate", {}).get("family"):
+        issues.append("use a judge from a different model family when possible")
+    thresholds = plan.get("thresholds", {})
+    baseline = plan.get("baseline", {})
+    tolerance = plan.get("regression_tolerance", 0)
+    scores = plan.get("candidate", {}).get("scores", {})
+    for metric, minimum in thresholds.items():
+        score = scores.get(metric, 0)
+        if score < minimum:
+            issues.append(f"{metric} {score:.2f} is below threshold {minimum:.2f}")
+        if metric in baseline and score + tolerance < baseline[metric]:
+            issues.append(f"{metric} regresses against baseline")
+    return issues
+
+
+def report(plan):
+    for metric, score in plan.get("candidate", {}).get("scores", {}).items():
+        print(f"{metric:<14} {score:.2f}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Credential-free release gate for an evaluation run.")
+    parser.add_argument("plan", nargs="?", type=Path, default=DEFAULT_PLAN)
+    args = parser.parse_args(argv)
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    issues = validate(plan)
+    report(plan)
+    for issue in issues:
+        print(f"BLOCK: {issue}")
+    print("PASS" if not issues else f"FAIL: {len(issues)} blocking issue(s)")
+    return 1 if issues else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,61 @@
+{
+  "items": 20,
+  "review_hours": 10,
+  "results": {
+    "fm-integration-data-compliance": {
+      "correct": 5,
+      "total": 6
+    },
+    "implementation-integration": {
+      "correct": 4,
+      "total": 5
+    },
+    "ai-safety-security-governance": {
+      "correct": 2,
+      "total": 4
+    },
+    "operational-efficiency-optimization": {
+      "correct": 2,
+      "total": 3
+    },
+    "testing-validation-troubleshooting": {
+      "correct": 2,
+      "total": 2
+    }
+  },
+  "misses": [
+    {
+      "item": "d-03",
+      "domain": "fm-integration-data-compliance",
+      "constraint": "data must stay in the EU",
+      "lesson": "certifications/aws/lessons/13-cross-region-resilience"
+    },
+    {
+      "item": "d-08",
+      "domain": "implementation-integration",
+      "constraint": "least operational overhead",
+      "lesson": "certifications/aws/lessons/23-agentcore-runtime-gateway-memory"
+    },
+    {
+      "item": "d-11",
+      "domain": "ai-safety-security-governance",
+      "constraint": "mask, do not block, emails",
+      "lesson": "certifications/aws/lessons/27-bedrock-guardrails"
+    },
+    {
+      "item": "d-12",
+      "domain": "ai-safety-security-governance",
+      "constraint": "indirect injection in documents",
+      "lesson": "certifications/aws/lessons/28-prompt-injection-and-output-validation"
+    },
+    {
+      "item": "d-16",
+      "domain": "operational-efficiency-optimization",
+      "constraint": "variable data before cache point",
+      "lesson": "certifications/aws/lessons/32-token-and-cost-optimization"
+    }
+  ],
+  "planned_hours": {
+    "ai-safety-security-governance": 3
+  }
+}

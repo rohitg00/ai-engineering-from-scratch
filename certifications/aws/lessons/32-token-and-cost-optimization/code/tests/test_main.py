@@ -1,0 +1,55 @@
+"""Tests for the offline lesson checker.
+
+Lesson: certifications/aws/lessons/32-token-and-cost-optimization/docs/en.md
+"""
+
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import DEFAULT_PLAN, validate, request_cost, monthly_cost
+
+
+class LessonTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+
+    def test_reference_plan_passes(self):
+        self.assertEqual(validate(self.plan), [])
+
+    def test_timestamp_before_cache_point_is_flagged(self):
+        self.plan["prompt_layout"] = ["timestamp", "system", "tools", "cache_point", "history", "retrieved", "user"]
+        self.assertIn('variable content must come after the cache point', validate(self.plan))
+
+    def test_long_history_needs_summary(self):
+        self.plan["context"]["history_turns"] = 20
+        self.plan["context"]["summarize_history"] = False
+        self.assertIn('summarize history beyond 8 turns', validate(self.plan))
+
+    def test_output_cap_required(self):
+        self.plan["context"]["max_output_tokens"] = 0
+        self.assertIn('cap output tokens', validate(self.plan))
+
+    def test_cheaper_model_needs_quality(self):
+        self.plan["cheaper_model"]["eval_score"] = 0.7
+        self.assertIn('cheaper model fails the quality threshold', validate(self.plan))
+
+    def test_caching_off_breaks_budget(self):
+        self.plan["caching"]["enabled"] = False
+        self.assertIn('estimated 6732 USD exceeds the monthly budget', validate(self.plan))
+
+    def test_budget_alert_required(self):
+        self.plan["budget_alert"] = False
+        self.assertIn('set an AWS Budgets alert', validate(self.plan))
+
+    def test_caching_reduces_cost(self):
+        base = request_cost(self.plan)
+        self.plan["caching"]["enabled"] = False
+        self.assertGreater(request_cost(self.plan), base)
+
+
+if __name__ == "__main__":
+    unittest.main()

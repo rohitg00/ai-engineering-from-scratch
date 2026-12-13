@@ -1,0 +1,56 @@
+"""Tests for the offline lesson checker.
+
+Lesson: certifications/aws/lessons/24-fm-api-integration-patterns/docs/en.md
+"""
+
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import DEFAULT_PLAN, validate, recommend
+
+
+class LessonTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+
+    def test_reference_plan_passes(self):
+        self.assertEqual(validate(self.plan), [])
+
+    def test_sync_chat_is_flagged(self):
+        self.plan["workloads"][0]["pattern"] = "sync"
+        self.assertIn('workload chat should use streaming', validate(self.plan))
+
+    def test_sync_backfill_is_flagged(self):
+        self.plan["workloads"][3]["pattern"] = "sync"
+        self.assertIn('workload backfill should use batch', validate(self.plan))
+
+    def test_queue_needs_dlq(self):
+        del self.plan["workloads"][2]["dead_letter_queue"]
+        self.assertIn('workload summaries needs a dead-letter queue', validate(self.plan))
+
+    def test_custom_retry_mode_is_flagged(self):
+        self.plan["retry"]["mode"] = "none"
+        self.assertIn('use SDK standard or adaptive retries with 2-10 attempts', validate(self.plan))
+
+    def test_validation_retry_is_flagged(self):
+        self.plan["retry"]["retry_on"].append("ValidationException")
+        self.assertIn("do not retry ['ValidationException']", validate(self.plan))
+
+    def test_short_timeout_is_flagged(self):
+        self.plan["client_timeout_seconds"] = 10
+        self.assertIn('client timeout is shorter than the longest expected generation', validate(self.plan))
+
+    def test_tenant_quota_required(self):
+        self.plan["per_tenant_quota"] = False
+        self.assertIn('set per-tenant quotas at the API front door', validate(self.plan))
+
+    def test_slow_service_call_is_queued(self):
+        self.assertEqual(recommend({"waiting": "service", "expected_seconds": 30, "caller_timeout_seconds": 10}), "queue")
+
+
+if __name__ == "__main__":
+    unittest.main()

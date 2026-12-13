@@ -1,0 +1,50 @@
+{
+  "tool": {
+    "name": "search_policies",
+    "description": "Search approved policy documents for passages that answer one focused question.",
+    "inputSchema": {
+      "json": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "eu",
+              "us"
+            ]
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "c1",
+      "question": "What is the EU refund window and what is the US refund window?",
+      "expected": [
+        "What is the EU refund window",
+        "what is the US refund window"
+      ]
+    },
+    {
+      "id": "c2",
+      "question": "How do I file a travel claim?",
+      "expected": [
+        "How do I file a travel claim"
+      ]
+    }
+  ]
+}

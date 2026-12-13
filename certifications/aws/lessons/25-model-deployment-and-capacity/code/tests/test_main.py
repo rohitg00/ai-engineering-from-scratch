@@ -1,0 +1,55 @@
+"""Tests for the offline lesson checker.
+
+Lesson: certifications/aws/lessons/25-model-deployment-and-capacity/docs/en.md
+"""
+
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import DEFAULT_PLAN, validate, recommend
+
+
+class LessonTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+
+    def test_reference_plan_passes(self):
+        self.assertEqual(validate(self.plan), [])
+
+    def test_pilot_on_provisioned_is_flagged(self):
+        self.plan["workloads"][2]["option"] = "provisioned"
+        self.assertIn('workload pilot should use standard', validate(self.plan))
+
+    def test_background_on_priority_is_flagged(self):
+        self.plan["workloads"][3]["option"] = "priority"
+        self.assertIn('workload eval-runs should use flex', validate(self.plan))
+
+    def test_archive_should_batch(self):
+        self.plan["workloads"][4]["option"] = "standard"
+        self.assertIn('workload archive should use batch', validate(self.plan))
+
+    def test_headroom_required(self):
+        self.plan["workloads"][0]["peak_tpm"] = 95000
+        self.assertIn('workload support-chat needs 20% headroom over peak', validate(self.plan))
+
+    def test_term_required(self):
+        self.plan["workloads"][0]["term"] = "3-year"
+        self.assertIn('workload support-chat needs a valid commitment term', validate(self.plan))
+
+    def test_smaller_model_needs_eval(self):
+        self.plan["workloads"][2]["smaller_model_eval"] = ""
+        self.assertIn('workload pilot must evaluate the smaller model before switching', validate(self.plan))
+
+    def test_custom_model_needing_provisioned_is_detected(self):
+        self.assertEqual(recommend({"custom_model": True, "custom_requires_provisioned": True, "interactive": True}), "provisioned")
+
+    def test_short_busy_day_uses_standard(self):
+        self.assertEqual(recommend({"interactive": True, "busy_hours_per_day": 4, "steady": True}), "standard")
+
+
+if __name__ == "__main__":
+    unittest.main()

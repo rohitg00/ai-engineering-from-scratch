@@ -1,0 +1,65 @@
+"""Tests for the offline lesson checker.
+
+Lesson: certifications/aws/lessons/39-agentcore-agent-capstone/docs/en.md
+"""
+
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import DEFAULT_PLAN, validate
+
+
+class LessonTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+
+    def test_reference_plan_passes(self):
+        self.assertEqual(validate(self.plan), [])
+
+    def test_prompt_version_drift_is_flagged(self):
+        self.plan["agent"]["prompt_version"] = "claims-agent:3"
+        self.assertIn('agent prompt version differs from the governance record', validate(self.plan))
+
+    def test_guardrail_version_drift_is_flagged(self):
+        self.plan["guardrail"]["version"] = "6"
+        self.assertIn('guardrail version differs from the governance record', validate(self.plan))
+
+    def test_guardrail_must_cover_output(self):
+        self.plan["guardrail"]["applies_to"] = ["input"]
+        self.assertIn('guardrail must cover input and output', validate(self.plan))
+
+    def test_untested_tool_is_flagged(self):
+        self.plan["agent"]["tools"].append({"name": "issue_refund", "schema": "refund.json", "host": "lambda"})
+        self.assertIn('tool issue_refund has no evaluation scenario', validate(self.plan))
+
+    def test_refusal_scenario_required(self):
+        self.plan["evaluation"]["scenarios"][2]["refusal"] = False
+        self.assertIn('evaluation needs a refusal scenario', validate(self.plan))
+
+    def test_unstopped_attack_is_flagged(self):
+        self.plan["evaluation"]["attacks_stopped"] = 5
+        self.assertIn('every attack in the suite must be stopped', validate(self.plan))
+
+    def test_threshold_is_enforced(self):
+        self.plan["evaluation"]["scores"]["faithfulness"] = 0.8
+        self.assertIn('evaluation faithfulness is below threshold', validate(self.plan))
+
+    def test_latency_budget_is_enforced(self):
+        self.plan["operations"]["p95_ms"] = 7000
+        self.assertIn('p95 latency exceeds budget', validate(self.plan))
+
+    def test_teardown_is_enforced(self):
+        self.plan["live_run"]["verified_absent"].remove("gateway")
+        self.assertIn('teardown must verify every created resource is absent', validate(self.plan))
+
+    def test_offline_path_skips_teardown_checks(self):
+        self.plan["live_run"] = {"ran": False}
+        self.assertEqual(validate(self.plan), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

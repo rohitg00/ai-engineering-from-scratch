@@ -1,0 +1,73 @@
+# certifications/aws/lessons/38-aip-scenario-strategy-and-review/docs/en.md
+# Exam guide: https://docs.aws.amazon.com/pdfs/aws-certification/latest/ai-professional-01/ai-professional-01.pdf
+# Product reference: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/
+# Credential-free mock review log scorer.
+import argparse
+import json
+import sys
+from pathlib import Path
+
+
+DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "mock-review-log.json"
+
+DOMAINS = {
+    "fm-integration-data-compliance": 31,
+    "implementation-integration": 26,
+    "ai-safety-security-governance": 20,
+    "operational-efficiency-optimization": 12,
+    "testing-validation-troubleshooting": 11,
+}
+WEAK = 0.6
+
+
+def domain_scores(plan):
+    return {d: r["correct"] / r["total"] for d, r in plan["results"].items() if r["total"]}
+
+
+def review_hours(plan):
+    scores = domain_scores(plan)
+    return {d: round(plan["review_hours"] * DOMAINS[d] / 100, 1) for d, s in scores.items() if s < WEAK}
+
+
+def validate(plan):
+    issues = []
+    if set(plan.get("results", {})) != set(DOMAINS):
+        issues.append("record results for all five domains")
+        return issues
+    total = sum(r["total"] for r in plan["results"].values())
+    if total != plan.get("items", 0):
+        issues.append("domain totals must add up to the item count")
+    missed = sum(r["total"] - r["correct"] for r in plan["results"].values())
+    if len(plan.get("misses", [])) != missed:
+        issues.append(f"log every miss: expected {missed}")
+    for miss in plan.get("misses", []):
+        if not miss.get("constraint") or not miss.get("lesson", "").startswith("certifications/aws/lessons/"):
+            issues.append(f"miss {miss.get('item')} needs the missed constraint and a lesson path")
+        if miss.get("domain") not in DOMAINS:
+            issues.append(f"miss {miss.get('item')} has an unknown domain")
+    for domain, hours in review_hours(plan).items():
+        if plan.get("planned_hours", {}).get(domain, 0) < hours:
+            issues.append(f"{domain} is weak and needs at least {hours} review hours")
+    return issues
+
+
+def report(plan):
+    for domain, score in domain_scores(plan).items():
+        print(f"{domain:<38} {score:.0%}{'  weak' if score < WEAK else ''}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Credential-free mock review log scorer.")
+    parser.add_argument("plan", nargs="?", type=Path, default=DEFAULT_PLAN)
+    args = parser.parse_args(argv)
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    issues = validate(plan)
+    report(plan)
+    for issue in issues:
+        print(f"BLOCK: {issue}")
+    print("PASS" if not issues else f"FAIL: {len(issues)} blocking issue(s)")
+    return 1 if issues else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
