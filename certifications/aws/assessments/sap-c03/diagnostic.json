@@ -1,6 +1,7 @@
 {
   "id": "aws-sap-c03-diagnostic",
-  "version": 1,
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
   "track": "aws-sap-c03",
   "kind": "diagnostic",
   "title": "SAP-C03 Diagnostic",
@@ -14,12 +15,12 @@
       "prompt": "A RAG service cannot index a new revision before cutoff. Which response avoids misleading field workers?",
       "options": [
         "Duplicate the old chunks in the vector index",
+        "Abstain or flag the stale retrieval source",
         "Increase generation temperature for old results",
-        "Use the cached answer without source details",
-        "Abstain or flag the stale retrieval source"
+        "Use the cached answer without source details"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A stale source should not silently become current evidence. Abstention or explicit staleness preserves provenance while operators repair the ingestion delay.",
       "references": [
@@ -34,13 +35,13 @@
       "type": "single",
       "prompt": "An agent needs to discover approved business tools without each agent maintaining a different static registry. Which AWS capability fits?",
       "options": [
-        "Amazon Bedrock AgentCore Gateway",
         "Amazon Bedrock model invocation",
         "Amazon API Gateway WebSocket API",
+        "Amazon Bedrock AgentCore Gateway",
         "Amazon SageMaker AI model registry"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "AgentCore Gateway can expose tools to agents. Model invocation, browser connections and model registration do not provide that approved tool interface.",
       "references": [
@@ -55,12 +56,12 @@
       "prompt": "Several accounts must use a common model gateway without giving all teams access to all documents. What boundary is needed?",
       "options": [
         "Index all source files as public embeddings",
-        "Separate model invocation and document access",
         "Publish a single broadly trusted retrieval role",
-        "Use one undifferentiated model output cache"
+        "Use one undifferentiated model output cache",
+        "Separate model invocation and document access"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Shared inference can centralize model controls, but document permissions must still be evaluated for the requesting identity and tenant before context is retrieved.",
       "references": [
@@ -97,12 +98,12 @@
       "prompt": "A transit router should never advertise workload paths into a recovery-only network under normal operations. What should be modeled?",
       "options": [
         "Route tags without checking actual table contents",
+        "Per-attachment association and route propagation",
         "The DNS TTL of public records in the region",
-        "A single default path shared by all attachments",
-        "Per-attachment association and route propagation"
+        "A single default path shared by all attachments"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Association selects a route table for ingress, while propagation determines advertised routes into tables. The model must test both desired and prohibited paths.",
       "references": [
@@ -140,12 +141,12 @@
       "prompt": "A recovery runbook measures time until the database starts, not until customers can submit freight orders. What should end the timer?",
       "options": [
         "An alert that rerouting has begun",
-        "A successful order from the recovery client path",
         "The moment a recovery server starts booting",
+        "A successful order from the recovery client path",
         "The first healthy database instance status"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "RTO tracks restoration of the needed business operation. Starting a database or routing change is only one component of the recovery timeline.",
       "references": [
@@ -159,13 +160,13 @@
       "type": "single",
       "prompt": "An analytical result must be reproducible months after a source export is replaced. Which evidence should the team keep?",
       "options": [
+        "Versioned input and matching query revision",
         "Only the storage bucket's current size",
         "Only the final aggregate and runtime",
-        "Versioned input and matching query revision",
         "The latest snapshot without its query"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Reproducibility needs the immutable inputs and the computation definition. A result or current storage observation does not establish either one.",
       "references": [
@@ -199,13 +200,13 @@
       "type": "single",
       "prompt": "A release cleanup will delete all previous image versions after one hour. How should the team preserve rollback without turning off cleanup?",
       "options": [
-        "Retain deployed and approved rollback digests",
         "Delete every old tag after successful scanning",
         "Increase the number of mutable deployment tags",
+        "Retain deployed and approved rollback digests",
         "Rebuild previous images if customers complain"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Protect the known deployable artifacts and clean unrelated images. Tag count and successful scanning do not ensure previous image bytes remain available.",
       "references": [
@@ -240,12 +241,12 @@
       "prompt": "Forecast jobs target a predictable baseline. Finance asks whether a Savings Plan also guarantees EC2 capacity for the next storm. What is the answer?",
       "options": [
         "Yes; any spend commitment reserves the servers",
-        "No; it discounts every capacity option equally",
         "No; capacity assurance is a separate decision",
+        "No; it discounts every capacity option equally",
         "Yes; the maximum burst is covered automatically"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Savings Plans address eligible spend pricing rather than providing a capacity guarantee. Test actual storm capacity and choose an appropriate reservation mechanism if needed.",
       "references": [
@@ -304,12 +305,12 @@
       "prompt": "A retrieval assistant may read about transfers but must not release them. What should the executor verify when it receives a proposed write?",
       "options": [
         "A clean content score and a reusable session",
-        "Scoped tool access and a matching approval",
         "An allowed model name and agreement from a peer",
-        "Retrieved guidance and a confident agent summary"
+        "Retrieved guidance and a confident agent summary",
+        "Scoped tool access and a matching approval"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Tool authorization and exact scoped approval are independent of whether the agent is confident or its output passes a content screen.",
       "references": [

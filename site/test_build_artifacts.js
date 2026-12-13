@@ -642,6 +642,13 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.ok(sap);
   assert.deepEqual(sap.domains.map(domain => domain.weight), [25, 25, 15, 15, 20]);
   assert.deepEqual(sap.assessments.map(assessment => assessment.questionCount), [15, 75]);
+  for (const assessment of sap.assessments) {
+    const positions = certifications.assessmentsById[assessment.id].questions
+      .filter(question => question.type === 'single')
+      .map(question => question.correct[0]);
+    assert.ok(positions.some((position, index) => index >= 4 && position !== positions[index - 4]),
+      `${assessment.id} repeats a four-position answer cycle`);
+  }
   assert.match(sap.lessons.at(-1).path, /167-solution-architecture-packet$/);
   assert.ok(expectedCertificationPaths.some(lessonPath => lessonPath.startsWith('certifications/mcpa/lessons/')));
   assert.equal(Object.keys(certificationManifest.tracks).length, certifications.tracks.length);

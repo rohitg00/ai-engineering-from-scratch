@@ -1,6 +1,7 @@
 {
   "id": "aws-sap-c03-mock-01",
-  "version": 1,
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
   "track": "aws-sap-c03",
   "kind": "mock",
   "title": "SAP-C03 Full Practice Exam",
@@ -15,11 +16,11 @@
       "options": [
         "Rejected as duplicate by the queue",
         "Paid and the new ticket issued",
-        "Refunded by the payment processor",
-        "Accepted for asynchronous processing"
+        "Accepted for asynchronous processing",
+        "Refunded by the payment processor"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Acceptance reflects the durable handoff. Reporting payment or failure before reconciliation makes promises that the queue cannot enforce, because settlement happens asynchronously.",
       "references": [
@@ -35,13 +36,13 @@
       "type": "single",
       "prompt": "A standardized stack must roll out to 40 accounts with limited failure tolerance. Which choice fits?",
       "options": [
-        "A staged CloudFormation StackSets operation",
         "Manual recreation of resources in each Region",
+        "A staged CloudFormation StackSets operation",
         "One independent changed template per account",
         "A broad cross-account administrator runbook"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "StackSets supports multi-account deployment and bounded wave controls. Staging a standard stack makes failures observable without relying on divergent manual copies.",
       "references": [
@@ -56,12 +57,12 @@
       "prompt": "A manifest service overwrites the image tag after security scanning. Which change makes a rollback dependable?",
       "options": [
         "Shorten the life of all older images",
-        "Deploy and retain an approved digest",
         "Rebuild the earlier branch at rollback",
-        "Publish the latest tag twice per build"
+        "Publish the latest tag twice per build",
+        "Deploy and retain an approved digest"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Deploying an immutable digest references the tested bytes. A mutable tag or rebuild can point to different bytes even with the same source.",
       "references": [
@@ -76,13 +77,13 @@
       "prompt": "Which two controls address different layers in a restricted partner workspace? (Choose two.)",
       "options": [
         "Application authorization for protected records",
-        "Configured analysis rules for partner outputs",
         "Permanent exceptions for any partner query",
-        "Aggregate metrics as permission to export files"
+        "Aggregate metrics as permission to export files",
+        "Configured analysis rules for partner outputs"
       ],
       "correct": [
         0,
-        1
+        3
       ],
       "explanation": "Analysis rules constrain collaborative outputs and application authorization governs access to protected records. Metrics and unbounded exceptions are not authorization decisions.",
       "references": [
@@ -98,11 +99,11 @@
       "options": [
         "The service's steady-state CPU limit",
         "The number of deployed health endpoints",
-        "Synthetic user renewals under failure",
-        "The frequency of successful DNS lookups"
+        "The frequency of successful DNS lookups",
+        "Synthetic user renewals under failure"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A synthetic renewal exercises the business path being protected. A green status endpoint and component metrics can remain healthy despite failed writes.",
       "references": [
@@ -118,11 +119,11 @@
       "options": [
         "The count of all backing buckets",
         "The most recently seen catalog tag",
-        "The latest Athena query runtime",
-        "The Iceberg snapshot identity"
+        "The Iceberg snapshot identity",
+        "The latest Athena query runtime"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A snapshot identity pins a table state if retained. Current performance or latest metadata does not identify which underlying records were included.",
       "references": [
@@ -136,13 +137,13 @@
       "type": "single",
       "prompt": "A team switches models and must verify the new version follows policy as well as the previous one. Which release gate helps?",
       "options": [
-        "Evaluate a fixed representative request set",
         "Reuse the throughput gate for quality",
         "Compare only the latency on one query",
+        "Evaluate a fixed representative request set",
         "Require a change in the model name"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A fixed representative evaluation exposes output regressions and supports comparison. Latency and throughput constraints are useful but cannot establish policy compliance.",
       "references": [
@@ -158,12 +159,12 @@
       "prompt": "An internal Bedrock assistant reads two revisions of the same operating guide. What should the release pipeline verify after a policy change?",
       "options": [
         "The replicas have matching total object bytes",
-        "Retired chunks no longer appear in retrieval",
         "Each request uses the biggest embedding model",
+        "Retired chunks no longer appear in retrieval",
         "Chat output contains more supporting links"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "The update is not safe until retired evidence stops appearing. Links, larger models and byte counts do not establish version validity.",
       "references": [
@@ -180,11 +181,11 @@
       "options": [
         "An interactive error recovery dialog",
         "A voice menu that must answer now",
-        "A nightly offline classification job",
-        "A checkout policy check before payment"
+        "A checkout policy check before payment",
+        "A nightly offline classification job"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A nightly job can typically tolerate batching latency. User-blocking and safety-related synchronous actions must first meet their strict response windows.",
       "references": [
@@ -220,13 +221,13 @@
       "type": "single",
       "prompt": "Developers want application-level authorization by user, action, and order. Which service is designed to help centralize those decisions?",
       "options": [
-        "Amazon Verified Permissions",
         "Amazon Inspector",
         "AWS Verified Access",
-        "AWS Audit Manager"
+        "AWS Audit Manager",
+        "Amazon Verified Permissions"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Verified Permissions evaluates fine-grained application authorization policies for a principal, action, and resource. Network entry, vulnerability assessments, and evidence collection are separate responsibilities.",
       "references": [
@@ -263,12 +264,12 @@
       "prompt": "Two isolated VPCs need access to the same internal catalog API without routing to one another. Which option exposes the service without providing general network adjacency?",
       "options": [
         "Create an internet gateway for each VPC",
-        "Attach both VPCs to one flat route table",
         "Publish the service through AWS PrivateLink",
+        "Attach both VPCs to one flat route table",
         "Add bidirectional VPC routes for all subnets"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "PrivateLink can expose a specific service using interface endpoints. Broad routing violates the isolation requirement and an internet gateway is not private service exposure.",
       "references": [
@@ -283,13 +284,13 @@
       "type": "single",
       "prompt": "A planned AWS FIS experiment can increase real-user failures. What should be in place before any approved run?",
       "options": [
+        "An alarm-backed stop and bounded targets",
         "A daily script with no recovery ownership",
         "A single target list spanning all Regions",
-        "Automatic repetition until all targets fail",
-        "An alarm-backed stop and bounded targets"
+        "Automatic repetition until all targets fail"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Bounded experiments and stop signals cap the impact and preserve interpretability. Broad simultaneous changes or blind repetition increase blast radius and hide causes.",
       "references": [
@@ -303,13 +304,13 @@
       "type": "single",
       "prompt": "A restaurant system needs ordering per kitchen, replay and parallel processing across kitchens. What is the best partition key?",
       "options": [
-        "Kitchen identifier",
         "Restaurant fleet name",
         "Fresh request UUID",
-        "Current epoch second"
+        "Current epoch second",
+        "Kitchen identifier"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The kitchen identifier groups events by the required ordering unit without forcing independent kitchens through the same logical partition key.",
       "references": [
@@ -323,13 +324,13 @@
       "type": "single",
       "prompt": "A pipeline scans image A in test but rebuilds image B for production. Which fix ensures the approved image is deployed?",
       "options": [
-        "Increase scanning concurrency for later jobs",
         "Promote the verified artifact by digest",
+        "Increase scanning concurrency for later jobs",
         "Rebuild from the branch on every deploy",
         "Scan any image under the same mutable tag"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Promoting the same digest preserves artifact identity across stages. Matching mutable tags or sources do not establish equivalence of the deployed bytes.",
       "references": [
@@ -345,11 +346,11 @@
       "options": [
         "AWS Clean Rooms",
         "AWS Verified Access",
-        "Amazon Macie",
-        "AWS Security Token Service"
+        "AWS Security Token Service",
+        "Amazon Macie"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Macie supports sensitive-data discovery in S3. The other services address collaboration, application access or credential issuance rather than scanning stored objects.",
       "references": [
@@ -427,11 +428,11 @@
       "options": [
         "Switch all waiting work to immediate retries",
         "Use periodic retries on the same second",
-        "Bound attempts and use jittered backoff",
-        "Increase concurrency whenever errors rise"
+        "Increase concurrency whenever errors rise",
+        "Bound attempts and use jittered backoff"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Bounded attempts prevent unending load and jitter avoids synchronized retries. Higher concurrency and aligned schedules make recovery harder for the dependency.",
       "references": [
@@ -466,13 +467,13 @@
       "type": "single",
       "prompt": "Two stores reserve the same last unit through DynamoDB. Which write enforces the rule at the data boundary?",
       "options": [
-        "Condition the reservation on stock remaining",
         "Read stock twice from an eventually consistent view",
+        "Condition the reservation on stock remaining",
         "Write both requests then choose by log timestamp",
         "Use the larger stock count from a client cache"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A conditional write evaluates the condition with the write, rather than trusting a possibly stale stock observation made outside the operation.",
       "references": [
@@ -486,13 +487,13 @@
       "type": "single",
       "prompt": "Finance wants to group costs by division while preserving detailed line items. Which AWS mechanism fits the grouping?",
       "options": [
-        "Create more CloudWatch metrics per account",
         "Map billing line items with Cost Categories",
+        "Create more CloudWatch metrics per account",
         "Disable usage reports for untagged resources",
         "Run GuardDuty with organization delegation"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Cost Categories define business cost groupings in supported billing views. They do not replace detailed billing export or provide missing historical measurements.",
       "references": [
@@ -527,13 +528,13 @@
       "type": "single",
       "prompt": "An archive must return a selected regulation notice within five minutes. What belongs in storage-class selection?",
       "options": [
+        "Restore-time distribution and retrieval pricing",
         "Available storage classes in other Regions",
         "Only the lowest monthly cost per GB",
-        "The volume's average write rate only",
-        "Restore-time distribution and retrieval pricing"
+        "The volume's average write rate only"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "The minimum monthly rate can violate recall time or raise retrieval costs. Both actual access patterns and time-to-restore belong in the decision.",
       "references": [
@@ -569,13 +570,13 @@
       "type": "single",
       "prompt": "An inference team's lower-cost tier introduces more retries and misses the output quality floor. What should drive the choice?",
       "options": [
-        "Cost per input token at the highest tier",
         "Cost per valid outcome under its SLO",
+        "Cost per input token at the highest tier",
         "Cost per call before rejects or retries",
         "Cost per allocated worker at launch"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Only valid completed outcomes count for the intended work. A cheaper attempt can raise total spend or violate quality when rework increases.",
       "references": [
@@ -591,13 +592,13 @@
       "type": "single",
       "prompt": "An engineer sees a current citation from another tenant in a generative assistant. Which change fixes the data boundary?",
       "options": [
+        "Enforce tenant filters before retrieval",
         "Record a review flag after inference",
         "Increase the response confidence threshold",
-        "Enforce tenant filters before retrieval",
         "Remove source links from returned text"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Access must be applied before private evidence reaches generation. Hiding the link or reviewing the output later does not prevent the unauthorized retrieval.",
       "references": [
@@ -613,12 +614,12 @@
       "prompt": "An IaC construct generates resources differently for two Regions. What should reviewers inspect before deployment?",
       "options": [
         "Only the commit diff between process runs",
+        "The synthesized templates for both Regions",
         "Only the exported deployment role name",
-        "The stack status from last month's release",
-        "The synthesized templates for both Regions"
+        "The stack status from last month's release"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Synthesized output shows the actual proposed resources and settings per target. Historical status or abstract construct diffs can omit Region-specific consequences.",
       "references": [
@@ -632,13 +633,13 @@
       "type": "single",
       "prompt": "A retailer wants approved cross-company aggregates without giving each partner all source records. What fits?",
       "options": [
-        "AWS Clean Rooms analysis rules",
         "Cross-account roles with full S3 reads",
         "Private subnets around unrestricted SQL",
-        "A shared table export for each partner"
+        "A shared table export for each partner",
+        "AWS Clean Rooms analysis rules"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Clean Rooms can constrain collaborative analysis through configured rules. Private connectivity alone does not prevent a permitted user from viewing raw data.",
       "references": [
@@ -653,12 +654,12 @@
       "prompt": "A canary breaches its error threshold after writing new-format rows. Which prior design makes rollback safe?",
       "options": [
         "Use unique pipeline names for each version",
-        "Keep schemas compatible during coexistence",
         "Let the canary write using its own account",
+        "Keep schemas compatible during coexistence",
         "Delete previous app artifacts after promotion"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "During the rollback window, the prior application must read data written by the newer version. Deployment rollback does not reverse those writes.",
       "references": [
@@ -673,12 +674,12 @@
       "prompt": "A ticket API hands off to a worker. A timeout does not tell the worker whether payment settled. What should happen before charging again?",
       "options": [
         "Route the request to a standby worker",
-        "Increase the SQS visibility timeout",
         "Query with the original payment reference",
+        "Increase the SQS visibility timeout",
         "Publish a new order with a fresh key"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The original payment reference lets the worker resolve ambiguity without creating a new charge. More time or new worker placement does not resolve settlement.",
       "references": [
@@ -694,13 +695,13 @@
       "type": "single",
       "prompt": "A workload administrator can disable local evidence export. What design protects access to evidence already collected?",
       "options": [
+        "Store protected copies in another account",
         "Send a monthly summary to the workload role",
         "Attach the export to the workload dashboard",
-        "Keep logs on the workload's attached disk",
-        "Store protected copies in another account"
+        "Keep logs on the workload's attached disk"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A separately controlled archive preserves earlier evidence across workload-account actions. Keeping copies in the workload's own trust boundary defeats this goal.",
       "references": [
@@ -714,13 +715,13 @@
       "type": "single",
       "prompt": "Clinics lose their dedicated circuit during a busy hour. What should be verified before counting a VPN as adequate backup?",
       "options": [
-        "Its tested capacity under failover demand",
         "Its billed hours under normal conditions",
+        "Its tested capacity under failover demand",
         "Its throughput while the circuit is idle",
         "Its status when there is no active route"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A backup must carry the permitted traffic under actual failure conditions. An idle test or status check does not establish usable capacity.",
       "references": [
@@ -757,12 +758,12 @@
       "prompt": "A regional logistics UI needs route-by-path routing to HTTP container services. What should the ingress team configure?",
       "options": [
         "A Transit Gateway route association",
-        "Application Load Balancer listener rules",
         "Network Load Balancer TCP listener groups",
+        "Application Load Balancer listener rules",
         "An S3 interface endpoint policy"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "An Application Load Balancer can match HTTP paths and forward to different target groups. The other choices operate at different layers.",
       "references": [
@@ -776,13 +777,13 @@
       "type": "single",
       "prompt": "A bank wants to block disallowed text generated by an assistant. Which control applies to model content rather than business transactions?",
       "options": [
+        "Apply a Bedrock Guardrails policy",
         "Use a CloudFormation Hook on releases",
         "Attach a blanket tool execution role",
-        "Apply a Bedrock Guardrails policy",
         "Wait for a Step Functions task token"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Guardrails can screen model inputs or outputs. Tool roles, approval workflows and infrastructure hooks act on separate authorization or deployment decisions.",
       "references": [
@@ -798,11 +799,11 @@
       "options": [
         "Collect another basic monthly uptime report",
         "Run the cheaper of the old drills again",
-        "Wait until the migration has finished fully",
-        "Replay recovery during the cutover window"
+        "Replay recovery during the cutover window",
+        "Wait until the migration has finished fully"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "The combined scenario can reveal interactions that isolated exercises cannot. Replaying the actual decision boundary provides evidence that intake and recovery still work.",
       "references": [
@@ -817,13 +818,13 @@
       "type": "single",
       "prompt": "A recovery Region runs a fully functioning reduced-capacity copy that scales after failover. Which pattern describes it?",
       "options": [
-        "Warm standby",
         "Multi-Region active-active",
+        "Warm standby",
         "Backup and restore",
         "Pilot light only"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Warm standby keeps a scaled-down but functional workload. Pilot light retains selected components and requires additional startup steps to provide service.",
       "references": [
@@ -837,13 +838,13 @@
       "type": "single",
       "prompt": "An organization applies a Region SCP yet wants a controlled exception for an approved global-service dependency. What is the best rollout plan?",
       "options": [
-        "Rely on support staff to name resources correctly",
         "Test scoped exceptions in a pilot OU",
+        "Rely on support staff to name resources correctly",
         "Treat an alert as a preventive policy grant",
         "Remove the Region control in every account"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "A tightly scoped, tested exception addresses necessary dependencies without reopening the global control surface. Alerts and naming do not change authorization.",
       "references": [
@@ -859,12 +860,12 @@
       "options": [
         "The reader can use the applicable KMS key",
         "The reader can approve a new service role",
-        "The reader can read the requested S3 object",
-        "The reader can set the audit log retention"
+        "The reader can set the audit log retention",
+        "The reader can read the requested S3 object"
       ],
       "correct": [
         0,
-        2
+        3
       ],
       "explanation": "S3 object retrieval and KMS decryption are independent operations. Audit configuration and role approval are unrelated to that read path.",
       "references": [
@@ -882,11 +883,11 @@
       "options": [
         "Extend the merchant API request deadline",
         "Increase the worker's queue polling interval",
-        "Apply a conditional write keyed by order",
-        "Choose a new message ID on each receipt"
+        "Choose a new message ID on each receipt",
+        "Apply a conditional write keyed by order"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A conditional write guards the business record by testing whether the order was already issued. Changing polling or message identifiers does not make downstream side effects idempotent.",
       "references": [
@@ -903,12 +904,12 @@
       "prompt": "One ECS team wants native service discovery and connection features for ECS services only. Which option is the most direct?",
       "options": [
         "Deploy an internal NAT gateway",
+        "Configure ECS Service Connect",
         "Subscribe every service to an SNS topic",
-        "Front every service with CloudFront",
-        "Configure ECS Service Connect"
+        "Front every service with CloudFront"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Service Connect supports ECS service-to-service networking with endpoint names for each participating service. Egress, content delivery, and application messaging address different problems than discovery and transport.",
       "references": [
@@ -922,13 +923,13 @@
       "type": "single",
       "prompt": "A static document is fetched worldwide hundreds of times per hour. Which action reduces repeated origin requests without affecting the document version?",
       "options": [
-        "Cache the versioned URL at CloudFront",
         "Replicate every fetch request to the origin",
         "Send every download through a NAT gateway",
+        "Cache the versioned URL at CloudFront",
         "Disable edge caching for stable versioned URLs"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A stable versioned URL can be cached safely for a public artifact. Extra origin requests and unrelated NAT changes do not address repeat origin traffic.",
       "references": [
@@ -943,12 +944,12 @@
       "prompt": "An application maintains flat p95 inference latency but agents stop completing transactions. What telemetry would discriminate tool failures?",
       "options": [
         "A weekly snapshot of data transfer costs",
-        "Per-tool outcomes correlated with workflow traces",
         "An account-wide count of inference requests",
+        "Per-tool outcomes correlated with workflow traces",
         "The month-end CPU report across accounts"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Per-tool outcomes and correlated traces show the failing workflow stage. Model request volume and aggregate spend do not signal successful downstream actions.",
       "references": [
@@ -963,14 +964,14 @@
       "type": "multiple",
       "prompt": "Which two controls must an executor verify before issuing a proposed claim refund? (Choose two.)",
       "options": [
-        "The model used the highest inference tier",
         "The caller may execute the action on that claim",
-        "The chat included a citation to the policy",
-        "The approval binds to the exact payment details"
+        "The model used the highest inference tier",
+        "The approval binds to the exact payment details",
+        "The chat included a citation to the policy"
       ],
       "correct": [
-        1,
-        3
+        0,
+        2
       ],
       "explanation": "Tool authorization defines who may act, and approval narrows the permitted operation to exact business details. Model tier and citations cannot authorize money movement.",
       "references": [
@@ -985,12 +986,12 @@
       "prompt": "A migration wave includes a database plus dependent batch clients. What should determine the wave boundary?",
       "options": [
         "The alphabetical order of DNS names",
-        "The newest servers by operating system date",
         "Observed dependencies and rollback coupling",
+        "The newest servers by operating system date",
         "The order of teams in the org chart"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Observed dependencies and rollback coupling determine which components can safely move together. Organizational or naming patterns can miss actual usage.",
       "references": [
@@ -1024,14 +1025,14 @@
       "type": "multiple",
       "prompt": "Which two signals help distinguish fast but ineffective agent responses? (Choose two.)",
       "options": [
-        "Per-tool failure rates with trace correlation",
         "Average object age in backup buckets",
-        "Instance tags aggregated across all regions",
-        "Valid user outcomes per workflow start"
+        "Per-tool failure rates with trace correlation",
+        "Valid user outcomes per workflow start",
+        "Instance tags aggregated across all regions"
       ],
       "correct": [
-        0,
-        3
+        1,
+        2
       ],
       "explanation": "Outcome quality shows whether the user got useful work, and per-tool traces locate failure. Resource labels and backup ages do not explain workflow behavior.",
       "references": [
@@ -1046,13 +1047,13 @@
       "type": "single",
       "prompt": "A VM must move with minimal application changes ahead of a separate modernization project. What strategy fits?",
       "options": [
-        "Rehost using a supported migration path",
         "Retain it indefinitely in its current network",
         "Replace it with a new SaaS application",
-        "Refactor into event-driven functions immediately"
+        "Refactor into event-driven functions immediately",
+        "Rehost using a supported migration path"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Rehosting meets the near-term relocation constraint with minimal application changes. Refactoring or replacement changes application behavior or operating assumptions and belongs in a separate decision.",
       "references": [
@@ -1067,12 +1068,12 @@
       "prompt": "A drill recovers the app in 30 minutes, under a 40-minute RTO, but loses 11 minutes of updates against a 10-minute RPO. What is the result?",
       "options": [
         "Both recovery objectives fail",
-        "RTO passes; RPO fails",
         "RTO fails; RPO passes",
+        "RTO passes; RPO fails",
         "Both recovery objectives pass"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "RTO measures interruption and RPO measures tolerable data loss. Meeting the first bound does not offset one extra minute of lost updates.",
       "references": [
@@ -1087,12 +1088,12 @@
       "prompt": "An operations group must prove a backup can recover after the workload account cannot help. What evidence is strongest?",
       "options": [
         "A list of copied snapshot names and sizes",
-        "A runbook note claiming regional capacity",
         "A validated restore using recovery account access",
+        "A runbook note claiming regional capacity",
         "A screenshot of successful source account backups"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A validated recovery-account restore tests usable backups, decryption and capacity. Copy job status alone does not prove restoration when the primary account is unavailable.",
       "references": [
@@ -1106,13 +1107,13 @@
       "type": "single",
       "prompt": "A web API needs managed inspection of suspicious HTTP requests and also verifies order ownership inside its code. Which service fits the first requirement?",
       "options": [
+        "AWS WAF on a supported front door",
         "Amazon Macie as the order authorizer",
         "Amazon GuardDuty as the HTTP router",
-        "AWS Config on the order database",
-        "AWS WAF on a supported front door"
+        "AWS Config on the order database"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "WAF evaluates supported HTTP traffic against rules. It does not replace application ownership checks; Config, GuardDuty and Macie address different concerns.",
       "references": [
@@ -1166,13 +1167,13 @@
       "type": "single",
       "prompt": "A team pays to retain repetitive debug logs after its system is stable. Which policy preserves the useful monitoring signal while reducing cost?",
       "options": [
+        "Keep SLO metrics and shorten debug retention",
         "Publish every debug field as a new metric dimension",
         "Keep the debug volume and log payloads for longer",
-        "Keep SLO metrics and shorten debug retention",
         "Disable user outcome metrics and retain debug logs"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Preserving outcome metrics sustains visibility while selective retention addresses log volume. High cardinality and more retained bytes can increase costs.",
       "references": [
@@ -1188,11 +1189,11 @@
       "options": [
         "Allow unrestricted read for a shorter session",
         "Permit decrypt and mask names in audit logs",
-        "Rotate the key after every audit report",
-        "Keep decrypt authorization off the audit role"
+        "Keep decrypt authorization off the audit role",
+        "Rotate the key after every audit report"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Removing decrypt permission protects content independently of metadata access. Short sessions and key rotation do not substitute for denying an unauthorized operation.",
       "references": [
@@ -1208,13 +1209,13 @@
       "type": "single",
       "prompt": "A human approves an agent's proposed refund for 12 dollars. The agent changes the amount to 15 before invoking the tool. What now?",
       "options": [
-        "Reject and require approval for the change",
         "Block only when the text contains private data",
         "Permit the request because the claim matches",
+        "Reject and require approval for the change",
         "Permit if the revised amount is under budget"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Approval covers the original proposal, not any request on the claim. Cost ceilings and content screens do not replace approval at execution.",
       "references": [
@@ -1271,11 +1272,11 @@
       "options": [
         "Average the scores and accept at 80 percent",
         "Downgrade the missing gate to informational",
-        "Release after spending below the cost target",
-        "Block release on the missing security gate"
+        "Block release on the missing security gate",
+        "Release after spending below the cost target"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Security, reliability and other mandatory checks are independent constraints. A favorable trade-off on cost cannot substitute for missing authorization evidence.",
       "references": [
@@ -1311,12 +1312,12 @@
       "prompt": "A trained pressure predictor receives only structured measurements and needs controlled endpoint capacity. Which service fits that workload?",
       "options": [
         "Use Amazon Athena to embed the measurements",
-        "Host inference on a SageMaker AI endpoint",
         "Store model binaries in a vector index only",
-        "Translate every query into a chat prompt"
+        "Translate every query into a chat prompt",
+        "Host inference on a SageMaker AI endpoint"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A SageMaker AI endpoint can serve the existing trained model as an inference deployment. A generative prompt or vector index does not serve that model.",
       "references": [
@@ -1352,12 +1353,12 @@
       "prompt": "A compatible database target is current enough to migrate, but the target has already accepted writes. What must happen before DNS reversion?",
       "options": [
         "Retry the initial copy of stale source data",
+        "Reconcile target writes with the original source",
         "Extend the original hostname's DNS TTL",
-        "Stop validating replication on both sides",
-        "Reconcile target writes with the original source"
+        "Stop validating replication on both sides"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Once target writes exist, moving traffic back alone can lose committed changes. Reconciliation or a tested reverse data path is needed before reversion.",
       "references": [
@@ -1371,13 +1372,13 @@
       "type": "single",
       "prompt": "Three teams share an inference bill. Total token use is measured by team, but unknown calls also occur. How should shared usage be allocated?",
       "options": [
-        "Allocate measured usage and retain an unknown bucket",
         "Drop unknown traffic from both sides of the report",
         "Allocate all usage to the team with newest tags",
-        "Allocate the full shared bill to every team"
+        "Allocate the full shared bill to every team",
+        "Allocate measured usage and retain an unknown bucket"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Measured usage provides a reproducible allocation driver, while an unknown bucket keeps the result reconcilable to the bill and exposes missing measurements.",
       "references": [
@@ -1392,12 +1393,12 @@
       "prompt": "A telemetry fleet has predictable base compute and short bursts that can restart. Which purchase pattern minimizes risk of paying for unused capacity?",
       "options": [
         "Reserve peak capacity for all queues indefinitely",
-        "Commit to measured baseline and test Spot for bursts",
         "Commit to last year's peak and stop unused tasks",
-        "Run the strictest workloads only on Spot capacity"
+        "Run the strictest workloads only on Spot capacity",
+        "Commit to measured baseline and test Spot for bursts"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A predictable floor suits commitment; retry-tolerant bursts can use Spot. Purchasing for peaks or putting strict work solely on interrupted capacity ignores workload shape.",
       "references": [
@@ -1413,13 +1414,13 @@
       "type": "single",
       "prompt": "A hybrid workload resolves private names in both directions. What should the test include after route failover?",
       "options": [
+        "DNS queries from each side and return traffic",
         "The expiration time of the service certificate",
         "The total number of private hosted zones",
-        "DNS queries from each side and return traffic",
         "A traceroute only from the cloud workload"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Replaying queries from both sides verifies the forwarding and return paths. Certificate metadata and zone counts do not show the required lookups work.",
       "references": [
@@ -1435,12 +1436,12 @@
       "prompt": "A workforce app must check device and identity context before employees reach it. Which service addresses application access at that boundary?",
       "options": [
         "Amazon S3 Object Lock",
+        "AWS Verified Access",
         "Amazon Inspector",
-        "AWS Backup Vault Lock",
-        "AWS Verified Access"
+        "AWS Backup Vault Lock"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Verified Access can evaluate application access using configured trust context. Vulnerability scanning and retention enforcement do not authenticate employees or evaluate device posture.",
       "references": [
@@ -1454,13 +1455,13 @@
       "type": "single",
       "prompt": "Which service-level indicator best matches a crew assistant whose user needs a correct finished task?",
       "options": [
-        "Valid completions divided by starts",
         "Median inference time on good answers",
         "Completed tool invocations per minute",
+        "Valid completions divided by starts",
         "Logged API events divided by attempts"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Valid completions measure the user's outcome and count abandoned or invalid work against the indicator. Component timing and throughput alone can look healthy.",
       "references": [
@@ -1499,12 +1500,12 @@
       "options": [
         "Number of pages created for the meeting",
         "Last durable update available after restore",
-        "Time until a real user action works again",
-        "Total objects listed in a staging account"
+        "Total objects listed in a staging account",
+        "Time until a real user action works again"
       ],
       "correct": [
         1,
-        2
+        3
       ],
       "explanation": "The timing measurement supports RTO, while the durable update lets the team estimate actual data loss against RPO. Artifact counts establish neither.",
       "references": [
@@ -1518,13 +1519,13 @@
       "type": "single",
       "prompt": "A VPC's AWS-bound NAT usage is mostly Amazon S3 data access. What should the cost review consider first?",
       "options": [
+        "An S3 gateway endpoint for eligible paths",
         "A second Transit Gateway for the VPC",
         "A second NAT gateway for all S3 paths",
-        "An S3 gateway endpoint for eligible paths",
         "An internet-facing load balancer for S3"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "An S3 gateway endpoint can route eligible traffic without NAT processing. The comparison should use real traffic paths and verify routing and policy before rollout.",
       "references": [
