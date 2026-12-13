@@ -12,17 +12,17 @@
       "domain": "secure",
       "objective": "Design secure access to AWS resources",
       "type": "single",
-      "prompt": "A rotating lab instructor must access logs for the current class, then lose access without key cleanup. Which approach fits?",
+      "prompt": "An on-call model evaluator must access inference logs for the current shift, then lose access without key cleanup. Which approach fits?",
       "options": [
         "Send one long-lived key per shift",
         "Keep the previous employee's session",
-        "Federate into a class-scoped role",
-        "Create a shared IAM user for class"
+        "Federate into a scoped evaluation role",
+        "Create a shared IAM user for evaluators"
       ],
       "correct": [
         2
       ],
-      "explanation": "Role sessions are temporary and can be scoped to the class. Shared or distributed long-lived credentials persist and complicate ownership and revocation.",
+      "explanation": "Role sessions are temporary and permissions can be scoped to evaluation logs. Shared or distributed long-lived credentials persist and complicate ownership and revocation.",
       "references": [
         "certifications/aws/lessons/101-federation-and-roles",
         "certifications/aws/lessons/03-iam-and-temporary-credentials"
@@ -33,7 +33,7 @@
       "domain": "resilient",
       "objective": "Design scalable and loosely coupled architectures",
       "type": "single",
-      "prompt": "A receipts queue delivers a record twice after worker interruption. The first worker committed output before losing its connection. Which change prevents duplicate receipts?",
+      "prompt": "An embedding queue delivers a document revision twice after worker interruption. The first worker committed its index update before losing its connection. Which change prevents duplicate writes?",
       "options": [
         "Lower visibility below processing duration",
         "Generate a unique business ID per retry",
@@ -53,7 +53,7 @@
       "domain": "high-performing",
       "objective": "Determine high-performing and/or scalable storage solutions",
       "type": "single",
-      "prompt": "Several Linux web workers in separate AZs need concurrent access to the same hierarchical file tree without changing the application interface. What should the design use?",
+      "prompt": "Several Linux evaluation workers in separate AZs need concurrent access to the same hierarchical dataset tree without changing their file interface. What should the design use?",
       "options": [
         "An instance-store disk on each worker",
         "An S3 lifecycle rule for file locking",
@@ -114,7 +114,7 @@
       "domain": "resilient",
       "objective": "Design scalable and loosely coupled architectures",
       "type": "single",
-      "prompt": "A submission system needs to hand work to independent slow workers without making the client wait. Which pattern fits?",
+      "prompt": "A RAG upload endpoint hands documents to slow chunking and embedding workers without making the client wait. Which pattern fits?",
       "options": [
         "Put submissions on an SQS queue",
         "Use synchronous callback chains",
@@ -134,7 +134,7 @@
       "domain": "high-performing",
       "objective": "Determine high-performing and/or scalable storage solutions",
       "type": "single",
-      "prompt": "A block volume handles 70 large operations per second below its IOPS limit, but its byte rate matches the provisioned throughput. What should the architect change?",
+      "prompt": "A block volume holding model checkpoint shards handles 70 large operations per second below its IOPS limit, but its byte rate matches the provisioned throughput. What should the architect change?",
       "options": [
         "Raise object storage lifecycle expiration days",
         "Lower CloudWatch alarm periods for errors",
@@ -154,7 +154,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized storage solutions",
       "type": "single",
-      "prompt": "A versioned bucket still has charges after expiring current objects. Which evidence should the cost review check?",
+      "prompt": "A versioned checkpoint bucket still has charges after expiring current objects. Which evidence should the cost review check?",
       "options": [
         "The number of role trust relationships",
         "Noncurrent versions and retained delete markers",
@@ -174,7 +174,7 @@
       "domain": "secure",
       "objective": "Design secure access to AWS resources",
       "type": "multiple",
-      "prompt": "A runtime role and a release role have been merged. Which two changes restore separation? Select two.",
+      "prompt": "An inference worker's runtime role and the model-serving release role have been merged. Which two changes restore separation? Select two.",
       "options": [
         "Place a shared administrator key in the image",
         "Give the runtime only data-plane permissions",
@@ -257,7 +257,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "single",
-      "prompt": "A vendor's supported API is exposed by a PrivateLink endpoint service. Customers require private access without routing their whole VPCs together. What should customers create?",
+      "prompt": "A model provider exposes a supported inference API through a PrivateLink endpoint service. Customers need private access without routing their VPCs together. What should customers create?",
       "options": [
         "An internet gateway attachment",
         "An interface VPC endpoint",
@@ -337,7 +337,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "single",
-      "prompt": "The server's security group admits an internal API connection. Packets arrive at the server but replies are rejected by a stateless subnet control. What change fits?",
+      "prompt": "An inference server's security group admits an internal API connection. Packets arrive at the server but replies are rejected by a stateless subnet control. What change fits?",
       "options": [
         "Replace HTTPS with cleartext HTTP",
         "Add the needed ACL return rule",
@@ -357,7 +357,7 @@
       "domain": "resilient",
       "objective": "Design highly available and/or fault-tolerant architectures",
       "type": "single",
-      "prompt": "A single AZ can be lost at peak. The API needs three healthy replicas throughout the event. Which two-zone allocation meets the requirement without scale-up?",
+      "prompt": "A single AZ can be lost at peak. The inference API needs three healthy replicas throughout the event. Which two-zone allocation meets the requirement without scale-up?",
       "options": [
         "Three in each of the two zones",
         "Five in one zone and one in the other",
@@ -377,7 +377,7 @@
       "domain": "high-performing",
       "objective": "Design high-performing and elastic compute solutions",
       "type": "single",
-      "prompt": "A function's latency target is missed on first requests after idle, not from throttling. What setting directly addresses pre-initialization?",
+      "prompt": "A Lambda metadata step in a RAG request misses its latency target on first requests after idle, not from throttling. What setting directly addresses pre-initialization?",
       "options": [
         "A more frequent DNS health check",
         "A larger S3 bucket quota",
@@ -397,9 +397,9 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized compute solutions",
       "type": "single",
-      "prompt": "A movie batch job can resume from checkpoints. A user API has no such tolerance. How should the team use Spot?",
+      "prompt": "A GPU training job resumes from checkpoints. Its customer-facing inference API has no such tolerance. How should the team use Spot?",
       "options": [
-        "Use Spot for flexible rendering capacity",
+        "Use Spot for interruptible training jobs",
         "Use Spot for the lone database writer",
         "Treat Spot as never reclaimable capacity",
         "Use Spot as the only user API capacity"
@@ -407,7 +407,7 @@
       "correct": [
         0
       ],
-      "explanation": "Checkpointing makes interruption recoverable for rendering. A workload requiring continuous availability should not depend solely on interruptible capacity for its mandatory baseline.",
+      "explanation": "Training can resume from a durable checkpoint after interruption. The inference API should not depend solely on interruptible capacity for its mandatory baseline.",
       "references": [
         "certifications/aws/lessons/116-compute-purchasing"
       ]
@@ -437,7 +437,7 @@
       "domain": "resilient",
       "objective": "Design highly available and/or fault-tolerant architectures",
       "type": "single",
-      "prompt": "An RDS standard Multi-AZ DB instance can fail over but reports continue to overwhelm the writer. What is appropriate?",
+      "prompt": "A standard RDS Multi-AZ DB instance stores inference metadata and can fail over, but offline evaluation queries overwhelm the writer. What is appropriate?",
       "options": [
         "Route analytics to the Multi-AZ standby",
         "Move report queries to a NAT gateway",
@@ -457,7 +457,7 @@
       "domain": "high-performing",
       "objective": "Design high-performing and elastic compute solutions",
       "type": "single",
-      "prompt": "A compute team needs containerized workers that run many hours with little host administration. What fits?",
+      "prompt": "A team needs CPU-only document normalization containers that run many hours with little host administration. What fits?",
       "options": [
         "One Lambda invocation per worker",
         "ECS tasks on Fargate",
@@ -477,7 +477,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized compute solutions",
       "type": "single",
-      "prompt": "A team needs guaranteed matching EC2 capacity for a planned event, not necessarily a lower unit rate. Which option addresses capacity directly?",
+      "prompt": "A team needs guaranteed matching EC2 GPU capacity for a planned evaluation run, not necessarily a lower unit rate. Which option addresses capacity directly?",
       "options": [
         "An On-Demand Capacity Reservation",
         "An EC2 Spot request with no fallback",
@@ -557,7 +557,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized database solutions",
       "type": "single",
-      "prompt": "A DynamoDB application has sustained idle periods and unpredictable traffic spikes. The team wants request-based throughput billing. Which mode fits?",
+      "prompt": "A DynamoDB table for prediction metadata has idle periods and unpredictable traffic spikes. The team wants request-based throughput billing. Which mode fits?",
       "options": [
         "Provisioned capacity mode without scaling",
         "Manual read replica placement mode",
@@ -577,7 +577,7 @@
       "domain": "secure",
       "objective": "Determine appropriate data security controls",
       "type": "multiple",
-      "prompt": "A partner in a second account must read a private SSE-KMS object using its own role. Which two resources need appropriate authorization? Select two.",
+      "prompt": "A partner evaluation account must read a private SSE-KMS model artifact using its own role. Which two resources need appropriate authorization? Select two.",
       "options": [
         "The public DNS domain and hosted zone",
         "The route table for every VPC subnet",
@@ -599,7 +599,7 @@
       "domain": "resilient",
       "objective": "Design highly available and/or fault-tolerant architectures",
       "type": "single",
-      "prompt": "An expense application must resume within 40 minutes and lose at most five minutes of changes. A test restores in 28 minutes and loses eight minutes. What is true?",
+      "prompt": "An inference control plane must resume within 40 minutes and lose at most five minutes of model routing changes. A test restores in 28 minutes and loses eight minutes. What is true?",
       "options": [
         "Both objectives fail the test",
         "RTO passes but RPO fails",
@@ -619,17 +619,17 @@
       "domain": "high-performing",
       "objective": "Determine high-performing database solutions",
       "type": "single",
-      "prompt": "A purchase confirmation reads the row just written and must never show stale state due to replication lag. Where should it read?",
+      "prompt": "An inference router reads a model routing row it just wrote and must never serve stale state due to replication lag. Where should it read?",
       "options": [
         "A local replica with unknown lag",
         "A read cache with a one-day TTL",
         "The writer endpoint",
-        "A nightly snapshot of purchases"
+        "A nightly snapshot of routing rows"
       ],
       "correct": [
         2
       ],
-      "explanation": "The writer endpoint can serve the committed state without asynchronous replica lag. Existing replica, snapshot, or cache data may represent a state before the latest purchase.",
+      "explanation": "The writer endpoint can serve the committed routing row without asynchronous replica lag. Replica, snapshot, or cache data may predate the update.",
       "references": [
         "certifications/aws/lessons/111-relational-data-performance"
       ]
@@ -699,7 +699,7 @@
       "domain": "high-performing",
       "objective": "Determine high-performing database solutions",
       "type": "single",
-      "prompt": "A voting table takes most writes under one DynamoDB partition key. Which change targets write distribution?",
+      "prompt": "A table of prediction metadata takes most writes under one DynamoDB partition key for the most popular model revision. Which change targets write distribution?",
       "options": [
         "Create a cache for every new vote ID",
         "Move the dashboard to another Region",
@@ -719,7 +719,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized network architectures",
       "type": "single",
-      "prompt": "Private same-Region workers use NAT only to reach S3. What change can remove that NAT processing leg?",
+      "prompt": "Private same-Region training workers use NAT only to reach S3 for dataset downloads. What change can remove that NAT processing leg?",
       "options": [
         "Route every S3 request across Regions",
         "Use the public IP of each worker",
@@ -739,7 +739,7 @@
       "domain": "secure",
       "objective": "Determine appropriate data security controls",
       "type": "single",
-      "prompt": "A bucket is encrypted at rest but policy allows public reads. What addresses the exposure first?",
+      "prompt": "A bucket of model evaluation datasets is encrypted at rest but its policy allows public reads. What addresses the exposure first?",
       "options": [
         "Transition frequently read files to another class",
         "Rotate the encryption key and change its alias",
@@ -759,7 +759,7 @@
       "domain": "resilient",
       "objective": "Design highly available and/or fault-tolerant architectures",
       "type": "single",
-      "prompt": "A service has a strict recovery target. Backup and restore takes too long, and a fully active second Region is not desired. Which design keeps reduced service capacity already serving in a recovery Region?",
+      "prompt": "An inference API has a strict recovery target. Backup and restore takes too long, and a fully active second Region is not desired. Which design keeps reduced service capacity already serving in a recovery Region?",
       "options": [
         "Warm standby",
         "A stateless cold file archive",
@@ -821,7 +821,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "single",
-      "prompt": "A private photo archive uses a standard S3 bucket origin behind CloudFront. Direct public bucket access must remain unavailable. Which design fits?",
+      "prompt": "A team publishes approved model cards through CloudFront from a standard S3 bucket. Direct public bucket access must remain unavailable. Which design fits?",
       "options": [
         "Put the bucket in a private hosted zone",
         "Use an anonymous S3 access point policy",
@@ -841,7 +841,7 @@
       "domain": "resilient",
       "objective": "Design highly available and/or fault-tolerant architectures",
       "type": "multiple",
-      "prompt": "Which two records justify a demonstrated recovery claim? Select two.",
+      "prompt": "Which two records justify a demonstrated recovery claim for a model inference API and its routing database? Select two.",
       "options": [
         "The number of dashboard widgets present",
         "Observed time until a representative transaction succeeds",
@@ -863,7 +863,7 @@
       "domain": "high-performing",
       "objective": "Determine high-performing and/or scalable network architectures",
       "type": "single",
-      "prompt": "A game uses TCP and needs globally advertised static IPs routing to eligible healthy regional endpoints. Which option fits?",
+      "prompt": "A TCP inference service needs globally advertised static IPs routing to eligible healthy Regional endpoints. Which option fits?",
       "options": [
         "A Route 53 alias without fixed IPs",
         "AWS Global Accelerator",
@@ -923,7 +923,7 @@
       "domain": "resilient",
       "objective": "Design scalable and loosely coupled architectures",
       "type": "single",
-      "prompt": "Workers block on a remote database and backlog is increasing while CPU is low. Which metric better estimates unmet work per active replica?",
+      "prompt": "Embedding workers block on a remote model endpoint and backlog is increasing while CPU is low. Which metric better estimates unmet work per active replica?",
       "options": [
         "SQS backlog per in-service worker",
         "Average EBS snapshot retention age",
@@ -963,7 +963,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized compute solutions",
       "type": "single",
-      "prompt": "The team receives a budget alert tomorrow for a workload that can create thousands of calls in minutes. What addresses immediate runaway usage?",
+      "prompt": "The serving team receives a budget alert tomorrow for an inference API that can fan out to thousands of calls in minutes. What addresses immediate runaway usage?",
       "options": [
         "Keep resource expiry off during the test",
         "Enable unlimited retries for throttling",
@@ -984,7 +984,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "single",
-      "prompt": "Public traffic includes HTTP bursts matching known request attributes. Which control can make an application-layer filtering decision at CloudFront?",
+      "prompt": "A public inference API receives HTTP bursts matching known request attributes. Which control can make an application-layer filtering decision at CloudFront?",
       "options": [
         "AWS WAF rule configuration",
         "EFS throughput configuration",
@@ -1004,7 +1004,7 @@
       "domain": "resilient",
       "objective": "Design scalable and loosely coupled architectures",
       "type": "single",
-      "prompt": "Every weekday a large batch starts at the same time. New instances need several minutes to become ready. What fits?",
+      "prompt": "Every weekday a large inference batch starts at the same time. New workers need several minutes to load model weights. What fits?",
       "options": [
         "Scale down at the scheduled start time",
         "Only react once worker errors increase",
@@ -1024,7 +1024,7 @@
       "domain": "high-performing",
       "objective": "Determine high-performing data ingestion and transformation solutions",
       "type": "single",
-      "prompt": "Analysts need to replay a retained stream after deploying a consumer bug fix. Which option exposes that replay capability?",
+      "prompt": "Evaluators must replay retained inference telemetry after fixing a consumer that aggregates latency by model revision. Which option exposes that replay capability?",
       "options": [
         "Amazon Data Firehose alone as a delivery buffer",
         "A Route 53 Resolver rule for consumers",
@@ -1087,7 +1087,7 @@
       "domain": "resilient",
       "objective": "Design scalable and loosely coupled architectures",
       "type": "single",
-      "prompt": "A fleet has 150 fixed work items at four seconds each. There are no new arrivals and no bottlenecks beyond workers. At least how many workers are needed for an ideal 100-second drain?",
+      "prompt": "A fleet has 150 fixed embedding batches at four seconds each. There are no new arrivals and no bottlenecks beyond workers. At least how many workers are needed for an ideal 100-second drain?",
       "options": [
         "Five workers",
         "Six workers",
@@ -1107,7 +1107,7 @@
       "domain": "high-performing",
       "objective": "Determine high-performing data ingestion and transformation solutions",
       "type": "multiple",
-      "prompt": "A team queries two fields in years of event files on S3. Which two changes can reduce unnecessary scanning? Select two.",
+      "prompt": "A team queries model revision and latency in years of prediction telemetry files on S3, usually for a specific day. Which two changes can reduce unnecessary scanning? Select two.",
       "options": [
         "Read all partitions before applying date filters",
         "Convert to a columnar format such as Parquet",
@@ -1129,7 +1129,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "single",
-      "prompt": "A campus app has a strict in-Region rule and a preference for fewer operational tasks. How should a proposal using cross-Region persistence be treated?",
+      "prompt": "An image classifier must store all inputs and predictions in one Region. The team prefers fewer operational tasks. How should a proposal using cross-Region persistence be treated?",
       "options": [
         "Give it full points for managed operations",
         "Approve it with a new tag for residency",

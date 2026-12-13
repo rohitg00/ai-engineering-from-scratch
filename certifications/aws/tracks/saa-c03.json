@@ -6,7 +6,7 @@
   "shortName": "Solutions Architect Associate",
   "level": "Associate",
   "accent": "amber",
-  "summary": "Design secure, resilient, high-performing, cost-optimized AWS systems and deploy a read-only MCP tool in an offline capstone.",
+  "summary": "Design secure, resilient, high-performing, cost-optimized AWS architectures through model serving, RAG pipelines, and accelerator workloads. Deploy and probe a read-only MCP retrieval tool in the offline capstone.",
   "audience": "Cloud practitioners, developers, and architects preparing to design AWS workloads.",
   "recommendedExperience": [
     "AWS targets candidates with at least one year of hands-on experience designing AWS cloud solutions."

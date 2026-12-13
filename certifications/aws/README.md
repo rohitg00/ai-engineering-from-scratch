@@ -23,9 +23,10 @@ This English-language program stays outside the EPUB/PDF and translation workflo
 | SAA-C03 | [Solutions Architect Associate](tracks/saa-c03.json) · [Interactive route](https://aiengineeringfromscratch.com/certification?id=aws-saa-c03) | 29 lessons |
 
 The SAA-C03 route contains seven shared foundations and 22 architecture
-lessons (100–121). Take the [17-question diagnostic](assessments/saa-c03/diagnostic.json)
+lessons (100–121) that teach the exam objectives through model serving, RAG
+ingestion and retrieval, and accelerator cost decisions. Take the [17-question diagnostic](assessments/saa-c03/diagnostic.json)
 first. Use the [service-name glossary](saa-c03-glossary.md) as you review, then
-deploy and remove the local [MCP service](lessons/121-mcp-service-capstone/docs/en.md)
+deploy and remove the local [MCP retrieval service](lessons/121-mcp-service-capstone/docs/en.md)
 and take the [65-question full mock](assessments/saa-c03/mock-01.json) in 130 minutes.
 The mock uses 20 secure, 16 resilient, 16 high-performing, and 13 cost-optimized
 questions, a whole-question approximation of the official weights. All mock

@@ -73,7 +73,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized storage solutions",
       "type": "single",
-      "prompt": "Annual access to records is rare but must begin immediately. What should be evaluated before selecting the lowest storage price?",
+      "prompt": "Access to archived model checkpoints is rare but must begin immediately during rollback. What should be evaluated before selecting the lowest storage price?",
       "options": [
         "The bucket name and Region label",
         "The dashboard's log color scheme",
@@ -114,7 +114,7 @@
       "domain": "resilient",
       "objective": "Design highly available and/or fault-tolerant architectures",
       "type": "single",
-      "prompt": "A service needs at least three API replicas after any single zone loss. It has three in one zone and two in another. What is the minimum change in this two-zone model?",
+      "prompt": "An inference service needs at least three API replicas after any single zone loss. It has three in one zone and two in another. What is the minimum change in this two-zone model?",
       "options": [
         "Remove one replica in the smaller zone",
         "Move all replicas to the larger zone",
@@ -134,7 +134,7 @@
       "domain": "high-performing",
       "objective": "Design high-performing and elastic compute solutions",
       "type": "single",
-      "prompt": "An authorized Lambda function handles sporadic interactive requests, but initial requests after idle are slow. What directly prewarms environments?",
+      "prompt": "A Lambda metadata lookup handles sporadic RAG requests, but initial requests after idle are slow. What directly prewarms environments?",
       "options": [
         "A second S3 bucket policy",
         "A revised IAM trust policy",
@@ -154,7 +154,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized compute solutions",
       "type": "single",
-      "prompt": "A batch worker checkpoints and can safely resume. Which option offers a potential discount in exchange for interruption exposure?",
+      "prompt": "A training worker checkpoints and can safely resume. Which option offers a potential discount in exchange for interruption exposure?",
       "options": [
         "EC2 Spot Instances",
         "An RDS automated backup",
@@ -174,7 +174,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "single",
-      "prompt": "A private subnet requires internet patch downloads but must not accept unsolicited inbound internet connections. Which gateway path fits?",
+      "prompt": "An inference worker in a private subnet needs internet patch downloads but must not accept unsolicited inbound internet connections. Which gateway path fits?",
       "options": [
         "Packets through a public DNS hosted zone",
         "Ingress through an internet-facing ALB",
@@ -195,7 +195,7 @@
       "domain": "resilient",
       "objective": "Design highly available and/or fault-tolerant architectures",
       "type": "single",
-      "prompt": "A four-minute data gap and a 24-minute restore are observed. The limits are five minutes RPO and 20 minutes RTO. What is the result?",
+      "prompt": "An inference recovery drill observes a four-minute gap in model routing updates and a 24-minute restore. The limits are five minutes RPO and 20 minutes RTO. What is the result?",
       "options": [
         "RTO passes and RPO fails",
         "RPO passes and RTO fails",
@@ -236,7 +236,7 @@
       "domain": "cost-optimized",
       "objective": "Design cost-optimized network architectures",
       "type": "single",
-      "prompt": "A private worker transfers S3 data through NAT in the same Region. What should the engineer check first?",
+      "prompt": "A private training worker transfers S3 datasets through NAT in the same Region. What should the engineer check first?",
       "options": [
         "An extra public load balancer listener",
         "A longer archive restoration interval",
@@ -256,7 +256,7 @@
       "domain": "secure",
       "objective": "Determine appropriate data security controls",
       "type": "single",
-      "prompt": "An auditor receives encryption evidence for stored objects but finds public reads still possible. What does the evidence show?",
+      "prompt": "An auditor receives encryption evidence for a RAG source corpus but finds public reads still possible. What does the evidence show?",
       "options": [
         "Encryption alone does not prevent public access",
         "The transport path must be private too",
@@ -277,7 +277,7 @@
       "domain": "resilient",
       "objective": "Design scalable and loosely coupled architectures",
       "type": "single",
-      "prompt": "A predictable weekly spike arrives at 09:00, and targets take six minutes to warm. What best prepares the service?",
+      "prompt": "A predictable weekly evaluation spike arrives at 09:00, and inference targets take six minutes to warm. What best prepares the service?",
       "options": [
         "Add scheduled capacity before 09:00",
         "Reduce replica count before the burst",
@@ -297,7 +297,7 @@
       "domain": "high-performing",
       "objective": "Determine high-performing data ingestion and transformation solutions",
       "type": "single",
-      "prompt": "A stream consumer needs to reread yesterday's inputs to rebuild an aggregate. What settings matter first?",
+      "prompt": "A stream consumer must reread yesterday's inference telemetry to rebuild latency aggregates. What settings matter first?",
       "options": [
         "DNS TTL and target zone preference",
         "Alert email language and subject",
@@ -338,7 +338,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "multiple",
-      "prompt": "After an optional AWS trial of an MCP tool, which two records verify intended-caller access, rejection of unsigned requests, and cleanup? Select two.",
+      "prompt": "After an optional AWS trial of an MCP retrieval tool for RAG, which two records verify intended-caller access, rejection of unsigned requests, and cleanup? Select two.",
       "options": [
         "A follow-up inventory proves owned resources absent",
         "A message confirms only that deletion was requested",
