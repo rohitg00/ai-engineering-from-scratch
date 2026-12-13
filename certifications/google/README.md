@@ -19,8 +19,8 @@ guarantee a passing result.
 | Code | Credential | Assessments | Official guide | Route |
 |---|---|---|---|---|
 | GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
+| ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 | PAA | [Professional Agentic Architect](tracks/google-paa.json) | Diagnostic (15) + 2 Full Mocks (55 each, 120 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 lessons |
-| ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 
 ## Lesson index
 

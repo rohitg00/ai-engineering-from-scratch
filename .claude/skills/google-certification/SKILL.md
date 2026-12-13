@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
 3. Administer the published assessments and remediate weak domains:
    - For `google-gai-l`: `google-gai-l-diagnostic` and `google-gai-l-mock-01` from
      `certifications/google/assessments/gai-l/`.
-   - For `google-ace`: `ace-diagnostic` and `ace-mock-01` from
+   - For `google-ace`: `google-ace-diagnostic` and `google-ace-mock-01` from
      `certifications/google/assessments/ace/`.
    - For `google-paa`: `google-paa-diagnostic`, `google-paa-mock-01`, and
      `google-paa-mock-02` from `certifications/google/assessments/google-paa/`.
