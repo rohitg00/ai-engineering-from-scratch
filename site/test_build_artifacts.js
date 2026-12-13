@@ -757,11 +757,11 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(pmle.domains.map(domain => domain.weight), [13, 16, 21, 20, 18, 13]);
   assert.equal(pmle.lessons.filter(lesson => lesson.required).length, 8);
   assert.match(pmle.lessons.at(-1).path, /87-ml-release-capstone$/);
-  const devops = certifications.tracks.find(track => track.id === 'google-devops');
-  assert.ok(devops);
-  assert.deepEqual(devops.domains.map(domain => domain.weight), [18, 30, 18, 22, 12]);
-  assert.equal(devops.lessons.filter(lesson => lesson.required).length, 7);
-  assert.match(devops.lessons.at(-1).path, /119-devops-release-capstone$/);
+  const googleDevOps = certifications.tracks.find(track => track.id === 'google-devops');
+  assert.ok(googleDevOps);
+  assert.deepEqual(googleDevOps.domains.map(domain => domain.weight), [18, 30, 18, 22, 12]);
+  assert.equal(googleDevOps.lessons.filter(lesson => lesson.required).length, 7);
+  assert.match(googleDevOps.lessons.at(-1).path, /119-devops-release-capstone$/);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
