@@ -29,6 +29,7 @@ def review_packet(packet, decision):
     findings = []
     if not decision["selected"] or packet["selected"] != decision["selected"]:
         findings.append("Design selection does not match the eligible fixture decision")
+    selected = next((option for option in decision["candidates"] if option["name"] == packet["selected"]), None)
     if len({adr["decision"] for adr in packet["adrs"] if adr["reason"] and adr["alternative"]}) < 2:
         findings.append("Provide at least two distinct ADRs with reasons and alternatives")
     if not packet["boundaries"] or any(not all(boundary.get(key) for key in
@@ -41,6 +42,8 @@ def review_packet(packet, decision):
     elif slo["good"] / slo["eligible"] * 100 < slo["target_percent"]:
         findings.append("Observed availability misses the SLO")
     recovery = packet["recovery"]
+    if selected and recovery["tested_rto_minutes"] != selected["observation"]:
+        findings.append("Tested restore time does not match the selected design's observation")
     if recovery["tested_rto_minutes"] > recovery["rto_minutes"]:
         findings.append("Restore time exceeds RTO")
     if recovery["tested_rpo_minutes"] > recovery["rpo_minutes"]:
@@ -48,7 +51,6 @@ def review_packet(packet, decision):
     if not all(recovery.get(key) for key in ("owner", "restore_evidence", "cutover_rollback")):
         findings.append("Recovery needs ownership, rehearsal evidence, and a cutover rollback")
     cost = packet["cost"]
-    selected = next((option for option in decision["candidates"] if option["name"] == packet["selected"]), None)
     if (not cost["baseline_components_usd"] or any(value < 0 for value in cost["baseline_components_usd"].values())
             or not selected or sum(cost["baseline_components_usd"].values()) != selected["monthly_usd"]
             or cost["surge_usd"] < selected["monthly_usd"] or not cost["owner"] or not cost["surge_action"]):

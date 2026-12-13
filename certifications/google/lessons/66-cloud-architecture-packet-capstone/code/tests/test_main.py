@@ -36,6 +36,12 @@ class DecisionTest(unittest.TestCase):
     def test_reference_architecture_packet_passes(self):
         self.assertEqual(review_packet(self.fixture["architecture_packet"], evaluate(self.fixture)), [])
 
+    def test_tested_restore_time_must_match_selected_design(self):
+        packet = self.fixture["architecture_packet"]
+        packet["recovery"]["tested_rto_minutes"] = 45
+        self.assertEqual(review_packet(packet, evaluate(self.fixture)),
+                         ["Tested restore time does not match the selected design's observation"])
+
     def test_rpo_failure_is_independent_of_rto(self):
         packet = copy.deepcopy(self.fixture["architecture_packet"])
         packet["recovery"]["tested_rpo_minutes"] = 16
