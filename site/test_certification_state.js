@@ -289,6 +289,12 @@ test('the lesson reader follows the shared foundation order without an exam trac
   assert.equal(context.currentLessonIndex, 0);
   assert.deepEqual(Array.from(context.flatLessons, entry => entry.path), program.plannedLessons);
   assert.ok(context.addBottomNav('').includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(second) + '"'));
+  context.requestedTrackId = 'aws-aip';
+  context.flatLessons = [];
+  context.initializeLessonData();
+  assert.equal(context.certificationFoundation, null);
+  assert.equal(context.certificationTrack.id, 'aws-aip');
+  assert.ok(context.addBottomNav('').includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(second) + '&track=aws-aip"'));
 });
 
 test('the AWS catalog exposes shared foundations alongside published routes', () => {

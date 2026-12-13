@@ -1,0 +1,78 @@
+{
+  "lesson": "35-genai-evaluation-systems",
+  "title": "Build Evaluation Systems for Foundation Model Outputs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which method scores meaning at scale but needs calibration against people?",
+      "options": [
+        "Exact match",
+        "Token counts per answer",
+        "BLEU only",
+        "LLM-as-a-judge"
+      ],
+      "correct": 3,
+      "explanation": "A judge model captures meaning but can carry biases, so compare it with human labels."
+    },
+    {
+      "stage": "check",
+      "question": "Which Bedrock RAG metric checks whether retrieved texts cover the ground truth?",
+      "options": [
+        "Context coverage",
+        "Logical coherence",
+        "Harmfulness",
+        "Citation precision"
+      ],
+      "correct": 0,
+      "explanation": "Context coverage measures how much of the ground truth the retrieved texts contain."
+    },
+    {
+      "stage": "check",
+      "question": "Why use per-metric thresholds instead of one blended score?",
+      "options": [
+        "Blended scores are not allowed",
+        "A gain in one metric can hide a drop in another",
+        "It is cheaper",
+        "Judges can only output one metric for each of the answers"
+      ],
+      "correct": 1,
+      "explanation": "Separate gates stop a helpfulness gain from masking a faithfulness or safety regression."
+    },
+    {
+      "stage": "check",
+      "question": "Can Bedrock Evaluations score a model hosted outside Bedrock?",
+      "options": [
+        "Only with Provisioned Throughput on the judge model",
+        "No, never",
+        "Yes, by bringing your own inference responses",
+        "Only for embeddings"
+      ],
+      "correct": 2,
+      "explanation": "Bring-your-own-response datasets let jobs score outputs from any model or RAG system."
+    },
+    {
+      "stage": "post",
+      "question": "Prompt authors keep tuning against the whole dataset. What protects the evaluation?",
+      "options": [
+        "More common cases",
+        "Lower thresholds",
+        "A bigger judge model for each run",
+        "A holdout portion they do not see"
+      ],
+      "correct": 3,
+      "explanation": "A holdout shows whether gains generalize rather than overfit."
+    },
+    {
+      "stage": "post",
+      "question": "A production failure was fixed. What should happen to the dataset?",
+      "options": [
+        "Add the failing case",
+        "Reset the version",
+        "Delete safety cases",
+        "Remove edge cases from the set"
+      ],
+      "correct": 0,
+      "explanation": "Adding fixed failures keeps them from returning unnoticed."
+    }
+  ]
+}

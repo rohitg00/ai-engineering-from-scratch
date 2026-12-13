@@ -1,0 +1,56 @@
+{
+  "approved_regions": [
+    "eu-west-1",
+    "eu-central-1"
+  ],
+  "macie_scans_sources": true,
+  "stores": [
+    {
+      "name": "source-bucket",
+      "classification": "confidential",
+      "kms_key": "customer-managed",
+      "readers": [
+        "ingest-role"
+      ],
+      "may_contain_pii": true,
+      "pii_handling": "redact-before-store",
+      "retention_days": 2555,
+      "region": "eu-west-1"
+    },
+    {
+      "name": "vector-index",
+      "classification": "confidential",
+      "derived_from": "source-bucket",
+      "kms_key": "customer-managed",
+      "readers": [
+        "retrieval-role"
+      ],
+      "retention_days": 2555,
+      "region": "eu-west-1"
+    },
+    {
+      "name": "agent-memory",
+      "classification": "pii",
+      "kms_key": "customer-managed",
+      "readers": [
+        "agent-role"
+      ],
+      "may_contain_pii": true,
+      "pii_handling": "guardrail-mask",
+      "retention_days": 30,
+      "region": "eu-west-1"
+    },
+    {
+      "name": "invocation-logs",
+      "classification": "pii",
+      "kms_key": "customer-managed",
+      "readers": [
+        "security-audit"
+      ],
+      "may_contain_pii": true,
+      "pii_handling": "restricted",
+      "retention_days": 90,
+      "region": "eu-west-1"
+    }
+  ]
+}

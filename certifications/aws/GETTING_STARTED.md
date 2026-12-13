@@ -20,6 +20,9 @@
    `skills/aws-certification/SKILL.md` and start the AWS core. My target exam
    is [name and code].” Claude Code discovers the mirrored skill automatically.
 
-For an exam without a published route, use its official guide to map your next
-study topics. This independent curriculum is not affiliated with, endorsed
-by, sponsored by, or authorized by AWS; it does not issue AWS credentials.
+For AIP-C01, follow the [published route](README.md#published-routes): take the
+diagnostic, complete the shared core and lessons 10–39 in order, and use the two
+full mocks to find weak domains. For other exams without a published route, use
+the official guide and the shared foundations. This independent curriculum is
+not affiliated with, endorsed by, sponsored by, or authorized by AWS; it does
+not issue AWS credentials.

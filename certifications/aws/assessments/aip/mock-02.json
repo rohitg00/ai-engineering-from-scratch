@@ -1,0 +1,1554 @@
+{
+  "id": "aws-aip-mock-02",
+  "version": 1,
+  "track": "aws-aip",
+  "kind": "mock",
+  "answerOrder": "balanced-shuffle",
+  "title": "Generative AI Developer - Professional Full Mock 2",
+  "timeLimitMinutes": 180,
+  "questions": [
+    {
+      "id": "aip-mock-02-001",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.1: Analyze requirements and design GenAI solutions",
+      "type": "single",
+      "prompt": "A retailer wants product Q&A from its catalog, with answers updated within an hour of catalog changes and a monthly budget cap. Which requirement most directly rules out fine-tuning as the main approach?",
+      "options": [
+        "Answers must reflect changes within an hour",
+        "The app must run in one AWS Region",
+        "Answers must be available in both English and Spanish",
+        "The app must stream its responses"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Hourly freshness favors retrieval, because retraining on every change is slow and costly. Language, Region, and streaming do not rule out fine-tuning.",
+      "references": [
+        "certifications/aws/lessons/11-genai-solution-design",
+        "certifications/aws/lessons/14-custom-model-lifecycle",
+        "certifications/aws/lessons/38-aip-scenario-strategy-and-review"
+      ]
+    },
+    {
+      "id": "aip-mock-02-002",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.1: Analyze requirements and design GenAI solutions",
+      "type": "single",
+      "prompt": "A proof of concept shows ten impressive answers in a demo. What is missing before it counts as evidence?",
+      "options": [
+        "A recorded video of the demo session",
+        "A larger model and a longer, more detailed system prompt",
+        "A fixed test set, a baseline, and a pass threshold",
+        "Approval from the model provider"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Evidence needs repeatable measurement against a baseline and a bar decided in advance. Hand-picked demos cannot show improvement. Review Design a GenAI Solution from Requirements to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/11-genai-solution-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-003",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.1: Analyze requirements and design GenAI solutions",
+      "type": "single",
+      "prompt": "Several teams build GenAI apps and keep repeating the same guardrail, logging, and retry code. What does Task 1.1 suggest?",
+      "options": [
+        "Standardized reusable components across deployments",
+        "Letting every team choose its own patterns and libraries",
+        "Using one prompt for every application",
+        "Moving all teams into one AWS account"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Standardized components, guided by the Well-Architected Framework, give consistent implementations. Freedom per team or one prompt for all does not.",
+      "references": [
+        "certifications/aws/lessons/11-genai-solution-design",
+        "certifications/aws/lessons/10-aip-exam-blueprint-and-route"
+      ]
+    },
+    {
+      "id": "aip-mock-02-004",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "single",
+      "prompt": "A team chooses a model using only a public leaderboard. What should it do before production?",
+      "options": [
+        "Evaluate candidates on its own task dataset",
+        "Pick the top leaderboard model directly",
+        "Choose the model with the longest context window available",
+        "Use the newest model available"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Public rankings measure other tasks. Your own data, quality bar, latency, and cost decide fitness. Review Route and Switch Foundation Models Without Redeploying to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "aip-mock-02-005",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "single",
+      "prompt": "An application invokes a model in one Region where capacity is limited, and Amazon Bedrock offers a compatible cross-Region inference profile for that model. Traffic must survive capacity spikes. Which option fits?",
+      "options": [
+        "Use a cross-Region inference profile for that model",
+        "Disable retries during peaks",
+        "Raise client timeouts to five minutes",
+        "Deploy copies of the model in every Region yourself by hand"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cross-Region inference routes requests to other Regions in the profile when capacity is limited. Longer timeouts or no retries do not add capacity.",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience"
+      ]
+    },
+    {
+      "id": "aip-mock-02-006",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "single",
+      "prompt": "Every model path is unavailable during an outage. What is the best user-facing behavior?",
+      "options": [
+        "Retrying the same call until the client finally times out",
+        "A stale cached answer shown as current",
+        "An empty response with HTTP 200",
+        "An honest degraded response that explains the limit"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Graceful degradation tells users what is unavailable. Stale answers presented as current mislead them, and silent failures hide the problem.",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience"
+      ]
+    },
+    {
+      "id": "aip-mock-02-007",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "single",
+      "prompt": "Why use exponential backoff with jitter on throttled requests?",
+      "options": [
+        "To spread retries and avoid synchronized bursts",
+        "To skip the guardrail on retries",
+        "To encrypt the retried request body with a fresh key",
+        "To raise the account token quota"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Jitter randomizes retry timing so clients do not retry in lockstep. It does not change quotas, encryption, or guardrails. Review Build Resilient FM Calls Across Regions to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience",
+        "certifications/aws/lessons/24-fm-api-integration-patterns"
+      ]
+    },
+    {
+      "id": "aip-mock-02-008",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "single",
+      "prompt": "Why does serving several domain variants with LoRA adapters cost less than full fine-tuned copies?",
+      "options": [
+        "Adapters shrink the tokenizer vocabulary",
+        "Adapters remove the need for GPUs",
+        "Adapters cache every response",
+        "Small adapters share one base model"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "LoRA trains small low-rank weights on top of a shared base model, so variants reuse the same base. The other statements are false.",
+      "references": [
+        "certifications/aws/lessons/14-custom-model-lifecycle"
+      ]
+    },
+    {
+      "id": "aip-mock-02-009",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.2: Select and configure FMs",
+      "type": "multiple",
+      "prompt": "Which TWO steps belong in a pipeline before promoting a new custom model version?",
+      "options": [
+        "Evaluate it against the production baseline",
+        "Register it with lineage and approval status",
+        "Skip evaluation when training loss improves",
+        "Turn off alarms during the rollout",
+        "Delete the previous version from the registry"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Baseline comparison and a registered, approved version make promotion safe and reversible. Deleting the last version or muting alarms removes the safety net.",
+      "references": [
+        "certifications/aws/lessons/14-custom-model-lifecycle"
+      ]
+    },
+    {
+      "id": "aip-mock-02-010",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.3: Implement data validation and processing pipelines for FM consumption",
+      "type": "single",
+      "prompt": "Which service runs DQDL data quality rules against catalog tables in batch pipelines?",
+      "options": [
+        "Amazon Translate",
+        "Amazon Polly",
+        "AWS Shield Advanced rules",
+        "AWS Glue Data Quality"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Glue Data Quality evaluates rules written in Data Quality Definition Language. The others do not validate datasets. Review Validate and Prepare Data for FM Consumption to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-011",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.3: Implement data validation and processing pipelines for FM consumption",
+      "type": "single",
+      "prompt": "Customer notes contain inconsistent product names. Which step improves answer quality before the notes reach the model?",
+      "options": [
+        "Send notes as images instead of text",
+        "Extract and normalize entities with Amazon Comprehend or Lambda",
+        "Raise the model temperature",
+        "Remove all metadata from the notes so the model sees only raw text"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Normalizing entities makes inputs consistent, which improves retrieval and answers. Temperature and image conversion do not clean data. Review Validate and Prepare Data for FM Consumption to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-012",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.3: Implement data validation and processing pipelines for FM consumption",
+      "type": "single",
+      "prompt": "Images and scanned forms must be processed together with text for a claims assistant. Which approach fits?",
+      "options": [
+        "A multimodal Bedrock model or a pipeline that extracts content first",
+        "A text-only model given file paths",
+        "Storing the raw images in a vector index without any processing step",
+        "A word filter applied to image files"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Multimodal models or extraction steps make image content usable. A text model cannot read file paths, and filters do not process images.",
+      "references": [
+        "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-013",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.4: Design and implement vector store solutions",
+      "type": "single",
+      "prompt": "A Knowledge Base needs the lowest operational overhead for parsing, chunking, embedding, and syncing S3 documents. What should the team use?",
+      "options": [
+        "A custom Lambda pipeline writing chunks to OpenSearch",
+        "A nightly EMR job that builds embeddings",
+        "Hand-built scripts on an EC2 instance",
+        "Bedrock Knowledge Bases with a managed vector store"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Knowledge Bases manage ingestion and retrieval end to end. Custom pipelines add code and operations work. Review Design and Maintain a Vector Store for Retrieval to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-014",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.4: Design and implement vector store solutions",
+      "type": "single",
+      "prompt": "Documents include an effective date. Answers must prefer the newest policy. What should the team add?",
+      "options": [
+        "A higher top_k value",
+        "A date metadata attribute used in filtering or ranking",
+        "A larger embedding model",
+        "A longer chunk overlap so newer text appears more often"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Metadata such as effective date lets retrieval filter or rank by recency. Model size and top_k do not encode dates.",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-015",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.4: Design and implement vector store solutions",
+      "type": "single",
+      "prompt": "A company wants agents to answer from an internal wiki without copying its content into any other store. Which approach fits?",
+      "options": [
+        "A public S3 bucket export of the wiki",
+        "A Knowledge Base connector that syncs the wiki",
+        "A retrieval tool that queries the wiki API in place",
+        "Fine-tuning a model on a full export of the whole wiki"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only a retrieval tool that queries the wiki API in place avoids a copy. A Knowledge Base connector syncs content into a vector store, a public export exposes data, and fine-tuning bakes in stale content.",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design",
+        "certifications/aws/lessons/18-query-handling-and-retrieval-access"
+      ]
+    },
+    {
+      "id": "aip-mock-02-016",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.4: Design and implement vector store solutions",
+      "type": "single",
+      "prompt": "A vector index serves several unrelated domains with different access rules. Which design improves precision and isolation?",
+      "options": [
+        "One shared index with no metadata at all for any domain",
+        "Bigger chunks for every domain",
+        "Random sharding across domains",
+        "Separate indexes or strict metadata filters per domain"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Multi-index designs or strict filters keep domains apart for relevance and access. One unfiltered index mixes them. Review Design and Maintain a Vector Store for Retrieval to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-017",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.5: Design retrieval mechanisms for FM augmentation",
+      "type": "single",
+      "prompt": "Which Amazon Titan Text Embeddings V2 output dimensions can be configured?",
+      "options": [
+        "64, 128, or 256",
+        "256, 512, or 1,024",
+        "2,048 only",
+        "128, 384, 768, or 1,536"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Titan Text Embeddings V2 supports 256, 512, and 1,024 dimensions. Smaller dimensions reduce storage and latency at some cost to accuracy.",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-mock-02-018",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.5: Design retrieval mechanisms for FM augmentation",
+      "type": "single",
+      "prompt": "Which metric should decide between two chunking strategies?",
+      "options": [
+        "The number of chunks produced per document",
+        "Hit rate or recall on labeled queries",
+        "Index size alone",
+        "Ingestion speed alone"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Retrieval quality on labeled queries shows which strategy finds the right passages. Counts and speed do not measure relevance. Review Tune Chunking, Embeddings, and Hybrid Search to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-mock-02-019",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.5: Design retrieval mechanisms for FM augmentation",
+      "type": "single",
+      "prompt": "A retrieval step returns relevant passages in a poor order, and the model uses the wrong one. Which change helps?",
+      "options": [
+        "Raise generation temperature",
+        "Add a reranker model after retrieval",
+        "Remove chunk metadata",
+        "Switch the index storage to S3 Glacier"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A reranker reorders candidates by relevance before generation. Temperature and storage class do not fix ordering. Review Tune Chunking, Embeddings, and Hybrid Search to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search",
+        "certifications/aws/lessons/34-retrieval-and-pipeline-performance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-020",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.5: Design retrieval mechanisms for FM augmentation",
+      "type": "single",
+      "prompt": "Follow-up questions such as 'what about for contractors?' retrieve poor results. What should the system do?",
+      "options": [
+        "Use a larger output limit so the model can explain its answer",
+        "Raise top_k to 100",
+        "Ignore the history",
+        "Rewrite the query with conversation context before retrieval"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Query rewriting adds missing context from earlier turns so retrieval sees a complete question. More results or ignoring history does not help.",
+      "references": [
+        "certifications/aws/lessons/18-query-handling-and-retrieval-access"
+      ]
+    },
+    {
+      "id": "aip-mock-02-021",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.6: Implement prompt engineering strategies and governance for FM interactions",
+      "type": "single",
+      "prompt": "Why should production point at a numbered Prompt Management version instead of the working draft?",
+      "options": [
+        "Drafts cost more tokens per call",
+        "Drafts cannot contain variables or inference settings",
+        "Versions skip guardrail checks",
+        "Draft edits would change production at once"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Versions are immutable, so edits to the draft do not reach production until a new version is promoted. The other statements are false.",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-022",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.6: Implement prompt engineering strategies and governance for FM interactions",
+      "type": "single",
+      "prompt": "A prompt must keep responses in a strict JSON format and a defined role. Where should those instructions live?",
+      "options": [
+        "In the model ID string",
+        "In the CloudWatch log group name for the application",
+        "In a managed prompt template with an output schema",
+        "In the UI CSS that renders answers"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Templates with role definitions and output format specifications control behavior consistently. CSS, IDs, and log names do not instruct the model.",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-023",
+      "domain": "fm-integration-data-compliance",
+      "objective": "Task 1.6: Implement prompt engineering strategies and governance for FM interactions",
+      "type": "single",
+      "prompt": "A clarification step must pause when a user's request is ambiguous and resume after they reply. Which service suits this workflow?",
+      "options": [
+        "Amazon S3 Glacier vaults",
+        "Amazon Lightsail",
+        "AWS Step Functions",
+        "AWS Artifact"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Step Functions models multi-step workflows with waits and branches, including clarification loops. The others are not workflow engines. Review Govern Prompts as Versioned, Tested Assets to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance",
+        "certifications/aws/lessons/21-safeguarded-agent-workflows"
+      ]
+    },
+    {
+      "id": "aip-mock-02-024",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "When is a second agent justified in a Strands application?",
+      "options": [
+        "Always, for safety reasons",
+        "Whenever you add any new tool",
+        "When a role needs its own prompt, tools, or context",
+        "Whenever latency is low enough to afford another model call"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Extra agents pay off when roles need isolation. Each added agent increases cost, latency, and coordination failures. Review Build Agents with Strands and Route with Agent Squad to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+      ]
+    },
+    {
+      "id": "aip-mock-02-025",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "Which Strands multi-agent pattern runs agents in a fixed sequence that your code defines?",
+      "options": [
+        "Agents as tools",
+        "Single agent loop",
+        "Workflow",
+        "Swarm"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A workflow defines the order of steps explicitly. A swarm lets agents hand off to one another, and agents as tools are called by an orchestrator.",
+      "references": [
+        "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+      ]
+    },
+    {
+      "id": "aip-mock-02-026",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "An agent action must be retried safely without refunding a customer twice. What should the refund tool use?",
+      "options": [
+        "An idempotency key per refund request",
+        "A random delay before each refund call is sent",
+        "A higher iteration cap",
+        "A longer tool description"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An idempotency key lets the tool detect repeats and return the first result. Iteration caps and delays do not prevent double execution.",
+      "references": [
+        "certifications/aws/lessons/21-safeguarded-agent-workflows"
+      ]
+    },
+    {
+      "id": "aip-mock-02-027",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "Which IAM feature caps the identity-based permissions an agent's tool role can receive, even if a broader identity policy is attached?",
+      "options": [
+        "A resource tag",
+        "A permissions boundary",
+        "An S3 bucket lifecycle rule",
+        "A CloudWatch alarm"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A permissions boundary caps what identity-based policies can grant the role. A resource-based policy that names the role ARN is still limited by the boundary; only a grant made directly to a role-session principal is not, and explicit denies always apply. Tags, alarms, and lifecycle rules do not limit IAM permissions. Review Bound Agent Loops with Stops, Limits, and Human Review to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/21-safeguarded-agent-workflows",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "aip-mock-02-028",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "Why should an MCP tool derive the customer ID from the caller's identity instead of a model argument?",
+      "options": [
+        "The model can be steered to send any argument",
+        "Identity lookups are always faster than reading the arguments",
+        "Arguments make the schema too long",
+        "MCP does not support string arguments"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Model-supplied arguments can be manipulated by injected content, so identity must come from authentication. The other reasons are false. Review Host MCP Tools on Lambda and Amazon ECS to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-029",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "multiple",
+      "prompt": "Which TWO workloads fit MCP servers on ECS better than on Lambda?",
+      "options": [
+        "A stateless 1-second database lookup by customer ID",
+        "A server that runs a 45-minute job per call",
+        "A single-use webhook that returns at once",
+        "A server that keeps a warm in-memory cache",
+        "A stateless function that formats one date"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Calls that run past the 30-minute Lambda timeout and servers that keep a warm in-memory cache need persistent containers. Short stateless calls fit Lambda. Review Host MCP Tools on Lambda and Amazon ECS to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-030",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "How does AgentCore Gateway authenticate outbound calls to a Lambda target?",
+      "options": [
+        "With the end user's password",
+        "With the gateway's IAM service role",
+        "With no authorization at all",
+        "With a static API key in the prompt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gateway calls Lambda targets using its service role. Keys in prompts and user passwords are unsafe, and unauthenticated calls are not allowed.",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory"
+      ]
+    },
+    {
+      "id": "aip-mock-02-031",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "Which AgentCore Memory strategy extracts user preferences from conversations into long-term memory?",
+      "options": [
+        "SEMANTIC",
+        "EPISODIC",
+        "USER_PREFERENCE",
+        "SUMMARIZATION"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The user preference strategy captures preferences. Semantic extracts facts, summarization writes session summaries, and episodic records experiences. Review Run Agents on AgentCore Runtime, Gateway, and Memory to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory"
+      ]
+    },
+    {
+      "id": "aip-mock-02-032",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "single",
+      "prompt": "What is the maximum lifetime of an AgentCore Runtime session microVM?",
+      "options": [
+        "30 days",
+        "8 hours",
+        "1 hour",
+        "15 minutes"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A Runtime session can run up to 8 hours, and ends earlier after the idle timeout. The other values are not the limit.",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory"
+      ]
+    },
+    {
+      "id": "aip-mock-02-033",
+      "domain": "implementation-integration",
+      "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
+      "type": "multiple",
+      "prompt": "Which TWO capabilities does Amazon Bedrock AgentCore provide as managed services?",
+      "options": [
+        "A managed email service for agent alerts",
+        "Runtime for hosting agents in isolated sessions",
+        "Gateway for turning APIs into agent tools",
+        "A content delivery network for agents",
+        "A relational database engine built for agent state"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "AgentCore includes Runtime, Gateway, Memory, Identity, Observability, and built-in tools. It does not provide a database engine or CDN. Review Run Agents on AgentCore Runtime, Gateway, and Memory to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
+        "certifications/aws/lessons/39-agentcore-agent-capstone"
+      ]
+    },
+    {
+      "id": "aip-mock-02-034",
+      "domain": "implementation-integration",
+      "objective": "Task 2.2: Implement model deployment strategies",
+      "type": "single",
+      "prompt": "Traffic is steady at night and spiky by day for a non-urgent tagging workload. Which tier suits the non-urgent part at lower cost?",
+      "options": [
+        "Provisioned Throughput",
+        "Flex",
+        "Reserved with a long term",
+        "Priority"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Flex is designed for non-time-critical work at a lower price. Priority and reserved capacity cost more. Review Choose Model Deployment and Capacity Options to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity"
+      ]
+    },
+    {
+      "id": "aip-mock-02-035",
+      "domain": "implementation-integration",
+      "objective": "Task 2.2: Implement model deployment strategies",
+      "type": "single",
+      "prompt": "A smaller model passes evaluation for a workload now served by a larger model. What should happen before switching?",
+      "options": [
+        "Increase the chunk size",
+        "Enable Priority tier for both",
+        "Delete the larger model's configuration and its old test results",
+        "Evaluate it on the same test set and compare costs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A fair switch compares quality on the same set and confirms the savings. The other steps do not validate the change.",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity",
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+      ]
+    },
+    {
+      "id": "aip-mock-02-036",
+      "domain": "implementation-integration",
+      "objective": "Task 2.2: Implement model deployment strategies",
+      "type": "single",
+      "prompt": "Which option reserves model units, with or without a commitment term, to give dedicated throughput?",
+      "options": [
+        "Batch inference",
+        "Provisioned Throughput",
+        "Flex tier",
+        "On-demand Standard tier"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Provisioned Throughput reserves model units for consistent throughput. On-demand, Batch, and Flex are pay per use. Review Choose Model Deployment and Capacity Options to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity"
+      ]
+    },
+    {
+      "id": "aip-mock-02-037",
+      "domain": "implementation-integration",
+      "objective": "Task 2.3: Design and implement enterprise integration architectures",
+      "type": "single",
+      "prompt": "A GenAI service in a private subnet must call Bedrock without a NAT gateway. What is required?",
+      "options": [
+        "An interface VPC endpoint for the Bedrock runtime",
+        "A CloudFront distribution",
+        "An internet gateway route",
+        "A public IP address on each instance in the subnet"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An interface endpoint gives private access to the Bedrock runtime API. The other options use the internet path. Review Connect GenAI Services to Enterprise Systems to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture"
+      ]
+    },
+    {
+      "id": "aip-mock-02-038",
+      "domain": "implementation-integration",
+      "objective": "Task 2.3: Design and implement enterprise integration architectures",
+      "type": "single",
+      "prompt": "A CI/CD pipeline deploys new prompts and models. What stage makes it GenAI-ready?",
+      "options": [
+        "A deploy step that only runs on weekends when traffic is low",
+        "A stage that skips approvals for prompts",
+        "An evaluation stage on quality and safety before release",
+        "A stage with no tests"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Automated evaluation gates catch quality and safety regressions before release. Skipping checks removes protection. Review Connect GenAI Services to Enterprise Systems to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture",
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-039",
+      "domain": "implementation-integration",
+      "objective": "Task 2.3: Design and implement enterprise integration architectures",
+      "type": "single",
+      "prompt": "A mobile app should call a GenAI backend securely. Which pattern fits?",
+      "options": [
+        "Direct Bedrock calls with long-term access keys embedded in the app",
+        "SSH from the app to a worker",
+        "An authenticated API Gateway endpoint in front of the backend",
+        "A public S3 bucket used as a queue"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "API Gateway with authentication keeps credentials on the server and controls access. Embedded keys leak and other paths are unsafe.",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "aip-mock-02-040",
+      "domain": "implementation-integration",
+      "objective": "Task 2.4: Implement FM API integrations",
+      "type": "single",
+      "prompt": "A user-facing job takes 90 seconds, longer than the API client timeout. What pattern fits?",
+      "options": [
+        "Lower maxTokens to 10",
+        "A much longer synchronous timeout configured on the client",
+        "Asynchronous processing with a queue and status callback",
+        "Batch inference with daily results"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Async processing returns quickly and delivers the result later. Long sync timeouts are fragile, batch is too slow, and tiny outputs break the task.",
+      "references": [
+        "certifications/aws/lessons/24-fm-api-integration-patterns"
+      ]
+    },
+    {
+      "id": "aip-mock-02-041",
+      "domain": "implementation-integration",
+      "objective": "Task 2.4: Implement FM API integrations",
+      "type": "single",
+      "prompt": "Which API offers one request format across many Bedrock models, so switching models needs minimal code changes?",
+      "options": [
+        "The CloudWatch PutMetricData API",
+        "The S3 PutObject API",
+        "The Converse API",
+        "InvokeModel with model-specific bodies"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Converse uses one message format across supported models. InvokeModel bodies differ by provider. Review Integrate Foundation Model APIs: Sync, Streaming, and Async to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/24-fm-api-integration-patterns",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "aip-mock-02-042",
+      "domain": "implementation-integration",
+      "objective": "Task 2.5: Implement application integration patterns and development tools",
+      "type": "single",
+      "prompt": "Which AWS tool helps developers write and review GenAI integration code in the IDE?",
+      "options": [
+        "AWS Budgets",
+        "Amazon Q Developer",
+        "AWS Artifact",
+        "Amazon Route 53 Resolver"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Amazon Q Developer assists with code generation and review. The others manage documents, cost, or DNS. Review Connect GenAI Services to Enterprise Systems to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture"
+      ]
+    },
+    {
+      "id": "aip-mock-02-043",
+      "domain": "implementation-integration",
+      "objective": "Task 2.5: Implement application integration patterns and development tools",
+      "type": "single",
+      "prompt": "A front-end team wants to host a web UI for a GenAI app with minimal infrastructure work. Which service fits?",
+      "options": [
+        "AWS Snowball",
+        "AWS Amplify Hosting",
+        "Amazon EMR",
+        "Amazon Redshift Serverless"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Amplify Hosting deploys web front ends with CI/CD built in. EMR, Snowball, and Redshift are for data processing and transfer.",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture"
+      ]
+    },
+    {
+      "id": "aip-mock-02-044",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.1: Implement input and output safety controls",
+      "type": "multiple",
+      "prompt": "Which TWO Guardrails policies help with harmful or abusive content?",
+      "options": [
+        "Word filters for specific banned terms",
+        "Prompt caching for repeated prompts",
+        "Model invocation logging to Amazon S3",
+        "Content filters for categories such as hate and violence",
+        "Contextual grounding checks for the citations"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Content filters score harmful categories and word filters block specific terms. Grounding checks support, and caching is unrelated. Review Configure Amazon Bedrock Guardrails to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-mock-02-045",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.1: Implement input and output safety controls",
+      "type": "single",
+      "prompt": "Why are guardrails useful even with a well-written system prompt?",
+      "options": [
+        "They lower the model temperature for each and every request",
+        "They encrypt the prompt",
+        "They make the model larger",
+        "They run outside the model on inputs and outputs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Guardrails are independent checks the model cannot ignore. Prompts are instructions the model may not follow. Review Configure Amazon Bedrock Guardrails to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-mock-02-046",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.1: Implement input and output safety controls",
+      "type": "single",
+      "prompt": "A guardrail is updated. How should production adopt the change?",
+      "options": [
+        "Edit the working draft that production uses and save it in place",
+        "Create a new guardrail version and point production at it",
+        "Change the IAM policy instead",
+        "Remove the guardrail during the update"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Versioned guardrails make changes explicit and reversible. Editing drafts in production or removing protection is risky. Review Configure Amazon Bedrock Guardrails to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-mock-02-047",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.1: Implement input and output safety controls",
+      "type": "single",
+      "prompt": "Which attack hides instructions inside a document that the model later retrieves?",
+      "options": [
+        "Request throttling",
+        "Indirect prompt injection",
+        "Model drift over time",
+        "Cross-Region data residency"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Indirect injection arrives through content rather than the user's message. Drift, throttling, and residency are other issues. Review Defend Against Prompt Injection and Validate Outputs to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/28-prompt-injection-and-output-validation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-048",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.1: Implement input and output safety controls",
+      "type": "single",
+      "prompt": "An agent acting for one user can call an account tool. Which control best limits damage from injection?",
+      "options": [
+        "A higher temperature",
+        "Least-privilege tools scoped to the caller",
+        "More chunk overlap",
+        "A longer system prompt with stronger warnings"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Least-privilege tools bound what a manipulated agent can do. Prompt warnings can be bypassed. Review Defend Against Prompt Injection and Validate Outputs to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/28-prompt-injection-and-output-validation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-049",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.2: Implement data security and privacy controls",
+      "type": "multiple",
+      "prompt": "Which TWO controls protect a vector store built from sensitive documents?",
+      "options": [
+        "Narrow IAM access for readers",
+        "A higher chunk overlap for the index",
+        "A denied topic in the guardrail",
+        "Public access for easier debugging",
+        "Encryption with an appropriate KMS key"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "Encryption and narrow access protect stored vectors. Public access exposes them, and denied topics do not control storage. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy"
+      ]
+    },
+    {
+      "id": "aip-mock-02-050",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.2: Implement data security and privacy controls",
+      "type": "single",
+      "prompt": "Bedrock model invocation logs could contain customer data. What should the team configure?",
+      "options": [
+        "Logs stored in the system prompt",
+        "Disabled logging in every account so no customer data is ever kept",
+        "Encrypted log destinations with restricted access and retention",
+        "Public log buckets for transparency"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Logs are data stores that need encryption, access control, and retention. Disabling all logs removes audit evidence. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy",
+        "certifications/aws/lessons/31-genai-monitoring-and-observability"
+      ]
+    },
+    {
+      "id": "aip-mock-02-051",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.2: Implement data security and privacy controls",
+      "type": "single",
+      "prompt": "A workload must process data only in approved Regions. Which control enforces this across accounts?",
+      "options": [
+        "A note in the README asking teams to stay in Region",
+        "A larger model",
+        "A word filter",
+        "Service control policies that deny other Regions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "SCPs in AWS Organizations can deny actions outside approved Regions. Documentation and model settings do not enforce location. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "aip-mock-02-052",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.2: Implement data security and privacy controls",
+      "type": "single",
+      "prompt": "Does Amazon Bedrock use customer prompts and completions to train the base models?",
+      "options": [
+        "No, Bedrock does not use them to train base models",
+        "Yes, but only for the custom fine-tuned models that you create",
+        "Only when logging is enabled",
+        "Yes, unless the customer opts out"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bedrock does not use prompts and completions to train AWS or third-party base models. Logging is separate and customer-controlled. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "aip-mock-02-053",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.3: Implement AI governance and compliance mechanisms",
+      "type": "single",
+      "prompt": "Which service continuously checks that resources such as log buckets stay encrypted and compliant?",
+      "options": [
+        "AWS Config",
+        "Amazon Polly",
+        "AWS Amplify",
+        "Amazon Translate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "AWS Config rules evaluate resource configurations against desired settings. The other services do not check compliance. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-054",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.3: Implement AI governance and compliance mechanisms",
+      "type": "single",
+      "prompt": "Which document describes intended uses, limitations, and responsible AI design choices for an AWS AI service?",
+      "options": [
+        "An S3 inventory",
+        "A Cost Explorer monthly report",
+        "A VPC flow log",
+        "An AWS AI Service Card"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AI Service Cards document intended use, limitations, and responsible AI practices for AWS services. The others are operational records. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-055",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.3: Implement AI governance and compliance mechanisms",
+      "type": "multiple",
+      "prompt": "Which TWO items belong in a GenAI release record for governance?",
+      "options": [
+        "An accountable approver and date",
+        "A screenshot of the console theme",
+        "Model, prompt, and guardrail versions",
+        "The color scheme of the chat widget",
+        "The team's favorite model rankings"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Versions and an accountable approval make a release traceable. Preferences and screenshots are not governance evidence. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-056",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.4: Implement responsible AI principles",
+      "type": "single",
+      "prompt": "A loan assistant declines an applicant. Which responsible AI practice gives the applicant a path forward?",
+      "options": [
+        "Disabling request logs",
+        "An explanation and an appeal process to a human",
+        "Hiding the decision rationale",
+        "Removing citations from answers to keep the decision short"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Explanations and human appeal support fairness and accountability. Hiding reasons or evidence works against them. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-057",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.4: Implement responsible AI principles",
+      "type": "single",
+      "prompt": "How should a team check an assistant for unequal treatment across customer groups?",
+      "options": [
+        "Measure outcomes by group on a labeled evaluation set",
+        "Count tokens per answer",
+        "Check the average latency for each AWS Region over a week",
+        "Ask the model whether it is fair"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fairness needs measured outcomes by group. Self-report and operational metrics do not show bias. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai",
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-058",
+      "domain": "ai-safety-security-governance",
+      "objective": "Task 3.4: Implement responsible AI principles",
+      "type": "single",
+      "prompt": "Which practice supports transparency when users read AI-generated summaries?",
+      "options": [
+        "Remove source links to save space in each summary card",
+        "Label AI output and link to the sources used",
+        "Turn off user feedback",
+        "Hide the fact that AI wrote it"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Labeling AI output and showing sources lets users judge and verify it. Hiding information reduces trust. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-059",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.1: Implement cost optimization and resource efficiency strategies",
+      "type": "single",
+      "prompt": "How long does a Bedrock prompt cache entry typically last between hits?",
+      "options": [
+        "Until you delete it or the model changes",
+        "Thirty days",
+        "One full day",
+        "About five minutes, reset on each hit"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cached prefixes commonly expire after about five minutes without a hit, and each hit resets the timer. Check model-specific limits.",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization"
+      ]
+    },
+    {
+      "id": "aip-mock-02-060",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.1: Implement cost optimization and resource efficiency strategies",
+      "type": "multiple",
+      "prompt": "Many users ask the same questions about unchanged policies. Which TWO changes cut cost?",
+      "options": [
+        "Moving all traffic to the Priority tier for speed",
+        "Sending full history on every turn",
+        "Raising maxTokens on every request",
+        "An answer cache invalidated when sources change",
+        "Routing simple questions to a cheaper model"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "Caching repeated answers and routing simple work to cheaper models cut tokens and price. Full history and Priority tier raise cost.",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization",
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+      ]
+    },
+    {
+      "id": "aip-mock-02-061",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.1: Implement cost optimization and resource efficiency strategies",
+      "type": "single",
+      "prompt": "Long chats resend 30 turns of history on every request. What lowers cost while keeping context?",
+      "options": [
+        "Switch all traffic to Provisioned Throughput units",
+        "Send all turns plus every tool",
+        "Summarize older turns and keep recent ones",
+        "Raise maxTokens on each call"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Summarizing older history shrinks input tokens while preserving key context. The other options do not reduce input. Review Optimize Token Use and Cost to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization"
+      ]
+    },
+    {
+      "id": "aip-mock-02-062",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.2: Optimize application performance",
+      "type": "single",
+      "prompt": "Which statistic should a latency SLO use to reflect user complaints about slow answers?",
+      "options": [
+        "Minimum latency",
+        "Total tokens per day",
+        "Mean latency only",
+        "p95 or p99 latency"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Tail latency shows the slow experiences that drive complaints. Averages hide them. Review Reduce Latency and Raise Throughput to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/33-latency-and-throughput-optimization"
+      ]
+    },
+    {
+      "id": "aip-mock-02-063",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.2: Optimize application performance",
+      "type": "single",
+      "prompt": "Bursty traffic hits throttling in one Region while latency targets hold elsewhere. What helps throughput?",
+      "options": [
+        "Longer prompts",
+        "Smaller chunk overlap",
+        "Removing all retries and failing fast on throttles",
+        "Cross-Region inference or a quota increase"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "More capacity comes from cross-Region routing or higher quotas. Prompt and chunk changes do not lift quota. Review Reduce Latency and Raise Throughput to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/33-latency-and-throughput-optimization",
+        "certifications/aws/lessons/13-cross-region-resilience"
+      ]
+    },
+    {
+      "id": "aip-mock-02-064",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.2: Optimize application performance",
+      "type": "single",
+      "prompt": "A vector index uses too much memory at scale. Which change reduces memory with some accuracy cost?",
+      "options": [
+        "A larger ef_construction value at index build time",
+        "A longer cache TTL",
+        "More replicas per shard",
+        "Quantization or lower embedding dimensions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Quantization and smaller dimensions shrink each vector. Replicas and build parameters increase memory or do not help. Review Tune Retrieval and Pipeline Performance to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/34-retrieval-and-pipeline-performance",
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-mock-02-065",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.2: Optimize application performance",
+      "type": "single",
+      "prompt": "Popular queries repeat many times per hour against an index that syncs nightly. What lowers retrieval latency?",
+      "options": [
+        "A larger generation model",
+        "Batch inference",
+        "A retrieval cache invalidated on each sync",
+        "Removing all filters so each query returns more results"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Caching retrieval results until the next sync avoids repeated searches. The others do not target retrieval latency. Review Tune Retrieval and Pipeline Performance to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/34-retrieval-and-pipeline-performance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-066",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.3: Implement monitoring systems for GenAI applications",
+      "type": "single",
+      "prompt": "Input tokens per request doubled after a release while traffic stayed flat. What is the likely cause?",
+      "options": [
+        "Retrieval returns more context or history is untrimmed",
+        "The guardrail was deleted and replaced with a stricter one",
+        "The KMS key rotated",
+        "Streaming was enabled"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Token growth with flat traffic points at larger prompts. Guardrails, keys, and streaming do not add input tokens. Review Monitor and Trace GenAI Applications to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/31-genai-monitoring-and-observability"
+      ]
+    },
+    {
+      "id": "aip-mock-02-067",
+      "domain": "operational-efficiency-optimization",
+      "objective": "Task 4.3: Implement monitoring systems for GenAI applications",
+      "type": "single",
+      "prompt": "Which approach flags an unusual rise in token usage without a fixed threshold?",
+      "options": [
+        "CloudWatch anomaly detection on the metric",
+        "Disabling the alarm during the busiest hours",
+        "Batch inference",
+        "A larger model"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Anomaly detection learns the normal band and alerts on deviation. The other options do not detect anomalies. Review Monitor and Trace GenAI Applications to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/31-genai-monitoring-and-observability"
+      ]
+    },
+    {
+      "id": "aip-mock-02-068",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.1: Implement evaluation systems for GenAI",
+      "type": "single",
+      "prompt": "Can Amazon Bedrock Evaluations score responses from a model hosted outside Bedrock?",
+      "options": [
+        "No, never",
+        "Only for embedding models hosted in Amazon Bedrock",
+        "Yes, by bringing your own inference responses",
+        "Only with Provisioned Throughput"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Bedrock evaluation jobs can use your own pre-generated responses. The other limits do not apply. Review Build Evaluation Systems for Foundation Model Outputs to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-069",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.1: Implement evaluation systems for GenAI",
+      "type": "multiple",
+      "prompt": "Which TWO metrics apply to evaluating retrieval in a RAG evaluation job?",
+      "options": [
+        "Output token count",
+        "GPU memory utilization",
+        "Context coverage",
+        "Model latency",
+        "Context relevance"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "Context relevance and coverage judge whether retrieved passages fit and cover the question. Tokens and latency are operational. Review Build Evaluation Systems for Foundation Model Outputs to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/35-genai-evaluation-systems",
+        "certifications/aws/lessons/36-rag-and-agent-evaluation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-070",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.1: Implement evaluation systems for GenAI",
+      "type": "single",
+      "prompt": "Tool selection accuracy is low for an agent. What should be fixed before tool parameter accuracy?",
+      "options": [
+        "Tool selection, including tool names and descriptions",
+        "The vector shard count and the replica count for the index",
+        "The output token limit",
+        "The cache TTL"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Parameter accuracy only matters once the right tool is chosen. Improve tool selection first. Review Evaluate RAG Pipelines and Agent Trajectories to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/36-rag-and-agent-evaluation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-071",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.1: Implement evaluation systems for GenAI",
+      "type": "single",
+      "prompt": "Identity must always be verified before any claim lookup. Which trajectory check fits?",
+      "options": [
+        "An exact-order trajectory match",
+        "No trajectory check",
+        "An any-order trajectory match",
+        "Random sampling of production runs each week"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Order matters here, and in-order matching would accept a lookup before verification when a later verify-then-lookup pair appears. Exact-order matching enforces the sequence, and any-order matching ignores it. Review Evaluate RAG Pipelines and Agent Trajectories to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/36-rag-and-agent-evaluation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-072",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.1: Implement evaluation systems for GenAI",
+      "type": "single",
+      "prompt": "When should an agent regression suite run?",
+      "options": [
+        "On every prompt, tool, model, or retrieval change",
+        "Only after a customer complaint reaches the support team",
+        "Once per year",
+        "Only at the first launch"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Running on each change catches regressions before release. Rare runs let problems reach users. Review Evaluate RAG Pipelines and Agent Trajectories to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/36-rag-and-agent-evaluation",
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-073",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.2: Troubleshoot GenAI applications",
+      "type": "single",
+      "prompt": "Bedrock returns HTTP 429 ThrottlingException at peak. What does it mean?",
+      "options": [
+        "The model ID is wrong",
+        "The prompt is malformed or too long",
+        "Account quotas were exceeded",
+        "The IAM policy is missing"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "429 throttling means requests exceeded quotas for that model and Region. Use backoff, more capacity, or a quota increase. Review Troubleshoot GenAI Applications to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications"
+      ]
+    },
+    {
+      "id": "aip-mock-02-074",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.2: Troubleshoot GenAI applications",
+      "type": "single",
+      "prompt": "An agent calls the same lookup tool repeatedly without finishing. What is the best first fix?",
+      "options": [
+        "Switch to Priority tier",
+        "Disable tracing",
+        "Raise the iteration cap so the agent can finish its work",
+        "Clarify the tool contract and its error messages"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Loops usually come from ambiguous tools or unclear errors. A higher cap only lets the loop run longer. Review Troubleshoot GenAI Applications to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications",
+        "certifications/aws/lessons/21-safeguarded-agent-workflows"
+      ]
+    },
+    {
+      "id": "aip-mock-02-075",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "Task 5.2: Troubleshoot GenAI applications",
+      "type": "multiple",
+      "prompt": "A call fails with AccessDeniedException for a newly chosen model. Which TWO checks apply?",
+      "options": [
+        "The prompt is below the cache point limit",
+        "The IAM policy allows the action on that model",
+        "The request is retried with exponential backoff and jitter",
+        "The temperature is within range",
+        "Model access is enabled in that Region"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "Access errors come from IAM permissions or model access settings. Retries and temperature do not fix permissions. Review Troubleshoot GenAI Applications to practice this decision.",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    }
+  ]
+}

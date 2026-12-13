@@ -1,0 +1,39 @@
+{
+  "k": 5,
+  "recall_target": 0.95,
+  "latency_budget_ms": 120,
+  "selected_ef_search": 128,
+  "filter_mode": "efficient-filter",
+  "sweep": [
+    {
+      "ef_search": 32,
+      "recall_at_k": 0.88,
+      "p95_ms": 35
+    },
+    {
+      "ef_search": 64,
+      "recall_at_k": 0.93,
+      "p95_ms": 52
+    },
+    {
+      "ef_search": 128,
+      "recall_at_k": 0.96,
+      "p95_ms": 81
+    },
+    {
+      "ef_search": 256,
+      "recall_at_k": 0.97,
+      "p95_ms": 140
+    }
+  ],
+  "selective_queries": [
+    {
+      "id": "tenant-small",
+      "matching_docs_in_top_k": 1
+    }
+  ],
+  "cache": {
+    "ttl_seconds": 300,
+    "invalidate_on_sync": true
+  }
+}

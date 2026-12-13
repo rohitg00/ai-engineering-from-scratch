@@ -1,0 +1,59 @@
+{
+  "limits": {
+    "max_iterations": 8,
+    "token_budget": 20000,
+    "workflow_timeout_seconds": 300,
+    "tool_timeout_seconds": 30
+  },
+  "permissions_boundary": "arn:aws:iam::111122223333:policy/agent-boundary",
+  "tool_allowlist": [
+    "claim_status",
+    "get_policy",
+    "issue_refund"
+  ],
+  "write_tools": [
+    "issue_refund"
+  ],
+  "idempotent_tools": [
+    "issue_refund"
+  ],
+  "approval": {
+    "issue_refund": {
+      "threshold": 500,
+      "wait_timeout_seconds": 86400
+    }
+  },
+  "trace": [
+    {
+      "thought": "Need the claim status first",
+      "tool": "claim_status",
+      "args": {
+        "claim": "C-1"
+      },
+      "tokens": 1800
+    },
+    {
+      "thought": "Check the policy limit",
+      "tool": "get_policy",
+      "args": {
+        "policy": "P-9"
+      },
+      "tokens": 2100
+    },
+    {
+      "thought": "Refund approved amount",
+      "tool": "issue_refund",
+      "args": {
+        "claim": "C-1",
+        "amount": 820
+      },
+      "approved_by": "adjuster-7",
+      "tokens": 1500
+    },
+    {
+      "thought": "Summarize for the customer",
+      "tool": null,
+      "tokens": 900
+    }
+  ]
+}

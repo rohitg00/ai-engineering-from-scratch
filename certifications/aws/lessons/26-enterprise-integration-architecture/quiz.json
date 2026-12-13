@@ -1,0 +1,78 @@
+{
+  "lesson": "26-enterprise-integration-architecture",
+  "title": "Connect GenAI Services to Enterprise Systems",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service lets several systems react to a claim event without calling each other?",
+      "options": [
+        "AWS Glue",
+        "AWS Config",
+        "Amazon Kendra indexes",
+        "Amazon EventBridge"
+      ],
+      "correct": 3,
+      "explanation": "EventBridge routes events to independent targets through rules, decoupling producers and consumers."
+    },
+    {
+      "stage": "check",
+      "question": "A regulated workload must call Bedrock without public internet traffic. What do you add?",
+      "options": [
+        "An interface VPC endpoint (PrivateLink)",
+        "A NAT gateway in each public subnet route",
+        "A public API key",
+        "CloudFront"
+      ],
+      "correct": 0,
+      "explanation": "Interface VPC endpoints give private connectivity to Bedrock from a VPC."
+    },
+    {
+      "stage": "check",
+      "question": "What makes a GenAI release pipeline different from an ordinary one?",
+      "options": [
+        "It skips approvals for every prompt and model change",
+        "It runs an evaluation stage on quality and safety",
+        "It has no tests",
+        "It deploys only on weekends"
+      ],
+      "correct": 1,
+      "explanation": "Prompt and model changes can pass unit tests yet lower quality, so an evaluation gate is required."
+    },
+    {
+      "stage": "check",
+      "question": "How should a browser app reach your GenAI capability?",
+      "options": [
+        "By SSH to a worker",
+        "Call Bedrock directly with access keys embedded in the app",
+        "Through an authenticated API Gateway endpoint",
+        "Through a public S3 bucket"
+      ],
+      "correct": 2,
+      "explanation": "An authenticated API hides the model behind a stable contract and avoids exposing credentials."
+    },
+    {
+      "stage": "post",
+      "question": "Records must stay on premises but the agent needs them. Which approach fits?",
+      "options": [
+        "Copy them to a public bucket",
+        "Email exports nightly",
+        "Fine-tune a model on a full copy of the records every night",
+        "A tool that calls the on-premises API over Direct Connect"
+      ],
+      "correct": 3,
+      "explanation": "A tool over private hybrid connectivity reads records without moving them off premises."
+    },
+    {
+      "stage": "post",
+      "question": "Which control separates development and production blast radius?",
+      "options": [
+        "Separate accounts under AWS Organizations",
+        "One shared IAM user",
+        "A larger VPC",
+        "Different prompt versions for each environment"
+      ],
+      "correct": 0,
+      "explanation": "Separate accounts with service control policies isolate environments."
+    }
+  ]
+}

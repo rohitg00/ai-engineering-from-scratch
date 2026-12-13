@@ -1,0 +1,478 @@
+{
+  "id": "aws-aip",
+  "slug": "aip",
+  "examCode": "AIP-C01",
+  "credential": "AWS Certified Generative AI Developer - Professional",
+  "shortName": "Generative AI Developer - Professional",
+  "level": "Professional",
+  "accent": "orange",
+  "summary": "Design, build, secure, optimize, and evaluate production GenAI applications on AWS, then ship a guarded Strands agent with an MCP tool on Amazon Bedrock AgentCore.",
+  "audience": "Developers and engineers who build production generative AI applications with Amazon Bedrock and related AWS services.",
+  "recommendedExperience": [
+    "AWS recommends 2 or more years building production-grade applications on AWS or with open-source technologies",
+    "General AI/ML or data engineering experience",
+    "1 year of hands-on experience implementing GenAI solutions"
+  ],
+  "exam": {
+    "items": 75,
+    "questionCount": "75 (65 scored, 10 unscored)",
+    "timeLimitMinutes": 180,
+    "feeUsd": 300,
+    "passingScaledScore": 750,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "Multiple choice and multiple response",
+    "delivery": "Pearson VUE testing center or online proctored",
+    "guideVersion": "AIP-C01 standard exam guide (AgentCore added March 2026)",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"
+  },
+  "domains": [
+    {
+      "id": "fm-integration-data-compliance",
+      "name": "Foundation Model Integration, Data Management, and Compliance",
+      "weight": 31,
+      "objectives": [
+        "Task 1.1: Analyze requirements and design GenAI solutions",
+        "Task 1.2: Select and configure FMs",
+        "Task 1.3: Implement data validation and processing pipelines for FM consumption",
+        "Task 1.4: Design and implement vector store solutions",
+        "Task 1.5: Design retrieval mechanisms for FM augmentation",
+        "Task 1.6: Implement prompt engineering strategies and governance for FM interactions"
+      ]
+    },
+    {
+      "id": "implementation-integration",
+      "name": "Implementation and Integration",
+      "weight": 26,
+      "objectives": [
+        "Task 2.1: Implement agentic AI solutions and tool integrations",
+        "Task 2.2: Implement model deployment strategies",
+        "Task 2.3: Design and implement enterprise integration architectures",
+        "Task 2.4: Implement FM API integrations",
+        "Task 2.5: Implement application integration patterns and development tools"
+      ]
+    },
+    {
+      "id": "ai-safety-security-governance",
+      "name": "AI Safety, Security, and Governance",
+      "weight": 20,
+      "objectives": [
+        "Task 3.1: Implement input and output safety controls",
+        "Task 3.2: Implement data security and privacy controls",
+        "Task 3.3: Implement AI governance and compliance mechanisms",
+        "Task 3.4: Implement responsible AI principles"
+      ]
+    },
+    {
+      "id": "operational-efficiency-optimization",
+      "name": "Operational Efficiency and Optimization for GenAI Applications",
+      "weight": 12,
+      "objectives": [
+        "Task 4.1: Implement cost optimization and resource efficiency strategies",
+        "Task 4.2: Optimize application performance",
+        "Task 4.3: Implement monitoring systems for GenAI applications"
+      ]
+    },
+    {
+      "id": "testing-validation-troubleshooting",
+      "name": "Testing, Validation, and Troubleshooting",
+      "weight": 11,
+      "objectives": [
+        "Task 5.1: Implement evaluation systems for GenAI",
+        "Task 5.2: Troubleshoot GenAI applications"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "fm-integration-data-compliance",
+        "implementation-integration",
+        "ai-safety-security-governance",
+        "operational-efficiency-optimization",
+        "testing-validation-troubleshooting"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "ai-safety-security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "operational-efficiency-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "operational-efficiency-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/07-model-selection",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/08-offline-simulator-harness",
+      "domains": [
+        "testing-validation-troubleshooting"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "ai-safety-security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/10-aip-exam-blueprint-and-route",
+      "domains": [
+        "fm-integration-data-compliance",
+        "implementation-integration",
+        "ai-safety-security-governance",
+        "operational-efficiency-optimization",
+        "testing-validation-troubleshooting"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/11-genai-solution-design",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/12-dynamic-model-routing-and-switching",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/13-cross-region-resilience",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/14-custom-model-lifecycle",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/15-data-validation-and-multimodal-inputs",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/16-vector-store-design",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/18-query-handling-and-retrieval-access",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/19-prompt-management-and-governance",
+      "domains": [
+        "fm-integration-data-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/20-strands-agents-and-agent-squad",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/21-safeguarded-agent-workflows",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/24-fm-api-integration-patterns",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/25-model-deployment-and-capacity",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/26-enterprise-integration-architecture",
+      "domains": [
+        "implementation-integration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/27-bedrock-guardrails",
+      "domains": [
+        "ai-safety-security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/28-prompt-injection-and-output-validation",
+      "domains": [
+        "ai-safety-security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/29-data-security-and-privacy",
+      "domains": [
+        "ai-safety-security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/30-ai-governance-and-responsible-ai",
+      "domains": [
+        "ai-safety-security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/31-genai-monitoring-and-observability",
+      "domains": [
+        "operational-efficiency-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/32-token-and-cost-optimization",
+      "domains": [
+        "operational-efficiency-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/33-latency-and-throughput-optimization",
+      "domains": [
+        "operational-efficiency-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/34-retrieval-and-pipeline-performance",
+      "domains": [
+        "operational-efficiency-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/35-genai-evaluation-systems",
+      "domains": [
+        "testing-validation-troubleshooting"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/36-rag-and-agent-evaluation",
+      "domains": [
+        "testing-validation-troubleshooting"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/37-troubleshooting-genai-applications",
+      "domains": [
+        "testing-validation-troubleshooting"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/38-aip-scenario-strategy-and-review",
+      "domains": [
+        "fm-integration-data-compliance",
+        "implementation-integration",
+        "ai-safety-security-governance",
+        "operational-efficiency-optimization",
+        "testing-validation-troubleshooting"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/39-agentcore-agent-capstone",
+      "domains": [
+        "fm-integration-data-compliance",
+        "implementation-integration",
+        "ai-safety-security-governance",
+        "operational-efficiency-optimization",
+        "testing-validation-troubleshooting"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-aip-diagnostic",
+      "path": "certifications/aws/assessments/aip/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Generative AI Developer - Professional Diagnostic",
+      "timeLimitMinutes": 40
+    },
+    {
+      "id": "aws-aip-mock-01",
+      "path": "certifications/aws/assessments/aip/mock-01.json",
+      "kind": "mock",
+      "title": "Generative AI Developer - Professional Full Mock 1",
+      "timeLimitMinutes": 180
+    },
+    {
+      "id": "aws-aip-mock-02",
+      "path": "certifications/aws/assessments/aip/mock-02.json",
+      "kind": "mock",
+      "title": "Generative AI Developer - Professional Full Mock 2",
+      "timeLimitMinutes": 180
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "aip-6-week",
+      "label": "6-week focused plan",
+      "durationDays": 42,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "Week 1: diagnostic, shared core, blueprint, and solution design (00-11)",
+        "Week 2: model routing, resilience, customization, data, and vector stores (12-16)",
+        "Week 3: retrieval, prompts, and agents with Strands, MCP, and AgentCore (17-23)",
+        "Week 4: API patterns, deployment, integration, Guardrails, and data protection (24-30)",
+        "Week 5: monitoring, cost, latency, evaluation, and troubleshooting (31-37); full mock 1",
+        "Week 6: scenario review and capstone (38-39); full mock 2 and domain review"
+      ]
+    },
+    {
+      "id": "aip-12-week",
+      "label": "12-week steady plan",
+      "durationDays": 84,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "Weeks 1-2: diagnostic, shared core, and blueprint (00-10)",
+        "Weeks 3-4: solution design, model selection, resilience, and data (11-15)",
+        "Weeks 5-6: vector stores, retrieval, and prompt governance (16-19)",
+        "Weeks 7-8: agents, tools, and AgentCore (20-23); APIs and deployment (24-26)",
+        "Weeks 9-10: safety, security, governance, monitoring, and cost (27-32)",
+        "Weeks 11-12: performance, evaluation, troubleshooting, review, capstone (33-39); both mocks"
+      ]
+    }
+  ]
+}
