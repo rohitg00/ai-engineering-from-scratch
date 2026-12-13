@@ -1,0 +1,79 @@
+{
+  "lesson": "255-secure-deployment-and-compliance-evidence",
+  "title": "Secure Deployment and Compliance Evidence",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which tool evaluates CloudFormation templates against policy-as-code rules?",
+      "options": [
+        "Amazon Detective",
+        "AWS Artifact",
+        "AWS Resource Access Manager",
+        "AWS CloudFormation Guard"
+      ],
+      "correct": 3,
+      "explanation": "CloudFormation Guard checks templates against rules you write, so violations can fail a pipeline."
+    },
+    {
+      "stage": "check",
+      "question": "How do you deploy the same baseline stack to every account in an OU?",
+      "options": [
+        "IAM Access Analyzer",
+        "AWS Artifact agreements",
+        "CloudFormation StackSets",
+        "Amazon Macie discovery jobs across accounts"
+      ],
+      "correct": 2,
+      "explanation": "StackSets deploy a stack to many accounts and Regions, including new accounts in target OUs."
+    },
+    {
+      "stage": "check",
+      "question": "Which service applies WAF and security group policies across accounts centrally?",
+      "options": [
+        "AWS Firewall Manager",
+        "AWS Audit Manager",
+        "AWS Config recorder",
+        "AWS Service Catalog"
+      ],
+      "correct": 0,
+      "explanation": "Firewall Manager centrally applies WAF, security group, and Network Firewall policies."
+    },
+    {
+      "stage": "check",
+      "question": "A Config rule finds an open SSH rule. What can fix it automatically?",
+      "options": [
+        "A new tag policy on the account",
+        "A CloudFormation Guard rule file in the repository",
+        "An AWS Artifact compliance report",
+        "A remediation action with an Automation runbook"
+      ],
+      "correct": 3,
+      "explanation": "Config remediation can run Systems Manager Automation runbooks to correct noncompliant resources."
+    },
+    {
+      "stage": "post",
+      "question": "Where do you get AWS's own compliance reports for an auditor?",
+      "options": [
+        "AWS Audit Manager",
+        "AWS Security Hub",
+        "AWS Artifact",
+        "AWS Trusted Advisor"
+      ],
+      "correct": 2,
+      "explanation": "Artifact provides AWS compliance reports and agreements; Audit Manager collects your own evidence."
+    },
+    {
+      "stage": "post",
+      "question": "Why is a three-month-old screenshot weak compliance evidence?",
+      "options": [
+        "It cannot be stored in Amazon S3",
+        "It does not show the current state",
+        "It exceeds the Config rule limits",
+        "It is not signed by AWS Artifact"
+      ],
+      "correct": 1,
+      "explanation": "Evidence must reflect the current configuration; continuous collection keeps it fresh."
+    }
+  ]
+}

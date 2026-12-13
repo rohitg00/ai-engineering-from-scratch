@@ -1,0 +1,79 @@
+{
+  "lesson": "245-edge-protection-and-waf",
+  "title": "Edge Protection and AWS WAF",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In which order does AWS WAF evaluate the rules in a web ACL?",
+      "options": [
+        "Block rules before Allow rules",
+        "Lowest priority number first",
+        "Most recently added rule first",
+        "Highest priority number first"
+      ],
+      "correct": 1,
+      "explanation": "WAF evaluates rules by priority starting from the lowest number and stops at the first terminating match."
+    },
+    {
+      "stage": "check",
+      "question": "A rule set to Count matches a request. What happens next?",
+      "options": [
+        "WAF records it and keeps evaluating rules",
+        "WAF allows the request at once",
+        "WAF applies the default action now",
+        "WAF blocks the request and logs it"
+      ],
+      "correct": 0,
+      "explanation": "Count is non-terminating, so later rules and then the default action still decide the request."
+    },
+    {
+      "stage": "check",
+      "question": "Why is a CloudFront prefix list alone not enough to protect an ALB origin?",
+      "options": [
+        "Any distribution uses those addresses",
+        "Security groups cannot use prefix lists",
+        "The ALB ignores its security group rules",
+        "The prefix list blocks all CloudFront traffic"
+      ],
+      "correct": 0,
+      "explanation": "Other distributions share the origin-facing addresses, so add a secret header check as well."
+    },
+    {
+      "stage": "check",
+      "question": "Which feature keeps an S3 bucket readable only through a CloudFront distribution?",
+      "options": [
+        "A rate-based rule on the web ACL",
+        "Shield Advanced protection on the S3 bucket",
+        "Origin access control with a bucket policy",
+        "A CORS rule on the bucket"
+      ],
+      "correct": 2,
+      "explanation": "Origin access control signs CloudFront's requests, and the bucket policy allows only that distribution."
+    },
+    {
+      "stage": "post",
+      "question": "What does Shield Advanced add beyond Shield Standard?",
+      "options": [
+        "Origin access control for every S3 bucket origin",
+        "Response team access and cost protection",
+        "Rule groups that replace AWS WAF",
+        "Automatic protection for all customers"
+      ],
+      "correct": 1,
+      "explanation": "Shield Standard is automatic; Advanced adds resource protections, the Shield Response Team, and cost protection."
+    },
+    {
+      "stage": "post",
+      "question": "A new block rule might stop real users. How should you deploy it?",
+      "options": [
+        "Attach it only to the S3 origin bucket",
+        "Set it to the lowest priority number",
+        "Use it as the web ACL default action",
+        "Run it in Count first and review matches"
+      ],
+      "correct": 3,
+      "explanation": "Counting shows what the rule would match without blocking, so you can tune it before switching to Block."
+    }
+  ]
+}

@@ -230,6 +230,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
                 "scoreScale": "100-1000",
                 "validityMonths": 36,
             },
+            "aws-scs-c03": {"items": 65, "timeLimitMinutes": 170, "feeUsd": 300, "passingScaledScore": 750, "validityMonths": 36},
         },
         "expectedFigures": {
             "00": "aws-00-exam-guides-and-versions",
@@ -272,6 +273,23 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "37": "aws-37-troubleshooting-genai-applications",
             "38": "aws-38-aip-scenario-strategy-and-review",
             "39": "aws-39-agentcore-agent-capstone",
+            "240": "aws-240-scs-c03-blueprint-and-study-plan",
+            "241": "aws-241-organization-logging-and-log-troubleshooting",
+            "242": "aws-242-threat-detection-and-findings",
+            "243": "aws-243-incident-response-readiness",
+            "244": "aws-244-forensics-containment-and-recovery",
+            "245": "aws-245-edge-protection-and-waf",
+            "246": "aws-246-compute-hardening-and-vulnerability-management",
+            "247": "aws-247-generative-ai-application-guardrails",
+            "248": "aws-248-network-security-controls",
+            "249": "aws-249-authentication-and-temporary-credentials",
+            "250": "aws-250-authorization-and-policy-evaluation",
+            "251": "aws-251-data-in-transit-and-private-access",
+            "252": "aws-252-kms-keys-and-encryption-at-rest",
+            "253": "aws-253-secrets-integrity-and-retention",
+            "254": "aws-254-multi-account-governance",
+            "255": "aws-255-secure-deployment-and-compliance-evidence",
+            "256": "aws-256-security-specialty-capstone",
         },
         "figureRuntime": "site/figures-aws.js",
         "lessonRefPrefix": "certifications/aws/lessons/",
@@ -1118,14 +1136,16 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
     planned_lessons: set[str] = set()
-    raw_planned = program.get("plannedLessons")
-    if raw_planned is not None:
-        if not isinstance(raw_planned, list) or not all(isinstance(item, str) and item.strip() for item in raw_planned):
-            audit.add("C018", PROGRAM_PATH, "plannedLessons must be an array of non-empty lesson paths when present")
+    for field in ("plannedLessons", "sharedLessons"):
+        paths = program.get(field)
+        if paths is None:
+            continue
+        if not isinstance(paths, list) or not all(isinstance(item, str) and item.strip() for item in paths):
+            audit.add("C018", PROGRAM_PATH, f"{field} must be an array of non-empty lesson paths when present")
         else:
-            for item in raw_planned:
+            for item in paths:
                 if item not in actual_lesson_paths:
-                    audit.add("C018", PROGRAM_PATH, f"plannedLessons path does not exist: {item!r}")
+                    audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
                 else:
                     planned_lessons.add(item)
     if program.get("status") != "planned":

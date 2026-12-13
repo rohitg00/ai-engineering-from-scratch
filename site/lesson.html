@@ -3311,7 +3311,7 @@
   <script src="code-copy.js?v=20261103a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
   <script src="lesson-figures.js?v=3acd4ab62b2f"></script>
-  <script src="figure-manifest.js?v=d1d396b36063"></script>
+  <script src="figure-manifest.js?v=46df411edf9f"></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -3796,16 +3796,16 @@
             certificationOriginTrack = requestedTrack;
           }
         }
-        if (!certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
+        certificationFoundation = !certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certs.programs)
+          ? certs.programs.find(function (program) {
+            var paths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+            return program.id === certificationLesson.programId && Array.isArray(paths) && paths.includes(lessonPath);
+          }) || null : null;
+        if (!certificationTrack && !certificationOriginTrack && !certificationFoundation && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
           certificationTrack = findCertificationTrack(certificationLesson.trackIds[0]);
         }
         certificationMode = !!(certificationTrack && certificationTrackContains(certificationTrack, lessonPath));
         certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
-        certificationFoundation = !certificationMode && !certificationSupplementalMode && certificationLesson && Array.isArray(certs.programs)
-          ? certs.programs.find(function (program) {
-            return program.id === certificationLesson.programId && program.status === 'planned' &&
-              Array.isArray(program.plannedLessons) && program.plannedLessons.includes(lessonPath);
-          }) || null : null;
         learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation
           ? findLearningPath(requestedLearningPathId)
           : null;
@@ -3821,7 +3821,7 @@
         }
 
         if (certificationMode || certificationFoundation) {
-          var certRefs = certificationMode ? certificationTrack.lessons : certificationFoundation.plannedLessons;
+          var certRefs = certificationMode ? certificationTrack.lessons : certificationFoundation.sharedLessons || certificationFoundation.plannedLessons;
           for (var ci = 0; ci < certRefs.length; ci++) {
             var certRef = certRefs[ci];
             var certPath = certificationRefPath(certRef);

@@ -1,0 +1,79 @@
+{
+  "lesson": "254-multi-account-governance",
+  "title": "Multi-Account Governance",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which accounts do service control policies not affect?",
+      "options": [
+        "Accounts in a sandbox OU",
+        "The management account",
+        "The log archive account",
+        "Delegated administrator accounts"
+      ],
+      "correct": 1,
+      "explanation": "SCPs affect member accounts only, including delegated administrators, but not the management account."
+    },
+    {
+      "stage": "check",
+      "question": "The root allows s3:* only, and an OU allows everything. Can an account in that OU run EC2 instances?",
+      "options": [
+        "Yes, if the identity policy allows it",
+        "Yes, the OU allow overrides the root",
+        "No, the root level does not allow it",
+        "No, unless the account is in Control Tower"
+      ],
+      "correct": 2,
+      "explanation": "An action must be allowed at every level from the root down to the account."
+    },
+    {
+      "stage": "check",
+      "question": "Which policy type keeps an EC2 setting in place even as EC2 adds new APIs?",
+      "options": [
+        "A permissions boundary",
+        "A resource control policy",
+        "A service control policy",
+        "An EC2 declarative policy"
+      ],
+      "correct": 3,
+      "explanation": "Declarative policies are enforced in the service's control plane and maintain the baseline as APIs change."
+    },
+    {
+      "stage": "check",
+      "question": "How do you remove root user passwords from many member accounts?",
+      "options": [
+        "Use centralized root access",
+        "Rotate each password every month",
+        "Attach an SCP that denies root",
+        "Enable MFA for every IAM user"
+      ],
+      "correct": 0,
+      "explanation": "Centralized root access lets the management account or a delegated administrator remove member root credentials."
+    },
+    {
+      "stage": "post",
+      "question": "A new account joins with no GuardDuty. What prevents this in future?",
+      "options": [
+        "A delegated admin with auto-enable for new accounts",
+        "An SCP that allows GuardDuty actions",
+        "A tag policy on the new account",
+        "A reminder for the team that creates accounts"
+      ],
+      "correct": 0,
+      "explanation": "Delegated administration with automatic enablement covers new accounts without manual steps."
+    },
+    {
+      "stage": "post",
+      "question": "Which policy type stops AWS AI services from storing content for service improvement?",
+      "options": [
+        "Backup policy",
+        "Chatbot policy",
+        "AI service opt-out policy",
+        "Tag policy"
+      ],
+      "correct": 2,
+      "explanation": "AI service opt-out policies control whether AWS AI services store and use content to improve services."
+    }
+  ]
+}
