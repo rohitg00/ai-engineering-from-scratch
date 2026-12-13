@@ -1135,7 +1135,7 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     check_prerequisite_graph(audit, program, tracks_by_id, actual_lesson_paths)
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
-    planned_lessons: set[str] = set()
+    program_lessons: set[str] = set()
     for field in ("plannedLessons", "sharedLessons"):
         paths = program.get(field)
         if paths is None:
@@ -1147,9 +1147,9 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
                 if item not in actual_lesson_paths:
                     audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
                 else:
-                    planned_lessons.add(item)
+                    program_lessons.add(item)
     if program.get("status") != "planned":
-        orphaned = actual_lesson_paths - referenced_lessons - planned_lessons
+        orphaned = actual_lesson_paths - referenced_lessons - program_lessons
         if orphaned:
             audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
 

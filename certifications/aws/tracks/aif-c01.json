@@ -1,0 +1,269 @@
+{
+  "id": "aws-aif-c01",
+  "slug": "aif-c01",
+  "examCode": "AIF-C01",
+  "credential": "AWS Certified AI Practitioner",
+  "shortName": "AI Practitioner",
+  "level": "Foundational",
+  "accent": "amber",
+  "summary": "Build foundational AI, ML, and generative AI judgment on AWS, from service fit and evaluation to responsible rollout.",
+  "audience": "People who use or evaluate AWS AI/ML systems, including business and technical roles that do not build models.",
+  "recommendedExperience": [
+    "Up to six months of exposure to AI/ML on AWS.",
+    "Familiarity with core AWS services, IAM, shared responsibility, and pricing."
+  ],
+  "exam": {
+    "items": 65,
+    "timeLimitMinutes": 90,
+    "feeUsd": 100,
+    "validityMonths": 36,
+    "passingScaledScore": 700,
+    "scoreScale": "100-1000",
+    "format": "Multiple choice and multiple response (50 scored and 15 unscored)",
+    "delivery": "Pearson VUE testing center or online proctored exam",
+    "guideVersion": "1.2",
+    "effective": "October 29, 2026",
+    "lastVerified": "2026-12-13",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+  },
+  "domains": [
+    {
+      "id": "fundamentals-of-ai-and-ml",
+      "name": "Fundamentals of AI and ML",
+      "weight": 20,
+      "objectives": [
+        "1.1: Explain basic AI concepts and terminologies.",
+        "1.2: Identify practical use cases for AI.",
+        "1.3: Describe the AI/ML development lifecycle."
+      ]
+    },
+    {
+      "id": "fundamentals-of-genai",
+      "name": "Fundamentals of GenAI",
+      "weight": 24,
+      "objectives": [
+        "2.1: Explain the basic concepts of generative AI (GenAI).",
+        "2.2: Understand the capabilities and limitations of GenAI for solving business problems.",
+        "2.3: Describe AWS infrastructure and technologies for building GenAI applications."
+      ]
+    },
+    {
+      "id": "applications-of-foundation-models",
+      "name": "Applications of Foundation Models",
+      "weight": 28,
+      "objectives": [
+        "3.1: Describe design considerations for applications that use foundation models (FMs).",
+        "3.2: Choose effective prompt engineering techniques.",
+        "3.3: Describe the training and fine-tuning process for FMs.",
+        "3.4: Describe methods to evaluate FM performance."
+      ]
+    },
+    {
+      "id": "guidelines-for-responsible-ai",
+      "name": "Guidelines for Responsible AI",
+      "weight": 14,
+      "objectives": [
+        "4.1: Explain the development of AI systems that are responsible.",
+        "4.2: Recognize the importance of transparent and explainable models."
+      ]
+    },
+    {
+      "id": "security-compliance-and-governance",
+      "name": "Security, Compliance, and Governance for AI Solutions",
+      "weight": 14,
+      "objectives": [
+        "5.1: Explain methods to secure AI systems.",
+        "5.2: Recognize governance and compliance regulations for AI systems."
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/40-exam-orientation",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/41-ai-ml-use-cases",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/42-ml-data-and-learning",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/43-ml-lifecycle",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/44-generative-ai-fundamentals",
+      "domains": [
+        "fundamentals-of-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/45-genai-value-and-limits",
+      "domains": [
+        "fundamentals-of-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/46-aws-ai-service-selection",
+      "domains": [
+        "fundamentals-of-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/47-foundation-model-design-and-rag",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/48-prompt-engineering",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/49-foundation-model-adaptation",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/50-foundation-model-evaluation",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/51-responsible-ai-and-explainability",
+      "domains": [
+        "guidelines-for-responsible-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/52-ai-security-and-data-protection",
+      "domains": [
+        "security-compliance-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/53-ai-governance-and-compliance",
+      "domains": [
+        "security-compliance-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/54-ai-practitioner-capstone",
+      "domains": [
+        "applications-of-foundation-models",
+        "guidelines-for-responsible-ai",
+        "security-compliance-and-governance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "label": "IAM and temporary credentials",
+      "reason": "Review how AWS roles and short-lived credentials support least privilege."
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "label": "Cost guardrails",
+      "reason": "Compare budget alerts and ways to limit the cost of a live experiment."
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "label": "Amazon Bedrock fundamentals",
+      "reason": "Review where managed inference fits before comparing full application designs."
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "label": "Shared responsibility",
+      "reason": "Practice separating AWS controls from controls you configure and verify."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-aif-c01-diagnostic",
+      "kind": "diagnostic",
+      "title": "AI Practitioner Diagnostic",
+      "timeLimitMinutes": 25,
+      "path": "certifications/aws/assessments/aif-c01/diagnostic.json"
+    },
+    {
+      "id": "aws-aif-c01-mock-01",
+      "kind": "mock",
+      "title": "AI Practitioner Full Mock",
+      "timeLimitMinutes": 90,
+      "path": "certifications/aws/assessments/aif-c01/mock-01.json"
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "aif-c01-14-day",
+      "label": "14-day focused review",
+      "durationDays": 14,
+      "hoursPerWeek": 7,
+      "milestones": [
+        "Days 1-3: Take the diagnostic, then review AI/ML terms, use cases, and lifecycle (40-43).",
+        "Days 4-6: Cover GenAI concepts, business value, and AWS service fit (44-46).",
+        "Days 7-10: Work through FM design, prompting, adaptation, and evaluation (47-50).",
+        "Days 11-12: Complete responsible AI, security, governance, and the pilot review (51-54).",
+        "Days 13-14: Sit the full mock, then rank misses by blueprint weight."
+      ]
+    },
+    {
+      "id": "aif-c01-28-day",
+      "label": "28-day steady practice",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "Week 1: Take the diagnostic, review AI/ML foundations (40-43), and write a use-case card.",
+        "Week 2: Compare two AWS service designs and build the first RAG evidence fixture (44-47).",
+        "Week 3: Review prompting, adaptation, evaluation, and responsible AI (48-51); test difficult cases.",
+        "Week 4: Finish security and governance, submit a pilot review packet (52-54), and take the timed full mock."
+      ]
+    }
+  ]
+}
