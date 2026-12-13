@@ -32,8 +32,9 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
    `python3 <lesson-path>/code/main.py` and
    `python3 -m unittest discover -s <lesson-path>/code/tests -v`, then ask the
    learner to create their own artifact under `learning-artifacts/google/`.
-   Do not edit the checked-in reference artifact. Screen interactions never
-   count as quiz answers.
+   Do not edit the checked-in reference artifact. Use the `lesson-screen` skill
+   only for a lesson that supports it. Screen interactions never count as quiz
+   answers.
 5. Present stored questions without answers until the learner responds. Score
    multi-select questions by exact set, report raw practice percentages only,
    and use the question's references to suggest review. Save the track ID,
