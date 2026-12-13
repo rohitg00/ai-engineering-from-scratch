@@ -28,9 +28,7 @@ Migration is a separate decision. Start with discovery and dependency mapping, d
 
 ## Work through the fixture
 
-The team has a monthly ceiling of **$6,500** and accepts at most **45**
-on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations,
-not product limits, pricing quotes, or reliability guarantees.
+The team has a monthly ceiling of **$6,500** and accepts at most **45** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 
 | Candidate | Recovery time (min) | Estimated monthly USD |
 |---|---:|---:|
@@ -38,19 +36,11 @@ not product limits, pricing quotes, or reliability guarantees.
 | Warm standby | 35 | $4,800 |
 | Active-active | 10 | $9,300 |
 
-First eliminate an option that misses either ceiling. Then compare the monthly cost of the
-options left. The cheapest design overall is not a candidate if it misses the measured
-requirement. The best result on the measured axis cannot win if it exceeds the budget.
-If nothing qualifies, return the conflict to the people who own the requirements rather
-than silently treating one constraint as optional. If an estimate lands exactly on a limit,
-record that there is no headroom and ask for a sensitivity check before production approval.
+First eliminate an option that misses either ceiling. Then compare the monthly cost of the options left. The cheapest design overall is not a candidate if it misses the measured requirement. The best result on the measured axis cannot win if it exceeds the budget. If nothing qualifies, return the conflict to the people who own the requirements rather than silently treating one constraint as optional. If an estimate lands exactly on a limit, record that there is no headroom and ask for a sensitivity check before production approval.
 
 ## Interactive Lab
 
-Move the requirement threshold and monthly budget independently. Predict which candidate is
-selected when the budget drops or when the requirement is relaxed. Compare each rejection to
-the table: the same option can fail two gates, and budget cannot compensate for a failed
-technical requirement.
+Move the requirement threshold and monthly budget independently. Predict which candidate is selected when the budget drops or when the requirement is relaxed. Compare each rejection to the table: the same option can fail two gates, and budget cannot compensate for a failed technical requirement.
 
 ```figure
 google-60-architecture-requirements-and-tradeoffs
@@ -58,8 +48,7 @@ google-60-architecture-requirements-and-tradeoffs
 
 ## Practice Lab
 
-Run the fixture without credentials. The Python model reports each rejection and selects the
-least expensive design among the remaining options.
+Run the fixture without credentials. The Python model reports each rejection and selects the least expensive design among the remaining options.
 
 ```bash
 python3 certifications/google/lessons/60-architecture-requirements-and-tradeoffs/code/main.py
@@ -68,18 +57,11 @@ python3 certifications/google/lessons/60-architecture-requirements-and-tradeoffs
 
 Write one ADR defending the standby option. Pay particular attention to false confidence: the test records service restoration time, not data age. Give the operations team a separate quantitative RPO gate and name the measurement that would show an approved region still serves correct tracking results.
 
-Try a copy of the fixture with a different monthly estimate or a different observed value.
-Describe what caused your change: new requirements, a better measurement, or a different
-price assumption. Distinguish those possibilities in your decision record. Keep your working
-copy outside the reference output so another learner can reproduce the baseline unchanged.
-No cloud project is created, and no API calls, costs, or teardown are required.
+Try a copy of the fixture with a different monthly estimate or a different observed value. Describe what caused your change: new requirements, a better measurement, or a different price assumption. Distinguish those possibilities in your decision record. Keep your working copy outside the reference output so another learner can reproduce the baseline unchanged. No cloud project is created, and no API calls, costs, or teardown are required.
 
 ## Shipped Artifact
 
-`outputs/decision.json` contains the worked case used by the CLI and its tests.
-It encodes the candidates, observations, monthly estimates, and both decision limits.
-Capture the evidence behind every number in your own design; the reference values are
-deliberately synthetic so that a result does not depend on an account, location, or time of day.
+`outputs/decision.json` contains the worked case used by the CLI and its tests. It encodes the candidates, observations, monthly estimates, and both decision limits. Capture the evidence behind every number in your own design; the reference values are deliberately synthetic so that a result does not depend on an account, location, or time of day.
 
 ## Verify It
 
@@ -87,19 +69,15 @@ deliberately synthetic so that a result does not depend on an account, location,
 python3 -m unittest discover -s certifications/google/lessons/60-architecture-requirements-and-tradeoffs/code/tests -v
 ```
 
-Independently verify a rejected design by checking both bounds by hand, and confirm an
-option on a bound is accepted. Record which evidence would need revalidation if the workload
-or design changed. The tests establish the simulator's behavior, not a cloud service's behavior.
+Independently verify a rejected design by checking both bounds by hand, and confirm an option on a bound is accepted. Record which evidence would need revalidation if the workload or design changed. The tests establish the simulator's behavior, not a cloud service's behavior.
 
 ## Capstone Connection
 
-Use this decision and its evidence in the [architecture packet](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F66-cloud-architecture-packet-capstone&track=google-pca).
-Use the [original AEFS casebook](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/PCA_CASEBOOK.md) to practice with a different business context.
+Use this decision and its evidence in the [architecture packet](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F66-cloud-architecture-packet-capstone&track=google-pca). Use the [original AEFS casebook](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/PCA_CASEBOOK.md) to practice with a different business context.
 
 ## Official Sources
 
 - [Professional Cloud Architect Standard Exam Guide](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf)
 - [Google Cloud documentation](https://docs.cloud.google.com/architecture/framework)
 
-AEFS is an independent community curriculum. It is not affiliated with, endorsed by,
-sponsored by, or authorized by Google and does not issue Google credentials.
+AEFS is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google and does not issue Google credentials.

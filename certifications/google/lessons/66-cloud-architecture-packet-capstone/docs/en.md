@@ -28,9 +28,7 @@ Put IAM, retention, encryption and monitoring controls in the packet with the ev
 
 ## Work through the fixture
 
-The team has a monthly ceiling of **$7,500** and accepts at most **60**
-on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations,
-not product limits, pricing quotes, or reliability guarantees.
+The team has a monthly ceiling of **$7,500** and accepts at most **60** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 
 | Candidate | Minutes to tested service restoration | Estimated monthly USD |
 |---|---:|---:|
@@ -38,19 +36,11 @@ not product limits, pricing quotes, or reliability guarantees.
 | Warm regional recovery | 44 | $5,700 |
 | Active-active topology | 20 | $9,900 |
 
-First eliminate an option that misses either ceiling. Then compare the monthly cost of the
-options left. The cheapest design overall is not a candidate if it misses the measured
-requirement. The best result on the measured axis cannot win if it exceeds the budget.
-If nothing qualifies, return the conflict to the people who own the requirements rather
-than silently treating one constraint as optional. If an estimate lands exactly on a limit,
-record that there is no headroom and ask for a sensitivity check before production approval.
+First eliminate an option that misses either ceiling. Then compare the monthly cost of the options left. The cheapest design overall is not a candidate if it misses the measured requirement. The best result on the measured axis cannot win if it exceeds the budget. If nothing qualifies, return the conflict to the people who own the requirements rather than silently treating one constraint as optional. If an estimate lands exactly on a limit, record that there is no headroom and ask for a sensitivity check before production approval.
 
 ## Interactive Lab
 
-Move the requirement threshold and monthly budget independently. Predict which candidate is
-selected when the budget drops or when the requirement is relaxed. Compare each rejection to
-the table: the same option can fail two gates, and budget cannot compensate for a failed
-technical requirement.
+Move the requirement threshold and monthly budget independently. Predict which candidate is selected when the budget drops or when the requirement is relaxed. Compare each rejection to the table: the same option can fail two gates, and budget cannot compensate for a failed technical requirement.
 
 ```figure
 google-66-cloud-architecture-packet-capstone
@@ -58,8 +48,7 @@ google-66-cloud-architecture-packet-capstone
 
 ## Practice Lab
 
-Run the fixture without credentials. The Python model reports each rejection and selects the
-least expensive design among the remaining options. The sample also includes two ADRs, a cost breakdown with a surge action, an SLO observation, trust controls, and recovery evidence. The lab reports whether these fields agree with the selected design and with one another. An empty findings array is a structural review, not proof that a production service was tested.
+Run the fixture without credentials. The Python model reports each rejection and selects the least expensive design among the remaining options. The sample also includes two ADRs, a cost breakdown with a surge action, an SLO observation, trust controls, and recovery evidence. The lab reports whether these fields agree with the selected design and with one another. An empty findings array is a structural review, not proof that a production service was tested.
 
 ```bash
 python3 certifications/google/lessons/66-cloud-architecture-packet-capstone/code/main.py
@@ -68,18 +57,11 @@ python3 certifications/google/lessons/66-cloud-architecture-packet-capstone/code
 
 Start with Alder or adapt the packet to Bramble. Set each candidate's `observation` to the measured decision metric (for Bramble, the policy-withdrawal delay) and record the separate restore drill result in `restoration_minutes`. Add a topology diagram and a one-page decision memo beside your JSON: who can stop deployment, how the workflow continues if its principal dependency fails, which quality signal is measured, and which limitation you would revisit before increasing traffic.
 
-Try a copy of the fixture with a different monthly estimate or a different observed value.
-Describe what caused your change: new requirements, a better measurement, or a different
-price assumption. Distinguish those possibilities in your decision record. Keep your working
-copy outside the reference output so another learner can reproduce the baseline unchanged.
-No cloud project is created, and no API calls, costs, or teardown are required.
+Try a copy of the fixture with a different monthly estimate or a different observed value. Describe what caused your change: new requirements, a better measurement, or a different price assumption. Distinguish those possibilities in your decision record. Keep your working copy outside the reference output so another learner can reproduce the baseline unchanged. No cloud project is created, and no API calls, costs, or teardown are required.
 
 ## Shipped Artifact
 
-`outputs/decision.json` contains the worked case used by the CLI and its tests.
-It encodes the candidates, observations, monthly estimates, and both decision limits.
-Capture the evidence behind every number in your own design; the reference values are
-deliberately synthetic so that a result does not depend on an account, location, or time of day.
+`outputs/decision.json` contains the worked case used by the CLI and its tests. It encodes the candidates, observations, monthly estimates, and both decision limits. Capture the evidence behind every number in your own design; the reference values are deliberately synthetic so that a result does not depend on an account, location, or time of day.
 
 ## Verify It
 
@@ -87,19 +69,15 @@ deliberately synthetic so that a result does not depend on an account, location,
 python3 -m unittest discover -s certifications/google/lessons/66-cloud-architecture-packet-capstone/code/tests -v
 ```
 
-Independently verify a rejected design by checking both bounds by hand, and confirm an
-option on a bound is accepted. Record which evidence would need revalidation if the workload
-or design changed. The tests establish the simulator's behavior, not a cloud service's behavior.
+Independently verify a rejected design by checking both bounds by hand, and confirm an option on a bound is accepted. Record which evidence would need revalidation if the workload or design changed. The tests establish the simulator's behavior, not a cloud service's behavior.
 
 ## Capstone Connection
 
-Present your reviewed packet and defend the decision against an alternate design.
-Use the [original AEFS casebook](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/PCA_CASEBOOK.md) to practice with a different business context.
+Present your reviewed packet and defend the decision against an alternate design. Use the [original AEFS casebook](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/PCA_CASEBOOK.md) to practice with a different business context.
 
 ## Official Sources
 
 - [Professional Cloud Architect Standard Exam Guide](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf)
 - [Google Cloud documentation](https://docs.cloud.google.com/architecture/framework)
 
-AEFS is an independent community curriculum. It is not affiliated with, endorsed by,
-sponsored by, or authorized by Google and does not issue Google credentials.
+AEFS is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google and does not issue Google credentials.
