@@ -1,0 +1,44 @@
+{
+  "runtime": {
+    "framework": "strands",
+    "session_id_scope": "per-user-conversation",
+    "idle_timeout_seconds": 900,
+    "max_lifetime_seconds": 28800,
+    "state_store": "agentcore-memory"
+  },
+  "gateway": {
+    "inbound_auth": "oauth-jwt",
+    "semantic_search": true,
+    "targets": [
+      {
+        "name": "claim-status",
+        "type": "lambda",
+        "outbound": "gateway-iam-role"
+      },
+      {
+        "name": "policy-api",
+        "type": "openapi",
+        "outbound": "oauth-client-credentials"
+      }
+    ]
+  },
+  "memory": {
+    "event_expiry_days": 30,
+    "strategies": [
+      {
+        "type": "SUMMARIZATION",
+        "namespace": "/summaries/{actorId}/{sessionId}/"
+      },
+      {
+        "type": "USER_PREFERENCE",
+        "namespace": "/preferences/{actorId}/"
+      }
+    ]
+  },
+  "identity": {
+    "provider": "amazon-cognito"
+  },
+  "observability": {
+    "tracing": true
+  }
+}

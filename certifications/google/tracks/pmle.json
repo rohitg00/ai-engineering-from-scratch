@@ -1,0 +1,229 @@
+{
+  "id": "google-pmle",
+  "slug": "pmle",
+  "examCode": "PMLE",
+  "credential": "Google Cloud Professional Machine Learning Engineer",
+  "shortName": "Professional Machine Learning Engineer",
+  "level": "Professional",
+  "accent": "blue",
+  "summary": "Choose, train, release, and monitor predictive and generative AI models on Google Cloud. Domain percentages are approximate as published by Google and add up to 101%.",
+  "audience": "ML engineers, applied data scientists, and platform engineers responsible for reliable production AI on Google Cloud.",
+  "recommendedExperience": [
+    "Google recommends at least three years of industry experience, including at least one year designing and managing solutions using Google Cloud",
+    "There are no formal prerequisites"
+  ],
+  "exam": {
+    "items": 55,
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 24,
+    "languages": [
+      "English",
+      "Japanese"
+    ],
+    "format": "Multiple choice (50–60 questions)",
+    "delivery": "Online-proctored or onsite-proctored at a testing center",
+    "guideVersion": "English standard exam guide as of June 1, 2026",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  },
+  "domains": [
+    {
+      "id": "low-code-ai",
+      "name": "Architecting low-code AI solutions",
+      "weight": 13,
+      "objectives": [
+        "Develop ML models using BigQuery ML or Agent Platform AutoML",
+        "Build AI solutions with Google Cloud AI APIs and foundation models"
+      ]
+    },
+    {
+      "id": "data-and-model-collaboration",
+      "name": "Collaborating within and across teams to manage data and models",
+      "weight": 16,
+      "objectives": [
+        "Explore, preprocess, and govern data and features for ML",
+        "Prototype models using governed notebooks",
+        "Track, compare, and evaluate ML experiments and artifacts"
+      ]
+    },
+    {
+      "id": "training-at-scale",
+      "name": "Scaling prototypes into ML models",
+      "weight": 21,
+      "objectives": [
+        "Choose model and service architecture for cost, latency, scale, and interpretability",
+        "Train, troubleshoot, and tune models and foundation models",
+        "Choose training hardware and distributed training strategies"
+      ]
+    },
+    {
+      "id": "serving-and-scaling",
+      "name": "Serving and scaling models",
+      "weight": 20,
+      "objectives": [
+        "Package, serve, version, and roll out models for batch and online inference",
+        "Scale online inference with suitable endpoints, features, hardware, and capacity"
+      ]
+    },
+    {
+      "id": "ml-orchestration",
+      "name": "Automating and orchestrating ML pipelines",
+      "weight": 18,
+      "objectives": [
+        "Build end-to-end pipelines for validation, training, and preprocessing parity",
+        "Set retraining policy and automate integration, delivery, and training"
+      ]
+    },
+    {
+      "id": "ai-monitoring",
+      "name": "Monitoring AI solutions",
+      "weight": 13,
+      "objectives": [
+        "Identify safety, privacy, bias, and explainability risks",
+        "Monitor, test, and troubleshoot predictive and generative AI systems"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/80-ml-lifecycle-and-exam-orientation",
+      "domains": [
+        "low-code-ai",
+        "data-and-model-collaboration",
+        "training-at-scale",
+        "serving-and-scaling",
+        "ml-orchestration",
+        "ai-monitoring"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/81-low-code-model-and-api-selection",
+      "domains": [
+        "low-code-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/82-data-features-and-experiments",
+      "domains": [
+        "data-and-model-collaboration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/83-training-systems-and-tuning",
+      "domains": [
+        "training-at-scale"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/84-inference-scaling-and-rollout",
+      "domains": [
+        "serving-and-scaling"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/85-ml-pipelines-and-retraining",
+      "domains": [
+        "ml-orchestration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/86-model-monitoring-and-responsible-ai",
+      "domains": [
+        "ai-monitoring"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/87-ml-release-capstone",
+      "domains": [
+        "low-code-ai",
+        "data-and-model-collaboration",
+        "training-at-scale",
+        "serving-and-scaling",
+        "ml-orchestration",
+        "ai-monitoring"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "phases/02-ml-fundamentals/09-model-evaluation",
+      "label": "Model evaluation",
+      "reason": "Review metrics and validation beyond one aggregate score"
+    },
+    {
+      "path": "phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew",
+      "label": "Feature stores and skew",
+      "reason": "Practice parity between offline and online feature paths"
+    },
+    {
+      "path": "phases/02-ml-fundamentals/20-model-monitoring-and-drift",
+      "label": "Model monitoring and drift",
+      "reason": "Implement and interpret drift and production quality checks"
+    },
+    {
+      "path": "phases/11-llm-engineering/10-evaluation",
+      "label": "LLM evaluation",
+      "reason": "Build a repeatable comparison of generative systems"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-pmle-diagnostic",
+      "path": "certifications/google/assessments/pmle/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Machine Learning Engineer Diagnostic",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-pmle-mock-01",
+      "path": "certifications/google/assessments/pmle/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Machine Learning Engineer Full Mock",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "pmle-14-day",
+      "label": "14-day focused plan",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "Days 1-3: diagnostic, release framing, and managed AI choices (80-81)",
+        "Days 4-7: data lineage, evaluation, and training at scale (82-83)",
+        "Days 8-11: serving, orchestrating, and monitoring models (84-86)",
+        "Days 12-14: release a model, take the mock, and review misses (87)"
+      ]
+    },
+    {
+      "id": "pmle-28-day",
+      "label": "28-day steady plan",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "Week 1: diagnostic, baseline, low-code systems, and data lineage (80-82)",
+        "Week 2: training choices, serving capacity, and rollback (83-84)",
+        "Week 3: versioned pipelines and monitoring triage (85-86)",
+        "Week 4: release capstone, timed mock, and domain review (87)"
+      ]
+    }
+  ]
+}

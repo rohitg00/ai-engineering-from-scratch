@@ -1,0 +1,78 @@
+{
+  "lesson": "18-query-handling-and-retrieval-access",
+  "title": "Transform Queries and Expose Retrieval as a Tool",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A user asks two questions in one sentence. What should the pipeline do before searching?",
+      "options": [
+        "Drop the second question",
+        "Decompose it into sub-queries",
+        "Raise top_k to 100",
+        "Switch to a different embedding model"
+      ],
+      "correct": 1,
+      "explanation": "Decomposition retrieves for each part so both questions get relevant passages."
+    },
+    {
+      "stage": "check",
+      "question": "Which Knowledge Base API returns ranked chunks for you to build your own prompt?",
+      "options": [
+        "RetrieveAndGenerate",
+        "StartIngestionJob",
+        "Retrieve",
+        "CreateDataSource"
+      ],
+      "correct": 2,
+      "explanation": "Retrieve returns chunks, scores, and metadata; you call the model yourself."
+    },
+    {
+      "stage": "check",
+      "question": "Where does the Converse API declare a tool's argument schema?",
+      "options": [
+        "In inferenceConfig",
+        "In the system prompt only",
+        "In an IAM policy",
+        "In toolSpec.inputSchema"
+      ],
+      "correct": 3,
+      "explanation": "Each toolSpec in toolConfig carries an inputSchema in JSON Schema."
+    },
+    {
+      "stage": "check",
+      "question": "Why should the tenant scope never be a tool argument?",
+      "options": [
+        "A model could be steered to another tenant",
+        "JSON Schema cannot hold string values safely here",
+        "It slows retrieval",
+        "MCP forbids strings"
+      ],
+      "correct": 0,
+      "explanation": "Access scope must come from authenticated identity; a model argument can be manipulated by injected text."
+    },
+    {
+      "stage": "post",
+      "question": "Which choice gives the least development effort for grounded answers with citations?",
+      "options": [
+        "A custom vector store client",
+        "RetrieveAndGenerate",
+        "SageMaker batch transform",
+        "Step Functions with Map"
+      ],
+      "correct": 1,
+      "explanation": "RetrieveAndGenerate retrieves, generates, and returns citations in one managed call."
+    },
+    {
+      "stage": "post",
+      "question": "What lets an IDE assistant and an agent share one retrieval contract?",
+      "options": [
+        "A CloudFront function",
+        "A shared IAM user",
+        "An MCP tool with an input schema",
+        "Two separate prompts chained by the client"
+      ],
+      "correct": 2,
+      "explanation": "Publishing retrieval as an MCP tool gives any MCP client the same typed interface."
+    }
+  ]
+}

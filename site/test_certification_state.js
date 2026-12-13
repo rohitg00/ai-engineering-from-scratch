@@ -221,6 +221,54 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('the Google catalog section renders both published tracks', () => {
+  const certifications = certificationData(5);
+  const google = require('../certifications/google/program.json');
+  const gailTrack = require('../certifications/google/tracks/gai-l.json');
+  const paaTrack = require('../certifications/google/tracks/google-paa.json');
+  certifications.programs.push({ ...google, learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
+  certifications.tracks.push({ ...gailTrack, programId: google.id });
+  certifications.tracks.push({ ...paaTrack, programId: google.id });
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = tab.el('certProgramSections').innerHTML;
+  const section = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+  assert.match(section, /Generative AI Leader/);
+  assert.match(section, /certification\?id=google-gai-l/);
+  assert.match(section, /Professional Agentic Architect/);
+  assert.match(section, /certification\?id=google-paa/);
+});
+
+test('PMLE shows the official question range separately from the weighted mock', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-pmle', certifications });
+  assert.match(tab.el('trackHero').innerHTML, /Questions: 50–60/);
+  const mock = certifications.assessmentsById['google-pmle-mock-01'];
+  const domainCounts = certifications.tracks.find(track => track.id === 'google-pmle').domains.map(domain =>
+    mock.questions.filter(question => question.domain === domain.id).length
+  );
+  assert.deepEqual(domainCounts, [7, 9, 11, 11, 10, 7]);
+  assert.equal(certifications.assessmentsById['google-pmle-diagnostic'].questions.length, 12);
+});
+
+test('PMLE banks balance single-select positions without repeating a fixed cycle', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const track = published.tracks.find(entry => entry.id === 'google-pmle');
+  const banks = [
+    ...track.assessments.map(entry => published.assessmentsById[entry.id]),
+    ...track.lessons.map(entry => published.lessonsByPath[entry.path].quiz),
+  ];
+  for (const bank of banks) {
+    const positions = bank.questions
+      .flatMap(question => Array.isArray(question.correct) ? (question.correct.length === 1 ? question.correct : []) : [question.correct]);
+    const counts = [0, 0, 0, 0];
+    positions.forEach(position => counts[position]++);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), bank.id || bank.lesson);
+  }
+});
+
 test('the PDE card and hero distinguish the official exam range from the 50-item mock', () => {
   const certifications = require('./build').parseCertifications();
   const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });

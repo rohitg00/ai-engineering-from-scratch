@@ -1,0 +1,14 @@
+{
+  "snapshot": "s1",
+  "candidate": "v2",
+  "owner": "dispatch",
+  "monitoring_owner": "on-call",
+  "fallback": "v1",
+  "rollback_rehearsed": true,
+  "candidate_metric": 82,
+  "baseline_metric": 78,
+  "worst_slice": 71,
+  "slice_floor": 70,
+  "canary_healthy": true,
+  "access_reviewed": true
+}

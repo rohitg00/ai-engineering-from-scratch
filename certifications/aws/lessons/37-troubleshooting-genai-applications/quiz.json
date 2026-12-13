@@ -1,0 +1,78 @@
+{
+  "lesson": "37-troubleshooting-genai-applications",
+  "title": "Troubleshoot GenAI Applications",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Bedrock returns HTTP 429 ThrottlingException under peak load. What does it mean?",
+      "options": [
+        "Account quotas were exceeded",
+        "The prompt is malformed or too long",
+        "The model ID is wrong",
+        "The IAM policy is missing"
+      ],
+      "correct": 0,
+      "explanation": "429 throttling means requests exceeded account quotas for that model and Region."
+    },
+    {
+      "stage": "check",
+      "question": "Answers stop mid-sentence and stopReason is max_tokens. What is the fix?",
+      "options": [
+        "Resync the knowledge base and clear the cache",
+        "Raise maxTokens or request shorter output",
+        "Retry with backoff",
+        "Rotate the KMS key"
+      ],
+      "correct": 1,
+      "explanation": "The output limit cut the answer off."
+    },
+    {
+      "stage": "check",
+      "question": "The trace shows the right chunk was never retrieved. What should you change?",
+      "options": [
+        "The model to a larger one with a longer context",
+        "The guardrail strength",
+        "Retrieval settings such as chunking or filters",
+        "The output format"
+      ],
+      "correct": 2,
+      "explanation": "If retrieval missed the passage, the model could not use it."
+    },
+    {
+      "stage": "check",
+      "question": "Answers quote an old policy after the source was updated last week. What do you check?",
+      "options": [
+        "The model temperature",
+        "The guardrail version",
+        "The VPC endpoint policy on the runtime subnet",
+        "The knowledge base ingestion job and sync"
+      ],
+      "correct": 3,
+      "explanation": "Stale answers usually mean the index has not synced since the source changed."
+    },
+    {
+      "stage": "post",
+      "question": "An agent calls the same lookup tool again and again. What is the best first fix?",
+      "options": [
+        "Clarify the tool contract and errors",
+        "Switch to Priority tier",
+        "Raise the iteration cap so it can finish",
+        "Disable tracing"
+      ],
+      "correct": 0,
+      "explanation": "Looping usually comes from ambiguous tools or unclear errors; limits stop the loop but do not fix it."
+    },
+    {
+      "stage": "post",
+      "question": "All requests are throttled and the Invocations metric shows no data. Why no spike?",
+      "options": [
+        "Logs replace metrics during an outage",
+        "Throttled requests are not counted",
+        "Invocations counts only successes",
+        "Metrics are off by default"
+      ],
+      "correct": 1,
+      "explanation": "Invocations counts accepted requests, including ones that later fail, but never throttled requests, so a full throttling outage shows up in InvocationThrottles instead."
+    }
+  ]
+}

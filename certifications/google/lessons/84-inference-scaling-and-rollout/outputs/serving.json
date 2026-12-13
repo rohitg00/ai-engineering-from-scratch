@@ -1,0 +1,9 @@
+{
+  "rps_per_replica": 100,
+  "headroom_pct": 20,
+  "peak_rps": 170,
+  "replicas": 3,
+  "p95_ms": 95,
+  "slo_ms": 100,
+  "schema_parity": true
+}
