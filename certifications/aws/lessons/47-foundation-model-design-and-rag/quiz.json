@@ -1,0 +1,79 @@
+{
+  "lesson": "47-foundation-model-design-and-rag",
+  "title": "Foundation Model Selection and RAG",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does retrieval add before generation?",
+      "options": [
+        "Additional IAM grants",
+        "New model weights",
+        "A training checkpoint",
+        "External source material"
+      ],
+      "correct": 3,
+      "explanation": "RAG provides evidence in the current request instead of training the model on it."
+    },
+    {
+      "stage": "check",
+      "question": "What is the eligible evidence in fixture 1: records = [('policy', 'Return window', 'staff')]; query = return; allowed = {'staff'}?",
+      "options": [
+        "['policy']",
+        "Unknown",
+        "No result",
+        "['current']"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns \"['policy']\" for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "Which result should be excluded before context assembly?",
+      "options": [
+        "A matching and approved passage",
+        "A relevant but unauthorized passage",
+        "A relevant and current public passage",
+        "An authorized passage that answers the request"
+      ],
+      "correct": 1,
+      "explanation": "The service must not disclose restricted material in its context, regardless of relevance."
+    },
+    {
+      "stage": "check",
+      "question": "What is the eligible evidence in fixture 2: records = [('policy', 'Return window', 'staff')]; query = return; allowed = {'guest'}?",
+      "options": [
+        "Unknown",
+        "['policy']",
+        "Blocked",
+        "[]"
+      ],
+      "correct": 3,
+      "explanation": "The lab rule returns '[]' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "What is a suitable behavior with no eligible source?",
+      "options": [
+        "Return confident policy text",
+        "Ignore user entitlements",
+        "State the limitation",
+        "Invent a plausible source"
+      ],
+      "correct": 2,
+      "explanation": "When evidence is missing or inaccessible, the system should abstain or route for a verified answer."
+    },
+    {
+      "stage": "post",
+      "question": "What is the eligible evidence in fixture 5: records = [('draft', 'return', 'private'), ('current', 'return', 'staff')]; query = return; allowed = {'staff'}?",
+      "options": [
+        "['policy']",
+        "['current']",
+        "Not evaluated",
+        "No result"
+      ],
+      "correct": 1,
+      "explanation": "The lab rule returns \"['current']\" for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}
