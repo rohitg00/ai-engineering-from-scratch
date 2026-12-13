@@ -1,54 +1,54 @@
 {
   "lesson": "80-ml-lifecycle-and-exam-orientation",
   "title": "Plan a Production ML Project",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What should the release charter define first?",
       "options": [
         "The accelerator count",
-        "The operational decision",
         "The registry region",
+        "The operational decision",
         "The preferred container"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Define the decision before choosing model or infrastructure."
     },
     {
       "stage": "check",
       "question": "When must a dispatch score arrive?",
       "options": [
-        "Before the action cutoff",
         "At the next training run",
         "At the next billing review",
-        "After the route is complete"
+        "After the route is complete",
+        "Before the action cutoff"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "A late score cannot influence dispatch, regardless of its accuracy."
     },
     {
       "stage": "check",
       "question": "What anchors a useful quality gain?",
       "options": [
-        "The current rule's score",
         "The newest model's name",
         "The largest dataset size",
-        "The highest trial budget"
+        "The highest trial budget",
+        "The current rule's score"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "A credible baseline shows whether the existing workflow would improve."
     },
     {
       "stage": "check",
       "question": "Which evidence belongs beside global recall?",
       "options": [
+        "Recall on required slices",
         "A list of package names",
         "The default notebook zone",
-        "The analyst's UI theme",
-        "Recall on required slices"
+        "The analyst's UI theme"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Aggregate quality can conceal systematically poor performance in required groups."
     },
     {
@@ -67,12 +67,12 @@
       "stage": "post",
       "question": "How should practice scores be interpreted?",
       "options": [
+        "As local study feedback",
         "As official prerequisite credit",
         "As scaled Google scores",
-        "As local study feedback",
         "As a pass guarantee"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "The mock reports practice accuracy, not an official scaled result."
     }
   ]

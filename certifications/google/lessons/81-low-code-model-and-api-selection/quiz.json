@@ -1,18 +1,18 @@
 {
   "lesson": "81-low-code-model-and-api-selection",
   "title": "Choose Low-Code Models and AI APIs",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which task naturally matches forecasting?",
       "options": [
         "Categorize a product photo",
-        "Estimate next week's orders",
         "Group similar merchant profiles",
+        "Estimate next week's orders",
         "Extract an invoice number"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Forecasting estimates a time-indexed future quantity."
     },
     {
@@ -20,11 +20,11 @@
       "question": "Where can SQL-native features be computed?",
       "options": [
         "Model Registry",
-        "Model Monitoring",
         "BigQuery ML",
+        "Model Monitoring",
         "Agent Platform Inference"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "BigQuery ML supports SQL-native model work near the source data."
     },
     {
@@ -43,12 +43,12 @@
       "stage": "check",
       "question": "Which product targets language translation?",
       "options": [
-        "Cloud Translation",
         "BigQuery Model Registry",
         "Cloud Storage",
-        "Agent Platform Experiments"
+        "Agent Platform Experiments",
+        "Cloud Translation"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Cloud Translation serves the specialized task without custom model training."
     },
     {

@@ -1,7 +1,7 @@
 {
   "lesson": "87-ml-release-capstone",
   "title": "Capstone: Release a Monitored ML Model",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -9,22 +9,22 @@
       "options": [
         "A mutable champion alias alone",
         "Only a screenshot of the final validation metric",
-        "The same model name used twice",
-        "Pinned versions and named owners"
+        "Pinned versions and named owners",
+        "The same model name used twice"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "An independent reviewer needs exact inputs and a responsible operator."
     },
     {
       "stage": "check",
       "question": "Why require a distinct fallback?",
       "options": [
-        "Reversion must change behavior",
         "Discovery always needs a newer snapshot",
         "A rollback deletes each previous model",
-        "A rollback retrains the whole system"
+        "A rollback retrains the whole system",
+        "Reversion must change behavior"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "A rollback must undo the release rather than route to the same candidate."
     },
     {
@@ -32,47 +32,47 @@
       "question": "An approved candidate has no snapshot. What now?",
       "options": [
         "Drop snapshots from all runs",
-        "Hold the release for run evidence",
         "Change the baseline after scoring",
-        "Promote because approval exists"
+        "Promote because approval exists",
+        "Hold the release for run evidence"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Approval does not let another operator reproduce an unidentified training input."
     },
     {
       "stage": "check",
       "question": "What should an offline rehearsal not claim?",
       "options": [
-        "It measured live recovery time",
         "It tested the decision branches",
+        "It measured live recovery time",
         "It caught missing traceability",
         "It used synthetic input records"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "A local decision exercise cannot establish actual production recovery time."
     },
     {
       "stage": "post",
       "question": "What is a safe generator fallback here?",
       "options": [
+        "Show the fixed dispatch report",
         "Hide the missing response silently",
         "Invent the unavailable demand values",
-        "Reuse an unauthorized report",
-        "Show the fixed dispatch report"
+        "Reuse an unauthorized report"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "A tested deterministic report preserves a useful workflow without invented facts."
     },
     {
       "stage": "post",
       "question": "What is the next step if a canary fails and no rollback is ready?",
       "options": [
+        "Escalate to the incident owner",
         "Make the candidate its own fallback",
         "Ignore the failing telemetry",
-        "Escalate to the incident owner",
         "Expand traffic immediately"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "An unavailable rollback requires incident escalation, not expansion or a false recovery claim."
     }
   ]

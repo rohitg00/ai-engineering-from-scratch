@@ -1,18 +1,18 @@
 {
   "lesson": "85-ml-pipelines-and-retraining",
   "title": "Orchestrate ML Pipelines and Retraining",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What is an ML component artifact?",
       "options": [
-        "A versioned model or dataset",
         "A renamed cloud display label",
         "An unrecorded manual step",
+        "A versioned model or dataset",
         "An operator's browser history"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "An artifact is an independently identifiable input or output of a task."
     },
     {
@@ -55,12 +55,12 @@
       "stage": "post",
       "question": "When can a cached step be reused?",
       "options": [
+        "All relevant inputs match",
         "The previous run was faster",
         "Only the component name matches",
-        "All relevant inputs match",
         "The owner has not changed"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Reuse is safe only if every input that affects the output is unchanged."
     },
     {

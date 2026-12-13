@@ -5,7 +5,7 @@
   "kind": "diagnostic",
   "title": "Professional Machine Learning Engineer Diagnostic",
   "timeLimitMinutes": 25,
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "id": "pmle-diagnostic-1-01",
@@ -15,12 +15,12 @@
       "prompt": "A city wants weekly station forecasts; tables and analyst workflows are already in BigQuery. Which first experiment keeps transforms and prediction next to the data?",
       "options": [
         "Export tables to a custom training cluster",
-        "Train and evaluate a BigQuery ML forecast",
         "Build an image classifier using AutoML",
+        "Train and evaluate a BigQuery ML forecast",
         "Serve a generative model on a public endpoint"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "SQL-native forecasting avoids a new serving stack and data export. Evaluate on held-out weeks in order; a random split can overstate performance.",
       "references": [
@@ -36,12 +36,12 @@
       "prompt": "A fraud model scores at authorization time. Chargeback status is populated three days later. Which snapshot makes the offline evaluation credible?",
       "options": [
         "Drop timestamps before joining account rows",
+        "Use feature values visible at authorization",
         "Join to the latest values in the warehouse",
-        "Use chargebacks as both features and labels",
-        "Use feature values visible at authorization"
+        "Use chargebacks as both features and labels"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "The outcome can serve as a label, but cannot be an input that was unknown at decision time. Using it as a feature inflates evaluation.",
       "references": [
@@ -55,13 +55,13 @@
       "type": "single",
       "prompt": "A training profile shows accelerators waiting between steps while the reader saturates. What is the best first intervention?",
       "options": [
-        "Raise the gradient synchronization frequency",
         "Improve input pipeline throughput",
+        "Raise the gradient synchronization frequency",
         "Increase model depth and parameter count",
         "Add more identical accelerators immediately"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Device idle time and reader saturation point to an input bottleneck. Increase reader or transform efficiency and profile again before spending on extra compute.",
       "references": [
@@ -76,12 +76,12 @@
       "prompt": "An insurance team scores 9 million policies every Saturday; no caller waits for a response. Which serving mode fits?",
       "options": [
         "A permanently warm public online endpoint",
+        "Managed batch prediction with versioned outputs",
         "A column per customer in a notebook widget",
-        "A canary split among synchronous callers",
-        "Managed batch prediction with versioned outputs"
+        "A canary split among synchronous callers"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "The job is asynchronous and throughput-oriented. Batch prediction avoids maintaining an always-on low-latency endpoint and can persist results and failures for downstream processing.",
       "references": [
@@ -95,13 +95,13 @@
       "type": "single",
       "prompt": "A pipeline retries after registering its model but before recording completion. What prevents duplicate artifacts?",
       "options": [
+        "Use a stable version key and idempotent registration",
         "Give each retry a random production alias",
         "Allow only manual retries after integration tests",
-        "Use a stable version key and idempotent registration",
         "Delete previous artifacts at the first retry"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "The retry should reconcile the desired version with existing state and return the existing artifact. A random identifier creates an additional side effect rather than recovering.",
       "references": [
@@ -115,13 +115,13 @@
       "type": "multiple",
       "prompt": "A generative support app might include customer identifiers in responses. Which controls belong outside the model prompt? Select two.",
       "options": [
-        "Assume a system message enforces access",
         "Apply access checks before retrieval",
+        "Assume a system message enforces access",
         "Keep all raw responses in shared logs",
         "Redact sensitive fields in emitted output"
       ],
       "correct": [
-        1,
+        0,
         3
       ],
       "explanation": "Authorization and output controls should not depend on instruction following. Combining scoped retrieval with redaction limits exposure and prevents adding unnecessary sensitive logs.",
@@ -137,12 +137,12 @@
       "prompt": "A utility must extract supplier IDs and line totals from scanned invoices. It wants a managed starting point and no training loop. Which choice fits?",
       "options": [
         "Deploy a general image classifier endpoint",
+        "Evaluate a Document AI invoice processor",
         "Prompt a model to predict monthly spend",
-        "Train a BigQuery ML regression model",
-        "Evaluate a Document AI invoice processor"
+        "Train a BigQuery ML regression model"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "The primary task is structured extraction from documents, not image recognition or prediction. Check field coverage and review low-confidence values before import.",
       "references": [
@@ -197,12 +197,12 @@
       "prompt": "An internal caller needs private model access. Which pair handles routing and authorization separately?",
       "options": [
         "A custom container; an unsigned request",
-        "Private connectivity; scoped invocation identity",
         "A private address; no identity policy",
-        "A public address; a broad editor role"
+        "A public address; a broad editor role",
+        "Private connectivity; scoped invocation identity"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Private routing limits reachability but does not establish who may invoke the model. A scoped workload identity applies authorization independently of connectivity assumptions.",
       "references": [
@@ -216,13 +216,13 @@
       "type": "single",
       "prompt": "Model Monitoring alerts on an input shift but the prediction labels are not mature. What should the retraining policy do?",
       "options": [
-        "Open a candidate evaluation without auto-promotion",
         "Disable future monitors for that feature",
         "Assume concept drift and move all traffic",
-        "Promote the newest model from the registry"
+        "Promote the newest model from the registry",
+        "Open a candidate evaluation without auto-promotion"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "An input alert is not evidence of a target relationship change. Investigate the cause, generate a candidate if appropriate, and gate promotion with independent evidence.",
       "references": [

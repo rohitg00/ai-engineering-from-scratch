@@ -1,7 +1,7 @@
 {
   "lesson": "84-inference-scaling-and-rollout",
   "title": "Serve, Scale, and Roll Back Models",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -9,10 +9,10 @@
       "options": [
         "An overnight backfill",
         "A quarter-end archive job",
-        "A weekly enrichment report",
-        "A checkout decision in flight"
+        "A checkout decision in flight",
+        "A weekly enrichment report"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "The caller needs a response before completing the checkout."
     },
     {
@@ -43,12 +43,12 @@
       "stage": "check",
       "question": "What is a canary's principal purpose?",
       "options": [
+        "Limit exposure while observing health",
         "Train the next version on live traffic",
         "Estimate lift without comparison groups",
-        "Replace input validation entirely",
-        "Limit exposure while observing health"
+        "Replace input validation entirely"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "A canary contains the blast radius while service guardrails are checked."
     },
     {
@@ -57,10 +57,10 @@
       "options": [
         "The total number of models",
         "The lowest observed latency",
-        "High-percentile latency",
-        "The registry page load time"
+        "The registry page load time",
+        "High-percentile latency"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "A tail percentile captures a slow portion of requests even when averages look good."
     },
     {
@@ -69,10 +69,10 @@
       "options": [
         "An overwritten feature transform",
         "A disabled monitoring policy",
-        "A runnable known-good version",
-        "Only the latest model artifact"
+        "Only the latest model artifact",
+        "A runnable known-good version"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Reversion must restore a tested and compatible version, not just a label."
     }
   ]
