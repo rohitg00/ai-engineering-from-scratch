@@ -215,9 +215,21 @@ function levelChips() {
 
 function indexMain(built) {
   const total = built.items.length;
-  const stats = [[String(built.questions.length), built.questions.length === 1 ? 'question' : 'questions'], [String(built.scenarios.length), built.scenarios.length === 1 ? 'scenario' : 'scenarios'], [String(built.cards.length), 'cards'], [String(built.roles.length), 'role views']];
-  const head = `<header class="iv-hero"><div class="iv-hero-copy"><p class="iv-kicker">AI Engineering from Scratch</p><h1>Interviews</h1><p class="iv-lede">Questions and measured incidents for AI engineering interviews. Try each question first, then open the answer. Every answer links to the lesson that teaches it, and every number comes from a run that you can read in the repository.</p></div><dl class="iv-stats">${stats.map(([value, label]) => `<div><dt>${escapeHtml(label)}</dt><dd>${value}</dd></div>`).join('')}</dl></header>`;
-  const controls = `<form class="iv-controls" role="search" data-filters onsubmit="return false" data-markdown-ignore><label class="iv-search"><span class="iv-visually-hidden">Search the bank</span><input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search: prefix cache, goodput, kv pool"></label>${levelChips()}${roleChips(built)}<p class="iv-count" aria-live="polite" data-count>${total} items in ${built.cards.length} cards</p></form>`;
+  const sample = built.questions.find(item => Number(item.data.level) === 1) || built.items[0];
+  const head = `<header class="iv-hero">
+    <div class="iv-hero-copy">
+      <p class="iv-kicker">Mock interviews</p>
+      <h1>Interviews</h1>
+      <p class="iv-lede">Talk through a question or diagnose an incident. Then check your reasoning against the answer and follow the evidence back to the lesson.</p>
+      <p class="iv-totals">${built.questions.length} questions · ${built.scenarios.length} scenarios · ${built.roles.length} roles</p>
+    </div>
+    ${sample ? `<a class="iv-sample" href="${itemHref(sample)}">
+      <span class="iv-kicker">${escapeHtml(built.cardMap.get(sample.card).title)} · L${sample.data.level}</span>
+      <strong>${escapeHtml(sample.data.title)}</strong>
+      <span class="iv-start">Try this ${sample.data.kind === 'scenario' ? 'scenario' : 'question'} <span aria-hidden="true">→</span></span>
+    </a>` : ''}
+  </header>`;
+  const controls = `<form class="iv-controls" role="search" data-filters onsubmit="return false" data-markdown-ignore><label class="iv-search"><span class="iv-visually-hidden">Search the bank</span><input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search questions and scenarios"></label>${levelChips()}<details class="iv-roles"><summary>Choose a role</summary>${roleChips(built)}</details><button type="reset" class="iv-reset">Clear filters</button><p class="iv-count" aria-live="polite" data-count>${total} items in ${built.cards.length} cards</p></form>`;
   const groups = built.groups.map(group => {
     const cards = built.cards.filter(card => card.group === group.id);
     return `<section class="iv-group" data-group-section="${group.id}" data-group="${group.id}" aria-labelledby="g-${group.id}"><div class="iv-group-head"><h2 id="g-${group.id}">${escapeHtml(group.title)}</h2><p>${escapeHtml(group.summary)}</p></div><ul class="iv-grid">${cards.map(card => cardTile(card, built)).join('')}</ul></section>`;
@@ -238,7 +250,7 @@ function cardMain(card, built) {
   const items = built.byCard.get(card.id);
   const roles = built.roles.filter(role => role.cards.includes(card.id)).map(role => `<span class="iv-role">${escapeHtml(role.title)}</span>`).join('');
   const head = `<header class="iv-card-head" data-group="${card.group}">${crumbs([[BASE, 'Interviews'], [`${BASE}/${card.id}`, card.title]])}<p class="iv-kicker">${escapeHtml(group.title)}</p><h1>${escapeHtml(card.title)}</h1><p class="iv-lede">${escapeHtml(card.summary)}</p><div class="iv-card-facts"><span>${items.length} of ${card.planned} planned</span>${levelMix(items)}</div><p class="iv-roles"><span class="iv-roles-label">Roles</span>${roles}</p></header>`;
-  const controls = `<form class="iv-controls iv-controls-slim" data-filters onsubmit="return false">${levelChips()}<p class="iv-count" aria-live="polite" data-count>${items.length} items</p></form>`;
+  const controls = `<form class="iv-controls iv-controls-slim" data-filters onsubmit="return false">${levelChips()}<button type="reset" class="iv-reset">Clear filters</button><p class="iv-count" aria-live="polite" data-count>${items.length} items</p></form>`;
   const list = `<ol class="iv-list" data-list>${items.map(item => itemRow(item, built, false)).join('')}</ol><p class="iv-empty" data-empty hidden>No item matches this level.</p>`;
   return `<main id="main" class="iv-page iv-card-page" data-interviews-card="${card.id}">${head}${controls}${list}${sourceLinks(card, built.root)}</main>`;
 }

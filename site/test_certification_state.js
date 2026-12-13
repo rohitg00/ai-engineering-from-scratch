@@ -190,15 +190,32 @@ test('the catalog shows planned programs without counting them as available trac
   assert.match(tab.el('certProgramNotice').innerHTML, /Not affiliated with the provider\./);
 });
 
-test('the Google catalog section renders the published Professional Agentic Architect track', () => {
+test('the Google catalog preview shows both official exam guides when planned', () => {
   const certifications = certificationData(5);
   const google = require('../certifications/google/program.json');
+  certifications.programs.push({ ...google, status: 'planned', tracks: [], learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = tab.el('certProgramSections').innerHTML;
+  const preview = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+  assert.match(preview, /class="cert-source-links"/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
+});
+
+
+test('the Google catalog section renders both published tracks', () => {
+  const certifications = certificationData(5);
+  const google = require('../certifications/google/program.json');
+  const gailTrack = require('../certifications/google/tracks/gai-l.json');
   const paaTrack = require('../certifications/google/tracks/google-paa.json');
   certifications.programs.push({ ...google, learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
+  certifications.tracks.push({ ...gailTrack, programId: google.id });
   certifications.tracks.push({ ...paaTrack, programId: google.id });
   const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
   const html = tab.el('certProgramSections').innerHTML;
   const section = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+  assert.match(section, /Generative AI Leader/);
+  assert.match(section, /certification\?id=google-gai-l/);
   assert.match(section, /Professional Agentic Architect/);
   assert.match(section, /certification\?id=google-paa/);
 });

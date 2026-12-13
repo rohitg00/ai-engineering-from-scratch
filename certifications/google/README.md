@@ -1,10 +1,11 @@
 # Google Cloud certification curriculum
 
-The **Professional Agentic Architect** track (`google-paa`) is published with 25
-credential-free lessons (6 shared foundations + 19 Architect-only lessons
-ending in the deployed ADK + MCP capstone), interactive figures, one diagnostic,
-and two full 55-question mocks. Generative AI Leader is in development on top
-of the same shared foundations.
+Independent community preparation for Google Cloud's AI certifications. Both
+**Generative AI Leader (`GAI-L`)** (11 lessons, diagnostic, 50-question mock,
+and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md)) and
+**Professional Agentic Architect (`PAA`)** (25 lessons, deployed ADK + MCP
+capstone, diagnostic, and two 55-question mocks) are published on top of the
+six shared foundation lessons (`00`-`05`).
 
 This is an independent community curriculum. It is not affiliated with, endorsed
 by, sponsored by, or authorized by Google. It does not issue credentials or
@@ -12,25 +13,52 @@ guarantee a passing result.
 
 ## Published tracks
 
-| Exam code | Track | Assessments | Route |
-|---|---|---|---|
-| PAA | [Professional Agentic Architect](tracks/google-paa.json) | 1 diagnostic (15 items) + 2 full mocks (55 items each) | 25 lessons |
+| Code | Credential | Assessments | Official guide | Route |
+|---|---|---|---|---|
+| GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
+| PAA | [Professional Agentic Architect](tracks/google-paa.json) | Diagnostic (15) + 2 Full Mocks (55 each, 120 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 lessons |
 
-## Wave 1 lesson split
+## Lesson index
 
-| Owner | Lesson topics |
-|---|---|
-| Shared foundations (`00`–`05`) | Generative AI and model limits; Gemini models and model selection; prompts and context; grounding and retrieval; output evaluation and human review; responsible AI and data governance |
-| Professional Agentic Architect (`20`–`38`) | Agent patterns and orchestration; low-code agent design; enterprise data and workflow integrations; coding agents on Google Cloud; repository instructions and reusable skills; MCP tool contracts; ADK agent development; state and sessions; multimodal and structured agent inputs; A2A delegation; Agent Runtime deployment; Cloud Run deployment; agent evaluation datasets; regression testing and traces; latency, cost, and rollout controls; identity and least privilege; Model Armor and data boundaries; approval gates and auditability; deployed ADK + MCP capstone |
-| Generative AI Leader (in progress) | Google Cloud product selection scenarios; use-case and workflow prioritization; adoption and change management; business value and success metrics; rollout strategy and stakeholder alignment |
+### Shared Wave 1 foundations (`00`-`05`)
+- [00 - Separate Generative AI Capabilities from Foundation Model Limits](lessons/00-generative-ai-and-model-limits/)
+- [01 - Select the Right Google Foundation Model for the Workload](lessons/01-gemini-models-and-model-selection/)
+- [02 - Control Model Behavior with Prompt Design, Context, and Sampling](lessons/02-prompts-and-context/)
+- [03 - Anchor Outputs in Verified Evidence with Grounding and RAG](lessons/03-grounding-and-retrieval/)
+- [04 - Evaluate Model Outputs and Design Human-in-the-Loop Controls](lessons/04-output-evaluation-and-human-review/)
+- [05 - Govern AI Systems with Responsible AI, Privacy Controls, and SAIF](lessons/05-responsible-ai-and-data-governance/)
 
-## Authoring and verification
+### Generative AI Leader (`30`-`34`)
+- [30 - Choose the Right Google Cloud Generative AI Product Tier](lessons/30-google-cloud-product-selection/)
+- [31 - Prioritize High-Value Generative AI Use Cases and Workflows](lessons/31-use-case-and-workflow-prioritization/)
+- [32 - Drive Generative AI Adoption and Change Management](lessons/32-adoption-and-change-management/)
+- [33 - Measure Generative AI Business Value, Cost Drivers, and ROI](lessons/33-business-value-and-success-metrics/)
+- [34 - Design an Executive Generative AI Rollout Strategy Capstone](lessons/34-leader-rollout-strategy-capstone/)
 
-- All certification lessons follow [AGENTS.md](../../AGENTS.md) with runnable
-  credential-free Python validators, deterministic unit tests, 6-question
-  quizzes, and registered interactive figures.
-- Exam facts and naming crosswalks are tracked in the
-  [source verification ledger](research/source-verification-ledger.md) (checked
-  2026-12-11).
-- Start studying with [GETTING_STARTED.md](GETTING_STARTED.md) or the
-  [Google certification tutor](../../skills/google-certification/SKILL.md).
+### Professional Agentic Architect (`20`-`38`)
+- [20 - Agent Patterns and Orchestration](lessons/20-agent-patterns-and-orchestration/)
+- [21 - Low-Code Agent Design](lessons/21-low-code-agent-design/)
+- [22 - Enterprise Data and Workflow Integrations](lessons/22-enterprise-data-and-workflow-integrations/)
+- [23 - Coding Agents on Google Cloud](lessons/23-coding-agents-on-google-cloud/)
+- [24 - Repository Instructions and Reusable Skills](lessons/24-repository-instructions-and-reusable-skills/)
+- [25 - MCP Tool Contracts](lessons/25-mcp-tool-contracts/)
+- [26 - ADK Agent Development](lessons/26-adk-agent-development/)
+- [27 - State and Sessions](lessons/27-state-and-sessions/)
+- [28 - Multimodal and Structured Agent Inputs](lessons/28-multimodal-and-structured-agent-inputs/)
+- [29 - A2A Delegation](lessons/29-a2a-delegation/)
+- [30 - Agent Runtime Deployment](lessons/30-agent-runtime-deployment/)
+- [31 - Cloud Run Deployment](lessons/31-cloud-run-deployment/)
+- [32 - Agent Evaluation Datasets and Rubrics](lessons/32-agent-evaluation-datasets-and-rubrics/)
+- [33 - Regression Testing and Trace Debugging](lessons/33-regression-testing-and-trace-debugging/)
+- [34 - Latency, Cost, and Rollout Controls](lessons/34-latency-cost-and-rollout-controls/)
+- [35 - Agent Identity and Policy Boundaries](lessons/35-agent-identity-and-policy-boundaries/)
+- [36 - Secrets, Prompt Injection, and Data Boundaries](lessons/36-secrets-prompt-injection-and-data-boundaries/)
+- [37 - Human Approval, Auditability, and Governance](lessons/37-human-approval-auditability-and-governance/)
+- [38 - Architect Capstone: Deployed ADK and MCP Agent](lessons/38-architect-capstone-deployed-adk-mcp/)
+
+## Onboarding and authoring
+
+- Start with [GETTING_STARTED.md](GETTING_STARTED.md) or the [Google certification tutor skill](../../skills/google-certification/SKILL.md).
+- Compare overlap with Cloud Digital Leader in [CLOUD_DIGITAL_LEADER_BRIDGE.md](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+- Check the [source verification ledger](research/source-verification-ledger.md) for verified exam guide URLs and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
+- This program ships on GitHub and the website, outside the EPUB/PDF book workflow and machine-translation pipelines.

@@ -323,8 +323,8 @@
     return '<span class="pj-badge core">core</span>';
   }
 
-  function projectCard(project) {
-    var done = project.stages.filter(function (stage) { return !!progressFor(project.id)[stage.id]; }).length;
+  function projectCard(project, progress) {
+    var done = project.stages.filter(function (stage) { return !!progress[stage.id]; }).length;
     var total = project.stages.length;
     var pct = total ? Math.round((done / total) * 100) : 0;
     return '<a class="pj-card is-ready" href="' + projectHref(project.id) + '">' +
@@ -392,6 +392,22 @@
     ].map(function (s) { return '<div><strong>' + formatCount(s[0]) + '</strong><span>' + s[1] + '</span></div>'; }).join('');
 
     var start = document.getElementById('pjStartLink');
+    var preview = document.getElementById('pjPreview');
+    var search = document.getElementById('pjSearch');
+    var count = document.getElementById('pjCount');
+
+    function showPreview(project) {
+      if (!project) return;
+      if (start) start.href = projectHref(project.id);
+      if (!preview) return;
+      preview.hidden = false;
+      preview.innerHTML = '<div class="pj-eyebrow">First project · ' + countLabel(project.stages.length, 'stage', 'stages') + '</div>' +
+        '<h2><a href="' + projectHref(project.id) + '">' + esc(project.title) + '</a></h2>' +
+        '<ol>' + project.stages.slice(0, 3).map(function (stage) {
+          return '<li><a href="' + projectHref(project.id, stage.id) + '"><span>' + String(stage.number).padStart(2, '0') + '</span>' + esc(stage.title) + '</a></li>';
+        }).join('') + '</ol>' +
+        '<a href="' + projectHref(project.id) + '">View the full project →</a>';
+    }
 
     var roleSelect = document.getElementById('pjRole');
     var roleNote = document.getElementById('pjRoleNote');
@@ -409,17 +425,13 @@
     var current = readStore(SOURCE_KEY, 'all');
     if (!sources.some(function (s) { return s[0] === current; })) current = 'all';
 
-    function draw() {
+    function drawFilters() {
       filter.innerHTML = sources.map(function (s) {
         return '<button type="button" class="pj-chip' + (s[0] === current ? ' is-active' : '') + '" data-source="' + s[0] + '" aria-pressed="' + (s[0] === current) + '">' + s[1] + '</button>';
       }).join('');
       var picked = roles.filter(function (r) { return r.id === role; })[0];
-      var include = function (item) {
-        if (picked && picked.projects.indexOf(item.id) === -1) return false;
-        return current === 'all' || item.source === current;
-      };
       var first = DATA.projects.filter(function (p) { return !picked || picked.projects.indexOf(p.id) !== -1; })[0];
-      if (first && start) start.href = projectHref(first.id);
+      showPreview(first);
       showPlanned.disabled = !!picked;
       showPlanned.title = picked ? 'Planned projects are not part of a role route yet' : '';
       if (roleNote) {
@@ -428,11 +440,26 @@
           ? 'These projects give proof for <strong>' + esc(picked.title) + '</strong>. Start with the lowest level and finish one project before you start the next. <a href="learning-paths.html#career-route-' + esc(picked.id) + '">See the lessons for this route</a>.'
           : '';
       }
+    }
+
+    function draw() {
+      var picked = roles.find(function (r) { return r.id === role; });
+      var query = search ? (search.value || '').trim().toLowerCase() : '';
+      var progress = readStore(PROGRESS_KEY, {}) || {};
+      var matches = 0;
+      function include(item) {
+        if (picked && picked.projects.indexOf(item.id) === -1) return false;
+        if (current !== 'all' && item.source !== current) return false;
+        return !query || [item.title, item.id, item.tagline, item.summary, (item.languages || []).join(' ')].join(' ').toLowerCase().includes(query);
+      }
       ladder.innerHTML = DATA.levels.map(function (level) {
         var ready = DATA.projects.filter(function (p) { return p.level === level.level && include(p); });
         var planned = showPlanned.checked && !picked ? DATA.planned.filter(function (p) { return p.level === level.level && include(p); }) : [];
-        var cards = ready.map(projectCard).join('') + planned.map(plannedCard).join('');
-        if (!cards && picked) return '';
+        var cards = ready.map(function (project) {
+          return projectCard(project, progress[project.id] || {});
+        }).join('') + planned.map(plannedCard).join('');
+        matches += ready.length + planned.length;
+        if (!cards && (picked || query)) return '';
         if (!cards) {
           cards = current === 'community'
             ? '<div class="pj-empty">No community projects at this level yet. <a href="#submit">Be the first.</a></div>'
@@ -442,7 +469,10 @@
           '<header class="pj-level-head"><div class="pj-level-n">' + level.level + '</div><div><h3>' + esc(level.name) + '</h3><p>' + esc(level.summary) + '</p></div></header>' +
           '<div class="pj-level-cards">' + cards + '</div></section>';
       }).join('');
-      if (picked && !ladder.innerHTML) {
+      if (count) count.textContent = countLabel(matches, 'project', 'projects');
+      if (query && !matches) {
+        ladder.innerHTML = '<div class="pj-empty">No matches. Try a shorter term or change the filters.</div>';
+      } else if (picked && !ladder.innerHTML) {
         ladder.innerHTML = '<div class="pj-empty">No ' + esc(current) + ' projects for this role yet. Choose All to see its projects.</div>';
       }
     }
@@ -452,8 +482,14 @@
       if (!button) return;
       current = button.getAttribute('data-source');
       writeStore(SOURCE_KEY, current);
+      Array.prototype.forEach.call(filter.querySelectorAll('[data-source]'), function (item) {
+        var selected = item === button;
+        item.classList.toggle('is-active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
       draw();
     });
+    if (search) search.addEventListener('input', draw);
     showPlanned.addEventListener('change', draw);
     if (roleSelect) {
       roleSelect.addEventListener('change', function () {
@@ -462,9 +498,14 @@
         if (role) url.searchParams.set('role', role);
         else url.searchParams.delete('role');
         window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        drawFilters();
         draw();
       });
     }
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) draw();
+    });
+    drawFilters();
     draw();
   }
 

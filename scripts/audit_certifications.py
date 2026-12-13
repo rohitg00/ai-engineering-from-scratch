@@ -158,12 +158,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "entity": "google",
         "commonFacts": {},
         "examFacts": {
-            "google-paa": {
-                "items": 55,
-                "timeLimitMinutes": 120,
-                "feeUsd": 200,
-                "validityMonths": 12,
-            },
+            "google-paa": {"items": 55, "timeLimitMinutes": 120, "feeUsd": 200},
         },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
@@ -182,15 +177,20 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "27": "google-27-session-memory",
             "28": "google-28-multimodal-pipeline",
             "29": "google-29-a2a-handoff",
-            "30": "google-30-runtime-choice",
-            "31": "google-31-cloud-run-scale",
-            "32": "google-32-eval-rubric",
-            "33": "google-33-trace-debug",
-            "34": "google-34-cost-rollout",
+            "30-agent-runtime-deployment": "google-30-runtime-choice",
+            "31-cloud-run-deployment": "google-31-cloud-run-scale",
+            "32-agent-evaluation-datasets-and-rubrics": "google-32-eval-rubric",
+            "33-regression-testing-and-trace-debugging": "google-33-trace-debug",
+            "34-latency-cost-and-rollout-controls": "google-34-cost-rollout",
             "35": "google-35-identity-pab",
             "36": "google-36-model-armor",
             "37": "google-37-governance-audit",
             "38": "google-38-capstone-adk-mcp",
+            "30-google-cloud-product-selection": "google-30-product-selection",
+            "31-use-case-and-workflow-prioritization": "google-31-use-case-priority",
+            "32-adoption-and-change-management": "google-32-adoption-change",
+            "33-business-value-and-success-metrics": "google-33-business-value",
+            "34-leader-rollout-strategy-capstone": "google-34-leader-capstone",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
@@ -507,7 +507,7 @@ def check_lesson(audit: Audit, lesson_dir: Path) -> None:
     for heading in PARITY_HEADINGS:
         if not re.search(rf"^##\s+{re.escape(heading)}\s*$", text, re.MULTILINE):
             audit.add("C029", doc_path, f"missing full-parity section '## {heading}'")
-    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name[:2])
+    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name) or EXPECTED_FIGURES.get(lesson_dir.name[:2])
     figure_ids = set(FIGURE_FENCE_RE.findall(text))
     if expected_figure and expected_figure not in figure_ids:
         audit.add("C029", doc_path, f"Interactive Lab must embed figure {expected_figure!r}")
@@ -1008,8 +1008,19 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     check_prerequisite_graph(audit, program, tracks_by_id, actual_lesson_paths)
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
+    planned_lessons: set[str] = set()
+    raw_planned = program.get("plannedLessons")
+    if raw_planned is not None:
+        if not isinstance(raw_planned, list) or not all(isinstance(item, str) and item.strip() for item in raw_planned):
+            audit.add("C018", PROGRAM_PATH, "plannedLessons must be an array of non-empty lesson paths when present")
+        else:
+            for item in raw_planned:
+                if item not in actual_lesson_paths:
+                    audit.add("C018", PROGRAM_PATH, f"plannedLessons path does not exist: {item!r}")
+                else:
+                    planned_lessons.add(item)
     if program.get("status") != "planned":
-        orphaned = actual_lesson_paths - referenced_lessons
+        orphaned = actual_lesson_paths - referenced_lessons - planned_lessons
         if orphaned:
             audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
 

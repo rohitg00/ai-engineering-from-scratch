@@ -6,17 +6,24 @@
   "publisher": "AI Engineering from Scratch",
   "version": "1.0.0",
   "lastVerified": "2026-12-11",
-  "guideVersion": "English PDFs linked from the official exam pages (checked 2026-12-11)",
-  "guideEffective": "2026",
-  "summary": "A free, open-source hands-on curriculum for Google Cloud AI certifications, starting with the published Professional Agentic Architect track.",
-  "promise": "Build, validate, evaluate, and govern the agentic architectures the Google Cloud exam blueprints test.",
+  "guideVersion": "2026 English PDFs linked from the official exam pages",
+  "guideEffective": "Verified December 2026",
+  "summary": "Independent Google Cloud certification preparation featuring Generative AI Leader (11 lessons, diagnostic, and 50-question full mock) and Professional Agentic Architect (25 lessons, capstone, diagnostic, and two 55-question full mocks).",
   "accessNoticeTitle": "Official Google Cloud exam guides",
-  "accessNotice": "Exam registration is open directly through Google Cloud ($200 for Professional Agentic Architect, 2 hours, 50-60 questions, 1-year validity as checked 2026-12-11). Always verify current exam policies on Google's official pages.",
+  "accessNotice": "Both Generative AI Leader and Professional Agentic Architect are live on top of the six shared foundation lessons, with hands-on labs, diagnostics, and full mocks.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
-  "scoringNotice": "Practice percentages in this curriculum are raw scores, not official Google Cloud exam results or a prediction of a pass.",
+  "scoringNotice": "Practice scores are raw curriculum percentages, not official Google Cloud exam results or a prediction of a pass.",
   "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions are original.",
   "prerequisitesPath": "certifications/google/prerequisites.json",
   "officialLinks": [
+    {
+      "label": "Generative AI Leader",
+      "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
+    },
+    {
+      "label": "Generative AI Leader exam guide",
+      "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+    },
     {
       "label": "Professional Agentic Architect",
       "url": "https://cloud.google.com/learn/certification/agentic-architect"
@@ -26,19 +33,12 @@
       "url": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf"
     },
     {
-      "label": "Generative AI Leader",
-      "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
-    },
-    {
-      "label": "Generative AI Leader exam guide",
-      "url": "https://services.google.com/fh/files/misc/generative-ai-leader_exam_guide_english.pdf"
-    },
-    {
       "label": "Vertex AI name changes",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
     }
   ],
   "tracks": [
+    "google-gai-l",
     "google-paa"
   ]
 }
