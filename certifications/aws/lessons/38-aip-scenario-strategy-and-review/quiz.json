@@ -1,0 +1,78 @@
+{
+  "lesson": "38-aip-scenario-strategy-and-review",
+  "title": "Read AIP-C01 Scenarios and Review Weak Domains",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How should you treat items that might be unscored?",
+      "options": [
+        "Skip long ones",
+        "Guess the unscored ones and skip them",
+        "Answer every item as if scored",
+        "Answer only multiple choice"
+      ],
+      "correct": 2,
+      "explanation": "Unscored items are not identified, and blanks count as wrong."
+    },
+    {
+      "stage": "check",
+      "question": "Two options both meet the requirements. The stem says 'least operational overhead'. Which wins?",
+      "options": [
+        "The custom-built pipeline that the team controls fully",
+        "The one with more services",
+        "The cheapest instance type",
+        "The managed feature that needs less custom work"
+      ],
+      "correct": 3,
+      "explanation": "The optimization phrase decides between otherwise valid options."
+    },
+    {
+      "stage": "check",
+      "question": "How should you approach a multiple-response item?",
+      "options": [
+        "Judge each option as true or false on its own",
+        "Pick one and move on",
+        "Compare the options only with each other and pick the best",
+        "Pick the two longest options"
+      ],
+      "correct": 0,
+      "explanation": "Each option is independently correct or not for the scenario."
+    },
+    {
+      "stage": "check",
+      "question": "About how much time per item does AIP-C01 allow on average?",
+      "options": [
+        "1.5 minutes",
+        "2.4 minutes",
+        "5 minutes",
+        "30 seconds"
+      ],
+      "correct": 1,
+      "explanation": "180 minutes divided by 75 items is 2.4 minutes per item."
+    },
+    {
+      "stage": "post",
+      "question": "A domain scores 50% on a mock. What does the review plan require?",
+      "options": [
+        "Retake the mock at once",
+        "Memorize the missed answers before the next mock",
+        "At least its weighted share of review time",
+        "Skip it as low weight"
+      ],
+      "correct": 2,
+      "explanation": "Weak domains get at least their weighted share of review hours."
+    },
+    {
+      "stage": "post",
+      "question": "What do raw mock percentages in this curriculum represent?",
+      "options": [
+        "A guaranteed pass",
+        "AWS scaled scores",
+        "Official percentile ranks against other candidates",
+        "Raw practice scores, not scaled scores"
+      ],
+      "correct": 3,
+      "explanation": "Practice percentages are raw and do not predict a pass."
+    }
+  ]
+}

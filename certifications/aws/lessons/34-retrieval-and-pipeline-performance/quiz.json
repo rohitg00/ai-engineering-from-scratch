@@ -1,0 +1,78 @@
+{
+  "lesson": "34-retrieval-and-pipeline-performance",
+  "title": "Tune Retrieval and Pipeline Performance",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does raising HNSW ef_search do?",
+      "options": [
+        "Disables metadata filters on the index",
+        "Lowers memory use",
+        "Shrinks the index",
+        "Raises recall and query latency"
+      ],
+      "correct": 3,
+      "explanation": "A larger candidate list at query time finds more true neighbors but takes longer."
+    },
+    {
+      "stage": "check",
+      "question": "A selective tenant filter returns only one result in the top 5. What is a likely cause?",
+      "options": [
+        "Post-filtering after ANN search",
+        "Too much chunk overlap between neighbors",
+        "Prompt caching",
+        "A low temperature"
+      ],
+      "correct": 0,
+      "explanation": "Post-filtering discards candidates after retrieval, so selective filters can leave too few."
+    },
+    {
+      "stage": "check",
+      "question": "Recall at k meets the target at ef_search 128. Should you raise it to 256?",
+      "options": [
+        "Never measure it",
+        "Only if latency stays in budget and recall matters more",
+        "Only on weekends when the traffic is low and nobody is watching",
+        "Always"
+      ],
+      "correct": 1,
+      "explanation": "Past the target, extra recall costs latency; accept it only within the budget."
+    },
+    {
+      "stage": "check",
+      "question": "Which change reduces vector memory with some recall cost?",
+      "options": [
+        "More replicas",
+        "Larger ef_construction during the build",
+        "Quantization or lower dimensions",
+        "Longer TTL"
+      ],
+      "correct": 2,
+      "explanation": "Quantized vectors and smaller dimensions use less memory and search faster."
+    },
+    {
+      "stage": "post",
+      "question": "Repeated popular queries dominate traffic. What reduces retrieval load?",
+      "options": [
+        "Removing filters so every query hits more chunks",
+        "Batch inference",
+        "A larger model",
+        "A retrieval cache invalidated on sync"
+      ],
+      "correct": 3,
+      "explanation": "Caching popular query results absorbs repeats; invalidation keeps them fresh."
+    },
+    {
+      "stage": "post",
+      "question": "How should you judge an index tuning change?",
+      "options": [
+        "Recall at k and p95 latency on fixed labeled queries",
+        "Number of shards",
+        "Index build time and shard count for each nightly rebuild",
+        "Embedding price"
+      ],
+      "correct": 0,
+      "explanation": "Hold the query set fixed and compare both quality and latency."
+    }
+  ]
+}
