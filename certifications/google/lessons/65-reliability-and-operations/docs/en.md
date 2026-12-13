@@ -16,6 +16,8 @@
 
 ## Reason through the design
 
+Measure a canary release of Bramble's retrieval and generation stack at the draft boundary. Count a timeout as a failed request and check citation quality on a separate sampled set. Rehearse rollback of the model and the compatible embedding/index version together; a healthy process returning stale policies is not a recovery.
+
 A service level indicator (SLI) measures a user-facing outcome; a service level objective (SLO) is the target for that measure over a window. For an availability objective, define good events and eligible events. Decide how to count requests that time out before reaching the backend, health probes, client misuse, or intentional rate limiting. A dashboard can look healthy when its denominator excludes the very traffic the customer cares about. Gather evidence at the point closest to the user that can measure the chosen contract.
 
 A 99.9% success SLO permits ten bad outcomes per ten thousand eligible events. Compare the ratio of observed bad outcomes to the allowed ratio to calculate burn rate. A fast-burn alert over both short and long windows prioritizes rapid sustained budget loss without paging for every isolated bad request. A slow-burn notification can create working-hours investigation. Check minimum traffic, missing time-series behavior, and alert delivery paths. CPU or queue throughput are useful diagnosis signals, but do not substitute for a customer-facing SLI.
@@ -27,6 +29,8 @@ Roll out via a small canary and compare canary and baseline by version under com
 Availability during ordinary failure and disaster recovery are related but not interchangeable. A backup schedule is a claim about expected recovery point, not proof of restoration. Restore to an isolated environment and measure two intervals: from the latest recovered committed write to the disruption (compare to RPO), and from the disruption to a successful user journey (compare to RTO). Include integrity checks and dependency validation; a database being online does not mean the service can serve traffic. Run constrained failure exercises with abort criteria and review quality controls, capacity, security boundaries, and learning after each rehearsal.
 
 ## Work through the fixture
+
+Apply the fixture to draft requests; record failures and citation quality independently. Keep the canary from expanding if HTTP success improves but approved-source citation quality falls.
 
 The team has a monthly ceiling of **$5,200** and accepts at most **10** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 

@@ -16,6 +16,8 @@
 
 ## Reason through the design
 
+Bramble measures cost per eligible approved draft, not cost per token alone. Put model input/output, embeddings, vector serving, retries, and human review in the same window. For a self-hosted alternative, estimate deployed accelerator-hours at baseline and surge (including idle replicas) and divide total cost by the same successful output count.
+
 Before redesigning a process, agree what constitutes a successful outcome and who owns it. For publishable records, count only records passing validation and any required review. Ask whether to include delayed jobs, retries, manual exceptions, and partial failures. Compare the same time window and workload mix, not peak week after the change against quiet week before it. A favorable cost trend with fewer delivered results can hide a regression; a rise in aggregate spend can be healthy if demand grows and marginal cost falls.
 
 Start with a cost allocation model. Apply consistent labels where available, allocate shared spend with documented assumptions, and reconcile to billing export data before attributing savings. Include operators, egress, backup storage, licenses, commitments, and idle capacity. Distinguish CapEx, such as purchased equipment, from OpEx, such as monthly usage and support. Build a sensitivity case for demand, labor, and rollback. Reservations or commitments can improve predictability for sustained demand, but they do not rescue unreliable architecture or remove all variable charges.
@@ -27,6 +29,8 @@ Plan business continuity as more than infrastructure recovery. Identify who comm
 A product owner might prefer immediate savings, while support wants fewer escalations and engineering wants consistent deployment. Run a bounded process experiment with a baseline, quality floor, cost target, and rollback trigger. A risk-tiered process should measure misses as well as the count of cases routed to people. Write a decision record that names the residual risk and gives affected teams a way to challenge the definition of success. A budget notification should trigger investigation, not be described as a universal spend cap; use quotas or application controls to bound the resources they actually cover.
 
 ## Work through the fixture
+
+Treat a successful job as an eligible staff-approved draft. For each cost estimate choose one explicit assumption about inference demand or reviewer time. Test whether doubling that cost component moves the design above either limit.
 
 The team has a monthly ceiling of **$5,500** and accepts at most **38** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 
