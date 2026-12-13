@@ -2,6 +2,7 @@
 # Source: Google Cloud Professional Data Engineer v4.2 standard exam guide.
 # This local model uses synthetic observations, not service guarantees.
 # Run with the standard library; no cloud credentials are required.
+from copy import deepcopy
 import json
 from pathlib import Path
 import sys
@@ -10,8 +11,11 @@ import sys
 def transform(rows):
     accepted, rejected, seen = [], [], set()
     for row in rows:
+        if not isinstance(row, dict):
+            rejected.append(row)
+            continue
         key, amount = row.get("id"), row.get("amount")
-        if not key or key in seen or type(amount) is not int or amount < 0:
+        if not isinstance(key, str) or not key or key in seen or type(amount) is not int or amount < 0:
             rejected.append(row)
         else:
             accepted.append(row)
@@ -27,7 +31,7 @@ def publish(tables, plan):
         return ["accepted amount did not reconcile"]
     if len(rejected) != plan["expected_rejects"]:
         return ["reject count did not reconcile"]
-    tables[plan["partition"]] = {"generation": plan["generation"], "rows": accepted}
+    tables[plan["partition"]] = {"generation": plan["generation"], "rows": deepcopy(accepted)}
     return []
 
 

@@ -32,6 +32,15 @@ class LabTests(unittest.TestCase):
         self.assertEqual(publish(tables, changed), ["accepted row count did not reconcile"])
         self.assertIs(tables[partition], previous)
 
+    def test_failed_replay_cannot_mutate_a_published_row(self):
+        tables = {}
+        self.assertEqual(publish(tables, self.plan), [])
+        row = self.plan['rows'][0]
+        previous_amount = row['amount']
+        row['amount'] += 1
+        self.assertEqual(publish(tables, self.plan), ["accepted amount did not reconcile"])
+        self.assertEqual(tables[self.plan['partition']]['rows'][0]['amount'], previous_amount)
+
     def test_rejects(self):
         plan = self.plan
         plan['expected_rejects'] = 0
@@ -55,6 +64,11 @@ class LabTests(unittest.TestCase):
 
     def test_missing_fields_are_quarantined(self):
         malformed = [{'amount': 4}, {'id': 'D'}]
+        valid = {'id': 'D', 'amount': 4}
+        self.assertEqual(transform([*malformed, valid]), ([valid], malformed))
+
+    def test_malformed_row_shapes_and_ids_are_quarantined(self):
+        malformed = [None, {'id': ['D'], 'amount': 4}, {'id': 1, 'amount': 4}]
         valid = {'id': 'D', 'amount': 4}
         self.assertEqual(transform([*malformed, valid]), ([valid], malformed))
 
