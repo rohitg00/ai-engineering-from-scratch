@@ -67,7 +67,7 @@ Write down the expected result before editing the fixture. If you get a differen
 
 ## Shipped Artifact
 
-Copy [the decision record](../outputs/decision-record.md) into `learning-artifacts/aws/`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
+Copy [the decision record](../outputs/decision-record.md) to `learning-artifacts/aws/199-rag-data-pipeline-capstone-decision-record.md`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
 
 Ship a fixture inventory, a lifecycle and access decision record, and test evidence for replay, partial delivery, replacement, and a negative authorization case. Include a versioned rollout and rollback sketch with read-path and cleanup verification.
 

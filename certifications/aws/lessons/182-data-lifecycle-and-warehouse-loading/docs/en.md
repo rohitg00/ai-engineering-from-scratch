@@ -60,7 +60,7 @@ Write down the expected result before editing the fixture. If you get a differen
 
 ## Shipped Artifact
 
-Copy [the decision record](../outputs/decision-record.md) into `learning-artifacts/aws/`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
+Copy [the decision record](../outputs/decision-record.md) to `learning-artifacts/aws/182-data-lifecycle-and-warehouse-loading-decision-record.md`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
 
 Include a copy matrix covering source, recent warehouse data, exported results, archive, and approved evidence. Specify who may authorize expiry and what proves restore usability.
 
