@@ -5,6 +5,7 @@ Use this record to review CloudFormation change sets and drift. Compare at least
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Model artifact version, stack replacement and retrieval restore proof | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

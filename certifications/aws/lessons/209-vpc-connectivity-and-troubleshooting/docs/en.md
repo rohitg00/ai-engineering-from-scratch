@@ -1,6 +1,6 @@
 # VPC connectivity and troubleshooting
 
-> A private worker resolves a dependency name and sends traffic, but no replies arrive. The route, security group, network ACL and application listener are different gates. A focus on the first plausible explanation can leave the actual block untouched.
+> A private RAG API resolves its EC2-hosted embedding endpoint, but TCP requests receive no replies. Prove the path and listener independently before investigating model latency or scaling.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Trace from the API subnet to the embedding service port and back to the client ephemeral port. A successful connection only proves transport; submit a synthetic input and check the expected embedding shape and model version.
 
 A subnet route table selects a target by destination, preferring the longest prefix. Check the actual subnet association and reverse path as well as the forward path. A public NAT gateway enables outbound connections for private IPv4 workloads when routes and Internet gateway placement are correct; it does not allow arbitrary unsolicited inbound connections.
 
@@ -32,12 +34,12 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Wrong subnet association | `[false,true,true,true,true]` | route |
-| Target port not allowed | `[true,false,true,true,true]` | security group |
-| Forward packet denied | `[true,true,false,true,true]` | forward ACL |
-| Ephemeral ports missing | `[true,true,true,false,true]` | return ACL |
-| No process accepts the port | `[true,true,true,true,false]` | listener |
-| Configuration and listener appear ready | `[true,true,true,true,true]` | test the application |
+| Wrong RAG subnet association | `[false,true,true,true,true]` | route |
+| Embedding listener port blocked | `[true,false,true,true,true]` | security group |
+| Forward embedding request denied | `[true,true,false,true,true]` | forward ACL |
+| Return ephemeral ports blocked | `[true,true,true,false,true]` | return ACL |
+| No embedding process accepts the port | `[true,true,true,true,false]` | listener |
+| Network and embedding listener appear ready | `[true,true,true,true,true]` | test the application |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

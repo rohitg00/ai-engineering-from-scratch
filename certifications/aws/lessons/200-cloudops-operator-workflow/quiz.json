@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What should anchor a new incident timeline?",
+      "question": "A model release delays retrieval of new documents. What should anchor the incident timeline?",
       "options": [
         "Last service quota review",
         "First user impact",
-        "Most recent budget reset",
-        "Newest available AMI"
+        "Newest available AMI",
+        "Most recent budget reset"
       ],
       "correct": 1,
       "explanation": "Impact establishes the interval and scope for comparing telemetry and changes."

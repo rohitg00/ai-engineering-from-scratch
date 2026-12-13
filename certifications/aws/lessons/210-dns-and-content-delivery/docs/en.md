@@ -1,6 +1,6 @@
 # DNS and content delivery
 
-> After a planned failover, users resolve different answers and some still get stale client configuration from the edge. Resolver caching and edge caching both preserve data, but they are controlled and verified at different layers.
+> After inference failover, some clients still resolve the old gateway and others receive an obsolete public model manifest from CloudFront. DNS and edge TTLs are independent.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Check the versioned static manifest through CloudFront. On the inference path, verify the model version with an uncached synthetic request. Invalidating the manifest does not change which model is behind the gateway; do not cache private prompts or answers.
 
 Route 53 routing policies determine which records are returned for a query. Failover routing can use health evaluation to prefer a healthy endpoint; clients may continue using earlier answers until applicable caches expire. Trace authoritative answers and resolver answers separately. For private DNS, confirm hosted zone association and where the query was resolved.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Authoritative record has wrong target | `[false,false,false,true]` | inspect authoritative DNS |
-| Resolver still caches old endpoint | `[true,false,false,true]` | inspect resolver cache |
-| Only cached edge content is stale | `[true,true,false,true]` | inspect edge cache |
-| Origin still serves the old version | `[true,true,false,false]` | inspect origin response |
-| Upstream layers agree | `[true,true,true,true]` | verify client response |
+| Authoritative record points to old inference gateway | `[false,false,false,true]` | inspect authoritative DNS |
+| Resolver caches the old inference endpoint | `[true,false,false,true]` | inspect resolver cache |
+| Edge caches a stale public model manifest | `[true,true,false,true]` | inspect edge cache |
+| Origin serves the old model manifest | `[true,true,false,false]` | inspect origin response |
+| Gateway and model manifest agree | `[true,true,true,true]` | verify client response |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

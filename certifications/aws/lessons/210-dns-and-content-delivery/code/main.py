@@ -15,11 +15,11 @@ def decide(authoritative, resolver, edge, origin):
 
 
 CASES = (
-    ("Authoritative record has wrong target", [False,False,False,True]),
-    ("Resolver still caches old endpoint", [True,False,False,True]),
-    ("Only cached edge content is stale", [True,True,False,True]),
-    ("Origin still serves the old version", [True,True,False,False]),
-    ("Upstream layers agree", [True,True,True,True]),
+    ("Authoritative record points to old inference gateway", [False,False,False,True]),
+    ("Resolver caches the old inference endpoint", [True,False,False,True]),
+    ("Edge caches a stale public model manifest", [True,True,False,True]),
+    ("Origin serves the old model manifest", [True,True,False,False]),
+    ("Gateway and model manifest agree", [True,True,True,True]),
 )
 
 

@@ -1,6 +1,6 @@
 # Incident remediation and performance
 
-> A document worker falls behind even though EC2 CPU stays low. Its EBS volume is near its provisioned I/O limit, and the queue's oldest message keeps aging. Scaling the CPU tier is not the same as fixing the limiting dependency.
+> Embedding workers fall behind while EC2 CPU stays low. Weights and tokenized shards are read from EBS, whose I/O is saturated. Adding a GPU would not fix a starved input path.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Compare tokenizer CPU, EBS throughput and metadata database connection saturation before adding accelerator capacity. Verify that oldest-message age declines and new documents become retrievable after the fix.
 
 Start with demand, latency, errors and saturation together. Align units, intervals and the resource scope; compare queue age with successful completions and event arrival rates. EBS gp3 provisions IOPS and throughput independently of storage size within its limits. A high provisioned value is not evidence you reached it: confirm volume and instance constraints before changing either.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Queue age still within objective | `[30,95,40,40]` | observe |
-| High volume saturation | `[120,35,95,50]` | storage |
-| High CPU saturation | `[120,93,50,48]` | compute |
-| High connection saturation | `[120,44,42,96]` | database |
-| Competing saturation signals | `[120,94,95,30]` | investigate |
+| Embedding queue within freshness objective | `[30,95,40,40]` | observe |
+| Model input volume saturated | `[120,35,95,50]` | storage |
+| Tokenizer CPU saturated | `[120,93,50,48]` | compute |
+| Retrieval metadata connections saturated | `[120,44,42,96]` | database |
+| Tokenizer CPU and input volume saturated | `[120,94,95,30]` | investigate |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

@@ -12,12 +12,12 @@ def decide(route, group, inbound_acl, return_acl, listener):
 
 
 CASES = (
-    ("Wrong subnet association", [False,True,True,True,True]),
-    ("Target port not allowed", [True,False,True,True,True]),
-    ("Forward packet denied", [True,True,False,True,True]),
-    ("Ephemeral ports missing", [True,True,True,False,True]),
-    ("No process accepts the port", [True,True,True,True,False]),
-    ("Configuration and listener appear ready", [True,True,True,True,True]),
+    ("Wrong RAG subnet association", [False,True,True,True,True]),
+    ("Embedding listener port blocked", [True,False,True,True,True]),
+    ("Forward embedding request denied", [True,True,False,True,True]),
+    ("Return ephemeral ports blocked", [True,True,True,False,True]),
+    ("No embedding process accepts the port", [True,True,True,True,False]),
+    ("Network and embedding listener appear ready", [True,True,True,True,True]),
 )
 
 

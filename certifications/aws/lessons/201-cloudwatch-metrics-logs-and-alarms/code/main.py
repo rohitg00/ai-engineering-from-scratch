@@ -10,11 +10,11 @@ def decide(samples, limit, required, missing_breaches):
 
 
 CASES = (
-    ("Two slow intervals", [[80,120,130],100,2,False]),
-    ("One slow interval", [[80,120,90],100,2,False]),
-    ("Missing sparse metric", [[None,120,90],100,2,False]),
-    ("Missing expected heartbeat", [[None,120,90],100,2,True]),
-    ("Exactly on the threshold", [[100,100,90],100,2,False]),
+    ("Two slow inference intervals", [[80,120,130],100,2,False]),
+    ("One slow inference interval", [[80,120,90],100,2,False]),
+    ("Missing request latency during idle time", [[None,120,90],100,2,False]),
+    ("Missing inference worker heartbeat", [[None,120,90],100,2,True]),
+    ("Inference latency exactly at threshold", [[100,100,90],100,2,False]),
 )
 
 

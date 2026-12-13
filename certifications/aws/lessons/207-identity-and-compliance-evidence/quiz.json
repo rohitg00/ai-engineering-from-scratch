@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which source can show the principal on a supported API call?",
+      "question": "Which source can show who made a supported API change to a training-data bucket policy?",
       "options": [
-        "Security Hub control score",
-        "AWS CloudTrail event history",
         "AWS Config rule status",
-        "Amazon Inspector coverage"
+        "AWS CloudTrail event history",
+        "Amazon Inspector coverage",
+        "Security Hub control score"
       ],
       "correct": 1,
       "explanation": "CloudTrail records the API activity context for supported events."

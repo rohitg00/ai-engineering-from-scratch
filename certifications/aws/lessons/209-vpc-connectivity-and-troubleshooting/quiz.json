@@ -4,7 +4,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which matching route normally takes precedence?",
+      "question": "Which matching VPC route normally wins for a private embedding request?",
       "options": [
         "The first route displayed in the console",
         "The route with the highest port number",

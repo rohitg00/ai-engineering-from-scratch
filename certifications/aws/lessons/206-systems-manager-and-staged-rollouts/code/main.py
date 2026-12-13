@@ -13,11 +13,11 @@ def decide(canary_ok, errors, limit, active):
 
 
 CASES = (
-    ("Healthy canary and no errors", [True,0,2,False]),
-    ("Succeeded on host but canary unhealthy", [False,0,2,False]),
-    ("Error limit reached", [True,2,2,False]),
-    ("Still within the local gate", [True,1,2,False]),
-    ("Duplicate rollout already active", [True,0,2,True]),
+    ("Healthy inference canary and no errors", [True,0,2,False]),
+    ("Patch succeeds but model canary fails", [False,0,2,False]),
+    ("GPU patch error limit reached", [True,2,2,False]),
+    ("GPU patch still within the local gate", [True,1,2,False]),
+    ("Duplicate GPU rollout already active", [True,0,2,True]),
 )
 
 

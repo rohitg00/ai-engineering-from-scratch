@@ -5,6 +5,7 @@ Use this record to review Auto Scaling and load-balancer health. Compare at leas
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Ready model targets by zone and accelerator spend per successful inference | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

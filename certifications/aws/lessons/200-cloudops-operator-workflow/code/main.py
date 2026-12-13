@@ -13,11 +13,11 @@ def decide(signal, change, alarm):
 
 
 CASES = (
-    ("No customer signal, no recorded change", [False,False,False]),
-    ("Queue age rises after a deployment", [True,True,True]),
-    ("Error alarm with no observed change", [True,False,True]),
-    ("An isolated slow request", [True,False,False]),
-    ("Only a change and an alarm of unknown scope", [False,True,True]),
+    ("Embedding queue at baseline", [False,False,False]),
+    ("Embedding queue ages after a model release", [True,True,True]),
+    ("Embedding worker errors without a release", [True,False,True]),
+    ("One slow embedding request", [True,False,False]),
+    ("Release and alarm without retrieval impact", [False,True,True]),
 )
 
 

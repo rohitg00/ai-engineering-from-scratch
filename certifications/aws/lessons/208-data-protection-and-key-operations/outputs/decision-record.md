@@ -5,6 +5,7 @@ Use this record to review KMS permissions and protected access. Compare at least
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Embedding object version and allowed/denied decryption probes | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

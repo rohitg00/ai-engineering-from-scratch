@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What previews supported stack resource changes without executing them?",
+      "question": "What previews supported stack changes before deploying a model-serving update?",
       "options": [
         "A CloudFormation change set",
-        "An EC2 launch template version",
+        "A CloudTrail configuration event",
         "A Systems Manager patch group",
-        "A CloudTrail configuration event"
+        "An EC2 launch template version"
       ],
       "correct": 0,
       "explanation": "The change set previews resource actions and can expose replacement before approval."

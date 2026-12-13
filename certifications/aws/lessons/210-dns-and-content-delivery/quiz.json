@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Authoritative DNS is current but a recursive resolver has the old answer. Why?",
+      "question": "Authoritative DNS points to the replacement inference endpoint, but a recursive resolver returns the old target. Why?",
       "options": [
         "The previous answer can remain cached",
+        "A route table changed the record format",
         "Origin TLS disabled resolver updates",
-        "CloudFront reset the DNS delegation",
-        "A route table changed the record format"
+        "CloudFront reset the DNS delegation"
       ],
       "correct": 0,
       "explanation": "Cached answers remain valid to the resolver for their applicable TTL."

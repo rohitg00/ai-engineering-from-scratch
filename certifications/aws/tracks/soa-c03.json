@@ -6,7 +6,7 @@
   "shortName": "CloudOps Engineer",
   "level": "Associate",
   "accent": "orange",
-  "summary": "Triage, deploy, recover, secure, and troubleshoot AWS workloads with local decision labs and an incident handoff capstone.",
+  "summary": "Practice SOA-C03 operations with offline GPU inference, RAG recovery, and training-data security labs, then work a model-serving incident capstone.",
   "audience": "Cloud operators, systems administrators, and platform engineers who deploy and maintain AWS workloads.",
   "recommendedExperience": [
     "The AWS guide targets candidates with one year of experience in deploying, managing, networking, and securing AWS workloads, and one year of related operations experience."

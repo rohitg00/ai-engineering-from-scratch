@@ -5,6 +5,7 @@ Use this record to review exam guide and operational evidence. Compare at least 
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Embedding release, queue age, and latest searchable source version | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

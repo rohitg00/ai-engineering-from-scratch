@@ -5,6 +5,7 @@ Use this record to review Route 53 health and CloudFront cache behavior. Compare
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Resolver target, edge manifest version and uncached model version | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

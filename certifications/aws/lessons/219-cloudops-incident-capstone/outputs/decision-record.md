@@ -5,6 +5,7 @@ Report the change event, first impact, affected paths, zone health, latest valid
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Embedding and index versions, citation probe, zone readiness and accelerator spend | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

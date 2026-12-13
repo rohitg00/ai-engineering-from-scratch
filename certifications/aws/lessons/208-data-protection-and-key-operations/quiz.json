@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "An operator can read an encrypted object's metadata but not its contents. What else is needed?",
+      "question": "A recovery role sees an encrypted embedding object's metadata but cannot read its contents. What else is needed?",
       "options": [
         "Permission for the applicable KMS operation",
+        "A higher per-bucket request quota",
         "A longer CloudFront cache TTL",
-        "Permission to create a VPC endpoint",
-        "A higher per-bucket request quota"
+        "Permission to create a VPC endpoint"
       ],
       "correct": 0,
       "explanation": "Resource access and key access are separate gates for many encrypted workflows."

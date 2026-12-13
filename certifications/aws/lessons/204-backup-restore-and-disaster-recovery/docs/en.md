@@ -1,6 +1,6 @@
 # Backup, restore, and disaster recovery
 
-> A processing job overwrites valid data at 14:00. The last validated backup is fifteen minutes old and the application must be available again in an hour. A successful backup job, a successful restore job and a successful business recovery are three different claims.
+> A RAG ingestion job corrupts retrieval metadata at 14:00. The latest validated recovery point is fifteen minutes old. A restored RDS instance is not a working retrieval service until it can resolve document IDs against retained S3 source versions.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Use a known document to verify the restored metadata, object version and search result. If the embedding model changed, verify index compatibility or budget the re-embedding run into recovery time; database availability alone does not end the RTO clock.
 
 Recovery point objective (RPO) limits tolerable data loss measured in time; recovery time objective (RTO) limits service outage time. Compute the age of the latest usable recovery point relative to the incident, and time the complete restore including dependencies and application validation. A fresh but invalid snapshot does not satisfy RPO.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Exactly meets both objectives | `[15,60,true,15,60]` | objectives met |
-| Too much data loss | `[16,30,true,15,60]` | RPO |
-| Restore takes too long | `[5,65,true,15,60]` | RTO |
-| Both bounds missed | `[20,90,true,15,60]` | RPO + RTO |
-| Sample application read fails | `[1,10,false,15,60]` | invalid restore |
+| RAG restore meets both objectives | `[15,60,true,15,60]` | objectives met |
+| Too much ingestion progress lost | `[16,30,true,15,60]` | RPO |
+| Retrieval becomes usable too late | `[5,65,true,15,60]` | RTO |
+| Both RAG recovery bounds missed | `[20,90,true,15,60]` | RPO + RTO |
+| Known document cannot be retrieved | `[1,10,false,15,60]` | invalid restore |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

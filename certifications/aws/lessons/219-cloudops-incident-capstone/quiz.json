@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "The rollback command succeeds. Which evidence still matters?",
+      "question": "A RAG rollback command succeeds. Which evidence still matters?",
       "options": [
-        "The name of the alarm dashboard owner",
+        "The number of engineers in the incident",
         "The original deployment script's checksum",
         "Recovered workload indicators and client probes",
-        "The number of engineers in the incident"
+        "The name of the alarm dashboard owner"
       ],
       "correct": 2,
       "explanation": "Control-plane success does not establish that clients recovered or backlog returned to target."

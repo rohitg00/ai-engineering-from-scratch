@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which metric fits a queue-driven worker fleet?",
+      "question": "Which metric fits a queue-driven GPU inference fleet?",
       "options": [
+        "Load balancer listener count",
         "Cumulative lifetime enqueue count",
-        "Number of enabled log groups",
         "Backlog per ready worker",
-        "Load balancer listener count"
+        "Number of enabled log groups"
       ],
       "correct": 2,
       "explanation": "Dividing by workers gives a signal that changes with capacity and maps to likely wait."

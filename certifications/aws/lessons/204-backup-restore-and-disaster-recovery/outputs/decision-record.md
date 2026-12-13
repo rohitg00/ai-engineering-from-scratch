@@ -5,6 +5,7 @@ Use this record to review AWS Backup, RDS recovery, and RPO/RTO. Compare at leas
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Restored source version, known-document retrieval, and measured RPO/RTO | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

@@ -12,11 +12,11 @@ def decide(age, cpu, disk, connections):
 
 
 CASES = (
-    ("Queue age still within objective", [30,95,40,40]),
-    ("High volume saturation", [120,35,95,50]),
-    ("High CPU saturation", [120,93,50,48]),
-    ("High connection saturation", [120,44,42,96]),
-    ("Competing saturation signals", [120,94,95,30]),
+    ("Embedding queue within freshness objective", [30,95,40,40]),
+    ("Model input volume saturated", [120,35,95,50]),
+    ("Tokenizer CPU saturated", [120,93,50,48]),
+    ("Retrieval metadata connections saturated", [120,44,42,96]),
+    ("Tokenizer CPU and input volume saturated", [120,94,95,30]),
 )
 
 

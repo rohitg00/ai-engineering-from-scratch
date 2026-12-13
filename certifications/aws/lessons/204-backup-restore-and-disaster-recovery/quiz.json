@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which objective caps tolerable data loss in time?",
+      "question": "Which objective caps tolerable loss of ingestion progress in time?",
       "options": [
         "RPO",
-        "IOPS",
+        "TTL",
         "RTO",
-        "TTL"
+        "IOPS"
       ],
       "correct": 0,
       "explanation": "RPO is the maximum acceptable gap between failure and a recoverable point."

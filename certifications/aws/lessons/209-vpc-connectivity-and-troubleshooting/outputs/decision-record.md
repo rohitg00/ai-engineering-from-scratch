@@ -5,6 +5,7 @@ Use this record to review VPC routes, security groups, and network ACLs. Compare
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Forward and return path, model version and embedding shape | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

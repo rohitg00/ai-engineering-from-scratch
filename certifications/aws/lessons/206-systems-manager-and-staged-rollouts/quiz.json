@@ -4,10 +4,10 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which Systems Manager feature executes a command across managed nodes?",
+      "question": "Which Systems Manager feature executes a patch command across managed inference nodes?",
       "options": [
-        "Route 53 Resolver",
         "Resource Explorer",
+        "Route 53 Resolver",
         "Cost Explorer",
         "SSM Run Command"
       ],

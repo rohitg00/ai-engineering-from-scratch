@@ -5,6 +5,7 @@ Use this record to review CloudWatch alarms and telemetry. Compare at least two 
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Inference latency percentile, request volume, and heartbeat | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |

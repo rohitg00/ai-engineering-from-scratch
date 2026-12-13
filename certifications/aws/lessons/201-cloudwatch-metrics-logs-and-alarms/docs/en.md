@@ -1,6 +1,6 @@
 # CloudWatch metrics, logs, and alarms
 
-> An inference gateway publishes duration only when a request arrives. The on-call alarm goes quiet overnight, then pages on one high sample in a quiet period. You must distinguish an absence of work from an absence of telemetry before changing the alarm.
+> A GPU inference gateway emits latency only when it receives a request. Its worker heartbeat should still report during idle periods. Distinguish an absence of work from an absence of telemetry.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Track p95 inference latency and request count together; a window with no requests cannot establish fast inference. Use a separate heartbeat to catch telemetry loss without paging on normally idle windows.
 
 A metric is identified by namespace, name and dimension set. Latency for an entire service and latency for one target group do not have the same scope. Choose a statistic that matches the symptom: a percentile can reveal a slow tail that the mean hides, but sparse traffic makes interpretation harder. Compare distributions and request counts over the same windows.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Two slow intervals | `[[80,120,130],100,2,false]` | alarm |
-| One slow interval | `[[80,120,90],100,2,false]` | ok |
-| Missing sparse metric | `[[null,120,90],100,2,false]` | ok |
-| Missing expected heartbeat | `[[null,120,90],100,2,true]` | alarm |
-| Exactly on the threshold | `[[100,100,90],100,2,false]` | alarm |
+| Two slow inference intervals | `[[80,120,130],100,2,false]` | alarm |
+| One slow inference interval | `[[80,120,90],100,2,false]` | ok |
+| Missing request latency during idle time | `[[null,120,90],100,2,false]` | ok |
+| Missing inference worker heartbeat | `[[null,120,90],100,2,true]` | alarm |
+| Inference latency exactly at threshold | `[[100,100,90],100,2,false]` | alarm |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

@@ -1,6 +1,6 @@
 # Systems Manager and staged rollouts
 
-> A library patch applies successfully on the first host but breaks worker readiness. A fleet rollout needs a useful canary, observable stop conditions and well-defined behavior if duplicate events start the same action.
+> A GPU runtime patch exits successfully but the canary model worker can no longer generate tokens. Systems Manager rollout evidence must include an inference probe, not just command exit codes.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Use a fixed synthetic input and check model version, expected output and latency. Stop on a failed invocation even when the patch succeeds; check the active execution key so duplicate triggers cannot start a second patch run.
 
 Systems Manager Run Command can perform operations on managed nodes; Automation orchestrates multi-step runbooks. Maintenance Windows define periods for scheduled potentially disruptive actions, and Patch Manager evaluates and applies patches according to configured rules. Check node registration, agent health, service access and permissions before assuming a command failure describes the package.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Healthy canary and no errors | `[true,0,2,false]` | advance batch |
-| Succeeded on host but canary unhealthy | `[false,0,2,false]` | stop rollout |
-| Error limit reached | `[true,2,2,false]` | stop rollout |
-| Still within the local gate | `[true,1,2,false]` | advance batch |
-| Duplicate rollout already active | `[true,0,2,true]` | deduplicate |
+| Healthy inference canary and no errors | `[true,0,2,false]` | advance batch |
+| Patch succeeds but model canary fails | `[false,0,2,false]` | stop rollout |
+| GPU patch error limit reached | `[true,2,2,false]` | stop rollout |
+| GPU patch still within the local gate | `[true,1,2,false]` | advance batch |
+| Duplicate GPU rollout already active | `[true,0,2,true]` | deduplicate |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which statistic best exposes a slow request tail?",
+      "question": "Which statistic best exposes the slow tail of inference requests?",
       "options": [
-        "Mean payload size",
-        "p95 of request time",
         "Minimum duration",
-        "Total request count"
+        "p95 of request time",
+        "Total request count",
+        "Mean payload size"
       ],
       "correct": 1,
       "explanation": "The 95th percentile describes a boundary near the slow end of the request distribution."

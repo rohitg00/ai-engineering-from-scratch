@@ -15,11 +15,11 @@ def decide(resource, caller, key, enabled):
 
 
 CASES = (
-    ("Resource policy blocks the restore role", [False,True,True,True]),
-    ("Customer managed key disabled", [True,True,True,False]),
-    ("Caller IAM lacks decrypt", [True,False,True,True]),
-    ("Owning key policy lacks access", [True,True,False,True]),
-    ("Both sides authorize the synthetic operation", [True,True,True,True]),
+    ("Embedding bucket blocks the restore role", [False,True,True,True]),
+    ("Embedding artifact key disabled", [True,True,True,False]),
+    ("Restore role IAM lacks decrypt", [True,False,True,True]),
+    ("Owning key policy denies the restore role", [True,True,False,True]),
+    ("Both accounts authorize embedding decrypt", [True,True,True,True]),
 )
 
 

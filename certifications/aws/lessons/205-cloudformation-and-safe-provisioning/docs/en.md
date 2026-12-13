@@ -1,6 +1,6 @@
 # CloudFormation and safe provisioning
 
-> An infrastructure update looks like a small rename in review, but its change set marks a stateful resource for replacement. The safe decision depends on replacement impact and recovery evidence, not on the number of changed lines.
+> A small CloudFormation update to a model-serving stack would replace its stateful retrieval metadata database. Review the change set instead of assuming an inference deployment cannot affect stored data.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Review the launch template and weight-loading bootstrap separately from the database replacement. Prove that the previous model version can use the restored metadata before approving an update that changes both serving and state.
 
 CloudFormation models resources and their dependencies as a stack. A change set previews supported resource actions before execution, including possible replacement. It does not promise deployment success: IAM, quotas and service validations still apply at execution. When replacement is conditional, investigate the property and dependency rather than assuming no interruption.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Manual security group hotfix | `[true,false,false,false]` | reconcile drift |
-| Stateful replacement, no drill | `[false,true,true,false]` | require recovery proof |
-| Stateful replacement with a proven restore | `[false,true,true,true]` | review for execution |
-| Stateless replacement | `[false,true,false,false]` | review for execution |
-| In-place stateful change | `[false,false,true,false]` | review for execution |
+| Manual inference security group hotfix | `[true,false,false,false]` | reconcile drift |
+| Retrieval database replacement without a drill | `[false,true,true,false]` | require recovery proof |
+| Retrieval database replacement with restore proof | `[false,true,true,true]` | review for execution |
+| Stateless inference worker replacement | `[false,true,false,false]` | review for execution |
+| In-place retrieval database change | `[false,false,true,false]` | review for execution |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

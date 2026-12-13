@@ -14,11 +14,11 @@ def decide(question):
 
 
 CASES = (
-    ("Principal and API activity", ["who changed it"]),
-    ("Recorded configuration versus rule", ["is it compliant"]),
-    ("Access outside trust boundary", ["is access external"]),
-    ("Threat finding", ["is behavior suspicious"]),
-    ("Vague safety question", ["was it safe"]),
+    ("Who changed the training bucket policy", ["who changed it"]),
+    ("Does the corpus bucket meet the rule", ["is it compliant"]),
+    ("Can an external principal reach the corpus", ["is access external"]),
+    ("Is training-role behavior suspicious", ["is behavior suspicious"]),
+    ("Was the training-data change safe", ["was it safe"]),
 )
 
 

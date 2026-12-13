@@ -1,6 +1,6 @@
 # Elasticity and high availability
 
-> A team increases desired capacity during a traffic burst, but every healthy target is in one Availability Zone. More capacity helps absorb demand; it does not correct a single failure boundary.
+> An EC2 GPU inference fleet scales out during a burst, but all ready targets sit in one Availability Zone. An instance is not serving capacity until its weights load and it can run inference.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Measure backlog per ready model server and set warmup from observed weight-load times. Compare accelerator spend per successful inference and cap idle capacity without placing all warm replicas in one zone. A TCP listener alone cannot verify that the model loaded.
 
 EC2 Auto Scaling distinguishes minimum, desired and maximum capacity. Target tracking uses a metric that represents utilization or work per capacity unit. For a queue, divide backlog by workers and relate the target to the acceptable wait and processing time. Use instance warmup and pick sensible maximums; scaling up too late and scaling down too early are different failures.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Balanced fleet at target | `[[2,2],80,20]` | hold |
-| Backlog above utilization target | `[[2,2],81,20]` | scale out |
-| All healthy targets in one zone | `[[4,0],40,20]` | restore zone diversity |
-| No ready targets | `[[0,0],12,20]` | restore service |
-| Uneven but healthy across zones | `[[1,2],30,20]` | hold |
+| Balanced GPU fleet at backlog target | `[[2,2],80,20]` | hold |
+| Inference backlog above target | `[[2,2],81,20]` | scale out |
+| Ready model targets in one zone | `[[4,0],40,20]` | restore zone diversity |
+| No ready model targets | `[[0,0],12,20]` | restore service |
+| Uneven GPU counts across healthy zones | `[[1,2],30,20]` | hold |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 
@@ -52,6 +54,8 @@ python3 -m unittest discover -s code/tests -v
 At three ready targets and 60 waiting jobs, the local backlog per target is 20. One zone loses both of its targets; even if backlog stays at 60 the per-target signal triples. The model chooses to restore zone diversity first because a single failure boundary is already visible. A live operation may also need temporary scaling to protect the surviving zone while investigating.
 
 Repeat with a new target that starts but fails readiness: do not add it to the healthy count. Include a time series of desired, running and ready counts in the artifact to expose slow warmup or an unhealthy launch template.
+
+Compare two one-hour tests of the same inference load. A two-zone warm fleet consumes four GPU-hours and completes 1,800 inferences within the latency target; keeping an extra GPU hot consumes five GPU-hours and raises that count to 1,900. At a synthetic rate of $2 per GPU-hour, the options cost about $4.44 and $5.26 per 1,000 on-time inferences, respectively. Record the price premium and the change in successful requests before recommending a minimum. If the smaller fleet cannot survive a zone interruption within the latency objective, the lower unit cost is not enough to recommend it.
 
 Add your own fixture to a scratch copy and vary a single input. Include its expected decision before running the code; a test that merely writes the observed value into the assertion proves nothing about your reasoning. Use a second case to record what the simulator deliberately does not evaluate.
 

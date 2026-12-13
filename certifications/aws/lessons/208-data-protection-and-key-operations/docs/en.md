@@ -1,6 +1,6 @@
 # Data protection and key operations
 
-> A cross-account restore can find the encrypted backup but cannot read it. The responder has to separate permission to locate or read the resource from permission to use the encryption key, while preserving the protected boundary.
+> A recovery role in another account can locate encrypted embedding artifacts but cannot read them. Check the S3 resource boundary and KMS permissions separately before declaring the recovery image usable.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Test the intended role against a synthetic embedding object and confirm its model version. Then test that the same role cannot decrypt a training-data object outside the recovery scope.
 
 Encryption in transit protects traffic on a connection; encryption at rest protects stored data. One does not imply the other. Record who terminates TLS and which protected hops come after. ACM manages eligible certificates and their lifecycle, but certificate renewal does not repair a connection using the wrong name or an unrelated trust store.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Resource policy blocks the restore role | `[false,true,true,true]` | check resource authorization |
-| Customer managed key disabled | `[true,true,true,false]` | check key state |
-| Caller IAM lacks decrypt | `[true,false,true,true]` | check cross-account key authorization |
-| Owning key policy lacks access | `[true,true,false,true]` | check cross-account key authorization |
-| Both sides authorize the synthetic operation | `[true,true,true,true]` | authorization ready |
+| Embedding bucket blocks the restore role | `[false,true,true,true]` | check resource authorization |
+| Embedding artifact key disabled | `[true,true,true,false]` | check key state |
+| Restore role IAM lacks decrypt | `[true,false,true,true]` | check cross-account key authorization |
+| Owning key policy denies the restore role | `[true,true,false,true]` | check cross-account key authorization |
+| Both accounts authorize embedding decrypt | `[true,true,true,true]` | authorization ready |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

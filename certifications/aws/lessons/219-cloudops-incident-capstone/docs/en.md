@@ -1,6 +1,6 @@
 # CloudOps incident capstone
 
-> A document-processing service slows immediately after a rollout. Only one Availability Zone remains healthy, one recent restore drill failed, and some clients still reach an old endpoint. In this capstone you must build a treatment order that protects data and makes the recovery claim falsifiable.
+> A RAG release swaps the embedding model and updates the GPU inference fleet. New documents stop appearing in search, only one zone has ready targets, and some clients still reach the old gateway. A failed restore drill makes rolling back the retrieval metadata unsafe.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Bring one synthetic document with a known answer and source version. Verify retrieval freshness and citation correctness against the expected model and index pair before restoring traffic. Repeat the probe through the affected client path and measure accelerator spend per successful answer before returning to steady-state capacity.
 
 Build a timeline with the earliest customer symptom, CloudWatch evidence and a matching CloudTrail change record. Record affected and unaffected scopes. A CloudFormation update might have changed capacity or connectivity; a DNS cache can preserve the old endpoint after you revert a change. Tie every proposed action to an observation that would disprove the diagnosis.
 
@@ -32,11 +34,12 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Incident lacks a validated timeline | `[false,false,false,false]` | collect incident evidence |
-| Stateful rollback has no restore proof | `[true,false,false,false]` | validate recovery or rollback |
-| Rollback ran but queue is still behind | `[true,true,false,false]` | continue workload verification |
-| Responder observed only a local probe | `[true,true,true,false]` | seek independent verification |
-| Customer probe and second observer agree | `[true,true,true,true]` | close with evidence |
+| RAG incident lacks a validated timeline | `[false,false,false,false,false]` | collect incident evidence |
+| Retrieval rollback lacks compatible restore proof | `[true,false,false,false,false]` | validate recovery or rollback |
+| Rollback ran but new documents are not retrievable | `[true,true,false,false,false]` | continue workload verification |
+| Only an internal RAG probe succeeded | `[true,true,true,false,true]` | seek independent verification |
+| Client citation probe and second observer agree | `[true,true,true,true,true]` | close with evidence |
+| Answers are fast but cite the wrong source version | `[true,true,true,true,false]` | continue workload verification |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 
@@ -51,7 +54,7 @@ python3 -m unittest discover -s code/tests -v
 
 Take the incident in two passes. First prepare a no-mutation plan: inventory the impacted account and Region, measure queue age, inspect readiness in each zone, and correlate the deployment. Then prepare a reversible action with a canary, a window and a stop condition. Include one result that would make you abandon the leading hypothesis.
 
-Simulate a rollback restoring internal readiness without restoring external clients. Do not close until a second observation represents a real client path. In the final handoff, separate confirmed recovery, pending residual risks, owners and expected follow-up times.
+Use this synthetic drill: the expected source is `policy-v3`; its earlier revision `policy-v2` has a different answer. A rollback drops p95 below 800 ms and an internal probe finds `policy-v3`, but a client on the old gateway cites `policy-v2`. Mark the citation check failed even if the HTTP response succeeds. Record which gateway, model and index each probe reached, and rerun it from the affected client path before handing off. In the final handoff, separate confirmed recovery from remaining risks, owners and follow-up times.
 
 Add your own fixture to a scratch copy and vary a single input. Include its expected decision before running the code; a test that merely writes the observed value into the assertion proves nothing about your reasoning. Use a second case to record what the simulator deliberately does not evaluate.
 

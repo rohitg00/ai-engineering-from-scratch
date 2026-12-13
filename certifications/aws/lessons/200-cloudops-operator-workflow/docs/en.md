@@ -1,6 +1,6 @@
 # CloudOps operator workflow
 
-> You inherit a queue worker whose users report delayed results. Opening a console and changing capacity immediately could hide the symptom without identifying its source. An operator starts with the workload boundary, a timeline and a measurable outcome, then makes the smallest reversible change that addresses the evidence.
+> The embedding queue for a retrieval-augmented generation (RAG) app falls behind after a model release. Answers are still fast, but new documents cannot be retrieved.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Correlate the embedding model version and deployment time with the oldest SQS message and the newest searchable source version. If only the embedding workers lag, isolate that release before adding generation capacity.
 
 Start with customer impact. Record the affected account, Region, route or queue, the first known bad timestamp in UTC, and how you measured it. A spike in queue age accompanied by ordinary request volume has a different interpretation from the same spike during a burst. Ask what healthy looked like before comparing signals.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| No customer signal, no recorded change | `[false,false,false]` | baseline |
-| Queue age rises after a deployment | `[true,true,true]` | correlate |
-| Error alarm with no observed change | `[true,false,true]` | triage |
-| An isolated slow request | `[true,false,false]` | observe |
-| Only a change and an alarm of unknown scope | `[false,true,true]` | baseline |
+| Embedding queue at baseline | `[false,false,false]` | baseline |
+| Embedding queue ages after a model release | `[true,true,true]` | correlate |
+| Embedding worker errors without a release | `[true,false,true]` | triage |
+| One slow embedding request | `[true,false,false]` | observe |
+| Release and alarm without retrieval impact | `[false,true,true]` | baseline |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

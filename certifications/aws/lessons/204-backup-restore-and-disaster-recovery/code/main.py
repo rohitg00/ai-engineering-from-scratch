@@ -12,11 +12,11 @@ def decide(point_age, elapsed, valid, rpo, rto):
 
 
 CASES = (
-    ("Exactly meets both objectives", [15,60,True,15,60]),
-    ("Too much data loss", [16,30,True,15,60]),
-    ("Restore takes too long", [5,65,True,15,60]),
-    ("Both bounds missed", [20,90,True,15,60]),
-    ("Sample application read fails", [1,10,False,15,60]),
+    ("RAG restore meets both objectives", [15,60,True,15,60]),
+    ("Too much ingestion progress lost", [16,30,True,15,60]),
+    ("Retrieval becomes usable too late", [5,65,True,15,60]),
+    ("Both RAG recovery bounds missed", [20,90,True,15,60]),
+    ("Known document cannot be retrieved", [1,10,False,15,60]),
 )
 
 

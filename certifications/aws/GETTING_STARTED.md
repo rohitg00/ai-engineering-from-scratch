@@ -25,5 +25,10 @@ diagnostic, complete the shared core and lessons 10-39 in order, and use the two
 full mocks to find weak domains. Preparing for Security Specialty? Start the
 [SCS-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)
 with the diagnostic, then follow its ordered lessons and finish with the
-evidence bundle capstone and timed mock. For unpublished exams, map those to the official guide and use the shared foundations. This independent curriculum is not affiliated with, endorsed by,
+evidence bundle capstone and timed mock. For CloudOps, start the
+[SOA-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-soa-c03)
+with the diagnostic, practice operating GPU inference and retrieval pipelines
+in lessons 200–210, then complete the incident capstone (219) and timed mock.
+For unpublished exams, use the official guide and the shared foundations.
+This independent curriculum is not affiliated with, endorsed by,
 sponsored by, or authorized by AWS; it does not issue AWS credentials.

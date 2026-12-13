@@ -14,11 +14,11 @@ def decide(zones, backlog, target):
 
 
 CASES = (
-    ("Balanced fleet at target", [[2,2],80,20]),
-    ("Backlog above utilization target", [[2,2],81,20]),
-    ("All healthy targets in one zone", [[4,0],40,20]),
-    ("No ready targets", [[0,0],12,20]),
-    ("Uneven but healthy across zones", [[1,2],30,20]),
+    ("Balanced GPU fleet at backlog target", [[2,2],80,20]),
+    ("Inference backlog above target", [[2,2],81,20]),
+    ("Ready model targets in one zone", [[4,0],40,20]),
+    ("No ready model targets", [[0,0],12,20]),
+    ("Uneven GPU counts across healthy zones", [[1,2],30,20]),
 )
 
 

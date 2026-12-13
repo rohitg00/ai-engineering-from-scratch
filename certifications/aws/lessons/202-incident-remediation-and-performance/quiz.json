@@ -4,7 +4,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Queue age rises and EBS I/O is saturated. Where should triage start?",
+      "question": "Embedding queue age rises and EBS reads are saturated. Where should triage start?",
       "options": [
         "Raise the DNS record TTL",
         "Reduce database backup retention",

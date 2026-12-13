@@ -1,6 +1,6 @@
 # Identity and compliance evidence
 
-> A key policy changed during a maintenance window, and a compliance rule now reports noncompliance. The operator must identify who made a supported change, establish the current control state, and choose a scoped correction without granting wider access.
+> A policy change may have exposed a training-data bucket. Identify the principal who changed it, check compliance, and determine whether any principal outside the trust boundary can read the corpus.
 
 **Type:** Build
 **Languages:** Python
@@ -15,6 +15,8 @@
 - Record a scoped action, a stop condition, and independent verification.
 
 ## Work the signal
+
+Use CloudTrail for the policy change, AWS Config for recorded configuration against a rule, and IAM Access Analyzer for external reachability. Keep GuardDuty findings separate from proof of disclosure; do not put training rows in the incident record.
 
 CloudTrail activity and Config configuration history answer complementary questions. Align event timestamps and configuration capture timing. Config rules evaluate supported resources against a rule; a compliance finding alone does not establish an attacker, the caller or even the first moment of impact. Preserve context before remediation changes the state.
 
@@ -32,11 +34,11 @@ Before selecting an option, write down the exact decision you expect. Contrast t
 
 | Case | Inputs (in function argument order) | Local result |
 |---|---|---|
-| Principal and API activity | `["who changed it"]` | CloudTrail |
-| Recorded configuration versus rule | `["is it compliant"]` | Config |
-| Access outside trust boundary | `["is access external"]` | IAM Access Analyzer |
-| Threat finding | `["is behavior suspicious"]` | GuardDuty |
-| Vague safety question | `["was it safe"]` | clarify the question |
+| Who changed the training bucket policy | `["who changed it"]` | CloudTrail |
+| Does the corpus bucket meet the rule | `["is it compliant"]` | Config |
+| Can an external principal reach the corpus | `["is access external"]` | IAM Access Analyzer |
+| Is training-role behavior suspicious | `["is behavior suspicious"]` | GuardDuty |
+| Was the training-data change safe | `["was it safe"]` | clarify the question |
 
 An incident decision may be provisional. If two observations disagree, keep the conflicting observations in the record and explain what would make you change the decision. The figure exposes one decision at a time; you still have to identify which incident measurements actually support its selected inputs.
 

@@ -13,11 +13,11 @@ def decide(drift, replacement, stateful, recovery):
 
 
 CASES = (
-    ("Manual security group hotfix", [True,False,False,False]),
-    ("Stateful replacement, no drill", [False,True,True,False]),
-    ("Stateful replacement with a proven restore", [False,True,True,True]),
-    ("Stateless replacement", [False,True,False,False]),
-    ("In-place stateful change", [False,False,True,False]),
+    ("Manual inference security group hotfix", [True,False,False,False]),
+    ("Retrieval database replacement without a drill", [False,True,True,False]),
+    ("Retrieval database replacement with restore proof", [False,True,True,True]),
+    ("Stateless inference worker replacement", [False,True,False,False]),
+    ("In-place retrieval database change", [False,False,True,False]),
 )
 
 

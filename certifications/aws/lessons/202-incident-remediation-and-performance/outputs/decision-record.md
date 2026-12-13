@@ -5,6 +5,7 @@ Use this record to review runbooks and bottleneck evidence. Compare at least two
 | Field | Learner evidence |
 |---|---|
 | Synthetic workload, scope, and UTC window | |
+| Embedding queue age, input-volume saturation and document freshness | |
 | First observed customer symptom and baseline | |
 | Fixture inputs and predicted decision | |
 | Fixture inputs and observed decision | |
