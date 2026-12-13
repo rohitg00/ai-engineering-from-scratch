@@ -13,9 +13,10 @@ to choose a route and work through lessons interactively. In a compatible agent,
 ask it to use `google-certification`; in Claude Code, run `/google-certification`.
 
 Before running a lab or its tests, use a local checkout or download the lesson's
-`code/` and `outputs/` directories together, keeping their relative paths. A raw
-Markdown link is enough to read the lesson, but not to run it. If the files are
-unavailable, continue with the reading and report the lab as not run.
+`code/` and `outputs/` directories into the same lesson directory. From that
+directory, run `python3 code/main.py` and
+`python3 -m unittest discover -s code/tests -v` for the PCA labs. If the files
+are unavailable, continue with the reading and report the lab as not run.
 
 See the [source verification ledger](research/source-verification-ledger.md)
 for the guide links and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
