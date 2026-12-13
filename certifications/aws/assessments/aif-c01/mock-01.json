@@ -73,9 +73,9 @@
       "type": "single",
       "prompt": "A team records which model and dataset version produced the deployed estimates. What does that record support?",
       "options": [
-        "Reproducing a release",
-        "Automatically preventing drift",
         "Increasing prediction throughput",
+        "Automatically preventing drift",
+        "Reproducing a release",
         "Providing ground-truth labels"
       ],
       "explanation": "Version records let an operator identify the exact data and model used for a release. They do not prevent the world or its input distributions from changing.",
@@ -83,7 +83,7 @@
         "certifications/aws/lessons/43-ml-lifecycle"
       ],
       "correct": [
-        0
+        2
       ]
     },
     {
@@ -293,8 +293,8 @@
       "type": "multiple",
       "prompt": "An application must reduce sensitive content in outputs and independently limit document access. Which two controls address these distinct jobs?",
       "options": [
-        "An authorization check on retrieval",
         "A larger inference batch",
+        "An authorization check on retrieval",
         "A sensitive-information filter",
         "A broader source-reading role"
       ],
@@ -303,7 +303,7 @@
         "certifications/aws/lessons/52-ai-security-and-data-protection"
       ],
       "correct": [
-        0,
+        1,
         2
       ]
     },
