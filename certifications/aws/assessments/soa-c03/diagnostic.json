@@ -3,6 +3,7 @@
   "version": 1,
   "track": "aws-soa-c03",
   "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
   "title": "CloudOps Engineer Diagnostic",
   "timeLimitMinutes": 30,
   "summary": "Original 15-question baseline with coverage across all five public domains.",
@@ -14,13 +15,13 @@
       "type": "single",
       "prompt": "Two accounts have identically named queues. A graph only identifies the queue name. What is missing before correlating an event?",
       "options": [
+        "The account and Region of the affected metric",
         "The current AWS certification renewal charge",
         "The monthly limit on DNS record changes",
-        "The total number of managed user policies",
-        "The account and Region of the affected metric"
+        "The total number of managed user policies"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A matching name is not enough across accounts and Regions. Correlate within the actual telemetry scope or risk blaming an unrelated change.",
       "references": [
@@ -35,13 +36,13 @@
       "prompt": "Which two measured counts help distinguish launched capacity from usable capacity? Select two.",
       "options": [
         "Daily bucket lifecycle transitions",
+        "Total application deployment authors",
         "Ready targets passing workload checks",
-        "Running instances in the fleet",
-        "Total application deployment authors"
+        "Running instances in the fleet"
       ],
       "correct": [
-        1,
-        2
+        2,
+        3
       ],
       "explanation": "Running instances and ready targets measure separate stages. Compare them with desired capacity to detect warmup problems, health failures or target registration issues.",
       "references": [
@@ -55,13 +56,13 @@
       "type": "single",
       "prompt": "A change preview lists possible replacement and nobody has practiced restoring the durable data. What is the sensible gate?",
       "options": [
-        "Hold execution until recovery is tested",
         "Delete the change set and deploy directly",
         "Approve the change since preview succeeded",
+        "Hold execution until recovery is tested",
         "Grant broader access to all deployment owners"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Change previews show intended actions, not a proven path to recover. A representative restore drill is needed before accepting data-bearing replacement risk.",
       "references": [
@@ -75,13 +76,13 @@
       "type": "single",
       "prompt": "A team wants to check whether an S3 configuration meets its documented policy, not who modified it. What helps?",
       "options": [
-        "A KMS alias name search",
         "An AWS Config rule evaluation",
+        "A KMS alias name search",
         "CloudTrail user identity context alone",
         "An EC2 scaling activity log"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Config rules evaluate supported recorded configurations against a rule. CloudTrail identity evidence is useful for who changed something but does not itself evaluate compliance.",
       "references": [
@@ -96,12 +97,12 @@
       "prompt": "The route and stateful rule permit a connection, but responses fail after a subnet ACL edit. What should be verified?",
       "options": [
         "The subnet tag names the correct organization",
-        "The KMS key expiry is later than the request",
         "The return rule matches the client port range",
+        "The KMS key expiry is later than the request",
         "The DNS query uses a preferred hosted zone"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A stateless ACL requires an applicable rule for the return packet. The initiating direction passing does not cause a separate stateless return rule to be bypassed.",
       "references": [
@@ -135,13 +136,13 @@
       "type": "single",
       "prompt": "A staged patch should no longer start commands, yet a previously started command reports success. What should be inferred?",
       "options": [
-        "An in-flight command may have finished",
         "All other tasks must have succeeded too",
         "The patch tool ignored every rate control",
+        "An in-flight command may have finished",
         "The workload passed application checks automatically"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A threshold can restrict additional starts without cancelling work already executing. Collect the outcome for each target rather than inferring fleet health from one status.",
       "references": [
@@ -155,14 +156,14 @@
       "type": "multiple",
       "prompt": "A backup held in another account is encrypted under a customer managed key. Which two permissions should the decrypt path have? Select two.",
       "options": [
+        "A global allow on all public bucket objects",
         "An appropriate allow in the owning key policy",
         "An appropriate caller-side IAM permission",
-        "A global allow on all public bucket objects",
         "A shared IAM password across both accounts"
       ],
       "correct": [
-        0,
-        1
+        1,
+        2
       ],
       "explanation": "Cross-account key use requires authorization on both sides for the intended operation. No public object permission or long-lived shared password is required for decryption.",
       "references": [
@@ -177,12 +178,12 @@
       "prompt": "Clients still see an old IP immediately after Route 53 updates. Which evidence best distinguishes cached answers from wrong configuration?",
       "options": [
         "Inspect only object metadata at the CDN origin",
-        "Compare authoritative and recursive DNS answers",
         "Compare CPU usage across the two host groups",
+        "Compare authoritative and recursive DNS answers",
         "Inspect only the selected TLS certificate issuer"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Authoritative and recursive answers let you tell whether DNS data is already correct at the source but retained by a resolver until its cached answer expires.",
       "references": [
@@ -198,11 +199,11 @@
       "options": [
         "Require every sample to breach",
         "Wait for a fourth datapoint",
-        "Alarm on two breaches",
-        "Ignore the first breach as stale"
+        "Ignore the first breach as stale",
+        "Alarm on two breaches"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The configured count refers to the evaluation window, not a consecutive sequence. Both high samples contribute and together meet the two-of-three rule.",
       "references": [
@@ -217,12 +218,12 @@
       "prompt": "An on-call engineer rolls back a queue worker and a local probe passes, but clients still time out. What must the handoff include?",
       "options": [
         "The instruction to close after a command succeeds",
+        "The failed client check and an owner to investigate",
         "A claim that the network has fully recovered",
-        "A clean status with the probe result omitted",
-        "The failed client check and an owner to investigate"
+        "A clean status with the probe result omitted"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A local probe can bypass the failing path. The handoff should make the unresolved impact visible and assign verification or further triage to an owner.",
       "references": [
@@ -236,13 +237,13 @@
       "type": "single",
       "prompt": "A finding says a resource is externally accessible. The incident manager asks whether it was actually used. What should happen?",
       "options": [
-        "Collect scoped access activity separately",
         "Treat policy compliance as proof of data transfer",
         "Assume the finding documents a completed access",
-        "Delete the policy before capturing its evidence"
+        "Delete the policy before capturing its evidence",
+        "Collect scoped access activity separately"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A permission finding establishes a possible path, not activity on that path. Look for observed data or API access with logging coverage appropriate to the resource.",
       "references": [
@@ -257,12 +258,12 @@
       "prompt": "A team's CloudFront invalidation did not fix users on cached asset URLs. What makes the next release more predictable?",
       "options": [
         "Use one shared cache key for every release asset",
-        "Publish and reference version-specific asset URLs",
         "Wait for DNS maintenance before naming assets",
-        "Delete the origin path and reuse the same URL"
+        "Delete the origin path and reuse the same URL",
+        "Publish and reference version-specific asset URLs"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A versioned URL directs clients to a new cache identity. Edge invalidation alone does not clear external client caches or make old names identify new bytes.",
       "references": [
@@ -277,12 +278,12 @@
       "prompt": "Connections use all available database slots and queue age grows. Which explanation should you test first?",
       "options": [
         "The DNS delegation did not propagate",
-        "Every worker is using all of its CPU",
         "The worker is waiting for database access",
+        "Every worker is using all of its CPU",
         "The queue expired all waiting messages"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Connection saturation gives a concrete hypothesis to test with connection wait evidence. Backlog by itself does not establish that adding compute will help.",
       "references": [
@@ -296,13 +297,13 @@
       "type": "single",
       "prompt": "After removing a zone, the target pool remains up but completion time jumps above its client objective. What should the team record?",
       "options": [
+        "Service stayed up but missed its objective",
         "The drill succeeded because some targets remained",
         "The availability result follows the target count alone",
-        "The test proved the snapshot schedule worked",
-        "Service stayed up but missed its objective"
+        "The test proved the snapshot schedule worked"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Remaining targets do not guarantee acceptable workload behavior. Record the partial result and verify capacity and response time against the customer objective during failover.",
       "references": [

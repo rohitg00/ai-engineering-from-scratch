@@ -3,6 +3,7 @@
   "version": 1,
   "track": "aws-soa-c03",
   "kind": "mock",
+  "answerOrder": "balanced-shuffle",
   "title": "CloudOps Engineer Full Mock",
   "timeLimitMinutes": 130,
   "summary": "Original 65-item timed practice with every item scored for study feedback. Raw AEFS percentages are not AWS scaled scores.",
@@ -14,13 +15,13 @@
       "type": "single",
       "prompt": "A nightly exporter sends no samples on empty queues. The alarm wakes the pager on quiet nights. Which setting fits an error-only stream?",
       "options": [
-        "Treat missing data as not breaching",
         "Treat missing data as breaching by default",
         "Shorten retention for all alarm history",
+        "Treat missing data as not breaching",
         "Convert every idle period into a page"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Error-only telemetry need not emit in an idle interval. A separate expected heartbeat can detect a broken sender without interpreting silence as an error.",
       "references": [
@@ -56,11 +57,11 @@
       "options": [
         "Regenerate the CloudTrail event history",
         "Search billing tags for the stack label",
-        "Review replacement in the change set",
-        "Compare dashboard themes before release"
+        "Compare dashboard themes before release",
+        "Review replacement in the change set"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A change set can show replacement risk and affected resources before the update executes. The operator can then assess data protection and service interruption.",
       "references": [
@@ -94,13 +95,13 @@
       "type": "single",
       "prompt": "A route table has 10.20.0.0/16 and 10.20.4.0/24 pointing to different targets. A packet goes to 10.20.4.7. Which destination matches first?",
       "options": [
-        "10.20.4.0/24",
         "10.20.8.0/24",
+        "10.20.4.0/24",
         "10.20.0.0/16",
         "0.0.0.0/0"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "The /24 is the longest matching prefix and wins over the broader /16. A route to another /24 does not match the address.",
       "references": [
@@ -115,12 +116,12 @@
       "prompt": "A thumbnail worker fleet processes each item in two seconds. The target wait is 30 seconds. What backlog-per-worker target follows from this simple steady-rate estimate?",
       "options": [
         "30 items per worker",
-        "15 items per worker",
         "2 items per worker",
+        "15 items per worker",
         "60 items per worker"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Thirty seconds divided by two seconds per item gives fifteen. Validate the estimate with observed processing time, variation and end-to-end age.",
       "references": [
@@ -135,12 +136,12 @@
       "prompt": "An incremental stack update replaces a volume. The rollback plan needs the old physical volume retained. Which setting governs that replacement?",
       "options": [
         "DeletionPolicy on an unrelated instance",
-        "A maintenance window task priority",
         "UpdateReplacePolicy on the volume",
+        "A maintenance window task priority",
         "An account-level default event bus"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "UpdateReplacePolicy governs disposition during update-driven replacement. DeletionPolicy serves deletion or resource removal and is not the correct lever for the old replacement target.",
       "references": [
@@ -154,13 +155,13 @@
       "type": "multiple",
       "prompt": "A security team needs the caller on a modification and whether the resource still meets policy. Which two sources fit? Select two.",
       "options": [
-        "CloudTrail management event for the modification",
         "A CloudFront cache inventory for the site",
         "S3 lifecycle rule for the log bucket",
+        "CloudTrail management event for the modification",
         "AWS Config rule evaluation for the resource"
       ],
       "correct": [
-        0,
+        2,
         3
       ],
       "explanation": "CloudTrail can show the API caller and AWS Config evaluates resource configuration. Those sources answer different questions; evidence about object or cache lifecycle does not.",
@@ -175,13 +176,13 @@
       "type": "single",
       "prompt": "A TCP SYN enters an allowed subnet, but the response is rejected by a stateless control. Where is the relevant rule?",
       "options": [
+        "The outbound subnet network ACL",
         "The inbound load balancer listener",
         "The security group's state for this flow",
-        "The private hosted zone's VPC association",
-        "The outbound subnet network ACL"
+        "The private hosted zone's VPC association"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Network ACLs are stateless and require rules in both directions. Check the return port range at that boundary rather than treating DNS as the cause.",
       "references": [
@@ -235,13 +236,13 @@
       "type": "single",
       "prompt": "A bucket intended for internal use has an external access finding. What does that finding establish?",
       "options": [
+        "An analyzed policy permits qualifying external access",
         "Every object was copied outside the trust zone",
         "A customer definitely used the exposed credentials",
-        "An analyzed policy permits qualifying external access",
         "A particular external user already downloaded the data"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Access Analyzer identifies a policy path outside the chosen trust zone for supported resources. Look for activity evidence separately before claiming exposure was used.",
       "references": [
@@ -255,13 +256,13 @@
       "type": "single",
       "prompt": "A change fixes a route and static path analysis reports success. The application request still fails. Which next step fits?",
       "options": [
+        "Check the listener and application response",
         "Grant administrators general access to the VPC",
         "Reduce the cache duration for all DNS records",
-        "Assume the managed analyzer exercised HTTP",
-        "Check the listener and application response"
+        "Assume the managed analyzer exercised HTTP"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "The analyzer tests supported configuration, not the application protocol. A valid path does not establish that a process is listening or ready.",
       "references": [
@@ -275,13 +276,13 @@
       "type": "multiple",
       "prompt": "A support team wants an alarm to open a bounded approval workflow, not immediately reboot the fleet. Which pair fits? Select two.",
       "options": [
-        "Set the queue visibility timeout to zero",
         "Route the alarm state change through EventBridge",
+        "Set the queue visibility timeout to zero",
         "Use a Systems Manager Automation runbook",
         "Write the CloudTrail record into a DNS zone"
       ],
       "correct": [
-        1,
+        0,
         2
       ],
       "explanation": "EventBridge can receive alarm state changes, and Automation can orchestrate scoped steps including approval. Neither DNS records nor message visibility implements an approval workflow.",
@@ -356,13 +357,13 @@
       "type": "single",
       "prompt": "An ETL worker is CPU-idle but volume throughput tracks the EBS instance cap. Increasing the volume's throughput did not help. What should be reviewed?",
       "options": [
+        "The EC2 instance's EBS bandwidth",
         "The volume's snapshot copy schedule",
         "The subnet's number of free addresses",
-        "The queue's retention for dead letters",
-        "The EC2 instance's EBS bandwidth"
+        "The queue's retention for dead letters"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Instance bandwidth can constrain aggregate EBS throughput even when a volume can deliver more. Confirm the cap and other attached volumes before resizing.",
       "references": [
@@ -376,13 +377,13 @@
       "type": "single",
       "prompt": "Instances in two zones are running, but all requests go to one zone's ready targets. What should the responder inspect first?",
       "options": [
-        "Target health and placement by zone",
         "Total allowed access keys by user",
         "KMS grants attached to the latest AMI",
-        "The version of each billing dashboard"
+        "The version of each billing dashboard",
+        "Target health and placement by zone"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Running capacity is not ready capacity. Confirm readiness and registration by zone before assuming the load balancer has healthy options in both.",
       "references": [
@@ -396,14 +397,14 @@
       "type": "multiple",
       "prompt": "A managed-node patch should only run on Sundays and halt further starts when errors climb. Which two controls help? Select two.",
       "options": [
-        "A scheduled Systems Manager maintenance window",
-        "A maximum error setting for execution",
         "A higher hard limit on DNS queries",
-        "A shorter CloudFront cache lifetime"
+        "A scheduled Systems Manager maintenance window",
+        "A shorter CloudFront cache lifetime",
+        "A maximum error setting for execution"
       ],
       "correct": [
-        0,
-        1
+        1,
+        3
       ],
       "explanation": "Maintenance Windows control scheduling, while rate controls constrain impact during execution. Neither edge caching nor DNS query limits controls fleet patch orchestration.",
       "references": [
@@ -417,13 +418,13 @@
       "type": "single",
       "prompt": "After health-based DNS failover, some clients still connect to the earlier destination. What explains the staggered recovery?",
       "options": [
-        "CloudFront rewrites authoritative DNS zone data",
         "Recursive resolvers may cache previous answers",
+        "CloudFront rewrites authoritative DNS zone data",
         "CloudTrail queues new responses until midnight",
         "Subnet ACLs govern all DNS cache expiration"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "A resolver or client may reuse an answer until the applicable TTL or cache policy expires. Failover does not instantly replace every cached answer.",
       "references": [
@@ -438,12 +439,12 @@
       "prompt": "A team wants an alarm on a structured error string from now on, without scanning old entries. What produces the alarm metric?",
       "options": [
         "A CloudTrail event data store",
-        "A dashboard text annotation",
         "A CloudWatch Logs metric filter",
+        "A dashboard text annotation",
         "An IAM policy condition key"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A metric filter publishes data for newly ingested matching events. Querying archived logs is useful for analysis but is not the same ongoing signal.",
       "references": [
@@ -457,13 +458,13 @@
       "type": "single",
       "prompt": "A backup at 15:00 is corrupt. The previous valid one is from 14:45; the outage starts at 15:05. RPO is ten minutes. What is the measured loss window?",
       "options": [
+        "20 minutes",
         "10 minutes",
         "5 minutes",
-        "15 minutes",
-        "20 minutes"
+        "15 minutes"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "The last usable point is 14:45, so the data-loss window is twenty minutes and exceeds RPO. Ignore unusable backups for that calculation.",
       "references": [
@@ -477,13 +478,13 @@
       "type": "single",
       "prompt": "A change is approved for two of 80 nodes first. What provides the strongest gate before expanding the target set?",
       "options": [
-        "Check real workload behavior on the canary",
         "Rerun the same change continuously on both",
+        "Check real workload behavior on the canary",
         "Wait only for tool output to say completed",
         "Queue the remaining nodes before observing"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "The canary's workload quality, not just the management command status, matters. Waiting on observable readiness limits the number of nodes exposed to a bad change.",
       "references": [
@@ -498,12 +499,12 @@
       "prompt": "An auditor requires a private S3 REST origin for static content served through CloudFront. Which pair fits? Select two.",
       "options": [
         "Enable public reads on the entire S3 bucket",
-        "Expose a separate unauthenticated origin hostname",
         "Configure CloudFront origin access control",
+        "Expose a separate unauthenticated origin hostname",
         "Scope bucket reads to the intended distribution"
       ],
       "correct": [
-        2,
+        1,
         3
       ],
       "explanation": "Origin access control authenticates CloudFront requests, and a scoped bucket policy authorizes the intended distribution. Public reads undermine the required private origin boundary.",
@@ -519,12 +520,12 @@
       "prompt": "Two alarms compare the same metric and period. One uses one of three and one uses three of three. What will the one-of-three rule do?",
       "options": [
         "Ignore an isolated real breach",
-        "React to fewer period breaches",
         "Require more consecutive breaches",
+        "React to fewer period breaches",
         "Change the producer's sample interval"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Only one period must breach in the first rule. This changes alarm sensitivity without changing the underlying producer or metric period.",
       "references": [
@@ -538,13 +539,13 @@
       "type": "single",
       "prompt": "A restore begins at 10:10 after a disruption at 10:00. Instance readiness is 10:28, and validated user access returns at 10:43. What elapsed recovery time is measured?",
       "options": [
+        "43 minutes",
         "18 minutes",
         "33 minutes",
-        "43 minutes",
         "28 minutes"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Recovery time is measured from disruption to verified usable service. Starting the restore and completing infrastructure provisioning are interim events within that period.",
       "references": [
@@ -559,12 +560,12 @@
       "prompt": "A valid change set exists but execution fails due to exhausted address capacity. What did the preview actually establish?",
       "options": [
         "That executions would always be authorized",
+        "Intended resource actions before execution",
         "That approved capacity would be reserved",
-        "That the Region had free address space",
-        "Intended resource actions before execution"
+        "That the Region had free address space"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A preview describes intended changes; service quota, IAM and runtime constraints can still prevent them. Investigate the service error rather than assuming preview guarantees success.",
       "references": [
@@ -578,13 +579,13 @@
       "type": "single",
       "prompt": "The control team wants to discover sensitive customer data in S3 rather than analyze EC2 vulnerability exposure. Which service fits?",
       "options": [
-        "Amazon Macie",
         "Amazon Inspector",
+        "Amazon Macie",
         "Amazon Route 53",
         "AWS Config"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Macie can discover sensitive data in S3, while Inspector assesses vulnerabilities in supported workloads. A compliance rules engine is not a data classification substitute.",
       "references": [
@@ -598,13 +599,13 @@
       "type": "single",
       "prompt": "A web asset's bytes depend on the language query value but two languages share a cached result. Which change directly fixes future cache separation?",
       "options": [
-        "Reduce database backup expiration for both languages",
         "Include the language value in the cache key",
+        "Reduce database backup expiration for both languages",
         "Change the subnet associated with the origin",
         "Use a single cache entry for all languages"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "The key must distinguish requests that need different responses. Changing placement or retention does not partition language versions at the edge.",
       "references": [
@@ -619,13 +620,13 @@
       "prompt": "A company copies backups to an audit account. Which two checks demonstrate the destination is usable without the source operator? Select two.",
       "options": [
         "Verify access to the destination encryption key",
-        "Compare both billing alarm threshold labels",
         "Restore as the destination recovery principal",
+        "Compare both billing alarm threshold labels",
         "Count the IAM groups in the source account"
       ],
       "correct": [
         0,
-        2
+        1
       ],
       "explanation": "Destination authorization and a restore demonstrate real recovery capability in the expected boundary. Source-side inventory and billing labels do not test recovery access.",
       "references": [
@@ -641,11 +642,11 @@
       "options": [
         "A duplicate definition without a task execution role",
         "A new Region with an unrelated target group",
-        "A previous completed deployment to roll back to",
-        "A health check that always passes by configuration"
+        "A health check that always passes by configuration",
+        "A previous completed deployment to roll back to"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Failure detection can return to a previous completed deployment when configured. Health checks must still reflect real service readiness, and a prior healthy deployment must exist.",
       "references": [
@@ -681,12 +682,12 @@
       "options": [
         "Inbound public access to every ephemeral worker port",
         "Internet gateway route for the NAT gateway subnet",
-        "Public address directly assigned to each worker",
-        "Private subnet route toward a public NAT gateway"
+        "Private subnet route toward a public NAT gateway",
+        "Public address directly assigned to each worker"
       ],
       "correct": [
         1,
-        3
+        2
       ],
       "explanation": "Private routes direct outbound traffic through the NAT gateway, whose public subnet reaches the Internet gateway. Worker public addresses and unrestricted inbound rules are unnecessary.",
       "references": [
@@ -721,13 +722,13 @@
       "type": "single",
       "prompt": "A pod never becomes ready; its events show the container image cannot be pulled. Which action is the best first step?",
       "options": [
-        "Verify image path and registry access",
         "Scale the failed pod's deployment immediately",
+        "Verify image path and registry access",
         "Replace the service's client-facing certificate",
         "Reset every subnet route in the cluster"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Replica count cannot fix a bad image reference or registry authorization. Check the documented event against the intended image and the runtime's access path.",
       "references": [
@@ -741,13 +742,13 @@
       "type": "single",
       "prompt": "A threat finding arrives during an unrelated compliance audit. Which source is intended to surface suspicious AWS account behavior?",
       "options": [
-        "AWS Cost Explorer",
         "Amazon GuardDuty",
+        "AWS Cost Explorer",
         "AWS Backup",
         "EC2 Image Builder"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "GuardDuty produces threat detection findings. Backups, image building and cost analysis are useful operational functions but do not replace the threat signal.",
       "references": [
@@ -763,11 +764,11 @@
       "options": [
         "A list of Route 53 records and their TTLs",
         "CloudTrail management events on the account",
-        "VPC Flow Logs on the relevant interfaces",
-        "The configured certificate renewal schedule"
+        "The configured certificate renewal schedule",
+        "VPC Flow Logs on the relevant interfaces"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Flow Logs can record traffic metadata and acceptance or rejection; they do not contain payloads. Management events document configuration activity rather than observed packet flows.",
       "references": [
@@ -783,11 +784,11 @@
       "options": [
         "The service definitely needed more hosts",
         "The edit cured the slowdown completely",
-        "The edit caused the first client symptom",
-        "That edit did not initiate the spike"
+        "That edit did not initiate the spike",
+        "The edit caused the first client symptom"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "The observed spike predates that edit, which rules it out as the initiating event. It may still affect subsequent impact or recovery.",
       "references": [
@@ -801,13 +802,13 @@
       "type": "single",
       "prompt": "A team can pay to run a smaller recovery environment all the time; the application must already be working there when the primary fails. What posture fits?",
       "options": [
-        "Warm standby with planned scale-up",
         "Rebuild all resources only after the outage",
+        "Warm standby with planned scale-up",
         "Cold backup stored without infrastructure",
         "Single-site operation with daily snapshots"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Warm standby keeps the application available at lower capacity. It can be scaled during failover instead of built entirely after the incident.",
       "references": [
@@ -822,12 +823,12 @@
       "prompt": "Rotation is successful, but a worker caches a database credential for a week. What fix should be verified?",
       "options": [
         "Raise the load balancer idle timeout after rotation",
-        "Refresh the cached value and retire the old credential",
         "Expose the latest database secret in execution logs",
+        "Refresh the cached value and retire the old credential",
         "Freeze the rotation process after every successful run"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Rotation at the source is only part of the process. Confirm the worker refreshes and authenticates before retiring an older credential that it may still use.",
       "references": [
@@ -863,11 +864,11 @@
       "options": [
         "Discard all older observations about demand",
         "Apply it before inspecting peak telemetry",
-        "Accept only recommendations for new subnets",
-        "Validate sizing against a full demand cycle"
+        "Validate sizing against a full demand cycle",
+        "Accept only recommendations for new subnets"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Recommendations are inputs rather than guarantees. The operator must check whether the relevant workload peaks and service objectives fit the proposed instance.",
       "references": [
@@ -881,13 +882,13 @@
       "type": "single",
       "prompt": "A load balancer marks a target healthy, but the HTTP readiness route identifies missing app configuration. How should target health be improved?",
       "options": [
-        "Test the relevant HTTP readiness route",
         "Replace health checks with billing alerts",
+        "Test the relevant HTTP readiness route",
         "Reduce the public DNS cache duration",
         "Move every target into one public subnet"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A health check should represent the readiness necessary to serve requests. A generic transport check can miss application configuration failures that block real traffic.",
       "references": [
@@ -902,12 +903,12 @@
       "prompt": "The stack is being deleted but the durable object store must remain. Which template control is relevant?",
       "options": [
         "UpdateReplacePolicy on the stack role",
-        "DeletionPolicy on the bucket",
         "An alias routing weight on the bucket",
-        "Maximum errors on a patch task"
+        "Maximum errors on a patch task",
+        "DeletionPolicy on the bucket"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "DeletionPolicy governs what happens when the stack deletes an included resource. Retaining the bucket keeps a physical resource that still needs ownership and cleanup.",
       "references": [
@@ -921,13 +922,13 @@
       "type": "multiple",
       "prompt": "One instance security group allows a connection correctly. Which separate gates can still stop service? Select two.",
       "options": [
-        "An allowed read on an unrelated S3 bucket",
         "A network ACL rejecting return traffic",
+        "An allowed read on an unrelated S3 bucket",
         "No process listening on the destination port",
         "A healthy bidirectional path on every subnet"
       ],
       "correct": [
-        1,
+        0,
         2
       ],
       "explanation": "Stateful security group rules do not override subnet ACL or application readiness. Verify both the network return path and the service on the intended port.",
@@ -942,13 +943,13 @@
       "type": "single",
       "prompt": "A regional service alarm looks normal while one target group returns errors. Which metric choice reduces the scope mismatch?",
       "options": [
+        "Errors dimensioned to the target group",
         "The number of roles attached to the group",
         "The account's API action event frequency",
-        "Errors dimensioned to the target group",
         "Total monthly CloudWatch ingestion volume"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Use a signal with the same dimension as the failure. An aggregate can dilute the problem and make the local incident invisible.",
       "references": [
@@ -982,14 +983,14 @@
       "type": "multiple",
       "prompt": "A Systems Manager operation finds a node listed in the inventory but it does not receive a command. Which checks are in scope? Select two.",
       "options": [
+        "Increase the load balancer listener timeout",
         "Inspect SSM Agent health and connectivity",
         "Verify the managed-node role permissions",
-        "Increase the load balancer listener timeout",
         "Change the retention of all EBS snapshots"
       ],
       "correct": [
-        0,
-        1
+        1,
+        2
       ],
       "explanation": "An installed agent needs service connectivity and the right role, among other prerequisites. Load balancer listener and snapshot settings do not deliver SSM commands.",
       "references": [
@@ -1003,13 +1004,13 @@
       "type": "single",
       "prompt": "A decrypt failure references a disabled key. The key policy already grants the caller access. What kind of gate failed?",
       "options": [
-        "Key operational state",
         "Caller role trust only",
         "TLS certificate identity",
+        "Key operational state",
         "Object listing permission"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Permissions do not make a disabled KMS key usable. Verify why the key is disabled and recover under the applicable key management policy.",
       "references": [
@@ -1045,11 +1046,11 @@
       "options": [
         "The recovered instance shares the old socket",
         "The restore automatically removed all VPC routes",
-        "Clients still use the old endpoint",
-        "Snapshot permanence disables new reads"
+        "Snapshot permanence disables new reads",
+        "Clients still use the old endpoint"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A point-in-time restore creates a new instance. Clients must use an authorized, reachable endpoint, and application and data validation must precede cutover.",
       "references": [
@@ -1065,11 +1066,11 @@
       "options": [
         "Delete the evidence for unsuccessful probes",
         "Schedule a new deployment before validation",
-        "Close on the basis of system-wide averages",
-        "Verify client outcomes along the affected path"
+        "Verify client outcomes along the affected path",
+        "Close on the basis of system-wide averages"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Infrastructure signals are not sufficient when clients still see failure. End-to-end verification should cover the relevant resolver, edge, routes and dependency behavior.",
       "references": [
@@ -1083,13 +1084,13 @@
       "type": "single",
       "prompt": "A Config finding changes to compliant after remediation. What proves it was the intended principal who changed the resource?",
       "options": [
-        "A matching CloudTrail event and caller identity",
         "A budget alert for the same affected Region",
         "A GuardDuty dashboard showing no new findings",
-        "A current Config compliance badge by itself"
+        "A current Config compliance badge by itself",
+        "A matching CloudTrail event and caller identity"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Config establishes evaluated state, not accountability by itself. A scoped API event can attribute the action when resource, time and principal match.",
       "references": [
@@ -1103,13 +1104,13 @@
       "type": "single",
       "prompt": "A failover record is correct and all resolver samples agree, but only edge requests return old content. What isolates the remaining issue?",
       "options": [
-        "Replace EC2 roles for clients seeing the old response",
         "Compare edge cache headers with a fresh origin response",
+        "Replace EC2 roles for clients seeing the old response",
         "Extend TTLs on every health-checked DNS record",
         "Re-create the private zone before comparing responses"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "With name resolution consistent, compare representation freshness at edge and origin. This makes it possible to distinguish an edge cache issue from an origin problem.",
       "references": [
@@ -1123,13 +1124,13 @@
       "type": "multiple",
       "prompt": "Which two observations best demonstrate resilience to a zone interruption? Select two.",
       "options": [
+        "Healthy targets remain in a separate zone",
         "The current bill includes multiple load balancers",
         "The pre-drill subnet list names two zones",
-        "Healthy targets remain in a separate zone",
         "Representative client requests stay within target"
       ],
       "correct": [
-        2,
+        0,
         3
       ],
       "explanation": "Placement and end-to-end outcomes test whether the workload remains available. Capacity diagrams and billing inventory do not demonstrate failover working under disruption.",
@@ -1146,11 +1147,11 @@
       "options": [
         "Raise the allowed error count after retry",
         "Replay every command before reading state",
-        "Check a durable key for this operation and batch",
-        "Generate a new random run ID at each delivery"
+        "Generate a new random run ID at each delivery",
+        "Check a durable key for this operation and batch"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A stable key and a recorded decision allow the launcher to identify repeat work. A new identifier defeats deduplication and can increase side effects.",
       "references": [
@@ -1184,13 +1185,13 @@
       "type": "single",
       "prompt": "The customer endpoint returns failures but no one knows the Region serving affected users. Which action best starts diagnosis?",
       "options": [
-        "Sample failed requests and identify their scope",
         "Treat billing changes as the source of truth",
         "Increase capacity in every running cluster",
+        "Sample failed requests and identify their scope",
         "Delete the most recent regional deployment"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "The observed access path establishes workload scope. Taking action everywhere before mapping the failing requests can introduce unrelated risk and bury useful evidence.",
       "references": [
@@ -1205,12 +1206,12 @@
       "prompt": "An engineer assumes drift-free means an undeclared property never changed. What limitation should they account for?",
       "options": [
         "Drift inventories every default emitted by a service",
-        "Drift compares supported explicitly defined properties",
         "Drift blocks any manual update automatically",
+        "Drift compares supported explicitly defined properties",
         "Drift reruns every prior deployment operation"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Drift detection does not check every default property or every resource. Confirm support and explicitly declared expected values before drawing an absence-of-change conclusion.",
       "references": [
@@ -1264,13 +1265,13 @@
       "type": "single",
       "prompt": "A new log filter emits nothing after release. What should be checked before changing the alarm?",
       "options": [
-        "Whether new events match the filter pattern",
         "Whether the Region has more VPC endpoints",
         "Whether an unrelated bucket has lifecycle rules",
+        "Whether new events match the filter pattern",
         "Whether the alert topic has an email owner"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "The alarm can only evaluate the metric it receives. Confirm that ingested events have fields and values that match the producer-side filter.",
       "references": [
@@ -1304,13 +1305,13 @@
       "type": "single",
       "prompt": "A patch reaches its error limit while two tasks are in progress. What should appear in the handoff?",
       "options": [
+        "Which actions ran and which were suppressed",
         "An instruction to skip readiness verification",
         "Only the name of the maintenance window",
-        "Which actions ran and which were suppressed",
         "A claim that all mutations were reverted"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Already running actions may finish despite limits that block new starts. A handoff must identify the actual affected nodes and verify their final state.",
       "references": [
