@@ -159,6 +159,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "commonFacts": {},
         "examFacts": {
             "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+            "google-paa": {"items": 55, "questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200},
         },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
@@ -179,6 +180,13 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "29": "google-29-a2a-handoff",
             "30-agent-runtime-deployment": "google-30-runtime-choice",
             "31-cloud-run-deployment": "google-31-cloud-run-scale",
+            "32-agent-evaluation-datasets-and-rubrics": "google-32-eval-rubric",
+            "33-regression-testing-and-trace-debugging": "google-33-trace-debug",
+            "34-latency-cost-and-rollout-controls": "google-34-cost-rollout",
+            "35": "google-35-identity-pab",
+            "36": "google-36-model-armor",
+            "37": "google-37-governance-audit",
+            "38": "google-38-capstone-adk-mcp",
             "30-google-cloud-product-selection": "google-30-product-selection",
             "31-use-case-and-workflow-prioritization": "google-31-use-case-priority",
             "32-adoption-and-change-management": "google-32-adoption-change",
