@@ -550,6 +550,13 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
   assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
+  const devops = certifications.tracks.find(track => track.id === 'aws-dop-c02');
+  assert.ok(devops);
+  assert.equal(devops.programId, 'aws-certifications');
+  assert.deepEqual(devops.domains.map(domain => domain.weight), [22, 17, 15, 15, 14, 17]);
+  assert.equal(devops.exam.guideVersion, '1.6');
+  assert.equal(devops.lessons.filter(lesson => lesson.required).length, 21);
+  assert.match(devops.lessons.at(-1).path, /233-devops-release-capstone$/);
   assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 30);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
@@ -2163,6 +2170,12 @@ test('figure manifest deterministically routes only providers needed by lesson f
   }
 
   const manifestSource = serializeFigureProviderManifest(first);
+  for (let number = 220; number <= 233; number++) {
+    const prefix = `aws-${number}-`;
+    const matches = usedIds.filter(id => id.startsWith(prefix));
+    assert.equal(matches.length, 1, prefix);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
   const manifestVersion = crypto.createHash('sha256').update(manifestSource).digest('hex').slice(0, 12);
   const runtimeSource = fs.readFileSync(path.join(__dirname, 'lesson-figures.js'), 'utf8');
   const runtimeVersion = crypto.createHash('sha256').update(runtimeSource).digest('hex').slice(0, 12);

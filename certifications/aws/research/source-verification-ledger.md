@@ -17,3 +17,5 @@ recall, exam dumps, or private exam material.
 | 2026-12-13 | [AWS Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html), [AWS Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-billing.html) | Region and zone terminology; billing reports complement but do not replace resource inspection. |
 | 2026-12-13 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) | Billing and notifications can lag usage; an alert by itself is not a hard cap. |
 | 2026-12-13 | [Amazon Bedrock overview](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) | Bedrock offers managed foundation model access through multiple inference interfaces. The core does not pin a model catalog or promise region coverage. |
+
+Track-specific verification: [DevOps Engineer - Professional (DOP-C02)](dop-c02.md).

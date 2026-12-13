@@ -1,0 +1,78 @@
+{
+  "lesson": "222-test-gates-and-artifacts",
+  "title": "Test Gates and Immutable Artifacts",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which test typically runs earliest in a delivery pipeline?",
+      "options": [
+        "A full load test",
+        "A live smoke test",
+        "A disaster drill",
+        "A fast unit test"
+      ],
+      "correct": 3,
+      "explanation": "Fast unit checks provide early feedback before slower environment-dependent tests."
+    },
+    {
+      "stage": "check",
+      "question": "Which identifier directly pins the content of an image?",
+      "options": [
+        "Its content digest",
+        "Its registry alias",
+        "Its build hostname",
+        "Its release label"
+      ],
+      "correct": 0,
+      "explanation": "A digest identifies bytes independently of deployment labels or executor names."
+    },
+    {
+      "stage": "check",
+      "question": "What does a stored passing evaluation establish?",
+      "options": [
+        "Every future request will be correct",
+        "The tested fixture met its threshold",
+        "No later model revision can regress",
+        "All environments passed load testing"
+      ],
+      "correct": 1,
+      "explanation": "An evaluation establishes evidence for the measured fixture and conditions, not unlimited behavior."
+    },
+    {
+      "stage": "check",
+      "question": "What separates a test record from a release gate?",
+      "options": [
+        "The archive keeps reports for 30 days",
+        "The build logs list each test suite",
+        "The pipeline blocks on failed results",
+        "The report header includes the release date"
+      ],
+      "correct": 2,
+      "explanation": "A gate enforces an outcome; storing the result alone does not alter promotion behavior."
+    },
+    {
+      "stage": "post",
+      "question": "A rollback digest must be available for 30 days, but lifecycle expiry is 14 days. What should change?",
+      "options": [
+        "Rebuild any missing image on rollback",
+        "Store the newest tag for another week",
+        "Reduce reporting retention to 14 days",
+        "Preserve rollback images for 30 days"
+      ],
+      "correct": 3,
+      "explanation": "Retention must cover rollback artifacts for the agreed window, not merely their labels."
+    },
+    {
+      "stage": "post",
+      "question": "A passing report names a different digest. What should the gate decide?",
+      "options": [
+        "Block: evidence is for another artifact",
+        "Wait: one extra report retention day",
+        "Advance: any passing test is sufficient",
+        "Advance: tags can be compared later"
+      ],
+      "correct": 0,
+      "explanation": "The candidate cannot inherit validation evidence from content it does not match."
+    }
+  ]
+}

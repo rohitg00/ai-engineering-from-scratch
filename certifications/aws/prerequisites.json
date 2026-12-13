@@ -26,6 +26,61 @@
     "certifications/aws/lessons/09-shared-responsibility": [
       "certifications/aws/lessons/02-accounts-and-regions",
       "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/220-dop-orientation-and-glossary": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/221-delivery-pipelines": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary",
+      "certifications/aws/lessons/02-accounts-and-regions",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/222-test-gates-and-artifacts": [
+      "certifications/aws/lessons/221-delivery-pipelines"
+    ],
+    "certifications/aws/lessons/223-progressive-deployments": [
+      "certifications/aws/lessons/222-test-gates-and-artifacts"
+    ],
+    "certifications/aws/lessons/224-infrastructure-lifecycle": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary"
+    ],
+    "certifications/aws/lessons/225-multi-account-and-fleet-automation": [
+      "certifications/aws/lessons/224-infrastructure-lifecycle"
+    ],
+    "certifications/aws/lessons/226-availability-and-scaling": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/227-disaster-recovery": [
+      "certifications/aws/lessons/226-availability-and-scaling"
+    ],
+    "certifications/aws/lessons/228-telemetry-and-log-analysis": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary"
+    ],
+    "certifications/aws/lessons/229-alarms-and-observability": [
+      "certifications/aws/lessons/228-telemetry-and-log-analysis"
+    ],
+    "certifications/aws/lessons/230-event-driven-remediation": [
+      "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+      "certifications/aws/lessons/229-alarms-and-observability"
+    ],
+    "certifications/aws/lessons/231-incident-triage": [
+      "certifications/aws/lessons/223-progressive-deployments",
+      "certifications/aws/lessons/230-event-driven-remediation"
+    ],
+    "certifications/aws/lessons/232-security-and-compliance-automation": [
+      "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+      "certifications/aws/lessons/228-telemetry-and-log-analysis",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/09-shared-responsibility"
+    ],
+    "certifications/aws/lessons/233-devops-release-capstone": [
+      "certifications/aws/lessons/223-progressive-deployments",
+      "certifications/aws/lessons/227-disaster-recovery",
+      "certifications/aws/lessons/231-incident-triage",
+      "certifications/aws/lessons/232-security-and-compliance-automation",
+      "certifications/aws/lessons/05-teardown-and-evidence"
     ]
   }
 }

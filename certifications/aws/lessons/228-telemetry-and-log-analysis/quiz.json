@@ -1,0 +1,78 @@
+{
+  "lesson": "228-telemetry-and-log-analysis",
+  "title": "Telemetry Collection and Log Analysis",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What belongs in a structured application log rather than a metric dimension?",
+      "options": [
+        "Enumerated environment name",
+        "Small set of deployment cohorts",
+        "Per-request correlation ID",
+        "Bounded service identity"
+      ],
+      "correct": 2,
+      "explanation": "Per-request IDs cause high cardinality in metrics and belong in request-level context."
+    },
+    {
+      "stage": "check",
+      "question": "What service records access to AWS APIs when the event is captured?",
+      "options": [
+        "CloudWatch Synthetics",
+        "CodeDeploy",
+        "AWS Backup",
+        "CloudTrail"
+      ],
+      "correct": 3,
+      "explanation": "CloudTrail can record API actor, action and time; the other tools solve unrelated problems."
+    },
+    {
+      "stage": "check",
+      "question": "What does a CloudWatch Logs subscription forward?",
+      "options": [
+        "New log events matching its filter",
+        "All AWS account identities and policies",
+        "Every metric without its dimensions",
+        "Every older archived event by default"
+      ],
+      "correct": 0,
+      "explanation": "Subscriptions stream matching incoming events and do not automatically backfill history."
+    },
+    {
+      "stage": "check",
+      "question": "What is the candidate error rate with two failures out of twenty candidate requests?",
+      "options": [
+        "5 percent",
+        "10 percent",
+        "2 percent",
+        "20 percent"
+      ],
+      "correct": 1,
+      "explanation": "Divide candidate errors by candidate requests, not by unrelated requests."
+    },
+    {
+      "stage": "post",
+      "question": "What does linked cross-account observability provide by itself?",
+      "options": [
+        "Permanent retention of all metrics",
+        "An independent durable copy of every log",
+        "Visibility into linked source telemetry",
+        "Automatic redaction of private payloads"
+      ],
+      "correct": 2,
+      "explanation": "Linking allows access to telemetry; choose a separate forwarding and retention design if durable copied logs are required."
+    },
+    {
+      "stage": "post",
+      "question": "How should an empty candidate log slice be reported?",
+      "options": [
+        "A confirmed zero error rate",
+        "A 100 percent error rate",
+        "The old revision's error rate",
+        "No observed samples"
+      ],
+      "correct": 3,
+      "explanation": "Without traffic samples, the candidate's rate has no usable denominator."
+    }
+  ]
+}

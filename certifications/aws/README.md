@@ -2,8 +2,7 @@
 
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
-an SDK, or paid usage. Exam-specific routes, diagnostics, and mocks are not yet
-published. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
+an SDK, or paid usage. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
 endorsed by, sponsored by, or authorized by AWS. It does not issue credentials
@@ -13,6 +12,15 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 [AWS tutor skill](../../skills/aws-certification/SKILL.md). Exam and product
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
+
+## Published tracks
+
+| Exam | Route | Practice | Required route length |
+|---|---|---|---|
+| DOP-C02 | [AWS Certified DevOps Engineer - Professional](https://aiengineeringfromscratch.com/certification?id=aws-dop-c02) · [manifest](tracks/dop-c02.json) · [service glossary](lessons/220-dop-orientation-and-glossary/docs/en.md#dop-c02-service-name-glossary) | [20-question diagnostic](assessments/dop-c02/diagnostic.json) and [75-question mock](assessments/dop-c02/mock-01.json) | 21 lessons |
+
+The DevOps track includes seven shared foundations and 14 new lessons (220-233).
+It ends with a local release-and-recovery rehearsal for an inference service.
 
 ## Shared core
 

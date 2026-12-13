@@ -1,0 +1,28 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from main import decide
+
+
+class DecisionTests(unittest.TestCase):
+    def test_verified_healthy_canary(self):
+        self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review'], 100, 100, False, True)), 'promote')
+
+    def test_no_restore_drill(self):
+        self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'telemetry', 'incident_owner', 'security_review'], 100, 100, False, True)), 'hold for evidence')
+
+    def test_not_enough_traffic(self):
+        self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review'], 99, 100, False, True)), 'observe canary')
+
+    def test_recoverable_breach(self):
+        self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review'], 100, 100, True, True)), 'revert and verify')
+
+    def test_non_reversible_breach(self):
+        self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review'], 100, 100, True, False)), 'contain and escalate')
+
+
+if __name__ == "__main__":
+    unittest.main()
