@@ -6,7 +6,7 @@
   "shortName": "Machine Learning Engineer - Associate",
   "level": "Associate",
   "accent": "orange",
-  "summary": "Prepare for MLA-C02 by operating an existing SageMaker AI and Bedrock workload with credential-free labs. The two 85-item mocks match the English beta length; AEFS multiple-response items have four options, while AWS uses five or more.",
+  "summary": "Prepare for MLA-C02 with credential-free SageMaker AI and Bedrock labs. The two 85-item mocks match the English beta length; AEFS multiple-response items have four options, while AWS uses five or more. The English beta booking code is ME1-C02. AWS’s September 2026 Training and Certification blog announced January 14, 2027 for general availability; check the live booking page before scheduling.",
   "audience": "Machine learning, MLOps, LLMOps, and data engineers who build and operate conventional ML, foundation-model, retrieval, and agent workflows on AWS.",
   "recommendedExperience": [
     "AWS recommends at least one year with SageMaker AI, Amazon Bedrock, and other AWS ML engineering services.",

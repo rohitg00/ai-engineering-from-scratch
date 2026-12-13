@@ -300,7 +300,6 @@ test('the AWS shared foundation artifact templates render as clickable links', (
   }
 });
 
-||||||| parent of cd841dd59 (feat(aws/mla-c02): publish the machine learning engineer track)
 test('MLA-C02 publishes the beta study route, credential-free labs, and practice format notice', () => {
   const { parseCertifications } = require('./build');
   const certifications = parseCertifications();
@@ -327,6 +326,8 @@ test('MLA-C02 publishes the beta study route, credential-free labs, and practice
   const { el } = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track',
     search: '?id=aws-mla-c02', certifications });
   assert.match(el('trackHero').innerHTML, /AEFS multiple-response items have four options/);
+  assert.match(el('trackHero').innerHTML, /beta booking code is ME1-C02/);
+  assert.match(el('trackHero').innerHTML, /September 2026 Training and Certification blog announced January 14, 2027 for general availability/);
 });
 
 function storedAttempts(storage) {
