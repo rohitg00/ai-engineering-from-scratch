@@ -246,16 +246,42 @@
       ],
       formula: 'selection quality drops as irrelevant tool schemas and ambiguity rise',
       caption: 'Role-scoped MCP catalogs and progressive discovery protect tool-selection accuracy and least privilege.'
+    },
+    'google-27-session-memory': {
+      title: 'STATE TIER SELECTION', hint: 'change durability and latency sensitivity',
+      a: { label: 'cross-session recall', defaultValue: 55 }, b: { label: 'low-latency cache need', defaultValue: 45 },
+      choices: [
+        { name: 'Sessions + Firestore', base: 72, a: -12, b: -18, why: 'Use managed Sessions for active turns and Firestore for auditable checkpoints.' },
+        { name: 'Memory Bank', base: 68, a: 34, b: -14, why: 'Use Memory Bank to extract and retrieve durable user facts across sessions.' },
+        { name: 'Memorystore Redis', base: 60, a: -22, b: 36, why: 'Use Redis for sub-millisecond idempotency keys and ephemeral TTL locks.' }
+      ],
+      formula: 'state tier matches recall horizon, consistency, and latency budget',
+      caption: 'Separate ephemeral turn state, cross-session Memory Bank facts, and fast TTL caches with verified tenant keys.'
+    },
+    'google-30-runtime-choice': {
+      title: 'GOOGLE CLOUD RUNTIME FIT', hint: 'change custom container and GPU needs',
+      a: { label: 'custom container / MCP', defaultValue: 45 }, b: { label: 'GPU / sandbox control', defaultValue: 35 },
+      choices: [
+        { name: 'Agent Runtime', base: 78, a: -22, b: -28, why: 'Default for ADK agents needing managed scaling, Sessions, Memory Bank, and tracing.' },
+        { name: 'Cloud Run', base: 68, a: 32, b: -16, why: 'Best for standalone MCP servers, polyglot containers, and canary traffic splits.' },
+        { name: 'GKE', base: 56, a: 12, b: 40, why: 'Choose GKE for GPU-backed OSS models or gVisor-isolated coding sandboxes.' }
+      ],
+      formula: 'runtime choice balances managed agent features against container and GPU control',
+      caption: 'Pick Agent Runtime for managed ADK, Cloud Run for MCP gateways, and GKE for GPUs or custom sandboxes.'
     }
   };
 
   var thresholds = {
-    'google-23-coding-sandbox': ['CODING SANDBOX RISK', 'untrusted code exposure', 'credential sensitivity', ['Antigravity sandbox', 'Cloud Workstations', 'GKE isolated pod'], ['Local workspace sandbox handles bounded edits with no prod secrets.', 'Use VPC-isolated Cloud Workstations for interactive enterprise sessions.', 'Run headless builds and patches in ephemeral GKE sandboxes with egress deny.']]
+    'google-23-coding-sandbox': ['CODING SANDBOX RISK', 'untrusted code exposure', 'credential sensitivity', ['Antigravity sandbox', 'Cloud Workstations', 'GKE isolated pod'], ['Local workspace sandbox handles bounded edits with no prod secrets.', 'Use VPC-isolated Cloud Workstations for interactive enterprise sessions.', 'Run headless builds and patches in ephemeral GKE sandboxes with egress deny.']],
+    'google-31-cloud-run-scale': ['CLOUD RUN CANARY RISK', 'concurrency load', 'change blast radius', ['Direct promotion', '10% canary split', 'Hold + rollback'], ['Low load and minor config change can promote after staging checks.', 'Route 10% traffic to the new revision and watch latency and error SLOs.', 'High load or schema break: hold promotion and keep traffic on prior revision.']]
   };
 
   var pipelines = {
     'google-21-low-code-workflow': ['LOW-CODE STATE GRAPH', 'workflow stage', ['Greeting', 'Verify', 'Policy', 'Fulfill', 'Fallback'], ['Match intent and initialize session parameters.', 'Collect required verification slots before leaving page.', 'Evaluate deterministic transition routes against tool output.', 'Execute bounded fulfillment only after verification passes.', 'Route no-match or tool-error retries to human escalation.']],
-    'google-24-skills-precedence': ['CUSTOMIZATION PRECEDENCE', 'authority layer', ['Hooks', 'Task', 'Repo rules', 'Skill', 'Defaults'], ['Blocking pre-tool and post-tool hooks enforce hard invariants.', 'Explicit authorized task instructions guide current scope.', 'Concise always-on repository rules set project invariants.', 'On-demand versioned skills from Skill Registry load procedures.', 'Global user preferences apply only when nothing above overrides.']]
+    'google-24-skills-precedence': ['CUSTOMIZATION PRECEDENCE', 'authority layer', ['Hooks', 'Task', 'Repo rules', 'Skill', 'Defaults'], ['Blocking pre-tool and post-tool hooks enforce hard invariants.', 'Explicit authorized task instructions guide current scope.', 'Concise always-on repository rules set project invariants.', 'On-demand versioned skills from Skill Registry load procedures.', 'Global user preferences apply only when nothing above overrides.']],
+    'google-26-adk-lifecycle': ['ADK CALLBACK RAIL', 'lifecycle hook', ['before_model', 'LlmAgent', 'before_tool', 'Tool / MCP', 'after_tool'], ['Inspect prompt context, redact PII, and enforce input policy.', 'Run routed model tier (SLM/Flash for triage, LLM for planning).', 'Enforce spend caps, OAuth scopes, and approval gates deterministically.', 'Execute scoped backend tool or MCP server with strict schema.', 'Validate tool response schema and sanitize fields before model context.']],
+    'google-28-multimodal-pipeline': ['MULTIMODAL INTAKE RAIL', 'pipeline stage', ['GCS URI', 'Budget gate', 'Gemini', 'Schema check', 'Provenance'], ['Pass gs:// Cloud Storage URI rather than inline base64 blobs.', 'Enforce MIME, file size, video FPS, and PDF page-chunk limits.', 'Run Gemini multimodal extraction with strict response_schema.', 'Validate semantic invariants in code with bounded repair retries.', 'Attach page_number or timestamp_range_sec before downstream use.']],
+    'google-29-a2a-handoff': ['A2A TASK LIFECYCLE', 'delegation stage', ['Registry', 'Agent Card', 'working', 'input-required', 'completed'], ['Discover approved peer agents through Agent Registry.', 'Verify HTTPS endpoint, advertised skills, and OAuth 2.0 scopes.', 'Submit task with Agent Identity and bounded delegation depth.', 'Pause cleanly when remote agent requests missing context or approval.', 'Consume typed artifacts or handle typed failure without hanging.']]
   };
 
   var figures = {};

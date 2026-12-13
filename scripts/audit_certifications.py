@@ -171,11 +171,17 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "23": "google-23-coding-sandbox",
             "24": "google-24-skills-precedence",
             "25": "google-25-mcp-contract",
-            "30": "google-30-product-selection",
-            "31": "google-31-use-case-priority",
-            "32": "google-32-adoption-change",
-            "33": "google-33-business-value",
-            "34": "google-34-leader-capstone",
+            "26": "google-26-adk-lifecycle",
+            "27": "google-27-session-memory",
+            "28": "google-28-multimodal-pipeline",
+            "29": "google-29-a2a-handoff",
+            "30-agent-runtime-deployment": "google-30-runtime-choice",
+            "31-cloud-run-deployment": "google-31-cloud-run-scale",
+            "30-google-cloud-product-selection": "google-30-product-selection",
+            "31-use-case-and-workflow-prioritization": "google-31-use-case-priority",
+            "32-adoption-and-change-management": "google-32-adoption-change",
+            "33-business-value-and-success-metrics": "google-33-business-value",
+            "34-leader-rollout-strategy-capstone": "google-34-leader-capstone",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
@@ -492,7 +498,7 @@ def check_lesson(audit: Audit, lesson_dir: Path) -> None:
     for heading in PARITY_HEADINGS:
         if not re.search(rf"^##\s+{re.escape(heading)}\s*$", text, re.MULTILINE):
             audit.add("C029", doc_path, f"missing full-parity section '## {heading}'")
-    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name[:2])
+    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name) or EXPECTED_FIGURES.get(lesson_dir.name[:2])
     figure_ids = set(FIGURE_FENCE_RE.findall(text))
     if expected_figure and expected_figure not in figure_ids:
         audit.add("C029", doc_path, f"Interactive Lab must embed figure {expected_figure!r}")

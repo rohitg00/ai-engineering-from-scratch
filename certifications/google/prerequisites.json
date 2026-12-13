@@ -37,9 +37,27 @@
     "certifications/google/lessons/25-mcp-tool-contracts": [
       "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
     ],
+    "certifications/google/lessons/26-adk-agent-development": [
+      "certifications/google/lessons/25-mcp-tool-contracts"
+    ],
+    "certifications/google/lessons/27-state-and-sessions": [
+      "certifications/google/lessons/26-adk-agent-development"
+    ],
+    "certifications/google/lessons/28-multimodal-and-structured-agent-inputs": [
+      "certifications/google/lessons/27-state-and-sessions"
+    ],
+    "certifications/google/lessons/29-a2a-delegation": [
+      "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+    ],
+    "certifications/google/lessons/30-agent-runtime-deployment": [
+      "certifications/google/lessons/29-a2a-delegation"
+    ],
     "certifications/google/lessons/30-google-cloud-product-selection": [
       "certifications/google/lessons/01-gemini-models-and-model-selection",
       "certifications/google/lessons/03-grounding-and-retrieval"
+    ],
+    "certifications/google/lessons/31-cloud-run-deployment": [
+      "certifications/google/lessons/30-agent-runtime-deployment"
     ],
     "certifications/google/lessons/31-use-case-and-workflow-prioritization": [
       "certifications/google/lessons/00-generative-ai-and-model-limits",
