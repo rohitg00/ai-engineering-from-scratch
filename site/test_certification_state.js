@@ -201,6 +201,7 @@ test('the Google catalog preview shows the official exam guides when planned', (
   assert.match(preview, /class="cert-source-links"/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_cloud_architect_exam_guide_english\.pdf"[^>]*>Professional Cloud Architect standard exam guide/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/associate_cloud_engineer_exam_guide_english\.pdf"[^>]*>Associate Cloud Engineer exam guide/);
 });
 

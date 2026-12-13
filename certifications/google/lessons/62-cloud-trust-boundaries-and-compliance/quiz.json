@@ -1,0 +1,79 @@
+{
+  "lesson": "62-cloud-trust-boundaries-and-compliance",
+  "title": "Design Cloud Trust Boundaries and Prove Compliance",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which mechanism constrains permitted resource configurations?",
+      "options": [
+        "Billing export labels",
+        "Cloud CDN cache keys",
+        "Cloud Load Balancing",
+        "Organization Policy"
+      ],
+      "correct": 3,
+      "explanation": "Organization Policy governs allowable configurations rather than networking, billing metadata, or caching."
+    },
+    {
+      "stage": "check",
+      "question": "An inherited grant still gives project access. Where should review start?",
+      "options": [
+        "The grant's ancestor scope",
+        "The service's health checks",
+        "The project's billing alerts",
+        "The DNS forwarding zone"
+      ],
+      "correct": 0,
+      "explanation": "Removing a local binding does not remove a grant inherited from its parent."
+    },
+    {
+      "stage": "check",
+      "question": "What avoids keeping downloadable service account keys in external CI?",
+      "options": [
+        "A broader subnet firewall rule",
+        "A dedicated billing account",
+        "A private Cloud DNS zone",
+        "Workload Identity Federation"
+      ],
+      "correct": 3,
+      "explanation": "Federation can provide short-lived access to approved external identities without distributing long-lived service account keys."
+    },
+    {
+      "stage": "check",
+      "question": "Which claim requires an explicit backup location check?",
+      "options": [
+        "Alert delivery timing",
+        "Frontend cache hit rate",
+        "Data residency compliance",
+        "VM startup latency"
+      ],
+      "correct": 2,
+      "explanation": "Copies and restored data can be subject to the same residency obligations as primary data."
+    },
+    {
+      "stage": "post",
+      "question": "What does Model Armor not replace in retrieval design?",
+      "options": [
+        "Content inspection before generation",
+        "Authorization on source documents",
+        "Risk checks on output content",
+        "Policy enforcement for model traffic"
+      ],
+      "correct": 1,
+      "explanation": "Ensure the caller is allowed to read sources before sending them into the model."
+    },
+    {
+      "stage": "post",
+      "question": "What best proves a trust boundary blocks unintended access?",
+      "options": [
+        "A list of project display names",
+        "An observed denied request",
+        "A topology label saying private",
+        "A monthly security meeting"
+      ],
+      "correct": 1,
+      "explanation": "Test a realistic outside identity as well as authorized paths, and retain the evidence."
+    }
+  ]
+}
