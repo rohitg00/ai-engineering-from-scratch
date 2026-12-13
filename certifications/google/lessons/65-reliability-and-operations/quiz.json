@@ -1,0 +1,79 @@
+{
+  "lesson": "65-reliability-and-operations",
+  "title": "Operate Cloud Services with SLOs and Recovery Drills",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which item is an SLO rather than a telemetry signal?",
+      "options": [
+        "150 successful requests this hour",
+        "12.4% CPU usage at noon",
+        "99.9% successful requests in 30 days",
+        "38 current entries in the queue"
+      ],
+      "correct": 2,
+      "explanation": "An SLO is a target expressed over a specific measurement window."
+    },
+    {
+      "stage": "check",
+      "question": "How many bad events are allowed in 10,000 requests at 99.9% success?",
+      "options": [
+        "100",
+        "1",
+        "10",
+        "1,000"
+      ],
+      "correct": 2,
+      "explanation": "The allowed failure fraction is 0.1%, which is ten of ten thousand events."
+    },
+    {
+      "stage": "check",
+      "question": "What helps locate latency within a distributed request?",
+      "options": [
+        "A workload trace",
+        "A policy attachment",
+        "A billing forecast",
+        "An inventory label"
+      ],
+      "correct": 0,
+      "explanation": "A trace shows the elapsed time of correlated spans across services."
+    },
+    {
+      "stage": "check",
+      "question": "Why compare canary and baseline under similar traffic?",
+      "options": [
+        "Canaries always use isolated billing",
+        "Parallel traffic removes all variance",
+        "Baseline needs a bigger image tag",
+        "Traffic mix can distort the result"
+      ],
+      "correct": 3,
+      "explanation": "Differences in endpoints, users, or volume can confound claims about the version."
+    },
+    {
+      "stage": "post",
+      "question": "What can an isolated restore rehearsal directly measure?",
+      "options": [
+        "Recovered data age and restore time",
+        "The team's billing account count",
+        "The size of the annual sales target",
+        "End-user adoption of all features"
+      ],
+      "correct": 0,
+      "explanation": "Measure both loss window and elapsed service recovery, including critical dependencies."
+    },
+    {
+      "stage": "post",
+      "question": "When is a traffic rollback alone insufficient?",
+      "options": [
+        "A dashboard description changed",
+        "A destructive schema change shipped",
+        "A feature flag default changed",
+        "A read-only page CSS changed"
+      ],
+      "correct": 1,
+      "explanation": "Moving traffic back cannot restore schema or data destroyed by the release."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "metric": "Unreconciled records",
+  "limit": 0,
+  "monthly_budget_usd": 4800,
+  "options": [
+    {
+      "name": "Immediate write cutover",
+      "observation": 42,
+      "monthly_usd": 1900
+    },
+    {
+      "name": "Replication and reconciliation",
+      "observation": 0,
+      "monthly_usd": 3900
+    },
+    {
+      "name": "Multi-month dual operation",
+      "observation": 0,
+      "monthly_usd": 6900
+    }
+  ]
+}

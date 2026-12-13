@@ -1,0 +1,22 @@
+{
+  "metric": "Unapproved access paths",
+  "limit": 0,
+  "monthly_budget_usd": 5000,
+  "options": [
+    {
+      "name": "Shared broad roles",
+      "observation": 4,
+      "monthly_usd": 2700
+    },
+    {
+      "name": "Scoped identities and perimeter",
+      "observation": 0,
+      "monthly_usd": 4100
+    },
+    {
+      "name": "Dedicated isolated stack",
+      "observation": 0,
+      "monthly_usd": 6400
+    }
+  ]
+}
