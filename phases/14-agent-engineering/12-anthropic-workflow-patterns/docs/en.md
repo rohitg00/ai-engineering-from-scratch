@@ -18,14 +18,14 @@
 
 Teams reach for multi-agent frameworks for problems that want a single function call. The cost is real: frameworks add layers that obscure prompts, hide control flow, and invite premature complexity. Schluntz and Zhang's Dec 2024 post is the most-cited industry pushback: start simple, add complexity only when it earns its cost.
 
-## The Concept
-
-### Workflows vs agents
+## The difference between a workflow and an agent
 
 - **Workflow.** LLMs and tools orchestrated through predefined code paths. Engineers own the graph.
 - **Agent.** LLMs dynamically direct their own tools and take their own steps. The model owns the graph.
 
 Both have their place. Workflows are cheaper, faster, and easier to debug. Agents unlock open-ended problems but make failure modes harder to reason about.
+
+## The Concept
 
 ### The augmented LLM
 
