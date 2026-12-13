@@ -18,9 +18,12 @@ def evaluate(plan):
     production = plan["production_digest"]
     rollback_verified, rollback_release = plan["rollback_verified"], plan["rollback_release"]
     slo_clear, telemetry_clear = plan["slo_clear"], plan["telemetry_clear"]
+    retrieval_quality_clear = plan["retrieval_quality_clear"]
     cost, ceiling = plan["cost_per_success_cents"], plan["cost_limit_cents"]
-    if not all(isinstance(flag, bool) for flag in (stage_approved, prod_approved, rollback_verified, slo_clear, telemetry_clear)):
-        raise ValueError("Approval, rollback, reliability, and telemetry flags must be booleans")
+    if not all(isinstance(flag, bool) for flag in (
+        stage_approved, prod_approved, rollback_verified, slo_clear, telemetry_clear, retrieval_quality_clear,
+    )):
+        raise ValueError("Approval, rollback, reliability, retrieval quality, and telemetry flags must be booleans")
     if not all(type(value) is int or (type(value) is float and math.isfinite(value)) for value in (cost, ceiling)):
         raise ValueError("Cost and cost limit must be finite numbers")
     if not stage_approved or not prod_approved:
@@ -31,6 +34,8 @@ def evaluate(plan):
         findings.append("Verify a named rollback release")
     if not slo_clear or not telemetry_clear:
         findings.append("Pause promotion until reliability and telemetry clear")
+    if not retrieval_quality_clear:
+        findings.append("Pause promotion: retrieval quality misses the canary gate")
     if cost > ceiling:
         findings.append("Pause promotion: unit cost exceeds the release ceiling")
     return findings

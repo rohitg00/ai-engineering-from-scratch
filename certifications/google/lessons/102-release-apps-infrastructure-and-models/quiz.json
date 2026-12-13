@@ -4,19 +4,19 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which rollout sends a limited share to a candidate while a stable version serves the remainder?",
+      "question": "Which rollout sends a limited share of inference traffic to a candidate model while the stable model serves the remainder?",
       "options": [
-        "Database restoration",
+        "Unattended rebuild",
         "Canary rollout",
         "All-at-once cutover",
-        "Unattended rebuild"
+        "Database restoration"
       ],
       "correct": 1,
       "explanation": "A canary limits exposure while operators gather evidence."
     },
     {
       "stage": "check",
-      "question": "What does a blue/green traffic switch need for a quick rollback?",
+      "question": "A model-serving team is switching traffic between two environments. What does blue/green need for a quick rollback?",
       "options": [
         "A deployment that disables old routing",
         "A requirement to rebuild the old artifact",

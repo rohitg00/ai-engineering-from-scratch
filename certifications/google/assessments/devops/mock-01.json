@@ -12,7 +12,7 @@
       "domain": "delivery",
       "objective": "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
       "type": "single",
-      "prompt": "What should a pipeline pass from the Cloud Build job to the release step when one exact container passed tests?",
+      "prompt": "A Cloud Build job tests an inference container that bundles a tokenizer and model weights. What should the pipeline pass to the release step?",
       "options": [
         "The branch name at test time",
         "The build worker's hostname",
@@ -32,7 +32,7 @@
       "domain": "observability",
       "objective": "Instrument and collect service and agent telemetry",
       "type": "single",
-      "prompt": "A web service is idle overnight but operators need to notice a failed login workflow before users return. What signal fits?",
+      "prompt": "A private RAG portal is idle overnight, but operators need to notice a failed login before users submit queries in the morning. What signal fits?",
       "options": [
         "A synthetic monitor that exercises login",
         "An hourly count of completed deployments",
@@ -52,7 +52,7 @@
       "domain": "governance",
       "objective": "Design organization resource hierarchies, networking, IAM and data residency",
       "type": "single",
-      "prompt": "A transit company delegates application releases to teams while a central group retains subnet control. How should it organize the networks?",
+      "prompt": "Model-serving teams own inference releases, but a central group retains subnet control for inference and retrieval. How should they organize the networks?",
       "options": [
         "Give each app its own transit gateway",
         "Peer every team's independently owned network",
@@ -72,7 +72,7 @@
       "domain": "reliability",
       "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
       "type": "single",
-      "prompt": "A checkout SLO is 99.9% over 100,000 eligible requests. How many bad events can the window tolerate?",
+      "prompt": "A RAG SLO defines success as a grounded answer within its latency bound. The objective is 99.9% over 100,000 eligible requests. How many bad events can the window tolerate?",
       "options": [
         "100 bad events",
         "1,000 bad events",
@@ -92,7 +92,7 @@
       "domain": "optimization",
       "objective": "Collect workload utilization, performance and recommendation evidence",
       "type": "single",
-      "prompt": "A candidate costs $60 for 300 successes; baseline costs $80 for 500 successes. What is true?",
+      "prompt": "An inference candidate costs $60 for 300 accepted answers; the stable release costs $80 for 500. What is true?",
       "options": [
         "The candidate costs less per success",
         "The windows lack a useful cost measure",
@@ -112,7 +112,7 @@
       "domain": "delivery",
       "objective": "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
       "type": "single",
-      "prompt": "A schema file change and a new UI binary have different approvers. How should the team structure their triggers?",
+      "prompt": "An index infrastructure change and a new inference container have different approvers. How should the team structure their triggers?",
       "options": [
         "Apply infrastructure on every source commit",
         "Separate plan and application build triggers",
@@ -132,7 +132,7 @@
       "domain": "observability",
       "objective": "Instrument and collect service and agent telemetry",
       "type": "single",
-      "prompt": "An operator needs process and host telemetry on supported Compute Engine VMs. Which collection component fits?",
+      "prompt": "Operators need process and host telemetry from supported Compute Engine VMs that serve embeddings. Which collection component fits?",
       "options": [
         "Ops Agent on the relevant VM fleet",
         "Artifact Registry scans on the VM image",
@@ -152,7 +152,7 @@
       "domain": "governance",
       "objective": "Manage infrastructure with declarative tools and automation",
       "type": "single",
-      "prompt": "A Terraform diff replaces a booking database after only its resource address changed. What should the reviewer investigate first?",
+      "prompt": "A Terraform diff replaces the RAG document-metadata database after only its resource address changed. What should the reviewer investigate first?",
       "options": [
         "Whether its labels can be applied separately",
         "Whether a state move preserves the database",
@@ -172,12 +172,12 @@
       "domain": "reliability",
       "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
       "type": "single",
-      "prompt": "Which measure best reflects whether a customer can complete checkout within 350 ms?",
+      "prompt": "A model-backed checkout endpoint must return a usable ranking and complete checkout in 350 ms. Which SLI best reflects this outcome?",
       "options": [
         "Percentage of scheduled deploys that start on time",
         "Count of retries that reach the internal gateway",
         "Average pod CPU over the full business week",
-        "Fraction of eligible checkouts succeeding within 350 ms"
+        "Fraction of eligible checkouts with a usable ranking within 350 ms"
       ],
       "correct": [
         3
@@ -192,7 +192,7 @@
       "domain": "optimization",
       "objective": "Collect workload utilization, performance and recommendation evidence",
       "type": "single",
-      "prompt": "A rightsizing recommender flags a rarely used VM assigned to disaster recovery. What should the owner check first?",
+      "prompt": "A recommender flags a rarely used VM reserved to restore a model-serving endpoint. What should the owner check first?",
       "options": [
         "Whether the alert can use a lower severity",
         "Whether its disk labels match the regular fleet",
@@ -252,7 +252,7 @@
       "domain": "governance",
       "objective": "Design CI/CD architecture across cloud, hybrid and multicloud",
       "type": "single",
-      "prompt": "A datacenter runner must build containers, but promotion spans several cloud targets. Which architecture best links build evidence to deployment?",
+      "prompt": "A datacenter runner builds the reranker's serving container, but promotion spans several cloud targets. Which architecture best links build evidence to deployment?",
       "options": [
         "Import tagged images into each target on demand",
         "Let each target qualify its own mutable tag",
@@ -272,7 +272,7 @@
       "domain": "reliability",
       "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
       "type": "single",
-      "prompt": "A 99.9% objective permits a 0.1% error rate. A short window sees 1% errors. What is the burn rate relative to policy?",
+      "prompt": "The RAG endpoint's 99.9% objective permits a 0.1% bad-answer rate. A short window sees 1% bad answers. What is the burn rate relative to policy?",
       "options": [
         "10 times the allowed rate",
         "100 times the allowed rate",
@@ -292,7 +292,7 @@
       "domain": "optimization",
       "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
       "type": "single",
-      "prompt": "Which workload is the best candidate for Spot VMs?",
+      "prompt": "The RAG team has a live inference pool and a checkpointable batch embedding queue. Which kind of work best suits Spot VMs?",
       "options": [
         "A scheduled task that cannot resume after loss",
         "A standby that must start on demand every time",
@@ -312,7 +312,7 @@
       "domain": "delivery",
       "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
       "type": "single",
-      "prompt": "Production approval identifies a digest, but a later rebuild generated a different one. What should delivery do?",
+      "prompt": "Production approval identifies the digest of an inference image with bundled weights, but a later rebuild generated a different digest. What should delivery do?",
       "options": [
         "Promote the candidate if its registry is unchanged",
         "Retag the rebuilt image to the approved name",
@@ -332,7 +332,7 @@
       "domain": "observability",
       "objective": "Analyze, correlate, redact, route and retain logs and traces",
       "type": "single",
-      "prompt": "A compliance policy forbids patient identifiers in an exported log dataset. Where should the team enforce this restriction?",
+      "prompt": "A healthcare RAG service logs structured retrieval events. Policy forbids patient identifiers in an exported log dataset. Where should the team enforce this restriction?",
       "options": [
         "Suppress pages for privacy-related log fields",
         "Redact prohibited fields before copying records",
@@ -352,7 +352,7 @@
       "domain": "governance",
       "objective": "Operate isolated staging, production and agent environments",
       "type": "single",
-      "prompt": "A staging trigger was accidentally configured to use the production deployer. What reduces the chance of a staging change affecting production?",
+      "prompt": "The staging trigger for a retrieval service uses the production deployer. What reduces the chance of a staging change affecting the production index?",
       "options": [
         "Require staging to share the production project",
         "Use distinct deployers with target-specific access",
@@ -392,7 +392,7 @@
       "domain": "optimization",
       "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
       "type": "single",
-      "prompt": "A service has a well-measured base load and uncertain seasonal bursts. What cost plan avoids overcommitment?",
+      "prompt": "Accelerator-backed inference has a measured base load and uncertain seasonal bursts. What cost plan avoids overcommitting?",
       "options": [
         "Commit for stable baseline usage only",
         "Double minimum instances before forecasting",
@@ -412,7 +412,7 @@
       "domain": "delivery",
       "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
       "type": "single",
-      "prompt": "A canary has 40 requests with no failures. The gate was defined as 1,000 requests and acceptable p95. What should happen?",
+      "prompt": "A model canary has 40 requests with no failures. The gate requires 1,000 requests and acceptable inference p95. What should happen?",
       "options": [
         "Restart the stable service to compare results",
         "Increase exposure because no errors appeared",
@@ -432,7 +432,7 @@
       "domain": "observability",
       "objective": "Analyze, correlate, redact, route and retain logs and traces",
       "type": "single",
-      "prompt": "A request is slow through three services. Which evidence best shows where the time was spent?",
+      "prompt": "A RAG request is slow across retrieval, reranking, and generation. Which evidence best shows where that particular request spent time?",
       "options": [
         "A correlated distributed trace with child spans",
         "A list of every warning in the organization",
@@ -472,7 +472,7 @@
       "domain": "reliability",
       "objective": "Manage service lifecycle, capacity, quotas and autoscaling",
       "type": "single",
-      "prompt": "A projected peak is 1,000 requests per second. Quota is 2,000 but load tests hit the database limit at 750. What should the operator do?",
+      "prompt": "A RAG endpoint expects 1,000 requests per second. Quota is 2,000, but the retrieval database saturates at 750. What should the operator do?",
       "options": [
         "Address the tested bottleneck before the peak",
         "Raise the quota and skip another load test",
@@ -512,7 +512,7 @@
       "domain": "delivery",
       "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
       "type": "single",
-      "prompt": "A migration drops a column that the old service still reads. What design makes rollback safe during mixed-version rollout?",
+      "prompt": "An index-metadata migration drops a column that the stable retriever still reads. What design makes rollback safe during mixed-version rollout?",
       "options": [
         "Increase request retries during the column drop",
         "Point both versions at a newly empty database",
@@ -532,7 +532,7 @@
       "domain": "observability",
       "objective": "Analyze, correlate, redact, route and retain logs and traces",
       "type": "single",
-      "prompt": "Security wants to stream selected logs to an approved external consumer. Which routing approach fits?",
+      "prompt": "Security wants to stream approved, redacted model-serving audit logs to an external consumer. Which routing approach fits?",
       "options": [
         "An alert that emails every matching payload",
         "A Cloud Deploy rollout for each log batch",
@@ -552,7 +552,7 @@
       "domain": "governance",
       "objective": "Design organization resource hierarchies, networking, IAM and data residency",
       "type": "single",
-      "prompt": "A deployment identity has permission to create storage, but policy rejects a requested location. Where should the operator look?",
+      "prompt": "A deployment identity can create storage for model evaluation datasets, but policy rejects the requested location. Where should the operator look?",
       "options": [
         "The applicable inherited Organization Policy",
         "The project's network egress usage report",
@@ -572,7 +572,7 @@
       "domain": "reliability",
       "objective": "Manage service lifecycle, capacity, quotas and autoscaling",
       "type": "single",
-      "prompt": "A GKE HPA requests more Pods, but they remain Pending and events show no suitable node capacity. Which layer needs attention first?",
+      "prompt": "A GKE HPA requests more inference Pods, but they remain Pending and events show no suitable accelerator node capacity. Which layer needs attention first?",
       "options": [
         "Cloud Billing exports and budget ownership",
         "Container image tags and repository naming",
@@ -592,7 +592,7 @@
       "domain": "optimization",
       "objective": "Optimize cost with FinOps, pricing and workload-specific changes",
       "type": "single",
-      "prompt": "After increasing Cloud Run concurrency, unit cost falls but p95 exceeds the target. What should the team do?",
+      "prompt": "After increasing inference concurrency on Cloud Run, cost per accepted answer falls but p95 exceeds the target. What should the team do?",
       "options": [
         "Disable p95 to focus on average latency",
         "Hold the change and test a lower setting",
@@ -612,7 +612,7 @@
       "domain": "delivery",
       "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
       "type": "single",
-      "prompt": "A new interface must stay off for most tenants after the executable is deployed. Which mechanism directly controls adoption by tenant?",
+      "prompt": "A new retrieval strategy must remain off for most tenants after the serving binary is deployed. Which mechanism directly controls adoption by tenant?",
       "options": [
         "Evaluate a tenant-scoped feature flag",
         "Raise the service's minimum instance count",
@@ -632,7 +632,7 @@
       "domain": "observability",
       "objective": "Manage dashboards, metrics, actionable alerts and notification routing",
       "type": "single",
-      "prompt": "A short spike creates a page but recovers on its own. What design reduces noise while preserving urgent SLO warnings?",
+      "prompt": "A short RAG latency spike creates a page but recovers on its own. What design reduces noise while preserving urgent SLO warnings?",
       "options": [
         "Notify on every individual failed request",
         "Route all alerts to a weekly billing report",
@@ -652,7 +652,7 @@
       "domain": "governance",
       "objective": "Operate isolated staging, production and agent environments",
       "type": "single",
-      "prompt": "A team launches temporary GKE environments per change and its idle inventory keeps growing. What control addresses the leak?",
+      "prompt": "A team launches temporary model-evaluation environments on GKE for each change, and idle inventory keeps growing. What control addresses the leak?",
       "options": [
         "Share the production identity to create all namespaces",
         "Assign each environment expiry and cleanup ownership",
@@ -692,7 +692,7 @@
       "domain": "delivery",
       "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
       "type": "single",
-      "prompt": "An image will roll through replicas without doubling steady-state infrastructure. What compatibility check matters most?",
+      "prompt": "A serving image will roll through model replicas without doubling steady-state infrastructure. What compatibility check matters most?",
       "options": [
         "Every replica changes at the same instant",
         "The stable and candidate labels are identical",
@@ -712,7 +712,7 @@
       "domain": "observability",
       "objective": "Manage dashboards, metrics, actionable alerts and notification routing",
       "type": "single",
-      "prompt": "The on-call needs to compare errors before and after two rollouts. Which dashboard grouping is most useful?",
+      "prompt": "The on-call needs to tell whether retrieval errors increased after either of two serving rollouts. Which dashboard grouping is most useful?",
       "options": [
         "Request IDs as separate metric series",
         "Total error count across all projects",
@@ -752,7 +752,7 @@
       "domain": "reliability",
       "objective": "Mitigate incidents with traffic control, capacity or rollback",
       "type": "single",
-      "prompt": "A rollout regresses only the candidate while the compatible stable revision remains clear. What reduces impact soonest?",
+      "prompt": "An inference rollout regresses only the candidate while the compatible stable revision remains healthy. What reduces impact soonest?",
       "options": [
         "Raise the latency alert threshold temporarily",
         "Stop the ramp and route back to stable",
@@ -793,7 +793,7 @@
       "domain": "observability",
       "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
       "type": "single",
-      "prompt": "A healthy-looking dashboard went silent immediately after a release and request logs continue. What should the operator check?",
+      "prompt": "An inference metrics dashboard went silent immediately after a release, but request logs continue. What should the operator check?",
       "options": [
         "Whether a second deploy can erase the old signal",
         "Whether the candidate is still emitting expected metrics",
@@ -813,7 +813,7 @@
       "domain": "governance",
       "objective": "Design organization resource hierarchies, networking, IAM and data residency",
       "type": "single",
-      "prompt": "A producer wants consumers to reach a specific private service without connecting the consumers' entire networks. Which option fits?",
+      "prompt": "A platform team wants consumers to reach a private inference service without connecting consumers' entire networks. Which option fits?",
       "options": [
         "Add VPC Network Peering for every consumer network",
         "Move both applications into a shared public subnet",
@@ -833,7 +833,7 @@
       "domain": "reliability",
       "objective": "Mitigate incidents with traffic control, capacity or rollback",
       "type": "single",
-      "prompt": "Both service revisions become slow at the same time and share a saturated database. What should the incident lead consider first?",
+      "prompt": "Both RAG revisions slow down at the same time and share a saturated retrieval database. What should the incident lead consider first?",
       "options": [
         "Retire the most recent deployment's artifact immediately",
         "Redeploy the stable revision with unchanged database load",
@@ -853,7 +853,7 @@
       "domain": "delivery",
       "objective": "Manage pipeline configuration, secrets, keys and short-lived credentials",
       "type": "single",
-      "prompt": "A hosted CI runner must authenticate to Google Cloud without a downloaded key. Which control fits?",
+      "prompt": "A hosted CI runner needs to publish a model-serving image to Google Cloud without a downloaded key. Which control fits?",
       "options": [
         "Store a JSON account key in the runner repository",
         "Share an unrestricted build agent across all projects",
@@ -873,7 +873,7 @@
       "domain": "observability",
       "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
       "type": "single",
-      "prompt": "A trace points to a long storage span only on one route. What evidence helps test whether storage is broadly slow?",
+      "prompt": "A trace points to a long embedding-storage span only on the document-search route. What evidence helps test whether storage is broadly slow?",
       "options": [
         "Look up the most recent successful build time",
         "Increase sampling only for a different region",
@@ -893,7 +893,7 @@
       "domain": "delivery",
       "objective": "Manage pipeline configuration, secrets, keys and short-lived credentials",
       "type": "single",
-      "prompt": "A container needs a database password only after startup. Where should the pipeline put it?",
+      "prompt": "An inference container needs the retrieval database password only after startup. Where should the pipeline put it?",
       "options": [
         "Write it to a deployment annotation for operators",
         "Pass it as a Docker build argument and erase it later",
@@ -913,7 +913,7 @@
       "domain": "observability",
       "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
       "type": "single",
-      "prompt": "Production requests fail only after a promotion despite healthy application startup probes. What evidence helps distinguish app errors from failed promotion?",
+      "prompt": "Inference requests fail only after a model promotion despite healthy application startup probes. What evidence helps distinguish serving errors from failed promotion?",
       "options": [
         "Compare workstation image versions by developer",
         "Compare serving revisions, rollout state and request logs",
@@ -933,7 +933,7 @@
       "domain": "delivery",
       "objective": "Manage pipeline configuration, secrets, keys and short-lived credentials",
       "type": "single",
-      "prompt": "Which service is intended to manage the cryptographic key used for signing, rather than store a database secret value?",
+      "prompt": "The model delivery team needs to manage the cryptographic key used for signing rather than store a retrieval database secret. Which service is intended for the key?",
       "options": [
         "Artifact Registry metadata",
         "Cloud Parameter Manager",
@@ -953,7 +953,7 @@
       "domain": "delivery",
       "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
       "type": "single",
-      "prompt": "A registry scanner reports vulnerabilities but releases still reach a supported target. What adds preventive admission control?",
+      "prompt": "A registry scanner reports vulnerabilities in model-serving images, but releases still reach a supported target. What adds preventive admission control?",
       "options": [
         "Require a Binary Authorization attestation policy",
         "Schedule nightly reports from Cloud Audit Logs",
@@ -973,7 +973,7 @@
       "domain": "delivery",
       "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
       "type": "single",
-      "prompt": "A reviewer needs to know which source and builder created a digest. Which record answers that question?",
+      "prompt": "A reviewer needs to know which source and builder created a serving image that bundles weights. Which record answers that question?",
       "options": [
         "A firewall flow log listing the builder IP",
         "An approval note naming the rollout owner",
@@ -993,7 +993,7 @@
       "domain": "delivery",
       "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
       "type": "single",
-      "prompt": "Which access arrangement prevents a compromised build step from directly approving or rolling out production changes?",
+      "prompt": "Which access arrangement prevents a compromised inference build step from directly approving or rolling out production changes?",
       "options": [
         "Grant the build worker the production deploy role",
         "Separate builder, attestor and production deployer",

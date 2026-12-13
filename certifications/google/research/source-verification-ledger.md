@@ -107,6 +107,20 @@ and managing production systems on Google Cloud. This track follows the new
 English blueprint; it does not infer the timing of any Japanese refresh.
 The independent mock uses 50 items and raw practice scores.
 
+### AI workload examples
+
+Verified December 13, 2026 against Google Cloud documentation:
+
+| Scenario | Official source and verified behavior |
+|---|---|
+| Canary a model-serving container | [Cloud Run revision rollouts](https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration) documents splitting traffic between revisions and routing it back to an earlier revision. |
+| Scale a GKE inference workload | [Horizontal Pod autoscaling](https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler) changes the number of Pods; [cluster autoscaling](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler) adds nodes when unschedulable Pods need capacity. |
+| Compare CPU and GPU inference capacity | [Cloud Run GPU configuration](https://cloud.google.com/run/docs/configuring/services/gpu) documents attaching GPUs to serving containers. |
+| Checkpoint a restartable embedding backfill | [Compute Engine Spot VMs](https://cloud.google.com/compute/docs/instances/spot) documents discounted pricing and possible preemption at any time. |
+
+The lab's RAG quality thresholds, sample sizes, and unit costs are illustrative
+release policy, not Google Cloud defaults or prices.
+
 ## Product name glossary
 
 - **Vertex AI → Gemini Enterprise Agent Platform.** Use [Google's name-change

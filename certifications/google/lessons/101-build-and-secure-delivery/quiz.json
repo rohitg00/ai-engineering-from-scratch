@@ -4,35 +4,35 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What makes a container digest useful for release evidence?",
+      "question": "The tested inference image contains the model weights and runtime. What makes its container digest useful for release evidence?",
       "options": [
         "It grants an image reader permission",
         "It identifies a specific image by content",
-        "It determines the target network route",
-        "It sets the image's resource requests"
+        "It sets the image's resource requests",
+        "It determines the target network route"
       ],
       "correct": 1,
       "explanation": "A digest ties the test to the exact image by content."
     },
     {
       "stage": "check",
-      "question": "Which component fits container image storage in this pipeline?",
+      "question": "Where should the delivery pipeline store the built inference container image?",
       "options": [
+        "Cloud Audit Logs",
         "Cloud Workstations",
-        "Cloud Trace",
         "Artifact Registry",
-        "Cloud Audit Logs"
+        "Cloud Trace"
       ],
       "correct": 2,
       "explanation": "Artifact Registry hosts images and related artifact metadata."
     },
     {
       "stage": "check",
-      "question": "Which identity should read a runtime-only application secret?",
+      "question": "Which identity should read the runtime-only retrieval credential?",
       "options": [
+        "The account that owns the registry",
         "The developer who authored the change",
         "The source trigger's untrusted reviewer",
-        "The account that owns the registry",
         "The workload's runtime service account"
       ],
       "correct": 3,
@@ -52,12 +52,12 @@
     },
     {
       "stage": "post",
-      "question": "The staged image has changed but the release approval still bears the old digest. What next?",
+      "question": "The staged model-serving image changed but the production approval still bears the old digest. What next?",
       "options": [
-        "Reuse the old approval because tests once passed",
+        "Change the target to accept any container",
         "Requalify the new artifact before promotion",
-        "Use the latest tag to avoid comparing digests",
-        "Change the target to accept any container"
+        "Reuse the old approval because tests once passed",
+        "Use the latest tag to avoid comparing digests"
       ],
       "correct": 1,
       "explanation": "A different artifact requires its own evidence and approval."

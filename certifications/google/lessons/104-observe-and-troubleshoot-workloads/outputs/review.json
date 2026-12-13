@@ -4,16 +4,16 @@
   "spans": [
     {
       "trace_id": "test-trace-42",
-      "service": "inventory",
+      "service": "vector-retrieval",
       "duration_ms": 475
     }
   ],
   "logs": [
     {
       "trace_id": "test-trace-42",
-      "service": "checkout",
-      "message": "inventory deadline"
+      "service": "rag-inference",
+      "message": "vector-retrieval deadline"
     }
   ],
-  "alert_owner": "checkout-oncall"
+  "alert_owner": "rag-inference-oncall"
 }

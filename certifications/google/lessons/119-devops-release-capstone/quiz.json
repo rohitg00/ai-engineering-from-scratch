@@ -4,10 +4,10 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What links staging qualification to a production candidate?",
+      "question": "What links the RAG serving image qualified in staging to the production candidate?",
       "options": [
-        "A common prefix in both release names",
         "An environment-independent latest tag",
+        "A common prefix in both release names",
         "An exact, matching artifact digest",
         "A branch name shared by two builds"
       ],
@@ -28,11 +28,11 @@
     },
     {
       "stage": "check",
-      "question": "The canary is quiet because telemetry stopped at deployment. What should happen?",
+      "question": "A RAG canary is quiet because retrieval telemetry stopped at deployment. What should happen?",
       "options": [
         "Hold promotion until telemetry is verified",
-        "Approve based on the candidate file name",
         "Promote because the dashboard has no errors",
+        "Approve based on the candidate file name",
         "Skip verification and add more live traffic"
       ],
       "correct": 0,
@@ -52,7 +52,7 @@
     },
     {
       "stage": "post",
-      "question": "Why record the previous release's data compatibility?",
+      "question": "Why record whether the previous ranker supports the current retrieval-index schema?",
       "options": [
         "It determines how long builds retain logs",
         "It increases the allowed error-budget burn rate",
@@ -64,11 +64,11 @@
     },
     {
       "stage": "post",
-      "question": "The review packet shows incompatible digests and a failed cost ceiling. What should the owner do?",
+      "question": "The RAG release packet shows incompatible image digests and a failed cost ceiling per grounded answer. What should the owner do?",
       "options": [
-        "Approve after renaming the staged artifact",
         "Approve after fixing just the cost report",
         "Skip the capstone and retry next month",
+        "Approve after renaming the staged artifact",
         "Hold and track each unmet gate separately"
       ],
       "correct": 3,

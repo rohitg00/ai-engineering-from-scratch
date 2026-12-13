@@ -6,7 +6,7 @@
   "shortName": "Professional Cloud DevOps Engineer",
   "level": "Professional",
   "accent": "blue",
-  "summary": "Govern delivery environments, secure application and ML releases, and balance reliability, observable performance, and cost.",
+  "summary": "Govern and secure AI delivery environments, roll out model-serving and RAG workloads, and balance inference reliability, quality, and cost.",
   "audience": "Platform engineers, site reliability engineers, and developers who deliver and operate production workloads on Google Cloud.",
   "recommendedExperience": [
     "Google recommends 3+ years of industry experience, including 1+ years designing and managing production systems using Google Cloud",

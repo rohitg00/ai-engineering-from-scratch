@@ -4,7 +4,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which denominator captures delivered value when retries are common?",
+      "question": "Which denominator captures delivered value for a RAG endpoint with retries?",
       "options": [
         "Total number of deployed app versions",
         "Total regional quota",
@@ -16,11 +16,11 @@
     },
     {
       "stage": "check",
-      "question": "Which jobs can best absorb Spot interruptions?",
+      "question": "Which workload can best absorb Spot interruptions?",
       "options": [
+        "Critical single-instance payment jobs",
         "Jobs without retry support",
         "Jobs holding progress only in memory",
-        "Critical single-instance payment jobs",
         "Checkpointed jobs that can resume"
       ],
       "correct": 3,
@@ -52,10 +52,10 @@
     },
     {
       "stage": "post",
-      "question": "Two candidates both reduce spend; one exceeds the p95 limit. What should advance?",
+      "question": "Two inference configurations reduce spend; one exceeds the answer-latency p95 limit. What should advance?",
       "options": [
-        "The slower candidate to maximize headroom",
         "Neither candidate regardless of quality",
+        "The slower candidate to maximize headroom",
         "The candidate meeting both limits",
         "Both lower-cost candidates"
       ],

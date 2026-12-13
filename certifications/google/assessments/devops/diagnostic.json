@@ -12,7 +12,7 @@
       "domain": "delivery",
       "objective": "Audit deployments and choose progressive rollout strategies and success metrics",
       "type": "single",
-      "prompt": "A reviewer asks who changed a pipeline's production IAM binding. Which evidence is most direct?",
+      "prompt": "After the RAG serving deployment loses its production permission, a reviewer asks who changed the pipeline's IAM binding. Which evidence is most direct?",
       "options": [
         "Cloud Build's average execution duration",
         "Artifact Registry's current vulnerability list",
@@ -32,7 +32,7 @@
       "domain": "observability",
       "objective": "Troubleshoot infrastructure, delivery, application and telemetry issues",
       "type": "single",
-      "prompt": "The gateway returns errors after a release, but the backend may be rejecting requests. What should the responder examine first?",
+      "prompt": "The inference gateway returns errors after a release, but the retrieval backend may be rejecting requests. What should the responder examine first?",
       "options": [
         "Investigate billing labels for each backend service",
         "Check the calling service's deployment rollout only",
@@ -52,7 +52,7 @@
       "domain": "governance",
       "objective": "Manage infrastructure with declarative tools and automation",
       "type": "single",
-      "prompt": "A platform team wants supported cloud resources reconciled from Kubernetes-style declarations. Which approach fits?",
+      "prompt": "A team wants the cloud resources supporting its embedding jobs reconciled from Kubernetes-style declarations. Which approach fits?",
       "options": [
         "Record the IDs in Artifact Registry",
         "Apply them through a scheduled Logs Explorer query",
@@ -72,7 +72,7 @@
       "domain": "reliability",
       "objective": "Define SLIs, SLOs, SLAs and error-budget policy",
       "type": "single",
-      "prompt": "The release team has exhausted its error budget just as a rollback is needed. What policy fits best?",
+      "prompt": "An inference endpoint has exhausted its error budget just as a harmful model release needs rolling back. What policy fits best?",
       "options": [
         "Block every change including approved outage mitigation",
         "Freeze optional releases; permit mitigation",
@@ -112,7 +112,7 @@
       "domain": "delivery",
       "objective": "Build triggered and approved pipelines for application, infrastructure and ML artifacts",
       "type": "single",
-      "prompt": "A deployment must fail if an infrastructure proposal changes the wrong project's resources. What should the required review inspect?",
+      "prompt": "An infrastructure change must not touch the production RAG index when the intended target is the staging project. What should the required review inspect?",
       "options": [
         "The model serving endpoint's acceptance rate",
         "The application suite's test count",
@@ -132,7 +132,7 @@
       "domain": "observability",
       "objective": "Instrument and collect service and agent telemetry",
       "type": "single",
-      "prompt": "A team needs to estimate the top-level network flows between application subnets, not view HTTP payloads. Which signal fits?",
+      "prompt": "A platform team needs to estimate network flows between inference and vector-retrieval subnets without reading HTTP payloads. Which signal fits?",
       "options": [
         "VPC Flow Logs",
         "Cloud Build logs",
@@ -172,7 +172,7 @@
       "domain": "reliability",
       "objective": "Mitigate incidents with traffic control, capacity or rollback",
       "type": "single",
-      "prompt": "After traffic is redirected from an unhealthy endpoint, what evidence best confirms mitigation?",
+      "prompt": "Traffic has been redirected from an unhealthy model revision. What evidence best confirms mitigation?",
       "options": [
         "The incident dashboard stops refreshing error counts",
         "The routing change completes with exit status zero",
@@ -192,7 +192,7 @@
       "domain": "optimization",
       "objective": "Collect workload utilization, performance and recommendation evidence",
       "type": "single",
-      "prompt": "Average CPU is low but customers see a slow p95 at lunch time. What should the team inspect before rightsizing?",
+      "prompt": "Average CPU is low, but the inference p95 rises during the lunchtime request burst. What should the team inspect before rightsizing?",
       "options": [
         "The billing project labels from last year",
         "Aligned latency and saturation metrics",
@@ -212,7 +212,7 @@
       "domain": "delivery",
       "objective": "Secure software supply chains with scans, provenance, attestations and environment IAM",
       "type": "single",
-      "prompt": "An outside contributor's pull request needs a lint check. What is a reasonable trust boundary?",
+      "prompt": "An outside contributor's change to an inference image build needs a lint check. What is a reasonable trust boundary?",
       "options": [
         "Run lint without promotion privileges",
         "Skip lint and deploy directly",

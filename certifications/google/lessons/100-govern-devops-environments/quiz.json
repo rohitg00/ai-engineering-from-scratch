@@ -4,11 +4,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which component is a resource hierarchy group, not a deployable workload boundary?",
+      "question": "A RAG platform needs a policy grouping above its serving projects. Which component is a resource hierarchy group, not a deployable workload boundary?",
       "options": [
-        "A regional subnet route",
         "A managed instance group",
         "A Cloud Run revision",
+        "A regional subnet route",
         "A folder grouping projects"
       ],
       "correct": 3,
@@ -16,36 +16,36 @@
     },
     {
       "stage": "check",
-      "question": "A team must retain control of central subnets. Where should workload instances live?",
+      "question": "Central IT retains control of subnets shared by vector retrieval and inference. Where should workload instances live?",
       "options": [
         "In associated service projects",
         "In the billing export project",
-        "In new unconnected networks",
-        "In the central host project only"
+        "In the central host project only",
+        "In new unconnected networks"
       ],
       "correct": 0,
       "explanation": "Service projects let applications use centrally managed subnets without moving workload ownership into the host."
     },
     {
       "stage": "check",
-      "question": "Which evidence should accompany a planned replacement of a database?",
+      "question": "A Terraform plan would replace the production vector index backing a RAG endpoint. Which evidence should accompany it?",
       "options": [
         "A screenshot of the branch name",
         "A tested restoration procedure",
-        "A list of workstation owners",
-        "A chart of runner queue time"
+        "A chart of runner queue time",
+        "A list of workstation owners"
       ],
       "correct": 1,
       "explanation": "A tested restore addresses possible data loss during replacement."
     },
     {
       "stage": "check",
-      "question": "Which policy type constrains an otherwise authorized resource location?",
+      "question": "An authorized deployer tries to create a retrieval resource outside the approved region. Which policy type constrains the location?",
       "options": [
+        "An application feature flag setting",
         "A deployment wait timer",
-        "A registry tagging convention",
         "An Organization Policy constraint",
-        "An application feature flag setting"
+        "A registry tagging convention"
       ],
       "correct": 2,
       "explanation": "Organization Policy can reject configurations regardless of IAM create permissions."

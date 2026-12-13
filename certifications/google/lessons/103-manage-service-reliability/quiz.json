@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What is a service-level indicator?",
+      "question": "A RAG team measures the fraction of eligible requests returning a grounded answer on time. What is a service-level indicator?",
       "options": [
         "A measured outcome for eligible events",
-        "A billing target negotiated by finance",
+        "A rule naming every release approver",
         "A promise about compensation for downtime",
-        "A rule naming every release approver"
+        "A billing target negotiated by finance"
       ],
       "correct": 0,
       "explanation": "An SLI is the measurement; an SLO adds a target and a window."
@@ -28,10 +28,10 @@
     },
     {
       "stage": "check",
-      "question": "For 10,000 eligible requests at 99.9%, how many bad requests fit the budget?",
+      "question": "An inference endpoint has 10,000 eligible requests and a 99.9% SLO. How many bad requests fit the budget?",
       "options": [
-        "1,000 requests",
         "1 request",
+        "1,000 requests",
         "10 requests",
         "100 requests"
       ],
@@ -40,11 +40,11 @@
     },
     {
       "stage": "check",
-      "question": "Load tests are clear, but the platform's quota is below forecast. What next?",
+      "question": "A model endpoint passes load tests, but its serving quota is below forecast. What next?",
       "options": [
-        "Recalculate SLO without peak traffic",
         "Ignore quota because the service can scale",
         "Add unlimited parallel requests in production",
+        "Recalculate SLO without peak traffic",
         "Resolve quota before peak and retest"
       ],
       "correct": 3,

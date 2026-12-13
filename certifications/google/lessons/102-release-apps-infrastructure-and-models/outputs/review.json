@@ -4,5 +4,5 @@
   "serving_guardrail_passed": true,
   "requests": 1500,
   "minimum_requests": 1000,
-  "previous_release": "ranker-v12"
+  "previous_release": "rag-ranker-v12"
 }

@@ -5,5 +5,5 @@
   "forecast_qps": 400,
   "tested_qps": 500,
   "quota_qps": 600,
-  "incident_owner": "checkout-oncall"
+  "incident_owner": "rag-serving-oncall"
 }

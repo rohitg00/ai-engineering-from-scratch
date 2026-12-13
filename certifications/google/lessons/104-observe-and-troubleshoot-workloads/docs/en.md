@@ -26,11 +26,11 @@ Pick the minimum dimensions needed for decisions. A label per request, user, or 
 
 Design alerting from an objective or actionable saturation signal. Page the accountable team only when action cannot wait; use lower-urgency routing for cost trends. A dashboard should show the same time window, sample sizes and cohort breakdown used for a decision. Test integrations such as webhooks with a safe fixture; a webhook delivering an event is not proof that an engineer acknowledged it. Attach a playbook with symptom, relevant graph, first safe action, and escalation owner. AI-assisted queries can suggest where to look, but confirm filters, timestamps and sample scope before accepting a summary.
 
-## Trace a checkout delay
+## Trace a RAG latency regression
 
-At 13:00 checkout's p95 latency rises. Group the signal by revision and region, and compare synthetic and real-user measurements. Pull an affected request by trace ID, then check whether a child span accounts for the extra time. Compare normal traces from the same route before blaming a dependency: a span may be slow because the caller retried or because queueing occurred upstream. If a service has no spans despite logs, check instrumentation and propagation before declaring it healthy. If the rollout stopped sending telemetry, fix the evidence gap before using the dashboard for promotion.
+At 13:00 the RAG endpoint's p95 latency rises. Trace retrieval, reranking and generation as separate stages; long retrieval time and slow token generation call for different mitigations. Group the signal by revision and region, and compare synthetic and real-user measurements. Pull an affected request by trace ID, then check whether a child span accounts for the extra time. Compare normal traces from the same route before blaming a dependency: a span may be slow because the caller retried or because queueing occurred upstream. If a service has no spans despite logs, check instrumentation and propagation before declaring it healthy. If the rollout stopped sending telemetry, fix the evidence gap before using the dashboard for promotion.
 
-The fixture models one slow inventory span and one matching checkout log. It checks evidence sufficiency, not root cause. A real report needs to distinguish the incident trigger from the bottleneck observed and show what would disprove each hypothesis. Verify that the chosen mitigation repaired the user-facing symptom and did not just remove a noisy alert from the dashboard.
+The fixture models one slow vector-retrieval span and one matching inference-gateway log. It checks evidence sufficiency, not root cause. A real report needs to distinguish the incident trigger from the bottleneck observed and show what would disprove each hypothesis. Verify that the chosen mitigation repaired the user-facing symptom and did not just remove a noisy alert from the dashboard.
 
 ## Interactive Lab
 
@@ -42,7 +42,7 @@ Step through the review rail. Before advancing, name evidence for the current st
 
 ## Practice Lab
 
-Change the span's trace ID so the checkout log no longer correlates. Compare the hold with changing only its duration to just below the threshold. Add a forbidden field to a synthetic log and state where you would remove it before copying the record. Write one plausible competing explanation for the simulated inventory delay and the evidence needed to reject it.
+Change the span's trace ID so the inference-gateway log no longer correlates. Compare the hold with changing only its duration to just below the threshold. Add a forbidden field to a synthetic log and state where you would remove it before copying the record. Write one plausible competing explanation for the simulated vector-retrieval delay and the evidence needed to reject it.
 
 ## Shipped Artifact
 

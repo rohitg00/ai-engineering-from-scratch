@@ -4,11 +4,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What lets a responder join log records and spans for a single request?",
+      "question": "What lets a responder join inference-gateway logs and vector-retrieval spans for one RAG request?",
       "options": [
-        "The monthly project billing label",
         "A count of dashboards in the folder",
         "The build's configured instance limit",
+        "The monthly project billing label",
         "A propagated trace identifier"
       ],
       "correct": 3,
@@ -16,11 +16,11 @@
     },
     {
       "stage": "check",
-      "question": "Which metric design avoids request-level dimension explosion?",
+      "question": "An LLM endpoint emits token and latency metrics. Which design avoids a time series per request?",
       "options": [
         "Group errors by route and revision",
-        "Use every email as a new label",
         "Use request IDs as metric labels",
+        "Use every email as a new label",
         "Use entire stack traces as labels"
       ],
       "correct": 0,
@@ -28,12 +28,12 @@
     },
     {
       "stage": "check",
-      "question": "What is appropriate for a body field prohibited by policy?",
+      "question": "A RAG request body contains a prompt prohibited by logging policy. What is appropriate for that field?",
       "options": [
         "Allow the field until the first incident",
         "Remove the field before log export",
-        "Label the field as safe during backup",
-        "Exclude the field from dashboard headings"
+        "Exclude the field from dashboard headings",
+        "Label the field as safe during backup"
       ],
       "correct": 1,
       "explanation": "Redact before downstream copies are created rather than hiding stored data."
@@ -52,11 +52,11 @@
     },
     {
       "stage": "post",
-      "question": "A request log exists, but the corresponding trace has no child spans. What next?",
+      "question": "A RAG request log exists, but the trace has no retrieval or generation spans. What next?",
       "options": [
         "Delete the log so both sources agree",
-        "Assume the downstream work took no time",
         "Turn off alerting for the affected route",
+        "Assume the downstream work took no time",
         "Check sampling and context propagation"
       ],
       "correct": 3,

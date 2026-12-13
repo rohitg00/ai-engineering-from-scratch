@@ -7,7 +7,7 @@
     "package-reader"
   ],
   "runtime_secrets": [
-    "orders-db"
+    "rag-index-token"
   ],
   "production_approval": true
 }

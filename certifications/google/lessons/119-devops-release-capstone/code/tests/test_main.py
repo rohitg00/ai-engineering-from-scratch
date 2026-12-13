@@ -64,12 +64,16 @@ class ReviewTests(unittest.TestCase):
         self.plan['telemetry_clear'] = False
         self.assertIn("Pause promotion until reliability and telemetry clear", evaluate(self.plan))
 
+    def test_healthy_slo_does_not_override_failed_retrieval_quality(self):
+        self.plan['retrieval_quality_clear'] = False
+        self.assertIn("Pause promotion: retrieval quality misses the canary gate", evaluate(self.plan))
+
     def test_enforces_unit_cost_ceiling(self):
         self.plan['cost_per_success_cents'] = 6
         self.assertIn("Pause promotion: unit cost exceeds the release ceiling", evaluate(self.plan))
 
     def test_rejects_text_gate_flags(self):
-        for key in ("stage_approved", "prod_approved", "rollback_verified", "slo_clear", "telemetry_clear"):
+        for key in ("stage_approved", "prod_approved", "rollback_verified", "slo_clear", "telemetry_clear", "retrieval_quality_clear"):
             with self.subTest(key=key):
                 with self.assertRaisesRegex(ValueError, "flags must be booleans"):
                     evaluate({**self.plan, key: "false"})

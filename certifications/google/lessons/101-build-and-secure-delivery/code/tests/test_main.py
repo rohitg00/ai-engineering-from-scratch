@@ -30,7 +30,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("Replace persistent pipeline credentials", evaluate(self.plan))
 
     def test_isolates_runtime_secrets(self):
-        self.plan['build_secrets'].append('orders-db')
+        self.plan['build_secrets'].append('rag-index-token')
         self.assertIn("Keep application runtime secrets out of the build", evaluate(self.plan))
 
     def test_rejects_scalar_secret_collections(self):
