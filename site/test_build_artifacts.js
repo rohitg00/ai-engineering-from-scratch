@@ -700,6 +700,16 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   for (const program of certifications.programs) {
     assert.ok(certificationDiscovery.includes(program.learnerGuidePath), `${program.id} discovery lacks its learner guide`);
   }
+  const awsDiscovery = certificationDiscovery.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
+  const awsFoundations = programsById.get('aws-certifications').sharedLessons;
+  const bareFoundations = awsDiscovery.split('<h3>Shared foundations</h3>')[1].split('</ol>')[0];
+  for (const lessonPath of awsFoundations) {
+    assert.ok(bareFoundations.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '"'), lessonPath);
+  }
+  const lastSaaFoundation = lessonManifest.lessons[awsFoundations[5]];
+  assert.equal(lastSaaFoundation.next.path, awsFoundations[6]);
+  assert.equal(lastSaaFoundation.navigationByTrack['aws-saa-c03'].next.path, awsFoundations[9]);
+  assert.ok(awsDiscovery.includes('href="lesson?path=' + encodeURIComponent(lastSaaFoundation.path) + '&amp;track=aws-saa-c03"'));
   const googleDiscovery = certificationDiscovery.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
   assert.match(googleDiscovery, /Generative AI Leader/);
   assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);

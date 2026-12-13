@@ -940,6 +940,17 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
     certificationEntryByPath.set(entry.path, entry);
   }
   const certificationRouteAssigned = new Set();
+  for (const program of programsById.values()) {
+    const route = (Array.isArray(program.sharedLessons) ? program.sharedLessons : [])
+      .map(lessonPath => certificationEntryByPath.get(lessonPath))
+      .filter(entry => entry && entry.context.programId === program.id);
+    for (let index = 0; index < route.length; index++) {
+      const entry = route[index];
+      entry.previous = lessonLink(route[index - 1]);
+      entry.next = lessonLink(route[index + 1]);
+      certificationRouteAssigned.add(entry.path);
+    }
+  }
   for (const track of certifications.tracks || []) {
     const route = (track.lessons || [])
       .map(ref => certificationEntryByPath.get(ref && ref.path))
@@ -1120,12 +1131,13 @@ function renderCatalogDiscovery(phases, lessonManifest) {
   return rows.join('\n');
 }
 
-function renderCertificationTrackDiscovery(track, certificationManifest) {
+function renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons) {
   const seo = certificationManifest.tracks[track.id];
   if (!seo) return '';
-  const links = seo.lessons.map(lesson =>
-    `                <li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.title)}</a></li>`
-  ).join('\n');
+  const links = seo.lessons.map(lesson => {
+    const context = sharedLessons.includes(lesson.path) ? '&track=' + encodeURIComponent(track.id) : '';
+    return `                <li><a href="${htmlEscape(lessonHref(lesson.path) + context)}">${htmlEscape(lesson.title)}</a></li>`;
+  }).join('\n');
   return `            <article class="cert-track-card" data-generated-discovery="certification">\n` +
     `              <h3><a href="${htmlEscape(certificationHref(track.id))}">${htmlEscape(seo.title)}</a></h3>\n` +
     `              <p>${htmlEscape(seo.description)}</p>\n` +
@@ -1149,9 +1161,10 @@ function renderCertificationProgramLinks(program) {
 
 function renderCertificationDiscovery(certifications, certificationManifest) {
   return (certifications.programs || []).map(program => {
+    const sharedLessons = Array.isArray(program.sharedLessons) ? program.sharedLessons : [];
     const cards = (certifications.tracks || [])
       .filter(track => track.programId === program.id)
-      .map(track => renderCertificationTrackDiscovery(track, certificationManifest))
+      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons))
       .filter(Boolean)
       .join('\n');
     if (!cards && program.status !== 'planned') return '';
@@ -1164,8 +1177,9 @@ function renderCertificationDiscovery(certifications, certificationManifest) {
     const sources = program.accessNotice && sourceLinks
       ? `          <aside class="cert-access-notice" aria-label="${htmlEscape((program.shortName || program.name || 'Certification') + ' official exam access')}"><div><strong>${htmlEscape(program.accessNoticeTitle || 'Official exam access')}</strong><p>${htmlEscape(program.accessNotice)}</p></div><div class="cert-source-links" aria-label="Official certification sources">${sourceLinks}</div></aside>\n`
       : '';
-    const foundations = program.status === 'planned' && Array.isArray(program.plannedLessons)
-      ? program.plannedLessons.map(lessonPath => (certifications.lessonsByPath || {})[lessonPath])
+    const foundationPaths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+    const foundations = Array.isArray(foundationPaths)
+      ? foundationPaths.map(lessonPath => (certifications.lessonsByPath || {})[lessonPath])
         .filter(lesson => lesson && lesson.programId === program.id)
         .map(lesson => `<li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.name)}</a></li>`).join('')
       : '';

@@ -226,7 +226,7 @@ test('the AWS scaffold exposes the shared foundation and planned-program onboard
   const aws = published.programs.find(program => program.id === 'aws-certifications');
   const certifications = {
     ...published,
-    programs: [{ ...aws, status: 'planned' }],
+    programs: [{ ...aws, status: 'planned', plannedLessons: aws.sharedLessons, sharedLessons: undefined }],
     tracks: [],
   };
   const foundation = Object.values(published.lessonsByPath)
@@ -250,15 +250,30 @@ test('the AWS scaffold exposes the shared foundation and planned-program onboard
   assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
 });
 
+test('the published AWS catalog keeps all shared foundations separate from SAA', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const aws = certifications.programs.find(program => program.id === 'aws-certifications');
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = catalog.el('certProgramSections').innerHTML;
+  const foundations = html.split('<h3>Shared foundations</h3>')[1].split('</ol>')[0];
+  assert.equal(aws.status, 'published');
+  assert.equal(aws.sharedLessons.length, 10);
+  for (const lessonPath of aws.sharedLessons) {
+    assert.ok(foundations.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '"'), lessonPath);
+  }
+  assert.match(html, /href="certification\?id=aws-saa-c03"/);
+});
+
 test('the lesson reader follows the shared foundation order without an exam track', () => {
   const { parseCertifications } = require('./build');
   const published = parseCertifications();
   const program = published.programs.find(entry => entry.id === 'aws-certifications');
-  const [first, second, third] = program.plannedLessons;
+  const [lastSaaFoundation, firstSkipped] = program.sharedLessons.slice(5);
   const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
   const context = vm.createContext({
-    CERTIFICATIONS: { programs: [{ ...program, status: 'planned' }], tracks: [], lessonsByPath: published.lessonsByPath },
-    lessonPath: second,
+    CERTIFICATIONS: published,
+    lessonPath: lastSaaFoundation,
     flatLessons: [],
     currentLessonIndex: -1,
     originatingTrackId: '',
@@ -278,10 +293,34 @@ test('the lesson reader follows the shared foundation order without an exam trac
   }
   context.initializeLessonData();
   assert.equal(context.certificationMode, false);
-  assert.equal(context.currentLessonIndex, 1);
+  assert.equal(context.currentLessonIndex, 5);
+  assert.deepEqual(Array.from(context.flatLessons, lesson => lesson.path), program.sharedLessons);
   const nav = context.addBottomNav('');
-  assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
-  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+  assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(program.sharedLessons[4]) + '"'));
+  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(firstSkipped) + '"'));
+
+  context.flatLessons = [];
+  context.requestedTrackId = 'aws-saa-c03';
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, true);
+  assert.equal(context.certificationFoundation, null);
+  assert.ok(context.addBottomNav('').includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(program.sharedLessons[9]) + '&track=aws-saa-c03"'));
+
+  const [first, second, third] = program.sharedLessons;
+  context.CERTIFICATIONS = {
+    programs: [{ ...program, status: 'planned', plannedLessons: program.sharedLessons, sharedLessons: undefined }],
+    tracks: [],
+    lessonsByPath: published.lessonsByPath,
+  };
+  context.lessonPath = second;
+  context.flatLessons = [];
+  context.requestedTrackId = '';
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, false);
+  assert.equal(context.currentLessonIndex, 1);
+  const plannedNav = context.addBottomNav('');
+  assert.ok(plannedNav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
+  assert.ok(plannedNav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
 });
 
 function storedAttempts(storage) {
