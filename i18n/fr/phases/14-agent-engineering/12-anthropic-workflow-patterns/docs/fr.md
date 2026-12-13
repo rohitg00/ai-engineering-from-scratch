@@ -22,10 +22,12 @@ Les équipes recherchent des cadres multi-agents pour les problèmes qui nécess
 
 ### Flux de travail par rapport aux agents
 
+La différence entre un flux de travail et un agent est celui qui contrôle le chemin d'exécution global: l'ingénieur le définit dans un flux de travail, même lorsque le modèle choisit une branche; dans un agent, le modèle le dirige.
+
 - **Workflow.**Les LLM et les outils sont orchestrés par des chemins de code prédéfinis.
 - **Agent.**Les LLM dirigent dynamiquement leurs propres outils et font leurs propres pas.
 
-Les deux ont leur place. Les flux de travail sont moins chers, plus rapides et plus faciles à déboguer. Les agents débloquent des problèmes sans fin, mais rendent les modes d'échec plus difficiles à raisonner.
+Les flux de travail sont moins chers, plus rapides et plus faciles à déboguer.
 
 ### Le LLM complémentaire
 
