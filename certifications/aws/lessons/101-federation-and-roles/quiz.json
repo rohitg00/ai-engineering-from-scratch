@@ -1,0 +1,78 @@
+{
+  "lesson": "101-federation-and-roles",
+  "title": "Federation and Roles",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a role trust policy describe?",
+      "options": [
+        "Who can assume the role",
+        "Which tags a bucket contains",
+        "Which objects a session reads",
+        "When a key will rotate next"
+      ],
+      "correct": 0,
+      "explanation": "Trust controls who can become the role, not what that role can do after assumption."
+    },
+    {
+      "stage": "check",
+      "question": "A nightly EC2 process needs S3 access. What should it use?",
+      "options": [
+        "A workforce session in user data",
+        "A role via an instance profile",
+        "The project owner's access key",
+        "A console password in a secret"
+      ],
+      "correct": 1,
+      "explanation": "The instance profile delivers temporary credentials associated with the EC2 role."
+    },
+    {
+      "stage": "check",
+      "question": "What is the effect of an applicable explicit SCP denial in a member account?",
+      "options": [
+        "It grants the request outside the OU",
+        "It creates a temporary policy exception",
+        "It blocks the request despite an allow",
+        "It limits only anonymous requests"
+      ],
+      "correct": 2,
+      "explanation": "SCPs establish a permissions boundary for affected principals; they never independently grant service permissions."
+    },
+    {
+      "stage": "check",
+      "question": "A temporary token expired. What is the correct next step?",
+      "options": [
+        "Remove the bucket resource policy",
+        "Extend the old token locally",
+        "Copy a coworker's token",
+        "Obtain a fresh role session"
+      ],
+      "correct": 3,
+      "explanation": "Expired credentials must be reacquired through the appropriate authorized trust path."
+    },
+    {
+      "stage": "post",
+      "question": "Which identity is intended for administrative human sign-in across member accounts?",
+      "options": [
+        "Federated workforce sessions",
+        "One service-linked role password",
+        "One long-lived access key per account",
+        "The EC2 metadata service identity"
+      ],
+      "correct": 0,
+      "explanation": "Federation provides centrally managed identities and temporary access rather than unmanaged keys."
+    },
+    {
+      "stage": "post",
+      "question": "How should you investigate an account-boundary policy failure?",
+      "options": [
+        "Increase the application's session duration",
+        "Evaluate both sides and limiting policies",
+        "Test only the target role name",
+        "Inspect the deployment Region alone"
+      ],
+      "correct": 1,
+      "explanation": "Cross-account access can depend on both policies and organization controls, not one identity field."
+    }
+  ]
+}

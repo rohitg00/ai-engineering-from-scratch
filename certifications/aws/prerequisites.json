@@ -26,6 +26,98 @@
     "certifications/aws/lessons/09-shared-responsibility": [
       "certifications/aws/lessons/02-accounts-and-regions",
       "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/100-architecture-decisions": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/09-shared-responsibility"
+    ],
+    "certifications/aws/lessons/101-federation-and-roles": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/100-architecture-decisions"
+    ],
+    "certifications/aws/lessons/102-private-network-paths": [
+      "certifications/aws/lessons/100-architecture-decisions",
+      "certifications/aws/lessons/101-federation-and-roles"
+    ],
+    "certifications/aws/lessons/103-data-and-key-controls": [
+      "certifications/aws/lessons/101-federation-and-roles",
+      "certifications/aws/lessons/102-private-network-paths"
+    ],
+    "certifications/aws/lessons/104-ingress-and-edge-protection": [
+      "certifications/aws/lessons/102-private-network-paths",
+      "certifications/aws/lessons/103-data-and-key-controls"
+    ],
+    "certifications/aws/lessons/105-queues-events-and-workflows": [
+      "certifications/aws/lessons/100-architecture-decisions"
+    ],
+    "certifications/aws/lessons/106-multi-az-availability": [
+      "certifications/aws/lessons/102-private-network-paths",
+      "certifications/aws/lessons/105-queues-events-and-workflows"
+    ],
+    "certifications/aws/lessons/107-backup-and-disaster-recovery": [
+      "certifications/aws/lessons/106-multi-az-availability"
+    ],
+    "certifications/aws/lessons/108-scaling-and-load-distribution": [
+      "certifications/aws/lessons/105-queues-events-and-workflows",
+      "certifications/aws/lessons/106-multi-az-availability"
+    ],
+    "certifications/aws/lessons/109-storage-access-patterns": [
+      "certifications/aws/lessons/100-architecture-decisions"
+    ],
+    "certifications/aws/lessons/110-elastic-compute": [
+      "certifications/aws/lessons/108-scaling-and-load-distribution"
+    ],
+    "certifications/aws/lessons/111-relational-data-performance": [
+      "certifications/aws/lessons/106-multi-az-availability",
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/112-key-value-and-cache": [
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/113-regional-and-global-networking": [
+      "certifications/aws/lessons/102-private-network-paths",
+      "certifications/aws/lessons/104-ingress-and-edge-protection"
+    ],
+    "certifications/aws/lessons/114-ingestion-and-transformation": [
+      "certifications/aws/lessons/105-queues-events-and-workflows",
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/115-storage-lifecycle-economics": [
+      "certifications/aws/lessons/04-cost-guardrails",
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/116-compute-purchasing": [
+      "certifications/aws/lessons/04-cost-guardrails",
+      "certifications/aws/lessons/110-elastic-compute"
+    ],
+    "certifications/aws/lessons/117-database-cost-models": [
+      "certifications/aws/lessons/111-relational-data-performance",
+      "certifications/aws/lessons/112-key-value-and-cache",
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/118-network-cost-models": [
+      "certifications/aws/lessons/113-regional-and-global-networking",
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/119-observability-and-budget-guardrails": [
+      "certifications/aws/lessons/04-cost-guardrails",
+      "certifications/aws/lessons/05-teardown-and-evidence",
+      "certifications/aws/lessons/110-elastic-compute"
+    ],
+    "certifications/aws/lessons/120-architecture-tradeoff-review": [
+      "certifications/aws/lessons/107-backup-and-disaster-recovery",
+      "certifications/aws/lessons/114-ingestion-and-transformation",
+      "certifications/aws/lessons/115-storage-lifecycle-economics",
+      "certifications/aws/lessons/116-compute-purchasing",
+      "certifications/aws/lessons/117-database-cost-models",
+      "certifications/aws/lessons/118-network-cost-models",
+      "certifications/aws/lessons/119-observability-and-budget-guardrails"
+    ],
+    "certifications/aws/lessons/121-mcp-service-capstone": [
+      "certifications/aws/lessons/101-federation-and-roles",
+      "certifications/aws/lessons/104-ingress-and-edge-protection",
+      "certifications/aws/lessons/119-observability-and-budget-guardrails",
+      "certifications/aws/lessons/120-architecture-tradeoff-review"
     ]
   }
 }

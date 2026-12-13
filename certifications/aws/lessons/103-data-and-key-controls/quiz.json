@@ -1,0 +1,78 @@
+{
+  "lesson": "103-data-and-key-controls",
+  "title": "Data and Key Controls",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does TLS primarily protect for S3 requests?",
+      "options": [
+        "Object storage cost",
+        "Data in transit",
+        "KMS role trust",
+        "Object version age"
+      ],
+      "correct": 1,
+      "explanation": "TLS addresses protection on the wire; key configuration and permissions are separate."
+    },
+    {
+      "stage": "check",
+      "question": "A reader can see an SSE-KMS object's metadata but gets denied on retrieval. What should be checked?",
+      "options": [
+        "Its capacity for multipart uploads",
+        "Its permission to rotate the key",
+        "Its access to the encryption key",
+        "Its access to another S3 Region"
+      ],
+      "correct": 2,
+      "explanation": "Reading encrypted object content can require KMS decrypt authorization beyond S3 access."
+    },
+    {
+      "stage": "check",
+      "question": "What should be true of an AWS presigned URL in a shared log?",
+      "options": [
+        "Treat it as an anonymous file key",
+        "Treat it as an encryption key ID",
+        "Treat it as an audit principal ID",
+        "Treat it as a delegated credential"
+      ],
+      "correct": 3,
+      "explanation": "Anyone who receives a valid presigned URL can attempt the delegated request while it remains valid."
+    },
+    {
+      "stage": "check",
+      "question": "Which setting protects against broadly public S3 permissions?",
+      "options": [
+        "S3 Block Public Access",
+        "S3 Transfer Acceleration",
+        "S3 lifecycle expiration",
+        "S3 inventory schedule"
+      ],
+      "correct": 0,
+      "explanation": "Block Public Access overrides or prevents public access in supported cases; encryption does not serve that purpose."
+    },
+    {
+      "stage": "post",
+      "question": "What should rotating key material not be expected to do?",
+      "options": [
+        "Keep older ciphertext decryptable",
+        "Revoke a reader's authorization",
+        "Produce key-management evidence",
+        "Change the backing key material"
+      ],
+      "correct": 1,
+      "explanation": "Rotation changes key material, not who is authorized to use the logical key."
+    },
+    {
+      "stage": "post",
+      "question": "A second account must use the producer's symmetric KMS key where supported. Which type gives the producer policy control?",
+      "options": [
+        "An AWS managed key",
+        "An AWS owned key",
+        "A customer managed key",
+        "An application session token"
+      ],
+      "correct": 2,
+      "explanation": "A customer managed key permits the owner to configure a key policy for cross-account use."
+    }
+  ]
+}

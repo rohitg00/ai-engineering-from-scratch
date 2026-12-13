@@ -1,0 +1,78 @@
+{
+  "lesson": "107-backup-and-disaster-recovery",
+  "title": "Backup and Disaster Recovery",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which objective measures the age of lost data?",
+      "options": [
+        "Service latency objective",
+        "Recovery point objective",
+        "Backup retention target",
+        "Recovery time objective"
+      ],
+      "correct": 1,
+      "explanation": "RPO models the acceptable loss window; RTO models the time to recover."
+    },
+    {
+      "stage": "check",
+      "question": "A twelve-minute loss exceeds a ten-minute RPO. The restore finished below the RTO. What happened?",
+      "options": [
+        "The restore missed both objectives",
+        "The restore missed only its RTO",
+        "The restore missed only its RPO",
+        "The restore met both objectives"
+      ],
+      "correct": 2,
+      "explanation": "The data-loss requirement failed regardless of how quickly the service returned."
+    },
+    {
+      "stage": "check",
+      "question": "What demonstrates that a backup is usable?",
+      "options": [
+        "Change the lifecycle schedule to daily",
+        "Count backups in a retention report",
+        "Record the latest backup file size",
+        "Restore the backup and validate application data"
+      ],
+      "correct": 3,
+      "explanation": "A timed recovery verifies permissions, procedure, and application invariants, which existence alone cannot prove."
+    },
+    {
+      "stage": "check",
+      "question": "What does RTO limit?",
+      "options": [
+        "The elapsed restoration time",
+        "The number of active Regions",
+        "The number of backup copies",
+        "The age of lost data"
+      ],
+      "correct": 0,
+      "explanation": "RTO measures how long service restoration may take."
+    },
+    {
+      "stage": "post",
+      "question": "Which approach keeps a reduced but functional environment running for recovery?",
+      "options": [
+        "Backup and restore only",
+        "A scaled warm standby",
+        "Cold storage retention only",
+        "Single-region snapshots only"
+      ],
+      "correct": 1,
+      "explanation": "Warm standby runs a scaled-down functional footprint and expands on activation."
+    },
+    {
+      "stage": "post",
+      "question": "Which failure can immediately replicate to a healthy copy?",
+      "options": [
+        "A broken projector in the office",
+        "A physical outage of one AZ",
+        "An erroneous application deletion",
+        "An expired browser DNS entry"
+      ],
+      "correct": 2,
+      "explanation": "Replication can propagate bad writes; keep independently recoverable history."
+    }
+  ]
+}

@@ -14,7 +14,8 @@
    `skills/aws-certification/SKILL.md` and start the AWS core. My target exam
    is [name and code].” Claude Code discovers the mirrored skill automatically.
 
-No exam-specific route or mock is published yet. For now, map your next study
-topics to the official guide and work through the shared foundations at your
-own pace. This independent curriculum is not affiliated with, endorsed by,
+Preparing for Solutions Architect Associate? Start the [SAA-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-saa-c03)
+with the diagnostic, then follow its ordered lessons and finish with the MCP
+service capstone and timed mock. For other exam codes, use the shared core and
+the official AWS guide. This independent curriculum is not affiliated with, endorsed by,
 sponsored by, or authorized by AWS; it does not issue AWS credentials.

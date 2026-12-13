@@ -1,0 +1,78 @@
+{
+  "lesson": "105-queues-events-and-workflows",
+  "title": "Queues, Events, and Workflows",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should workers expect from a standard SQS queue?",
+      "options": [
+        "A permanent record after deletion",
+        "One delivery for each consumer",
+        "Possible repeated delivery",
+        "Ordered delivery across key groups"
+      ],
+      "correct": 2,
+      "explanation": "Standard queues allow repeated delivery; consumers must protect side effects from duplication."
+    },
+    {
+      "stage": "check",
+      "question": "When should a worker delete a message that changes order state?",
+      "options": [
+        "Before writing the business record",
+        "As soon as the message is received",
+        "When the visibility timer expires",
+        "After the state change is durable"
+      ],
+      "correct": 3,
+      "explanation": "Deleting too early can permanently lose work if the process stops before committing its result."
+    },
+    {
+      "stage": "check",
+      "question": "Which service models stateful coordination of dependent tasks?",
+      "options": [
+        "AWS Step Functions",
+        "Amazon Route 53",
+        "AWS Direct Connect",
+        "Amazon S3 Lifecycle"
+      ],
+      "correct": 0,
+      "explanation": "A state machine can encode dependencies, branching, and retry policy instead of leaving coordination implicit."
+    },
+    {
+      "stage": "check",
+      "question": "Which component isolates repeatedly failing queue items?",
+      "options": [
+        "A cache eviction policy",
+        "A dead-letter queue",
+        "A snapshot restore job",
+        "A public NAT gateway"
+      ],
+      "correct": 1,
+      "explanation": "Use a dead-letter queue and a redrive policy to isolate failures for later diagnosis."
+    },
+    {
+      "stage": "post",
+      "question": "What works when the same job is delivered twice?",
+      "options": [
+        "Delete the message before computing",
+        "Allocate a new key on every attempt",
+        "Commit with a stable idempotency key",
+        "Treat every delivery as a new job"
+      ],
+      "correct": 2,
+      "explanation": "A stable business key lets repeated attempts detect an already committed effect."
+    },
+    {
+      "stage": "post",
+      "question": "Which component should hold work until a slower consumer is ready?",
+      "options": [
+        "A Route 53 record",
+        "A WAF rule group",
+        "An IAM permission boundary",
+        "An SQS work queue"
+      ],
+      "correct": 3,
+      "explanation": "SQS retains pending messages and lets consumers process at an independent pace."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+"""Start, exercise, and remove a loopback-only MCP deployment."""
+
+import json
+import socket
+from threading import Thread
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from service import VERSION, loopback_service
+
+
+def exchange(url, method, params=None, *, notification=False, headers=None):
+    payload = {"jsonrpc": "2.0", "method": method, "params": params or {}}
+    if not notification:
+        payload["id"] = 1
+    request = Request(url, data=json.dumps(payload).encode(), headers={
+        "Content-Type": "application/json",
+        "Accept": "application/json, text/event-stream",
+        "MCP-Protocol-Version": VERSION,
+        **(headers or {}),
+    })
+    try:
+        with urlopen(request, timeout=3) as response:
+            body = response.read()
+            return response.status, json.loads(body) if body else None
+    except HTTPError as error:
+        with error:
+            return error.code, None
+
+
+def exercise():
+    with loopback_service() as server:
+        host, port = server.server_address
+        url = f"http://{host}:{port}/mcp"
+        thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.02})
+        thread.start()
+        try:
+            _, init = exchange(url, "initialize", {"protocolVersion": VERSION, "capabilities": {}, "clientInfo": {
+                "name": "saa-probe", "version": "1.0.0",
+            }})
+            notification, _ = exchange(url, "notifications/initialized", notification=True)
+            _, inventory = exchange(url, "tools/list")
+            _, known = exchange(url, "tools/call", {"name": "inventory_status", "arguments": {"key": "demo-a"}})
+            _, unknown = exchange(url, "tools/call", {"name": "inventory_status", "arguments": {"key": "missing"}})
+            origin, _ = exchange(url, "tools/list", headers={"Origin": "https://example.invalid"})
+        finally:
+            server.shutdown()
+            thread.join()
+
+    try:
+        with socket.create_connection((host, port), timeout=1):
+            removed = False
+    except ConnectionRefusedError:
+        removed = True
+
+    return {
+        "protocol": init["result"]["protocolVersion"],
+        "notification_status": notification,
+        "tool": inventory["result"]["tools"][0]["name"],
+        "lookup": known["result"]["content"][0]["text"],
+        "unknown_key_rejected": unknown["result"]["isError"],
+        "browser_origin_status": origin,
+        "socket_removed": removed,
+    }
+
+
+if __name__ == "__main__":
+    evidence = exercise()
+    print(json.dumps(evidence, indent=2))
+    if tuple(evidence.values()) != (VERSION, 202, "inventory_status", "ready", True, 403, True):
+        raise SystemExit("MCP deployment evidence did not meet expectations")

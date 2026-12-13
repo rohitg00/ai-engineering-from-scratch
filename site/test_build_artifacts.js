@@ -550,6 +550,17 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
   assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
+  const saa = certifications.tracks.find(track => track.id === 'aws-saa-c03');
+  assert.equal(saa.programId, 'aws-certifications');
+  assert.deepEqual(saa.domains.map(domain => domain.weight), [30, 26, 24, 20]);
+  assert.equal(saa.lessons.length, 29);
+  assert.match(saa.lessons.at(-1).path, /121-mcp-service-capstone$/);
+  const saaMock = certifications.assessmentsById['aws-saa-c03-mock-01'];
+  assert.equal(saaMock.timeLimitMinutes, 130);
+  assert.deepEqual(
+    saa.domains.map(domain => saaMock.questions.filter(question => question.domain === domain.id).length),
+    [20, 16, 16, 13]
+  );
   assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 30);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
@@ -2154,6 +2165,12 @@ test('figure manifest deterministically routes only providers needed by lesson f
   for (let number = 0; number < 10; number++) {
     const prefix = `aws-${String(number).padStart(2, '0')}-`;
     const matches = awsIds.filter(id => id.startsWith(prefix));
+    assert.equal(matches.length, 1, prefix);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
+  for (let number = 100; number <= 121; number++) {
+    const prefix = `aws-${number}-`;
+    const matches = usedIds.filter(id => id.startsWith(prefix));
     assert.equal(matches.length, 1, prefix);
     assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
   }
