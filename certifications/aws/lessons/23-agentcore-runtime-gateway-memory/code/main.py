@@ -31,7 +31,7 @@ def validate(plan):
         if target.get("type") == "lambda":
             if outbound != "gateway-iam-role":
                 issues.append(f"lambda target {target.get('name')} must use the gateway service role")
-        elif target.get("type") in {"openapi", "mcp"}:
+        elif target.get("type") in {"openapi", "smithy", "api-gateway", "mcp"}:
             if not isinstance(outbound, str) or outbound.strip() in {"", "none"}:
                 issues.append(f"target {target.get('name')} needs outbound credentials")
         else:

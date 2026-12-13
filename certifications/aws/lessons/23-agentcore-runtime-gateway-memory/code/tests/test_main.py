@@ -64,6 +64,13 @@ class LessonTests(unittest.TestCase):
         self.plan["memory"]["event_expiry_days"] = -1
         self.assertIn('set a memory event expiry that matches retention policy', validate(self.plan))
 
+    def test_smithy_and_api_gateway_targets_are_supported(self):
+        self.plan["gateway"]["targets"] += [
+            {"name": "orders", "type": "smithy", "outbound": "iam-sigv4"},
+            {"name": "quotes", "type": "api-gateway", "outbound": "api-key"},
+        ]
+        self.assertEqual(validate(self.plan), [])
+
 
 if __name__ == "__main__":
     unittest.main()
