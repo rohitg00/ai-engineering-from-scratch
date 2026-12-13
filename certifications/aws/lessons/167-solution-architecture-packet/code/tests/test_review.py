@@ -24,6 +24,10 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             approve_packet(-1, 1, 1, 1, 1)
 
+    def test_non_integer_input(self):
+        with self.assertRaises(ValueError):
+            approve_packet(1.0, 1, 1, 1, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
