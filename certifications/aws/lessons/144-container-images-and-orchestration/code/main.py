@@ -36,7 +36,7 @@ def rolling_bounds(desired, minimum_healthy_percent, maximum_percent):
 
 
 def peak_gpus(desired, minimum_healthy_percent, maximum_percent, gpus_per_task):
-    """GPUs the cluster must have free at the top of a rolling update."""
+    """Total GPUs the service holds at the top of a rolling update."""
     return rolling_bounds(desired, minimum_healthy_percent, maximum_percent)[1] * gpus_per_task
 
 
