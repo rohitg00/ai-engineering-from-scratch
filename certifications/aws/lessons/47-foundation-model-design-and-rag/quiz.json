@@ -43,7 +43,7 @@
       "question": "What is the eligible evidence in fixture 2: records = [('policy', 'Return window', 'staff')]; query = return; allowed = {'guest'}?",
       "options": [
         "Unknown",
-        "No result",
+        "['policy']",
         "Blocked",
         "[]"
       ],
