@@ -35,6 +35,22 @@ const {
 const { layout, renderCard, renderPixels } = require('../lib/og-render');
 const { PAGES, lessonCard, pageCard, trackCard } = require('../lib/og-cards');
 
+test('CloudOps practice records and capstone render as clickable links', () => {
+  const { parseMd } = require('./lesson-markdown');
+  const root = path.join(__dirname, '..');
+  const track = require('../certifications/aws/tracks/soa-c03.json');
+  const capstone = track.lessons.find(lesson => lesson.role === 'capstone').path;
+  const capstoneLink = 'https://aiengineeringfromscratch.com/lesson?path=' + capstone;
+  for (const lesson of track.lessons) {
+    const artifact = lesson.path + '/outputs/decision-record.md';
+    const artifactLink = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + artifact;
+    const html = parseMd(fs.readFileSync(path.join(root, lesson.path, 'docs/en.md'), 'utf8'));
+    assert.ok(fs.existsSync(path.join(root, artifact)), artifact);
+    assert.ok(html.includes('<a href="' + artifactLink + '"'), lesson.path);
+    if (lesson.path !== capstone) assert.ok(html.includes('<a href="' + capstoneLink + '"'), lesson.path);
+  }
+});
+
 function loadContentSource(options = {}) {
   const context = {
     URL,
