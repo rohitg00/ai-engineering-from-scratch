@@ -735,6 +735,126 @@
         { name: 'Verify', detail: 'Verify anonymous rejection, authenticated discovery and tool invocation, and the alert path.' },
         { name: 'Tear down', detail: 'Rehearse rollback and reconcile the final inventory to zero lab resources.' }
       ]
+    }),
+    'google-120-data-system-design': makePipeline({
+      title: 'FIG_G120 · Design contract',
+      hint: 'inspect evidence at each stage',
+      caption: 'Restore to an isolated target and measure actual recovery against both limits.',
+      controlLabel: 'Review stage',
+      formula: 'Boundary → Identity → Recovery',
+      steps: [
+        { name: 'Boundary', detail: 'Set the permitted geography and recovery limits for fraud training data.' },
+        { name: 'Identity', detail: 'Give the processing identity only source read and destination write access.' },
+        { name: 'Recovery', detail: 'Restore to an isolated target and measure actual recovery against both limits.' }
+      ]
+    }),
+    'google-121-data-migration-validation': makePipeline({
+      title: 'FIG_G121 · Migration gates',
+      hint: 'inspect evidence at each stage',
+      caption: 'Pause writes only after lag and reconciliation pass; keep a rollback target.',
+      controlLabel: 'Review stage',
+      formula: 'Snapshot → Catch up → Cut over',
+      steps: [
+        { name: 'Snapshot', detail: 'Record the source snapshot and its change-log position.' },
+        { name: 'Catch up', detail: 'Replay changes from the snapshot boundary and reconcile by stable key.' },
+        { name: 'Cut over', detail: 'Pause writes only after lag and reconciliation pass; keep a rollback target.' }
+      ]
+    }),
+    'google-122-batch-data-pipelines': makePipeline({
+      title: 'FIG_G122 · Batch commit',
+      hint: 'inspect evidence at each stage',
+      caption: 'Replace the intended output partition so a repeated run is idempotent.',
+      controlLabel: 'Review stage',
+      formula: 'Stage → Validate → Publish',
+      steps: [
+        { name: 'Stage', detail: 'Record input generations in a manifest before transforming any rows.' },
+        { name: 'Validate', detail: 'Quarantine rejected examples and reconcile row and token counts before training.' },
+        { name: 'Publish', detail: 'Replace the intended output partition so a repeated run is idempotent.' }
+      ]
+    }),
+    'google-123-streaming-data-pipelines': makePipeline({
+      title: 'FIG_G123 · Stream decisions',
+      hint: 'inspect evidence at each stage',
+      caption: 'Route late events beyond the horizon to a separate correction path.',
+      controlLabel: 'Review stage',
+      formula: 'Window → Deduplicate → Correct',
+      steps: [
+        { name: 'Window', detail: 'Build the recommendation feature using interaction time, not worker wall time.' },
+        { name: 'Deduplicate', detail: 'Deduplicate with stable event IDs within the modeled retention horizon.' },
+        { name: 'Correct', detail: 'Route late events beyond the horizon to a separate correction path.' }
+      ]
+    }),
+    'google-124-data-storage-selection': makePipeline({
+      title: 'FIG_G124 · Storage fit',
+      hint: 'inspect evidence at each stage',
+      caption: 'Compare read, write, compute, and retention charges after filtering by capability.',
+      controlLabel: 'Review stage',
+      formula: 'Access → Constraints → Economics',
+      steps: [
+        { name: 'Access', detail: 'Separate keyed feature reads, inference-log scans, and model artifact reads.' },
+        { name: 'Constraints', detail: 'Reject services that cannot honor data location, transaction, or latency needs.' },
+        { name: 'Economics', detail: 'Compare read, write, compute, and retention charges after filtering by capability.' }
+      ]
+    }),
+    'google-125-warehouse-and-lake-design': makePipeline({
+      title: 'FIG_G125 · Data layers',
+      hint: 'inspect evidence at each stage',
+      caption: 'Catalog owner, classification, lineage, and access for each published dataset.',
+      controlLabel: 'Review stage',
+      formula: 'Land → Curate → Discover',
+      steps: [
+        { name: 'Land', detail: 'Land immutable objects and preserve source generations for replay.' },
+        { name: 'Curate', detail: 'Join inference requests to model versions without inflating token totals.' },
+        { name: 'Discover', detail: 'Catalog owner, classification, lineage, and access for each published dataset.' }
+      ]
+    }),
+    'google-126-analytics-and-data-sharing': makePipeline({
+      title: 'FIG_G126 · Serving gates',
+      hint: 'inspect evidence at each stage',
+      caption: 'Publish the governed dataset without granting access to the raw source.',
+      controlLabel: 'Review stage',
+      formula: 'Measure → Authorize → Share',
+      steps: [
+        { name: 'Measure', detail: 'Compare bytes and elapsed time for selective and broad queries.' },
+        { name: 'Authorize', detail: 'Apply masking and authorized views according to the consumer contract.' },
+        { name: 'Share', detail: 'Publish partner evaluation counts without granting access to raw prompts.' }
+      ]
+    }),
+    'google-127-data-for-ml-and-rag': makePipeline({
+      title: 'FIG_G127 · ML and RAG lineage',
+      hint: 'inspect evidence at each stage',
+      caption: 'Version datasets, split definitions, and document indexes together.',
+      controlLabel: 'Review stage',
+      formula: 'Snapshot → Filter → Publish',
+      steps: [
+        { name: 'Snapshot', detail: 'Select only feature records visible at prediction time.' },
+        { name: 'Filter', detail: 'Keep document provenance and access rules on each retrieval unit.' },
+        { name: 'Publish', detail: 'Version datasets, split definitions, and document indexes together.' }
+      ]
+    }),
+    'google-128-data-workload-operations': makePipeline({
+      title: 'FIG_G128 · Incident decisions',
+      hint: 'inspect evidence at each stage',
+      caption: 'Restore a known version, replay affected partitions, and verify downstream freshness.',
+      controlLabel: 'Review stage',
+      formula: 'Observe → Diagnose → Recover',
+      steps: [
+        { name: 'Observe', detail: 'Read freshness and volume against the named data-product indicators.' },
+        { name: 'Diagnose', detail: 'Separate warehouse queueing and GPU delays from a missing input shard.' },
+        { name: 'Recover', detail: 'Restore a known version, replay affected partitions, and verify downstream freshness.' }
+      ]
+    }),
+    'google-139-data-platform-capstone': makePipeline({
+      title: 'FIG_G139 · Release gates',
+      hint: 'inspect evidence at each stage',
+      caption: 'Only release when every evidence gate passes; otherwise preserve the previous version.',
+      controlLabel: 'Review stage',
+      formula: 'Replay → Restore → Release',
+      steps: [
+        { name: 'Replay', detail: 'Check a repeated batch and deduplicated stream against expected output.' },
+        { name: 'Restore', detail: 'Prove isolated recovery, reconcile counts, and verify consumer access.' },
+        { name: 'Release', detail: 'Check allowed and revoked RAG chunks on the candidate index before switching.' }
+      ]
     })
   });
   LF.register({

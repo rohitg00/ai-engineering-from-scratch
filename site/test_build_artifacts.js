@@ -735,7 +735,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.equal(devops.exam.guideVersion, '1.6');
   assert.equal(devops.lessons.filter(lesson => lesson.required).length, 21);
   assert.match(devops.lessons.at(-1).path, /233-devops-release-capstone$/);
-  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 59);
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 69);
   const pca = certifications.tracks.find(track => track.id === 'google-pca');
   assert.equal(pca.exam.questionCount, '50–60');
   assert.deepEqual(pca.lessons.map(ref => ref.path.split('/').at(-1).slice(0, 2)), ['60', '61', '62', '63', '64', '65', '66']);
@@ -762,6 +762,24 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(googleDevOps.domains.map(domain => domain.weight), [18, 30, 18, 22, 12]);
   assert.equal(googleDevOps.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(googleDevOps.lessons.at(-1).path, /119-devops-release-capstone$/);
+  const pde = certifications.tracks.find(track => track.id === 'google-pde');
+  assert.ok(pde);
+  assert.deepEqual(pde.domains.map(domain => domain.weight), [22, 25, 20, 15, 18]);
+  assert.equal(pde.lessons.filter(lesson => lesson.required).length, 10);
+  assert.match(pde.lessons.at(-1).path, /139-data-platform-capstone$/);
+  for (const lesson of pde.lessons.filter(lesson => lesson.required)) {
+    const quiz = JSON.parse(fs.readFileSync(path.join(root, lesson.path, 'quiz.json'), 'utf8'));
+    const positions = quiz.questions.map(question => question.correct);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), lesson.path);
+  }
+  assert.equal(certifications.assessmentsById['google-pde-diagnostic'].questions.length, 12);
+  assert.equal(certifications.assessmentsById['google-pde-mock-01'].questions.length, 50);
+  for (const id of ['google-pde-diagnostic', 'google-pde-mock-01']) {
+    const positions = certifications.assessmentsById[id].questions
+      .filter(question => question.correct.length === 1)
+      .map(question => question.correct[0]);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), id);
+  }
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
@@ -931,6 +949,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(googleDiscovery, /href="certification\?id=google-pca"/);
   assert.match(googleDiscovery, /href="certification\?id=google-pmle"/);
   assert.match(googleDiscovery, /href="certification\?id=google-devops"/);
+  assert.match(googleDiscovery, /href="certification\?id=google-pde"/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 

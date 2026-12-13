@@ -8,6 +8,10 @@ diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](C
 Run MCP policy retrieval capstone for an AI agent.
 **Professional Cloud Architect (`PCA`)** is published with seven lessons, a
 12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
+
+**Professional Data Engineer (`PDE`)** is published with ten lessons, a
+12-question diagnostic, a 50-question full mock, and an offline data platform
+release rehearsal.
 **Professional Machine Learning Engineer (`PMLE`)** is published with eight
 lessons, a 12-question diagnostic, a 55-question full mock, and a credential-free
 ML release capstone. The route follows the English guide dated June 1, 2026.
@@ -31,6 +35,7 @@ guarantee a passing result.
 | GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
 | ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 | PCA | [Google Cloud Professional Cloud Architect](tracks/pca.json) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
+| PDE | [Google Cloud Professional Data Engineer](tracks/pde.json) | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide v4.2](https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf) | 10 lessons |
 | PMLE | [Google Cloud Professional Machine Learning Engineer](tracks/pmle.json) | Diagnostic (12) + Full Mock (55, 120 min) | [June 1, 2026 exam guide PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 lessons |
 | DEVOPS | [Google Cloud Professional Cloud DevOps Engineer](tracks/devops.json) | Diagnostic (12) + Full Mock (50, 120 min) | [November 23, 2026 English guide PDF](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf) | 7 lessons |
 | PAA | [Professional Agentic Architect](tracks/google-paa.json) | Diagnostic (15) + 2 Full Mocks (55 each, 120 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 lessons |
@@ -114,6 +119,19 @@ deep dives. The required route does not assume prior agent engineering experienc
 - [104 — Observe and Troubleshoot Workloads](lessons/104-observe-and-troubleshoot-workloads/)
 - [105 — Optimize Performance and Cost](lessons/105-optimize-performance-and-cost/)
 - [119 — Rehearse a Production DevOps Release](lessons/119-devops-release-capstone/)
+
+### Professional Data Engineer (`120`–`128`, `139`)
+
+- [120 — Design a Governed Data Platform](lessons/120-data-system-design/)
+- [121 — Validate a Data Migration and Cutover](lessons/121-data-migration-validation/)
+- [122 — Build a Replayable Batch Pipeline](lessons/122-batch-data-pipelines/)
+- [123 — Process Late and Duplicate Events](lessons/123-streaming-data-pipelines/)
+- [124 — Choose Storage from Access Patterns](lessons/124-data-storage-selection/)
+- [125 — Design a Warehouse and Governed Data Lake](lessons/125-warehouse-and-lake-design/)
+- [126 — Serve and Share Analytics Safely](lessons/126-analytics-and-data-sharing/)
+- [127 — Prepare Point-in-Time Features and RAG Documents](lessons/127-data-for-ml-and-rag/)
+- [128 — Operate and Recover Data Workloads](lessons/128-data-workload-operations/)
+- [139 — Verify a Data Platform Release](lessons/139-data-platform-capstone/)
 
 ## Onboarding and authoring
 

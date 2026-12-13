@@ -1,0 +1,79 @@
+{
+  "lesson": "128-data-workload-operations",
+  "title": "Operate and Recover Data Workloads",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What measures an online model's feature data falling behind?",
+      "options": [
+        "Mean size of deployed job packages",
+        "Counts of worker identities in the project",
+        "Delay until the expected output is visible",
+        "Number of reserved addresses per region"
+      ],
+      "correct": 2,
+      "explanation": "Consumer-facing delay reflects the actual data product, even when worker health appears normal."
+    },
+    {
+      "stage": "check",
+      "question": "What should an unhealthy missing source prompt first?",
+      "options": [
+        "Increase every warehouse reservation",
+        "Move files to a colder storage class",
+        "Retry all downstream queries immediately",
+        "Verify arrival and repair upstream"
+      ],
+      "correct": 3,
+      "explanation": "Scaling the destination cannot process a partition that never reached the pipeline."
+    },
+    {
+      "stage": "check",
+      "question": "A backfill should target which interval?",
+      "options": [
+        "The current worker clock at retry time",
+        "The affected logical data interval",
+        "The most recent visible report date",
+        "The entire data history every time"
+      ],
+      "correct": 1,
+      "explanation": "A stable logical interval scopes the fix and prevents a re-run from rewriting the wrong period."
+    },
+    {
+      "stage": "check",
+      "question": "What can protect urgent feature queries from historical training backfills?",
+      "options": [
+        "Splitting cost reports by billing month",
+        "A longer object retention setting",
+        "More worker retries on the backfill DAG",
+        "Dedicated capacity for critical jobs"
+      ],
+      "correct": 3,
+      "explanation": "Capacity assignments isolate workloads in supported reservation configurations."
+    },
+    {
+      "stage": "post",
+      "question": "What check follows an apparently successful restore?",
+      "options": [
+        "Reconcile restored data and verify freshness",
+        "Rely on the scheduler's default success status and dashboard",
+        "Rewrite the entire source without a check",
+        "Pause metrics collection"
+      ],
+      "correct": 0,
+      "explanation": "A green restore task is insufficient; the recovered data and intended read path must be verified."
+    },
+    {
+      "stage": "post",
+      "question": "Why might a replica not solve logical corruption?",
+      "options": [
+        "A copy can faithfully replicate corruption",
+        "It forces all SQL queries into batch mode",
+        "It disables metadata replication",
+        "It always drops rows during normal operation"
+      ],
+      "correct": 0,
+      "explanation": "Replica behavior can preserve the corrupted write, so recovery may require a clean historical version."
+    }
+  ]
+}

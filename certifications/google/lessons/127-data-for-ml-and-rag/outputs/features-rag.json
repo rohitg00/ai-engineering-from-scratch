@@ -1,0 +1,45 @@
+{
+  "prediction_time": 20,
+  "entity": "acct",
+  "principal": "support",
+  "features": [
+    {
+      "entity": "acct",
+      "time": 14,
+      "available": 16,
+      "value": 2
+    },
+    {
+      "entity": "acct",
+      "time": 19,
+      "available": 23,
+      "value": 7
+    },
+    {
+      "entity": "other",
+      "time": 18,
+      "available": 18,
+      "value": 4
+    }
+  ],
+  "chunks": [
+    {
+      "id": "help-1",
+      "source": "handbook#p1",
+      "readers": [
+        "support"
+      ]
+    },
+    {
+      "id": "finance-1",
+      "source": "ledger#p2",
+      "readers": [
+        "finance"
+      ]
+    }
+  ],
+  "expected_value": 2,
+  "expected_chunks": [
+    "help-1"
+  ]
+}

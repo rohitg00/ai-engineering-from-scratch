@@ -1,0 +1,79 @@
+{
+  "lesson": "126-analytics-and-data-sharing",
+  "title": "Serve and Share Analytics Safely",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What can a supported BigQuery dry run estimate?",
+      "options": [
+        "Final account spend after discounts",
+        "The source network's cache hit rate",
+        "Bytes a query should process",
+        "Exact end-user response time"
+      ],
+      "correct": 2,
+      "explanation": "A dry run can estimate scan bytes, but it does not execute the query or guarantee user latency."
+    },
+    {
+      "stage": "check",
+      "question": "What change can help a date-partitioned dashboard?",
+      "options": [
+        "Select every column",
+        "Filter on the partition column",
+        "Retain duplicate dimension matches",
+        "Remove the dashboard's date window"
+      ],
+      "correct": 1,
+      "explanation": "An eligible filter can prune partitions that do not contain the required data."
+    },
+    {
+      "stage": "check",
+      "question": "A partner needs aggregate evaluation results but not raw prompts. What fits?",
+      "options": [
+        "A BI Engine reservation for the partner",
+        "Source project Editor",
+        "An authorized view over the source",
+        "A private name for the unfiltered table"
+      ],
+      "correct": 2,
+      "explanation": "An authorized view lets consumers query approved results without granting source table permissions."
+    },
+    {
+      "stage": "check",
+      "question": "Which test catches an inherited raw access grant?",
+      "options": [
+        "Run the report as the data owner",
+        "Inspect query skew",
+        "Scan the view's SQL for column names",
+        "Query raw data as the partner"
+      ],
+      "correct": 3,
+      "explanation": "Testing with the consumer principal surfaces effective access that may come from another binding."
+    },
+    {
+      "stage": "post",
+      "question": "What must be planned separately for a downloaded export?",
+      "options": [
+        "Access and retention of the copied data",
+        "Slot assignment of the publisher's jobs",
+        "Update frequency of the live view query",
+        "Clustering used in the original source"
+      ],
+      "correct": 0,
+      "explanation": "A copied file does not inherit the query authorization changes made to its original view."
+    },
+    {
+      "stage": "post",
+      "question": "What can an Analytics Hub subscription provide?",
+      "options": [
+        "Controlled access via a linked dataset",
+        "An independent transaction log replica",
+        "A renamed organization access policy",
+        "Automatic owner access to raw sources"
+      ],
+      "correct": 0,
+      "explanation": "Authorized subscribers can consume the shared listing through a linked dataset in supported arrangements."
+    }
+  ]
+}

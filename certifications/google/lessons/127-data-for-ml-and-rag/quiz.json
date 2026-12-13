@@ -1,0 +1,79 @@
+{
+  "lesson": "127-data-for-ml-and-rag",
+  "title": "Prepare Point-in-Time Features and RAG Documents",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which value can a point-in-time feature use?",
+      "options": [
+        "One backfilled even if not yet available",
+        "One stored by a different entity",
+        "One with the largest future value",
+        "One known by the prediction time"
+      ],
+      "correct": 3,
+      "explanation": "Both observation and availability cutoffs must hold for the same entity."
+    },
+    {
+      "stage": "check",
+      "question": "A ticket arrives after prediction with an older event time. What should training do?",
+      "options": [
+        "Exclude it from that prediction",
+        "Add it if the training label is known",
+        "Average its value with current features",
+        "Move its arrival time to the event time"
+      ],
+      "correct": 0,
+      "explanation": "The record was not available to the deployed system at that time, regardless of its event timestamp."
+    },
+    {
+      "stage": "check",
+      "question": "Which split fits evaluation on a later production period?",
+      "options": [
+        "Shuffle related observations individually",
+        "Use later data to train and earlier to test",
+        "Pool the splits",
+        "Train on earlier dates and test later"
+      ],
+      "correct": 3,
+      "explanation": "A chronological split mimics learning from information that precedes the future evaluation period."
+    },
+    {
+      "stage": "check",
+      "question": "What lets users trace an answer passage?",
+      "options": [
+        "A chunk's position in a score array",
+        "A source version and page reference",
+        "The model's maximum context length",
+        "The destination index billing account"
+      ],
+      "correct": 1,
+      "explanation": "Document identifiers, versions, and passage locations connect retrieved text to the original evidence."
+    },
+    {
+      "stage": "post",
+      "question": "A document scores highly but is restricted. What should happen?",
+      "options": [
+        "Exclude it before text disclosure",
+        "Redact inside the model",
+        "Share the top line without the title",
+        "Raise the number of retrieved chunks"
+      ],
+      "correct": 0,
+      "explanation": "Relevance is not permission; the model should not receive unauthorized text."
+    },
+    {
+      "stage": "post",
+      "question": "Why avoid mixing embeddings from incompatible models?",
+      "options": [
+        "The warehouse drops numeric columns",
+        "Their document URLs become invalid",
+        "Their similarity scores are not comparable",
+        "The storage classes lose lifecycle rules"
+      ],
+      "correct": 2,
+      "explanation": "Equal dimensionality does not imply vectors share the same semantic space or distance behavior."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "window_seconds": 60,
+  "allowed_lateness": 30,
+  "events": [
+    {
+      "id": "a",
+      "time": 20,
+      "watermark": 22,
+      "interaction_count": 4
+    },
+    {
+      "id": "a",
+      "time": 20,
+      "watermark": 39,
+      "interaction_count": 4
+    },
+    {
+      "id": "b",
+      "time": 59,
+      "watermark": 79,
+      "interaction_count": 7
+    },
+    {
+      "id": "c",
+      "time": 30,
+      "watermark": 93,
+      "interaction_count": 9
+    },
+    {
+      "id": "d",
+      "time": 66,
+      "watermark": 93,
+      "interaction_count": 5
+    }
+  ],
+  "expected": {
+    "totals": {
+      "0": 11,
+      "60": 5
+    },
+    "duplicates": 1,
+    "corrections": [
+      "c"
+    ]
+  }
+}
