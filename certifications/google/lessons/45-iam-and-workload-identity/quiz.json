@@ -1,0 +1,78 @@
+{
+  "lesson": "45-iam-and-workload-identity",
+  "title": "Manage IAM and Keyless Workload Identity",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A parent folder grants an allow role. Where can it still apply?",
+      "options": [
+        "In any project with an equal name",
+        "In projects under that folder",
+        "In projects outside the organization",
+        "Only on the folder metadata itself"
+      ],
+      "correct": 1,
+      "explanation": "Projects inherit applicable allow bindings from parent folders or the organization."
+    },
+    {
+      "stage": "check",
+      "question": "Which role lets the trusted caller invoke a private Cloud Run service?",
+      "options": [
+        "Service Account User",
+        "Cloud Run Developer",
+        "Cloud Run Invoker",
+        "Storage Object Viewer"
+      ],
+      "correct": 2,
+      "explanation": "Cloud Run Invoker authorizes the caller to invoke a service; other roles cover deployment or resource access."
+    },
+    {
+      "stage": "check",
+      "question": "What should external CI use instead of a downloaded service account key?",
+      "options": [
+        "A custom Cloud Billing role",
+        "A second default service account",
+        "A Cloud Logging exclusion filter",
+        "Workload Identity Federation"
+      ],
+      "correct": 3,
+      "explanation": "A workload identity pool lets external CI exchange trusted identity assertions for short-lived credentials."
+    },
+    {
+      "stage": "check",
+      "question": "Which step lets a deployer attach the intended runtime service account?",
+      "options": [
+        "Grant Service Account User on that account",
+        "Grant Storage Object Viewer on a bucket",
+        "Grant Artifact Registry Reader in a folder",
+        "Grant Cloud Run Invoker at the project"
+      ],
+      "correct": 0,
+      "explanation": "Service Account User covers attaching and acting as the account; grant it on the specific runtime account."
+    },
+    {
+      "stage": "post",
+      "question": "Which scope fits a runtime that needs read access to just one bucket?",
+      "options": [
+        "The billing account",
+        "The specific bucket",
+        "The entire organization",
+        "An organization folder"
+      ],
+      "correct": 1,
+      "explanation": "A bucket-level role grants the intended object access without authorizing every bucket in a broader scope."
+    },
+    {
+      "stage": "post",
+      "question": "Which identity feature addresses keyless requests from a GKE workload?",
+      "options": [
+        "OS Login for Compute Engine VMs",
+        "Workforce Identity Federation for staff",
+        "Workload Identity Federation for GKE",
+        "Cloud Identity group synchronization"
+      ],
+      "correct": 2,
+      "explanation": "Workload Identity Federation for GKE supports keyless access by Kubernetes workloads, not human users."
+    }
+  ]
+}

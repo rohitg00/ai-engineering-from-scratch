@@ -132,7 +132,7 @@ Tutor for the Model Context Protocol Associate exam: lessons, practical labs, an
 
 ### google-certification (v0.2.0)
 
-Choose a Google Cloud credential, then work through official objectives, local labs, and original practice exams.
+Choose a Google Cloud credential, find official sources, and study a published route one lesson at a time.
 
 - Say: "prepare for a Google Cloud certification", "choose a Google Cloud certification"
 - Writes: GOOGLE-CERTIFICATION.md

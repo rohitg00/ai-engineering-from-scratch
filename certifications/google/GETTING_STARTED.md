@@ -5,6 +5,7 @@ AEFS provides independent study paths for Google Cloud credentials:
 | If your goal is… | AEFS status | Official Google page |
 |---|---|---|
 | Choose generative AI products, govern risk, and lead adoption | **Live:** [Generative AI Leader (`gai-l`)](tracks/gai-l.json) — 11 lessons, diagnostic, 50-question mock, and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
+| Set up, deploy, operate, and secure cloud workloads | **Live:** [Associate Cloud Engineer (`ace`)](tracks/ace.json) — seven lessons, diagnostic, 50-question mock, and a Cloud Run MCP capstone | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
 | Design and operate cloud solutions against business, security, and reliability requirements | **Live:** [Professional Cloud Architect (`pca`)](tracks/pca.json) — 7 lessons, diagnostic, 56-question standard-exam mock, [practice casebook](PCA_CASEBOOK.md), and architecture packet | [Professional Cloud Architect](https://cloud.google.com/learn/certification/cloud-architect) |
 | Design, build, evaluate, and deploy agents on Google Cloud | **In development** (shared foundation lessons `00`–`05` are live) | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
@@ -20,6 +21,12 @@ are unavailable, continue with the reading and report the lab as not run.
 
 See the [source verification ledger](research/source-verification-ledger.md)
 for the guide links and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
+
+For ACE, start with the [diagnostic](assessments/ace/diagnostic.json) or open
+the [web track](https://aiengineeringfromscratch.com/certification?id=google-ace)
+to take it interactively. Pick a 14-day or 28-day plan from the track manifest.
+Work through lessons 40–46, then take the 120-minute [full mock](assessments/ace/mock-01.json).
+The labs run offline by default; the capstone's cloud runbook is optional.
 
 AEFS is not affiliated with Google. Check Google's official pages for current
 exam details.
