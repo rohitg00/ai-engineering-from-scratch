@@ -23,6 +23,11 @@ For AWS Certified Generative AI Developer - Professional, follow the
 shared core and lessons 10-39 in order, and use the two full mocks to find weak
 domains.
 
+For AWS Certified Security - Specialty, start the
+[SCS-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)
+with the diagnostic, then follow its ordered lessons and finish with the
+evidence bundle capstone and timed mock.
+
 If your target does not have a published route, use the shared foundations and
 its official guide.
 
