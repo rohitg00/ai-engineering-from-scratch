@@ -10,6 +10,10 @@ def entry(domain):
     return {"domain": domain, "control": "c", "negative_test": "t", "evidence": "e", "owner": "o"}
 
 
+def synthetic_key_id(prefix):
+    return prefix + "0" * 16
+
+
 class LessonTests(unittest.TestCase):
 
     def test_full_bundle(self):
@@ -19,7 +23,7 @@ class LessonTests(unittest.TestCase):
 
     def test_bundle_with_temporary_key_id_is_incomplete(self):
         bundle = [entry(domain) for domain in DOMAINS]
-        bundle[0]["evidence"] = "ASIAIOSFODNN7EXAMPLE"
+        bundle[0]["evidence"] = synthetic_key_id("ASIA")
         self.assertFalse(grade(bundle)["complete"])
 
     def test_missing_domain(self):
@@ -34,7 +38,7 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(result["problems"], ["entry 1: missing negative_test"])
 
     def test_forbidden_key_material(self):
-        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence="AKIAIOSFODNN7EXAMPLE")))
+        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence=synthetic_key_id("AKIA"))))
 
     def test_forbidden_exam_content(self):
         self.assertTrue(entry_problems(dict(entry("detection"), control="copied exam question")))
@@ -55,8 +59,8 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(entry_problems(dict(entry("detection"), owner="Nakia")), [])
         self.assertEqual(entry_problems(dict(entry("detection"), evidence="Slovakia audit")), [])
         self.assertEqual(entry_problems(dict(entry("detection"), evidence="ASIAN REGION REVIEW")), [])
-        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence="_AKIAIOSFODNN7EXAMPLE_")))
-        self.assertIn("contains forbidden content: ASIA", entry_problems(dict(entry("detection"), evidence="ASIAIOSFODNN7EXAMPLE")))
+        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence=f"_{synthetic_key_id('AKIA')}_")))
+        self.assertIn("contains forbidden content: ASIA", entry_problems(dict(entry("detection"), evidence=synthetic_key_id("ASIA"))))
 
 if __name__ == "__main__":
     unittest.main()
