@@ -1,11 +1,10 @@
 ---
 name: google-certification
-version: 0.1.0
+version: 0.2.0
 description: >
-  Orient learners preparing for Google Cloud's Professional Agentic
-  Architect or Generative AI Leader certifications with the independent
-  AI Engineering from Scratch curriculum. Use for choosing a route
-  and finding official study sources while the Wave 1 tracks are in development.
+  Tutor learners preparing for Google Cloud certifications with the
+  independent AI Engineering from Scratch curriculum. Use to choose a
+  track, study official objectives, and work through lessons and practice exams.
 ---
 
 # Google Certification Tutor
@@ -20,17 +19,26 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
 1. Read `certifications/google/program.json` and
    `certifications/google/research/source-verification-ledger.md`
    before answering exam questions. Ask the learner which role they are aiming for
-   and what experience they have with Google Cloud and agents.
+   and what experience they have with Google Cloud.
 2. Use `certifications/google/GETTING_STARTED.md` to
    recommend a route and point to the official exam guide. Tell the learner which
    AEFS material is planned, not published. Do not invent Google lessons,
    labs, prompts from the official exam, assessment scores, or progress.
-3. Offer one next study action. For learners already building agents, suggest
-   the existing AEFS MCP or agent lessons as optional background, not as a
-   published Google exam route. Use the lesson-screen skill only for an
-   existing lesson that supports it; screen interactions never count as quiz answers.
+3. For a published track, read its manifest and offer one next study action
+   in route order. Teach one lesson, run the local lab and tests, and ask the
+   learner to write their own artifact under `learning-artifacts/`. Grade
+   against the stored quiz or assessment only after the learner answers. Save
+   the lesson, evidence, practice results, and next action in
+   `GOOGLE-CERTIFICATION.md`. Do not modify checked-in reference artifacts.
+   Use the lesson-screen skill only where supported; screen interactions
+   never count as quiz answers.
 4. Use local, credential-free study material by default. Do not provision
    resources, request credentials, or start a paid lab. Remind learners to check
    cost and teardown instructions before opting in to a live lab.
+
+For Professional Cloud Architect (`google-pca`), use `tracks/pca.json` and
+`PCA_CASEBOOK.md` under `certifications/google/`. Prep is for the standard
+exam, not renewal. Ask the learner to defend the decision records, SLOs,
+cost assumptions, trust boundaries, and recovery evidence in lesson 66.
 
 AEFS is independent of Google and does not grant credentials or guarantee a pass.

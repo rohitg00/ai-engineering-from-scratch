@@ -157,7 +157,9 @@ PROVIDERS: dict[str, dict[str, Any]] = {
     "google": {
         "entity": "google",
         "commonFacts": {},
-        "examFacts": {},
+        "examFacts": {
+            "google-pca": {"timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+        },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
             "01": "google-01-gemini-model-fit",
@@ -182,6 +184,13 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "32-adoption-and-change-management": "google-32-adoption-change",
             "33-business-value-and-success-metrics": "google-33-business-value",
             "34-leader-rollout-strategy-capstone": "google-34-leader-capstone",
+            "60": "google-60-architecture-requirements-and-tradeoffs",
+            "61": "google-61-hybrid-infrastructure-and-ai-workloads",
+            "62": "google-62-cloud-trust-boundaries-and-compliance",
+            "63": "google-63-process-optimization-and-cost",
+            "64": "google-64-migration-and-implementation-gates",
+            "65": "google-65-reliability-and-operations",
+            "66": "google-66-cloud-architecture-packet-capstone",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",

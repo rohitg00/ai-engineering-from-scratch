@@ -1,0 +1,58 @@
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import OUTPUT, evaluate, review_packet
+
+
+class DecisionTest(unittest.TestCase):
+    def setUp(self):
+        self.fixture = json.loads(OUTPUT.read_text(encoding="utf-8"))
+
+    def test_fixture_selects_cheapest_eligible_option(self):
+        self.assertEqual(evaluate(self.fixture)["selected"], 'Warm regional recovery')
+
+    def test_relaxing_technical_limit_can_change_choice(self):
+        self.assertEqual(evaluate(self.fixture, limit=110)["selected"], 'Backup-only recovery')
+
+    def test_budget_cannot_override_failed_technical_gate(self):
+        self.assertIsNone(evaluate(self.fixture, budget=3500)["selected"])
+
+    def test_no_design_can_pass_when_budget_is_zero(self):
+        self.assertIsNone(evaluate(self.fixture, budget=0)["selected"])
+
+    def test_candidate_at_both_exact_bounds_passes(self):
+        outcome = evaluate(self.fixture, limit=20, budget=9900)
+        self.assertEqual(outcome["selected"], 'Active-active topology')
+
+    def test_infeasible_candidates_report_a_reason(self):
+        rejected = {item["name"]: item["misses"] for item in evaluate(self.fixture)["candidates"]}
+        self.assertTrue(rejected['Backup-only recovery'])
+        self.assertTrue(rejected['Active-active topology'])
+
+    def test_reference_architecture_packet_passes(self):
+        self.assertEqual(review_packet(self.fixture["architecture_packet"], evaluate(self.fixture)), [])
+
+    def test_rpo_failure_is_independent_of_rto(self):
+        packet = copy.deepcopy(self.fixture["architecture_packet"])
+        packet["recovery"]["tested_rpo_minutes"] = 16
+        self.assertEqual(review_packet(packet, evaluate(self.fixture)), ["Restored data age exceeds RPO"])
+
+    def test_boundary_without_evidence_fails_review(self):
+        packet = self.fixture["architecture_packet"]
+        del packet["boundaries"][0]["evidence"]
+        self.assertIn("Trust boundaries need documented controls, owners, and evidence",
+                      review_packet(packet, evaluate(self.fixture)))
+
+    def test_cost_must_agree_with_the_decision(self):
+        packet = self.fixture["architecture_packet"]
+        packet["cost"]["baseline_components_usd"]["compute"] += 1
+        self.assertIn("Cost needs consistent baseline, surge estimate, owner, and guardrail",
+                      review_packet(packet, evaluate(self.fixture)))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,9 +8,9 @@
   "lastVerified": "2026-12-11",
   "guideVersion": "2026 English PDFs linked from the official exam pages",
   "guideEffective": "Verified December 2026",
-  "summary": "Independent Google Cloud certification preparation featuring the Generative AI Leader track (11 lessons, diagnostic, and 50-question full mock), with Professional Agentic Architect in active development.",
+  "summary": "Independent preparation for Google Cloud certifications, including Generative AI Leader and Professional Cloud Architect, with original practice exams and credential-free labs.",
   "accessNoticeTitle": "Official Google Cloud exam guides",
-  "accessNotice": "Generative AI Leader is live with 11 lessons, a diagnostic, and a 50-question full mock. Professional Agentic Architect is in development using the shared foundation lessons.",
+  "accessNotice": "Generative AI Leader and Professional Cloud Architect are live. The architecture route includes two original practice cases and an architecture packet capstone. Professional Agentic Architect is in development using the shared foundation lessons.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
   "scoringNotice": "Practice scores are raw curriculum percentages, not official Google Cloud exam results or a prediction of a pass.",
   "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions are original.",
@@ -33,12 +33,21 @@
       "url": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf"
     },
     {
+      "label": "Professional Cloud Architect",
+      "url": "https://cloud.google.com/learn/certification/cloud-architect"
+    },
+    {
+      "label": "Professional Cloud Architect standard exam guide",
+      "url": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    },
+    {
       "label": "Vertex AI name changes",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
     }
   ],
   "tracks": [
-    "google-gai-l"
+    "google-gai-l",
+    "google-pca"
   ],
   "plannedLessons": [
     "certifications/google/lessons/20-agent-patterns-and-orchestration",
