@@ -159,6 +159,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "commonFacts": {},
         "examFacts": {
             "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+            "google-paa": {"items": 55, "questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200},
         },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
@@ -179,6 +180,13 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "29": "google-29-a2a-handoff",
             "30-agent-runtime-deployment": "google-30-runtime-choice",
             "31-cloud-run-deployment": "google-31-cloud-run-scale",
+            "32-agent-evaluation-datasets-and-rubrics": "google-32-eval-rubric",
+            "33-regression-testing-and-trace-debugging": "google-33-trace-debug",
+            "34-latency-cost-and-rollout-controls": "google-34-cost-rollout",
+            "35": "google-35-identity-pab",
+            "36": "google-36-model-armor",
+            "37": "google-37-governance-audit",
+            "38": "google-38-capstone-adk-mcp",
             "30-google-cloud-product-selection": "google-30-product-selection",
             "31-use-case-and-workflow-prioritization": "google-31-use-case-priority",
             "32-adoption-and-change-management": "google-32-adoption-change",
@@ -198,6 +206,14 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "64": "google-64-migration-and-implementation-gates",
             "65": "google-65-reliability-and-operations",
             "66": "google-66-cloud-architecture-packet-capstone",
+            "80": "google-80-lifecycle",
+            "81": "google-81-low-code",
+            "82": "google-82-data-lineage",
+            "83": "google-83-training",
+            "84": "google-84-serving",
+            "85": "google-85-pipeline",
+            "86": "google-86-monitoring",
+            "87": "google-87-release",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
@@ -222,6 +238,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
                 "passingScaledScore": 720,
                 "feeUsd": 150,
             },
+            "aws-scs-c03": {"items": 65, "timeLimitMinutes": 170, "feeUsd": 300, "passingScaledScore": 750, "validityMonths": 36},
         },
         "expectedFigures": {
             "00": "aws-00-exam-guides-and-versions",
@@ -276,9 +293,38 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "209": "aws-209-vpc-connectivity-and-troubleshooting",
             "210": "aws-210-dns-and-content-delivery",
             "219": "aws-219-cloudops-incident-capstone",
+            "240": "aws-240-scs-c03-blueprint-and-study-plan",
+            "241": "aws-241-organization-logging-and-log-troubleshooting",
+            "242": "aws-242-threat-detection-and-findings",
+            "243": "aws-243-incident-response-readiness",
+            "244": "aws-244-forensics-containment-and-recovery",
+            "245": "aws-245-edge-protection-and-waf",
+            "246": "aws-246-compute-hardening-and-vulnerability-management",
+            "247": "aws-247-generative-ai-application-guardrails",
+            "248": "aws-248-network-security-controls",
+            "249": "aws-249-authentication-and-temporary-credentials",
+            "250": "aws-250-authorization-and-policy-evaluation",
+            "251": "aws-251-data-in-transit-and-private-access",
+            "252": "aws-252-kms-keys-and-encryption-at-rest",
+            "253": "aws-253-secrets-integrity-and-retention",
+            "254": "aws-254-multi-account-governance",
+            "255": "aws-255-secure-deployment-and-compliance-evidence",
+            "256": "aws-256-security-specialty-capstone",
         },
         "figureRuntime": "site/figures-aws.js",
         "lessonRefPrefix": "certifications/aws/lessons/",
+    },
+}
+
+
+OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS = {
+    "google-pmle": {
+        "low-code-ai": 13,
+        "data-and-model-collaboration": 16,
+        "training-at-scale": 21,
+        "serving-and-scaling": 20,
+        "ml-orchestration": 18,
+        "ai-monitoring": 13,
     },
 }
 
@@ -796,7 +842,16 @@ def check_track(audit: Audit, path: Path, track: Any, global_ids: set[str]) -> t
         objectives = domain.get("objectives")
         if not isinstance(objectives, list) or not objectives or not all(isinstance(item, str) and item.strip() for item in objectives):
             audit.add("C015", path, f"domain[{index}].objectives must be a non-empty string array")
-    if abs(weight_total - 100.0) > 0.05:
+    guide_weights = OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS.get(track_id)
+    if guide_weights is not None:
+        actual_weights = {
+            domain.get("id"): domain.get("weight")
+            for domain in domains
+            if isinstance(domain, dict) and isinstance(domain.get("id"), str)
+        }
+        if actual_weights != guide_weights:
+            audit.add("C014", path, f"domain weights must match the approximate percentages published in the guide: {guide_weights}")
+    elif abs(weight_total - 100.0) > 0.05:
         audit.add("C014", path, f"domain weights must total 100; found {weight_total:g}")
     lesson_paths: set[str] = set()
     lessons = track.get("lessons")
@@ -1101,14 +1156,16 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
     planned_lessons: set[str] = set()
-    raw_planned = program.get("plannedLessons")
-    if raw_planned is not None:
-        if not isinstance(raw_planned, list) or not all(isinstance(item, str) and item.strip() for item in raw_planned):
-            audit.add("C018", PROGRAM_PATH, "plannedLessons must be an array of non-empty lesson paths when present")
+    for field in ("plannedLessons", "sharedLessons"):
+        paths = program.get(field)
+        if paths is None:
+            continue
+        if not isinstance(paths, list) or not all(isinstance(item, str) and item.strip() for item in paths):
+            audit.add("C018", PROGRAM_PATH, f"{field} must be an array of non-empty lesson paths when present")
         else:
-            for item in raw_planned:
+            for item in paths:
                 if item not in actual_lesson_paths:
-                    audit.add("C018", PROGRAM_PATH, f"plannedLessons path does not exist: {item!r}")
+                    audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
                 else:
                     planned_lessons.add(item)
     if program.get("status") != "planned":

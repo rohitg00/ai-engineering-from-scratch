@@ -1,0 +1,253 @@
+{
+  "id": "google-pmle-diagnostic",
+  "version": 1,
+  "track": "google-pmle",
+  "kind": "diagnostic",
+  "title": "Professional Machine Learning Engineer Diagnostic",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pmle-diagnostic-1-01",
+      "domain": "low-code-ai",
+      "objective": "Develop ML models using BigQuery ML or Agent Platform AutoML",
+      "type": "single",
+      "prompt": "A city wants weekly station forecasts; tables and analyst workflows are already in BigQuery. Which first experiment keeps transforms and prediction next to the data?",
+      "options": [
+        "Export tables to a custom training cluster",
+        "Build an image classifier using AutoML",
+        "Train and evaluate a BigQuery ML forecast",
+        "Serve a generative model on a public endpoint"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "SQL-native forecasting avoids a new serving stack and data export. Evaluate on held-out weeks in order; a random split can overstate performance.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection",
+        "certifications/google/lessons/80-ml-lifecycle-and-exam-orientation"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-2-01",
+      "domain": "data-and-model-collaboration",
+      "objective": "Explore, preprocess, and govern data and features for ML",
+      "type": "single",
+      "prompt": "A fraud model scores at authorization time. Chargeback status is populated three days later. Which snapshot makes the offline evaluation credible?",
+      "options": [
+        "Drop timestamps before joining account rows",
+        "Use feature values visible at authorization",
+        "Join to the latest values in the warehouse",
+        "Use chargebacks as both features and labels"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The outcome can serve as a label, but cannot be an input that was unknown at decision time. Using it as a feature inflates evaluation.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-3-01",
+      "domain": "training-at-scale",
+      "objective": "Choose training hardware and distributed training strategies",
+      "type": "single",
+      "prompt": "A training profile shows accelerators waiting between steps while the reader saturates. What is the best first intervention?",
+      "options": [
+        "Improve input pipeline throughput",
+        "Raise the gradient synchronization frequency",
+        "Increase model depth and parameter count",
+        "Add more identical accelerators immediately"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Device idle time and reader saturation point to an input bottleneck. Increase reader or transform efficiency and profile again before spending on extra compute.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-4-01",
+      "domain": "serving-and-scaling",
+      "objective": "Package, serve, version, and roll out models for batch and online inference",
+      "type": "single",
+      "prompt": "An insurance team scores 9 million policies every Saturday; no caller waits for a response. Which serving mode fits?",
+      "options": [
+        "A permanently warm public online endpoint",
+        "Managed batch prediction with versioned outputs",
+        "A column per customer in a notebook widget",
+        "A canary split among synchronous callers"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The job is asynchronous and throughput-oriented. Batch prediction avoids maintaining an always-on low-latency endpoint and can persist results and failures for downstream processing.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-5-01",
+      "domain": "ml-orchestration",
+      "objective": "Build end-to-end pipelines for validation, training, and preprocessing parity",
+      "type": "single",
+      "prompt": "A pipeline retries after registering its model but before recording completion. What prevents duplicate artifacts?",
+      "options": [
+        "Use a stable version key and idempotent registration",
+        "Give each retry a random production alias",
+        "Allow only manual retries after integration tests",
+        "Delete previous artifacts at the first retry"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The retry should reconcile the desired version with existing state and return the existing artifact. A random identifier creates an additional side effect rather than recovering.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-6-01",
+      "domain": "ai-monitoring",
+      "objective": "Identify safety, privacy, bias, and explainability risks",
+      "type": "multiple",
+      "prompt": "A generative support app might include customer identifiers in responses. Which controls belong outside the model prompt? Select two.",
+      "options": [
+        "Apply access checks before retrieval",
+        "Assume a system message enforces access",
+        "Keep all raw responses in shared logs",
+        "Redact sensitive fields in emitted output"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Authorization and output controls should not depend on instruction following. Combining scoped retrieval with redaction limits exposure and prevents adding unnecessary sensitive logs.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-1-02",
+      "domain": "low-code-ai",
+      "objective": "Build AI solutions with Google Cloud AI APIs and foundation models",
+      "type": "single",
+      "prompt": "A utility must extract supplier IDs and line totals from scanned invoices. It wants a managed starting point and no training loop. Which choice fits?",
+      "options": [
+        "Deploy a general image classifier endpoint",
+        "Evaluate a Document AI invoice processor",
+        "Prompt a model to predict monthly spend",
+        "Train a BigQuery ML regression model"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The primary task is structured extraction from documents, not image recognition or prediction. Check field coverage and review low-confidence values before import.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-2-02",
+      "domain": "data-and-model-collaboration",
+      "objective": "Prototype models using governed notebooks",
+      "type": "single",
+      "prompt": "A cross-team notebook uses a shared service account with broad production access. What should change first?",
+      "options": [
+        "Store the shared key in a team directory",
+        "Give notebook users project-wide owner rights",
+        "Use scoped notebook execution identities",
+        "Publish the notebook with embedded outputs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Scoped identities retain attribution and reduce blast radius. Interactive access does not justify production-wide credentials or retaining sensitive output in a shared notebook.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-3-02",
+      "domain": "training-at-scale",
+      "objective": "Train, troubleshoot, and tune models and foundation models",
+      "type": "single",
+      "prompt": "A foundation model knows the facts but ignores a stable output format after clear prompts and examples. A curated set exists. What experiment is justified?",
+      "options": [
+        "Add unrelated worker replicas to the notebook",
+        "Evaluate the tuned candidate on training examples",
+        "Compare a fine-tuned candidate on held-out tasks",
+        "Replace schema validation with natural language"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fine-tuning can improve repeated task behavior when prompt controls are insufficient. Test on independent examples and retain deterministic schema checks to catch remaining invalid outputs.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-4-02",
+      "domain": "serving-and-scaling",
+      "objective": "Scale online inference with suitable endpoints, features, hardware, and capacity",
+      "type": "single",
+      "prompt": "An internal caller needs private model access. Which pair handles routing and authorization separately?",
+      "options": [
+        "A custom container; an unsigned request",
+        "A private address; no identity policy",
+        "A public address; a broad editor role",
+        "Private connectivity; scoped invocation identity"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Private routing limits reachability but does not establish who may invoke the model. A scoped workload identity applies authorization independently of connectivity assumptions.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-5-02",
+      "domain": "ml-orchestration",
+      "objective": "Set retraining policy and automate integration, delivery, and training",
+      "type": "single",
+      "prompt": "Model Monitoring alerts on an input shift but the prediction labels are not mature. What should the retraining policy do?",
+      "options": [
+        "Disable future monitors for that feature",
+        "Assume concept drift and move all traffic",
+        "Promote the newest model from the registry",
+        "Open a candidate evaluation without auto-promotion"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An input alert is not evidence of a target relationship change. Investigate the cause, generate a candidate if appropriate, and gate promotion with independent evidence.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-6-02",
+      "domain": "ai-monitoring",
+      "objective": "Monitor, test, and troubleshoot predictive and generative AI systems",
+      "type": "single",
+      "prompt": "Production numeric features differ sharply from training. Replaying identical records reproduces the mismatch because one path rounds cents. What should be investigated first?",
+      "options": [
+        "Training-serving transformation skew",
+        "A shift only in the downstream label",
+        "An unrelated change in GPU scheduling",
+        "Concept drift inferred without labels"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The same inputs are transformed differently, directly demonstrating a train versus serve mismatch. Repair and replay the transformations before using population or label changes to explain it.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    }
+  ]
+}
