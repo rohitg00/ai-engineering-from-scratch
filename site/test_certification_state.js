@@ -311,6 +311,18 @@ test('DevOps publishes both practice assessments and the weighted English exam b
   assert.deepEqual(devops.domains.map(domain => mock.questions.filter(question => question.domain === domain.id).length), [9, 15, 9, 11, 6]);
 });
 
+test('DevOps assessment answer keys are balanced and not periodic', () => {
+  const { assessmentsById } = require('./build').parseCertifications();
+  for (const id of ['google-devops-diagnostic', 'google-devops-mock-01']) {
+    const key = assessmentsById[id].questions.map(question => question.correct[0]);
+    const counts = [0, 1, 2, 3].map(position => key.filter(answer => answer === position).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, id);
+    for (const period of [1, 2, 3, 4]) {
+      assert.ok(key.some((answer, index) => answer !== key[index % period]), id + ': period ' + period);
+    }
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }
