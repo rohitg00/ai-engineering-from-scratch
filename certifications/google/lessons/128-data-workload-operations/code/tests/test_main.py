@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import FIXTURE, validate
+from main import FIXTURE, diagnose, validate
 
 
 class LabTests(unittest.TestCase):
@@ -17,11 +17,13 @@ class LabTests(unittest.TestCase):
     def test_source(self):
         plan = self.plan
         plan['source_healthy'] = False
+        self.assertEqual(diagnose(plan), "restore-upstream")
         self.assertIn("repair is not supported by telemetry", validate(plan))
 
     def test_capacity(self):
         plan = self.plan
         plan['slot_utilization'] = 0.55
+        self.assertEqual(diagnose(plan), "inspect-stages")
         self.assertIn("repair is not supported by telemetry", validate(plan))
 
     def test_partition(self):
