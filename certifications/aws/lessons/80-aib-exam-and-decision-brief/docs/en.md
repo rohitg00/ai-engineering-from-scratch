@@ -57,7 +57,7 @@ Record the original fixture and your counterfactual separately instead of overwr
 
 ## Shipped Artifact
 
-[`outputs/scenario.json`](../outputs/scenario.json) is the reference input for the exercise. Copy it, change the evidence for your alternate case, then pass the file path to the runner. Your reusable artifact is a short decision note pairing the chosen input values with the resulting recommendation and the evidence still missing.
+[`outputs/scenario.json`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/80-aib-exam-and-decision-brief/outputs/scenario.json) is the reference input for the exercise. Copy it, change the evidence for your alternate case, then pass the file path to the runner. Your reusable artifact is a short decision note pairing the chosen input values with the resulting recommendation and the evidence still missing.
 
 ## Verify It
 
@@ -71,4 +71,4 @@ The supplied cases include a decision boundary. In your own note, compare a case
 
 Carry your decision and its trigger for reconsideration into the lesson 89 strategy packet. Keep the input that supports your claim, not just the final recommendation. In the packet, distinguish case data from a policy choice and assign an owner to confirm each one.
 
-[AWS AIB-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) · [Beta facts, verification ledger, and service-name glossary](../../../research/aib-c01-source-verification.md) · Independent community curriculum; not affiliated with or endorsed by AWS.
+[AWS AIB-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) · [Beta facts, verification ledger, and service-name glossary](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/research/aib-c01-source-verification.md) · Independent community curriculum; not affiliated with or endorsed by AWS.

@@ -63,7 +63,7 @@ Record the original fixture and your counterfactual separately instead of overwr
 
 ## Shipped Artifact
 
-Use [`outputs/decision-memo.md`](../outputs/decision-memo.md) as a template for your steering committee packet. [`outputs/scenario.json`](../outputs/scenario.json) is a reference input for the pilot gate. Copy it and change the evidence for your alternate case; pass the new file path to the runner. Attach both outcomes to the memo with the evidence still missing.
+Use [`outputs/decision-memo.md`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/89-ai-strategy-capstone/outputs/decision-memo.md) as a template for your steering committee packet. [`outputs/scenario.json`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/89-ai-strategy-capstone/outputs/scenario.json) is a reference input for the pilot gate. Copy it and change the evidence for your alternate case; pass the new file path to the runner. Attach both outcomes to the memo with the evidence still missing.
 
 ## Verify It
 

@@ -338,6 +338,21 @@ test('AIB-C01 answer keys are balanced without repeating a position cycle', () =
   }
 });
 
+test('AIB-C01 practice inputs and capstone template are clickable in the lesson reader', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { lessonsByPath, tracks } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-aib-c01');
+  const baseUrl = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/';
+  for (const { path: lessonPath } of track.lessons) {
+    const html = parseMd(lessonsByPath[lessonPath].markdown);
+    assert.ok(html.includes('<a href="' + baseUrl + lessonPath + '/outputs/scenario.json"'), lessonPath);
+    if (lessonPath.endsWith('89-ai-strategy-capstone')) {
+      assert.ok(html.includes('<a href="' + baseUrl + lessonPath + '/outputs/decision-memo.md"'));
+    }
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }
