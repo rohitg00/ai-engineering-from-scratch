@@ -635,6 +635,96 @@
       if (baseline === '0') return 'Hold: establish a comparable baseline';
       if (margin <= 0) return 'Redesign or stop: no conservative net benefit';
       return 'Fund one bounded and monitored pilot';
-    })
+    }),
+    'aws-150-sap-c03-architecture-review': scenarios("SAP-C03 Architecture Review", "gateway work ms / queue handoff ms / acknowledgement limit ms", [
+      ["durable GPU-job handoff — 500 / 300 / 800","PASS","The fixture meets the modeled gate."],
+      ["faster enqueue path — 200 / 150 / 800","PASS","The fixture meets the modeled gate."],
+      ["waiting on inference exceeds deadline — 1100 / 300 / 800","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-151-event-driven-and-container-platforms': scenarios("Event-Driven and Container Platforms", "retention hours / embedding lag hours / replay buffer hours", [
+      ["embedding checkpoint still retained — 36 / 24 / 12","PASS","The fixture meets the modeled gate."],
+      ["longer revision retention — 72 / 36 / 12","PASS","The fixture meets the modeled gate."],
+      ["embedding checkpoint expired — 24 / 24 / 12","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-152-bedrock-rag-and-inference': scenarios("Bedrock, RAG, and ML Inference", "cited / answerable / coverage percent / forbidden hits", [
+      ["Baseline — 94 / 100 / 94 / 0","PASS","The fixture meets the modeled gate."],
+      ["Alternate — 99 / 100 / 94 / 0","PASS","The fixture meets the modeled gate."],
+      ["Boundary failure — 99 / 100 / 94 / 1","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-153-agentcore-and-human-approval': scenarios("AgentCore Tool Boundaries and Human Approval", "ttl minutes / approved cents / proposed cents / prior executions", [
+      ["Baseline — 5 / 1200 / 1200 / 0","PASS","The fixture meets the modeled gate."],
+      ["Alternate — 15 / 1200 / 1200 / 0","PASS","The fixture meets the modeled gate."],
+      ["Boundary failure — 0 / 1200 / 1200 / 0","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-154-hybrid-connectivity-and-transit': scenarios("Hybrid Connectivity and Transit Routing", "inference Mbps / headroom Mbps / VPN capacity Mbps", [
+      ["prediction traffic fits backup — 400 / 100 / 500","PASS","The fixture meets the modeled gate."],
+      ["higher-capacity backup link — 400 / 100 / 720","PASS","The fixture meets the modeled gate."],
+      ["VPN saturates under inference load — 400 / 100 / 320","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-155-storage-data-and-database-boundaries': scenarios("Storage, Lakehouse, and Database Boundaries", "publication writes / slow writes / incorrect assignments", [
+      ["dataset assignments stay consistent — 100 / 1 / 0","PASS","The fixture meets the modeled gate."],
+      ["all writes within latency budget — 100 / 0 / 0","PASS","The fixture meets the modeled gate."],
+      ["training run uses incorrect revision — 100 / 0 / 1","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-156-identity-and-key-separation': scenarios("Identity and Key Separation", "session age / session TTL / dataset allow / key allow / explicit deny", [
+      ["training role can decrypt approved data — 19 / 20 / 1 / 1 / 0","PASS","The fixture meets the modeled gate."],
+      ["fresh training session — 0 / 20 / 1 / 1 / 0","PASS","The fixture meets the modeled gate."],
+      ["training session expired — 20 / 20 / 1 / 1 / 0","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-157-organization-governance-and-audit': scenarios("Organization Governance and Audit", "archive days / model-audit days required / independent archive", [
+      ["model audit retention met — 365 / 365 / 1","PASS","The fixture meets the modeled gate."],
+      ["longer protected trail history — 730 / 365 / 1","PASS","The fixture meets the modeled gate."],
+      ["model audit history expires too early — 90 / 365 / 1","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-158-compliance-and-protection-controls': scenarios("Compliance and Protection Controls", "exception age / max age / raw evaluation rows / approved Region", [
+      ["approved aggregate evaluation — 14 / 14 / 0 / 1","PASS","The fixture meets the modeled gate."],
+      ["fresh evaluation exception — 7 / 14 / 0 / 1","PASS","The fixture meets the modeled gate."],
+      ["model-evaluation exception expired — 21 / 14 / 0 / 1","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-159-compute-and-inference-unit-economics': scenarios("Compute and Inference Unit Economics", "attempt cents / retry cents / valid forecasts / ceiling cents", [
+      ["quality-passing baseline — 3200 / 800 / 100 / 40","PASS","The fixture meets the modeled gate."],
+      ["batching reduces forecast cost — 2800 / 300 / 100 / 40","PASS","The fixture meets the modeled gate."],
+      ["accelerator retries breach cost ceiling — 3200 / 2000 / 100 / 40","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-160-network-and-storage-economics': scenarios("Network and Storage Economics", "origin cents / cache cents / weight GB delivered / cents per GB", [
+      ["model distribution meets blended budget — 1400 / 400 / 100 / 18","PASS","The fixture meets the modeled gate."],
+      ["cache absorbs model rollout — 900 / 400 / 100 / 18","PASS","The fixture meets the modeled gate."],
+      ["cold-model traffic breaches budget — 2000 / 400 / 100 / 18","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-161-cost-allocation-and-lifecycle': scenarios("Cost Allocation and Lifecycle", "metered inference units / attributed units / residual ceiling percent", [
+      ["inference bill reconciles — 100 / 95 / 5","PASS","The fixture meets the modeled gate."],
+      ["more calls tagged to tenants — 100 / 98 / 5","PASS","The fixture meets the modeled gate."],
+      ["unknown inference usage exceeds ceiling — 100 / 89 / 5","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-162-migration-waves-and-cutover': scenarios("Migration Waves and Cutover", "catalog lag seconds / lag ceiling / result mismatches / writes frozen", [
+      ["model cutover gate passes — 30 / 30 / 0 / 1","PASS","The fixture meets the modeled gate."],
+      ["catalog caught up before cutover — 12 / 30 / 0 / 1","PASS","The fixture meets the modeled gate."],
+      ["knowledge catalog lag blocks promotion — 75 / 30 / 0 / 1","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-163-disaster-recovery-and-backup': scenarios("Disaster Recovery and Backup", "detect min / restore min / citation validation min / lost updates min / RTO / RPO", [
+      ["cited retrieval restored in time — 6 / 28 / 6 / 10 / 40 / 10","PASS","The fixture meets the modeled gate."],
+      ["warm vector recovery — 6 / 20 / 6 / 3 / 40 / 10","PASS","The fixture meets the modeled gate."],
+      ["vector restore exceeds RTO — 8 / 46 / 8 / 4 / 40 / 10","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-164-continuity-and-failure-experiments': scenarios("Continuity and Failure Experiments", "failed prediction probes / requests / stop percent / alarm live", [
+      ["prediction failures within stop budget — 3 / 100 / 3 / 1","PASS","The fixture meets the modeled gate."],
+      ["fewer invalid predictions — 1 / 100 / 3 / 1","PASS","The fixture meets the modeled gate."],
+      ["prediction failures trigger abort — 8 / 100 / 3 / 1","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-165-infrastructure-delivery-and-rollback': scenarios("Infrastructure Delivery and Rollback", "failed AI canary probes / requests / max percent / same bundle / verified", [
+      ["approved bundle and quality canary pass — 2 / 100 / 2 / 1 / 1","PASS","The fixture meets the modeled gate."],
+      ["lower canary failure rate — 1 / 100 / 2 / 1 / 1","PASS","The fixture meets the modeled gate."],
+      ["model canary exceeds failure ceiling — 5 / 100 / 2 / 1 / 1","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-166-observability-evaluation-and-remediation': scenarios("Observability, Evaluation, and Remediation", "completions / invalid / started / goal percent", [
+      ["Baseline — 100 / 1 / 100 / 99","PASS","The fixture meets the modeled gate."],
+      ["Alternate — 100 / 0 / 100 / 99","PASS","The fixture meets the modeled gate."],
+      ["Boundary failure — 100 / 5 / 100 / 99","BLOCK","At least one required condition failed. Check the lesson’s rule for these inputs."]
+    ]),
+    'aws-167-solution-architecture-packet': scenarios("Solution Architecture Packet", "RAG design / agent security / inference cost / retrieval recovery / release operations", [
+      ["RAG release evidence accepted — 1 / 1 / 1 / 1 / 1","PASS","The fixture meets the modeled gate."],
+      ["approval budget and rollout evidence repaired — 1 / 1 / 1 / 1 / 1","PASS","The owners accepted fresh security, cost, and operations evidence."],
+      ["tool approval, retry cost and cutover unproved — 1 / 0 / 0 / 1 / 0","BLOCK","Collect evidence on approval expiry, retry costs, and the cutover drill before release."]
+    ])
   });
 })();

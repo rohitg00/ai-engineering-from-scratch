@@ -26,7 +26,9 @@ domains.
 For AWS Certified Security - Specialty, start the
 [SCS-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)
 with the diagnostic, then follow its ordered lessons and finish with the
-evidence bundle capstone and timed mock.
+evidence bundle capstone and timed mock. For [SAP-C03](tracks/sap-c03.json),
+take the diagnostic, finish the AI workload labs and RAG architecture packet,
+then sit the timed mock.
 
 For AI Business Strategist (AIB-C01), start with the [published route](https://aiengineeringfromscratch.com/certification?id=aws-aib-c01)
 or [lesson 80](lessons/80-aib-exam-and-decision-brief/docs/en.md); the shared core is optional.

@@ -7,6 +7,8 @@ recall, exam dumps, or private exam material.
 
 Track-specific verification: [AI Practitioner (AIF-C01)](aif-c01.md).
 
+See the [SAP-C03 track verification](sap-c03-verification.md) for the source
+of each domain's tasks, exam logistics, and the added AI/ML skill mapping.
 | Verified | Source | Evidence used |
 |---|---|---|
 | 2026-12-13 | [EC2 purchasing options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html), [EC2 On-Demand Capacity Reservations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html) | For the SAA accelerator scenarios: Savings Plans discount eligible usage in exchange for an hourly spend commitment, not reserved capacity; Spot is interruptible; an On-Demand Capacity Reservation covers matching supported EC2 instance attributes in one Availability Zone. GPU usage and checkpoint costs in the fixture are synthetic, not AWS prices. |

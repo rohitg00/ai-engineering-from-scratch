@@ -1,0 +1,78 @@
+{
+  "lesson": "160-network-and-storage-economics",
+  "title": "Network and Storage Economics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which charge can reverse a cheaper archive choice for model weights?",
+      "options": [
+        "Routine data retrieval charges",
+        "The name of the archive account",
+        "Costs of writing the ADR text",
+        "The length of the artifact URL"
+      ],
+      "correct": 0,
+      "explanation": "Routine data retrieval charges can erase storage savings. Use the actual retrieval volume and fees rather than comparing storage rates alone."
+    },
+    {
+      "stage": "check",
+      "question": "Versioned public model weights are repeatedly fetched worldwide by edge inference fleets. Which action reduces origin load without changing the served version?",
+      "options": [
+        "Disable edge caching for stable versioned URLs",
+        "Cache the versioned document URL at CloudFront",
+        "Send every download through a NAT gateway",
+        "Replicate every fetch request to the origin"
+      ],
+      "correct": 1,
+      "explanation": "A stable versioned URL can be cached safely for a public artifact. Extra origin requests and unrelated NAT changes do not address repeat origin traffic."
+    },
+    {
+      "stage": "check",
+      "question": "Most AWS-bound NAT traffic is model weights moving from S3 to private inference instances. What should the cost review consider first?",
+      "options": [
+        "An internet-facing load balancer for S3",
+        "A second Transit Gateway for the VPC",
+        "An S3 gateway endpoint for that path",
+        "A second NAT gateway for all S3 paths"
+      ],
+      "correct": 2,
+      "explanation": "An S3 gateway endpoint can route eligible traffic without NAT processing. The comparison should use real traffic paths and verify routing and policy before rollout."
+    },
+    {
+      "stage": "check",
+      "question": "A recovery job must fetch the approved model weights within five minutes. What belongs in storage-class selection?",
+      "options": [
+        "Available storage classes in other Regions",
+        "Only the lowest monthly cost per GB",
+        "The volume's average write rate only",
+        "Restore time and estimated retrieval fees"
+      ],
+      "correct": 3,
+      "explanation": "The minimum monthly rate can violate recall time or raise retrieval costs. Both actual access patterns and time-to-restore belong in the decision."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Flint Publishing model-weight delivery gate (origin cents / cache cents / delivered gb / cents per gb)?",
+      "options": [
+        "1400 / 400 / 100 / 18",
+        "2000 / 400 / 100 / 18",
+        "-1 / 400 / 100 / 18",
+        "1 / 1 / 0 / 18"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. Include delivery costs from both origin and cache, regardless of their separate invoice lines."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the model-weight delivery fixture blocks the change?",
+      "options": [
+        "Promote using the alternate case as proof",
+        "Record the block and collect missing evidence",
+        "Remove the adverse scenario from the review",
+        "Treat the failure as an automatic exception"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. The model rollout cost includes origin and edge transfers; the archive budget also needs retrieval costs."
+    }
+  ]
+}

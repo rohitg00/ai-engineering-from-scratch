@@ -1,0 +1,78 @@
+{
+  "lesson": "164-continuity-and-failure-experiments",
+  "title": "Continuity and Failure Experiments",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which outcome measures the impact of a feature store fault on inference?",
+      "options": [
+        "Invalid prediction count",
+        "Number of runbook headings per team",
+        "Average age of the DNS zones",
+        "Count of cloud accounts outside scope"
+      ],
+      "correct": 0,
+      "explanation": "The probe measures useful model output when a dependency fails, rather than endpoint reachability alone."
+    },
+    {
+      "stage": "check",
+      "question": "The inference endpoint health check passes during a feature-store failure, but predictions are unusable. What should the drill measure?",
+      "options": [
+        "The number of deployed health endpoints",
+        "Valid prediction probes under failure",
+        "The service's steady-state CPU limit",
+        "The frequency of successful DNS lookups"
+      ],
+      "correct": 1,
+      "explanation": "Prediction probes exercise the feature lookup and model together. A green status endpoint can remain healthy even while a feature timeout makes predictions unusable."
+    },
+    {
+      "stage": "check",
+      "question": "A bounded experiment will impair the feature store behind a production inference API. What should be in place before an approved run?",
+      "options": [
+        "A single target list spanning all Regions",
+        "Automatic repetition until all targets fail",
+        "An alarm-backed stop and bounded targets",
+        "A daily script with no recovery ownership"
+      ],
+      "correct": 2,
+      "explanation": "Bounded experiments and stop signals cap the impact and preserve interpretability. Broad simultaneous changes or blind repetition increase blast radius and hide causes."
+    },
+    {
+      "stage": "check",
+      "question": "Inference is deployed across three AZs but depends on one regional vector store. Which evidence is missing for Region-loss continuity?",
+      "options": [
+        "Traffic surviving the loss of one instance",
+        "CPU remaining steady in each local zone",
+        "Load balancing across three local zones",
+        "Recovery with the entire primary Region absent"
+      ],
+      "correct": 3,
+      "explanation": "The regional dependency can fail across all local AZs. A regional exercise with replicated state and successful client operations tests the larger fault boundary."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Heron Transit inference continuity gate (failed prediction probes / total probes / stop percent / alarm live)?",
+      "options": [
+        "3 / 100 / 3 / 1",
+        "1 / 100 / 3 / 0",
+        "8 / 100 / 3 / 1",
+        "-1 / 100 / 3 / 1"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. The fixture stops above the error ceiling and when its safety alarm is unavailable."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the inference continuity fixture blocks the change?",
+      "options": [
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence",
+        "Promote using the alternate case as proof",
+        "Treat the failure as an automatic exception"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. A feature-store failure must stop the drill when valid prediction probes breach the limit."
+    }
+  ]
+}
