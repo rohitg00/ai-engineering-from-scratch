@@ -85,5 +85,12 @@ class LessonTests(unittest.TestCase):
         del self.plan["client_timeout_seconds"]
         self.assertEqual(validate(self.plan), [])
 
+    def test_queue_only_plan_with_null_durations_needs_timeout(self):
+        self.plan["workloads"] = [w for w in self.plan["workloads"] if w["pattern"] == "queue"]
+        for workload in self.plan["workloads"]:
+            workload["expected_seconds"] = None
+        del self.plan["client_timeout_seconds"]
+        self.assertTrue(validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()
