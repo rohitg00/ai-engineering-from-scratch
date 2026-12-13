@@ -14,15 +14,28 @@
    `skills/aws-certification/SKILL.md` and start the AWS core. My target exam
    is [name and code].” Claude Code discovers the mirrored skill automatically.
 
-For AIP-C01, follow the [published route](README.md#published-routes): take the
-diagnostic, complete the shared core and lessons 10-39 in order, and use the two
-full mocks to find weak domains. For SAA-C03, start the
+For AWS Certified AI Practitioner, follow the [AIF-C01 route](README.md#ai-practitioner):
+start with the original diagnostic and complete the practice labs and timed
+full mock.
+
+For AWS Certified Generative AI Developer - Professional, follow the
+[AIP-C01 route](README.md#published-routes): take the diagnostic, complete the
+shared core and lessons 10-39 in order, and use the two full mocks to find weak
+domains.
+
+For SAA-C03, start the
 [SAA-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-saa-c03)
 with the diagnostic, then study architecture through model serving, RAG pipelines,
 and accelerator cost decisions. Finish with the offline MCP retrieval capstone
-and timed mock. For Security Specialty, start the
+and timed mock.
+
+For AWS Certified Security - Specialty, start the
 [SCS-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)
 with the diagnostic, then follow its ordered lessons and finish with the
-evidence bundle capstone and timed mock. For other exam codes, use the shared core and
-the official AWS guide. This independent curriculum is not affiliated with, endorsed by,
-sponsored by, or authorized by AWS; it does not issue AWS credentials.
+evidence bundle capstone and timed mock.
+
+If your target does not have a published route, use the shared foundations and
+its official guide.
+
+This independent curriculum is not affiliated with, endorsed by, sponsored by,
+or authorized by AWS; it does not issue AWS credentials.

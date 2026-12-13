@@ -28,7 +28,7 @@ Two colleagues both say they are taking the Developer Associate exam. One has a 
 | SysOps Administrator Associate | SOA-C03 carries the CloudOps Engineer Associate name; older credentials were not retroactively renamed. |
 | Machine Learning Specialty | The last day of exam delivery was March 31, 2026. |
 
-These facts were verified on 2026-12-13; see the [verification ledger](../../../research/source-verification-ledger.md) for the official sources. A beta announcement is a dated event; general availability is a separate event. A retirement ends delivery of an exam, not necessarily the validity of a qualification already earned. Record these distinctions in your plan instead of replacing an old label with a new one everywhere.
+These facts were verified on 2026-12-13; see the [verification ledger](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/research/source-verification-ledger.md) for the official sources. A beta announcement is a dated event; general availability is a separate event. A retirement ends delivery of an exam, not necessarily the validity of a qualification already earned. Record these distinctions in your plan instead of replacing an old label with a new one everywhere.
 
 ### Exam mechanics
 

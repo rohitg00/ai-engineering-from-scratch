@@ -5,6 +5,8 @@ booking details before publishing any track. USD fees below are listed US
 prices, not an estimate for other currencies or taxes. We do not use candidate
 recall, exam dumps, or private exam material.
 
+Track-specific verification: [AI Practitioner (AIF-C01)](aif-c01.md).
+
 | Verified | Source | Evidence used |
 |---|---|---|
 | 2026-12-13 | [EC2 purchasing options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html), [EC2 On-Demand Capacity Reservations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html) | For the SAA accelerator scenarios: Savings Plans discount eligible usage in exchange for an hourly spend commitment, not reserved capacity; Spot is interruptible; an On-Demand Capacity Reservation covers matching supported EC2 instance attributes in one Availability Zone. GPU usage and checkpoint costs in the fixture are synthetic, not AWS prices. |
