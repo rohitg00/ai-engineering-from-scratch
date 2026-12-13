@@ -157,35 +157,55 @@
       "certifications/aws/lessons/27-bedrock-guardrails",
       "certifications/aws/lessons/36-rag-and-agent-evaluation"
     ],
-    "certifications/aws/lessons/80-aib-exam-and-decision-brief": [],
-    "certifications/aws/lessons/81-ai-literacy-and-solution-fit": [
-      "certifications/aws/lessons/80-aib-exam-and-decision-brief"
+    "certifications/aws/lessons/40-exam-orientation": [],
+    "certifications/aws/lessons/41-ai-ml-use-cases": [
+      "certifications/aws/lessons/40-exam-orientation"
     ],
-    "certifications/aws/lessons/82-genai-adaptation-and-evaluation": [
-      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    "certifications/aws/lessons/42-ml-data-and-learning": [
+      "certifications/aws/lessons/41-ai-ml-use-cases"
     ],
-    "certifications/aws/lessons/83-ai-portfolio-and-sourcing": [
-      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    "certifications/aws/lessons/43-ml-lifecycle": [
+      "certifications/aws/lessons/42-ml-data-and-learning"
     ],
-    "certifications/aws/lessons/84-ai-business-value-and-roi": [
-      "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+    "certifications/aws/lessons/44-generative-ai-fundamentals": [
+      "certifications/aws/lessons/40-exam-orientation"
     ],
-    "certifications/aws/lessons/85-responsible-ai-and-human-oversight": [
-      "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+    "certifications/aws/lessons/45-genai-value-and-limits": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
     ],
-    "certifications/aws/lessons/86-ai-governance-and-risk": [
-      "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+    "certifications/aws/lessons/46-aws-ai-service-selection": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
     ],
-    "certifications/aws/lessons/87-ai-readiness-and-data-foundations": [
-      "certifications/aws/lessons/86-ai-governance-and-risk"
+    "certifications/aws/lessons/47-foundation-model-design-and-rag": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals",
+      "certifications/aws/lessons/46-aws-ai-service-selection"
     ],
-    "certifications/aws/lessons/88-ai-adoption-and-scaling": [
-      "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+    "certifications/aws/lessons/48-prompt-engineering": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
     ],
-    "certifications/aws/lessons/89-ai-strategy-capstone": [
-      "certifications/aws/lessons/84-ai-business-value-and-roi",
-      "certifications/aws/lessons/86-ai-governance-and-risk",
-      "certifications/aws/lessons/88-ai-adoption-and-scaling"
+    "certifications/aws/lessons/49-foundation-model-adaptation": [
+      "certifications/aws/lessons/47-foundation-model-design-and-rag",
+      "certifications/aws/lessons/48-prompt-engineering"
+    ],
+    "certifications/aws/lessons/50-foundation-model-evaluation": [
+      "certifications/aws/lessons/45-genai-value-and-limits",
+      "certifications/aws/lessons/48-prompt-engineering"
+    ],
+    "certifications/aws/lessons/51-responsible-ai-and-explainability": [
+      "certifications/aws/lessons/50-foundation-model-evaluation"
+    ],
+    "certifications/aws/lessons/52-ai-security-and-data-protection": [
+      "certifications/aws/lessons/47-foundation-model-design-and-rag"
+    ],
+    "certifications/aws/lessons/53-ai-governance-and-compliance": [
+      "certifications/aws/lessons/52-ai-security-and-data-protection"
+    ],
+    "certifications/aws/lessons/54-ai-practitioner-capstone": [
+      "certifications/aws/lessons/43-ml-lifecycle",
+      "certifications/aws/lessons/49-foundation-model-adaptation",
+      "certifications/aws/lessons/50-foundation-model-evaluation",
+      "certifications/aws/lessons/51-responsible-ai-and-explainability",
+      "certifications/aws/lessons/53-ai-governance-and-compliance"
     ],
     "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan": [],
     "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting": [
@@ -256,6 +276,36 @@
       "certifications/aws/lessons/253-secrets-integrity-and-retention",
       "certifications/aws/lessons/254-multi-account-governance",
       "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/80-aib-exam-and-decision-brief": [],
+    "certifications/aws/lessons/81-ai-literacy-and-solution-fit": [
+      "certifications/aws/lessons/80-aib-exam-and-decision-brief"
+    ],
+    "certifications/aws/lessons/82-genai-adaptation-and-evaluation": [
+      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    ],
+    "certifications/aws/lessons/83-ai-portfolio-and-sourcing": [
+      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    ],
+    "certifications/aws/lessons/84-ai-business-value-and-roi": [
+      "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+    ],
+    "certifications/aws/lessons/85-responsible-ai-and-human-oversight": [
+      "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+    ],
+    "certifications/aws/lessons/86-ai-governance-and-risk": [
+      "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+    ],
+    "certifications/aws/lessons/87-ai-readiness-and-data-foundations": [
+      "certifications/aws/lessons/86-ai-governance-and-risk"
+    ],
+    "certifications/aws/lessons/88-ai-adoption-and-scaling": [
+      "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+    ],
+    "certifications/aws/lessons/89-ai-strategy-capstone": [
+      "certifications/aws/lessons/84-ai-business-value-and-roi",
+      "certifications/aws/lessons/86-ai-governance-and-risk",
+      "certifications/aws/lessons/88-ai-adoption-and-scaling"
     ]
   }
 }

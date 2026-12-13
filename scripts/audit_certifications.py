@@ -1153,12 +1153,12 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
             continue
         if not isinstance(paths, list) or not all(isinstance(item, str) and item.strip() for item in paths):
             audit.add("C018", PROGRAM_PATH, f"{field} must be an array of non-empty lesson paths when present")
-            continue
-        for item in paths:
-            if item not in actual_lesson_paths:
-                audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
-            else:
-                program_lessons.add(item)
+        else:
+            for item in paths:
+                if item not in actual_lesson_paths:
+                    audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
+                else:
+                    program_lessons.add(item)
     if program.get("status") != "planned":
         orphaned = actual_lesson_paths - referenced_lessons - program_lessons
         if orphaned:
