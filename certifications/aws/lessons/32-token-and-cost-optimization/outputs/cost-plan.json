@@ -1,0 +1,46 @@
+{
+  "requests_per_month": 300000,
+  "monthly_budget_usd": 4000,
+  "budget_alert": true,
+  "quality_threshold": 0.85,
+  "prices_per_1k": {
+    "input": 0.003,
+    "cache_write": 0.00375,
+    "cache_read": 0.0003,
+    "output": 0.015
+  },
+  "prompt_layout": [
+    "system",
+    "tools",
+    "cache_point",
+    "history",
+    "retrieved",
+    "timestamp",
+    "user"
+  ],
+  "variable_parts": [
+    "history",
+    "retrieved",
+    "timestamp",
+    "user"
+  ],
+  "caching": {
+    "enabled": true,
+    "hit_rate": 0.9
+  },
+  "context": {
+    "system_tokens": 3000,
+    "tool_tokens": 1200,
+    "chunk_tokens": 250,
+    "chunks": 4,
+    "turn_tokens": 120,
+    "history_turns": 6,
+    "summarize_history": true,
+    "user_tokens": 60,
+    "max_output_tokens": 300
+  },
+  "cheaper_model": {
+    "id": "small-instruct",
+    "eval_score": 0.88
+  }
+}

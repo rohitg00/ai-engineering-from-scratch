@@ -605,8 +605,8 @@ test('AWS shared-core lessons keep their own order without an explicit track', (
     return context.flatLessons.slice(context.currentLessonIndex - 1, context.currentLessonIndex + 2).map(lesson => lesson.path);
   }
 
-  const coreIndex = aws.plannedLessons.indexOf(lessonPath);
-  assert.deepEqual(neighbors(''), aws.plannedLessons.slice(coreIndex - 1, coreIndex + 2));
+  const coreIndex = aws.sharedLessons.indexOf(lessonPath);
+  assert.deepEqual(neighbors(''), aws.sharedLessons.slice(coreIndex - 1, coreIndex + 2));
   const devopsIndex = devops.lessons.findIndex(ref => ref.path === lessonPath);
   assert.deepEqual(neighbors(devops.id), devops.lessons.slice(devopsIndex - 1, devopsIndex + 2).map(ref => ref.path));
 });
@@ -661,6 +661,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.equal(google.status, undefined);
   assert.equal(google.tutorSkillPath, 'skills/google-certification/SKILL.md');
   assert.ok(certifications.tracks.some(track => track.id === 'google-gai-l'));
+  assert.ok(certifications.tracks.some(track => track.id === 'google-paa'));
   const ace = certifications.tracks.find(track => track.id === 'google-ace');
   assert.ok(ace);
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
@@ -673,7 +674,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.equal(devops.exam.guideVersion, '1.6');
   assert.equal(devops.lessons.filter(lesson => lesson.required).length, 21);
   assert.match(devops.lessons.at(-1).path, /233-devops-release-capstone$/);
-  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 37);
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 52);
   const pca = certifications.tracks.find(track => track.id === 'google-pca');
   assert.equal(pca.exam.questionCount, '50–60');
   assert.deepEqual(pca.lessons.map(ref => ref.path.split('/').at(-1).slice(0, 2)), ['60', '61', '62', '63', '64', '65', '66']);
@@ -684,6 +685,11 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   for (const caseName of ['Alder Cold Chain', 'Bramble Transit']) {
     assert.equal(pcaMock.questions.filter(question => question.prompt.startsWith(caseName + ':')).length, 7);
   }
+  const pmle = certifications.tracks.find(track => track.id === 'google-pmle');
+  assert.ok(pmle);
+  assert.deepEqual(pmle.domains.map(domain => domain.weight), [13, 16, 21, 20, 18, 13]);
+  assert.equal(pmle.lessons.filter(lesson => lesson.required).length, 8);
+  assert.match(pmle.lessons.at(-1).path, /87-ml-release-capstone$/);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
@@ -815,6 +821,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(googleDiscovery, /href="certification\?id=google-gai-l"/);
   assert.match(googleDiscovery, /href="certification\?id=google-ace"/);
   assert.match(googleDiscovery, /href="certification\?id=google-pca"/);
+  assert.match(googleDiscovery, /href="certification\?id=google-pmle"/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 

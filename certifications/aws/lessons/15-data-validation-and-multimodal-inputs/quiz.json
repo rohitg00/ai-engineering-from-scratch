@@ -1,0 +1,78 @@
+{
+  "lesson": "15-data-validation-and-multimodal-inputs",
+  "title": "Validate and Prepare Data for FM Consumption",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why validate documents before they reach a Knowledge Base?",
+      "options": [
+        "To avoid writing IAM policies for the pipeline",
+        "To shorten the system prompt",
+        "Bad inputs produce confident bad answers",
+        "To lower the model's temperature"
+      ],
+      "correct": 2,
+      "explanation": "Truncated or malformed inputs lead to wrong answers that look plausible, so measure quality first."
+    },
+    {
+      "stage": "check",
+      "question": "Which service evaluates DQDL rules against catalog tables in batch?",
+      "options": [
+        "AWS Shield",
+        "Amazon Polly",
+        "Amazon Translate batch jobs",
+        "AWS Glue Data Quality"
+      ],
+      "correct": 3,
+      "explanation": "Glue Data Quality runs DQDL rulesets and returns scores and per-rule results."
+    },
+    {
+      "stage": "check",
+      "question": "A pipeline receives call recordings for summarization. What step comes before the text model?",
+      "options": [
+        "Amazon Transcribe",
+        "Amazon Macie",
+        "Amazon Rekognition",
+        "AWS Glue crawlers"
+      ],
+      "correct": 0,
+      "explanation": "Transcribe converts audio to text that the model can summarize."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen to a record that fails validation?",
+      "options": [
+        "Send it to the model anyway",
+        "Quarantine it with a reason",
+        "Drop it silently",
+        "Rename and retry forever"
+      ],
+      "correct": 1,
+      "explanation": "Quarantine keeps the record and reason for review and makes failure rates measurable."
+    },
+    {
+      "stage": "post",
+      "question": "Which shape does the Converse API expect for conversation history?",
+      "options": [
+        "A single prompt string with every turn joined",
+        "An XML transcript",
+        "Alternating user and assistant messages",
+        "A CSV of turns"
+      ],
+      "correct": 2,
+      "explanation": "Converse takes a messages list of alternating roles, each with content blocks."
+    },
+    {
+      "stage": "post",
+      "question": "A source starts sending empty PDFs. Which control notices first?",
+      "options": [
+        "A higher temperature",
+        "A longer system prompt with stricter rules",
+        "A larger model",
+        "A pass-rate metric with an alarm"
+      ],
+      "correct": 3,
+      "explanation": "Publishing the validation pass rate to CloudWatch with an alarm surfaces source degradation."
+    }
+  ]
+}

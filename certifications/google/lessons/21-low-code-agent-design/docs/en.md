@@ -10,7 +10,7 @@
 ## Learning Objectives
 
 - Design state-based agent workflows with pages, transition routes, and event handlers
-- Choose between Gemini Enterprise Workflow Builder (formerly Agent Designer) and CX Agent Studio
+- Select Gemini Enterprise Workflow Builder (formerly Agent Designer) or CX Agent Studio for a workload
 - Author system instructions and in-console prompt templates using few-shot and chain-of-thought patterns
 - Enforce deterministic exit routes for no-match, no-input, tool-failure, and escalation events
 - Validate a low-code state graph for unreachable pages, missing fallbacks, and ambiguous transitions

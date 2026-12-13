@@ -1,0 +1,70 @@
+{
+  "framework": "agent-squad",
+  "why_multi_agent": "Billing and claims have different owners, tools, and data access.",
+  "storage": "dynamodb",
+  "max_message_pairs_per_agent": 10,
+  "default_agent": "general",
+  "agents": [
+    {
+      "name": "billing",
+      "description": "Explains invoices, payment methods, and premium due dates.",
+      "keywords": [
+        "invoice",
+        "payment",
+        "premium",
+        "bill",
+        "charged"
+      ],
+      "tools": [
+        {
+          "name": "get_invoice",
+          "docstring": "Return the invoice lines for one policy and billing period."
+        }
+      ]
+    },
+    {
+      "name": "claims",
+      "description": "Opens new claims and reports the status of existing claims.",
+      "keywords": [
+        "claim",
+        "accident",
+        "damage",
+        "status",
+        "adjuster"
+      ],
+      "tools": [
+        {
+          "name": "claim_status",
+          "docstring": "Return the status and next step for one claim number."
+        }
+      ]
+    },
+    {
+      "name": "general",
+      "description": "Answers general questions about the company and its products.",
+      "keywords": [
+        "hours",
+        "office",
+        "products"
+      ],
+      "tools": []
+    }
+  ],
+  "routing_cases": [
+    {
+      "id": "r1",
+      "message": "Why was I charged twice on my invoice?",
+      "expected": "billing"
+    },
+    {
+      "id": "r2",
+      "message": "What is the status of my claim after the accident?",
+      "expected": "claims"
+    },
+    {
+      "id": "r3",
+      "message": "Tell me a joke",
+      "expected": "general"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "snapshot": "s1",
+  "code": "abc",
+  "params": {
+    "depth": 3
+  },
+  "schema_valid": true,
+  "fresh_labels": 100,
+  "min_labels": 100,
+  "parity": true,
+  "candidate_passed": true,
+  "approved": true
+}

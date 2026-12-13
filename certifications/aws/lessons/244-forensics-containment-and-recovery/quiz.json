@@ -1,0 +1,79 @@
+{
+  "lesson": "244-forensics-containment-and-recovery",
+  "title": "Forensics, Containment, and Recovery",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which evidence is lost when a compromised instance is stopped?",
+      "options": [
+        "EBS snapshots already taken",
+        "CloudTrail events already delivered",
+        "Memory and running process state",
+        "VPC Flow Logs in CloudWatch Logs"
+      ],
+      "correct": 2,
+      "explanation": "Volatile state exists only while the instance runs; snapshots and delivered logs survive."
+    },
+    {
+      "stage": "check",
+      "question": "A responder swaps in a security group with no rules. What happens to a tracked connection?",
+      "options": [
+        "It is dropped at once by the change",
+        "It is logged and then blocked by GuardDuty",
+        "It continues until the connection times out",
+        "It moves to the default security group"
+      ],
+      "correct": 2,
+      "explanation": "Changing security group rules does not immediately interrupt tracked connections."
+    },
+    {
+      "stage": "check",
+      "question": "Which control breaks existing connections for a subnet immediately?",
+      "options": [
+        "An AWS WAF rate-based rule",
+        "A new IAM permissions boundary",
+        "A Route 53 Resolver query log",
+        "A network ACL deny entry"
+      ],
+      "correct": 3,
+      "explanation": "Network ACLs are stateless, so a deny entry in either direction breaks existing flows."
+    },
+    {
+      "stage": "check",
+      "question": "What does revoking active sessions for an IAM role do?",
+      "options": [
+        "Denies credentials issued before a set time",
+        "Blocks every new session for one hour",
+        "Deletes the role and its trust policy",
+        "Rotates the instance profile key pair"
+      ],
+      "correct": 0,
+      "explanation": "IAM attaches a deny for sessions issued before the chosen time; newer sessions keep working."
+    },
+    {
+      "stage": "post",
+      "question": "Which step should come before isolating an instance?",
+      "options": [
+        "Write the root cause review",
+        "Tag it and snapshot its volumes",
+        "Rebuild it from a hardened image",
+        "Rotate the exposed credentials"
+      ],
+      "correct": 1,
+      "explanation": "Preserve evidence first; rebuilding, rotating, and review come after containment."
+    },
+    {
+      "stage": "post",
+      "question": "How should recovery treat a compromised instance?",
+      "options": [
+        "Detach its role and reuse the host",
+        "Clean it in place and keep it running",
+        "Restart it to clear the attacker",
+        "Replace it from a known-good image"
+      ],
+      "correct": 3,
+      "explanation": "Rebuilding from a hardened image avoids leaving unknown persistence on the old instance."
+    }
+  ]
+}

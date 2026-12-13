@@ -1,0 +1,79 @@
+{
+  "lesson": "241-organization-logging-and-log-troubleshooting",
+  "title": "Organization Logging and Log Troubleshooting",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which CloudTrail event type records S3 object deletions?",
+      "options": [
+        "Network activity events",
+        "Insights events",
+        "Management events",
+        "Data events"
+      ],
+      "correct": 3,
+      "explanation": "Object-level operations such as DeleteObject are data events, which are not recorded unless you select them."
+    },
+    {
+      "stage": "check",
+      "question": "What does CloudTrail log file integrity validation provide?",
+      "options": [
+        "Automatic copies of logs to other Regions",
+        "Digest files that show if a log changed",
+        "Alerts when an API call is denied",
+        "Encryption of log files with a KMS key"
+      ],
+      "correct": 1,
+      "explanation": "Validation writes digest files so you can detect whether delivered log files were modified or deleted."
+    },
+    {
+      "stage": "check",
+      "question": "Logs stopped after a trail began using a KMS key. What should you check first after the bucket policy?",
+      "options": [
+        "The key policy allows CloudTrail to use the key",
+        "The VPC has a gateway endpoint for S3",
+        "The bucket has S3 versioning turned on",
+        "The trail selects data events for the bucket"
+      ],
+      "correct": 0,
+      "explanation": "With encryption enabled, CloudTrail must be allowed to use the key; a missing key permission stops delivery."
+    },
+    {
+      "stage": "check",
+      "question": "Which source answers which domains a compromised instance resolved?",
+      "options": [
+        "VPC Flow Logs for the instance subnet",
+        "CloudTrail management events",
+        "CloudWatch Logs metric filters",
+        "Route 53 Resolver query logs"
+      ],
+      "correct": 3,
+      "explanation": "Resolver query logs record DNS queries from VPCs; flow logs record IP traffic metadata, not names."
+    },
+    {
+      "stage": "post",
+      "question": "Why does Security Lake normalize data to OCSF?",
+      "options": [
+        "It stops services from writing raw logs",
+        "It encrypts every source with one KMS key",
+        "Queries can correlate sources by shared fields",
+        "It replaces CloudTrail as the API log"
+      ],
+      "correct": 2,
+      "explanation": "OCSF gives sources a common schema, so analytics tools can join and filter them consistently."
+    },
+    {
+      "stage": "post",
+      "question": "An audit needs one year of flow logs, but the log group keeps 90 days. What is the fix?",
+      "options": [
+        "Make the trail cover all Regions",
+        "Turn on log file integrity validation",
+        "Raise retention on that log group",
+        "Enable data events on the trail"
+      ],
+      "correct": 2,
+      "explanation": "Retention is set per log group; the other settings do not change how long flow logs are kept."
+    }
+  ]
+}

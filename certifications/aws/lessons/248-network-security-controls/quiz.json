@@ -1,0 +1,79 @@
+{
+  "lesson": "248-network-security-controls",
+  "title": "Network Security Controls",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which statement about security groups is true?",
+      "options": [
+        "They are stateless and need return rules",
+        "They evaluate numbered allow and deny entries",
+        "They apply at the subnet boundary only",
+        "They are stateful and contain allow rules only"
+      ],
+      "correct": 3,
+      "explanation": "Security groups track connections and only have allow rules; network ACLs are the stateless, numbered control."
+    },
+    {
+      "stage": "check",
+      "question": "HTTPS works through the security group but clients time out. The outbound ACL allows only 443. Why?",
+      "options": [
+        "Responses go to client ephemeral ports",
+        "The security group needs an outbound 443 rule",
+        "Network ACLs block all HTTPS by default",
+        "The client must connect on port 80 first"
+      ],
+      "correct": 0,
+      "explanation": "The stateless ACL must allow the return traffic to the client's ephemeral port range."
+    },
+    {
+      "stage": "check",
+      "question": "Entry 90 denies port 22 and entry 200 allows it. What happens to SSH?",
+      "options": [
+        "It is allowed by entry 200",
+        "It depends on the security group",
+        "It is denied by entry 90",
+        "It is allowed for tracked flows"
+      ],
+      "correct": 2,
+      "explanation": "Network ACLs evaluate the lowest number first, and the first match decides."
+    },
+    {
+      "stage": "check",
+      "question": "How should the database tier accept traffic only from the app tier?",
+      "options": [
+        "Open the port to the VPC CIDR block",
+        "Reference the app security group as the source",
+        "Add an allow entry to the default ACL",
+        "Place both tiers in one public subnet"
+      ],
+      "correct": 1,
+      "explanation": "A security group source reference limits access to members of that group without listing addresses."
+    },
+    {
+      "stage": "post",
+      "question": "A Direct Connect link must carry encrypted traffic. What should you add?",
+      "options": [
+        "A gateway endpoint for S3",
+        "A larger virtual interface size",
+        "A Route 53 private hosted zone",
+        "MACsec or a VPN over the link"
+      ],
+      "correct": 3,
+      "explanation": "Direct Connect is not encrypted by default; MACsec on supported links or an IPsec VPN adds encryption."
+    },
+    {
+      "stage": "post",
+      "question": "Which tool finds paths from the internet to a database subnet?",
+      "options": [
+        "Network Access Analyzer",
+        "AWS Audit Manager assessments",
+        "Amazon Macie",
+        "IAM Access Analyzer"
+      ],
+      "correct": 0,
+      "explanation": "Network Access Analyzer finds network paths that match a scope you define."
+    }
+  ]
+}

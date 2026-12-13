@@ -1,0 +1,42 @@
+{
+  "documentation": {
+    "intended_use": "Summarize claim files for licensed adjusters.",
+    "out_of_scope": "Coverage decisions without an adjuster.",
+    "limitations": "English only; handwritten notes are not read.",
+    "owner": "claims-platform-team"
+  },
+  "lineage": {
+    "model_id": "approved-model-v3",
+    "prompt_version": "claims-summary:3",
+    "guardrail_version": "claims-guardrail:4",
+    "data_sources": [
+      "claims-bucket@2026-12-01"
+    ]
+  },
+  "evaluation": {
+    "threshold": 0.85,
+    "max_gap": 0.05,
+    "overall": 0.89,
+    "slices": {
+      "personal-lines": 0.9,
+      "commercial": 0.87,
+      "non-native-english": 0.84
+    }
+  },
+  "transparency": {
+    "ai_disclosure": true,
+    "citations": true,
+    "appeal_path": "adjuster review queue"
+  },
+  "audit": {
+    "cloudtrail": true,
+    "config_rules": [
+      "bedrock-invocation-logging-enabled",
+      "kb-uses-cmk"
+    ]
+  },
+  "approval": {
+    "approved_by": "model-risk-committee",
+    "rollback_plan": "pin claims-summary:2 and guardrail:3"
+  }
+}
