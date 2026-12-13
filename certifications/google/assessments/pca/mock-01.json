@@ -419,7 +419,7 @@
       "domain": "operations-excellence",
       "objective": "Ensure reliability in production",
       "type": "single",
-      "prompt": "Alder Cold Chain: The warm standby achieved service recovery in 44 minutes, but restored data was 19 minutes old. RTO is 60 and RPO is 15. What is the decision?",
+      "prompt": "Alder Cold Chain: The warm standby restored service in 44 minutes, but the latest recovered committed write preceded the disruption by 19 minutes. RTO is 60 minutes and RPO is 15 minutes. What is the decision?",
       "options": [
         "Treat both measurements as one target",
         "Pass both and promote the design now",
@@ -465,13 +465,13 @@
         "Size of the primary database instance",
         "Monthly count of deployment approvals",
         "Time to restore successful requests",
-        "Age of recovered data at restoration"
+        "Gap from last recovered write to disruption"
       ],
       "correct": [
         2,
         3
       ],
-      "explanation": "The elapsed restoration time and data age directly test RTO and RPO. Approvals and instance size do not establish either outcome.",
+      "explanation": "Elapsed restoration time tests RTO. The gap between the latest recovered committed write and the disruption tests RPO. Approvals and instance size establish neither result.",
       "references": [
         "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
       ]

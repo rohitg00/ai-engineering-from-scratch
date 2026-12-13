@@ -232,7 +232,7 @@
       "domain": "operations-excellence",
       "objective": "Ensure reliability in production",
       "type": "single",
-      "prompt": "The application can boot from a data backup, but the recovered record is two hours old and RPO is 15 minutes. What conclusion follows?",
+      "prompt": "The application can boot from backup, but the latest recoverable committed write precedes the disruption by two hours. RPO is 15 minutes. What conclusion follows?",
       "options": [
         "The restoration time missed its target",
         "The recovery point missed its target",
@@ -242,7 +242,7 @@
       "correct": [
         1
       ],
-      "explanation": "Recovery point measures data age or loss. The result says nothing about the time to boot unless that elapsed time was also observed.",
+      "explanation": "The gap from the latest recoverable committed write to the disruption exceeds the tolerated data loss. The gap does not measure how long service restoration took.",
       "references": [
         "certifications/google/lessons/65-reliability-and-operations"
       ]

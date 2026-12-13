@@ -63,7 +63,7 @@
       "tested_rto_minutes": 44,
       "tested_rpo_minutes": 8,
       "owner": "SRE incident commander",
-      "restore_evidence": "Isolated drill: restored eight-minute-old data and served tracking probes after 44 minutes",
+      "restore_evidence": "Isolated drill: the latest recovered committed write preceded the disruption by eight minutes, and tracking probes succeeded 44 minutes after disruption",
       "cutover_rollback": "Pause writes, reconcile acknowledged updates in reverse to the legacy author, then restore routing"
     },
     "cost": {

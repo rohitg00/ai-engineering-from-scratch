@@ -612,6 +612,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.ok(certifications.tracks.some(track => track.id === 'google-gai-l'));
   assert.ok(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length >= 30);
   const pca = certifications.tracks.find(track => track.id === 'google-pca');
+  assert.equal(pca.exam.questionCount, '50–60');
   assert.deepEqual(pca.lessons.map(ref => ref.path.split('/').at(-1).slice(0, 2)), ['60', '61', '62', '63', '64', '65', '66']);
   assert.deepEqual(pca.domains.map(domain => domain.weight), [25, 17.5, 17.5, 15, 12.5, 12.5]);
   const pcaMock = certifications.assessmentsById['google-pca-mock-01'];

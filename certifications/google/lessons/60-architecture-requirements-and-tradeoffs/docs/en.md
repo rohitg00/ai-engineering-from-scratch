@@ -55,7 +55,7 @@ python3 certifications/google/lessons/60-architecture-requirements-and-tradeoffs
 python3 certifications/google/lessons/60-architecture-requirements-and-tradeoffs/code/main.py --budget 3200
 ```
 
-Write one ADR defending the standby option. Pay particular attention to false confidence: the test records service restoration time, not data age. Give the operations team a separate quantitative RPO gate and name the measurement that would show an approved region still serves correct tracking results.
+Write one ADR defending the standby option. Pay particular attention to false confidence: the test records service restoration time, not the gap from the latest recovered committed write to the disruption. Give the operations team a separate quantitative RPO gate and name the measurement that would show an approved region still serves correct tracking results.
 
 Try a copy of the fixture with a different monthly estimate or a different observed value. Describe what caused your change: new requirements, a better measurement, or a different price assumption. Distinguish those possibilities in your decision record. Keep your working copy outside the reference output so another learner can reproduce the baseline unchanged. No cloud project is created, and no API calls, costs, or teardown are required.
 

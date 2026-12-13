@@ -1,6 +1,12 @@
+# Review an architecture packet against a deterministic decision fixture.
+# Lesson: certifications/google/lessons/66-cloud-architecture-packet-capstone/docs/en.md
+# Guide: https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf
+# Inputs and expected results are synthetic; no cloud account is required.
+
 """Evaluate a local architecture trade-off fixture (docs/en.md)."""
 
 import argparse
+from fractions import Fraction
 import json
 from pathlib import Path
 
@@ -49,7 +55,8 @@ def review_packet(packet, decision):
     if not decision["selected"] or packet["selected"] != decision["selected"]:
         findings.append("Design selection does not match the eligible fixture decision")
     selected = next((option for option in decision["candidates"] if option["name"] == packet["selected"]), None)
-    if len({adr["decision"] for adr in packet["adrs"] if adr["reason"] and adr["alternative"]}) < 2:
+    if len({adr["decision"].strip() for adr in packet["adrs"]
+            if all(adr[key].strip() for key in ("decision", "reason", "alternative"))}) < 2:
         findings.append("Provide at least two distinct ADRs with reasons and alternatives")
     if not packet["boundaries"] or any(not all(boundary.get(key) for key in
             ("flow", "principal", "control", "evidence", "owner")) for boundary in packet["boundaries"]):
@@ -58,7 +65,7 @@ def review_packet(packet, decision):
     if not (0 < slo["target_percent"] <= 100 and slo["window_days"] > 0
             and 0 <= slo["good"] <= slo["eligible"] and slo["eligible"] > 0 and slo["measurement_point"]):
         findings.append("SLO needs valid event counts, measurement point, window, and target")
-    elif slo["good"] / slo["eligible"] * 100 < slo["target_percent"]:
+    elif Fraction(100 * slo["good"], slo["eligible"]) < Fraction(str(slo["target_percent"])):
         findings.append("Observed availability misses the SLO")
     recovery = packet["recovery"]
     if selected:
@@ -67,10 +74,14 @@ def review_packet(packet, decision):
             findings.append("Missing evidence: selected design restoration_minutes")
         elif recovery["tested_rto_minutes"] != restoration:
             findings.append("Tested restore time does not match the selected design's observation")
-    if recovery["tested_rto_minutes"] > recovery["rto_minutes"]:
-        findings.append("Restore time exceeds RTO")
-    if recovery["tested_rpo_minutes"] > recovery["rpo_minutes"]:
-        findings.append("Restored data age exceeds RPO")
+    for tested, target, finding in (
+        ("tested_rto_minutes", "rto_minutes", "Restore time exceeds RTO"),
+        ("tested_rpo_minutes", "rpo_minutes", "Restored data age exceeds RPO"),
+    ):
+        if min(recovery[tested], recovery[target]) < 0:
+            findings.append(f"Recovery values must be nonnegative: {tested}, {target}")
+        elif recovery[tested] > recovery[target]:
+            findings.append(finding)
     if not all(recovery.get(key) for key in ("owner", "restore_evidence", "cutover_rollback")):
         findings.append("Recovery needs ownership, rehearsal evidence, and a cutover rollback")
     cost = packet["cost"]

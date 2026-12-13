@@ -55,7 +55,7 @@ python3 certifications/google/lessons/63-process-optimization-and-cost/code/main
 python3 certifications/google/lessons/63-process-optimization-and-cost/code/main.py --budget 3500
 ```
 
-Recalculate the unit cost from total spend and successful deliveries, then estimate what occurs if review labor doubles under the same price ceiling. Name one quality floor that you would never trade for the lower financial ratio and define a closed-loop rollback if the experiment misses it.
+Choose and document a monthly successful-delivery count and a review-labor share of the fixture's monthly spend. Divide spend by deliveries to calculate a scenario unit cost, then add the review-labor cost once more to estimate what happens when that labor doubles while delivery volume and other costs stay fixed. Compare the resulting spend with the same ceiling. Name one quality floor that you would never trade for a lower unit cost and define a closed-loop rollback if the experiment misses it.
 
 Try a copy of the fixture with a different monthly estimate or a different observed value. Describe what caused your change: new requirements, a better measurement, or a different price assumption. Distinguish those possibilities in your decision record. Keep your working copy outside the reference output so another learner can reproduce the baseline unchanged. No cloud project is created, and no API calls, costs, or teardown are required.
 

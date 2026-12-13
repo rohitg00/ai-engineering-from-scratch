@@ -13,7 +13,7 @@
     "No formal exam prerequisite"
   ],
   "exam": {
-    "items": 56,
+    "questionCount": "50–60",
     "timeLimitMinutes": 120,
     "feeUsd": 200,
     "validityMonths": 24,
@@ -165,6 +165,7 @@
       "path": "certifications/google/assessments/pca/mock-01.json",
       "kind": "mock",
       "title": "Professional Cloud Architect Full Mock",
+      "questionCount": 56,
       "timeLimitMinutes": 120
     }
   ],

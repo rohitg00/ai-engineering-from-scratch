@@ -158,7 +158,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "entity": "google",
         "commonFacts": {},
         "examFacts": {
-            "google-pca": {"timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+            "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
         },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
@@ -616,8 +616,10 @@ def check_assessment(audit: Audit, path: Path, declaration: dict[str, Any], trac
         audit.add("C061", path, "assessment questions must be a non-empty array")
         return
     audit.questions_checked += len(questions)
-    if data.get("kind") == "mock" and len(questions) != track.get("exam", {}).get("items"):
-        audit.add("C062", path, f"full mock must match official item count {track.get('exam', {}).get('items')}; found {len(questions)}")
+    if data.get("kind") == "mock":
+        expected_count = declaration.get("questionCount", track.get("exam", {}).get("items"))
+        if len(questions) != expected_count:
+            audit.add("C062", path, f"full mock must match expected item count {expected_count}; found {len(questions)}")
     domain_ids = {domain.get("id") for domain in track.get("domains", []) if isinstance(domain, dict)}
     domain_objectives = {
         domain.get("id"): {

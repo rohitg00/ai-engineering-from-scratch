@@ -1,3 +1,8 @@
+# Regression tests for the local simulator.
+# Lesson: certifications/google/lessons/66-cloud-architecture-packet-capstone/docs/en.md
+# Guide: https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf
+# Inputs and expected results are synthetic; no cloud account is required.
+
 import copy
 import json
 from pathlib import Path
@@ -95,6 +100,33 @@ class DecisionTest(unittest.TestCase):
             "Missing evidence: adrs[0].decision", "Missing evidence: slo.measurement_point",
             "Missing evidence: recovery.tested_rto_minutes", "Missing evidence: cost.surge_usd",
         ])
+
+    def test_blank_adr_does_not_count_as_a_distinct_decision(self):
+        packet = self.fixture["architecture_packet"]
+        packet["adrs"][0]["decision"] = " "
+        self.assertEqual(review_packet(packet, evaluate(self.fixture)),
+                         ["Provide at least two distinct ADRs with reasons and alternatives"])
+
+    def test_availability_accepts_exact_target_and_rejects_below_target(self):
+        packet = self.fixture["architecture_packet"]
+        packet["slo"]["target_percent"] = 99.93
+        decision = evaluate(self.fixture)
+        self.assertEqual(review_packet(packet, decision), [])
+        packet["slo"]["good"] -= 1
+        self.assertEqual(review_packet(packet, decision), ["Observed availability misses the SLO"])
+
+    def test_recovery_rejects_negative_values_but_accepts_zero_loss(self):
+        packet = self.fixture["architecture_packet"]
+        decision = evaluate(self.fixture)
+        for field in ("tested_rto_minutes", "rto_minutes", "tested_rpo_minutes", "rpo_minutes"):
+            with self.subTest(field=field):
+                recovery = packet["recovery"]
+                review = {**packet, "recovery": {**recovery, field: -1}}
+                self.assertTrue(any(finding.startswith("Recovery values must be nonnegative:")
+                                    for finding in review_packet(review, decision)))
+        packet["recovery"]["tested_rpo_minutes"] = 0
+        packet["recovery"]["rpo_minutes"] = 0
+        self.assertEqual(review_packet(packet, decision), [])
 
     def test_rpo_failure_is_independent_of_rto(self):
         packet = copy.deepcopy(self.fixture["architecture_packet"])
