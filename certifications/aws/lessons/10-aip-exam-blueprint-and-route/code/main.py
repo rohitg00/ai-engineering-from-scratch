@@ -70,7 +70,7 @@ def validate(plan):
         if domain["hours"] + 1e-9 < floor:
             issues.append(f"{domain['id']} is below its minimum of {floor:.1f} hours")
     mocks = plan.get("mocks", [])
-    if not isinstance(mocks, list) or sorted(m.get("id", "") for m in mocks if isinstance(m, dict)) != ["mock-01", "mock-02"] or any(m.get("items") != EXAM["items"] or m.get("minutes") != EXAM["minutes"] for m in mocks):
+    if not isinstance(mocks, list) or not all(isinstance(m, dict) for m in mocks) or sorted(str(m.get("id")) for m in mocks) != ["mock-01", "mock-02"] or any(m.get("items") != EXAM["items"] or m.get("minutes") != EXAM["minutes"] for m in mocks):
         issues.append("schedule two full-length mocks at 75 items and 180 minutes")
     return issues
 

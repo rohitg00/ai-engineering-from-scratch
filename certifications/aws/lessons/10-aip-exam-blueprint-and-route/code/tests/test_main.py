@@ -67,5 +67,13 @@ class LessonTests(unittest.TestCase):
         self.assertIn("record the guide version and verification date", issues)
         self.assertIn("schedule two full-length mocks at 75 items and 180 minutes", issues)
 
+    def test_null_or_extra_mock_entries_are_blocked(self):
+        message = "schedule two full-length mocks at 75 items and 180 minutes"
+        self.plan["mocks"].append("mock-03")
+        self.assertIn(message, validate(self.plan))
+        self.plan["mocks"].pop()
+        self.plan["mocks"][0]["id"] = None
+        self.assertIn(message, validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()
