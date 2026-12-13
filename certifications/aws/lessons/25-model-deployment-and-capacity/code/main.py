@@ -16,8 +16,12 @@ def number(value):
 
 
 def ready(workload):
-    fields = ("turnaround_hours", "busy_hours_per_day")
-    return isinstance(workload.get("interactive"), bool) and all(number(workload[k]) for k in fields if k in workload)
+    if not isinstance(workload.get("interactive"), bool):
+        return False
+    if workload.get("custom_model") and workload.get("custom_requires_provisioned"):
+        return True
+    field = "busy_hours_per_day" if workload["interactive"] else "turnaround_hours"
+    return field not in workload or number(workload[field])
 
 
 def recommend(workload):

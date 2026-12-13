@@ -22,8 +22,9 @@ def recommend(workload):
 
 
 def complete(workload):
-    needed = {"person": ("expected_seconds",), "service": ("expected_seconds", "caller_timeout_seconds")}.get(workload.get("waiting"), ())
-    values = [workload.get(k) for k in needed] + [workload.get("items", 0)]
+    needed = {"person": ("expected_seconds",), "service": ("expected_seconds", "caller_timeout_seconds")}
+    waiting = workload.get("waiting")
+    values = [workload.get(k) for k in needed[waiting]] if waiting in needed else [workload.get("items", 0)]
     return all(not isinstance(v, bool) and isinstance(v, (int, float)) for v in values)
 
 

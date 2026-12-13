@@ -66,5 +66,9 @@ class LessonTests(unittest.TestCase):
         self.plan["workloads"][0]["busy_hours_per_day"] = "16"
         self.assertIn(f"workload {name} needs numeric turnaround_hours and busy_hours_per_day", validate(self.plan))
 
+    def test_unused_null_turnaround_is_accepted(self):
+        self.plan["workloads"][0]["turnaround_hours"] = None
+        self.assertEqual(validate(self.plan), [])
+
 if __name__ == "__main__":
     unittest.main()

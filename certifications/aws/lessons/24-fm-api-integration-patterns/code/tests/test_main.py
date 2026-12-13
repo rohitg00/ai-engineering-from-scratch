@@ -66,5 +66,9 @@ class LessonTests(unittest.TestCase):
         self.plan["workloads"][0]["expected_seconds"] = None
         self.assertIn("workload chat is missing timing fields", validate(self.plan))
 
+    def test_unused_null_item_count_is_accepted(self):
+        self.plan["workloads"][0]["items"] = None
+        self.assertEqual(validate(self.plan), [])
+
 if __name__ == "__main__":
     unittest.main()
