@@ -26,6 +26,18 @@ class LessonTests(unittest.TestCase):
         self.plan.update({"storage_class":"Archive"})
         self.assertIn("insufficient retention for storage class", validate(self.plan))
 
+    def test_missing_storage_class(self):
+        del self.plan["storage_class"]
+        self.assertIn("choose a supported Cloud Storage class", validate(self.plan))
+
+    def test_unknown_storage_class(self):
+        self.plan["storage_class"] = "DeepArchive"
+        self.assertIn("choose a supported Cloud Storage class", validate(self.plan))
+
+    def test_retention_at_storage_class_minimum(self):
+        self.plan.update(storage_class="Coldline", retained_days=90)
+        self.assertEqual(validate(self.plan), [])
+
     def test_frequent_reads_should_use_standard_in_this_lab(self):
         self.plan.update({"frequent_reads":True,"storage_class":"Nearline"})
         self.assertIn("frequent reads should use Standard in this lab", validate(self.plan))

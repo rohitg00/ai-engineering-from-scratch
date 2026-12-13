@@ -17,16 +17,21 @@ PRODUCTS = {
 }
 MINIMUM_DAYS = {"Standard": 0, "Nearline": 30, "Coldline": 90, "Archive": 365}
 
+
 def validate(plan):
     issues = []
     if plan.get("access") not in PRODUCTS or PRODUCTS[plan["access"]] != plan.get("product"):
         issues.append("product does not match access pattern")
     if plan.get("staging_location") and plan["staging_location"] != plan.get("location"):
         issues.append("incompatible staging location")
-    if plan.get("retained_days", 0) < MINIMUM_DAYS.get(plan.get("storage_class"), 0):
-        issues.append("insufficient retention for storage class")
-    if plan.get("frequent_reads") and plan.get("storage_class") not in {None, "Standard"}:
-        issues.append("frequent reads should use Standard in this lab")
+    storage_class = plan.get("storage_class")
+    if not isinstance(storage_class, str) or storage_class not in MINIMUM_DAYS:
+        issues.append("choose a supported Cloud Storage class")
+    else:
+        if plan.get("retained_days", 0) < MINIMUM_DAYS[storage_class]:
+            issues.append("insufficient retention for storage class")
+        if plan.get("frequent_reads") and storage_class != "Standard":
+            issues.append("frequent reads should use Standard in this lab")
     if plan.get("scale_across_regions") and not plan.get("multi_region"):
         issues.append("regional redundancy is missing")
     if not plan.get("restore_tested"):

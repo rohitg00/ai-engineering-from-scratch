@@ -20,7 +20,7 @@ Classify the workload by access pattern before choosing a SKU. Cloud Storage sto
 
 Start with Standard for often-read objects; Nearline, Coldline, and Archive trade storage price for retrieval and minimum-duration costs. An export or staged load can use Cloud Storage; large migrations may need Storage Transfer Service. Pub/Sub and managed Kafka transport events; Dataflow processes them. Redundant placement is availability, not point-in-time recovery; a durable plan needs an independent recovery mechanism and a demonstrated restore.
 
-The fixture models a staged BigQuery load with source and destination in the same configured location. Check the product's actual location rules for mixed regions and multi-regions before a real deployment.
+The fixture models a staged BigQuery load with source and destination in the same configured location. Set the Cloud Storage class for the staged files and compare its minimum storage duration with the planned retention. Check the product's actual location rules for mixed regions and multi-regions before a real deployment.
 
 ## Design the ingest path before copying data
 
