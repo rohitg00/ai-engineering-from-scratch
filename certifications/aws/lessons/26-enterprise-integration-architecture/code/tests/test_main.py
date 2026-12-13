@@ -44,6 +44,10 @@ class LessonTests(unittest.TestCase):
         self.plan["pipeline"].remove("evaluate")
         self.assertIn('pipeline must run build, test deploy, evaluate, approve, then production', validate(self.plan))
 
+    def test_production_before_evaluation_is_flagged(self):
+        self.plan["pipeline"] = ["build", "deploy-test", "deploy-prod", "evaluate", "approve"]
+        self.assertIn('pipeline must run build, test deploy, evaluate, approve, then production', validate(self.plan))
+
     def test_long_lived_keys_are_flagged(self):
         self.plan["client_credentials"] = "long-lived"
         self.assertIn('clients must not hold long-lived AWS credentials', validate(self.plan))

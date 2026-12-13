@@ -31,7 +31,7 @@ def validate(plan):
     if network.get("internet_gateway"):
         issues.append("workload subnets must not route to an internet gateway")
     stages = plan.get("pipeline", [])
-    if [s for s in STAGES if s in stages] != STAGES:
+    if [s for s in stages if s in STAGES] != STAGES:
         issues.append("pipeline must run build, test deploy, evaluate, approve, then production")
     if plan.get("client_credentials") == "long-lived":
         issues.append("clients must not hold long-lived AWS credentials")
