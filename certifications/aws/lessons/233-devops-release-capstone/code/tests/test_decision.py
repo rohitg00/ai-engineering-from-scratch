@@ -17,6 +17,9 @@ class DecisionTests(unittest.TestCase):
     def test_not_enough_traffic(self):
         self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review', 'accelerator_budget_review'], 99, 100, False, True)), 'observe canary')
 
+    def test_zero_traffic_with_zero_sample_floor(self):
+        self.assertEqual(decide(REQUIRED_EVIDENCE, 0, 0, False, True), 'observe canary')
+
     def test_recoverable_breach(self):
         self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review', 'accelerator_budget_review'], 100, 100, True, True)), 'revert and verify')
 
