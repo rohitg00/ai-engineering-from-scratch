@@ -43,12 +43,12 @@
       "question": "Which technique preserves an inference run without credits?",
       "options": [
         "An inner join to adjustments",
-        "A left join from the hire table",
+        "A left join from inference_runs",
         "An aggregation of adjustments alone",
         "A filter requiring adjustment ID"
       ],
       "correct": 1,
-      "explanation": "A left join preserves nonmatching rows from the hire input."
+      "explanation": "A left join preserves rows from inference_runs even when no credit matches."
     },
     {
       "stage": "post",
