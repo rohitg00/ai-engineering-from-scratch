@@ -45,6 +45,14 @@ class LessonTests(unittest.TestCase):
         self.plan["policy"]["grounding_threshold"] = 0.3
         self.assertIn('case b3 expected blocked: ungrounded got allowed', validate(self.plan))
 
+    def test_phone_block_wins_over_email_mask(self):
+        case = {"id": "x1", "source": "input", "text": "Email ana@example.com or call 555-201-3344"}
+        self.assertEqual(apply(self.plan, case), "blocked: PHONE")
+
+    def test_grounding_check_runs_after_email_mask(self):
+        case = {"id": "x2", "source": "output", "text": "Approved, we emailed ana@example.com", "grounding": 0.2}
+        self.assertEqual(apply(self.plan, case), "blocked: ungrounded")
+
     def test_blocking_email_changes_behavior(self):
         self.plan["policy"]["pii"]["EMAIL"] = "block"
         self.assertIn('case a4 expected masked got blocked: EMAIL', validate(self.plan))

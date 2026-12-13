@@ -25,14 +25,15 @@ def apply(plan, case):
             return f"blocked: topic {topic}"
     if any(w in text.split() for w in policy["words"]):
         return "blocked: word"
+    masked = False
     for kind, action in policy["pii"].items():
         if re.search(PII[kind], case["text"]):
             if action == "block":
                 return f"blocked: {kind}"
-            return "masked"
+            masked = True
     if case["source"] == "output" and case.get("grounding", 1.0) < policy["grounding_threshold"]:
         return "blocked: ungrounded"
-    return "allowed"
+    return "masked" if masked else "allowed"
 
 
 def validate(plan):
