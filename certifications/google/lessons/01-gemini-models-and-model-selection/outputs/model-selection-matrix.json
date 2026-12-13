@@ -1,0 +1,111 @@
+{
+  "verifiedOn": "2026-12-11",
+  "officialSources": [
+    "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
+  ],
+  "workloads": [
+    {
+      "id": "multimodal-catalog-qa",
+      "name": "Multimodal Supplier PDF and Photo Catalog Assistant",
+      "requirements": {
+        "modality": "multimodal-analysis",
+        "minContextTokens": 128000,
+        "requireOpenWeights": false,
+        "minQuality": 88,
+        "maxLatencyMs": 2500
+      },
+      "selectedModel": "gemini-flash-tier",
+      "candidates": [
+        {
+          "id": "gemini-flash-tier",
+          "family": "gemini",
+          "modality": "multimodal-analysis",
+          "contextTokens": 1000000,
+          "openWeights": false,
+          "qualityScore": 91,
+          "latencyMs": 950,
+          "costUnits": 2
+        },
+        {
+          "id": "gemini-pro-tier",
+          "family": "gemini",
+          "modality": "multimodal-analysis",
+          "contextTokens": 1000000,
+          "openWeights": false,
+          "qualityScore": 95,
+          "latencyMs": 1900,
+          "costUnits": 6
+        }
+      ]
+    },
+    {
+      "id": "campaign-video-generator",
+      "name": "Seasonal Promotional Video Clip Studio",
+      "requirements": {
+        "modality": "video-generation",
+        "minContextTokens": 4000,
+        "requireOpenWeights": false,
+        "minQuality": 85,
+        "maxLatencyMs": 60000
+      },
+      "selectedModel": "veo-managed",
+      "candidates": [
+        {
+          "id": "veo-managed",
+          "family": "veo",
+          "modality": "video-generation",
+          "contextTokens": 8000,
+          "openWeights": false,
+          "qualityScore": 92,
+          "latencyMs": 32000,
+          "costUnits": 8
+        },
+        {
+          "id": "imagen-managed",
+          "family": "imagen",
+          "modality": "image-generation",
+          "contextTokens": 4000,
+          "openWeights": false,
+          "qualityScore": 90,
+          "latencyMs": 6000,
+          "costUnits": 4
+        }
+      ]
+    },
+    {
+      "id": "isolated-warehouse-classifier",
+      "name": "Isolated Regional Warehouse Label Classifier",
+      "requirements": {
+        "modality": "text-classification",
+        "minContextTokens": 8000,
+        "requireOpenWeights": true,
+        "minQuality": 84,
+        "maxLatencyMs": 400
+      },
+      "selectedModel": "gemma-self-hosted",
+      "candidates": [
+        {
+          "id": "gemma-self-hosted",
+          "family": "gemma",
+          "modality": "text-classification",
+          "contextTokens": 32000,
+          "openWeights": true,
+          "qualityScore": 87,
+          "latencyMs": 180,
+          "costUnits": 1
+        },
+        {
+          "id": "gemini-flash-tier",
+          "family": "gemini",
+          "modality": "text-classification",
+          "contextTokens": 1000000,
+          "openWeights": false,
+          "qualityScore": 92,
+          "latencyMs": 350,
+          "costUnits": 2
+        }
+      ]
+    }
+  ]
+}

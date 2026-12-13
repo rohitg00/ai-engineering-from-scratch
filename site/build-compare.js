@@ -37,11 +37,19 @@ const KINDS = {
     kicker: 'Comparison',
     search: 'Comparison',
     id: slug => slug,
-    indexTitle: 'AI Engineering Comparisons: Which to Use and When',
+    indexTitle: 'AI Engineering Comparisons for Models, Tools and Courses',
     indexHeading: 'AI engineering comparisons',
-    indexLede: 'Side-by-side answers to "which one should I use?" for AI tools, techniques and courses. Every page has a comparison table and the free lessons that teach the topic. The concept and tool pages also have runnable code for both sides.',
-    indexDescription: count => `${count} side-by-side comparisons of AI tools, techniques and courses. Each has a table and free lessons. Concept and tool pages add code for both sides.`,
-    groups: [{ id: 'concepts', heading: 'Concepts and tools' }, { id: 'courses', heading: 'Courses and learning paths' }],
+    indexLede: 'Compare techniques, tools and courses side by side. Concept and tool pages also have runnable code for both sides. Change an input and see when your choice flips.',
+    indexDescription: count => `${count} AI engineering comparisons covering RAG, fine-tuning, agents and courses. Concept and tool pages add code for both sides.`,
+    picks: [
+      ['rag-vs-fine-tuning', 'RAG vs fine-tuning', 'For a price that changes weekly, retrieve the latest list. For a format the model keeps getting wrong, try examples first.'],
+      ['bm25-vs-vector-search', 'BM25 vs vector search', 'Search for an error code, then describe the same error in plain English. Check which method finds the fix twice.'],
+      ['precision-vs-recall', 'Precision vs recall', 'Eight alerts were right. Divide by all alerts for precision or all real incidents for recall.'],
+    ],
+    groups: [
+      { id: 'concepts', heading: 'Concepts and tools' },
+      { id: 'courses', heading: 'Courses and learning paths', jump: 'Courses' },
+    ],
     more: 'More comparisons',
     all: 'All comparisons',
   },
@@ -54,10 +62,20 @@ const KINDS = {
     kicker: 'How-to guide',
     search: 'How-to guide',
     id: slug => slug.replace(/^how-to-(?=[a-z0-9])/, ''),
-    indexTitle: 'AI Engineering How-To Guides: Free Step-by-Step Paths',
+    indexTitle: 'AI Engineering How-To Guides for RAG, Agents and ML',
     indexHeading: 'AI engineering how-to guides',
-    indexLede: 'Step-by-step guides that answer one question each. Every step names the free lessons that teach it, with their stated study time.',
-    indexDescription: count => `${count} step-by-step AI engineering guides. Every step names the free lessons that teach it, with code you can run.`,
+    indexLede: 'Build your first agent or debug a RAG pipeline. Run the Python examples, check the output and follow the free lessons behind each step.',
+    indexDescription: count => `${count} free AI engineering guides. Build a RAG pipeline, test an AI agent and choose a classification threshold with Python examples and worked results.`,
+    picks: [
+      ['build-a-rag-pipeline', 'Answer from your documents', 'Give two plans different refund deadlines. Return the right one and the passage that proves it.'],
+      ['evaluate-rag', 'Debug a wrong answer', 'Replay a failed question with the correct passage. See whether to fix retrieval or generation first.'],
+      ['test-an-ai-agent', 'Catch a duplicate action', 'Move a booking once. Check the calendar and count the emails your agent sent.'],
+    ],
+    groups: [
+      { id: 'start', heading: 'Getting started', jump: 'Start' },
+      { id: 'retrieval', heading: 'Retrieval and RAG', jump: 'RAG' },
+      { id: 'evaluation', heading: 'Testing and evaluation', jump: 'Testing' },
+    ],
     more: 'More how-to guides',
     all: 'All how-to guides',
   },
@@ -514,6 +532,12 @@ function indexSections(kind, entries) {
   return groups.length > 1 ? groups : [{ id: 'all', heading: kind.all, members }];
 }
 
+function indexPicks(kind, entries) {
+  const hrefs = new Set(entries.map(entry => entry.href));
+  return kind.picks.map(([id, label, example]) => ({ href: `${kind.base}/${id}`, label, example }))
+    .filter(pick => hrefs.has(pick.href));
+}
+
 function indexPage(kind, entries, assets) {
   const sections = indexSections(kind, entries);
   const members = sections.flatMap(section => section.members);
@@ -521,12 +545,17 @@ function indexPage(kind, entries, assets) {
   const url = ORIGIN + kind.base;
   const crumbs = [{ name: 'Home', href: '/' }, { name: kind.crumb, href: kind.base }];
   const description = kind.indexDescription(members.length);
+  const picks = indexPicks(kind, members);
+  const examples = picks.map(pick => `<li><a href="${pick.href}">${escapeHtml(pick.label)}</a><p>${escapeHtml(pick.example)}</p></li>`).join('');
+  const jumps = sections.map(section => `<a href="${kind.base}#${section.id}">${escapeHtml(section.jump || section.heading)} (${section.members.length})</a>`).join('');
   const item = entry => `<li><div><a href="${entry.href}">${escapeHtml(entry.data.title)}</a><p>${escapeHtml(entry.data.description)}</p>`
     + `<p class="hub-meta">Updated <time datetime="${entry.data.updated}">${longDate(entry.data.updated)}</time></p></div></li>`;
   const lists = sections.map(section => `<section class="hub-section" aria-labelledby="${section.id}"><h2 id="${section.id}">${escapeHtml(section.heading)}</h2><ul class="hub-lessons">${section.members.map(item).join('')}</ul></section>`).join('');
   const links = others.map(other => `<a href="${other.base}">${other.all}</a>`).concat(['<a href="/catalog">Course catalog</a>', '<a href="/glossary">Glossary</a>']);
   const main = `<main id="main" class="hub-page cmp-page"><div class="container hub-wrap">${breadcrumbHtml(crumbs)}`
     + `<header class="hub-hero"><p class="hub-kicker">${members.length} ${members.length === 1 ? 'page' : 'pages'}</p><h1>${escapeHtml(kind.indexHeading)}</h1><p class="hub-lede">${escapeHtml(kind.indexLede)}</p></header>`
+    + (sections.length > 1 ? `<nav class="cmp-jumps" aria-label="Jump to section">${jumps}</nav>` : '')
+    + (examples ? `<ul class="cmp-picks" aria-label="Worked examples">${examples}</ul>` : '')
     + lists
     + `<section class="hub-section" aria-labelledby="more"><h2 id="more">Keep going</h2><p>${links.join(' · ')}</p></section></div></main>`;
   const jsonLd = [
@@ -621,6 +650,8 @@ function entryMarkdown(entry, context) {
 function indexMarkdown(kind, entries) {
   const sections = indexSections(kind, entries);
   const lines = [`# ${kind.indexHeading.charAt(0).toUpperCase()}${kind.indexHeading.slice(1)}`, '', `Canonical page: ${ORIGIN}${kind.base}`, '', kind.indexLede, ''];
+  const picks = indexPicks(kind, entries);
+  if (picks.length) lines.push(...picks.map(pick => `- [${pick.label}](${ORIGIN}${pick.href}) · ${pick.example}`), '');
   sections.forEach((section, index) => {
     if (sections.length > 1) lines.push(...(index ? [''] : []), `## ${section.heading}`, '');
     for (const entry of section.members) lines.push(`- [${entry.data.title}](${ORIGIN}${entry.href}): ${entry.data.description} Updated ${longDate(entry.data.updated)}.`);

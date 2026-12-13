@@ -3,6 +3,7 @@ const path = require('node:path');
 const { ORIGIN, PAGES } = require('../lib/agent-content');
 const { agentFrontMatter } = require('../lib/agent-search');
 const { htmlToMarkdown } = require('../lib/html-markdown');
+const { cleanHtml, lessonCanonicals } = require('./clean-urls');
 const { loadLandscape, publicData } = require('./build-landscape');
 
 const ROOT = path.join(__dirname, '..');
@@ -62,9 +63,11 @@ function withListings(html, filename, { landscape = () => publicData(loadLandsca
   return html;
 }
 
-function pageMarkdown(html, filename) {
+function pageMarkdown(html, filename, lessons) {
   const title = html.match(/<title>(.*?)<\/title>/i)?.[1] || filename;
-  const text = htmlToMarkdown(html, { base: ORIGIN + '/' + filename, keepHeading: true }).body;
+  if (filename === 'catalog.html') html = cleanHtml(html, new Set(), lessons);
+  const keepHeading = filename !== 'catalog.html' && filename !== 'glossary.html';
+  const text = htmlToMarkdown(html, { base: ORIGIN + '/' + filename, keepHeading }).body;
   return `${agentFrontMatter()}# ${title}\n\nCanonical page: ${ORIGIN}/${filename === 'index.html' ? '' : filename}\n\n${text}\n\n[Curriculum index](${ORIGIN}/llms.txt) | [API and MCP docs](${ORIGIN}/docs)\n`;
 }
 
@@ -99,11 +102,12 @@ function build() {
   fs.mkdirSync(path.join(ROOT, 'generated'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'generated/agent-content.json'), JSON.stringify(entries));
   fs.mkdirSync(path.join(__dirname, 'agent-pages'), { recursive: true });
+  const lessons = lessonCanonicals(__dirname);
   for (const filename of new Set(Object.values(PAGES))) {
     const html = withListings(fs.readFileSync(path.join(__dirname, filename), 'utf8'), filename);
     const markdown = filename === 'developer.html'
       ? `${agentFrontMatter()}${fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8').trimEnd()}\n\n## Summary shown on the HTML page\n\n${htmlToMarkdown(html, { base: ORIGIN + '/developer' }).body}\n`
-      : pageMarkdown(html, filename);
+      : pageMarkdown(html, filename, lessons);
     fs.writeFileSync(path.join(__dirname, 'agent-pages', filename.replace('.html', '.md')), markdown);
   }
   const llmsPath = path.join(__dirname, 'llms.txt');

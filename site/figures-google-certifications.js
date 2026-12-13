@@ -184,7 +184,7 @@
         ['impact', config.impact.label, 0, 100, 1],
         ['cut', config.thresholdLabel, 20, 80, 1]
       ], [el('div', { class: 'cf-lanes' }, lanes)], function (svg, out) {
-        var value = Math.round(state.signal * config.signalWeight + state.impact * (1 - config.signalWeight));
+        var value = Math.round(state.signal * config.signalWeight + state.impact * (1 - config.signalWeight) + 1e-9);
         var band = state.cut + config.escalationBand;
         var top = Math.min(100, band);
         var index = value < state.cut ? 0 : value < top ? 1 : 2;
@@ -307,4 +307,185 @@
   });
 
   LF.register(figures);
+  LF.register({
+    'google-00-gen-ai-limits': makeThreshold({
+      title: 'FIG_G00 · Model Limit Mitigation Gate',
+      hint: 'freshness and consequence decide the control',
+      caption: 'Higher freshness need and higher decision consequence push a raw foundation model toward grounding and mandatory human review.',
+      signal: { label: 'Freshness need', defaultValue: 65 },
+      impact: { label: 'Consequence', defaultValue: 55 },
+      signalWeight: 0.5,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Grounding threshold',
+      scoreLabel: 'limit risk',
+      decisions: ['Prompting only', 'Grounding + RAG', 'RAG + HITL gate'],
+      reasons: [
+        'Low freshness need and low consequence fit direct prompting with standard checks.',
+        'Dynamic or private facts exceed the knowledge cutoff and require grounded retrieval.',
+        'High-consequence decisions require grounded evidence plus human-in-the-loop approval.'
+      ],
+      formula: 'risk = 0.5 * freshness + 0.5 * consequence'
+    }),
+    'google-01-gemini-model-fit': makeDecision({
+      title: 'FIG_G01 · Google Foundation Model Fit',
+      hint: 'match modality and open-weight control',
+      caption: 'Select the model family from workload modality and hosting control rather than defaulting to one model for every task.',
+      a: { label: 'Visual / media focus', defaultValue: 30 },
+      b: { label: 'Open-weight control', defaultValue: 35 },
+      choices: [
+        { name: 'Gemini', base: 72, a: -25, b: -30, why: 'Multimodal reasoning across text, code, docs, audio, and video.' },
+        { name: 'Gemma', base: 52, a: -20, b: 42, why: 'Lightweight open weights for custom, edge, or isolated hosting.' },
+        { name: 'Imagen / Veo', base: 46, a: 46, b: -45, why: 'Dedicated high-fidelity image (Imagen) or video (Veo) generation.' }
+      ],
+      formula: 'family = argmax(modality fit, hosting control)'
+    }),
+    'google-02-prompt-sampling': makeDecision({
+      title: 'FIG_G02 · Prompt Pattern and Sampling Fit',
+      hint: 'determinism and reasoning depth shape parameters',
+      caption: 'High determinism calls for few-shot examples and low temperature; multi-step logic shifts to chaining, CoT, or ReAct.',
+      a: { label: 'Determinism need', defaultValue: 70 },
+      b: { label: 'Multi-step depth', defaultValue: 45 },
+      choices: [
+        { name: 'Few-shot (T<=0.2)', base: 64, a: 30, b: -15, why: 'Examples plus low temperature lock format and label consistency.' },
+        { name: 'Chain / CoT / ReAct', base: 58, a: 10, b: 36, why: 'Decompose complex logic or interleave reasoning with tool calls.' },
+        { name: 'Role (T=0.7-0.9)', base: 52, a: -35, b: -15, why: 'Higher temperature and role framing widen creative options.' }
+      ],
+      formula: 'pattern = f(determinism, multi-step depth)'
+    }),
+    'google-03-grounding-rag': makeDecision({
+      title: 'FIG_G03 · Google Cloud Grounding Selector',
+      hint: 'data tier and customization select the offering',
+      caption: 'Private enterprise data uses Agent Search or RAG APIs; live public world data uses Grounding with Google Search.',
+      a: { label: 'Private enterprise data', defaultValue: 75 },
+      b: { label: 'Custom pipeline need', defaultValue: 35 },
+      choices: [
+        { name: 'Agent Search RAG', base: 64, a: 28, b: -28, why: 'Turnkey managed enterprise RAG with built-in indexing and ACLs.' },
+        { name: 'RAG APIs', base: 54, a: 24, b: 38, why: 'Custom chunking, embeddings, and retrieval orchestration.' },
+        { name: 'Google Search', base: 56, a: -42, b: -12, why: 'Real-time world data grounding with verifiable web citations.' }
+      ],
+      formula: 'offering = argmax(data tier, pipeline customization)'
+    }),
+    'google-04-eval-hitl-gate': makeThreshold({
+      title: 'FIG_G04 · Evaluation and HITL Escalation Gate',
+      hint: 'drift and consequence raise human oversight',
+      caption: 'Low drift and low impact can deliver with citations; rising drift or high impact triggers sampled audits or mandatory HITL.',
+      signal: { label: 'Drift / uncertainty', defaultValue: 45 },
+      impact: { label: 'Decision impact', defaultValue: 65 },
+      signalWeight: 0.3,
+      cut: 30,
+      escalationBand: 30,
+      thresholdLabel: 'Audit threshold',
+      scoreLabel: 'oversight score',
+      decisions: ['Auto-approve', 'Sampled audit', 'Mandatory HITL'],
+      reasons: [
+        'Low drift and reversible impact allow automated delivery with source citations.',
+        'Moderate risk requires weekly SME sampling plus automated eval checks.',
+        'High consequence or quality drift requires mandatory human sign-off.'
+      ],
+      formula: 'oversight = 0.30 * drift + 0.70 * impact'
+    }),
+    'google-05-saif-governance': makeThreshold({
+      title: 'FIG_G05 · SAIF and Privacy Governance Gate',
+      hint: 'PII exposure and risk drive mandatory controls',
+      caption: 'Sensitive records and high operational impact escalate from baseline IAM to pseudonymization, fairness audits, and full SAIF monitoring.',
+      signal: { label: 'PII sensitivity', defaultValue: 60 },
+      impact: { label: 'Regulatory impact', defaultValue: 65 },
+      signalWeight: 0.5,
+      cut: 30,
+      escalationBand: 30,
+      thresholdLabel: 'Privacy threshold',
+      scoreLabel: 'governance load',
+      decisions: ['Baseline IAM', 'Mask + Audit', 'Full SAIF Gate'],
+      reasons: [
+        'Public, low-risk data still requires least-privilege IAM and logging.',
+        'Sensitive data requires anonymization or pseudonymization plus fairness checks.',
+        'Regulated workloads require full SAIF controls, SCC monitoring, and named ownership.'
+      ],
+      formula: 'governance = 0.5 * PII + 0.5 * regulatory impact'
+    }),
+    'google-30-product-selection': makeDecision({
+      title: 'FIG_G30 · Google Cloud Gen AI Product Tier',
+      hint: 'match customization need and engineering capacity',
+      caption: 'Use Workspace with Gemini or Gemini Enterprise when off-the-shelf SaaS fits; move to Agent Platform only when custom APIs or pipelines are needed.',
+      a: { label: 'Customization need', defaultValue: 40 },
+      b: { label: 'Engineering capacity', defaultValue: 45 },
+      choices: [
+        { name: 'Workspace / NB', base: 74, a: -42, b: -26, why: 'Turnkey productivity and source-grounded research with zero custom code.' },
+        { name: 'Gemini Ent. / APIs', base: 62, a: 8, b: 6, why: 'Enterprise search, no-code agents, or pre-trained APIs with minimal engineering.' },
+        { name: 'Agent Platform', base: 44, a: 44, b: 36, why: 'Custom multimodal apps, bespoke RAG APIs, and governed production endpoints.' }
+      ],
+      formula: 'tier = argmax(customization fit, engineering capacity)'
+    }),
+    'google-31-use-case-priority': makeDecision({
+      title: 'FIG_G31 · Use-Case Portfolio Classifier',
+      hint: 'impact and data readiness decide launch order',
+      caption: 'Ship high-impact, data-ready workflows as quick wins first; remediate data hygiene before funding complex strategic bets.',
+      a: { label: 'Business impact', defaultValue: 75 },
+      b: { label: 'Data readiness', defaultValue: 70 },
+      choices: [
+        { name: 'Quick Win', base: 54, a: 28, b: 34, why: 'High business value with clean, governed data ready to ship in Wave 1.' },
+        { name: 'Fix Data First', base: 56, a: 20, b: -44, why: 'Strong value but stale or unowned data must be cleaned before launch.' },
+        { name: 'Defer / Non-GenAI', base: 52, a: -38, b: -10, why: 'Low impact or deterministic rules belong in standard software or later waves.' }
+      ],
+      formula: 'bucket = f(business impact, data readiness)'
+    }),
+    'google-32-adoption-change': makeThreshold({
+      title: 'FIG_G32 · Adoption & Change Readiness Gate',
+      hint: 'sponsorship and enablement determine rollout readiness',
+      caption: 'Weak policy or training stalls pilots and invites shadow AI; strong sponsorship and role-based enablement unlock broad rollout.',
+      signal: { label: 'Training & champions', defaultValue: 65 },
+      impact: { label: 'Policy & sponsorship', defaultValue: 70 },
+      signalWeight: 0.45,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Pilot readiness',
+      scoreLabel: 'adoption readiness',
+      decisions: ['Hold (shadow AI risk)', 'Pilot cohort only', 'Scale across org'],
+      reasons: [
+        'Missing acceptable-use rules or training exposes the org to shadow AI and stalled pilots.',
+        'Core sponsorship is present; validate prompt libraries with a pilot cohort and champions.',
+        'Policy, approved tools, role-based training, and feedback loops support broad rollout.'
+      ],
+      formula: 'readiness = 0.45 * enablement + 0.55 * sponsorship'
+    }),
+    'google-33-business-value': makeThreshold({
+      title: 'FIG_G33 · Business Value & FinOps Viability',
+      hint: 'acceptance rate and cost discipline drive net ROI',
+      caption: 'Technical quality only delivers net ROI when frontline acceptance is high and model-tier FinOps controls keep TCO bounded.',
+      signal: { label: 'Draft acceptance', defaultValue: 72 },
+      impact: { label: 'FinOps efficiency', defaultValue: 68 },
+      signalWeight: 0.5,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Viability cut',
+      scoreLabel: 'ROI score',
+      decisions: ['Negative ROI (rework)', 'Break-even (optimize)', 'Positive net ROI'],
+      reasons: [
+        'Low acceptance or unoptimized token spend prevents recovering operating costs.',
+        'Workflow shows promise; route routine calls to Flash and trim context to hit target payback.',
+        'Strong frontline adoption and FinOps guardrails deliver clear net monthly value.'
+      ],
+      formula: 'roi = 0.50 * acceptance + 0.50 * finops efficiency'
+    }),
+    'google-34-leader-capstone': makeThreshold({
+      title: 'FIG_G34 · Executive Rollout Board Gate',
+      hint: 'governance maturity and value proof unlock funding',
+      caption: 'Board approval requires both verified SAIF/HITL governance and measurable wave-level business value.',
+      signal: { label: 'SAIF & HITL maturity', defaultValue: 75 },
+      impact: { label: 'Value & KPI proof', defaultValue: 72 },
+      signalWeight: 0.5,
+      cut: 35,
+      escalationBand: 30,
+      thresholdLabel: 'Board gate',
+      scoreLabel: 'readiness score',
+      decisions: ['Remediate gaps', 'Conditional Wave 1', 'Board-ready rollout'],
+      reasons: [
+        'Unresolved SAIF, privacy, or baseline KPI gaps block executive sign-off.',
+        'Approve a bounded Wave 1 pilot while completing security and ROI exit gates.',
+        'All four domains—product fit, evals, SAIF governance, and ROI—clear board review.'
+      ],
+      formula: 'board = 0.50 * governance + 0.50 * value proof'
+    })
+  });
 })();

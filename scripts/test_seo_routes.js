@@ -1655,16 +1655,16 @@ function assertVisibleFaq(html, faq) {
 }
 
 function assertHubLinksResolve(html, hubs, lessonManifest) {
-  const termPages = new Set(hubs.termPages.map(function (page) { return page.name; }));
+  const pages = new Map([...hubs.termPages, ...hubs.phasePages].map(page => [page.href, page.html]));
   const anchors = new Set(hubs.termModels.filter(function (model) { return !model.page; }).map(function (model) { return model.slug; }));
-  const phases = new Set(hubs.phasePages.map(function (page) { return page.name; }));
   for (const match of html.matchAll(/href="(\/(?:glossary|phase|lesson)[^"#]*(?:#[^"]*)?)"/g)) {
     const href = decodeHtml(match[1]);
-    if (/#main$/.test(href)) continue;
     let found;
-    if ((found = /^\/glossary\/([a-z0-9-]+)$/.exec(href))) assert.ok(termPages.has(found[1]), href);
-    else if ((found = /^\/glossary#([a-z0-9-]+)$/.exec(href))) assert.ok(anchors.has(found[1]), href);
-    else if ((found = /^\/phase\/([a-z0-9-]+)$/.exec(href))) assert.ok(phases.has(found[1]), href);
+    if ((found = /^(\/(?:glossary|phase)\/[a-z0-9-]+)(?:#([a-z0-9-]+))?$/.exec(href))) {
+      const target = pages.get(found[1]);
+      assert.ok(target, href);
+      if (found[2]) assert.ok(target.includes(' id="' + found[2] + '"'), href);
+    } else if ((found = /^\/glossary#([a-z0-9-]+)$/.exec(href))) assert.ok(anchors.has(found[1]), href);
     else if ((found = /^\/lesson\?path=([^&]+)$/.exec(href))) assert.ok(lessonManifest.lessons[decodeURIComponent(found[1])], href);
     else assert.match(href, /^\/glossary(?:\?category=[a-z0-9-]+)?$/, href);
   }
@@ -1837,6 +1837,7 @@ test('phase hubs state real lesson counts, link every lesson, and answer a visib
     titles.add(title);
     assert.equal(textOf(page.html.match(/<h1>([\s\S]*?)<\/h1>/)[1]), title);
     assert.equal(page.html.match(/<link rel="canonical" href="([^"]+)">/)[1], canonical);
+    assert.ok(page.html.includes('href="/phase/' + page.name + '#lessons"'), page.name);
     for (const lessonPath of lessons) assert.ok(page.html.includes('href="' + lessonCleanPath(lessonPath) + '"'), lessonPath);
     const graph = hubGraph(page.html);
     assert.deepEqual(graph.map(function (node) { return node['@type']; }), ['Course', 'BreadcrumbList', 'FAQPage']);

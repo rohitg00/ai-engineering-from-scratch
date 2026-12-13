@@ -1,40 +1,41 @@
 # Google Cloud certification curriculum
 
-Professional Agentic Architect and Generative AI Leader are planned. This
-preview provides the shared program and [tutor onboarding](GETTING_STARTED.md);
-it does not publish any Google lessons or practice exams.
+Independent community preparation for Google Cloud's AI certifications.
+**Generative AI Leader (`GAI-L`)** is published with 11 lessons, a 12-question
+diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+**Professional Agentic Architect** is in active development using the six shared
+foundation lessons (`00`–`05`).
 
 This is an independent community curriculum. It is not affiliated with, endorsed
 by, sponsored by, or authorized by Google. It does not issue credentials or
 guarantee a passing result.
 
-## Wave 1 lesson split
+## Published track
 
-These are proposed lesson topics, not published routes or official exam domains.
+| Code | Credential | Assessments | Official guide | Route |
+|---|---|---|---|---|
+| GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
 
-| Owner | Lesson topics |
-|---|---|
-| Shared foundations (write once, use in both tracks) | Generative AI and model limits; Gemini models and model selection; prompts and context; grounding and retrieval; output evaluation and human review; responsible AI and data governance |
-| Professional Agentic Architect | Agent patterns and orchestration; low-code agent design; enterprise data and workflow integrations; coding agents on Google Cloud; repository instructions and reusable skills; MCP tool contracts; ADK agent development; state and sessions; multimodal and structured agent inputs; A2A delegation; Agent Engine deployment; Cloud Run deployment; agent evaluation datasets; regression testing and traces; latency, cost, and rollout controls; identity and least privilege; secrets and data boundaries; approval gates and auditability; deployed ADK + MCP capstone |
-| Generative AI Leader | Google Cloud product selection scenarios; use-case and workflow prioritization; adoption and change management; business value and success metrics; rollout strategy and stakeholder alignment |
+## Lesson index
 
-The Architect track can point to the existing Claude agent-pattern and eval
-lessons and AAIF MCP lessons as optional deep dives rather than repeating them.
-Its capstone is planned alongside a diagnostic and two mocks. Leader is planned
-with one diagnostic, one mock, and a short Cloud Digital Leader bridge page.
+### Shared Wave 1 foundations (`00`–`05`)
+- [00 — Separate Generative AI Capabilities from Foundation Model Limits](lessons/00-generative-ai-and-model-limits/)
+- [01 — Select the Right Google Foundation Model for the Workload](lessons/01-gemini-models-and-model-selection/)
+- [02 — Control Model Behavior with Prompt Design, Context, and Sampling](lessons/02-prompts-and-context/)
+- [03 — Anchor Outputs in Verified Evidence with Grounding and RAG](lessons/03-grounding-and-retrieval/)
+- [04 — Evaluate Model Outputs and Design Human-in-the-Loop Controls](lessons/04-output-evaluation-and-human-review/)
+- [05 — Govern AI Systems with Responsible AI, Privacy Controls, and SAIF](lessons/05-responsible-ai-and-data-governance/)
 
-## Authoring and publication
+### Generative AI Leader (`30`–`34`)
+- [30 — Choose the Right Google Cloud Generative AI Product Tier](lessons/30-google-cloud-product-selection/)
+- [31 — Prioritize High-Value Generative AI Use Cases and Workflows](lessons/31-use-case-and-workflow-prioritization/)
+- [32 — Drive Generative AI Adoption and Change Management](lessons/32-adoption-and-change-management/)
+- [33 — Measure Generative AI Business Value, Cost Drivers, and ROI](lessons/33-business-value-and-success-metrics/)
+- [34 — Design an Executive Generative AI Rollout Strategy Capstone](lessons/34-leader-rollout-strategy-capstone/)
 
-- Put shared and track-specific lessons under one `lessons/` directory. Order
-  them in the individual `tracks/*.json` files and maintain dependencies in
-  [prerequisites.json](prerequisites.json). Put original diagnostics and mocks
-  under `assessments/`.
-- Follow the certification lesson contract in [AGENTS.md](../../AGENTS.md). Keep
-  labs credential-free by default with fixtures or simulators and deterministic
-  tests. Optional live labs must document their budget and teardown.
-- Recheck the [source verification ledger](research/source-verification-ledger.md)
-  and record each track's guide version and verification date before publication.
-- Remove the program's `planned` status when registering the first complete
-  track. Do not create placeholder track manifests, lessons, or assessments.
-- This program ships on GitHub and the website, outside the EPUB/PDF and
-  machine-translation workflows.
+## Onboarding and authoring
+
+- Start with [GETTING_STARTED.md](GETTING_STARTED.md) or the [Google certification tutor skill](../../skills/google-certification/SKILL.md).
+- Compare overlap with Cloud Digital Leader in [CLOUD_DIGITAL_LEADER_BRIDGE.md](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+- Check the [source verification ledger](research/source-verification-ledger.md) for verified exam guide URLs and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
+- This program ships on GitHub and the website, outside the EPUB/PDF book workflow and machine-translation pipelines.
