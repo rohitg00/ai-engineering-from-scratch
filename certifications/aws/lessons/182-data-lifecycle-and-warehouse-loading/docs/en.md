@@ -54,7 +54,7 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-Change the archive threshold, then test ages right before and on the boundary. Make an eligible 100-day fixture held, and compare a hold decision with an inactive rule. Outline when a verified warehouse export would be rebuilt from the originals.
+Change the archive threshold, then test ages right before and on the boundary. With archive and expiry thresholds of 30 and 90 days, compare a 100-day object with and without a hold. Outline when a verified warehouse export would be rebuilt from the originals.
 
 Write down the expected result before editing the fixture. If you get a different result, find the first input or predicate where your interpretation differs from the implementation. Then add a test for the new case so that a learner who changes the implementation has to preserve the rule or explicitly revise it.
 
