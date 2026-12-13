@@ -1,0 +1,78 @@
+{
+  "lesson": "16-mcp-security-oauth-2-1",
+  "title": "การยืนยันตัวตน MCP: CIMD, การผูกกับ Issuer, PKCE และ Step-Up",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "กลไกใดเป็นที่ต้องการสำหรับการลงทะเบียน MCP OAuth client ใหม่ในปี 2026-07-28?",
+      "options": [
+        "access token ที่อยู่ใน URL",
+        "Mcp-Session-Id",
+        "Client ID Metadata Documents",
+        "Dynamic Client Registration"
+      ],
+      "correct": 2,
+      "explanation": "CIMD เป็นที่ต้องการ; DCR ถูกเลิกใช้แล้วและคงไว้เป็นเส้นทางเพื่อความเข้ากันได้"
+    },
+    {
+      "stage": "check",
+      "question": "desktop client ที่ใช้ loopback redirect ควรประกาศ application_type อะไรระหว่างการ fallback ไปใช้ DCR?",
+      "options": [
+        "web",
+        "stateless",
+        "native",
+        "confidential"
+      ],
+      "correct": 2,
+      "explanation": "Desktop, mobile, command-line และ loopback client คือแอปพลิเคชันแบบ native"
+    },
+    {
+      "stage": "check",
+      "question": "client ต้องทำอย่างไรกับค่า iss ของ authorization response?",
+      "options": [
+        "Normalize ค่านี้และเปรียบเทียบชื่อโฮสต์ก่อนนำ response ไปใช้",
+        "เก็บเป็น clientInfo และใช้เพื่อตั้งชื่อ client ที่ลงทะเบียนไว้",
+        "ไม่สนใจหลังจาก PKCE สำเร็จ เพราะ code verifier ผูก response นั้นไว้แล้ว",
+        "เปรียบเทียบให้ตรงทุกตัวอักษรกับ issuer ที่บันทึกไว้ก่อนนำ response ไปใช้"
+      ],
+      "correct": 3,
+      "explanation": "การตรวจ issuer ตาม RFC 9207 ป้องกันการสลับ authorization response ระหว่าง issuer ต่างกัน"
+    },
+    {
+      "stage": "check",
+      "question": "client ควรจัดเก็บ OAuth credential และ access token ที่ issuer ออกให้ โดยใช้คีย์อะไร?",
+      "options": [
+        "credential ที่ issuer ออกให้จัดตาม issuer และ token จัดตาม issuer บวก resource",
+        "การลงทะเบียนและ token ทั้งหมดอยู่ภายใต้ชื่อ client แบบ global และ issuer เดียว",
+        "จัดตามชื่อเซิร์ฟเวอร์ที่แสดงผลเท่านั้น ซึ่งนำมาใช้ซ้ำข้ามทุก issuer ของเซิร์ฟเวอร์นั้น",
+        "จัดตาม protocol session identifier และรีเฟรชทุกครั้งที่ client เชื่อมต่อใหม่"
+      ],
+      "correct": 0,
+      "explanation": "คีย์แบบ issuer และ resource ป้องกันไม่ให้ credential ที่ออกให้ข้ามขอบเขตความปลอดภัยหรือ audience ได้ ส่วน CIMD URL ที่โฮสต์เองยังคงพกพาได้"
+    },
+    {
+      "stage": "post",
+      "question": "resource ตอบ 403 พร้อม scope notes:delete ขั้นตอนถัดไปที่ถูกต้องคืออะไร?",
+      "options": [
+        "เพิ่ม notes:delete ลงในรายการ scope ของ token ในเครื่องโดยไม่ได้รับอนุญาตจากผู้ใช้",
+        "อธิบาย scope ขอความยินยอม ขออนุญาตให้ครอบคลุม scope นั้น แล้วลองใหม่พร้อม request id ใหม่",
+        "ส่ง MCP token ต่อไปยัง downstream API และลองลบที่นั่น",
+        "ใช้ token เดิมต่อและเพิกเฉยต่อ challenge แล้วลองใหม่พร้อม request id เดิม"
+      ],
+      "correct": 1,
+      "explanation": "Step-up ได้ token ที่ได้รับอนุญาตใหม่ก่อนลองการดำเนินการอีกครั้ง"
+    },
+    {
+      "stage": "post",
+      "question": "URL metadata ของ RFC 9728 สำหรับ MCP resource https://notes.example.com/mcp? คืออะไร",
+      "options": [
+        "https://notes.example.com/.well-known/oauth-protected-resource/mcp",
+        "https://auth.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/mcp/.well-known/oauth-protected-resource"
+      ],
+      "correct": 0,
+      "explanation": "RFC 9728 เก็บ path ของ protected resource ไว้หลังส่วน well-known จึงต้องมี suffix /mcp"
+    }
+  ]
+}

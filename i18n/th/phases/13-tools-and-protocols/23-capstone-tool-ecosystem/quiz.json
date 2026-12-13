@@ -1,0 +1,78 @@
+{
+  "lesson": "23-capstone-tool-ecosystem",
+  "title": "แคปสโตน: ระบบเครื่องมือแบบ Stateless",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การรันสำเร็จของ stdlib harness ของบทเรียนนี้พิสูจน์อะไร",
+      "options": [
+        "นโยบายและการไหลของข้อมูลภายในโปรเซสทำงานตามที่ยืนยันไว้",
+        "transport ของ MCP จริงทำการ initialization สำเร็จ",
+        "เซิร์ฟเวอร์ authorization ของ OAuth ออก token ที่ใช้งานได้",
+        "collector ได้รับ OpenTelemetry span ทั้งหมด"
+      ],
+      "correct": 0,
+      "explanation": "harness ใช้ฟังก์ชัน Python, token แบบคงที่, fixture และ span ในหน่วยความจำ มันตรวจสอบขอบเขตภายในเครื่องเหล่านั้น ส่วนการเชื่อมต่อโปรโตคอล, authorization, การส่งออก, เบราว์เซอร์ และ sandbox ถูกทิ้งไว้ให้การทดสอบภายหลัง"
+    },
+    {
+      "stage": "check",
+      "question": "flow ใดตรงกับ MCP revision 2026-07-28 สำหรับการค้นหาเซิร์ฟเวอร์และ polling งานที่ใช้เวลานาน",
+      "options": [
+        "server/connect, tools/poll, tasks/status",
+        "server/discover, tools/call, tasks/get",
+        "initialize, tools/call, tasks/result",
+        "GET /mcp, tools/call, tasks/list"
+      ],
+      "correct": 1,
+      "explanation": "revision แบบ stateless ใช้ `server/discover` ที่บังคับ ส่วน extension แบบ optional `io.modelcontextprotocol/tasks` คืน task handle และใช้ `tasks/get`; task ที่จบแล้วจะมีผลลัพธ์สุดท้ายอยู่ด้วย handshake แบบเก่า, endpoint GET, `tasks/result` และ `tasks/list` ไม่อยู่ใน flow นี้"
+    },
+    {
+      "stage": "check",
+      "question": "A2A v1 ตั้งชื่อ operation สำหรับส่งข้อความในbinding แบบ gRPC และ JSON-RPC ว่าอะไร",
+      "options": [
+        "AgentMessage",
+        "message/create",
+        "tasks/send",
+        "SendMessage"
+      ],
+      "correct": 3,
+      "explanation": "A2A v1 ใช้ `SendMessage` สำหรับ gRPC และ JSON-RPC ส่วน binding แบบ HTTP+JSON เปิดเผย `POST /message:send`"
+    },
+    {
+      "stage": "check",
+      "question": "การเรียกใดของ MCP Apps SDK ที่ให้ App ขอเรียก tool จากเซิร์ฟเวอร์ต้นทางได้",
+      "options": [
+        "host.callTool(name, args)",
+        "app.callServerTool({ name, arguments })",
+        "app.invoke(name, args)",
+        "server.tools.call(args)"
+      ],
+      "correct": 1,
+      "explanation": "App instance เรียก `callServerTool` โดยส่ง object ที่มี `name` และ `arguments` (ถ้ามี) host จะ proxy คำขอ `tools/call` ที่อยู่เบื้องหลัง"
+    },
+    {
+      "stage": "post",
+      "question": "Agent Skill ของแคปสโตนมีอำนาจอะไรเหนือ MCP tools และ sandbox",
+      "options": [
+        "มันข้ามการอนุมัติได้เมื่อผู้ใช้เรียกใช้มันอย่างชัดเจนแล้ว",
+        "มันให้สิทธิ์กับทุก tool ที่มีชื่อปรากฏในเนื้อหาของไฟล์ SKILL.md",
+        "มันให้สิทธิ์เข้าถึงเครือข่ายแบบอ่านอย่างเดียวภายใน sandbox เพื่อดูเอกสาร",
+        "ไม่มี; host adapter และนโยบายยังคงอนุญาตความสามารถแต่ละอย่างทุกครั้ง"
+      ],
+      "correct": 3,
+      "explanation": "Skill ให้แค่ขั้นตอนการทำงาน การค้นพบ, การเรียกใช้, การเปิดเผย tool, authorization, credential และการแยกตัว (isolation) ถูกบังคับใช้โดย host และขอบเขตของรันไทม์ภายนอก"
+    },
+    {
+      "stage": "post",
+      "question": "หลักฐานใดพิสูจน์ได้ดีที่สุดว่า telemetry ข้ามขอบเขตการส่งออกระดับ production แล้ว",
+      "options": [
+        "คำสั่งใน skill ที่บอกให้ emit span สำหรับทุกการเรียก tool",
+        "dictionary ในเครื่องที่มี key ชื่อ traceId และ parent span id",
+        "ไดอะแกรมโครงสร้าง span ที่ตั้งใจไว้จาก design review",
+        "ข้อมูลฝั่ง receiver จาก collector พร้อมการยืนยัน trace และ parent"
+      ],
+      "correct": 3,
+      "explanation": "การสังเกตฝั่ง receiver พิสูจน์ได้ว่าเส้นทางของ SDK, propagator, exporter, transport และ collector ทำงานสำเร็จ ข้อมูลในเครื่องและไดอะแกรมพิสูจน์ได้เพียงการสร้างขึ้นในเครื่องหรือเจตนาเท่านั้น"
+    }
+  ]
+}

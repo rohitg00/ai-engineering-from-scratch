@@ -1,0 +1,90 @@
+{
+  "lesson": "22-voice-agents-pipecat-livekit",
+  "title": "เอเจนต์เสียง: Pipecat และ LiveKit",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Pipecat pipeline ใช้ทิศทางการไหลสองแบบใดบ้าง",
+      "options": [
+        "อ่านและเขียน ขึ้นอยู่กับว่าขั้นตอนใดเป็นเจ้าของบัฟเฟอร์",
+        "ร้อนและเย็น ขึ้นอยู่กับว่าขั้นตอนนั้นถูกวอร์มอัพแล้วหรือยัง",
+        "ขาเข้าและขาออก ตรงกับทิศทางของสายโทรศัพท์ของการโทร",
+        "DOWNSTREAM (จากต้นทางไปปลายทาง) และ UPSTREAM (ฟีดแบ็ก, ยกเลิก, barge-in)"
+      ],
+      "correct": 3,
+      "explanation": "เฟรมไหลแบบ downstream จากต้นทางไปปลายทาง และแบบ upstream สำหรับการควบคุมและการยกเลิก"
+    },
+    {
+      "stage": "pre",
+      "question": "Pipecat voice pipeline มาตรฐานคืออะไร",
+      "options": [
+        "VAD -> STT -> LLM -> TTS -> transport",
+        "Audio -> JSON -> SQL -> response",
+        "LLM -> embed -> retrieve -> answer",
+        "TTS -> STT -> LLM -> VAD"
+      ],
+      "correct": 0,
+      "explanation": "VAD ตรวจจับกิจกรรมเสียงพูด, STT ถอดเสียงเป็นข้อความ, LLM ตอบสนอง, TTS พูดออกมา, transport ส่งข้อมูล"
+    },
+    {
+      "stage": "check",
+      "question": "LiveKit Agents มี voice agent class อะไรบ้าง 2 แบบ",
+      "options": [
+        "BatchAgent และ StreamAgent แบ่งตามว่าเสียงถูกบัฟเฟอร์หรือไม่",
+        "TextAgent และ SpeechAgent แบ่งตามว่าอินพุตเป็นการพิมพ์หรือการพูด",
+        "MultimodalAgent (เสียงตรง) และ VoicePipelineAgent (cascade ของ STT/LLM/TTS)",
+        "LocalAgent และ CloudAgent แบ่งตามที่โฮสต์น้ำหนักโมเดล"
+      ],
+      "correct": 2,
+      "explanation": "MultimodalAgent ใช้เสียงตรง (แบบ Realtime); VoicePipelineAgent ใช้ STT->LLM->TTS เพื่อควบคุมระดับข้อความ"
+    },
+    {
+      "stage": "check",
+      "question": "barge-in คืออะไร และจัดการอย่างไร",
+      "options": [
+        "ผู้ให้บริการล่มในภูมิภาคหนึ่ง; สลับทราฟฟิกไปยังอีกภูมิภาค",
+        "ผู้ใช้ขัดจังหวะขณะเอเจนต์กำลังพูด; การยกเลิกเฟรม UPSTREAM หยุด TTS",
+        "ค่าใช้จ่าย LLM พุ่งจาก prompt ยาว; ตัด prompt และจำกัด output token",
+        "captcha ล้มเหลวในการโทรของเอเจนต์; ลองใหม่ด้วย proxy session ใหม่"
+      ],
+      "correct": 1,
+      "explanation": "barge-in คือการที่ผู้ใช้ขัดจังหวะ; การยกเลิกแบบ UPSTREAM คือวิธีที่ Pipecat จัดการอย่างสะอาด"
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนอธิบายว่า latency แบบ end-to-end ระดับพรีเมียมคือเท่าไร",
+      "options": [
+        "ประมาณ 450-600 ms",
+        "ประมาณ 1500 ms",
+        "ประมาณ 50 ms",
+        "ประมาณ 5000 ms"
+      ],
+      "correct": 0,
+      "explanation": "สแตกระดับพรีเมียมอยู่ที่ประมาณ 450-600 ms; 800-1200 ms เป็นเรื่องปกติ; เกิน 1500 ms จะรู้สึกว่าพัง"
+    },
+    {
+      "stage": "post",
+      "question": "จะเกิดอะไรขึ้นถ้าไม่สนใจ confidence ของ STT",
+      "options": [
+        "การโทรถูกลง: ผู้ให้บริการ STT คิดเงินน้อยลงสำหรับเสียงรบกวน",
+        "Latency ดีขึ้น เพราะ pipeline ข้ามขั้น retry สำหรับเสียงรบกวน",
+        "TTS เร็วขึ้นเพราะโมเดลเสียงเริ่มทำงานก่อนที่ LLM จะตอบ",
+        "transcript ที่ confidence ต่ำถูกส่งเข้า LLM ในฐานะข้อเท็จจริง; ต้องกรองตาม confidence หรือขอให้ยืนยัน"
+      ],
+      "correct": 3,
+      "explanation": "การถือว่า STT ที่ confidence ต่ำเป็นความจริงคือหนึ่งในโหมดความล้มเหลวหลักของ voice agent"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมบทเรียนจึงแนะนำให้รวม latency ของแต่ละ component ก่อนส่งงานขึ้นระบบ",
+      "options": [
+        "WebRTC กำหนดให้มี latency และจะปฏิเสธการโทรที่เกินเวลารวมที่ตั้งไว้",
+        "แต่ละ component เพิ่ม 50-200 ms; ผลรวมจะตัดสินว่าการโทรรู้สึกพังหรือไม่",
+        "ผู้ให้บริการคิดเงินตาม latency ดังนั้นผลรวมจึงกำหนดค่าใช้จ่ายรายเดือนของการโทร",
+        "เป็นไปตามข้อกำหนดด้านการปฏิบัติตามกฎระเบียบสำหรับการบันทึกการโทรในบางภูมิภาค"
+      ],
+      "correct": 1,
+      "explanation": "รวมผลของห่วงโซ่ (VAD + STT + LLM + TTS + transport) ก่อนส่งขึ้นระบบ; เป้าหมายเข้มงวดมาก"
+    }
+  ]
+}

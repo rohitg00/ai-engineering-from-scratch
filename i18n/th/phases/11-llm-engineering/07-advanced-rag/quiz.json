@@ -1,0 +1,62 @@
+[
+  {
+    "question": "ข้อจำกัดของ top-k semantic search พื้นฐานใน RAG คืออะไร",
+    "options": [
+      "ต้องใช้ GPU ทุกครั้งที่ query",
+      "ได้ chunk ที่คล้ายกับ query แต่อาจไม่มีคำตอบ โดยเฉพาะกับคำถามแบบ multi-hop",
+      "ช้าเกินไปสำหรับแอปพลิเคชันแบบโต้ตอบ เพราะแต่ละ query ใช้เวลาหลายวินาทีแม้กับ index ขนาดเล็ก",
+      "จัดการเอกสารขนาดใหญ่ไม่ได้"
+    ],
+    "correct": 1,
+    "explanation": "Semantic search พื้นฐานจับความหมายระดับผิวเผิน เช่น 'What was revenue last quarter?' จะดึง chunk ที่พูดถึง 'revenue strategy' (คล้ายเชิงความหมาย) แทนที่จะเป็น chunk ที่เขียนว่า '$47.2M in Q3 2025' (ซึ่งใช้คำว่า 'earnings')",
+    "stage": "pre"
+  },
+  {
+    "question": "Hybrid search ใน RAG คืออะไร",
+    "options": [
+      "การรวม BM25 keyword matching เข้ากับ vector search เพื่อจับทั้งคำที่ตรงตัวและความหมาย",
+      "การใช้ CPU และ GPU ร่วมกันในการค้นหา โดยแบ่ง index ไปไว้ในหน่วยความจำของอุปกรณ์ทั้งสอง",
+      "ค้นหาข้ามหลาย vector database แล้วรวมผลลัพธ์ตาม timestamp",
+      "ใช้ LLM สองตัวตอบ query แล้วเลือกคำตอบที่ละเอียดกว่า"
+    ],
+    "correct": 0,
+    "explanation": "BM25 จับคำที่ตรงกันทุกตัวอักษร (เช่น '$47.2M' หรือ 'Q3') ส่วน semantic search จับความหมายที่ใกล้เคียง การรวมทั้งสองเข้ากับ reranker จะได้ประโยชน์ทั้งสองอย่าง คือความแม่นยำกับคำเฉพาะเจาะจง และการค้นคืนความหมายที่หลากหลาย",
+    "stage": "pre"
+  },
+  {
+    "question": "Cross-encoder reranker ทำหน้าที่อะไรใน advanced RAG pipeline",
+    "options": [
+      "เข้ารหัสเอกสารเป็น dense vector ล่วงหน้า เพื่อให้การค้นหาความคล้ายคลึงทำงานได้ตอน query",
+      "สร้างคำตอบสุดท้ายจากข้อความที่ดึงมา พร้อมอ้างอิง passage ที่ใช้สำหรับแต่ละข้อความ",
+      "ให้คะแนน (query, document) เป็นคู่ได้แม่นยำกว่าความคล้ายของ embedding แล้วจัดลำดับผลลัพธ์ใหม่",
+      "แบ่งเอกสารเป็น chunk ที่มีขนาด token คงที่ก่อนนำไป embed และ index"
+    ],
+    "correct": 2,
+    "explanation": "Bi-encoder (ที่ใช้ในการค้นคืนเบื้องต้น) เร็วแต่เป็นค่าประมาณ ส่วน cross-encoder ประมวลผลคู่ query-document ทั้งคู่พร้อมกันด้วย cross-attention ทำให้ได้คะแนนความเกี่ยวข้องที่แม่นยำกว่ามากสำหรับการจัดอันดับผู้สมัครชั้นต้นใหม่",
+    "stage": "post"
+  },
+  {
+    "question": "เทคนิค query transformation แบบ HyDE (Hypothetical Document Embedding) คืออะไร",
+    "options": [
+      "เข้ารหัส query เพื่อความเป็นส่วนตัวก่อนส่งไปยัง vector database ผ่านเครือข่าย",
+      "ซ่อน query เดิมจากโมเดลที่สร้างคำตอบ เพื่อไม่ให้การค้นคืนไปมีอิทธิพลต่อคำตอบสุดท้าย",
+      "ขยายคำย่อและตัวย่อใน query ด้วย glossary ก่อนนำไป embed",
+      "ให้ LLM เขียนคำตอบสมมติขึ้นมา แล้วใช้คำตอบนั้น embed เป็น query แทนคำถามเดิม"
+    ],
+    "correct": 3,
+    "explanation": "Query เดิม 'What was Q3 revenue?' อาจ embed ไม่ใกล้กับ chunk ที่มีคำตอบ HyDE ให้ LLM สร้างคำตอบสมมติ (เช่น 'Q3 revenue was approximately...') แล้วใช้เป็น search query ซึ่งจะ embed ได้ใกล้กับ chunk ที่มีคำตอบจริงมากกว่า",
+    "stage": "post"
+  },
+  {
+    "question": "ทำไม parent-child chunking จึงทำให้ RAG ดีกว่า flat chunking",
+    "options": [
+      "จัดทำ index เร็วกว่า เพราะ parent chunk ถูกข้ามตอนสร้าง embedding",
+      "chunk ลูกที่เล็กให้การค้นคืนที่แม่นยำ ส่วน parent chunk ที่ใหญ่กว่าจะถูกส่งกลับมาเป็นบริบท",
+      "ลดจำนวน chunk ทำให้ vector index ใช้พื้นที่จัดเก็บน้อยลงมาก",
+      "ไม่ต้องใช้ embedding เลย เพราะจับคู่ parent กับ child ด้วย keyword ที่ใช้ร่วมกัน"
+    ],
+    "correct": 1,
+    "explanation": "Chunk เล็ก (200 token) embed ได้แม่นยำแต่ขาดบริบท ส่วน chunk ใหญ่ (2000 token) มีบริบทแต่ embed ได้ไม่แม่นยำ Parent-child ใช้ chunk เล็กเพื่อความแม่นยำในการค้นหา และส่ง parent chunk กลับไปเป็นบริบทสำหรับการสร้างคำตอบ",
+    "stage": "post"
+  }
+]

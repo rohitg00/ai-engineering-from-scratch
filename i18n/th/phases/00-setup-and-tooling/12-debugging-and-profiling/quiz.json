@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การ debug โค้ด AI/ML แตกต่างจากการ debug เว็บแอปทั่วไปในจุดไหนบ้าง",
+      "options": [
+        "โค้ด AI ต้องใช้ GPU ทุกครั้งเพื่อ debug",
+        "เครื่องมือพื้นฐานอย่าง print statement ใช้กับโค้ด AI ไม่ได้",
+        "บั๊กใน AI มักทำงานโดยไม่แจ้งเตือนและให้ผลลัพธ์ที่ผิด",
+        "โค้ด AI เขียนด้วยภาษาที่ debugger ไม่รองรับ"
+      ],
+      "correct": 2,
+      "explanation": "บั๊ก AI ที่ร้ายแรงที่สุดให้ผลลัพธ์ที่ดูถูกต้อง loop การเทรนที่ตั้งค่าผิดอาจรันนานหลายชั่วโมงโดยไม่มี error ขณะที่โมเดลไม่ได้เรียนรู้อะไรที่มีประโยชน์ ต่างจากเว็บแอปที่จะ crash พร้อม stack trace"
+    },
+    {
+      "stage": "pre",
+      "question": "Profiler วัดอะไร",
+      "options": [
+        "เวลาและหน่วยความจำที่แต่ละส่วนของโค้ดใช้",
+        "มีบั๊กอยู่กี่จุดในแต่ละโมดูลของ codebase",
+        "unit test ครอบคลุมบรรทัดโค้ดใดบ้าง",
+        "แต่ละฟังก์ชันคืนค่าที่ถูกต้องหรือไม่"
+      ],
+      "correct": 0,
+      "explanation": "Profiler วัดการใช้ทรัพยากร ได้แก่ เวลาที่ใช้ในการรันของแต่ละฟังก์ชัน การจัดสรรหน่วยความจำ และการใช้งาน GPU ช่วยให้คุณหา bottleneck และปรับแต่งประสิทธิภาพได้"
+    },
+    {
+      "stage": "post",
+      "question": "โมเดลของคุณได้ accuracy 99% บน test set ควรสงสัยบั๊กที่เฉพาะกับ AI ข้อใดก่อน",
+      "options": [
+        "batch size ใหญ่เกินไปสำหรับ dataset",
+        "มี data leakage ระหว่าง training set และ test set",
+        "learning rate สูงเกินไปสำหรับ optimizer",
+        "โมเดลมี parameter มากเกินไปสำหรับข้อมูล"
+      ],
+      "correct": 1,
+      "explanation": "accuracy ที่สูงผิดปกติมักบ่งชี้ถึง data leakage ซึ่งคือการที่ข้อมูล training และ test ทับซ้อนกัน หรือมี feature ที่มีค่าของ target label อยู่ ควรตรวจสอบการทับซ้อนระหว่าง train กับ test เสมอ"
+    },
+    {
+      "stage": "post",
+      "question": "ผลการวิเคราะห์เวลาของ training loop ที่พบบ่อยที่สุดคืออะไร",
+      "options": [
+        "การจัดสรรหน่วยความจำ GPU เป็น bottleneck หลักในทุก step",
+        "backward pass ใช้เวลาประมาณ 90% ของแต่ละ step",
+        "การโหลดข้อมูลใช้เวลานานกว่า forward และ backward รวมกัน",
+        "การเขียน log และ checkpoint ใช้เวลาส่วนใหญ่"
+      ],
+      "correct": 2,
+      "explanation": "การโหลดข้อมูลมักใช้เวลามากกว่า 60% ของเวลาการเทรนเมื่อ num_workers=0 ใน DataLoader วิธีแก้คือกำหนด num_workers > 0 เพื่อโหลดข้อมูลขนานไปกับการคำนวณบน GPU"
+    },
+    {
+      "stage": "post",
+      "question": "loss ของคุณเป็น NaN ที่ step 500 วิธีใดจะช่วยหา root cause ได้",
+      "options": [
+        "รัน detect_nan บน gradient และใส่ breakpoint() ตรงจุดที่ล้มเหลว",
+        "เริ่มการเทรนใหม่ตั้งแต่ต้นด้วย random seed อื่น",
+        "เพิ่ม batch size เพื่อลดความผันผวนของ gradient ที่มี noise",
+        "เปลี่ยน optimizer จาก Adam เป็น SGD เพื่อลดขนาดการอัปเดต"
+      ],
+      "correct": 0,
+      "explanation": "ขั้นแรกให้ระบุว่า NaN เกิดขึ้นที่ใด โดยตรวจสอบ gradient ของแต่ละ parameter เมื่อตั้ง conditional breakpoint ที่ step ที่เกิด NaN คุณจะตรวจสอบค่าของ tensor แบบโต้ตอบได้ สาเหตุที่พบบ่อยคือ learning rate สูงเกินไป log(0) หรือการหารด้วยศูนย์"
+    }
+  ]
+}

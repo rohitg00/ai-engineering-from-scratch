@@ -1,0 +1,90 @@
+{
+  "lesson": "08-memory-blocks-sleep-time-compute",
+  "title": "บล็อกหน่วยความจำและการคำนวณช่วงสลีป",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ระดับหน่วยความจำทั้งสามของ Letta คืออะไร",
+      "options": [
+        "RAM, swap, disk",
+        "Cache, KV, archival",
+        "Core, recall, archival",
+        "Working, episodic, semantic"
+      ],
+      "correct": 2,
+      "explanation": "Letta ใช้ระดับ core (มองเห็นตลอดเวลา), recall (ประวัติการสนทนา) และ archival (ภายนอก)"
+    },
+    {
+      "stage": "pre",
+      "question": "การคำนวณช่วงสลีปมุ่งแก้ปัญหาการผลิตใด",
+      "options": [
+        "Tail latency จากการรวมหน่วยความจำบนเส้นทางหลักที่ผู้ใช้รอ",
+        "ความแม่นยำต่ำในโจทย์คณิตศาสตร์ที่ต้องใช้การให้เหตุผลยาวหลายขั้น",
+        "การแยก JSON ช้าเมื่อบล็อกหน่วยความจำมีขนาดใหญ่มาก",
+        "ต้นทุนการ embed ทุกข้อความใหม่ด้วยโมเดลแบบ hosted"
+      ],
+      "correct": 0,
+      "explanation": "Sleep-time ย้ายงาน prune/summarize/reconcile ออกจากเส้นทางที่ผู้ใช้เห็น ทำให้การตอบกลับหลักยังคงเร็ว"
+    },
+    {
+      "stage": "check",
+      "question": "คุณสมบัติใดไม่ใช่ฟิลด์ของบล็อกหน่วยความจำใน Letta",
+      "options": [
+        "limit",
+        "embedding_model_version",
+        "label",
+        "value"
+      ],
+      "correct": 1,
+      "explanation": "บล็อกมี id, label, value, limit, description ส่วนเวอร์ชันของโมเดล embedding ไม่ได้เป็นส่วนหนึ่งของ schema ของบล็อก"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด sleep-time agent จึงรันโมเดลที่แรงกว่า primary ได้",
+      "options": [
+        "งานหน่วยความจำใช้โทเคนน้อยกว่าครึ่งหนึ่ง ทำให้โมเดลที่ใหญ่กว่าคุ้มค่าด้านต้นทุน",
+        "ได้รับ API key แยกที่มีระดับ rate limit สูงกว่า",
+        "อยู่นอกเส้นทางหลัก จึงไม่ถูกจำกัดด้วยเรื่องความหน่วง",
+        "ได้รับยกเว้นจาก rate limit ที่จำกัด primary agent"
+      ],
+      "correct": 2,
+      "explanation": "เพราะ sleep-time agent ไม่บล็อกการตอบของผู้ใช้ จึงช้าลงและแพงขึ้นได้"
+    },
+    {
+      "stage": "check",
+      "question": "Human และ Persona blocks ถูกสรุปเป็นรูปแบบใด",
+      "options": [
+        "บล็อกชนิดที่ผู้ใช้กำหนดเองได้ แก้ไขได้ (Task, Project, Safety, ...)",
+        "ช่องทาง JSON-RPC ที่เชื่อม agent เข้ากับเครื่องมือภายนอก",
+        "OS processes ที่แต่ละตัวถือ agent หนึ่งตัวและหน่วยความจำส่วนตัว",
+        "Vector embeddings ที่ทำดัชนีให้ทุกเทิร์นของการสนทนาที่เก็บไว้"
+      ],
+      "correct": 0,
+      "explanation": "Letta สรุป MemGPT blocks ทั้งสองเป็นบล็อกที่ผู้ใช้กำหนดได้ตามใจ โดยมี id, label, value, limit, description"
+    },
+    {
+      "stage": "post",
+      "question": "Silent drift ในรูปแบบนี้คืออะไร",
+      "options": [
+        "การอัปเกรดโมเดล embedding ที่เปลี่ยนการเรียกคืนโน้ตไปโดยไม่รู้ตัว ควรปักเวอร์ชันโมเดลไว้",
+        "Rate-limit jitter ที่ทำให้ sleep-time agent พลาดการรัน ควรเพิ่ม exponential retries",
+        "Primary agent ไม่เห็นการเขียนใหม่ของ sleep-time ในบล็อก แก้ด้วยการกำกับเวอร์ชันและ diff",
+        "การเขียนดิสก์ช้าที่หน่วงการอัปเดตหน่วยความจำแต่ละครั้งเป็นวินาที ควรเปลี่ยนไปใช้storage ที่เร็วกว่า"
+      ],
+      "correct": 2,
+      "explanation": "การกำกับเวอร์ชันของบล็อกและแสดง diff ใน trace ทำให้การเขียนใหม่ของ sleep-time มองเห็นได้สำหรับ primary loop"
+    },
+    {
+      "stage": "post",
+      "question": "อะไรมาแทนโทเคน `Thought:` แบบ inline และรูปแบบ send_message/heartbeat ใน Letta V1",
+      "options": [
+        "Native reasoning ที่ส่งออกผ่านช่องทางแยกและถูกส่งต่อข้ามเทิร์น",
+        "LLM ตัวที่สองที่ทำหน้าที่เขียนความคิดให้โมเดลหลัก",
+        "System prompt ที่ใหญ่ขึ้นซึ่งสั่งให้โมเดลคิดก่อน",
+        "ความคิดที่ผู้ใช้พิมพ์เองแทรกก่อนการตอบของโมเดลแต่ละครั้ง"
+      ],
+      "correct": 0,
+      "explanation": "Letta V1 (letta_v1_agent) ใช้ native reasoning ระดับผู้ให้บริการ ไม่ใช่ความคิดที่ถูกกำหนดผ่าน prompt"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "lesson": "09-sequence-to-sequence",
+  "title": "หัวข้อ: Sequence-to-Sequence Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "คำถาม: บทบาทของ encoder ในโมเดล seq2seq แบบปี 2014 คืออะไร",
+      "options": [
+        "สร้าง target token ทีละขั้นจากต้นทาง",
+        "ทำ beam search บนคำแปลผู้สมัครในฝั่ง target",
+        "คำนวณน้ำหนัก attention บนผลลัพธ์ก่อนหน้าของ decoder",
+        "อ่านต้นทางและสร้าง context vector ขนาดคงที่"
+      ],
+      "correct": 3,
+      "explanation": "RNN ของ encoder บีบต้นทางให้เป็น hidden state สุดท้าย ซึ่ง decoder ใช้ต่อ"
+    },
+    {
+      "stage": "pre",
+      "question": "teacher forcing ระหว่างการเทรน seq2seq คืออะไร",
+      "options": [
+        "ให้ผู้ตรวจที่เป็นมนุษย์ติดป้ายกำกับทุกขั้นของ decoder",
+        "เพิ่ม teacher network ตอน inference เพื่อนำทาง decoder",
+        "เพิ่ม batch size เป็นสองเท่าทุก epoch เมื่อ loss ลดลง",
+        "ป้อน token ก่อนหน้าจริง (ground truth) เป็น input ของ decoder"
+      ],
+      "correct": 3,
+      "explanation": "teacher forcing ช่วยให้การเทรนเสถียรโดยใช้ token ก่อนหน้าที่เป็นของจริง หากไม่ใช้ ความผิดพลาดช่วงแรกจะลุกลามไปเรื่อย ๆ"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมความแม่นยำของ seq2seq แบบ context vector คงที่จึงลดลงเมื่อ input ยาวขึ้น",
+      "options": [
+        "token ของ padding สะสมใน encoder state จนกลบเนื้อหา",
+        "คำศัพท์มีจำนวนมากเกินไปสำหรับชั้น softmax ของผลลัพธ์",
+        "ต้นทางทั้งหมดต้องพอดีกับ state ขนาดคงที่เพียงตัวเดียว ทำให้สูญเสียรายละเอียด",
+        "cross-entropy จะ diverge เมื่อลำดับ target ยาวเกินห้าสิบ token"
+      ],
+      "correct": 2,
+      "explanation": "คอขวดของ context vector คงที่ทำให้ input ยาวไม่สามารถสรุปได้โดยไม่สูญเสียข้อมูล"
+    },
+    {
+      "stage": "check",
+      "question": "exposure bias คืออะไร",
+      "options": [
+        "อคติ (bias) ใน embedding ของ encoder ที่สืบทอดมาจากข้อความที่ใช้ pretrain",
+        "อคติต่อคลาสที่พบบ่อย ซึ่งเกิดจากความไม่สมดุลใน vocabulary ของ target",
+        "ช่องว่างระหว่างการเทรนที่ใช้ token จริง กับ inference ที่ใช้ token ที่โมเดลสร้างเอง",
+        "ความไม่เห็นตรงกันของผู้ประเมินว่าควรเก็บคำแปลอ้างอิงฉบับใด"
+      ],
+      "correct": 2,
+      "explanation": "โมเดลไม่เคยฝึกการกู้คืนจากความผิดพลาดของตัวเองระหว่างการเทรน ดังนั้นความผิดพลาดจึงลุกลามตอน inference"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม beam search จึงมักให้ผลดีกว่า greedy decoding ในงาน generation",
+      "options": [
+        "beam search เร็วกว่าเพราะขยายผู้สมัครน้อยลงในแต่ละขั้น",
+        "beam search ลด training loss โดยทำให้ label เป็นค่าเรียบ",
+        "beam search หลีกเลี่ยง exposure bias โดยการสุ่มจาก label จริง",
+        "เก็บลำดับบางส่วนที่ดีที่สุด k ลำดับไว้ แทนที่จะตัดสินใจเร็วเกินไป"
+      ],
+      "correct": 3,
+      "explanation": "greedy ตัดสินใจทีละขั้น ส่วน beam search สำรวจหลายสมมติฐานแล้วเลือกลำดับสมบูรณ์ที่ดีที่สุด"
+    },
+    {
+      "stage": "post",
+      "question": "สถาปัตยกรรมตระกูลใดเข้ามาแทน RNN seq2seq สำหรับงาน generation ทั่วไป",
+      "options": [
+        "Naive Bayes classifier บนฟีเจอร์การนับ n-gram",
+        "Graph neural network บน dependency tree และ parse graph",
+        "1D CNN",
+        "Transformer encoder-decoder (BART, T5, mBART, NLLB)"
+      ],
+      "correct": 3,
+      "explanation": "Transformer encoder-decoder เลิกใช้ recurrence และปัจจุบันครองงาน generation"
+    },
+    {
+      "stage": "post",
+      "question": "scheduled sampling ทำอะไร",
+      "options": [
+        "เพิ่ม noise สุ่มให้ embedding ตามตารางที่ลดลงเรื่อย ๆ",
+        "ลดอัตราส่วน teacher forcing ลงทีละน้อยระหว่างการเทรน",
+        "จัดลำดับ training set ใหม่จากง่ายไปยาก ตามจำนวน epoch",
+        "กำหนดตาราง learning rate decay เมื่อ sampling loss คงที่"
+      ],
+      "correct": 1,
+      "explanation": "scheduled sampling ค่อย ๆ ผสม prediction ของโมเดลเข้าไป เพื่อลดช่องว่างระหว่างการเทรนกับ inference"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม greedy decoding เพียงอย่างเดียวจึงมักล้มเหลวกับ generation ที่ผู้ใช้เห็น",
+      "options": [
+        "มันอาจวนซ้ำ และไม่สามารถย้อนกลับจาก token ที่ดีที่สุดเฉพาะหน้าซึ่งเลือกไม่ดีได้",
+        "มันไม่สามารถใช้ embedding ของ token ที่สร้างไปแล้วได้",
+        "มันเลือก <EOS> ก่อนเสมอเมื่อลำดับยาวเกินจะจบ",
+        "มันต้องใช้หน่วยความจำมากกว่า beam search เพื่อเก็บผู้สมัคร"
+      ],
+      "correct": 0,
+      "explanation": "การตัดสินใจรายขั้นที่ย้อนกลับไม่ได้ของ greedy decoding ทำให้เกิดการวนซ้ำและการซ้ำ หากไม่มี beam search หรือ sampling"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/40-dpo-from-scratch",
+  "title": "Direct Preference Optimization จากศูนย์",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ก่อนอ่าน: ภายใต้แบบจำลองความชอบของ Bradley-Terry ความน่าจะเป็นที่มนุษย์จะชอบ completion y_w มากกว่า y_l เมื่อกำหนด prompt x คือ sigmoid(r(x, y_w) - r(x, y_l)) นัยของสิ่งนี้คืออะไร?",
+      "options": [
+        "เฉพาะผลต่างของ reward เท่านั้นที่สำคัญ สิ่งใดก็ตามที่บวกเข้าไปทั้งสอง reward จะตัดกันหมด",
+        "ต้องฟิต r ก่อนฝึก policy เป็นขั้นตอนแยกต่างหากก่อนหน้า",
+        "Bradley-Terry ต้องการค่าคงที่การทำให้เป็นมาตรฐาน Z(x) ที่ไม่เป็นศูนย์",
+        "Sigmoid ใช้ร่วมกับการประมาณค่าด้วย maximum likelihood ของ reward ไม่ได้"
+      ],
+      "correct": 0,
+      "explanation": "ความชอบของ Bradley-Terry ขึ้นอยู่กับผลต่างของ reward เท่านั้น สิ่งที่ทั้งสอง completion มีร่วมกันจะตัดกันไป นี่คือเหตุผลเชิงโครงสร้างที่ DPO หลีกเลี่ยง reward model แบบชัดเจนได้: เทอมที่ขึ้นกับ prompt อย่างเดียวในสูตร policy ที่เหมาะสมจะตัดกันไป"
+    },
+    {
+      "stage": "check",
+      "question": "ค่า DPO loss สำหรับ triple เดียวคือ -log sigmoid( beta * ( (logp_w_pol - logp_w_ref) - (logp_l_pol - logp_l_ref) ) ) ถ้า logp_w_pol = logp_w_ref และ logp_l_pol = logp_l_ref ค่า loss จะเท่ากับเท่าใด?",
+      "options": [
+        "beta",
+        "-1.",
+        "log(2)",
+        "0."
+      ],
+      "correct": 2,
+      "explanation": "ผลต่างทั้งสองเป็นศูนย์ อาร์กิวเมนต์ของ sigmoid จึงเป็นศูนย์ ค่า sigmoid เท่ากับ 0.5 และ -log(0.5) = log(2) นี่คือค่า loss เมื่อ policy ยังไม่ขยับจาก reference เลย"
+    },
+    {
+      "stage": "check",
+      "question": "ระหว่างการฝึก DPO log-probability ของ chosen ภายใต้โมเดล reference เปลี่ยนไปในแต่ละ epoch เพราะ policy เบี่ยงเบนจากมัน จริงหรือเท็จ?",
+      "options": [
+        "จริงเฉพาะเมื่อ beta ไม่เป็นศูนย์และ policy เคลื่อนออกไปไกลพอ",
+        "เท็จ เว้นแต่จะปิด gradient ด้วย no_grad อย่างชัดเจน",
+        "จริง: reference เคลื่อนไปตามการอัปเดตของ policy จึงต้องรีเฟรช",
+        "เท็จ: reference ถูกตรึงไว้ จึงคำนวณ log-probability ของมันเพียงครั้งเดียว"
+      ],
+      "correct": 3,
+      "explanation": "reference ถูกตรึงไว้ตลอดการรัน DPO พารามิเตอร์ของมันไม่เคยอัปเดต การ implement จะบันทึก snapshot ของ log-probability ของ reference ครั้งเดียว หรือครอบการ forward pass ของ reference ด้วย no_grad พร้อมตั้ง requires_grad=False ให้พารามิเตอร์ของมัน"
+    },
+    {
+      "stage": "check",
+      "question": "เมื่อหาอนุพันธ์ของ L_DPO เทียบกับ logp_w_pol (log-probability ของ completion ที่ chosen ภายใต้ policy) เครื่องหมายคือ?",
+      "options": [
+        "เป็นบวก (loss เพิ่มขึ้นเมื่อ log-probability ของ chosen เพิ่มขึ้น)",
+        "เป็นศูนย์ (loss ไม่ขึ้นกับ log-probability ของ policy)",
+        "ไม่แน่นอน (ขึ้นกับ reference)",
+        "เป็นลบ (loss ลดลงเมื่อ log-probability ของ chosen เพิ่มขึ้น)"
+      ],
+      "correct": 3,
+      "explanation": "อนุพันธ์คือ -beta * (1 - sigmoid(z)) ซึ่งไม่เป็นบวก การเพิ่ม log-probability ของ chosen ทำให้ loss ลดลง ซึ่งคือสัญญาณการฝึกที่เราต้องการพอดี"
+    },
+    {
+      "stage": "post",
+      "question": "บน fixture ของคุณ DPO loss ลดลง แต่ policy เริ่มชอบ completion ที่สั้นกว่าในทุกกรณี แม้ในกรณีที่สั้นกว่าแย่กว่า สาเหตุที่น่าจะเป็นที่สุดคืออะไร?",
+      "options": [
+        "Length bias: ลำดับที่ยาวกว่ารวม log-probability ที่เป็นลบมากกว่า ความยาวจึงถูกลงโทษ",
+        "Optimizer ใช้ learning rate ผิดสำหรับ policy head จึงเบี่ยงเบนไป",
+        "Reference ไม่ได้ถูกตรึงอย่างถูกต้อง ทำให้ log-probability ของมันเคลื่อนไปตาม policy",
+        "beta ต่ำเกินไป ทำให้ policy เคลื่อนออกไปไกลจากโมเดล reference"
+      ],
+      "correct": 0,
+      "explanation": "ผลรวมของ log-probability มีอคติต่อลำดับที่สั้นกว่า เพราะทุกโทเคนที่เพิ่มเข้ามาจะเพิ่มเทอม log-probability ที่เป็นลบ วิธีแก้มาตรฐานคือทำ normalise log-probability ด้วยความยาว completion ทั้งตอนฝึกและตอนประเมินผล"
+    },
+    {
+      "stage": "post",
+      "question": "คุณต้องการแทนที่ sigmoid + log loss ด้วยตัวแปร IPO คือ (z - 1)^2 ผลเชิงปฏิบัติต่อพลวัตการฝึกคืออะไร?",
+      "options": [
+        "ไม่ต้องใช้โมเดล reference เลย ซึ่งช่วยลดหน่วยความจำลงครึ่งหนึ่ง",
+        "ไม่อิ่มตัวเหมือน sigmoid loss จึงทนต่อ label ที่มีสัญญาณรบกวน",
+        "ไม่ต้องใช้พารามิเตอร์ beta เพราะ margin เป้าหมายถูกตรึงไว้ที่หนึ่ง",
+        "เทียบเท่ากันทางคณิตศาสตร์ในทุกจุด ต่างกันเพียงชื่อเรียก"
+      ],
+      "correct": 1,
+      "explanation": "squared loss ของ IPO ไม่อิ่มตัวเหมือนที่ sigmoid อิ่มตัว ซึ่งช่วยเมื่อ preference label มีสัญญาณรบกวนหรือเมื่อบาง triple ถูกติด label ผิด จากผลการทดลอง มันช่วยลด over-optimization บน dataset ความชอบขนาดเล็กได้"
+    }
+  ]
+}

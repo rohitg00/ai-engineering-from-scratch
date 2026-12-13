@@ -1,0 +1,78 @@
+{
+  "lesson": "18-vllm-production-stack-lmcache",
+  "title": "แนวทางการให้บริการระดับ production — KV offloading และ cache-aware routing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "LMCache ออกแบบมาเพื่อแก้ปัญหาหลักอะไรในการ deploy vLLM?",
+      "options": [
+        "การแย่งล็อก GIL ของ tokenizer ที่ทำให้การรับ request ช้าลงภายใต้ concurrency สูง",
+        "กฎ network egress filtering ที่บล็อกการเรียกออกจาก engine pod",
+        "ความล่าช้าจาก cold-start ในการดึง image เมื่อ engine pod ใหม่ถูกจัดลงบน GPU node ที่ยังไม่เคยใช้งาน",
+        "แรงกดดันของ KV cache ใน HBM ที่ทำให้เกิด preemption และการ re-prefill prefix เดิมซ้ำ"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "vLLM API ตัวไหนที่แนะนำ KV cache backend แบบ pluggable?",
+      "options": [
+        "Flag สำหรับ prefix caching",
+        "Connector API ใน vLLM v0.9.0",
+        "PagedAttention v2",
+        "ChunkedPrefill API"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "release vLLM 0.11.0 (มกราคม 2026) เพิ่มอะไรให้กับ KV offload path?",
+      "options": [
+        "การยกเลิกการรองรับ LMCache เพื่อหันไปใช้ offload connector แบบ native",
+        "การบังคับใช้ FP8 KV cache",
+        "เส้นทาง offload แบบ asynchronous เพื่อให้ engine ไม่ต้องรอการ offload",
+        "การ offload แบบ synchronous เท่านั้นที่บล็อก engine loop ทุกครั้งที่มีการถ่ายโอนข้อมูล"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ควรเลือก LMCache แทน native CPU offload เมื่อใด?",
+      "options": [
+        "เมื่อรันบน CPU โดยไม่มีหน่วยความจำของ accelerator เหลือให้ offload ออกไป",
+        "เมื่อ engine หนึ่งมีแรงกดดันที่ HBM และไม่มีการแชร์ prefix ระหว่าง tenant หรือ LoRA variant",
+        "เมื่อหลาย engine แชร์ prefix ข้าม tenant, LoRA variant หรือ RAG context",
+        "เมื่อต้องการปิด KV caching ทั้งหมดเพื่อลดการใช้ HBM"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ประโยชน์ของ LMCache จะเป็นอย่างไรเมื่อ KV footprint ต่ำกว่า HBM มาก?",
+      "options": [
+        "engine จะ crash เมื่อ KV footprint อยู่ต่ำกว่างบ HBM",
+        "การตั้งค่าให้ผลเท่ากับ baseline โดยมี overhead ประมาณ 3-5% และไม่ได้ประโยชน์จริง",
+        "ยังคงเพิ่ม throughput เป็นสองเท่าได้ โดยนำ prefix ที่เก็บอยู่ใน CPU memory กลับมาใช้ซ้ำ",
+        "LMCache ปิดตัวเองโดยอัตโนมัติและคืน CPU buffer เมื่อเริ่มทำงาน"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด LMCache จึงทำงานร่วมกับ disaggregated serving ได้ (Phase 17 · 17)?",
+      "options": [
+        "KV ที่ถูกถ่ายโอนมาจะถูกเก็บใน LMCache ทำให้ query ถัดไปข้ามขั้นตอน prefill ได้ และ router จับคู่ cache ที่แชร์กันได้",
+        "ใช้ร่วมกันไม่ได้ เพราะใน vLLM LMCache และ disaggregated serving ไม่สามารถทำงานพร้อมกันได้",
+        "เพราะ LMCache ทำหน้าที่เป็น transport แทน NIXL ในการย้าย KV ระหว่าง prefill pool และ decode pool",
+        "เพราะ LMCache รันบน GPU เดียวกับ engine และใช้ HBM allocation ร่วมกันโดยตรง"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

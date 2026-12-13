@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม SimCLR ต้องใช้ batch size 512-8192 ในขณะที่การ train แบบ supervised บน ImageNet ใช้ batch 256 ได้",
+      "options": [
+        "batch คือกลุ่มของ negative และ batch ขนาดเล็กทำให้ InfoNCE loss ขาด negative ที่เพียงพอ",
+        "Batch norm ต้องการ batch ขนาดใหญ่ เพราะ running statistics จะคลาดเคลื่อนเมื่อมีตัวอย่างน้อยกว่า 512",
+        "Contrastive loss หารด้วย batch size",
+        "SimCLR ช้ากว่าต่อ epoch จึงใช้ batch ขนาดใหญ่เพื่อชดเชยเวลาที่เสียไป"
+      ],
+      "correct": 0,
+      "explanation": "InfoNCE loss จัดอันดับคู่ positive เทียบกับทุกตัวอย่างอื่นใน batch โดย batch ขนาด 32 ให้ negative 30 ตัวต่อ positive หนึ่งคู่ ส่วน batch ขนาด 1024 ให้ negative 2046 ตัว จำนวน negative ที่มากขึ้นทำให้สัญญาณ contrastive คมชัดขึ้น MoCo แนะนำ momentum queue ที่เก็บ feature จากอดีต ทำให้จำนวน negative ขยายเกินขนาด batch ได้ นี่คือเทคนิคมาตรฐานเมื่อหน่วยความจำ GPU จำกัดขนาด batch"
+    },
+    {
+      "stage": "pre",
+      "question": "อะไรป้องกันไม่ให้ DINO collapse ไปเป็น output ค่าคงที่",
+      "options": [
+        "การ centring ผลลัพธ์ของ teacher และทำให้คมด้วย temperature ต่ำ",
+        "momentum schedule ที่ทำให้ teacher อยู่ห่างจาก student",
+        "การ augmentation ที่รุนแรงเพียงอย่างเดียว เพราะ view ที่หลากหลายบังคับให้ output ต่างกัน",
+        "batch size ขนาดใหญ่ที่ให้คู่ negative เพียงพอในทุก step"
+      ],
+      "correct": 0,
+      "explanation": "DINO ไม่ใช้ negative แบบชัดเจน หากไม่มีการ centring มิติของ output มิติหนึ่งจะครอบงำ และ student จะเรียนรู้ที่จะทำนายค่านั้นเสมอ หากไม่มีการทำให้คม (temperature ของ teacher ต่ำ) output ของ teacher จะใกล้เคียงการกระจายสม่ำเสมอ และ student จะเรียนรู้ที่จะจับคู่กับการกระจายสม่ำเสมอ ซึ่งก็คือ collapse เช่นกัน ทั้งสองอย่างร่วมกันทำให้ output มีความหลากหลายในแต่ละมิติและมีจุดเด่นชัดในแต่ละตัวอย่าง"
+    },
+    {
+      "stage": "post",
+      "question": "MAE ปิดบัง patch 75% ส่วน BERT ปิดบัง token 15% ทำไมจึงต่างกัน",
+      "options": [
+        "75% เป็นค่าตามอำเภอใจ",
+        "BERT ต้องใช้ 15% ตามการออกแบบ",
+        "patch ที่อยู่ติดกันมีความสัมพันธ์กัน การปิดบัง 15% จึงง่ายเกินไป แต่ 75% บังคับให้โมเดลเรียนรู้ global feature",
+        "token ของข้อความมีขนาดใหญ่กว่า patch ของภาพ การซ่อนมากกว่านี้จะเกินหน่วยความจำ"
+      ],
+      "correct": 2,
+      "explanation": "อัตราการปิดบังควรสอดคล้องกับความหนาแน่นของข้อมูลในแต่ละ modality ข้อความ: 15% เพียงพอ เพราะแต่ละ token มีความเป็นไปได้ในการเติมเต็มหลายแบบ ภาพ: พิกเซลข้างเคียงแทบกำหนกันและกันได้ อัตราการปิดบังต่ำจึงแก้ได้โดยไม่ต้องเรียนรู้ representation ที่แท้จริง ค่า 75% ของ MAE ถูกปรับให้บังคับให้โมเดลเข้าใจความหมาย"
+    },
+    {
+      "stage": "post",
+      "question": "หลังจาก self-supervised pretraining การประเมินแบบ 'linear probe' จะ train เฉพาะส่วนใด",
+      "options": [
+        "MLP classifier เต็มรูปแบบที่ต่อบน encoder ในขณะที่ backbone ถูก freeze",
+        "encoder ทั้งหมดพร้อม linear head ใหม่ โดยใช้ learning rate ต่ำ",
+        "positional embedding และ class token ในขณะที่น้ำหนักอื่นของ encoder ถูก freeze",
+        "linear classifier ตัวเดียวบน feature ของ encoder ที่ถูก freeze ซึ่งแยกคุณภาพของ feature ออกมาได้โดยตรง"
+      ],
+      "correct": 3,
+      "explanation": "Linear probe จะ freeze encoder และ fit Linear(features -> num_classes) บน downstream dataset ที่มี label ค่าความแม่นยำเป็นตัวชี้วัดโดยตรงของ linear separability ของ feature space ซึ่งเป็น proxy ของคุณภาพ feature การ fine-tune backbone ทั้งหมดเพิ่มความสามารถแบบไม่เชิงเส้น และมักเพิ่มความแม่นยำได้ไม่กี่จุด แต่ก็ปนเอาผลของการ optimisation เข้ามาด้วย งาน SSL มักรายงานตัวเลขทั้งสองแบบ"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม MAE จึงใช้สถาปัตยกรรม encoder-decoder แบบ asymmetric (encoder ขนาดใหญ่ที่เห็นเฉพาะ patch ที่มองเห็น 25% และ decoder ขนาดเล็กที่เห็น token ทั้งหมด)",
+      "options": [
+        "decoder ต้องมี backbone ขนาดใหญ่ของตัวเอง เพื่อให้ pretrain บนข้อมูลแยกต่างหากได้",
+        "ข้อจำกัดด้านหน่วยความจำ เพราะ decoder ขนาดใหญ่ไม่สามารถใส่ token ทั้งหมดในหน่วย GPU เดียวได้",
+        "mask token รบกวน self-attention โดยทำให้ softmax ท่วมด้วยเวกเตอร์ศูนย์",
+        "encoder ข้าม mask token ไป ต้นทุนของมันจึงขึ้นอยู่กับ patch ที่มองเห็น 25% เท่านั้น"
+      ],
+      "correct": 3,
+      "explanation": "ประโยชน์ด้านประสิทธิภาพหลักของ MAE คือ encoder ที่มีต้นทุนสูงจะเห็นเฉพาะ patch ที่มองเห็นได้ ซึ่งคิดเป็น 25% ของอินพุต mask token ปรากฏเฉพาะใน decoder ตื้นๆ ส่งผลให้ pretraining เร็วกว่า BEiT ประมาณ 3 เท่า (ซึ่งส่ง token ทั้งหมดผ่าน encoder) โดยได้ความแม่นยำใน downstream เท่าหรือดีกว่า"
+    }
+  ]
+}

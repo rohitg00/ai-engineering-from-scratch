@@ -1,0 +1,90 @@
+{
+  "lesson": "37-runtime-feedback-loops",
+  "title": "ระบบ Feedback Loop ขณะรันจริง",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ตัว feedback runner บังคับให้ agent ทำอะไร?",
+      "options": [
+        "ตอบสนองต่อผลลัพธ์ที่โมเดลคาดเดาเองจากการทำนายผลของคำสั่ง",
+        "ตอบสนองต่อข้อเท็จจริง: stdout, stderr, exit code และระยะเวลาของแต่ละคำสั่งในรูปแบบโครงสร้าง",
+        "ข้ามการตรวจสอบการแก้ไขของตัวเอง โดยเชื่อสรุปผลของโมเดลเอง",
+        "ใช้โมเดลต่างกันสำหรับแต่ละคำสั่ง โดยเลือกตาม exit code ของคำสั่งก่อนหน้า"
+      ],
+      "correct": 1,
+      "explanation": "ตัว runner ปิดช่องว่างระหว่าง 'tests passed' (ที่คาดเดาเอง) กับ 'tests actually ran and exited zero' (ที่บันทึกไว้จริง)"
+    },
+    {
+      "stage": "pre",
+      "question": "Feedback ต่างจาก telemetry อย่างไร?",
+      "options": [
+        "Feedback ใช้สำหรับ turn ถัดไปของการรันนี้; telemetry ใช้สำหรับให้ operator ตรวจสอบการรันย้อนหลังข้ามหลาย run",
+        "เป็นสิ่งเดียวกัน เก็บในไฟล์เดียวกัน และทั้ง agent และ operator อ่านได้",
+        "Telemetry มีค่าใช้จ่าย ส่วน feedback ไม่มีค่าใช้จ่ายและมาพร้อมกับทุก runtime build เป็นค่าเริ่มต้น",
+        "Telemetry ใช้ OTel spans ส่วน feedback ใช้ GraphQL subscriptions ผ่าน WebSocket"
+      ],
+      "correct": 0,
+      "explanation": "ทั้งสองใช้ฟิลด์ร่วมกันแต่เก็บคนละไฟล์และมีระยะเวลาเก็บข้อมูลต่างกัน; feedback อยู่ภายในหนึ่ง run ส่วน telemetry ข้ามหลาย run"
+    },
+    {
+      "stage": "check",
+      "question": "ฟิลด์ใดต้องปรากฏในทุก feedback record?",
+      "options": [
+        "exit_code (ห้ามเป็น null)",
+        "embedding_vector",
+        "model_id",
+        "prompt_cache_token"
+      ],
+      "correct": 0,
+      "explanation": "exit_code เป็นสัญญาณความสำเร็จที่ชัดเจน; exit ที่เป็น null หมายถึงไม่มีความคืบหน้า"
+    },
+    {
+      "stage": "check",
+      "question": "Runner ตัดผลลัพธ์ที่ยาวอย่างไร?",
+      "options": [
+        "บีบอัดผลลัพธ์ทั้งหมดด้วย gzip แล้วเก็บไบต์ที่บีบอัดแล้วไว้ในแต่ละ record",
+        "สุ่มเลือกบรรทัดจากผลลัพธ์ โดย seed ใหม่จากนาฬิกาในทุก run",
+        "เก็บเฉพาะ 10 บรรทัดแรก ตัดส่วนที่เหลือทิ้งโดยไม่ทิ้งเครื่องหมายใดไว้ใน record",
+        "เก็บส่วนหัวและส่วนท้ายแบบกำหนดแน่นอน พร้อมเครื่องหมาย 'truncated N lines' เพื่อให้ผลลัพธ์เดียวให้ record เดียว"
+      ],
+      "correct": 3,
+      "explanation": "การตัดแบบกำหนดแน่นอนทำให้ record replay ได้ และจำกัดค่าใช้จ่ายของ token; ส่วนท้ายมักมีสรุปความล้มเหลว"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมต้อง redact ตอนเขียน แทนที่จะทำตอนอ่าน?",
+      "options": [
+        "เร็วกว่า เพราะแต่ละ record ถูกทำความสะอาดเพียงครั้งเดียว แทนที่จะทำซ้ำทุกครั้งที่อ่านภายหลัง",
+        "การ redact ตอนอ่านทำให้การ parse JSON ล้มเหลว",
+        "ช่วยให้บีบอัดได้ดีขึ้น เพราะ record ที่ redact แล้วมีขนาดเล็กลงและพอดีกับขีดจำกัดการ rotate",
+        "ผู้โจมตีเข้าถึงไฟล์บนดิสก์ได้; การ redact ตอนอ่านทำให้ความลับยังคงอยู่ใน JSONL"
+      ],
+      "correct": 3,
+      "explanation": "Redact บรรทัดที่ตรงกับ Bearer, password=, api_key=, AKIA..., xox[baprs]- ก่อน append และตรวจสอบรูปแบบเหล่านี้ทุกไตรมาส"
+    },
+    {
+      "stage": "post",
+      "question": "parent_command_id ให้อะไรกับ workbench?",
+      "options": [
+        "I/O ของไฟล์เร็วขึ้น",
+        "ใช้หน่วยความจำน้อยลง เพราะแต่ละ retry record เก็บ pointer สั้นๆ แทน parent ฉบับเต็ม",
+        "Retry เชื่อมโยงกับ attempt แม่ ทำให้ audit เห็นห่วงโซ่ความล้มเหลว แทนที่จะเห็นความสำเร็จที่แยกจากกัน",
+        "การอนุมานถูกลง เพราะโมเดลอ่าน parent record หนึ่งรายการแทนการอ่าน retry ก่อนหน้าทุกรายการ"
+      ],
+      "correct": 2,
+      "explanation": "การเชื่อมโยง parent ทำให้ห่วงโซ่ retry มองเห็นได้สำหรับผู้ตรวจสอบ (Lesson 39) และ verification gate"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมต้องจำกัด feedback_record.jsonl ไว้ที่ 1 MB พร้อม rotation?",
+      "options": [
+        "ดิสก์ช้าเกินไปสำหรับการ append ไฟล์ log ที่โตเกิน 1 MB ระหว่างการรันยาว",
+        "Agent อ่านเฉพาะไฟล์ปัจจุบัน; rotation จำกัดต้นทุนระหว่างรัน และ CI artifacts เก็บประวัติที่เหลือไว้",
+        "JSON จัดการไฟล์ขนาดใหญ่ไม่ได้ เพราะ parser หน่วยความจำหมดที่ประมาณ 1 MB ของ input",
+        "ผู้ให้บริการคิดค่าใช้จ่ายตามไบต์ ดังนั้นไฟล์ feedback ที่เกิน 1 MB จะเพิ่มต้นทุนของทุก call"
+      ],
+      "correct": 1,
+      "explanation": "ไฟล์ปัจจุบันที่มีขอบเขต + ประวัติที่ rotate แล้วคือรูปแบบเดียวกับที่ logrotate ใช้; ต้นทุนคาดการณ์ได้ใน hot loop"
+    }
+  ]
+}

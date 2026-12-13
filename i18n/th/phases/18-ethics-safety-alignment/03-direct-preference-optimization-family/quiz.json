@@ -1,0 +1,78 @@
+{
+  "lesson": "03-direct-preference-optimization-family",
+  "title": "กลุ่ม Direct Preference Optimization",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เหตุใด DPO จึงข้ามการฝึก reward model แบบชัดเจนได้",
+      "options": [
+        "ป้ายกำกับความชอบไม่มีข้อมูล reward แบบสเกลาร์ ดังนั้น loss จึงไม่ต้องใช้ reward",
+        "DPO ฝึก reward model ของตัวเองโดยนัยในลูปการหาค่าเหมาะสมชั้นในรอบที่สอง",
+        "ค่าเหมาะสมที่สุดของ RLHF แสดง reward เป็น log-ratio ของ policy และแทนค่าลงใน loss",
+        "ความน่าจะเป็นแบบ Bradley-Terry ไม่ขึ้นกับ reward เมื่อพิจารณาอย่างละเอียด"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "IPO (Azar et al., 2024) มุ่งแก้ไขปัญหาหลักใดของ DPO",
+      "options": [
+        "การพึ่งพา reference policy ที่ถูกตรึงค่า ซึ่งทำให้หน่วยความจำในการฝึกเพิ่มเป็นสองเท่า",
+        "อคติเรื่องความยาว โดยคำตอบ chosen ยาวกว่าคำตอบ rejected",
+        "การพึ่งพาข้อมูลคู่ chosen/rejected สำหรับตัวอย่างการฝึกทุกตัว",
+        "ช่องว่าง implicit reward ที่ไม่มีขอบเขต เกิดจากความน่าจะเป็นความชอบที่เล็กมาก"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เมื่อใดควรเลือก KTO แทน DPO",
+      "options": [
+        "เมื่อมีป้ายกำกับ desirable/undesirable แบบไม่จับคู่ และต้องการยูทิลิตี้แบบ loss-aversion",
+        "เมื่อมีข้อมูลคู่ chosen/rejected ที่มี margin แข็งแรงในแต่ละคู่",
+        "เมื่อต้องการรับประกันว่า implicit reward ไม่เคลื่อนเลยในทุกคู่การฝึก",
+        "เมื่อต้องการตัด KL penalty ออกทั้งหมดและไม่ต้องใช้ reference model"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "คุณสมบัติใดที่เป็นเอกลักษณ์ของ SimPO เมื่อเทียบกับ DPO",
+      "options": [
+        "คงไว้ซึ่ง reference policy และเพิ่ม target margin คงที่เข้าไปใน loss",
+        "ใช้ odds-ratio loss รวมกับ NLL term บนคำตอบ chosen",
+        "ตัดฟังก์ชัน log-sigmoid ของ Bradley-Terry ออก และใช้ฟังก์ชันเอกลักษณ์กับ margin แทน",
+        "ตัด reference policy ออก และ normalize ความยาวของ log-likelihood reward"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ปัญหา 'Degraded Chosen Response' ใน DPO ที่ BPO มุ่งแก้ไขคืออะไร",
+      "options": [
+        "คำตอบ chosen ถูกสุ่มด้วยความน่าจะเป็นต่ำมากตอนอนุมาน",
+        "คำตอบ chosen ยาวกว่าคำตอบ rejected ระหว่างการฝึก",
+        "DPO สามารถทำให้ log-prob ของ chosen ลดลงได้ ตราบใดที่ของ rejected ลดลงเร็วกว่า",
+        "คำตอบ chosen หายไปทั้งหมดจาก support ของ reference policy"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Rafailov et al. (NeurIPS 2024) เรื่อง scaling laws ของ direct alignment algorithms แสดงว่า:",
+      "options": [
+        "DPO over-optimize เมื่องบประมาณ KL สูงขึ้น แต่ IPO และ SimPO ไม่เกิดเลย",
+        "DAA หลีกเลี่ยงผล Goodhart โดยการออกแบบ เพราะไม่มีการฝึก reward model",
+        "Over-optimization หายไปเมื่อข้อมูลคู่มีมากกว่า 100k ตัวอย่าง",
+        "DAA แสดงรูปแบบ peak-and-collapse แบบเดียวกับ RLHF บน gold reward"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

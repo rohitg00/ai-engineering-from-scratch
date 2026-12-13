@@ -1,0 +1,67 @@
+[
+  {
+    "id": "nb-pre-1",
+    "stage": "pre",
+    "question": "อะไรคือสมมติฐาน 'naive' ใน Naive Bayes?",
+    "options": [
+      "ความน่าจะเป็นก่อนหน้า (prior) ของทุกคลาสถูกกำหนดให้เท่ากัน",
+      "ทุก feature เป็นอิสระต่อกันเมื่อกำหนดคลาส (conditionally independent given the class)",
+      "ข้อมูลทั้งชุดมีการกระจายแบบปกติ (normal distribution)",
+      "โมเดลไม่มีพารามิเตอร์ให้เรียนรู้ เพียงแค่เก็บข้อมูลไว้"
+    ],
+    "correct": 1,
+    "explanation": "Naive Bayes สมมติว่าทุก feature เป็นอิสระต่อกัน เมื่อกำหนดคลาส ซึ่งผิดในทางคณิตศาสตร์ (เช่น 'machine' กับ 'learning' มักปรากฏร่วมกัน) แต่ใช้งานได้ดีในทางปฏิบัติ"
+  },
+  {
+    "id": "nb-pre-2",
+    "stage": "pre",
+    "question": "Laplace smoothing ป้องกันปัญหาอะไรใน Naive Bayes?",
+    "options": [
+      "ความน่าจะเป็นศูนย์สำหรับคำที่ไม่เคยปรากฏในคลาสนั้นระหว่างการ train",
+      "ความไม่สมดุลของคลาส (class imbalance) ที่ทำให้ค่า prior ที่ประมาณได้เอนเอียง",
+      "การ train ช้าเมื่อจำนวน feature มีมากเกินไป",
+      "การ overfit เมื่อชุดข้อมูล train มีขนาดใหญ่มาก"
+    ],
+    "correct": 0,
+    "explanation": "หากไม่ใช้ smoothing คำที่ไม่เคยปรากฏในอีเมลสแปมระหว่าง train จะได้ P(word|spam) = 0 ทำให้ผลคูณทั้งหมดเป็นศูนย์ ไม่ว่าหลักฐานอื่นจะแข็งแรงเพียงใด Laplace smoothing จึงบวก 1 เข้ากับจำนวนนับของแต่ละคำ"
+  },
+  {
+    "id": "nb-post-1",
+    "stage": "post",
+    "question": "สมมติฐานความเป็นอิสระของ naive ผิดอย่างชัดเจนสำหรับข้อความ แล้วทำไม Naive Bayes ยังจำแนกได้ดี?",
+    "options": [
+      "ใช้ได้เฉพาะเมื่อ feature เป็นอิสระจริง ดังนั้นต้องประมวลผลข้อความล่วงหน้าก่อน",
+      "การ implement สมัยใหม่แอบเปลี่ยนสมมติฐานความเป็นอิสระไปเป็นโมเดลแบบ joint",
+      "สิ่งที่สำคัญคือการจัดอันดับคลาสเท่านั้น และข้อผิดพลาดจากความเป็นอิสระส่งผลกระทบต่อทุกคลาสในลักษณะเดียวกัน",
+      "ใช้ได้ดีเฉพาะกับคลังคำศัพท์ที่เล็กมากจนความเป็นอิสระของคำเป็นจริง"
+    ],
+    "correct": 2,
+    "explanation": "NB ต้องจัดอันดับคลาสให้ถูกต้อง ไม่จำเป็นต้องประมาณความน่าจะเป็นที่แม่นยำ สมมติฐานความเป็นอิสระทำให้มี bias สูงแต่ variance ต่ำ จึงเสถียรเมื่อข้อมูลมีจำกัด และ feature ที่สัมพันธ์กันจะนับหลักฐานซ้ำสำหรับคลาสที่ถูกต้องด้วย"
+  },
+  {
+    "id": "nb-post-2",
+    "stage": "post",
+    "question": "ควรใช้ Multinomial NB กับ Gaussian NB เมื่อใด?",
+    "options": [
+      "Multinomial สำหรับจำนวนคำ (word counts) ส่วน Gaussian สำหรับ feature ที่เป็นค่าต่อเนื่อง (continuous)",
+      "ใช้แทนกันได้ ควรเลือกตัวที่ train เร็วกว่าสำหรับข้อมูลของเราเสมอ",
+      "Multinomial สำหรับข้อมูลแบบไบนารี ส่วน Gaussian สำหรับปัญหาที่มีหลายคลาส",
+      "Multinomial สำหรับ regression target ส่วน Gaussian สำหรับ classification target"
+    ],
+    "correct": 0,
+    "explanation": "Multinomial NB จำลองจำนวนนับของ feature (เช่น ความถี่คำในข้อความ) ส่วน Gaussian NB สมมติว่า feature มีการกระจายแบบปกติ เหมาะกับ feature ต่อเนื่อง เช่น ค่าการวัดหรือข้อมูลจาก sensor"
+  },
+  {
+    "id": "nb-post-3",
+    "stage": "post",
+    "question": "อีเมลฉบับหนึ่งมีคำว่า 'free' สองครั้งและ 'money' หนึ่งครั้ง ใน Multinomial NB ที่ใช้ log probability คะแนนสแปมคำนวณอย่างไร?",
+    "options": [
+      "P(spam) * P(free|spam) * P(money|spam)",
+      "log P(spam) * 2 * log P(free|spam)",
+      "log P(spam) + log P(free|spam) + log P(money|spam)",
+      "log P(spam) + 2 * log P(free|spam) + 1 * log P(money|spam)"
+    ],
+    "correct": 3,
+    "explanation": "Multinomial NB นำความน่าจะเป็นของแต่ละคำมายกกำลังด้วยจำนวนครั้งที่ปรากฏ ในปริภูมิ log จึงได้ log P(spam) + 2*log P(free|spam) + 1*log P(money|spam) จำนวนนับของคำทำหน้าที่เป็นเลขชี้กำลัง"
+  }
+]

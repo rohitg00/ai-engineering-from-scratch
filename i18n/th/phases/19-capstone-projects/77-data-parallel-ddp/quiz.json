@@ -1,0 +1,78 @@
+{
+  "lesson": "77-data-parallel-ddp",
+  "title": "การขนาน​ข้อมูล DDP จากศูนย์",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม DDP ต้อง broadcast พารามิเตอร์ตอนสร้าง แทนที่จะพึ่งพา seed เดียวกันในทุก rank?",
+      "options": [
+        "Broadcast ประหยัดหน่วยความจำ เพราะ rank 1 ถึง N-1 ไม่ต้องจัดสรรน้ำหนักเริ่มต้นของตัวเอง",
+        "Broadcast เร็วกว่าการตั้ง seed เพราะไม่ต้องรัน random number generator ใน rank แต่ละตัว",
+        "PyTorch ห้ามการ init ด้วย seed เดียวกันในงานแบบกระจาย และจะ raise error ตอนตั้งค่า process group",
+        "การ init ด้วย seed เดียวกันอาจคลาดเคลื่อนกันในระดับ float epsilon ข้าม rank แต่ broadcast การันตีว่าน้ำหนักเหมือนกันทุกไบต์"
+      ],
+      "correct": 3,
+      "explanation": "การดำเนินการทางคณิตศาสตร์แบบ float บนฮาร์ดแวร์ต่างกัน (หรือแม้แต่ลำดับการทำงานของโปรเซสที่ต่างกัน) อาจให้ผลต่างกันในระดับบิต การ broadcast จาก rank 0 เป็นวิธีเดียวที่ทำให้น้ำหนักเหมือนกันทุกไบต์ในทุกเครื่อง"
+    },
+    {
+      "stage": "pre",
+      "question": "DDP ทำอะไรหลัง backward และก่อน optimizer.step?",
+      "options": [
+        "Allreduce-SUM ค่า gradient ของทุกพารามิเตอร์ แล้วหารด้วย world_size เพื่อได้ gradient เฉลี่ย",
+        "ไม่มีอะไร; แต่ละ rank ทำ step ด้วย gradient ภายในของตัวเอง และน้ำหนักจะ sync กันใหม่ในรอบ epoch ถัดไป",
+        "บันทึก checkpoint ของ gradient เพื่อให้ rank ที่ล้มเหลวเริ่มใหม่จากขั้นตอนล่าสุดได้",
+        "Broadcast logits จาก rank 0 เพื่อให้ทุก rank คำนวณ loss เดียวกันในชุดข้อมูลถัดไป"
+      ],
+      "correct": 0,
+      "explanation": "Gradient เฉลี่ยไม่ขึ้นกับ world_size ดังนั้น learning rate ที่ปรับจุนที่ rank เดียวใช้ได้กับ N rank"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมต้องหารด้วย world_size หลัง allreduce-SUM แทนที่จะใช้ allreduce-MEAN?",
+      "options": [
+        "Allreduce-MEAN ไม่มีใน gloo จึงต้องให้ user code เพิ่มการหารเอง",
+        "ไม่ทราบ world_size",
+        "การหารด้วย world_size ในแต่ละ rank เป็นการดำเนินการในเครื่อง และ allreduce-MEAN ก็ทำแบบเดียวกันภายใน",
+        "การหารทำให้เกิด NaN เมื่อ gradient buffer มีองค์ประกอบน้อยกว่า world_size"
+      ],
+      "correct": 2,
+      "explanation": "ทั้งสองวิธีให้ผลทางคณิตศาสตร์เหมือนกัน NCCL มี allreduce-AVG ตั้งแต่เวอร์ชัน 2.10 ส่วน gloo ไม่มี จึงต้องหารในเครื่องหลังทำ SUM"
+    },
+    {
+      "stage": "check",
+      "question": "Gradient bucketing ใน DDP ระดับ production ให้ผลอะไร?",
+      "options": [
+        "รวม allreduce ขนาดเล็กหลายครั้งให้เป็นครั้งเดียวที่ขนาดใหญ่ ทำให้ค่าความหน่วงต่อการเรียกถูกเฉลี่ยออกไป",
+        "คืนหน่วยความจำของ gradient โดยลบ gradient ของแต่ละพารามิเตอร์ทันทีที่ bucket นั้นถูก reduce",
+        "ควอนไทซ์ gradient เป็น int8",
+        "ข้าม backward สำหรับ bucket ที่พารามิเตอร์ของมันไม่ได้รับ gradient ในขั้นตอนนี้"
+      ],
+      "correct": 0,
+      "explanation": "โมเดล 1B พารามิเตอร์มีเทนเซอร์ gradient หลักพันตัว การทำ allreduce หนึ่งครั้งต่อเทนเซอร์ทำให้ต้องจ่ายความหน่วงของ gloo หรือ NCCL หลักพันครั้ง"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม PyTorch DDP ต้องมี no_sync()?",
+      "options": [
+        "เพื่อสลับ backend จาก gloo ไป NCCL กลางการเทรนโดยไม่ต้องสร้าง process group ใหม่",
+        "เพื่อปิด DDP ใน evaluation loop ให้โมเดลที่ห่อไว้รันบน rank เดียวโดยไม่ต้องมี group",
+        "เพื่อดีบัก hang โดยให้แต่ละ rank รัน backward ของตัวเองโดยไม่ต้องรอ rank ที่ช้าที่สุดในกลุ่ม",
+        "Gradient accumulation ข้าม K microbatch ทำให้ allreduce หลัง backward หายไปใน K-1 รอบ no_sync ห่อการข้ามนี้ไว้"
+      ],
+      "correct": 3,
+      "explanation": "หากไม่มี no_sync allreduce จะทำงาน K ครั้งต่อหนึ่ง accumulated step และ throughput จะตกต่ำสุด"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม reference implementation ของบทเรียนนี้จึงวนผ่าน micro-batch ของทุก rank ตามลำดับในโปรเซสเดียว?",
+      "options": [
+        "เป็นวิธีเดียวที่จะใช้ gloo ได้",
+        "โปรเซสเดียวเร็วกว่า เพราะไม่ต้องผ่าน socket และความหน่วงของ allreduce ข้าม rank ของ gloo",
+        "ประหยัดหน่วยความจำ เพราะมีสำเนาโมเดลและ optimizer state ร่วมกันเพียงชุดเดียวที่ใช้ได้กับทุก rank",
+        "ให้ baseline ที่เหมือนกันทุกไบต์: gradient เฉลี่ยแบบลำดับต้องเท่ากับผลจาก allreduce ของ DDP ในทุก step"
+      ],
+      "correct": 3,
+      "explanation": "ความเท่ากับ reference loop คือการทดสอบความถูกต้องที่สำคัญที่สุด หากไม่มีมัน bug ของการ sync gradient จะซ่อนอยู่จนถึง step 10000"
+    }
+  ]
+}

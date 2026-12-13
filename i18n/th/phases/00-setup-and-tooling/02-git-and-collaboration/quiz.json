@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "อะไรคือประโยชน์หลักของ 'version control'?",
+      "options": [
+        "ตรวจหาและแก้บั๊กในโค้ดโดยอัตโนมัติ",
+        "เร่งการทำงานของโค้ดด้วยการแคชไฟล์ที่คอมไพล์แล้ว",
+        "ติดตามการเปลี่ยนแปลงของไฟล์และทำงานร่วมกับผู้อื่น",
+        "บีบอัดไฟล์โปรเจกต์เพื่อประหยัดพื้นที่ดิสก์"
+      ],
+      "correct": 2,
+      "explanation": "ระบบ version control อย่าง git จะบันทึกทุกการเปลี่ยนแปลงที่เกิดขึ้นกับไฟล์ ทำให้สามารถย้อนกลับไปยังสถานะก่อนหน้าได้ และทำงานร่วมกับผู้อื่นบน codebase เดียวกันได้"
+    },
+    {
+      "stage": "pre",
+      "question": "'repository' ในบริบทของการพัฒนาซอฟต์แวร์หมายถึงอะไร?",
+      "options": [
+        "ไฟล์ของโปรเจกต์พร้อมประวัติการเปลี่ยนแปลงทั้งหมด",
+        "ฐานข้อมูลที่เก็บข้อมูลผู้ใช้ของแอปพลิเคชัน",
+        "package manager สำหรับติดตั้ง library ของโปรเจกต์",
+        "โฟลเดอร์บน cloud storage เช่น Google Drive หรือ Dropbox"
+      ],
+      "correct": 0,
+      "explanation": "repository (repo) คือไดเรกทอรีที่ git ติดตามอยู่ ซึ่งเก็บไฟล์ทั้งหมดของโปรเจกต์พร้อมประวัติการเปลี่ยนแปลงทั้งหมดของไฟล์เหล่านั้น"
+    },
+    {
+      "stage": "post",
+      "question": "ลำดับที่ถูกต้องในการบันทึกและสำรองงานใน git คืออะไร?",
+      "options": [
+        "git push, git add, git commit",
+        "git clone, git add, git push",
+        "git add, git commit, git push",
+        "git commit, git add, git push"
+      ],
+      "correct": 2,
+      "explanation": "ขั้นแรกใช้ 'git add' เพื่อ stage การเปลี่ยนแปลง จากนั้นใช้ 'git commit' เพื่อบันทึก snapshot แล้วใช้ 'git push' เพื่ออัปโหลดขึ้น remote นี่คือขั้นตอนการทำงานประจำวัน"
+    },
+    {
+      "stage": "post",
+      "question": "คำสั่ง 'git checkout -b experiment/new-optimizer' ทำอะไร?",
+      "options": [
+        "สร้าง branch ใหม่ชื่อ experiment/new-optimizer และสลับไปที่ branch นั้น",
+        "ลบ branch experiment/new-optimizer",
+        "ดาวน์โหลด branch ชื่อ experiment/new-optimizer จาก GitHub",
+        "รีเวิร์ตไฟล์ทั้งหมดให้ตรงกับ branch experiment/new-optimizer"
+      ],
+      "correct": 0,
+      "explanation": "flag '-b' จะสร้าง branch ใหม่ด้วยชื่อที่กำหนดและสลับไปที่ branch นั้นทันที ทำให้ทดลองได้โดยไม่กระทบ branch main"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดจึงควรเพิ่ม '.pt', '.pth' และ '.safetensors' ลงใน .gitignore?",
+      "options": [
+        "เป็น model checkpoint ขนาดใหญ่ที่สร้างใหม่ได้",
+        "Git ไม่สามารถติดตามไฟล์ไบนารีได้ ทำให้ commit ล้มเหลว",
+        "เป็น test fixture ของ Python ที่ควรเก็บไว้ในเครื่องเท่านั้น",
+        "มี API key และ secret อื่น ๆ ของโมเดล"
+      ],
+      "correct": 0,
+      "explanation": "ไฟล์ model checkpoint (.pt, .pth, .safetensors) มักมีขนาดหลายกิกะไบต์ Git ไม่ได้ออกแบบมาสำหรับไฟล์ไบนารีขนาดใหญ่ ดังนั้นควรยกเว้นไฟล์เหล่านี้ และสร้างใหม่หรือเก็บแยกต่างหาก"
+    }
+  ]
+}

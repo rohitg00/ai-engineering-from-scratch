@@ -1,0 +1,78 @@
+{
+  "lesson": "28-mcp-tool-contracts-and-content",
+  "title": "โครงสร้างข้อมูลและเนื้อหาของ MCP Tool",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เครื่องมือเผยแพร่ outputSchema ที่มี type เป็น array ค่า structuredContent ใดที่ถูกต้อง",
+      "options": [
+        "JSON value ใดก็ได้ เพราะ outputSchema เป็นเพียงเอกสารอ้างอิง",
+        "เฉพาะ object เท่านั้น เพราะผลลัพธ์ structured ของ MCP ต้องเป็น object",
+        "array ที่ items ทุกตัวสอดคล้องกับ schema ที่เผยแพร่",
+        "text block ที่ไม่มี structuredContent"
+      ],
+      "correct": 2,
+      "explanation": "structuredContent อาจเป็น JSON value ใดก็ได้ รวมถึง array แต่ต้องสอดคล้องกับ outputSchema เมื่อเครื่องมือเผยแพร่ไว้"
+    },
+    {
+      "stage": "check",
+      "question": "ผลลัพธ์ tools/list มี nextCursor เป็นสตริงว่าง client ควรทำอย่างไร",
+      "options": [
+        "ถือว่าสตริงว่างหมายถึงสิ้นสุดการแบ่งหน้า และหยุดร้องขอ",
+        "ส่ง request รายการอีกครั้งโดยใช้ cursor เป็นสตริงว่างเดิมทุกตัวอักษร",
+        "แทนที่ด้วย cursor เป็นศูนย์ และร้องขอหน้าแรกอีกครั้ง",
+        "ถอดรหัสเป็น base64 เพื่อหาหมายเลขหน้าถัดไปที่ต้องร้องขอ"
+      ],
+      "correct": 1,
+      "explanation": "ค่า cursor เป็นค่าทึบ (opaque) สตริงว่างเป็นค่า cursor ที่ถูกต้องและไม่ใช่ null จึงต้องส่งกลับไปตรงตามเดิม"
+    },
+    {
+      "stage": "check",
+      "question": "พารามิเตอร์ใดควรถูกปฏิเสธโดยนโยบายการ deploy แบบเข้มงวดเมื่อมีการทำเครื่องหมาย x-mcp-header",
+      "options": [
+        "ฟิลด์ token ชนิดสตริงที่ถูกสะท้อนเป็น Token",
+        "ฟิลด์ shard ชนิดจำนวนเต็มที่ถูกสะท้อนเป็น Shard",
+        "ฟิลด์ region ชนิดสตริงที่ถูกสะท้อนเป็น Region",
+        "ฟิลด์ dry_run ชนิด boolean ที่ถูกสะท้อนเป็น Dry-Run"
+      ],
+      "correct": 0,
+      "explanation": "โปรโตคอลไม่แนะนำให้สะท้อนค่าที่ละเอียดอ่อน นโยบายการยอมรับของ client แบบเข้มงวดควรปฏิเสธฟิลด์ token, password, secret, credential และ PII"
+    },
+    {
+      "stage": "check",
+      "question": "ความแตกต่างหลักระหว่าง resource_link block กับ embedded resource block คืออะไร",
+      "options": [
+        "resource link ชี้ไปยังข้อมูลที่จะดึงภายหลัง ส่วน embedded resource นำข้อมูลมาด้วยทันที",
+        "resource link ได้รับการอนุญาตตลอดไปโดยอัตโนมัติ ส่วน embedded resource จะหมดอายุ",
+        "embedded resource ต้องปรากฏใน resources/list ด้วย ส่วน link อาจไม่ต้อง",
+        "มีเพียง resource link เท่านั้นที่ระบุ URI ได้ ส่วน embedded resource ระบุไม่ได้"
+      ],
+      "correct": 0,
+      "explanation": "link เลื่อนการดึงข้อมูลออกไป และต้องมีการอนุญาตเมื่อติดตามผล ส่วน embedded resource วางข้อมูลไว้ในผลลัพธ์ปัจจุบัน"
+    },
+    {
+      "stage": "post",
+      "question": "client ควรจัดการอย่างไรเมื่อ tool descriptor หนึ่งรายการในหน้า tools/list มีรูปแบบผิด",
+      "options": [
+        "ปฏิเสธ tool นั้นและประเมิน tool ที่ไม่เกี่ยวข้องต่อไป",
+        "แก้ไข descriptor นั้นให้ถูกโดยไม่แจ้ง",
+        "เปิดให้ใช้งานแต่เพิ่มคำเตือนลงในพรอมต์ของโมเดล",
+        "ถือว่าทุกการทำงานของ tool เป็น JSON-RPC notification"
+      ],
+      "correct": 0,
+      "explanation": "การยอมรับ descriptor ทำทีละ tool นิยามที่ผิดรูปแบบหนึ่งรายการควรถูกคัดออกโดยไม่ทำให้ tool ที่ถูกต้องใช้งานไม่ได้"
+    },
+    {
+      "stage": "post",
+      "question": "ความล้มเหลวใดควรส่งเป็น JSON-RPC error แทนที่จะเป็น tool result ที่มี isError เป็น true",
+      "options": [
+        "แหล่งข้อมูลรายงานไม่พร้อมใช้งานชั่วคราว",
+        "API ปลายทางส่ง error เฉพาะของ tool ที่โมเดลสามารถนำไปแก้ไขได้",
+        "กฎทางธุรกิจปฏิเสธวันที่ที่ร้องขอ",
+        "ชื่อ tool ที่ร้องขอไม่มีอยู่"
+      ],
+      "correct": 3,
+      "explanation": "tool ที่ไม่รู้จักขัดขวางการส่งต่อ protocol จึงควรส่งเป็น JSON-RPC error ส่วนความล้มเหลวระหว่างทำงานที่โมเดลสามารถดำเนินการต่อได้ใช้ isError เป็น true"
+    }
+  ]
+}

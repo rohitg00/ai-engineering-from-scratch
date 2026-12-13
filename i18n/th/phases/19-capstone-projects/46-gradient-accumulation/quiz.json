@@ -1,0 +1,78 @@
+{
+  "lesson": "46-gradient-accumulation",
+  "title": "Gradient Accumulation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ตัวตนของ effective batch ที่ gradient accumulation แสดงออกมาคืออะไร?",
+      "options": [
+        "effective_batch = micro_batch / accum_steps",
+        "effective_batch = world_size only",
+        "effective_batch = micro_batch + accum_steps",
+        "effective_batch = micro_batch * accum_steps"
+      ],
+      "correct": 3,
+      "explanation": "Micro batch คือปริมาณที่พอดีกับหน่วยความจำ ส่วน accumulation steps คือจำนวนรอบ forward + backward ที่สะสม gradient ลงใน buffer เดียวกันก่อนจะทำ optimizer step หนึ่งครั้ง"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไม loss ต้องหารด้วย accum_steps ก่อน backward ในทุก micro batch?",
+      "options": [
+        "เพื่อให้สถิติ running ของ BatchNorm คงที่ โดยลดสัดส่วนการมีส่วนร่วมของแต่ละ micro batch",
+        "Gradient จะบวกสะสมเข้าใน param.grad ดังนั้นถ้าไม่หาร ขั้นอัปเดตจะแรงกว่าที่ควรเป็น N เท่า",
+        "จำเป็นเฉพาะกับ mixed precision เท่านั้น ที่ GradScaler จะคูณทุก gradient",
+        "เพื่อไม่ให้ loss ล้น (overflow) ช่วง float16 ภายใน softmax เมื่อ batch มีขนาดใหญ่"
+      ],
+      "correct": 1,
+      "explanation": "Accumulation buffer เป็นผลรวม การปรับสเกลแต่ละ micro batch ด้วย 1/N จะทำให้ผลรวมนั้นกลับไปอยู่ในสเกลเดียวกับที่ backward ของ full batch เดียวจะได้"
+    },
+    {
+      "stage": "check",
+      "question": "optimizer step ทำงานภายใน accumulation loop เมื่อใด?",
+      "options": [
+        "ไม่เคยทำในลูป แต่ทำครั้งเดียวที่ท้ายของแต่ละ epoch",
+        "สองครั้งต่อหนึ่ง window คือที่จุดกึ่งกลางและที่ท้าย",
+        "หลังทุก micro batch โดยหาร learning rate ด้วย N",
+        "ทำเฉพาะหลัง micro batch สุดท้ายของ accumulation window เท่านั้น"
+      ],
+      "correct": 3,
+      "explanation": "การ step กลาง accumulation จะทำให้ทุกพารามิเตอร์ที่ส่วนที่เหลือของการเทรนพึ่งพาเสียหาย optimizer step ต้องทำงานเพียงครั้งเดียวต่อ effective batch หนึ่งครั้ง"
+    },
+    {
+      "stage": "check",
+      "question": "ใน multi-GPU run จริง context ของ no_sync ห่อหุ้มอะไร?",
+      "options": [
+        "data loader เพื่อให้แต่ละ rank อ่านชิ้นข้อมูลของตนโดยไม่ต้องรอ rank อื่น",
+        "micro batch ที่ไม่ใช่ตัวสุดท้าย เพื่อให้ all-reduce ทำงานเพียงครั้งหลัง backward ตัวสุดท้าย",
+        "optimizer step เพื่อไม่ให้การอัปเดตพารามิเตอร์ถูกกระจายจนกว่าทุก rank จะเสร็จ",
+        "forward pass เพื่อไม่ให้ activation ถูกรวบรวมข้าม rank ในทุก micro batch"
+      ],
+      "correct": 1,
+      "explanation": "no_sync ของ DDP จะข้ามการสื่อสาร gradient แบบ collective การห่อ micro batch ทั้งหมดยกเว้นตัวสุดท้ายจะลดจำนวน collective จาก N ครั้งต่อ effective step เหลือครั้งเดียว"
+    },
+    {
+      "stage": "check",
+      "question": "ฟังก์ชัน equivalence_check ใน main.py ยืนยันอะไร?",
+      "options": [
+        "loss curve แบบ chunked ลู่เข้าเร็วกว่าการรัน full batch เดียวบนจำนวน step เท่ากัน",
+        "backward แบบ full batch เดียวกับ backward แบบ chunked ที่ใช้ loss / N ให้ gradient และพารามิเตอร์หลัง step เท่ากัน",
+        "gradient buffer ทุกตัวเป็นศูนย์พอดีหลังจาก zero_grad ทำงานที่จุดเริ่มต้นของ accumulation window แต่ละรอบ",
+        "throughput หน่วยเป็น samples ต่อวินาทีคงที่เมื่อ accum_steps เพิ่มขึ้น ภายใต้ความคลาดเคลื่อนเล็กน้อย"
+      ],
+      "correct": 1,
+      "explanation": "ค่า bound ที่ assert คือ max-abs-diff ต่ำกว่า 1e-4 หากไม่มีการปรับสเกล loss ค่า diff จะพุ่งสูง แต่เมื่อมีการปรับสเกล ค่าจะอยู่ที่ระดับ floating point noise"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อดูกราฟ throughput เทียบกับ effective batch อะไรคงที่โดยประมาณ และอะไรปรับขนาดตาม?",
+      "options": [
+        "samples ต่อวินาทีอิ่มตัวใกล้ขีดจำกัดของฮาร์ดแวร์ ขณะที่เวลาต่อ optimizer step ปรับขนาดตาม accum_steps",
+        "ทั้ง samples ต่อวินาทีและเวลาต่อ optimizer step ปรับขนาดเป็นเชิงเส้นตาม accum_steps ไปพร้อมกัน",
+        "samples ต่อวินาทีเพิ่มขึ้นเรื่อย ๆ เมื่อ accum เพิ่ม เพราะแต่ละ optimizer step ทำงานน้อยลงต่อหนึ่ง sample",
+        "samples ต่อวินาทีลดลงอย่างรวดเร็วเมื่อ effective batch ใหญ่ขึ้น เพราะทุก micro batch ต้องทำ forward pass ซ้ำ"
+      ],
+      "correct": 0,
+      "explanation": "แต่ละ micro batch มีต้นทุน forward + backward เท่ากัน Accumulation ให้ผลด้านการทำให้สถิติเรียบต่อ optimizer step ไม่ได้เพิ่ม throughput ดิบ กราฟนี้เป็นเครื่องมือตรวจสอบความจริงที่มีประโยชน์เมื่อเทียบกับความเชื่อที่ผิด ๆ"
+    }
+  ]
+}

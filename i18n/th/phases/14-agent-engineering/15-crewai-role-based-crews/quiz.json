@@ -1,0 +1,90 @@
+{
+  "lesson": "15-crewai-role-based-crews",
+  "title": "บทบาทแบบทีมเอเจนต์ — Roles, Tasks, Processes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "CrewAI มีพื้นฐานหลักสี่ตัวอะไรบ้าง?",
+      "options": [
+        "Tool, Prompt, Model, Memory",
+        "Agent, Task, Crew, Process",
+        "Node, Edge, Reducer, Checkpointer",
+        "Actor, Message, Inbox, Runtime"
+      ],
+      "correct": 1,
+      "explanation": "Agent, Task, Crew และ Process คือพื้นฐานหลักทั้งสี่ตัว"
+    },
+    {
+      "stage": "pre",
+      "question": "จุดเริ่มต้นที่แนะนำสำหรับ production ตามเอกสาร CrewAI คืออะไร?",
+      "options": [
+        "Sequential process",
+        "Flow",
+        "Crew",
+        "Hierarchical process"
+      ],
+      "correct": 1,
+      "explanation": "เอกสารระบุว่าให้เริ่มแอป production ด้วย Flows แล้วค่อยนำ Crews มาเป็นขั้นตอนย่อยเมื่อความเป็นอิสระคุ้มค่ากับต้นทุน"
+    },
+    {
+      "stage": "check",
+      "question": "Crew กับ Flow ต่างกันอย่างไร?",
+      "options": [
+        "Flow ไม่มี agent และเรียก LLM ไม่ได้ จึงแค่รันสคริปต์ shell ที่กำหนดตายตัว",
+        "Crew เป็นผลิตภัณฑ์คลาวด์แบบเสียเงิน ส่วน Flow เป็นแพ็กเกจโอเพนซอร์สฟรี",
+        "Crew ขับเคลื่อนด้วย LLM และทำงานอัตโนมัติ ส่วน Flow ขับเคลื่อนด้วยเหตุการณ์ ควบคุมโดยโค้ด และให้ผลลัพธ์แน่นอน",
+        "Crew ทำงานบน GPU เท่านั้น ส่วน Flow ทำงานบน CPU ทั่วไปในคลัสเตอร์เดียวกัน"
+      ],
+      "correct": 2,
+      "explanation": "Crew เน้นความเป็นอิสระเป็นหลัก ส่วน Flow เน้นความแน่นอนเป็นหลัก"
+    },
+    {
+      "stage": "check",
+      "question": "ข้อใดไม่ใช่หนึ่งในสี่ประเภทหน่วยความจำที่ CrewAI มีให้?",
+      "options": [
+        "Quantized",
+        "Entity",
+        "Long-term",
+        "Short-term"
+      ],
+      "correct": 0,
+      "explanation": "Short-term, long-term, entity และ contextual คือสี่ประเภท หน่วยความจำแบบ Quantized ไม่ใช่แนวคิดของ CrewAI"
+    },
+    {
+      "stage": "check",
+      "question": "Backstory bloat คืออะไร และบทเรียนแนะนำให้จัดการอย่างไร?",
+      "options": [
+        "Backstory ยาว 2000 คำจะกินพื้นที่ context ทำให้ข้อมูลสำคัญถูกดันออก ควรเขียนให้กระชับ",
+        "เก็บ crew จำนวนมากไว้ในโฟลเดอร์โปรเจกต์เดียวกัน ควรเก็บถาวรของเก่า",
+        "การเรียก Bedrock จากภูมิภาคที่ไกลทำให้ช้า ควรเปลี่ยนไปใช้ภูมิภาคที่ใกล้กว่า",
+        "แนบ tool มากเกินไปให้แต่ละ agent ควรลบอันที่ไม่ได้ใช้"
+      ],
+      "correct": 0,
+      "explanation": "Backstory กำหนดน้ำเสียงและการตัดสินใจ แต่ถ้ายาวเกินไปจะกินพื้นที่ context"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อใดจึงควรเลือก Hierarchical process แทน Sequential?",
+      "options": [
+        "เมื่อ crew มีงานเดียวและ agent เดียวที่รันงานนั้นได้เอง",
+        "ควรใช้เสมอ เพราะ manager agent ช่วยทุก crew ไม่ว่าขนาดใด",
+        "เมื่อไม่มี tool เลยและ agent ตอบจากความรู้ของโมเดล",
+        "เมื่อมีผู้เชี่ยวชาญ 4 คนขึ้นไปที่ต้องให้ manager agent จัดเส้นทางงานระหว่างกัน"
+      ],
+      "correct": 3,
+      "explanation": "Hierarchical เพิ่ม manager Agent เข้ามา จึงคุ้มค่าเฉพาะเมื่อผู้เชี่ยวชาญหลายคนต้องการการจัดเส้นทางแบบไดนามิก"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมบทเรียนจึงเตือนไม่ให้ใช้ Crew แบบ free-form ใน production?",
+      "options": [
+        "ผลลัพธ์แปรปรวนมาก และดีบักยากหากไม่มี Flow ห่อไว้",
+        "Crew ไม่รองรับ production และไม่ได้รับการแก้ไขด้านความปลอดภัย",
+        "Crew มีต้นทุนสูงกว่า Flow เพราะ agent ทุกตัวรันบนโมเดลที่ใหญ่กว่า",
+        "Crew ไม่มีหน่วยความจำ ทำให้ agent จำผลลัพธ์ของงานก่อนหน้าไม่ได้เลย"
+      ],
+      "correct": 0,
+      "explanation": "ความเป็นอิสระของ Crew ทำให้การ replay และตรวจสอบบน production ยาก จึงควรห่อด้วย Flow เมื่อนำขึ้นใช้งานจริง"
+    }
+  ]
+}

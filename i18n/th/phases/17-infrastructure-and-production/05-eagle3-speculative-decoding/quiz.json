@@ -1,0 +1,78 @@
+{
+  "lesson": "05-eagle3-speculative-decoding",
+  "title": "EAGLE-3 Speculative Decoding ในระบบการใช้งานจริง",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เหตุใด speculative decoding จึงใช้ประโยชน์จากช่องว่างที่มีอยู่ใน decode ธรรมดา",
+      "options": [
+        "Decode ไม่ได้ประโยชน์จากการ batching ดังนั้นแต่ละ step จึงประมวลผลเพียงหนึ่ง sequence",
+        "Decode ถูกจำกัดด้วยหน่วยความจำ (memory-bound) ดังนั้น compute จึงว่างอยู่ขณะที่ weights ถูกดึงจาก HBM",
+        "Decode ถูกจำกัดด้วย compute (compute-bound) ดังนั้นงาน verification ที่เพิ่มขึ้นจึงไม่มีต้นทุนเพิ่ม",
+        "Decode ต้องใช้แบนด์วิดท์เครือข่ายมากกว่า prefill ทำให้ NIC อิ่มตัว"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ค่า acceptance rate alpha วัดอะไร",
+      "options": [
+        "ค่า latency overhead ที่ draft model เพิ่มให้กับแต่ละ verification step",
+        "สัดส่วนของ token ที่ draft เสนอและ target model ยอมรับ",
+        "Cache hit rate ของ KV cache ในกรณีที่ prompt prefix ซ้ำกันหลายครั้ง",
+        "สัดส่วนของหน่วยความจำ GPU ที่ draft model ใช้ระหว่าง decode"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "EAGLE-3 เปลี่ยนแปลงอะไรจาก EAGLE-2 ที่ทำให้ alpha ขึ้นไปอยู่ที่ประมาณ 0.6-0.8 กับ general chat",
+      "options": [
+        "draft head ถูกฝึกจากหลาย layer ของ target model ไม่ใช่แค่ layer สุดท้าย",
+        "ใช้ draft model ขนาดเต็มจากตระกูลโมเดลเดียวกันกับ target",
+        "รัน draft head บน CPU ขณะที่ target model อยู่บน GPU",
+        "ตัด verify step ออก ทำให้ token ที่ draft ไว้ถูกยอมรับโดยไม่ต้องตรวจสอบ"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนระบุว่า เมื่อ alpha ต่ำกว่าประมาณเท่าใด speculative decoding จะกลายเป็นผลเสียสุทธิที่ concurrency สูงบนฮาร์ดแวร์ส่วนใหญ่ในปี 2026",
+      "options": [
+        "0.85",
+        "0.95",
+        "0.05",
+        "0.55"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "หลังเปิดใช้ EAGLE-3 ควรจับตาดูเมตริกใดเป็นพิเศษ แม้ mean ITL จะลดลงแล้ว",
+      "options": [
+        "GPU memory utilization เพราะ draft head เพิ่มน้ำหนักหน่วยความจำจำนวนมาก",
+        "Cold-start time เพราะ draft head ต้องโหลดก่อนคำขอแรก",
+        "Mean E2E latency",
+        "P99 ITL เพราะการ two-pass จาก draft ที่ถูกปฏิเสธอาจเกิดการทำงานแบบอนุกรมเมื่อ batch เต็ม"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด speculative decoding จึงเป็น opt-in (ไม่ได้เปิดเป็นค่าเริ่มต้น) ใน vLLM ปี 2026 ตามบทเรียน",
+      "options": [
+        "ใช้ร่วมกับ PagedAttention ไม่ได้ เพราะ draft token ต้องการหน่วยความจำ KV แบบต่อเนื่อง",
+        "ต้องมีใบอนุญาตเชิงพาณิชย์แยกจาก maintainer ของ vLLM สำหรับแต่ละการ deploy",
+        "ใช้งานได้บน Blackwell GPU แต่ล้มเหลวบน Hopper เพราะไม่มี kernel FP4",
+        "อัตราการยอมรับแตกต่างกันตามลักษณะงาน ดังนั้นการเปิดใช้โดยไม่วัด alpha มีความเสี่ยง"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

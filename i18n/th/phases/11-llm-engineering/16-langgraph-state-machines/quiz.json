@@ -1,0 +1,65 @@
+{
+  "lesson": "phase-11/16-langgraph-state-machines",
+  "questions": [
+    {
+      "stage": "post",
+      "question": "ทำไมฟิลด์ `messages` ใน State TypedDict ของ LangGraph จึงต้องมี `Annotated[list, add_messages]`?",
+      "options": [
+        "มันบีบอัดรายการข้อความด้วย gzip เมื่อเขียน checkpoint ลงดิสก์",
+        "มันทำให้สามารถสตรีมส่วนต่างของ token จากโมเดลไปยังไคลเอนต์ได้ทันทีที่มาถึง",
+        "มันแปลง dict ธรรมดาให้เป็นออบเจกต์ข้อความของ LangChain ระหว่างรันก่อนแต่ละโหนด",
+        "หากไม่มี reducer การอัปเดตจากโหนดจะเขียนทับรายการแทนที่จะต่อท้ายเข้าไป"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ความแตกต่างระหว่าง `interrupt_before=['tools']` และ `interrupt_after=['tools']` คืออะไร?",
+      "options": [
+        "`interrupt_before` หยุดก่อนที่เครื่องมือจะทำงาน ส่วน `interrupt_after` หยุดหลังจากเครื่องมือทำงานเสร็จแล้ว",
+        "`interrupt_before` รันเครื่องมือใน sandbox ก่อน ส่วน `interrupt_after` รันใน production",
+        "ไม่มีความแตกต่าง ทั้งสองเป็นชื่อเรียกอื่นของ pause hook ตัวเดียวกันในลูปการรันของกราฟที่คอมไพล์แล้ว",
+        "`interrupt_before` ออกแบบมาสำหรับ unit test ส่วน `interrupt_after` ออกแบบมาสำหรับการรันใน production"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อมีประวัติ checkpoint ของ thread คุณจะ time-travel กลับไปยังสถานะก่อนหน้าและสำรวจอีกสาขาหนึ่งได้อย่างไร?",
+      "options": [
+        "ตั้งค่า `graph.rewind = True` ใน config แล้วเรียกกราฟอีกครั้งด้วย thread_id และ input เดิม",
+        "เรียก `graph.reset(thread_id)` แล้วจึงเรียก `graph.invoke(new_input, config)`",
+        "ลบไดเรกทอรี checkpoint บนดิสก์ แล้วเรียกกราฟอีกครั้งด้วย thread_id และ input เดิม",
+        "เรียกกราฟพร้อม `checkpoint_id` ก่อนหน้าใน config: หากเป็น None จะรีเพลย์จากจุดนั้น หากเป็น input ใหม่จะแตกสาขาออกไป"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ในกราฟ ReAct ที่มีสี่โหนด (agent, tools, conditional edge, static edge กลับไปยัง agent) conditional edge อยู่ที่ใด?",
+      "options": [
+        "จาก `START` ส่งต่อไปยัง `agent` หรือ `END` ขึ้นอยู่กับความยาวของข้อความ input",
+        "จาก `tools` กลับไปยัง `agent` โดยตัดสินจากว่าผลลัพธ์ของเครื่องมือว่างเปล่าหรือไม่",
+        "ไม่มี conditional edge; ทั้งสอง edge ในลูปเป็นแบบ static และไม่มีเงื่อนไข",
+        "จาก `agent` ส่งไปยัง `tools` หากข้อความสุดท้ายมี tool_calls และส่งไปยัง `END` ในกรณีอื่น"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ควรใช้ `Send(node_name, state)` เมื่อใดแทนการใช้ edge ธรรมดา?",
+      "options": [
+        "เพื่อเรียกโหนดในโปรเซสแยก เพื่อให้แยกออกจาก state หลักของกราฟ",
+        "เพื่อเลื่อนการทำงานของโหนดจนกว่าตัวจับเวลาจะหมด โดยหน่วงการรันส่วนที่เหลือของกราฟระหว่างนั้น",
+        "เพื่อลองโหนดใหม่หลังเกิดความล้มเหลว โดยใช้ exponential backoff ระหว่างแต่ละครั้งที่ลอง",
+        "เพื่อกระจายการรันโหนดเป้าหมายแบบขนาน N ครั้ง โดยผลลัพธ์จะรวมกลับผ่าน state reducer"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

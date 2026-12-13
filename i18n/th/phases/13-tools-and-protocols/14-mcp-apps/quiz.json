@@ -1,0 +1,78 @@
+{
+  "lesson": "14-mcp-apps",
+  "title": "MCP Apps บน Stateless Protocol",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "MCP App ที่ทันสมัยควรผูก UI resource กับ tool ที่ไหน",
+      "options": [
+        "เฉพาะในข้อความผลลัพธ์สุดท้ายของการเรียก tool",
+        "ในช่อง HTTP GET แบบ standalone ที่ host ถืออยู่",
+        "ในคุกกี้ session ของ MCP ที่ส่งมาพร้อมทุก request",
+        "ในนิยาม tool ที่คืนจาก tools/list"
+      ],
+      "correct": 3,
+      "explanation": "การใส่ _meta.ui.resourceUri ซ้อนในนิยาม tool ทำให้ host โหลดล่วงหน้าและตรวจสอบ UI ได้ก่อนการเรียกใช้"
+    },
+    {
+      "stage": "check",
+      "question": "client เวอร์ชัน 2026-07-28 ประกาศการรองรับ MCP Apps อย่างไร",
+      "options": [
+        "ด้วย notifications/initialized",
+        "ด้วย header Mcp-Session-Id ที่เซิร์ฟเวอร์คืนมาในการตอบกลับครั้งแรก",
+        "ใน io.modelcontextprotocol/clientCapabilities.extensions ของทุก request",
+        "โดยยอมรับทุก ui:// resource ที่เซิร์ฟเวอร์แสดงไว้ในขั้นตอน discovery"
+      ],
+      "correct": 2,
+      "explanation": "Extension เป็นแบบ opt-in ผ่าน map ความสามารถของ client ต่อ request"
+    },
+    {
+      "stage": "check",
+      "question": "ui/initialize ทำการ initialize อะไร",
+      "options": [
+        "session ระดับโปรโตคอลของเซิร์ฟเวอร์ระหว่าง host กับเซิร์ฟเวอร์",
+        "การลงทะเบียน OAuth client สำหรับ origin ของ iframe ของแอป",
+        "สะพาน postMessage ของ Apps ระหว่าง iframe กับ host",
+        "ช่อง GET ของ Streamable HTTP ที่ใช้รับ server event"
+      ],
+      "correct": 2,
+      "explanation": "ui/initialize เป็นส่วนของ Apps bridge dialect และแยกต่างหากจาก MCP core handshake ที่ถูกลบออกไปแล้ว"
+    },
+    {
+      "stage": "check",
+      "question": "resource response แบบใดปลอดภัยที่สุดสำหรับ App ที่ bundle มาและไม่ขึ้นกับผู้ใช้",
+      "options": [
+        "ไม่มี resultType, ไม่มี cache policy และ CSP แบบผ่อนปรนที่ host app กำหนด",
+        "resultType เป็น complete, ttlMs ที่มีขอบเขต, cacheScope แบบ public และ CSP แบบปฏิเสธก่อน (deny-first)",
+        "session token ฝังอยู่ใน HTML, cacheScope แบบ private และ ttlMs สั้น",
+        "ttlMs ไม่จำกัด, cacheScope แบบ public และ wildcard domain ใน CSP สำหรับ script"
+      ],
+      "correct": 1,
+      "explanation": "ผลลัพธ์แบบ complete, cache hint ที่ระบุชัดเจน และ CSP ที่แคบ ทำให้นโยบายฝั่ง wire และฝั่ง browser ตรวจสอบได้"
+    },
+    {
+      "stage": "post",
+      "question": "host ได้รับ body ของ resources/read สำหรับ URI หนึ่งแต่ header Mcp-Name เป็นอีกค่าหนึ่ง ควรทำอย่างไร",
+      "options": [
+        "เปิดทั้งสอง resource ในเฟรมแยกกัน",
+        "ให้ความสำคัญกับ header และเพิกเฉย URI ใน body",
+        "ให้ความสำคัญกับ body และเพิกเฉยชื่อใน header",
+        "คืน HTTP 400 พร้อม JSON-RPC error -32020"
+      ],
+      "correct": 3,
+      "explanation": "routing header และ body ต้องตรงกันก่อนที่จะประเมินการรองรับเวอร์ชันหรือนโยบายฟีเจอร์ และ transport จะคืน HTTP 400 พร้อม JSON-RPC error -32020"
+    },
+    {
+      "stage": "post",
+      "question": "fallback ที่ถูกต้องสำหรับ host ที่ไม่รองรับ MCP Apps คืออะไร",
+      "options": [
+        "คืน HTML เป็น host chrome ที่เชื่อถือได้และข้าม sandbox iframe",
+        "คืนข้อความธรรมดาหรือ structured output และไม่ใส่การผูก UI",
+        "สร้าง session ที่ซ่อนอยู่และลองเรียกซ้ำโดยเปิด UI",
+        "ให้สิทธิ์ extension อัตโนมัติและแสดง UI ในแชท"
+      ],
+      "correct": 1,
+      "explanation": "extension แบบ optional ต้องไม่ทำให้ tool พื้นฐานใช้งานไม่ได้สำหรับ client ที่ไม่ได้เจรจา extension นั้น"
+    }
+  ]
+}

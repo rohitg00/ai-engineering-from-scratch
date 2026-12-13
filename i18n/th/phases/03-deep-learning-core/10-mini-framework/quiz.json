@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Module ในเฟรมเวิร์ก deep learning มีหน้าที่หลักสามอย่างอะไรบ้าง",
+    "options": [
+      "โหลดข้อมูลจากดิสก์ ประมวลผลล่วงหน้า และ augment ข้อมูลในทุก training epoch",
+      "forward() สำหรับการคำนวณ backward() สำหรับ gradient และ parameters() สำหรับน้ำหนัก",
+      "Compile กราฟ optimize kernel และ deploy โมเดลไปยัง production server",
+      "Tokenize ข้อความ embed token และ decode logits ให้เป็นข้อความผลลัพธ์"
+    ],
+    "correct": 1,
+    "explanation": "Module ทุกตัวต้องมี forward() เพื่อคำนวณเอาต์พุต backward() เพื่อส่ง gradient ย้อนกลับ และ parameters() เพื่อเปิดเผยน้ำหนักที่ train ได้ อินเทอร์เฟซที่เหมือนกันนี้ทำให้ Module ใดก็ประกอบกับ Module อื่นได้ทั้งหมด",
+    "stage": "pre"
+  },
+  {
+    "question": "ทำไม Sequential ถึงประมวลผล Module ตามลำดับย้อนกลับในขั้นตอน backward pass",
+    "options": [
+      "การเรียงย้อนกลับใช้หน่วยความจำน้อยกว่า เพราะ activation ถูกคืนหน่วยความจำขณะที่ pass เคลื่อนไป",
+      "Gradient ไหลจาก loss ย้อนกลับ ดังนั้นเลเยอร์สุดท้ายจึงคำนวณ gradient ก่อน",
+      "เพื่อป้องกัน gradient explosion โดยใช้ gradient ของเลเยอร์ที่เล็กที่สุดก่อน",
+      "ไม่มีเหตุผลตายตัว เพราะทิศทางใดก็ได้ผล ลำดับเป็นเพียงแบบแผนการเขียนโค้ด"
+    ],
+    "correct": 1,
+    "explanation": "Backward pass เริ่มจาก loss และส่ง gradient ไปทางอินพุต เลเยอร์สุดท้ายรับ gradient ของ loss ก่อน คำนวณ local gradient ของตัวเอง แล้วส่งต่อให้เลเยอร์ก่อนหน้า",
+    "stage": "pre"
+  },
+  {
+    "question": "ทำไม optimizer.zero_grad() ต้องเรียกแยกต่างหาก ไม่ทำให้อัตโนมัติ",
+    "options": [
+      "เพื่อให้สะสม gradient ข้ามหลาย batch ก่อนเรียก optimizer step ครั้งเดียว",
+      "เพื่อให้ดีบักง่ายขึ้น เพราะค่า gradient ยังคงมองเห็นได้หลังทุก optimizer step",
+      "เพื่อประหยัดหน่วยความจำ เพราะเฟรมเวิร์กคืน tensor ของ gradient ได้ระหว่าง step",
+      "เป็นข้อผิดพลาดในการออกแบบของ PyTorch ที่ยังคงไว้เพื่อความเข้ากันได้ย้อนหลัง"
+    ],
+    "correct": 0,
+    "explanation": "การแยก zero_grad ออกจาก step ทำให้สะสม gradient ได้ คุณเรียก backward() หลายครั้ง (ข้าม mini-batch) แล้วรวม gradient ก่อนเรียก step() ซึ่งจำลองขนาด batch ที่ใหญ่ขึ้น",
+    "stage": "post"
+  },
+  {
+    "question": "ลำดับการทำงานที่ถูกต้องของ training loop คือข้อใด",
+    "options": [
+      "backward, forward, zero_grad, step",
+      "forward, loss, zero_grad, backward, step",
+      "forward, zero_grad, backward, loss, step",
+      "zero_grad, forward, loss, backward, step"
+    ],
+    "correct": 3,
+    "explanation": "รูปแบบมาตรฐานคือ zero_grad (ล้าง gradient เก่า) forward (คำนวณการทำนาย) loss (คำนวณ loss แบบสเกลาร์) backward (คำนวณ gradient) step (อัปเดตพารามิเตอร์) การเรียงลำดับผิดจะก่อให้เกิดบั๊กที่ตรวจพบได้ยาก",
+    "stage": "post"
+  },
+  {
+    "question": "DataLoader มีบทบาทอะไรในเฟรมเวิร์ก",
+    "options": [
+      "แบ่งข้อมูลเป็น batch และสามารถสลับลำดับระหว่าง epoch เพื่อใช้กับ mini-batch gradient descent",
+      "คำนวณฟังก์ชัน loss บนแต่ละ batch ก่อนที่ optimizer step จะอัปเดตน้ำหนัก",
+      "กำหนดค่าเริ่มต้นของน้ำหนักจาก random seed ก่อน batch แรกจะถูกร้องขอ",
+      "ฝึกโมเดลโดยวนลูปผ่าน epoch และเรียก optimizer บนทุก batch ที่โหลด"
+    ],
+    "correct": 0,
+    "explanation": "DataLoader จัดการกับสองเรื่องหลักในทางปฏิบัติ ได้แก่ การแบ่ง batch (เพราะข้อมูลทั้งหมดใส่ในหน่วยความจำไม่ได้) และการสลับลำดับ (การสุ่มลำดับป้องกันไม่ให้โมเดลจำลำดับของข้อมูล)",
+    "stage": "post"
+  }
+]

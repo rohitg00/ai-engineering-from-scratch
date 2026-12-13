@@ -1,0 +1,78 @@
+{
+  "lesson": "21-tool-registry-schema-validation",
+  "title": "ทะเบียนเครื่องมือพร้อมการตรวจสอบ schema",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมต้องลงทะเบียน schema ของเครื่องมือแยกจาก handler?",
+      "options": [
+        "เพราะ handler ไม่สามารถคืนค่าเป็น JSON ได้หากไม่มี schema แนบอยู่",
+        "เพื่อให้ตัวตรวจสอบเป็นข้อมูลล้วนและ handler เป็นโค้ดที่ไม่เปิดเผยรายละเอียดภายใน",
+        "เพราะ schema ต้องถูกคอมไพล์ก่อน handler จึงจะโหลดได้",
+        "เพราะ schema ต้องอยู่ในไฟล์ YAML ที่วางคู่กับ handler แต่ละตัว"
+      ],
+      "correct": 1,
+      "explanation": "การเก็บ schema เป็นข้อมูลและ handler เป็นโค้ด ทำให้ตัวตรวจสอบเป็นฟังก์ชันบริสุทธิ์ที่ทำงานบน schema tree ได้"
+    },
+    {
+      "stage": "check",
+      "question": "คีย์เวิร์ดใดบ้างที่ตั้งใจไม่รวมอยู่ในส่วนย่อยที่บทเรียนนี้ implement?",
+      "options": [
+        "items, enum",
+        "oneOf, anyOf, $ref, allOf",
+        "minLength, maxLength, pattern",
+        "type, properties, required"
+      ],
+      "correct": 1,
+      "explanation": "คีย์เวิร์ดที่ละไว้จะเพิ่มวงจรและการอ้างอิงแบบ reference ซึ่งซับซ้อน เราจึงคงส่วนย่อยให้เป็นเชิงเส้นเพื่อให้ตัวตรวจสอบเป็นการเดินแบบ recursive เพียงครั้งเดียว"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม register() จึงปฏิเสธชื่อซ้ำโดยค่าเริ่มต้น?",
+      "options": [
+        "เพราะ schema ไม่สามารถตรวจสอบซ้ำได้อีก",
+        "การเขียนทับแบบเงียบๆ เป็นสาเหตุของการที่ catalog เครื่องมือบน production คลาดเคลื่อน (catalog drift)",
+        "เพราะทะเบียนไม่สามารถเก็บมากกว่าหนึ่งระเบียนต่อชื่อได้",
+        "เพราะ handler ไม่สามารถถูกแทนที่ได้"
+      ],
+      "correct": 1,
+      "explanation": "การบังคับ override=True ทำให้เห็นกรณีที่สองส่วนของโค้ดตั้งใจจะเป็นเจ้าของชื่อเครื่องมือเดียวกัน"
+    },
+    {
+      "stage": "check",
+      "question": "ตัวตรวจสอบจะทำอย่างไรเมื่อ schema กำหนด type เป็น integer แต่ได้รับค่า True?",
+      "options": [
+        "แปลงเป็น integer อย่างเงียบๆ แล้วส่งต่อให้ handler",
+        "ถือว่าเป็น 1 แล้วส่งให้ handler เป็น integer",
+        "โยน exception ที่ไม่ถูกจัดการ ทำให้ dispatcher loop หยุดทำงาน",
+        "คืนข้อผิดพลาดประเภท type เพราะ bool ไม่ถือเป็น integer ในที่นี้"
+      ],
+      "correct": 3,
+      "explanation": "ใน Python bool เป็น subclass ของ int แต่ตัวตรวจสอบกรอง bool ออกจากการตรวจ integer เพราะค่า boolean และ integer ใน JSON แยกกันชัดเจน"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อ input เป็น {'user': {'email': 0}} และ schema กำหนดให้ user.email เป็น string เส้นทางของข้อผิดพลาด (error path) คืออะไร?",
+      "options": [
+        "/user",
+        "/user/email",
+        "/",
+        "user.email"
+      ],
+      "correct": 1,
+      "explanation": "JSON pointer เข้ารหัสการไล่ลงจาก user ไปยัง email เป็น /user/email"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม registry จึงไม่ใช่ security boundary?",
+      "options": [
+        "เพราะ handler เป็น async และอาจทำงานบนเธรดอื่น",
+        "เพราะ handler ยังอาจทำงานผิดพลาดได้หลังผ่านการตรวจสอบ",
+        "เพราะ registry อยู่ในโปรเซสเดียวกันและใช้หน่วยความจำของ handler ร่วมกัน",
+        "เพราะ schema เป็น JSON และสามารถถูกแก้ไขได้ตอนรันไทม์"
+      ],
+      "correct": 1,
+      "explanation": "registry ตรวจเฉพาะรูปร่างของข้อมูล ส่วนพฤติกรรม timeout และการแยกส่วน (isolation) เป็นหน้าที่ของ dispatcher และ sandbox"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "คุณ benchmark โมเดลแล้วรายงานว่า 'เฉลี่ย 12ms ต่อภาพบน 4090' อะไรที่ยังขาดไป",
+      "options": [
+        "ชื่อ dataset เพราะ inference latency เปลี่ยนไปตาม class label ของแต่ละภาพ",
+        "ชื่อ optimizer เพราะ latency ขึ้นอยู่กับ training algorithm ที่ใช้",
+        "ไม่มีอะไรขาด นั่นคือ benchmark ที่สมบูรณ์แล้ว",
+        "Percentile (p50/p95/p99), warmup และ CUDA synchronization ค่าเฉลี่ยซ่อน tail latency ไว้"
+      ],
+      "correct": 3,
+      "explanation": "Production latency วัดเป็น percentile เพราะระบบ real-time ล้มเหลวที่ tail ไม่ใช่ที่ค่าเฉลี่ย ถ้าไม่ทำ warmup การ JIT compilation จะทำให้การวัดสองสามครั้งแรกสูงเกินจริง ถ้าไม่ใช้ torch.cuda.synchronize การ launch GPU kernel จะคืนค่ากลับก่อนที่ kernel จะทำงานเสร็จ ทำให้สิ่งที่วัดได้คือเวลาการ dispatch ไม่ใช่เวลาการทำงานจริง ทั้งสามอย่างต้องทำให้ถูกต้องตัวเลขจึงจะมีความหมาย"
+    },
+    {
+      "stage": "pre",
+      "question": "FLOPs กับ latency บนอุปกรณ์จริงไม่สัมพันธ์กันอย่างสมบูรณ์ เพราะอะไร",
+      "options": [
+        "ตัวนับ FLOPs เสียและนับ multiply-add ในทุก convolution layer ต่ำกว่าความเป็นจริง",
+        "FLOPs ไม่สนใจ batch size ดังนั้นการนับต่อภาพไม่สามารถทำนาย latency ได้ที่ batch ใดๆ",
+        "ความเหมาะกับฮาร์ดแวร์ต่างกัน depthwise conv มี FLOPs ต่ำแต่บน GPU ถูกจำกัดด้วย memory bandwidth",
+        "PyTorch นับ FLOPs ผิดเพราะ profiler ข้าม activation layer ไปทั้งหมด"
+      ],
+      "correct": 2,
+      "explanation": "FLOPs เป็นตัวแทนที่ถูกและรวดเร็ว แต่ latency จริงขึ้นอยู่กับว่า operation นั้นเข้ากับจุดแข็งของฮาร์ดแวร์แค่ไหน dense matmul ใช้ Tensor Cores เต็มที่ depthwise conv ติดขัดที่ memory bandwidth และ attention ติดขัดที่การอ่าน memory ตามความยาว sequence กำลังสอง FLOPs มีประโยชน์สำหรับการค้นหาสถาปัตยกรรม แต่สำหรับการตัดสินใจ deploy ต้องวัดบนอุปกรณ์เป้าหมาย"
+    },
+    {
+      "stage": "post",
+      "question": "Post-training static INT8 quantization โดยทั่วไปทำให้ accuracy ของโมเดล vision ระดับ ImageNet ลดลงเท่าไร",
+      "options": [
+        "เป็น 0 เสมอ เพราะไม่มีการสูญเสีย",
+        "มากกว่า 20 จุด ใช้งานไม่ได้",
+        "5-10 เปอร์เซ็นต์พอยต์",
+        "0.1-1 เปอร์เซ็นต์พอยต์"
+      ],
+      "correct": 3,
+      "explanation": "Static PTQ บนโมเดล vision ที่ calibrate ดีจะลดลงเพียงเศษหนึ่งจุดถึงประมาณ 1 จุด ปัญหาที่ทำให้สูญเสียมากกว่าคือ (ก) ข้อมูล calibration ไม่เพียงพอ (ข) การ quantize activation ที่มี outlier รุนแรง (แก้ด้วย per-channel quantization หรือ clipping) และ (ค) BatchNorm layer ที่ไม่ได้ fuse เมื่อจัดการกับสิ่งเหล่านี้ได้ INT8 แทบไม่มีต้นทุน"
+    },
+    {
+      "stage": "post",
+      "question": "แอปมือถือของคุณต้องการโมเดล vision ที่มีขนาดต่ำกว่า 10MB และ latency ต่ำกว่า 10ms คุณจะเลือก backbone ตัวไหน",
+      "options": [
+        "ResNet-50",
+        "ConvNeXt-Large ใช้ความละเอียด input ที่ลดลงเป็น 160 px",
+        "ViT-Base ใช้ patch ขนาด 16x16 ที่ความละเอียดปกติ 224 px",
+        "MobileNetV3-Small หรือ EfficientNet-Lite-B0 ที่ quantize เป็น INT8"
+      ],
+      "correct": 3,
+      "explanation": "การ deploy โมเดล vision บนมือถือในปี 2026 ยังคงถูกครอบงำโดย MobileNetV3 และ EfficientNet-Lite เพราะถูกออกแบบมาสำหรับงบประมาณนี้โดยตรง ได้แก่ depthwise conv, h-swish, squeeze-excite และการ quantization-aware ตั้งแต่ต้น ส่วน ResNet-50 และ ViT-Base มีขนาดกว่า 100MB ใน FP32 และกว่า 25MB ใน INT8 ซึ่งเกินงบประมาณขนาดตั้งแต่ก่อนจะวัด latency ด้วยซ้ำ"
+    },
+    {
+      "stage": "post",
+      "question": "คุณ export โมเดล PyTorch เป็น ONNX ด้วย opset 17 และได้ error 'Unsupported operator' สาเหตุที่น่าจะเป็นไปได้มากที่สุดคืออะไร",
+      "options": [
+        "โมเดลมี layer มากเกินไป และ opset 17 จำกัดความลึกของ graph ที่แทนได้",
+        "shape ของ input ผิด เพราะการ export ต้องกำหนดทุกมิติให้คงที่ก่อน",
+        "ไลบรารี ONNX ล้าสมัยและแยกวิเคราะห์ tensor ของโมเดล PyTorch ไม่ได้",
+        "ไม่มี mapping ของ ONNX สำหรับ op นั้น, control flow ที่ tracing จับไม่ได้, หรือ scalar operation ที่โดยนัย"
+      ],
+      "correct": 3,
+      "explanation": "การ export ของ ONNX ใช้ tracing เป็นค่าเริ่มต้น ดังนั้นสิ่งที่ tracing จับไม่ได้ เช่น runtime control flow, Python-level branch และ custom CUDA op จะล้มเหลว ส่วนใหญ่ความล้มเหลวเกิดจาก node เดียวที่ไม่มีเทียบเท่าใน ONNX (มักเป็น custom op ขนาดเล็กหรือการเรียก torch.special.*) วิธีแก้คือเปลี่ยน op นั้น, เปลี่ยนไปใช้ `torch.jit.script` หรือย้ายไป opset ที่ใหม่กว่าซึ่งมี op นั้นอยู่"
+    }
+  ]
+}

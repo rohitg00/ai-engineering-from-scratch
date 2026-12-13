@@ -1,0 +1,62 @@
+[
+  {
+    "question": "ความแตกต่างเชิงออกแบบพื้นฐานระหว่าง PyTorch กับ JAX คืออะไร",
+    "options": [
+      "PyTorch เร็วกว่าเพราะ kernel ของมันรันบน GPU ส่วน kernel ของ JAX รันบน CPU",
+      "PyTorch แก้ไข tensor โดยตรงแบบ eager ส่วน JAX คอมไพล์ฟังก์ชันบริสุทธิ์ที่ไม่มี side effect",
+      "PyTorch ไม่รองรับ automatic differentiation",
+      "JAX ไม่รองรับ GPU จึงรันบน CPU และฮาร์ดแวร์ TPU สำหรับทุก workload"
+    ],
+    "correct": 1,
+    "explanation": "PyTorch ใช้ eager execution ที่มี mutable state (เช่น tensor.grad ถูกแก้ไขในที่เดิม) ส่วน JAX ใช้ functional programming: ฟังก์ชันเป็น pure, state ถูกระบุไว้อย่างชัดเจน และการคอมไพล์ jit ช่วยปรับแต่ง computation graph ทั้งหมด",
+    "stage": "pre"
+  },
+  {
+    "question": "jax.jit ทำอะไร",
+    "options": [
+      "เพิ่ม dropout regularization ให้ทุก layer ของฟังก์ชันที่มันห่อไว้ระหว่างการฝึก",
+      "คอมไพล์ฟังก์ชัน Python ให้เป็น XLA code ที่ปรับแต่งแล้ว ซึ่งเร็วกว่า Python ที่ถูกตีความทีละคำสั่งมาก",
+      "คำนวณ gradient ของฟังก์ชันเทียบกับ argument แรกและคืนค่าเป็นฟังก์ชันใหม่",
+      "สร้างค่าเริ่มต้นของ weight ของโมเดลจาก PRNG key และคืนค่าเป็น parameter pytree"
+    ],
+    "correct": 1,
+    "explanation": "jax.jit จะ trace ฟังก์ชันและคอมไพล์เป็นรหัสเครื่องของ XLA (Accelerated Linear Algebra) การเรียกครั้งแรกจะช้า (เพราะต้องคอมไพล์) แต่การเรียกครั้งต่อ ๆ ไปจะรันเวอร์ชันที่คอมไพล์และปรับแต่งแล้ว",
+    "stage": "pre"
+  },
+  {
+    "question": "jax.vmap ทำอะไร",
+    "options": [
+      "คำนวณ gradient อันดับสองโดยหาอนุพันธ์ของฟังก์ชันสองครั้ง",
+      "จัดการหน่วยความจำ GPU โดยคืน buffer ที่โปรแกรมไม่ได้ใช้แล้ว",
+      "ตรวจสอบสถาปัตยกรรมโมเดลโดยเช็ก shape ของ tensor ก่อนการเรียกแต่ละครั้ง",
+      "ทำให้ฟังก์ชันที่เขียนสำหรับตัวอย่างเดียวทำงานแบบ vectorized บนมิติ batch โดยไม่ต้องใช้ loop แบบชัดแจ้ง"
+    ],
+    "correct": 3,
+    "explanation": "jax.vmap จะ vectorize ฟังก์ชันที่เขียนสำหรับตัวอย่างเดียวให้ประมวลผลทั้ง batch โดยอัตโนมัติ คุณเขียนโค้ดสำหรับ sample เดียว และ vmap จัดการเรื่อง batching ให้ ซึ่งมักมีประสิทธิภาพกว่าการเขียน batch loop เอง",
+    "stage": "post"
+  },
+  {
+    "question": "JAX จัดการ model state (weights) ต่างจาก PyTorch อย่างไร",
+    "options": [
+      "JAX ส่ง state อย่างชัดเจน: weights เป็น argument ของฟังก์ชัน ไม่ใช่ attribute ที่แก้ไขได้",
+      "JAX และ PyTorch จัดการ state เหมือนกัน โดยเก็บ weights เป็น attribute ของ module",
+      "JAX ไม่รองรับ trainable weights จึงต้องสร้างโมเดลจากค่าคงที่เท่านั้น",
+      "JAX เก็บ weights ไว้บน CPU เท่านั้นและคัดลอกไปยัง accelerator ทุกครั้งที่เรียก"
+    ],
+    "correct": 0,
+    "explanation": "ใน PyTorch weights อยู่ภายในออบเจ็กต์ nn.Module และถูกแก้ไขในที่เดิม ส่วนใน JAX weights ถูกส่งเป็น argument ของฟังก์ชันอย่างชัดเจนและคืนค่าใหม่ ไม่มีการแก้ไขและไม่มี state ที่ซ่อนอยู่",
+    "stage": "post"
+  },
+  {
+    "question": "เมื่อไรที่คุณควรเลือก JAX แทน PyTorch",
+    "options": [
+      "เมื่อคุณต้องการ ecosystem ของโมเดลที่ผ่านการฝึกมาแล้วและ training recipe ที่ใหญ่ที่สุด",
+      "สำหรับการ deploy บนอุปกรณ์มือถือ ซึ่งฟังก์ชันที่คอมไพล์แล้วต้องการ runtime ที่เล็กมาก",
+      "สำหรับการ prototype โมเดลขนาดเล็กอย่างรวดเร็ว เพราะ JAX มี boilerplate ที่ต้องเขียนน้อยกว่า",
+      "เมื่อฝึกโมเดลขนาดใหญ่มากบน TPU pod ซึ่งการคอมไพล์และ transform ให้ผลคุ้มค่า"
+    ],
+    "correct": 3,
+    "explanation": "JAX โดดเด่นเรื่องการขยายขนาด: การคอมไพล์ jit ตัด overhead ของ Python ออก, pmap จัดการการขนานข้ามหลายอุปกรณ์ได้อย่างเป็นธรรมชาติ และการปรับแต่ง XLA ทั้ง computation graph ให้การเร่งความเร็วอย่างมีนัยสำคัญบนคลัสเตอร์ TPU",
+    "stage": "post"
+  }
+]

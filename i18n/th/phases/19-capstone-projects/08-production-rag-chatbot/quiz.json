@@ -1,0 +1,90 @@
+{
+  "lesson": "08-production-rag-chatbot",
+  "title": "Capstone 08 — โปรเจกต์ RAG Chatbot ระดับ Production สำหรับอุตสาหกรรมที่มีการกำกับดูแล",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม prompt caching จึงสำคัญมากใน RAG chatbot สำหรับโดเมนที่มีการกำกับดูแล?",
+      "options": [
+        "ช่วยกำจัด hallucination ได้ เพราะตรึงคำตอบไว้กับข้อความที่ถูก cache",
+        "ที่ cache hit rate 60-80% จะลดค่าใช้จ่ายต่อ query ลง 3-5 เท่าสำหรับ prefix ที่คงที่",
+        "ไม่ต้องใช้ vector database อีกต่อไปเมื่อ prompt ถูก cache แล้ว",
+        "ช่วยเพิ่ม recall ในขั้น rerank โดย cache คะแนน top-k"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "อะไรอยู่ใน cache header และอะไรอยู่ใน uncached suffix ของแต่ละ request?",
+      "options": [
+        "ข้อความ padding แบบสุ่มที่ต่อท้ายเพื่อให้ถึงขนาด cache ขั้นต่ำของผู้ให้บริการ",
+        "เฉพาะเอกสารที่ดึงมา วางไว้ก่อน system prompt",
+        "คำถามของผู้ใช้อยู่ก่อน system prompt อยู่ท้ายสุด เพื่อให้ prefix แต่ละอันไม่ซ้ำกัน",
+        "นโยบายที่คงที่ถูก cache ไว้ก่อน ส่วนคำถามของผู้ใช้เป็น uncached suffix"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ชั้น retrieval รองรับ jurisdiction tag เช่น GDPR หรือ HIPAA ได้อย่างไร?",
+      "options": [
+        "เขียนคำถามของผู้ใช้ใหม่ตามภูมิภาคก่อนส่งเข้า index",
+        "บล็อกการตอบกลับหลังการสร้างคำตอบเท่านั้น ด้วยการสแกน regex รอบสุดท้าย",
+        "รัน vector index แยกกันสำหรับแต่ละประเทศ บทบาท และประเภทข้อมูล",
+        "ตัวกรอง jurisdiction ทำงานก่อนการรวมผล ทำให้ chunk ที่อยู่นอกขอบเขตข้ามขั้น rerank ไป"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ขั้นตอน synthesis ส่งผลลัพธ์ผ่านการป้องกันแบบหลายชั้นชุดใด?",
+      "options": [
+        "เพียง regex ตรวจ PII ในผลลัพธ์บวกกับรายการคำต้องห้ามสำหรับผลลัพธ์",
+        "เฉพาะ Llama Guard 4 ที่ input ก่อนเริ่ม retrieval โดยไม่มีการตรวจ output",
+        "Llama Guard 4, NeMo policy rails, การลบ PII ด้วย Presidio, และการตรวจ citation",
+        "LLM-judge ตัวเดียวสำหรับตรวจ faithfulness พร้อมค่า cutoff คะแนนคงที่"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "dashboard การตรวจจับ drift แจ้งเตือนเมื่อใด?",
+      "options": [
+        "เมื่อผู้ให้บริการ LLM หรือ tag เวอร์ชันของโมเดลเปลี่ยนไป",
+        "latency เกิน 200ms",
+        "เมื่อคุณภาพ retrieval ลดลง เช่น nDCG ลดลง 5% ต่อสัปดาห์",
+        "เมื่อ crawler รายคืนเพิ่มเอกสารใหม่เข้า index"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "golden set ที่ใช้คุมเกณฑ์ความถูกต้องของผลงานมีขนาดเท่าใด?",
+      "options": [
+        "คู่คำถาม/คำตอบ 200 คู่ที่ผู้เชี่ยวชาญติดป้ายและมี citation",
+        "5 demo query",
+        "คำถามสังเคราะห์ 2000 ข้อ",
+        "20 คำถาม"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ค่า RAGAS ใดบ้างที่ติดตามแบบ online ต่อ turn?",
+      "options": [
+        "BLEU, ROUGE และ METEOR",
+        "จำนวน token และค่าใช้จ่ายเป็นดอลลาร์",
+        "Faithfulness, answer relevance และ context precision",
+        "Throughput, การใช้งาน GPU และความลึกของคิว"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

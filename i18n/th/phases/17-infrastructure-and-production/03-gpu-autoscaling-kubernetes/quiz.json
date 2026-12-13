@@ -1,0 +1,78 @@
+{
+  "lesson": "03-gpu-autoscaling-kubernetes",
+  "title": "การปรับขนาดอัตโนมัติของ GPU บน Kubernetes — Karpenter, KAI Scheduler, Gang Scheduling",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "สัญญาณใดที่ HPA มักปรับขนาดตามค่าเริ่มต้น ซึ่งบทเรียนระบุว่าใช้ไม่ได้ผลกับการให้บริการแบบ vLLM",
+      "options": [
+        "P99 TTFT",
+        "DCGM_FI_DEV_GPU_UTIL duty cycle",
+        "ความยาวคิวของ scheduler ต่อ replica",
+        "การใช้งาน KV cache ต่อ replica"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "gang scheduling ใน KAI Scheduler ป้องกันปัญหาใดเป็นหลัก",
+      "options": [
+        "Tokenizer GIL contention ระหว่างโปรเซส worker ที่รันร่วมกันบนโหนดเดียวกัน",
+        "การจัดสรรบางส่วน โดย GPU 7 จาก 8 ตัวว่างรอตัวที่แปด",
+        "Cold-start latency จากการดึงน้ำหนักโมเดลขนาดใหญ่มายังโหนดใหม่",
+        "GPU memory fragmentation จาก KV cache block ที่มีความยาวแปรผันต่อ request"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด consolidationPolicy เริ่มต้น WhenEmptyOrUnderutilized ของ Karpenter จึงอันตรายสำหรับ GPU pool ที่ใช้ inference",
+      "options": [
+        "มันบล็อก Karpenter ไม่ให้จัดหาโหนดใหม่จนกว่า budget ของ NodePool จะรีเซ็ต",
+        "มันขับ pod ที่กำลังทำงานออกเพื่อรวมโหนด ทำให้ request หลุดและต้องโหลดน้ำหนักใหม่",
+        "มันไม่ยอมขยายขนาดภายใต้ traffic ที่พุ่งขึ้นจนกว่าโหนดที่มีอยู่ทั้งหมดจะถูกจัดเต็ม",
+        "มันเรียกคืน spot capacity และทิ้งให้ GPU pool แบบ on-demand ใหญ่เกินจำเป็นและมีค่าใช้จ่ายสูง"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Karpenter จัดหาโหนด GPU เร็วกว่า Cluster Autoscaler ประมาณเท่าใด",
+      "options": [
+        "เร็วกว่าประมาณ 5%",
+        "เท่ากัน (ประมาณ 90-120 วินาทีทั้งคู่)",
+        "เร็วกว่าประมาณ 40% (ประมาณ 45-60 วินาที เทียบกับ 90-120 วินาที)",
+        "ช้ากว่าประมาณ 10 เท่า"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "สำหรับ pod แบบ disaggregated prefill / decode (Phase 17 · 17) บทเรียนแนะนำให้ใช้สัญญาณการปรับขนาดใดบ้าง",
+      "options": [
+        "Cluster Autoscaler สำหรับ pod ทั้งสองประเภท โดยอิงการใช้งาน CPU เฉลี่ยของโหนด",
+        "HPA เดียวบน GPU duty cycle ครอบคลุม pod ทั้งสองประเภทด้วยจำนวน replica เดียวกัน",
+        "การปรับขนาดแบบแมนนวลโดยวิศวกรที่อยู่เวรซึ่งเพิ่ม replica ทุกครั้งที่มีการแจ้งเตือน latency",
+        "ความยาวคิวสำหรับ pod prefill และแรงกดดันของ KV cache สำหรับ pod decode โดยใช้ HPA แยกต่อ role"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ควรตั้งค่า disruption ของ Karpenter ใดสำหรับ inference GPU pool เพื่อหลีกเลี่ยงการขับ job ที่กำลังทำงานออก",
+      "options": [
+        "ใช้ spot instance เสมอและไม่ทำ consolidation",
+        "ปิด Karpenter บน inference GPU pool",
+        "consolidationPolicy: WhenEmptyOrUnderutilized พร้อม consolidateAfter: 0s",
+        "consolidationPolicy: WhenEmpty พร้อม consolidateAfter: 1h"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

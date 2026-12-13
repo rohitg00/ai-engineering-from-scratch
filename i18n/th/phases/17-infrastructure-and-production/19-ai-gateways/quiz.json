@@ -1,0 +1,78 @@
+{
+  "lesson": "19-ai-gateways",
+  "title": "AI Gateway — LiteLLM, Portkey, Kong AI Gateway, Bifrost",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "งานหลักของ AI gateway ในบทเรียนนี้คืออะไร",
+      "options": [
+        "ฐานข้อมูลเวกเตอร์ที่เก็บ embedding เพื่อให้แอปดึงเอกสารมาใส่ในแต่ละ prompt",
+        "sidecar สำหรับ logging อย่างเดียว ที่บันทึกแต่ละ request และ response โดยไม่เปลี่ยนแปลงทราฟฟิก",
+        "บริการ fine-tune โมเดลที่เทรนโมเดลของ provider ใหม่ด้วยทราฟฟิกของแต่ละแอปพลิเคชัน",
+        "เลเยอร์ที่อยู่ระหว่างแอปกับ provider ซึ่งรวมการ routing, fallback, rate limit และ guardrail ไว้ที่จุดเดียว"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Kong benchmark รายงานเพดานสเกลอะไรสำหรับ LiteLLM",
+      "options": [
+        "ไม่สามารถ benchmark LiteLLM ได้ เพราะ proxy ของมันปฏิเสธ synthetic load",
+        "สเกลเป็นเชิงเส้นเมื่อเกิน 10k RPS",
+        "เริ่มล้มที่ประมาณ 2000 RPS พร้อมหน่วยความจำ 8 GB และเกิดความล้มเหลวแบบลูกโซ่",
+        "ทำได้สูงสุดแค่ 50 RPS"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ตาม Kong benchmark บน CPU ที่เทียบเท่ากัน Kong AI Gateway เร็วกว่า Portkey และ LiteLLM กี่เท่า",
+      "options": [
+        "latency และ throughput เท่ากันบน CPU class เดียวกัน",
+        "เร็วกว่าประมาณ 10% และ 20%",
+        "เร็วกว่า Portkey 228% และเร็วกว่า LiteLLM 859%",
+        "ช้ากว่าทั้ง Portkey และ LiteLLM เมื่อใช้ CPU เท่ากัน"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนวาง gateway ตัวใดไว้เป็นตัวที่มี latency overhead 20-40 ms และเน้น guardrails / PII redaction / jailbreak detection",
+      "options": [
+        "Cloudflare AI Gateway",
+        "Portkey",
+        "Kong AI Gateway",
+        "LiteLLM"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนระบุว่าปัจจัยบังคับ (forcing function) ในการตัดสินใจระหว่าง gateway แบบ self-hosted กับ managed คืออะไร",
+      "options": [
+        "จำนวน provider ที่รองรับ",
+        "ต้นทุนต่อ request",
+        "ข้อกำหนดด้านที่อยู่ของข้อมูล (data residency)",
+        "gateway นั้นเป็น open source หรือไม่"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "gateway ตัวใดอยู่ในงบเมื่อ SLA คือ TTFT P99 < 100 ms",
+      "options": [
+        "Portkey เพราะ managed edge ของมันทำให้ latency ที่เพิ่มขึ้นอยู่ในงบทุกระดับโหลด",
+        "gateway ตัวไหนก็ได้ เพราะ latency ที่เพิ่มขึ้นน้อยมากเมื่อเทียบกับ TTFT ของโมเดล",
+        "LiteLLM เพราะ Python proxy ของมันเพิ่ม latency ต่อ request น้อยที่สุด",
+        "Kong (~3-8 ms) หรือ edge gateway ของ Cloudflare/Vercel (~1-3 ms) ไม่ใช่ Portkey ที่ 20-40 ms"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

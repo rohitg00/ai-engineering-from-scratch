@@ -1,0 +1,78 @@
+{
+  "lesson": "32-token-positional-embeddings",
+  "title": "ตัวฝังโทเคนและตำแหน่ง",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ขั้นตอนการฝังข้อมูล (embedding) สร้างเทนเซอร์รูปร่างอะไรจาก id ขนาด (B, T)",
+      "options": [
+        "(B, T, D) โดย D คือ model dimension",
+        "(B, V)",
+        "(B, T, V) โดย V คือขนาดของคำศัพท์ (vocabulary)",
+        "(B, T)"
+      ],
+      "correct": 0,
+      "explanation": "แต่ละ id ถูกแมปเป็นเวกเตอร์ขนาด D มิติ batch ยังคงเป็น B และ T และเพิ่มมิติคุณลักษณะ D ขึ้นมา"
+    },
+    {
+      "stage": "check",
+      "question": "ในบทเรียนนี้ ตัวฝังโทเคนและตัวฝังตำแหน่งถูกรวมเข้าด้วยกันอย่างไร",
+      "options": [
+        "โดยการใช้ linear projection เพิ่มเติมกับเวกเตอร์ที่ต่อกันแล้ว",
+        "โดยการหาค่าสูงสุดระดับ elementwise ของเวกเตอร์ฝังทั้งสอง",
+        "โดยการบวกระดับ elementwise โดยให้ตำแหน่งถูก broadcast ไปทั่ว batch",
+        "โดยการ concatenate ตามแกนคุณลักษณะ ทำให้ d_model เพิ่มเป็นสองเท่า"
+      ],
+      "correct": 2,
+      "explanation": "เทนเซอร์สองตัวรูปร่าง (B, T, D) และ (T, D) ถูกบวกกัน broadcasting ทำให้ตารางตำแหน่งถูกทำซ้ำไปตามแกน batch"
+    },
+    {
+      "stage": "check",
+      "question": "SinusoidalPositionalEmbedding มีจำนวนพารามิเตอร์ที่เรียนรู้ได้เท่าใด",
+      "options": [
+        "max_context_length * d_model",
+        "ศูนย์",
+        "max_context_length",
+        "d_model"
+      ],
+      "correct": 1,
+      "explanation": "ตารางแบบ sinusoidal ถูกคำนวณจากสูตรและเก็บเป็น buffer จึงไม่มีพารามิเตอร์ใดๆ"
+    },
+    {
+      "stage": "check",
+      "question": "การเข้ารหัสตำแหน่งแบบใดรับลำดับที่ยาวเกินขีดจำกัดตอนสร้างไม่ได้",
+      "options": [
+        "Sinusoidal positional embedding",
+        "ไม่มีแบบใด",
+        "ทั้งสองแบบ",
+        "Learned positional embedding"
+      ],
+      "correct": 2,
+      "explanation": "ในการ implementation ของบทเรียนนี้ ทั้งสองคลาสบังคับใช้ max_context_length ตอน forward โดย learned ถูกจำกัดด้วยตารางโดยธรรมชาติ ส่วน sinusoidal ก็ถูกจำกัดเช่นกันเพราะใช้ตารางที่สร้างไว้ล่วงหน้า"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดวิธี sinusoidal จึงใช้ทั้ง sin และ cos บนคู่คุณลักษณะที่อยู่ติดกัน",
+      "options": [
+        "เพื่อให้เวกเตอร์ที่ตำแหน่ง p+k เป็นฟังก์ชันเชิงเส้นของเวกเตอร์ที่ตำแหน่ง p",
+        "เพราะ cos เพียงอย่างเดียวไม่สามารถ backpropagate ได้อย่างเชื่อถือได้",
+        "เพราะ sin เพียงอย่างเดียวไม่เป็นคาบตลอดช่วง context ที่ยาว",
+        "เพราะมันทำให้จำนวนพารามิเตอร์ของตารางฝังเพิ่มเป็นสองเท่า"
+      ],
+      "correct": 0,
+      "explanation": "การจับคู่ sin และ cos ที่ความยาวคลื่นเดียวกันทำให้การเลื่อนตำแหน่งไปอีก k ตำแหน่งเป็นการหมุน ซึ่งเป็นการแปลงเชิงเส้น ดังนั้น attention จึงเรียนรู้ offset เชิงสัมพัทธ์ผ่าน linear projection ได้"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด backward pass ของ embedding จึงอัปเดตเฉพาะแถวของตารางโทเคนที่ปรากฏใน batch",
+      "options": [
+        "แถวที่ไม่ได้มีส่วนร่วมใน forward pass มี gradient เป็นศูนย์ตาม chain rule",
+        "optimizer ข้ามแถวที่ไม่เคยเห็นในขั้นตอนก่อนหน้า",
+        "PyTorch เก็บ gradient เฉพาะสมาชิกที่ไม่เป็นศูนย์ของเทนเซอร์",
+        "loader เก็บ token id ในโครงสร้างข้อมูลแบบ sparse"
+      ],
+      "correct": 0,
+      "explanation": "แถวที่ไม่ได้มีส่วนร่วมในผลลัพธ์ใดๆ มีอนุพันธ์ของ loss เป็นศูนย์ จึงมี gradient เป็นศูนย์ในขั้นตอนนั้น"
+    }
+  ]
+}

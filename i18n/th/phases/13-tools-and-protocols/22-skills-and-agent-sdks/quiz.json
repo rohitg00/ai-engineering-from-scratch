@@ -1,0 +1,78 @@
+{
+  "lesson": "22-skills-and-agent-sdks",
+  "title": "Agent Skills: ขอบเขตสัญญาแบบพกพาและขอบเขตของ runtime",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทีมหนึ่งมีวิธีการ review ที่นำกลับมาใช้ซ้ำได้ และมี API ที่มีอยู่แล้วซึ่งให้ข้อมูล pull request การออกแบบแบบใดกำหนดหน้าที่ของแต่ละส่วนให้ primitive ที่เหมาะสมตามนโยบายของ runtime",
+      "options": [
+        "ใส่วิธีการ review ไว้ใน Agent Skill และห่อ API ไว้เป็น MCP tool",
+        "แทนที่ API ด้วย user prompt ที่ยาวขึ้นซึ่งมีข้อความของ pull request",
+        "ใส่ทั้งวิธีการ review และการ implement ของ API ไว้ใน AGENTS.md",
+        "ใช้ lifecycle hook เป็นแหล่งเดียวของคำสั่ง review และ API"
+      ],
+      "correct": 0,
+      "explanation": "Skill เก็บความรู้เชิงขั้นตอนที่นำกลับมาใช้ซ้ำได้ ส่วน MCP เปิดเผยความสามารถภายนอก ทั้งสองทำงานร่วมกันได้ AGENTS.md เหมาะกับค่าเริ่มต้นที่ใช้ทั้ง repository มากกว่า และ hook ตอบสนองต่อเหตุการณ์ของวงจรชีวิต ไม่ได้มาแทนที่ชั้นใดชั้นหนึ่ง"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม validator ต้องกำหนดให้ name ใน SKILL.md ตรงกับชื่อโฟลเดอร์ที่บรรจุไฟล์นั้น",
+      "options": [
+        "เพราะรับประกันว่าทุก host รองรับ invocation syntax เดียวกัน",
+        "เพราะให้ discovery และ packaging มีตัวตนเดียวที่คงที่",
+        "เพราะทำให้ heading ของ Markdown แสดงผลถูกต้องในทุก host",
+        "เพราะอนุญาตให้ skill ข้ามสิทธิ์ของ host เมื่อผ่านการตรวจสอบแล้ว"
+      ],
+      "correct": 1,
+      "explanation": "เครื่องมือ discovery มักจัดทำดัชนี skill ด้วยทั้งชื่อโฟลเดอร์และ frontmatter การให้ตรงกันช่วยป้องกัน catalog entry ที่กำกวมและ path การติดตั้งที่เสีย มันไม่ได้ให้อำนาจใดๆ และไม่ได้กำหนดมาตรฐาน UI การเรียกใช้ของ host"
+    },
+    {
+      "stage": "check",
+      "question": "SKILL.md มี field ที่ runtime เพียงตัวเดียวเข้าใจ การตีความแบบพกพาคืออะไร",
+      "options": [
+        "ย้าย field นั้นไปไว้ในชื่อ skill เพื่อให้ host อื่นทุกตัวอ่านได้",
+        "ถือเป็น extension ของ host ที่ตรวจสอบภายใต้นโยบายของ host ที่ระบุไว้อย่างชัดเจน",
+        "field นั้นจะกลายเป็นส่วนหนึ่งของมาตรฐานหลักโดยปริยายเมื่อมี host หนึ่งนำไปใช้",
+        "ทุก runtime ต้อง implement ก่อนจึงจะโหลด skill ได้เลย"
+      ],
+      "correct": 1,
+      "explanation": "metadata หลักที่พกพาได้ และ runtime extension ของ host เป็นสัญญาแยกกัน adapter อาจรู้จัก extension ได้ แต่ core validator ไม่ควรอ้างว่า field นั้นมีความหมายสากล"
+    },
+    {
+      "stage": "check",
+      "question": "primitive ใดเหมาะที่สุดสำหรับการตรวจสอบที่ต้องทำงานหลังทุกครั้งที่ tool ถูกเรียก",
+      "options": [
+        "MCP resource",
+        "one-shot prompt",
+        "repository glossary",
+        "lifecycle hook"
+      ],
+      "correct": 3,
+      "explanation": "ข้อกำหนดสำคัญคือ จังหวะเวลาของเหตุการณ์ ดังนั้น lifecycle hook จึงเป็นกลไกที่เหมาะสม skill อาจอธิบาย workflow และ MCP อาจเปิดเผยความสามารถได้ แต่ทั้งสองอย่างไม่ได้ทำงานหลังแต่ละ tool call โดยธรรมชาติ"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อใดที่ AGENTS.md เป็นที่ที่เหมาะกว่า Agent Skill",
+      "options": [
+        "เมื่อบริการภายนอกต้องการการเรียก API ที่ผ่านการยืนยันตัวตน",
+        "เมื่อสคริปต์ต้องรันนอก workspace jail",
+        "เมื่อควรใช้ convention กับงานทั้งหมดภายใน repository",
+        "เมื่อคำสั่งควรโหลดเฉพาะงานของผู้เชี่ยวชาญที่เกิดขึ้นไม่บ่อย"
+      ],
+      "correct": 2,
+      "explanation": "AGENTS.md สื่อบริบทของ repository ที่คงทน เช่น คำสั่ง build และ coding convention งาน procedure เฉพาะกิจเหมาะกับ skill การดำเนินการกับระบบภายนอกเหมาะกับ tool และไม่ควรใช้ไฟล์คำสั่งใดๆ เพื่อหลบ sandbox"
+    },
+    {
+      "stage": "post",
+      "question": "Agent Skill ที่ valid ให้สิทธิ์อะไรด้วยตัวมันเอง",
+      "options": [
+        "slash command สากลที่ลงทะเบียนในทุก agent host ที่ติดตั้งไว้",
+        "คำสั่งขั้นตอนที่ค้นพบได้ ทั้งนี้ขึ้นกับนโยบายของ host runtime",
+        "สิทธิ์ในการรันทุกสคริปต์ที่มาพร้อม skill โดยไม่ต้องผ่านการอนุมัติจาก host",
+        "การเข้าถึงเครือข่ายโดยอัตโนมัติสำหรับทุกสคริปต์ที่ skill บรรจุมาด้วย"
+      ],
+      "correct": 1,
+      "explanation": "artifact ที่พกพาได้ให้ metadata และคำสั่ง ส่วน discovery, UI การเรียกใช้, การเข้าถึง tool, การอนุมัติ และการรันสคริปต์ยังคงเป็นความรับผิดชอบของ runtime ดังนั้นการผ่านการตรวจสอบความถูกต้องจึงไม่เท่ากับการมีอำนาจ"
+    }
+  ]
+}

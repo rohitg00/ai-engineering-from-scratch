@@ -1,0 +1,78 @@
+{
+  "lesson": "48-distributed-fsdp-ddp",
+  "title": "การขนานข้อมูลแบบกระจาย (DDP) และ FSDP ตั้งแต่พื้นฐาน",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การดำเนินการ collective สองแบบใดเป็นแกนหลักของ wrapper DDP ที่เขียนขึ้นเองตั้งแต่ต้น?",
+      "options": [
+        "reduce_scatter เพียงอย่างเดียว",
+        "barrier ก่อน forward เพื่อให้ rank ทำงานสอดคล้องกัน และ gather หลัง backward เพื่อรวม loss",
+        "send หลัง forward และ recv หลัง backward เพื่อให้ rank 0 ส่งต่อ activation ไปยังทุก rank อื่น",
+        "broadcast ตอนสร้างเพื่อให้ทุก rank ใช้พารามิเตอร์ร่วมกัน และ all_reduce หลัง backward เพื่อเฉลี่ย gradient"
+      ],
+      "correct": 3,
+      "explanation": "Broadcast ตอนเริ่มต้นทำให้ rank ตรงกันตั้งแต่ step ศูนย์ ส่วน all_reduce หลัง backward ทำให้ยังตรงกันในทุก step ที่ตามมา"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไมบทเรียนนี้จึงรันบน CPU ได้โดยไม่ต้องมี CUDA?",
+      "options": [
+        "มันแทนที่ collective ทุกตัวด้วย tensor จำลองที่คัดลอกค่าระหว่าง rank ภายในโปรเซสเดียว",
+        "มันไม่ใช้ torch.distributed เลย แต่หาค่าเฉลี่ย gradient ด้วยอาร์เรย์ numpy ใน shared memory",
+        "torch.distributed มี backend ชื่อ gloo ที่รัน collective ผ่าน socket ธรรมดา ทำให้ worker บน CPU สร้าง process group จริงได้",
+        "มันเป็น stub ที่ collective ถูกจำลอง ดังนั้นตัวเลขที่พิมพ์ออกมาถูกกำหนดตายตัวโดยสคริปต์เดโม"
+      ],
+      "correct": 2,
+      "explanation": "Gloo คือ backend collective สำหรับ CPU โค้ดที่เรียกใช้เหมือนกันรันบน nccl บน GPU ได้ พื้นผิว API เหมือนกันทุกประการ"
+    },
+    {
+      "stage": "check",
+      "question": "เทส manual_all_reduce_matches_single_process พิสูจน์อะไร?",
+      "options": [
+        "ว่า broadcast และ all_reduce คืน tensor เดียวกัน จึงสามารถใช้แทนกันได้",
+        "ว่า optimizer ลู่เข้าสู่ loss เดียวกันในทุก rank หลัง broadcast ตอนสร้าง",
+        "ว่า CUDA kernel ให้ gradient ที่เหมือนกันทุกบิตกับ backend gloo บน CPU ในทุก rank และทุก step",
+        "ว่าการรวม gradient ของแต่ละ rank แล้วหารด้วย world_size ให้ผลเท่ากับ gradient ของโปรเซสเดียว"
+      ],
+      "correct": 3,
+      "explanation": "การ reduce แบบ mean ของ cross entropy บัทช์เต็มเท่ากับค่าเฉลี่ยของ mean รายrank การ sum แล้วหารคือการดำเนินการที่ถูกต้อง และเทสทำให้เห็นสิ่งนี้ชัดเจน"
+    },
+    {
+      "stage": "check",
+      "question": "สเก็ตช์ FSDP ในบทเรียนนี้ทำอะไรกับแต่ละพารามิเตอร์ในทุก forward pass?",
+      "options": [
+        "คำนวณ sha256 ของ flat parameter ในทุก rank แล้วตรวจกับสำเนาของ rank 0",
+        "เริ่มต้นพารามิเตอร์ใหม่จาก seed ในแต่ละ rank แล้วหาค่าเฉลี่ยของสำเนาข้าม rank",
+        "ไม่มีอะไรตอน forward; slice ถูก gather ครั้งเดียวตอน checkpoint เพื่อเขียนไฟล์เต็มไฟล์เดียว",
+        "เติม padding ให้ flat parameter เป็นจำนวนเท่าของ world_size, แบ่ง slice, all_gather slice แล้วตรวจผลลัพธ์"
+      ],
+      "correct": 3,
+      "explanation": "แต่ละ rank เป็นเจ้าของ 1/world_size ของทุกพารามิเตอร์ การ gather สร้าง tensor เต็มขึ้นมาใหม่เพื่อคำนวณ; FSDP ในระบบจริงทับซ้อนการ gather กับงานของ layer ก่อนหน้า"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม all_gather ของ gloo ต้องใช้ shard ขนาดเท่ากันทั้ง world_size แม้ความยาวพารามิเตอร์จะหารด้วย world_size ไม่ลงตัว?",
+      "options": [
+        "มันเป็นบั๊กที่ทำให้ rank 0 ได้ shard ยาวกว่า แล้ว all_reduce สุดท้ายจะแก้ให้เงียบ ๆ",
+        "มันจับจำนวน shard ให้เท่ากับจำนวน layer เพื่อให้แต่ละ rank ถือจำนวน slice ของ layer เท่ากัน",
+        "all_gather ของ Gloo ต้องการขนาด tensor ผลลัพธ์ของแต่ละ rank เท่ากัน จึงเติม padding ท้ายของ flat parameter แล้วตัดทิ้งภายหลัง",
+        "shard ขนาดเท่ากันช่วยให้ gloo บรรจุทุก rank ลงในแพ็กเก็ตเครือข่ายเดียว ซึ่งเร่งการ gather บนลิงก์ช้า"
+      ],
+      "correct": 2,
+      "explanation": "all_gather ของ Gloo (และ nccl) คาดหวังผลลัพธ์ขนาดเท่ากัน การเติม padding เป็นวิธีแก้ที่ถูกที่สุด สเก็ตช์ตัดผลลัพธ์กลับให้เท่าความยาวเดิม"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่ออ่านผลลัพธ์ของเดโม param_sum_spread ใกล้ศูนย์ข้ามทุก rank บอกอะไรคุณ?",
+      "options": [
+        "ว่า learning rate ลดลงเป็นศูนย์ตอนท้าย จึงไม่มี rank ใดยังอัปเดตพารามิเตอร์อยู่",
+        "ว่าทุก rank จบที่ค่าพารามิเตอร์เดียวกัน แปลว่าทั้ง broadcast และ all-reduce ในแต่ละ step ทำงานถูกต้อง",
+        "ว่า loss ของทุก rank ลดต่ำกว่าเกณฑ์ที่กำหนดจาก world_size และขนาดบัทช์",
+        "ว่า latency ของ all-reduce แบบ gloo ต่ำพอที่จะทับซ้อนกับการคำนวณ backward ได้อย่างสมบูรณ์"
+      ],
+      "correct": 1,
+      "explanation": "ค่าคงที่ของ DDP คือความเท่ากันของพารามิเตอร์ข้าม rank ค่า spread คือการตรวจสอบ และเดโมยืนยันว่ามันอยู่ต่ำกว่า 1e-3"
+    }
+  ]
+}

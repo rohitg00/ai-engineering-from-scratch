@@ -1,0 +1,78 @@
+{
+  "lesson": "33-multihead-self-attention",
+  "title": "Multi-Head Self-Attention",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมบล็อก self-attention ที่มีประสิทธิภาพจึงใช้ linear layer เดียวที่ให้ผลลัพธ์ 3*D features?",
+      "options": [
+        "เท่ากับการใช้ Linear(D, D) สามชั้น แต่รันเป็น matmul เดียว",
+        "ช่วยลดจำนวนพารามิเตอร์ของโมเดลโดยการแชร์ bias",
+        "บังคับให้ Q, K, และ V projections ใช้ weight ร่วมกัน",
+        "ไม่จำเป็นต้องใช้ causal mask ในขั้นตอน softmax"
+      ],
+      "correct": 0,
+      "explanation": "การนำ projection matrix ขนาด (D, D) สามตัวมารวมเป็นเมทริกซ์เดียวขนาด (3D, D) ให้ผลลัพธ์เหมือนเดิม แต่ forward pass เป็น matmul เดียวที่ accelerator ทำงานได้เร็ว"
+    },
+    {
+      "stage": "check",
+      "question": "ความสัมพันธ์ระหว่าง d_model, n_heads และ d_head คืออะไร?",
+      "options": [
+        "d_head = d_model * n_heads",
+        "d_head = d_model + n_heads",
+        "d_head ไม่ขึ้นกับ d_model",
+        "d_head = d_model // n_heads และ d_model ต้องหารด้วย n_heads ลงตัว"
+      ],
+      "correct": 3,
+      "explanation": "บล็อกแบ่ง d_model ออกเท่า ๆ กันให้แต่ละ head ข้อจำกัด d_model % n_heads == 0 จะถูกตรวจสอบตอนสร้างออบเจกต์"
+    },
+    {
+      "stage": "check",
+      "question": "ค่าที่ใช้เป็นตัวหารสเกลในสูตร scaled dot-product attention คืออะไร?",
+      "options": [
+        "sqrt(d_head)",
+        "sqrt(n_heads)",
+        "sqrt(d_model)",
+        "sqrt(seq_len)"
+      ],
+      "correct": 0,
+      "explanation": "คะแนนจะถูกหารด้วย sqrt(d_head) ซึ่งเป็นมิติของ head ที่ matmul ทำการหดตัว (contract) วิธีนี้ช่วยให้ความแปรปรวนของคะแนนคงที่ไม่ว่า d_head จะใหญ่แค่ไหน"
+    },
+    {
+      "stage": "check",
+      "question": "causal mask บังคับให้ตำแหน่ง t ไม่สามารถ attend ไปยังตำแหน่ง t+1 ได้อย่างไร?",
+      "options": [
+        "โดยคูณ key ของตำแหน่งอนาคตด้วยศูนย์ก่อนคำนวณคะแนน",
+        "โดยกำหนดคะแนนที่อยู่เหนือ diagonal ให้เป็นลบอนันต์",
+        "โดยลบ token อนาคตออกจาก input sequence ในแต่ละขั้น",
+        "โดยใช้ attention head อีกชุดสำหรับตำแหน่งอนาคต"
+      ],
+      "correct": 1,
+      "explanation": "การกำหนดค่าช่องอนาคตเป็น -inf ทำให้ softmax ให้น้ำหนักเป็นศูนย์ ส่วนตำแหน่งอดีตและปัจจุบันยังคงมีการกระจายน้ำหนักที่ถูกต้อง"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดบล็อกจึงจบด้วย output projection เป็น Linear(D, D) หลังจากรวม heads เข้าด้วยกัน?",
+      "options": [
+        "เพื่อให้โมเดลผสมข้อมูลข้าม head ได้",
+        "เพื่อให้ตรงกับขนาด vocabulary ของโมเดล",
+        "เพื่อทำให้ activation มี mean เป็นศูนย์",
+        "autograd ต้องใช้เพื่อติดตาม gradient"
+      ],
+      "correct": 0,
+      "explanation": "หากไม่มี output projection ผลลัพธ์ของแต่ละ head จะถูกรวมกันเฉพาะในเลเยอร์ถัดไป projection ทำให้บล็อกมีจุดเดียวสำหรับผสม head ในขั้นตอนเดียวกัน"
+    },
+    {
+      "stage": "post",
+      "question": "เมทริกซ์น้ำหนัก attention ขนาด (B, H, T, T) บอกอะไรคุณได้บ้าง?",
+      "options": [
+        "query แต่ละตัวให้น้ำหนักกับ key ตำแหน่งใดบ้าง แยกตาม head และ batch item",
+        "ค่า cosine similarity ระหว่าง query กับ value vector ในแต่ละ head",
+        "logit ของ token ถัดไปในแต่ละตำแหน่งต่อ head",
+        "จำนวนพารามิเตอร์ใน slice ของ Q, K, และ V ของแต่ละ head"
+      ],
+      "correct": 0,
+      "explanation": "แถวที่ t ของเมทริกซ์รายหัว คือการกระจายน้ำหนักเหนือตำแหน่ง key ที่ query ตำแหน่ง t ใช้ การตรวจสอบแถวนี้ทำให้เห็นว่าแต่ละ head กำลังมองหาอะไร"
+    }
+  ]
+}

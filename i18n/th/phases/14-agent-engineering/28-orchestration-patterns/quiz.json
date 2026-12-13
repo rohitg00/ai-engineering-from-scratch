@@ -1,0 +1,90 @@
+{
+  "lesson": "28-orchestration-patterns",
+  "title": "การจัดระบบการทำงานของเอเจนต์ (Orchestration Patterns): Supervisor, Swarm, Hierarchical",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "บทเรียนนี้ระบุรูปแบบการจัดระบบการทำงาน (orchestration) ทั้งสี่แบบใดบ้าง",
+      "options": [
+        "Push, pull, batch, stream โดยแต่ละแบบมี queue broker ของตัวเอง",
+        "Supervisor-worker, swarm/peer-to-peer, hierarchical, debate",
+        "Sequential, parallel, distributed, federated พร้อม scheduler",
+        "Plan, act, reflect, refine เป็น inner loop หนึ่งรอบต่อเอเจนต์หนึ่งตัว"
+      ],
+      "correct": 1,
+      "explanation": "Supervisor-worker, swarm, hierarchical และ debate ปรากฏซ้ำในเฟรมเวิร์กปี 2026"
+    },
+    {
+      "stage": "pre",
+      "question": "คำแนะนำของ LangChain ปี 2026 เกี่ยวกับการกำกับดูแล (supervision) คืออะไร",
+      "options": [
+        "ใช้ create_supervisor เสมอ",
+        "หลีกเลี่ยงการกำกับดูแล และให้แต่ละเอเจนต์ทำงานเองโดยไม่มี router",
+        "ใช้การเรียก tool โดยตรงแทน create_supervisor เพื่อควบคุม context ได้ละเอียดกว่า",
+        "รัน supervisor บน GPU เฉพาะ เพื่อให้การตัดสินใจ routing เสร็จภายในหนึ่งวินาที"
+      ],
+      "correct": 2,
+      "explanation": "การกำกับดูแลผ่านการเรียก tool ช่วยให้ควบคุมได้แม่นยำว่าผู้เชี่ยวชาญแต่ละตัวเห็นอะไรบ้าง"
+    },
+    {
+      "stage": "check",
+      "question": "อะไรทำให้ swarm แตกต่างจากโทโพโลยี supervisor-worker",
+      "options": [
+        "Swarm ทำงานด้วย cron เท่านั้น โดยมี scheduler รายคืนปลุกเอเจนต์ขึ้นมา",
+        "Swarm ไม่มี router กลาง เอเจนต์ส่งต่องานให้กันโดยตรงผ่าน shared tools",
+        "Swarm ใช้ GPU ในการ routing ส่วน supervisor ทำ routing บน CPU",
+        "Swarm เป็นเอเจนต์เดี่ยว โดยโมเดลตัวเดียวสวมทุกบทบาทสลับกันไป"
+      ],
+      "correct": 1,
+      "explanation": "Swarm เป็นแบบ peer-to-peer ส่วน supervisor รวมศูนย์การ routing ไว้ที่ LLM ตัวเดียว"
+    },
+    {
+      "stage": "check",
+      "question": "เมื่อใดจึงควรใช้ hierarchical orchestration",
+      "options": [
+        "เมื่อ context budget ของ supervisor หนึ่งตัวไม่สามารถเก็บคำอธิบายของผู้เชี่ยวชาญทุกตัวได้",
+        "เมื่อจำนวนเอเจนต์เพิ่มขึ้นเสมอ เพราะแต่ละชั้นเพิ่มความจุโดยไม่มีต้นทุน",
+        "เมื่อใช้ GPU เพราะ manager agent ต้องใช้ accelerator ในการ route ข้อความ",
+        "ไม่ควรใช้เลย เพราะชั้นเพิ่มเติมมีแต่จะเพิ่ม latency และซ่อน error"
+      ],
+      "correct": 0,
+      "explanation": "Nested supervisor มีไว้สำหรับกลุ่มผู้เชี่ยวชาญจำนวนมากที่เกินความจุของ supervisor หนึ่งตัว"
+    },
+    {
+      "stage": "check",
+      "question": "ลำดับการตัดสินใจที่ Anthropic แนะนำคืออะไร",
+      "options": [
+        "เอเจนต์เดี่ยวพร้อม workflow ก่อน จากนั้นเพิ่ม supervisor แล้วค่อย swarm และ hierarchy เมื่อจำเป็น ส่วน debate ใช้เมื่อความแม่นยำสำคัญกว่าต้นทุน",
+        "เริ่มจาก swarm ของเอเจนต์ระดับเท่ากัน แล้วค่อยลดรูปเป็นเอเจนต์เดี่ยวเมื่อการออกแบบนิ่งและต้นทุนลดลง",
+        "เริ่มจากทีม hierarchical multi-agent เสมอ แล้วค่อยตัดชั้น supervisor ออกเมื่อ latency เริ่มเป็นปัญหา",
+        "เริ่มจาก debate ระหว่างโมเดล frontier หลายตัว และลดเหลือเอเจนต์เดี่ยวเมื่อต้นทุนสูงเกินไป"
+      ],
+      "correct": 0,
+      "explanation": "แนวทางของ Anthropic คือสร้างระบบที่เหมาะกับความต้องการ ไม่ใช่ระบบที่ซับซ้อนที่สุด"
+    },
+    {
+      "stage": "post",
+      "question": "Fake hierarchy ในบทเรียนนี้คืออะไร",
+      "options": [
+        "Supervisor สามชั้นที่มีไว้เพื่อโชว์ ทั้งที่มีทีมจริงเพียงสองทีม ให้ยุบลงเสีย",
+        "Orchestrator ใน TypeScript ที่เลียนแบบ supervisor แต่ไม่ได้ route อะไรเลย",
+        "ไฟล์ YAML ที่กำหนดป้ายผิด ทำให้เอเจนต์ดูเหมือนอยู่ในทีมที่ไม่ถูกต้อง",
+        "Test fixture ที่จำลอง supervisor เพื่อให้ eval รันได้โดยไม่ต้องใช้โมเดล"
+      ],
+      "correct": 0,
+      "explanation": "ชั้นที่ไม่สอดคล้องกับทีมจริงจะเพิ่มความซับซ้อนในการดำเนินงานโดยไม่ให้ประโยชน์อะไรกลับมา"
+    },
+    {
+      "stage": "post",
+      "question": "จะลดปัญหาการส่งงานไปกลับ (A -> B -> A -> B) ใน swarm ได้อย่างไร",
+      "options": [
+        "ตั้ง temperature เป็น 0 ให้เอเจนต์ swarm ทุกตัว",
+        "ลด rate limit ของการเรียก tool สำหรับการส่งต่องาน",
+        "เพิ่มตัวนับ hop และปฏิเสธการส่งต่อหลังจาก N ครั้ง",
+        "ปิด tracing เพื่อไม่ให้การวนลูปถูกบันทึก"
+      ],
+      "correct": 2,
+      "explanation": "ตัวนับ hop จำกัดจำนวนรอบของ swarm ก่อนที่จะวนลูปไม่รู้จบ"
+    }
+  ]
+}

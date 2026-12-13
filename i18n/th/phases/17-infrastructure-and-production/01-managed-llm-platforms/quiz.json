@@ -1,0 +1,90 @@
+{
+  "lesson": "01-managed-llm-platforms",
+  "title": "แพลตฟอร์ม LLM ที่มีการจัดการ — Bedrock, Vertex AI, Azure OpenAI",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ก่อนเรียนบทนี้ หากลูกค้าต้องการ Claude, Llama และ Cohere ผ่าน API เดียว คุณจะเลือกแพลตฟอร์มใดเป็นอันดับแรก",
+      "options": [
+        "AWS Bedrock",
+        "Vertex AI",
+        "Anthropic API โดยตรง",
+        "Azure OpenAI Service"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "ผู้ให้บริการ hyperscaler รายใดที่บทเรียนอธิบายว่าเป็นความร่วมมือแบบพิเศษ (exclusive partnership) ไม่ใช่การขายผ่าน marketplace",
+      "options": [
+        "Vertex AI",
+        "AWS Bedrock",
+        "OCI Generative AI",
+        "Azure OpenAI"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เมื่อเทียบ Azure OpenAI (ใช้ PTU) กับ Bedrock แบบ on-demand บนโมเดลเทียบเท่า Llama 3.1 405B แล้ว ช่องว่าง median TTFT ที่วัดได้อยู่ประมาณเท่าใด",
+      "options": [
+        "~250 ms",
+        "~5 ms",
+        "~100 ms",
+        "~25 ms"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ฟีเจอร์ของ Bedrock ในปี 2025 ตัวใดให้การระบุต้นทุนรายผลิตภัณฑ์ (per-product cost attribution) ได้อย่างสะอาดที่สุดในตัวจาก CloudWatch",
+      "options": [
+        "Bedrock Agents",
+        "Bedrock Knowledge Bases",
+        "Application Inference Profiles",
+        "Bedrock Guardrails"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Azure PTU โดยทั่วไปคุ้มทุนเทียบกับ on-demand ที่อัตราการใช้งานต่อเนื่องระดับใด",
+      "options": [
+        "40-60%",
+        "80-95%",
+        "5-10%",
+        "20-30%"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดนโยบายปี 2026 ที่บทเรียนแนะนำจึงกำหนดให้ใช้งานผู้ให้บริการอย่างน้อยสองราย สำหรับการเรียก LLM ที่สำคัญต่อผลิตภัณฑ์",
+      "options": [
+        "เป็นข้อกำหนดของ SOC 2 Type II",
+        "สัญญากับผู้ให้บริคเจ้าเดียวจะเพิ่มราคาต่อโทเคนขึ้นคงที่ 40% ทุกปี",
+        "ผู้นำด้านโมเดลหมุนเวียนทุกเดือน การผูกกับผู้ให้บริการเพียงรายเดียวจะทำให้คุณเข้าไม่ถึงโมเดลชั้นนำ",
+        "ผู้ให้บริการ hyperscaler ปฏิเสธการลงนาม BAA สำหรับลูกค้าที่พึ่งพาผู้ให้บริการเพียงรายเดียว"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ข้อความใดอธิบายพื้นที่ FinOps ของทั้งสามแพลตฟอร์มได้ถูกต้องที่สุด",
+      "options": [
+        "ทั้งสามแพลตฟอร์มให้การระบุต้นทุนรายคำขอที่เหมือนกันทุกประการโดยไม่ต้องติดแท็ก",
+        "Bedrock สะอาดที่สุด, Vertex ยืดหยุ่นที่สุดผ่าน BigQuery, Azure ทึบที่สุดหากไม่ติดตั้ง instrumentation",
+        "Vertex ไม่มีพื้นผิวการระบุต้นทุนเลย ดังนั้นทีมต้องส่งทุกการเรียกผ่าน gateway",
+        "Azure เป็นแบบ native ที่สะอาดที่สุด, Bedrock ทึบหากไม่มี instrumentation, Vertex แข็งทื่อ"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม self-attention แบบพื้นฐานจึงหารผลคูณภายในด้วย 1/sqrt(d_k)?",
+      "options": [
+        "เพื่อลดต้นทุนของการคูณเมทริกซ์ด้วยการทำให้มิติของ key เล็กลง",
+        "เพื่อทำให้เวกเตอร์ query และ key มีความยาวหนึ่งหน่วยก่อนคำนวณผลคูณภายใน",
+        "เพื่อปรับสเกลเวกเตอร์ผลลัพธ์ attention แต่ละตัวให้ค่าอยู่ระหว่าง 0 ถึง 1",
+        "เพื่อไม่ให้ผลคูณภายในที่มีค่าสูงดันให้ softmax เข้าสู่บริเวณที่ gradient มีค่าน้อยมาก"
+      ],
+      "correct": 3,
+      "explanation": "เมื่อ d_k มีค่ามาก ผลคูณภายในของเวกเตอร์สุ่มจะมีขนาดเพิ่มขึ้นตามสัดส่วนของ sqrt(d_k) หากไม่ทำการปรับสเกล softmax จะได้รับค่าอินพุตขนาดใหญ่ ทำให้ผลลัพธ์เกือบเป็น one-hot และ gradient หายไป"
+    },
+    {
+      "stage": "pre",
+      "question": "projection สามชนิดใน self-attention มีอะไรบ้าง?",
+      "options": [
+        "Encoder, decoder และ cross-attention โดยแต่ละอย่างเป็น stack ของ layer แยกกัน",
+        "Query, key และ value โดยแต่ละอย่างเป็นการ projection เชิงเส้นที่เรียนรู้ได้จากอินพุต",
+        "Embedding, position และ segment โดยแต่ละอย่างเป็นตาราง lookup ที่ถูกบวกเข้ากับอินพุต",
+        "Input, hidden และ output โดยแต่ละอย่างเป็น fully connected layer ของเครือข่าย"
+      ],
+      "correct": 1,
+      "explanation": "Self-attention นำอินพุตผ่าน weight matrix สามชุดที่แตกต่างกันเพื่อสร้าง query (ฉันกำลังมองหาอะไร) key (ฉันมีอะไรอยู่) และ value (ฉันจะส่งออกอะไรหากตรงกัน)"
+    },
+    {
+      "stage": "post",
+      "question": "ใน multi-head attention ที่มี 8 head และ d_model=512 แต่ละ head มีมิติเท่าใด?",
+      "options": [
+        "512 -- แต่ละ head ใช้มิติเต็มของ d_model",
+        "64 -- d_model ถูกแบ่งเท่า ๆ กันให้แต่ละ head (512/8=64)",
+        "4096 -- แต่ละ head ขยายการแทนค่า",
+        "8 -- หนึ่งมิติต่อหนึ่ง head"
+      ],
+      "correct": 1,
+      "explanation": "Multi-head attention แบ่ง d_model ออกเป็น h head โดยแต่ละ head ทำงานบน d_k = d_model/h มิติ เมื่อ 512/8 = 64 มิติต่อ head ต้นทุนการคำนวณรวมจะเท่ากับ single-head attention ที่ใช้มิติเต็ม"
+    },
+    {
+      "stage": "post",
+      "question": "causal mask ใน autoregressive attention ป้องกันอะไร?",
+      "options": [
+        "ป้องกันไม่ให้แต่ละ token attend ไปยังตำแหน่งของตัวเอง ทำให้ token ไม่คำนวณคะแนนให้ตัวเอง",
+        "ป้องกันไม่ให้ตำแหน่งต่าง ๆ attend ไปยัง token ในอนาคต ทำให้การทำนายใช้เฉพาะบริบทในอดีต",
+        "ป้องกันไม่ให้โมเดล attend ไปยัง padding token ทำให้ช่อง padding ได้ attention เป็นศูนย์",
+        "ป้องกันไม่ให้ attention weight มีค่าใหญ่เกินไป ทำให้ softmax เสถียรเชิงตัวเลข"
+      ],
+      "correct": 1,
+      "explanation": "ใน autoregressive generation token ที่ t ต้องไม่เห็น token ที่ t+1, t+2 เป็นต้น causal mask จะตั้งค่าตำแหน่งอนาคตเป็น -infinity ก่อนนำเข้า softmax ทำให้ attention weight ของตำแหน่งเหล่านั้นเป็นศูนย์"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด self-attention จึงมีความซับซ้อน O(n^2) เทียบกับความยาวลำดับ n?",
+      "options": [
+        "เพราะโมเดลมี n layer ซ้อนกัน และแต่ละ layer เพิ่มการประมวลผลเต็มรูปแบบหนึ่งรอบ",
+        "เพราะการ backpropagation ผ่าน attention ต้องคำนวณ gradient แยกกัน n^2 ครั้ง",
+        "เพราะ feedforward layer หลัง attention มีการขยายตัวแบบกำลังสองตามความยาวลำดับ",
+        "เพราะทุก token ต้องให้คะแนนกับทุก token อื่น ทำให้ได้ attention matrix ขนาด n x n"
+      ],
+      "correct": 3,
+      "explanation": "การคูณเมทริกซ์ QK^T สร้าง attention matrix ขนาด n x n โดยค่าในตำแหน่ง (i,j) คือ attention จาก token i ไปยัง token j ทั้งการคำนวณและหน่วยความจำจึงขยายตามสัดส่วน O(n^2) ซึ่งเป็นเหตุผลที่โมเดล long-context ต้องใช้เทคนิคอย่าง FlashAttention"
+    }
+  ]
+}

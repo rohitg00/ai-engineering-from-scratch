@@ -1,0 +1,78 @@
+{
+  "lesson": "71-classical-metrics",
+  "title": "ตัวชี้วัดแบบดั้งเดิม",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม tokenizer ถึงถูกเลือกที่ชั้น metric แทนที่จะเป็นชั้น runner?",
+      "options": [
+        "Tokenizer เฉพาะกับแต่ละ model และ runner มองไม่เห็น model จึงต้องให้ metric เป็นฝ่ายโหลดมันเอง",
+        "Tokenizer กำหนดว่าอะไรนับเป็นการจับคู่ token ที่ตรงกัน การเปลี่ยน tokenizer จึงเปลี่ยนผลของ benchmark",
+        "การ implement metric มีความซับซ้อนแบบ O(n) ไม่ว่าจะเลือก tokenizer ใด จึงไม่มีต้นทุนเพิ่ม",
+        "Numpy ต้องการ tokenizer ตอน import"
+      ],
+      "correct": 1,
+      "explanation": "BLEU และ F1 ไวต่อการตัดคำ (tokenisation) การผูก tokenizer ไว้กับ metric ทำให้คะแนนสามารถทำซ้ำได้ และทำให้ชี้ไปที่กฎที่ใช้ได้"
+    },
+    {
+      "stage": "pre",
+      "question": "Modified n-gram precision ทำอะไรที่ plain n-gram precision ทำไม่ได้?",
+      "options": [
+        "มันตัด (clip) จำนวนครั้งของ n-gram ในแต่ละ candidate ด้วยค่าสูงสุดที่พบในทุก reference",
+        "มันทำงานเร็วกว่า plain precision เพราะข้าม n-gram ที่ซ้ำกันใน reference",
+        "มันใช้ log base ที่ต่างออกไป เพื่อให้คะแนนของ candidate ที่ยาวยังเทียบกันได้",
+        "มันคืนค่าในช่วง 0 ถึง 100 แทนที่จะเป็น 0 ถึง 1 เพื่อให้อ่านคะแนนเป็นเปอร์เซ็นต์ได้"
+      ],
+      "correct": 0,
+      "explanation": "การตัดด้วยเพดานจาก reference ช่วยกันไม่ให้ candidate เพิ่มคะแนนได้โดยการทำซ้ำคำที่มี precision สูงซ้ำไปมา"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม BLEU ถึงใช้ brevity penalty?",
+      "options": [
+        "Candidate ที่ยาวทำให้ geometric mean ไม่เสถียรเมื่อผลคูณของ precision เกิด underflow",
+        "Brevity penalty แทนที่การตัดจำนวน n-gram ดังนั้นจำนวนของ candidate จึงไม่ถูกตัดอีกต่อไป",
+        "มันชดเชย additive-one smoothing ที่ทำให้คะแนนของ candidate ที่สั้นมากสูงขึ้น",
+        "หากไม่มันไว้ candidate ที่สั้นมากซึ่งจับคู่ได้เพียงไม่กี่คำจะได้ precision และ BLEU สูง"
+      ],
+      "correct": 3,
+      "explanation": "Precision เพียงอย่างเดียวให้รางวัลแก่ output ที่สั้น BP ลดคะแนนของ candidate ที่สั้นกว่า reference โดยใช้ exp(1 - r/c)"
+    },
+    {
+      "stage": "check",
+      "question": "ROUGE-L เปรียบเทียบอะไร?",
+      "options": [
+        "ระยะห่าง Levenshtein ระหว่าง string ของ candidate และ reference",
+        "Precision ของ 4-gram เทียบกับ 4-gram ใดๆ ของ reference",
+        "ลำดับย่อยร่วมยาวที่สุด (longest common subsequence) ของลำดับ token ของ candidate และ reference",
+        "ดัชนี Jaccard ระดับตัวอักษร"
+      ],
+      "correct": 2,
+      "explanation": "ROUGE-L ใช้ความยาวของ LCS แล้วคำนวณ precision (LCS/ความยาว candidate) และ recall (LCS/ความยาว reference) รวมกันด้วย F-beta"
+    },
+    {
+      "stage": "check",
+      "question": "Token-level F1 คืนค่า 1.0 ในกรณีใด?",
+      "options": [
+        "เมื่อ prediction และ target มี token ร่วมกันเพียงหนึ่งตัวพอดี",
+        "เมื่อ prediction เป็น superset ของ target และมี noise เพิ่มเข้ามา",
+        "เมื่อ prediction ว่างเปล่า และ target ไม่ว่าง",
+        "เมื่อ prediction และ target ว่างเปล่าทั้งคู่"
+      ],
+      "correct": 3,
+      "explanation": "ตามธรรมเนียม การว่างเปล่าทั้งคู่ถือเป็นการจับคู่สมบูรณ์ ส่วน target ที่ไม่ว่างคู่กับ prediction ที่ว่างเปล่าได้ 0.0"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมจึง dispatch ด้วย metric_name แทนที่จะเป็น category ในฟังก์ชัน score?",
+      "options": [
+        "Runner ไม่มีสิทธิ์เข้าถึงฟิลด์ category",
+        "ทำให้ category เดียวกันใช้ metric ต่างกันในแต่ละ task และทำให้ dispatcher ไม่ผูกกับ metric ใดเป็นพิเศษ",
+        "Category ตรวจสอบความถูกต้องได้ยากกว่า metric_name",
+        "metric_name สั้นกว่า category จึงทำให้ dispatch table ใช้ byte น้อยกว่าในแต่ละการค้นหา"
+      ],
+      "correct": 1,
+      "explanation": "metric_name คือสัญญา (contract) task แบบสรุปสามารถใช้ rouge_l กับ record หนึ่ง และ bleu_4 กับอีก record หนึ่งได้ dispatcher ไม่จำเป็นต้องสนใจเรื่องนี้"
+    }
+  ]
+}

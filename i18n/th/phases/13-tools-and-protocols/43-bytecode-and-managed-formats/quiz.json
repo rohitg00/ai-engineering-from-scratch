@@ -1,0 +1,90 @@
+{
+  "lesson": "43-bytecode-and-managed-formats",
+  "title": "บันทึกประกอบจากบัตรแบบอื่น: Python, JVM, .NET และ WebAssembly",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เครื่องมือ decompiler พิมพ์ \"Unsupported opcode\" กับไฟล์ .pyc ที่ไบต์สี่ตัวแรกเป็น 2b 0e 0d 0a ส่วนหัวของไฟล์บอกอะไร",
+      "options": [
+        "ไฟล์ถูกคอมไพล์ด้วยระดับการปรับปรุงประสิทธิภาพ 2 และเครื่องมือไม่สามารถอ่าน docstring ที่ถูกตัดออกได้",
+        "ไฟล์เป็นแบบ hash-based และ hash ไม่ตรงกับซอร์ส เครื่องมือจึงปฏิเสธไฟล์นั้น",
+        "ไฟล์เสียหาย เพราะ pyc ต้องเริ่มด้วยไบต์ของคำว่า cpython ไม่ใช่ตัวเลข",
+        "magic word คือ 3627 ซึ่งเป็นตัวเลขที่ CPython 3.14 เขียนไว้ และเครื่องมือไม่มีตาราง opcode สำหรับเวอร์ชันนี้"
+      ],
+      "correct": 3,
+      "explanation": "ไบต์สองตัวแรกคือ magic word แบบ little-endian 0x0e2b = 3627 ซึ่งเป็นค่าในไฟล์ header ของ CPython 3.14 ตามด้วย CR LF ดังนั้นการอ่านแบบ text mode จะทำให้ magic เสีย ไม่เกี่ยวกับไฟล์เสียหายหรือ hash"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม main.py จึงอ่านชื่อ, ค่าคงที่ และตาราง line ของ pyc 3.11 ขณะรันบน 3.14 ได้ แต่ไม่สามารถแสดงรายการคำสั่งได้",
+      "options": [
+        "เพราะ 3.14 ลบโมดูล dis ออกไป เหลือเพียงโมดูล marshal สำหรับไฟล์ pyc",
+        "เพราะรูปแบบของ marshal คงที่ ขณะที่หมายเลข opcode เปลี่ยนไปในแต่ละเวอร์ชัน และ dis รู้จักเฉพาะตารางของตัวเอง",
+        "เพราะไฟล์ 3.11 ถูกเข้ารหัสหลัง header และอ่านได้เฉพาะตารางชื่อกับ line เท่านั้น",
+        "เพราะชื่อถูกเก็บในไฟล์ .pyi แยกต่างหาก ซึ่ง header ของ pyc ชี้ไปด้วยพาธ"
+      ],
+      "correct": 1,
+      "explanation": "ตัวแปลง unmarshal อ่านประเภทของแต่ละ type code และลำดับฟิลด์ของ code object จาก marshal.c ส่วนไบต์คำสั่งเป็นข้อมูลที่อ่านไม่ออกหากไม่มีตาราง opcode ของเวอร์ชันที่สร้างไฟล์ นั่นคือเหตุผลที่ต้องเก็บผลลัพธ์จาก python3.11 -m dis ไว้ในชุดข้อมูลตัวอย่าง"
+    },
+    {
+      "stage": "check",
+      "question": "ในไฟล์ Ledger-g.class ไบต์ที่ pc 4 คือ aa 00 00 00 00 00 00 2c 00 00 00 06 00 00 00 0a ตามด้วยค่าขนาด 4 ไบต์อีกห้าค่า ไบต์ศูนย์สามตัวหลัง aa คืออะไร",
+      "options": [
+        "คำสั่ง nop สามตัวที่ javac แทรกไว้เพื่อให้คำสั่งถัดไปเริ่มที่ตำแหน่งที่จัดแนวแล้ว",
+        "ไบต์ส่วนสูงของ offset เริ่มต้น ซึ่งเก็บเป็นค่า signed 4 ไบต์หลัง opcode",
+        "padding เพื่อให้ค่า default, low และ high เริ่มที่ตำแหน่งที่หารด้วย 4 ลงตัว ตามที่ JVMS 6.5 กำหนด",
+        "ดัชนี constant pool ของ switch ที่ถูกขยายเป็นสามไบต์ด้วย prefix wide"
+      ],
+      "correct": 2,
+      "explanation": "opcode อยู่ที่ pc 4 ดังนั้นตำแหน่ง 4-byte aligned ถัดไปคือ 8 offset เริ่มต้น 0x2c = 44 สัมพัทธ์กับ address ของ opcode จึงได้เป้าหมายที่ 48 จากนั้น low 6 และ high 10 แสดงว่ามีห้า entry"
+    },
+    {
+      "stage": "check",
+      "question": "javac -g:none ทำให้ Ledger.class ลดจาก 1832 ไบต์ (javac -g) เหลือ 1404 ไบต์ ไบต์ใดหายไปบ้าง",
+      "options": [
+        "ส่วนของ method body ซึ่ง javac คอมไพล์ใหม่ให้กะทัดรัดกว่าเดิม",
+        "attribute LineNumberTable, LocalVariableTable และ SourceFile ส่วนอาร์เรย์ Code ยังคงเหมือนเดิม",
+        "StackMapTable ซึ่งมีไว้สำหรับ debugger เท่านั้น พร้อมกับ attribute BootstrapMethods",
+        "constant pool ซึ่ง JVM สร้างใหม่ตอนโหลดคลาส"
+      ],
+      "correct": 1,
+      "explanation": "การทดสอบของบทเรียนเปรียบเทียบอาร์เรย์ Code ของ grade ทั้งสามบิลด์และพบ 50 ไบต์เดียวกัน สิ่งที่หายไปมีเพียง debug attribute และ entry ประเภท Utf8 ที่ attribute เหล่านั้นอ้างถึง StackMapTable ยังคงอยู่เพราะ verifier ต้องใช้"
+    },
+    {
+      "stage": "check",
+      "question": "ไฟล์ ledger.wasm ไม่มี name section แต่ wasm-objdump ยังแสดง <grade> ที่ฟังก์ชัน ชื่อนั้นมาจากไหน และยังขาดชื่ออะไรอยู่",
+      "options": [
+        "มาจาก header ของ Code section ซึ่งเริ่มทุก body ด้วยชื่อ ส่วนชื่อของ local หายไป",
+        "มาจาก Type section ซึ่งเก็บชื่อให้กับแต่ละ function type ส่วนชื่อของ local หายไป",
+        "มาจาก Export section ซึ่งแมป grade เข้ากับ function index 2 ส่วนชื่อของ local หายไป",
+        "มาจาก Data segment ที่ offset 1024 ซึ่งเก็บชื่อไว้ ส่วนชื่อของ local หายไป"
+      ],
+      "correct": 2,
+      "explanation": "สตริงของ export มีเฉพาะฟังก์ชันที่ถูก export เท่านั้น ส่วน local ไม่มีชื่ออยู่ที่ใดในโมดูลแบบธรรมดา บิลด์ names ทำให้ไฟล์ขยายจาก 290 เป็น 425 ไบต์ และเพิ่มชื่อของฟังก์ชันกับ local ลงใน custom section"
+    },
+    {
+      "stage": "post",
+      "question": "แถว MethodDef ของ Grade มี signature blob เป็น 00 01 08 08 และ body header อ้างถึง local signature token 0x11000001 ซึ่งมี blob เป็น 07 01 08 ข้อมูลใดเกี่ยวกับ Grade ที่ยังหายไปจาก assembly",
+      "options": [
+        "ชื่อตัวแปร local ECMA-335 เก็บชนิดของ local แต่ปล่อยให้ชื่ออยู่ในไฟล์ PDB",
+        "ชื่อพารามิเตอร์ ซึ่งแถว MethodDef ไม่ได้บันทึกไว้",
+        "ชนิดของค่าที่ส่งกลับ เพราะ signature blob เก็บเฉพาะชนิดของพารามิเตอร์",
+        "ชนิดของพารามิเตอร์ เพราะ signature blob เก็บเฉพาะชนิดของค่าที่ส่งกลับ"
+      ],
+      "correct": 0,
+      "explanation": "blob ระบุว่า static int32(int32) แถว Param ระบุว่า score และ StandAloneSig ระบุว่ามี int32 local หนึ่งตัว ไม่มีตารางใดเก็บชื่อของ local ไฟล์ตัวอย่างถูกสร้างด้วย DebugType none จึงไม่มีไฟล์ PDB"
+    },
+    {
+      "stage": "post",
+      "question": "ในคอนเทนเนอร์ทั้งห้าแบบ decompiler ต้องสร้าง switch กลับจากการกระโดด (jump) แทนที่จะอ่านเป็นคำสั่งเดียวหรือบล็อกเดียว",
+      "options": [
+        "assembly ของ .NET ซึ่ง switch เป็น prefix opcode ที่ขยายเป็นการกระโดด",
+        "pyc ของ CPython ซึ่ง grade คือคู่ COMPARE_OP และ POP_JUMP_IF_FALSE สี่คู่ กับ native object",
+        "คลาส JVM ซึ่ง tableswitch คือ jump table ที่ต้องสร้างกลับจากการกระโดด",
+        "โมดูล WebAssembly เพราะ br_table ไม่มีโครงสร้าง และแตกกิ่งด้วยความลึกของ block แบบดิบ"
+      ],
+      "correct": 1,
+      "explanation": "tableswitch, br_table และ CIL switch แต่ละตัวเก็บเป้าหมายของทุก case ไว้ในคำสั่งเดียว ส่วน Wasm ซ้อน case ไว้ในบล็อก ส่วน CPython และ x86-64 เก็บเฉพาะการกระโดด นั่นคือเหตุผลที่ decompiler ของทั้งสองพึ่งการวิเคราะห์ control flow และจะพังเมื่อรูปแบบของการกระโดดเปลี่ยนไป"
+    }
+  ]
+}

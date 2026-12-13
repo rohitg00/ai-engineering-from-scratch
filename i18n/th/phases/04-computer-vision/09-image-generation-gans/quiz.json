@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมการเทรน GAN จึงใช้ non-saturating generator loss คือ -log(D(G(z))) แทนที่จะใช้ log(1 - D(G(z)))?",
+      "options": [
+        "log(1 - D(G(z))) มี vanishing gradient เมื่อ D ชนะตั้งแต่ต้น ส่วนรูปแบบ non-saturating ไม่มีปัญหานี้",
+        "มันช่วยเร่ง discriminator โดยให้ใช้ logits ของ generator ซ้ำได้ในแต่ละ step",
+        "สองรูปแบบนี้ต่างกันทางคณิตศาสตร์ และรูปแบบที่สลับกันจะลู่เข้าสู่ equilibrium ที่ดีกว่า",
+        "PyTorch autograd บังคับให้ใช้แบบนี้ เพราะ log(1 - x) หาอนุพันธ์ไม่ได้ใกล้ศูนย์"
+      ],
+      "correct": 0,
+      "explanation": "สองloss นี้มีทิศทางของ gradient เหมือนกัน แต่ขนาดต่างกันมากเมื่อ D(G(z)) มีค่าน้อย log(1 - D(G(z))) มี gradient เป็นศูนย์ในจุดนั้น ส่วน non-saturating form ยังให้สัญญาณที่มีประโยชน์ตลอดช่วงทั้งหมด Goodfellow ระบุการปรับนี้ไว้ในเปเปอร์ต้นฉบับ และ GAN สมัยใหม่ทุกตัวใช้มัน"
+    },
+    {
+      "stage": "pre",
+      "question": "กฎของ DCGAN ระบุให้ใช้ strided convolution แทน pooling เพราะเหตุใด?",
+      "options": [
+        "Pooling ใช้ร่วมกับ batch norm ไม่ได้",
+        "Pooling ทำให้สูญเสียข้อมูล ส่วน strided conv ให้ network เรียนรู้วิธี downsample ของตัวเองได้",
+        "Pooling ช้าบน GPU เพราะไม่สามารถ fuse กับ convolution ข้างเคียงได้",
+        "Pooling ขวาง gradient ไม่ให้ไหลไปยัง generator"
+      ],
+      "correct": 1,
+      "explanation": "Max-pool เป็นการ downsample ที่กำหนดด้วยมือ ซึ่งทิ้งทุกค่าที่ไม่ใช่ค่ามากสุด ในงานแบบ generative โมเดลจะได้ประโยชน์จาก downsampling ที่เรียนรู้ได้และรักษาข้อมูลข้าม stride ได้ strided convolution ใน D และ strided transposed convolution ใน G คือการเปลี่ยนแปลงทางสถาปัตยกรรมที่ทำให้ DCGAN เทรนได้"
+    },
+    {
+      "stage": "post",
+      "question": "คุณเทรน GAN แล้วพบว่า G สร้างภาพที่เหมือนกันเกือบทั้งหมดไม่ว่า noise ที่ป้อนเข้าจะต่างกันอย่างไร นี่คือความล้มเหลวแบบใด?",
+      "options": [
+        "Oscillation: D และ G สลับกันเกินเป้าไปมาอย่างต่อเนื่อง ทำให้ loss ของทั้งคู่ไม่เคยนิ่ง",
+        "Vanishing gradient: G ไม่ได้รับสัญญาณการเรียนรู้จาก discriminator อีกต่อไป",
+        "Mode collapse: G พบบริเวณแคบ ๆ ที่หลอก D ได้ และไม่มีแรงจูงใจให้สำรวจต่อ",
+        "ชุดข้อมูลเล็กเกินไป ทำให้ D มีภาพจริงไม่พอสำหรับการเทรนอย่างเหมาะสม"
+      ],
+      "correct": 2,
+      "explanation": "Mode collapse คือความล้มเหลวเฉพาะของ GAN ที่ตัวอย่างที่สร้างขึ้นขาดความหลากหลาย วิธีตรวจสอบชัดเจน: noise เข้า ภาพเดิมออก วิธีแก้ทั้งหมดมุ่งเป้าไปที่ความสามารถของ discriminator ในการลงโทษการขาดความหลากหลาย ไม่ว่าจะด้วยการทำให้ D ยืดหยุ่นขึ้น (spectral norm, minibatch discrimination) หรือจำกัดพื้นที่ที่ G จะยุบตัวได้ (batch ใหญ่ขึ้น, conditional label)"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมสคริปต์เทรน DCGAN จึงใช้ Adam ด้วย betas=(0.5, 0.999) แทนค่าเริ่มต้น (0.9, 0.999)?",
+      "options": [
+        "beta1 ที่ต่ำลงหมายถึงโมเมนตัมน้อยลง ทำให้ optimizer ปรับตัวได้เร็วขึ้นเมื่ออีกเครือข่ายเปลี่ยนไป",
+        "Adam รองรับเฉพาะ beta1=0.5 บน CUDA เท่านั้น เพราะ fused kernel ถูกฝังค่าไว้",
+        "ค่าเริ่มต้น beta1=0.9 ของ PyTorch ผิดพลาดและทำให้ diverge กับ convolutional net ทุกชนิด",
+        "เป็นการพิมพ์ผิดที่โค้ด DCGAN ต้นฉบับนำเข้ามา และบทเรียนรุ่นหลังคัดลอกต่อกันมา"
+      ],
+      "correct": 0,
+      "explanation": "Adam ที่ beta1=0.9 หาค่าเฉลี่ยของ gradient ประมาณ 10 step ในฟังก์ชันวัตถุประสงค์ที่คงที่ การเฉลี่ยแบบนี้มีประโยชน์ แต่ในเกมแข่งขันแบบ adversarial ที่ภูมิประเทศของ loss เปลี่ยนทุกครั้งที่ D และ G อัปเดต การเฉลี่ยนี้ทำให้ optimizer ตอบสนองช้าและก่อให้เกิด oscillation Radford และคณะพบว่า beta1=0.5 เสถียรกว่ามาก และปัจจุบันเป็นค่าเริ่มต้นของ GAN"
+    },
+    {
+      "stage": "post",
+      "question": "เพื่อนร่วมงานรายงานว่า GAN ของเขามี D loss ใกล้ศูนย์ ขณะที่ G loss เพิ่มขึ้นตลอดการเทรน เกิดอะไรขึ้น และคุณจะแก้อย่างไร?",
+      "options": [
+        "Generator กำลัง overfit ไปยังข้อมูลอย่างถูกต้อง ให้หยุดเทรนและเก็บ checkpoint นี้ไว้",
+        "D แข็งแกร่งเกินไปจนทำให้ G ขาด gradient ให้ใช้ D ขนาดเล็กลง, label smoothing หรือ WGAN-GP",
+        "ไม่มีอะไรผิดปกติ นี่คือ Nash equilibrium ที่ D ชนะและ G ยังคงพัฒนาต่อไปได้",
+        "ทั้งสองเครือข่ายกำลังพัฒนาตามปกติ การที่ D loss ลดลงขณะที่ G loss เพิ่มขึ้นเป็นสิ่งที่คาดไว้"
+      ],
+      "correct": 1,
+      "explanation": "D loss ใกล้ศูนย์หมายความว่า D แยกภาพจริงและภาพปลอมได้สมบูรณ์แบบ ณ จุดนั้น gradient ของ BCE ที่ส่งไปยัง G จะหายไป G จึงได้รับสัญญาณใกล้ศูนย์ไม่ว่าจะให้ผลลัพธ์อะไร วิธีแก้คือทำให้ D อ่อนลง หรือใช้ loss ที่ไม่ saturate Spectral norm (จำกัด Lipschitz constant ของ D) และ WGAN-GP (ใช้ Earth-Mover distance แทน BCE) คือสองวิธีแก้มาตรฐาน"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "22-load-testing-llm-apis",
+  "title": "การทดสอบโหลด LLM API — ทำไม k6 และ Locust จึงให้ผลลวง",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "กับดัก GIL ใน Locust สำหรับการทดสอบโหลด LLM คืออะไร",
+      "options": [
+        "Locust ไม่รองรับ HTTP จึงวัดการส่ง token แบบ streaming ไม่ได้เลย",
+        "การแปลงเป็น token ทำงานภายใต้ Python GIL ที่อยู่หลังการสร้างคำขอ ทำให้ inter-token latency ที่รายงานสูงเกินจริง",
+        "Locust ต้องใช้ CUDA บนเครื่องที่รัน load generator",
+        "Locust ใช้งานได้เฉพาะบนเครื่อง Windows เพราะ worker process ของมันพึ่งพา Win32 socket ในการสร้างโหลด"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "กับดักความเหมือนกันของ prompt คืออะไร?",
+      "options": [
+        "prompt ที่เหมือนกันทุกตัวทำให้เซิร์ฟเวอร์ช้าลงเสมอ เพราะคำขอที่เหมือนกันแย่งกันใช้ KV block เดียวกัน",
+        "การสุ่มตัวอย่างจากการแจกแจงจริงทำให้ prompt ที่ยาวถูกประเมินต่ำไป และซ่อน tail latency",
+        "การใช้ prompt เดิมซ้ำทำให้ prefix caching ดูเหมือนการ decode แบบพร้อมกันเต็มรูปแบบ ซึ่งทำให้ throughput ที่รายงานสูงเกินจริง",
+        "prompt ที่เหมือนกันต้องใช้การตอบกลับแบบ streaming มิฉะนั้นเซิร์ฟเวอร์จะปฏิเสธคำขอที่ซ้ำกันทุกตัว"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนแนะนำรูปแบบโหลดสี่แบบใดบ้าง",
+      "options": [
+        "Burst อย่างเดียว",
+        "ทดสอบด้วยการคลิกมือ",
+        "Steady-state, ramp, spike, soak",
+        "ความถี่คงที่ 1 RPS เป็นเวลา 10 วัน"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนแนะนำให้สร้างการแจกแจงของ prompt ที่สมจริงอย่างไร",
+      "options": [
+        "ตัวอักษรสุ่มในแต่ละคำขอ สร้างตามความยาว input เป้าหมายจาก seed ที่กำหนดไว้",
+        "ใช้ prompt เดิมเสมอ เพื่อให้ cache อุ่นขึ้นและตัวเลข throughput เปรียบเทียบได้",
+        "เขียน prompt 5 ข้อด้วยมือแล้วสลับลำดับ",
+        "สุ่มตัวอย่างจากการแจกแจงจริงผ่าน mean และ stddev (เช่น flag ของ LLMPerf) หรือ replay traffic จริง"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "การผสมเครื่องมือปี 2026 ชุดใดถูกวางตำแหน่งว่าดีที่สุดสำหรับ SLA gate ใน CI/CD และการรันแบบกระจายที่เป็น Kubernetes-native?",
+      "options": [
+        "guidellm รันเป็น process เดียวจากเวิร์กสเตชันเครื่องเดียวนอก Kubernetes",
+        "Vegeta อย่างเดียว ควบคุมด้วย shell script กับรายการ HTTP target แบบคงที่",
+        "k6 v2026.1.0 พร้อม k6 Operator 1.0 GA (CRD TestRun / PrivateLoadZone)",
+        "Locust 2.43.3 แบบมาตรฐาน"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "รูปแบบโหลด soak ตรวจจับโหมดความล้มเหลวใด?",
+      "options": [
+        "tail latency ตอนเริ่มต้นระบบ เมื่อ autoscaler เพิ่ม replica ในไม่กี่นาทีแรก",
+        "GIL contention ของ tokenizer ใน load generator เมื่อระดับ concurrency สูง",
+        "Memory leak, connection-pool drift และ observability overflow ที่เกิดขึ้นหลายชั่วโมง",
+        "Cache eviction storm เมื่อ prefix cache เต็มระหว่าง burst กะทันหัน"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

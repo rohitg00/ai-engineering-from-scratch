@@ -1,0 +1,78 @@
+{
+  "lesson": "18-frontier-safety-frameworks-rsp-pf-fsf",
+  "title": "แนวทางความปลอดภัยเชิงแนวหน้า - RSP, PF, FSF",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "โครงสร้าง ASL ของ Anthropic จำลองแบบมาจากอะไร",
+      "options": [
+        "หมวดหมู่ของ EU AI Act",
+        "ระดับความปลอดภัยทางชีวภาพ (BSL)",
+        "ระดับของ Internet RFC",
+        "ระดับความรุนแรงของเหตุการณ์ใน ITIL"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เกณฑ์ใดในกรอบงาน Preparedness Framework v2 ของ OpenAI ที่ครอบคลุมกรณี 'ความเสียหายเกิดขึ้นรวดเร็วหรือไม่อาจย้อนคืนได้'?",
+      "options": [
+        "ความเสี่ยงใหม่ที่ไม่เคยมีมาก่อน (Net-new)",
+        "น่าเป็นไปได้ (มีเส้นทางที่สมจริง)",
+        "วัดผลได้ (ทดสอบได้)",
+        "ทันทีทันใดหรือแก้ไม่ได้ (Instantaneous-or-irremediable)"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ระดับความสามารถวิกฤต (Critical Capability Level) ใดที่ถูกเพิ่มเข้ามาใน FSF v3.0 ของ DeepMind (กันยายน 2025)?",
+      "options": [
+        "การจัดการแบบบงการอย่างเป็นอันตราย (Harmful Manipulation)",
+        "การเพิ่มขีดความสามารถทางไซเบอร์ (Cyber Uplift)",
+        "การเพิ่มขีดความสามารถในการสร้างอาวุธชีวภาพ (Bioweapon Uplift)",
+        "การเร่งการวิจัยและพัฒนา ML (ML R&D Acceleration)"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "'competitor-adjustment clause' ในกรอบงานความปลอดภัยเชิงแนวหน้ายุค 2025 ขึ้นไปคืออะไร?",
+      "options": [
+        "กฎการกำหนดราคาที่ปรับราคาการเข้าถึง API ให้เท่ากับราคาที่คู่แข่งเรียกเก็บ",
+        "ข้อยกเว้นด้านการควบคุมการส่งออกที่อนุญาตให้ห้องปฏิบัติการแชร์น้ำหนักโมเดลกับรัฐพันธมิตร",
+        "ข้อกำหนดที่อนุญาตให้ห้องปฏิบัติการผ่อนคลายมาตรการป้องกันได้หากคู่แข่งเปิดตัวโดยไม่มีมาตรการที่เทียบเคียงกัน",
+        "ข้อกำหนดการเปิดเผยข้อมูลในบัตรโมเดล (model card) ให้เผยแพร่คะแนนการประเมินของห้องปฏิบัติการคู่แข่ง"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เสาหลักมาตรฐานสามประการของ safety case ตามที่บทเรียนอธิบายคืออะไร?",
+      "options": [
+        "Helpfulness, honesty, harmlessness",
+        "Monitoring, illegibility, incapability",
+        "Speed, accuracy, and cost efficiency",
+        "Inner, outer, and mesa alignment"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "โครงสร้างการจัดแนว (alignment) เชิงโครงสร้างใดที่มีอยู่ร่วมกันระหว่าง 'Capability Thresholds' ของ Anthropic, 'High Capability thresholds' ของ OpenAI และ 'Critical Capability Levels' ของ DeepMind?",
+      "options": [
+        "ไม่มีการเผยแพร่เป็นสาธารณะ ผู้อ่านภายนอกจึงเปรียบเทียบห้องปฏิบัติการทั้งสามแห่งไม่ได้เลย",
+        "ระดับความสามารถแบบเป็นขั้น พร้อมเกณฑ์การประเมินที่เผยแพร่ แม้จะใช้ชื่อต่างกัน",
+        "คำศัพท์เหมือนกันและเกณฑ์ตัวเลขเดียวกันในทั้งสามกรอบงานที่เผยแพร่",
+        "ทั้งสามใช้การประเมินชุดเดียวกันทุกประการ ดำเนินการโดยห้องปฏิบัติการบุคคลที่สามแห่งเดียวกัน"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

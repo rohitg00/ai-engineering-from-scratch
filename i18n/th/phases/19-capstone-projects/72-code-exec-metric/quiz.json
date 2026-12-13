@@ -1,0 +1,78 @@
+{
+  "lesson": "72-code-exec-metric",
+  "title": "ตัววัดการรันโค้ด",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม runner ถึงสร้าง Python subprocess ใหม่สำหรับแต่ละ candidate แทนที่จะเรียก exec แบบ inline?",
+      "options": [
+        "เพื่อหลีกเลี่ยงการทำให้ builtins เสียหาย เพราะ exec จะเขียนทับ builtins อย่างถาวรสำหรับการทดสอบรอบถัดไป",
+        "exec เลิกใช้แล้วใน Python รุ่นใหม่และจะถูกลบออกในรุ่น minor ถัดไป",
+        "มันเร็วกว่า exec เพราะ interpreter ใหม่ข้ามขั้นตอน compile สำหรับแต่ละ candidate",
+        "มันแยก timeout, การล้นของ output และ import ที่อันตรายออกจาก host eval process"
+      ],
+      "correct": 3,
+      "explanation": "ลูปไม่สิ้นสุดหรือการจองหน่วยความจำที่ควบคุมไม่ได้ในโค้ด candidate จะทำให้เฉพาะ subprocess ล่ม ส่วน host eval ยังทำงานต่อได้"
+    },
+    {
+      "stage": "pre",
+      "question": "คะแนนของงานที่มีสามข้อยืนยัน (assertion) เมื่อผ่านสองข้อและไม่ผ่านหนึ่งข้อคือเท่าใด?",
+      "options": [
+        "0.667",
+        "1.0",
+        "0.0",
+        "0.5"
+      ],
+      "correct": 0,
+      "explanation": "คะแนนคือจำนวนที่ผ่านหารด้วยจำนวนทั้งหมด สองในสามคือ 0.667 และ exit code คือ assertion_fail"
+    },
+    {
+      "stage": "check",
+      "question": "runner คืน exit code ใดเมื่อโค้ด candidate parse ไม่ได้?",
+      "options": [
+        "syntax_error",
+        "error",
+        "timeout",
+        "assertion_fail"
+      ],
+      "correct": 0,
+      "explanation": "เมื่อ compile() ยก SyntaxError ภายใน runner สคริปต์ชั้นในจะจับข้อผิดพลาดนั้นและเขียน exit_code=syntax_error"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม timeout แบบ wall-clock จึงเป็นกลไกควบคุมหลัก แทนที่จะเป็น import denylist?",
+      "options": [
+        "ใน Python ไม่สามารถห้าม import ได้ เว้นแต่จะคอมไพล์ interpreter ใหม่พร้อม import hook แบบกำหนดเอง",
+        "subprocess.run ไม่รองรับ denylist ของโมดูลสำหรับ child process ในระดับใดๆ",
+        "ความล้มเหลวส่วนใหญ่เกิดจากลูปไม่สิ้นสุด และผู้โจมตีที่ตั้งใจสามารถข้าม denylist ใดๆ ภายในโปรเซสได้",
+        "wall-clock ถูกตรวจตอน compile ดังนั้น candidate ที่ช้าจะถูกปฏิเสธก่อนที่จะรัน"
+      ],
+      "correct": 2,
+      "explanation": "denylist จับโค้ดที่ขี้เกียจ ส่วน timeout จับลูปไม่สิ้นสุด denylist เป็นตัวสำรอง ส่วน timeout เป็นขีดจำกัดขั้นต่ำ"
+    },
+    {
+      "stage": "check",
+      "question": "pass_at_k(n, c, k) คืนค่าอะไรเมื่อ n - c < k?",
+      "options": [
+        "หนึ่ง เพราะตัวอย่างต้องมีคำตอบที่ผ่านอย่างน้อยหนึ่งคำตอบ",
+        "c / n ซึ่งเป็นอัตราผ่านเชิงประจักษ์",
+        "ศูนย์ เพราะตัวอย่างไม่มีความหมายเมื่อจำนวนคำตอบที่ไม่ผ่านน้อยกว่า k",
+        "เกิด ValueError เพราะ k ต้องไม่เกินจำนวนตัวอย่างที่ไม่ผ่าน"
+      ],
+      "correct": 0,
+      "explanation": "ถ้าจำนวนที่ไม่ผ่านน้อยกว่าขนาดตัวอย่าง ทุกตัวอย่างขนาด k จะต้องมีคำตอบที่ผ่านอย่างน้อยหนึ่งคำตอบ ดังนั้นความน่าจะเป็นคือ 1"
+    },
+    {
+      "stage": "post",
+      "question": "runner จัดการกับ output ที่ล้นอย่างไร และทำไมขีดจำกัดจึงเป็น 256 KB?",
+      "options": [
+        "เฉพาะ stderr ซึ่งถูกเก็บหลังจาก child จบและถูกตัดให้สั้นลง ขนาด 256 KB ตรงกับค่าเริ่มต้นของ OS pipe",
+        "ค่าคะแนนที่แสดงเป็นเปอร์เซ็นต์ทศนิยมสองตำแหน่ง ส่วน 256 KB คือขนาดสูงสุดของไฟล์ผลลัพธ์",
+        "stdout ถูกสตรีม และเมื่อยอดรวมสะสมเกิน 256 KB child จะถูกฆ่าและงานถูกบันทึกเป็น output overflow",
+        "ขนาดของซอร์สโค้ด candidate ที่ถูกจำกัดเพื่อให้โค้ดที่สร้างขึ้นมีขนาดเล็กพอที่จะอยู่ในหน้าต่าง prompt 256 KB"
+      ],
+      "correct": 2,
+      "explanation": "ขีดจำกัดนี้ช่วยปกป้อง host โค้ด candidate ที่ทำให้ stdout ท่วมจะถูกฆ่ากลางคัน และ runner จะแปลงผลลัพธ์เป็น exit_code=error พร้อม detail \"output overflow\" แทนที่จะสร้าง exit code ใหม่"
+    }
+  ]
+}

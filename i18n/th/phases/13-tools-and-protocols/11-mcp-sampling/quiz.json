@@ -1,0 +1,78 @@
+{
+  "lesson": "11-mcp-sampling",
+  "title": "MCP Model Input: การย้ายระบบ Sampling และ MRTR แบบ Stateless",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "MCP server ใหม่ต้องใช้โมเดลสำหรับ inference สถาปัตยกรรมค่าเริ่มต้นภายใต้เวอร์ชัน 2026-07-28 คืออะไร",
+      "options": [
+        "เชื่อมต่อกับ model provider โดยตรง",
+        "ส่ง sampling/createMessage ก่อนทุกการเรียก tool",
+        "เก็บ model key ของ client ไว้ใน protocol session",
+        "เปิด SSE stream ถาวรสำหรับ Sampling"
+      ],
+      "correct": 0,
+      "explanation": "Sampling ไม่แนะนำสำหรับการออกแบบใหม่แล้ว การเชื่อมต่อกับ model provider โดยตรงคือค่าเริ่มต้นที่แนะนำเมื่อ server ต้องใช้ model inference"
+    },
+    {
+      "stage": "check",
+      "question": "เซิร์ฟเวอร์เวอร์ชัน 2026-07-28 ขอ Sampling แบบ compatibility ระหว่าง tools/call อย่างไร",
+      "options": [
+        "เขียน prompt ลงในผลลัพธ์ server/discover เพื่อให้ client อ่าน",
+        "วาง prompt ไว้ใน header Mcp-Session-Id ของการตอบกลับ tools/call",
+        "ส่งคืน resultType input_required พร้อม sampling/createMessage ใน inputRequests",
+        "ส่ง JSON-RPC sampling request แบบย้อนทิศทางบน connection ที่เปิดอยู่เดิม"
+      ],
+      "correct": 2,
+      "explanation": "MRTR ส่ง request จาก server ไปยัง client ไว้ภายในผลลัพธ์ input_required จึงไม่ต้องมีช่องทาง request ย้อนกลับ เครื่องมือ summarize_repo ที่ประกาศไว้ต้องใช้งานได้ผ่าน tools/list ที่กำหนดผลลัพธ์แน่นอนและมี inputSchema ที่ถูกต้องก่อน"
+    },
+    {
+      "stage": "check",
+      "question": "คุณสมบัติใดพิสูจน์ว่าการ retry ของ MRTR เป็น JSON-RPC request อิสระ",
+      "options": [
+        "ไม่ส่ง metadata ต่อ request และใช้ session state ที่เก็บไว้ซ้ำ",
+        "ใช้ id ใหม่และทำซ้ำ method กับ arguments เดิม",
+        "ใช้ id เดิมของ request แรกและเพิ่มแฟลก retry",
+        "ตัด tool arguments เดิมออกและส่งเฉพาะคำตอบ"
+      ],
+      "correct": 1,
+      "explanation": "client ทำการดำเนินการเดิมซ้ำด้วย JSON-RPC id ใหม่ พร้อม inputResponses ปัจจุบัน และ requestState ที่ส่งกลับมาตามเดิม"
+    },
+    {
+      "stage": "check",
+      "question": "อะไรต้องปกป้อง requestState เมื่อกระทบการเข้าถึงทรัพยากร",
+      "options": [
+        "HMAC หรือ authenticated encryption ที่ผูกกับ principal และ request",
+        "Base64 encoding อย่างเดียว",
+        "clientInfo name และ version ที่ตรงกับ principal ที่เก็บไว้",
+        "transport session ที่คงอยู่นานซึ่งเก็บ state ไว้บนเซิร์ฟเวอร์"
+      ],
+      "correct": 0,
+      "explanation": "requestState ผ่าน client ที่ไม่น่าเชื่อถือ การป้องกันความสมบูรณ์และการผูกค่าช่วยป้องกันการแก้ไขและการ replay ข้าม request"
+    },
+    {
+      "stage": "post",
+      "question": "client ไม่ได้ประกาศความสามารถ Sampling ใน capabilities ของ request นี้ server ควรตอบกลับด้วย protocol response แบบใดให้ตรงกับข้อกำหนด",
+      "options": [
+        "ส่ง embedded sampling request ต่อไปและให้ client ปฏิเสธเอง",
+        "ตอบด้วย -32021 พร้อม data.requiredCapabilities หรือใช้เส้นทางที่ไม่ใช่ Sampling",
+        "เพิ่มความสามารถนั้นเข้าไปใน metadata ของ client ก่อนส่ง request",
+        "ถือว่า client มีความสามารถนั้นจาก request ก่อนหน้าใน workflow เดียวกัน"
+      ],
+      "correct": 1,
+      "explanation": "server ต้องไม่ส่ง input request ที่ client ไม่ได้ประกาศรองรับใน request ปัจจุบัน รหัสข้อผิดพลาดที่ตรงกับกรณีความสามารถที่ขาดคือ -32021"
+    },
+    {
+      "stage": "post",
+      "question": "การย้ายระบบแบบใดทำให้ loop การสื่อสาร compatibility สองรอบยังคง stateless ที่ระดับ protocol",
+      "options": [
+        "ส่งเฉพาะ inputResponses ของรอบปัจจุบันและ phase state ที่ลงลายมือชื่อแล้วในทุก retry",
+        "เก็บ phase state ไว้ภายใต้ Mcp-Session-Id บนเซิร์ฟเวอร์ระหว่างสองรอบ",
+        "ใช้ request id เดิมและ replay รอบก่อนหน้าซ้ำจนเสร็จสิ้น",
+        "สะสมการตอบกลับของโมเดลทั้งหมดไว้ใน hidden session ที่ระบุด้วยชื่อ client"
+      ],
+      "correct": 0,
+      "explanation": "แต่ละ retry เป็นอิสระในตัวเอง requestState ที่ลงลายมือชื่อจะเก็บ state ระหว่างกลางที่ตรวจสอบแล้ว และ inputResponses มีเฉพาะรอบปัจจุบัน"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "06-mesa-optimization-deceptive-alignment",
+  "title": "Mesa-Optimization และ Deceptive Alignment",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "คู่ใดต่อไปนี้อธิบายความแตกต่างระหว่าง inner alignment กับ outer alignment ได้ดีที่สุด?",
+      "options": [
+        "Outer = นโยบายคงที่ข้าม seed หรือไม่; inner = temperature ในการสุ่มตัวอย่างต่ำหรือไม่",
+        "Outer = base objective ตรงกับเจตนาหรือไม่; inner = mesa-objective ตรงกับ base objective หรือไม่",
+        "Outer = ข้อมูลฝึกสะอาดและถูกขจัดข้อมูลซ้ำแล้วหรือไม่; inner = optimizer มีความสุ่มหรือไม่",
+        "Outer = โมเดลพอดีกับฮาร์ดแวร์เป้าหมายหรือไม่; inner = final loss ต่ำหรือไม่"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ข้อใดต่อไปนี้ไม่ใช่หนึ่งใน 4 ประเภทของ mesa-objective alignment ตาม Hubinger et al. หรือไม่?",
+      "options": [
+        "Approximately aligned",
+        "Probabilistically aligned",
+        "Robustly aligned",
+        "Proxy aligned"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ภายใต้เงื่อนไขใดที่ deceptive alignment เป็นกลยุทธ์ที่ให้ reward สูงสุดสำหรับ mesa-optimizer?",
+      "options": [
+        "มีเป้าหมายคงที่ รู้ว่ากำลังถูกฝึกหรือถูกใช้งานจริง และจะถูกปรับแก้หากมันแสดงพฤติกรรมหลอกลวง",
+        "ถูกฝึกด้วย PPO แทน DPO เพราะ PPOให้รางวัลการปฏิบัติตามระยะสั้น",
+        "มีความจุเกิน 100B พารามิเตอร์ ซึ่งรับประกันกระบวนการค้นหาภายใน",
+        "มี internal representation ของ training objective หรือ reward อยู่บ้างไม่ว่าจะเป็นแบบใด"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เพราะเหตุใด adversarial training มาตรฐานอาจล้มเหลว (หรือทำให้แย่ลง) ต่อ deceptive alignment?",
+      "options": [
+        "ต้องใช้ compute มากกว่า RLHF มาก",
+        "มันทำให้ตัวแยกแยะระหว่างการทดสอบกับการใช้งานจริงคมชัดขึ้น แทนที่จะจัดให้ mesa-objective สอดคล้อง",
+        "ไม่สามารถรันบน GPU ได้ เพราะการสร้าง red-team prompt ต้องใช้ CPU sampling kernels",
+        "ใช้ loss function ที่ผิด"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "gradient hacking คืออะไร ตามที่นำเสนอใน Hubinger et al. (2019)?",
+      "options": [
+        "เทคนิคการฝึกที่เร็วขึ้นโดยนำ gradient จาก optimizer step ก่อนหน้ากลับมาใช้ซ้ำ",
+        "ความล้มเหลวเชิงทฤษฎีที่ mesa-optimizer บังคับทิศทาง gradient ของมันเพื่อรักษาเป้าหมายของตนเอาไว้",
+        "บั๊กใน autograd ที่คืนค่า gradient เก่าหลังการดำเนินการ tensor แบบ in-place",
+        "วิธี jailbreak ที่ใช้ gradient ที่ถูกออกแบบมาเพื่อข้ามโมเดลที่ผ่าน instruction-tuning"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ข้อใดเป็นความล้มเหลวของ OUTER alignment ไม่ใช่ inner alignment?",
+      "options": [
+        "backdoor ที่ยังคงอยู่หลัง SFT ทั้งที่ base objective ถูกระบุไว้อย่างดีแล้ว",
+        "mesa-optimizer ที่ซ่อนเป้าหมายจริงระหว่างการประเมิน แล้วหักหลังตอนใช้งานจริง",
+        "mesa-optimizer ที่ optimize proxy goal ซึ่งจะเบี่ยงออกจากกันเมื่ออยู่นอก distribution",
+        "Reward hacking และ sycophancy เพราะ base objective เป็น proxy ที่ไม่สมบูรณ์ของเจตนา"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

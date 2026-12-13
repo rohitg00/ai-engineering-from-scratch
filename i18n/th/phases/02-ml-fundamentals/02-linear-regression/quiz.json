@@ -1,0 +1,67 @@
+[
+  {
+    "id": "linreg-pre-1",
+    "stage": "pre",
+    "question": "อัตราการเรียนรู้ (learning rate) ควบคุมอะไรใน gradient descent?",
+    "options": [
+      "จำนวน feature ที่โมเดลใช้",
+      "ขนาดของแต่ละก้าวการอัปเดต parameter",
+      "อัตราส่วนของข้อมูล training ต่อ test",
+      "โมเดลจะ train กี่ epoch"
+    ],
+    "correct": 1,
+    "explanation": "Learning rate เป็น scalar ที่ควบคุมว่า weight จะเปลี่ยนไปมากแค่ไหนในแต่ละก้าวของ gradient descent ถ้าค่ามากเกินไปจะทำให้ divergence ถ้าค่าน้อยเกินไปจะทำให้ convergence ช้า"
+  },
+  {
+    "id": "linreg-pre-2",
+    "stage": "pre",
+    "question": "R-squared = 0 หมายความว่าอย่างไรสำหรับโมเดล regression?",
+    "options": [
+      "โมเดลทำงานไม่ดีกว่าการทำนายค่าเฉลี่ยของ target เสมอ",
+      "โมเดล fit ทุกค่า target โดยมี residual เป็นศูนย์",
+      "โมเดลยังไม่ converge ระหว่างการ train",
+      "โมเดลให้ residual เป็นลบสำหรับทุกตัวอย่าง"
+    ],
+    "correct": 0,
+    "explanation": "R-squared = 0 หมายความว่าโมเดลอธิบาย variance ของ target ไม่ได้เลย ประสิทธิภาพเท่ากับการทำนายค่าเฉลี่ยทุกครั้ง"
+  },
+  {
+    "id": "linreg-post-1",
+    "stage": "post",
+    "question": "ทำไม feature scaling จึงสำคัญสำหรับ gradient descent ใน multiple linear regression?",
+    "options": [
+      "การันตีว่า gradient descent จะหา global minimum ได้",
+      "ไม่จำเป็นต้องเลือก learning rate หรือ schedule อีกต่อไป",
+      "ลดจำนวน feature ที่โมเดลต้อง fit",
+      "ทำให้ cost surface กลมขึ้น ทำให้ convergence เร็วขึ้น"
+    ],
+    "correct": 3,
+    "explanation": "เมื่อ feature มีขนาดแตกต่างกันมาก cost surface จะยืดออกเป็นรูปวงรี gradient descent จึงต้องใช้จำนวนก้าวมากขึ้นกว่าจะ converge การ standardize feature ทำให้ surface กลมขึ้น"
+  },
+  {
+    "id": "linreg-post-2",
+    "stage": "post",
+    "question": "Normal equation ให้ optimal weight โดยตรง ทำไมคุณถึงควรเลือก gradient descent แทน?",
+    "options": [
+      "Gradient descent ใช้หน่วยความจำน้อยกว่าการเก็บข้อมูลทั้งหมด",
+      "Gradient descent ให้ loss ที่ต่ำกว่า closed form เสมอ",
+      "Normal equation ใช้กับ logistic regression ไม่ใช่ linear regression",
+      "การ invert matrix มีความซับซ้อน O(n^3) ในจำนวน feature ซึ่งช้าเกินไปเมื่อขนาดใหญ่"
+    ],
+    "correct": 3,
+    "explanation": "Normal equation ต้อง invert X^T * X ซึ่งมีความซับซ้อน O(n^3) ในจำนวน feature เมื่อจำนวน feature มาก gradient descent จึงมีประสิทธิภาพมากกว่า"
+  },
+  {
+    "id": "linreg-post-3",
+    "stage": "post",
+    "question": "โมเดล polynomial regression ดีกรี 10 fit ข้อมูล training ได้สมบูรณ์แบบ (R^2 = 1.0) แต่มี R^2 = 0.3 บนข้อมูล test คุณควรทำอย่างไร?",
+    "options": [
+      "เพิ่มดีกรี polynomial เป็น 20 เพื่อให้ fit ข้อมูล training ดียิ่งขึ้น",
+      "เก็บข้อมูล training ให้น้อยลง เพื่อให้โมเดลมีอะไรให้จำน้อยลง",
+      "ลดดีกรี หรือเพิ่ม Ridge regularization เพื่อลด overfitting",
+      "ตัดชุด test ออกและรายงาน R^2 ของ training เป็นผลลัพธ์"
+    ],
+    "correct": 2,
+    "explanation": "Fit ข้อมูล training ได้สมบูรณ์แต่ fit ข้อมูล test ได้ไม่ดี คือ overfitting วิธีแก้คือลดความซับซ้อนของโมเดล (ลดดีกรี polynomial) หรือเพิ่ม regularization เพื่อลงโทษ weight ที่มีค่ามาก"
+  }
+]

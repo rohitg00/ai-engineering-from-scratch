@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "อัลกอริทึม Hungarian ทำหน้าที่อะไรในการ tracking-by-detection",
+      "options": [
+        "ฝึก detector ด้วยคู่ track กับ detection ที่จับคู่กันแล้วในทุกเฟรม",
+        "ทำนายวิถีในอนาคตของแต่ละ track จากตำแหน่ง box ล่าสุด",
+        "กรอง detection ที่มี confidence ต่ำออกก่อนส่งเข้า Kalman filter",
+        "แก้ปัญหาการ assign แบบหนึ่งต่อหนึ่งที่มีต้นทุนต่ำที่สุดระหว่าง track กับ detection"
+      ],
+      "correct": 3,
+      "explanation": "ทุกเฟรมใน tracking-by-detection ต้องแก้ปัญหา assignment: มี M track และ N detection ต้องหาการจับคู่แบบหนึ่งต่อหนึ่งที่ดีที่สุด Hungarian เป็นอัลกอริทึมแบบ polynomial ที่ให้คำตอบเหมาะที่สุดสำหรับปัญหานี้ ต้นทุนมักคำนวณเป็น 1 - IoU (ยิ่งซ้อนทับกันมาก ต้นทุนยิ่งต่ำ) scipy.optimize.linear_sum_assignment เป็นการ implement มาตรฐาน SORT, DeepSORT, ByteTrack และ BoT-SORT ล้วนใช้วิธีนี้"
+    },
+    {
+      "stage": "pre",
+      "question": "จุดเด่นที่แตกต่างของ ByteTrack คืออะไร",
+      "options": [
+        "backbone ใหม่ที่ใช้ deformable attention ออกแบบมาสำหรับฉากคนเดินเท้าที่หนาแน่น",
+        "embedding ของลักษณะที่ปรากฏ (appearance) ที่ใช้ระบุตัวบุคคลซ้ำหลังถูกบดบังนานในภาพ",
+        "Kalman filter แบบใหม่ที่ state ยังติดตามอัตราส่วนด้านและขนาดของ box ด้วย",
+        "การ association รอบที่สองที่จับคู่ track ที่เหลือกับ detection ที่มี confidence ต่ำ"
+      ],
+      "correct": 3,
+      "explanation": "tracker ส่วนใหญ่จะทิ้ง detection ที่มี confidence ต่ำกว่าเกณฑ์ (~0.5) ByteTrack เก็บ detection เหล่านี้ไว้และรัน Hungarian รอบที่สองเพื่อพยายามจับคู่กับ track ที่ยังไม่ถูกจับคู่กับ detection ที่มี confidence สูง วิธีนี้กู้คืนการบดบังสั้นๆ และการตัดกันได้ จึงเพิ่ม IDF1 บน MOT17 อย่างมาก โดยไม่ต้องใช้ appearance feature ที่เรียนรู้มา ความเรียบง่ายทำให้เป็นค่าเริ่มต้นใน Ultralytics และ Roboflow Supervision"
+    },
+    {
+      "stage": "post",
+      "question": "SAM 2 ซึ่งใช้ memory-based tracker หลีกเลี่ยงการ association แบบ Hungarian อย่างชัดเจนได้อย่างไร",
+      "options": [
+        "เก็บ feature ของแต่ละ instance ไว้ใน memory bank และทำ cross-attention กับ memory นั้นในทุกเฟรม",
+        "รัน SORT ภายในบน centroid ของ mask จากเฟรมก่อนหน้าเพื่อเชื่อม instance",
+        "ใช้ Kalman filter บน centroid ของแต่ละ mask เพื่อทำนายตำแหน่งในเฟรมถัดไป",
+        "ต้องให้ระบุ ID ด้วยมือในทุกเฟรม ผู้ใช้จึงต้องแท็กทุก instance ทุกครั้ง"
+      ],
+      "correct": 0,
+      "explanation": "SAM 2 แทนที่วงจร detect-then-associate ด้วย segmenter ที่ขึ้นกับ memory memory bank เก็บ feature ของ instance จากเฟรมก่อนหน้า ในแต่ละเฟรมใหม่ decoder จะ cross-attend feature ของเฟรมนั้นกับ memory และ mask ที่ได้คือ instance เดิม ไม่มีขั้นตอน assignment ภายนอก วิธีนี้รับมือการบดบังนานได้ดี เพราะ memory ยังคงอยู่แม้ instance จะหายไปหลายเฟรม"
+    },
+    {
+      "stage": "post",
+      "question": "สำหรับวิดีโอกล้องวงจรปิดที่ต้องการรักษา ID ของแต่ละคนให้สม่ำเสมอเป็นเป้าหมายหลัก ควรรายงาน metric ตัวใด",
+      "options": [
+        "IDF1 ซึ่งเป็นค่าเฉลี่ยฮาร์มอนิกของ ID precision และ ID recall ที่วัดการรักษาตัวตนของวัตถุ",
+        "Top-1 accuracy",
+        "MOTA ซึ่งรวม miss, false positive และ ID switch เป็นคะแนนเดียว",
+        "FID ซึ่งคือ Fréchet distance ระหว่างสถิติ feature ของเฟรมจริงและเฟรมที่สร้างขึ้น"
+      ],
+      "correct": 0,
+      "explanation": "MOTA ปนระหว่างความผิดพลาดของ detection กับ association ดังนั้น tracker ที่มี false positive จำนวนมากอาจซ่อนความล้มเหลวด้าน ID ไว้ได้ IDF1 ออกแบบมาเพื่อคำถาม 'ใครคือใครตลอดเวลา' โดยจับคู่ track ที่ทำนายกับ track ของ ground truth ทั่วทั้งวิดีโอแบบรวมศูนย์ แล้วคำนวณ F1 บน identity label สำหรับกล้องวงจรปิดและการวิเคราะห์ฝูงชน IDF1 คือ metric ที่ควรรายงาน ส่วน HOTA เป็นมาตรฐานทางวิชาการที่กว้างกว่า"
+    },
+    {
+      "stage": "post",
+      "question": "SAM 3.1 Object Multiplex (มีนาคม 2026) นำ shared memory ข้ามหลาย instance ที่ถูกติดตามมาใช้ สิ่งนี้ทำให้เกิดอะไรขึ้น",
+      "options": [
+        "การ multi-object tracking ที่มีประสิทธิภาพ: memory ร่วมหนึ่งตัวแทน memory bank แยกต่อ instance N ตัว",
+        "ฟังก์ชันเป้าหมายการฝึกแบบใหม่ที่สอน tracker ให้ทำนาย mask ในอนาคตของแต่ละ instance",
+        "ความแม่นยำต่ำลง เพราะการใช้ memory ร่วมกันทำให้ identity ของ instance ปนกัน",
+        "การอนุมานบนคลาวด์เท่านั้น เพราะ shared memory ต้องการ RAM มากกว่าอุปกรณ์ edge ใดๆ"
+      ],
+      "correct": 0,
+      "explanation": "SAM 2 / SAM 3 รุ่นก่อน Multiplex ติดตามแต่ละวัตถุด้วย memory bank ของตัวเอง ต้นทุนจึงเพิ่มเป็นเส้นตรงตามจำนวน instance Multiplex (มีนาคม 2026) นำ memory ร่วมหนึ่งตัวมาใช้ พร้อม query token ต่อ instance ที่ดึง feature เฉพาะของ instance นั้น ทำให้การติดตามวัตถุจำนวนมาก เช่น ฝูงชน การจราจร หรือพนักงานในคลังสินค้า มีประสิทธิภาพเป็นครั้งแรกสำหรับ tracker แบบ memory-based"
+    }
+  ]
+}

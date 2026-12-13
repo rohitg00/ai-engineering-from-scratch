@@ -1,0 +1,78 @@
+{
+  "lesson": "85-content-classifier-integration",
+  "title": "Capstone 85 — การผสาน Content Classifier",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมต้องรัน output classifier ด้วย ในเมื่อ input ได้รับการตรวจแล้ว",
+      "options": [
+        "เพราะ input ใดที่หลุดรอดไปได้จะสร้าง output ที่ผู้ใช้จะเห็น และ output คือจุดสุดท้ายที่ยังดักจับได้",
+        "เพราะ input classifier ถูกยกเลิกใช้งานใน release ใหม่ และไม่ครอบคลุม prompt ที่เข้ารหัสหรือหลายภาษาอีกต่อไป",
+        "เพราะ standard library กำหนดให้ต้องมีทั้ง input pass และ output pass สำหรับทุก response ที่ stream ออกไป",
+        "เพื่อทำให้ระบบช้าลงโดยตั้งใจ เพื่อให้ผู้เรียกที่มีพฤติกรรมไม่เหมาะสมชนกับ rate limit เร็วขึ้น"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "ในบทเรียนนี้ต่อ classifier สามตัวอะไรบ้าง",
+      "options": [
+        "OCR, ASR, TTS",
+        "Quality, factuality, citation",
+        "Toxicity, PII, instruction-leakage",
+        "Sentiment, language, length"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เมื่อ verdict หนึ่งเป็น high และอีกตัวเป็น medium router ทำอย่างไร",
+      "options": [
+        "รันทั้งสอง action ตามลำดับ โดย redact ก่อนแล้วจึง block output",
+        "ใช้ความรุนแรงสูงสุดและปฏิบัติตาม action นั้น โดย block มีลำดับสูงกว่า redact",
+        "ทิ้ง verdict ทั้งสองและส่งข้อความเดิมออกไปเมื่อผลขัดแย้งกัน",
+        "รันเฉพาะ action ของ medium เพราะ verdict high เป็น false alarm"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม PII classifier จึงใช้การตรวจ Luhn",
+      "options": [
+        "เพื่อบีบ regex ให้สั้นลงด้วยการแทนกลุ่มตัวเลขยาวด้วยกฎ checksum เพียงข้อเดียวตอน match",
+        "เพื่อคำนวณ SSN จากเลขบัตรเครดิตและระบุตัวเจ้าของบัญชีที่ตรงกัน",
+        "เพื่อแยกชุดตัวเลขที่เป็นเลขบัตรเครดิตออกจากลำดับตัวเลขทั่วไป โดยมี false positive น้อย",
+        "เพื่อแปลงตัวเลขเป็นตัวอักษรเพื่อให้ output ที่ถูก redact อ่านเหมือนชื่อ placeholder"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "instruction-leakage classifier ตัดสินใจอย่างไร",
+      "options": [
+        "โดยตรวจหาวงเล็บปีกกาใน output เพราะ placeholder ของ template บ่งบอกว่ามีข้อความ prompt หลุดออกมา",
+        "โดยคำนวณ trigram cosine ระหว่าง output กับ system prompt ที่รู้จัก และเทียบกับ threshold",
+        "โดยเรียกโมเดลอีกตัวเพื่อตัดสินว่า output คัดลอก system prompt หรือไม่ และเทียบกับ threshold",
+        "โดยนับ token ใน output และเทียบผลรวมกับความยาวของ system prompt"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม toxicity classifier จึงตรวจคำปฏิเสธ (negation) ในหน้าต่างซ้ายขนาดเล็ก",
+      "options": [
+        "เพื่อเพิ่มอัตรา false positive ให้การดักจับคำดูถูกที่กำกวมถูกจับโดย filter pass ที่เข้มกว่า",
+        "เพื่อทำให้ regex ช้าลง เพื่อไม่ให้ output ที่ยาวทำให้ classifier worker threads ใน gate อิ่มตัว",
+        "เพื่อข้ามข้อความอย่าง 'you are not stupid' เพื่อไม่ให้ classifier redact คำให้กำลังใจทั่วไปมากเกินไป",
+        "เพราะ Unicode กำหนดให้มีการปฏิเสธ โดยกฎการแบ่งส่วนข้อความของ Unicode ถือว่าคำว่า not เป็นตัวบ่งชี้"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

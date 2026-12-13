@@ -1,0 +1,67 @@
+[
+  {
+    "id": "eval-pre-1",
+    "stage": "pre",
+    "question": "เหตุใดจึงไม่ควรปรับ hyperparameter โดยอิงจากประสิทธิภาพบน test set",
+    "options": [
+      "การปรับโมเดลตามผลลัพธ์บน test set ทำให้ test set รั่วไหล ทำให้คะแนนที่รายงานไม่มีความหมาย",
+      "ไม่สามารถเปลี่ยน hyperparameter ได้เมื่อการ train รอบแรกเสร็จสิ้นแล้ว",
+      "test set มี feature set ที่ต่างจาก training set เสมอ",
+      "test set เล็กเกินไปที่จะให้ค่าประมาณที่เชื่อถือได้หลังจากปรับจูนหลายรอบ"
+    ],
+    "correct": 0,
+    "explanation": "ทุกครั้งที่คุณปรับโมเดลตามประสิทธิภาพบน test set คุณกำลังทำให้ข้อมูลจาก test set รั่วไหลเข้าสู่การตัดสินใจในการสร้างโมเดล test set ต้องถูกใช้เพียงครั้งเดียวในตอนท้ายเพื่อให้ได้ค่าประมาณที่ไม่มีอคติ"
+  },
+  {
+    "id": "eval-pre-2",
+    "stage": "pre",
+    "question": "ชุดข้อมูลหนึ่งมีตัวอย่างประเภท negative 95% และ positive 5% โมเดลหนึ่งทำนายว่า 'negative' สำหรับทุกตัวอย่าง accuracy ของโมเดลนี้เท่าใด",
+    "options": [
+      "0%",
+      "95%",
+      "50%",
+      "5%"
+    ],
+    "correct": 1,
+    "explanation": "Accuracy = จำนวนที่ทำนายถูก / จำนวนทั้งหมด = 950/1000 = 95% ซึ่งแสดงให้เห็นว่าทำไม accuracy จึงทำให้เข้าใจผิดกับข้อมูลที่ไม่สมดุล โมเดลที่ไร้ประโยชน์ก็ดูดีได้"
+  },
+  {
+    "id": "eval-post-1",
+    "stage": "post",
+    "question": "ใน K-fold cross-validation เมื่อ K=5 แต่ละจุดข้อมูลถูกใช้เป็น validation กี่ครั้ง",
+    "options": [
+      "เพียงครั้งเดียว",
+      "5 ครั้ง",
+      "ขึ้นอยู่กับ random seed",
+      "ไม่เคยเลย -- ข้อมูลทั้งหมดถูกใช้สำหรับการ train"
+    ],
+    "correct": 0,
+    "explanation": "ใน K-fold CV ข้อมูลจะถูกแบ่งเป็น K ส่วนที่เท่ากัน แต่ละส่วนถูกใช้เป็น validation set เพียงครั้งเดียว ขณะที่ K-1 ส่วนที่เหลือถูกใช้สำหรับการ train"
+  },
+  {
+    "id": "eval-post-2",
+    "stage": "post",
+    "question": "learning curve แสดงคะแนน training = 0.95 และคะแนน validation = 0.60 ที่ไม่ดีขึ้นแม้มีข้อมูลเพิ่ม คุณควรลองทำอย่างไร",
+    "options": [
+      "เพิ่ม learning rate",
+      "ใช้โมเดลที่ซับซ้อนน้อยลงหรือเพิ่ม regularization เพื่อลด variance (overfitting)",
+      "ลบ validation set เพื่อให้โมเดลมีข้อมูลสำหรับการ train มากขึ้น",
+      "เก็บรวบรวมข้อมูลสำหรับการ train เพิ่มเติม"
+    ],
+    "correct": 1,
+    "explanation": "ช่องว่างขนาดใหญ่ระหว่างคะแนน training (สูง) และ validation (ต่ำ) คือ high variance (overfitting) วิธีแก้คือใช้โมเดลที่เรียบง่ายขึ้น เพิ่ม regularization หรือเทคนิคอย่าง dropout ไม่ใช่การเพิ่มข้อมูล หากช่องว่างยังคงอยู่"
+  },
+  {
+    "id": "eval-post-3",
+    "stage": "post",
+    "question": "AUC-ROC = 0.5 สำหรับ binary classifier หมายความว่าอย่างไร",
+    "options": [
+      "โมเดลแยกสองคลาสได้สมบูรณ์แบบที่ทุก threshold",
+      "โมเดลจัดอันดับ positive ให้สูงกว่า negative ไม่ดีไปกว่าการเดาแบบสุ่ม",
+      "โมเดลมี false-positive rate 50% ที่ threshold เริ่มต้น",
+      "โมเดลมี precision และ recall เท่ากันที่ threshold ที่ดีที่สุด"
+    ],
+    "correct": 1,
+    "explanation": "AUC-ROC = 0.5 หมายความว่าการจัดอันดับตัวอย่าง positive และ negative ของโมเดลไม่ดีไปกว่าการสุ่ม AUC = 1.0 คือการแยกที่สมบูรณ์แบบ และเมตริกนี้ไม่ขึ้นกับ threshold"
+  }
+]

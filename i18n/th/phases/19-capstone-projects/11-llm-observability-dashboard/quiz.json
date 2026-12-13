@@ -1,0 +1,90 @@
+{
+  "lesson": "11-llm-observability-dashboard",
+  "title": "Capstone 11 — แดชบอร์ดการสังเกตการณ์และประเมินผล LLM",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ระบบรับข้อมูล (ingest schema) ใดที่ Langfuse, Phoenix และ OpenLLMetry ใช้ร่วมกัน?",
+      "options": [
+        "รูปแบบ Prometheus exposition ผ่าน endpoint /metrics ที่ถูก scrape",
+        "OpenTelemetry GenAI semantic conventions ผ่าน OTLP",
+        "JSON schema เฉพาะของแต่ละ vendor ที่นิยามแยกกัน",
+        "ไฟล์ CSV ธรรมดาที่ส่งขึ้น object storage ทุกชั่วโมง"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "เหตุใดจึงแยก ClickHouse และ Postgres ในชั้นจัดเก็บข้อมูล?",
+      "options": [
+        "ทั้งสองสามารถใช้แทนกันได้ ดังนั้น OTel Collector จะสุ่มเลือกหนึ่งตัวต่อแต่ละ batch",
+        "Postgres เร็วกว่าในการรับ span",
+        "ClickHouse รองรับการวิเคราะห์ span แบบ columnar ส่วน Postgres เก็บข้อมูลผู้ใช้และ metadata ของแอป",
+        "ClickHouse ไม่สามารถเก็บสตริงได้ ดังนั้นข้อความของผู้ใช้และ session จึงอยู่ใน Postgres"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "tail-sampling processor ใน OpenTelemetry Collector ทำหน้าที่อะไร?",
+      "options": [
+        "เก็บหรือทิ้งทั้ง trace หลังจาก trace เสร็จสมบูรณ์ โดยพิจารณาจากกฎที่กำหนด",
+        "เล่น trace เก่าซ้ำเข้า Postgres เพื่อสร้างแดชบอร์ดขึ้นใหม่",
+        "ส่งทุกไบต์ไปยัง ClickHouse exporter โดยไม่มีเงื่อนไข",
+        "ตัด span ที่สั้นกว่า 100 ms ทิ้ง"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "แดชบอร์ดตรวจจับ drift ข้ามสัปดาห์ได้อย่างไร?",
+      "options": [
+        "นับจำนวน trace ID ที่ไม่ซ้ำกันต่อสัปดาห์ และแจ้งเตือนเมื่อปริมาณ span แกว่งมาก",
+        "คำนวณ PSI หรือ KL divergence บน prompt embeddings และติดตามคะแนนการประเมิน",
+        "วิศวกร on-call ดูแดชบอร์ดด้วยตาทุกสัปดาห์",
+        "อ่านเวลา deploy ล่าสุดและเทียบกับ release ครั้งก่อนหน้า"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เป้าหมาย time-to-detect (MTTD) ของ deliverable เมื่อมี regression การรั่วไหลของ PII ที่จงใจฉีดเข้าไปคือเท่าใด?",
+      "options": [
+        "น้อยกว่า 1 ชั่วโมง",
+        "ภายใน 24 ชั่วโมง",
+        "น้อยกว่า 5 นาทีจากการ deploy ถึงการแจ้งเตือนใน Slack",
+        "ภายในกะ on-call ถัดไปหลังการ deploy"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "SDK ตระกูลใดบ้างที่ต้องสร้าง canonical GenAI spans เพื่อให้ผ่านเกณฑ์ trace-coverage rubric?",
+      "options": [
+        "OpenAI และ Anthropic ในฐานะผู้ให้บริการแบบ hosted ทั้งสองราย",
+        "SDK เพียงตัวเดียวก็เพียงพอ เพราะ span ทั้งหมดใช้ schema เดียวกัน",
+        "เฉพาะ vLLM เท่านั้น เพราะ self-hosted server ส่ง span ทั้งหมด",
+        "อย่างน้อยหกตัว ตั้งแต่ OpenAI และ Anthropic ไปจนถึง LangChain และ vLLM"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ผลการประเมินเชื่อมโยงกลับไปยัง LLM call เดิมได้อย่างไร?",
+      "options": [
+        "เป็นตาราง Postgres แยกต่างหาก โดยใช้ hash ของ output เป็นคีย์",
+        "เป็นไฟล์ CSV ที่ส่งอีเมลทุกคืนให้รายชื่อเจ้าของการประเมิน",
+        "เป็นเพียงข้อความ Slack ที่ eval worker โพสต์ในแต่ละรอบการรัน",
+        "เป็น eval span ที่เป็น child ของ parent trace"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

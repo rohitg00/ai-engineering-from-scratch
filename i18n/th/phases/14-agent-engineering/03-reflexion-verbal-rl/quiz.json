@@ -1,0 +1,90 @@
+{
+  "lesson": "03-reflexion-verbal-rl",
+  "title": "Reflexion: การเรียนรู้เสริมแรงด้วยคำพูด (Verbal Reinforcement Learning)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Reflexion แทนที่อะไรใน reinforcement learning มาตรฐาน?",
+      "options": [
+        "หน่วยความจำแบบ episodic ที่มี parametric memory เก็บอยู่ในน้ำหนักของโมเดล",
+        "การอัปเดต gradient พร้อมการสะท้อนคิดเป็นภาษาธรรมชาติที่เก็บไว้ระหว่างแต่ละ trial",
+        "Policy network ที่ใช้ random search บนชุดของ candidate action ที่กำหนดไว้ตายตัว",
+        "Reward shaping ที่บวก reward คงที่เข้าไปในทุก step ของ environment"
+      ],
+      "correct": 1,
+      "explanation": "Reflexion ใช้การสะท้อนคิดเป็นภาษาธรรมชาติใน episodic memory แทนการอัปเดตน้ำหนัก"
+    },
+    {
+      "stage": "pre",
+      "question": "ระบบ Reflexion ประกอบด้วยองค์ประกอบสามส่วนใด?",
+      "options": [
+        "Planner, Worker, Solver",
+        "Selector, Expander, Backpropagator",
+        "Generator, Critic, Optimizer",
+        "Actor, Evaluator, Self-Reflector"
+      ],
+      "correct": 3,
+      "explanation": "Reflexion แยก agent ออกเป็น Actor ที่รัน trajectory, Evaluator ที่ให้คะแนน trajectory เหล่านั้น และ Self-Reflector ที่เขียนบทเรียนออกมา"
+    },
+    {
+      "stage": "check",
+      "question": "Evaluator ประเภทใดใช้สัญญาณไบนารีจากภายนอก เช่น unit test หรือคำตอบที่ถูกต้องที่รู้อยู่แล้ว?",
+      "options": [
+        "Heuristic",
+        "Scalar",
+        "Self-evaluated",
+        "Vote-based"
+      ],
+      "correct": 1,
+      "explanation": "Scalar evaluator อ่านสัญญาณผ่าน/ไม่ผ่านจาก ground truth (ความสำเร็จใน ALFWorld, unit test ของ HumanEval)"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด self-evaluation จึงเป็นสัญญาณที่อ่อนกว่า scalar feedback?",
+      "options": [
+        "คำนวณช้ากว่าเพราะ judge ต้องอ่าน trajectory ทั้งหมดซ้ำทุกครั้ง",
+        "ไม่สามารถรันบน tool ได้ ดังนั้น judge จึงไม่เห็นผลลัพธ์จาก environment จริง",
+        "โมเดลที่ตัดสินเองไม่มีการยึดโยงกับข้อมูลภายนอก จึงอาจให้ตรายางผ่านคำตอบของตัวเองได้",
+        "ต้องใช้โมเดลที่ใหญ่กว่าโมเดลที่สร้างคำตอบเดิมเสมอ"
+      ],
+      "correct": 2,
+      "explanation": "Self-eval ไม่มีการตรวจสอบจากภายนอก ดังนั้นคำตอบที่หลอนแต่มั่นใจสูงอาจได้คะแนนดี จึงควรจับคู่กับการตรวจสอบที่อิงเครื่องมือ"
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนระบุกรณีใดว่า Reflexion ไม่ช่วย?",
+      "options": [
+        "ความล้มเหลวภายนอกชั่วคราว เช่น เครือข่ายล่ม",
+        "คำถามแบบ multi-hop ของ HotpotQA ที่ตอบจากเครื่องมือค้นหา Wikipedia",
+        "การสร้างโค้ดที่สามารถให้คะแนนแต่ละความพยายามด้วย unit test",
+        "งานนำทางใน ALFWorld ในบ้านจำลอง"
+      ],
+      "correct": 0,
+      "explanation": "การสะท้อนคิดถึงการล่มของระบบภายนอกชั่วคราวจะได้ reflection ที่ไม่ช่วยการรันในอนาคต"
+    },
+    {
+      "stage": "post",
+      "question": "Memory rot ใน pattern ของ Reflexion คืออะไร?",
+      "options": [
+        "Reflection ถูก provider เข้ารหัสไว้ ทำให้ trial ถัดไปอ่านไม่ได้",
+        "Reflection prompt ยาวเกิน context window และรายการเก่าที่สุดถูกตัดทิ้ง",
+        "episodic buffer เต็มไปด้วย reflection ที่ล้าสมัยหรือผิด ซึ่งทำให้ trial หลัง ๆ เอนเอียงตาม",
+        "Reflection หายไปทุกครั้งที่ agent process รีสตาร์ตระหว่างสอง trial"
+      ],
+      "correct": 2,
+      "explanation": "Reflection ที่ค้างอยู่ซึ่งล้าสมัยหรือผิดจะทำให้พฤติกรรมแย่ลง บรรเทาได้ด้วยการ compaction หรือ TTL"
+    },
+    {
+      "stage": "post",
+      "question": "Pattern การใช้งานจริงใดที่บทเรียนระบุว่าตรงกับ Reflexion มากที่สุด?",
+      "options": [
+        "บทเรียน learnings ของ CLAUDE.md ใน Claude Code ที่ถูกเพิ่มไว้หน้า session ในอนาคต",
+        "Prompt caching ของ Anthropic สำหรับ prefix ของ system prompt ยาวที่ใช้ร่วมกัน",
+        "flow การ apply edit ของ Cursor ที่รวม diff ของโมเดลเข้ากับไฟล์",
+        "Batch API ของ OpenAI สำหรับ completion แบบอะซิงโครนัสราคาลด"
+      ],
+      "correct": 0,
+      "explanation": "CLAUDE.md learnings, learn-rule ของ pro-workflow และ sleep-time compute ของ Letta ต่างก็ externalize episodic reflection buffer"
+    }
+  ]
+}

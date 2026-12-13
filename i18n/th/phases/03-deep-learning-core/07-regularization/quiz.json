@@ -1,0 +1,62 @@
+[
+  {
+    "question": "การ overfitting ในโครงข่ายประสาทเทียมคืออะไร",
+    "options": [
+      "โมเดลเล็กเกินไปจนเรียนรู้ข้อมูลไม่ได้ ทำให้ accuracy ทั้งบน train และ test ต่ำอยู่นาน",
+      "โมเดลเทรนช้าเพราะ gradient หายไปก่อนจะถึง layer แรก ๆ",
+      "โมเดลจำข้อมูล training แทนที่จะเรียนรู้รูปแบบทั่วไป ทำให้ train accuracy สูงกว่า test มาก",
+      "loss function ไม่เหมาะกับงาน ทำให้ทั้ง train และ test accuracy ไม่ดีขึ้นเลย"
+    ],
+    "correct": 2,
+    "explanation": "Overfitting เกิดขึ้นเมื่อโมเดลได้ training accuracy สูงแต่ test accuracy ต่ำ เพราะโมเดลจำ noise ในข้อมูล training ไว้ แทนที่จะเรียนรู้รูปแบบพื้นฐานที่แท้จริง",
+    "stage": "pre"
+  },
+  {
+    "question": "Dropout ช่วย regularize โครงข่ายประสาทเทียมได้อย่างไร",
+    "options": [
+      "ลบ neuron ที่ทำงานแย่ที่สุดออกถาวรหลังจบแต่ละ epoch ของการเทรน",
+      "ลด learning rate ทุกครั้งที่ validation loss หยุดลดลง",
+      "สุ่มให้ neuron เป็นศูนย์ระหว่างเทรน เพื่อบังคับให้มี representation ที่ซ้ำซ้อนกัน",
+      "ตัด outlier ออกจากข้อมูล training โดยใช้ threshold ระยะทางต่อ batch"
+    ],
+    "correct": 2,
+    "explanation": "ระหว่าง forward pass แต่ละครั้ง dropout จะสุ่มตั้ง output ของ neuron เป็นศูนย์ด้วยความน่าจะเป็น p วิธีนี้ป้องกันการ co-adaptation (neuron พึ่งพา neuron เฉพาะตัวอื่น) และเทียบเท่ากับการเทรน ensemble ของ subnetwork 2^N ตัว",
+    "stage": "pre"
+  },
+  {
+    "question": "ทำไม transformer ถึงใช้ LayerNorm แทน BatchNorm",
+    "options": [
+      "BatchNorm ทำให้ gradient ระเบิดเมื่อความยาวลำดับเกินไม่กี่ร้อย token ใน batch",
+      "LayerNorm ถูกคิดค้นขึ้นทีหลัง งาน transformer จึงนำมาใช้เป็นตัวเลือกใหม่ล่าสุด",
+      "LayerNorm คำนวณเร็วกว่า เพราะไม่ต้องใช้ square root ต่อ batch ที่ BatchNorm ต้องการ",
+      "LayerNorm normalize ต่อตัวอย่างข้าม feature จึงไม่ขึ้นกับ batch และรองรับความยาวที่แปรผันได้"
+    ],
+    "correct": 3,
+    "explanation": "BatchNorm พึ่งพาสถิติของ batch ซึ่งมี noise มากเมื่อ batch เล็ก และไม่มีความหมายเมื่อ batch size เป็น 1 (พบบ่อยระหว่าง generation) LayerNorm normalize ข้าม feature ภายในแต่ละตัวอย่าง จึงไม่ขึ้นกับขนาด batch",
+    "stage": "post"
+  },
+  {
+    "question": "ความแตกต่างหลักระหว่าง RMSNorm กับ LayerNorm คืออะไร",
+    "options": [
+      "RMSNorm ใช้สถิติของ batch แทนสถิติของแต่ละตัวอย่าง จึงต้องใช้ batch ขนาดใหญ่",
+      "RMSNorm ใช้ได้เฉพาะกับ CNN เพราะพึ่งพา spatial pooling ราย channel",
+      "RMSNorm ข้ามขั้นตอนการลบค่าเฉลี่ย แล้วหารด้วย root mean square เพื่อให้เร็วขึ้นราว 10%",
+      "RMSNorm เพิ่ม parameter ที่เรียนรู้ได้ทั้งสำหรับการเลื่อนค่าเฉลี่ยและการปรับ scale ของความแปรปรวน"
+    ],
+    "correct": 2,
+    "explanation": "RMSNorm ตัดขั้นตอนการลบค่าเฉลี่ยออกจาก LayerNorm ขั้นตอนนี้มีส่วนช่วยความแม่นยำน้อย แต่ต้องใช้การคำนวณเพิ่ม LLaMA, Mistral และ LLM สมัยใหม่ส่วนใหญ่ใช้ RMSNorm เพื่อประสิทธิภาพที่ดีขึ้น",
+    "stage": "post"
+  },
+  {
+    "question": "ทำไมการเรียก model.eval() ก่อนรัน inference ใน PyTorch จึงสำคัญมาก",
+    "options": [
+      "ทำให้การคำนวณเร็วขึ้นด้วยการ fuse layer และ cache activation ทุกตัวไว้ใช้ซ้ำ",
+      "ทำให้คำนวณ gradient ของทุก parameter เพื่อให้ผลลัพธ์ inference คงที่",
+      "ปิด dropout และทำให้ BatchNorm ใช้ running statistics ทำให้ผลลัพธ์แน่นอน (deterministic)",
+      "คืนหน่วยความจำ GPU โดยลบ optimizer state และ gradient buffer ที่ cache ไว้ของแต่ละ layer"
+    ],
+    "correct": 2,
+    "explanation": "ถ้าไม่เรียก model.eval() dropout จะสุ่มตั้ง neuron เป็นศูนย์ระหว่าง inference (ทำให้ output แกว่งแบบสุ่ม) และ BatchNorm จะใช้สถิติของ batch ปัจจุบันแทนค่าเฉลี่ย running ที่สะสมระหว่างการเทรนซึ่งมีเสถียรภาพกว่า",
+    "stage": "post"
+  }
+]

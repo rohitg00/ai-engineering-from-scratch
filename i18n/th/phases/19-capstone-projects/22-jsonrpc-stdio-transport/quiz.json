@@ -1,0 +1,90 @@
+{
+  "lesson": "22-jsonrpc-stdio-transport",
+  "title": "JSON-RPC 2.0 ผ่าน Newline-Delimited Stdio",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "อะไรทำให้ JSON-RPC notification แตกต่างจาก request บนเครือข่าย (wire)?",
+      "options": [
+        "Notification ไม่มีฟิลด์ id และเซิร์ฟเวอร์ต้องไม่ตอบกลับ",
+        "Notification ถูกห่อด้วย array ในขณะที่ request เป็นอ็อบเจกต์เดี่ยว",
+        "Notification ใช้ namespace ของ method แตกต่างจาก request",
+        "Notification มีค่าฟิลด์ jsonrpc เวอร์ชันต่างจาก request"
+      ],
+      "correct": 0,
+      "explanation": "การไม่มี id เป็นเครื่องหมายเดียวที่บ่งบอก เซิร์ฟเวอร์จึงไม่ตอบกลับ เพราะไม่มี id ให้จับคู่ได้"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไม newline-delimited JSON จึงเพียงพอสำหรับการแบ่งเฟรมบน stdio?",
+      "options": [
+        "เพราะ UTF-8 ไม่มีไบต์ newline จึงไม่ต้อง escape ในการแบ่งเฟรม",
+        "เพราะ JSON-RPC spec กำหนดให้ใช้แบบนี้ทั้งบน stdio และ HTTP",
+        "เพราะ pipe รับประกันว่า newline จะไม่ถูกแบ่งกลางเมื่อเขียนข้อมูลขนาดใหญ่ที่ถูกบัฟเฟอร์",
+        "เพราะ JSON string escape newline ได้ ทำให้แต่ละอ็อบเจกต์อยู่ในบรรทัดเดียว"
+      ],
+      "correct": 3,
+      "explanation": "json.dumps ให้ผลลัพธ์เป็นหนึ่งบรรทัดต่ออ็อบเจกต์ และ newline ตามตัวอักษรภายใน string จะถูก escape ทำให้ \\n เป็นตัวคั่นระเบียนที่ปลอดภัย"
+    },
+    {
+      "stage": "check",
+      "question": "transport ส่ง error code ใดกลับเมื่อการ parse JSON ล้มเหลว?",
+      "options": [
+        "-32600",
+        "-32700",
+        "-32603",
+        "-32601"
+      ],
+      "correct": 1,
+      "explanation": "-32700 คือ Parse error โดย response id เป็น null เพราะไม่สามารถดึง id ออกมาได้"
+    },
+    {
+      "stage": "check",
+      "question": "ถ้า handler โยน ValueError ธรรมดา transport จะส่งอะไรกลับ?",
+      "options": [
+        "ไม่ส่งอะไรกลับ การเชื่อมต่อจะถูกตัด และ client ต้องลองใหม่",
+        "Invalid params (-32602)",
+        "Method not found (-32601)",
+        "Internal error (-32603) พร้อมชื่อคลาสของ exception ใน data"
+      ],
+      "correct": 3,
+      "explanation": "exception ที่ไม่ได้ map ไว้จะแสดงเป็น -32603 และ data.exception เก็บชื่อคลาสไว้ให้ client"
+    },
+    {
+      "stage": "check",
+      "question": "เซิร์ฟเวอร์ส่งอะไรกลับเมื่อ batch มีแต่ notification?",
+      "options": [
+        "ไม่มีอะไร ไม่มีไบต์ใดถูกเขียนออกไป",
+        "ส่ง null หนึ่งตัวต่อ notification หนึ่งตัว",
+        "array ว่าง",
+        "response เป็น null ตัวเดียว"
+      ],
+      "correct": 0,
+      "explanation": "กฎใน spec: ถ้าทุกรายการเป็น notification เซิร์ฟเวอร์จะเงียบ"
+    },
+    {
+      "stage": "post",
+      "question": "มีบรรทัด JSON ที่ผิดรูปแบบเข้ามากลางเซสชัน บรรทัดต่อ ๆ ไปจะเป็นอย่างไร?",
+      "options": [
+        "ถูกพักไว้ในบัฟเฟอร์จนกว่า client จะส่งบรรทัดที่ผิดนั้นใหม่",
+        "transport ปิด stream และ client ต้องเชื่อมต่อใหม่",
+        "ส่ง response -32700 แล้วอ่านบรรทัดถัดไปต่อ",
+        "ทุกบรรทัดจะถูกปฏิเสธด้วย -32600 จนกว่าเซสชันจะรีเซ็ต"
+      ],
+      "correct": 2,
+      "explanation": "ชั้น framing ต้องไม่ทำให้ stream เสียหาย ข้อผิดพลาดในการ parse หนึ่งครั้งหมายถึง response error หนึ่งครั้ง และ loop ทำงานต่อ"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม transport จึงไม่เรียก tool registry โดยตรง?",
+      "options": [
+        "เพื่อให้ transport ยังคงมีรูปแบบของ JSON-RPC โดย handler จะเชื่อมไปยัง registry",
+        "เพราะ registry เป็น async ส่วน transport อ่าน stdio แบบ blocking",
+        "เพราะ registry เก็บ secret ไว้ และ log ของ transport อาจทำให้รั่วไหลได้",
+        "เพราะ transport ทำงานในอีก process หนึ่งที่แยกจาก registry"
+      ],
+      "correct": 0,
+      "explanation": "transport พูดภาษาของ wire ส่วน dispatcher (บทเรียนถัดไป) คือจุดที่ transport มาพบกับ registry และ timeout"
+    }
+  ]
+}

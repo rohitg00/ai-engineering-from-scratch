@@ -1,0 +1,78 @@
+{
+  "lesson": "44-cosine-lr-warmup",
+  "title": "Cosine LR พร้อม Linear Warmup",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เหตุใดตารางเวลา cosine-with-warmup จึงเริ่มที่ศูนย์แทนที่จะเริ่มที่ lr_max",
+      "options": [
+        "อัปเดตช่วงแรกมี noise สูง การค่อยๆ เพิ่ม learning rate ช่วยให้ step มีขนาดเล็กขณะที่ Adam เริ่มมีเสถียรภาพ",
+        "เพราะ lr_max ผิดกฎที่ step ศูนย์ในการ implement Adam ของ PyTorch",
+        "ธรรมเนียมสุ่มที่สืบทอดมาจากงานวิจัยยุคแรกเกี่ยวกับการฝึก recurrent network",
+        "เพราะ Adam ต้องการ learning rate เป็นศูนย์เพื่อ initialise moment buffer"
+      ],
+      "correct": 0,
+      "explanation": "Warmup ทำให้ค่าอัปเดตช่วงแรกที่เปราะบางมีขนาดเล็ก ไม่เช่นนั้นโมเดลจะ diverge หรือ plateau"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดตารางเวลาจึงถูก implement เป็นฟังก์ชันเดียวที่รับ step แทนที่จะเป็นสามส่วนที่ต่อกัน",
+      "options": [
+        "ส่วนที่ต่อกันจะขาดความต่อเนื่องเมื่อ lr_max เปลี่ยน แต่ฟังก์ชันเดียวไม่มีปัญหานี้",
+        "Linter บังคับให้ทำเช่นนั้นเพราะการต่อส่วนจะทำให้ชน cyclomatic complexity rule",
+        "การตัดสินใจแบบสุ่มเมื่อทีมเขียนโมดูล trainer ฉบับแรก",
+        "ฟังก์ชันเดียวมีขนาดเล็กกว่าและคอมไพล์เป็น bytecode ที่เร็วกว่าใน CPython 3.12"
+      ],
+      "correct": 0,
+      "explanation": "ความต่อเนื่องที่ lr(warmup_steps) และ lr(total_steps) ตามมาจาก closed form"
+    },
+    {
+      "stage": "check",
+      "question": "จะเกิดอะไรขึ้นเมื่อ step > total_steps ในตารางเวลา",
+      "options": [
+        "ฟังก์ชันคืนค่า nan ซึ่ง trainer ตรวจจับได้และหยุดการรันพร้อม warning",
+        "ฟังก์ชันโยน exception ที่ trainer จับได้เพื่อจบการรันก่อนกำหนด",
+        "ฟังก์ชันวนกลับไปที่ step ศูนย์และเริ่ม warmup ramp จาก lr เป็นศูนย์ใหม่",
+        "ค่าถูกล็อกไว้ที่ lr_min ตารางเวลาไม่ extrapolate เกิน total_steps"
+      ],
+      "correct": 3,
+      "explanation": "การล็อกค่าขั้นต่ำช่วยให้ trainer ที่ overshoot อยู่ในสถานะที่มีการบันทึกไว้ แทนที่จะ crash"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมจึง log L2 norm ของ gradient ควบคู่กับ learning rate",
+      "options": [
+        "ธรรมเนียมที่สืบทอดมาจากการตั้งค่า logging ใน paper ต้นฉบับของ Adam optimizer",
+        "norm บอกสุขภาพของการฝึก: การรันที่ diverge จะทำให้ norm พุ่งขึ้นก่อน loss",
+        "ทำให้กราฟบน dashboard สวยงามเมื่ออยู่ข้างกราฟ loss และเส้น lr",
+        "Adam ต้องใช้มันในการคำนวณ estimate ของ second moment ในทุก update step"
+      ],
+      "correct": 1,
+      "explanation": "การ log ร่วมกันทำให้ตารางเวลาที่ผิดปกติมองเห็นได้ตอนรันจริง ไม่ใช่หลังเกิดเหตุ"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมใน production จึงตั้งค่า warmup_steps เป็นสัดส่วนของ total_steps",
+      "options": [
+        "เศษส่วนเขียนในไฟล์ config ได้สะอาดกว่าและ diff ได้ง่ายกว่า",
+        "จำนวน warmup แบบตายตัวที่เหมาะกับการรันสั้นจะมีผลน้อยมากในการรันยาว",
+        "ข้อกำหนดด้านฮาร์ดแวร์จากพฤติกรรมการเพิ่มความเร็วสัญญาณนาฬิกาของ accelerator",
+        "ความชอบแบบสุ่มของทีมที่เขียน config schema ไฟล์แรก"
+      ],
+      "correct": 1,
+      "explanation": "จำนวน warmup แบบสมบูรณ์ทำงานผิดพลาดเมื่อระยะเวลาการฝึกต่างกันมาก"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม lr_min ที่ไม่เป็นศูนย์จึงเป็นเรื่องปกติใน production",
+      "options": [
+        "ค่าขั้นต่ำใกล้ 10 เปอร์เซ็นต์ของ lr_max ช่วยให้การเรียนรู้ดำเนินต่อในช่วงท้าย",
+        "เสถียรภาพเชิงตัวเลขของพจน์ cosine เมื่อใกล้ step สุดท้าย",
+        "ความเข้ากันได้ย้อนหลังกับ checkpoint เก่าและ config ของ trainer",
+        "Adam ต้องการ learning rate ที่ไม่เป็นศูนย์สำหรับการอัปเดต second moment"
+      ],
+      "correct": 0,
+      "explanation": "ช่วงท้ายของตารางเวลาคือจุดที่การปรับแต่งขั้นสุดท้ายเกิดขึ้น การตั้งให้เป็นศูนย์จะทิ้งสัญญาณนั้นไป"
+    }
+  ]
+}

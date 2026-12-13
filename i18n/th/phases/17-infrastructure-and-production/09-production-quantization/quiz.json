@@ -1,0 +1,78 @@
+{
+  "lesson": "09-production-quantization",
+  "title": "การควอนไทซ์สำหรับใช้งานจริง — AWQ, GPTQ, GGUF K-quants, FP8, MXFP4/NVFP4",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "บทเรียนระบุรูปแบบการควอนไทซ์ใดเป็นค่าเริ่มต้นสำหรับการให้บริการบน CPU และ edge?",
+      "options": [
+        "GGUF Q4_K_M / Q5_K_M",
+        "NVFP4",
+        "FP8",
+        "AWQ INT4"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "รูปแบบใดคือตัวเลือกของบทเรียนสำหรับการให้บริการบน datacenter GPU เมื่อต้องใช้ multi-LoRA ใน vLLM?",
+      "options": [
+        "NVFP4",
+        "GGUF Q4_K_M",
+        "GPTQ พร้อม Marlin kernels",
+        "AWQ พร้อม fused GEMM kernels"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "กับดัก \"ตอนนี้โมเดลของฉันมีขนาด 4 GB\" ของ AWQ คืออะไร?",
+      "options": [
+        "AWQ ไม่ได้ลดขนาดน้ำหนักบนดิสก์ ดังนั้น checkpoint จึงยังมีขนาดใกล้เคียง FP16 ตอนโหลด",
+        "AWQ ไม่เข้ากันกับ vLLM จึงทำให้ checkpoint ที่ควอนไทซ์แล้วโหลดไม่สำเร็จตอนเริ่มระบบ",
+        "AWQ ต้องใช้ INT8 KV cache",
+        "AWQ ลดขนาดน้ำหนัก แต่ KV cache และ activations เป็นส่วนแยกต่างหากและกินหน่วยความจำเพิ่มอีกหลายสิบ GB"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดการ calibrate AWQ ด้วยข้อความเว็บทั่วไปจึงทำให้โมเดลเฉพาะด้านแย่ลง?",
+      "options": [
+        "เพราะเพิ่มขนาดโมเดลด้วยการเก็บ scale tensor เพิ่มในแต่ละ layer",
+        "เพราะทำงานได้เฉพาะบน GPU ของ AMD และล้มเหลวบนฮาร์ดแวร์ NVIDIA",
+        "เพราะปกป้องน้ำหนักผิดตัว ทำให้ความแม่นยำด้านโดเมนลดลงหลายคะแนน HumanEval Pass@1",
+        "เพราะปิดการใช้งาน Marlin kernels ทำให้โมเดลที่ควอนไทซ์ต้องถอยไปใช้ dequantization ที่ช้า"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "สำหรับงานที่ต้องใช้การให้เหตุผลหนัก ซึ่งคุณภาพเป็นสิ่งที่ต่อรองไม่ได้ บทเรียนแนะนำให้ใช้ความแม่นยำใดเป็นค่าเริ่มต้น?",
+      "options": [
+        "น้ำหนัก NVFP4",
+        "GPTQ INT4",
+        "น้ำหนัก FP8",
+        "INT2 GGUF"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ข้อจำกัดของการควอนไทซ์ในปี 2026 ข้อใดที่บทเรียนระบุไว้สำหรับ NVFP4 ในช่วงต้นปี 2026?",
+      "options": [
+        "ไม่สามารถใช้ร่วมกับ FP8 KV cache ได้",
+        "ทำงานได้เฉพาะบน CPU",
+        "ยังไม่รองรับ LoRA",
+        "ไม่รองรับบน H100"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "04-vllm-serving-internals",
+  "title": "หัวข้อ Serving Engine Internals — PagedAttention, Continuous Batching, Chunked Prefill",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ปัญหาหลักของ static batching แบบดั้งเดิมเมื่อต้องจัดการคำขอที่มีความยาวต่างกันคืออะไร",
+      "options": [
+        "ต้องใช้ NVLink ระหว่าง GPU ทุกคู่",
+        "ไม่สามารถจัดตาราง GPU kernel ได้ ทำให้ทุก batch ทำงานบน CPU ขณะที่ GPU ว่างอยู่",
+        "การ padding ให้ยาวเท่าลำดับที่ยาวที่สุดทำให้เปลืองหน่วยความจำ และ batch ต้องรอคำขอที่ช้าที่สุด",
+        "ทำงานกับน้ำหนักแบบ FP4 ได้ แต่ปฏิเสธโมเดล BF16"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "PagedAttention ลด KV cache fragmentation จาก 60-80% ให้เหลือต่ำกว่า 4% ได้อย่างไร",
+      "options": [
+        "โดยเก็บ KV ของ prompt ทั้งหมดไว้ใน CPU RAM แล้วสตรีมไปยัง GPU ทีละ token",
+        "โดยเก็บ KV cache เป็นบล็อกขนาดคงที่ ที่ถูกแมปผ่าน block table ประจำแต่ละ sequence",
+        "โดยทิ้ง KV cache หลังแต่ละ token แล้วคำนวณ attention ใหม่จาก prompt",
+        "โดยบีบอัดน้ำหนักเป็น INT4"
+      ],
+      "correct": 1,
+      "explanation": "vLLM v0.34.0 จัดสรรบล็อกขนาด 64 token เป็นค่าเริ่มต้น หรือบล็อกขนาด 16 token เมื่อใช้ backend ROCM_ATTN ของ ROCm sequence จะได้บล็อกเพิ่มอีกหนึ่งบล็อกเมื่อ token ที่กำลังจะคำนวณ รวมกับ token lookahead ของ speculative decoding (ถ้ามี) ไม่สามารถใส่ในบล็อกที่ sequence ถืออยู่ได้อีก"
+    },
+    {
+      "stage": "check",
+      "question": "ข้อกำหนดพื้นฐาน (invariant) ที่นิยาม continuous batching ใน V1 scheduler ของ vLLM คืออะไร",
+      "options": [
+        "แต่ละคำขอได้ CUDA stream และ launch queue เฉพาะของตัวเองตลอดอายุการทำงาน",
+        "Scheduler รอในช่วง 10 ms คงที่เพื่อเติม batch ก่อนรอบการทำงานแต่ละรอบ",
+        "Scheduler ทำงานครั้งเดียวตอนคำขอเข้ามา และองค์ประกอบของ batch จะคงที่หลังจากนั้น",
+        "Scheduler ทำงานในทุกรอบ decode โดยปลด sequence ที่เสร็จแล้วออก และรับ sequence ที่รออยู่เข้ามา"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ค่า latency ใดที่ chunked prefill ช่วยปกป้องเป็นหลักเมื่อระบบมีโหลดผสม",
+      "options": [
+        "Mean throughput ในหน่วย tokens/sec",
+        "Cold-start time ของ replica ใหม่",
+        "Network RTT จากฝั่ง client",
+        "P99 inter-token latency (ITL)"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ตาราง compatibility ของ vLLM v0.18.0 ระบุอะไรเกี่ยวกับ speculative decoding ร่วมกับ --enable-chunked-prefill",
+      "options": [
+        "ตารางระบุว่าการใช้งานร่วมกันนี้รองรับ (compatible)",
+        "ไม่สามารถใช้ร่วมกันได้ในทุกการตั้งค่า",
+        "มีเพียง EAGLE-1 draft head เท่านั้นที่ทำงานกับ chunked prefill ได้ วิธีอื่นไม่ได้",
+        "มีเพียง draft-model speculation เท่านั้นที่ทำงานกับ chunked prefill ได้"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด chunked prefill เพียงอย่างเดียวจึงไม่ช่วยเพิ่ม mean throughput",
+      "options": [
+        "เพราะมันบีบอัดน้ำหนักแรงขึ้นก่อนแต่ละ prefill chunk จะทำงาน",
+        "เพราะมันอาศัย speculative decoding ซึ่งเพิ่มภาระของ draft model",
+        "เพราะมันรัน prefill chunk บน GPU อีกตัวที่ต่างจาก decode batch",
+        "เพราะมันช่วยให้ decode สม่ำเสมอขึ้น แต่ไม่ได้เปลี่ยนปริมาณงานรวมที่ต้องทำ"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

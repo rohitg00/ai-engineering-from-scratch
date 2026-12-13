@@ -1,0 +1,78 @@
+{
+  "lesson": "29-mcp-reliability-cancellation-and-flow-control",
+  "title": "MCP ความน่าเชื่อถือ การยกเลิก และการควบคุมการไหล",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การตอบกลับของ mutation หายไป และ client ส่งซ้ำด้วย JSON-RPC id ใหม่ อะไรทำให้การส่งซ้ำปลอดภัย?",
+      "options": [
+        "JSON-RPC id ใหม่จะลบรายการซ้ำของ mutation ให้โดยอัตโนมัติ",
+        "ตัวอธิบาย tool มี idempotentHint",
+        "application idempotency key ที่คงทนซึ่งนำกลับมาใช้ซ้ำพร้อม arguments เดิม",
+        "การส่งซ้ำใช้ HTTP connection เดิม"
+      ],
+      "correct": 2,
+      "explanation": "JSON-RPC id ใช้เชื่อมโยงข้อความเข้าด้วยกัน ส่วน business idempotency ต้องใช้ key ที่คงทน, argument fingerprint และผลลัพธ์ที่ commit แล้วซึ่งถูกเก็บไว้"
+    },
+    {
+      "stage": "check",
+      "question": "client จะยกเลิก request ที่กำลังทำงานผ่าน stdio ใน MCP 2026-07-28 อย่างไร?",
+      "options": [
+        "เรียก tasks/cancel ด้วย JSON-RPC id ของ request ที่กำลังทำงาน",
+        "ส่ง notifications/cancelled พร้อม request id ที่ยังทำงานอยู่",
+        "ปิด SSE stream ต่อ request ของ request นั้น",
+        "ส่ง DELETE request ไปยัง MCP endpoint สำหรับ request นั้น"
+      ],
+      "correct": 1,
+      "explanation": "stdio ไม่มี response stream ต่อ request ดังนั้น client จึงส่ง notification แบบ fire-and-forget คือ notifications/cancelled"
+    },
+    {
+      "stage": "check",
+      "question": "client จะยกเลิก request Streamable HTTP ที่กำลังทำงานอย่างไร?",
+      "options": [
+        "ปิด SSE response stream ของ request นั้น",
+        "POST notifications/cancelled ไปยัง MCP endpoint",
+        "รอให้ server ส่ง notifications/cancelled",
+        "ส่ง Last-Event-ID ที่มีค่าว่าง"
+      ],
+      "correct": 0,
+      "explanation": "สำหรับ Streamable HTTP รุ่นใหม่ การปิด response stream เฉพาะของ request เป็นสัญญาณยกเลิก"
+    },
+    {
+      "stage": "check",
+      "question": "Progress ยังคงส่งมาก่อนถึง idle timeout ทุกครั้ง deadline ใดที่ต้องยังคงหยุด request ที่ทำงานเกินเหตุได้?",
+      "options": [
+        "absolute maximum timeout ที่นับจากเวลาเริ่มต้นของ request",
+        "เวลาหมดอายุของ pagination cursor ถัดไปที่ server กำหนด",
+        "ค่า proxy keepalive interval ที่ตั้งไว้บน gateway",
+        "ค่า polling interval ของ Task ที่ส่งกลับมาในรายการ task"
+      ],
+      "correct": 0,
+      "explanation": "Progress ที่ถูกต้องสามารถรีเซ็ตนาฬิกา idle ได้ แต่ absolute maximum deadline ต้องยังคงมีผลบังคับใช้"
+    },
+    {
+      "stage": "post",
+      "question": "การตอบกลับ tasks/cancel ที่สำเร็จพิสูจน์อะไรได้บ้าง?",
+      "options": [
+        "ผลลัพธ์ที่คงทนถูกลบไปแล้ว",
+        "worker หยุดทำงานไปแล้ว",
+        "server รับทราบเจตนาในการยกเลิกแล้ว",
+        "Task ต้องเปลี่ยนเป็น cancelled ในที่สุด"
+      ],
+      "correct": 2,
+      "explanation": "การยกเลิก Task เป็นแบบ cooperative Task อาจยังคง working, เสร็จก่อน หรือเปลี่ยนเป็น cancelled หลังจาก worker checkpoint"
+    },
+    {
+      "stage": "post",
+      "question": "subscription SSE stream ขาดหลังจากส่ง progress events ไปหลายครั้ง แผนการกู้คืนแบบใดเหมาะกับ MCP 2026-07-28?",
+      "options": [
+        "เริ่มต่อจาก Last-Event-ID และ replay mutation ที่ค้างอยู่ทั้งหมดบน stream ใหม่",
+        "เปิด GET event stream, กู้คืน Mcp-Session-Id และดำเนินการ request เดิมต่อ",
+        "ใช้ request id เดิมและสมมติว่าไม่มีการอัปเดตใดสูญหายระหว่างที่ stream ขาด",
+        "เปิด listen request ใหม่, ดึงสถานะจาก source of truth ใหม่ และหลีกเลี่ยงการ replay mutation ที่ไม่ปลอดภัย"
+      ],
+      "correct": 3,
+      "explanation": "Modern MCP stream ไม่รองรับการกู้คืนด้วย Last-Event-ID การกู้คืนใช้ request ใหม่ร่วมกับการดึงสถานะที่เชื่อถือได้ และการระบุความปลอดภัยในการลองซ้ำอย่างชัดเจน"
+    }
+  ]
+}

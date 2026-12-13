@@ -1,0 +1,62 @@
+[
+  {
+    "question": "ต้องใช้ VRAM เท่าไรสำหรับ weights ของโมเดล 70B พารามิเตอร์ในรูปแบบ FP16?",
+    "options": [
+      "70 GB",
+      "140 GB",
+      "35 GB",
+      "280 GB"
+    ],
+    "correct": 1,
+    "explanation": "70 พันล้านพารามิเตอร์ × 2 bytes ต่อพารามิเตอร์ใน FP16 = 140 พันล้าน bytes = 140 GB ซึ่งเกินความจุของ A100 หนึ่งตัว (80GB) จึงต้องใช้ GPU อย่างน้อยสองตัวเพื่อโหลด weights เพียงอย่างเดียว",
+    "stage": "pre"
+  },
+  {
+    "question": "Quantization ใน LLM หมายถึงอะไร?",
+    "options": [
+      "การลดความแม่นยำของ weights (เช่น จาก FP16 เป็น INT4) เพื่อประหยัดหน่วยความจำและเวลา",
+      "การบีบอัดข้อมูลการฝึกด้วย lossy codec ก่อนทำ tokenization",
+      "การตัดเลเยอร์และ attention heads ที่มีส่วนช่วยน้อยออกหลังการฝึก",
+      "การลดขนาด vocabulary โดยรวม rare tokens เข้าเป็นรายการเดียว"
+    ],
+    "correct": 0,
+    "explanation": "Quantization แปลงค่า weights ที่มีความแม่นยำสูงแบบ floating point ให้เป็นจำนวนเต็มที่มีความแม่นยำต่ำลง การใช้ INT4 หมายความว่าแต่ละ weight เก็บด้วย 4 bits แทนที่จะเป็น 16 bits ซึ่งลดหน่วยความจำได้ 4 เท่า โดยความแม่นยำลดลงเพียงเล็กน้อย",
+    "stage": "pre"
+  },
+  {
+    "question": "ความแตกต่างหลักระหว่าง post-training quantization (PTQ) กับ quantization-aware training (QAT) คืออะไร?",
+    "options": [
+      "QAT ไม่ใช้ gradients และเพียงปัดเศษ weight แต่ละตัวหลังการฝึก",
+      "PTQ ต้องใช้การฝึกใหม่ทั้งหมดด้วยข้อมูลที่มากกว่า QAT มาก",
+      "PTQ ทำ quantization กับโมเดลที่ฝึกเสร็จแล้ว ส่วน QAT จำลอง quantization ระหว่างการฝึก",
+      "PTQ แม่นยำกว่าเพราะไม่ต้องปัด weights ให้เป็นจำนวนเต็ม"
+    ],
+    "correct": 2,
+    "explanation": "PTQ เร็ว (แค่ calibrate แล้ว quantize) แต่ความแม่นยำอาจลดลง QAT ใส่ fake quantization ระหว่างการฝึก ทำให้โมเดลปรับ weights ให้ทนต่อการสูญเสียความแม่นยำได้ดีขึ้น โดยทั่วไป QAT ให้ความแม่นยำที่ดีกว่า",
+    "stage": "post"
+  },
+  {
+    "question": "การ quantize แบบ 'per-channel' หมายความว่าอะไร และทำไมจึงดีกว่า 'per-tensor'?",
+    "options": [
+      "เป็น data parallelism แบบหนึ่งที่แบ่ง tensors ตาม channels",
+      "แต่ละ output channel มี scale และ zero-point ของตัวเอง ซึ่งช่วยลดความคลาดเคลื่อน",
+      "รัน quantization บน GPU แยกสำหรับแต่ละ channel แบบขนาน",
+      "quantize input ของภาพทีละหนึ่ง color channel ตามลำดับ"
+    ],
+    "correct": 1,
+    "explanation": "Per-tensor ใช้ scale factor เพียงตัวเดียวสำหรับทั้ง weight matrix ส่วน per-channel ใช้ scale แยกสำหรับแต่ละ output channel (แถว) เนื่องจากแต่ละ channel มีช่วงค่าต่างกัน per-channel จึงจับค่าได้แม่นยำกว่า",
+    "stage": "post"
+  },
+  {
+    "question": "เหตุใด weights ใน Llama 3 70B ประมาณ 95% จึงอยู่ระหว่าง -0.1 ถึง +0.1?",
+    "options": [
+      "weights ยังไม่ลู่เข้าและยังคงอยู่ใกล้ค่าเริ่มต้น",
+      "Weight decay และ normalization ดึง weights ส่วนใหญ่ให้เข้าใกล้ค่าที่เล็ก",
+      "เป็นเรื่องเฉพาะของสถาปัตยกรรม Llama และ rotary embeddings",
+      "โมเดลถูกฝึกมาไม่ดี ทำให้ weights ส่วนใหญ่ไม่ได้รับการอัปเดตเลย"
+    ],
+    "correct": 1,
+    "explanation": "Weight decay ซึ่งเป็นการทำ regularization จะดึง weights ให้หดเข้าหาศูนย์ ส่วน layer normalization ช่วยให้ activations อยู่ศูนย์กลางเสมอ เมื่อรวมกันจะได้การกระจายของ weights ที่กระจุกตัวใกล้ศูนย์ ทำให้ quantization ความแม่นยำต่ำมีประสิทธิภาพ",
+    "stage": "post"
+  }
+]

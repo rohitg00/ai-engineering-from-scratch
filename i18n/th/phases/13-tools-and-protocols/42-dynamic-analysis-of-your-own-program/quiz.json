@@ -1,0 +1,90 @@
+{
+  "lesson": "42-dynamic-analysis-of-your-own-program",
+  "title": "การวิเคราะห์เชิงไดนามิกของโปรแกรมของคุณเอง: ดีบักเกอร์, trace และการยืนยันข้ออ้างเชิงสถิติ",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "คุณตั้ง breakpoint ที่ bump, classify และ sum_balances ในบิลด์ของโปรแกรมคุณเอง รันจนจบ และ breakpoint ทุกตัวรายงาน hit count = 0 การรันนั้นพิสูจน์อะไร",
+      "options": [
+        "ว่าโปรแกรมไม่มีฟังก์ชันที่มีชื่อเหล่านั้นในบิลด์ใดของซอร์สโค้ดเลย",
+        "ว่าไม่มีสำเนาแบบ out-of-line ของฟังก์ชันทั้งสามทำงานสำหรับอินพุตนี้ในบิลด์นี้",
+        "ว่า breakpoint ถูกตั้งที่แอดเดรสผิดภายในส่วน code section",
+        "ฟังก์ชันทั้งสามเป็น dead code และลบออกได้โดยไม่เปลี่ยนพฤติกรรมใดๆ"
+      ],
+      "correct": 1,
+      "explanation": "hit count เป็นการสังเกตจากการรันหนึ่งครั้งของบิลด์หนึ่งบิลด์ ที่ -O2 คอมไพเลอร์ inline ฟังก์ชันทั้งสามและยุบผลลัพธ์เป็นค่าคงที่ ดังนั้นสำเนาที่ export ออกมาจึงไม่เคยทำงาน แต่ฟังก์ชันยังคงอยู่ใน symbol table"
+    },
+    {
+      "stage": "check",
+      "question": "ที่ breakpoint bump, lldb แสดง x0 = 0x16fdfe008, x1 = 0x5 และ memory read -s4 -fx -c8 $x0 แสดง 0x00000073 0x000000fa 0x00000009 0x00000000 0x00000000 0x3ff40000 0x00000719 0x00000001 ข้ออ้างเชิงสถิติใดที่คำที่สองยืนยัน",
+      "options": [
+        "ว่า balance อยู่ที่ offset 4 และเก็บค่า 250 ตามที่ DW_AT_data_member_location 0x04 ระบุ",
+        "ว่า rate เป็น float เพราะ high word 0x3ff40000 ดูเหมือน float 32 บิต",
+        "ว่า x1 เก็บ pointer ของ struct และ x0 เก็บจำนวน ตรงกับลำดับการเรียกฟังก์ชัน",
+        "ว่า struct ยาว 16 ไบต์ เพราะการอ่านแสดงแปดคำ"
+      ],
+      "correct": 0,
+      "explanation": "คำเหล่านั้นคือไบต์ของ struct เริ่มที่ a คำที่หนึ่งอยู่ที่ offset 4 เก็บค่า 0xfa = 250 ตรงกับ frame variable a->balance คำที่สี่และห้าคือ IEEE-754 double 1.25 ที่ offset 16 และคำที่หกและเจ็ดคือ pointer ของ label ที่ offset 24"
+    },
+    {
+      "stage": "check",
+      "question": "ใน classify ที่ -O0 การแยกสาขาเงื่อนไขแรกคือ tbz w8, #0x1f, 0x100000504 โดย fall-through อยู่ที่ 0x1000004f4 การรันหยุดที่ 0x1000004f4 สำหรับบัญชีที่ balance เป็น -40 ข้ออ้างขอบ (edge) ของบทเรียน 33 ได้รับการยืนยันหรือถูกหักล้าง",
+      "options": [
+        "ถูกหักล้าง เพราะไม่มีการ branch ไปยัง 0x100000504 สำหรับ balance -40 นี้",
+        "ยืนยันแล้ว: tbz branch เมื่อบิต 31 เป็นศูนย์ ดังนั้นค่า balance ที่ติดลบจะ fall through",
+        "ยังไม่ได้สังเกต เพราะ tbz ไม่ใช่คำสั่ง branch แบบมีเงื่อนไข แต่เป็นการทดสอบบิตธรรมดา",
+        "ถูกหักล้าง เพราะ -40 น้อยกว่า 200 และการทดสอบแรกเปรียบเทียบกับ 200"
+      ],
+      "correct": 1,
+      "explanation": "tbz ย่อมาจาก test bit and branch if zero บิต 31 ของ -40 ถูกตั้งค่า ดังนั้น branch จึงไม่ถูกนำ และการทำงานตกลงไปที่ fall-through ข้ออ้างเชิงสถิติระบุว่า taken edge ใช้กับ balance >= 0 และ fall-through edge ใช้กับ balance < 0 ซึ่งตรงกับจุดหยุดที่สังเกตได้"
+    },
+    {
+      "stage": "check",
+      "question": "watchpoint set variable a->balance รายงาน size = 4, type = m และ watchpoint list แสดง Number of supported hardware watchpoints: 4 ทำไม lldb จึงรายงานจำนวนออกมาเลย",
+      "options": [
+        "เพราะจำนวนคือจำนวนไบต์ที่ถูกเฝ้าดู ซึ่งเป็นสี่สำหรับสมาชิก int ของ struct",
+        "เพราะ macOS อนุญาตให้มี debugger ทำงานพร้อมกันได้เพียงสี่ตัว และแต่ละตัวตั้ง watchpoint ได้เพียงหนึ่งตัว",
+        "เพราะ watchpoint ใช้ debug register ต่อคอร์ เช่น DR0 ถึง DR3 บน x86-64 จึงมีจำนวนคงที่",
+        "เพราะ watchpoint ถูก implement ด้วยซอฟต์แวร์ และ lldb จำกัดจำนวนเพื่อให้โปรเซสทำงานเร็ว"
+      ],
+      "correct": 2,
+      "explanation": "Hardware watchpoint เปรียบเทียบทุกการเข้าถึงหน่วยความจำกับชุด address register ขนาดเล็ก x86-64 มีสี่ตัว การ implement arm64 มีระหว่าง 2 ถึง 64 ตัว และเครื่องนี้รายงานสี่ตัว เมื่อสล็อตหมด lldb จะปฏิเสธ watchpoint ถัดไป"
+    },
+    {
+      "stage": "post",
+      "question": "คุณบันทึก core ด้วย process save-core --style stack ที่ breakpoint bump เมื่อโหลดด้วย lldb -c จะเห็น balance = 250 แต่ label = \"\" โดย pointer 0x100000719 ยังสมบูรณ์ เกิดอะไรขึ้น",
+      "options": [
+        "lldb อ่านสตริงจาก core file ไม่ได้ ดังนั้น char pointer ใดๆ จะแสดงเป็นสตริงว่าง",
+        "core เสียหาย ดังนั้น lldb อ่านฟิลด์จำนวนเต็มได้ถูกต้องแต่ทิ้งไบต์ของสตริง",
+        "โปรแกรมไม่ได้กำหนดค่า label ก่อนถึง breakpoint ดังนั้น lldb จึงแสดงสตริงว่างสำหรับมัน",
+        "สตริงอยู่ใน __TEXT ซึ่ง core แบบ stack ไม่ได้รวมไว้ ดังนั้น pointer ยังอยู่แต่ไบต์ของมันหายไป"
+      ],
+      "correct": 3,
+      "explanation": "core แบบ stack บันทึก stack และหน่วยความจำที่ถูกแก้ไข ซึ่งที่นี่คือ 49152 ไบต์ ข้อความ \"savings\" เป็นข้อมูลแบบอ่านอย่างเดียวในไบนารี lldb เตือนว่า core แบบนี้อาจไม่แสดงไบนารี และ --style full รวมหน่วยความจำของโปรเซสทั้งหมด"
+    },
+    {
+      "stage": "post",
+      "question": "บน Apple silicon ทำไม clang -g -o account account.c จึงได้ไบนารีที่ lldb debug ได้โดยไม่ต้องมีขั้นตอน signing เพิ่มเติม",
+      "options": [
+        "เพราะ Command Line Tools ปิด System Integrity Protection สำหรับไบนารีที่ clang สร้างทุกตัว",
+        "เพราะ linker ทำ ad-hoc sign ให้ output แบบ arm64 ไบนารีจึงไม่ถูก harden และไม่มี entitlement ที่จะบล็อกการ debug",
+        "เพราะ lldb ไม่สนใจ code signature และ attach ด้วยสิทธิ์ task_for_pid ของผู้ใช้ root",
+        "เพราะไบนารีมี entitlement com.apple.security.cs.debugger ที่ linker เพิ่มเข้าไป"
+      ],
+      "correct": 1,
+      "explanation": "codesign -dvvv แสดง Signature=adhoc และ flags=0x20002(adhoc,linker-signed) โดยไม่มี entitlement ฝั่ง debugger ครอบคลุมโดย debugserver ซึ่ง Apple ลงนามด้วย private entitlement ของตัวเอง มีเพียงไบนารีที่ hardened และไม่มี get-task-allow เท่านั้นที่ปฏิเสธ task port"
+    },
+    {
+      "stage": "post",
+      "question": "ข้อใดเกี่ยวกับ record-and-replay ด้วย rr ถูกต้องสำหรับผู้เรียนบน Mac ที่ใช้ Apple silicon",
+      "options": [
+        "rr ทำงานใน Docker บน macOS ได้ เพราะ Docker รัน Linux kernel ใน VM น้ำหนักเบาบน macOS",
+        "rr แทนที่ lldb บน macOS ตั้งแต่เวอร์ชัน 5.9.0 และบันทึกผ่าน API ของ system debugger interface",
+        "rr ทำงานบน macOS และบันทึกด้วย dtrace แล้วเล่น trace ซ้ำผ่านเอนจินของ lldb เอง",
+        "rr ใช้ได้เฉพาะ Linux และต้องใช้ hardware performance counter ซึ่ง virtualization บน macOS ไม่เปิดให้ใช้"
+      ],
+      "correct": 3,
+      "explanation": "rr บันทึกบน Linux โดยใช้ perf counter บน Intel, AMD Zen หรือ AArch64 core บางรุ่น รวมถึง Apple M-series ภายใต้ Linux wiki ของ rr ระบุว่า virtualization บน macOS ไม่รองรับ performance counter virtualization ซึ่งตัด Docker และ Colima VM บนเครื่องนี้ออก"
+    }
+  ]
+}

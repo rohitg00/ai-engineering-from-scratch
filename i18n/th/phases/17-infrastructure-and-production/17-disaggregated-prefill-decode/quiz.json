@@ -1,0 +1,78 @@
+{
+  "lesson": "17-disaggregated-prefill-decode",
+  "title": "Disaggregated Prefill/Decode — NVIDIA Dynamo และ llm-d",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม prefill และ decode จึงต้องการการตั้งค่า GPU ที่เหมาะสมต่างกัน?",
+      "options": [
+        "Prefill ต้องรันบน GPU ของ AMD และ decode รันบน GPU ของ NVIDIA เพราะข้อจำกัดของ kernel ในไดรเวอร์",
+        "ทั้งสองใช้ model weights ต่างกัน เพราะ prefill ต้องใช้ quantized checkpoint ที่ใหญ่กว่า",
+        "Prefill เป็น compute-bound ส่วน decode เป็น memory-bound การรวมทั้งสองไว้บนเครื่องเดียวกันจึงทำให้ทรัพยากรอย่างใดอย่างหนึ่งสูญเปล่า",
+        "Decode ต้องใช้ network bandwidth มากกว่า จึงต้องอยู่บน fabric ที่เร็วกว่า prefill"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "NVIDIA Dynamo ใช้ transport อะไรในการย้าย KV cache ระหว่าง pool ของ prefill และ decode?",
+      "options": [
+        "gRPC bidirectional streaming ผ่าน TCP connection เดียว",
+        "NIXL (RDMA/InfiniBand เมื่อมี และ TCP เป็น fallback)",
+        "HTTP ธรรมดาที่ใช้ chunked transfer encoding ระหว่าง pool",
+        "Shared filesystem บน NFS ที่มี write-through block cache"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ตามบทเรียน การแยก disaggregation ไม่คุ้มค่าในกรณีใด?",
+      "options": [
+        "RAG ที่มี prefix ขนาด 8K+ tokens",
+        "Workload แบบ MoE บน Blackwell ที่ experts กระจายอยู่หลายโหนด",
+        "Multi-tenant serving ที่ใช้ system prompt ร่วมกันและมี chat history ยาว",
+        "Prompt น้อยกว่า 512 tokens และ output น้อยกว่า 200 tokens ซึ่งต้นทุนการส่ง KV เป็นส่วนใหญ่"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ความแตกต่างเชิงสถาปัตยกรรมหลักระหว่าง Dynamo กับ llm-d คืออะไร?",
+      "options": [
+        "Dynamo เป็น open source ส่วน llm-d เป็นผลิตภัณฑ์เชิงพาณิชย์แบบปิดที่ขายโดยคิดตาม license ต่อ GPU",
+        "Dynamo รัน inference บนโฮสต์ CPU ส่วน llm-d เป็นตัวแปรที่รันบนโหนด GPU ในคลัสเตอร์",
+        "Dynamo ประสาน vLLM/SGLang/TRT-LLM จากระดับบน ส่วน llm-d รัน prefill, decode และ router เป็น K8s Services",
+        "Dynamo ต้องใช้ GPU ของ AMD และไดรเวอร์ ROCm ส่วน llm-d ต้องใช้ GPU ของ NVIDIA และไดรเวอร์ CUDA"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Component ใดของ Dynamo ที่ปรับอัตราส่วน prefill:decode โดยอัตโนมัติเพื่อให้ได้ SLO?",
+      "options": [
+        "Marlin kernels",
+        "Planner Profiler และ SLA Planner",
+        "Cluster Autoscaler",
+        "Sidecar proxy และ Envoy filter"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Disaggregation ทำงานร่วมกับ cache-aware routing จาก Phase 17 · 11 อย่างไร?",
+      "options": [
+        "Cache-aware routing ใช้กับ colocated serving เท่านั้น เพราะ pool ที่แยกกันไม่เปิดเผยสถานะของ prefix",
+        "Disaggregation ปิดการใช้ KV cache reuse ทั้งหมด เพราะ KV ถูกย้ายระหว่าง pool ด้วยการคัดลอกค่า (value copy)",
+        "ทั้งสองแยกกันโดยสิ้นเชิง เพราะ router ถือว่ามี pool เดียวแบบ colocated สำหรับทั้งสองเฟส",
+        "การ hit เกิดที่ decode pool ที่เก็บ prefix ไว้ ส่วนการ miss จะไหลจาก prefill ไป decode ซึ่งผลทั้งสองแบบจึงทบต้นกัน"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

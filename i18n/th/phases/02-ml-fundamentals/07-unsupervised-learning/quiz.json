@@ -1,0 +1,67 @@
+[
+  {
+    "id": "unsupervised-pre-1",
+    "stage": "pre",
+    "question": "อะไรคือความแตกต่างระหว่าง unsupervised learning กับ supervised learning?",
+    "options": [
+      "Unsupervised learning ใช้ได้กับข้อความและข้อมูลลำดับ (sequence) เท่านั้น",
+      "Unsupervised learning ไม่มี label และค้นหาโครงสร้างในข้อมูลด้วยตัวเอง",
+      "Unsupervised learning ให้ accuracy สูงกว่าบนข้อมูลชุดเดียวกัน",
+      "Unsupervised learning ต้องใช้ข้อมูลฝึกมากกว่า supervised learning มาก"
+    ],
+    "correct": 1,
+    "explanation": "ใน unsupervised learning ไม่มี label อัลกอริทึมจะค้นหารูปแบบ การจัดกลุ่ม หรือโครงสร้างในข้อมูลโดยไม่ได้รับบอกว่าผลลัพธ์ที่ถูกต้องควรเป็นอย่างไร"
+  },
+  {
+    "id": "unsupervised-pre-2",
+    "stage": "pre",
+    "question": "K-Means ต้องระบุอะไรก่อนการฝึก?",
+    "options": [
+      "จำนวน cluster K",
+      "จุดศูนย์กลางของ cluster ที่แน่นอน",
+      "distance metric ที่จะใช้",
+      "label ของแต่ละจุดข้อมูล"
+    ],
+    "correct": 0,
+    "explanation": "K-Means ต้องรับจำนวน cluster K เป็นอินพุต จากนั้นจะกำหนดแต่ละจุดให้กับ centroid ที่ใกล้ที่สุดและคำนวณ centroid ใหม่ซ้ำ ๆ จนกว่าจะลู่เข้า (converge)"
+  },
+  {
+    "id": "unsupervised-post-1",
+    "stage": "post",
+    "question": "K-Means ล้มเหลวกับข้อมูลรูปพระจันทร์ครึ่งวงกลมสองอันที่ประสานกัน แต่ DBSCAN ทำได้สำเร็จ เพราะเหตุใด?",
+    "options": [
+      "DBSCAN ชนะ K-Means เสมอบนทุกชุดข้อมูล รวมถึงข้อมูลที่เป็นทรงกลม",
+      "DBSCAN ฝึกด้วยตัวอย่างมากกว่า K-Means จึงเห็นแต่ละพระจันทร์ได้ครบกว่า",
+      "DBSCAN จัดกลุ่มตามความหนาแน่นและหา cluster ที่มีรูปร่างใดก็ได้ ส่วน K-Means สมมติว่า cluster เป็นทรงกลม",
+      "K-Means จัดกลุ่มข้อมูลสองมิติไม่ได้ เพราะต้องใช้แกนสามแกน"
+    ],
+    "correct": 2,
+    "explanation": "K-Means กำหนดจุดให้กับ centroid ที่ใกล้ที่สุด ทำให้ได้ cluster รูปทรงกลม (convex) ส่วน DBSCAN ขยาย cluster จากบริเวณที่หนาแน่น จึงค้นพบรูปร่างใดก็ได้ตราบที่ cluster เชื่อมต่อกันด้วยความหนาแน่น"
+  },
+  {
+    "id": "unsupervised-post-2",
+    "stage": "post",
+    "question": "silhouette score วัดอะไร?",
+    "options": [
+      "จำนวน cluster ทั้งหมดที่พบหารด้วยจำนวนจุดข้อมูล",
+      "แต่ละจุดอยู่ใกล้ cluster ของตัวเองเทียบกับ cluster ที่ใกล้ที่สุดอื่น ๆ มากน้อยเพียงใด",
+      "ความเร็วของอัลกอริทึมการจัดกลุ่มเทียบกับเวลาทำงานของ K-Means",
+      "เปอร์เซ็นต์ของจุดข้อมูลที่อัลกอริทึมระบุว่าเป็น outlier"
+    ],
+    "correct": 1,
+    "explanation": "Silhouette score = (b - a) / max(a, b) โดย a คือระยะห่างเฉลี่ยภายใน cluster และ b คือระยะห่างเฉลี่ยไปยัง cluster ที่ใกล้ที่สุด ค่าอยู่ระหว่าง -1 (อยู่ผิด cluster) ถึง +1 (จัดกลุ่มได้ดี)"
+  },
+  {
+    "id": "unsupervised-post-3",
+    "stage": "post",
+    "question": "Gaussian Mixture Model ต่างจาก K-Means ในการกำหนด cluster อย่างไร?",
+    "options": [
+      "GMM ไม่ใช้จุดศูนย์กลางใด ๆ และกำหนดให้ตาม sample ดิบที่ใกล้ที่สุด",
+      "GMM ใช้ได้เฉพาะข้อมูลหนึ่งมิติ และไม่สามารถ model covariance ได้",
+      "GMM ใช้การกำหนดแบบ hard โดยแต่ละจุดเป็นของ cluster เดียวเท่านั้น",
+      "GMM ใช้การกำหนดแบบ soft โดยแต่ละจุดมีความน่าจะเป็นของทุก cluster"
+    ],
+    "correct": 3,
+    "explanation": "K-Means กำหนดแต่ละจุดให้กับ cluster เดียวอย่างเด็ดขาด (hard) ส่วน GMM คำนวณความน่าจะเป็นที่แต่ละจุดจะอยู่ในแต่ละ Gaussian component (soft) และสามารถ model cluster รูปวงรีที่ซ้อนทับกันได้"
+  }
+]

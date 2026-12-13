@@ -1,0 +1,90 @@
+{
+  "lesson": "16-openai-agents-sdk",
+  "title": "เอเจนต์ OpenAI Agents SDK: Handoffs, Guardrails, Tracing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ห้าองค์ประกอบพื้นฐานของ OpenAI Agents SDK มีอะไรบ้าง?",
+      "options": [
+        "Plan, Worker, Solver, Evaluator, Reflector",
+        "Tool, Prompt, Model, Memory, Trace",
+        "Agent, Handoff, Guardrail, Session, Tracing",
+        "Node, Edge, Reducer, Checkpointer, Subgraph"
+      ],
+      "correct": 2,
+      "explanation": "SDK นี้มาพร้อมองค์ประกอบพื้นฐานทั้งห้านี้"
+    },
+    {
+      "stage": "pre",
+      "question": "โมเดลมองเห็น handoff อย่างไร?",
+      "options": [
+        "เป็น special token ในคำศัพท์ (vocabulary)",
+        "เป็น system message ที่ถูกแทรกระหว่างการทำงาน",
+        "เป็น HTTP endpoint แบบกำหนดเองที่โมเดลเรียกใช้",
+        "เป็นเครื่องมือชื่อ transfer_to_<agent_name>"
+      ],
+      "correct": 3,
+      "explanation": "Handoff ถูกเปิดให้ใช้งานเป็น tool ที่มีชื่อรูปแบบ transfer_to_<agent>"
+    },
+    {
+      "stage": "check",
+      "question": "SDK มี guardrail กี่ประเภท?",
+      "options": [
+        "Hard, soft และ best-effort guardrails",
+        "Pre, post และ inline guardrails",
+        "Input, output และ tool guardrails",
+        "Static, dynamic และ federated guardrails"
+      ],
+      "correct": 2,
+      "explanation": "Input (เอเจนต์แรก), output (เอเจนต์สุดท้าย) และ tool (ต่อ function tool หนึ่งตัว)"
+    },
+    {
+      "stage": "check",
+      "question": "ความต่างระหว่าง parallel guardrails กับ blocking guardrails คืออะไร?",
+      "options": [
+        "Parallel ทำงานคู่ขนานกับ LLM หลัก (หน่วงต่ำ แต่สิ้นเปลือง token เมื่อถูกทริกเกอร์); blocking ทำงานก่อน (ไม่มี token สูญเปล่า)",
+        "Blocking ใช้ตรวจ output ส่วน parallel ใช้ตรวจ input และ tool call",
+        "Parallel มีต้นทุนสูงกว่าเสมอ เพราะรันโมเดลเต็มตัวเพิ่มทุกคำขอและทุกการลองใหม่",
+        "Blocking ทำงานแบบ asynchronous และคืนผลเร็ว ส่วน parallel เป็น synchronous และรอ LLM"
+      ],
+      "correct": 0,
+      "explanation": "Parallel เน้นลดความหน่วงโดยแลกกับ token ที่สูญเปล่าเมื่อถูกทริกเกอร์; blocking ประหยัด token แต่เพิ่มความหน่วง"
+    },
+    {
+      "stage": "check",
+      "question": "เปิดใช้ tracing ใน SDK อย่างไร?",
+      "options": [
+        "บน hosted dashboard หลังลงทะเบียนแต่ละเอเจนต์",
+        "ปิดเป็นค่าเริ่มต้น เปิดได้โดยตั้งค่าในคอนฟิกของแต่ละเอเจนต์",
+        "ผ่าน OpenTelemetry collector ที่คุณรันเองเท่านั้น",
+        "เปิดเป็นค่าเริ่มต้น; OPENAI_AGENTS_DISABLE_TRACING=1 ใช้ปิด"
+      ],
+      "correct": 3,
+      "explanation": "Span ของ LLM, tool, handoff และ guardrail ถูกส่งออกโดยค่าเริ่มต้น; environment variable ใช้ปิดได้"
+    },
+    {
+      "stage": "post",
+      "question": "Handoff drift คืออะไร และบทเรียนแนะนำให้บรรเทาอย่างไร?",
+      "options": [
+        "A ส่งต่อให้ B, B ส่งกลับมาที่ A เป็นวงวน; เพิ่มขีดจำกัดจำนวนการส่งต่อ (hop limit)",
+        "Session ล้นและทำให้ทุกการรันช้าลง; ย้ายเก็บ session เก่า",
+        "Tracing ตามไม่ทันและทิ้ง span; ลดปริมาณ span",
+        "Guardrail หลุดซิงก์กับเอเจนต์; เทรน classifier ใหม่"
+      ],
+      "correct": 0,
+      "explanation": "ตัวนับ hop จำกัดจำนวนการส่งต่อต่อเนื่องก่อนที่จะวนลูปไม่รู้จบ"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม built-in tool จึงเป็นช่องโหว่ของ guardrail?",
+      "options": [
+        "เพราะไม่รองรับ handoff จึงไม่สามารถส่งต่อการควบคุมได้ผ่านการเรียก built-in tool",
+        "Tool guardrail ทำงานเฉพาะกับ function tool; built-in tool ต้องใช้นโยบายแยกต่างหาก",
+        "เพราะไม่สามารถ trace ได้ ทำให้การเรียก built-in tool ไม่ปรากฏใน span ใดเลยในการรัน",
+        "เพราะทำงานช้ากว่า function tool"
+      ],
+      "correct": 1,
+      "explanation": "Guardrail ราย tool ครอบคลุม function tool; built-in tool ต้องใช้ชั้นนโยบายแยกต่างหาก"
+    }
+  ]
+}

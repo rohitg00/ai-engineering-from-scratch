@@ -1,0 +1,67 @@
+[
+  {
+    "id": "ensemble-pre-1",
+    "stage": "pre",
+    "question": "ทำไมการรวม weak classifier หลายตัวเข้าเป็น ensemble จึงช่วยเพิ่มความแม่นยำ",
+    "options": [
+      "Weak classifier ทำงานเร็วกว่า ทำให้ ensemble เสร็จเร็วขึ้น",
+      "Weak classifier แต่ละตัวจดจำส่วนที่แตกต่างกันของชุดทดสอบ",
+      "Ensemble ใช้ข้อมูลฝึกมากกว่า model เดี่ยวใดๆ เสมอ",
+      "ถ้า classifier แต่ละตัวทำผิดไม่เหมือนกัน การโหวตจะหักล้างข้อผิดพลาดของแต่ละตัวได้"
+    ],
+    "correct": 3,
+    "explanation": "กุญแจสำคัญคือความหลากหลาย ถ้า classifier ทำผิดอย่างเป็นอิสระต่อกัน การโหวตแบบเสียงข้างมากหมายความว่าคำตอบที่ผิดต้องหลอก model มากกว่าครึ่งหนึ่ง ข้อผิดพลาดจะหักล้างกัน และความแม่นยำของ ensemble จะสูงกว่าตัวใดตัวหนึ่ง"
+  },
+  {
+    "id": "ensemble-pre-2",
+    "stage": "pre",
+    "question": "ความแตกต่างหลักระหว่าง bagging กับ boosting คืออะไร",
+    "options": [
+      "Bagging ต้องใช้ข้อมูลที่มี label และชุด held-out ส่วน boosting ทำงานได้โดยไม่ต้องมี label",
+      "Bagging ฝึกแบบขนานบนชุดย่อยสุ่ม ส่วน boosting ฝึกแบบลำดับโดยเรียนรู้จากข้อผิดพลาด",
+      "Bagging ลด bias ด้วยการสร้าง decision tree ที่ลึกขึ้น ส่วน boosting ลด variance ด้วยการตัดกิ่ง",
+      "Bagging ใช้ deep neural network เป็น learner ส่วน boosting ใช้ decision stump"
+    ],
+    "correct": 1,
+    "explanation": "Bagging ฝึก model แต่ละตัวเป็นอิสระบน bootstrap sample (ขนาน ลด variance) ส่วน boosting ฝึก model ตามลำดับ โดย model ใหม่แต่ละตัวจะเน้นข้อผิดพลาดของ ensemble ณ ขณะนั้น (ลด bias)"
+  },
+  {
+    "id": "ensemble-post-1",
+    "stage": "post",
+    "question": "ใน AdaBoost น้ำหนักของ training point ที่จำแนกผิดจะเปลี่ยนแปลงอย่างไรหลังจบแต่ละรอบ",
+    "options": [
+      "น้ำหนักเพิ่มขึ้น เพื่อให้ weak learner ตัวถัดไปให้ความสนใจกับตัวอย่างที่ยากนี้",
+      "น้ำหนักลดลง เพื่อให้ learner ตัวถัดไปโฟกัสกับตัวอย่างที่ง่ายกว่า",
+      "น้ำหนักคงเดิม เพราะมีการอัปเดตเฉพาะน้ำหนักของ learner เท่านั้น",
+      "ตัวอย่างถูกลบออกจาก training set และส่งไปให้ model แยกต่างหาก"
+    ],
+    "correct": 0,
+    "explanation": "AdaBoost เพิ่มน้ำหนักของ sample ที่จำแนกผิดหลังจบแต่ละรอบ ซึ่งบังคับให้ weak learner ตัวถัดไปให้ความสนใจกับตัวอย่างที่ ensemble ทำนายผิดในขณะนั้นมากขึ้น"
+  },
+  {
+    "id": "ensemble-post-2",
+    "stage": "post",
+    "question": "Random forest ที่มี 100 ต้นมีความแม่นยำบนชุดทดสอบเท่ากับ 200 ต้น และเพิ่มเป็น 500 ต้นก็ยังไม่ดีขึ้น เพราะเหตุใด",
+    "options": [
+      "Random forest กำลัง underfit และต้องใช้ algorithm อื่น",
+      "Library จำกัดจำนวนต้นไว้ที่ 100 ต้น ดังนั้นต้นที่เกินจะถูกละเลย",
+      "การลด variance เข้าสู่ระดับคงที่ ดังนั้นต้นเพิ่มเติมแทบไม่ช่วยอะไรและไม่ทำให้ overfit",
+      "ต้นไม้เหมือนกันทุกประการ ดังนั้นการเพิ่มต้นจึงไม่มีผลเลย"
+    ],
+    "correct": 2,
+    "explanation": "Random forest ไม่ overfit เมื่อเพิ่มจำนวนต้น (ต่างจาก boosting) อย่างไรก็ตาม การลด variance จะเข้าสู่ระดับคงที่เมื่อเฉลี่ยต้นไม้ที่หลากหลายเพียงพอแล้ว การเพิ่มต้นไม้มีเพียงเพิ่มต้นทุนการคำนวณโดยไม่ช่วยให้ความแม่นยำดีขึ้น"
+  },
+  {
+    "id": "ensemble-post-3",
+    "stage": "post",
+    "question": "Gradient boosting จะฝึก tree ใหม่แต่ละต้นให้ทำนายค่าอะไร",
+    "options": [
+      "ค่าทำนายของ tree ก่อนหน้าในลำดับ",
+      "ค่า target เดิม โดยฝึกใหม่บน sample ที่สุ่มใหม่",
+      "Subset สุ่มของ feature ในแต่ละระดับของการแบ่ง",
+      "Residual ของการทำนายปัจจุบันของ ensemble"
+    ],
+    "correct": 3,
+    "explanation": "ใน gradient boosting แต่ละ tree ใหม่จะถูกฝึกให้ทำนาย residual (negative gradient ของ loss) ของการทำนายปัจจุบันของ ensemble ซึ่งช่วยลดข้อผิดพลาดที่เหลืออยู่ไปทีละขั้นตามลำดับ"
+  }
+]

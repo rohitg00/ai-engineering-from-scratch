@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/29-end-to-end-coding-task-demo",
+  "title": "การเอเจนต์เขียนโค้ดแบบ end-to-end บน harness",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ก่อนอ่านบทเรียน: ทำไมเดโม end-to-end ถึงแทนที่ LLM ด้วย deterministic policy?",
+      "options": [
+        "Deterministic policy ให้ผลดีกว่า LLM ในงานเขียนโค้ดเสมอ",
+        "บทเรียนนี้ไม่มีงบพอสำหรับต้นทุน inference ของการรันยาว ๆ",
+        "LLM ช้าเกินไปที่จะรันในเทสต์บนซีพียูแล็ปท็อปทั่วไป",
+        "สิ่งที่ถูกทดสอบคือ harness ส่วน policy เป็นจุดต่อที่สลับเปลี่ยนได้"
+      ],
+      "correct": 3,
+      "explanation": "สัญญาของ harness ไม่สนใจว่า policy จะเป็น LLM หรือ state machine การตัด LLM ออกจะตัดเครือข่ายและความแปรผันออกไป ทำให้บทเรียนกลายเป็นเทสต์การผสานรวมที่ทำซ้ำได้"
+    },
+    {
+      "stage": "check",
+      "question": "State machine ของเอเจนต์มีห้าสถานะ ในการรันปกติมันทำงานตามลำดับใด?",
+      "options": [
+        "RUN_TESTS -> SURVEY -> INSPECT -> FIX -> VERIFY",
+        "SURVEY -> RUN_TESTS -> INSPECT -> FIX -> VERIFY",
+        "SURVEY -> FIX -> VERIFY -> RUN_TESTS -> INSPECT",
+        "SURVEY -> INSPECT -> FIX -> RUN_TESTS -> VERIFY"
+      ],
+      "correct": 1,
+      "explanation": "เอเจนต์สำรวจโปรเจกต์ รันเทสต์ ตรวจสอบเทสต์ที่ล้มเหลว แก้บั๊ก แล้วตรวจสอบซ้ำ RUN_TESTS มาก่อน INSPECT เพราะความล้มเหลวของเทสต์คือสัญญาณที่ policy ใช้อ่าน"
+    },
+    {
+      "stage": "check",
+      "question": "บั๊กในฟิกซ์เจอร์ที่แนบมาคือ off-by-one ใน src/fizz.py คือ range(1, n) แทนที่จะเป็น range(1, n + 1) policy ตัดสินใจใช้การแก้ไขที่ไหน?",
+      "options": [
+        "ภายในสถานะ SURVEY โดยอ่านบล็อกคอมเมนต์ส่วนหัวของไฟล์",
+        "นอก state machine ใน gate chain ก่อนการ dispatch แต่ละครั้ง",
+        "ภายในสถานะ VERIFY หลังจากการรันซ้ำผ่านการตรวจ assertion",
+        "ภายในสถานะ INSPECT เมื่อความล้มเหลวระบุผลลัพธ์ที่คาดไว้"
+      ],
+      "correct": 3,
+      "explanation": "INSPECT คือจุดที่ policy อ่านเทสต์ที่ล้มเหลวและเรียนรู้รูปแบบผลลัพธ์ที่คาดไว้ การแก้ไขถูกระบุตรงนั้นและเขียนในสถานะ FIX ถัดไป"
+    },
+    {
+      "stage": "check",
+      "question": "ทุกการเรียกใช้ tool ผ่านห้องโซ่ของคอมโพเนนต์ตามลำดับใด?",
+      "options": [
+        "ObservationLedger -> GateChain -> Sandbox -> SpanBuilder",
+        "SpanBuilder -> GateChain -> Sandbox -> ObservationLedger",
+        "GateChain -> SpanBuilder -> Sandbox -> ObservationLedger",
+        "Sandbox -> GateChain -> SpanBuilder -> ObservationLedger"
+      ],
+      "correct": 2,
+      "explanation": "Gate มาก่อนเพื่ออนุญาตหรือปฏิเสธ span มาถัดไป (เพื่อให้การปฏิเสธถูกบันทึกด้วย) sandbox มาที่สาม (ทำงานเฉพาะเมื่อได้รับอนุญาต) และ ledger มาสุดท้าย (บันทึกเฉพาะเมื่อสำเร็จ) โค้ดของบทเรียนเชื่อมต่อไว้ตามลำดับนี้"
+    },
+    {
+      "stage": "post",
+      "question": "คุณแทนที่ deterministic policy ด้วย LLM จริง คอมโพเนนต์ใดของ harness ที่ต้องเปลี่ยน?",
+      "options": [
+        "Sandbox ต้องถูกเสริมความแข็งแกร่งด้วย seccomp",
+        "รูปแบบ exposition ของ Prometheus กลายเป็นไม่เข้ากัน",
+        "Gate chain ต้องถูกเขียนใหม่เพื่อจัดการกับความสุ่มของ LLM",
+        "ไม่มีอะไรใน harness เปลี่ยน มีเพียง policy เท่านั้นที่สลับได้"
+      ],
+      "correct": 3,
+      "explanation": "ใจความของบทเรียน: harness ไม่ขึ้นกับ policy จุดต่อคือ interface next_action / observe LLM เสียบเข้าตรงนั้นได้โดยไม่ต้องแตะ gate, sandbox, ledger หรือ spans"
+    },
+    {
+      "stage": "post",
+      "question": "เดโมยืนยันว่าเอเจนต์แก้ฟิกซ์เจอร์ได้ในน้อยกว่า 12 ขั้นตอน deterministic policy ใช้ 5 ขั้นตอน เอเจนต์ที่ใช้ LLM จริงน่าจะทำอะไร และ harness จัดการอย่างไร?",
+      "options": [
+        "อาจใช้ขั้นตอนมากกว่า step_budget จำกัดลูปและบันทึก halted_reason",
+        "LLM ใช้ 5 ขั้นตอนเช่นกัน ดังนั้น harness ไม่เปลี่ยนและเดโมผ่าน",
+        "harness ขยาย budget โดยอัตโนมัติจนกว่า LLM จะแก้งานได้",
+        "LLM ไม่สามารถรันภายใน harness นี้ได้โดยไม่มี policy adapter แบบกำหนดเอง"
+      ],
+      "correct": 0,
+      "explanation": "step budget คือเกณฑ์การหยุดที่ชัดเจนและกำหนดแน่นอน เอเจนต์ที่หลงทางจะถูกจำกัด และรายงานจะบอกชัดเจนว่าเพราะเหตุใด"
+    }
+  ]
+}

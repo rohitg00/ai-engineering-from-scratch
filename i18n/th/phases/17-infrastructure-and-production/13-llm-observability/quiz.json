@@ -1,0 +1,78 @@
+{
+  "lesson": "13-llm-observability",
+  "title": "การเลือก Stack สำหรับ LLM Observability",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "บทเรียนแบ่งตลาด LLM observability ปี 2026 อย่างไร",
+      "options": [
+        "แพลตฟอร์มพัฒนาที่รวม evals, prompts และ sessions เข้าด้วยกัน เทียบกับเครื่องมือ gateway/telemetry",
+        "เครื่องมือที่ Python-first และรองรับ notebook อย่างลึก เทียบกับเครื่องมือเว็บที่ TypeScript-first",
+        "เครื่องมือ SaaS ที่โฮสต์โดย vendor เทียบกับเครื่องมือ open source ที่โฮสต์เอง และพึ่งชุมชนสนับสนุน",
+        "การติดตั้งแบบ on-prem ภายใน VPC ของคุณ เทียบกับ SaaS แบบ multi-tenant cloud ที่จัดการให้ทั้งหมด"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนระบุเครื่องมือใดว่ามีแกนหลักเป็น MIT license มีจุดแข็งด้านการ self-host และมี cloud tier ฟรี 50K events/เดือน",
+      "options": [
+        "Phoenix",
+        "Arize AX",
+        "LangSmith",
+        "Langfuse"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ข้ออ้างหลักด้านขนาดของ Arize AX เมื่อเทียบกับ observability stack แบบ monolithic อย่าง Datadog คืออะไร",
+      "options": [
+        "ฟรีเมื่อมีน้อยกว่า 1M events ต่อวัน",
+        "ถูกกว่าราว 100 เท่าเมื่อขยายขนาด ผ่านการรวมแบบ zero-copy กับ Iceberg/Parquet",
+        "แพงกว่าในทุกระดับปริมาณ เพราะเก็บ trace แต่ละรายการไว้สองรูปแบบ",
+        "ถูกกว่า 10%"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนเรียกการ instrument ระดับใดว่าเป็นชั้นที่ผิดสำหรับ portability",
+      "options": [
+        "Instrument ที่ระดับ HTTP/OpenAI SDK ซึ่งซ่อนจำนวน token ไว้",
+        "Sampling ที่ 5% สำหรับคำขอที่สำเร็จ",
+        "ใช้ OpenTelemetry GenAI semantic conventions ซึ่งผูก traces ไว้กับ vendor รายเดียว",
+        "Instrument ภายใน agent framework ของคุณ ซึ่งผูกคุณเข้ากับ framework นั้น"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนระบุ OpenTelemetry conventions ใดว่าเป็นชั้น interop ปี 2026 ระหว่างเครื่องมือ observability",
+      "options": [
+        "GenAI semantic conventions (gen_ai.system, gen_ai.request.model, gen_ai.usage.input_tokens)",
+        "OTel HTTP semantic conventions (http.request.method, http.route, http.response.status_code)",
+        "OTel messaging semantic conventions (messaging.system, messaging.operation.name, messaging.destination.name)",
+        "OTel database semantic conventions (db.system.name, db.operation.name, db.collection.name)"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนให้เหตุผลอย่างไรว่าการเก็บ full trace ไว้ทั้งหมดไม่ scale เมื่อเกิน 1M requests ต่อวัน",
+      "options": [
+        "Vendor จะบล็อกการเก็บ full trace เมื่อบัญชีมีมากกว่า 1M requests ต่อวัน",
+        "Phoenix รองรับได้เพียง 1M traces ต่อ project แล้วปฏิเสธ span ใหม่ทุกตัว",
+        "ค่าเก็บข้อมูล (storage) แพงกว่าค่า LLM calls ทำให้ทีมต้อง sample คำขอที่สำเร็จ",
+        "OpenTelemetry จำกัดปริมาณ trace ไว้ที่ 1M spans ต่อวันใน exporter เริ่มต้น"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

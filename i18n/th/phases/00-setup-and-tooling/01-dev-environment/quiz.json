@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมโปรเจกต์ AI ถึงต้องมี virtual environment แยกต่างหาก",
+      "options": [
+        "Python ต้องใช้ virtual environment จึงจะ import แพ็กเกจได้",
+        "เพื่อแยก dependency ไม่ให้โปรเจกต์ต่างกันชนกัน",
+        "Virtual environment ทำให้โค้ดทำงานเร็วขึ้น",
+        "Virtual environment ให้สิทธิ์เข้าถึง GPU"
+      ],
+      "correct": 1,
+      "explanation": "Virtual environment แยกเวอร์ชันของแพ็กเกจในแต่ละโปรเจกต์ หากไม่มีมัน การอัปเกรด PyTorch ในโปรเจกต์หนึ่งอาจทำให้อีกโปรเจกต์ที่ต้องพึ่งพาเวอร์ชันเก่าใช้งานไม่ได้"
+    },
+    {
+      "stage": "pre",
+      "question": "CUDA ให้อะไรกับงาน AI",
+      "options": [
+        "เว็บเฟรมเวิร์กสำหรับนำโมเดลไปให้บริการผ่าน API",
+        "ตัวจัดการแพ็กเกจของ Python ที่ใช้ติดตั้งไลบรารี ML",
+        "แพลตฟอร์มสำหรับการคำนวณเมทริกซ์แบบขนานบน GPU ของ NVIDIA",
+        "container runtime สำหรับแพ็กเกจโมเดลเพื่อให้บริการ"
+      ],
+      "correct": 2,
+      "explanation": "CUDA คือแพลตฟอร์มการประมวลผลแบบขนานของ NVIDIA ที่ช่วยให้รันการดำเนินการเมทริกซ์พร้อมกันบนแกน GPU นับพันแกน PyTorch และ TensorFlow ใช้ CUDA อยู่เบื้องหลัง"
+    },
+    {
+      "stage": "post",
+      "question": "ใน stack สภาพแวดล้อมสี่ชั้น ชั้นใดต้องติดตั้งก่อน",
+      "options": [
+        "Language Runtimes (Python, Node.js)",
+        "System Foundation (OS, shell, GPU drivers)",
+        "Package Managers (pip, npm, cargo)",
+        "AI/ML Libraries (PyTorch, JAX)"
+      ],
+      "correct": 1,
+      "explanation": "การติดตั้งต้องทำจากล่างขึ้นบน: เริ่มจาก system foundation (OS, ไดรเวอร์) แล้วตามด้วย package manager จากนั้นเป็น language runtime และสุดท้ายคือไลบรารี AI แต่ละชั้นขึ้นอยู่กับชั้นที่อยู่ด้านล่าง"
+    },
+    {
+      "stage": "post",
+      "question": "uv ใน Python AI project ใช้ทำอะไร",
+      "options": [
+        "เครื่องมือมอนิเตอร์ GPU ที่แสดงการใช้หน่วยความจำของแต่ละโปรเซส",
+        "ตัวติดตั้งและตัวแก้ dependency ของ Python ที่รวดเร็ว",
+        "ไลบรารีสำหรับแสดงภาพกราฟของ neural network",
+        "คอมไพเลอร์ CUDA สำหรับสร้าง GPU kernel แบบกำหนดเอง"
+      ],
+      "correct": 1,
+      "explanation": "uv คือตัวติดตั้งแพ็กเกจ Python ที่รวดเร็ว เขียนด้วย Rust ใช้แทน pip ได้ โดยการ resolve และติดตั้ง dependency เร็วกว่ามาก มักเร็วกว่าประมาณ 10-100 เท่า"
+    },
+    {
+      "stage": "post",
+      "question": "จะตรวจสอบได้อย่างไรว่า PyTorch เข้าถึง GPU ของคุณได้",
+      "options": [
+        "python -c 'import gpu'",
+        "import torch; print(torch.cuda.is_available())",
+        "import torch; print(torch.__version__)",
+        "nvidia-smi --query-gpu=name --format=csv"
+      ],
+      "correct": 1,
+      "explanation": "torch.cuda.is_available() คืนค่า True เมื่อ PyTorch เข้าถึง CUDA GPU ได้ บน Apple Silicon ให้ใช้ torch.backends.mps.is_available() สำหรับ Metal Performance Shaders แทน"
+    }
+  ]
+}

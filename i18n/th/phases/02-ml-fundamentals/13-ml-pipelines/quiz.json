@@ -1,0 +1,67 @@
+[
+  {
+    "id": "pipeline-pre-1",
+    "stage": "pre",
+    "question": "ข้อมูลรั่วไหล (data leakage) ในบริบทของ ML pipeline คืออะไร",
+    "options": [
+      "ฟีเจอร์ถูกตัดทิ้งโดยไม่แจ้งเตือนระหว่างขั้นตอน categorical encoding",
+      "โมเดลประมวลผลข้อมูลขาเข้าช้าเกินไปเมื่อใช้งานจริงบน production",
+      "ข้อมูลจาก test set หรือข้อมูลในอนาคตรั่วไหลเข้าไปในการ train",
+      "แถวข้อมูลถูกลบโดยไม่ตั้งใจระหว่างขั้นตอน preprocessing"
+    ],
+    "correct": 2,
+    "explanation": "ข้อมูลรั่วไหลเกิดขึ้นเมื่อมีการใช้ข้อมูลที่ไม่สามารถใช้ได้ ณ เวลาทำนาย ระหว่างการ train ตัวอย่างเช่น การคำนวณ mean/std ของ scaler จากข้อมูลทั้งชุด รวมถึง test data"
+  },
+  {
+    "id": "pipeline-pre-2",
+    "stage": "pre",
+    "question": "ทำไมการ fit scaler กับข้อมูลทั้งชุดก่อนแบ่ง train/test ถึงถือว่าเป็นการรั่วไหล",
+    "options": [
+      "mean และ std ของ scaler มีข้อมูลจาก test data รวมอยู่ ทำให้การ train เห็นข้อมูล test ทางอ้อม",
+      "การ scale เปลี่ยนการกระจายของข้อมูล ทำให้ train กับ test ไม่ตรงกันอีกต่อไป",
+      "ควร scale เฉพาะ test set เพื่อให้ training data ยังคงเป็นค่าดิบ",
+      "การ fit scaler กับข้อมูลทั้งชุดใช้เวลานานเกินไปเมื่อชุดข้อมูลมีขนาดใหญ่"
+    ],
+    "correct": 0,
+    "explanation": "เมื่อ fit scaler กับข้อมูลทั้งหมด mean และ standard deviation จะมีข้อมูลจากตัวอย่าง test ฝังอยู่ จากนั้นฟีเจอร์ของ training จะถูกปรับด้วยสถิติจาก test ทำให้ข้อมูลในอนาคตรั่วไหลเข้าไปใน training"
+  },
+  {
+    "id": "pipeline-post-1",
+    "stage": "post",
+    "question": "ใน sklearn ความแตกต่างระหว่างการเรียก fit_transform และ transform กับ pipeline step คืออะไร",
+    "options": [
+      "เหมือนกันทุกประการ: ทั้งสองจะ refit พารามิเตอร์จากข้อมูลที่ส่งเข้ามาแล้วค่อย transform",
+      "fit_transform เรียนรู้พารามิเตอร์และนำไปใช้ ส่วน transform ใช้พารามิเตอร์ที่เรียนรู้ไว้แล้ว",
+      "transform ใช้กับข้อมูล training ส่วน fit_transform ใช้กับข้อมูล test และ input ใหม่",
+      "fit_transform ช้ากว่าแต่แม่นยำกว่า เพราะวนซ้ำจนกว่าจะลู่เข้า"
+    ],
+    "correct": 1,
+    "explanation": "fit_transform คำนวณสถิติ (เช่น mean, std) จากข้อมูล และแปลงข้อมูลไปพร้อมกัน ส่วน transform ใช้สถิติที่เรียนรู้ไว้แล้วโดยไม่คำนวณใหม่ กับข้อมูล test ต้องใช้ transform เพื่อหลีกเลี่ยงการรั่วไหล"
+  },
+  {
+    "id": "pipeline-post-2",
+    "stage": "post",
+    "question": "ทำไมชุดข้อมูลในโลกจริงจึงจำเป็นต้องใช้ ColumnTransformer",
+    "options": [
+      "ทำให้แต่ละ pipeline step ทำงานขนานกันบนหลาย CPU core",
+      "แปลงทุกคอลัมน์ให้เป็นชนิดข้อมูลเดียวกันก่อนนำไปสร้างโมเดล",
+      "ใช้การประมวลผลที่ต่างกันกับคอลัมน์ตัวเลขและคอลัมน์ categorical",
+      "ลบคอลัมน์ที่มี missing value ออก และเติมค่าศูนย์ให้คอลัมน์ที่เหลือ"
+    ],
+    "correct": 2,
+    "explanation": "ข้อมูลในโลกจริงมีชนิดข้อมูลปนกัน คอลัมน์ตัวเลขต้อง scale ส่วนคอลัมน์ categorical ต้อง encode ColumnTransformer จะส่งแต่ละกลุ่มคอลัมน์ไปยัง transformer ที่เหมาะสมภายใน pipeline เดียว"
+  },
+  {
+    "id": "pipeline-post-3",
+    "stage": "post",
+    "question": "โมเดลบน production ได้รับค่า categorical ที่ไม่เคยเห็นตอน train ('new_category') pipeline ควรจัดการอย่างไร",
+    "options": [
+      "แปลงหมวดหมู่ที่ไม่รู้จักเป็นเลขศูนย์และทำงานต่อไปโดยไม่แจ้งเตือน",
+      "จัดการหมวดหมู่ที่ไม่รู้จักอย่างเหมาะสม เช่น ใช้กลุ่ม 'unknown'",
+      "ข้ามแถวนั้นทั้งแถวและส่งข้อผิดพลาดกลับสำหรับ request นั้น",
+      "train โมเดลใหม่ทั้งหมดทุกครั้งที่มีค่าใหม่ปรากฏขึ้น"
+    ],
+    "correct": 1,
+    "explanation": "pipeline ที่ทนทานควรคาดการณ์ค่าที่ไม่เคยเห็นใน production ได้ วิธีแก้ เช่น กลุ่ม 'unknown' สำหรับ one-hot encoding หรือใช้ค่าเฉลี่ยรวมเป็นค่าเริ่มต้นสำหรับ target encoding"
+  }
+]

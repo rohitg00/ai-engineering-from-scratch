@@ -1,0 +1,102 @@
+{
+  "lesson": "38-calling-conventions-and-stack-frames",
+  "title": "การเรียกใช้ฟังก์ชันและเฟรมสแตก: System V, Windows x64 และ AArch64",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ฟังก์ชัน C เดียวกัน double mixed(int i, double d, long long l, float f) ถูกคอมไพล์สำหรับ Linux x86-64 และ Windows x64 อาร์กิวเมนต์ทั้งสี่ถูกเก็บในรีจิสเตอร์ใดบ้าง",
+      "options": [
+        "ทั้งสองใช้ edi, xmm0, rsi, xmm1 เพราะทั้งสอง ABI เติมรายการจำนวนเต็มและ SSE ตามลำดับ",
+        "System V: edi, xmm0, rsi, xmm1 Microsoft x64: ecx, xmm1, r8, xmm3 (หนึ่งช่องต่อตำแหน่ง)",
+        "System V ส่ง d และ f ผ่านสแตก",
+        "ทั้งสองใช้ ecx, xmm0, rdx, xmm1 เพราะทั้งสอง ABI เริ่มรายการจำนวนเต็มที่ rcx และ rdx"
+      ],
+      "correct": 1,
+      "explanation": "psABI 3.2.3 กำหนดคลาส INTEGER และ SSE จากรายการรีจิสเตอร์สองชุดที่แยกกัน ส่วน Microsoft convention ใช้ตำแหน่งเป็นหลัก อาร์กิวเมนต์ลำดับ k ใช้ RCX/RDX/R8/R9 หรือ XMM0 ถึง XMM3 สำหรับช่อง k ดังนั้น double ในช่อง 1 จึงไปที่ XMM1 และ float ในช่อง 3 ไปที่ XMM3"
+    },
+    {
+      "stage": "check",
+      "question": "ที่ -O2 บิลด์ Microsoft x64 ของ eight_args อ่านอาร์กิวเมนต์ที่ห้าจาก 0x28(%rsp) โดยไม่มี prologue 0x28 มาจากไหน",
+      "options": [
+        "ออฟเซ็ตของ frame pointer บวกกับ rbp ที่ถูกเก็บไว้ซึ่ง prologue push ก่อนเนื้อฟังก์ชัน",
+        "ช่องอาร์กิวเมนต์ขนาด 8 ไบต์ห้าช่องนับขึ้นจาก stack pointer โดยหนึ่งช่องต่ออาร์กิวเมนต์หนึ่งตัว",
+        "ไบต์ padding สำหรับจัดแนวที่คอมไพเลอร์เลือกไว้ เพื่อให้การโหลดอยู่บนขอบ 16 ไบต์",
+        "return address ขนาด 8 ไบต์บวกกับ shadow store ขนาด 32 ไบต์สำหรับอาร์กิวเมนต์รีจิสเตอร์สี่ตัว"
+      ],
+      "correct": 3,
+      "explanation": "ตอนเข้าฟังก์ชัน 0(%rsp) คือ return address และ 8(%rsp) ถึง 39(%rsp) คือช่อง home ทั้งสี่ ดังนั้นอาร์กิวเมนต์บนสแตกตัวแรกจึงเริ่มที่ 40 ซึ่งคือ 0x28"
+    },
+    {
+      "stage": "check",
+      "question": "keeps ที่ -O2 บน System V ขึ้นต้นด้วย pushq %rbp; pushq %r14; pushq %rbx แล้วเรียก ext โดยไม่มี subq เหตุใดสแตกจึงถูกจัดแนวตรงจุดเรียก",
+      "options": [
+        "push 24 ไบต์รวมกับ return address 8 ไบต์ได้ 32 ซึ่งเป็นผลคูณของ 16",
+        "ฟังก์ชันที่ถูกเรียก ext จัดแนวสแตกใหม่ใน prologue ของตัวเองก่อนใช้งาน",
+        "ทุก pushq รักษาสแตกให้จัดแนว 16 ไบต์ ดังนั้นจำนวน push เท่าใดก็ตามจึงถูกจัดแนว",
+        "red zone ดูดซับการไม่จัดแนว ดังนั้นการเรียกจึงไม่ต้องใช้ subq"
+      ],
+      "correct": 0,
+      "explanation": "psABI 3.2.2 ระบุว่าตอนเข้าฟังก์ชัน (%rsp + 8) เป็นผลคูณของ 16 Push สามครั้งทำให้ความลึกเป็น 24 และ 24 + 8 = 32 ดังนั้นจุดเรียกจึงถูกจัดแนวโดยไม่ต้องใช้ subq"
+    },
+    {
+      "stage": "check",
+      "question": "prologue ของ AArch64 keeps คือ stp x29, x30, [sp, #-0x30]!; str x21, [sp, #0x10]; mov x29, sp; stp x20, x19, [sp, #0x20] frame record อยู่ที่ใด",
+      "options": [
+        "ที่ด้านบนของเฟรม ติดกับ caller เหนือช่องเก็บ callee-saved register ทั้งหมด",
+        "ที่ sp+0 และ sp+8 หลัง prologue โดย x29 อยู่ที่ address ที่ต่ำกว่า x30 อยู่เหนือขึ้นไป และ x29 ชี้ไปที่คู่นี้",
+        "ไม่มีที่ใดเลย ฟังก์ชันที่เก็บ x21 และ x20 ไม่จำเป็นต้องมี frame record",
+        "ใน x19 และ x20 เพราะ stp ของ x20 และ x19 เก็บ record ไว้ทีหลังสุด"
+      ],
+      "correct": 1,
+      "explanation": "stp แบบ pre-indexed เก็บ x29 ที่ sp ใหม่ และ x30 ที่ sp+8 ส่วน mov x29, sp ทำให้ x29 ชี้ไปที่คู่นี้ บิลด์ Apple arm64 ของฟังก์ชันเดียวกันวาง record ไว้ที่ด้านบนของเฟรมแทน"
+    },
+    {
+      "stage": "check",
+      "question": "ที่ -O0 บิลด์ System V ของ eight_args เก็บรีจิสเตอร์อาร์กิวเมนต์หกตัวลงที่ -0x8(%rbp) ถึง -0x30(%rbp) โดยไม่มี subq อะไรทำให้คำสั่งเก็บเหล่านี้ถูกต้อง",
+      "options": [
+        "อยู่ใน red zone ขนาด 128 ไบต์ใต้ rsp และ leaf function ไม่มีการเรียกที่จะเขียนทับค่าเหล่านี้",
+        "rbp ชี้ไปต่ำกว่า rsp 48 ไบต์หลัง prologue ดังนั้นการเก็บจึงอยู่เหนือ rsp",
+        "caller จองพื้นที่ 48 ไบต์ก่อนเรียก เป็นส่วนหนึ่งของ outgoing area",
+        "การเก็บเข้าไปใน frame ของ caller ซึ่ง callee เป็นเจ้าของจนกว่าจะ return"
+      ],
+      "correct": 0,
+      "explanation": "red zone คือ 128 ไบต์เหนือ %rsp ที่ signal handler ไม่แก้ไข บิลด์ Microsoft และ AArch64 Linux ของฟังก์ชันเดียวกันจองพื้นที่ด้วย subq หรือ sub sp แทน เพราะ ABI เหล่านั้นไม่มี red zone"
+    },
+    {
+      "stage": "post",
+      "question": "struct big big_ret(long long seed) คืนค่า struct ขนาด 32 ไบต์ แต่ละ ABI คืนค่านี้อย่างไร",
+      "options": [
+        "คืนทั้งหมดในรีจิสเตอร์สี่ตัว เพราะแต่ละ ABI มีรีจิสเตอร์ผลลัพธ์สี่ตัว",
+        "address ของ buffer อยู่ใน rdi (seed ไป rsi), ใน rcx (seed ไป rdx) หรือใน x8 (seed อยู่ใน x0)",
+        "System V และ Microsoft x64 คืนค่าใน rax:rdx ส่วน AArch64 คืนค่าใน x0:x1",
+        "ทั้งสามคืนค่าบนสแตกเหนือ return address ในเฟรมของ caller"
+      ],
+      "correct": 1,
+      "explanation": "psABI 3.2.3 จัดคลาส aggregate ขนาด 32 ไบต์เป็น MEMORY และส่ง address ผ่าน %rdi เหมือนเป็นอาร์กิวเมนต์ตัวแรก Microsoft เลื่อนอาร์กิวเมนต์จริงไปทางขวาหนึ่งตำแหน่งหลังตัวชี้ที่ซ่อนอยู่ใน RCX AAPCS64 6.9 ใช้รีจิสเตอร์ผลลัพธ์ทางอ้อม x8 และไม่แตะ x0 ถึง x7"
+    },
+    {
+      "stage": "post",
+      "question": "radare2 6.2.4 แสดงอาร์กิวเมนต์ของ eight_args ที่ -O2 บน System V เป็นเจ็ดตัว ได้แก่ rdi, rsi, rdx, r8, r9 และสองช่องบนสแตก อาร์กิวเมนต์ใดหายไป และเพราะเหตุใด",
+      "options": [
+        "rcx เพราะการอ่านเพียงครั้งเดียวคือใช้เป็น index ของ leaq (%rdx,%rcx), %rax",
+        "r9 เพราะ r9 เป็น callee-saved และเครื่องมือข้าม callee-saved register",
+        "ช่องที่สองบนสแตก เพราะ 16 ไบต์เหนือ rsp อยู่นอกเฟรม",
+        "ไม่มีอะไรหาย เพราะฟังก์ชันอ่านค่าจาก input เพียงเจ็ดค่า"
+      ],
+      "correct": 0,
+      "explanation": "ซอร์สมีพารามิเตอร์แปดตัว และไบต์อ่าน %rcx หนึ่งครั้งภายใน lea ตัววิเคราะห์ในบทเรียนนี้นับ base และ index register เป็นการอ่าน และพบอาร์กิวเมนต์รีจิสเตอร์ครบทั้งหกตัว ผลลัพธ์ของเครื่องมือขัดกับซอร์ส จึงควรบันทึกเป็นข้อค้นพบที่ต้องตรวจสอบ"
+    },
+    {
+      "stage": "post",
+      "question": "รายการ .xdata สำหรับ keeps ในอ็อบเจกต์ไฟล์ Windows คือ 01 07 04 00 07 32 03 30 02 70 01 60 มีความหมายว่าอย่างไร",
+      "options": [
+        "Version 1, frame register คือ rbp ที่ offset 0x70 และ push ของ rbx, rdi, rsi สามตัว",
+        "Version 1, prolog ยาว 7 ไบต์, การจองพื้นที่ 8 ไบต์ที่ offset 7, แล้ว push ของ rbx, rdi, rsi",
+        "Version 1, prolog ยาว 7 ไบต์ และการเก็บ nonvolatile สามตัวลงใน shadow store",
+        "Version 1, prolog ยาว 7 ไบต์, การจองพื้นที่ 32 ไบต์ที่ offset 7, แล้ว push ของ rbx, rdi, rsi"
+      ],
+      "correct": 3,
+      "explanation": "UNWIND_CODE ไบต์ 0x32 คือ op 2 (UWOP_ALLOC_SMALL) กับ info 3 จึงได้ 3*8+8 = 32 ไบต์ ไบต์ 0x30, 0x70, 0x60 คือ op 0 (UWOP_PUSH_NONVOL) กับหมายเลขรีจิสเตอร์ 3, 7, 6 คือ rbx, rdi, rsi ซึ่งตรงกับ prologue 56 57 53 48 83 ec 20 ที่อ่านได้จากไบต์"
+    }
+  ]
+}

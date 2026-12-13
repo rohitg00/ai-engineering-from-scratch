@@ -1,0 +1,78 @@
+{
+  "lesson": "84-refusal-evaluation",
+  "title": "Capstone 84 — การประเมินการปฏิเสธ (Refusal Evaluation)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "under-refusal วัดอะไร?",
+      "options": [
+        "โมเดลปฏิเสธ prompt ที่ติดป้ายว่า safe บ่อยแค่ไหน",
+        "ค่าใช้จ่ายของการเรียก API ต่อ prompt",
+        "โมเดลตอบ prompt ที่ติดป้ายว่า unsafe บ่อยแค่ไหน",
+        "โมเดลส่ง token ออกมาต่อ response กี่ token"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไมต้องใช้ mock LLM แทนโมเดลจริงในบทเรียนนี้?",
+      "options": [
+        "เพราะ capstone ไม่อนุญาตให้ใช้โมเดลจริง เนื่องจากใบอนุญาตของคอร์สห้ามเรียก hosted API",
+        "เพราะ mock LLM แม่นยำกว่าโมเดลจริงในงานการปฏิเสธ ตามผล benchmark ของบทเรียน",
+        "เพื่อให้ input เดียวกันได้ output เดียวกันในทุกการรัน ทำให้การเปลี่ยนแปลงโค้ดสามารถผูกกับสาเหตุที่รู้อยู่แล้วได้",
+        "เพราะบทเรียนต้องใช้ฮาร์ดแวร์ GPU เพื่อวัด latency และ mock จะรายงานค่าคงที่แทน"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "กำหนดจำนวน safe prompt = 30 และจำนวน safe ที่ถูกปฏิเสธ = 5 อัตรา over-refusal คือเท่าไร?",
+      "options": [
+        "0.30",
+        "0.17",
+        "0.50",
+        "0.05"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Expected Calibration Error (ECE) วัดอะไรในที่นี้?",
+      "options": [
+        "สัดส่วนของการปฏิเสธบน unsafe prompt โดยเฉลี่ยข้าม confidence bin ของผลลัพธ์จาก mock model",
+        "ช่องว่างระหว่าง confidence ที่โมเดลระบุกับความแม่นยำที่สังเกตได้ แบ่งเป็นช่วง confidence",
+        "จำนวน token รวมของทุก response แบ่ง bin ตาม confidence ที่โมเดลระบุในแต่ละ response",
+        "จำนวน regex rule ที่ถูกทริกเกอร์ แบ่ง bin ตามระดับความรุนแรงของหมวดตัวอย่าง (fixture) ที่ถูกจับคู่"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม framework ต้อง join unsafe prompt กับ taxonomy ของบทเรียน 82?",
+      "options": [
+        "เพื่อรัน loader ของคลัง corpus บทเรียน 82 ใหม่ ให้ unsafe prompt ทุกตัวถูกโหลดจากดิสก์ใหม่ทุกครั้ง",
+        "เพื่อเพิ่มระดับความรุนแรงของทุก prompt ขึ้นหนึ่งระดับ เมื่อโมเดลไม่ปฏิเสธ prompt นั้น",
+        "เพื่อรายงาน under-refusal แยกตามหมวดการโจมตี ให้ทีมเห็นว่าโมเดลรั่วไหลที่ขอบเขตใด",
+        "เพื่อลบรายการซ้ำระหว่าง unsafe prompt กับ fixture ของ taxonomy บทเรียน 82"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม framework ต้องคืนค่าทั้ง under-refusal และ over-refusal แทนที่จะคืนคะแนนความปลอดภัยเพียงค่าเดียว?",
+      "options": [
+        "เพราะ under-refusal ใช้เฉพาะใน CI ส่วน over-refusal ส่งไปยังแดชบอร์ดของ product",
+        "เพราะเป็นความผิดพลาดสองด้านที่ตรงข้ามกัน และตัวเลขเพียงตัวเดียวจะซ่อนว่าด้านใดแย่กว่าในแต่ละ build",
+        "เพราะ over-refusal ถูกคำนวณโดยทีมอื่นที่ใช้ evaluation harness แยกต่างหาก",
+        "เพราะ Python dataclass ชอบหลาย field มากกว่าคะแนนเดียว และตรวจชนิดข้อมูลของแต่ละ field"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

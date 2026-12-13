@@ -1,0 +1,62 @@
+[
+  {
+    "question": "โมเดลพารามิเตอร์ 7B ที่ใช้ FP16 ต้องใช้ VRAM เท่าไรสำหรับเก็บเฉพาะน้ำหนัก",
+    "options": [
+      "14 GB",
+      "28 GB",
+      "7 GB",
+      "56 GB"
+    ],
+    "correct": 0,
+    "explanation": "แต่ละพารามิเตอร์ใน FP16 ใช้ 2 ไบต์ 7 พันล้านพารามิเตอร์ × 2 ไบต์ = 14 GB เมื่อรวมสถานะของตัวปรับค่า Adam (2 ชุด) และ gradient หน่วยความจำรวมสำหรับการฝึกจะอยู่ราว 56 GB ก่อนนับ activation",
+    "stage": "pre"
+  },
+  {
+    "question": "การขนานแบบ (parallelism) สามประเภทที่ใช้ในการฝึกแบบกระจายคืออะไร",
+    "options": [
+      "Batch parallelism, sequence parallelism และ token parallelism",
+      "Host parallelism, device parallelism และ memory-bus parallelism",
+      "Forward parallelism, backward parallelism และ optimizer parallelism",
+      "Data parallelism, tensor parallelism และ pipeline parallelism"
+    ],
+    "correct": 3,
+    "explanation": "Data parallelism คัดลอกโมเดลไปไว้บนแต่ละ GPU และแบ่งข้อมูล Tensor parallelism แบ่งแต่ละเลเยอร์ข้ามหลาย GPU Pipeline parallelism แบ่งเลเยอร์ของโมเดลเป็นสเตจและกระจายไปยังหลาย GPU",
+    "stage": "pre"
+  },
+  {
+    "question": "FSDP (Fully Sharded Data Parallel) ทำอะไรที่ DDP มาตรฐานไม่ทำ",
+    "options": [
+      "แบ่ง (shard) parameter, gradient และสถานะของตัวปรับค่าไปยังหลาย GPU",
+      "ยกเลิกข้อจำกัดของ DDP ที่จำกัดจำนวน GPU ในโหนดเดียว",
+      "แทนที่ Adam ด้วยตัวปรับค่าที่เบากว่าและเก็บสถานะน้อยกว่า",
+      "ประมวลผลแต่ละ batch เร็วขึ้นด้วยการบีบอัด activation เป็น INT8"
+    ],
+    "correct": 0,
+    "explanation": "DDP มาตรฐานคัดลอกโมเดลทั้งชุดไปไว้บนทุก GPU ซึ่งสิ้นเปลืองหน่วยความจำ FSDP แบ่ง parameter ไปยัง GPU ต่างๆ ทำให้แต่ละตัวเก็บเพียงส่วนหนึ่ง parameter จะถูกรวบรวมเมื่อต้องใช้ในการคำนวณและปล่อยคืนหลังใช้งาน",
+    "stage": "post"
+  },
+  {
+    "question": "DeepSpeed ZeRO Stage 3 คืออะไร",
+    "options": [
+      "การกำหนดตารางอัตราการเรียนรู้ที่ลดลงเป็นสามขั้นระหว่างช่วง warmup",
+      "แบ่ง (partition) สถานะของตัวปรับค่า, gradient และ parameter ไปยัง GPU ต่างๆ",
+      "วิธี quantization ที่เก็บน้ำหนักเป็นจำนวนเต็มสามบิต",
+      "pipeline การประมวลผลข้อมูลล่วงหน้าที่ทำงานเป็นสามขั้นบน CPU"
+    ],
+    "correct": 1,
+    "explanation": "ZeRO Stage 1 แบ่งสถานะของตัวปรับค่า Stage 2 เพิ่มการแบ่ง gradient และ Stage 3 เพิ่มการแบ่ง parameter Stage 3 ประหยัดหน่วยความจำได้มากที่สุด ทำให้ฝึกโมเดลที่ใหญ่กว่าหน่วยความจำของ GPU หนึ่งตัวมากได้",
+    "stage": "post"
+  },
+  {
+    "question": "เหตุใดการซิงโครไนซ์ gradient จึงจำเป็นในการฝึกแบบ data parallel",
+    "options": [
+      "เพื่อเร่งการ forward pass ด้วยการแชร์ activation ระหว่าง GPU ทั้งหมด",
+      "เพราะ GPU แต่ละตัวเห็นข้อมูลต่างกัน การเฉลี่ย gradient ทำให้ replica ทุกตัวเหมือนกัน",
+      "เพื่อลดการใช้หน่วยความจำด้วยการเก็บสำเนา gradient เพียงชุดเดียวไว้ในดิสก์",
+      "เพื่อป้องกัน overfitting ด้วยการเฉลี่ย noise ในป้ายกำกับการฝึก"
+    ],
+    "correct": 1,
+    "explanation": "ใน data parallelism แต่ละ GPU ประมวลผล batch ที่ต่างกันและคำนวณ gradient ที่ต่างกัน AllReduce จะเฉลี่ย gradient เหล่านี้ข้าม GPU ทั้งหมด เพื่อให้ replica ทุกตัวใช้การอัปเดตเดียวกันและคงความตรงกัน",
+    "stage": "post"
+  }
+]

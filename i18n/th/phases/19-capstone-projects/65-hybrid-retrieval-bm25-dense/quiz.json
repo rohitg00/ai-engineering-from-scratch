@@ -1,0 +1,78 @@
+{
+  "lesson": "65-hybrid-retrieval-bm25-dense",
+  "title": "การค้นคืนแบบผสมด้วย BM25 และ Dense Embeddings",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม production RAG endpoint จึงต้องใช้ทั้ง lexical และ semantic retrieval พร้อมกัน?",
+      "options": [
+        "การค้นหาแบบ lexical เป็นข้อบังคับตามกฎหมายด้าน compliance ดังนั้นจึงเพิ่ม semantic retrieval ไว้ด้านบน",
+        "semantic retrieval แม่นยำกว่าเสมอ แต่ยังคงเก็บการค้นหาแบบ lexical ไว้เป็น fallback ที่มีต้นทุนต่ำ",
+        "ช่วยลดขนาด index ลงครึ่งหนึ่ง เพราะ lexical และ semantic index ใช้ posting list ร่วมกัน",
+        "ชุด query มีทั้ง query ที่เป็นตัวระบุตรงตัวอักษรและ query ที่ใช้การเรียบเรียงใหม่ โดยแต่ละประเภทจะมี modality หนึ่งที่ล้มเหลว"
+      ],
+      "correct": 3,
+      "explanation": "BM25 ได้เปรียบกับสัญลักษณ์ที่ตรงตัว ส่วน dense ได้เปรียบกับการเรียบเรียงใหม่ และ endpoint จริงจะได้รับ query ทั้งสองประเภทจากผู้ใช้กลุ่มเดียวกัน"
+    },
+    {
+      "stage": "pre",
+      "question": "พารามิเตอร์ b ของ BM25 ที่ค่าเริ่มต้น 0.75 คืออะไร?",
+      "options": [
+        "จำนวน field ในเอกสารที่ lexical index ให้คะแนนในแต่ละ query",
+        "เลขยกกำลังที่ใช้ตอน query กับ cosine similarity เพื่อทำให้คะแนน ranking ที่ fuse แล้วชัดเจนขึ้น",
+        "ตัวคูณของ IDF term ที่เพิ่มน้ำหนักคำที่หายากในเอกสารแต่ละฉบับที่ match",
+        "ตัวปรับ length normalization: เอกสารที่ยาวกว่าจะถูกลงโทษ แต่ไม่ได้ลดแบบเชิงเส้น"
+      ],
+      "correct": 3,
+      "explanation": "b ทำหน้าที่ประมาณค่าระหว่างการไม่ทำ length normalization (0) และการทำ normalization เต็มที่ (1); 0.75 คือค่าที่แนะนำในเอกสารที่เผยแพร่"
+    },
+    {
+      "stage": "check",
+      "question": "Reciprocal Rank Fusion คำนวณอะไรสำหรับแต่ละ candidate?",
+      "options": [
+        "ค่าเฉลี่ยของคะแนน BM25 และคะแนน dense หลัง min-max normalization",
+        "ผลรวมของ 1 / (k + rank) ในทุก ranked list ที่มี candidate นั้นอยู่",
+        "ผลคูณของ cosine similarity ข้ามทุก modality",
+        "ค่ามัธยฐานของ rank ข้ามทุก modality"
+      ],
+      "correct": 1,
+      "explanation": "RRF รวมผลสะสมของ 1 / (k + rank) จากแต่ละ ranked list; k = 60 คือค่าเริ่มต้นที่เผยแพร่"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมการ fusion แบบอิงอันดับจึงนิยมมากกว่าการ interpolate เชิงเส้นระหว่างคะแนน BM25 และ cosine?",
+      "options": [
+        "คะแนน cosine ไม่มีขอบเขต ขณะที่คะแนน BM25 อยู่ระหว่าง 0 ถึง 1 ดังนั้นการ interpolate จะให้น้ำหนักกับ cosine มากเกินไป",
+        "คะแนน BM25 ไม่มีขอบเขตและขึ้นกับ corpus ขณะที่ cosine อยู่ในช่วง -1 ถึง 1 จึงเทียบ scale กันไม่ได้",
+        "คะแนน BM25 จัดเรียงไม่ได้เมื่อเอกสารสองฉบับได้คะแนนเท่ากัน ดังนั้นการ interpolate เชิงเส้นจึงทำให้ลำดับเพี้ยน",
+        "การ interpolate เชิงเส้นต้องใช้การรองรับจาก GPU สำหรับการคูณเมทริกซ์บน score list ทั้งสอง"
+      ],
+      "correct": 1,
+      "explanation": "การ interpolate คะแนนจะเสียทุกครั้งที่ reindex เพราะการกระจายของคะแนนเปลี่ยนไป ส่วน rank สามารถเทียบข้าม modality ได้โดยโครงสร้าง"
+    },
+    {
+      "stage": "check",
+      "question": "เกิดอะไรขึ้นกับ RRF เมื่อตั้งค่าคงที่ k ให้น้อยมาก?",
+      "options": [
+        "การ fusion จะเทียบเท่ากับการรวมคะแนนเชิงเส้นบน rank ที่ผ่าน min-max normalization แล้ว",
+        "การมีส่วนร่วมของอันดับ 1 จะครอบงำการ fusion ส่วน rank ลึกแทบไม่มีผลเลย",
+        "คำที่อยู่นอก corpus จะได้คะแนนบวกจาก smoothing term ในตัวหาร",
+        "การ fusion จะละเลย modality ที่สองเมื่อ rank ของมันเกินเกณฑ์ที่ 10 เอกสาร"
+      ],
+      "correct": 1,
+      "explanation": "k ที่น้อยทำให้การมีส่วนร่วมของอันดับ 1 เข้มข้นขึ้น ส่วน k ที่มากทำให้เส้นโค้งการมีส่วนร่วมแบนลงและให้ candidate ที่อยู่ลึกมีสิทธิ์โหวต"
+    },
+    {
+      "stage": "post",
+      "question": "การให้น้ำหนัก field ผ่านการทำซ้ำของ token หลีกเลี่ยงปัญหาโหมดความล้มเหลวใดโดยเฉพาะ?",
+      "options": [
+        "การเพิ่มขั้นตอนการรวมคะแนนขั้นที่สองตอน query โดยที่คณิตศาสตร์ยังคงเหมือนเดิม",
+        "embedding ของคำที่อยู่นอก vocabulary เพราะคำที่ซ้ำกันทำให้คำหายากมี vector ที่รู้จัก",
+        "IDF ของ BM25 ยุบลงเป็นศูนย์",
+        "cosine similarity กลายเป็นค่าลบ เพราะ token ที่ซ้ำกันทำให้เครื่องหมายของ vector กลับด้าน"
+      ],
+      "correct": 0,
+      "explanation": "การทำซ้ำ token ตอน index ทำให้ term frequency เพิ่มขึ้น ซึ่งทำให้การคำนวณคะแนนของ BM25 ยังคงเป็นการหาผลรวมเพียงครั้งเดียว แทนที่จะต้องมี combinator แยกสำหรับคะแนนแต่ละ field"
+    }
+  ]
+}

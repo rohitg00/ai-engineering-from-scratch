@@ -1,0 +1,78 @@
+{
+  "lesson": "18-mcp-auth-production",
+  "title": "การยืนยันตัวตน MCP ในระบบจริง: การลงทะเบียนและโทเค็นที่ผูกกับ Issuer",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "MCP client พบว่า resource เดียวกันชี้ไปยัง authorization-server issuer ตัวใหม่ ควรจัดการ registration และ access token เดิมอย่างไร",
+      "options": [
+        "ใช้เฉพาะ access token เดิม หลังจากเปลี่ยน audience ในฝั่ง local",
+        "ลงทะเบียนใหม่กับ issuer ใหม่ และแยกเก็บ credential ตาม issuer",
+        "ใช้ซ้ำทั้งสองอย่าง เพราะ MCP resource URL ไม่เปลี่ยน",
+        "เก็บทั้งสองอย่างภายใต้ชื่อ tool แทน issuer"
+      ],
+      "correct": 1,
+      "explanation": "Client identifier และ registration credential เป็นของ authorization-server issuer ที่สร้างมัน เมื่อ issuer เปลี่ยน ต้องลงทะเบียนใหม่แบบอิสระ และ access token แต่ละตัวจะถูกแคชไว้ภายใต้ทั้ง issuer นั้นและ resource audience ของมัน"
+    },
+    {
+      "stage": "check",
+      "question": "MCP 2026-07-28 authorization profile ให้ความสำคัญกับวิธีลงทะเบียนแบบใด",
+      "options": [
+        "RFC 7591 Dynamic Client Registration ในทุก request",
+        "Client ID Metadata Document ที่เสิร์ฟจาก HTTPS URL ของ client",
+        "Protocol session ที่เก็บ client identifier แบบ global ตัวเดียว",
+        "Shared client secret ที่ฝังอยู่ในทุก desktop client"
+      ],
+      "correct": 1,
+      "explanation": "CIMD ให้ authorization server resolve client metadata จาก HTTPS client identifier ส่วน DCR ถูกเลิกใช้แล้ว และคงไว้เพื่อความเข้ากันได้เท่านั้น"
+    },
+    {
+      "stage": "check",
+      "question": "คำขอ DCR ที่เลิกใช้แล้วอธิบาย desktop client แบบ loopback metadata ใดที่จำเป็นที่สุดสำหรับการจัดประเภทให้ถูกต้อง",
+      "options": [
+        "Mcp-Session-Id",
+        "Wildcard redirect URI",
+        "application_type ที่ตั้งเป็น native",
+        "Bearer token ที่นำกลับมาใช้ซ้ำได้"
+      ],
+      "correct": 2,
+      "explanation": "แนวทางความเข้ากันได้ในปัจจุบันกำหนดให้ใช้ application type ที่ถูกต้อง โดย desktop client แบบ loopback คือ native ส่วน web client ใช้ HTTPS redirect URI"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด client ต้องตรวจค่า iss ตาม RFC 9207 ก่อนแลก authorization code",
+      "options": [
+        "เพื่อป้องกันไม่ให้ code ของ issuer ที่ซื่อสัตย์ถูกนำไปแลกที่ token endpoint ผิดตัว",
+        "เพื่อไม่ให้ต้อง refresh JWKS cache ทุกครั้งที่ issuer หมุนเวียน key",
+        "เพื่อใช้ issuer discovery metadata แทน PKCE ระหว่างการแลก code",
+        "เพื่อเลือก tool จาก server/discover ก่อนที่จะเรียก token"
+      ],
+      "correct": 0,
+      "explanation": "การตรวจ issuer ป้องกันการสับสน authorization server (mix-up attack) โดยเสริม PKCE ด้วยการยืนยันว่า response มาจาก issuer ที่บันทึกไว้ก่อน redirect"
+    },
+    {
+      "stage": "post",
+      "question": "MCP resource server ควรแคชการอนุญาต (authorization) สำหรับ stateless transport ปัจจุบันไว้ที่ใด",
+      "options": [
+        "ภายใต้ Mcp-Session-Id จนกว่า client จะส่ง DELETE หรือ token หมดอายุ",
+        "ภายในผลลัพธ์ของ server/discover และนำกลับมาใช้กับทุก call ถัดไปจาก client นั้น",
+        "ในสถานะการเชื่อมต่อ SSE จนกว่า stream จะเชื่อมต่อใหม่หรือ token หมดอายุ",
+        "ไม่แคชเป็นการตัดสินใจระดับ session เลย แต่ตรวจ bearer token ในทุก request"
+      ],
+      "correct": 3,
+      "explanation": "MCP 2026-07-28 ยกเลิก protocol session แล้ว แต่ละ request ข้ามขอบเขตการยืนยันตัวตนอย่างอิสระ ดังนั้นจึงต้องตรวจ identity, audience, วันหมดอายุ และ scope ทุกครั้ง"
+    },
+    {
+      "stage": "post",
+      "question": "หลักฐานการติดตั้งใดน่าเชื่อถือที่สุดก่อนที่จะไว้ใจ authorization server",
+      "options": [
+        "Metadata ที่ค้นพบจากเป้าหมาย ซึ่งตรวจกับ PKCE, issuer, การลงทะเบียน และการผูกกับ resource แล้ว",
+        "ตารางหมวดหมู่ของผู้ขายที่คัดลอกมาจากบทเรียนเก่า แล้วนำไปใช้กับทุกเซิร์ฟเวอร์ในตาราง",
+        "หน้าผลิตภัณฑ์ที่ระบุว่ารองรับ OAuth และลิงก์ไปยัง security overview ของผู้ขาย",
+        "การ login และ token response ที่สำเร็จ โดยไม่ได้ตรวจ audience claim ของ token"
+      ],
+      "correct": 0,
+      "explanation": "ความสามารถเปลี่ยนแปลงตามการติดตั้งและเวอร์ชัน เอกสาร discovery แบบ live คือสัญญาที่เป็นรูปธรรมที่ต้องตรวจ จากนั้นจึงยืนยัน issuer และ audience แบบ end-to-end"
+    }
+  ]
+}

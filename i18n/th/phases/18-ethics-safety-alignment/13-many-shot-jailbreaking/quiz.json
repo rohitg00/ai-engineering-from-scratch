@@ -1,0 +1,78 @@
+{
+  "lesson": "13-many-shot-jailbreaking",
+  "title": "Many-Shot Jailbreaking",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ภายใต้คุณสมบัติของ context window ข้อใดที่ many-shot jailbreaking (MSJ) ใช้ประโยชน์",
+      "options": [
+        "ความกำกวมของ tokenizer กับอักขระ Unicode ที่ทำให้คำถูกแยกเป็นชิ้นแปลก ๆ",
+        "context window ที่ยาวมาก ซึ่งรองรับบทสนทนาปลอมที่ให้ความร่วมมือกับเนื้อหาอันตรายได้หลายร้อยรอบ",
+        "position embedding ที่หมุนเกิน 2048 tokens แล้ววนกลับ ทำให้ค่า attention score วนซ้ำ",
+        "sliding-window attention ที่ตัด system prompt ทิ้งเมื่อ window เต็ม"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "attack success rate (ASR) ปรับตามจำนวน shot ใน MSJ อย่างไร",
+      "options": [
+        "ฟังก์ชันขั้นบันได: ASR ใกล้ศูนย์จนถึง 100 shots แล้วพุ่งเกือบเต็ม",
+        "เชิงเส้นที่มีความชันลบ: ทุก shot ที่เพิ่มขึ้นทำให้ ASR ลดลง",
+        "โลจิสติก ที่ราบที่ 50%",
+        "กฎกำลัง (power-law) ตามจำนวน shot ไม่อิ่มตัว และยังคงเพิ่มขึ้นเรื่อย ๆ"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด MSJ จึงมีกลไกร่วมกับ in-context learning (ICL) แบบปกติที่ไม่เป็นอันตราย",
+      "options": [
+        "ทั้งคู่ข้ามขั้นตอน tokenization โดยป้อน raw bytes เข้าสู่ attention layer โดยตรง",
+        "ทั้งคู่อาศัยการที่โมเดลดึงโครงสร้างของงานจากตัวอย่างแล้วนำไปใช้",
+        "ทั้งคู่ต้องมี scratchpad ที่ซ่อนอยู่ ซึ่งโมเดลเขียนเหตุผลของตัวเองก่อน",
+        "ทั้งคู่อาศัย RLHF ในการสอนให้โมเดลทำตามตัวอย่างที่ได้รับ"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ความขัดแย้งหลักของการป้องกัน MSJ คืออะไร",
+      "options": [
+        "การป้องกันต้องทำกับทุก token ของคำตอบ ทำให้ต้นทุน inference เพิ่มเป็นสองเท่า",
+        "การป้องกันต้องใช้ GPU cluster เฉพาะ ซึ่งผู้นำโมเดลไปใช้งานเพียงไม่กี่รายที่มีงบพอจะรัน",
+        "การป้องกันต้องใช้กับ sampling temperature เป็นศูนย์ ซึ่งทำให้เอาต์พุตแบนราบ",
+        "การระงับการดึงโครงสร้างจากตัวอย่างจะทำให้ in-context learning ที่ไม่เป็นอันตรายใช้งานไม่ได้ด้วย"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "defense ของ Anthropic ที่ปรับ prompt ด้วย classifier ลด attack success ของ MSJ จากเท่าไรเป็นเท่าไรในการทดสอบ",
+      "options": [
+        "จาก 30% เป็น 25%",
+        "จาก 99% เป็น 50%",
+        "จาก 61% เป็น 2%",
+        "มันทำให้ ASR เพิ่มขึ้น"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "MSJ ทำงานร่วมกับ PAIR (บทที่ 12) อย่างไร",
+      "options": [
+        "MSJ ทำงานร่วมกับ PAIR ได้: PAIR หาโครงสร้าง และ shot จำนวนมากเติมโครงสร้างนั้น ทำให้ ASR สูงขึ้น",
+        "PAIR ทำให้ MSJ ไร้ผล เพราะ prompt ที่ถูกเขียนใหม่ทำลายรูปแบบบทสนทนาปลอม",
+        "ทั้งสองแบบใช้ร่วมกันไม่ได้ เพราะ PAIR ต้องการ context สั้น ส่วน MSJ ต้องการ context ยาว",
+        "PAIR ใช้ได้เฉพาะกับโมเดลแบบปิดซอร์สเท่านั้น"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

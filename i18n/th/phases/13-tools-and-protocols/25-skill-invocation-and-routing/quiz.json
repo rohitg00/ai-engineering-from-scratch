@@ -1,0 +1,78 @@
+{
+  "lesson": "25-skill-invocation-and-routing",
+  "title": "การเรียกใช้ Skill และ Routing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เหตุการณ์ใดเป็นตัวอย่างของ programmatic skill activation จากมุมมองของ host?",
+      "options": [
+        "evaluation harness เลือก skill ตามชื่อสำหรับ scenario หนึ่ง",
+        "ผู้ใช้เลือก skill ตามชื่อจากเมนู slash ใน UI ของ host",
+        "model อนุมาน skill จากความเกี่ยวข้องเชิงความหมายกับ prompt",
+        "catalog อ่าน description ระหว่าง discovery ตอน host เริ่มทำงาน"
+      ],
+      "correct": 0,
+      "explanation": "Programmatic activation มาจาก control flow ของ runtime หรือ harness เช่น evaluation ที่เลือก skill ตามชื่อที่ระบุ ส่วนการที่มนุษย์เลือกคือ explicit user activation และการจับคู่เชิงความหมายคือ implicit model activation"
+    },
+    {
+      "stage": "check",
+      "question": "host รู้จัก `user-invocable: false` portability guide ควรอธิบาย field นี้อย่างไร?",
+      "options": [
+        "permission bit ของ filesystem ที่กำหนดกับ directory ของ skill",
+        "สิ่งที่มาแทน description ของ skill ที่ใช้ตอน routing",
+        "extension สำหรับการเรียกใช้เฉพาะ host ที่ adapter เป็นผู้ตีความ",
+        "field ที่จำเป็นในทุก Agent Skill และ validator ตรวจสอบ"
+      ],
+      "correct": 2,
+      "explanation": "host หนึ่งๆ กำหนดความหมายให้ extension ได้โดยไม่ต้องเป็นมาตรฐานสากล เครื่องมือที่พกพาได้ควรเก็บ field นั้นไว้หรือปรับให้เหมาะอย่างชัดเจน และไม่ควรสัญญาว่าจะทำงานเหมือนกันใน runtime ที่ไม่รู้จัก"
+    },
+    {
+      "stage": "check",
+      "question": "implicit model router ควรทำอย่างไรกับ query ที่เกือบตรงแต่ต่ำกว่า activation threshold?",
+      "options": [
+        "activate skill ที่มาก่อนตามลำดับตัวอักษรในบรรดาที่ตรงกันแม้เพียงเล็กน้อย",
+        "ลด threshold เงียบๆ สำหรับ request นั้น แล้วค่อย activate",
+        "แปลง query เป็นคำสั่ง slash ของมนุษย์แล้วรันคำสั่งนั้น",
+        "ไม่ activate แล้วทำงานต่อ หรือถามเพื่อขอความกระจ่าง"
+      ],
+      "correct": 3,
+      "explanation": "near-miss negative คือจุดที่เกิด over-triggering threshold มีประโยชน์ก็ต่อเมื่อ router ปฏิบัติตาม รายงานว่าไม่ได้ activate และปล่อยให้การให้เหตุผลตามปกติหรือการถามเพื่อขอความกระจ่างดำเนินต่อได้"
+    },
+    {
+      "stage": "check",
+      "question": "ใน 2x2 ของมนุษย์/model `human=true, model=false` หมายความว่าอย่างไร?",
+      "options": [
+        "skill มีสิทธิ์ใช้ tool ได้ไม่จำกัดเมื่อมนุษย์เรียกใช้",
+        "มนุษย์เรียกใช้ได้อย่างชัดเจน แต่ model ไม่ควรเลือกเอง",
+        "evaluation harness activate ได้ ในการรันตามกำหนดเวลา",
+        "model activate ได้ก็ต่อเมื่อทำ network request ก่อน"
+      ],
+      "correct": 1,
+      "explanation": "แกนเหล่านี้อธิบายช่องทางการ activate ไม่ใช่สิทธิ์การใช้งาน quadrant นี้รองรับการที่ผู้ใช้เลือกเองโดยเจตนา พร้อมระงับการ route อัตโนมัติของ model ซึ่งมีประโยชน์กับ workflow ที่มีต้นทุนสูงหรือรบกวนการทำงาน"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด evaluation harness จึงมักจะ activate skill ด้วยชื่อที่ระบุตรงๆ?",
+      "options": [
+        "ทำให้ไม่ต้องใช้ description เพราะ harness อ่าน body ของ skill",
+        "การระบุชื่อตรงๆ ให้สิทธิ์หลุดจาก sandbox แก่ skill bundle ที่เลือก",
+        "แยกพฤติกรรมของ skill ออกจากความแปรปรวนของ routing ทำให้เปรียบเทียบผลการรันได้",
+        "พิสูจน์ได้ว่าทุก host ใช้ไวยากรณ์คำสั่งเดียวกันสำหรับชื่อ skill"
+      ],
+      "correct": 2,
+      "explanation": "harness มักต้องทดสอบตัว skill ไม่ใช่โมเดล discovery การเลือกแบบ programmatic ตรงๆ ช่วยตัดแหล่งความแปรปรวนออกไปหนึ่งแหล่ง จากนั้น trigger evaluation แยกต่างหากจึงวัด precision และ recall ของ implicit routing ได้"
+    },
+    {
+      "stage": "post",
+      "question": "การออกแบบแบบใดแยกการเรียกใช้ออกจากสิทธิ์ได้ถูกต้อง?",
+      "options": [
+        "อนุญาตให้ model activate เฉพาะเมื่อ bundle มี shell script",
+        "ถ้าผู้ใช้เรียกใช้ skill ให้อนุมัติทุก action ที่ skill ร้องขอตั้งแต่นั้นเป็นต้นไป",
+        "route การ activate ผ่าน policy ของ host แล้วตรวจสอบแต่ละ action แยกกัน",
+        "ให้ extension metadata มาแทนการตรวจ policy ของ filesystem และ network"
+      ],
+      "correct": 2,
+      "explanation": "Activation ตัดสินว่า instruction จะเข้าสู่ context หรือไม่ ส่วนการตรวจสอบสิทธิ์ตัดสินว่า read, write, คำสั่ง หรือ network call ที่เสนอมาจะทำได้หรือไม่ การแยก gate ทั้งสองออกจากกันป้องกันไม่ให้ discoverability หรือการเรียกใช้กลายเป็นสิทธิ์โดยไม่ตั้งใจ"
+    }
+  ]
+}

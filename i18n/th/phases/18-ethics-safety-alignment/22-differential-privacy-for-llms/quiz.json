@@ -1,0 +1,78 @@
+{
+  "lesson": "22-differential-privacy-for-llms",
+  "title": "ความเป็นส่วนตัวเชิงอนุพันธ์สำหรับ LLM",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "(epsilon, delta)-differential privacy รับประกันอะไรสำหรับอัลกอริทึมสุ่ม M?",
+      "options": [
+        "สำหรับชุดข้อมูลที่ต่างกันเพียงหนึ่งตัวอย่าง P(M(D) ∈ S) <= e^epsilon * P(M(D') ∈ S) + delta",
+        "M เทียบเท่ากับอัลกอริทึมที่ไม่มีความเป็นส่วนตัวอย่างพิสูจน์ได้เมื่อ epsilon น้อยกว่าหนึ่ง",
+        "M ไม่จดจำข้อมูลฝึกใดๆ เลย เพราะมีการเพิ่ม noise ในทุกขั้นตอน",
+        "M เป็นฟังก์ชันที่กำหนดแน่นอนของ D ได้ทุกผลลัพธ์ เมื่อไม่นับ additive noise"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ข้อใดไม่ใช่ขั้นตอนของ DP-SGD ตามที่ Abadi et al. 2016 อธิบายไว้?",
+      "options": [
+        "สุ่ม tokenizer ของโมเดลใหม่ระหว่างแต่ละขั้นตอน",
+        "ตัด (clip) gradient ของแต่ละตัวอย่างให้ไม่เกินเกณฑ์ C",
+        "รวม gradient ที่ถูกตัดแล้วและเพิ่ม Gaussian noise ที่ปรับตาม sigma * C",
+        "สุ่ม mini-batch และคำนวณ gradient ของแต่ละตัวอย่าง"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม LoRA + DP-SGD จึงเป็นการตั้งค่ามาตรฐานในปี 2025?",
+      "options": [
+        "LoRA เพิ่ม epsilon โดยการออกแบบ",
+        "LoRA ไม่ต้องใช้ privacy accountant อีกต่อไป",
+        "DP-SGD เต็มรูปแบบมีค่าใช้จ่ายสูงเกินไปในระดับ frontier; adapter ขนาดเล็กของ LoRA ลดจำนวน gradient ต่อตัวอย่าง",
+        "ใช้ LoRA เป็น tokenizer จึงทำให้ข้อความส่วนตัวไม่ถึงน้ำหนักของโมเดลฐาน"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "การตรวจสอบเดือนมีนาคม 2025 (arXiv:2503.06808) แก้ความขัดแย้งระหว่าง canary-MIA กับ training-data extraction อย่างไร?",
+      "options": [
+        "ตัด canary ออกไปทั้งหมดโดยแทนที่ด้วยบันทึกผู้ใช้จริง",
+        "แสดงให้เห็นว่าทั้งสองวัดคุณสมบัติเดียวกัน เมื่อใส่ canary ในความถี่สูง",
+        "พิสูจน์ว่า DP-SGD ไม่จำเป็น เพราะการทดสอบ canary จำกัดการจดจำทั้งหมดอยู่แล้ว",
+        "วัดสิ่งที่ต่างกัน: canary ไม่ใช่ตัวอย่างที่ถูกดึงออกมาได้ง่ายที่สุด ทำให้ MIA ประเมินต่ำไป"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "PMixED (arXiv:2403.15638) ให้อะไรเป็นทางเลือกแทนการฝึกแบบ DP?",
+      "options": [
+        "accountant ใหม่สำหรับ Renyi DP ที่ติดตาม privacy loss สะสมตลอดขั้นตอนการฝึก",
+        "การทำ DP ณ เวลาอนุมานผ่าน mixture of experts บน next-token distribution โดยไม่ต้องฝึกแบบ DP",
+        "วิธีคำนวณ epsilon จาก epsilon-delta accounting เพียงอย่างเดียว โดยไม่เปลี่ยนการฝึก",
+        "ตัวแปร DP-SGD ที่เร็วกว่า โดย clip ต่อ batch แทนที่จะ clip ต่อตัวอย่าง เพื่อประหยัดหน่วยความจำ"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "การโจมตี Differential Privacy Reversal via LLM Feedback คืออะไร?",
+      "options": [
+        "การโจมตี entropy ของ tokenizer ที่อนุมานว่า merge ใดมาจากข้อความส่วนตัว",
+        "มาตรการป้องกันการใส่ canary ที่กรองสตริงที่ใส่เข้าไปก่อนการฝึก",
+        "ใช้ค่า confidence ของโมเดลที่ฝึกแบบ DP เป็นออราเคิลเพื่อระบุตัวบุคคลซ้ำ",
+        "วิธีรีเซ็ต epsilon เป็นศูนย์หลังแต่ละ epoch เพื่อคืนความเป็นส่วนตัว"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

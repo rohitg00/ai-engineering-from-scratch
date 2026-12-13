@@ -1,0 +1,78 @@
+{
+  "lesson": "53-result-evaluator",
+  "title": "ผลการประเมิน (Result Evaluator)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม evaluator ถึงใช้ paired t test แทนการเปรียบเทียบตัวเลขสองค่า?",
+      "options": [
+        "เพราะ numpy ต้องการ array แบบจับคู่ที่มีความยาวเท่ากันก่อนจะคำนวณผลต่างเฉลี่ยได้",
+        "เพราะ runner ไม่สามารถส่งออกตัวเลขเดียวได้ ทุก metric จึงมาเป็นคู่ของ array",
+        "เพราะการจับคู่ seed เดียวกันระหว่าง candidate กับ baseline ช่วยแยกผลของการเปลี่ยนค่า config ออกจาก noise จากการ initialize",
+        "เพราะ IRB กำหนดให้ใช้ t test ทุกครั้งที่มีการเปรียบเทียบที่เกี่ยวข้องกับ random seed"
+      ],
+      "correct": 2,
+      "explanation": "การจับคู่ตาม seed จะตัดผลของการ initialize แบบสุ่มออกไป ส่วนความต่างที่เหลือจึงเป็นผลจากการเปลี่ยน configuration ซึ่งเป็นสิ่งที่ test นี้วัด"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไม evaluator ถึงมี field direction ในทุก metric?",
+      "options": [
+        "เพราะ numpy ต้องใช้ flag ทิศทางเพื่อคำนวณ variance ด้วยเครื่องหมายที่ถูกต้อง",
+        "เพราะ accuracy กับ loss มีทิศทางตรงข้ามกัน เครื่องหมายของการปรับปรุงจึงขึ้นอยู่กับทิศทาง",
+        "เพราะ runner ต้องใช้มันเพื่อเรียงลำดับการทดลองในคิวตามค่า metric ที่ดีที่สุด",
+        "เพราะ parser คาดหวังฟิลด์นี้ใน JSON line มิฉะนั้นจะไม่ยอมรับ metric blob"
+      ],
+      "correct": 1,
+      "explanation": "metric แบบ higher is better จะดีขึ้นเมื่อค่าเพิ่มขึ้น ส่วน metric แบบ lower is better จะดีขึ้นเมื่อค่าลดลง field direction บอกฟังก์ชันคำนวณการปรับปรุงว่าต้องใช้หลักเครื่องหมายแบบใด"
+    },
+    {
+      "stage": "check",
+      "question": "เมื่อ |improvement| ต่ำกว่า threshold แม้ p value จะมีนัยสำคัญ verdict path จะคืนค่าอะไร?",
+      "options": [
+        "noise",
+        "regressed",
+        "failed",
+        "improved"
+      ],
+      "correct": 0,
+      "explanation": "การเปลี่ยนแปลงที่มีนัยสำคัญทางสถิติแต่เล็กเกินกว่าจะนำไปใช้ได้ ยังถือเป็น noise จากมุมมองของ loop ด่าน threshold ทำงานก่อนด่าน significance"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม evaluator ถึงแปลง metric ที่ scale แบบ log ก่อนคำนวณ improvement?",
+      "options": [
+        "เพราะ p value ถูกนิยามสำหรับตัวอย่างใน log space ดังนั้น metric แบบ linear ทุกตัวต้องถูกแปลง",
+        "เพราะ log ของ numpy เร็วกว่าการลบที่ใช้คำนวณ improvement แบบ linear เมื่อ array มีขนาดใหญ่",
+        "เพราะ runner ส่งออกเฉพาะ metric แบบ log scale จึงต้องแปลงกลับเป็น linear ก่อน",
+        "เพราะ perplexity เพิ่มขึ้นแบบ exponential ตาม loss ดังนั้นการใช้ log space จึงทำให้ threshold 2 เปอร์เซ็นต์เทียบกันได้"
+      ],
+      "correct": 3,
+      "explanation": "Perplexity คือ exp(loss) การเปลี่ยนแปลงเล็กน้อยของ loss จึงหมายถึงการเปลี่ยนแปลงใหญ่ของ perplexity การใช้ log ทำให้การปรับปรุงเชิงสัมพัทธ์เทียบกับ metric แบบ linear ได้ภายใต้ threshold เดียวกัน"
+    },
+    {
+      "stage": "check",
+      "question": "paired t test helper จะคืนค่า p_value = None เมื่อใด?",
+      "options": [
+        "เมื่อ variance ของผลต่างแบบจับคู่เท่ากับศูนย์",
+        "เมื่อค่าเฉลี่ยของสองกลุ่มเท่ากัน",
+        "เมื่อ metric scale ใน config เป็นแบบ log ไม่ใช่ linear",
+        "เมื่อมีตัวอย่างแบบจับคู่น้อยกว่าสองตัวอย่าง"
+      ],
+      "correct": 3,
+      "explanation": "t distribution ต้องการ degree of freedom อย่างน้อยหนึ่ง เมื่อ n น้อยกว่าสอง จะไม่มีการประมาณ variance helper จึงคืน None เพื่อให้ verdict path ทำเครื่องหมายการรันนั้นเป็น noise"
+    },
+    {
+      "stage": "check",
+      "question": "จะเกิดอะไรขึ้นถ้า candidate result แม้เพียงหนึ่งรายการมี terminal label ที่ไม่ใช่ ok?",
+      "options": [
+        "evaluator คืน verdict เป็น failed และบันทึก terminal ที่มีปัญหาไว้ใน rationale",
+        "evaluator ตัด seed นั้นทิ้ง จับคู่ seed ที่เหลือ และดำเนินการต่อพร้อมหมายเหตุใน rationale",
+        "evaluator ลองรันอีกครั้งหนึ่งครั้งด้วย seed ใหม่ แล้วแทนที่ผลลัพธ์เดิม",
+        "evaluator ใช้ one sided test กับ paired seed ที่รันเสร็จแล้ว"
+      ],
+      "correct": 0,
+      "explanation": "การรันที่ล้มเหลวทำให้ชุด candidate ใช้ไม่ได้ evaluator จะข้าม verdict path และคืน failed พร้อมรายการ terminal ที่มีปัญหา เพื่อให้ orchestrator ไม่สรุปผลจากการรันที่ล้มเหลว"
+    }
+  ]
+}

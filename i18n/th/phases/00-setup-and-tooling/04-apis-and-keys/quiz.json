@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "API key ใช้ทำอะไรเมื่อเรียกใช้บริการ LLM?",
+      "options": [
+        "เข้ารหัสข้อมูลที่ส่งไปยังเซิร์ฟเวอร์",
+        "ยืนยันตัวตนของคุณและอนุญาตให้คำขอดำเนินการ",
+        "บีบอัดคำขอเพื่อลดแบนด์วิดท์",
+        "เลือกภาษาโปรแกรมที่เซิร์ฟเวอร์ใช้"
+      ],
+      "correct": 1,
+      "explanation": "API key คือสตริงที่ไม่ซ้ำกันซึ่งระบุบัญชีของคุณ อนุญาตให้คำขอของคุณทำงานได้ และช่วยให้ผู้ให้บริการติดตามการใช้งานและการเรียกเก็บเงินได้"
+    },
+    {
+      "stage": "pre",
+      "question": "เหตุใดไม่ควร hardcode API key ลงในซอร์สโค้ดโดยตรง?",
+      "options": [
+        "Python อ่าน string literal ที่ยาวกว่า 50 ตัวอักษรไม่ได้",
+        "ผู้ให้บริการ API บล็อก key ที่ปรากฏในไฟล์ซอร์ส",
+        "การ hardcode key ทำให้โค้ดทำงานช้าลง",
+        "อาจถูก commit เข้า git โดยไม่ได้ตั้งใจและเปิดเผยต่อสาธารณะ"
+      ],
+      "correct": 3,
+      "explanation": "การ hardcode key ในซอร์สโค้ดมีความเสี่ยงที่จะถูก commit เข้า version control และ push ขึ้น public repository ซึ่งผู้อื่นสามารถดึงไปใช้ในทางที่ผิดได้"
+    },
+    {
+      "stage": "post",
+      "question": "วิธีที่แนะนำในการเก็บ API key สำหรับการพัฒนาในเครื่องคืออะไร?",
+      "options": [
+        "ในไฟล์ .env ที่ระบุไว้ใน .gitignore",
+        "ใน README.md เพื่อให้เข้าถึงได้ง่าย",
+        "ในตัวแปร Python ที่ด้านบนของสคริปต์",
+        "ในไฟล์ requirements.txt ควบคู่กับเวอร์ชันของแพ็กเกจ"
+      ],
+      "correct": 0,
+      "explanation": "ไฟล์ .env เก็บ key เป็น environment variable และควรเพิ่มลงใน .gitignore เพื่อไม่ให้ถูก commit เข้า version control SDK จะอ่าน key จาก environment variable โดยอัตโนมัติ"
+    },
+    {
+      "stage": "post",
+      "question": "ในการเรียก HTTP API ดิบไปยัง Anthropic header ใดที่ใช้ส่ง API key?",
+      "options": [
+        "Authorization: Bearer sk-ant-...",
+        "Content-Type: application/json",
+        "anthropic-version: 2023-06-01",
+        "x-api-key: sk-ant-..."
+      ],
+      "correct": 3,
+      "explanation": "API ของ Anthropic ใช้ header 'x-api-key' สำหรับการยืนยันตัวตน ไม่ใช่รูปแบบ 'Authorization: Bearer' ที่พบทั่วไป ซึ่งเป็นการออกแบบเฉพาะของ API นี้"
+    },
+    {
+      "stage": "post",
+      "question": "จะเกิดอะไรขึ้นเมื่อเกิน rate limit ของ API?",
+      "options": [
+        "คำขอของคุณจะถูกพักในคิวและประมวลผลภายหลังโดยอัตโนมัติ",
+        "เซิร์ฟเวอร์ส่ง HTTP 429 และคุณต้องรอก่อนลองใหม่",
+        "API key ของคุณจะถูกเพิกถอนและต้องสร้างใหม่",
+        "API ทิ้งคำขอของคุณโดยไม่มีการตอบกลับ"
+      ],
+      "correct": 1,
+      "explanation": "Rate limit จะส่ง HTTP 429 (Too Many Requests) คุณต้องรอและลองใหม่ โดยปกติใช้ exponential backoff rate limit ช่วยป้องกันการใช้ในทางที่ผิดและรับประกันการใช้งานอย่างเป็นธรรม"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "14-autogen-actor-model",
+  "title": "แนวคิด Actor Model สำหรับ Agent: ข้อความแบบอะซิงโครนัสและรันไทม์ที่มีชนิดข้อมูลกำกับ",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทางเดียวที่ถูกต้องสำหรับ actor ในการโต้ตอบกันใน AutoGen v0.4 คืออะไร?",
+      "options": [
+        "เข้าถึงดิกชันนารีที่ใช้ร่วมกันซึ่งรันไทม์เป็นผู้ถือครองโดยตรง",
+        "แก้ไข prompt ของกันและกันผ่านไฟล์คอนฟิกที่ใช้ร่วมกัน",
+        "ทำธุรกรรม SQL ร่วมกันบนฐานข้อมูลหลักตัวเดียวกัน",
+        "ส่งข้อความแบบอะซิงโครนัสผ่าน inbox โดยไม่มีหน่วยความจำที่ใช้ร่วมกัน"
+      ],
+      "correct": 3,
+      "explanation": "Actor มีสถานะส่วนตัวและมี inbox ของตัวเอง ข้อความเป็นทางการโต้ตอบเพียงอย่างเดียว"
+    },
+    {
+      "stage": "pre",
+      "question": "AutoGen v0.4 มีเลเยอร์ API สามชั้นอะไรบ้าง?",
+      "options": [
+        "Core, AgentChat, Extensions",
+        "Frontend, Backend, Database",
+        "Tools, Models, Memory",
+        "Plan, Act, Reflect"
+      ],
+      "correct": 0,
+      "explanation": "Core คือเฟรมเวิร์ก actor ระดับต่ำ AgentChat คือ API ระดับสูงที่ขับเคลื่อนด้วยงาน Extensions คือการเชื่อมต่อกับระบบอื่น"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดการแยกการส่งข้อความออกจากการประมวลผลจึงให้การแยกความผิดพลาด (fault isolation)?",
+      "options": [
+        "รันไทม์จับข้อผิดพลาดจาก handler ของ B โดยไม่ทำให้ A ล่ม และ send() ของ A คืนค่าทันที",
+        "แต่ละ actor ทำงานบนเครื่องแยกกัน",
+        "Handler เป็นฟังก์ชันบริสุทธิ์ จึงไม่สามารถโยนข้อผิดพลาดที่ส่งต่อไปถึงผู้ส่งได้",
+        "รันไทม์รีสตาร์ต OS ทั้งระบบเมื่อเกิดความล้มเหลว"
+      ],
+      "correct": 0,
+      "explanation": "send() วางข้อความใน inbox ของผู้รับแล้วคืนค่าทันที ความล้มเหลวของ handler จะจำกัดอยู่เฉพาะ actor นั้น"
+    },
+    {
+      "stage": "check",
+      "question": "ตัวจัดรูปแบบการสนทนาของ AgentChat แบบใดที่หมุนเวียน agent ตามลำดับคงที่?",
+      "options": [
+        "SelectorGroupChat",
+        "Magentic-One",
+        "RoundRobinGroupChat",
+        "Supervisor"
+      ],
+      "correct": 2,
+      "explanation": "RoundRobinGroupChat คือการหมุนเวียนแบบคงที่ ส่วน SelectorGroupChat ใช้ selector เลือกผู้พูดคนถัดไป"
+    },
+    {
+      "stage": "check",
+      "question": "Magentic-One ในบทเรียนนี้คืออะไร?",
+      "options": [
+        "ทีม multi-agent อ้างอิงสำหรับงานเว็บ โค้ด และไฟล์ ที่สร้างบน AgentChat",
+        "exporter ของ OTel ที่ส่ง span ของ AutoGen ไปยังแบ็กเอนด์การติดตามเพื่อทำแดชบอร์ด",
+        "LLM ใหม่จาก Microsoft ที่ฝึกมาเพื่อการวางแผนแบบ multi-agent",
+        "รูปแบบการทำ serialization สำหรับบันทึกสถานะ agent และประวัติข้อความลงดิสก์"
+      ],
+      "correct": 0,
+      "explanation": "Magentic-One คือทีมอ้างอิงของ Microsoft ที่ใช้แสดง API ของ AgentChat"
+    },
+    {
+      "stage": "post",
+      "question": "สถานะที่บทเรียนระบุไว้ของ AutoGen v0.4 ในต้นปี 2026 คืออะไร?",
+      "options": [
+        "เลิกใช้งานและถูกลบออกจาก PyPI โดยไม่มีแพตช์ความปลอดภัยเพิ่มเติม",
+        "ถูกแทนที่ด้วย LangGraph ซึ่ง Microsoft นำมาใช้เป็นค่าเริ่มต้นใหม่",
+        "เพิ่งประกาศเป็นรุ่นพรีวิวโดยไม่มีรีลีสที่เสถียรหรือคู่มือการย้ายระบบ",
+        "เสถียรแล้ว อยู่ในโหมดบำรุงรักษา โดย Microsoft Agent Framework เป็นตัวสืบทอด"
+      ],
+      "correct": 3,
+      "explanation": "AutoGen v0.7.x เสถียรสำหรับงานวิจัย ส่วนการพัฒนาอย่างแข็งขันย้ายไปที่ Microsoft Agent Framework แล้ว"
+    },
+    {
+      "stage": "post",
+      "question": "AutoGen v0.4 ส่ง observability มาตรฐานใดออกมาโดยค่าเริ่มต้น?",
+      "options": [
+        "trace ของ Datadog APM ที่ส่งผ่าน vendor agent ที่ติดตั้งบนแต่ละโฮสต์",
+        "เมตริก Prometheus เท่านั้น ที่ดึงจาก endpoint /metrics ของแต่ละรันไทม์",
+        "OpenTelemetry span พร้อม attribute แบบ gen_ai.* (ตาม GenAI semantic conventions)",
+        "ตัวนับและตัวจับเวลาแบบ StatsD ที่ส่งผ่าน UDP ไปยัง daemon รวบรวมในเครื่อง"
+      ],
+      "correct": 2,
+      "explanation": "ทุกข้อความปล่อย span และ tool call มี attribute gen_ai.* ตามมาตรฐาน OTel GenAI"
+    }
+  ]
+}

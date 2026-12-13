@@ -1,0 +1,67 @@
+[
+  {
+    "id": "biasvar-pre-1",
+    "stage": "pre",
+    "question": "เมื่อใช้โมเดลเชิงเส้นมาฟิตกับความสัมพันธ์แบบกำลังสอง (quadratic) ที่โค้งชัดเจน ความผิดพลาดองค์ประกอบใดเป็นตัวหลัก?",
+    "options": [
+      "Bias: โมเดลแข็งทื่อเกินไปจนจับรูปแบบไม่เชิงเส้นที่แท้จริงไม่ได้",
+      "Variance: โมเดลเปลี่ยนแปลงมากเมื่อใช้ข้อมูลฝึกต่างกัน",
+      "Irreducible noise: ข้อมูลมี noise สูงเกินไป",
+      "ไม่มี: โมเดลควรฟิตได้สมบูรณ์แบบ"
+    ],
+    "correct": 0,
+    "explanation": "โมเดลเชิงเส้นไม่สามารถจับเส้นโค้งกำลังสองได้ไม่ว่าข้อมูลจะมากแค่ไหน ความผิดพลาดเชิงระบบจากสมมติฐานของโมเดลที่ไม่ถูกต้องนี้คือ bias โมเดลกำลัง underfit"
+  },
+  {
+    "id": "biasvar-pre-2",
+    "stage": "pre",
+    "question": "การแยกส่วนประกอบ bias-variance ของ expected error มีสามเทอม เทอมใดที่ไม่สามารถลดได้ด้วยโมเดลใดๆ?",
+    "options": [
+      "ทั้งสามเทอมลดลงเป็นศูนย์ได้",
+      "Variance",
+      "Irreducible noise (sigma squared)",
+      "Bias squared"
+    ],
+    "correct": 2,
+    "explanation": "Irreducible noise มาจากความสุ่มในตัวข้อมูลเอง (เช่น ความคลาดเคลื่อนจากการวัด หรือตัวแปรที่ขาดหายไป) ไม่มีโมเดลใดทำนาย noise ได้ Expected error = bias^2 + variance + irreducible noise"
+  },
+  {
+    "id": "biasvar-post-1",
+    "stage": "post",
+    "question": "การเพิ่ม L2 regularization ให้โมเดลทำให้ bias เพิ่มขึ้นและ variance ลดลง เหตุใดจึงเป็นประโยชน์?",
+    "options": [
+      "การลดลงของ variance อาจมากกว่าการเพิ่มขึ้นของ bias ทำให้ total error ลดลง",
+      "ทำให้โมเดลฝึกได้เร็วขึ้นโดยลดจำนวน weight",
+      "L2 regularization กำจัด irreducible noise ออกจาก labels",
+      "ช่วยปรับปรุงทั้ง training และ test accuracy ได้เสมอไม่ว่าจะใช้ค่า strength เท่าใด"
+    ],
+    "correct": 0,
+    "explanation": "Regularization แลก bias ที่เพิ่มขึ้นเล็กน้อยกับ variance ที่ลดลงมาก เมื่อโมเดลกำลัง overfit (variance สูง) การแลกเปลี่ยนนี้ช่วยลด total error ได้ แม้ bias จะเพิ่มขึ้นเล็กน้อย"
+  },
+  {
+    "id": "biasvar-post-2",
+    "stage": "post",
+    "question": "โมเดลมี training error = 2% และ test error = 25% การวินิจฉัยใดน่าจะถูกที่สุด?",
+    "options": [
+      "High irreducible noise: labels มี noise มากเกินไปจนเรียนรู้ไม่ได้",
+      "High bias (underfitting): โมเดลเรียบง่ายเกินไปสำหรับข้อมูล",
+      "High variance (overfitting): โมเดลจำข้อมูลฝึกไว้ (memorize)",
+      "โมเดลมี calibration ดีและช่องว่างนี้เป็นเพียง sampling error"
+    ],
+    "correct": 2,
+    "explanation": "Training error ต่ำ + test error สูง + ช่องว่างกว้าง = high variance (overfitting) โมเดลฟิต noise เฉพาะของข้อมูลฝึก แนวทางแก้ไข: regularize, ลดความซับซ้อนของโมเดล หรือเพิ่มข้อมูล"
+  },
+  {
+    "id": "biasvar-post-3",
+    "stage": "post",
+    "question": "คุณฝึกสถาปัตยกรรมโมเดลเดียวกันบน training subset แบบสุ่ม 50 ชุดที่ต่างกัน และพบว่าการทำนายแต่ละชุดแตกต่างกันมาก สิ่งนี้บ่งชี้อะไร?",
+    "options": [
+      "High irreducible noise: ตัวแปรเป้าหมายเป็นความสุ่มล้วนๆ",
+      "High bias: โมเดลพลาดรูปแบบที่แท้จริงในแบบเดียวกันทุกครั้ง",
+      "Learning rate สูงเกินไป ทำให้แต่ละรอบ diverge ต่างกัน",
+      "High variance: โมเดลไวต่อ training subset ที่ได้รับ"
+    ],
+    "correct": 3,
+    "explanation": "Variance วัดว่าการทำนายเปลี่ยนแปลงมากเพียงใดเมื่อฝึกด้วยชุดข้อมูลต่างกัน การทำนายที่แตกต่างกันมากข้าม subset คือนิยามของ high variance"
+  }
+]

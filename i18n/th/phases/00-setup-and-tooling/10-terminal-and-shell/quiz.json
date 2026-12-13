@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ตัว pipe operator '|' ทำหน้าที่อะไรในคำสั่ง shell",
+      "options": [
+        "ส่ง stdout ของคำสั่งหนึ่งเข้าไปเป็น stdin ของคำสั่งถัดไป",
+        "นำไฟล์สองไฟล์มารวมกันเป็นไฟล์เดียวแล้วพิมพ์ผลลัพธ์ออกมา",
+        "เขียนผลลัพธ์ของคำสั่งลงไฟล์ โดยแทนที่เนื้อหาเดิมทั้งหมด",
+        "รันสองคำสั่งขนานกันและรวมผลลัพธ์เข้าด้วยกัน"
+      ],
+      "correct": 0,
+      "explanation": "pipe operator ใช้เชื่อมคำสั่งต่าง ๆ ให้เป็น pipeline เช่น 'cat log.txt | grep error' จะส่งเนื้อหาของ log.txt เป็น input ให้ grep ซึ่งจะกรองเฉพาะบรรทัดที่มีคำว่า 'error'"
+    },
+    {
+      "stage": "pre",
+      "question": "จะเกิดอะไรขึ้นกับ process ที่กำลังทำงานอยู่ เมื่อคุณปิด terminal ที่เป็นผู้เริ่มมันขึ้นมา",
+      "options": [
+        "หยุดรอจนกว่าจะเปิด terminal session ใหม่",
+        "ย้ายไปทำงานเป็น system service โดยอัตโนมัติ",
+        "ได้รับสัญญาณ SIGHUP และจะจบการทำงานโดยค่าเริ่มต้น",
+        "ยังคงทำงานอยู่เบื้องหลังเหมือนเดิม"
+      ],
+      "correct": 2,
+      "explanation": "เมื่อปิด terminal จะส่งสัญญาณ SIGHUP ไปยัง child process ซึ่งจะทำให้จบการทำงานโดยค่าเริ่มต้น เครื่องมืออย่าง tmux, nohup หรือ screen ช่วยป้องกันไม่ให้เกิดเหตุการณ์นี้"
+    },
+    {
+      "stage": "post",
+      "question": "ข้อได้เปรียบหลักของ tmux เมื่อเทียบกับการใช้ 'nohup command &' สำหรับงาน training ที่ใช้เวลานานคืออะไร",
+      "options": [
+        "tmux บีบอัดผลลัพธ์ของ process เพื่อประหยัดพื้นที่ดิสก์",
+        "tmux ใช้ CPU และหน่วยความจำน้อยกว่า nohup ขณะทำงาน",
+        "tmux เริ่มงาน training ใหม่โดยอัตโนมัติเมื่อ crash",
+        "tmux ให้คุณ detach, reattach และดู output แบบสดได้"
+      ],
+      "correct": 3,
+      "explanation": "tmux สร้าง session ที่คงอยู่ ซึ่งคุณสามารถ detach แล้ว reattach กลับมาภายหลังได้ โดยดู output สดได้หลาย pane พร้อมกัน ส่วน nohup เพียงบันทึก log ลงไฟล์ และไม่มีวิธีโต้ตอบหรือ reattach"
+    },
+    {
+      "stage": "post",
+      "question": "คำสั่ง 'python train.py > output.log 2>&1' ทำอะไร",
+      "options": [
+        "รัน train.py สองครั้ง และบันทึกผลการรันรอบที่สองลงใน output.log",
+        "ส่งทั้ง stdout และ stderr ของ train.py ไปยัง output.log",
+        "รัน train.py โดยจัดสรรหน่วยความจำเป็นสองเท่าของค่าเริ่มต้น",
+        "รัน train.py และบันทึกเฉพาะ error ลงใน output.log"
+      ],
+      "correct": 1,
+      "explanation": "'> output.log' เปลี่ยนทิศทาง stdout ไปยังไฟล์ ส่วน '2>&1' ส่ง stderr ไปยังตำแหน่งเดียวกับ stdout ผลคือทั้ง output ปกติและ error ถูกเก็บไว้ในไฟล์เดียว"
+    },
+    {
+      "stage": "post",
+      "question": "คำสั่งใดที่ทำให้คุณเข้าถึง Jupyter notebook ระยะไกลที่รันอยู่บนพอร์ต 8888 ของ GPU box จาก browser ในเครื่องของคุณได้",
+      "options": [
+        "ssh -L 8888:localhost:8888 user@gpu-box",
+        "ssh user@gpu-box --forward-port 8888",
+        "scp -P 8888 user@gpu-box:~/notebook.ipynb",
+        "rsync -avz user@gpu-box:8888 localhost:8888"
+      ],
+      "correct": 0,
+      "explanation": "SSH local port forwarding (-L) ทำการ map พอร์ตระยะไกลมายังเครื่องของคุณ หลังรันคำสั่งนี้ การเปิด localhost:8888 ใน browser จะเข้าถึง Jupyter server ที่อยู่ระยะไกลได้"
+    }
+  ]
+}

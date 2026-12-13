@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมโมเดลสร้างภาพจากข้อความที่ได้ SOTA ในปี 2024 เป็นต้นมา (SD3, FLUX, Z-Image) จึงแทนที่ U-Net denoiser ด้วย Diffusion Transformer (DiT)?",
+      "options": [
+        "U-Net ไม่รองรับ GPU อีกต่อไปภายใต้ CUDA เวอร์ชันล่าสุดของ PyTorch",
+        "DiT ปรับขนาดได้คาดการณ์ได้มากกว่า และทำงานร่วมกับ text encoder ผ่าน attention ได้อย่างเป็นธรรมชาติ",
+        "Transformer เขียนโค้ดง่ายกว่า นักวิจัยจึงเลิกใช้ U-Net เพื่อทำต้นแบบได้เร็วขึ้น",
+        "DiT มีพารามิเตอร์น้อยกว่า จึงรันบน GPU ผู้บริโภคตัวเดียวที่ความแม่นยำเต็มได้"
+      ],
+      "correct": 1,
+      "explanation": "DiT มองกระบวนการ diffusion เป็นงาน sequence modelling งานหนึ่ง ปรับขนาดได้เหมือนโมเดลภาษา หลีกเลี่ยง inductive bias คงที่ของ convolution ซึ่งอาจเป็นคอขวดของโครงสร้างระยะไกล และเชื่อมกับ text encoder แบบ transformer ได้อย่างสะอาด โมเดล SOTA ปี 2026 ทุกตัว ได้แก่ SD3, FLUX.1, FLUX.2, SD4, Z-Image และ Qwen-Image เป็น DiT ทั้งหมด"
+    },
+    {
+      "stage": "pre",
+      "question": "Rectified flow ฝึกโมเดลให้ทำนาย velocity `v = epsilon - x_0` ตามเส้นทางแทรกตรงระหว่างข้อมูลกับ noise ทำไมวิธีนี้จึงทำให้สุ่มตัวอย่างได้ 20 step แทนที่จะเป็น 1000 step",
+      "options": [
+        "ต้องใช้โมเดลที่ใหญ่กว่า ซึ่งทำให้แต่ละ step ทั้ง 20 step แม่นยำขึ้น",
+        "ODE ที่เรียนรู้มาเกือบเป็นเส้นตรง ดังนั้น Euler step จำนวนน้อยก็ให้ตัวอย่างที่แม่นยำ",
+        "Euler ดีกว่า DDIM อย่างเคร่งครัดในทุกจำนวน step และทุก noise schedule",
+        "ไม่ได้ Rectified flow ก็ต้องใช้ 1000 step เพื่อให้คุณภาพภาพคงที่เช่นกัน"
+      ],
+      "correct": 1,
+      "explanation": "กระบวนการย้อนกลับของ DDPM เป็นเส้นทางโค้งแบบสุ่ม ซึ่งต้องใช้ step เล็กจำนวนมาก Rectified flow นิยามการแทรกเป็นเส้นตรง velocity ที่เรียนรู้ได้จึงแทบคงที่ตลอดวิถี การอินทิเกรต ODE ที่เกือบเป็นเส้นตรงต้องใช้ step น้อย SD3 และ FLUX สุ่มตัวอย่างที่ 20-30 step ได้คุณภาพเต็ม ส่วน schnell/turbo/LCM ทำให้เร็วขึ้นอีกด้วย distillation เหลือ 1-4 step"
+    },
+    {
+      "stage": "post",
+      "question": "MMDiT (SD3) ใช้น้ำหนักสองชุด ชุดหนึ่งสำหรับ text token และอีกชุดสำหรับ image token ที่ใช้ joint attention layer เดียวร่วมกัน ทำไม",
+      "options": [
+        "มีเพียง image token เท่านั้นที่ผ่าน attention ส่วน text token ทำหน้าที่เป็นเงื่อนไขเท่านั้น",
+        "เพื่อประหยัดหน่วยความจำ เพราะ text token ข้ามชั้น feed-forward ขนาดใหญ่ในทุก block",
+        "เป็นดีไซน์มรดกจาก U-Net ของ SD2 โดยไม่มีประโยชน์ที่วัดได้",
+        "น้ำหนักแยกกันเหมาะกับการกระจายของแต่ละ modality ขณะที่ joint attention ให้ทั้งสองส่วนมีปฏิสัมพันธ์กัน"
+      ],
+      "correct": 3,
+      "explanation": "MMDiT ของ Stable Diffusion 3 รักษาสายน้ำหนักแยกตาม modality เพื่อคงสถิติที่ต่างกันของ text token และ image token ขณะที่ joint self-attention layer ทำให้ทั้งสองผสานกัน โครงสร้างนี้แสดงออกได้มากกว่าแบบ concatenate-and-share (ที่ SD1/2 ใช้) และในทางปฏิบัติช่วยเพิ่ม prompt adherence และการเรนเดอร์ตัวอักษรได้จริง FLUX ขยายแนวคิดนี้เป็น block แบบ double-stream และ single-stream สลับกันเพื่อประสิทธิภาพ"
+    },
+    {
+      "stage": "post",
+      "question": "AdaLN-Zero ใน DiT block หมายถึงอะไร และช่วยอะไร",
+      "options": [
+        "LayerNorm ที่ใช้เพียง 50% ของเวลา เลือกแบบสุ่มในแต่ละ block",
+        "Adaptive LayerNorm ที่มี modulation MLP กำหนดค่าเริ่มต้นเป็นศูนย์ ทำให้แต่ละ block เริ่มต้นเป็น identity",
+        "Layer norm ที่มี epsilon เป็นศูนย์ ซึ่งตัดค่าคงที่เสถียรภาพในตัวหารออก",
+        "LayerNorm ที่มี mean เป็นศูนย์ ซึ่งจัดศูนย์กลางแต่ละ feature โดยไม่ปรับ variance"
+      ],
+      "correct": 1,
+      "explanation": "AdaLN ทำนาย scale, shift และ gate จาก conditioning vector คำว่า 'Zero' หมายถึง MLP ถูกกำหนดค่าเริ่มต้นเป็นศูนย์ ทำให้ gate เริ่มที่ 0 และ block ทำงานเป็น identity gradient ค่อย ๆ ดัน modulation ให้ห่างจากศูนย์ ซึ่งช่วยไม่ให้ stack ลึกแตกต่างตั้งแต่ต้นการฝึก เป็นสิ่งที่เทียบเท่ากับ residual zero-init ของ ResNet และใช้ในทุก diffusion transformer สมัยใหม่"
+    },
+    {
+      "stage": "post",
+      "question": "FLUX.1-schnell สร้างภาพได้ใน 4 step เทคนิคใดทำให้ทำเช่นนั้นได้",
+      "options": [
+        "Distillation: teacher ที่ช้าและใช้หลาย step ถูก distill ให้ student ที่ 1-4 step ให้ผลใกล้เคียง",
+        "น้ำหนักความแม่นยำต่ำกว่า ซึ่งลดต้นทุนของแต่ละ step พอให้ 4 step เพียงพอ",
+        "จำนวนพารามิเตอร์น้อยกว่า ทำให้แต่ละ step ได้ภาพที่สะอาดกว่า FLUX.1-dev",
+        "สถาปัตยกรรมพื้นฐานต่างจาก FLUX.1-dev โดยสร้างใหม่ตั้งแต่ต้นสำหรับ 4 step"
+      ],
+      "correct": 0,
+      "explanation": "ตัวแปร Schnell / Turbo / LCM ใช้ step distillation student ที่ใช้ step น้อยเรียนรู้ให้ตรงกับผลลัพธ์ของ teacher ที่ใช้หลาย step สถาปัตยกรรมพื้นฐานและจำนวนพารามิเตอร์มักเหมือนกัน (FLUX.1-dev และ schnell ใช้ 12B ทั้งคู่) distillation คือสิ่งที่ทำให้การอนุมานต่ำกว่า 1 วินาทีเป็นไปได้จริง นี่คือแนวคิดเดียวกับ SDXL Turbo, SD Turbo และ Latent Consistency Models"
+    }
+  ]
+}

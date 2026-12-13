@@ -1,0 +1,62 @@
+[
+  {
+    "question": "ทำไมเราจึงสร้าง deep network ที่มีประโยชน์จาก linear layer อย่างเดียวไม่ได้ (ไม่มี activation function)",
+    "options": [
+      "Linear layer ที่ซ้อนกันจะยุบรวมเป็น linear transformation เดียว ดังนั้นความลึก (depth) จึงไม่ช่วยอะไรเลย",
+      "Linear layer ช้าเกินไป เพราะการคูณ matrix แต่ละครั้งมีความซับซ้อนแบบ cubic เมื่อ depth เพิ่มขึ้น",
+      "Linear layer จัดการ batched data ไม่ได้ เพราะมันรับข้อมูลได้เพียงหนึ่งตัวอย่างต่อครั้งเท่านั้น",
+      "Linear layer ไม่มี bias จึงไม่สามารถแทน offset ใด ๆ ในข้อมูลได้"
+    ],
+    "correct": 0,
+    "explanation": "y = W2(W1*x + b1) + b2 ลดรูปเป็น y = Ax + c ไม่ว่าจะซ้อน linear layer กี่ชั้น ผลลัพธ์จะเทียบเท่ากับ linear layer เพียงชั้นเดียว Activation function ทำลายคุณสมบัติการซ้อนกันแบบ composable นี้",
+    "stage": "pre"
+  },
+  {
+    "question": "Output range ของ ReLU activation function คือเท่าไร?",
+    "options": [
+      "(-infinity, infinity)",
+      "[0, infinity)",
+      "(0, 1)",
+      "(-1, 1)"
+    ],
+    "correct": 1,
+    "explanation": "ReLU(x) = max(0, x) ให้ค่าออกเป็น 0 สำหรับ input ที่เป็นลบทั้งหมด และส่ง input ที่เป็นบวกผ่านโดยไม่เปลี่ยนแปลง จึงมี range เป็น [0, infinity)",
+    "stage": "pre"
+  },
+  {
+    "question": "ปัญหา 'dead neuron' ใน ReLU network คืออะไร?",
+    "options": [
+      "Neuron ที่มี bias เป็นศูนย์ ซึ่งไม่สามารถเลื่อน activation threshold ระหว่างการ train ได้",
+      "Neuron ที่คำนวณช้าจนทำให้ forward pass ของทั้ง layer หยุดชะงัก",
+      "Neuron ที่ input ยังคงเป็นลบ ทำให้ output เป็นศูนย์และ gradient เป็นศูนย์ตลอดไป",
+      "Neuron ที่ให้ค่า NaN หลังจากเกิด overflow ใน output ของ layer ก่อนหน้า"
+    ],
+    "correct": 2,
+    "explanation": "ถ้า weighted input ของ ReLU neuron เป็นลบตลอดเวลา (เนื่องจาก initialization ที่ไม่ดีหรือ bias ติดลบมาก) มันจะให้ output เป็น 0 พร้อม gradient 0 และไม่มีทางฟื้นตัวได้ เพราะ gradient เป็นศูนย์หมายความว่าจะไม่มีการ update",
+    "stage": "post"
+  },
+  {
+    "question": "Activation function ใดเป็นค่าเริ่มต้นสำหรับ hidden layer ใน transformer สมัยใหม่อย่าง GPT และ BERT?",
+    "options": [
+      "Sigmoid",
+      "Tanh",
+      "GELU",
+      "ReLU"
+    ],
+    "correct": 2,
+    "explanation": "GELU (Gaussian Error Linear Unit) เป็น activation เริ่มต้นใน transformer ให้การไหลของ gradient ที่ราบเรียบ หลีกเลี่ยง dead neuron และมีการแสดงให้เห็นแล้วว่าให้ผลดีกว่า ReLU ใน language model",
+    "stage": "post"
+  },
+  {
+    "question": "ทำไม softmax จึงใช้เฉพาะใน output layer และไม่ใช้ใน hidden layer เลย?",
+    "options": [
+      "มันใช้ได้เฉพาะกับสองคลาสเท่านั้น ในขณะที่ hidden layer มีหน่วยมากกว่าสองหน่วย",
+      "มันทำให้เกิด exploding gradient เมื่อความกว้างของ hidden layer เกินไม่กี่ร้อนหน่วย",
+      "มันสร้าง probability ที่รวมกันได้ 1 ซึ่ง output layer ต้องการ ส่วน hidden layer ไม่จำเป็นต้องใช้",
+      "มันช้าเกินไปสำหรับ hidden layer เพราะต้องประมวลผลผ่าน batch dimension ทั้งหมด"
+    ],
+    "correct": 2,
+    "explanation": "Softmax ทำให้เวกเตอร์เป็นมาตรฐาน โดยค่าทุกตัวอยู่ในช่วง (0,1) และรวมกันได้ 1 จึงกลายเป็น probability distribution ส่วน hidden layer ต้องรักษาและแปลงข้อมูล ไม่ใช่บีบอัดข้อมูลให้เป็น probability",
+    "stage": "post"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "lesson": "50-hypothesis-generator",
+  "title": "Hypothesis Generator",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม generator ถึงสร้างเป็นคิวที่เรียงลำดับแล้ว แทนที่จะสร้าง hypothesis เพียงตัวเดียว?",
+      "options": [
+        "เพราะ runner ต้องมีสำรองไว้ เพื่อดึง hypothesis ถัดไปออกมาเมื่อตัวแรกล้มเหลว",
+        "เพราะ mock model สร้างได้เฉพาะลิสต์ของ draft จึงสุ่มตัวอย่างจาก hypothesis เดียวไม่ได้",
+        "เพราะขั้นตอน embedding ต้องมีอินพุตมากกว่าหนึ่งตัวจึงจะคำนวณ cosine distance ได้",
+        "เพราะ parser อ่าน hypothesis block เดียวไม่ได้ หากไม่มีตัวคั่นต่อท้าย"
+      ],
+      "correct": 0,
+      "explanation": "การสร้างคิวมีจุดประสงค์เพื่อกระจายต้นทุนการสุ่มตัวอย่างไปทั่วทั้งลูป เมื่อ hypothesis แรกล้มเหลว runner จะดึงตัวถัดไปออกมาโดยไม่ต้องสุ่มตัวอย่างใหม่"
+    },
+    {
+      "stage": "pre",
+      "question": "temperature ramp ทำอะไรในแต่ละรอบ?",
+      "options": [
+        "ทำให้การกระจายของการสุ่มตัวอย่างกว้างขึ้น เพื่อให้ draft ภายหลังอยู่ห่างจาก seed ได้มากขึ้น",
+        "เพิ่ม embedding dimension เพื่อให้ draft ภายหลังมีพื้นที่แตกต่างกันมากขึ้น",
+        "เพิ่ม parser tolerance เพื่อให้ draft ภายหลังที่จัดรูปแบบไม่เข้มงวดยังพาร์สได้",
+        "คูณค่า seed สามเท่าในทุกรอบ เพื่อให้ draft ภายหลังเริ่มจากจุดใหม่"
+      ],
+      "correct": 0,
+      "explanation": "temperature ที่สูงทำให้การกระจายของการสุ่มตัวอย่างกว้างขึ้น ramp จึงผลักให้แต่ละรอบเบี่ยงเบนออกไปไกลขึ้น เพื่อให้ novelty filter มีงานทำ"
+    },
+    {
+      "stage": "check",
+      "question": "novelty filter ปฏิเสธ draft เมื่อไหร่?",
+      "options": [
+        "เมื่อ rank score ของ draft ต่ำกว่า rank threshold ที่ตั้งไว้สำหรับรอบปัจจุบัน",
+        "เมื่อระยะ cosine distance ที่น้อยที่สุดระหว่าง draft กับ survivor ก่อนหน้าใดๆ ต่ำกว่า novelty threshold",
+        "เมื่อ parser ผ่านแต่จำนวน tag ไม่เท่ากับจำนวน tag ของ seed hypothesis",
+        "เมื่อหมายเลขรอบของ draft มากกว่าความยาวของคิว ณ จุดนั้นในการรัน"
+      ],
+      "correct": 1,
+      "explanation": "Novelty คือระยะห่างที่น้อยที่สุดจาก survivor ก่อนหน้า หากระยะนั้นต่ำกว่า threshold draft นั้นคือตัวที่ซ้ำกันเกือบทั้งหมดและจะถูกทิ้ง"
+    },
+    {
+      "stage": "check",
+      "question": "มีองค์ประกอบสามอย่างใดที่รวมกันเป็น rank score?",
+      "options": [
+        "Latency, throughput, cost",
+        "Novelty, specificity, testability",
+        "Temperature, seed, pass index",
+        "Variables, metric, baseline length"
+      ],
+      "correct": 1,
+      "explanation": "rank score คือผลรวมถ่วงน้ำหนักของ novelty, specificity และ testability โดยแต่ละคะแนนย่อยมีค่าอยู่ระหว่างศูนย์ถึงหนึ่ง"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม mock language model ถึงใช้ temperature bucket เป็นคีย์ แทนที่จะใช้ค่า float โดยตรง?",
+      "options": [
+        "เพราะ bucket ทำให้กำหนดการเป็นค่าไม่ต่อเนื่อง ดังนั้นการเปลี่ยน temperature เพียงเล็กน้อยก็เลือก draft ที่ต่างออกไปได้",
+        "เพราะขั้นตอน embedding ต้องใช้คีย์ temperature แบบไม่ต่อเนื่องเพื่อค้นหาเวกเตอร์ seed แต่ละตัว",
+        "เพราะ parser ต้องการฟิลด์ temperature แบบจำนวนเต็มในทุก draft block ที่อ่านกลับมา",
+        "เพราะ float ไม่สามารถทำ hash ได้ ดังนั้น mock model จึงใช้มันเป็นคีย์สำหรับ draft ที่ scripted ไว้ไม่ได้"
+      ],
+      "correct": 0,
+      "explanation": "Bucket แบ่งกำหนดการแบบต่อเนื่องให้เป็นช่วงแยกกัน temperature สองค่าที่อยู่ติดกันอาจถูกจัดเข้า bucket ต่างกัน และดึง draft ต่างกันจากคลัง scripted ซึ่งเป็นวิธีที่ mock จำลองการสุ่มตัวอย่างที่หลากหลาย"
+    },
+    {
+      "stage": "check",
+      "question": "จะเกิดอะไรขึ้นหากทุก draft จาก mock model ไม่ผ่าน parser?",
+      "options": [
+        "generator จะโยน error ร้ายแรงและ runner จะหยุดก่อนการทดลองแรก",
+        "คิวจะว่างเปล่า และแต่ละรอบจะบันทึก parser rejection ไว้ ทำให้สาเหตุของความล้มเหลวตรวจสอบได้",
+        "novelty threshold จะถูกลดค่าลงโดยอัตโนมัติจนกว่าจะมี draft อย่างน้อยหนึ่งตัวผ่านเกณฑ์",
+        "runner จะลองใหม่ด้วย prompt ใหม่ที่ temperature สูงขึ้น จนกว่า draft จะพาร์สได้"
+      ],
+      "correct": 1,
+      "explanation": "ความล้มเหลวของ parser จะถูกบันทึกเป็น log พร้อมเหตุผลการปฏิเสธ คิวอาจว่างเปล่าได้โดยไม่ทำให้ลูปล่ม และ log จะอธิบายสาเหตุ"
+    }
+  ]
+}

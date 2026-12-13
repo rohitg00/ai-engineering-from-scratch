@@ -1,0 +1,90 @@
+{
+  "lesson": "30-eval-driven-agent-development",
+  "title": "การพัฒนาเอเจนต์แบบขับเคลื่อนด้วย Eval",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การประเมินทั้งสามชั้นที่บทเรียนระบุคืออะไร",
+      "options": [
+        "Unit test, integration test และ end-to-end test ของ tool",
+        "Smoke test, regression test และ acceptance test ของการปล่อยเวอร์ชัน",
+        "การตรวจก่อน deploy, การตรวจระหว่างการทำงาน และการทบทวนหลัง deploy",
+        "Static benchmark, custom offline eval และ online eval ใน production"
+      ],
+      "correct": 3,
+      "explanation": "Static (SWE-bench, GAIA), custom offline (LLM-judge, exec, trajectory), online (replay, alert, cost/latency)"
+    },
+    {
+      "stage": "pre",
+      "question": "จุดเริ่มต้นที่ Anthropic แนะนำคืออะไร",
+      "options": [
+        "เริ่มด้วย multi-agent debate ในทุกงาน แล้วลดจำนวนผู้โต้วาทีเมื่อต้นทุนเพิ่มขึ้น",
+        "เริ่มด้วย prompt แบบง่าย ปรับปรุงด้วยการประเมิน และเพิ่มระบบ agentic เฉพาะเมื่อจำเป็น",
+        "เริ่มด้วย frontier model เท่านั้น เพราะโมเดลขนาดเล็กไม่สามารถถึงคุณภาพระดับ production ได้",
+        "เริ่มด้วย hierarchical orchestration โดยมี supervisor ต่อทีม แล้วค่อยลดความซับซ้อนภายหลัง"
+      ],
+      "correct": 1,
+      "explanation": "Anthropic ระบุไว้อย่างชัดเจนว่า evaluation คือลูปชั้นนอกที่ขับเคลื่อนทุกการตัดสินใจอื่น"
+    },
+    {
+      "stage": "check",
+      "question": "Evaluator-optimizer tight loop คืออะไร",
+      "options": [
+        "แคชผลลัพธ์แต่ละรายการ ลองใหม่เมื่อเกิด error และหยุดการทำงานหลังล้มเหลวสามครั้ง",
+        "สุ่มผลลัพธ์จำนวนมาก เรียงตามคะแนน และลบรายการที่เกือบเหมือนกันออก",
+        "Proposer ร่างคำตอบ evaluator ตัดสิน และลูปปรับปรุงซ้ำจนกว่า evaluator จะผ่าน",
+        "เทรนด้วยข้อมูลใหม่ ประเมินบน held-out set และ deploy เมื่อคะแนนดีขึ้น"
+      ],
+      "correct": 2,
+      "explanation": "นี่คือ Self-Refine ในรูปแบบทั่วไป: flow ใดก็ห่อด้วย propose-judge-refine ได้"
+    },
+    {
+      "stage": "check",
+      "question": "แนวปฏิบัติที่ดีที่สุดในปี 2026 สำหรับตำแหน่งที่เก็บ eval คืออะไร",
+      "options": [
+        "รันทุกไตรมาส เป็นรายงานที่แชร์ให้ทีม product",
+        "เป็นของทีม QA เพียงทีมเดียว และรันด้วยมือก่อนปล่อยทุกเวอร์ชัน",
+        "อยู่ข้างโค้ด รันใน CI ทุก PR และใช้คะแนน eval เป็นเงื่อนไขในการ merge",
+        "อยู่ในแดชบอร์ดของ vendor ภายนอก และตรวจหลังทุกการ deploy"
+      ],
+      "correct": 2,
+      "explanation": "Co-located กับโค้ด ผ่านการคุมด้วย CI และติดตาม regression คือมาตรฐาน"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมบทเรียนจึงเตือนไม่ให้ใช้ LLM-judge โดยไม่มีการยึดโยงกับข้อมูลจริง",
+      "options": [
+        "มันขัดกับ Apache 2.0",
+        "Judge ก็หลอนได้เช่นกัน จึงควรยึดคำตัดสินกับเครื่องมือภายนอก เช่นใน CRITIC",
+        "มันช้าเกินไป เพราะทุกผลลัพธ์ที่ถูกตัดสินต้องใช้การเรียกโมเดลเพิ่มอีกหนึ่งครั้งเต็มรูปแบบ",
+        "มันใช้ได้เฉพาะบน GPU เพราะโมเดล judge ต้องใช้ accelerator ในการให้คะแนนผลลัพธ์"
+      ],
+      "correct": 1,
+      "explanation": "CRITIC (บทเรียนที่ 5) ใช้ได้ที่นี่: การตรวจสอบที่ยึดกับเครื่องมือช่วยให้ judge ซื่อสัตย์"
+    },
+    {
+      "stage": "post",
+      "question": "อันตรายของการ over-fit กับ eval คืออะไร",
+      "options": [
+        "Vector index แตกกระจายเมื่อชุด eval ใหญ่เกินหนึ่ง shard",
+        "ต้นทุนการคำนวณเพิ่มขึ้น เพราะการรัน eval แต่ละครั้งต้องรันเคส test ก่อนหน้าทั้งหมดซ้ำ",
+        "Latency ลดลงมากเกินไป จนเอเจนต์ตอบก่อนที่จะอ่าน prompt",
+        "การปรับแต่งให้เข้ากับชุด eval ทำให้เบี่ยงออกจากประโยชน์ที่แท้จริงในการใช้งาน จึงควรหมุนเวียนเคส"
+      ],
+      "correct": 3,
+      "explanation": "การหมุนเวียนชุด eval ช่วยให้การปรับแต่งยังสอดคล้องกับสภาพการใช้งานจริงบน production"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม eval ที่ไม่เสถียร (flaky) จึงก่อให้เกิดปัญหา",
+      "options": [
+        "ประวัติของแต่ละรอบการรันซ้ำจะบวกเข้ามาเรื่อย ๆ จนเกิน context window",
+        "เข้าถึงฐานข้อมูลจากภายใน sandbox ของ CI runner ไม่ได้",
+        "ต้นทุน inference เพิ่มเป็นสองเท่า เพราะเคสที่ flaky จะถูกรันซ้ำจนกว่าจะผ่าน",
+        "เคสที่ไม่กำหนดผลแน่นอนทำให้เกิดสัญญาณเตือนผิดพลาด จึงต้องกำหนด seed และ snapshot สถานะ"
+      ],
+      "correct": 3,
+      "explanation": "Flakiness ทำให้ regression อ่านไม่ออก จึงจำเป็นต้องมี determinism (seed และ state snapshot)"
+    }
+  ]
+}

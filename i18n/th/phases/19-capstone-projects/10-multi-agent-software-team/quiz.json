@@ -1,0 +1,90 @@
+{
+  "lesson": "10-multi-agent-software-team",
+  "title": "แคปสโตน 10 — ทีมวิศวกรซอฟต์แวร์แบบหลายเอเจนต์",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม single-agent harness จึงชนเพดานกับงานขนาดใหญ่ แม้จะมี context 200k token?",
+      "options": [
+        "context เดียวไม่สามารถเก็บ plan, code slice และ test output ไว้พร้อมกันได้",
+        "single agent ไม่สามารถเรียก tool ได้อีกเมื่องานเกิน 200k token",
+        "โมเดลไม่รองรับ git operation เกินกว่า diff แบบง่ายโดยธรรมชาติ",
+        "sandbox ไม่ยอมรัน process มากกว่าหนึ่งตัวต่อ repo ในเวลาเดียวกัน"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "บทบาท architect รับผิดชอบอะไรในรูปแบบ factory นี้?",
+      "options": [
+        "รัน test suite เต็มใน clean sandbox หลังการ merge แต่ละครั้ง",
+        "อ่าน issue และส่ง plan ที่ระบุ interface อย่างชัดเจน",
+        "รีวิว merged diff เพื่อหา hallucination และ style drift",
+        "force-merge branch เมื่อ coder ไม่เห็นตรงกันเกี่ยวกับไฟล์ที่ใช้ร่วมกัน"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมแต่ละ coder จึงทำงานใน git worktree ของตัวเองบวกกับ Daytona sandbox?",
+      "options": [
+        "architect กำหนดให้ plan ต้องมี worktree ID เพื่อมอบหมายแต่ละ subtask",
+        "Daytona เป็น sandbox เดียวที่รองรับการ SSH เข้า git worktree",
+        "โครงสร้างต้นไม้ที่แยกกันทำให้ coder N คนทำงานขนานได้โดยไม่ทับไฟล์กัน",
+        "worktree โคลนได้เร็วกว่า branch เพราะข้ามประวัติ commit"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "reviewer ถูกจำกัดอย่างไรเพื่อให้การรีวิวมีความเป็นกลาง?",
+      "options": [
+        "ไม่สามารถอนุมัติ diff ที่ตัวเองเขียนหรือเสนอเอง",
+        "ทำงานได้ก็ต่อเมื่อ tester อนุมัติแล้วเท่านั้น",
+        "ต้องอนุมัติทุก diff ที่อ่าน",
+        "ต้องเป็นโมเดลเดียวกับ architect"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด rubric จึงถ่วงน้ำหนักประสิทธิภาพ token เทียบกับ single-agent baseline?",
+      "options": [
+        "Single-agent ไม่มีระบบ observability สำหรับ trace ของ Langfuse",
+        "Multi-agent ถูกกว่าเสมอเพราะแต่ละบทบาทใช้ prompt ที่สั้นกว่า",
+        "การส่งต่องานเพิ่ม token ของ summary ดังนั้น factory ต้องชนะในแง่ต่อดอลลาร์",
+        "ต้นทุน token ไม่เกี่ยวข้องกับประสิทธิภาพในงาน benchmark"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "artifact ใดถูกสร้างจาก issue ที่ล้มเหลวแต่ละรายการระหว่าง post-mortem?",
+      "options": [
+        "template plan ใหม่ของ architect ที่เขียนจากการรัน issue ที่ล้มเหลว",
+        "สเปก A2A protocol ที่อัปเดตแล้วซึ่งเผยแพร่ไปยัง registry กลาง",
+        "histogram ความล้มเหลวของการส่งต่องาน แสดงว่าขอบเขตบทบาทใดพัง",
+        "log การ force-push ที่ระบุทุก branch ซึ่ง coder เขียนทับประวัติ"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "แคปสโตนใช้ชุดประเมินผลใดในการให้คะแนน pass@1 ข้ามทุกบทบาท?",
+      "options": [
+        "ชุดโจทย์ HumanEval-Java",
+        "ชุด repo ของ MigrationBench",
+        "MT-Bench-v2",
+        "ชุดย่อย SWE-bench Pro 50 issue"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

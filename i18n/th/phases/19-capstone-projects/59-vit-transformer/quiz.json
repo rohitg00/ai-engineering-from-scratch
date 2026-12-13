@@ -1,0 +1,78 @@
+{
+  "lesson": "59-vit-transformer",
+  "title": "ตัวเข้ารหัส Vision Transformer",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม ViT block มาตรฐานจึงวาง LayerNorm แบบ pre-LN แทนที่จะเป็น post-LN?",
+      "options": [
+        "Pre-LN ทำงานเร็วกว่า เพราะตัดหนึ่งใน LayerNorm สองตัวต่อ block ออก",
+        "Post-LN ใช้หน่วยความจำมากกว่า เพราะต้องเก็บสำเนา residual activation ทุกตัวไว้สองชุด",
+        "Pre-LN เทรนได้เสถียรในโมเดลที่ลึกโดยไม่ต้องใช้ warm-up ขณะที่ post-LN จะ diverge เมื่อลึกเกินประมาณ 6 ชั้น",
+        "Post-LN ติดสิทธิบัตรอยู่ จึงทำให้ implementation แบบ open source หันมาใช้ pre-LN"
+      ],
+      "correct": 2,
+      "explanation": "Pre-LN ทำ normalization กับ input ของแต่ละ sub-layer ซึ่งช่วยให้ gradient norm ถูกจำกัดขอบเขตเมื่อโมเดลลึกขึ้น"
+    },
+    {
+      "stage": "pre",
+      "question": "เมื่อ hidden=768 และ heads=12 แล้ว head dimension ต่อ head คือเท่าไร และสำคัญอย่างไร?",
+      "options": [
+        "12 กำหนดจากจำนวน head เพื่อให้แต่ละ head พอดีกับ shared memory ของ GPU ขนาดเล็ก",
+        "96 กำหนดโดย ResNet-50",
+        "768 เพราะทั้งสิบสอง head ใช้การ projection แบบเต็มความกว้างร่วมกัน แล้วค่อยแบ่งภายหลัง",
+        "64 ซึ่งกำหนดความกว้างที่แต่ละ head ใช้ attend ทำให้ head ทั้งสิบสองทำงานขนานกันได้"
+      ],
+      "correct": 3,
+      "explanation": "head_dim = hidden / heads = 64 โดยแต่ละ head project token ไปเป็น q/k/v ขนาด 64 มิติของตัวเอง และคำนวณ attention map ของตัวเอง"
+    },
+    {
+      "stage": "check",
+      "question": "ตัวเข้ารหัส ViT ต้องใช้ causal attention mask หรือไม่?",
+      "options": [
+        "ไม่ต้อง เพราะ encoder เป็นแบบ bidirectional ทุก token attend ถึงทุก token อื่น",
+        "ใช้ตอนเทรน เพื่อไม่ให้แต่ละ patch อ่าน patch ที่อยู่ถัดไป",
+        "ต้องใช้ เหมือน GPT decoder เพื่อไม่ให้ patch อ่าน patch ที่มาทีหลังตามลำดับ raster",
+        "ใช้เฉพาะแถวของ CLS เพื่อไม่ให้มันอ่าน patch ที่วางไว้หลังตัวมัน"
+      ],
+      "correct": 0,
+      "explanation": "vision encoder เป็นแบบ bidirectional ส่วน causal masking จะปรากฏภายหลังเมื่อ text decoder นำ output จาก cross-attention ไปใช้"
+    },
+    {
+      "stage": "check",
+      "question": "หลังผ่านทั้ง 12 block แล้ว hidden state สุดท้ายของ CLS token แทนอะไร?",
+      "options": [
+        "เวกเตอร์สรุปที่เรียนรู้มาของทั้งภาพ ซึ่ง head จะ project ไปเป็น logits หรือ embedding",
+        "เฉพาะ patch สุดท้ายเท่านั้น โดย attention ย้ายข้อมูลสรุปของภาพมาไว้ในตำแหน่งนั้น",
+        "สัญญาณรบกวนแบบสุ่ม: CLS token ไม่ได้รับ gradient และคงค่าเริ่มต้นไว้",
+        "สำเนาของ input embedding เพราะ residual connection ส่งผ่านมันโดยไม่เปลี่ยนแปลง"
+      ],
+      "correct": 0,
+      "explanation": "CLS token เริ่มต้นว่างเปล่า แล้วสะสมข้อมูลจากทุก patch ผ่าน self-attention ตลอดทั้ง 12 block"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด feed-forward layer จึงขยายเป็น 4 เท่าของ hidden dim?",
+      "options": [
+        "ช่วยลด FLOPs ลงครึ่งหนึ่ง เพราะ layer ที่กว้างขึ้นทำให้ block ใช้ attention head น้อยลงได้",
+        "PyTorch กำหนดให้ต้องเป็น 4 เท่า",
+        "เป็นจุดที่เหมาะสมจากการทดลองตั้งแต่ Transformer ดั้งเดิม ขนาดเล็กกว่าจะ underfit ขนาดใหญ่กว่าจะ overfit",
+        "ทำให้ไม่จำเป็นต้องใช้ attention เพราะ layer ที่กว้างขึ้นผสมข้อมูลข้าม token ได้เอง"
+      ],
+      "correct": 2,
+      "explanation": "ค่า 4 เท่าใช้ได้ผลทั้ง language และ vision transformer ตั้งแต่ปี 2017 โดย capacity ต่อพารามิเตอร์สูงสุดที่จุดนี้"
+    },
+    {
+      "stage": "post",
+      "question": "ส่วนขยายของตระกูลโมเดลใดที่คงสมการของ block ไว้เหมือนเดิม แต่เพิ่ม learned token ไว้ด้านหน้า?",
+      "options": [
+        "Causal masking ซึ่งซ่อน patch ที่มาทีหลังไม่ให้ patch ก่อนหน้ามองเห็น",
+        "การหมุน RoPE กับ query และ key vector ในแต่ละ head",
+        "Register token (DINOv2): learned vector จำนวนไม่กี่ตัววางหลัง CLS เพื่อเก็บสถิติภาพรวมของทั้งภาพ",
+        "Mixture-of-experts ซึ่งแทนที่ feed-forward layer แต่ละชั้นด้วยชุด expert layer ที่ถูก route เข้าไป"
+      ],
+      "correct": 2,
+      "explanation": "Register token ช่วยให้ attention เสถียรขึ้นโดยไม่เปลี่ยนสมการของ block เพราะมันเป็นเพียงตำแหน่งเพิ่มเติมในลำดับ"
+    }
+  ]
+}

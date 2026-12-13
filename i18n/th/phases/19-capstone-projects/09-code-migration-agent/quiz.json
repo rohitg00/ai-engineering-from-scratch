@@ -1,0 +1,90 @@
+{
+  "lesson": "09-code-migration-agent",
+  "title": "Capstone 09 — ตัวแทนย้ายโค้ด (การอัปเกรดภาษาและรันไทม์ระดับ repo)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม pipeline จึงรวม substrate แบบ deterministic เข้ากับ agent layer แทนที่จะใช้อย่างใดอย่างหนึ่ง",
+      "options": [
+        "Agent ทำงานเร็วกว่า recipe ดังนั้น deterministic layer จึงไม่จำเป็น",
+        "Recipe จัดการการเขียนใหม่เชิงกลได้ถูกกว่า เหลือส่วนที่กำกวมให้ agent",
+        "Determinism จำเป็นเฉพาะกับการอัปเดต build system และ lockfile",
+        "Deterministic recipe ทำงานช้ากว่าการเรียก LLM เพราะต้อง build ทั้งหมด"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "pipeline ใช้สัญญาณอะไรเป็นความจริงพื้นฐาน (ground truth) ว่าการย้ายโค้ดสำเร็จ",
+      "options": [
+        "Agent ให้คะแนนตัวเองตาม rubric หลังแต่ละขั้นของการย้ายโค้ด",
+        "Reviewer อนุมัติ PR หลังอ่าน diff ทั้งหมดด้วยตนเอง",
+        "ขนาด diff ต่ำกว่าเส้นจำกัดบรรทัดที่กำหนดตาม repository และภาษา",
+        "CI ใน sandbox ผ่าน และ coverage ไม่ลดลงเกินเกณฑ์ที่กำหนด"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "agent loop บังคับใช้งบประมาณ (budget cap) ใดต่อ repo",
+      "options": [
+        "เวลาจริง 30 นาที ค่าใช้จ่าย 8 ดอลลาร์ และ 20 turn ของ agent",
+        "เวลาจริง 1 ชั่วโมง และ 100 turn",
+        "ไม่จำกัดเวลาและค่าใช้จ่าย หยุดเฉพาะเมื่อเกิดข้อผิดพลาด",
+        "ไม่จำกัด turn และเพดานค่าใช้จ่าย 100 ดอลลาร์"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "gate ใดทำงานเมื่อ coverage ลดลงเกินประมาณ 2% หลังการย้ายโค้ด",
+      "options": [
+        "substrate แบบ deterministic รัน recipe ซ้ำด้วยแฟล็กที่เข้มงวดกว่า",
+        "repo ถูกบันทึกเป็นความล้มเหลวประเภท coverage_regression ไม่ใช่ PR ที่สะอาด",
+        "agent force-push การแก้ไขไปยัง migration branch โดยอัตโนมัติ",
+        "ข้าม reviewer และ PR ถูก merge อัตโนมัติหลังหน่วงเวลา"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดจึงถือว่า failure taxonomy เป็นผลลัพธ์ที่ส่งมอบ ไม่ใช่ไฟล์ประกอบข้างเคียง",
+      "options": [
+        "ใช้แทน test suite สำหรับ repo ที่ไม่ผ่านการรันการย้ายโค้ด Java",
+        "GitHub branch protection rules กำหนดให้ต้องมีบน repo ที่ย้ายแล้ว",
+        "ใช้เป็นไปตาม checklist การปฏิบัติตามข้อกำหนดของทีม audit ระดับองค์กร",
+        "จัดกลุ่ม repo ที่ล้มเหลวตามประเภท เพื่อให้ผู้เขียน recipe กำหนดเป้าหมายไปยังความล้มเหลวอันดับต้นๆ"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "public benchmark ใดที่ capstone นี้ใช้สำหรับการย้ายจาก Java 8 ไป 17",
+      "options": [
+        "MMLU-Pro",
+        "MigrationBench",
+        "ViDoRe v3",
+        "SWE-bench Pro"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "rubric การผสานรวม agent วัดอะไรเกี่ยวกับการกระจายของการแก้ไข",
+      "options": [
+        "จำนวน dependency ที่ pin ไว้ในไฟล์ build ที่ย้ายแล้ว",
+        "สัดส่วนการแก้ไขที่มาจาก OpenRewrite เทียบกับ agent layer",
+        "จำนวน force-push ต่อ repo ระหว่างการรันการย้ายโค้ด",
+        "ความเร็วในการ tokenize ไฟล์ต้นฉบับใน prompt ของ LLM ฝั่ง agent"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

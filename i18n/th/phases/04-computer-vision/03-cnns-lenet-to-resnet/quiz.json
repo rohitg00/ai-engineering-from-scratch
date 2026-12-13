@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "อาร์คิเทคเจอร์ชิ้นไหนของ AlexNet (2012) ที่ทำให้การฝึก CNN ลึกบน GPU เป็นไปได้จริง",
+      "options": [
+        "Residual connection ที่ให้ gradient ข้ามบล็อกที่มีหลายเลเยอร์ได้",
+        "Depthwise separable convolution ที่ลดจำนวนการคูณต่อเลเยอร์",
+        "แทนที่ tanh ด้วย ReLU ซึ่งไม่อิ่มตัว (saturate) และทำให้การลู่เข้า (convergence) เร็วขึ้น",
+        "Batch normalization กับอินพุตของทุกเลเยอร์เพื่อทำให้ gradient เสถียร"
+      ],
+      "correct": 2,
+      "explanation": "การเพิ่มความเร็วในการฝึกครั้งใหญ่ที่สุดของ AlexNet มาจาก ReLU tanh อิ่มตัวเมื่ออินพุตมีค่าบวกหรือลบมาก ซึ่งทำให้ gradient หายไปและจำกัดความลึกที่ฝึกได้ ReLU เป็นฟังก์ชันเชิงเส้นเป็นช่วง ๆ และไม่อิ่มตัวเมื่ออินพุตเป็นบวก เป็นการเปลี่ยนแปลงเพียงอย่างเดียวที่ทำให้การฝึกจากใช้เวลาหลายสัปดาห์เหลือไม่กี่วัน Dropout และการขนานกันบน GPU ก็สำคัญ แต่ ReLU คือสิ่งที่ปลดล็อกความลึกได้"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไม VGG จึงเลือกใช้การซ้อน convolution ขนาด 3x3 แทนที่จะใช้ kernel ขนาดใหญ่กว่าเพียงตัวเดียว",
+      "options": [
+        "Convolution 3x3 สองชั้นครอบคลุม receptive field 5x5 ได้ด้วยพารามิเตอร์ที่น้อยกว่า และมี ReLU เพิ่มอีกหนึ่งชั้น",
+        "Convolution 3x3 มี rotation invariance โดยโครงสร้าง ส่วน kernel 5x5 และ 7x7 ไม่มี",
+        "Kernel ขนาดเล็กทำงานได้เร็วกว่าบน CPU และ VGG ถูกฝึกบน CPU ในตอนแรก",
+        "Kernel ขนาดใหญ่ฝึกด้วย SGD ไม่ได้ เพราะ gradient ของมันระเบิด"
+      ],
+      "correct": 0,
+      "explanation": "Convolution 3x3 สองชั้นที่ซ้อนกันเห็น patch 5x5 เดียวกับ convolution 5x5 หนึ่งชั้น แต่ใช้พารามิเตอร์น้อยกว่า (2 * 3 * 3 * C^2 = 18C^2 เทียบกับ 25C^2) และมี non-linearity เพิ่มอีกหนึ่งชั้น non-linearity ที่เพิ่มขึ้นนี้ทำให้ความสามารถในการแสดงผล (expressive power) สูงขึ้น VGG นำข้อสังเกตนี้ไปสร้างเป็นอาร์คิเทคเจอร์ทั้งชุด โดยใช้บล็อกชนิดเดียวซ้ำกันทั้งหมด"
+    },
+    {
+      "stage": "post",
+      "question": "ResNet เสนอ residual connection เป็น y = F(x) + x ปัญหาใดที่สิ่งนี้แก้ได้",
+      "options": [
+        "Vanishing activation คือเลเยอร์ ReLU ให้ผลลัพธ์เป็นศูนย์ทั้งหมดหลังจากซ้อนประมาณ 20 เลเยอร์",
+        "Degradation คือเน็ตเวิร์กแบบ plain ที่ลึกมากจะฝึกได้แย่กว่า เพราะการเรียนรู้ identity mapping ทำได้ยาก",
+        "Overfitting ที่ส่วน classifier head เพราะ shortcut ทำหน้าที่เป็นตัวควบคุม (regularizer) ให้กับเลเยอร์ท้ายสุด",
+        "การใช้หน่วยความจำระหว่าง backprop เพราะ shortcut ทำให้ activation ถูกคืนหน่วยความจำได้เร็วขึ้น"
+      ],
+      "correct": 1,
+      "explanation": "ก่อน ResNet ค่า loss ในการฝึกเริ่มเพิ่มขึ้นเมื่อเลเยอร์เกินประมาณ 20 ชั้น ทั้งที่เน็ตเวิร์กมี capacity มากขึ้น นี่คือปัญหา degradation residual block สามารถแทน identity ได้โดยง่ายด้วยการทำให้ F เป็นศูนย์ ซึ่งให้ optimizer มีค่าเริ่มต้นที่ปลอดภัย เมื่อมีทางออกนี้ แต่ละบล็อกที่เพิ่มเข้ามาก็สามารถทำให้เน็ตเวิร์กดีขึ้นเล็กน้อยได้ นี่คือเหตุผลที่เน็ตเวิร์กที่มีมากกว่า 100 เลเยอร์ฝึกได้"
+    },
+    {
+      "stage": "post",
+      "question": "ใน BasicBlock ของ ResNet ที่มี in_channels=64, out_channels=128, stride=2 shortcut branch ทำหน้าที่อะไร",
+      "options": [
+        "เป็น branch placeholder ที่ถูกตัดออกตอนอนุมาน (inference) เพื่อประหยัดการคำนวณ",
+        "เป็น max-pool ขนาด 2x2 ที่ลดขนาด spatial ลงครึ่งหนึ่งและไม่เปลี่ยนจำนวน channel",
+        "เป็น identity เสมอ ส่วน main branch จัดการการเปลี่ยนรูปร่างด้วย stride ของมันเอง",
+        "เป็น conv 1x1 ที่มี stride 2 โดยมีจำนวน channel และขนาดตรงกับ main branch"
+      ],
+      "correct": 3,
+      "explanation": "เมื่อบล็อกเปลี่ยนจำนวน channel หรือ spatial stride ไม่สามารถบวก identity path เข้ากับ main branch โดยตรงได้ เพราะรูปร่างไม่ตรงกัน shortcut จึงกลายเป็น conv 1x1 ที่มี stride=2 และมี C_out channel ซึ่งอาจตามด้วย batch norm ก็ได้ ใช้ identity pass-through เฉพาะเมื่อ in_c == out_c และ stride == 1 เท่านั้น"
+    },
+    {
+      "stage": "post",
+      "question": "ResNet-18 มีพารามิเตอร์ประมาณ 11.7M และให้ผลเท่าหรือดีกว่า VGG-16 (138M พารามิเตอร์) บน ImageNet สิ่งนี้บ่งบอกอะไรเกี่ยวกับ VGG",
+      "options": [
+        "ความแม่นยำของ VGG บน ImageNet ถูกวัดผิดในเปเปอร์ต้นฉบับ",
+        "VGG ถูกฝึกด้วย optimizer ที่แย่กว่าและ learning rate ที่ปรับไม่ดี",
+        "พารามิเตอร์ส่วนใหญ่ของ VGG อยู่ที่ส่วน fully connected head และความลึกที่ซ้ำซ้อน",
+        "kernel 3x3 ของ VGG เล็กเกินไปจนเรียนรู้ feature ที่ดีในเลเยอร์สูง ๆ ไม่ได้"
+      ],
+      "correct": 2,
+      "explanation": "จำนวนพารามิเตอร์ของ VGG-16 ถูกครอบงำโดย classifier แบบ fully connected ขนาดใหญ่ (dense สามชั้นบน activation 25088 ค่า) และ plain stack ที่ลึกของมันไม่สามารถเพิ่มเลเยอร์ได้อย่างมีประสิทธิภาพเท่า residual stack ResNet-18 แทนที่ FC head ด้วย global average pool ตามด้วย linear หนึ่งชั้น และใช้ residual block ซึ่งรวมกันให้ประสิทธิภาพด้านพารามิเตอร์ประมาณ 12 เท่าที่ความแม่นยำใกล้เคียงกัน"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "13-mcp-server-with-registry",
+  "title": "แคปสโตน 13: MCP Server แบบ Stateless พร้อม Registry และการกำกับดูแล",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมแคปสโตนนี้จึงใช้ทั้ง server.json และ server/discover?",
+      "options": [
+        "server.json เก็บ session ลงดิสก์ ส่วน server/discover ลบ session เมื่อโปรเซสปิด",
+        "Registry กำหนดให้ไฟล์ทั้งสองมีวันที่เวอร์ชันและ hash ที่เหมือนกัน",
+        "ทั้งสองเป็นชื่อเรียกของ tool manifest ตัวเดียวกัน แต่ให้บริการผ่าน path ต่างกัน",
+        "server.json เผยแพร่ metadata สำหรับการติดตั้ง ส่วน server/discover รายงาน capability ปัจจุบัน"
+      ],
+      "correct": 3,
+      "explanation": "Registry record ช่วยให้ client หาและตั้งค่า server ได้ ส่วน RPC แบบ live รายงานสิ่งที่โปรเซสที่กำลังทำงานรองรับ schema และโดเมนของเวอร์ชันของทั้งสองเป็นอิสระต่อกัน แต่ identity ที่เผยแพร่ต้องใช้ namespace ที่ผ่านการยืนยันตัวตนแล้ว และต้องตรงกับ serverInfo แบบ live"
+    },
+    {
+      "stage": "check",
+      "question": "อะไรมาแทนที่ handshake ของ initialize ใน MCP revision 2026-07-28?",
+      "options": [
+        "Mcp-Session-Id ร่วมกับ notifications/initialized",
+        "แต่ละ request มี version และ capabilities มาด้วย และ client เรียก server/discover ได้",
+        "request GET ที่เปิด server stream ถาวรสำหรับการเปลี่ยนแปลงรายการ",
+        "session cookie ที่ส่งครั้งเดียวต่อ TCP connection และผูกกับ IP ของ client"
+      ],
+      "correct": 1,
+      "explanation": "โปรโตคอลเป็น stateless โดย version และ capabilities เป็น metadata ของ request ส่วน server/discover ให้การค้นหา version และ capability แบบ live โดยไม่ต้องสร้าง session"
+    },
+    {
+      "stage": "check",
+      "question": "พฤติกรรมของ tools/list แบบใดรองรับการค้นหาที่ปลอดภัยและมีประสิทธิภาพ?",
+      "options": [
+        "response ที่แคชตลอดไปโดยไม่มี scope และใช้ร่วมกันข้ามผู้เช่า",
+        "ลำดับ tool แบบสุ่มในแต่ละ replica เพื่อกระจายภาระของแคช",
+        "รายการที่สร้างขึ้นใน handshake ของ initialize และผูกกับ connection",
+        "ลำดับที่กำหนดแน่นอน ร่วมกับ ttlMs และ cacheScope ที่เหมาะสม"
+      ],
+      "correct": 3,
+      "explanation": "ลำดับที่คงที่ช่วยให้ผลลัพธ์ทำซ้ำได้และช่วยให้ prompt caching ทำงานได้ ttlMs บอกอายุของข้อมูล และ cacheScope ป้องกันไม่ให้ผลลัพธ์เฉพาะผู้ใช้รั่วผ่านแคชที่ใช้ร่วมกัน"
+    },
+    {
+      "stage": "check",
+      "question": "ดีไซน์ Streamable HTTP แบบใดตรงกับ transport แบบ stateless ปัจจุบัน?",
+      "options": [
+        "client ทุกตัวต้องใช้ sticky routing ของ load balancer ไปยัง replica เดียว",
+        "POST สร้าง session, GET กลับมาใช้ session และ DELETE ปิดในภายหลัง",
+        "standalone GET stream ที่ใช้ Last-Event-ID replay เมื่อเชื่อมต่อใหม่",
+        "JSON-RPC message แต่ละข้อความเป็น POST แยกกัน โดยได้ตอบกลับเป็น JSON หรือ SSE"
+      ],
+      "correct": 3,
+      "explanation": "Streamable HTTP ปัจจุบันใช้เฉพาะ POST สำหรับข้อความ MCP และไม่มี protocol session, standalone GET stream, การลบ session ด้วย DELETE หรือการ resume ด้วย Last-Event-ID"
+    },
+    {
+      "stage": "post",
+      "question": "production server ต้องตรวจสอบอะไรก่อนที่ handler ของ tool ที่นโยบายอนุมัติแล้วจะทำงาน?",
+      "options": [
+        "metadata ของโปรโตคอล พร้อมกับ token issuer, audience, วันหมดอายุ, scope และการอนุมัติ",
+        "server.json ระบุ remote URL, ประเภท transport และ auth mode",
+        "เพียงแค่มีคนโพสต์ข้อความอนุมัติในช่องรีวิว",
+        "annotation destructiveHint ของ tool และ version ของ input schema"
+      ],
+      "correct": 0,
+      "explanation": "การตรวจ transport metadata, การตรวจ token และนโยบายเป็นด่านแยกกัน annotation และ metadata ของการเผยแพร่ไม่ได้ให้สิทธิ์ใด ๆ"
+    },
+    {
+      "stage": "post",
+      "question": "หลักฐานใดสนับสนุนข้อกล่าวอ้างว่า server ขยายขนาดได้โดยไม่มี protocol session ได้ดีที่สุด?",
+      "options": [
+        "รายการ remote ใน server.json",
+        "การรันพร้อมกันระดับ wire ข้าม replica สองตัวโดยไม่มี affinity",
+        "unit test ที่สร้าง response dictionary หนึ่งชุดสำหรับแต่ละ tool",
+        "ไดอะแกรมที่แสดง load balancer อยู่หน้า replica หลายตัว"
+      ],
+      "correct": 1,
+      "explanation": "ต้องทดสอบ transport และขอบเขตการ deploy จริง การสลับ request ไปมาระหว่าง replica พิสูจน์ว่าความถูกต้องไม่ได้ซ่อนอยู่ในโปรเซสเดียวหรือใน sticky session"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "62-vision-language-pretraining",
+  "title": "การ Pretrain แบบ Vision-Language",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การรวม InfoNCE กับ LM loss ทำให้โมเดลเดียวเรียนรู้ความสามารถที่แตกต่างกันสองอย่างอะไรบ้าง",
+      "options": [
+        "การจัดอันดับ (หารูปภาพที่ตรงกับคำบรรยาย) และการสร้างข้อความ (เขียนคำบรรยายให้รูปภาพ)",
+        "การบีบอัดรูปภาพให้เป็นรหัสแบบไม่ต่อเนื่อง และการคลายรหัสเหล่านั้นกลับเป็นพิกเซล",
+        "ความเร็ว (FLOPs ต่อรูปน้อยลงตอน inference) และความแม่นยำ (loss ต่ำลงบนชุดฝึก)",
+        "การตัดคำ (แบ่งคำบรรยายเป็น subword) และการรวมคำ (ต่อ subword กลับเป็นข้อความ)"
+      ],
+      "correct": 0,
+      "explanation": "InfoNCE จัดการเรื่องการจัดอันดับ ส่วน LM loss จัดการเรื่องการสร้างข้อความ CoCa, BLIP และโมเดลลักษณะนี้รวมทั้งสองอย่างไว้ในการฝึกรอบเดียว"
+    },
+    {
+      "stage": "pre",
+      "question": "ใน InfoNCE สำหรับ batch ขนาด N คู่ จะเกิดคู่ positive และคู่ negative กี่คู่",
+      "options": [
+        "N คู่ positive อยู่บนเส้นทแยงมุมหลัก และ N คู่ negative อยู่บนเส้นทแยงมุมรอง",
+        "N คู่ positive อยู่บนเส้นทแยงมุมหลักของ similarity matrix และ N*(N-1) คู่ negative อยู่นอกเส้นทแยงมุม",
+        "1 คู่ positive ต่อ batch อยู่บนเส้นทแยงมุม และ N คู่ negative ต่อแถวของ matrix",
+        "N^2 คู่ positive"
+      ],
+      "correct": 1,
+      "explanation": "คู่ที่ตรงกันทั้ง N คู่อยู่บนเส้นทแยงมุม ส่วนทุกตำแหน่งนอกเส้นทแยงมุมคือ negative"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด contrastive temperature มักถูกกำหนดให้เป็นพารามิเตอร์ที่เรียนรู้ได้",
+      "options": [
+        "เพื่อหลีกเลี่ยงการใช้ Adam กับ encoder ทั้งสองตัว",
+        "PyTorch บังคับให้ต้องทำเช่นนี้ เพราะ cross-entropy loss ไม่รับ logits ที่ไม่ได้ปรับสเกลด้วยพารามิเตอร์",
+        "tau ที่เรียนรู้ได้เร็วกว่าบน GPU เพราะ compiler รวมการคูณเมทริกซ์ของ similarity เข้ากับ softmax ในขั้นตอนเดียว",
+        "การปรับด้วยมือเปราะบาง ส่วน tau ที่เรียนรู้ได้จะปรับความคมของ softmax ให้เหมาะสมเมื่อสเกลของ embedding เปลี่ยนไป"
+      ],
+      "correct": 3,
+      "explanation": "CLIP ใช้ log-tau ที่เรียนรู้ได้ เพื่อให้ softmax ของ contrastive อยู่ในช่วงที่มีประโยชน์เมื่อ norm ของ embedding เพิ่มขึ้น"
+    },
+    {
+      "stage": "check",
+      "question": "ซับโมดูลใดได้รับ gradient จาก LM loss แต่ไม่ได้รับจาก contrastive loss",
+      "options": [
+        "MLP projector",
+        "vision encoder",
+        "text-side encoder",
+        "cross-attention decoder"
+      ],
+      "correct": 3,
+      "explanation": "Contrastive loss ไม่แตะ decoder ส่วน LM loss ไม่แตะ encoder ฝั่งข้อความที่ใช้ mean-pool"
+    },
+    {
+      "stage": "check",
+      "question": "ผลของ ignore_index=PAD_ID ใน cross-entropy ของ LM คืออะไร",
+      "options": [
+        "ทำให้ loss เร็วขึ้นโดยลดมิติของ vocabulary ใน logits ที่ตำแหน่ง padding",
+        "เข้ารหัส pad token เพื่อไม่ให้ decoder อ่านมันเป็นส่วนหนึ่งของข้อความคำบรรยายที่สร้างขึ้น",
+        "ตัดตำแหน่ง padding ออกจาก loss เพื่อไม่ให้โมเดลถูกลงโทษจากโทเคนที่อยู่หลังคำบรรยาย",
+        "จัดเรียงโทเคนใหม่ให้ padding ไปอยู่ต้นของแต่ละคำบรรยายก่อนคำนวณ loss"
+      ],
+      "correct": 2,
+      "explanation": "ตำแหน่ง padding ไม่มีสัญญาณใดๆ การละเว้นจึงป้องกันไม่ให้ loss เรียนรู้ที่จะทำนาย pad"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดการสาธิต 50 steps บนข้อมูลสังเคราะห์จึงเพียงพอให้ถือว่าบทเรียนนี้เสร็จสมบูรณ์",
+      "options": [
+        "โมเดลถึงระดับ state of the art ภายใน 50 steps เพราะคำบรรยายสังเคราะห์เรียนรู้ได้ง่าย",
+        "50 steps คือจำนวนสูงสุดที่ optimizer รองรับก่อนที่ learning rate schedule จะหมดอายุ",
+        "การสาธิตพิสูจน์ว่าการไหลของ gradient ทำงานได้ตั้งแต่ต้นจนจบ และ production ใช้รูปร่างเดียวกันกับข้อมูลจริง",
+        "ข้อมูลจริงจะเปลี่ยนสถาปัตยกรรม บทเรียนจึงหยุดก่อนถึงขั้นตอนนั้น"
+      ],
+      "correct": 2,
+      "explanation": "พฤติกรรมที่สาธิต (loss ทั้งสองลดลง ไม่มี NaN และ tau คงที่) เป็นพฤติกรรมเดียวกับที่การฝึกหนึ่งพันล้านรูปจะแสดง เพียงแค่ขยายขนาดขึ้น"
+    }
+  ]
+}

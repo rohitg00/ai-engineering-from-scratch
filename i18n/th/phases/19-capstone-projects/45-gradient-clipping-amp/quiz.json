@@ -1,0 +1,78 @@
+{
+  "lesson": "45-gradient-clipping-amp",
+  "title": "การ Clipping ของ Gradient และ Mixed Precision",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การ clipping gradient แบบ L2 ทั้งระบบ (global L2 gradient clipping) แก้ปัญหาอะไร",
+      "options": [
+        "batch เดียวที่มีปัญหาอาจทำให้ gradient norm พุ่งสูง การ clipping จำกัดขนาดของ step",
+        "ความไม่ตรงกันของคำศัพท์ (vocabulary drift) ระหว่าง tokenizer กับแถวของ embedding table",
+        "การเทรนช้าเพราะ learning rate ถูกตั้งไว้ต่ำเกินไปมาก",
+        "การรีสตาร์ตสถานะของ optimizer แบบสุ่มหลังจาก loss พุ่งสูงมาก"
+      ],
+      "correct": 0,
+      "explanation": "การ clipping เปรียบเสมือนเข็มขัดนิรภัยที่ช่วยไม่ให้ batch ที่มีสัญญาณรบกวนทำลายเส้นโค้ง loss"
+    },
+    {
+      "stage": "check",
+      "question": "ลำดับที่ถูกต้องของการทำงานของ GradScaler ใน step หนึ่งคืออะไร",
+      "options": [
+        "scaler.scale(loss).backward(); scaler.unscale_(optimizer); clip_grad_norm_; scaler.step(optimizer); scaler.update()",
+        "backward, step, scale, update",
+        "ลำดับใดก็ได้ เพราะ scaler จัดลำดับการทำงานภายในเอง",
+        "step, scale, unscale, backward, update"
+      ],
+      "correct": 0,
+      "explanation": "ทำการ clip บน gradient ที่ยังไม่ unscale ระหว่าง unscale_ กับ step และ update ทำงานเสมอ"
+    },
+    {
+      "stage": "check",
+      "question": "scaler.update() ทำอะไรเมื่อ step ถูกข้าม (skip)",
+      "options": [
+        "ปิดการรันและเขียน checkpoint สุดท้ายลงดิสก์",
+        "ไม่มีอะไร เพราะ optimizer step ถูกข้ามในแบตช์นั้น",
+        "ลด scaling factor ลงครึ่งหนึ่งและรีเซ็ตตัวนับ no-inf",
+        "เพิ่ม scaling factor เป็นสองเท่าและรีเซ็ตตัวนับ no-inf"
+      ],
+      "correct": 2,
+      "explanation": "scaler ปรับ factor ของตัวเองตามอัตราส่วนของการข้ามกับการทำงานปกติในหลาย step ล่าสุด"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมยังต้องตรวจว่า loss เป็นค่าจำกัด (finite) อยู่ แม้จะใช้ GradScaler แล้ว",
+      "options": [
+        "loss ที่ไม่ใช่ค่าจำกัดไม่ให้ gradient ที่ใช้ได้ การข้ามช่วยประหยัดการคำนวณ",
+        "มันไม่จำเป็นและลบออกได้โดยพฤติกรรมไม่เปลี่ยน",
+        "PyTorch ต้องการก่อนเรียก backward กับ scaled loss",
+        "เพราะ GradScaler ช้าในไม่กี่ร้อย step แรกของการเทรน"
+      ],
+      "correct": 0,
+      "explanation": "การตรวจ loss ครอบคลุมความล้มเหลวของ forward pass ส่วน scaler ครอบคลุมความล้มเหลวของ backward pass"
+    },
+    {
+      "stage": "post",
+      "question": "สัญญาณการผลิต (production signal) ในอัตราการข้ามแบบ rolling คืออะไร",
+      "options": [
+        "การข้ามไม่กี่ครั้งต่อการรันถือว่าปกติ อัตรา rolling ที่เกิน 5 เปอร์เซ็นต์คือสัญญาณเตือน",
+        "ควรแจ้งเตือนทุกครั้งที่มีการข้าม เพราะแต่ละครั้งบ่งบอกว่าน้ำหนักโมเดลเสียหาย",
+        "อัตราการข้ามไม่สำคัญ เพราะ scaler จะลองทำ batch ที่ถูกข้ามซ้ำอีกครั้ง",
+        "แจ้งเตือนเมื่อข้ามติดต่อกัน"
+      ],
+      "correct": 0,
+      "explanation": "การแจ้งเตือนตามอัตราจับความล้มเหลวแบบเงียบได้ ซึ่งการแจ้งเตือนเมื่อข้ามเป็นครั้งคราวจับไม่ได้"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมจึงสลับจาก FP16 เป็น BF16 autocast เมื่อการข้ามเกิดบ่อย",
+      "options": [
+        "BF16 มีช่วง exponent กว้างกว่า FP16 และแทบไม่ต้องใช้ loss scaling",
+        "BF16 ช้ากว่า จึงข้าม step น้อยลงแต่ทำได้น้อยต่อวินาที",
+        "BF16 เป็นรูปแบบที่ใหม่กว่า",
+        "ความเชื่อดั้งเดิมจากสูตรการเทรน GPU รุ่นก่อนที่นิยมรูปแบบนี้"
+      ],
+      "correct": 0,
+      "explanation": "FP16 ให้ความสำคัญกับความแม่นยำของ mantissa มากกว่าช่วงค่า ส่วน BF16 ทำในทางตรงข้าม จึงกำจัดปัญหา overflow ทั้งประเภทได้"
+    }
+  ]
+}

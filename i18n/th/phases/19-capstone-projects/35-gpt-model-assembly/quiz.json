@@ -1,0 +1,78 @@
+{
+  "lesson": "35-gpt-model-assembly",
+  "title": "การประกอบโมเดล GPT",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การกำหนดค่า GPT-2 small อ้างอิงที่บทเรียนนี้ทำซ้ำคืออะไร",
+      "options": [
+        "vocab 30000, context 512, d_model 512, 6 heads, 6 layers",
+        "vocab 50257, context 1024, d_model 768, 12 heads, 12 layers",
+        "vocab 50000, context 4096, d_model 4096, 32 heads, 32 layers",
+        "vocab 100000, context 2048, d_model 1024, 16 heads, 24 layers"
+      ],
+      "correct": 1,
+      "explanation": "GPT-2 small คือการกำหนดค่าขนาด 124M พารามิเตอร์ การให้ตรงกันยืนยันว่าการเชื่อมต่อถูกต้อง"
+    },
+    {
+      "stage": "check",
+      "question": "weight tying ในการประกอบโมเดลหมายความว่าอย่างไร",
+      "options": [
+        "token embedding และ LM head ใช้ tensor พารามิเตอร์ตัวเดียวร่วมกัน",
+        "tensor สองตัวที่มีรูปร่างเดียวกันซึ่งถูกคัดลอกในทุกขั้นตอน",
+        "bias term ที่ใช้ร่วมกันข้ามชั้นและ output projection",
+        "ข้อจำกัดของ attention heads ที่ผูก weight ของ query และ key เข้าด้วยกัน"
+      ],
+      "correct": 0,
+      "explanation": "การตั้งค่า lm_head.weight = tok_embed.weight ทำให้ใช้หน่วยความจำร่วมกัน การคัดลอกไม่ทำเช่นนั้น วิธีนี้ช่วยประหยัดพารามิเตอร์ได้ vocab คูณ d_model"
+    },
+    {
+      "stage": "check",
+      "question": "การ generate เลื่อน context window อย่างไร",
+      "options": [
+        "แต่ละขั้นตอนป้อน context_length โทเคนสุดท้ายของลำดับที่กำลังสร้าง",
+        "ตัดให้เหลือครึ่งหนึ่งของ context ในทุกขั้นตอนก่อนสุ่มโทเคนถัดไป",
+        "เติม zero ทางขวาจนถึงความยาวสูงสุดของ context ก่อนแต่ละขั้นตอน",
+        "เริ่มจาก prompt ใหม่ทุกขั้นตอนและถอดรหัสลำดับทั้งหมดซ้ำ"
+      ],
+      "correct": 0,
+      "explanation": "sliding window ตัดโทเคนเก่าที่สุดออกเมื่อลำดับที่กำลังสร้างเกิน context length"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดจึงต้อง initialize attention output projection และ MLP linear ตัวที่สองด้วย std ที่เล็กกว่าตัวอื่น",
+      "options": [
+        "ชุดข้อมูลกำหนดให้ต้องทำเช่นนี้ เพราะความถี่ของโทเคนเป็นไปตามการกระจายแบบ Zipf ที่เบ้",
+        "top-k sampling ต้องการ weight ที่เล็กกว่าในชั้น projection ที่มันกรองอยู่",
+        "ทั้งสองส่งผลต่อการบวก residual และ std ที่เล็กกว่าช่วยรักษาขนาดของสัญญาณให้คงที่เมื่อความลึกเพิ่มขึ้น",
+        "ช่วยประหยัดหน่วยความจำโดยเก็บ weight matrix ทั้งสองในความแม่นยำต่ำกว่า"
+      ],
+      "correct": 2,
+      "explanation": "หากไม่มีการปรับสเกลนี้ residual stream จะโตขึ้นตามความลึก และดัน final LayerNorm เข้าสู่ช่วงที่ไม่เสถียร"
+    },
+    {
+      "stage": "post",
+      "question": "temperature ทำหน้าที่อะไรในขั้นตอน sampling",
+      "options": [
+        "เลือก learning rate ของ optimizer ที่ใช้ในแต่ละขั้นตอน sampling ของการ decode",
+        "หารค่า logits ก่อน softmax โดย T ต่ำกว่า 1 ทำให้คมขึ้น T สูงกว่า 1 ทำให้แบนลง",
+        "ปรับสเกล embedding ก่อน transformer block แรกในแต่ละโทเคน",
+        "เพิ่ม dropout ที่ output head เพื่อให้ตัวอย่างที่สุ่มซ้ำกันมีความหลากหลายมากขึ้น"
+      ],
+      "correct": 1,
+      "explanation": "temperature เป็นตัวปรับที่ง่ายที่สุด เมื่อใช้ร่วมกับ top-k จะควบคุมระดับการสำรวจของการ generate ได้"
+    },
+    {
+      "stage": "post",
+      "question": "top-k filtering ทำอะไรก่อนการ sampling",
+      "options": [
+        "เลือก logits ที่ต่ำที่สุด k ค่า แล้วสุ่มโทเคนจาก k ตัวนั้นแบบสม่ำเสมอ",
+        "เก็บ logits สูงสุด k ค่า ปิดบัยที่เหลือเป็นลบอนันต์ แล้วจึงทำ softmax",
+        "ตัด logits ที่ต่ำกว่าศูนย์ทั้งหมดออก แล้ว normalize ส่วนที่เหลือใหม่สำหรับการ sampling",
+        "จำกัดแต่ละ logit ไม่ให้เกินค่า k โดยตัดค่าที่สูงกว่าก่อน softmax"
+      ],
+      "correct": 1,
+      "explanation": "top-k ตัดส่วนหางยาวของการกระจายก่อน softmax โดย top_k=1 คือแบบ greedy ค่า k ที่มากขึ้นจะคงความหลากหลายไว้มากขึ้น"
+    }
+  ]
+}

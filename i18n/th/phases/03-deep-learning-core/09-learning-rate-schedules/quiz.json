@@ -1,0 +1,62 @@
+[
+  {
+    "question": "ทำไม learning rate แบบคงที่มักไม่ใช่ค่าที่ดีที่สุดสำหรับการฝึก neural network?",
+    "options": [
+      "มันใช้หน่วยความจำมากเกินไป เพราะ optimizer ต้องเก็บ rate ให้ทุก weight",
+      "มันสูงเกินไปในช่วงท้ายของการฝึก (เกิดการสั่น) หรือต่ำเกินไปในช่วงแรก (เสียเวลาคำนวณโดยเปล่าประโยชน์)",
+      "Learning rate คงที่ทำให้เกิด overfitting",
+      "มันใช้ได้กับ SGD เท่านั้น เพราะ adaptive optimizer ปรับขนาดก้าวของแต่ละ step ได้เอง"
+    ],
+    "correct": 1,
+    "explanation": "ขนาดก้าวที่เหมาะสมเปลี่ยนไปตลอดการฝึก ช่วงแรกก้าวใหญ่ช่วยเคลื่อนที่ไปได้เร็ว ช่วงท้ายต้องใช้ก้าวเล็กเพื่อลงไปตกอยู่ที่ minimum ได้ learning rate คงที่ไม่สามารถตอบโจทย์ทั้งสองอย่างได้",
+    "stage": "pre"
+  },
+  {
+    "question": "วัตถุประสงค์ของ learning rate warmup คืออะไร?",
+    "options": [
+      "เพื่อให้สถิติของ optimizer เช่น momentum และ variance เริ่มมีเสถียรภาพก่อนจะใช้ก้าวขนาดใหญ่",
+      "เพื่อป้องกัน overfitting โดยให้โมเดลเห็นตัวอย่างน้อยลงในช่วงแรกของการฝึก",
+      "เพื่อเพิ่ม batch size ทีละน้อย ทำให้ gradient noise ลดลงในช่วง step แรก",
+      "เพื่อกำหนดค่า weight เริ่มต้นให้ถูกต้องด้วยการรัน forward pass ไม่กี่รอบก่อนเริ่มฝึก"
+    ],
+    "correct": 0,
+    "explanation": "ค่า moment estimate ของ Adam เริ่มต้นที่ศูนย์ การอัปเดต gradient ในช่วงแรกจึงอิงสถิติที่ยังไม่น่าเชื่อถือ Warmup เริ่มด้วย LR ที่เล็กมากแล้วค่อยๆ เพิ่มขึ้น ทำให้ Adam มีเวลาสะสมสถิติที่มีความหมาย",
+    "stage": "pre"
+  },
+  {
+    "question": "Learning rate schedule แบบใดที่ Llama 3, GPT-3 และ LLM สมัยใหม่ส่วนใหญ่ใช้?",
+    "options": [
+      "Learning rate คงที่ตลอดการฝึก",
+      "Step decay ทุก 30 epoch",
+      "Exponential decay ที่อัตราคงที่",
+      "Linear warmup ตามด้วย cosine decay"
+    ],
+    "correct": 3,
+    "explanation": "Linear warmup ร่วมกับ cosine decay เป็นมาตรฐานสำหรับการฝึก transformer Llama 3 ใช้ warmup 2000 step และ cosine decay จาก 3e-4 ถึง 3e-5 schedule แบบนี้ไม่จำเป็นต้องปรับจูนจุดเปลี่ยน (milestone) เพิ่ม",
+    "stage": "post"
+  },
+  {
+    "question": "นโยบาย 1cycle แตกต่างจาก schedule อื่นอย่างไร?",
+    "options": [
+      "ไม่ต้องปรับจูน hyperparameter เพราะ scheduler หาค่า peak rate ที่เหมาะสมได้เอง",
+      "ใช้ได้กับ SGD เท่านั้น เพราะการปรับขนาดรายน้ำหนักของ Adam จะหักล้างการไล่ระดับแบบวนรอบไปทั้งหมด",
+      "ใช้ learning rate คงที่และปรับ batch size ขึ้นลงแบบวนรอบหนึ่งครั้งต่อ epoch",
+      "เพิ่ม LR ในครึ่งแรกแล้วลดลงในครึ่งหลัง โดยช่วง LR สูงทำหน้าที่เป็น regularization"
+    ],
+    "correct": 3,
+    "explanation": "1cycle ของ Leslie Smith เพิ่ม LR จากค่าต่ำไปค่าสูงในครึ่งแรก แล้วลดจากค่าสูงไปค่าต่ำมากในครึ่งหลัง ช่วง LR สูงช่วยให้โมเดลสำรวจ loss landscape ได้กว้างขึ้นก่อนจะลงไปตกในหลุมที่ดีที่สุด",
+    "stage": "post"
+  },
+  {
+    "question": "หาก training loss พุ่งขึ้นอย่างกะทันหันและไม่ลู่เข้า ปัญหา learning rate ที่น่าจะเป็นสาเหตุมากที่สุดคืออะไร?",
+    "options": [
+      "Learning rate ต่ำเกินไป ทำให้ optimizer หยุดนิ่งอยู่ห่างจาก minimum",
+      "Learning rate สูงเกินไป ทำให้ optimizer กระโดดข้าม minimum",
+      "Warmup นานเกินไป ทำให้ step ช่วงแรกเล็กจนไม่มีผล",
+      "Schedule ลดค่าช้าเกินไป ทำให้ rate ลดถึงศูนย์ก่อนที่ loss จะฟื้นตัว"
+    ],
+    "correct": 1,
+    "explanation": "Learning rate ที่สูงเกินไปทำให้ step ของ optimizer ใหญ่กว่าหลุมของ loss จึงกระโดดข้าม minimum จน loss เพิ่มขึ้น ซึ่งแสดงผลออกมาเป็นการ diverge อย่างกะทันหัน",
+    "stage": "post"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "lesson": "10-cold-start-mitigation",
+  "title": "การลดผลกระทบ Cold Start สำหรับ Serverless LLM",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "โดยทั่วไป cold start ของโมเดล 70B บนโหนดใหม่ที่ยังไม่มีการลดผลกระทบใดๆ ใช้เวลาประมาณเท่าไร?",
+      "options": [
+        "3-8 นาที",
+        "มากกว่า 1 ชั่วโมง",
+        "ต่ำกว่า 10 วินาที",
+        "30-60 วินาที"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนแนะนำฟีเจอร์ฝั่ง AWS ใดสำหรับการโหลดล่วงหน้า (pre-seed) container image เพื่อให้ขั้นตอนดึง image ในขั้นที่ 2 หายไป?",
+      "options": [
+        "สถาปัตยกรรม dual-volume ของ Bottlerocket ที่อ้างถึงจาก EC2NodeClass",
+        "Spot fleet placement groups ที่ prefetch image บนแต่ละโหนด",
+        "EBS volume snapshots ที่แนบด้วยมือไปยังแต่ละโหนดหลังบูต",
+        "ECS task definitions ที่มีการตั้งค่า image pull-through cache"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ฟีเจอร์ของ Modal ใดที่ใกล้เคียงกับ \"การบูต GPU แบบอุ่นภายในไม่กี่วินาที\" มากที่สุด โดยการ deserialize สถานะหลังโหลดลงใน HBM โดยตรง?",
+      "options": [
+        "GPU memory snapshots (checkpoints)",
+        "Tiered NVMe-to-DRAM loading",
+        "Run:ai Model Streamer",
+        "Live migration"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม live migration จึงส่ง input token แทนที่จะส่ง KV cache ระหว่างโหนด?",
+      "options": [
+        "KV cache ถูกเข้ารหัสแยกตามโหนด และคีย์ไม่สามารถแชร์ให้โหนดปลายทางได้",
+        "Live migration เป็นข้อกำหนดของ GDPR ซึ่งห้ามย้ายสถานะ attention ที่ถูกแคชไว้",
+        "Input token มี entropy สูงกว่า จึงบีบอัดได้ดีกว่าเทนเซอร์ KV ระหว่างการส่งข้อมูล",
+        "การคำนวณ KV ใหม่บนโหนดปลายทางถูกกว่าการส่ง KV cache ขนาดหลายกิกะไบต์ผ่านเครือข่าย"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ชั้น serverless ใดที่แลกต้นทุน GPU โดยตรงเพื่อความพร้อมใช้งานที่คาดการณ์ได้ ด้วยการคงอย่างน้อยหนึ่ง replica ให้ทำงานอยู่?",
+      "options": [
+        "Tiered loading",
+        "Live migration",
+        "Warm pool ที่มี min_workers >= 1",
+        "Bottlerocket pre-seeding"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมบทเรียนจึงบอกว่าต้องซ้อนการลดผลกระทบ cold start หลายชั้น แทนที่จะเลือกเครื่องมือเพียงตัวเดียว?",
+      "options": [
+        "Modal เป็นเจ้าของ stack ทั้งหมด ดังนั้นชั้นอื่นใดก็ตามจะขัดกับ scheduler ของ Modal",
+        "ทั้งห้าชั้นถูกรวมอยู่ใน vLLM แล้ว ดังนั้นการตั้งค่า flag เดียวก็เปิดใช้งานได้ทุกชั้น",
+        "เป็นข้อกำหนดตามกฎหมายภายใต้ SOC 2 สำหรับ GPU workload ที่ปรับขนาดอัตโนมัติทุกตัว",
+        "ไม่มีชั้นใดชั้นเดียวที่กำจัดทุกขั้นตอนได้ ดังนั้นการซ้อนหลายชั้นจึงช่วยลดเวลาของแต่ละขั้นตอน"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

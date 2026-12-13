@@ -1,0 +1,102 @@
+{
+  "lesson": "07-pos-tagging-parsing",
+  "title": "POS Tagging และ Syntactic Parsing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เป้าหมายของ POS tagging คืออะไร?",
+      "options": [
+        "แปลประโยคเป็นภาษาอื่นทีละคำ",
+        "ตรวจหาขั้วอารมณ์ (sentiment polarity) ของแต่ละ token ตามบริบท",
+        "ดึง named entity และเชื่อมโยงกับ knowledge base",
+        "กำหนดหมวดไวยากรณ์ (คำนาม, คำกริยา) ให้แต่ละ token"
+      ],
+      "correct": 3,
+      "explanation": "POS tagging ติดป้ายชนิดของคำ (part of speech) ให้แต่ละ token"
+    },
+    {
+      "stage": "pre",
+      "question": "tagset ใดเป็นค่าเริ่มต้นสำหรับงานข้ามภาษา?",
+      "options": [
+        "Penn Treebank",
+        "CoNLL-2003",
+        "Stanford Dependencies",
+        "Universal Dependencies"
+      ],
+      "correct": 3,
+      "explanation": "Universal Dependencies ให้ชุดแท็กที่กว้างกว่า ไม่ขึ้นกับภาษา จำนวน 17 แท็ก"
+    },
+    {
+      "stage": "check",
+      "question": "bigram HMM tagger จำลองอะไร?",
+      "options": [
+        "Dependency parse เชื่อมคำเข้ากับ head",
+        "P(tags) เท่านั้น",
+        "P(tag | tag ก่อนหน้า) คูณ P(word | tag)",
+        "ความคล้ายคลึงของ embedding ระหว่างคำที่อยู่ติดกัน"
+      ],
+      "correct": 2,
+      "explanation": "bigram HMM ใช้ tag transition และ word emission โดย Viterbi หาลำดับที่มีความน่าจะเป็นสูงสุด"
+    },
+    {
+      "stage": "check",
+      "question": "อัลกอริทึม Viterbi คำนวณอะไรสำหรับ HMM tagger?",
+      "options": [
+        "transition matrix ที่ประมาณจากจำนวน tag bigram ในคลังข้อความ",
+        "ความน่าจะเป็นส่วนเพิ่ม (marginal) ของแต่ละ tag ในแต่ละตำแหน่ง โดยรวมทุกเส้นทาง",
+        "เฉพาะ forward probability ที่รวมทุกเส้นทาง tag ที่เป็นไปได้",
+        "ลำดับ tag ที่มีความน่าจะเป็นสูงสุดลำดับเดียว หาด้วย dynamic programming"
+      ],
+      "correct": 3,
+      "explanation": "Viterbi หา argmax ของลำดับ ด้วย dynamic programming ที่มีความซับซ้อน O(n * |T|^2)"
+    },
+    {
+      "stage": "check",
+      "question": "dependency parsing ให้ผลลัพธ์อะไร?",
+      "options": [
+        "constituency tree ของป้ายวลี NP/VP/PP ครอบคลุมช่วงของคำ",
+        "ต้นไม้ที่แต่ละคำมี head หนึ่งตัวและความสัมพันธ์ที่มีป้ายกำกับ",
+        "coreference chain ที่เชื่อมสรรพนามกับคำที่กล่าวถึงก่อนหน้า",
+        "ลำดับป้าย BIO แบบแบนราบ โดยหนึ่งป้ายต่อหนึ่ง token"
+      ],
+      "correct": 1,
+      "explanation": "dependency parse ให้ขอบ (head, relation) ของแต่ละคำ ส่วน constituency parse ให้โครงสร้างวลีซ้อนกัน"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดความแม่นยำของ POS tagging บน PTB จึงหยุดอยู่ราว 97-98%?",
+      "options": [
+        "ผู้ทำ annotation เห็นตรงกันเพียงราว 97% ของเวลา",
+        "โมเดลไม่สามารถเกิน 98% ได้ในงาน NLP ใดๆ",
+        "แนวทางการ annotate ของ UD จำกัดความแม่นยำไว้ที่ 98%",
+        "หน่วยความจำ GPU จำกัดขนาดโมเดลที่ฝึกได้"
+      ],
+      "correct": 0,
+      "explanation": "ความไม่ลงรอยของผู้ annotate เป็นขีดจำกัดของความแม่นยำที่ทำได้ และตัวเลขที่สูงมากมักบ่งชี้ overfitting"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด POS tagging ยังสำคัญในไปป์ไลน์ LLM ปี 2026?",
+      "options": [
+        "lemmatization, aspect sentiment และการแยกย่อยคำถามยังใช้ POS หรือ parse",
+        "มันแทนที่ transformer สำหรับการให้เหตุผลบน context ยาวในสแต็ก LLM สมัยใหม่",
+        "LLM ทำงานไม่ได้หากไม่มีมัน เพราะชั้น input ของ LLM คาดหวัง ID ของ POS tag",
+        "subword tokenizer ทุกตัวต้องใช้มันเพื่อตัดสินใจการแบ่งคำ"
+      ],
+      "correct": 0,
+      "explanation": "POS และ dependency parse ช่วยงานปลายทางที่มีโครงสร้างจำนวนมาก แม้ LLM จะเป็นผู้สร้างข้อความ"
+    },
+    {
+      "stage": "post",
+      "question": "ควรใช้ไลบรารีใดในงาน POS / parse ระดับ production ส่วนใหญ่?",
+      "options": [
+        "scikit-learn",
+        "spaCy หรือ stanza/trankit สำหรับการครอบคลุมภาษาที่กว้างกว่า",
+        "NumPy",
+        "เขียน parser ขึ้นใหม่ตั้งแต่ต้นสำหรับแต่ละภาษา"
+      ],
+      "correct": 1,
+      "explanation": "spaCy มี POS และ dependency parser สำหรับ production ที่เร็ว ส่วน stanza/trankit ครอบคลุมภาษาได้กว้างกว่า"
+    }
+  ]
+}

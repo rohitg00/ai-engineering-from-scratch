@@ -1,0 +1,62 @@
+[
+  {
+    "question": "การอนุมาน LLM มีสองเฟสคืออะไร",
+    "options": [
+      "Forward pass และ backward pass โดยใช้ gradient เพื่อปรับแต่งแต่ละ token",
+      "Encoding (encoder อ่าน prompt) และ decoding (decoder เขียน token)",
+      "Warm-up (โหลด weight เข้าหน่วยความจำ GPU) และ serving (สตรีม token ให้ผู้ใช้)",
+      "Prefill (ถูกจำกัดด้วย compute, ประมวลผลทั้ง prompt) และ decode (ถูกจำกัดด้วย memory, ทีละ token)"
+    ],
+    "correct": 3,
+    "explanation": "Prefill ประมวลผล token ทั้งหมดของ prompt พร้อมกันแบบขนาน (ถูกจำกัดด้วย compute) ส่วน decode สร้าง token ทีละตัวแบบ autoregressive (ถูกจำกัดด้วย memory bandwidth ในการโหลด weight ของโมเดล) จึงมีการปรับแต่งที่แตกต่างกันสำหรับแต่ละเฟส",
+    "stage": "pre"
+  },
+  {
+    "question": "KV-cache ช่วยตัดอะไรออกไประหว่างการสร้างแบบ autoregressive",
+    "options": [
+      "การค้นหา embedding สำหรับ token ใหม่แต่ละตัว",
+      "ความจำเป็นในการใช้ attention mask เพราะ key ที่ถูกแคชไว้ซ่อนอนาคตอยู่แล้ว",
+      "การคำนวณ softmax บน attention score",
+      "การคำนวณ key และ value vector ของ token ก่อนหน้าทั้งหมดใหม่ในทุกขั้นตอน"
+    ],
+    "correct": 3,
+    "explanation": "หากไม่มี KV-cache การสร้าง token ตัวที่ N ต้องคำนวณ key และ value ของ attention สำหรับ token ก่อนหน้าทั้ง N-1 ตัวใหม่ทั้งหมด KV-cache จะเก็บ vector เหล่านี้ไว้ ทำให้แต่ละ token ใหม่คำนวณเฉพาะ K และ V ของตัวเอง ประหยัดการคำนวณได้ O(N) ต่อขั้นตอน",
+    "stage": "pre"
+  },
+  {
+    "question": "Continuous batching คืออะไร และทำไมจึงช่วยเพิ่ม throughput",
+    "options": [
+      "เพิ่มและลบคำขอออกจาก batch ที่กำลังทำงานเมื่อคำขอเหล่านั้นเริ่มและเสร็จ",
+      "ใช้ batch size คงที่ที่ใหญ่ขึ้นเพื่อประมวลผลคำขอหลายตัวพร้อมกัน",
+      "ประมวลผลคำขอขาเข้าทุกตัวในหนึ่ง batch ขนาดใหญ่ที่ทำงานจนเสร็จ",
+      "จัดกลุ่มคำขอของโมเดลหลายตัวเข้าด้วยกันบน GPU pass เดียวที่ใช้ร่วมกัน"
+    ],
+    "correct": 0,
+    "explanation": "ใน static batching คำขอที่สั้นจะครอง batch slot ไว้จนกว่าคำขอที่ยาวที่สุดจะเสร็จ Continuous batching จะเติม slot ที่ว่างด้วยคำขอใหม่ทันที ทำให้ GPU ทำงานต่อเนื่องและเพิ่ม throughput โดยรวม",
+    "stage": "post"
+  },
+  {
+    "question": "PagedAttention (ที่ใช้ใน vLLM) แก้ปัญหาอะไร",
+    "options": [
+      "ลดขนาดโมเดลโดยย้าย weight matrix ที่ไม่ได้ใช้ออกไปยังดิสก์",
+      "เร่งการ tokenize โดยดึงรายการ vocabulary เข้ามาจากดิสก์ตามความต้องการ",
+      "เร่งการคำนวณ attention โดยแทนที่ softmax ด้วย lookup table",
+      "เก็บ KV-cache ในบล็อกขนาดคงที่ คล้ายหน่วยความจำเสมือนแบบ page"
+    ],
+    "correct": 3,
+    "explanation": "KV-cache สำหรับลำดับที่มีความยาวแปรผันทำให้เกิด memory fragmentation (ช่องว่างที่เสียไประหว่างการจัดสรร) PagedAttention จัดสรร KV-cache เป็นบล็อกขนาดคงที่และแมปด้วย page table คล้ายหน่วยความจำเสมือนของระบบปฏิบัติการ",
+    "stage": "post"
+  },
+  {
+    "question": "Speculative decoding คืออะไร",
+    "options": [
+      "ทำนายว่าผู้ใช้จะพิมพ์ token ใดต่อไปแล้วดึงข้อมูลล่วงหน้า",
+      "สร้างคำตอบเต็มหลายชุดแล้วส่งคืนชุดที่ได้คะแนนดีที่สุด",
+      "แคชลำดับที่ถูกสร้างบ่อยและเล่นซ้ำเมื่อ prefix ตรงกัน",
+      "โมเดลร่าง (draft) ขนาดเล็กเสนอ token ที่โมเดลขนาดใหญ่จะตรวจสอบแบบขนานกัน"
+    ],
+    "correct": 3,
+    "explanation": "โมเดลขนาดเล็กที่เร็วสร้าง token ผู้สมัคร N ตัว จากนั้นโมเดลขนาดใหญ่ตรวจสอบทั้ง N ตัวใน forward pass เดียว (ขนาน) หาก K token ได้รับการยอมรับ ก็เท่ากับสร้าง K token ได้ในเวลาประมาณ 1 ขั้นของโมเดลขนาดใหญ่",
+    "stage": "post"
+  }
+]

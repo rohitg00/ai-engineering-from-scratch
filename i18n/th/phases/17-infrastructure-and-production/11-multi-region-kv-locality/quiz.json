@@ -1,0 +1,78 @@
+{
+  "lesson": "11-multi-region-kv-locality",
+  "title": "ระบบ LLM serving หลายภูมิภาคและ KV Cache Locality",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม round-robin load balancing จึงเป็นอันตรายต่อการอนุมาน LLM ที่ใช้ cache?",
+      "options": [
+        "Round-robin ทำให้การใช้ซ้ำ TLS session เสียไป ทำให้ทุก request ต้องทำ handshake ใหม่ที่ทุก node",
+        "Round-robin ใช้ได้เฉพาะกับฐานข้อมูลแบบ stateful ไม่ใช่กับบริการอนุมานแบบ stateless",
+        "Round-robin ต้องใช้ sticky session ซึ่งผูกทุก client ไว้กับ node เดียวที่อาจรับโหลดเกิน",
+        "request ที่ไม่โดนกับ node ที่เก็บ prefix ของมัน ต้องจ่าย prefill เต็มจำนวนแทนที่จะได้ cache hit"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "cache-aware router รับข้อมูลเข้าสองอย่างอะไรบ้าง?",
+      "options": [
+        "เฉพาะฟิลด์ user_id และ tenant_id จาก header ของ request ที่เข้ามา",
+        "ตัวนับของ round-robin และ TLS session key จากแต่ละ replica node",
+        "KV-cache events จาก replica และ prefix hash ของ request ที่เข้ามา",
+        "การสุ่มสลับรายการ replica และขนาดของ request body เป็นไบต์"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "โดยประมาณ ช่องว่าง TTFT ระหว่าง cache hit กับ cold prefill สำหรับ prompt ขนาด 2K token บน Llama 3.3 70B FP8 อยู่ที่เท่าไร?",
+      "options": [
+        "ประมาณ 1000 เท่า",
+        "ประมาณ 10 เท่า (~80 ms เทียบกับ ~800 ms)",
+        "ประมาณ 1.1 เท่า",
+        "เท่ากันภายในค่าคลาดเคลื่อน (~800 ms ทั้งคู่)"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมการ route ข้ามภูมิภาคจึงไม่เร็วกว่าการ route ภายในภูมิภาคเสมอไปสำหรับ cache hit?",
+      "options": [
+        "cache-aware routing เป็นไปไม่ได้ข้ามภูมิภาค เพราะ prefix hash ต่างกันในแต่ละภูมิภาค",
+        "hyperscaler ทุกรายห้ามการ route ข้ามภูมิภาคสำหรับ inference traffic บน shared fabric",
+        "งานวิจัย GORGO พบว่า cache hit ไม่ช่วยลด latency เมื่อ prompt ยาวเกินไม่กี่พัน token",
+        "Network RTT กินส่วนที่ประหยัดได้จาก prefill ไปมาก เช่น RTT 220 ms ทำให้การประหยัด 720 ms เหลือประมาณ 500 ms"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนระบุว่าสาเหตุหลักที่ทำให้ LLM DR ล้มเหลว 32% คืออะไร?",
+      "options": [
+        "backup ที่มี weights แต่ไม่มีไฟล์ tokenizer หรือ quantization config",
+        "การหมดโควตา region ที่ทำให้ขอ GPU capacity ใหม่ไม่ได้ในช่วง failover",
+        "load balancer ที่ตั้งค่าผิดจนยังส่ง traffic ไปยัง region ที่ล้มเหลว",
+        "backup ที่ไม่เข้ารหัสและไม่ผ่านการตรวจ compliance ก่อนจะเริ่ม failover ได้"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนพูดถึง commercial cross-region inference เช่น Bedrock CRI ว่าอย่างไร?",
+      "options": [
+        "ระบบเหล่านี้เน้นความพร้อมใช้งาน ไม่ได้เน้น TTFT ดังนั้นยังต้องมี cache-aware router ที่ app layer",
+        "ระบบเหล่านี้ถูกห้ามภายใต้ GDPR เพราะ request ออกไปนอกภูมิภาคบ้านของลูกค้า",
+        "ระบบเหล่านี้รู้จัก KV-cache และแทนที่ cache-aware routing ที่ app layer ได้ทั้งหมด",
+        "ระบบเหล่านี้ใช้ได้เฉพาะที่ us-east-1 และไม่สามารถ route ไปยัง region อื่นได้เลย"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/28-observability-otel-traces",
+  "title": "การสังเกตการณ์: OTel GenAI Spans และ Prometheus Metrics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ก่อนอ่านบทเรียน: ประโยชน์เชิงปฏิบัติของการเขียน spans ของ harness ด้วยรูปแบบ attribute ของ OTel GenAI คืออะไร?",
+      "options": [
+        "เครื่องมือ backend ที่รองรับ OTel ทุกตัวอ่านข้อมูลเหล่านี้ได้โดยไม่ต้องใช้ parser ที่กำหนดเอง",
+        "OTel เป็นมาตรฐานสำหรับ Python เท่านั้น ดังนั้น harness จึงได้ type hints",
+        "กฎหมาย HIPAA กำหนดให้ต้องใช้",
+        "spans ของ OTel ถูกบีบอัดได้ดีกว่าบนดิสก์"
+      ],
+      "correct": 0,
+      "explanation": "ข้อตกลงเหล่านี้เป็นสัญญากับระบบนิเวศที่กว้างกว่า Honeycomb, Grafana Tempo, Jaeger และ Datadog ล้วนอ่าน attribute gen_ai.* ได้ทันทีโดยไม่ต้องตั้งค่าเพิ่ม"
+    },
+    {
+      "stage": "check",
+      "question": "มีข้อยกเว้นเกิดขึ้นภายใน context ของ SpanBuilder.span() บทเรียนกำหนดให้ builder บันทึกอะไร?",
+      "options": [
+        "status ยังคงเป็น UNSET และข้อยกเว้นถูกกลืนโดยไม่แจ้งเตือน",
+        "span ถูกทิ้งเพื่อไม่ให้ trace ปนเปื้อนด้วยข้อผิดพลาด",
+        "status=ERROR พร้อมข้อความของข้อยกเว้น และมี event ชื่อ 'exception'",
+        "span ถูกเปลี่ยนชื่อเป็น 'error' และ status ไม่เปลี่ยนแปลง"
+      ],
+      "correct": 2,
+      "explanation": "status ERROR พร้อม event ชื่อ exception ตรงตามข้อกำหนดของ OTel ข้อยกเว้นจะถูกโยนซ้ำเพื่อให้โค้ดที่เรียกใช้สามารถตอบสนองได้"
+    },
+    {
+      "stage": "check",
+      "question": "การแสดงผลแบบ Prometheus ของ histogram มีบรรทัด _bucket, _sum และ _count เหตุใดจำนวนใน bucket จึงเป็นแบบสะสม (แต่ละ bucket le รวมทุก bucket ที่เล็กกว่า)?",
+      "options": [
+        "จำนวนแบบสะสมช่วยลดความคลาดเคลื่อนของจุดทศนิยมเมื่อรวม buckets",
+        "จำนวนแบบสะสมทำให้ scraper คำนวณจำนวนของแต่ละ bucket ได้จากการลบ",
+        "จำนวนแบบสะสมเป็นรูปแบบเดียวที่ Grafana รองรับสำหรับ histogram",
+        "ไม่ได้เป็นแบบสะสม; การแสดงผลในบทเรียนเป็นรูปแบบที่ไม่เป็นมาตรฐาน"
+      ],
+      "correct": 1,
+      "explanation": "การออกแบบของ Prometheus: backend อ่านจำนวนแบบสะสมและคำนวณผลต่างของแต่ละ bucket ทำให้ time series เป็นเพียง monotonic counter ธรรมดาต่อหนึ่ง bucket"
+    },
+    {
+      "stage": "check",
+      "question": "harness ครอบการรันเครื่องมือด้วย span ใช้ attribute key ใดระบุว่าเป็นการเรียกเครื่องมือตามข้อกำหนด GenAI?",
+      "options": [
+        "operation + tool.name",
+        "agent.harness.tool + agent.harness.call",
+        "gen_ai.system + gen_ai.request.model",
+        "gen_ai.tool.name + gen_ai.tool.call.id"
+      ],
+      "correct": 3,
+      "explanation": "gen_ai.tool.name และ gen_ai.tool.call.id เป็น key มาตรฐานสำหรับการรันเครื่องมือในข้อกำหนด GenAI"
+    },
+    {
+      "stage": "post",
+      "question": "คุณต้องการสอบถามว่า 'p95 latency ของการเรียก read_file คือเท่าไร' คุณจะ query artifact ใด?",
+      "options": [
+        "ฟิลด์ status_message ของแต่ละ span รวมตามชื่อเครื่องมือ",
+        "counter tools_called_total หารด้วยช่วงเวลา",
+        "histogram ของ Prometheus tool_latency_ms{tool=\"read_file\"}",
+        "ค่า duration_ms ของแต่ละ span ใน traces.jsonl ที่ประมวลผลด้วยสคริปต์"
+      ],
+      "correct": 2,
+      "explanation": "histogram เหมาะที่สุดสำหรับการหาเปอร์เซ็นไทล์ counter นับได้อย่างเดียว ส่วน trace เก็บ span ดิบแต่ไม่ได้รวมค่าไว้ล่วงหน้า"
+    },
+    {
+      "stage": "post",
+      "question": "ผู้ตรวจทานถามว่าทำไมบทเรียนจึงเขียนโค้ดเองแทนที่จะ import opentelemetry-sdk คำตอบใดถูกต้อง?",
+      "options": [
+        "การเขียนเองช่วยให้เข้าใจ wire format ส่วน SDK เสียบเข้ามาทีหลังได้",
+        "การเขียนเองทำงานเร็วกว่า SDK ตอนรันไทม์เพราะ exporter ของ SDK ช้ากว่า",
+        "SDK ต้องการการเชื่อมต่อเครือข่ายตอน import เพื่อดึง schema",
+        "SDK ยังไม่รองรับข้อกำหนด GenAI ใน Python"
+      ],
+      "correct": 0,
+      "explanation": "ข้อกำหนดเหล่านี้คงที่ข้ามการใช้งานต่าง ๆ ส่วนเวอร์ชันที่เขียนเองมีไว้เพื่อความชัดเจนของบทเรียน ส่วน production จะใช้ SDK และนำ key gen_ai.* ชุดเดิมมาใช้ซ้ำ"
+    }
+  ]
+}

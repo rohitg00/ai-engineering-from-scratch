@@ -1,0 +1,78 @@
+{
+  "lesson": "24-chaos-engineering-llm",
+  "title": "การทดสอบความทนทานแบบ Chaos Engineering สำหรับ LLM ในระบบ Production",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "บทเรียนนี้กำหนดให้มี prerequisites อะไรบ้างห้าข้อก่อนจะรัน chaos ใน production",
+      "options": [
+        "Slack channel, ชุดสติกเกอร์, มาสคอต, hashtag, บล็อกประกาศ",
+        "Vector database เพียงอย่างเดียว โดยฝัง runbook และประวัติ incident ไว้ในนั้น",
+        "SLI/SLO, observability, automated rollback, runbook แบบมีโครงสร้าง, on-call",
+        "Frontier model สามตัว จากผู้ให้บริการสามราย เพื่อตรวจสอบข้ามกัน"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "สถาปัตยกรรม chaos มีกี่ plane และมี feedback loop อยู่ตรงไหน",
+      "options": [
+        "Frontend, backend, mobile, web พร้อม feedback ไปยัง release train",
+        "Ingest, transform, store, serve พร้อม feedback ไปยังการจัดตาราง pipeline",
+        "Train, eval, deploy, archive พร้อม feedback ไปยัง training dataset",
+        "Control, target, safety, observability พร้อม feedback เพื่อปรับ SLO"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Burn-rate alert guardrail ทำอะไรระหว่างการทดลอง chaos",
+      "options": [
+        "หยุดการทดลองเมื่อ error-budget burn รายวันเกินประมาณ 2 เท่าของค่าที่คาดไว้",
+        "ยกระดับการทดลองขึ้น production โดยอัตโนมัติเมื่ออัตรา burn ต่ำอย่างต่อเนื่อง",
+        "ปิด observability ของ target service ระหว่างการรันทดลอง",
+        "เร่งการทดลองโดยเพิ่มความรุนแรงของ fault ทุกไม่กี่นาที"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ข้อใดคือการทดลอง chaos เฉพาะ LLM ที่บทเรียนระบุไว้",
+      "options": [
+        "ลดความเร็วพัดลม GPU แบบสุ่มในกลุ่มเซิร์ฟเวอร์เป้าหมาย",
+        "รีบูต datacenter ทั้งแห่งในช่วง traffic สูงสุด",
+        "KV eviction storm ที่ทำให้ block budget ของ vLLM อิ่มตัว",
+        "ทิ้ง DNS response ทั้งหมดสำหรับชื่อ service ภายในของคลัสเตอร์"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนแนะนำความถี่ใดสำหรับการฝึก chaos",
+      "options": [
+        "รายปี เป็นการซ้อมใหญ่ใน production ครั้งเดียวที่ทีม platform เป็นผู้ดำเนินการ",
+        "Outage เต็มรูปแบบใน production ทุกวัน โดยปิดทั้ง region เพื่อทดสอบ failover โดยไม่แจ้งล่วงหน้า",
+        "ไม่ควรทำใน production เลย เพราะ incident จริงให้ข้อมูลความล้มเหลวเพียงพอสำหรับการเรียนรู้",
+        "Canary ขนาดเล็กทุกสัปดาห์, game day พร้อม postmortem ทุกเดือน, การตรวจสอบความทนทานข้ามทีมทุกไตรมาส"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "การทดลอง malformed-prompt เผยให้เห็น failure mode เฉพาะ LLM ข้อใด",
+      "options": [
+        "Tokenizer ค้างจนทำให้ worker ติดขัด เมื่อได้รับอินพุตอย่าง nested unicode หรือ UTF-8 codepoint ขนาดใหญ่",
+        "เหตุการณ์ GPU undervolt ที่ทำให้การ์ดลดสัญญาณนาฬิกาเมื่อโหลด decode ต่อเนื่อง",
+        "Packet loss ในเครือข่ายระหว่าง gateway กับ engine ทำให้ streaming request ถูกลองใหม่",
+        "Disk I/O contention"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

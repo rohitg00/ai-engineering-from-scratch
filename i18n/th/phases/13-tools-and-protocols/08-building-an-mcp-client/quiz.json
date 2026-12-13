@@ -1,0 +1,78 @@
+{
+  "lesson": "08-building-an-mcp-client",
+  "title": "สร้าง MCP Client: การค้นหาเซิร์ฟเวอร์ การกำหนดเส้นทาง และ Dual-Era Fallback",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Client แบบ dual-era ที่ใช้ stdio ควรส่งอะไรเป็นอย่างแรก",
+      "options": [
+        "Mcp-Session-Id",
+        "server/discover",
+        "initialize",
+        "HTTP GET"
+      ],
+      "correct": 1,
+      "explanation": "การ probe เพื่อค้นหาเซิร์ฟเวอร์สร้างขอบเขตที่ชัดเจนระหว่าง metadata ต่อ request แบบ modern กับการ initialize แบบ legacy"
+    },
+    {
+      "stage": "check",
+      "question": "การ probe ค้นหาเซิร์ฟเวอร์ตอบกลับ -32022 พร้อมเวอร์ชันที่รองรับร่วมกัน Client ควรทำอย่างไร",
+      "options": [
+        "ลองค้นหาเซิร์ฟเวอร์ใหม่ที่เวอร์ชันที่รองรับ",
+        "ส่ง initialize และ fall back ไปใช้ legacy",
+        "เปิด HTTP GET stream ไปยังเซิร์ฟเวอร์",
+        "เพิกเฉยต่อเซิร์ฟเวอร์และทำเครื่องหมายว่าล้มเหลว"
+      ],
+      "correct": 0,
+      "explanation": "-32022 เป็นหลักฐาน modern ที่ได้รับการยอมรับ ดังนั้น client จึงคงอยู่ในโหมด modern และลองใหม่"
+    },
+    {
+      "stage": "check",
+      "question": "เงื่อนไขใดเพียงพอที่จะเลือก era แบบ legacy",
+      "options": [
+        "Error -32601 ใดก็ได้",
+        "Peer อยู่ในรายการอนุญาต และการ probe initialize แบบมีขอบเขตได้ผลลัพธ์ legacy ที่ถูกต้อง",
+        "Peer ปรากฏในรายการ legacy allowlist โดยไม่จำเป็นต้อง probe initialize เพื่อยืนยัน",
+        "การ timeout ของการค้นหาเพียงอย่างเดียว เพราะถือว่าเซิร์ฟเวอร์ที่ช้าพูด legacy"
+      ],
+      "correct": 1,
+      "explanation": "Allowlist อนุญาตให้ probe ได้ แต่มีเพียงผลลัพธ์ initialize ที่ถูกโครงสร้างและเป็นบวก สำหรับ legacy revision ที่กำหนดค่าไว้ เท่านั้นที่พิสูจน์ได้ว่าเป็น era แบบ legacy"
+    },
+    {
+      "stage": "check",
+      "question": "Client ควรจัดการอย่างไรเมื่อมี tool สองตัวชื่อ search",
+      "options": [
+        "เขียนทับตัวหนึ่งด้วยอีกตัวโดยไม่แจ้ง",
+        "เชื่อลำดับการเริ่มต้นเพื่อเลือกตัวที่ชนะ",
+        "ใส่ prefix หรือปฏิเสธตามนโยบายที่ประกาศไว้",
+        "สร้าง protocol session แยกสำหรับแต่ละ tool"
+      ],
+      "correct": 2,
+      "explanation": "Prefix แบบชัดเจนหรือการปฏิเสธทำให้การ routing มองเห็นได้และคาดการณ์ได้"
+    },
+    {
+      "stage": "post",
+      "question": "ผลลัพธ์ legacy ไม่มี resultType หลังจาก client ได้ negotiate era แบบ legacy จะถูกตีความอย่างไร",
+      "options": [
+        "เป็น input_required",
+        "เป็น complete",
+        "เป็น transport error",
+        "เป็น server/discover"
+      ],
+      "correct": 1,
+      "explanation": "Client ถือว่าค่า resultType ที่ไม่มีจาก protocol version ก่อนหน้าเป็น complete"
+    },
+    {
+      "stage": "post",
+      "question": "หลังจากการสูญเสีย transport แบบ modern ต้องเกิดอะไรขึ้นก่อนที่การ routing จะกลับมาทำงาน",
+      "options": [
+        "เชื่อมต่อใหม่ ค้นหาใหม่ และ list ใหม่",
+        "กลับมาทำงานต่อด้วย Last-Event-ID",
+        "ส่งคืน Mcp-Session-Id",
+        "ใช้ metadata การเชื่อมต่อเก่าซ้ำ"
+      ],
+      "correct": 0,
+      "explanation": "Client สร้าง bookkeeping ของ peer ขึ้นใหม่ และลองใหม่เฉพาะ operation ที่ปลอดภัยด้วย request id ใหม่"
+    }
+  ]
+}

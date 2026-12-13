@@ -1,0 +1,78 @@
+{
+  "lesson": "54-paper-writer",
+  "title": "Paper Writer",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม writer จึงประกาศ sections, figures และ citations เป็นข้อมูลก่อนเขียนเนื้อหาใดๆ?",
+      "options": [
+        "เพราะ BibTeX ไม่สามารถ resolve forward references ได้ เว้นแต่ทุก key จะถูกประกาศก่อนการ cite ครั้งแรก",
+        "เพราะ LaTeX ต้องมีการประกาศล่วงหน้าของทุก section ก่อนจะ compile เนื้อหาใดๆ",
+        "เพราะโมเดลต้องมี system prompt ที่ระบุชื่อ section ก่อนจึงจะตอบได้",
+        "เพราะโครงสร้างคือสัญญา: harness สามารถตรวจความครบถ้วนได้ก่อนที่เนื้อหาจะถูกสร้างขึ้น"
+      ],
+      "correct": 3,
+      "explanation": "การกำหนดโครงสร้างก่อนทำให้ harness ตรวจความไม่ซ้ำกัน การครอบคลุมของ citation และการครอบคลุมของ figure ได้ก่อนเรียก prose generator โครงร่างคือสัญญา"
+    },
+    {
+      "stage": "pre",
+      "question": "ขั้นตอน figure-injection สร้างอะไรจาก experiment manifest?",
+      "options": [
+        "รายการของ Figure records ที่มี id คงที่ และ path ที่ถูก normalise ให้อยู่ในไดเรกทอรีของ paper",
+        "ไฟล์ bibliography stub ที่มี BibTeX entry หนึ่งรายการต่อหนึ่ง figure โดย key มาจากข้อความ caption ของ figure",
+        "ไฟล์ PDF ที่ compile จาก artifacts โดย figure ทุกตัวถูกฝังในความละเอียดเดิม",
+        "model prompt ที่มีคำอธิบาย figure ซึ่ง generator ใช้เขียน caption แต่ละตัว"
+      ],
+      "correct": 0,
+      "explanation": "read_experiment_manifest คืนค่า Figure records id เป็นค่าที่กำหนดแน่นอน path ถูก normalise และ caption มาจาก manifest"
+    },
+    {
+      "stage": "check",
+      "question": "ความล้มเหลวของการตรวจสอบรายการใดที่ทำให้เกิด PaperValidationError ก่อนจะเขียนไฟล์ใดๆ?",
+      "options": [
+        "abstract ที่ยาวเกิน 200 คำหลังจากตัดช่องว่างออกแล้ว",
+        "จำนวน authors เป็นเลขคี่ในบล็อก metadata ของ paper",
+        "section ที่ cite key ซึ่งไม่ได้ประกาศไว้ใน bibliography",
+        "figure path ที่ไม่มีไฟล์อยู่บนดิสก์ ณ เวลาการตรวจสอบ"
+      ],
+      "correct": 2,
+      "explanation": "bibliography keys หาย, figure ids ซ้ำกัน, title ว่าง, abstract ว่าง และ figure refs ที่ไม่รู้จัก ทั้งหมดจะเกิด PaperValidationError การมีอยู่ของไฟล์บนดิสก์ไม่ได้ถูกบังคับตรวจ เพราะ LaTeX compiler จะตรวจในภายหลัง"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม prose generator จึงถูกส่งเข้า PaperWriter เป็น callable แทนที่จะเป็น method ของคลาสนั้น?",
+      "options": [
+        "เพราะเทสต์สามารถสลับ MockProseGenerator ที่ให้ผลแน่นอน แทนการเรียกโมเดลจริงได้",
+        "เพราะ LaTeX ต้องใช้ callback เพื่อขยาย macro ของแต่ละ section ระหว่างการ compile",
+        "เพราะ dataclass ไม่สามารถเก็บสถานะได้ ดังนั้นทุก method ต้องอยู่นอกคลาส",
+        "เพราะ Python ไม่อนุญาตให้ method รับ Paper เป็นอาร์กิวเมนต์"
+      ],
+      "correct": 0,
+      "explanation": "writer รับ prose generator เป็น dependency เทสต์สลับเป็น MockProseGenerator ส่วน production ใช้การเรียกโมเดล โดย writer ไม่ต้องเปลี่ยนแปลง"
+    },
+    {
+      "stage": "post",
+      "question": "PaperWriter.write สร้างไฟล์ใดสามไฟล์เมื่อสำเร็จ?",
+      "options": [
+        "paper.tex, references.bib, manifest.json",
+        "manifest.json, prose.txt, paper.pdf",
+        "paper.tex, paper.pdf, references.bib",
+        "outline.json, paper.tex, figures.tar"
+      ],
+      "correct": 0,
+      "explanation": "paper.tex คือซอร์ส LaTeX references.bib คือ bibliography manifest.json คือ artifact เชิงโครงสร้างที่ critic loop อ่านในขั้นตอนถัดไป"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม manifest จึงเป็นส่วนหนึ่งของสัญญาของ writer แทนที่จะเป็นแค่ไฟล์ LaTeX?",
+      "options": [
+        "เพราะเครื่องมือที่ใช้ต่อ (critics, dashboards) อ่าน manifest ที่มีโครงสร้าง ไม่ได้อ่าน LaTeX",
+        "เพราะ manifest.json เป็นไฟล์เดียวที่ BibTeX ยอมรับเป็นแหล่ง bibliography",
+        "เพราะไฟล์ LaTeX มีขนาดใหญ่เกินกว่าที่ harness จะเปิดได้ภายในงบหน่วยความจำ",
+        "เพราะ LaTeX compiler ปฏิเสธ section ที่ไม่มีการระบุชนิด เว้นแต่ manifest จะประกาศชนิดไว้"
+      ],
+      "correct": 0,
+      "explanation": "manifest คืออินเทอร์เฟซที่เสถียรสำหรับขั้นตอนถัดไป critics และ dashboards ตรวจสอบ manifest.json ส่วน LaTeX เป็นartifact ที่มนุษย์อ่าน ไม่ใช่อินเทอร์เฟซสำหรับเครื่อง"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "lesson": "29-production-runtimes",
+  "title": "ระบบรันไทม์ใน production: Queue, Event, Cron",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "หกรูปแบบรันไทม์ที่บทเรียนระบุไว้มีอะไรบ้าง",
+      "options": [
+        "Map, filter, reduce, fold, scan และ group เหมือนใน functional pipeline",
+        "Request-response, streaming, durable, queue-based, event-driven, scheduled",
+        "REST, gRPC, GraphQL, WebSocket, SSE และ MQTT ในฐานะโปรโตคอลการส่งผ่าน API",
+        "Read, write, exec, fork, exit และ wait ในฐานะ primitive ของกระบวนการระดับระบบปฏิบัติการ"
+      ],
+      "correct": 1,
+      "explanation": "ทั้งหมดนี้คือรูปแบบรันไทม์หกแบบ ให้เลือกรูปแบบก่อนเลือก framework"
+    },
+    {
+      "stage": "pre",
+      "question": "เมื่อใดที่ request-response เป็นทางเลือกที่ไม่เหมาะสม",
+      "options": [
+        "กับบริการภายในที่ทีมอื่นเรียกผ่านเครือข่ายส่วนตัว",
+        "เมื่องานใช้เวลาเกินประมาณ 30 วินาที ผู้ใช้จะวางสาย ขณะที่ worker ค้างคิวเต็ม",
+        "กับ REST API เพราะ HTTP ไม่สามารถส่ง response body กลับมาจาก agent ได้",
+        "กับงานจำแนกประเภทที่ใช้เวลา 1 วินาที"
+      ],
+      "correct": 1,
+      "explanation": "HTTP แบบซิงโครนัสใช้ได้เฉพาะงานสั้น งานที่ยาวต้องใช้รูปแบบ queue, durable หรือ event"
+    },
+    {
+      "stage": "check",
+      "question": "คุณสมบัติหลักของ durable execution คืออะไร",
+      "options": [
+        "ต้นทุน token ต่ำลง เพราะการรันที่มี checkpoint จะข้ามการเรียกโมเดลซ้ำแต่ละครั้งเมื่อ retry",
+        "อนุมานเร็วขึ้น เพราะการรันที่มี checkpoint นำ attention cache กลับมาใช้ซ้ำข้ามแต่ละขั้น",
+        "รองรับเสียงแบบ native เพราะ checkpoint เก็บ audio stream ของแต่ละ turn",
+        "สถานะถูก checkpoint หลังแต่ละขั้น ดังนั้นเมื่อล้มเหลวจะกลับมาทำงานต่อจากขั้นล่าสุดที่สำเร็จ"
+      ],
+      "correct": 3,
+      "explanation": "การ checkpoint-and-resume คือจุดที่แตกต่าง และ LangGraph เป็นตัวอ้างอิงของบทเรียนนี้"
+    },
+    {
+      "stage": "check",
+      "question": "การสังเกตจากทาง Anthropic ใดที่รองรับการใช้ queue-based runtime สำหรับ agent ที่ทำงานยาว",
+      "options": [
+        "งานต้องรันแบบซิงโครนัสภายใน handler ของ web request เดียว",
+        "งานใช้เวลา 5 วินาทีเสมอ จึงไม่จำเป็นต้องใช้ queue",
+        "ประกาศ computer use: แต่ละงานมีหลายสิบถึงหลายร้อยขั้นตอน",
+        "Cron แก้ปัญหาได้ทุกอย่าง จึงไม่ต้องเพิ่ม worker queue"
+      ],
+      "correct": 2,
+      "explanation": "Anthropic ระบุว่างานที่มีหลายสิบถึงหลายร้อยขั้นตอนเป็นเรื่องปกติ งานลักษณะนี้ต้องใช้ queue หรือ durable runtime"
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนหมายถึงอะไรเมื่อพูดว่า 'observability is load-bearing'",
+      "options": [
+        "ผู้ให้บริการต้องการสิ่งนี้เพื่อการเรียกเก็บเงิน เพราะการใช้ token ถูกนับจาก span stream ที่คุณส่งไป",
+        "Log อ่านง่ายดี และมุมมอง trace ที่สวยงามคือสิ่งที่ทำให้ agent เชื่อถือได้",
+        "ดิสก์เต็ม เพราะข้อมูล trace จากการรัน agent ที่ยาวจะเติม log volume ภายในหนึ่งวัน",
+        "หากไม่มี OTel GenAI span และ backend อย่าง Langfuse, Phoenix หรือ Opik คุณจะดีบักความล้มเหลวที่ขั้นตอนที่ 40 ไม่ได้"
+      ],
+      "correct": 3,
+      "explanation": "Observability ไม่ใช่สิ่งที่ละเลยได้สำหรับ agent หลายขั้นตอน มันคือสิ่งที่แยกการดีบักออกจากการต้องรันซ้ำตั้งแต่ต้น"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด queue worker ต้องมี dead-letter queue (DLQ)",
+      "options": [
+        "DLQ ทำให้งานที่ retry ทำงานเร็วขึ้นมาก",
+        "หากไม่มี DLQ งานที่ล้มเหลวจะหายไปโดยไม่มีการแจ้งเตือน",
+        "DLQ ถูกเข้ารหัสที่จุดเก็บข้อมูลโดยค่าเริ่มต้น",
+        "AWS กำหนดให้ทุก queue ต้องมี DLQ"
+      ],
+      "correct": 1,
+      "explanation": "งานที่ล้มเหลวโดยไม่มี DLQ จะหายไป DLQ คือที่พักของงานที่ล้มเหลว"
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนแนะนำให้จับคู่ agent แบบ cron กับอะไร",
+      "options": [
+        "durable execution เพื่อให้การรันรายคืนที่ล้มเหลวกลับมาทำต่อได้ในรอบถัดไป",
+        "WebRTC เพื่อให้การรันรายคืนที่ล้มเหลวสตรีมเสียงไปยังผู้ใช้",
+        "GPU autoscaler เพื่อให้การรันรายคืนที่ล้มเหลวได้รับ compute เพิ่ม",
+        "Streaming ด้วย SSE เพื่อให้การรันรายคืนรายงานทุก token แบบสด"
+      ],
+      "correct": 0,
+      "explanation": "Cron + durable execution กู้คืนจากการรันตามกำหนดเวลาที่ล้มเหลวได้อย่างสะอาด"
+    }
+  ]
+}

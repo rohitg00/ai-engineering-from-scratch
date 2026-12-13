@@ -1,0 +1,78 @@
+{
+  "lesson": "06-sglang-radixattention",
+  "title": "การแคชด้วย Prefix — RadixAttention และการใช้ KV ซ้ำ",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "โครงสร้างข้อมูลหลักใดที่รองรับการใช้ KV cache ซ้ำของ SGLang?",
+      "options": [
+        "Radix tree ที่แต่ละโหนดถือช่วง token และ KV block ของตัวเอง",
+        "Skip list ที่ใช้ request id เป็นคีย์ โดยมี KV entry หนึ่งรายการต่อหนึ่ง request",
+        "Hash table ที่ใช้ prompt ทั้งข้อความเป็นคีย์ โดยมี KV entry หนึ่งรายการต่อหนึ่งข้อความ",
+        "B-tree ของ attention score ที่ leaf เก็บแถว softmax ที่แคชไว้"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม FCFS scheduling จึงไม่เหมาะกับ traffic ที่มี prefix ซ้ำมากบน SGLang?",
+      "options": [
+        "FCFS ทำให้ prompt ยาวถูกละเลย เพราะ scheduler เลือก request ที่สั้นที่สุดในทุก step",
+        "FCFS ใช้ร่วมกับ PagedAttention ไม่ได้",
+        "มันอาจ evict กิ่ง prefix ที่ถูกใช้บ่อยก่อน request ที่มี prefix ยาวจะเข้ามาใช้ ทำให้การใช้ซ้ำพัง",
+        "FCFS ต้องใช้คิว stream แบบเรียงลำดับบน ROCm"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "cache-aware scheduler ของ SGLang ใช้ความละเอียดการ eviction ระดับใดเพื่อให้สอดคล้องกับรูปร่างของ radix tree?",
+      "options": [
+        "ระดับ request โดยลบ request ที่เสร็จแล้วที่เก่าที่สุด",
+        "ลบ cached block แบบสุ่มทั่วทั้ง tree",
+        "ทีละ token โดยเริ่มจาก token ที่เก่าที่สุดที่แคชไว้",
+        "ทั้งกิ่ง โดยเริ่มจาก leaf ที่ถูกใช้ล่าสุดน้อยที่สุด"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "วิธีที่ตรงที่สุดที่วิศวกรจะใช้ทำให้ shared prefix ใน radix tree ยังค้นหาเจอคืออะไร?",
+      "options": [
+        "ปิด continuous batching เพื่อให้แต่ละ request มี prefix cache ของตัวเองแบบแยกกัน",
+        "จัดลำดับ prompt template ให้เนื้อหาที่ไม่เปลี่ยนแปลง (system, tools, schemas) มาก่อน",
+        "ใช้ static batching เพื่อให้ทุก request ใน batch ใช้ prefix ที่ padding คงที่ร่วมกัน",
+        "ลดค่า GPU memory utilization เพื่อให้ radix tree มีพื้นที่ว่างเหลือมากขึ้น"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "workload รูปแบบใดที่บทเรียนระบุว่า RadixAttention ไม่น่าจะได้เปรียบ?",
+      "options": [
+        "Agent ที่ใช้ tool schema ที่ใช้ร่วมกันซ้ำในทุก turn ของ session",
+        "การสร้างผลลัพธ์แบบครั้งเดียว โดยใช้ prompt ที่ไม่ซ้ำกันและไม่มี system prompt ร่วมกัน",
+        "RAG pipeline ที่เพิ่ม retrieval preamble ร่วมกันหนึ่งชุดไว้หน้าทุก query",
+        "Voice workload ที่ทำซ้ำ preamble เดียวกันตอนเริ่มต้นของทุกการโทร"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "การเปลี่ยนแปลงใดที่ทำให้ ProjectDiscovery มี prefix-cache hit rate เพิ่มจาก 7% เป็น 74%?",
+      "options": [
+        "เพิ่มจำนวน GPU จาก 8 เป็น 16",
+        "ปิด continuous batching",
+        "ย้ายเนื้อหาที่เปลี่ยนแปลงตามพลวัตออกจาก prefix ที่แคชได้",
+        "เปลี่ยนจาก vLLM มาใช้ SGLang โดยไม่แก้ prompt เลย"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

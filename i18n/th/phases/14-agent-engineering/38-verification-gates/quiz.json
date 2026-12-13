@@ -1,0 +1,90 @@
+{
+  "lesson": "38-verification-gates",
+  "title": "ด่านตรวจสอบ (Verification Gates)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "คำถามเดียวที่ด่านตรวจสอบ (verification gate) ต้องตอบคืออะไร",
+      "options": [
+        "งานนี้เสร็จสมบูรณ์จริงหรือไม่ (ขอบเขต, กฎ, feedback, diff)",
+        "prompt เหมาะสมที่สุดหรือไม่ (การใช้คำ, ความยาว, ตัวอย่าง few-shot)",
+        "model เร็วหรือไม่ (latency, throughput, cold start)",
+        "งบ token ยังเหลือเพียงพอหรือไม่ (การใช้จ่าย, ขีดจำกัด, ส่วนเผื่อ)"
+      ],
+      "correct": 0,
+      "explanation": "gate เป็นฟังก์ชันที่กำหนดผลแน่นอน (deterministic) บน workbench artifacts ซึ่งให้ผลตัดสินผ่าน/ไม่ผ่าน"
+    },
+    {
+      "stage": "pre",
+      "question": "เหตุใด gate ต้องเป็น deterministic",
+      "options": [
+        "artifacts เดิมต้องให้ผลตัดสินเดิมทุกครั้ง ส่วน LLM judge ควรอยู่ใน reviewer ไม่ใช่ใน gate",
+        "ผู้ให้บริการต้องการเช่นนั้น และจะปฏิเสธ gate ที่ให้ผลต่างกันเมื่อรับ input เดิมสองครั้ง",
+        "Determinism ไม่มีต้นทุน เพราะ gate ที่ deterministic ไม่เสียค่าใช้จ่ายในการรันหรือการดูแลรักษา",
+        "ประหยัดเงิน เพราะ gate ที่ไม่เรียก model จะไม่เพิ่มต้นทุน token ให้การรันหรือการรีวิว"
+      ],
+      "correct": 0,
+      "explanation": "การผสมการตัดสินของ model เข้าไปใน gate ทำให้การแบ่งแยก deterministic/qualitative พังลง"
+    },
+    {
+      "stage": "check",
+      "question": "วินัยในการ override ของ gate เป็นอย่างไร",
+      "options": [
+        "มีเพียงมนุษย์เท่านั้นที่ override การบล็อกได้ โดยต้องมี override_reason และ overridden_by ใน audit log ที่ลงลายเซ็น",
+        "ห้าม override โดยเด็ดขาด งานที่ถูกบล็อกจะยังถูกบล็อกจนกว่าจะแก้ข้อค้นพบในโค้ด",
+        "สมาชิกทีมคนใดก็ได้ override อย่างเงียบ ๆ โดยตั้งค่า flag และไม่มีการบันทึกไว้",
+        "การ override ต้องได้รับอนุมัติทางอีเมลจากผู้จัดการ และ agent แนบอนุมัตินั้นไว้ใน commit message"
+      ],
+      "correct": 0,
+      "explanation": "การ override ที่ลงลายเซ็นจะถูกบันทึกลง outputs/verification/overrides.jsonl; agent ไม่สามารถ override ตัวเองได้"
+    },
+    {
+      "stage": "check",
+      "question": "คู่ Hybrid Norm ที่บทเรียนอ้างถึงคืออะไร",
+      "options": [
+        "แบ่งงานระหว่าง GPU กับ CPU โดย gate รันบน CPU และ reviewer model รันบนโฮสต์ GPU",
+        "Hot/cold prompts",
+        "Verifiable rewards (tests, exit codes) ถามว่า 'แก้ปัญหาได้หรือไม่'; LLM rubrics ถามว่า 'อ่านเข้าใจง่ายหรือไม่'",
+        "Cache vs no-cache โดย gate อ่าน artifacts ที่สดใหม่ ส่วน reviewer อ่านของที่ถูก cache ไว้"
+      ],
+      "correct": 2,
+      "explanation": "แนวทางของ Anthropic ปี 2026: gate รันประเภทแรก ส่วน reviewer (บทเรียนที่ 39) รันประเภทที่สอง"
+    },
+    {
+      "stage": "check",
+      "question": "defense-in-depth จัดชั้นของ gate อย่างไร",
+      "options": [
+        "คำเตือนจาก IDE ที่ผู้ตรวจสอบเป็นมนุษย์เห็นขณะอ่าน diff ก่อน merge",
+        "pre-commit hook, CI check, pre-tool authz hook, pre-merge gate; แต่ละชั้นเป็น deterministic",
+        "gate เดียวในขั้นตอน merge ที่ reviewer agent รันเมื่อ diff สุดท้ายแล้วและเทสต์ผ่าน",
+        "ข้อความเตือนในแชตที่บอก agent ให้รันการตรวจสอบของตัวเองก่อนจบงาน"
+      ],
+      "correct": 1,
+      "explanation": "หลายชั้นที่ข้ามไม่ได้ จะจับสิ่งที่ชั้นเดียวอาจพลาดได้"
+    },
+    {
+      "stage": "post",
+      "question": "การตรวจ coverage_floor ป้องกันอะไร",
+      "options": [
+        "การถดถอยของ latency ในเส้นทางหลัก ที่ทำให้ agent loop ช้าลงหลังมีการเปลี่ยนแปลงโค้ด",
+        "Agent ลบเทสต์ที่ล้มเหลว; gate จะล้มเหลวหาก coverage ต่ำกว่าเกณฑ์ขั้นต่ำ",
+        "Cold start ของ runner ที่ทำให้คำสั่งแรกของเซสชันรันช้า",
+        "lockfile ที่ล้าสมัย ซึ่งทำให้ agent ติดตั้งเวอร์ชันของแพ็กเกจที่ไม่มีใครตรวจทาน"
+      ],
+      "correct": 1,
+      "explanation": "หากไม่มีเกณฑ์ขั้นต่ำ agent อาจลด coverage อย่างเงียบ ๆ เพื่อให้ผลตัดสินยังเป็นสีเขียว"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อใดควรให้โหมด --strict เลื่อนทุก warn ให้เป็น block",
+      "options": [
+        "ไม่ควรเลย เพราะการเลื่อน warn ทำให้ซ่อนข้อค้นพบที่โหมดปกติรายวันแสดงออกมา",
+        "ในวันอาทิตย์ เมื่อทีมมีเวลาคัดแยกทุกข้อค้นพบในแบ็กล็อก",
+        "สาขา release, PR ที่ต้องหยุดการส่งมอบ และการคัดแยกหลังเหตุการณ์ผิดพลาด; การใช้ strict ทุกที่ทำให้ flow เสียหาย",
+        "เมื่อใดก็ตามที่มี warn ปรากฏ เพราะ warn ที่บล็อก merge ไม่ได้จะถูก agent และทีมเพิกเฉย"
+      ],
+      "correct": 2,
+      "explanation": "--strict เลือกใช้ตามสาขา ควรสงวนไว้สำหรับช่วงเวลาที่มีความเสี่ยงสูง"
+    }
+  ]
+}

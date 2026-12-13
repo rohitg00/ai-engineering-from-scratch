@@ -1,0 +1,78 @@
+{
+  "lesson": "61-cross-attention-fusion",
+  "title": "Cross-Attention Fusion",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ความแตกต่างเชิงปฏิบัติระหว่าง early fusion กับ late fusion ใน vision-language modeling คืออะไร?",
+      "options": [
+        "Late fusion ต่อ image token และ text token เข้าด้วยกันที่ block สุดท้ายเท่านั้น ส่วน early fusion ทำที่ input",
+        "Early fusion ผิดกฎในโมเดลที่ pretrain แล้ว เพราะมันเปลี่ยนความยาวลำดับสูงสุดของ decoder",
+        "Early fusion ต่อ image token และ text token เป็น sequence เดียวกัน ส่วน late fusion เชื่อมทั้งสองด้วย cross-attention",
+        "Early fusion ทำงานก่อนในเวลาจริง ส่วน late fusion ทำงานหลังจาก decoder ทั้งชุดทำงานเสร็จ"
+      ],
+      "correct": 2,
+      "explanation": "Chameleon และ Emu3 เป็น early-fusion ส่วน Flamingo และ BLIP-2 เป็น late-fusion การเลือกสถาปัตยกรรมนี้เปลี่ยนรูปร่างของ mask และการแคช KV"
+    },
+    {
+      "stage": "pre",
+      "question": "ใน decoder block ที่มีทั้ง self-attention และ cross-attention ตัวไหนใช้ causal mask?",
+      "options": [
+        "ไม่มีตัวไหน: masking ใช้กับ loss ไม่ใช่กับ attention layer ใดๆ",
+        "ทั้งสองตัว: decoder ต้องหยุดไม่ให้ text query อ่าน image token ที่อยู่ข้างหน้า",
+        "Cross-attention เท่านั้น เพื่อไม่ให้ text query อ่าน image token ที่มาทีหลังตำแหน่งของมัน",
+        "Self-attention เท่านั้น เพราะภาพถูกสังเกตครบแล้ว และ cross-attention ไม่มีลำดับเวลา"
+      ],
+      "correct": 3,
+      "explanation": "การสร้างข้อความเป็นแบบ autoregressive ดังนั้น text self-attention จึงเป็น causal ส่วน image token ทั้งหมดมองเห็นได้ก่อนเริ่ม decode ข้อความ"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม KV cache ของ cross-attention จึงสร้างครั้งเดียวต่อหนึ่งภาพ?",
+      "options": [
+        "Key และ value ของภาพไม่เปลี่ยนระหว่างที่ decode ข้อความ จึงฉาย (project) ครั้งเดียวและประหยัดงานในทุก step",
+        "เพื่อหลีกเลี่ยงการใช้ GPU กับ image branch โดยเก็บ output ของ encoder ที่แคชไว้ในหน่วยความจำ CPU",
+        "PyTorch บังคับให้แคช เพราะ module ของ cross-attention จะเกิด error ถ้าไม่มี key tensor ที่แคชไว้",
+        "การแคชช่วยประหยัดพื้นที่ดิสก์ เพราะ image feature ไม่ถูกเขียนลงใน checkpoint ตอน save"
+      ],
+      "correct": 0,
+      "explanation": "Vision encoder ทำงานครั้งเดียว การฉาย KV ของมันก็คำนวณครั้งเดียว แต่ละ text token ใช้ cache ซ้ำได้โดยไม่มีต้นทุนเพิ่ม"
+    },
+    {
+      "stage": "check",
+      "question": "รูปร่างของ output จาก cross-attention เป็นเท่าไร เมื่อความยาวข้อความ Nt=10, ความยาวภาพ Nv=197 และ hidden=256?",
+      "options": [
+        "(B, 10, 256)",
+        "(B, 207, 256)",
+        "(B, 10, 197)",
+        "(B, 197, 256)"
+      ],
+      "correct": 0,
+      "explanation": "รูปร่างของ output จาก cross-attention ตามสตรีม query ดังนั้น output คือ (B, Nt, hidden) ไม่ว่าความยาว key จะเป็นเท่าไร"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมจึงไม่ใช้ mask กับ cross-attention?",
+      "options": [
+        "Mask ทำให้เกิด NaN ใน cross-attention เสมอ เพราะภาพมีตำแหน่งมากกว่าข้อความ",
+        "การสร้าง mask สำหรับลำดับ key ของภาพที่ยาวมีต้นทุนสูงเกินไปเมื่อต้องทำในทุก decode step",
+        "ภาพถูกสังเกตครบก่อนเริ่ม decode ดังนั้นทุกตำแหน่งของข้อความจึง attend ไปยังทุก patch ได้",
+        "PyTorch ไม่รองรับ attention mask เมื่อความยาวของ query และ key ต่างกัน"
+      ],
+      "correct": 2,
+      "explanation": "ไม่มีลำดับเวลาบน image patch และไม่มีการรั่วไหลที่ต้องป้องกัน ดังนั้น cross-attention จึงมองเห็นภาพทั้งภาพ"
+    },
+    {
+      "stage": "post",
+      "question": "ควรเพิ่มส่วนขยายใดเพื่อให้การเทรนมีเสถียรภาพแบบ Flamingo?",
+      "options": [
+        "ตัด FFN ออกจาก cross-attention block แต่ละ block เพื่อไม่ให้ image stream ถูกแปลงซ้ำสองครั้งต่อ layer",
+        "ใส่ learned tanh gate ที่ residual ของ cross-attention เพื่อให้โมเดลเริ่มจากพฤติกรรมแบบ text-only",
+        "ตัด self-attention layer ออก เพื่อให้ text token ทุกตัวอ่าน key และ value ของภาพโดยตรงตั้งแต่ step แรก",
+        "ใช้ attention head เดียว เพื่อให้ output ของ cross-attention มีเส้นทางเดียวเข้าสู่ residual"
+      ],
+      "correct": 1,
+      "explanation": "tanh gate ของ Flamingo เริ่มที่ศูนย์ ทำให้โมเดลกลับไปเป็นพฤติกรรม text-only ตอนเริ่มต้น และให้การเพิ่มอิทธิพลของ cross-attention เป็นไปอย่างนุ่มนวล"
+    }
+  ]
+}

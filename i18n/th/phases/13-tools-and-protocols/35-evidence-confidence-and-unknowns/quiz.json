@@ -1,0 +1,78 @@
+{
+  "lesson": "35-evidence-confidence-and-unknowns",
+  "title": "ไบนารีอนาลิซิส: หลักฐาน ความเชื่อมั่น และสิ่งที่ยังไม่รู้",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "rea ให้ค่า confidence กับทุก Evidence record ค่าที่ schema อนุญาตคือชุดใด",
+      "options": [
+        "ตัวเลขตั้งแต่ 0.0 ถึง 1.0",
+        "observed, derived หรือ inferred",
+        "pass, fail หรือ unknown",
+        "low, medium, high หรือ critical"
+      ],
+      "correct": 1,
+      "explanation": "Confidence เป็น enum สามค่าใน src/domain/evidence.ts ส่วน severity กับสถานะการทำงานเป็นฟิลด์แยกที่มีค่าของตัวเอง"
+    },
+    {
+      "stage": "check",
+      "question": "สองคนรันคำสั่ง rea เดียวกันกับ object file เดียวกัน แต่อยู่คนละโฟลเดอร์และคนละเครื่อง evidence_id จะเป็นอย่างไร",
+      "options": [
+        "ต่างกัน เพราะ local path เป็นส่วนหนึ่งของเนื้อหาที่นำไปแฮช",
+        "เหมือนกัน เพราะ hash ไม่รวม name และ local_path",
+        "เหมือนกันก็ต่อเมื่อชื่อโฟลเดอร์ตรงกันทั้งสองเครื่อง",
+        "ต่างกัน เพราะเวลานาฬิกาของเครื่องอยู่ในค่าแฮช"
+      ],
+      "correct": 1,
+      "explanation": "semantic projection เก็บ subject digest, format และ architecture แล้วตัด name กับ local_path ออก การสังเกตไบต์เดียวกันจึงได้ id เดียวกันทุกที่"
+    },
+    {
+      "stage": "check",
+      "question": "claim ระบุว่า grade(55) == 0 ส่วน ledger มี Ghidra pseudocode record และ derived table model สถานะของ claim คืออะไร",
+      "options": [
+        "pass เพราะ pseudocode record เป็น observed",
+        "pass เพราะมี record สองชิ้นที่สอดคล้องกับ claim",
+        "fail เพราะ pseudocode แสดงนิพจน์ที่ต่างออกไป",
+        "unsupported เพราะไม่มีการรันแบบ observed ที่ระบุผลลัพธ์"
+      ],
+      "correct": 3,
+      "explanation": "pseudocode เป็นการสังเกตสิ่งที่ Ghidra พิมพ์ออกมา ไม่ใช่การสังเกตค่าที่ฟังก์ชันคืนกลับ มีเพียงการรันฟังก์ชันที่ถูกสังเกตได้เท่านั้นที่ยกระดับ behaviour claim ได้"
+    },
+    {
+      "stage": "check",
+      "question": "snapshot ถูกบันทึกไว้ภายใต้ profile digest a04af771 ต่อมา rea release ใหม่เปลี่ยน jump_table_evidence เป็น contract v2 cache จะจัดการ snapshot นี้อย่างไร",
+      "options": [
+        "เริ่ม Ghidra และเขียนทับรายการเดิม",
+        "replay รายการทั้งหมดและทำเครื่องหมายว่าแต่ละรายการ stale",
+        "ปฏิเสธการ import ด้วย profile_mismatch",
+        "replay เฉพาะรายการที่ไม่มี jump table"
+      ],
+      "correct": 2,
+      "explanation": "profile digest ครอบคลุมสตริงเวอร์ชันของทุก contract เมื่อเวอร์ชันเปลี่ยน digest จะเปลี่ยนตาม และ snapshot จะไม่ตรงกับ binding ที่ใช้งานอยู่อีกต่อไป"
+    },
+    {
+      "stage": "post",
+      "question": "อะไรทำให้ residual unknown ถูกปิดด้วย disposition เป็น verified",
+      "options": [
+        "evidence id อย่างน้อยหนึ่งรายการที่มี confidence และ authority ตามที่ต้องการ",
+        "การลบ unknown นั้นออกจาก ledger",
+        "ประโยคเหตุผลที่นักวิเคราะห์เขียนเอง",
+        "revision ใหม่ที่มีสถานะ resolved และรายการ evidence ว่าง"
+      ],
+      "correct": 0,
+      "explanation": "การ resolve แบบ verified ต้องระบุ evidence id และ ledger จะตรวจว่าแต่ละรายการเป็น observed และมี authority ตามที่ unknown นั้นต้องการ"
+    },
+    {
+      "stage": "post",
+      "question": "การรันบน host build แสดง grade(95) == 4 และ grade(100) == 4 claim ครอบคลุมทุกคะแนนตั้งแต่ 90 ถึง 100 สถานะใดถูกต้อง",
+      "options": [
+        "unknown เพราะ 11 อินพุตมี 2 รายการที่มีการรันแบบ observed",
+        "pass เพราะการรันแบบ observed ทุกครั้งสอดคล้องกับ claim",
+        "unsupported เพราะ object x86-64 เองไม่เคยถูกรัน",
+        "fail เพราะอินพุตเก้ารายการไม่เคยถูกรัน"
+      ],
+      "correct": 0,
+      "explanation": "การครอบคลุมเพียงบางส่วนคือ unknown ไม่ใช่ pass และไม่ใช่ fail unknown record จะยังเปิดอยู่จนกว่าอินพุตอีกเก้ารายการจะมีการรันแบบ observed"
+    }
+  ]
+}

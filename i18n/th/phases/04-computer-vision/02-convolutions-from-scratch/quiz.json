@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "คุณป้อนภาพ RGB ขนาด 224x224 เข้าสู่ conv ที่มี kernel_size=3, stride=1, padding=0 ขนาดเชิงพื้นที่ของผลลัพธ์คือเท่าไร",
+      "options": [
+        "222x222",
+        "224x224",
+        "74x74",
+        "112x112"
+      ],
+      "correct": 0,
+      "explanation": "ขนาดผลลัพธ์ = (H - K + 2P) / S + 1 = (224 - 3 + 0) / 1 + 1 = 222 หากไม่มี padding ทุกการ convolution ขนาด 3x3 จะทำให้ feature map หดลง 2 พิกเซลในแต่ละแกน คือหนึ่งพิกเซลจากแต่ละขอบ"
+    },
+    {
+      "stage": "pre",
+      "question": "Conv layer มี in_channels=3, out_channels=64, kernel_size=3 และมี bias จะมี learnable parameter กี่ตัว",
+      "options": [
+        "576",
+        "1,792",
+        "1,728",
+        "192"
+      ],
+      "correct": 1,
+      "explanation": "C_out * C_in * K * K + C_out = 64 * 3 * 3 * 3 + 64 = 1,728 + 64 = 1,792 ส่วน +C_out คือ bias หนึ่งตัวต่อ output channel ลองเทียบกับ dense layer บน input เดียวกัน (224*224*3 -> 64 ซึ่งมีประมาณ 9.6 ล้าน parameter) จะเห็นว่าทำไม convolution จึงเป็น prior ที่เหมาะกับภาพ"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม CNN สมัยใหม่จึงนิยมใช้การซ้อน convolution ขนาด 3x3 มากกว่า conv ขนาด 5x5 หรือ 7x7 เพียงชั้นเดียว",
+      "options": [
+        "3x3 เป็นขนาด kernel เดียวที่รองรับ padding ใน framework ทั่วไป",
+        "Kernel ขนาดใหญ่ทำให้ register ของ GPU ล้น ทำให้ layer คอมไพล์ไม่ได้",
+        "Convolution ขนาด 3x3 ถูกเร่งความเร็วด้วยฮาร์ดแวร์ ส่วน kernel ใหญ่กว่าจะตกไปรันบน CPU",
+        "Conv 3x3 สองชั้นครอบคลุมพื้นที่ 5x5 ได้ด้วยพารามิเตอร์ที่น้อยกว่า และมี ReLU เพิ่มอีกหนึ่งชั้น"
+      ],
+      "correct": 3,
+      "explanation": "การซ้อน conv 3x3 ให้ receptive field เท่ากับ conv ขนาดใหญ่ชั้นเดียว แต่ใช้พารามิเตอร์น้อยกว่าและมี non-linearity มากกว่า ซึ่งเพิ่ม expressive power VGG พิสูจน์แนวคิดนี้เชิงประจักษ์ และทุกตระกูลโมเดลสมัยใหม่ (ResNet, ConvNeXt) รับการออกแบบนี้ไปใช้ต่อ"
+    },
+    {
+      "stage": "post",
+      "question": "การแปลง im2col ทำอะไรจริง ๆ",
+      "options": [
+        "แปลง pixel แบบ float32 เป็น int8 เพื่อให้ convolution ใช้เลขจำนวนเต็มที่เร็วกว่า",
+        "จัดเรียง window ขนาด kernel ให้เป็นคอลัมน์ เพื่อให้ convolution กลายเป็นการคูณเมทริกซ์ครั้งเดียว",
+        "แบน (flatten) แต่ละภาพให้เป็นเวกเตอร์ยาวเส้นเดียว แล้วต่อ batch ทั้งหมดเข้าด้วยกัน",
+        "บีบอัดภาพด้วย codec แบบ lossy เพื่อให้พอดีกับ cache ของ GPU"
+      ],
+      "correct": 1,
+      "explanation": "im2col ปรับรูปร่างของ input ให้แต่ละคอลัมน์คือ receptive field หนึ่งจุดที่แบนแล้ว เมื่อแบน kernel เป็นแถวหนึ่ง convolution จะลดลงเหลือการเรียก GEMM เดียว คือ cols @ w_flat.T ซึ่ง GPU รันได้เร็วกว่าลูป Python สี่ชั้นหลายพันเท่า ไลบรารี convolution ระดับ production ทุกตัวเป็นรูปแบบหนึ่งของแนวคิดนี้"
+    },
+    {
+      "stage": "post",
+      "question": "คุณซ้อน convolution 3x3 สี่ชั้น (stride 1 ทั้งหมด ไม่มี pooling) receptive field ของ neuron ใน layer สุดท้ายคือเท่าไร",
+      "options": [
+        "3x3 เพราะ conv แต่ละชั้นมีขนาด 3x3",
+        "5x5 เพราะ conv สองชั้นได้ 5x5 และความลึกไม่ช่วยอะไรเพิ่ม",
+        "9x9 เพราะ conv แต่ละชั้นเพิ่มขึ้น 2 พิกเซลทั้งสองด้าน: 1 + 4*(3-1) = 9",
+        "15x15 เพราะ conv แต่ละชั้นทำให้ receptive field เพิ่มเป็นสามเท่า"
+      ],
+      "correct": 2,
+      "explanation": "สำหรับ conv K x K จำนวน L ชั้นที่มี stride 1 receptive field = 1 + L * (K - 1) เมื่อ L=4 และ K=3 จะได้ 1 + 4*2 = 9 สูตรนี้ขยายไปถึง stride ได้ด้วย receptive field เพิ่มแบบคูณผ่าน layer ที่มี stride ซึ่งเป็นเหตุผลว่าทำไมเครือข่ายลึกที่มีการลดขนาดจึงครอบคลุมทั้งภาพได้ภายในสิบถึงสิบห้าบล็อก"
+    }
+  ]
+}

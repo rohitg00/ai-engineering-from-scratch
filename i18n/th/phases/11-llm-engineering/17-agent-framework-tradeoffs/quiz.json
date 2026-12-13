@@ -1,0 +1,65 @@
+{
+  "lesson": "phase-11/17-agent-framework-tradeoffs",
+  "questions": [
+    {
+      "stage": "post",
+      "question": "ไฟล์เวิร์กโฟลว์ที่ต้องกู้คืนหลังระบบล่ม รับการอนุมัติจากมนุษย์ระหว่างการทำงาน และกระจายงานไปยัง retriever สามตัวพร้อมกัน ควรเลือกเฟรมเวิร์กใดเป็นตัวแรก",
+      "options": [
+        "LangGraph",
+        "Agno",
+        "AutoGen",
+        "CrewAI"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดการกำหนดเส้นทางด้วย LLM จึงใช้ token ต่อรอบมากกว่าการกำหนดเส้นทางแบบชัดเจน",
+      "options": [
+        "การเรียก LLM ของ planner ในแต่ละรอบเพื่อเลือกขั้นตอนถัดไป ทำให้เพิ่ม token ทั้งของ prompt และ completion",
+        "เพราะมีการทำซ้ำรายการ tool ให้ทุก agent ในทีม นอกเหนือจาก prompt ของแต่ละ task",
+        "เพราะส่งประวัติการสนทนาทั้งหมดไปยังโมเดลตรวจสอบแยกต่างหากในทุกรอบ",
+        "เพราะดึง node ถัดไปล่วงหน้าแบบขนานเพื่อลดความหน่วง และทิ้งผลลัพธ์ที่ไม่ได้ใช้"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "การสนทนาแบบ proposer-critic ในการตรวจโค้ดจะจับคู่กับ abstraction หลักของเฟรมเวิร์กใดตามธรรมชาติ",
+      "options": [
+        "StateGraph ของ LangGraph พร้อม conditional edge",
+        "คู่ GroupChat / ConversableAgent ของ AutoGen",
+        "Crew แบบลำดับของ CrewAI พร้อม manager agent",
+        "Agent เดี่ยวของ Agno พร้อมรายการ tool ที่แนบไว้"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เฟรมเวิร์กใดมี storage driver ในตัว (SQLite, Postgres, Redis, Mongo, DynamoDB) ที่แนบโดยตรงกับคลาส Agent สำหรับเก็บ session และ memory",
+      "options": [
+        "Agno",
+        "CrewAI",
+        "AutoGen",
+        "LangGraph"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "คุณมี summarizer แบบสองขั้นตอน: ดึงข้อความ แล้วสรุป ตัวเลือกใดคือการเลือกเฟรมเวิร์กที่เหมาะสม",
+      "options": [
+        "GroupChat ของ AutoGen: ให้ agent สองตัวโต้แย้งจนกว่าจะตกลงกันว่าสรุปใดดีที่สุด",
+        "Python ธรรมดาพร้อม SDK ของผู้ให้บริการ pipeline เล็กๆ ไม่จำเป็นต้องใช้เฟรมเวิร์ก",
+        "CrewAI พร้อมบทบาท researcher และ summarizer: บทบาทเหล่านี้ทำให้ pipeline ชัดเจนขึ้น",
+        "StateGraph ของ LangGraph: ควรใช้เฟรมเวิร์กเสมอเพื่อความน่าเชื่อถือ แม้ในงานที่มีแค่สองการเรียก"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

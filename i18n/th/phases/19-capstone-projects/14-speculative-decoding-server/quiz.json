@@ -1,0 +1,90 @@
+{
+  "lesson": "14-speculative-decoding-server",
+  "title": "Capstone 14 — เซิร์ฟเวอร์อนุมาน Speculative Decoding",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "กลไกสองชั้นของ speculative decoding คืออะไร",
+      "options": [
+        "โมเดลเป้าหมายสองตัวสลับกันทีละ token เพื่อซ่อน latency ของกันและกัน",
+        "โมเดล embedding และ synthesizer ที่เขียนข้อความสุดท้ายใหม่",
+        "retrieval cache และ reranker ที่จัดลำดับ token ที่ถูกแคชใหม่",
+        "draft model เสนอ token k ตัว แล้วโมเดลเป้าหมายตรวจสอบทั้งหมดในหนึ่งรอบ"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "EAGLE-3 ทำอะไรที่ ngram draft ทำไม่ได้",
+      "options": [
+        "หลีกเลี่ยง tokenization ด้วยการ decode byte ดิบโดยตรง",
+        "รันเฉพาะบน CPU เพื่อให้ draft pass ไม่ต้องใช้ GPU",
+        "เทรน draft head จาก hidden state ของโมเดลเป้าหมาย",
+        "แทนที่โมเดลเป้าหมายด้วยสำเนาขนาดเล็กที่ผ่านการ distill"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมจึงรายงาน p99 tail latency แยกตาม batch size 1, 8 และ 32",
+      "options": [
+        "ค่าเฉลี่ย tok/s ซ่อนความจริงที่ว่าการ verify ที่ถูกปฏิเสธมีต้นทุนสูงกว่าการ decode ปกติ",
+        "vLLM ไม่สามารถ serve batch size ต่ำกว่า 8 ได้หากไม่มี scheduler patch แบบกำหนดเอง",
+        "p99 สำคัญเฉพาะที่ batch size 32 เท่านั้น ซึ่งคิวของ request เริ่มก่อตัว",
+        "tail latency ไม่ขึ้นกับ batch size และค่า draft length k"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม acceptance rate จึงเปลี่ยนไปเมื่อการกระจายของ traffic เปลี่ยน",
+      "options": [
+        "การจัดแนว draft ขึ้นกับ input ที่ได้รับ ดังนั้นโค้ดและแชตจึงให้ผลต่างกัน",
+        "OS scheduler จัดเรียงหน่วยความจำ GPU ใหม่เมื่อปริมาณ traffic เปลี่ยน",
+        "Quantization เปลี่ยนแปลงขณะรันเมื่อ batch size ข้ามเกณฑ์หนึ่ง",
+        "vLLM หมุนเวียน checkpoint ของ draft model ตามตัวจับเวลาทุกชั่วโมง"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Kubernetes HPA ใช้สัญญาณใดในการ scale deployment",
+      "options": [
+        "Disk IOPS บน volume ที่เก็บน้ำหนักโมเดล",
+        "การใช้ CPU ของ serving pod",
+        "เวลารอคิวของ inference request",
+        "จำนวน node ของ cluster autoscaler ต่อ node pool"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "P-EAGLE เพิ่มอะไรเมื่อเทียบกับ EAGLE-3 แบบอนุกรม",
+      "options": [
+        "Quantization น้ำหนักเป็น FP4",
+        "ลบโมเดลเป้าหมายออกหลัง draft อุ่นเครื่องแล้ว",
+        "การ speculate แบบขนานบนต้นไม้ของ draft branch",
+        "การคัดเลือกชุดข้อมูลอัตโนมัติสำหรับเทรน draft head"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "rubric กำหนด throughput เป้าหมายเทียบกับ baseline ที่ไม่ใช้ speculative อย่างไร",
+      "options": [
+        "อย่างน้อย 2.5 เท่าที่คุณภาพเท่ากันบนสองโมเดล",
+        "ดีกว่า baseline เท่าใดก็ได้",
+        "ประมาณ 1.1 เท่าที่คุณภาพเท่ากัน",
+        "10 เท่าพอดีที่คุณภาพใดก็ได้"
+      ],
+      "correct": 0,
+      "explanation": ""
+    }
+  ]
+}

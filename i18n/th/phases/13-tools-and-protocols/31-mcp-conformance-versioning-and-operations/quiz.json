@@ -1,0 +1,78 @@
+{
+  "lesson": "31-mcp-conformance-versioning-and-operations",
+  "title": "การ Conformance ของ MCP: การกำหนดเวอร์ชัน หลักฐาน และการดำเนินงาน",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมการเรียก tools/list ของ SDK ที่สำเร็จเพียงครั้งเดียวจึงไม่เพียงพอเป็นหลักฐานของ conformance?",
+      "options": [
+        "ค่าที่ถูก normalize แล้วอาจซ่อน wire field, พฤติกรรมตามเวอร์ชัน และ response ที่ไม่ถูกต้อง",
+        "SDK ไม่สามารถเรียก MCP tool โดยตรงได้ ดังนั้นผลลัพธ์ของมันจึงนับเป็นหลักฐานไม่ได้",
+        "การเรียกที่สำเร็จจะเลือกยุค legacy ทำให้พฤติกรรมแบบ modern ไม่ได้รับการทดสอบ",
+        "Conformance ใช้กับผู้เผยแพร่บน Registry เท่านั้น ไม่ใช้กับ gateway หรือ client ในกรณีนี้"
+      ],
+      "correct": 0,
+      "explanation": "Conformance ต้องตรวจ request และ response ดิบ ยุคเวอร์ชันที่ถูกเลือก intermediary และการแปลงค่าของ SDK"
+    },
+    {
+      "stage": "check",
+      "question": "Modern probe ส่ง JSON-RPC error -32021 กลับมา client ที่รองรับ fallback ควรทำอย่างไร",
+      "options": [
+        "ส่ง initialize สำหรับยุค legacy ทันที แล้วลองส่ง request เดิมซ้ำ",
+        "ถือว่า peer ออฟไลน์และลบออกจากรายการ server ที่ตั้งค่าไว้",
+        "คงยุค modern ไว้ และแก้ไขหรือรายงานการขาดการประกาศ capability",
+        "เพิกเฉยต่อ error แล้วลองส่งซ้ำโดยไม่มี capabilities ใน request metadata"
+      ],
+      "correct": 2,
+      "explanation": "Error ของ modern ที่ระบุได้ชัดเจนพิสูจน์ว่าเป็นพฤติกรรม modern เป็นหลักฐานสำหรับการแก้ไข ไม่ใช่สิทธิ์ให้ downgrade"
+    },
+    {
+      "stage": "check",
+      "question": "Client แบบ modern ควรจัดการผลลัพธ์ที่มี resultType เป็น complete และมี field เพิ่มเติมที่ไม่คุ้นเคยอย่างไร",
+      "options": [
+        "เปลี่ยน resultType เป็น input_required",
+        "ปฏิเสธผลลัพธ์ทุกอันที่มี key ที่ไม่รู้จัก เพราะต้องใช้ strict parsing",
+        "ยอมรับ result type ที่รู้จัก และคง field พิเศษไว้หรือเลือกเพิกเฉยตามบทบาท",
+        "ถือว่า field ที่ไม่คุ้นเคยคือ legacy handshake แล้วสลับไปยุค legacy"
+      ],
+      "correct": 2,
+      "explanation": "Field เพิ่มเติมช่วยรองรับ forward compatibility แต่ต่างจาก discriminator ของ lifecycle ที่ไม่รู้จัก"
+    },
+    {
+      "stage": "check",
+      "question": "JSON-RPC response ที่ต้องส่งกลับสำหรับ notification ที่ไม่มี id คืออะไร?",
+      "options": [
+        "ผลลัพธ์ของ server/discover",
+        "ไม่มี JSON-RPC response",
+        "ผลลัพธ์แบบ complete ที่มี content เป็น null",
+        "Error ที่มี id เป็น null"
+      ],
+      "correct": 1,
+      "explanation": "Notification เป็นการส่งทางเดียว serializer ของ transport ชั้นสุดท้ายต้องไม่ส่ง JSON-RPC success หรือ error ออกไป"
+    },
+    {
+      "stage": "post",
+      "question": "หลักฐานใดพิสูจน์ได้ดีที่สุดว่า proxy รักษา protocol error จากต้นทางไว้?",
+      "options": [
+        "หลักฐานสถานะและ body ของ ingress, origin และ egress ที่ผ่านการ redact แล้ว พร้อม digest",
+        "ภาพหน้าจอ dashboard ของ gateway ที่ถ่ายขณะส่ง error กลับไป",
+        "Exception class ของ SDK เพียงอย่างเดียว ตามที่โค้ดของ client application จับได้",
+        "Uptime ของ proxy process ที่แสดงว่ามันทำงานอยู่ตลอดระหว่าง request"
+      ],
+      "correct": 0,
+      "explanation": "หลักฐานสามจุดของ boundary เผยให้เห็นการยุบสถานะ การเขียน body ใหม่ และจุด hop ที่พฤติกรรมเปลี่ยนไปอย่างแน่นอน"
+    },
+    {
+      "stage": "post",
+      "question": "Candidate ล้มเหลวใน negative transcripts และเวอร์ชันก่อนหน้าไม่มีหลักฐาน admission หรือ health release gate ควรทำอย่างไร?",
+      "options": [
+        "เลือก Registry version ที่ใหม่ที่สุดเป็นเป้าหมาย rollback แล้วปล่อยเวอร์ชันนั้น",
+        "Promote เพราะ golden transcripts ผ่าน และเลื่อนการจัดการความล้มเหลวของ negative ออกไปก่อน",
+        "Rollback ไปยัง package ที่ติดแท็ก latest เพราะเป็นเวอร์ชันที่เผยแพร่ใหม่ที่สุด",
+        "กักการ release ไว้จนกว่าจะพิสูจน์เป้าหมาย rollback หรือ candidate ที่แก้ไขแล้วได้"
+      ],
+      "correct": 3,
+      "explanation": "Rollback โดยไม่มีหลักฐาน admission และ health ที่ตรงกันเป็นการ release ที่ยังไม่ผ่านการตรวจสอบอีกครั้ง ดังนั้นการกระทำที่ปลอดภัยคือการกักไว้"
+    }
+  ]
+}

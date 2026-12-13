@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "อะไรคือ Promptable Concept Segmentation (PCS) ที่ SAM 3 นำเสนอ?",
+      "options": [
+        "สายโซ่หลายขั้นตอนของ detector ตามด้วย SAM โดยใช้แต่ละ bounding box ที่ตรวจจับได้เป็น prompt",
+        "การแบ่งส่วนทุก instance ของ concept ที่กำหนดเป็นวลีนาม (noun phrase) หรือ exemplar ในรอบเดียว",
+        "การแบ่งส่วนด้วย visual prompt (จุด/กล่อง) แบบ SAM ดั้งเดิม ทีละ object ต่อ prompt",
+        "โหมดติดตาม (tracking) เท่านั้น ที่ตามติด object ที่ถูก prompt ข้ามเฟรมของคลิปวิดีโอ"
+      ],
+      "correct": 1,
+      "explanation": "PCS คือความสามารถเด่นของ SAM 3 คุณส่ง 'yellow school bus' หรือภาพ exemplar ของรถบัสเข้าไป SAM 3 จะคืนค่าทุก instance ที่ตรงกัน พร้อม mask และ ID เฉพาะของแต่ละตัว รวมถึง presence score ส่วน SAM แบบเดิมต้องใช้ prompt หนึ่งอันต่อหนึ่ง instance ขณะที่ PCS สร้างผลลัพธ์ทั้งหมดแบบ end-to-end"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไมในปี 2026 จึงยังคงใช้ pipeline แบบแยกส่วนอย่าง detector + SAM 2 (Grounded SAM 2) ทั้งที่ SAM 3 ทำ text-prompted segmentation ได้อยู่แล้ว?",
+      "options": [
+        "SAM 3 รันบนคลาวด์เท่านั้น ดังนั้น pipeline ที่ติดตั้งภายในองค์กรจึงรันไม่ได้เลย",
+        "Grounded SAM 2 แม่นยำกว่า SAM 3 ในทุก open-vocabulary benchmark เสมอ",
+        "ความเป็นโมดูลาร์: คุณสามารถสลับ open-vocabulary detector ต่าง ๆ ตามโดเมนหรือตามสัญญาอนุญาตการใช้งาน (licence) ได้",
+        "SAM 3 ไม่รองรับวิดีโอ ดังนั้นการ tracking จึงต้องใช้ pipeline ของ SAM 2 รุ่นเก่าแทน"
+      ],
+      "correct": 2,
+      "explanation": "Grounded SAM 2 คือการประกอบกันของ detector กับ SAM 2 ที่มีน้ำหนักโมเดลถูกแช่แข็ง (frozen) ความเป็นโมดูลาร์นี้บางครั้งคือสิ่งที่ต้องการพอดี เช่น detector สำหรับการถ่ายภาพทางการแพทย์, detector ที่สัญญาอนุญาตเอื้อต่อการใช้งาน หรือการควบคุม threshold อย่างละเอียด SAM 3 แม่นยำกว่าแบบ end-to-end สำหรับกรณีทั่วไป แต่ปรับแต่งได้ยากกว่า ทั้งสองแบบมีบทบาทในระบบจริงในปี 2026"
+    },
+    {
+      "stage": "post",
+      "question": "presence head ของ SAM 3 ให้ผลลัพธ์เป็นอะไร?",
+      "options": [
+        "ค่าความน่าจะเป็นแบบสเกลาร์ว่า concept นั้นมีอยู่ในภาพหรือไม่ แยกออกจากการระบุตำแหน่ง",
+        "รายการ bounding box ที่เป็นตัวเลือก จัดอันดับตาม confidence และส่งต่อให้ decoder",
+        "tracking memory bank ที่เก็บ feature ของแต่ละเฟรมสำหรับทุก instance ตลอดวิดีโอ",
+        "mask สุดท้าย ที่ได้จากการขยาย output logits ของ pixel decoder ให้เต็มขนาด"
+      ],
+      "correct": 0,
+      "explanation": "presence head แยกการตัดสินใจ 'สิ่งนี้มีอยู่ที่นี่หรือไม่' ออกจากการตัดสินใจ 'อยู่ที่ไหน' โมเดลที่ต้องส่ง box กลับมาทุกครั้งที่ถูกถาม มักจะหลอนว่าพบ object ที่ไม่มีอยู่จริง เมื่อมี presence head SAM 3 สามารถคืนผลลัพธ์เป็นศูนย์ detection ได้อย่างสะอาด และยังช่วยให้แยกแยะ prompt ที่เกี่ยวข้องกันมาก ๆ ได้ดีขึ้น (เช่น 'a player in white' กับ 'a player in red')"
+    },
+    {
+      "stage": "post",
+      "question": "SAM 3.1 Object Multiplex (มีนาคม 2026) นำเสนอกลไก shared-memory สำหรับ tracking กลไกนี้มาแทนที่อะไร?",
+      "options": [
+        "SAM 2 ทั้งตัว",
+        "presence head ทั้งหมด ซึ่งงานของมันถูกจัดการโดย shared memory bank แทน",
+        "memory bank แยกต่อ instance ถูกแทนที่ด้วย shared memory เดียวที่ใช้ instance query",
+        "ViT backbone ซึ่งใน 3.1 ถูกแทนด้วย encoder แบบ convolution ที่เบากว่า"
+      ],
+      "correct": 2,
+      "explanation": "การ tracking ของ SAM 2 / SAM 3 รุ่นก่อนหน้าเก็บ memory bank หนึ่งอันต่อหนึ่ง object ที่ถูกติดตาม ทำให้ค่าใช้จ่ายเพิ่มขึ้นเป็นเชิงเส้นตามจำนวน object Object Multiplex นำเสนอ shared memory เดียวพร้อม instance query ต่อ instance ที่ดึง feature เฉพาะของแต่ละ instance ออกมา ทำให้การ tracking หลาย instance มีประสิทธิภาพมากขึ้น ซึ่งจำเป็นอย่างยิ่งสำหรับฝูงชนและฉากที่มี object หนาแน่น"
+    },
+    {
+      "stage": "post",
+      "question": "คุณต้องการ open-vocabulary DETECTION แบบเรียลไทม์ (เฉพาะ box ไม่ต้องมี mask) บนอุปกรณ์ edge โมเดลตระกูลไหนในปี 2026 ที่เหมาะสมที่สุด?",
+      "options": [
+        "chain ของ CLIP + detector แบบกำหนดเอง ที่จัดประเภทแต่ละ box crop ที่เสนอมา",
+        "SAM 3",
+        "Grounded SAM 2",
+        "YOLO-World เพราะถูกสร้างมาเพื่อ box ที่ fps สูงบนฮาร์ดแวร์ edge"
+      ],
+      "correct": 3,
+      "explanation": "YOLO-World และโมเดลที่คล้ายกัน (OV-DINO, LLMDet) เป็น open-vocabulary detector แบบเรียลไทม์ พวกมันไม่ให้ mask แต่ทำได้ 30-60 fps ที่ขนาด 640x640 บน GPU ขนาดกลาง SAM 3 เหมาะเมื่อ mask และ tracking มีความสำคัญ ควรเลือกเครื่องมือให้เหมาะกับงานเสมอ: งาน detection อย่างเดียวก็เพียงพอ โดยไม่ต้องแบกรับภาระของ mask"
+    }
+  ]
+}

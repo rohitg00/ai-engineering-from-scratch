@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "CLIP ของ contrastive loss เป็นแบบสมมาตร (image-to-text + text-to-image) ทำไมต้องคำนวณทั้งสองทิศทาง",
+      "options": [
+        "ทั้งสองทิศทางของการ retrieval ต้องทำงานได้ดี และการ train ทิศทางเดียวจะทำให้อีกทิศทางอ่อนลง",
+        "เพื่อความเสถียรเชิงตัวเลข เพราะทั้งสองทิศทางหักล้าง rounding error ของ softmax",
+        "เพราะ loss ต้องรวมกันเป็นศูนย์ข้าม batch เพื่อให้ gradient ไม่มี bias",
+        "ความสมมาตรเป็นข้อบังคับของ cross-entropy ใน PyTorch เมื่อ target เป็นแนวทแยง"
+      ],
+      "correct": 0,
+      "explanation": "Embedding space ต้องสมมาตรระหว่าง modality เพราะ downstream task จะ query ได้ทั้งสองทิศทาง Zero-shot classification เป็น text-to-image (จำแนกภาพจาก text prompt) ส่วน retrieval ไปได้ทั้งสองทาง การ train ด้วย i2t หรือ t2i เพียงทิศทางเดียวจะทำให้อีกทิศทางอ่อนลง"
+    },
+    {
+      "stage": "pre",
+      "question": "Zero-shot classification ด้วย CLIP ทำงานอย่างไร ... ?",
+      "options": [
+        "Embed prompt เช่น 'a photo of a dog' สำหรับแต่ละ class แล้วเลือก class ที่คล้ายกับภาพมากที่สุด",
+        "ค้นหาฐานข้อมูลภาพที่มี label เพื่อหา nearest neighbour แล้วคัดลอก label ของมัน",
+        "Fine-tune image encoder ด้วยภาพที่มี label ของแต่ละ class ที่เป็นตัวเลือกก่อน",
+        "รัน linear classifier head ที่ train บน ImageNet label บน image embedding"
+      ],
+      "correct": 0,
+      "explanation": "Zero-shot หมายถึงไม่มีการ train เฉพาะงาน: representation ของโมเดลเพียงพอที่จะเปรียบเทียบภาพกับคำอธิบายข้อความใดก็ได้ เขียน prompt หนึ่งอันต่อ class, encode prompt ทั้งหมดและภาพทดสอบ, คำนวณ cosine similarity, แล้วเลือก argmax เทคนิคเดียวที่ต้องใช้คือ prompt engineering การใช้หลาย template ต่อ class แล้วเฉลี่ย embedding ช่วยเพิ่ม top-1 ได้ 1-3 จุดบน ImageNet"
+    },
+    {
+      "stage": "post",
+      "question": "SigLIP แทน softmax ของ CLIP ด้วย sigmoid loss ต่อคู่ ข้อดีคืออะไร",
+      "options": [
+        "Sigmoid loss ต่อคู่ไม่ต้องทำ normalisation ทั้ง batch จึงใช้ batch ขนาดเล็กได้",
+        "ความแม่นยำบน COCO ดีขึ้นเท่านั้น เพราะคะแนน sigmoid เข้ากับสไตล์ caption สั้นของ COCO",
+        "GPU kernel เร็วขึ้น เพราะ sigmoid map ไปยังคำสั่ง hardware เดียวที่ fuse ได้",
+        "ใช้หน่วยความจำน้อยลง เพราะโมเดลตัด embedding table ของ text encoder ออก"
+      ],
+      "correct": 0,
+      "explanation": "Symmetric cross-entropy ของ CLIP เป็น softmax ทั้ง batch ดังนั้น negative ที่มีผลคือ batch_size - 1 batch เล็กจึงทำให้ขาด negative SigLIP ทำงานต่อคู่: แต่ละคู่ (image, caption) ได้การตัดสินแบบ binary (ตรงกันหรือไม่) ไม่มีการ normalise ระดับ batch จึงทำงานที่ batch 128 ได้ ขณะที่ CLIP ต้องใช้ 8192 ที่ขนาดเท่ากัน SigLIP เทียบเท่าหรือดีกว่า CLIP"
+    },
+    {
+      "stage": "post",
+      "question": "ผู้ปฏิบัติงานรายงานว่า CLIP ViT-B/32 ได้ 88% zero-shot top-1 บน CIFAR-10 และได้ 90% เมื่อใช้โมเดลเดิมกับ 80 prompt template ต่อ class ทำไมการเฉลี่ย template จึงช่วย",
+      "options": [
+        "ช่วยลด variance ของ logit_scale",
+        "ทำให้ข้อมูลเพิ่มเป็นสองเท่าโดยเพิ่มสำเนาภาพทดสอบที่ augment แล้วทุกภาพตอน inference",
+        "80 เป็นตัวเลขวิเศษของ CLIP เพราะ text encoder มี attention head 80 หัว",
+        "การเฉลี่ยหลาย template ทำให้ class embedding เรียบขึ้นเป็น centroid ที่ทนทานกว่า"
+      ],
+      "correct": 3,
+      "explanation": "แต่ละ template คือ cue ภาษาธรรมชาติที่ต่างกัน 'a photo of a dog' เน้นอีกแง่หนึ่ง 'a blurry photo of a dog' เน้นอีกแบบ และ 'a sketch of a dog' เน้นอีกแบบ การเฉลี่ย text embedding ให้การแทนค่าที่เรียบกว่าของแนวคิด 'dog' ซึ่งไม่ไวต่อความแปลกของ prompt แต่ละอัน เอกสาร CLIP ของ OpenAI เผยแพร่ 80 template ที่เพิ่ม zero-shot บน ImageNet ได้ประมาณ 2 จุด"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม VLM สมัยใหม่ (LLaVA, Qwen-VL, InternVL) จึงใช้ vision encoder ตระกูล CLIP แทน ResNet ที่ train แบบมี supervision บน ImageNet",
+      "options": [
+        "ResNet มองไม่เห็นสี เพราะการ train แบบ supervised ทิ้ง color channel",
+        "Feature ของ CLIP สอดคล้องกับภาษาอยู่แล้ว ทำให้ LLM ต้องปรับตัวน้อยลง",
+        "เป็นข้อกำหนดด้านลิขสิทธิ์ของน้ำหนักโมเดลภาษา Llama และ Qwen เอง",
+        "Encoder ของ CLIP เร็วกว่า ResNet ทุกความละเอียดภาพและทุกขนาด batch บน GPU"
+      ],
+      "correct": 1,
+      "explanation": "VLM ประกอบ vision encoder เข้ากับโมเดลภาษาและ train projection ขนาดเล็ก Encoder แบบ CLIP ถูก train เทียบกับข้อความ ดังนั้น output ของมืออยู่ในพื้นที่ที่ LLM ใช้ได้ด้วย linear layer ไม่กี่ชั้น ส่วน encoder แบบ supervised บน ImageNet ไม่มีความเข้าใจโครงสร้างภาษาธรรมชาติ และต้องใช้ MLP สำหรับเชื่อมที่ใหญ่กว่ามากเพื่อทำงานกับ LLM นี่คือเหตุผลที่ VLM ระดับ SOTA ทุกตัวใช้ vision tower ตระกูล CLIP"
+    }
+  ]
+}

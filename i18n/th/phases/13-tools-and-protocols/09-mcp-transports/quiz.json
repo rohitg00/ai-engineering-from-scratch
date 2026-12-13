@@ -1,0 +1,78 @@
+{
+  "lesson": "09-mcp-transports",
+  "title": "การขนส่ง MCP: stdio และ Stateless Streamable HTTP",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ข้อใดคือ HTTP method ที่ใช้ส่งทุกข้อความของ Streamable HTTP รุ่นใหม่",
+      "options": [
+        "PATCH",
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "correct": 3,
+      "explanation": "JSON-RPC request หรือ notification รุ่นใหม่ทุกรายการคือ POST ใหม่ไปยัง MCP endpoint เดียว"
+    },
+    {
+      "stage": "check",
+      "question": "MCP endpoint ที่รองรับเฉพาะรุ่นใหม่ควรส่งอะไรกลับสำหรับ GET และ DELETE",
+      "options": [
+        "301",
+        "200",
+        "202",
+        "405"
+      ],
+      "correct": 3,
+      "explanation": "GET และ DELETE แบบ standalone ไม่อยู่ใน Streamable HTTP 2026-07-28"
+    },
+    {
+      "stage": "check",
+      "question": "header ใดบ้างที่ต้องตรงกับ body ในทุก request รุ่นใหม่",
+      "options": [
+        "Mcp-Session-Id และ Last-Event-ID",
+        "ETag และ If-None-Match",
+        "MCP-Protocol-Version และ Mcp-Method",
+        "Cookie และ Host"
+      ],
+      "correct": 2,
+      "explanation": "Mcp-Name ต้องมีสำหรับ tools/call, resources/read และ prompts/get ด้วย"
+    },
+    {
+      "stage": "check",
+      "question": "client ขอรับการแจ้งเตือนการเปลี่ยนแปลงแบบต่อเนื่องได้อย่างไร",
+      "options": [
+        "POST subscriptions/listen",
+        "resources/subscribe",
+        "Mcp-Session-Id",
+        "GET /mcp"
+      ],
+      "correct": 0,
+      "explanation": "subscriptions/listen เปิด response stream โดย acknowledgement, notification และผลลัพธ์สุดท้ายจะมี listen request id เป็น subscription metadata"
+    },
+    {
+      "stage": "post",
+      "question": "SSE stream ที่ผูกกับ request รุ่นใหม่ขาดก่อนได้รับ response สุดท้าย ควรทำอย่างไรต่อ",
+      "options": [
+        "DELETE session",
+        "ใช้ response stream เดิมต่อ",
+        "ส่งต่อด้วย Last-Event-ID",
+        "ลองใหม่อย่างปลอดภัยด้วย JSON-RPC id ใหม่"
+      ],
+      "correct": 3,
+      "explanation": "SSE รุ่นใหม่ไม่สามารถ resume ได้ การลองใหม่ที่ปลอดภัยคือส่ง request ใหม่ที่มี id ใหม่"
+    },
+    {
+      "stage": "post",
+      "question": "เซิร์ฟเวอร์ควรทำอย่างไรกับ Mcp-Session-Id ใน request ของ 2026-07-28",
+      "options": [
+        "ละเว้นและไม่ส่งกลับ",
+        "ปฏิเสธทุก request ที่มี header นี้",
+        "ใช้สำหรับ routing",
+        "หมุนเวียนค่า (rotate)"
+      ],
+      "correct": 0,
+      "explanation": "protocol session และ session header ถูกลบออกจาก revision รุ่นใหม่แล้ว"
+    }
+  ]
+}

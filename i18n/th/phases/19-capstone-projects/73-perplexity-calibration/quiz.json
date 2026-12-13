@@ -1,0 +1,78 @@
+{
+  "lesson": "73-perplexity-calibration",
+  "title": "Perplexity และการปรับเทียบ (Calibration)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "perplexity ที่ 1.0 บ่งบอกอะไรเกี่ยวกับ language model บน test corpus?",
+      "options": [
+        "โมเดลพัง เพราะ perplexity ต่ำขนาดนี้หมายความว่า logits เกิด overflow",
+        "โมเดลกำหนด probability เป็น 1 ให้ทุก token จริง นี่คือโมเดลที่สมบูรณ์แบบ",
+        "โมเดลให้การแจกแจงแบบสม่ำเสมอเหนือ vocabulary และให้ความน่าจะเป็นเท่ากันกับทุก token",
+        "corpus ว่างเปล่า จึงกำหนดให้ค่าเฉลี่ยบน token ศูนย์ตัวเท่ากับหนึ่งตามข้อตกลง"
+      ],
+      "correct": 1,
+      "explanation": "Perplexity เท่ากับ exp(ค่าเฉลี่ยของ negative log-likelihood) เมื่อทุก token ได้ probability 1 NLL จะเป็นศูนย์ และ exp(0) เท่ากับ 1"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไม harness จึงบังคับให้ adapter ส่ง log-probability ที่ไม่เป็นลบ?",
+      "options": [
+        "Numpy จะ crash เมื่อเจอค่าลบ เพราะฟังก์ชัน exp ของมันจะ raise error กับค่าใดก็ตามที่น้อยกว่าศูนย์",
+        "ขอบของ bin ใน ECE สมมติว่าค่าเป็นบวก ค่าลบจึงตกนอกทุก bin",
+        "Perplexity ไม่มีความหมายสำหรับค่าลบ เพราะ exponential ของผลรวมที่เป็นลบจะน้อยกว่าหนึ่ง",
+        "Negative log-probability ไม่เป็นลบโดยนิยาม ค่าลบแปลว่า adapter ส่ง log p มาแทน"
+      ],
+      "correct": 3,
+      "explanation": "-log p ของ probability ไม่เป็นลบ ค่าลบคือการละเมิดสัญญา ซึ่งจะทำให้ perplexity ออกมาน้อยกว่า 1 แบบเงียบ ๆ และนั่นเป็นไปไม่ได้"
+    },
+    {
+      "stage": "check",
+      "question": "Expected calibration error วัดอะไร?",
+      "options": [
+        "ค่าเฉลี่ยของช่องว่างระหว่าง confidence ระดับ bin กับ accuracy ระดับ bin โดยถ่วงน้ำหนักตามขนาดของ bin",
+        "cross-entropy ของการทำนาย หาค่าเฉลี่ยข้ามทุก bin และถ่วงน้ำหนักตามขนาดของ bin",
+        "ค่าเฉลี่ยของระยะห่างสัมบูรณ์ระหว่าง label ที่ทำนายกับ label จริง หาค่าเฉลี่ยจากการทำนายทั้งหมด",
+        "ค่าความแปรปรวนของ softmax output หาค่าเฉลี่ยข้าม bin และถ่วงน้ำหนักตามขนาดของ bin"
+      ],
+      "correct": 0,
+      "explanation": "ECE แบ่งการทำนายตาม confidence วัดช่องว่างระหว่าง confidence เฉลี่ยกับ accuracy เฉลี่ยในแต่ละ bin แล้วถ่วงน้ำหนักตามขนาดของ bin"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมการ implement จึงคืนค่า populated_bins ควบคู่กับค่า ECE ด้วย?",
+      "options": [
+        "เป็นตัวหารของ Brier score เมื่อหาค่าเฉลี่ยของ bin ข้ามหลาย task",
+        "numpy ต้องใช้มันเพื่อจอง histogram array ที่เก็บจำนวนของแต่ละ bin",
+        "เป็นสัญญาณบอกว่ามี bin ที่มีข้อมูลน้อยเกินไปจนตัวเลขตัวเดียวนี้เชื่อถือไม่ได้",
+        "ใช้สำหรับ reliability diagram ซึ่ง harness บันทึกเป็นไฟล์ PNG ของแต่ละโมเดล"
+      ],
+      "correct": 2,
+      "explanation": "เมื่อมี bin ที่มีข้อมูลน้อย ค่า ECE จะถูกครอบงำด้วย noise การรายงานจำนวน bin ที่มีข้อมูลช่วยให้ runner ปฏิเสธที่จะเผยแพร่ตัวเลขตัวเดียวที่ทำให้เข้าใจผิดได้"
+    },
+    {
+      "stage": "check",
+      "question": "Brier score วัดอะไรที่ ECE ไม่วัด?",
+      "options": [
+        "ไม่ต้องใช้ ground-truth label เพราะเปรียบเทียบการทำนายกับการทำนายด้วยกันเอง",
+        "คำนวณเร็วกว่า เพราะใช้การวนผ่าน label เพียงครั้งเดียวแทนที่จะเป็นสองครั้ง",
+        "ใช้ได้เฉพาะกับผลลัพธ์แบบ binary จึงให้คะแนน task แบบหลายคลาสไม่ได้",
+        "ลงโทษ miscalibration เฉพาะจุดโดยตรง เพราะมันคือ squared error ของแต่ละการทำนาย"
+      ],
+      "correct": 3,
+      "explanation": "ECE มองเฉพาะค่าเฉลี่ยรายบin Brier ยกกำลังสองความผิดพลาดของแต่ละการทำนาย ดังนั้นจึงจับกรณีที่ความผิดพลาดหักล้างกันภายใน bin เดียวได้ คือค่าเฉลี่ยของ bin ตรงกัน แต่การทำนายแต่ละตัวในนั้นผิดการปรับเทียบเป็นรายตัว"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม calibration จึงเป็นรายงานระดับโมเดล ไม่ใช่เมตริกระดับ task?",
+      "options": [
+        "calibration คำนวณช้าเกินกว่าจะทำต่อ task จึงรันครั้งเดียวต่อโมเดลหลังทุก task เสร็จ",
+        "task ไม่มี probability ดังนั้น model adapter ต้องเป็นผู้สร้างตัวเลข calibration แทน",
+        "ECE ต้องให้ runner รู้สถาปัตยกรรมของโมเดล ซึ่งต่างกันในแต่ละ task ของการรันหนึ่งครั้งใน harness",
+        "task เดี่ยวมีการทำนายน้อยเกินไปที่จะประมาณสถิติของ bin ได้ รายงานจึงรวมผลทั้ง eval"
+      ],
+      "correct": 3,
+      "explanation": "calibration ระดับ task ถูกครอบงำด้วย noise runner จึงรวมคู่ confidence/correctness จากทุก task ก่อนคำนวณ ECE, Brier และ reliability diagram"
+    }
+  ]
+}

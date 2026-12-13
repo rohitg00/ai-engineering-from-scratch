@@ -1,0 +1,102 @@
+{
+  "lesson": "10-attention-mechanism",
+  "title": "กลไก Attention — จุดพลิกผัน",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ปัญหาอะไรใน seq2seq ที่ Bahdanau attention แก้ได้?",
+      "options": [
+        "การ tokenize ไม่ตรงกันระหว่างข้อความต้นทางและปลายทาง",
+        "ความหน่วงของ beam search เมื่อถอดรหัสลำดับปลายทางที่ยาว",
+        "คอขวดจาก context vector ขนาดคงที่เพียงตัวเดียว",
+        "Vanishing gradient ในชั้น recurrent ของ encoder"
+      ],
+      "correct": 2,
+      "explanation": "Attention ทำให้ decoder ดู encoder state ทุกตัว ไม่ใช่แค่ตัวสุดท้าย"
+    },
+    {
+      "stage": "pre",
+      "question": "Attention context vector ที่ decoder step t คืออะไร?",
+      "options": [
+        "Hidden state สุดท้ายของ encoder ที่คัดลอกไปทุก decoder step",
+        "Input embedding ของ decoder ที่เฉลี่ยกับ output ล่าสุด",
+        "การฉายภาพสุ่มของ encoder states ที่ถูกแช่แข็งตั้งแต่ตอนเริ่มต้น",
+        "ค่าเฉลี่ยถ่วงน้ำหนักของ encoder states โดยใช้คะแนน query-key"
+      ],
+      "correct": 3,
+      "explanation": "Context = ผลรวมของ alpha_i * h_i ซึ่งเป็นค่าเฉลี่ยถ่วงน้ำหนักของ encoder states ที่เปลี่ยนตามแต่ละ step"
+    },
+    {
+      "stage": "check",
+      "question": "ใน Bahdanau (additive) attention เวกเตอร์ v_a ทำหน้าที่อะไร?",
+      "options": [
+        "เข้ารหัสตำแหน่งของ source token ลงในเวกเตอร์ attention",
+        "บวก bias ที่เรียนรู้ได้เข้ากับ softmax เหนือตำแหน่งของ encoder",
+        "ควบคุมอัตรา dropout ที่ใช้กับเอาต์พุตของแต่ละชั้น attention",
+        "ฉาย hidden state ที่รวมแล้วให้เป็นคะแนนสเกลาร์หนึ่งค่าต่อตำแหน่ง"
+      ],
+      "correct": 3,
+      "explanation": "v_a คูณ dot กับ tanh(W_a s + U_a h) เพื่อยุบเวกเตอร์ d_attn ให้เป็นคะแนนสเกลาร์หนึ่งค่า"
+    },
+    {
+      "stage": "check",
+      "question": "ในการ attention แบบ 'dot' ของ Luong ต้องมีเงื่อนไขอะไร?",
+      "options": [
+        "ต้องใช้ beam search เพื่อคำนวณคะแนน dot",
+        "State ของ decoder และ encoder ต้องมีมิติเท่ากัน",
+        "Softmax ต้องคำนวณในพื้นที่ log สำหรับคะแนน dot",
+        "Encoder ต้องเป็น bidirectional เพื่อให้ตรงกับ decoder"
+      ],
+      "correct": 1,
+      "explanation": "dot ใช้ s^T h โดยไม่มีการฉายภาพ มิติจึงต้องตรงกันพอดี"
+    },
+    {
+      "stage": "check",
+      "question": "การแมป Q/K/V แบบใดอธิบาย attention แบบคลาสสิก (Bahdanau/Luong)?",
+      "options": [
+        "Q มาจาก encoder, K และ V มาจาก decoder",
+        "Q, K, V เป็นการฉายภาพที่เรียนรู้แยกกันสามชุดจากข้อมูลต้นทาง",
+        "Q = state ของ decoder; K และ V = encoder states (tensor เดียวกัน)",
+        "Q สุ่ม, K และ V เรียนรู้ได้"
+      ],
+      "correct": 2,
+      "explanation": "ใน attention แบบคลาสสิก key และ value คือ encoder states ทั้งคู่; ส่วน transformer แยก K และ V ด้วยการฉายภาพที่เรียนรู้ได้"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมการใช้ attention weight ดิบเป็น 'คำอธิบาย' จึงเปราะบาง?",
+      "options": [
+        "Attention weight รั่วไหล label จากชุดฝึกไปยังข้อมูลทดสอบ",
+        "Attention สลับลำดับได้โดยไม่เปลี่ยนผลทำนายในบางงาน",
+        "Attention weight ไม่สามารถหาอนุพันธ์เทียบกับ query และ key ได้",
+        "มีขนาดเล็กเกินกว่าจะพล็อตได้ เพราะ softmax ทำให้ส่วนใหญ่เป็นศูนย์"
+      ],
+      "correct": 1,
+      "explanation": "Attention weight สัมพันธ์กับผลทำนาย แต่ไม่ใช่คำอธิบายที่ซื่อตรงหากไม่มีการตรวจสอบด้วย ablation หรือ counterfactual"
+    },
+    {
+      "stage": "post",
+      "question": "ขั้นตอนใดเชื่อม Bahdanau attention เข้ากับ self-attention ของ transformer?",
+      "options": [
+        "แทนที่ softmax ด้วย sigmoid เพื่อให้คะแนนไม่รวมกันเป็นหนึ่งอีกต่อไป",
+        "ตัด beam search ออกแล้วใช้ greedy decoding ตอน inference",
+        "Query ตัวเองด้วย Q, K, V ที่ฉายแยกกันในหลาย head ขนานกัน",
+        "เพิ่มชั้น RNN ซ้อนกันเพื่อให้ hidden state ของ encoder ลึกขึ้น"
+      ],
+      "correct": 2,
+      "explanation": "Self-attention ใช้ query กับลำดับเดียวกัน โดยแยก K และ V ด้วยการฉายภาพ ประมวลผลขนานกันทุก head"
+    },
+    {
+      "stage": "post",
+      "question": "masking ใน attention มีประโยชน์เชิงปฏิบัติอะไรบ้าง?",
+      "options": [
+        "แทนที่ dropout ซึ่งเป็นตัว regularizer ในชั้น attention",
+        "เข้ารหัสตำแหน่งของ token ลงในเวกเตอร์ query",
+        "ตั้ง attention เป็นศูนย์ที่ padding token เพื่อไม่ให้มีผลใดๆ",
+        "ลดขนาดโมเดลด้วยการตัด attention head ที่ไม่ได้ใช้"
+      ],
+      "correct": 2,
+      "explanation": "การ mask padding (หรือ future token ใน decoder) ป้องกันไม่ให้ softmax กระจายน้ำหนักไปยังตำแหน่งที่ไม่ถูกต้อง"
+    }
+  ]
+}

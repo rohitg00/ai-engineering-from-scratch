@@ -1,0 +1,78 @@
+{
+  "lesson": "06-mcp-fundamentals",
+  "title": "ฐานของ MCP: คำขอแบบ Stateless และ JSON-RPC",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "อะไรเป็นตัวสร้างสถานะของโปรโตคอลระหว่างคำขอ MCP 2026-07-28 สองคำขอ",
+      "options": [
+        "การเชื่อมต่อ HTTP",
+        "ไม่มีอะไรใน protocol core",
+        "Mcp-Session-Id",
+        "โปรเซส stdio"
+      ],
+      "correct": 1,
+      "explanation": "แกนหลักของโปรโตคอลรุ่นใหม่เป็น stateless คำขอแต่ละคำขอระบุเวอร์ชันและ capabilities ของตัวเองมาด้วย"
+    },
+    {
+      "stage": "check",
+      "question": "ฟิลด์ params._meta สองฟิลด์ใดที่จำเป็นในทุกคำขอรุ่นใหม่",
+      "options": [
+        "clientInfo และ requestedCacheScope",
+        "protocolVersion และ clientCapabilities",
+        "sessionId และ serverCapabilities",
+        "serverInfo และ supportedVersions"
+      ],
+      "correct": 1,
+      "explanation": "ต้องมี protocol version และ client capabilities ส่วน client identity แนะนำให้มี"
+    },
+    {
+      "stage": "check",
+      "question": "เมธอดใดที่ MCP server รุ่นใหม่ทุกตัวต้อง implement เพื่อการค้นพบแบบ up-front",
+      "options": [
+        "tools/list",
+        "initialize",
+        "server/discover",
+        "notifications/initialized"
+      ],
+      "correct": 2,
+      "explanation": "server/discover โฆษณาเวอร์ชันที่รองรับ capabilities คำแนะนำ และข้อมูลระบุตัวตนของ server"
+    },
+    {
+      "stage": "check",
+      "question": "รหัสข้อผิดพลาด -32022 หมายถึงอะไร",
+      "options": [
+        "ไม่พบเมธอดใน server",
+        "Internal server error",
+        "header ของคำขอไม่ตรงกัน",
+        "ไม่รองรับ protocol version"
+      ],
+      "correct": 3,
+      "explanation": "UnsupportedProtocolVersionError มีเวอร์ชันที่ถูกขอและเวอร์ชันที่ server รองรับ"
+    },
+    {
+      "stage": "post",
+      "question": "ผลลัพธ์ใดต้องมี ttlMs และ cacheScope ใน MCP 2026-07-28",
+      "options": [
+        "JSON-RPC error",
+        "ผลลัพธ์ของ tools/list",
+        "ผลลัพธ์ของ tools/call",
+        "การแจ้งยกเลิก (cancellation notification)"
+      ],
+      "correct": 1,
+      "explanation": "ผลลัพธ์ของ list และ resources/read เป็นผลลัพธ์ที่แคชได้ และต้องมี cache hints"
+    },
+    {
+      "stage": "post",
+      "question": "server ควรเลือก capabilities สำหรับคำขอปัจจุบันอย่างไร",
+      "options": [
+        "อ่านจาก Mcp-Session-Id",
+        "อนุมานจากโปรเซส",
+        "ใช้การประกาศจากคำขอแรกซ้ำ",
+        "อ่านจาก metadata ของคำขอปัจจุบัน"
+      ],
+      "correct": 3,
+      "explanation": "server ต้องไม่อนุมาน capabilities ของโมเดลใหม่จากสถานะของ connection หรือคำขอก่อนหน้า"
+    }
+  ]
+}

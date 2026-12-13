@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "adjacency matrix A[i][j] = 1 แทนอะไร",
+      "options": [
+        "โหนด i มีดีกรี j",
+        "โหนด i และโหนด j มี label เดียวกัน",
+        "เส้นทางที่สั้นที่สุดจาก i ไป j มีความยาว 1",
+        "มี edge จากโหนด i ไปยังโหนด j"
+      ],
+      "correct": 3,
+      "explanation": "adjacency matrix เป็นการแทนค่ากราฟที่สำคัญที่สุด A[i][j] = 1 หมายความว่ามี edge เชื่อมโหนด i กับโหนด j สำหรับกราฟแบบไม่มีทิศทาง matrix จะสมมาตร (A[i][j] = A[j][i])"
+    },
+    {
+      "stage": "pre",
+      "question": "BFS ใช้ data structure อะไร และใช้หาอะไร",
+      "options": [
+        "Stack; หา connected components",
+        "Queue; หาเส้นทางที่สั้นที่สุดในกราฟที่ไม่มีน้ำหนัก",
+        "Priority queue; หา minimum spanning tree",
+        "Hash map; หาโหนดที่ซ้ำกัน"
+      ],
+      "correct": 1,
+      "explanation": "BFS ใช้ queue (FIFO) สำรวจทุก neighbor ที่ระยะ k ก่อนจะขยับไประยะ k+1 ซึ่งรับประกันว่าเมื่อโหนดถูกค้นพบเป็นครั้งแรก จะได้มาจากเส้นทางที่สั้นที่สุดจากต้นทาง"
+    },
+    {
+      "stage": "post",
+      "question": "graph Laplacian L = D - A ของกราฟที่เชื่อมต่อกัน มี zero eigenvalue กี่ตัว",
+      "options": [
+        "Zero",
+        "เท่ากับจำนวนโหนด",
+        "เท่ากับจำนวน edge",
+        "มีเพียงหนึ่งตัว"
+      ],
+      "correct": 3,
+      "explanation": "จำนวน zero eigenvalue ของ Laplacian เท่ากับจำนวน connected components กราฟที่เชื่อมต่อกันมี connected component เพียงหนึ่งเดียว จึงมี zero eigenvalue หนึ่งตัวพอดี กราฟที่แยกออกเป็น k ส่วนจะมี zero eigenvalue k ตัว"
+    },
+    {
+      "stage": "post",
+      "question": "ใน GNN message passing สมการ h_v^(k+1) = sigma(W * mean({h_u^(k) : u in neighbors(v)})) คำนวณอะไร",
+      "options": [
+        "คะแนน PageRank ของโหนด v หลัง power iteration k+1 รอบบน adjacency matrix ของกราฟ",
+        "เส้นทางที่สั้นที่สุดจาก v ไปยังทุกโหนดอื่น ที่หาได้จากการ relax edge ของ neighbor ทีละ layer",
+        "vector ใหม่ของ v ที่ได้จากการเฉลี่ย feature ของ neighbor, การคูณด้วย weight ที่เรียนรู้ได้ และ nonlinearity",
+        "ดีกรีของโหนด v ที่ layer k+1 คำนวณจากผลรวม feature ของ neighbor"
+      ],
+      "correct": 2,
+      "explanation": "แต่ละโหนดรวบรวม feature จาก neighbor (mean aggregation) คูณด้วย weight matrix W ที่เรียนรู้ได้ แล้วใช้ activation function sigma หลังผ่านไป k รอบ แต่ละโหนดจะมีข้อมูลจาก neighborhood ระยะ k hop"
+    },
+    {
+      "stage": "post",
+      "question": "spectral clustering ใช้ Fiedler vector (eigenvector ของ eigenvalue ที่สองที่น้อยที่สุดของ L) อย่างไร",
+      "options": [
+        "โหนดที่มีค่า Fiedler vector มากที่สุดเป็น cluster หนึ่ง ส่วนที่เหลือเป็นอีก cluster หนึ่ง",
+        "Fiedler vector ถูกใช้เป็นน้ำหนักของ edge ระหว่างโหนดที่อยู่ติดกัน",
+        "โหนดที่มีค่า Fiedler vector เป็นบวกอยู่กลุ่มหนึ่ง และค่าลบอยู่อีกกลุ่มหนึ่ง",
+        "Fiedler vector กำหนดจำนวน cluster จากจำนวนครั้งที่เครื่องหมายเปลี่ยน"
+      ],
+      "correct": 2,
+      "explanation": "Fiedler vector เข้ารหัสฟังก์ชันที่เรียบที่สุดที่ไม่ใช่ค่าคงที่บนกราฟ โหนดใน cluster ที่เชื่อมกันแน่นจะได้ค่าใกล้เคียงกัน ส่วนโหนดที่ถูกคั่นด้วย bottleneck จะได้ค่าที่มีเครื่องหมายตรงข้ามกัน การแบ่งตามเครื่องหมายจึงแบ่งกราฟออกเป็นสอง cluster"
+    }
+  ]
+}

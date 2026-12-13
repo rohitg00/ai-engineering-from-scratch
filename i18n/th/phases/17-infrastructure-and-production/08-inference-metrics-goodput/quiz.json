@@ -1,0 +1,78 @@
+{
+  "lesson": "08-inference-metrics-goodput",
+  "title": "ตัวชี้วัดการอนุมาน — TTFT, TPOT, ITL, Goodput, P99",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ส่วนประกอบใดบ้างที่ครอบงำ TTFT (time to first token)?",
+      "options": [
+        "I/O ของดิสก์จากการโหลดน้ำหนักโมเดลใหม่ในทุกคำขอ",
+        "เวลาในคิว เวลาเครือข่ายของคำขอ และเวลา prefill",
+        "ภาระ GIL ของ tokenizer และการ detokenize ผลลัพธ์",
+        "เวลาของ forward pass แบบ decode-only สำหรับ output token สุดท้าย"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "บทเรียนเรียกตัวชี้วัดใดว่าสำคัญที่สุดต่อผลิตภัณฑ์จริง?",
+      "options": [
+        "Goodput: สัดส่วนของคำขอที่ผ่าน SLO ทุกตัวพร้อมกัน",
+        "ปริมาณงานรวม (aggregate throughput) เป็น tokens ต่อวินาทีทั่วทุก replica",
+        "ค่า ITL เฉลี่ยที่หาจากทุกคำขอในการรัน benchmark",
+        "duty cycle ของ GPU เฉลี่ยทั่วทุก replica ในพูล"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมค่าเฉลี่ยจึงเป็นสถิติที่ไม่เหมาะสมในการรายงาน latency ของ LLM?",
+      "options": [
+        "Latency มีการกระจายเบ้ขวา ดังนั้นค่าเฉลี่ยจะซ่อน outlier ที่ P99 ซึ่งผู้ใช้เจอจริง",
+        "ค่าเฉลี่ยคำนวณไม่ได้กับการตอบสนองแบบ streaming ที่ output ถูกส่งเป็นชิ้น",
+        "GenAI-Perf และ LLMPerf ไม่รองรับค่าเฉลี่ยในรายงานของตนเอง",
+        "ค่าเฉลี่ยนิยามได้สำหรับเฟส prefill แต่ไม่นิยามสำหรับขั้น decode"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด GenAI-Perf และ LLMPerf จึงให้ค่า TPOT ไม่ตรงกันสำหรับการรันเดียวกัน?",
+      "options": [
+        "พวกมันสุ่มตัวอย่างคำขอต่างชุดจาก dataset ทำให้ค่าเฉลี่ยต่อ token แตกต่างกันในแต่ละการรัน",
+        "GenAI-Perf รันได้เฉพาะบน Blackwell จึงรายงาน kernel ต่างจาก LLMPerf",
+        "LLMPerf รายงานหน่วยไมโครวินาที ส่วน GenAI-Perf รายงานมิลลิวินาที ค่าจึงต่างกัน",
+        "GenAI-Perf ไม่นับ TTFT ในการคำนวณ ITL แต่ LLMPerf นับ ดังนั้นการเลือกเครื่องมือจึงเปลี่ยนตัวเลข"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "สำหรับคำขอที่มี output ยาว (>500 tokens) ตัวชี้วัดใดครอบงำ latency end-to-end?",
+      "options": [
+        "เวลาตอบสนองของเครือข่าย",
+        "TPOT คูณด้วยความยาวของ output",
+        "TTFT",
+        "เวลา cold-start"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ชุดใดจับ SLO ที่สมเหตุสมผลสำหรับผู้ใช้ปลายทางของโมเดลแชท 70B ในปี 2026 ได้ดีที่สุดตามบทเรียน?",
+      "options": [
+        "P50 TTFT 800 ms, P50 TPOT 25 ms, E2E P50 3 s และไม่มีเปอร์เซ็นไทล์ใดสูงกว่า P50",
+        "TTFT P99 800 ms, TPOT P99 25 ms, E2E P99 3 s สำหรับ output ต่ำกว่า 300 tokens, goodput >= 99%",
+        "TTFT P99 8s, TPOT P99 200ms, goodput 50%",
+        "TTFT เฉลี่ย 10 ms, TPOT เฉลี่ย 1 ms"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

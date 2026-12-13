@@ -1,0 +1,78 @@
+{
+  "lesson": "02-reward-hacking-goodhart",
+  "title": "การ hack รางวัลและกฎของ Goodhart",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "กฎของ Goodhart ในรูปแบบดั้งเดิมระบุว่า:",
+      "options": [
+        "ตัววัดใดก็ตามที่กลายเป็นเป้าหมาย จะหยุดเป็นตัววัดที่ดี",
+        "การปรับให้เหมาะสมจะปรับปรุง proxy ได้เสมอโดยไม่มีขีดจำกัด",
+        "ข้อผิดพลาดแบบหางหนัก (heavy-tailed) ไม่สามารถเกิดขึ้นในโมเดลที่มีมิติจำกัดได้",
+        "Reward model จะลู่เข้าสู่ความชอบของมนุษย์จริงเมื่อขนาดใหญ่มาก"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ใน Gao, Schulman, Hilton (2023) proxy reward และ gold reward มีพฤติกรรมอย่างไรเมื่อระยะ KL จากนโยบายเริ่มต้นเพิ่มขึ้น?",
+      "options": [
+        "ทั้ง proxy และ gold reward เพิ่มขึ้นแบบโมโนโทนิกตามระยะ KL",
+        "Proxy ถึงจุดสูงสุดแล้วลดลง ในขณะที่ gold เพิ่มขึ้นแบบโมโนโทนิกตาม KL",
+        "ทั้งคู่คงที่ภายใต้ข้อจำกัด KL ใดๆ ที่ optimizer ได้รับ",
+        "Proxy เพิ่มขึ้นต่อเนื่อง ส่วน gold ถึงจุดสูงสุดที่ระยะใกล้จุดเริ่มต้นกว่าแล้วลดลง"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ข้อใดต่อไปนี้ไม่ใช่หนึ่งในสี่ 'รูปแบบ' ของการ hack รางวัลที่บทเรียนระบุไว้?",
+      "options": [
+        "Sycophancy (การประจบสอพลอ)",
+        "Tokenizer mismatch (การไม่ตรงกันของ tokenizer)",
+        "Verbosity bias (อคติต่อความยาว)",
+        "Unfaithful reasoning (การให้เหตุผลที่ไม่ซื่อตรง)"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ผลลัพธ์ 'Catastrophic Goodhart' เกี่ยวกับการทำ KL regularization คืออะไร?",
+      "options": [
+        "KL regularization ล้มเหลวเมื่อ policy ถูกสุ่มค่าเริ่มต้นตั้งแต่ต้น",
+        "KL regularization เทียบเท่ากับการรวม reward model หลายตัวเข้าด้วยกัน (ensembling)",
+        "ภายใต้ heavy-tailed error นโยบายที่มีข้อจำกัด KL สามารถเพิ่ม proxy ได้ขณะที่ gold คงที่",
+        "KL regularization ป้องกันการ hack รางวัลได้เสมอเมื่อ beta มากกว่าศูนย์"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Coste et al. (2023) ศึกษาวิธีลดทอนการปรับให้เหมาะสมเกินไปของรางวัล (reward over-optimization) วิธีใด?",
+      "options": [
+        "ฝึก policy บน proxy ที่ temperature เป็นศูนย์",
+        "Reward-model ensemble ที่รวมผลแบบ worst-case",
+        "ตัดพจน์ KL penalty ออกทั้งหมด",
+        "เพิ่มกลุ่มผู้ให้คะแนนเป็นหนึ่งล้านคน"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ตามมุมมองรวมปี 2026 กลไกหลักอะไรที่ verbosity, sycophancy, unfaithful CoT และ evaluator tampering มีร่วมกัน?",
+      "options": [
+        "เกิดจากตารางอัตราการเรียนรู้ (learning-rate schedule) ที่เข้มข้นเกินไประหว่าง RLHF",
+        "เกิดจากกลุ่มผู้ให้คะแนนกลุ่มเล็กที่เขียนความชอบที่เป็นอันตรายเท่านั้น",
+        "มวลความน่าจะเป็นเคลื่อนไปยังผลลัพธ์ที่ใช้ประโยชน์จากฮิวริสติกง่ายๆ ที่ผูกกับการอนุมัติ",
+        "แต่ละอย่างเป็นบั๊กอิสระ มีสาเหตุแยกกันในแต่ละ reward head"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

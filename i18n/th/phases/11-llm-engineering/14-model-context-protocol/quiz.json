@@ -1,0 +1,78 @@
+{
+  "lesson": "14-model-context-protocol",
+  "title": "Model Context Protocol",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ใน MCP 2026-07-28 client ส่ง protocol version และ capabilities ไปที่ใด?",
+      "options": [
+        "เฉพาะใน initialize request",
+        "ใน HTTP cookie",
+        "ใน params._meta ของทุก request",
+        "ใน server-side session record"
+      ],
+      "correct": 2,
+      "explanation": "MCP สมัยใหม่เป็น stateless แต่ละ request จะบรรทุก protocol version และ client capabilities ไว้ใน params._meta"
+    },
+    {
+      "stage": "check",
+      "question": "MCP server สมัยใหม่ทุกตัวต้องใช้ method อะไรเพื่อค้นหา version และ capabilities ล่วงหน้า?",
+      "options": [
+        "server/discover",
+        "sessions/create",
+        "logging/setLevel",
+        "initialize"
+      ],
+      "correct": 0,
+      "explanation": "server/discover ประกาศ protocol version ที่รองรับ server capabilities และ server identity"
+    },
+    {
+      "stage": "check",
+      "question": "Streamable HTTP รูปแบบใดเป็นรูปแบบปัจจุบันใน MCP 2026-07-28?",
+      "options": [
+        "ส่ง DELETE request หลังทุก tool call เพื่อคืนทรัพยากรของ server",
+        "GET stream ที่เปิดค้างไว้นาน พร้อม POST endpoint แยกสำหรับรับข้อความจาก client",
+        "POST หนึ่งครั้งต่อ JSON-RPC message หนึ่งข้อความ โดย request POST จะได้รับ JSON หรือ SSE ที่ผูกกับ request นั้น",
+        "WebSocket session ที่ระบุด้วย Mcp-Session-Id และเปิดค้างไว้สำหรับ client แต่ละตัว"
+      ],
+      "correct": 2,
+      "explanation": "transport ปัจจุบันมี POST endpoint เดียว request POST จะได้รับ JSON หรือ SSE ที่ผูกกับ request นั้น ส่วน notification POST ที่ถูกยอมรับจะได้รับ HTTP 202 โดยไม่มี body"
+    },
+    {
+      "stage": "check",
+      "question": "server ควรแยกแยะอย่างไรระหว่าง protocol-version metadata ที่หายไป กับ version ที่มีรูปแบบถูกต้องแต่ไม่รองรับ?",
+      "options": [
+        "ถือว่า version ที่หายไปเป็นค่าเริ่มต้นที่ยอมรับได้ และตอบ -32601 เมื่อ version ไม่รองรับ",
+        "ตอบ HTTP 301 เมื่อ version หายไป และสร้าง Mcp-Session-Id เมื่อ version ไม่รองรับ",
+        "ตอบ -32022 ทั้งสองกรณี และใส่รายการ version ที่รองรับไว้ใน error data",
+        "-32602 เมื่อ metadata หายไปหรือไม่ใช่ string; -32022 พร้อม supported/requested เมื่อ string ของ version ไม่รองรับ"
+      ],
+      "correct": 3,
+      "explanation": "ฟิลด์ที่จำเป็นซึ่งหายไปหรือมีชนิดข้อมูลผิดถือเป็น JSON-RPC params ที่ผิดรูปแบบ ส่วน UnsupportedProtocolVersionError ใช้เฉพาะเมื่อ version string ที่ส่งมาไม่ได้รับการimplement"
+    },
+    {
+      "stage": "post",
+      "question": "tool ที่มีหลายขั้นตอนต้องการความต่อเนื่องข้ามการเรียกแต่ละครั้ง การออกแบบ MCP สมัยใหม่ทำอย่างไร?",
+      "options": [
+        "เก็บ state ที่แก้ไขได้ไว้ใน clientInfo เพื่อให้ server อ่านภายหลัง",
+        "ส่ง Mcp-Session-Id กลับมาสำหรับ tool นี้เพียงครั้งเดียว และผูก state ไว้กับค่านี้",
+        "สร้าง opaque handle ที่ server เป็นผู้ออกให้ และกำหนดให้ client ส่ง handle นี้กลับมาเป็น tool argument ในการเรียกครั้งถัดไป",
+        "เก็บ state ไว้หลัง TCP connection ที่ client เปิดไว้"
+      ],
+      "correct": 2,
+      "explanation": "state ข้ามการเรียกแต่ละครั้งคือ application state ที่ระบุไว้อย่างชัดเจน โดย handle ที่ server ออกให้จะถูกส่งต่อเป็น argument ปกติที่ต้องผ่านการอนุญาตก่อนใช้งาน"
+    },
+    {
+      "stage": "post",
+      "question": "ระหว่างการทำงานของ tool server จะขอข้อมูลจากผู้ใช้ model หรือ root ได้อย่างไร?",
+      "options": [
+        "เขียนคำถามลง stderr",
+        "เปิด SSE connection ที่สองขึ้นมา",
+        "ตอบ input_required และ client ลองใหม่พร้อม inputResponses",
+        "ส่ง JSON-RPC request ขาอกจาก server ไปยัง client แบบอิสระ"
+      ],
+      "correct": 2,
+      "explanation": "รูปแบบ Multi Round-Trip Requests ฝัง inputRequests ไว้ในผลลัพธ์ input_required แล้วให้ client ลองทำ operation เดิมอีกครั้ง"
+    }
+  ]
+}

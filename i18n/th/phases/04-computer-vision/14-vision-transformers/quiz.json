@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ViT แปลงภาพเป็นลำดับของ token อย่างไร",
+      "options": [
+        "conv ที่มี kernel = stride = ขนาด patch จะแบ่งภาพเป็น patch และ project แต่ละ patch",
+        "แผ่ภาพทั้งภาพเป็นเวกเตอร์เดียว แล้วตัดเวกเตอร์นั้นเป็นส่วนย่อยที่มีความยาวเท่ากัน",
+        "รัน CNN ก่อน แล้วใช้ feature map ของมันเป็น token",
+        "เรียงค่าความเข้มของพิกเซล แล้วจัดพิกเซลที่มีความเข้มเท่ากันเป็น token หนึ่งตัวต่อ bin"
+      ],
+      "correct": 0,
+      "explanation": "เลเยอร์แรกของ ViT คือ conv ที่มี kernel_size = stride = 16 ซึ่งแปลงภาพขนาด 224x224 เป็นกริด 14x14 ของ patch ขนาด 16x16 โดยแต่ละ patch ถูก project เป็น dim=768 conv เพียงตัวเดียวนี้ทำทั้งการแบ่ง patch และการ project ผลลัพธ์คือ token 196 ตัวที่ transformer encoder มาตรฐานประมวลผลได้"
+    },
+    {
+      "stage": "pre",
+      "question": "token [CLS] ใน ViT คืออะไร และทำไมจึงต้องมี",
+      "options": [
+        "token placeholder ที่แทน patch ที่หายไปหรือถูก mask ในอินพุต",
+        "ค่าพิกเซลพิเศษที่ใช้บอกขอบเขตของภาพก่อนขั้น patch embedding",
+        "dropout mask ที่ใส่ในน้ำหนัก attention ทุกเลเยอร์ระหว่างการเทรน",
+        "เวกเตอร์เรียนรู้ที่ต่อไว้หน้าลำดับ token และผลลัพธ์ของมันถูกส่งเข้า classifier head"
+      ],
+      "correct": 3,
+      "explanation": "ViT ใช้แนวทางเดียวกับ BERT คือเพิ่มเวกเตอร์เรียนรู้ (token CLS) ไว้หน้าลำดับ patch self-attention ทำให้ทุก token มองเห็นทุก token อื่น ดังนั้น token CLS จึงรวบรวมข้อมูลระดับภาพรวมจากทุก patch classifier อ่านเฉพาะผลลัพธ์ของ CLS ส่วนการออกแบบทางเลือกใช้ average-pooling เหนือ patch token ทั้งหมด (ConvNeXt และโมเดลหลัง ViT หลายตัวใช้วิธีนี้)"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด ViT ฉบับดั้งเดิมจึงต้องเทรนล่วงหน้าด้วย JFT-300M จึงจะชนะ ResNet และเหตุใด DeiT จึงไม่ต้อง",
+      "options": [
+        "DeiT ใช้กลไก attention ที่ต้องการข้อมูลน้อยกว่าบล็อก ViT ดั้งเดิมมาก",
+        "ผู้เขียนเปเปอร์ ViT ฉบับดั้งเดิมผิด และงานวิจัยหลังจากนั้นแสดงว่า ViT เทียบเท่า ResNet โดยไม่ต้องใช้ข้อมูล pretraining",
+        "ViT มี inductive bias ที่อ่อนกว่า (ไม่มีคุณสมบัติ locality และ translation equivariance ฝังอยู่ในโครงสร้าง) และ overfit เมื่อข้อมูลน้อยกว่า การ augment อย่างหนักของ DeiT แก้ปัญหานี้",
+        "ViT ใช้งานไม่ได้หากไม่มี JFT-300M"
+      ],
+      "correct": 2,
+      "explanation": "การที่ ViT ขาด inductive bias (ไม่มี locality และไม่มี translation equivariance ฝังไว้) หมายความว่าโครงข่ายต้องเรียนรู้คุณสมบัติเหล่านี้จากข้อมูลเอง กับภาพ ImageNet 1 ล้านภาพนั้นทำได้ยาก แต่กับภาพ JFT 300 ล้านภาพนั้นทำได้ง่าย DeiT แทนที่การพึ่งข้อมูลด้วยการปรับปรุงสูตรการเทรน ได้แก่ การ augment อย่างหนัก stochastic depth และ distillation จากครู CNN ซึ่งทั้งหมดนี้ชดเชยการขาด prior"
+    },
+    {
+      "stage": "post",
+      "question": "Pre-LayerNorm (`x = x + sublayer(LN(x))`) กับ post-LayerNorm (`x = LN(x + sublayer(x))`) โมเดล transformer สมัยใหม่ใช้แบบใด และเพราะเหตุใด",
+      "options": [
+        "Post-LN; ช่วยให้ residual stream ถูก normalize จึงเทรนสแต็กที่ลึกมากได้โดยไม่ต้อง warmup",
+        "ไม่ใช่ทั้งสองแบบ โมเดล transformer สมัยใหม่ไม่ใช้ LayerNorm และใช้ BatchNorm ภายในแต่ละบล็อกแทน",
+        "Pre-LN; เทรนโมเดลลึกได้อย่างเสถียรโดยไม่ต้อง warmup และหลีกเลี่ยงความไม่เสถียรของ gradient ที่เกิดกับ post-LN",
+        "ทั้งสองแบบเหมือนกันทุกประการ เพราะ LayerNorm สลับลำดับกับการบวก residual และ sublayer ได้"
+      ],
+      "correct": 2,
+      "explanation": "Post-LN คือ transformer ดั้งเดิม (2017) ซึ่งต้องใช้ warmup อย่างระมัดระวังและ learning rate ที่เล็ก เมื่อลึกเกิน 6-8 เลเยอร์ Pre-LN (Xiong et al., 2020; ใช้ใน ViT, GPT-2 ขึ้นไป และ LLM สมัยใหม่ทุกตัว) มีเสถียรภาพเชิงตัวเลขมากกว่า residual stream สะสมค่าโดยไม่ผ่าน LN และแต่ละ sublayer ทำงานบนอินพุตที่ normalize แล้ว transformer ทุกตัวที่ลึกกว่า 12 เลเยอร์ใช้ Pre-LN"
+    },
+    {
+      "stage": "post",
+      "question": "Swin Transformer แนะนำ windowed attention มันแก้ปัญหาอะไร",
+      "options": [
+        "BatchNorm ไม่รองรับภายในบล็อก attention เมื่อกริด patch ไม่เป็นสี่เหลี่ยมจัตุรัส",
+        "การ overfit กับ texture เพราะ global attention จับกับ texture ท้องถิ่นและเพิกเฉยต่อรูปร่าง",
+        "gradient หายไปในสแต็ก transformer ที่ลึก ซึ่ง window ช่วยลดได้โดยข้ามเลเยอร์",
+        "Full attention มีความซับซ้อนเป็นกำลังสองเทียบกับขนาดภาพ Swin ใช้ local window ที่สลับตำแหน่งระหว่างบล็อก"
+      ],
+      "correct": 3,
+      "explanation": "ภาพขนาด 224x224 ที่ใช้ patch ขนาด 4x4 มี token 56*56 = 3136 ตัว full attention จึงมีคู่ที่ต้องคำนวณ 3136^2 = ประมาณ 10 ล้านคู่ต่อเลเยอร์ Swin attend เฉพาะภายใน window ขนาด 7x7 ซึ่งได้ 49^2 = 2401 คู่ต่อ window (บวกจำนวน window) window ที่สลับตำแหน่งในบล็อกสลับกันจะผสมข้อมูลข้าม window ภายในไม่กี่เลเยอร์ วิธีนี้นำ prior แบบ locality ของ CNN กลับเข้าสู่ transformer โดยไม่ทิ้ง attention"
+    }
+  ]
+}

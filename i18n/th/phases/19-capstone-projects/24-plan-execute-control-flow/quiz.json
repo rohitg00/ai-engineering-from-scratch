@@ -1,0 +1,90 @@
+{
+  "lesson": "24-plan-execute-control-flow",
+  "title": "การควบคุมการทำงานแบบ Plan-Execute",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "หน้าที่หลักของ planner ใน agent แบบ plan-execute คืออะไร",
+      "options": [
+        "จัดการการสื่อสารแบบ JSON-RPC ระหว่างโมเดลกับเครื่องมือ",
+        "สร้างลิสต์ของขั้นตอน (step) ที่มีชนิดกำหนดไว้และเรียงลำดับแล้วให้ executor",
+        "บังคับใช้ timeout ให้แต่ละขั้นตอนขณะที่ executor กำลังรันอยู่",
+        "เรียก dispatcher สำหรับแต่ละขั้นตอนและรวบรวมผลลัพธ์"
+      ],
+      "correct": 1,
+      "explanation": "Planner ส่งออกแผนที่มีโครงสร้าง ส่วน executor เป็นผู้รันแผน การผสมสองหน้าที่นี้เข้าด้วยกันคือกับดัก chain-of-thought ที่บทเรียนนี้กำลังพยายามหลีกเลี่ยง"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไม expected_outcome ถึงเป็นส่วนหนึ่งของโครงสร้าง Step ทั้งที่ executor ไม่ได้ตรวจสอบค่านี้",
+      "options": [
+        "เพราะมันให้เงื่อนไขความสำเร็จที่ระบุไว้ให้ replanner และ tracer ใช้งาน",
+        "เพราะโมเดลเรียนรู้จากค่านี้ในรอบ fine-tuning ภายหลัง",
+        "เพราะ dispatcher ใช้ค่านี้เป็น cache key สำหรับผลลัพธ์ของแต่ละขั้นตอน",
+        "เพราะ registry ต้องการค่านี้เพื่อลงทะเบียน schema ของเครื่องมือแต่ละตัว"
+      ],
+      "correct": 0,
+      "explanation": "Replanner อ่านค่านี้ตอนแก้ไขแผน ส่วน tracer แสดงค่านี้บนไทม์ไลน์ มันคือสัญญาที่อ่านเข้าใจได้โดยมนุษย์ของขั้นตอนนั้น"
+    },
+    {
+      "stage": "check",
+      "question": "เมื่อขั้นตอนล้มเหลวและ replanner คืนแผนใหม่ executor จะส่งอะไรออกมาบน event stream",
+      "options": [
+        "session.complete พร้อม status=failed",
+        "tool.error ตามด้วย session.start",
+        "plan.diff ที่มี removed/added/revised step ids",
+        "ไม่มีอะไร — การ replan เงียบ"
+      ],
+      "correct": 2,
+      "explanation": "plan.diff ทำให้การแก้ไขมองเห็นได้ การเขียนทับแบบเงียบๆ คือบั๊กที่บทเรียนนี้กำลังหลีกเลี่ยง"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมต้องมีทั้ง max_steps และ max_replans เป็นงบประมาณแยกกัน",
+      "options": [
+        "เพราะ steps จำกัดการรันขั้นตอน ส่วน replans จำกัดการเรียก planner",
+        "เพราะ dispatcher ปฏิเสธแผนที่ไม่มีขอบเขตตอนตรวจสอบ",
+        "เพราะ asyncio ต้องใช้ทั้งสองขีดจำกัดในการจัดตารางแต่ละ task",
+        "เพราะ registry นับ replans และ steps ในตารางเดียวกัน"
+      ],
+      "correct": 0,
+      "explanation": "max_replans จับกรณี planner ที่คืนแผนที่พังแบบเดิมซ้ำๆ ส่วน max_steps จับกรณีแผนที่ขยายตัวออกไปเรื่อยๆ จนควบคุมไม่ได้"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุผลใดถูกส่งกลับเมื่อ planner คืนลิสต์ว่างในการเรียกครั้งแรก",
+      "options": [
+        "replan_budget",
+        "step_budget",
+        "no_plan",
+        "goal_met"
+      ],
+      "correct": 2,
+      "explanation": "No plan, no execution. เซสชันจบด้วย reason=no_plan และ status=failed"
+    },
+    {
+      "stage": "post",
+      "question": "PlanDiff.revised เก็บอะไรไว้บ้าง",
+      "options": [
+        "Step ids ที่ planner ขอให้ข้าม",
+        "Step ids ที่ tool_name หรือ args เปลี่ยนไประหว่างการแก้ไข",
+        "Step ids ในแผนใหม่ที่ไม่เคยมีในแผนเก่า",
+        "Step ids ที่มีในแผนเก่าและไม่มีในแผนใหม่"
+      ],
+      "correct": 1,
+      "explanation": "revised คือเซ็ตของ id ที่ลายเซ็น (tool_name, args) เปลี่ยนไประหว่างการแก้ไข"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อ executor ใช้ max_replans หมด SessionResult.reason จะเป็นอะไร",
+      "options": [
+        "step_budget",
+        "replan_budget",
+        "no_plan",
+        "goal_met"
+      ],
+      "correct": 1,
+      "explanation": "replan_budget status เป็น failed History เก็บทุกขั้นตอนที่รันไป รวมถึงความล้มเหลวที่ทำให้เกิดการ replan"
+    }
+  ]
+}

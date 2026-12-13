@@ -1,0 +1,78 @@
+{
+  "lesson": "66-reranker-cross-encoder",
+  "title": "ตัวจัดอันดับซ้ำแบบ Cross-Encoder",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ความแตกต่างเชิงสถาปัตยกรรมระหว่าง bi-encoder กับ cross-encoder คืออะไร?",
+      "options": [
+        "Bi-encoder ฝัง query และ document แยกกันโดยอิสระ ส่วน cross-encoder อ่านทั้งสองพร้อมกันหลังต่อกัน โดยมี full attention",
+        "Bi-encoder ถูกเทรนด้วยคู่ข้อมูลที่มีป้ายกำกับ ส่วน cross-encoder ใช้งานได้เลยโดยไม่ต้องมีขั้นตอน fine-tuning",
+        "Bi-encoder ให้คะแนนคู่ข้อมูลด้วย cosine similarity ส่วน cross-encoder ให้คะแนนด้วย dot product ธรรมดา",
+        "Cross-encoder รันได้เฉพาะบน GPU ส่วน bi-encoder รันบน CPU หรือในเบราว์เซอร์ได้ด้วย"
+      ],
+      "correct": 0,
+      "explanation": "Cross attention ข้ามระหว่าง query กับ document คือสิ่งที่ทำให้ cross-encoder แม่นยำ เพราะ bi-encoder ไม่เคยเห็น query และ document พร้อมกันเลย"
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไม cross-encoder จึงใช้เป็น retriever หลักกับคลังเอกสาร 10 ล้านรายการไม่ได้?",
+      "options": [
+        "มันฝังข้อความที่ยาวเกิน 128 token ไม่ได้ เอกสารส่วนใหญ่จึงล้มเหลวก่อนถึงขั้นให้คะแนน",
+        "มันต้องใช้ forward pass หนึ่งครั้งต่อคู่ (query, document) ซึ่งหมายถึง 10 ล้านครั้งต่อ query หนึ่งครั้ง",
+        "มันไม่รองรับคะแนนติดลบ ทำให้เอกสารที่ไม่เกี่ยวข้องจัดอันดับต่ำกว่าเอกสารที่เกี่ยวข้องไม่ได้",
+        "มันต้องใช้ CLS token ที่ท้ายลำดับ ซึ่งดัชนีของคลังเอกสารไม่มี"
+      ],
+      "correct": 1,
+      "explanation": "ประสิทธิภาพการประมวลผลพังทลายที่ขนาดคลังเอกสาร เพราะ cross-encoder รันหนึ่งครั้งต่อคู่ แทนที่จะรันหนึ่งครั้งต่อเอกสารตอนสร้างดัชนี"
+    },
+    {
+      "stage": "check",
+      "question": "พารามิเตอร์ N ในไปป์ไลน์ retrieve-then-rerank สองขั้นมีบทบาทอย่างไร?",
+      "options": [
+        "มันคือขนาดของ vocabulary ที่ tokenizer ของ cross-encoder ใช้แบ่ง query",
+        "มันคือ hidden dimension ของ cross-encoder ที่ใช้ฉาย token สุดท้ายไปเป็นคะแนน",
+        "มันคือจำนวนเลเยอร์ของ cross-encoder ที่ถูก freeze ไว้ระหว่างที่ให้คะแนน candidate ใหม่",
+        "มันคือจำนวน candidate ที่ bi-encoder ส่งกลับมาให้ cross-encoder ให้คะแนนใหม่"
+      ],
+      "correct": 3,
+      "explanation": "N คือ rerank pool ซึ่งจำกัดทั้งคุณภาพ (cross-encoder จะไม่สามารถ recall เกิน bi-encoder ที่ N ได้) และ latency (cross-encoder รัน forward pass N ครั้ง)"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมต้องเลือก N ให้มากกว่า K อย่างเคร่งครัด (โดยทั่วไปอย่างน้อย 3 เท่าขึ้นไป)?",
+      "options": [
+        "BM25 ต้องการสิ่งนี้สำหรับการคำนวณ IDF ซึ่งต้องใช้ candidate มากกว่าที่ส่งกลับ",
+        "N ที่น้อยลงจะลด embedding dimensionality ของ bi-encoder ให้ต่ำกว่าที่การค้นคืนต้องการ",
+        "cross-encoder ต้องการให้ N เป็นจำนวนเท่าของ K เพื่อให้ batch หารลงตัว",
+        "ถ้า N เท่ากับ K cross-encoder จะจัดลำดับใหม่ไม่ได้ ทำได้เพียงให้น้ำหนักใหม่ และ rerank lift จะเหลือศูนย์"
+      ],
+      "correct": 3,
+      "explanation": "เมื่อ N = K จะไม่มีอะไรให้จัดลำดับใหม่ งานเดียวของ cross-encoder คือเลือก K รายการที่ถูกต้องจาก N รายการ ซึ่งต้องการ N > K"
+    },
+    {
+      "stage": "check",
+      "question": "mean-pooling head ของ cross-encoder ในบทเรียนนี้ทำหน้าที่อะไร?",
+      "options": [
+        "Pool ข้ามการกระจายของ vocabulary ทุกตำแหน่ง แล้วคืนค่า likelihood ของ token แรก",
+        "คำนวณ softmax ข้ามตำแหน่งของเอกสาร แล้วคืนค่า attention weight ของ slot CLS",
+        "เฉลี่ยผลลัพธ์ของเลเยอร์สุดท้ายบนตำแหน่งที่ไม่ใช่ pad แล้วใช้ linear head หนึ่งชั้นให้ค่า relevance เป็นสเกลาร์",
+        "รวม embedding index ของทุก token แล้วส่งผลรวมเข้า linear head เพียงชั้นเดียวที่ท้ายสุด"
+      ],
+      "correct": 2,
+      "explanation": "Mean-pool บนตำแหน่งที่ไม่ใช่ pad แล้วตามด้วย linear layer เดียวให้คะแนน relevance; CLS-pooling เป็นทางเลือกที่ให้คุณภาพใกล้เคียงกัน"
+    },
+    {
+      "stage": "post",
+      "question": "การบันทึกคะแนน cross-encoder ของอันดับ 1 ช่วยตรวจจับโหมดความล้มเหลวใดในระบบจริง?",
+      "options": [
+        "คำถามนอกโดเมน: คะแนนของ reranker อันดับ 1 ที่ต่ำกว่าเกณฑ์เฉพาะของคลังเอกสารบ่งว่าไม่มีอะไรตอบ query นี้ได้",
+        "การหยุดทำงานของเครือข่าย: เมื่อคะแนน reranker อันดับ 1 ลดลงเป็นศูนย์ บริการ retrieval น่าจะเข้าไม่ถึง",
+        "Vocabulary drift ใน tokenizer: เมื่อคะแนน reranker อันดับ 1 ลดลง คำใหม่จะถูกแบ่งเป็นชิ้นย่อย",
+        "ดัชนีของ bi-encoder เสียหาย: เมื่อคะแนน reranker อันดับ 1 ต่ำ เวกเตอร์ที่เก็บไว้ถูกทำลาย"
+      ],
+      "correct": 0,
+      "explanation": "คะแนนอันดับ 1 ที่ต่ำอย่างสม่ำเสมอคือสัญญาณจาก cross-encoder ว่า pool ที่ค้นคืนมาไม่มีคำตอบอยู่ ควรแจ้ง LLM ให้ทราบว่าความเชื่อมั่นต่ำ"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "37-loading-pretrained-weights",
+  "title": "การโหลดน้ำหนักที่ผ่านการฝึกมาแล้ว",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมตัวโหลดจึงต้องมี name map",
+      "options": [
+        "ชื่อของ GPT-2 ที่เผยแพร่ต่างจากชื่อในเครื่อง ดังนั้นตัวโหลดจึงต้อง map ชื่อเหล่านี้",
+        "ไฟล์ safetensors ถูกเข้ารหัส จึงต้องถอดรหัสชื่อ tensor ก่อน",
+        "tensor ที่ฝึกมาแล้วและพารามิเตอร์ในเครื่องใช้รูปแบบการตั้งชื่อ prefix เดียวกัน",
+        "Torch ต้องมี name map ก่อน load_state_dict จึงจะยอมรับ checkpoint"
+      ],
+      "correct": 0,
+      "explanation": "สองรูปแบบการตั้งชื่อมีที่มาต่างกัน map จึงเป็น dict ตรงตัวที่ขยายออกตามแต่ละ layer"
+    },
+    {
+      "stage": "check",
+      "question": "conv1d transpose คืออะไร และ tensor ใดบ้างที่ต้องใช้",
+      "options": [
+        "tensor น้ำหนักทั้งหมด รวมถึง embedding และ scale ของ LayerNorm",
+        "c_attn, c_proj และ c_fc ใช้ layout แบบ conv1d ดังนั้นตัวโหลดจึงเรียก .t()",
+        "embedding ที่เก็บเป็น transpose ของ nn.Embedding",
+        "เฉพาะ scale ของ LayerNorm ที่เก็บเป็น transpose เทียบกับของในเครื่อง"
+      ],
+      "correct": 1,
+      "explanation": "มี suffix สามตัวที่ต้อง transpose ส่วน bias และ LayerNorm มีรูปร่างถูกต้องอยู่แล้ว"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม LM head จึงไม่อยู่ในไฟล์ safetensors",
+      "options": [
+        "มันใหญ่เกินกว่าจะใส่ในไฟล์ safetensors ไฟล์เดียว จึงถูกตัดออก",
+        "มันถูกโหลดจากไฟล์แยกที่วางไว้ข้างไฟล์ archive ของน้ำหนัก",
+        "มันถูกคำนวณตอนรันไทม์จาก logits ของ output ของ final layer norm",
+        "Weight tying: LM head ใช้ storage ร่วมกับ wte จึงต้องสร้าง alias ขึ้นใหม่"
+      ],
+      "correct": 3,
+      "explanation": "การตั้งค่า lm_head.weight = tok_embed.weight หลังจาก wte โหลดแล้วจะคืน alias ได้ ส่วนการคัดลอกจะทำให้จำนวนพารามิเตอร์เพิ่มเป็นสองเท่า"
+    },
+    {
+      "stage": "check",
+      "question": "ตัวโหลดทำอะไรเมื่อรูปร่างไม่ตรงกัน",
+      "options": [
+        "เติมศูนย์ให้ tensor ที่เล็กกว่าจนรูปร่างทั้งสองเท่ากัน",
+        "หยุดโปรเซสด้วย RuntimeError จาก load_state_dict",
+        "บันทึกไว้ใน LoadReport.shape_mismatch และไม่ยอมกำหนดค่า",
+        "ตัด tensor ที่ใหญ่กว่าจนรูปร่างทั้งสองเท่ากันพอดี"
+      ],
+      "correct": 2,
+      "explanation": "โมเดลที่โหลดไปครึ่งเดียวคือเครื่องมือที่ล้มเหลวอย่างเงียบ ๆ การไม่ยอมกำหนดค่าทำให้รายงานยังซื่อตรง"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม fixture แบบ stub ของเดโมจึงไม่ใช่การดาวน์โหลด GPT-2 ของจริง",
+      "options": [
+        "ไฟล์จริงไม่ได้อยู่ในรูปแบบ safetensors และต้องใช้ตัวแปลงแบบกำหนดเอง",
+        "น้ำหนักจริงถูกเข้ารหัสและต้องใช้ license key จากผู้เผยแพร่",
+        "เดโมต้องรันแบบ offline และ stub ใช้รูปแบบการตั้งชื่อแบบเดียวกับของจริง",
+        "Safetensors เก็บ tensor ขนาดใหญ่เกินขีดจำกัดต่อ tensor ที่กำหนดไว้ไม่ได้"
+      ],
+      "correct": 2,
+      "explanation": "เส้นทางโค้ดเดียวกันแต่ payload เล็กกว่า ตัวโหลดทำงานได้กับทั้งสองแบบ"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมต้องสร้างตัวอย่างข้อความก่อนและหลังโหลด",
+      "options": [
+        "เพื่อวัดความเร็วในการ inference บน CPU ก่อนและหลังน้ำหนักถูกโหลด",
+        "เพื่อกำหนด random seed ที่ sampler ใช้ซ้ำในการ generate ทั้งสองครั้ง",
+        "ถ้าตัวอย่างก่อนและหลังเหมือนกัน แปลว่า mapping พลาดทุก tensor",
+        "เพื่ออุ่นเครื่อง GPU cache และ kernel ให้ batch จริงชุดแรกรันได้เร็วขึ้น"
+      ],
+      "correct": 2,
+      "explanation": "การ generate ตัวอย่างเป็นด่านตรวจที่ถูกที่สุด: ถ้า fingerprint ของตัวอย่างไม่เปลี่ยน จะเห็นการโหลดที่พังซึ่งสรุปจาก LoadReport เพียงอย่างเดียวอาจมองไม่เห็น"
+    }
+  ]
+}

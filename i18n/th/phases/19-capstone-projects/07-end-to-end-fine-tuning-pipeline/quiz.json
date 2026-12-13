@@ -1,0 +1,90 @@
+{
+  "lesson": "07-end-to-end-fine-tuning-pipeline",
+  "title": "แคปสโตน 07 — ไปป์ไลน์ Fine-Tuning แบบ End-to-End (ข้อมูล → SFT → DPO → Serve)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "การตรวจสอบ contamination ระหว่างเตรียมข้อมูลป้องกันอะไร",
+      "options": [
+        "Tokenizer drift ระหว่างขั้นตอน SFT กับ DPO หลังจากแก้ไข vocabulary",
+        "Test-set leakage จาก benchmark เช่น MMLU-Pro ปนเข้าไปในข้อมูลสำหรับ training",
+        "GPU driver ไม่ตรงกันระหว่างโฮสต์สำหรับ training กับโฮสต์สำหรับ serving ตอน deploy",
+        "GGUF version skew ระหว่าง llama.cpp build ที่ใช้ตอน inference"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไมไปป์ไลน์จึงต่อ SFT แล้วตามด้วย DPO (หรือ GRPO) แทนที่จะใช้ DPO อย่างเดียว",
+      "options": [
+        "DPO รันบน quantized weights ไม่ได้ ดังนั้นต้องทำ SFT ก่อน",
+        "Axolotl ไม่มี DPO trainer ให้มาในตัว ดังนั้นต้องใช้ SFT ก่อน",
+        "SFT สร้างพฤติกรรมเฉพาะโดเมน แล้ว DPO หรือ GRPO ปรับให้สอดคล้องกับ preference",
+        "DPO ต้องใช้สถาปัตยกรรมโมเดลพื้นฐานที่ต่างจากการรัน SFT"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "EAGLE-3 มีส่วนช่วยอะไรในขั้นตอน serving ของ vLLM",
+      "options": [
+        "OPA policy ที่คัดกรอง tool call ก่อนที่จะถูกเรียกใช้งาน",
+        "ขั้นตอน data dedup อัตโนมัติที่รันก่อน serving เริ่มทำงาน",
+        "Prompt-caching layer ใหม่ที่นำ KV block กลับมาใช้ซ้ำข้ามผู้ใช้",
+        "Draft head เสนอ N token ที่ target model ตรวจสอบในการ forward pass เดียว"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ค่าเมตริกใดที่บอกว่า draft ของ speculative decoding สอดคล้องกับ target model มากเพียงใด",
+      "options": [
+        "Acceptance rate",
+        "Perplexity",
+        "PSI",
+        "Coverage delta"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ชุด quantization สามแบบใดที่ไปป์ไลน์ส่งมอบเพื่อความยืดหยุ่นในการ deploy",
+      "options": [
+        "GPTQ-INT4-Marlin, AWQ-INT4 และ GGUF-Q4_K_M",
+        "FP32, FP16, BF16",
+        "INT8 อย่างเดียว export สำหรับ runtime สามตัว",
+        "ONNX, CoreML และ TFLite export สำหรับการ deploy บนมือถือ"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Model card ปี 2026 ในแคปสโตนนี้ทำตามข้อกำหนด framework ใด",
+      "options": [
+        "HuggingFace YAML front-matter ที่มีเฉพาะ metrics block",
+        "The Model Openness Framework (MOF) 2026 template สำหรับการเผยแพร่",
+        "Datasheets for Datasets พร้อมรายการคำถามตามที่กำหนดไว้",
+        "รูปแบบ system card ของ OpenAI ที่มีส่วนผลการทดสอบ red-team"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "HPA metric ใดที่ใช้ autoscale จำนวน replica ของ serving",
+      "options": [
+        "อุณหภูมิ GPU",
+        "CPU utilization",
+        "Queue-wait time",
+        "Network egress bytes"
+      ],
+      "correct": 2,
+      "explanation": ""
+    }
+  ]
+}

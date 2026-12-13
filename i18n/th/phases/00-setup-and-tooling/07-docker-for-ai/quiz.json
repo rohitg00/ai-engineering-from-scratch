@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ความแตกต่างหลักระหว่าง Docker container กับ virtual machine คืออะไร",
+      "options": [
+        "ไม่มีความแตกต่างที่แท้จริง ทั้งสองบูตเคอร์เนลของ guest แยกต่างหาก",
+        "Container ช้ากว่า VM แต่แยกการทำงานได้ปลอดภัยกว่า",
+        "Container ใช้เคอร์เนลร่วมกับโฮสต์ ส่วน VM รัน guest OS เต็มรูปแบบ",
+        "Container รันได้เฉพาะ Linux ส่วน VM รองรับได้ทุก OS"
+      ],
+      "correct": 2,
+      "explanation": "Container ใช้เคอร์เนลร่วมกับโฮสต์และแยกการทำงานระดับโปรเซส ทำให้เริ่มทำงานได้ภายในไม่กี่วินาที ส่วน VM รัน guest OS ที่สมบูรณ์พร้อมเคอร์เนลของตัวเอง ใช้ทรัพยากรมากกว่าและเริ่มทำงานช้ากว่า"
+    },
+    {
+      "stage": "pre",
+      "question": "Dockerfile คืออะไร",
+      "options": [
+        "ไฟล์คอนฟิกสำหรับการตั้งค่า Docker daemon",
+        "คำสั่งสำหรับสร้าง Docker image ทีละ layer",
+        "ไฟล์ที่แสดงรายการ container ที่กำลังทำงานบนโฮสต์",
+        "ไฟล์ล็อกที่บันทึกกิจกรรมของแต่ละ container"
+      ],
+      "correct": 1,
+      "explanation": "Dockerfile ประกอบด้วยคำสั่งตามลำดับ (FROM, RUN, COPY ฯลฯ) ที่ Docker ใช้ในการสร้าง image แต่ละคำสั่งจะสร้าง layer ที่ถูกเก็บไว้ในแคช"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด volume mount จึงสำคัญต่อการพัฒนา AI ด้วย Docker",
+      "options": [
+        "ช่วยให้โมเดล ชุดข้อมูล และโค้ดคงอยู่ได้แม้มีการ rebuild container",
+        "Volume จำเป็นเพื่อให้แพ็กเกจ Python ติดตั้งได้อย่างถูกต้อง",
+        "Volume ช่วยให้หลาย container ใช้ GPU ตัวเดียวกันได้",
+        "Volume ทำให้ container ทำงานเร็วขึ้นโดยใช้ความเร็วดิสก์ของโฮสต์"
+      ],
+      "correct": 0,
+      "explanation": "หากไม่ใช้ volume ทุกอย่างภายใน container จะหายไปเมื่อ container หยุดทำงาน Volume mount จะแมปไดเรกทอรีของโฮสต์เข้าไปใน container ทำให้น้ำหนักโมเดล (มากกว่า 14 GB) และชุดข้อมูลยังคงอยู่หลังการ rebuild"
+    },
+    {
+      "stage": "post",
+      "question": "NVIDIA Container Toolkit ช่วยให้ทำอะไรได้",
+      "options": [
+        "ติดตั้งไดรเวอร์ CUDA ภายใน container",
+        "รัน NVIDIA GPU container บนฮาร์ดแวร์ AMD",
+        "เปิดเผย GPU ของโฮสต์ให้ Docker container ผ่านแฟลก --gpus",
+        "คอมไพล์โค้ด CUDA ระหว่างกระบวนการ Docker build"
+      ],
+      "correct": 2,
+      "explanation": "NVIDIA Container Toolkit คือ runtime hook ที่เปิดเผย GPU ของโฮสต์ให้ container ใช้งาน CUDA toolkit อยู่ภายใน container แต่ไดรเวอร์ GPU ใช้ร่วมกันจากโฮสต์"
+    },
+    {
+      "stage": "post",
+      "question": "ใน Docker Compose file สำหรับ AI บริการ 'ai-dev' เชื่อมต่อกับฐานข้อมูลเวกเตอร์ 'qdrant' ได้อย่างไร",
+      "options": [
+        "โดยการmount volume ที่ใช้ร่วมกันระหว่างสอง container",
+        "โดยใช้ IP address ของเครื่องโฮสต์และพอร์ตที่แมปไว้",
+        "โดยตั้งค่า VPN tunnel ระหว่างสอง container",
+        "โดยใช้ 'qdrant' เป็นชื่อโฮสต์บนเครือข่ายที่ Compose ใช้ร่วมกัน"
+      ],
+      "correct": 3,
+      "explanation": "Docker Compose สร้างเครือข่ายที่ใช้ร่วมกันโดยอัตโนมัติ ซึ่งบริการต่าง ๆ สามารถเรียกกันผ่านชื่อได้ container ai-dev เชื่อมต่อกับ http://qdrant:6333' โดยใช้ชื่อบริการเป็นชื่อโฮสต์"
+    }
+  ]
+}

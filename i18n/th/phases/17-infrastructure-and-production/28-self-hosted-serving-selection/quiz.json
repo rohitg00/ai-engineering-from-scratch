@@ -1,0 +1,78 @@
+{
+  "lesson": "28-self-hosted-serving-selection",
+  "title": "การเลือก Engine สำหรับ Self-Hosted Serving — จับคู่ Matching Engine กับฮาร์ดแวร์และขนาดงาน",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Engine ใดที่บทเรียนเลือกเป็นค่าเริ่มต้นแบบคำสั่งเดียวบนแล็ปท็อปสำหรับการพัฒนา?",
+      "options": [
+        "llama.cpp",
+        "vLLM",
+        "TGI",
+        "Ollama"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "เหตุการณ์ใดในปี 2025 ที่ทำให้ค่าเริ่มต้นสำหรับโปรเจกต์ใหม่เปลี่ยนไปจาก TGI?",
+      "options": [
+        "TGI เข้าสู่โหมดบำรุงรักษาเมื่อวันที่ 11 ธันวาคม 2025 ดังนั้นจะมีเฉพาะการแก้บั๊กเท่านั้น",
+        "TGI เลิกรองรับ CUDA ในรีลีสปี 2025 และหันไปรองรับตัวเร่งความเร็ว ROCm แทน",
+        "TGI ขึ้นราคาหลังจาก Hugging Face เปลี่ยนเซิร์ฟเวอร์เป็นใบอนุญาตแบบเสียเงินในปี 2025",
+        "TGI ถูก Anthropic เข้าซื้อกิจการในปี 2025 และนำไปรวมกับสแต็กการอนุมานของตน"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ข้อจำกัดด้านฮาร์ดแวร์ใดที่บังคับให้ใช้ llama.cpp และไม่สามารถใช้ vLLM / TRT-LLM ได้?",
+      "options": [
+        "CPU เท่านั้น (ไม่มีตัวเร่งความเร็ว)",
+        "AMD MI300X",
+        "GPU NVIDIA Hopper ที่ใช้หน่วยความจำ HBM3",
+        "Apple M4"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "Engine ใดที่บทเรียนระบุว่าเหมาะกับงาน agentic แบบหลายรอบและงานที่มี prefix ซ้ำมาก ด้วยเหตุผลของ RadixAttention?",
+      "options": [
+        "SGLang",
+        "Ollama",
+        "TGI",
+        "llama.cpp"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ไปป์ไลน์จากการพัฒนาไปสู่โปรดักชันใดที่บทเรียนแนะนำโดยใช้น้ำหนัก GGUF หรือ HF เดียวกัน?",
+      "options": [
+        "TGI ในการพัฒนา, staging และโปรดักชัน บน container image ร่วมกันหนึ่งตัว",
+        "Ollama ในการพัฒนาและโปรดักชัน โดยขยายออกไปหลาย instance อยู่หลัง load balancer ตัวเดียว",
+        "Ollama ในการพัฒนา, llama.cpp ใน staging, และ vLLM หรือ SGLang ในโปรดักชัน",
+        "เฉพาะ TRT-LLM ในการพัฒนา, staging และโปรดักชัน โดยสร้างครั้งเดียวต่อชนิด GPU"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมจึงไม่แนะนำให้ใช้ Ollama สำหรับโปรดักชันที่ใช้ร่วมกัน?",
+      "options": [
+        "ไม่สามารถโหลดไฟล์ GGUF ได้ ต้องแปลงโมเดลเป็น safetensors ก่อน",
+        "ใช้ได้เฉพาะบน Windows เพราะรันไทม์พึ่งพา DirectML",
+        "เป็นซอร์สปิด ทีมจึงตรวจสอบเส้นทางการให้บริการหรือแก้ไขเพื่อใช้งานจริงไม่ได้",
+        "การ serialize HTTP ของ Go เพิ่มโอเวอร์เฮด การควบคุม concurrency ทำได้ง่ายกว่า แต่การรองรับ OpenTelemetry ยังตามหลัง"
+      ],
+      "correct": 3,
+      "explanation": ""
+    }
+  ]
+}

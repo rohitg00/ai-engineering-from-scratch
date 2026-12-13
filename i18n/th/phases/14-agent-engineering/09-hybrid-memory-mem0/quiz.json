@@ -1,0 +1,90 @@
+{
+  "lesson": "09-hybrid-memory-mem0",
+  "title": "ระบบหน่วยความจำแบบไฮบริด: Vector + Graph + KV",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Query class ใดที่ KV store จัดการได้ดีที่สุด?",
+      "options": [
+        "การเข้าถึงถึงกันได้ระหว่างลูกค้าที่ใช้ billing entity ร่วมกัน",
+        "การค้นหาข้อเท็จจริงโดยตรงด้วยคีย์ (user, type, entity)",
+        "Temporal queries แบบ valid-at-time",
+        "ความคล้ายเชิงความหมายในบทสนทนายาว"
+      ],
+      "correct": 1,
+      "explanation": "KV ทำงานที่ O(1) สำหรับคีย์ที่ตรงกันทุกประการ; vector ใช้สำหรับความคล้ายกัน, graph ใช้สำหรับความสัมพันธ์"
+    },
+    {
+      "stage": "pre",
+      "question": "สามสโตร์ที่ Mem0 เขียนพร้อมกันในแต่ละ add() คืออะไร?",
+      "options": [
+        "Postgres, Redis, ClickHouse",
+        "Cache, queue, log",
+        "Embedding, attention, FFN",
+        "Vector, KV, graph"
+      ],
+      "correct": 3,
+      "explanation": "Mem0 กระจายทุกการเขียนไปยัง vector store, KV store และ graph store"
+    },
+    {
+      "stage": "check",
+      "question": "มิติสามด้านใดที่ป้อนเข้า fusion score ของ Mem0?",
+      "options": [
+        "Confidence, perplexity, BLEU",
+        "Precision, recall, F1",
+        "Relevance, importance, recency",
+        "Latency, throughput, cost"
+      ],
+      "correct": 2,
+      "explanation": "Score คือผลรวมถ่วงน้ำหนักของ relevance, importance และ recency; น้ำหนักปรับได้ตามแต่ละผลิตภัณฑ์"
+    },
+    {
+      "stage": "check",
+      "question": "Mem0g ทำอย่างไรเมื่อ fact ที่เข้ามาขัดแย้งกับ edge ที่มีอยู่?",
+      "options": [
+        "โยน exception และปฏิเสธ fact ใหม่จนกว่ามนุษย์จะแก้ความขัดแย้ง",
+        "เขียนทับ user_id",
+        "ทำเครื่องหมายว่า edge เดิมไม่ถูกต้องแต่เก็บไว้ เพื่อให้ temporal queries ยังข้ามผ่านได้",
+        "ลบ edge เดิมและเขียน fact ใหม่แทนที่เป็นการอัปเดตหนึ่งครั้ง"
+      ],
+      "correct": 2,
+      "explanation": "Soft invalidation รักษาประวัติไว้สำหรับ temporal queries (valid-at-time)"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมบทเรียนจึงแนะนำให้ปรับน้ำหนัก fusion ตามแต่ละผลิตภัณฑ์?",
+      "options": [
+        "Apache 2.0 กำหนดไว้",
+        "Vector library ปฏิเสธน้ำหนักเท่ากัน เพราะคะแนนรวมเสมอกันในทุก candidate",
+        "Recency สำคัญที่สุดสำหรับ chat agent, importance สำหรับ compliance agent, relevance สำหรับ retrieval agent",
+        "ผู้ให้บริการต้องการ และจะปฏิเสธคำขอ fusion ที่น้ำหนักไม่ได้ปรับให้เหมาะกับผลิตภัณฑ์"
+      ],
+      "correct": 2,
+      "explanation": "ผลิตภัณฑ์ต่างกันต้องการความเอนเอียงต่อ relevance/importance/recency ต่างกัน ชุดน้ำหนักชุดเดียวไม่เหมาะกับทุกกรณี"
+    },
+    {
+      "stage": "post",
+      "question": "Scope taxonomy ที่ Mem0 ใช้คืออะไร?",
+      "options": [
+        "User, session, agent",
+        "Local, regional, global",
+        "Public, private, secret",
+        "Read, write, admin"
+      ],
+      "correct": 0,
+      "explanation": "Scope ได้แก่ user (ข้ามเซสชัน), session (หนึ่งเธรด), agent (สถานะต่อหนึ่ง instance)"
+    },
+    {
+      "stage": "post",
+      "question": "Embedding drift ในรูปแบบนี้คืออะไร และบทเรียนแนะนำให้บรรเทาอย่างไร?",
+      "options": [
+        "Vector ถูกเข้ารหัสตอนจัดเก็บและหยุดจับคู่กับ query; ให้หมุนเวียน encryption key",
+        "คุณภาพการค้นคืนลดลงเมื่อ corpus ใหญ่ขึ้น; ให้ re-embed record ที่ใช้บ่อยเป็นระยะ",
+        "Embedding ล้นพื้นที่ integer ในดัชนี; ให้เปลี่ยน dtype ที่จัดเก็บเป็น float64",
+        "Embedding API เปลี่ยน URL และการเรียกเก่าล้มเหลว; ให้ pin domain ที่เสถียรในค่าคอนฟิก"
+      ],
+      "correct": 1,
+      "explanation": "การ re-embed record ที่ใช้บ่อยเป็นระยะช่วยรักษาคุณภาพการค้นคืนให้คงที่เมื่อ corpus เติบโต"
+    }
+  ]
+}

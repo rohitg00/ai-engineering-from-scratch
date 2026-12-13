@@ -1,0 +1,90 @@
+{
+  "lesson": "20-agent-harness-loop-contract",
+  "title": "สัญญาของวงรอบ Agent Harness",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมจึงควรจำลองวงรอบของ harness เป็น state machine แบบชัดเจน แทนที่จะใช้ while loop พร้อม flag?",
+      "options": [
+        "เป็นรูปแบบวงรอบเดียวที่โมเดลเรียกผ่าน tool API ได้",
+        "ไม่จำเป็นต้องเขียนเทสต์ เพราะตรวจสถานะได้แบบ static",
+        "ทำให้ harness ปฏิเสธการเปลี่ยนสถานะที่ไม่ถูกต้องได้ในที่เดียว",
+        "เร็วกว่าบน CPython เพราะการ dispatch ข้ามการค้นหา flag"
+      ],
+      "correct": 2,
+      "explanation": "State machine รวมกฎความถูกต้องของการเปลี่ยนสถานะไว้ในฟังก์ชัน transition เดียว ลำดับ input เดิมจะให้สถานะเดิมเสมอ ซึ่งทำให้ session replay เป็นไปได้"
+    },
+    {
+      "stage": "pre",
+      "question": "Pull point ในวงรอบหมายถึงอะไร?",
+      "options": [
+        "ตัวจับเวลาที่ทำงานทุก N วินาทีเพื่อ poll input ใหม่",
+        "จุดที่วงรอบหยุดรอและคืนการควบคุมให้ผู้เรียกเพื่อรับ input",
+        "hook subscriber ที่แก้ไข payload ก่อนการเรียกแต่ละครั้ง",
+        "การเรียกโมเดลที่คืนชื่อ tool และอาร์กิวเมนต์"
+      ],
+      "correct": 1,
+      "explanation": "Pull point คือการ return ไม่ใช่ exception ผู้เรียกจะดึงสิ่งที่ harness ร้องขอแล้วเรียก resume()"
+    },
+    {
+      "stage": "check",
+      "question": "สถานะใดเป็น pull point เดียวที่ถูกต้องสำหรับการเรียก tool?",
+      "options": [
+        "PLANNING",
+        "AWAITING_TOOL",
+        "EXECUTING",
+        "REFLECTING"
+      ],
+      "correct": 1,
+      "explanation": "มีเพียง AWAITING_TOOL เท่านั้นที่คืน pull point สำหรับ tool call โดย EXECUTING จะเปลี่ยนเข้าสู่สถานะนี้เมื่อขั้นตอนต้องใช้ tool"
+    },
+    {
+      "stage": "check",
+      "question": "จะเกิดอะไรขึ้นเมื่อ hook ยก HookAbort ใน before_tool_call?",
+      "options": [
+        "hook ถูกยกเลิกการลงทะเบียน และการเรียก tool ดำเนินต่อโดยไม่เปลี่ยนแปลง",
+        "การเรียก tool ถูกข้าม on_error ทำงาน และตามด้วย REFLECTING",
+        "session เปลี่ยนไปที่ DONE ทันทีพร้อมรหัสข้อผิดพลาด",
+        "budget ถูกรีเซ็ตและวงรอบเริ่มใหม่จากสถานะ PLANNING"
+      ],
+      "correct": 1,
+      "explanation": "HookAbort จะยกเลิกการ dispatch ของ tool ที่กำลังทำงาน เรียก on_error พร้อมเหตุผลการยกเลิก และวงรอบดำเนินต่อ"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใด hook และ event จึงแยกเป็นสองส่วนที่ต่างกัน?",
+      "options": [
+        "เพราะชนิดของ event เป็น bytes ขณะที่ชื่อ hook เป็นสตริงธรรมดา",
+        "hook เปลี่ยนพฤติกรรมหรือยกเลิกได้ ส่วน event เพียงบันทึกสิ่งที่เกิดขึ้น",
+        "เพราะสคริปต์ audit ห้ามมี subscriber บน event bus",
+        "เพราะ event log เก็บ dict หรือ payload ที่ซ้อนกันไม่ได้"
+      ],
+      "correct": 1,
+      "explanation": "hook เปลี่ยนพฤติกรรม ส่วน event อธิบายพฤติกรรม การรวมทั้งสองเข้าด้วยกันทำให้นโยบายและ telemetry ผูกติดกัน ซึ่งเป็นบั๊กที่เรากำลังหลีกเลี่ยง"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่องบประมาณเวลาจริง (wall-clock) หมดลง สถานะถัดไปคืออะไร?",
+      "options": [
+        "DONE — session ถูกยุติและ event log ถูก flush",
+        "IDLE — คืน pull point พร้อมเหตุผล budget_exceeded",
+        "PLANNING — ร่างแผนใหม่ภายใต้เพดานงบประมาณที่ลดลง",
+        "EXECUTING — วงรอบลองเรียก tool ครั้งล่าสุดอีกครั้งหลังหยุดพัก"
+      ],
+      "correct": 1,
+      "explanation": "การหมดงบประมาณคือการ yield โดย harness เปลี่ยนเป็น IDLE เรียก on_budget_exceeded และคืน PullRequest เพื่อให้ผู้เรียกตัดสินใจว่าจะขยายงบหรือปิดงาน"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดบทเรียนนี้จึงทำ planner ให้เป็น stub แทนการเรียกโมเดล?",
+      "options": [
+        "เพราะโมเดลช้าเกินไปเมื่อเรียกในเครื่อง และต้องใช้เครื่อง GPU เฉพาะ",
+        "เพื่อให้สัญญาของวงรอบทดสอบได้และกำหนดผลลัพธ์แน่นอนก่อนมีโมเดล",
+        "เพื่อประหยัด token ขณะที่เทสต์ของบทเรียนรันซ้ำใน CI pipeline",
+        "เพราะโมเดลไม่สามารถคืนการเรียก tool ในรูปแบบโครงสร้างที่เสถียรได้"
+      ],
+      "correct": 1,
+      "explanation": "การกำหนดสัญญาวงรอบก่อนทำให้บทเรียนภายหลังสามารถสลับ planner, registry และ dispatcher ของจริงเข้ามาแทนได้โดยไม่ต้องเจรจา state machine ใหม่"
+    }
+  ]
+}

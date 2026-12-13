@@ -1,0 +1,78 @@
+{
+  "lesson": "78-zero-parameter-sharding",
+  "title": "ZeRO Optimizer State Sharding",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม ZeRO ถึงแบ่งส่วน optimizer state ก่อนพารามิเตอร์?",
+      "options": [
+        "optimizer state สำคัญต่อคุณภาพโมเดลมากกว่าพารามิเตอร์",
+        "DeepSpeed บังคับให้ทำเช่นนี้ เพราะ engine ของมันไม่สามารถแบ่งพารามิเตอร์ได้จนกว่าจะผ่านหนึ่ง step",
+        "optimizer state เป็นส่วนที่ใช้หน่วยความจำมากที่สุด และถูกเข้าถึงเฉพาะระหว่าง step",
+        "พารามิเตอร์แบ่งส่วนได้ง่ายกว่า"
+      ],
+      "correct": 2,
+      "explanation": "สำหรับ Adam ใน mixed precision ค่า fp32 master บวกกับ moment สองตัว ใช้ 12P ไบต์ต่อ rank เทียบกับ 4P สำหรับ fp16 params + grads การแบ่งส่วนก้อนที่ใหญ่ที่สุดก่อนจะประหยัดหน่วยความจำได้มากที่สุดต่อหนึ่งหน่วยของความซับซ้อน"
+    },
+    {
+      "stage": "pre",
+      "question": "รูปแบบการส่งข้อมูลบนเครือข่ายต่อ step ของ ZeRO stage 1 เป็นอย่างไร?",
+      "options": [
+        "ไม่มีการส่งเพิ่มเติม; ทุก rank อัปเดตสำเนาเต็มของตัวเองโดยไม่มีการสื่อสาร",
+        "broadcast gradient จาก rank 0 หนึ่งครั้ง บวกกับ gather พารามิเตอร์ที่อัปเดตแล้วหนึ่งครั้ง",
+        "allreduce บน gradient หนึ่งครั้ง บวกกับ broadcast พารามิเตอร์ที่อัปเดตแล้วหนึ่งครั้ง",
+        "reduce_scatter บน gradient หนึ่งครั้ง บวกกับ allgather บนพารามิเตอร์ที่อัปเดตแล้วหนึ่งครั้ง"
+      ],
+      "correct": 3,
+      "explanation": "reduce_scatter ส่ง gradient เฉพาะส่วนแบ่งให้แต่ละ rank; allgather กระจายส่วนแบ่งพารามิเตอร์ที่อัปเดตแล้วกลับไปยังทุก rank รวมจำนวนไบต์เท่ากับ allreduce และหน่วยความจำถูกหารด้วย N"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมแบนด์วิดท์ต่อ step จึงเท่ากับ DDP?",
+      "options": [
+        "เป็นเรื่องบังเอิญจาก schedule แบบ ring ของ NCCL ซึ่งส่งจำนวนไบต์เท่ากันในกรณีนี้",
+        "ไม่เท่ากัน เพราะ ZeRO ส่งข้อมูลเป็นสองเท่าของ DDP เนื่องจากแบ่งทุก tensor",
+        "ZeRO ใช้การบีบอัดเพื่อลดขนาดทุกข้อความให้เท่ากับที่ DDP จะส่ง",
+        "allreduce เท่ากับ reduce_scatter บวก allgather ในแง่แบนด์วิดท์; ZeRO แบ่งออกเป็นสองครึ่ง"
+      ],
+      "correct": 3,
+      "explanation": "ring allreduce ถูกนำไปใช้เป็น reduce_scatter แล้วตามด้วย allgather ZeRO ทำสองการดำเนินการเดียวกัน แต่ allgather หมุนพารามิเตอร์ที่อัปเดตแล้ว ไม่ใช่ gradient ที่รวมแล้ว"
+    },
+    {
+      "stage": "check",
+      "question": "สำหรับโมเดล 7B ที่ใช้ Adam ใน mixed precision บน 8 rank หน่วยความจำลดลงเท่าไรเมื่อเทียบกับ DDP แบบปกติ?",
+      "options": [
+        "99%",
+        "0%",
+        "10%",
+        "ประมาณ 65% (แบบปกติ 16P เทียบกับ ZeRO-1 ที่ 4P + 12P/N = 5.5P)"
+      ],
+      "correct": 3,
+      "explanation": "แบบปกติ: 2P + 2P + 4P + 4P + 4P = 16P ZeRO-1: 2P + 2P + (4P+4P+4P)/8 = 5.5P การลดลงคือ (16-5.5)/16 = 65.6%"
+    },
+    {
+      "stage": "check",
+      "question": "ZeRO-2 เพิ่มอะไรจาก ZeRO-1?",
+      "options": [
+        "ลบ optimizer state ออกจากแต่ละ rank และคำนวณใหม่จาก gradient ในทุก step",
+        "ทิ้ง gradient ส่วนที่ไม่ใช่ shard ของตัวเองหลังจาก reduce_scatter ทำให้หน่วยความจำของ gradient ถูกคืน โดยแบนด์วิดท์ยังเท่าเดิม",
+        "ไม่มีอะไรเพิ่ม; หมายเลข stage เป็นเพียงลำดับที่ shard ถูกเขียนลงดิสก์",
+        "เปลี่ยน backend ไปใช้ NCCL ซึ่ง ZeRO-1 ใช้ไม่ได้เพราะไม่มี reduce_scatter"
+      ],
+      "correct": 1,
+      "explanation": "ZeRO-2 ตั้งค่าส่วนของ gradient ที่ไม่ใช่ shard เป็นศูนย์หลังจาก reduce_scatter มีแบนด์วิดท์เท่ากับ ZeRO-1 แต่หน่วยความจำของ gradient ต่ำกว่า"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไม ZeRO จึงต้องให้ checkpoint ของ optimizer state บันทึกว่า rank ใดเป็นเจ้าของ shard ใด?",
+      "options": [
+        "ไม่จำเป็น เพราะทุก rank บันทึกสำเนาเต็มของ optimizer state และความเป็นเจ้าของถูกระบุโดยปริยาย",
+        "เป็นเพียงการตกแต่ง; ฟิลด์เจ้าของถูกพิมพ์ลงใน training log และถูกละเลยเมื่อโหลด state",
+        "การบีบอัด เพราะ ownership map ทำให้แต่ละ shard ถูกเข้ารหัสแบบ delta เทียบกับ rank ข้างเคียงได้",
+        "หากไม่มี ownership state ที่บันทึกไว้จะอ่านไม่ได้เมื่อเริ่มใหม่; แต่ละ shard ต้องกลับไปยัง rank ที่ถูกต้อง"
+      ],
+      "correct": 3,
+      "explanation": "บทเรียนที่ 80 สร้าง sharded checkpoint manifest ขึ้นมาโดยเฉพาะ เพื่อให้การรัน ZeRO สามารถกลับมาทำงานต่อบน topology เดิมได้"
+    }
+  ]
+}

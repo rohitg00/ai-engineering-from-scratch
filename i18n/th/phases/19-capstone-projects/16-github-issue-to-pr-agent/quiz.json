@@ -1,0 +1,90 @@
+{
+  "lesson": "16-github-issue-to-pr-agent",
+  "title": "แคปสโตน 16 — เอเจนต์อัตโนมัติจาก GitHub Issue ไปสู่ PR",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "async cloud coding agent ถูกเรียกใช้งานจริงใน production อย่างไร",
+      "options": [
+        "GitHub webhook ที่ถูกยิงเมื่อมีการติด label ให้ issue หรือคอมเมนต์บน PR",
+        "การอัปโหลดไฟล์ archive ของ repo ด้วยมือไปยังเว็บคอนโซล",
+        "SSH session ที่เปิดค้างไว้ยาวนานไปยัง VM ซึ่งคอย poll repo",
+        "cron job ที่ตั้งเวลาไว้ให้ยิงไปยัง repo ทุกช่วงเวลาคงที่"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "ทำไมเอเจนต์ต้องรันด้วย GitHub App installation token อายุสั้น แทนที่จะใช้ personal access token?",
+      "options": [
+        "Personal access token ไม่สามารถเปิด PR จากภายใน sandbox worker ได้",
+        "App token ให้ credential ที่มีขอบเขตจำกัดและอายุสั้นสำหรับ worker ของแต่ละงาน",
+        "App หลีกเลี่ยง rate limit ของ GitHub ได้ทั้งหมดบน repo ที่ติดตั้งไว้",
+        "App ต้องเขียนโค้ดตั้งค่าน้อยกว่า PAT ในการยืนยันตัวตนและ clone"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "การป้องกันสองชั้นใดที่ป้องกันไม่ให้เอเจนต์เขียนทับ main?",
+      "options": [
+        "ปิดใช้ git บน worker แล้ว commit ผ่าน REST contents API",
+        "Branch protection บล็อก direct push โดยไม่ให้ app อยู่ในรายชื่อ bypass",
+        "ต้องแก้ captcha ทุกครั้งที่ push โดย dispatcher เป็นผู้แก้ก่อน commit แต่ละครั้ง",
+        "เข้ารหัส repo ก่อน clone โดย dispatcher เป็นผู้ถือกุญแจ"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมการป้องกัน .github/workflows ที่จำกัดตาม path จึงถูกบังคับใช้ที่ worker แทนที่จะเป็น permission ของ GitHub App?",
+      "options": [
+        ".github/workflows เป็น virtual path",
+        "สิทธิ์ของ App ไม่ได้จำกัดตาม path ดังนั้น worker จึงใช้ allow-list กับ path ใน diff",
+        "การจำกัดตาม path เป็นไปไม่ได้ในทุกรูปแบบสำหรับ token ที่ออกให้ App",
+        "Workflows ถูกเก็บไว้นอก repo ในการตั้งค่าขององค์กร"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "หลังจาก agent loop สิ้นสุดและก่อนเปิด PR มีการ gate อะไรเกิดขึ้นบ้าง?",
+      "options": [
+        "reviewer model เขียน diff ใหม่เพื่อแก้ style ก่อนเปิด PR",
+        "PR ถูกเปิดทันทีโดยไม่มีการตรวจสอบใดๆ และ CI จะรันบน GitHub ภายหลัง",
+        "CI ทั้งหมดรันและคำนวณ coverage; การถดถอยจะได้ label needs-review",
+        "repo ถูก force-push ไปยัง main เมื่อการรัน unit test ในเครื่องผ่านทั้งหมด"
+      ],
+      "correct": 2,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "dispatcher บังคับใช้ budget knob ใดบ้างต่อ repo ต่อวัน?",
+      "options": [
+        "จำนวน turn สูงสุดต่อ agent loop ที่ dispatcher กำหนดในค่า config",
+        "เพดานค่าใช้จ่ายเป็นดอลลาร์ต่อ PR บวกจำนวน PR สูงสุดต่อ repo ต่อวัน",
+        "ไม่จำกัด PR และค่าใช้จ่าย มีเพียงขีดจำกัดของ rate limit ของ GitHub",
+        "มีเพียงเพดานเวลาจริงต่อหนึ่งงาน ที่ dispatcher กำหนดใน config"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "PR body ที่เอเจนต์โพสต์ประกอบด้วยอะไรบ้าง?",
+      "options": [
+        "diff เพราะผู้ตรวจอ่านเหตุผลจาก ticket",
+        "เหตุผล, สรุป diff, URL ของ trace, ค่าใช้จ่าย และจำนวน turn",
+        "ไม่มีอะไร; PR มี body ว่างและมี bot label แทน",
+        "เพียง changelog ที่สร้างอัตโนมัติ คัดลอกมาจาก commit message"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

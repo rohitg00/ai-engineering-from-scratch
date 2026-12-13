@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ปัญหาที่ virtual environment แก้คืออะไร",
+      "options": [
+        "ระบบจะอัปเดตทุกแพ็กเกจที่ติดตั้งไว้เป็นเวอร์ชันล่าสุด",
+        "ระบบจะแยกแพ็กเกจของแต่ละโปรเจกต์ออกจากกัน เพื่อไม่ให้เวอร์ชันชนกัน",
+        "ระบบจะให้อินเทอร์เฟซกราฟิกสำหรับจัดการสคริปต์ Python",
+        "ระบบจะทำให้ Python เร็วขึ้นด้วยการปรับแต่ง interpreter"
+      ],
+      "correct": 1,
+      "explanation": "Virtual environment ให้แต่ละโปรเจกต์มีชุดแพ็กเกจที่แยกเป็นของตัวเอง ถ้าไม่มี การติดตั้ง PyTorch 2.4 สำหรับโปรเจกต์หนึ่ง จะไปทับ PyTorch 2.1 ที่อีกโปรเจกต์ต้องใช้"
+    },
+    {
+      "stage": "pre",
+      "question": "lockfile ในบริบทการจัดการ dependency ของ Python คืออะไร",
+      "options": [
+        "ไฟล์ที่เข้ารหัสรายการ dependency ของโปรเจกต์",
+        "ไฟล์ที่ปักหมุดทุกแพ็กเกจให้เป็นเวอร์ชันที่แน่นอน",
+        "ไฟล์ที่ไม่ให้ผู้ใช้คนอื่นแก้ไขโค้ดของคุณ",
+        "ไฟล์ที่ล็อกเวอร์ชันของ Python interpreter"
+      ],
+      "correct": 1,
+      "explanation": "Lockfile บันทึกเวอร์ชันที่แน่นอนของทุกแพ็กเกจ (รวมถึง transitive dependency) ทำให้ใครก็ตามที่ติดตั้งจากไฟล์นี้ได้แพ็กเกจชุดเดียวกันทุกประการ จึงช่วยให้ผลลัพธ์ทำซ้ำได้"
+    },
+    {
+      "stage": "post",
+      "question": "คุณจะตรวจสอบได้อย่างไรว่าคำสั่ง pip และ python ของคุณกำลังใช้ virtual environment ไม่ใช่ Python ของระบบ",
+      "options": [
+        "รัน 'python --check-env' แล้วอ่านชื่อ env ที่รายงาน",
+        "รัน 'pip --version' แล้วตรวจว่าเวอร์ชันใหม่หรือไม่",
+        "รัน 'which python' แล้วตรวจว่าชี้ไปยัง .venv/bin",
+        "ตรวจว่าสีพื้นหลังของเทอร์มินัลเปลี่ยนไปหรือไม่"
+      ],
+      "correct": 2,
+      "explanation": "'which python' (หรือ 'where python' บน Windows) จะแสดง path เต็มของ interpreter ถ้าชี้ไปที่ .venv/bin/python แสดงว่าคุณอยู่ใน virtual environment"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมการผสมใช้ pip และ conda ใน environment เดียวกันจึงเป็นปัญหา",
+      "options": [
+        "แพ็กเกจที่ pip ติดตั้งถูก compile สำหรับ Python คนละตัวกับของ conda",
+        "pip ข้าม solver ของ conda ทำให้ conda ไม่รู้ว่าติดตั้งอะไรไปแล้วบ้าง",
+        "ทำให้พื้นที่ดิสก์เพิ่มเป็นสองเท่า เพราะเครื่องมือแต่ละตัวเก็บสำเนาของตัวเอง",
+        "conda ไม่ยอมติดตั้งแพ็กเกจที่ pip ติดตั้งไปแล้ว"
+      ],
+      "correct": 1,
+      "explanation": "Conda มี dependency solver ของตัวเอง เมื่อ pip ติดตั้งแพ็กเกจโดยข้าม solver นี้ conda จะไม่รู้สถานะจริงของ environment อีกต่อไป ผลคือเกิด dependency conflict ที่แก้ยากมาก"
+    },
+    {
+      "stage": "post",
+      "question": "โค้ด PyTorch ของคุณรายงานว่า 'CUDA not available' ทั้งที่มี GPU ของ NVIDIA สาเหตุที่น่าจะเป็นไปได้มากที่สุดคืออะไร",
+      "options": [
+        "PyTorch build สำหรับ CUDA ไม่ตรงกับ GPU driver ของคุณ",
+        "GPU รุ่นของคุณเก่าเกินไปจนไม่รองรับ CUDA เลย",
+        "คุณลืม import โมดูล torch.cuda ก่อน",
+        "Virtual environment มองไม่เห็นฮาร์ดแวร์ GPU โดยการออกแบบ"
+      ],
+      "correct": 0,
+      "explanation": "PyTorch มาพร้อม CUDA binding ที่ compile สำหรับเวอร์ชัน CUDA เฉพาะ ถ้าเวอร์ชัน CUDA ของ PyTorch สูงกว่าเวอร์ชันที่ driver ของคุณรองรับ CUDA จะใช้งานไม่ได้ ตรวจสอบได้ด้วย nvidia-smi และ torch.version.cuda"
+    }
+  ]
+}

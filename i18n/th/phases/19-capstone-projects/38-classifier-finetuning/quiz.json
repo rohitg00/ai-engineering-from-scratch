@@ -1,0 +1,78 @@
+{
+  "lesson": "phase-19/38-classifier-finetuning",
+  "title": "การจำแนกประเภทด้วยการสลับ Head",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ก่อนอ่าน: โมเดลภาษาที่ pretrained แล้วมีส่วน body ขนาด 5M พารามิเตอร์ และ output head ที่ฉายผลไปยัง vocabulary ขนาด 30K คุณต้องการ classifier แบบ 2 คลาส การเริ่มต้นแบบใดที่มีเหตุผลรองรับมากที่สุด",
+      "options": [
+        "Freeze head แล้วเทรนเฉพาะ body",
+        "ทิ้ง body แล้วเทรน transformer ใหม่ตั้งแต่ต้นด้วยชุดข้อมูลที่มี label 800 ตัวอย่าง",
+        "คงค่า head เดิมไว้ แล้ว mask output logits ทั้งหมดยกเว้นสองตัว",
+        "แทนที่เฉพาะ head ด้วย linear layer แบบ 2 คลาส แล้วค่อยตัดสินใจทีหลังว่าจะเทรน body หรือไม่"
+      ],
+      "correct": 3,
+      "explanation": "body เป็นส่วนที่มีต้นทุนสูง และเก็บโครงสร้างที่มีประโยชน์จากการ pretrain ไว้ ให้สลับ head ก่อน ส่วนการตัดสินใจว่าจะ freeze body หรือไม่เป็นอีกเรื่องหนึ่ง ซึ่งขึ้นอยู่กับขนาดข้อมูลและการเปลี่ยนแปลงของโดเมน"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดบทเรียนนี้จึงใช้ mean pooling แบบถ่วงน้ำหนักด้วย attention mask แทนการหาค่าเฉลี่ยธรรมดาบนแกน sequence",
+      "options": [
+        "การหาค่าเฉลี่ยธรรมดาจะละเลยแกน batch และเฉลี่ยข้ามตัวอย่างทั้งหมด",
+        "Mean pool ต้องมีการ mask ตามธรรมเนียม แม้จะไม่มีตำแหน่ง pad ก็ตาม",
+        "การหาค่าเฉลี่ยธรรมดาไม่นิยามทางคณิตศาสตร์สำหรับ output ของ transformer ที่มี attention",
+        "ตำแหน่ง padding เพิ่ม hidden state ที่ไม่เกี่ยวข้องเข้ามา ซึ่งทำให้ vector ที่ pool แล้วเจือจาง"
+      ],
+      "correct": 3,
+      "explanation": "Token ที่เป็น padding ไม่มีสัญญาณใด ๆ แต่ body ยังคงสร้าง hidden state ให้กับตำแหน่งเหล่านั้น หากไม่ทำ masking ตำแหน่งที่เป็น padding จะทำให้ representation ที่ pool แล้วเสียหาย โดยเฉพาะกับลำดับสั้นใน batch ที่ pad ให้ยาวเท่ากับตัวอย่างที่ยาวที่สุด"
+    },
+    {
+      "stage": "check",
+      "question": "ใน `train_classifier` optimizer ถูกสร้างด้วย `[p for p in model.parameters() if p.requires_grad]` รูปแบบโค้ดนี้บังคับใช้อะไร",
+      "options": [
+        "มันจะ optimize เฉพาะส่วนย่อยที่เทรนได้ ทำให้ head-only และ full-FT ใช้เส้นทางเดียวกัน",
+        "มันบอก PyTorch ให้คำนวณ autograd ผ่านพารามิเตอร์ที่ถูก freeze อยู่ดี เพื่อใช้ทำ logging",
+        "มันจะเพิกเฉย head อย่างเงียบ ๆ เมื่อ body ถูก freeze เพื่อประหยัดหน่วยความจำของ optimizer",
+        "Adam constructor บังคับให้ต้องใช้ แล้วปฏิเสธพารามิเตอร์ที่ถูก freeze ทั้งหมดทันที"
+      ],
+      "correct": 0,
+      "explanation": "Optimizer จะอัปเดตเฉพาะพารามิเตอร์ใน param list ของมันเท่านั้น การกรองด้วย `requires_grad` ทำให้ฟังก์ชันการเทรนเดียวกันใช้ได้กับทั้งสองรูปแบบ โดยตัวสลับคือการเรียก freeze ไม่ใช่ตัว loop"
+    },
+    {
+      "stage": "check",
+      "question": "Precision บนคลาส spam เท่ากับ 0.9 และ recall เท่ากับ 0.6 F1 เท่ากับเท่าไร",
+      "options": [
+        "0.30",
+        "0.50",
+        "0.75",
+        "0.72"
+      ],
+      "correct": 3,
+      "explanation": "F1 คือ harmonic mean ของ precision และ recall: 2 * 0.9 * 0.6 / (0.9 + 0.6) = 1.08 / 1.5 = 0.72"
+    },
+    {
+      "stage": "post",
+      "question": "คุณเทรนโมเดลใหม่ด้วย full fine-tuning โดยใช้ learning rate เท่ากับตอน head-only F1 ตกจาก 0.90 เหลือ 0.55 สาเหตุที่น่าจะเป็นไปได้มากที่สุดคืออะไร",
+      "options": [
+        "PyTorch ปิด gradient ระหว่าง full fine-tuning โดยไม่แจ้ง",
+        "พารามิเตอร์ของ body ต้องการ learning rate ที่น้อยกว่า head",
+        "Cross-entropy loss ไม่ได้นิยามสำหรับปัญหาสองคลาส",
+        "Adam ไม่เข้ากันกับ objective แบบ classification"
+      ],
+      "correct": 1,
+      "explanation": "body ที่ pretrained มักต้องการ learning rate ที่น้อยกว่า head ที่สร้างใหม่ รูปแบบที่นิยมคือแบ่งเป็นสอง parameter group คือ head ใช้ LR สูง และ body ใช้ LR ที่น้อยกว่า การใช้ LR เดียวกันทั้งสองส่วนจะทำลายสัญญาณจากการ pretrain"
+    },
+    {
+      "stage": "post",
+      "question": "ทีมของคุณต้องการ deploy classifier และถามว่าจะบันทึกอย่างไรว่า production checkpoint ถูกสร้างจากรูปแบบการเทรนแบบใด artifact ใดตอบคำถามนี้ได้อย่างทำซ้ำได้",
+      "options": [
+        "ค่า loss สุดท้าย เพราะ loss ของ head-only จะสูงกว่า full-FT เสมอ",
+        "จำนวน `trainable` ใน `TrainReport` ซึ่งแตกต่างกันเป็นอันดับขนาดระหว่างสองรูปแบบ",
+        "Confusion matrix ซึ่งระบุรูปแบบการเทรนได้โดยเฉพาะ",
+        "ชุดค่า precision-recall-F1"
+      ],
+      "correct": 1,
+      "explanation": "`trainable` บันทึกจำนวนพารามิเตอร์ที่ได้รับ gradient ระหว่างการเทรน head-only มีจำนวนระดับ `hidden * num_classes` ส่วน full FT จะเป็นทั้งโมเดล ตัวเลขนี้คือ audit trail"
+    }
+  ]
+}

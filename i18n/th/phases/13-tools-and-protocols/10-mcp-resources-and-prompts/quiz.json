@@ -1,0 +1,78 @@
+{
+  "lesson": "10-mcp-resources-and-prompts",
+  "title": "MCP Resources และ Prompts",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "โฮสต์ต้องการดึงบันทึกสถาปัตยกรรมที่คงที่ด้วย URI ควรใช้ MCP primitive ตัวใดจึงเหมาะที่สุด",
+      "options": [
+        "Resource",
+        "Cancellation notification",
+        "Protocol session",
+        "Destructive tool"
+      ],
+      "correct": 0,
+      "explanation": "Resource เปิดเผยเนื้อหาที่อ่านได้ผ่าน URI ส่วน tool ใช้ทำการดำเนินการ ส่วน session และ cancellation ไม่ได้จำลองเนื้อหาที่อ่านได้"
+    },
+    {
+      "stage": "check",
+      "question": "เซิร์ฟเวอร์ควรคืนค่าอะไรเมื่อ resources/read ได้รับ resource URI ที่ไม่รู้จัก ตามสเปก 2026-07-28",
+      "options": [
+        "Notification resources/list_changed",
+        "JSON-RPC error -32601",
+        "Array contents ที่ว่างแต่สำเร็จ",
+        "JSON-RPC error -32602"
+      ],
+      "correct": 3,
+      "explanation": "สเปก Resources ปัจจุบันใช้ invalid parameters รหัส -32602 สำหรับ resource URI ที่ไม่ถูกต้องหรือไม่รู้จัก การคืนค่าสำเร็จว่างจะซ่อนความผิดพลาดของผู้เรียก"
+    },
+    {
+      "stage": "check",
+      "question": "นโยบาย cache แบบใดปลอดภัยที่สุดสำหรับบันทึกของผู้ใช้ที่ส่งกลับจาก resources/read",
+      "options": [
+        "Public เพราะ URI คงที่",
+        "Shared ข้ามผู้ใช้ เมื่อ MIME type ตรงกัน",
+        "Private พร้อม TTL ที่มีขอบเขต",
+        "Public พร้อม TTL ไม่จำกัด"
+      ],
+      "correct": 2,
+      "explanation": "ผลลัพธ์ที่เป็นของผู้ใช้ไม่ควรข้ามขอบเขตของตัวตน การ cache แบบ private ที่มี TTL จำกัดช่วยลดการอ่านซ้ำ พร้อมทั้งคงบริบทการอนุญาตไว้"
+    },
+    {
+      "stage": "check",
+      "question": "อะไรใช้ระบุ notification ทุกรายการในสตรีมการตอบกลับของ subscriptions/listen",
+      "options": [
+        "ID ของคำขอ listen ใน subscription metadata",
+        "MIME type ของ resource ใน subscription metadata",
+        "Protocol session ที่เพิ่งสร้างใน metadata",
+        "Process ID ของเซิร์ฟเวอร์ใน subscription metadata"
+      ],
+      "correct": 0,
+      "explanation": "JSON-RPC ID ของ subscriptions/listen กลายเป็น io.modelcontextprotocol/subscriptionId และถูกใส่ซ้ำในการตอบรับและทุกเหตุการณ์หลังจากนั้น"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใด resources/list และ prompts/list ต้องให้ผลลัพธ์แน่นอนสำหรับ input ของคำขอเดิม",
+      "options": [
+        "เพื่ออนุญาตให้เข้าถึงทุกรายการที่ส่งกลับแบบสาธารณะ",
+        "เพื่อไม่ต้องตรวจสอบ pagination cursor",
+        "เพื่อให้ cache, snapshot และอินเทอร์เฟซของโฮสต์คงที่",
+        "เพื่อให้การเป็นสมาชิกของรายการขึ้นกับการอ่านก่อนหน้า"
+      ],
+      "correct": 2,
+      "explanation": "สมาชิกและลำดับที่คงที่ช่วยป้องกัน cache miss ที่ไม่จำเป็นและอินเทอร์เฟซที่เปลี่ยนไปมา อย่างไรก็ตาม การอนุญาตยังมีผลต่อการมองเห็นรายการได้ เพราะ credential เป็น input ที่ระบุชัดเจนของคำขอ"
+    },
+    {
+      "stage": "post",
+      "question": "เซิร์ฟเวอร์ MCP ปัจจุบันต้องเปิดเผยอะไรไว้ แม้ client อาจเรียก resources/list โดยตรง",
+      "options": [
+        "เมธod resources/subscribe สำหรับทุก URI",
+        "เมธod initialize ที่สร้าง protocol session",
+        "สตรีมเหตุการณ์ HTTP GET แบบเดี่ยว",
+        "server/discover พร้อมรีวิชันที่รองรับและ capabilities"
+      ],
+      "correct": 3,
+      "explanation": "เซิร์ฟเวอร์ต้อง implement server/discover เพื่อให้ client ได้ snapshot ของ capability และเวอร์ชันหนึ่งชุด ส่วนการเรียกเมธอดนี้เป็นทางเลือกของ client ซึ่งอาจเรียกเมธอดอื่นแล้วจัดการ structured version error เองได้"
+    }
+  ]
+}

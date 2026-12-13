@@ -1,0 +1,90 @@
+{
+  "lesson": "06-devops-troubleshooting-agent",
+  "title": "แคปสโตน 06 — เอเจนต์แก้ปัญหา DevOps สำหรับ Kubernetes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ค่าเริ่มต้นของสิทธิ์ (permission posture) สำหรับ RBAC ของเอเจนต์แก้ปัญหาคืออะไร",
+      "options": [
+        "Cluster-admin เพื่อให้มันแก้ตัวเองได้โดยไม่ต้องรอคนอนุมัติ",
+        "อ่านได้อย่างเดียว (read-only) โดยคำสั่งที่ทำลายข้อมูลอยู่หลังเซิร์ฟเวอร์แยกและต้องได้รับการอนุมัติ",
+        "เท่ากับ kubeconfig role ของวิศวกร on-call เอง",
+        "Namespace-admin เฉพาะใน namespace ที่ได้รับผลกระทบ เพื่อแก้ไขได้เร็ว"
+      ],
+      "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "pre",
+      "question": "กราฟความรู้ (knowledge graph) ที่เอเจนต์เดินผ่านระหว่างการวิเคราะห์หาสาเหตุหลัก (root cause analysis) คืออะไร",
+      "options": [
+        "โหนดคือ K8s object และ telemetry โดยเอจเป็นความเป็นเจ้าของและการจัดตารางงาน (scheduling)",
+        "ชื่อ metric ของ Prometheus จัดกลุ่มตามทีมเจ้าของและระดับของ service",
+        "รายการ pod ที่เพิ่ง restart เรียงตามจำนวนครั้งที่ restart",
+        "กราฟของ commit และ PR review บน GitHub ที่เกี่ยวข้องกับแต่ละ workload"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "สมมติฐานสาเหตุหลัก (root-cause hypotheses) ถูกจัดอันดับสำหรับบรีฟใน Slack อย่างไร",
+      "options": [
+        "เรียงตามชื่อ alert แบบตัวอักษร แล้วตามภูมิภาคของ cluster และ namespace",
+        "เรียงตามค่า log-probability ดิบของโมเดลสำหรับแต่ละสมมติฐานเมื่อดูข้อความนั้นเพียงอย่างเดียว",
+        "เรียงตามลำดับที่สร้างขึ้น โดยสมมติฐานแรกอยู่บนสุด",
+        "เรียงตามคะแนนหลักฐาน (evidence score) จากความใหม่ ความเฉพาะเจาะจง และความยาวของเส้นทาง"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม audit log จึงบันทึกคำสั่งที่เอเจนต์พิจารณาไว้ด้วย ไม่ใช่เฉพาะคำสั่งที่ถูกรันจริง",
+      "options": [
+        "ArgoCD รับเฉพาะคำสั่งที่ถูกบันทึกว่าเคยถูกพิจารณาเท่านั้น",
+        "การป้องกัน replay attack ต้องให้ลิสต์ทั้งสองถูกเซ็นชื่อ",
+        "Slack API ต้องใช้ลิสต์ทั้งสองเพื่อส่งข้อความ",
+        "ผู้ตรวจสอบสามารถจับ near-miss ของคำสั่งที่ทำลายข้อมูลได้"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "check",
+      "question": "กลไกใดป้องกันไม่ให้เอเจนต์ rollback เองเมื่อการ deploy มีปัญหา",
+      "options": [
+        "เครื่องมือที่ทำลายข้อมูลต้องใช้ approval token จากการ์ดใน Slack",
+        "PagerDuty หยุดการ deploy โดยอัตโนมัติเมื่อมี alert เกิดขึ้น",
+        "Branch protection rules บน main branch ของ GitOps repo",
+        "LLM judge ตัวที่สองโหวตว่าควรรัน rollback หรือไม่"
+      ],
+      "correct": 0,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "เกณฑ์ time-to-hypothesis ที่ p50 ซึ่ง rubric ใช้วัดคืออะไร",
+      "options": [
+        "ต่ำกว่า 1 ชั่วโมง",
+        "ต่ำกว่า 30 วินาที",
+        "ต่ำกว่า 8 ชั่วโมง ภายในสิ้นสุดกะ on-call ถัดไป",
+        "ต่ำกว่า 5 นาทีนับจากเกิด alert จนถึงบรีฟใน Slack"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "ชุด synthetic incident ที่ใช้วัดความแม่นยำของ RCA มีขนาดเท่าไร",
+      "options": [
+        "5 สถานการณ์",
+        "20 สถานการณ์ เช่น OOMKill, DNS flap, HPA thrash, PVC fill",
+        "1 เหตุการณ์สาธิตที่เขียนสคริปต์ไว้ เล่นซ้ำด้วย seed ต่างกัน",
+        "alert จริงจาก production ที่สุ่มมา 100 รายการจากไตรมาสที่ผ่านมา"
+      ],
+      "correct": 1,
+      "explanation": ""
+    }
+  ]
+}

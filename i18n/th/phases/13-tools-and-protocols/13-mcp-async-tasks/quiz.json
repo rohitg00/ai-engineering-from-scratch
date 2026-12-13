@@ -1,0 +1,78 @@
+{
+  "lesson": "13-mcp-async-tasks",
+  "title": "ส่วนขยาย MCP Tasks: งานที่คงทนบนแกนแบบ stateless",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เซิร์ฟเวอร์ MCP แบบ stateless จะรองรับงานที่ใช้เวลาสิบนาทีได้อย่างไร",
+      "options": [
+        "ให้การเชื่อมต่อ Mcp-Session-Id เปิดค้างไว้จนกว่างานจะจบ",
+        "เก็บความคืบหน้าไว้เฉพาะในสถานะ initialize ที่ฝั่ง client",
+        "กำหนดให้ทุก client ใช้ sticky load balancing ไปยังโหนดเดียว",
+        "คืนค่า task handle ที่คงทน ซึ่งอิงกับ storage ของแอปพลิเคชัน"
+      ],
+      "correct": 3,
+      "explanation": "Stateless หมายถึงโมเดลคำขอของโปรโตคอลเท่านั้น สถานะของแอปพลิเคชันที่คงทนจะแสดงผ่าน task id ที่ระบุชัดเจนและ shared storage"
+    },
+    {
+      "stage": "check",
+      "question": "เซิร์ฟเวอร์จะคืนค่า resultType เป็น task จาก tools/call เมื่อใด",
+      "options": [
+        "หลังจากที่คำขอประกาศการรองรับส่วนขยาย และ task นั้นอ่านได้อย่างคงทนแล้ว",
+        "เมื่อใดก็ตามที่เซสชันก่อนหน้าประกาศการรองรับ Tasks แม้คำขอนี้จะไม่ได้ประกาศก็ตาม",
+        "ก่อนการจัดเก็บ เพื่อให้ client เริ่ม polling ได้ทันทีแบบมองโลกในแง่ดี",
+        "เฉพาะเมื่อ params._meta.task.required เป็น true และเซิร์ฟเวอร์มีกำลังรองรับเท่านั้น"
+      ],
+      "correct": 0,
+      "explanation": "การสร้าง task ถูกกำหนดโดยเซิร์ฟเวอร์ แต่การรองรับ capability ของคำขอปัจจุบัน และการสร้างที่คงทนก่อนการคืนค่า เป็นข้อบังคับ หากไม่รองรับ จะคืน -32021 พร้อม data.requiredCapabilities"
+    },
+    {
+      "stage": "check",
+      "question": "การตอบกลับ tasks/get มี resultType เป็น complete และ status เป็น working หมายความว่าอย่างไร",
+      "options": [
+        "การตอบกลับละเมิดส่วนขยาย และควรถูกปฏิเสธ",
+        "งานเบื้องหลังเสร็จแล้ว และแนบผลลัพธ์ไว้แล้ว",
+        "Task ถูกยกเลิกโดย client ก่อนที่จะเริ่มทำงาน",
+        "การเรียก RPC แบบ polling เสร็จสมบูรณ์ แต่งานเบื้องหลังยังทำงานอยู่"
+      ],
+      "correct": 3,
+      "explanation": "resultType อธิบายการเรียก RPC tasks/get ส่วนสถานะของ task อธิบายงานเบื้องหลังที่คงทนแยกต่างหาก เมื่อ status เป็น completed ผลลัพธ์ CallToolResult ที่ซ้อนอยู่จะมี resultType เป็น complete และมี serverInfo metadata ของตัวเอง"
+    },
+    {
+      "stage": "check",
+      "question": "Client ตอบสนองต่อ input_required อย่างไรเมื่อมี task อยู่แล้ว",
+      "options": [
+        "เรียก tasks/result พร้อมฟิลด์ answer สำหรับ input ที่ค้างอยู่",
+        "เปิดเซสชัน initialize ใหม่ แล้วส่งคำขอ task ซ้ำ",
+        "ลองส่ง tools/call เดิมอีกครั้งด้วย id เดิมและคำตอบ",
+        "ส่ง tasks/update พร้อม inputResponses สำหรับ task key ที่ค้างอยู่"
+      ],
+      "correct": 3,
+      "explanation": "input ของ task ที่เกิดหลังจากสร้าง task แล้วจะปรากฏผ่าน tasks/get และได้รับการตอบกลับผ่าน tasks/update ไม่ใช่โดยการลองเรียกคำสั่งเดิมซ้ำ"
+    },
+    {
+      "stage": "post",
+      "question": "การตอบกลับ tasks/cancel ที่สำเร็จรับประกันอะไร",
+      "options": [
+        "เซิร์ฟเวอร์รับทราบเจตนาในการยกเลิกแล้ว",
+        "ผลลัพธ์ถูกลบไปแล้ว",
+        "สถานะสุดท้ายของ task จะเป็น cancelled แน่นอน",
+        "Worker หยุดทำงานไปแล้ว"
+      ],
+      "correct": 0,
+      "explanation": "การยกเลิกเป็นแบบ cooperative และสอดคล้องกันในที่สุด งานอาจทำเสร็จหรืออาจเพิกเฉยต่อการยกเลิกหลังจากที่เซิร์ฟเวอร์รับทราบแล้วก็ได้"
+    },
+    {
+      "stage": "post",
+      "question": "ชุดเมธอดใดตรงกับส่วนขยาย Tasks ทางการปัจจุบัน",
+      "options": [
+        "tools/task, notifications/task_result และ roots/list",
+        "tasks/get, tasks/update และ tasks/cancel",
+        "tasks/create, tasks/subscribe และ tasks/delete",
+        "tasks/status, tasks/result และ tasks/list"
+      ],
+      "correct": 1,
+      "explanation": "ส่วนขยายใช้ tasks/get, tasks/update และ tasks/cancel โดยแต่ละคำขอ HTTP ตั้งค่า Mcp-Name เป็น params.taskId ส่วน status, result และ list รุ่นเก่ามีไว้สำหรับการย้ายระบบเท่านั้น"
+    }
+  ]
+}

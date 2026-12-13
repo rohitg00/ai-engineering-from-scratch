@@ -1,0 +1,90 @@
+{
+  "lesson": "11-planning-htn-and-evolutionary",
+  "title": "การวางแผนด้วย HTN และ Evolutionary Search",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "HTN เพิ่มอะไรให้กับแผนแบบ LLM ที่ไม่มีโครงสร้าง?",
+      "options": [
+        "embeddings ที่ดีขึ้นสำหรับการค้นหาคำอธิบายงานย่อยที่คล้ายกันได้อย่างรวดเร็ว",
+        "การอนุมานที่ถูกลงเพราะโมเดลวางแผนด้วย token ที่น้อยกว่ามาก",
+        "ความถูกต้องที่พิสูจน์ได้จากเงื่อนไขเบื้องต้นและผลของ operator ที่บังคับใช้",
+        "prompt ที่สั้นลงเพราะแผนถูกเก็บไว้นอก context"
+      ],
+      "correct": 2,
+      "explanation": "operator เชิงสัญลักษณ์ของ HTN ที่มีเงื่อนไขเบื้องต้นและผลลัพธ์ รับประกัน soundness ได้โดยการออกแบบ"
+    },
+    {
+      "stage": "pre",
+      "question": "AlphaEvolve ถูกสร้างมาสำหรับปัญหาประเภทใด?",
+      "options": [
+        "หน่วยความจำการสนทนาหลายรอบสำหรับผู้ช่วยผู้บริโภคที่ทำงานต่อเนื่องยาวนาน",
+        "การสร้างข้อความอิสระ เช่น เรียงความและข้อความการตลาด",
+        "การจัดอันดับ vector search สำหรับการค้นคืนขนาดใหญ่บนเอกสารจำนวนมาก",
+        "ปัญหาที่มี fitness function ที่ตรวจสอบได้ด้วยเครื่องและเป็น deterministic"
+      ],
+      "correct": 3,
+      "explanation": "Evolutionary search ต้องการ evaluator ที่เป็น deterministic AlphaEvolve มุ่งไปยังโดเมนที่มีสิ่งนี้อยู่"
+    },
+    {
+      "stage": "check",
+      "question": "ChatHTN รักษา soundness ของแผนไว้อย่างไรขณะใช้ LLM?",
+      "options": [
+        "ใช้ vector database ค้นหาแผนเก่าที่คล้ายกันและเล่นซ้ำโดยไม่เปลี่ยนแปลง",
+        "คำแนะนำจาก LLM เข้าสู่ระบบเฉพาะในฐานะ candidate decomposition ที่ถูกตรวจสอบกับ schema ของ operator",
+        "ไม่รักษา soundness; แผนของ LLM แต่ละแผนถูกยอมรับแบบ best-effort โดยค่าเริ่มต้น",
+        "fine-tune LLM บน HTN trace จำนวนมากจนการ decompose ของมันเป็นไปตาม operator"
+      ],
+      "correct": 1,
+      "explanation": "LLM ขยาย method library ได้ แต่ไม่สามารถข้ามเงื่อนไขเบื้องต้นและผลของ operator ได้"
+    },
+    {
+      "stage": "check",
+      "question": "ผลลัพธ์ของ AlphaEvolve ใดที่บทเรียนอ้างถึง?",
+      "options": [
+        "ครั้งแรกที่ชนะ Strassen ในการคูณเมทริกซ์เชิงซ้อนขนาด 4x4 ในรอบ 56 ปี",
+        "ครั้งแรกของการพิสูจน์ P=NP",
+        "เอาชนะ GPT-4 บน HumanEval",
+        "การเร่งการอนุมาน 10 เท่าบน Gemini จาก attention kernel ที่เขียนใหม่"
+      ],
+      "correct": 0,
+      "explanation": "AlphaEvolve พบว่าการคูณเมทริกซ์เชิงซ้อนขนาด 4x4 ใช้การคูณสเกลาร์เพียง 48 ครั้ง ซึ่งเป็นการปรับปรุง Strassen ครั้งแรกในรอบ 56 ปี"
+    },
+    {
+      "stage": "check",
+      "question": "องค์ประกอบใดของ HTN เป็น action พื้นฐานที่รันได้โดยตรงพร้อมเงื่อนไขเบื้องต้นและผลลัพธ์?",
+      "options": [
+        "State",
+        "Task",
+        "Method",
+        "Operator"
+      ],
+      "correct": 3,
+      "explanation": "Operator คือ primitive; method ใช้แยกย่อย task ที่ซับซ้อน; state คือเซตของ fact"
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนเตือนอะไรเกี่ยวกับ AlphaEvolve เมื่อไม่มี evaluator จริง?",
+      "options": [
+        "ละเมิดใบอนุญาต Apache 2.0",
+        "ช้า เพราะทุก candidate program ต้องเรียกโมเดลเต็มรูปแบบเพื่อกลายพันธุ์มัน",
+        "รันบน GPU ไม่ได้ ดังนั้นทุก candidate ต้องประเมินบนเครื่อง CPU",
+        "ความเห็นของ LLM ไม่ใช่ fitness function; evaluator ต้องเป็น deterministic และรวดเร็ว"
+      ],
+      "correct": 3,
+      "explanation": "หากไม่มี evaluator ที่เป็น deterministic การค้นหาจะไม่มีสัญญาณให้ลู่เข้าหาคำตอบ"
+    },
+    {
+      "stage": "post",
+      "question": "ควรเลือกใช้ ReAct หรือ ReWOO เมื่อใดแทน HTN หรือ AlphaEvolve?",
+      "options": [
+        "ไม่เลย; HTN ดีกว่าอย่างแท้จริง จึงควรแทนที่ ReAct ในทุกงานของ agent",
+        "เมื่อไม่จำเป็นต้องมี soundness เชิงรูปนัยและ fitness ที่ตรวจสอบได้; งาน agent ส่วนใหญ่เหมาะกับแนวทางนี้",
+        "เมื่อมีคลัสเตอร์ GPU ให้รัน planner call จำนวนมากขนานกัน",
+        "เมื่อ latency แบบ end-to-end ต้องต่ำกว่า 100 ms และไม่มีการเรียก tool"
+      ],
+      "correct": 1,
+      "explanation": "บทเรียนเตือนอย่างชัดเจนเกี่ยวกับการออกแบบเกินจำเป็น: งานส่วนใหญ่ไม่ต้องการการวางแผนเชิงรูปนัยหรือ evolutionary search"
+    }
+  ]
+}

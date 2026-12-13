@@ -1,0 +1,90 @@
+{
+  "lesson": "23-otel-genai-conventions",
+  "title": "OpenTelemetry GenAI Semantic Conventions",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Span name ใดที่แทนการรันของ agent ใน GenAI conventions?",
+      "options": [
+        "invoke_agent (อาจต่อท้ายด้วย gen_ai.agent.name)",
+        "agent.start",
+        "agent_loop",
+        "run_chain"
+      ],
+      "correct": 0,
+      "explanation": "invoke_agent คือชื่อมาตรฐาน และ attribute ชื่อ agent จะปรากฏใน span name เมื่อมีการตั้งค่า"
+    },
+    {
+      "stage": "pre",
+      "question": "GenAI SIG กำหนด span ไว้สามประเภทใดบ้าง?",
+      "options": [
+        "Frontend, backend, db",
+        "Read, write, exec",
+        "Latency, error, throughput",
+        "Model/client, agent, tool"
+      ],
+      "correct": 3,
+      "explanation": "Model/client (การเรียก LLM), agent (create/invoke), tool (ต่อการเรียกแต่ละครั้ง) คือประเภทที่กำหนดไว้"
+    },
+    {
+      "stage": "check",
+      "question": "span ของ invoke_agent ใช้ kind CLIENT หรือ INTERNAL เมื่อใด?",
+      "options": [
+        "CLIENT สำหรับคำขอ HTTPS และ INTERNAL สำหรับการส่งข้อมูลรูปแบบอื่นทั้งหมด รวมถึงการเรียก gRPC และ stdio pipe",
+        "CLIENT สำหรับบริการ agent ระยะไกล เช่น Bedrock Agents และ INTERNAL สำหรับเฟรมเวิร์กที่ทำงานในโปรเซสเดียวกัน เช่น CrewAI",
+        "ใช้ CLIENT เสมอ เพราะทุกการเรียกถือเป็นการเรียกข้ามขอบเขตของบริการ",
+        "INTERNAL เพราะ span ถูกสร้างภายในโปรเซสของผู้เรียกเอง จึงอยู่ในโปรเซสนั้นเท่านั้น"
+      ],
+      "correct": 1,
+      "explanation": "การเรียก agent ระยะไกลใช้ CLIENT ส่วนการรัน agent ในโปรเซสเดียวกันใช้ INTERNAL"
+    },
+    {
+      "stage": "check",
+      "question": "กฎเริ่มต้นสำหรับการบันทึกเนื้อหา (inputs และ outputs) คืออะไร?",
+      "options": [
+        "บันทึกทุกอย่างเป็นค่าเริ่มต้น และให้ปิดผ่าน config flag",
+        "Instrumentation ไม่ควรบันทึกเป็นค่าเริ่มต้น การบันทึกต้องเปิดใช้งานเอง (opt-in)",
+        "บันทึกเฉพาะเมื่อเกิด error และไม่บันทึก inputs และ outputs ในกรณีอื่น",
+        "บันทึกเฉพาะ output ไม่บันทึก input และเก็บไว้ใน span"
+      ],
+      "correct": 1,
+      "explanation": "การปิดการบันทึกเนื้อหาเป็นค่าเริ่มต้นช่วยปกป้อง PII และ secret การเปิดใช้งานต้องทำอย่างชัดเจน"
+    },
+    {
+      "stage": "check",
+      "question": "attribute ใดระบุ corpus หรือ store ที่ถูกค้นหาในขั้นตอน retrieval?",
+      "options": [
+        "gen_ai.data_source.id",
+        "gen_ai.provider.name",
+        "gen_ai.agent.name",
+        "gen_ai.request.model"
+      ],
+      "correct": 0,
+      "explanation": "gen_ai.data_source.id ระบุ corpus หรือ store ของ RAG ที่ถูกค้นหาในขั้นตอน retrieval"
+    },
+    {
+      "stage": "post",
+      "question": "บทเรียนแนะนำให้จัดเก็บเนื้อหา prompt ในโปรดักชันอย่างไร?",
+      "options": [
+        "จัดเก็บเนื้อหาไว้ภายนอก (เช่น S3 หรือ log store) และเก็บ reference ID ไว้บน span",
+        "บันทึก prompt ฉบับเต็มเป็นข้อความธรรมดาในทุก span เพื่อให้ replay ได้",
+        "เข้ารหัส prompt ใน span attribute ด้วยคีย์ที่ collector service เก็บไว้",
+        "ไม่บันทึกเนื้อหาใด ๆ เก็บเพียง latency และจำนวน token ในแต่ละ span"
+      ],
+      "correct": 0,
+      "explanation": "การจัดเก็บภายนอกพร้อม pointer ID ช่วยไม่ให้ PII รั่วไหลไปยัง trace ที่ ops สามารถเข้าถึงได้"
+    },
+    {
+      "stage": "post",
+      "question": "จะเลือกใช้ experimental stable preview ของ GenAI conventions ได้อย่างไร?",
+      "options": [
+        "ซื้อใบอนุญาตจาก OpenTelemetry steering committee",
+        "แก้ไข config ของ OTel collector เพื่อเปิดใช้ pipeline ของ gen_ai",
+        "ตั้งค่า OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental",
+        "build SDK ใหม่จาก source โดยเปิดใช้ build tag ชื่อ gen_ai"
+      ],
+      "correct": 2,
+      "explanation": "environment variable นี้ล็อก experimental conventions ไว้ เพื่อไม่ให้ attribute ถูกเปลี่ยนชื่อโดยไม่รู้ตัว"
+    }
+  ]
+}

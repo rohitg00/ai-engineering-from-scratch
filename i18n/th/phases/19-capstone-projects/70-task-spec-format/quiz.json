@@ -1,0 +1,78 @@
+{
+  "lesson": "70-task-spec-format",
+  "title": "รูปแบบ Task Spec",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไมต้องล็อก schema ของ task record ก่อนเขียนโค้ดการให้คะแนน?",
+      "options": [
+        "มันล็อกสัญญาร่วมกัน เพื่อให้ metrics, runners และ post-processors ใช้ชื่อฟิลด์ตรงกัน",
+        "มันอนุญาตให้เพิ่มชื่อ metric ใหม่ได้โดยไม่ต้องแก้ runner อีก",
+        "มันทำให้ JSON parser ทำงานเร็วขึ้น เพราะไม่ต้องข้ามฟิลด์ที่ไม่รู้จักอีกต่อไป",
+        "มันทำให้ไม่จำเป็นต้องมี validator เพราะทุก record ถูกสร้างจาก schema"
+      ],
+      "correct": 0,
+      "explanation": "schema คือสัญญาที่ผู้ใช้ปลายทางทุกตัวอ่านจากมัน การล็อกมันช่วยให้เปลี่ยนแปลงแต่ละส่วนได้อย่างอิสระโดยไม่ทำให้ส่วนอื่นพัง"
+    },
+    {
+      "stage": "pre",
+      "question": "ชุดคำศัพท์ปิดที่ฟิลด์ metric_name ยอมรับคือชุดใด?",
+      "options": [
+        "สตริงใดก็ได้ที่ผู้เขียน task เลือก",
+        "เฉพาะ exact_match และ f1",
+        "อะไรก็ตามที่ runner ถูกตั้งค่าให้รู้จัก",
+        "exact_match, f1, bleu_4, rouge_l, accuracy, code_exec"
+      ],
+      "correct": 3,
+      "explanation": "บทเรียนกำหนดชุดคำศัพท์ metric ไว้เป็นหกชื่อ การเพิ่มหนึ่งชื่อต้องมีบทเรียนใหม่และรายการใน validator ใหม่"
+    },
+    {
+      "stage": "check",
+      "question": "validator ทำอะไรเมื่อพบฟิลด์ระดับบนสุดที่ไม่รู้จักใน record?",
+      "options": [
+        "บันทึกคำเตือนแต่ยังยอมรับทั้ง record",
+        "ตัดฟิลด์ที่ไม่รู้จักออกและเก็บ record ไว้ว่าถูกต้อง",
+        "เปลี่ยนชื่อเป็น metadata.unknown",
+        "คืนค่าข้อผิดพลาดของการตรวจสอบและปฏิเสธ record"
+      ],
+      "correct": 3,
+      "explanation": "ฟิลด์ที่ไม่รู้จักเป็นความเสี่ยงต่อความเข้ากันได้แบบไปข้างหน้า validator จึงปฏิเสธมันเพื่อให้ schema เป็นแหล่งความจริงเพียงแหล่งเดียว"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไมตัวอย่าง few-shot จึงแนบอยู่กับ task record แทนที่จะให้ runner คำนวณขึ้นมา?",
+      "options": [
+        "few-shot ใช้เฉพาะตอน fine-tuning เท่านั้น",
+        "เจตนาของผู้เขียนเป็นส่วนหนึ่งของการประเมิน การผูกตัวอย่างไว้กับ task จะขจัดความแปรปรวนของ prompt ในแต่ละโมเดล",
+        "มันประหยัดพื้นที่ดิสก์ เพราะ runner จะลบแต่ละตัวอย่างเมื่อโมเดลแรกใช้งานแล้ว",
+        "runner ไม่มีความสามารถ file I/O"
+      ],
+      "correct": 1,
+      "explanation": "การประกอบ few-shot เป็นส่วนหนึ่งของนิยามการประเมิน ไม่ใช่ส่วนติดต่อกับโมเดล การใส่ไว้ใน task ทำให้ทุกโมเดลเห็น prompt เดียวกัน"
+    },
+    {
+      "stage": "check",
+      "question": "คู่ category-metric คู่ใดที่ผิดกฎของ validator?",
+      "options": [
+        "code_exec + code_exec",
+        "summary + rouge_l",
+        "arithmetic + exact_match",
+        "mcq + bleu_4"
+      ],
+      "correct": 3,
+      "explanation": "BLEU บนตัวอักษรเดียวไม่มีความหมาย validator บังคับให้ task ประเภท mcq ใช้ exact_match หรือ accuracy เท่านั้น"
+    },
+    {
+      "stage": "post",
+      "question": "กฎ post_process extract_letter จะคืนค่าอะไรเมื่อ generation เป็น `Answer: C is correct`?",
+      "options": [
+        "คำว่า Answer",
+        "สตริงว่าง",
+        "สตริงเต็มโดยไม่เปลี่ยนแปลง",
+        "C"
+      ],
+      "correct": 3,
+      "explanation": "extract_letter คืนอักขระตัวแรกที่ตรงกับ [A-E] ใน generation สตริงมี C อยู่ที่จุดเริ่มต้นของเนื้อหา"
+    }
+  ]
+}

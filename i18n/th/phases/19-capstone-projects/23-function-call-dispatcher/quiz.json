@@ -1,0 +1,90 @@
+{
+  "lesson": "23-function-call-dispatcher",
+  "title": "ตัวส่งต่อการเรียกฟังก์ชัน (Function Call Dispatcher)",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ทำไม timeout ของ tool ที่ไม่ idempotent จึงไม่ retry เป็นค่าเริ่มต้น?",
+      "options": [
+        "เพราะ dispatcher ไม่สามารถวัดการเรียกที่ไม่ idempotent ได้เมื่อเกิด timeout",
+        "เพราะ handler ที่ไม่ idempotent ทำงานเร็วกว่าและแทบไม่ต้อง retry",
+        "เพราะ idempotency key ใช้เวลาคำนวณนานสำหรับ payload ขนาดใหญ่",
+        "เพราะ tool อาจ commit ไปบางส่วนแล้ว การ retry จะทำให้เกิดการทำซ้ำ"
+      ],
+      "correct": 3,
+      "explanation": "การ retry db.write ที่ timeout ที่ 4.9 วินาที อาจทำให้เกิดการเขียนครั้งที่สองได้ dispatcher จะปฏิเสธจนกว่า handler จะแจ้งว่าการเรียกนั้นปลอดภัยที่จะทำซ้ำ"
+    },
+    {
+      "stage": "pre",
+      "question": "idempotency-key dedupe ป้องกันอะไร?",
+      "options": [
+        "ข้อผิดพลาดการตรวจ schema ที่เกิดจาก arguments ที่รูปแบบไม่ถูกต้อง",
+        "การ retry ที่เกิดขึ้นขณะที่การเรียกแรกยังอยู่ในระหว่างดำเนินการ",
+        "การรีสตาร์ตโปรเซสที่ล้าง result cache ในหน่วยความจำ",
+        "เครือข่ายที่ช้าทำให้แต่ละการเรียกเกิน timeout"
+      ],
+      "correct": 1,
+      "explanation": "หากไม่มี dedupe การ retry ที่ 5 วินาทีจะแข่งกับการเรียกเดิมที่ช้าและยังค้างอยู่ cache จะรวมทั้งสองเข้าเป็นการเรียก handler เพียงครั้งเดียว"
+    },
+    {
+      "stage": "check",
+      "question": "ชนิดของ error ใดบ้างที่มีสิทธิ์ retry ใน dispatcher นี้?",
+      "options": [
+        "schema และ not_found",
+        "timeout (ถ้าเป็น idempotent) และ transient",
+        "internal และ budget_exceeded",
+        "ทั้งหมด"
+      ],
+      "correct": 1,
+      "explanation": "schema และ not_found เป็นแบบกำหนดผลแน่นอน internal ซ่อนบั๊กของ handler ที่ไม่รู้จัก budget_exceeded คือการยอมถอย มีเพียง timeout บน idempotent และ TransientError ที่ระบุไว้อย่างชัดเจนเท่านั้นที่ retry"
+    },
+    {
+      "stage": "check",
+      "question": "semaphore รอบ _run_with_retries ป้องกันอะไร?",
+      "options": [
+        "handler จากการเรียกตัวเองเมื่อ recursive ไปยัง tool อื่น",
+        "backend จากการเรียกจำนวนมากเกินไปที่ gather() กระจายออกไป",
+        "validator จากการคอมไพล์ schema พร้อมกันของ tasks",
+        "retry counter จากการอัปเดตที่หายไปข้าม async tasks"
+      ],
+      "correct": 1,
+      "explanation": "gather ของการเรียกสี่สิบครั้งจะเปิด dispatch พร้อมกันสี่สิบครั้งหากไม่มีขีดจำกัด semaphore จำกัดจำนวนในแต่ละรอบ"
+    },
+    {
+      "stage": "check",
+      "question": "ทำไม idempotency key จึงถูกสร้างโดยฝั่ง caller ไม่ใช่โดย dispatcher?",
+      "options": [
+        "เพราะ cache ไม่สามารถเก็บสตริงที่ยาวกว่าขีดจำกัดของ key ได้",
+        "เพราะ registry จะไม่มี key อยู่ ณ เวลา dispatch",
+        "เพราะ args เพียงอย่างเดียวอาจทำให้การเรียกที่มีความหมายต่างกันชนกันได้",
+        "เพราะ hash ของ Python ไม่คงที่และชนกันบ่อยกับสตริงสั้น"
+      ],
+      "correct": 2,
+      "explanation": "caller รู้ step id, เจตนาของ planner และผู้ใช้ ส่วน args เพียงอย่างเดียวไม่มีบริบทเพียงพอที่จะ dedupe ได้อย่างปลอดภัย"
+    },
+    {
+      "stage": "post",
+      "question": "JSON-RPC error code ใดที่ map กับความล้มเหลวของ schema ระหว่าง dispatch?",
+      "options": [
+        "-32602",
+        "-32603",
+        "-32700",
+        "-32601"
+      ],
+      "correct": 0,
+      "explanation": "-32602 Invalid params dispatcher จะคืนค่านี้ก่อนที่ handler ใดจะทำงาน"
+    },
+    {
+      "stage": "post",
+      "question": "เมื่อถึง max_attempts โดยมี timeout กับ tool ที่ idempotent จะได้อะไรกลับมา?",
+      "options": [
+        "DispatchOk ที่มี result ว่างและ timeout warning",
+        "DispatchError ที่มี kind=timeout และ attempts==max_attempts",
+        "มี exception ถูกโยนให้กับ caller ของ dispatch",
+        "DispatchError ที่มี kind=internal"
+      ],
+      "correct": 1,
+      "explanation": "dispatcher คืน typed error envelope โดย kind สะท้อนโหมดความล้มเหลวครั้งสุดท้าย และ attempts สะท้อนจำนวนครั้งที่ลองทั้งหมด"
+    }
+  ]
+}

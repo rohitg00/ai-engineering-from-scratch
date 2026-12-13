@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "รูปร่าง (shape) ของ tensor บอกอะไร",
+      "options": [
+        "tuple ที่ระบุขนาดตามแต่ละแกน (axis)",
+        "ตำแหน่ง memory address ของ tensor",
+        "จำนวนสมาชิกทั้งหมดใน tensor",
+        "data type ของสมาชิกใน tensor"
+      ],
+      "correct": 0,
+      "explanation": "shape คือ tuple ที่ระบุขนาดตามแต่ละแกน ตัวอย่างเช่น tensor ที่มี shape (2, 3, 4) มี 2 สมาชิกตามแกน 0, 3 ตามแกน 1 และ 4 ตามแกน 2"
+    },
+    {
+      "stage": "pre",
+      "question": "ใน PyTorch batch ของรูปภาพใช้ layout แบบใดตามค่าเริ่มต้น",
+      "options": [
+        "CHWN (channels, height, width, batch)",
+        "NHWC (batch, height, width, channels)",
+        "WHCN (width, height, channels, batch)",
+        "NCHW (batch, channels, height, width)"
+      ],
+      "correct": 3,
+      "explanation": "PyTorch ใช้ layout NCHW (channels-first) เป็นค่าเริ่มต้น ส่วน TensorFlow ใช้ NHWC (channels-last) layouts ที่ไม่ตรงกันจะทำให้เกิดข้อผิดพลาดแบบเงียบหรือประสิทธิภาพลดลง"
+    },
+    {
+      "stage": "post",
+      "question": "การ broadcast tensor ที่มี shape (8, 1, 6, 1) และ (7, 1, 5) จะได้ผลลัพธ์ shape เป็นอะไร",
+      "options": [
+        "(8, 7, 6, 5)",
+        "(8, 1, 6, 5)",
+        "(8, 7, 6, 1)",
+        "การ broadcast ล้มเหลว เพราะ shape ไม่เข้ากัน"
+      ],
+      "correct": 0,
+      "explanation": "จัดแนว shape จากทางขวา: (8,1,6,1) และ (1,7,1,5) มิติจะเข้ากันได้เมื่อเท่ากันหรือมีค่าเป็น 1 ผลลัพธ์จะใช้ค่ามากที่สุดในแต่ละแกน: (8, 7, 6, 5)"
+    },
+    {
+      "stage": "post",
+      "question": "ในสมการ einsum 'bhtd,bhsd->bhts' index 'd' จะเกิดอะไรขึ้น",
+      "options": [
+        "ถูก transpose ระหว่าง input tensor สองตัวก่อนนำมาคูณกัน",
+        "ถูกเก็บไว้ในผลลัพธ์เป็นแกนใหม่ที่อยู่ท้ายสุดของ tensor ผลลัพธ์",
+        "ถูก broadcast ข้าม tensor ทั้งสองเพื่อให้ shape ตรงกัน",
+        "ถูก contract เพราะปรากฏใน input ทั้งสองตัวแต่ไม่ปรากฏในผลลัพธ์"
+      ],
+      "correct": 3,
+      "explanation": "ใน einsum index ใดที่ปรากฏใน input but ไม่ปรากฏใน output จะถูกนำมาหาผลรวม index 'd' ปรากฏทั้งใน 'bhtd' และ 'bhsd' แต่ไม่ปรากฏใน output 'bhts' จึงถูก contract (คูณและหาผลรวม)"
+    },
+    {
+      "stage": "post",
+      "question": "ทำไมการเรียก .view() กับ tensor ที่ผ่านการ transpose ใน PyTorch จึงล้มเหลว",
+      "options": [
+        "tensor ที่ผ่านการ transpose ไม่เป็น contiguous ใน memory และ view ต้องการข้อมูลที่เป็น contiguous",
+        "การ transpose ทำให้ data type เปลี่ยน ซึ่ง view ไม่สามารถ reshape ได้",
+        "การ transpose เปลี่ยนจำนวนสมาชิกทั้งหมด ทำให้ขนาดของ view ไม่ตรงกัน",
+        "view ใช้ได้เฉพาะ tensor 2 มิติ และ tensor ที่ผ่านการ transpose มี rank สูงกว่า"
+      ],
+      "correct": 0,
+      "explanation": "การ transpose สลับ stride โดยไม่ย้ายข้อมูล ทำให้ tensor ไม่เป็น contiguous ส่วนการทำงาน .view() ต้องการ memory layout ที่เป็น contiguous ให้ใช้ .reshape() หรือเรียก .contiguous() ก่อน"
+    }
+  ]
+}

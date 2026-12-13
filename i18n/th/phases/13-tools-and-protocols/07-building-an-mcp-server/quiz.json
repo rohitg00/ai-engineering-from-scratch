@@ -1,0 +1,78 @@
+{
+  "lesson": "07-building-an-mcp-server",
+  "title": "สร้าง MCP Server: Python และ TypeScript แบบ Stateless",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เซิร์ฟเวอร์ MCP ยุคใหม่อ่านความสามารถของ client จากที่ใด",
+      "options": [
+        "จาก Mcp-Session-Id",
+        "จากการเรียก initialize ครั้งแรก",
+        "จากทุก request ปัจจุบัน",
+        "จาก process environment"
+      ],
+      "correct": 2,
+      "explanation": "MCP 2026-07-28 ส่ง client capabilities ไปพร้อมทุก request ใน params._meta"
+    },
+    {
+      "stage": "check",
+      "question": "เมธอดใดที่เซิร์ฟเวอร์ยุคใหม่ต้อง implement",
+      "options": [
+        "initialize",
+        "server/discover",
+        "resources/subscribe",
+        "shutdown"
+      ],
+      "correct": 1,
+      "explanation": "server/discover เป็นสิ่งที่บังคับบนเซิร์ฟเวอร์ยุคใหม่ แม้ client จะเรียกเมธอดอื่นก่อนก็ตาม"
+    },
+    {
+      "stage": "check",
+      "question": "ฟิลด์ใดบ้างใน successful result ของ tools/list ที่จำเป็นต้องมี",
+      "options": [
+        "protocolVersion, serverInfo และ tools",
+        "resultType, ttlMs, cacheScope และ tools",
+        "initialized, sessionId และ tools",
+        "sessionId, capabilities และ tools"
+      ],
+      "correct": 1,
+      "explanation": "ผลลัพธ์ของ list ในยุคใหม่มีรูปแบบชนิดข้อมูลที่กำหนดชัดเจนและแคชได้"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดเซิร์ฟเวอร์ควรเรียงลำดับ tools แบบกำหนดผลแน่นอน",
+      "options": [
+        "เพื่อทำให้แคชและ context ของโมเดลคงที่",
+        "เพื่อสร้าง session สำหรับการเรียกครั้งถัดไป",
+        "เพื่อตกลงเวอร์ชันของโปรโตคอล",
+        "เพื่อแทนที่การตรวจสอบสิทธิ์"
+      ],
+      "correct": 0,
+      "explanation": "การเรียงลำดับที่คงที่ทำให้ registry ที่เทียบเท่ากันให้การตอบสนองที่เทียบเท่ากัน"
+    },
+    {
+      "stage": "post",
+      "question": "การเรียก tool ที่ถูกต้องทำงานได้ แต่การดำเนินการในโดเมนล้มเหลว รูปแบบใดเหมาะสม",
+      "options": [
+        "notifications/initialized",
+        "HTTP DELETE เพื่อยุติ session",
+        "ผลลัพธ์เต็มรูปแบบที่มี isError เป็น true",
+        "คำขอใหม่จากเซิร์ฟเวอร์ไปยัง client"
+      ],
+      "correct": 2,
+      "explanation": "ความล้มเหลวระดับ tool ยังคงมองเห็นได้สำหรับโมเดลผ่าน content และ isError"
+    },
+    {
+      "stage": "post",
+      "question": "สิ่งใดควรเป็นตัวสิ้นสุดอายุของ transport ของ stdio server",
+      "options": [
+        "EOF บน stdin",
+        "คำขอ GET",
+        "RPC สำหรับ shutdown ที่บังคับ",
+        "การหมดอายุของ Mcp-Session-Id"
+      ],
+      "correct": 0,
+      "explanation": "EOF คือสัญญาณปิดการทำงานของ stdio ที่พกพาได้ แต่ไม่ได้ปิด session ของโปรโตคอลยุคใหม่"
+    }
+  ]
+}

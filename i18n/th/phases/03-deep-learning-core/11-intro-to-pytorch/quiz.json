@@ -1,0 +1,62 @@
+[
+  {
+    "question": "autograd ใน PyTorch คืออะไร?",
+    "options": [
+      "เครื่องมือบีบอัดโมเดลที่ตัดทิ้ง (prune) weight และทำ quantization กับ tensor หลังการฝึกเสร็จแล้ว",
+      "เอนจินการหาอนุพันธ์อัตโนมัติ (automatic differentiation) ที่บันทึกการดำเนินการและคำนวณ gradient ให้โดยอัตโนมัติ",
+      "เฟรมเวิร์กสำหรับปรับ hyperparameter ที่ค้นหา learning rate และ batch size ให้เองโดยอัตโนมัติ",
+      "ไลบรารีโหลดข้อมูลที่จัดกลุ่ม (batch) สลับลำดับ (shuffle) และดึงข้อมูลล่วงหน้า (prefetch) จากดิสก์ไปยัง GPU"
+    ],
+    "correct": 1,
+    "explanation": "autograd ของ PyTorch สร้าง computational graph ระหว่างการคำนวณ forward และคำนวณ gradient ให้โดยอัตโนมัติเมื่อเรียก .backward() ทำให้ไม่จำเป็นต้องเขียน backward() เองในแต่ละโมดูล",
+    "stage": "pre"
+  },
+  {
+    "question": "torch.no_grad() ทำอะไร และควรใช้เมื่อใด?",
+    "options": [
+      "ปิดการติดตาม gradient สำหรับการ inference ช่วยประหยัดหน่วยความจำและการคำนวณ",
+      "ตรึง weight ของโมเดลทั้งหมดเพื่อไม่ให้การเรียกครั้งต่อ ๆ ไปเขียนทับค่าได้",
+      "เปิดการเร่งความเร็วด้วย GPU โดยย้าย tensor ทั้งหมดไปยัง CUDA ก่อนทำ inference",
+      "ป้องกัน overfitting โดยคงค่า dropout mask ให้เหมือนเดิมระหว่างการประเมินผล"
+    ],
+    "correct": 0,
+    "explanation": "ระหว่าง inference ไม่จำเป็นต้องใช้ gradient torch.no_grad() ปิดการติดตาม gradient ซึ่งช่วยประหยัดหน่วยความจำที่ใช้เก็บ computational graph และทำให้การคำนวณเร็วขึ้น",
+    "stage": "pre"
+  },
+  {
+    "question": "nn.Linear(784, 256) สร้างอะไรใน PyTorch?",
+    "options": [
+      "เลเยอร์ batch normalization ที่ normalize input 784 ค่าให้เป็นสถิติที่เรียนรู้ได้ 256 ค่า",
+      "เลเยอร์ ReLU ที่ตัด input 784 ค่าให้เหลือ output ที่ไม่ติดลบ 256 ค่าต่อหนึ่งตัวอย่าง",
+      "เลเยอร์ dropout ที่มี p=784/256",
+      "เลเยอร์ fully connected ที่มี weight matrix ขนาด (256, 784) และ bias vector ขนาด (256,)"
+    ],
+    "correct": 3,
+    "explanation": "nn.Linear(in_features, out_features) สร้างเลเยอร์ที่คำนวณ y = x @ W^T + b โดย W มีขนาด (256, 784) และ b มีขนาด (256,) นี่คือเทียบเท่าใน PyTorch ของคลาส Layer ที่คุณสร้างขึ้นเองจากศูนย์",
+    "stage": "post"
+  },
+  {
+    "question": "เมธอดใดของ PyTorch คำนวณ gradient ของพารามิเตอร์ทั้งหมดใน computational graph?",
+    "options": [
+      "optimizer.step()",
+      "loss.backward()",
+      "model.forward()",
+      "optimizer.zero_grad()"
+    ],
+    "correct": 1,
+    "explanation": "loss.backward() ไล่ computational graph ย้อนกลับ คำนวณ dL/dp ของทุกพารามิเตอร์ p ที่ต้องการ gradient จากนั้น optimizer.step() ใช้ gradient เหล่านี้ปรับพารามิเตอร์",
+    "stage": "post"
+  },
+  {
+    "question": "เหตุใด training loop ของ PyTorch จึงเร็วกว่า mini framework ที่เขียนด้วย Python ล้วนมาก?",
+    "options": [
+      "PyTorch ใช้ชนิดข้อมูลที่เล็กกว่า ทำให้แต่ละ tensor ใช้แบนด์วิดท์หน่วยความจำน้อยลงมาก",
+      "PyTorch ใช้อัลกอริทึมที่ต่างออกไป จึงต้องใช้ gradient step น้อยกว่ามากเพื่อไปถึง loss เดียวกัน",
+      "PyTorch ข้ามขั้น backward pass โดยนำ gradient ที่แคชไว้จาก epoch แรกกลับมาใช้ซ้ำ",
+      "PyTorch รัน kernel ของ C++/CUDA ที่ปรับให้เหมาะสมบน GPU ส่วน Python ล้วนรันลูปทีละการดำเนินการ"
+    ],
+    "correct": 3,
+    "explanation": "PyTorch มอบการคำนวณเมทริกซ์ให้ kernel C++ และ CUDA ที่ปรับแต่งอย่างดี ซึ่งทำงานบน GPU แบบขนานจำนวนมาก ส่วน Python ล้วนรันลูปตามลำดับ โดยมี overhead ของ interpreter ในทุกการดำเนินการ",
+    "stage": "post"
+  }
+]

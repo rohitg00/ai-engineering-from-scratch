@@ -1,0 +1,78 @@
+{
+  "lesson": "36-training-loop-eval",
+  "title": "การฝึกและการประเมินผล",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "เหตุใดเทนเซอร์เป้าหมายต้องเป็นเทนเซอร์อินพุตที่เลื่อนไปหนึ่งตำแหน่ง?",
+      "options": [
+        "Cross entropy ต้องใช้เทนเซอร์ที่เหมือนกัน และการเลื่อนทำให้ dtype ตรงกัน",
+        "ช่วยให้ optimizer เร็วขึ้นโดยลดจำนวนการอัปเดต gradient ต่อ epoch ลงครึ่งหนึ่ง",
+        "AdamW กำหนดให้ต้องทำเช่นนี้เพื่อให้ weight decay ใช้กับเทนเซอร์เป้าหมาย",
+        "การฝึกทำนายโทเคนถัดไป หากไม่เลื่อน โมเดลจะแค่คัดลอกอินพุต"
+      ],
+      "correct": 3,
+      "explanation": "อินพุตคือโทเคน 0..T-1 เป้าหมายคือโทเคน 1..T และ loss คำนวณบนรูปร่างที่ถูกทำให้แบนเป็น (batch*seq, vocab) และ (batch*seq,)"
+    },
+    {
+      "stage": "pre",
+      "question": "evaluate_model ทำอะไรที่ training step ไม่ได้ทำ?",
+      "options": [
+        "รันชุดข้อมูล validation ที่กำหนดตายตัวด้วย no_grad และปิด dropout",
+        "เปลี่ยนน้ำหนักของโมเดลโดยใช้ validation loss ในทุก batch",
+        "คำนวณ gradient สองครั้ง ครั้งละครึ่งของ batch",
+        "รัน optimizer บนสำเนาของน้ำหนักโมเดลที่แยกไว้ต่างหาก"
+      ],
+      "correct": 0,
+      "explanation": "การประเมินแบบ held-out ไม่ต้องใช้ gradient ไม่ต้องใช้ dropout และต้องใช้ข้อมูล validation ชุดคงที่ เพื่อให้ผลซ้ำได้ระหว่างการรัน"
+    },
+    {
+      "stage": "check",
+      "question": "พารามิเตอร์ใดของ AdamW ที่ได้รับ weight decay?",
+      "options": [
+        "เทนเซอร์รูปเมทริกซ์ได้ decay ส่วน scale, shift และ bias ไม่ได้",
+        "พารามิเตอร์ scale และ shift ของ LayerNorm เพื่อให้ค่า activation อยู่ในช่วงที่เหมาะสม",
+        "ทุกพารามิเตอร์เท่ากันหมด รวมถึง bias ทั้งหมดและเวกเตอร์ scale",
+        "เฉพาะ LM head เพราะมีเมทริกซ์ output projection ที่ใหญ่ที่สุด"
+      ],
+      "correct": 0,
+      "explanation": "การใส่ decay ให้ scale ของ LayerNorm จะทำให้ scale เข้าใกล้ศูนย์และทำลายการ normalize การแยกแบบนี้เป็นรูปแบบมาตรฐานในงานจริง"
+    },
+    {
+      "stage": "check",
+      "question": "รูปแบบของ learning rate ที่มี warmup ตามด้วย cosine ตั้งแต่ step 0 ถึง step สุดท้ายเป็นอย่างไร?",
+      "options": [
+        "ฟังก์ชันขั้นบันไดที่ลดอัตราลงครึ่งหนึ่งทุกช่วง step ที่กำหนด",
+        "คงที่ที่อัตราสูงสุดตลอดการฝึก ไม่มีการเพิ่มหรือลด",
+        "เพิ่มเชิงเส้นจนถึงค่าสูงสุดในช่วง warmup_steps แล้วลดแบบ cosine ลงถึง min_lr",
+        "เพิ่มแบบ exponential จาก min_lr ขึ้นถึงค่าสูงสุดตลอดทั้งการรัน"
+      ],
+      "correct": 2,
+      "explanation": "Warmup ใช้สร้างสถานะของ optimizer ส่วน cosine decay ลดขนาดก้าวลงเพื่อให้ช่วงท้ายเป็นการปรับน้ำหนักละเอียด"
+    },
+    {
+      "stage": "check",
+      "question": "เหตุใดต้อง clip gradient norm ก่อนเรียก optimizer.step()?",
+      "options": [
+        "ทำให้ไม่จำเป็นต้องมี warmup เมื่อใช้ learning rate สูงสุดที่มาก",
+        "batch ที่ไม่ดีอาจทำให้ gradient พุ่งสูง การ clip จะจำกัดขนาดการอัปเดต",
+        "ช่วยเร่งการคูณเมทริกซ์โดยทำให้ activation อยู่ในช่วงเล็ก",
+        "ลดการใช้หน่วยความจำโดยคืนพื้นที่ของ gradient ของเลเยอร์ที่ถูก clip"
+      ],
+      "correct": 1,
+      "explanation": "Gradient clipping เป็นประกันความเสี่ยงการลู่ออกที่ถูกที่สุด และค่า 1.0 เป็นค่าเริ่มต้นที่ใช้ได้ในการตั้งค่าส่วนใหญ่"
+    },
+    {
+      "stage": "post",
+      "question": "เหตุใดจึงบันทึกข้อมูลรายขั้นเป็น JSONL แทนการ pickle สถานะ?",
+      "options": [
+        "JSONL ค้นหาด้วย grep ได้และทนต่อการ crash ส่วน pickle ผูกกับโครงสร้างโค้ด",
+        "JSONL ทำให้การฝึกเร็วขึ้นเพราะแต่ละ record ถูก parse นอก training loop",
+        "optimizer state loader ต้องใช้ JSONL เพื่อกลับมาทำงานต่อจากการรันเดิม",
+        "JSONL ใช้หน่วยความจำ GPU น้อยกว่า tensor ของ optimizer ที่ pickle ไว้ในขณะรันแต่ละ step"
+      ],
+      "correct": 0,
+      "explanation": "หากเกิด crash จะยังเหลือไฟล์ที่อ่านได้ การกลับมาทำงานต่ออ่าน step สุดท้าย และเครื่องมือที่สร้างต่อยอดได้ง่าย"
+    }
+  ]
+}
