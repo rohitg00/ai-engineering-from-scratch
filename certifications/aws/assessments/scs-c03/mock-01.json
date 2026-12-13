@@ -172,7 +172,7 @@
       "domain": "detection",
       "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
       "type": "multiple",
-      "prompt": "A metric filter on a CloudWatch Logs group never fires, although matching text appears in the logs. Which two causes should the team check?",
+      "prompt": "A CloudWatch alarm on a log metric filter never enters the ALARM state, although matching text appears in the logs. Which two causes should the team check?",
       "options": [
         "The log group is encrypted with a customer managed KMS key",
         "The log group retention period is shorter than one year",
