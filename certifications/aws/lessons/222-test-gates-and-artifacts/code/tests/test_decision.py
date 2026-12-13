@@ -14,6 +14,9 @@ class DecisionTests(unittest.TestCase):
     def test_no_integration_report(self):
         self.assertEqual(decide(*('a', 'a', True, None, 88, 88)), 'missing evidence')
 
+    def test_no_unit_report(self):
+        self.assertEqual(decide(*('a', 'a', None, True, 88, 88)), 'missing evidence')
+
     def test_candidate_differs(self):
         self.assertEqual(decide(*('a', 'b', True, True, 88, 88)), 'wrong artifact')
 

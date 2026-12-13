@@ -2,7 +2,8 @@
 
 
 def decide(tested_digest, candidate_digest, unit_ok, integration_ok, quality, minimum):
-    if not tested_digest or not candidate_digest or integration_ok is None or quality is None:
+    if (not tested_digest or not candidate_digest or unit_ok is None
+            or integration_ok is None or quality is None):
         return "missing evidence"
     if tested_digest != candidate_digest:
         return "wrong artifact"
