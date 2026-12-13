@@ -55,7 +55,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo shows the partner flood blocked by the rate rule, with the admin path counted along the way. Move the partner allow to priority 5 and predict the new result before rerunning. Then decide which order you would actually ship, and write why. Finally, add `secret_header_checked=True` to the load balancer origin and confirm that `origin_exposure` returns no gaps.
+The demo shows the partner flood blocked by the rate rule, with the admin path counted along the way. Move the partner allow to priority 1 and predict the new result before rerunning. Priorities must be unique, so `evaluate` rejects a web ACL where two rules share one, as AWS WAF does. Then decide which order you would actually ship, and write why. Finally, add `secret_header_checked=True` to the load balancer origin and confirm that `origin_exposure` returns no gaps.
 
 ## Shipped Artifact
 

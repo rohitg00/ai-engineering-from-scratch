@@ -41,5 +41,12 @@ class LessonTests(unittest.TestCase):
                                           "secret_header_checked": True}), [])
 
 
+    def test_duplicate_priorities_rejected(self):
+        acl = {"default_action": "allow", "rules": [
+            {"name": "a", "priority": 5, "kind": "ip_set", "ips": {"x"}, "action": "allow"},
+            {"name": "b", "priority": 5, "kind": "ip_set", "ips": {"x"}, "action": "block"}]}
+        with self.assertRaises(ValueError):
+            evaluate(acl, {"ip": "x", "path": "/"})
+
 if __name__ == "__main__":
     unittest.main()

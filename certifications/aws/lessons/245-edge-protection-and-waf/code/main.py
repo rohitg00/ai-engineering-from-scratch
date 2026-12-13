@@ -23,6 +23,9 @@ def rule_matches(rule, request, counters):
 def evaluate(web_acl, request, counters=None):
     counters = counters or {}
     counted = []
+    priorities = [rule["priority"] for rule in web_acl["rules"]]
+    if len(priorities) != len(set(priorities)):
+        raise ValueError("each rule in a web ACL needs a unique priority")
     for rule in sorted(web_acl["rules"], key=lambda r: r["priority"]):
         if not rule_matches(rule, request, counters):
             continue
