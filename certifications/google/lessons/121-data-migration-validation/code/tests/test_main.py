@@ -29,6 +29,16 @@ class LabTests(unittest.TestCase):
         plan['target']['A'] = 49
         self.assertIn("mismatch for A", validate(plan))
 
+    def test_null_value_requires_record_on_both_sides(self):
+        self.plan['source']['B'] = None
+        self.plan['target']['B'] = None
+        self.assertEqual(validate(self.plan), [])
+        for side in ('source', 'target'):
+            with self.subTest(side=side):
+                del self.plan[side]['B']
+                self.assertIn("mismatch for B", validate(self.plan))
+                self.plan[side]['B'] = None
+
     def test_excess_lag(self):
         plan = self.plan
         plan['lag_seconds'] = 16

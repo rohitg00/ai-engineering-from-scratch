@@ -13,8 +13,9 @@ def validate(plan):
         issues.append("offsets out of order")
     elif plan["applied_offset"] != plan["source_offset"]:
         issues.append("target has not reached write fence")
-    for key in sorted(plan["source"].keys() | plan["target"].keys()):
-        if plan["source"].get(key) != plan["target"].get(key):
+    source, target = plan["source"], plan["target"]
+    for key in sorted(source.keys() | target.keys()):
+        if key not in source or key not in target or source[key] != target[key]:
             issues.append(f"mismatch for {key}")
     if plan["lag_seconds"] > plan["max_lag_seconds"]:
         issues.append("replication lag exceeds budget")
