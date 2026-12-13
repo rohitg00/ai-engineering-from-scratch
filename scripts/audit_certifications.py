@@ -392,6 +392,8 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
         valid_count += 1
         correct_set = set(correct)
         incorrect = [index for index in range(len(options)) if index not in correct_set]
+        if not incorrect:
+            continue
         for metric, lengths in (
             ("characters", [len(str(option)) for option in options]),
             ("words", [len(re.findall(r"\w+", str(option))) for option in options]),
