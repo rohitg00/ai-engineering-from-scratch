@@ -1,8 +1,11 @@
 # Google Cloud certification curriculum
 
-Independent community preparation for Google Cloud's AI certifications.
+Independent community preparation for Google Cloud certifications.
 **Generative AI Leader (`GAI-L`)** is published with 11 lessons, a 12-question
 diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+**Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
+12-question diagnostic, a 50-question full mock, and a credential-free Cloud
+Run MCP release capstone.
 **Professional Agentic Architect** is in active development using the six shared
 foundation lessons (`00`–`05`).
 
@@ -10,11 +13,12 @@ This is an independent community curriculum. It is not affiliated with, endorsed
 by, sponsored by, or authorized by Google. It does not issue credentials or
 guarantee a passing result.
 
-## Published track
+## Published tracks
 
 | Code | Credential | Assessments | Official guide | Route |
 |---|---|---|---|---|
 | GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
+| ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 
 ## Lesson index
 
@@ -32,6 +36,20 @@ guarantee a passing result.
 - [32 — Drive Generative AI Adoption and Change Management](lessons/32-adoption-and-change-management/)
 - [33 — Measure Generative AI Business Value, Cost Drivers, and ROI](lessons/33-business-value-and-success-metrics/)
 - [34 — Design an Executive Generative AI Rollout Strategy Capstone](lessons/34-leader-rollout-strategy-capstone/)
+
+### Associate Cloud Engineer (`40`–`46`)
+- [40 — Set Up Projects, Billing, and Quotas](lessons/40-projects-billing-and-quotas/)
+- [41 — Choose and Deploy Google Cloud Compute](lessons/41-compute-and-deployment/)
+- [42 — Plan and Deploy Storage and Data Services](lessons/42-storage-and-data-solutions/)
+- [43 — Implement Networking and Review Infrastructure as Code](lessons/43-networking-and-infrastructure-as-code/)
+- [44 — Operate and Troubleshoot Google Cloud Services](lessons/44-operating-cloud-solutions/)
+- [45 — Manage IAM and Keyless Workload Identity](lessons/45-iam-and-workload-identity/)
+- [46 — Ship an Authenticated MCP Service on Cloud Run](lessons/46-cloud-run-mcp-service-capstone/)
+
+The route reuses the shared [Agent Runtime](lessons/30-agent-runtime-deployment/),
+[Cloud Run](lessons/31-cloud-run-deployment/), [MCP contract](lessons/25-mcp-tool-contracts/),
+and [responsible AI](lessons/05-responsible-ai-and-data-governance/) lessons as optional
+deep dives. The required route does not assume prior agent engineering experience.
 
 ## Onboarding and authoring
 

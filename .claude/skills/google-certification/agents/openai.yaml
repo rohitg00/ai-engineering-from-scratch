@@ -1,4 +1,4 @@
 interface:
   display_name: "Google Certification Tutor"
-  short_description: "Choose a Google Cloud exam and find official study sources"
-  default_prompt: "Use google-certification to help me choose between the planned Google certification tracks."
+  short_description: "Choose a Google Cloud exam and study an independent route"
+  default_prompt: "Use google-certification to help me prepare for a Google Cloud certification."

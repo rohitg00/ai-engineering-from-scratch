@@ -486,6 +486,90 @@
         'All four domains—product fit, evals, SAIF governance, and ROI—clear board review.'
       ],
       formula: 'board = 0.50 * governance + 0.50 * value proof'
+    }),
+    'google-40-project-setup': makePipeline({
+      title: 'FIG_G40 · Set Up Projects, Billing, and Quotas',
+      hint: 'inspect evidence at each stage',
+      caption: 'Make a new project deployable without turning a budget alert into a spending guarantee.',
+      controlLabel: 'Review stage',
+      formula: 'Scope → Billing → Readiness',
+      steps: [
+        { name: 'Scope', detail: 'Place the project in the lab folder and verify inherited organization policy.' },
+        { name: 'Billing', detail: 'Link the approved payer; configure alerts and export separately.' },
+        { name: 'Readiness', detail: 'Check API enablement, regional support, and quota headroom.' }
+      ]
+    }),
+    'google-41-compute-fit': makePipeline({
+      title: 'FIG_G41 · Choose and Deploy Google Cloud Compute',
+      hint: 'inspect evidence at each stage',
+      caption: 'Choose the smallest platform that satisfies the workload requirements.',
+      controlLabel: 'Review stage',
+      formula: 'Interface → Platform → Release',
+      steps: [
+        { name: 'Interface', detail: 'Name the required interface: VM, Kubernetes API, HTTP, event handler, or managed agent.' },
+        { name: 'Platform', detail: 'Select the least infrastructure that meets the requirement.' },
+        { name: 'Release', detail: 'Check the deployable artifact, event handling, and rollout target.' }
+      ]
+    }),
+    'google-42-data-placement': makePipeline({
+      title: 'FIG_G42 · Plan and Deploy Storage and Data Services',
+      hint: 'inspect evidence at each stage',
+      caption: 'Choose data services from access patterns and prove how data will land and recover.',
+      controlLabel: 'Review stage',
+      formula: 'Pattern → Placement → Recovery',
+      steps: [
+        { name: 'Pattern', detail: 'Identify access shape, latency, transaction semantics, and retention.' },
+        { name: 'Placement', detail: 'Choose the product and compatible source and destination locations.' },
+        { name: 'Recovery', detail: 'Verify a retained copy can restore the dataset.' }
+      ]
+    }),
+    'google-43-network-plan': makePipeline({
+      title: 'FIG_G43 · Implement Networking and Review Infrastructure as Code',
+      hint: 'inspect evidence at each stage',
+      caption: 'Trace routes and trust boundaries before applying a network plan.',
+      controlLabel: 'Review stage',
+      formula: 'Addressing → Policy → Plan',
+      steps: [
+        { name: 'Addressing', detail: 'Reserve non-overlapping regional subnets before workloads consume addresses.' },
+        { name: 'Policy', detail: 'Check routes, ingress target, and intended clients.' },
+        { name: 'Plan', detail: 'Review the proposed diff before applying it to the correct project.' }
+      ]
+    }),
+    'google-44-operations': makePipeline({
+      title: 'FIG_G44 · Operate and Troubleshoot Google Cloud Services',
+      hint: 'inspect evidence at each stage',
+      caption: 'Turn symptoms into a safe rollback, recovery, or escalation decision.',
+      controlLabel: 'Review stage',
+      formula: 'Observe → Isolate → Act',
+      steps: [
+        { name: 'Observe', detail: 'Compare revision and baseline metrics, resource events, and service health.' },
+        { name: 'Isolate', detail: 'Determine whether the problem is workload-specific, shared, or a monitoring gap.' },
+        { name: 'Act', detail: 'Rollback, escalate, or investigate; preserve evidence and verify recovery.' }
+      ]
+    }),
+    'google-45-iam': makePipeline({
+      title: 'FIG_G45 · Manage IAM and Keyless Workload Identity',
+      hint: 'inspect evidence at each stage',
+      caption: 'Grant each identity only the operations and scope it needs.',
+      controlLabel: 'Review stage',
+      formula: 'Principals → Resources → Credentials',
+      steps: [
+        { name: 'Principals', detail: 'Separate deployer, trusted caller, and runtime service account.' },
+        { name: 'Resources', detail: 'Grant only the necessary role on each specific resource.' },
+        { name: 'Credentials', detail: 'Use short-lived tokens and check inherited bindings.' }
+      ]
+    }),
+    'google-46-mcp-release': makePipeline({
+      title: 'FIG_G46 · Ship an Authenticated MCP Service on Cloud Run',
+      hint: 'inspect evidence at each stage',
+      caption: 'Rehearse a bounded release from project setup through verified teardown.',
+      controlLabel: 'Review stage',
+      formula: 'Deploy → Verify → Tear down',
+      steps: [
+        { name: 'Deploy', detail: 'Pin the image, attach a restricted runtime identity, and bound scaling and cost exposure.' },
+        { name: 'Verify', detail: 'Verify anonymous rejection, authenticated discovery and tool invocation, and the alert path.' },
+        { name: 'Tear down', detail: 'Rehearse rollback and reconcile the final inventory to zero lab resources.' }
+      ]
     })
   });
 })();

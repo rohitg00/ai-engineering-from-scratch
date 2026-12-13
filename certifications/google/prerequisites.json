@@ -74,6 +74,32 @@
     "certifications/google/lessons/34-leader-rollout-strategy-capstone": [
       "certifications/google/lessons/32-adoption-and-change-management",
       "certifications/google/lessons/33-business-value-and-success-metrics"
+    ],
+    "certifications/google/lessons/40-projects-billing-and-quotas": [],
+    "certifications/google/lessons/41-compute-and-deployment": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/42-storage-and-data-solutions": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/43-networking-and-infrastructure-as-code": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/44-operating-cloud-solutions": [
+      "certifications/google/lessons/41-compute-and-deployment",
+      "certifications/google/lessons/42-storage-and-data-solutions",
+      "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+    ],
+    "certifications/google/lessons/45-iam-and-workload-identity": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/46-cloud-run-mcp-service-capstone": [
+      "certifications/google/lessons/40-projects-billing-and-quotas",
+      "certifications/google/lessons/41-compute-and-deployment",
+      "certifications/google/lessons/42-storage-and-data-solutions",
+      "certifications/google/lessons/43-networking-and-infrastructure-as-code",
+      "certifications/google/lessons/44-operating-cloud-solutions",
+      "certifications/google/lessons/45-iam-and-workload-identity"
     ]
   }
 }

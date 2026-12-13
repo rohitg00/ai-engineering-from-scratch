@@ -1,11 +1,10 @@
 ---
 name: google-certification
-version: 0.1.0
+version: 0.2.0
 description: >
-  Orient learners preparing for Google Cloud's Professional Agentic
-  Architect or Generative AI Leader certifications with the independent
-  AI Engineering from Scratch curriculum. Use for choosing a route
-  and finding official study sources while the Wave 1 tracks are in development.
+  Teach the independent Google Cloud Associate Cloud Engineer and Generative AI
+  Leader study routes, or help learners find official study sources for
+  Professional Agentic Architect while that track is in development.
 ---
 
 # Google Certification Tutor
@@ -20,16 +19,28 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
 1. Read `certifications/google/program.json` and
    `certifications/google/research/source-verification-ledger.md`
    before answering exam questions. Ask the learner which role they are aiming for
-   and what experience they have with Google Cloud and agents.
+   and what hands-on experience they have with Google Cloud.
 2. Use `certifications/google/GETTING_STARTED.md` to
    recommend a route and point to the official exam guide. Tell the learner which
    AEFS material is planned, not published. Do not invent Google lessons,
    labs, prompts from the official exam, assessment scores, or progress.
-3. Offer one next study action. For learners already building agents, suggest
-   the existing AEFS MCP or agent lessons as optional background, not as a
-   published Google exam route. Use the lesson-screen skill only for an
-   existing lesson that supports it; screen interactions never count as quiz answers.
-4. Use local, credential-free study material by default. Do not provision
+3. For a published track, read its manifest under `certifications/google/tracks/`.
+   If starting, offer the diagnostic or one of the track's study plans. If
+   resuming, read `GOOGLE-CERTIFICATION.md` if it exists and use the next required
+   lesson in route order. Keep optional deep dives optional.
+4. Teach one decision at a time. Show a lesson's scenario, run
+   `python3 <lesson-path>/code/main.py` and
+   `python3 -m unittest discover -s <lesson-path>/code/tests -v`, then ask the
+   learner to create their own artifact under `learning-artifacts/google/`.
+   Do not edit the checked-in reference artifact. Use the `lesson-screen` skill
+   only for a lesson that supports it. Screen interactions never count as quiz
+   answers.
+5. Present stored questions without answers until the learner responds. Score
+   multi-select questions by exact set, report raw practice percentages only,
+   and use the question's references to suggest review. Save the track ID,
+   completed lesson, artifact path, and next action in `GOOGLE-CERTIFICATION.md`
+   when the learner asks to save progress.
+6. Use local, credential-free study material by default. Do not provision
    resources, request credentials, or start a paid lab. Remind learners to check
    cost and teardown instructions before opting in to a live lab.
 

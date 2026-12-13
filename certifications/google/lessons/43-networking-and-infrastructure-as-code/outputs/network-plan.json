@@ -1,0 +1,12 @@
+{
+  "subnets": [
+    "10.40.0.0/24",
+    "10.40.1.0/24"
+  ],
+  "ingress": "10.40.0.0/24",
+  "internal": true,
+  "port": 443,
+  "target": "app-servers",
+  "reviewed": true,
+  "destructive_changes": 0
+}

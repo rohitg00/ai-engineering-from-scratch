@@ -1,0 +1,6 @@
+{
+  "needs": "http-container",
+  "target": "Cloud Run",
+  "artifact": "catalog:stable",
+  "requires_gpu": false
+}
