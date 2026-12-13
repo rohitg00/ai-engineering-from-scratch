@@ -14,7 +14,8 @@ CASES = (
 
 
 def accepts(backlog, seconds_per_item, deadline_s, max_workers):
-    return backlog * seconds_per_item <= deadline_s * max_workers
+    items_per_worker = deadline_s // seconds_per_item
+    return backlog <= max_workers * items_per_worker
 
 
 if __name__ == "__main__":

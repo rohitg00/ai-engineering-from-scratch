@@ -26,6 +26,10 @@ class ScalingAndLoadDistributionTests(unittest.TestCase):
     def test_reject_6(self):
         self.assertIs(accepts(100, 5, 50, 4), False)
 
+    def test_workers_cannot_pool_leftover_time(self):
+        self.assertIs(accepts(4, 5, 12, 2), True)
+        self.assertIs(accepts(5, 5, 13, 2), False)
+
 
 if __name__ == "__main__":
     unittest.main()

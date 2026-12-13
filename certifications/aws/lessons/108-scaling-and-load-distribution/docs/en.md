@@ -40,7 +40,9 @@ to show another way to remain within the gate when it passes.
 - `backlog=81, seconds_per_item=5, deadline_s=100, max_workers=4`: reject.
 - `backlog=120, seconds_per_item=5, deadline_s=100, max_workers=6`: accept.
 
-The ideal drain bound assumes parallel work, no new items, and no downstream saturation. An `accept` result means the fixture meets this lesson's gate; it
+The ideal drain bound assumes parallel work, no new items, and no downstream saturation.
+Each worker can finish only whole items: two workers with 13 seconds each can finish four five-second items, not five.
+An `accept` result means the fixture meets this lesson's gate; it
 does not establish compliance, validate a real policy, or predict AWS billing.
 State the units next to any numeric input. Treat a boolean as an observation
 you must obtain, not as a setting you can assume from the name of a service.
