@@ -29,7 +29,7 @@ Use one session ID per user conversation. Reusing one ID across users defeats is
 
 AgentCore Gateway turns APIs, Lambda functions, and existing services into MCP-compatible tools behind one endpoint. Targets include Lambda functions, OpenAPI and Smithy schemas, API Gateway stages, and existing MCP servers; MCP targets are aggregated so clients see one consolidated tool list. Gateway also supports semantic tool search, which helps when a gateway exposes many tools.
 
-Every gateway has inbound authorization: OAuth with JWTs or IAM SigV4 for production, with a no-authorization option meant only for development. Outbound authorization controls how the gateway reaches each target. A Lambda target is called with the gateway's service role; OpenAPI and MCP targets can use credential providers that hold OAuth client credentials or API keys, or IAM signing. Keep the gateway role scoped to exactly the functions and APIs it fronts.
+Every gateway has inbound authorization: OAuth with JWTs or IAM SigV4 for production, with a no-authorization option meant only for development. Outbound authorization controls how the gateway reaches each target. Support depends on the target type. A Lambda target uses only the gateway's service role. A Smithy target uses the service role or OAuth client credentials. An API Gateway stage uses the service role or an API key. OpenAPI and MCP targets can use the service role, OAuth, or an API key. Keep the gateway role scoped to exactly the functions and APIs it fronts.
 
 ## Memory
 

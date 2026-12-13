@@ -13,6 +13,14 @@ DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "agentcore-plan
 MAX_LIFETIME_SECONDS = 8 * 3600
 STRATEGIES = {"SEMANTIC", "SUMMARIZATION", "USER_PREFERENCE", "EPISODIC"}
 
+OAUTH_OR_KEY = {"gateway-iam-role", "oauth-client-credentials", "oauth-authorization-code", "oauth-token-exchange", "api-key", "jwt-svid"}
+OUTBOUND = {
+    "openapi": OAUTH_OR_KEY,
+    "mcp": OAUTH_OR_KEY,
+    "smithy": {"gateway-iam-role", "oauth-client-credentials"},
+    "api-gateway": {"gateway-iam-role", "api-key"},
+}
+
 
 def validate(plan):
     issues = []
@@ -28,12 +36,15 @@ def validate(plan):
         issues.append("production gateways need OAuth or IAM inbound authorization")
     for target in gateway.get("targets", []):
         outbound = target.get("outbound")
-        if target.get("type") == "lambda":
+        kind = target.get("type")
+        if kind == "lambda":
             if outbound != "gateway-iam-role":
                 issues.append(f"lambda target {target.get('name')} must use the gateway service role")
-        elif target.get("type") in {"openapi", "smithy", "api-gateway", "mcp"}:
+        elif kind in OUTBOUND:
             if not isinstance(outbound, str) or outbound.strip() in {"", "none"}:
                 issues.append(f"target {target.get('name')} needs outbound credentials")
+            elif outbound not in OUTBOUND[kind]:
+                issues.append(f"{kind} target {target.get('name')} does not support {outbound} outbound auth")
         else:
             issues.append(f"target {target.get('name')} has an unsupported type")
     memory = plan.get("memory", {})

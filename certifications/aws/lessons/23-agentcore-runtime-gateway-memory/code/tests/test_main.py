@@ -66,10 +66,14 @@ class LessonTests(unittest.TestCase):
 
     def test_smithy_and_api_gateway_targets_are_supported(self):
         self.plan["gateway"]["targets"] += [
-            {"name": "orders", "type": "smithy", "outbound": "iam-sigv4"},
+            {"name": "orders", "type": "smithy", "outbound": "gateway-iam-role"},
             {"name": "quotes", "type": "api-gateway", "outbound": "api-key"},
         ]
         self.assertEqual(validate(self.plan), [])
+
+    def test_unsupported_outbound_combination_is_flagged(self):
+        self.plan["gateway"]["targets"].append({"name": "quotes", "type": "api-gateway", "outbound": "oauth-client-credentials"})
+        self.assertIn("api-gateway target quotes does not support oauth-client-credentials outbound auth", validate(self.plan))
 
 
 if __name__ == "__main__":
