@@ -76,5 +76,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn("api-gateway target quotes does not support oauth-client-credentials outbound auth", validate(self.plan))
 
 
+    def test_null_timeout_is_blocked(self):
+        self.plan["runtime"]["idle_timeout_seconds"] = None
+        self.assertIn("idle timeout and max lifetime must fit the 8-hour microVM limit", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

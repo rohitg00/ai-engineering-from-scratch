@@ -30,7 +30,11 @@ def validate(plan):
             issues.append(f"{model.get('model_id')} needs a different configured fallback")
         if model.get("region") not in plan.get("allowed_regions", []):
             issues.append(f"{model.get('model_id')} is outside the allowed Regions")
-    for tier in plan.get("tiers", {}):
+    tiers = plan.get("tiers")
+    if not isinstance(tiers, dict) or not tiers:
+        issues.append("define at least one routing tier")
+        return issues
+    for tier in tiers:
         if route(plan, tier) is None:
             issues.append(f"tier {tier} has no qualified model")
     alarm = plan.get("rollout", {}).get("rollback_alarm")
@@ -40,7 +44,9 @@ def validate(plan):
 
 
 def report(plan):
-    for tier in plan.get("tiers", {}):
+    if not isinstance(plan.get("tiers"), dict):
+        return
+    for tier in plan["tiers"]:
         print(f"{tier:<10} -> {route(plan, tier)}")
 
 

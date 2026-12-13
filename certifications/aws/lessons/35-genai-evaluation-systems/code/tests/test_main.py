@@ -55,5 +55,17 @@ class LessonTests(unittest.TestCase):
         self.assertIn('version the dataset and keep a holdout', validate(self.plan))
 
 
+    def test_no_gated_metric_is_blocked(self):
+        self.plan["thresholds"] = {}
+        self.assertIn("gate at least one metric with a threshold and a candidate score", validate(self.plan))
+
+    def test_nan_score_is_blocked(self):
+        self.plan["candidate"]["scores"]["correctness"] = float("nan")
+        self.assertIn("thresholds, baseline, tolerance, and scores must be finite numbers", validate(self.plan))
+
+    def test_drop_equal_to_tolerance_is_allowed(self):
+        self.plan["candidate"]["scores"]["correctness"] = 0.85
+        self.assertEqual(validate(self.plan), [])
+
 if __name__ == "__main__":
     unittest.main()

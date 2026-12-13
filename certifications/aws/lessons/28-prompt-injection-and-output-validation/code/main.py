@@ -33,6 +33,8 @@ def validate(plan):
     issues = []
     if not plan.get("layers", {}).get("prompt_attack_filter"):
         issues.append("enable the prompt attack filter on inputs")
+    if not plan.get("layers", {}).get("output_schema"):
+        issues.append("validate model output against a schema")
     if not plan.get("tag_user_input"):
         issues.append("tag user input so the prompt attack filter evaluates it")
     kinds = {a.get("kind") for a in plan.get("attacks", [])}

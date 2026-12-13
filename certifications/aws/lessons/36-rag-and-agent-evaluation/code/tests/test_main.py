@@ -63,5 +63,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn("scenario t1 is missing scores for ['faithfulness', 'goal_success']", validate(self.plan))
 
 
+    def test_nan_score_is_blocked(self):
+        self.plan["scenarios"][0]["scores"]["goal_success"] = float("nan")
+        self.assertIn("scenario t1 scores must be finite numbers", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

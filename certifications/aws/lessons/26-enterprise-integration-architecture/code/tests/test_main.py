@@ -57,5 +57,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn(f'api {self.plan["apis"][0]["name"]} needs throttling', validate(self.plan))
 
 
+    def test_infinite_throttle_is_blocked(self):
+        self.plan["apis"][0]["throttle_rps"] = float("inf")
+        self.assertTrue(any("needs throttling" in i for i in validate(self.plan)))
+
 if __name__ == "__main__":
     unittest.main()

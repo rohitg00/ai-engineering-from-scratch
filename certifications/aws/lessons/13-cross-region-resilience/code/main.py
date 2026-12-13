@@ -46,7 +46,7 @@ def validate(plan):
     if not 2 <= breaker.get("failure_threshold", 0) <= 10 or breaker.get("cooldown_ticks", 0) < 1:
         issues.append("breaker needs a threshold of 2-10 failures and a cool-down")
     retry = plan.get("retry", {})
-    if retry.get("backoff") != "exponential" or not retry.get("jitter") or retry.get("max_attempts", 0) > 5:
+    if retry.get("backoff") != "exponential" or not retry.get("jitter") or not isinstance(retry.get("max_attempts"), int) or isinstance(retry.get("max_attempts"), bool) or not 1 <= retry["max_attempts"] <= 5:
         issues.append("retries need exponential backoff with jitter and at most 5 attempts")
     chain = plan.get("fallback_chain", [])
     if not chain or chain[0] == profile:
@@ -55,6 +55,8 @@ def validate(plan):
     for fallback in chain:
         if str(fallback).split(".", 1)[0] not in allowed:
             issues.append(f"fallback {fallback} violates the residency rule")
+    if not isinstance(plan.get("outcomes"), list) or not all(isinstance(o, str) for o in plan["outcomes"]):
+        issues.append("provide an outcomes list to replay")
     if not plan.get("degraded_response"):
         issues.append("define an honest degraded response for when every path is open")
     return issues

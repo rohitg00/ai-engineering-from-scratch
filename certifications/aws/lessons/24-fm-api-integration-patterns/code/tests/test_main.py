@@ -58,5 +58,9 @@ class LessonTests(unittest.TestCase):
         self.assertNotIn('client timeout is shorter than the longest expected generation', validate(self.plan))
 
 
+    def test_missing_caller_timeout_is_blocked(self):
+        del self.plan["workloads"][1]["caller_timeout_seconds"]
+        self.assertIn("workload classify is missing timing fields", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

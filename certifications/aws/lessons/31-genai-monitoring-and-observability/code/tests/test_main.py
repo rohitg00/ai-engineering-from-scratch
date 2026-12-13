@@ -53,5 +53,11 @@ class LessonTests(unittest.TestCase):
         self.assertIn(f'alarm {self.plan["alarms"][0]["name"]} needs an above or below comparison', validate(self.plan))
 
 
+    def test_null_threshold_is_blocked_without_crashing(self):
+        self.plan["alarms"][0]["threshold"] = None
+        issues = validate(self.plan)
+        self.assertIn("alarm throttles needs a metric and a numeric threshold", issues)
+        self.assertTrue(any("add alarms for" in i for i in issues))
+
 if __name__ == "__main__":
     unittest.main()

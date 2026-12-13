@@ -35,7 +35,9 @@ def validate(plan):
     baseline = production.get("eval_score", 1)
     if gate.get("baseline_score") != baseline:
         issues.append("gate baseline must equal the production version's score")
-    if candidate.get("eval_score", 0) + gate.get("tolerance", 0) < baseline:
+    if not candidate:
+        issues.append(f"candidate {plan.get('candidate')} is not a registered version")
+    elif candidate.get("eval_score", 0) + gate.get("tolerance", 0) < baseline:
         issues.append("candidate regresses against the production baseline")
     rollout = plan.get("rollout", {})
     if rollout.get("strategy") not in {"canary", "linear"} or not rollout.get("alarms"):

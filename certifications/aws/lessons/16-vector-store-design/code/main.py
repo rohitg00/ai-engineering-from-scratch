@@ -4,6 +4,7 @@
 # Credential-free check of a vector store design.
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -11,6 +12,10 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "vector-store-design.json"
 
 REQUIRED_METADATA = {"doc_id", "source", "last_modified", "domain", "access_label"}
+
+
+def num(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
 
 
 def validate(plan):
@@ -24,7 +29,10 @@ def validate(plan):
         if isinstance(shards, bool) or not isinstance(shards, int) or shards < 1:
             issues.append(f"index {index.get('name')} needs a positive shard count")
             continue
-        size = index.get("size_gib", 0) / shards
+        if not num(index.get("size_gib")) or index["size_gib"] < 0:
+            issues.append(f"index {index.get('name')} needs a nonnegative size_gib")
+            continue
+        size = index["size_gib"] / shards
         if not 10 <= size <= 30:
             issues.append(f"index {index.get('name')} shards are {size:.1f} GiB, outside 10-30 GiB")
     domains = [i.get("domain") for i in plan.get("indexes", [])]
@@ -33,7 +41,10 @@ def validate(plan):
     sync = plan.get("sync", {})
     if sync.get("mode") != "incremental" or not sync.get("trigger"):
         issues.append("use incremental sync with a change trigger")
-    if sync.get("freshness_target_minutes", 10**6) > plan.get("freshness_requirement_minutes", 0):
+    target = sync.get("freshness_target_minutes")
+    if not num(target) or target < 0:
+        issues.append("freshness target must be a nonnegative number of minutes")
+    elif target > plan.get("freshness_requirement_minutes", 0):
         issues.append("freshness target exceeds the requirement")
     if not sync.get("handles_deletes"):
         issues.append("deleted documents must leave the index")

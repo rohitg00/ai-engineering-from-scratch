@@ -58,5 +58,13 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(validate(self.plan), ['stage retrieve depends on a later or unknown stage'])
 
 
+    def test_duplicate_stage_names_are_blocked(self):
+        self.plan["stages"].append(dict(self.plan["stages"][0]))
+        self.assertEqual(validate(self.plan), ["stage names must be unique"])
+
+    def test_first_token_stage_must_generate(self):
+        self.plan["first_token_stage"] = "rewrite"
+        self.assertEqual(validate(self.plan), ["first_token_stage must name a generate stage"])
+
 if __name__ == "__main__":
     unittest.main()

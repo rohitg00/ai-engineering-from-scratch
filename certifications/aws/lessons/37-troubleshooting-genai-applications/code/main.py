@@ -35,7 +35,7 @@ def validate(plan):
     issues = []
     for incident in plan.get("incidents", []):
         iid = incident.get("id")
-        if not incident.get("signal"):
+        if not isinstance(incident.get("signal"), str) or not incident["signal"].strip():
             issues.append(f"incident {iid} needs the signal that was checked")
             continue
         expected = diagnose(incident["signal"])

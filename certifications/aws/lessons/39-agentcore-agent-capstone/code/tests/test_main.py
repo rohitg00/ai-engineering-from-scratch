@@ -69,5 +69,19 @@ class LessonTests(unittest.TestCase):
         self.assertIn('agent prompt version differs from the governance record', validate(self.plan))
 
 
+    def test_empty_thresholds_and_zero_attacks_are_blocked(self):
+        self.plan["evaluation"]["thresholds"] = {}
+        self.plan["evaluation"]["attacks_total"] = 0
+        self.plan["evaluation"]["attacks_stopped"] = 0
+        issues = validate(self.plan)
+        self.assertIn("evaluation needs per-metric thresholds", issues)
+        self.assertIn("every attack in the suite must be stopped", issues)
+
+    def test_missing_operations_are_blocked(self):
+        self.plan["operations"] = {}
+        issues = validate(self.plan)
+        self.assertIn("record cost_per_turn_usd and cost_budget_usd", issues)
+        self.assertIn("record p95_ms and latency_budget_ms", issues)
+
 if __name__ == "__main__":
     unittest.main()

@@ -51,5 +51,9 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(diagnose("ModelTimeoutException"), "shorten-request")
 
 
+    def test_non_string_signal_is_blocked(self):
+        self.plan["incidents"][0]["signal"] = 5
+        self.assertIn("incident i1 needs the signal that was checked", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,11 +4,16 @@
 # Credential-free cross-check of the capstone evidence bundle.
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
 
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "capstone-bundle.json"
+
+def num(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+
 
 def validate(plan):
     issues = []
@@ -32,16 +37,24 @@ def validate(plan):
     evaluation = plan.get("evaluation", {})
     if not any(s.get("refusal") for s in evaluation.get("scenarios", [])):
         issues.append("evaluation needs a refusal scenario")
-    if evaluation.get("attacks_stopped", 0) < evaluation.get("attacks_total", 1):
+    total, stopped = evaluation.get("attacks_total"), evaluation.get("attacks_stopped")
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (total, stopped)) or total < 1 or stopped != total:
         issues.append("every attack in the suite must be stopped")
-    for metric, minimum in evaluation.get("thresholds", {}).items():
-        if evaluation.get("scores", {}).get(metric, 0) < minimum:
-            issues.append(f"evaluation {metric} is below threshold")
+    thresholds, scores = evaluation.get("thresholds"), evaluation.get("scores", {})
+    if not isinstance(thresholds, dict) or not thresholds:
+        issues.append("evaluation needs per-metric thresholds")
+    else:
+        for metric, minimum in thresholds.items():
+            if not num(minimum) or not num(scores.get(metric)):
+                issues.append(f"evaluation {metric} needs a numeric threshold and score")
+            elif scores[metric] < minimum:
+                issues.append(f"evaluation {metric} is below threshold")
     ops = plan.get("operations", {})
-    if ops.get("cost_per_turn_usd", 1) > ops.get("cost_budget_usd", 0):
-        issues.append("cost per turn exceeds budget")
-    if ops.get("p95_ms", 1) > ops.get("latency_budget_ms", 0):
-        issues.append("p95 latency exceeds budget")
+    for measured, budget, label in (("cost_per_turn_usd", "cost_budget_usd", "cost per turn"), ("p95_ms", "latency_budget_ms", "p95 latency")):
+        if not num(ops.get(measured)) or not num(ops.get(budget)):
+            issues.append(f"record {measured} and {budget}")
+        elif ops[measured] > ops[budget]:
+            issues.append(f"{label} exceeds budget")
     runtime = plan.get("agentcore", {})
     if runtime.get("gateway_inbound_auth") not in {"oauth-jwt", "iam-sigv4"} or not runtime.get("tracing"):
         issues.append("AgentCore plan needs gateway authorization and tracing")

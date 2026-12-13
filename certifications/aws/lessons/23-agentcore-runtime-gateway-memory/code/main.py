@@ -27,7 +27,8 @@ def validate(plan):
     runtime = plan.get("runtime", {})
     if runtime.get("session_id_scope") != "per-user-conversation":
         issues.append("use one runtimeSessionId per user conversation")
-    if not 60 <= runtime.get("idle_timeout_seconds", 0) <= runtime.get("max_lifetime_seconds", 0) <= MAX_LIFETIME_SECONDS:
+    idle, lifetime = runtime.get("idle_timeout_seconds"), runtime.get("max_lifetime_seconds")
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (idle, lifetime)) or not 60 <= idle <= lifetime <= MAX_LIFETIME_SECONDS:
         issues.append("idle timeout and max lifetime must fit the 8-hour microVM limit")
     if runtime.get("state_store") not in {"agentcore-memory", "dynamodb"}:
         issues.append("persist state outside the ephemeral session")

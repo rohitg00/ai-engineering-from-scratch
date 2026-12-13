@@ -54,5 +54,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn('configuration rollout needs a rollback alarm', validate(self.plan))
 
 
+    def test_empty_tiers_are_blocked(self):
+        self.plan["tiers"] = {}
+        self.assertIn("define at least one routing tier", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

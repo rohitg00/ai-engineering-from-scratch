@@ -16,21 +16,26 @@ SENSITIVE = {"confidential", "pii"}
 def validate(plan):
     issues = []
     regions = set(plan.get("approved_regions", []))
+    sources = {s.get("name"): s for s in plan.get("stores", [])}
+
+    def has_pii(store):
+        return bool(store.get("may_contain_pii")) or store.get("classification") == "pii"
+
     for store in plan.get("stores", []):
         name = store.get("name")
+        parent = sources.get(store.get("derived_from"))
         sensitive = store.get("classification") in SENSITIVE
         if sensitive and store.get("kms_key") != "customer-managed":
             issues.append(f"{name} needs a customer managed KMS key")
         if sensitive and (len(store.get("readers", [])) > 3 or "*" in store.get("readers", [])):
             issues.append(f"{name} readers must be narrow")
-        if (store.get("may_contain_pii") or store.get("classification") == "pii") and store.get("pii_handling") not in {"redact-before-store", "guardrail-mask", "restricted"}:
+        if (has_pii(store) or (parent and has_pii(parent) and parent.get("pii_handling") != "redact-before-store")) and store.get("pii_handling") not in {"redact-before-store", "guardrail-mask", "restricted"}:
             issues.append(f"{name} needs PII handling")
         days = store.get("retention_days")
         if isinstance(days, bool) or not isinstance(days, int) or days < 1:
             issues.append(f"{name} needs a retention period")
         if store.get("region") not in regions:
             issues.append(f"{name} is outside approved Regions")
-    sources = {s.get("name"): s for s in plan.get("stores", [])}
     for store in plan.get("stores", []):
         parent = sources.get(store.get("derived_from"))
         if store.get("derived_from") and parent is None:

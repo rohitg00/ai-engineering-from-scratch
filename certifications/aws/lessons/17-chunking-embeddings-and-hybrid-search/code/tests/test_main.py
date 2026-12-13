@@ -58,5 +58,13 @@ class LessonTests(unittest.TestCase):
         self.assertIn('query q4 misses its relevant chunk in the top 1', validate(self.plan))
 
 
+    def test_missing_hybrid_and_text_chunk_size_are_blocked(self):
+        message = "set integer chunk size and overlap below it, and a hybrid section, before retrieval"
+        broken = dict(self.plan)
+        del broken["hybrid"]
+        self.assertEqual(validate(broken), [message])
+        self.plan["chunking"]["max_tokens"] = "20"
+        self.assertEqual(validate(self.plan), [message])
+
 if __name__ == "__main__":
     unittest.main()

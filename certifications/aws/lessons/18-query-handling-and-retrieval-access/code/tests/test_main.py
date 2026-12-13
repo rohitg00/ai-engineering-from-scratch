@@ -59,5 +59,17 @@ class LessonTests(unittest.TestCase):
         self.assertIn('max_results must be a integer', check_arguments(schema, {"query": "x", "max_results": "2"}))
 
 
+    def test_text_max_results_is_blocked(self):
+        def find(node):
+            if isinstance(node, dict):
+                if "max_results" in node:
+                    return node
+                return next((f for f in map(find, node.values()) if f is not None), None)
+            if isinstance(node, list):
+                return next((f for f in map(find, node) if f is not None), None)
+            return None
+        find(self.plan)["max_results"]["type"] = "string"
+        self.assertIn("max_results must be an integer", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

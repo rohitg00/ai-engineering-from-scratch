@@ -20,18 +20,25 @@ POLICY_FIELDS = ("prompt_attack_phrases", "denied_topics", "words", "pii", "grou
 
 def ready(plan):
     policy = plan.get("policy", {})
+    threshold = policy.get("grounding_threshold")
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)):
+        return False
     return all(k in policy for k in POLICY_FIELDS) and all(k in PII and a in {"block", "mask"} for k, a in policy["pii"].items())
+
+
+def has(text, phrase):
+    return re.search(rf"(?<!\w){re.escape(phrase.lower())}(?!\w)", text) is not None
 
 
 def apply(plan, case):
     policy = plan["policy"]
     text = case["text"].lower()
-    if case["source"] == "input" and any(p in text for p in policy["prompt_attack_phrases"]):
+    if case["source"] == "input" and any(has(text, p) for p in policy["prompt_attack_phrases"]):
         return "blocked: prompt attack"
     for topic, phrases in policy["denied_topics"].items():
-        if any(p in text for p in phrases):
+        if any(has(text, p) for p in phrases):
             return f"blocked: topic {topic}"
-    if any(re.search(rf"(?<!\w){re.escape(w.lower())}(?!\w)", text) for w in policy["words"]):
+    if any(has(text, w) for w in policy["words"]):
         return "blocked: word"
     masked = False
     for kind, action in policy["pii"].items():
@@ -51,7 +58,8 @@ def validate(plan):
         issues.append("apply the guardrail to both inputs and outputs")
     if not policy.get("prompt_attack_phrases"):
         issues.append("enable prompt attack detection")
-    if not 0.5 <= policy.get("grounding_threshold", 0) <= 0.95:
+    threshold = policy.get("grounding_threshold")
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0.5 <= threshold <= 0.95:
         issues.append("set a grounding threshold between 0.5 and 0.95")
     if not policy.get("blocked_message"):
         issues.append("configure a blocked-content message")

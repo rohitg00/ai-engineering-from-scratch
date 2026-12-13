@@ -65,5 +65,13 @@ class LessonTests(unittest.TestCase):
         self.assertIn('define token_budget before replaying the trace', validate(self.plan))
 
 
+    def test_write_tool_without_approval_and_negative_tokens_are_blocked(self):
+        self.plan["write_tools"].append("cancel_order")
+        self.plan["idempotent_tools"].append("cancel_order")
+        self.plan["trace"][0]["tokens"] = -5000
+        issues = validate(self.plan)
+        self.assertIn("write tool cancel_order needs an approval rule", issues)
+        self.assertIn("every trace step needs a nonnegative integer token count", issues)
+
 if __name__ == "__main__":
     unittest.main()

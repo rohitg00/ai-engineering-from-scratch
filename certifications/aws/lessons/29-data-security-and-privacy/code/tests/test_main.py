@@ -54,5 +54,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn(f'{store["name"]} derives from unknown store source-bukcet', validate(self.plan))
 
 
+    def test_store_derived_from_pii_inherits_handling(self):
+        self.plan["stores"].append({"name": "log-index", "classification": "confidential", "derived_from": "invocation-logs", "kms_key": "customer-managed", "readers": ["audit-role"], "retention_days": 90, "region": self.plan["stores"][0]["region"]})
+        self.assertIn("log-index needs PII handling", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

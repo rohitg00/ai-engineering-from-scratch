@@ -67,7 +67,7 @@ def report(plan):
         print("records skipped until routes and rules validate")
         return
     for record in plan.get("records", []):
-        print(f"{record.get('id'):<8} {decide(plan, record)}")
+        print(f"{str(record.get('id')):<8} {decide(plan, record)}")
 
 
 def main(argv=None):

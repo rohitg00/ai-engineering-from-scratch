@@ -21,9 +21,17 @@ def recommend(workload):
     return "batch" if workload.get("items", 0) >= 1000 else "queue"
 
 
+def complete(workload):
+    needed = {"person": ("expected_seconds",), "service": ("expected_seconds", "caller_timeout_seconds")}.get(workload.get("waiting"), ())
+    return all(not isinstance(workload.get(k), bool) and isinstance(workload.get(k), (int, float)) for k in needed)
+
+
 def validate(plan):
     issues = []
     for workload in plan.get("workloads", []):
+        if not complete(workload):
+            issues.append(f"workload {workload.get('id')} is missing timing fields")
+            continue
         expected = recommend(workload)
         if workload.get("pattern") != expected:
             issues.append(f"workload {workload.get('id')} should use {expected}")
@@ -44,7 +52,7 @@ def validate(plan):
 
 def report(plan):
     for workload in plan.get("workloads", []):
-        print(f"{str(workload.get('id')):<10} plan {str(workload.get('pattern')):<9} recommended {recommend(workload)}")
+        print(f"{str(workload.get('id')):<10} plan {str(workload.get('pattern')):<9} recommended {recommend(workload) if complete(workload) else 'unknown'}")
 
 
 def main(argv=None):

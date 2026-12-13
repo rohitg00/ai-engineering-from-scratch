@@ -56,5 +56,10 @@ class LessonTests(unittest.TestCase):
         self.assertIn(f'workload {workload["id"]} needs peak and provisioned TPM values', validate(self.plan))
 
 
+    def test_missing_interactive_flag_is_blocked(self):
+        name = self.plan["workloads"][0]["id"]
+        del self.plan["workloads"][0]["interactive"]
+        self.assertIn(f"workload {name} needs a true or false interactive flag", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

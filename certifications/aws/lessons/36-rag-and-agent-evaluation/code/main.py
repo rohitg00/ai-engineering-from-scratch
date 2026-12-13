@@ -4,6 +4,7 @@
 # Credential-free trajectory matcher and layered diagnosis.
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -11,6 +12,10 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "agent-eval-suite.json"
 
 MODES = {"exact", "in-order", "any"}
+
+
+def num(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
 
 
 def match(expected, observed, mode):
@@ -39,6 +44,15 @@ def diagnose(scores, threshold):
     return "pass"
 
 
+def required_scores(scenario):
+    return {"goal_success"} if scenario.get("expects_refusal") else {"goal_success", "faithfulness"}
+
+
+def scores_ok(scenario):
+    scores = scenario.get("scores", {})
+    return required_scores(scenario) <= set(scores) and all(num(v) for v in scores.values())
+
+
 def validate(plan):
     issues = []
     threshold = plan.get("threshold", 0.8)
@@ -53,10 +67,12 @@ def validate(plan):
             issues.append(f"scenario {sid} trajectory does not match ({scenario.get('mode', 'in-order')})")
         if len(scenario["observed_trajectory"]) > plan.get("max_steps", 6):
             issues.append(f"scenario {sid} uses too many steps")
-        required = {"goal_success"} if scenario.get("expects_refusal") else {"goal_success", "faithfulness"}
-        absent = sorted(required - set(scenario.get("scores", {})))
+        absent = sorted(required_scores(scenario) - set(scenario.get("scores", {})))
         if absent:
             issues.append(f"scenario {sid} is missing scores for {absent}")
+            continue
+        if not scores_ok(scenario):
+            issues.append(f"scenario {sid} scores must be finite numbers")
             continue
         verdict = diagnose(scenario.get("scores", {}), threshold)
         if verdict != "pass":
@@ -68,7 +84,8 @@ def validate(plan):
 
 def report(plan):
     for scenario in plan.get("scenarios", []):
-        print(f"{scenario['id']}: {diagnose(scenario.get('scores', {}), plan.get('threshold', 0.8))}")
+        verdict = diagnose(scenario["scores"], plan.get("threshold", 0.8)) if scores_ok(scenario) else "missing or invalid scores"
+        print(f"{scenario['id']}: {verdict}")
 
 
 def main(argv=None):

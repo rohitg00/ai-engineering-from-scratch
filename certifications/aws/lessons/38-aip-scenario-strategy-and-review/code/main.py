@@ -27,19 +27,29 @@ def lesson_exists(path):
     return path.startswith("certifications/aws/lessons/") and (ROOT / path / "docs" / "en.md").is_file()
 
 
+def counts_ok(plan):
+    results = plan.get("results", {})
+    return set(results) == set(DOMAINS) and all(
+        isinstance(r.get(k), int) and not isinstance(r.get(k), bool) for r in results.values() for k in ("correct", "total")
+    ) and all(0 <= r["correct"] <= r["total"] for r in results.values())
+
+
 def domain_scores(plan):
     return {d: r["correct"] / r["total"] for d, r in plan["results"].items() if r["total"]}
 
 
 def review_hours(plan):
     scores = domain_scores(plan)
-    return {d: round(plan["review_hours"] * DOMAINS[d] / 100, 1) for d, s in scores.items() if s < WEAK}
+    return {d: plan["review_hours"] * DOMAINS[d] / 100 for d, s in scores.items() if s < WEAK}
 
 
 def validate(plan):
     issues = []
     if set(plan.get("results", {})) != set(DOMAINS):
         issues.append("record results for all five domains")
+        return issues
+    if not counts_ok(plan):
+        issues.append("each domain needs integer counts with 0 <= correct <= total")
         return issues
     total = sum(r["total"] for r in plan["results"].values())
     if total != plan.get("items", 0):
@@ -60,13 +70,13 @@ def validate(plan):
         if miss.get("domain") not in DOMAINS:
             issues.append(f"miss {miss.get('item')} has an unknown domain")
     for domain, hours in review_hours(plan).items():
-        if plan.get("planned_hours", {}).get(domain, 0) < hours:
-            issues.append(f"{domain} is weak and needs at least {hours} review hours")
+        if plan.get("planned_hours", {}).get(domain, 0) + 1e-9 < hours:
+            issues.append(f"{domain} is weak and needs at least {hours:.2f} review hours")
     return issues
 
 
 def report(plan):
-    if set(plan.get("results", {})) != set(DOMAINS):
+    if not counts_ok(plan):
         print("scores skipped until all five domains are recorded")
         return
     for domain, score in domain_scores(plan).items():

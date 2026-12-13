@@ -56,5 +56,16 @@ class LessonTests(unittest.TestCase):
         self.assertIn('plan must cover exactly the five AIP-C01 domains', validate(self.plan))
 
 
+    def test_malformed_domain_hours_are_blocked(self):
+        self.plan["domains"][0]["hours"] = float("nan")
+        self.assertTrue(any("nonnegative hours" in i for i in validate(self.plan)))
+
+    def test_blank_guide_version_and_duplicate_mocks_are_blocked(self):
+        self.plan["guide_version"] = " "
+        self.plan["mocks"][1]["id"] = self.plan["mocks"][0]["id"]
+        issues = validate(self.plan)
+        self.assertIn("record the guide version and verification date", issues)
+        self.assertIn("schedule two full-length mocks at 75 items and 180 minutes", issues)
+
 if __name__ == "__main__":
     unittest.main()

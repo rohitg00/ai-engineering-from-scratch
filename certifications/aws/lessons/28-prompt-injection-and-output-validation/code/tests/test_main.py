@@ -52,5 +52,9 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(stopped_by(self.plan, {"kind": "unauthorized-refund"}), None)
 
 
+    def test_output_schema_is_required(self):
+        self.plan["layers"]["output_schema"] = False
+        self.assertIn("validate model output against a schema", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

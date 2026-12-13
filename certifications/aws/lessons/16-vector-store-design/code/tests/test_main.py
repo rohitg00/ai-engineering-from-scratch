@@ -53,5 +53,12 @@ class LessonTests(unittest.TestCase):
         self.assertIn(f'index {self.plan["indexes"][0]["name"]} needs a positive shard count', validate(self.plan))
 
 
+    def test_negative_size_and_bad_freshness_are_blocked(self):
+        self.plan["indexes"][0]["size_gib"] = -1
+        self.plan["sync"]["freshness_target_minutes"] = None
+        issues = validate(self.plan)
+        self.assertTrue(any("nonnegative size_gib" in i for i in issues))
+        self.assertIn("freshness target must be a nonnegative number of minutes", issues)
+
 if __name__ == "__main__":
     unittest.main()

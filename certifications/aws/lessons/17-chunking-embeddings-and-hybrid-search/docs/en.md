@@ -41,7 +41,7 @@ A reranker reorders a first-stage candidate list using a model that reads the qu
 
 ## Measure, do not guess
 
-Build a small labeled set: each query lists the chunk IDs that answer it. After every change, compute hit rate at k and mean reciprocal rank. The lab does this with a deterministic keyword-plus-vector simulator over a fixture corpus.
+Build a small labeled set: each query lists the chunk IDs that answer it. After every change, measure whether each relevant chunk lands in the top k; in production you would also track hit rate at k and mean reciprocal rank. The lab checks top-k membership and prints the ranked IDs, using a deterministic keyword-plus-vector simulator over a fixture corpus.
 
 ## Common traps
 

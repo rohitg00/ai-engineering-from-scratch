@@ -61,5 +61,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn('record the as_of date for the retirement check', validate(self.plan))
 
 
+    def test_unregistered_candidate_is_blocked(self):
+        self.plan["candidate"] = "v99"
+        self.assertIn("candidate v99 is not a registered version", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

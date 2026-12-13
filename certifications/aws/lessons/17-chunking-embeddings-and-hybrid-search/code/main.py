@@ -50,9 +50,19 @@ def search(plan, query):
     return [cid for _, cid in sorted(scored, key=lambda s: (-s[0], s[1]))]
 
 
+def usable(plan):
+    cfg = plan.get("chunking", {})
+    size, overlap = cfg.get("max_tokens"), cfg.get("overlap_tokens")
+    ints = all(isinstance(v, int) and not isinstance(v, bool) for v in (size, overlap))
+    return ints and 0 <= overlap < size and isinstance(plan.get("hybrid"), dict)
+
+
 def validate(plan):
     issues = []
     cfg = plan.get("chunking", {})
+    if not usable(plan):
+        issues.append("set integer chunk size and overlap below it, and a hybrid section, before retrieval")
+        return issues
     if not 0.05 <= cfg.get("overlap_tokens", 0) / max(cfg.get("max_tokens", 1), 1) <= 0.2:
         issues.append("overlap should be 5-20% of the chunk size")
     if plan.get("embedding", {}).get("dimensions") not in DIMENSIONS:
@@ -72,6 +82,9 @@ def validate(plan):
 
 
 def report(plan):
+    if not usable(plan):
+        print("retrieval skipped until chunking and hybrid settings validate")
+        return
     for item in plan.get("queries", []):
         print(f"{item['id']:<6} top: {search(plan, item['query'])[:3]}")
 

@@ -17,7 +17,7 @@ def positive(value):
 def replay(plan):
     limits, findings, tokens, previous = plan["limits"], [], 0, None
     for index, step in enumerate(plan["trace"], start=1):
-        tokens += step.get("tokens", 0)
+        tokens += step["tokens"]
         call = (step.get("tool"), step.get("args"))
         if index > limits["max_iterations"]:
             findings.append("iteration cap exceeded")
@@ -37,22 +37,33 @@ def replay(plan):
 def validate(plan):
     issues = []
     limits = plan.get("limits", {})
-    if not 1 <= limits.get("max_iterations", 0) <= 20:
+    cap = limits.get("max_iterations")
+    if isinstance(cap, bool) or not isinstance(cap, int) or not 1 <= cap <= 20:
         issues.append("set an iteration cap between 1 and 20")
     if not positive(limits.get("workflow_timeout_seconds")) or not positive(limits.get("tool_timeout_seconds")):
         issues.append("set workflow and tool timeouts")
     if not plan.get("permissions_boundary"):
         issues.append("attach a permissions boundary to the agent role")
-    for tool, rule in plan.get("approval", {}).items():
+    approval = plan.get("approval", {})
+    for tool, rule in approval.items():
         if not positive(rule.get("wait_timeout_seconds")):
             issues.append(f"approval for {tool} needs an expiry")
+        threshold = rule.get("threshold")
+        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or threshold < 0:
+            issues.append(f"approval for {tool} needs a nonnegative threshold")
     for tool in plan.get("write_tools", []):
         if tool not in plan.get("idempotent_tools", []):
             issues.append(f"write tool {tool} must be idempotent")
+        if tool not in approval:
+            issues.append(f"write tool {tool} needs an approval rule")
+    tokens = [step.get("tokens", 0) for step in plan.get("trace", [])]
+    if any(isinstance(t, bool) or not isinstance(t, int) or t < 0 for t in tokens):
+        issues.append("every trace step needs a nonnegative integer token count")
     missing = [k for k in ("max_iterations", "token_budget") if not positive(limits.get(k))]
     missing += [k for k in ("trace", "tool_allowlist", "approval") if k not in plan]
     if missing:
         issues.append(f"define {', '.join(missing)} before replaying the trace")
+    if issues:
         return issues
     issues.extend(replay(plan))
     return issues

@@ -134,7 +134,7 @@
     ]),
     'aws-20-strands-agents-and-agent-squad': scenarios("Agent routing", "Incoming message", [
       ["Matches one agent's keywords", "Routed to that agent", "The classifier uses input, agent descriptions, and history."],
-      ["Ties between two agents", "Ask for more detail", "A clear default is safer than a guess."],
+      ["Ties between two agents", "Routed to the default agent", "A configured default is safer than a guess."],
       ["Single role, few tools", "Keep one Strands agent", "Add agents only when roles need their own prompt or context."]
     ]),
     'aws-21-safeguarded-agent-workflows': scenarios("Safeguarded agent step", "Agent action", [

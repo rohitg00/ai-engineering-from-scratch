@@ -29,6 +29,9 @@ def validate(plan):
     issues = []
     for workload in plan.get("workloads", []):
         name = workload.get("id")
+        if not isinstance(workload.get("interactive"), bool):
+            issues.append(f"workload {name} needs a true or false interactive flag")
+            continue
         expected = recommend(workload)
         if workload.get("option") != expected:
             issues.append(f"workload {name} should use {expected}")
@@ -47,7 +50,7 @@ def validate(plan):
 
 def report(plan):
     for workload in plan.get("workloads", []):
-        print(f"{str(workload.get('id')):<14} plan {str(workload.get('option')):<12} recommended {recommend(workload)}")
+        print(f"{str(workload.get('id')):<14} plan {str(workload.get('option')):<12} recommended {recommend(workload) if isinstance(workload.get('interactive'), bool) else 'unknown'}")
 
 
 def main(argv=None):

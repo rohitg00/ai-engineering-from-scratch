@@ -42,7 +42,7 @@ class LessonTests(unittest.TestCase):
 
     def test_weak_domain_needs_hours(self):
         self.plan["planned_hours"] = {}
-        self.assertIn('ai-safety-security-governance is weak and needs at least 2.0 review hours', validate(self.plan))
+        self.assertIn('ai-safety-security-governance is weak and needs at least 2.00 review hours', validate(self.plan))
 
     def test_scores_are_raw_fractions(self):
         self.assertEqual(domain_scores(self.plan)["ai-safety-security-governance"], 0.5)
@@ -59,6 +59,11 @@ class LessonTests(unittest.TestCase):
         self.plan["misses"][0]["lesson"] = "certifications/aws/lessons/does-not-exist"
         self.assertIn('miss d-03 needs the missed constraint and a lesson path', validate(self.plan))
 
+
+    def test_correct_above_total_is_blocked(self):
+        result = self.plan["results"]["implementation-integration"]
+        result["correct"] = result["total"] + 1
+        self.assertEqual(validate(self.plan), ["each domain needs integer counts with 0 <= correct <= total"])
 
 if __name__ == "__main__":
     unittest.main()

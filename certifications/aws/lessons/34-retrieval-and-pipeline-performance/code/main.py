@@ -4,20 +4,32 @@
 # Credential-free selector for ANN parameters from a measured sweep.
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
 
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "retrieval-tuning.json"
 
+def num(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+
+
+def valid_row(row):
+    return num(row.get("recall_at_k")) and 0 <= row["recall_at_k"] <= 1 and num(row.get("p95_ms")) and row["p95_ms"] >= 0
+
+
 def choose(plan):
     target, budget = plan["recall_target"], plan["latency_budget_ms"]
-    ok = [s for s in plan["sweep"] if s["recall_at_k"] >= target and s["p95_ms"] <= budget]
+    ok = [s for s in plan["sweep"] if valid_row(s) and s["recall_at_k"] >= target and s["p95_ms"] <= budget]
     return min(ok, key=lambda s: (s["ef_search"], s["p95_ms"]))["ef_search"] if ok else None
 
 
 def validate(plan):
     issues = []
+    bad = [s.get("ef_search") for s in plan.get("sweep", []) if not valid_row(s)]
+    if bad:
+        issues.append(f"sweep rows {bad} need recall from 0 to 1 and a nonnegative p95")
     best = choose(plan)
     if best is None:
         issues.append("no setting meets the recall target within the latency budget")
@@ -28,15 +40,15 @@ def validate(plan):
             if q["matching_docs_in_top_k"] < plan.get("k", 5):
                 issues.append(f"query {q['id']} returns too few results with post-filtering")
     cache = plan.get("cache", {})
-    if not cache.get("ttl_seconds") or not cache.get("invalidate_on_sync"):
+    if not num(cache.get("ttl_seconds")) or cache["ttl_seconds"] <= 0 or not cache.get("invalidate_on_sync"):
         issues.append("retrieval cache needs a TTL and invalidation on sync")
-    if len(plan.get("sweep", [])) < 3:
+    if len({s.get("ef_search") for s in plan.get("sweep", [])}) < 3:
         issues.append("measure at least three settings")
     return issues
 
 
 def report(plan):
-    for s in plan.get("sweep", []):
+    for s in filter(valid_row, plan.get("sweep", [])):
         print(f"ef_search {s['ef_search']:<4} recall {s['recall_at_k']:.2f} p95 {s['p95_ms']} ms")
 
 

@@ -75,5 +75,16 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(apply(self.plan, case), "blocked: word")
 
 
+    def test_text_grounding_threshold_is_blocked(self):
+        self.plan["policy"]["grounding_threshold"] = "0.75"
+        self.assertIn("set a grounding threshold between 0.5 and 0.95", validate(self.plan))
+
+    def test_phrases_match_whole_words_case_insensitively(self):
+        self.plan["policy"]["denied_topics"] = {"advice": ["Should I Invest"]}
+        ask = {"source": "input", "text": "should i invest now?"}
+        near = {"source": "input", "text": "should i investigate this?"}
+        self.assertEqual(apply(self.plan, ask), "blocked: topic advice")
+        self.assertNotEqual(apply(self.plan, near), "blocked: topic advice")
+
 if __name__ == "__main__":
     unittest.main()

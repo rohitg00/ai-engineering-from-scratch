@@ -80,7 +80,7 @@ python3 code/main.py
 python3 -m unittest discover -s code/tests -v
 ```
 
-Pass the path to your own JSON file as the first argument to `code/main.py`. The checker replays each attack through the enabled layers and reports any attack that gets through. The check prints each blocking issue and exits nonzero when the file fails. It runs on local data and needs no AWS credentials.
+Pass the path to your own JSON file as the first argument to `code/main.py`. The checker scores static coverage: it maps each attack kind to the layers that stop it and reports any attack whose layers are all turned off. It does not read the attack text, so changing a payload does not change the result, and it does not test whether a defense stops a real payload. The check prints each blocking issue and exits nonzero when the file fails. It runs on local data and needs no AWS credentials.
 
 ## Capstone Connection
 

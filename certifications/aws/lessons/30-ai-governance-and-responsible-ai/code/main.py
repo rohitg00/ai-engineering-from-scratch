@@ -22,6 +22,9 @@ def validate(plan):
     lineage = plan.get("lineage", {})
     if any(not lineage.get(k) or (isinstance(lineage.get(k), str) and not lineage[k].strip()) for k in LINEAGE):
         issues.append(f"lineage must record {sorted(LINEAGE)}")
+    sources = lineage.get("data_sources")
+    if not isinstance(sources, list) or not sources or not all(isinstance(s, str) and s.strip() for s in sources):
+        issues.append("lineage data_sources must list nonblank source identifiers")
     evaluation = plan.get("evaluation", {})
     threshold = evaluation.get("threshold", 1)
     if evaluation.get("overall", 0) < threshold:

@@ -30,6 +30,11 @@ def latency(plan):
 
 def dependency_issue(plan):
     names = [s["name"] for s in plan.get("stages", [])]
+    if len(names) != len(set(names)):
+        return "stage names must be unique"
+    kinds = {s["name"]: s.get("kind") for s in plan.get("stages", [])}
+    if kinds.get(plan.get("first_token_stage"), "missing") != "generate":
+        return "first_token_stage must name a generate stage"
     for stage in plan.get("stages", []):
         if any(d not in names[:names.index(stage["name"])] for d in stage.get("after", [])):
             return f"stage {stage['name']} depends on a later or unknown stage"

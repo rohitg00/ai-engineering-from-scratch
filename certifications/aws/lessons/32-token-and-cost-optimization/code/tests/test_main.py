@@ -77,5 +77,13 @@ class LessonTests(unittest.TestCase):
         self.assertGreater(request_cost(self.plan), uncached)
 
 
+    def test_negative_output_cap_is_blocked(self):
+        self.plan["context"]["max_output_tokens"] = -1
+        self.assertIn("cap output tokens", validate(self.plan))
+
+    def test_duplicate_layout_part_is_blocked(self):
+        self.plan["prompt_layout"].insert(0, self.plan["prompt_layout"][0])
+        self.assertIn("list each prompt part once in the layout", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

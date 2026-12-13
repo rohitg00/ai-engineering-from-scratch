@@ -57,5 +57,9 @@ class LessonTests(unittest.TestCase):
         self.assertTrue(any(i.startswith("lineage must record") for i in validate(self.plan)))
 
 
+    def test_blank_data_source_is_blocked(self):
+        self.plan["lineage"]["data_sources"] = ["  "]
+        self.assertIn("lineage data_sources must list nonblank source identifiers", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

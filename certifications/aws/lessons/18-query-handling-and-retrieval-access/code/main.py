@@ -53,9 +53,12 @@ def validate(plan):
     if not tool.get("name") or len(tool.get("description", "")) < 40:
         issues.append("tool needs a name and a description the model can act on")
     query = props.get("query", {})
-    if "query" not in schema.get("required", []) or query.get("type") != "string" or "maxLength" not in query:
+    if "query" not in schema.get("required", []) or query.get("type") != "string" or not isinstance(query.get("maxLength"), int) or isinstance(query.get("maxLength"), bool) or query["maxLength"] < 0:
         issues.append("query must be required and length-bounded")
-    if props.get("max_results", {}).get("maximum", 1000) > 10:
+    results = props.get("max_results", {})
+    if "max_results" in props and results.get("type") != "integer":
+        issues.append("max_results must be an integer")
+    elif results.get("maximum", 1000) > 10:
         issues.append("max_results must be bounded at 10 or fewer")
     if FORBIDDEN & set(props):
         issues.append("access scope must come from caller identity, not tool arguments")

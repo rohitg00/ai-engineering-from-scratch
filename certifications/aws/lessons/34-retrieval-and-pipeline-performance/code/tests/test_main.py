@@ -51,5 +51,17 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(choose(self.plan), 64)
 
 
+    def test_invalid_recall_and_zero_ttl_are_blocked(self):
+        self.plan["sweep"][1]["recall_at_k"] = float("nan")
+        self.plan["cache"]["ttl_seconds"] = 0
+        issues = validate(self.plan)
+        self.assertTrue(any("recall from 0 to 1" in i for i in issues))
+        self.assertIn("retrieval cache needs a TTL and invalidation on sync", issues)
+
+    def test_repeated_settings_do_not_count_as_a_sweep(self):
+        self.plan["sweep"] = [dict(self.plan["sweep"][1]) for _ in range(3)]
+        self.plan["selected_ef_search"] = 64
+        self.assertIn("measure at least three settings", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

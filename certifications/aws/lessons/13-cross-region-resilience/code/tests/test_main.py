@@ -65,5 +65,12 @@ class LessonTests(unittest.TestCase):
         self.assertIn('fallback global.example-small-model-v1 violates the residency rule', validate(self.plan))
 
 
+    def test_missing_outcomes_and_negative_retries_are_blocked(self):
+        del self.plan["outcomes"]
+        self.plan["retry"]["max_attempts"] = -1
+        issues = validate(self.plan)
+        self.assertIn("provide an outcomes list to replay", issues)
+        self.assertIn("retries need exponential backoff with jitter and at most 5 attempts", issues)
+
 if __name__ == "__main__":
     unittest.main()

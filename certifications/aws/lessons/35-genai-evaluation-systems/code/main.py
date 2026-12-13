@@ -4,6 +4,7 @@
 # Credential-free release gate for an evaluation run.
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -11,6 +12,10 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "evaluation-run.json"
 
 CATEGORIES = {"common", "edge", "safety"}
+
+
+def num(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
 
 
 def validate(plan):
@@ -32,6 +37,12 @@ def validate(plan):
     baseline = plan.get("baseline", {})
     tolerance = plan.get("regression_tolerance", 0)
     scores = plan.get("candidate", {}).get("scores", {})
+    values = list(thresholds.values()) + list(baseline.values()) + list(scores.values()) + [tolerance]
+    if not all(num(v) for v in values):
+        issues.append("thresholds, baseline, tolerance, and scores must be finite numbers")
+        return issues
+    if not any(metric in scores for metric in thresholds):
+        issues.append("gate at least one metric with a threshold and a candidate score")
     for metric, minimum in thresholds.items():
         score = scores.get(metric, 0)
         if score < minimum:
@@ -39,14 +50,14 @@ def validate(plan):
     for metric, previous in baseline.items():
         if metric not in scores:
             issues.append(f"candidate has no {metric} score to compare with the baseline")
-        elif scores[metric] + tolerance < previous:
+        elif previous - scores[metric] > tolerance + 1e-9:
             issues.append(f"{metric} regresses against baseline")
     return issues
 
 
 def report(plan):
     for metric, score in plan.get("candidate", {}).get("scores", {}).items():
-        print(f"{metric:<14} {score:.2f}")
+        print(f"{metric:<14} {score:.2f}" if num(score) else f"{metric:<14} invalid")
 
 
 def main(argv=None):

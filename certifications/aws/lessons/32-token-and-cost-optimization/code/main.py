@@ -53,6 +53,19 @@ def monthly_cost(plan):
     return request_cost(plan) * plan["requests_per_month"]
 
 
+def numeric_issue(plan):
+    layout = plan.get("prompt_layout", [])
+    if len(layout) != len(set(layout)):
+        return "list each prompt part once in the layout"
+    rate = plan.get("caching", {}).get("hit_rate")
+    if plan.get("caching", {}).get("enabled") and (isinstance(rate, bool) or not isinstance(rate, (int, float)) or not 0 <= rate <= 1):
+        return "cache hit rate must be between 0 and 1"
+    cap = plan.get("context", {}).get("max_output_tokens")
+    if isinstance(cap, bool) or not isinstance(cap, (int, float)) or cap <= 0:
+        return "cap output tokens"
+    return None
+
+
 def validate(plan):
     issues = []
     layout = plan.get("prompt_layout", [])
@@ -60,14 +73,12 @@ def validate(plan):
         issues.append("place a cache point after the static prefix")
     if "cache_point" in layout and any(layout.index(v) < layout.index("cache_point") for v in plan.get("variable_parts", []) if v in layout):
         issues.append("variable content must come after the cache point")
-    rate = plan.get("caching", {}).get("hit_rate")
-    if plan.get("caching", {}).get("enabled") and (isinstance(rate, bool) or not isinstance(rate, (int, float)) or not 0 <= rate <= 1):
-        issues.append("cache hit rate must be between 0 and 1")
+    problem = numeric_issue(plan)
+    if problem:
+        issues.append(problem)
         return issues
     if plan.get("context", {}).get("history_turns", 0) > 8 and not plan.get("context", {}).get("summarize_history"):
         issues.append("summarize history beyond 8 turns")
-    if not plan.get("context", {}).get("max_output_tokens"):
-        issues.append("cap output tokens")
     cheaper = plan.get("cheaper_model")
     if cheaper and cheaper.get("eval_score", 0) < plan.get("quality_threshold", 1):
         issues.append("cheaper model fails the quality threshold")
@@ -80,6 +91,9 @@ def validate(plan):
 
 
 def report(plan):
+    if numeric_issue(plan):
+        print("estimate skipped until the cost inputs validate")
+        return
     print(f"per request {request_cost(plan):.5f} USD, monthly {monthly_cost(plan):.0f} USD")
 
 

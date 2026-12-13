@@ -14,9 +14,15 @@ REQUIRED = {"errors", "latency", "tokens", "safety", "quality"}
 LOG_FIELDS = {"request_id", "session_id", "model_id", "prompt_version", "guardrail_version"}
 
 
+def well_formed(alarm):
+    threshold = alarm.get("threshold")
+    numeric = not isinstance(threshold, bool) and isinstance(threshold, (int, float))
+    return numeric and alarm.get("comparison") in {"above", "below"} and "metric" in alarm
+
+
 def firing(plan, sample):
     fired = []
-    for alarm in plan["alarms"]:
+    for alarm in filter(well_formed, plan["alarms"]):
         value = sample.get(alarm["metric"])
         if value is None:
             continue
@@ -30,7 +36,9 @@ def validate(plan):
     for alarm in plan.get("alarms", []):
         if alarm.get("comparison") not in {"above", "below"}:
             issues.append(f"alarm {alarm.get('name')} needs an above or below comparison")
-    covered = {a.get("category") for a in plan.get("alarms", []) if a.get("comparison") in {"above", "below"}}
+        elif not well_formed(alarm):
+            issues.append(f"alarm {alarm.get('name')} needs a metric and a numeric threshold")
+    covered = {a.get("category") for a in plan.get("alarms", []) if well_formed(a)}
     missing = REQUIRED - covered
     if missing:
         issues.append(f"add alarms for {sorted(missing)}")
