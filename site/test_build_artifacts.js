@@ -709,7 +709,14 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   const lastSaaFoundation = lessonManifest.lessons[awsFoundations[5]];
   assert.equal(lastSaaFoundation.next.path, awsFoundations[6]);
   assert.equal(lastSaaFoundation.navigationByTrack['aws-saa-c03'].next.path, awsFoundations[9]);
-  assert.ok(awsDiscovery.includes('href="lesson?path=' + encodeURIComponent(lastSaaFoundation.path) + '&amp;track=aws-saa-c03"'));
+  const saaRoute = certifications.tracks.find(track => track.id === 'aws-saa-c03').lessons;
+  for (const { path: lessonPath } of saaRoute) {
+    assert.ok(awsDiscovery.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '&amp;track=aws-saa-c03"'), lessonPath);
+  }
+  const firstSaaLesson = lessonManifest.lessons[saaRoute[7].path];
+  const priorSaaLesson = firstSaaLesson.navigationByTrack['aws-saa-c03'].previous;
+  assert.equal(priorSaaLesson.path, awsFoundations[9]);
+  assert.equal(lessonManifest.lessons[priorSaaLesson.path].navigationByTrack['aws-saa-c03'].next.path, firstSaaLesson.path);
   const googleDiscovery = certificationDiscovery.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
   assert.match(googleDiscovery, /Generative AI Leader/);
   assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);
