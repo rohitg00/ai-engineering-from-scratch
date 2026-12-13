@@ -10,11 +10,21 @@ from pathlib import Path
 
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "cost-plan.json"
 
+def effective_hit_rate(plan):
+    layout = plan.get("prompt_layout", [])
+    if not plan["caching"]["enabled"] or "cache_point" not in layout:
+        return 0.0
+    prefix = layout[:layout.index("cache_point")]
+    if any(part in prefix for part in plan.get("variable_parts", [])):
+        return 0.0
+    return plan["caching"]["hit_rate"]
+
+
 def request_cost(plan):
     p, ctx = plan["prices_per_1k"], plan["context"]
     static = ctx["system_tokens"] + ctx["tool_tokens"]
     variable = ctx["chunk_tokens"] * ctx["chunks"] + ctx["turn_tokens"] * ctx["history_turns"] + ctx["user_tokens"]
-    hit = plan["caching"]["hit_rate"] if plan["caching"]["enabled"] else 0.0
+    hit = effective_hit_rate(plan)
     cost = static * (hit * p["cache_read"] + (1 - hit) * p["input"]) / 1000
     cost += variable * p["input"] / 1000
     cost += ctx["max_output_tokens"] * p["output"] / 1000
@@ -28,6 +38,8 @@ def monthly_cost(plan):
 def validate(plan):
     issues = []
     layout = plan.get("prompt_layout", [])
+    if plan.get("caching", {}).get("enabled") and "cache_point" not in layout:
+        issues.append("place a cache point after the static prefix")
     if "cache_point" in layout and any(layout.index(v) < layout.index("cache_point") for v in plan.get("variable_parts", []) if v in layout):
         issues.append("variable content must come after the cache point")
     if plan.get("context", {}).get("history_turns", 0) > 8 and not plan.get("context", {}).get("summarize_history"):

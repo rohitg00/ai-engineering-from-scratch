@@ -10,7 +10,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import DEFAULT_PLAN, validate, request_cost, monthly_cost
+from main import DEFAULT_PLAN, validate, request_cost, monthly_cost, effective_hit_rate
 
 
 class LessonTests(unittest.TestCase):
@@ -39,6 +39,17 @@ class LessonTests(unittest.TestCase):
 
     def test_caching_off_breaks_budget(self):
         self.plan["caching"]["enabled"] = False
+        self.assertIn('estimated 6732 USD exceeds the monthly budget', validate(self.plan))
+
+    def test_missing_cache_point_loses_savings(self):
+        self.plan["prompt_layout"].remove("cache_point")
+        issues = validate(self.plan)
+        self.assertIn('place a cache point after the static prefix', issues)
+        self.assertIn('estimated 6732 USD exceeds the monthly budget', issues)
+
+    def test_variable_prefix_gets_no_cache_hits(self):
+        self.plan["prompt_layout"] = ["timestamp", "system", "tools", "cache_point", "history", "retrieved", "user"]
+        self.assertEqual(effective_hit_rate(self.plan), 0.0)
         self.assertIn('estimated 6732 USD exceeds the monthly budget', validate(self.plan))
 
     def test_budget_alert_required(self):
