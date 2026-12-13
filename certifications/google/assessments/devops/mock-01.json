@@ -174,15 +174,15 @@
       "type": "single",
       "prompt": "A model-backed checkout endpoint must return a usable ranking and complete checkout in 350 ms. Which SLI best reflects this outcome?",
       "options": [
-        "Percentage of scheduled deploys that start on time",
-        "Count of retries that reach the internal gateway",
-        "Average pod CPU over the full business week",
-        "Fraction of eligible checkouts with a usable ranking within 350 ms"
+        "Share of eligible requests with a usable ranking within 350 ms",
+        "Share of eligible requests that complete checkout within 350 ms",
+        "Share of completed checkouts with a usable ranking within 350 ms",
+        "Share of eligible requests with usable ranking and completed checkout by 350 ms"
       ],
       "correct": [
         3
       ],
-      "explanation": "The SLI should measure an outcome customers experience, including both success and an explicit latency threshold. Host resource metrics can help diagnose a failure but are not the customer's outcome.",
+      "explanation": "Count an eligible request as good only when it returns a usable ranking and completes checkout within 350 ms end to end. The denominator includes all eligible requests, including failed checkouts. Measuring either step alone or excluding failed checkouts overstates success.",
       "references": [
         "certifications/google/lessons/103-manage-service-reliability"
       ]
