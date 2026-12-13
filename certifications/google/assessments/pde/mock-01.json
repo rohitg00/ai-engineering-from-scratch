@@ -355,7 +355,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "An interaction reaches a recommendation feature pipeline after midnight. Yesterday's window is still within allowed lateness. What fits?",
+      "prompt": "A recommendation interaction occurs at 23:59 UTC and reaches the pipeline at 00:02 UTC the next day. The pipeline uses daily UTC windows, and the earlier window is still within allowed lateness. What fits?",
       "options": [
         "Use event time and revise the earlier window",
         "Shift every old observation to the report date",
@@ -365,7 +365,7 @@
       "correct": [
         0
       ],
-      "explanation": "Event time places the interaction in yesterday's window; the update policy determines whether it can still revise that result. Receipt time would move the reading to the wrong period, even if the old window is still editable.",
+      "explanation": "Event time places the interaction in the earlier UTC window; allowed lateness still permits an update. Receipt time would incorrectly count it in the next day's window.",
       "references": [
         "certifications/google/lessons/123-streaming-data-pipelines"
       ]
