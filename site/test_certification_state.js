@@ -284,6 +284,21 @@ test('the lesson reader follows the shared foundation order without an exam trac
   assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
 });
 
+test('the AWS shared foundation artifact templates render as clickable links', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { programs, lessonsByPath } = parseCertifications();
+  const aws = programs.find(program => program.id === 'aws-certifications');
+  for (const lessonPath of aws.plannedLessons) {
+    const lesson = lessonsByPath[lessonPath];
+    const html = parseMd(lesson.markdown);
+    const match = html.match(/<a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/([^"]+)"[^>]*>[^<]+ template<\/a>/);
+    assert.ok(match, lessonPath);
+    assert.ok(match[1].startsWith(lessonPath + '/outputs/'), match[1]);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', match[1])), match[1]);
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

@@ -1,3 +1,8 @@
+# Offline tests for the AWS shared core scenario.
+# Lesson: certifications/aws/lessons/05-teardown-and-evidence/docs/en.md
+# Reference: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-billing.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

@@ -56,7 +56,7 @@ Keep your experiments local. In addition to the examples, design a negative case
 
 ## Shipped Artifact
 
-Copy the [teardown-report template](../outputs/teardown-report.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
+Copy the [teardown-report template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/05-teardown-and-evidence/outputs/teardown-report.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
 
 - Run label, owner, and exact set of owned resources
 - Ordered cleanup intentions and follow-up observations
