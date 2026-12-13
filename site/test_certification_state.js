@@ -371,6 +371,18 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const plannedNav = context.addBottomNav('');
   assert.ok(plannedNav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
   assert.ok(plannedNav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+  const finalFoundation = program.sharedLessons.at(-1);
+  const track = published.tracks.find(track => track.id === 'aws-sap-c03');
+  Object.assign(context, { CERTIFICATIONS: published, lessonPath: finalFoundation, flatLessons: [], currentLessonIndex: -1 });
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, false);
+  assert.equal(context.certificationFoundation.id, program.id);
+  assert.doesNotMatch(context.addBottomNav(''), /lesson-nav-btn next/);
+
+  Object.assign(context, { requestedTrackId: track.id, flatLessons: [], currentLessonIndex: -1 });
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, true);
+  assert.ok(context.addBottomNav('').includes(encodeURIComponent(track.lessons[program.sharedLessons.length].path) + '&track=' + track.id));
 });
 
 test('the AWS shared foundation artifact templates render as clickable links', () => {
