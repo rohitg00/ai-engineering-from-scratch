@@ -107,6 +107,7 @@ function loadTab({ storage, clock, page, search, certifications }) {
     Date: clock.Date,
     URLSearchParams,
     URL,
+    AIFSLessonUrl: lessonPath => '/lesson?path=' + encodeURIComponent(lessonPath),
     CERTIFICATIONS: certifications,
     console,
     setInterval(fn) { intervalId += 1; intervals.set(intervalId, fn); return intervalId; },
@@ -201,6 +202,22 @@ test('the Google catalog preview shows the official exam guides when planned', (
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
   assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/associate_cloud_engineer_exam_guide_english\.pdf"[^>]*>Associate Cloud Engineer exam guide/);
+});
+
+test('the ACE card and hero show the exam range rather than the mock length', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const ace = published.tracks.find(track => track.id === 'google-ace');
+  const certifications = {
+    ...published,
+    tracks: [ace],
+    programs: published.programs.filter(program => program.id === ace.programId),
+  };
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  assert.match(catalog.el('certProgramSections').innerHTML, /<strong>50–60<\/strong><span class="cert-fact-label">Questions<\/span>/);
+  const hero = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-ace', certifications });
+  assert.match(hero.el('trackHero').innerHTML, /Questions: 50–60/);
+  assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
 function storedAttempts(storage) {
