@@ -498,6 +498,9 @@ test('the AWS AI Business Strategist route publishes beta preparation alongside 
   const mock = published.assessmentsById['aws-aib-c01-mock-01'];
   assert.equal(mock.timeLimitMinutes, 170);
   assert.equal(mock.questions.length, 85);
+  const multipleResponse = mock.questions.filter(question => question.type === 'multiple');
+  assert.equal(multipleResponse.length, 5);
+  assert.ok(multipleResponse.every(question => question.options.length >= 5));
   assert.equal(published.assessmentsById['aws-aib-c01-diagnostic'].questions.length, 13);
 });
 

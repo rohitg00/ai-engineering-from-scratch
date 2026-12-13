@@ -355,16 +355,17 @@
       "type": "multiple",
       "prompt": "A managed assistant stores business documents. Which two duties does the customer still own? (Select two.)",
       "options": [
-        "Commercially license the provider's foundation model for resale",
         "Decide which records may be uploaded",
-        "Assign employee access to approved records",
-        "Maintain physical hardware at the provider's facilities"
+        "Commercially license the provider's foundation model for resale",
+        "Patch the operating system on the provider's managed servers",
+        "Maintain physical hardware at the provider's facilities",
+        "Assign employee access to approved records"
       ],
       "correct": [
-        1,
-        2
+        0,
+        4
       ],
-      "explanation": "A managed platform can handle infrastructure while the customer remains accountable for the data it submits and its users' access. Neither listed provider activity is an ordinary customer duty.",
+      "explanation": "The customer decides what data to submit and who can access it. The provider maintains its hardware and managed server operating systems; licensing the model for resale is unrelated to operating the assistant.",
       "references": [
         "certifications/aws/lessons/86-ai-governance-and-risk"
       ]
@@ -757,13 +758,14 @@
       "prompt": "Which two assignments distinguish sponsor and champion responsibilities? (Select two.)",
       "options": [
         "Champion accepts enterprise residual risk by default",
-        "Sponsor performs every resource access review personally",
+        "Champion commits funding from other departments",
         "Champion surfaces workflow friction",
+        "Sponsor performs every resource access review personally",
         "Sponsor secures cross-team resources"
       ],
       "correct": [
         2,
-        3
+        4
       ],
       "explanation": "Executive sponsorship removes organizational barriers. Champions support local learning and feedback without implicitly taking on formal executive or enterprise risk accountability.",
       "references": [
@@ -877,16 +879,17 @@
       "type": "multiple",
       "prompt": "An assistant can choose a calendar tool and create appointments after reading an email. Which two controls address its action authority? (Select two.)",
       "options": [
+        "Record calendar actions for later review",
         "Measure the reading level of generated text",
-        "Require confirmation before booking",
         "Increase context for archived reminders",
+        "Require confirmation before booking",
         "Restrict the calendar operations it can call"
       ],
       "correct": [
-        1,
-        3
+        3,
+        4
       ],
-      "explanation": "Confirmation constrains when the agent acts, and restricted operations constrain what it can do. Longer context and readability checks do not enforce authority.",
+      "explanation": "Confirmation constrains when the agent acts, and restricted operations constrain what it can do. Logging helps investigate actions after the fact; longer context and readability checks do not enforce authority either.",
       "references": [
         "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
       ]
@@ -1299,16 +1302,17 @@
       "type": "multiple",
       "prompt": "Which two measurements should a service AI pilot use to balance speed and risk? (Select two.)",
       "options": [
+        "Share of staff who opened the pilot dashboard",
+        "Number of internal launch presentations",
         "Rate of incorrect final resolutions",
         "Elapsed time for comparable cases",
-        "Number of internal launch presentations",
         "Count of model brands evaluated"
       ],
       "correct": [
-        0,
-        1
+        2,
+        3
       ],
-      "explanation": "Faster work is valuable only if resolution quality remains acceptable. Measure both using realistic, comparable workloads rather than relying on procurement or communication activity.",
+      "explanation": "Faster work is valuable only if resolution quality remains acceptable. Measure both using comparable workloads; dashboard visits, launch activity, and model comparisons do not measure either outcome.",
       "references": [
         "certifications/aws/lessons/84-ai-business-value-and-roi"
       ]
@@ -1360,16 +1364,17 @@
       "type": "multiple",
       "prompt": "A drafting assistant must respond to requests not covered by approved text. Which two expected behaviors belong in its evaluation? (Select two.)",
       "options": [
-        "Decline an unsupported conclusion",
         "Substitute a policy from another organization",
+        "Decline an unsupported conclusion",
+        "Publish an answer if the model reports high confidence",
         "Complete the draft by assuming typical practice",
         "Route the request to a named review path"
       ],
       "correct": [
-        0,
-        3
+        1,
+        4
       ],
-      "explanation": "Recognizing missing evidence and providing a review path are both useful. Inferring an answer from unrelated policies undermines factual and operational safeguards.",
+      "explanation": "Recognizing missing evidence and providing a review path are both useful. A model's confidence, common practice, and another organization's policy cannot substitute for approved guidance.",
       "references": [
         "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
       ]
