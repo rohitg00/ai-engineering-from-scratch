@@ -50,6 +50,14 @@ class LabTests(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertIn("retrieval canary", validate({**self.plan, key: value}))
 
+    def test_retrieval_canary_requires_named_indexes_and_boolean_observations(self):
+        for changes in ({"candidate_index": "", "canary_index": ""},
+                        {"rollback_index": " "},
+                        {"revoked_chunk_returned": None},
+                        {"allowed_chunk_returned": 1}):
+            with self.subTest(changes=changes):
+                self.assertIn("retrieval canary", validate({**self.plan, **changes}))
+
 
 if __name__ == "__main__":
     unittest.main()

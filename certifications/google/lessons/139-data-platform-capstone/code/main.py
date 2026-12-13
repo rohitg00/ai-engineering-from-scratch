@@ -8,16 +8,22 @@ import sys
 
 
 def validate(plan):
+    candidate = plan.get("candidate_index")
+    rollback = plan.get("rollback_index")
     gates = {
         "warehouse reconciliation": plan["source_total"] == plan["served_total"],
         "batch idempotence": plan["first_digest"] == plan["replay_digest"],
         "stream reconciliation": plan["stream_unique"] == plan["stream_published"]
         and plan["known_late"] == plan["corrected_late"],
         "authorized access": plan["consumer_can_read"] and not plan["consumer_can_read_raw"],
-        "retrieval canary": plan["candidate_index"] != plan["rollback_index"]
-        and plan["canary_index"] == plan["candidate_index"]
-        and plan["allowed_chunk_returned"]
-        and not plan["revoked_chunk_returned"],
+        "retrieval canary": isinstance(candidate, str)
+        and bool(candidate.strip())
+        and isinstance(rollback, str)
+        and bool(rollback.strip())
+        and candidate.strip() != rollback.strip()
+        and plan.get("canary_index") == candidate
+        and plan.get("allowed_chunk_returned") is True
+        and plan.get("revoked_chunk_returned") is False,
         "isolated recovery": plan["isolated_restore"]
         and plan["loss_minutes"] <= plan["rpo_minutes"]
         and plan["restore_minutes"] <= plan["rto_minutes"],
