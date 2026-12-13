@@ -394,10 +394,17 @@
       var cards = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
         return renderTrackCard(track, cardIndex++);
       }).join('');
+      var foundations = program.status === 'planned' && Array.isArray(program.plannedLessons)
+        ? program.plannedLessons.map(findKnownLesson).filter(function (lesson) {
+          return lesson && lesson.programId === program.id;
+        }).map(function (lesson) {
+          return '<li><a href="lesson?path=' + encodeURIComponent(lesson.path) + '">' + esc(lesson.name) + '</a></li>';
+        }).join('') : '';
       return '<section class="cert-container cert-section cert-program-section" aria-labelledby="' + attr(headingId) + '">' +
         '<div class="cert-section-heading"><div><div class="cert-eyebrow">' + esc(program.provider || 'Certification program') + '</div><h2 id="' + attr(headingId) + '">' + esc(program.name || program.id) + '</h2></div><p>' + esc(program.summary || '') + '</p></div>' +
         (access ? '<aside class="cert-access-notice" aria-label="' + attr((program.shortName || program.name || 'Certification') + ' official exam access') + '">' + access + '</aside>' : '') +
         programLinksHtml(program) +
+        (foundations ? '<h3>Shared foundations</h3><ol>' + foundations + '</ol>' : '') +
         (cards ? '<div class="cert-track-grid">' + cards + '</div>' : '') +
       '</section>';
     }).join('');

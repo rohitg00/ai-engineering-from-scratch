@@ -1,0 +1,78 @@
+{
+  "lesson": "06-bedrock-fundamentals",
+  "title": "Amazon Bedrock Fundamentals",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What output does vectorization need?",
+      "options": [
+        "A completed message",
+        "An audit event",
+        "A policy document",
+        "A numeric vector"
+      ],
+      "correct": 3,
+      "explanation": "Embedding models encode inputs as vectors for tasks such as retrieval."
+    },
+    {
+      "stage": "check",
+      "question": "When does the toy selector favor Converse?",
+      "options": [
+        "Portable chat with model support",
+        "Any task with messages disabled",
+        "Chat with unsupported messages",
+        "Vectorization with a text-only model"
+      ],
+      "correct": 0,
+      "explanation": "The portable messages branch requires chat and Converse capability."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen when an embedding capability is missing?",
+      "options": [
+        "Ignore the application task",
+        "Check the model's embedding support",
+        "Assume the model can embed",
+        "Send a portable chat request"
+      ],
+      "correct": 1,
+      "explanation": "The task requirement must be satisfied before interface selection."
+    },
+    {
+      "stage": "check",
+      "question": "What can differ when changing models behind the same interface?",
+      "options": [
+        "Only the spelling of the API",
+        "The Region name",
+        "Supported modalities and response quality",
+        "The credentials used to authorize the request"
+      ],
+      "correct": 2,
+      "explanation": "A common schema does not guarantee equivalent behavior or features."
+    },
+    {
+      "stage": "post",
+      "question": "What must remain compatible between an index and its queries?",
+      "options": [
+        "Their answer generator's prompt style",
+        "Their message roles and count",
+        "Their audit event destinations",
+        "Their vector model and dimensions"
+      ],
+      "correct": 3,
+      "explanation": "Vector comparison needs compatible representations."
+    },
+    {
+      "stage": "post",
+      "question": "Before a real request, what should you verify?",
+      "options": [
+        "Model, Region, and API support",
+        "Only the model's advertised price",
+        "The exact output expected from the synthetic fixture",
+        "Only the spelling of Bedrock"
+      ],
+      "correct": 0,
+      "explanation": "Compatibility is specific to model, interface, and location."
+    }
+  ]
+}

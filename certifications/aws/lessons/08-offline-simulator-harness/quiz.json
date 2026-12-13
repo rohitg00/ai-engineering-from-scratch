@@ -1,0 +1,78 @@
+{
+  "lesson": "08-offline-simulator-harness",
+  "title": "Offline Simulator Harness",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the primary job of a replay fixture?",
+      "options": [
+        "Provide a known local outcome",
+        "Detect AWS credentials",
+        "Look up a live response",
+        "Retry an external request"
+      ],
+      "correct": 0,
+      "explanation": "Fixtures make known scenarios repeatable without cloud calls."
+    },
+    {
+      "stage": "check",
+      "question": "What happens when a case ID has not been recorded?",
+      "options": [
+        "The response defaults to success",
+        "The harness raises KeyError",
+        "The harness calls Bedrock",
+        "The fixture defaults to denial"
+      ],
+      "correct": 1,
+      "explanation": "A missing case is missing test coverage, not a provider response."
+    },
+    {
+      "stage": "check",
+      "question": "Which outcome is retry eligible in this toy harness?",
+      "options": [
+        "Request success",
+        "Input invalid",
+        "Throttling",
+        "Policy denial"
+      ],
+      "correct": 2,
+      "explanation": "Throttling can justify a bounded retry when separate prerequisites hold."
+    },
+    {
+      "stage": "check",
+      "question": "The replay classifies denial. What follow-up fits?",
+      "options": [
+        "Generate a success fixture",
+        "Repeat unchanged requests",
+        "Convert the response to throttling",
+        "Review policy and scope"
+      ],
+      "correct": 3,
+      "explanation": "Authorization problems require diagnosis rather than blind retries."
+    },
+    {
+      "stage": "post",
+      "question": "What makes a useful regression fixture?",
+      "options": [
+        "Synthetic input and expected behavior",
+        "The original account access token",
+        "Real private data and timing",
+        "A broad assertion of success"
+      ],
+      "correct": 0,
+      "explanation": "Safe reproducible inputs and specific outcomes let a regression fail meaningfully."
+    },
+    {
+      "stage": "post",
+      "question": "A case exists with an unsupported result. What should happen?",
+      "options": [
+        "Retry the same request",
+        "Reject the fixture value",
+        "Treat the case as absent",
+        "Mark the case successful"
+      ],
+      "correct": 1,
+      "explanation": "Malformed recorded data is a contract error, not a missing case."
+    }
+  ]
+}
