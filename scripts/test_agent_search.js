@@ -55,6 +55,21 @@ test('a question ranks the page that answers it first and returns at most two pa
   assert.deepEqual(searchIndex(index, { q: 'zzqqxx' }).results, []);
 });
 
+test('a second matching passage does not crowd out an equally relevant source', () => {
+  const passage = { title: 'Release checks', section: 'The Concept', kind: 'lesson', text: 'Canary deployments reveal errors before a release reaches everyone.' };
+  const built = createIndex([
+    { ...passage, url: '/learn/a/releases' },
+    { ...passage, url: '/learn/a/releases' },
+    { ...passage, url: '/learn/b/releases' },
+    { ...passage, url: '/learn/b/releases' },
+  ]);
+  const found = searchIndex(built, { q: 'canary deployments', limit: 3 }).results;
+  assert.deepEqual(found.map(result => result.url), [
+    ORIGIN + '/learn/a/releases', ORIGIN + '/learn/b/releases', ORIGIN + '/learn/a/releases',
+  ]);
+  assert.ok(found[2].score < found[1].score);
+});
+
 test('a lesson passage ranks above another kind when their text scores are equal', () => {
   const text = 'Gradient clipping caps the norm of the gradient before the update.';
   const tied = createIndex([
