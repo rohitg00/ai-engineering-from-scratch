@@ -33,6 +33,12 @@ class ReviewTests(unittest.TestCase):
                 self.plan.update(staged_digest=reference, production_digest=reference)
                 self.assertIn("Production candidate does not match staging evidence", evaluate(self.plan))
 
+    def test_missing_production_digest_is_invalid_even_if_staged_digest_is_malformed(self):
+        self.plan['staged_digest'] = 'sha256:abc'
+        del self.plan['production_digest']
+        with self.assertRaisesRegex(KeyError, "production_digest"):
+            evaluate(self.plan)
+
     def test_requires_verified_rollback(self):
         self.plan['rollback_verified'] = False
         self.assertIn("Verify a named rollback release", evaluate(self.plan))

@@ -15,7 +15,8 @@ def evaluate(plan):
     if not plan["stage_approved"] or not plan["prod_approved"]:
         findings.append("Record staging and production approvals")
     staged = plan["staged_digest"]
-    if not isinstance(staged, str) or not SHA256_DIGEST.fullmatch(staged) or staged != plan["production_digest"]:
+    production = plan["production_digest"]
+    if not isinstance(staged, str) or not SHA256_DIGEST.fullmatch(staged) or staged != production:
         findings.append("Production candidate does not match staging evidence")
     if not plan["rollback_verified"] or not plan["rollback_release"]:
         findings.append("Verify a named rollback release")
