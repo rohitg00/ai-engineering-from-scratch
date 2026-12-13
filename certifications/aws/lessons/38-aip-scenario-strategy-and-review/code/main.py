@@ -4,6 +4,7 @@
 # Credential-free mock review log scorer.
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -71,7 +72,7 @@ def validate(plan):
             issues.append(f"miss {miss.get('item')} has an unknown domain")
     for domain, hours in review_hours(plan).items():
         if plan.get("planned_hours", {}).get(domain, 0) + 1e-9 < hours:
-            issues.append(f"{domain} is weak and needs at least {hours:.2f} review hours")
+            issues.append(f"{domain} is weak and needs at least {math.ceil(round(hours * 100, 6)) / 100:.2f} review hours")
     return issues
 
 

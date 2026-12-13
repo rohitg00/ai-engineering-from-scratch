@@ -65,5 +65,13 @@ class LessonTests(unittest.TestCase):
         result["correct"] = result["total"] + 1
         self.assertEqual(validate(self.plan), ["each domain needs integer counts with 0 <= correct <= total"])
 
+    def test_displayed_minimum_passes_when_entered(self):
+        domain = "ai-safety-security-governance"
+        self.plan["review_hours"] = 10.42
+        self.plan["planned_hours"][domain] = 2.08
+        self.assertIn(f"{domain} is weak and needs at least 2.09 review hours", validate(self.plan))
+        self.plan["planned_hours"][domain] = 2.09
+        self.assertFalse(any(i.startswith(domain) for i in validate(self.plan)))
+
 if __name__ == "__main__":
     unittest.main()
