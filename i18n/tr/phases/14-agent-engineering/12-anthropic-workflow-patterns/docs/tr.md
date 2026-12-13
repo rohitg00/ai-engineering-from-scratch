@@ -22,10 +22,12 @@ Bir tek fonksiyon çağrısı isteyen sorunlar için takımlar çoklu ajan çer�
 
 ### İş akışları vs. ajanlar
 
+Bir iş akışı ile bir ajan arasındaki fark, genel yürütme yolunu kim kontrol eder: mühendis, model bir dal seçerse bile, bir iş akışı içinde tanımlar; bir ajanda, model onu yönlendirir.
+
 - **Workflow.**LLM ve araçlar önceden belirlenmiş kod yolları ile düzenlenir.
 - **Agent.**LLM'ler kendi araçlarını dinamik yönlendirir ve kendi adımlarını atarlar.
 
-Her ikisi de kendi yerlerine sahiptir. İş akışları daha ucuz, daha hızlı ve hataları düzeltmek daha kolaydır. Ajanlar açık sorunları açarken başarısızlık modlarını akıl yürütmeyi zorlaştırır.
+İş akışları daha ucuz, daha hızlı ve hataları düzeltmek daha kolaydır. Ajanlar açık sorunları açarken başarısızlık modlarını akıl yürütmeyi zorlaştırır.
 
 ### Gelişmiş LLM
 
