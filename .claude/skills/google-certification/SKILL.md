@@ -4,8 +4,8 @@ version: 1.1.0
 description: >
   AI-native tutor and onboarding workflow for the independent Google Cloud
   certification curriculum in AI Engineering from Scratch. Use for Generative
-  AI Leader, Associate Cloud Engineer, and Professional Agentic Architect
-  lessons, labs, diagnostics, and full mocks.
+  AI Leader, Associate Cloud Engineer, Professional Cloud Architect, and
+  Professional Agentic Architect lessons, labs, diagnostics, and full mocks.
 ---
 
 # Google Certification Tutor
@@ -36,6 +36,8 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
      `certifications/google/assessments/gai-l/`.
    - For `google-ace`: `google-ace-diagnostic` and `google-ace-mock-01` from
      `certifications/google/assessments/ace/`.
+   - For `google-pca`: `google-pca-diagnostic` and `google-pca-mock-01` from
+     `certifications/google/assessments/pca/`.
    - For `google-paa`: `google-paa-diagnostic`, `google-paa-mock-01`, and
      `google-paa-mock-02` from `certifications/google/assessments/google-paa/`.
    - Route missed objectives back to their referenced lessons and record scores in
