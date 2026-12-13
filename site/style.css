@@ -2152,6 +2152,9 @@ body[data-palette-open] {
 .lang-panel {
   position: absolute;
   inset: 0;
+  container-type: size;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2199,7 +2202,6 @@ body[data-palette-open] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 24px;
-  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -2257,7 +2259,7 @@ body[data-palette-open] {
   .lang-panel {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     padding-block: 8px;
     gap: 8px;
   }
@@ -2267,6 +2269,10 @@ body[data-palette-open] {
 
 @media (max-width: 600px), (max-height: 460px) {
   .lang-panel .lang-list .lang-item { min-height: 44px; }
+}
+
+@container (max-height: 100px) {
+  .lang-list { overflow: visible; }
 }
 
 /* ============================================================
