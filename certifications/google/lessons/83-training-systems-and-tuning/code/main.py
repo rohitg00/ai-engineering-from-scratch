@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from fractions import Fraction
 from pathlib import Path
 
 FIXTURE = Path(__file__).resolve().parents[1] / "outputs" / "training.json"
@@ -14,7 +15,8 @@ def evaluate(p):
         action = 'improve input throughput'
     else:
         action = 'benchmark data parallelism'
-    return {'next_experiment': action, 'within_budget': p['trial_hours'] * p['workers'] * p['cost_per_worker_hour'] <= p['budget']}
+    cost = Fraction(str(p['trial_hours'])) * Fraction(str(p['workers'])) * Fraction(str(p['cost_per_worker_hour']))
+    return {'next_experiment': action, 'within_budget': cost <= Fraction(str(p['budget']))}
 
 
 def main():

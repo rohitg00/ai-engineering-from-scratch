@@ -36,6 +36,14 @@ class LabTests(unittest.TestCase):
         self.fixture["budget"] = 11
         self.assertEqual(evaluate(self.fixture)["within_budget"], False)
 
+    def test_exact_fractional_budget(self):
+        self.fixture.update(trial_hours=3, workers=1, cost_per_worker_hour=0.1, budget=0.3)
+        self.assertTrue(evaluate(self.fixture)["within_budget"])
+
+    def test_fractional_budget_overrun(self):
+        self.fixture.update(trial_hours=3, workers=1, cost_per_worker_hour=0.1, budget=0.29)
+        self.assertFalse(evaluate(self.fixture)["within_budget"])
+
 
 if __name__ == "__main__":
     unittest.main()
