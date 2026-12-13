@@ -36,10 +36,23 @@
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].native;
     return 'English';
   }
+  var SCRIPT_FONTS = {
+    th: 'https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Kanit:wght@400;500;600&display=swap'
+  };
+  function loadScriptFonts(code) {
+    var href = SCRIPT_FONTS[code];
+    if (!href || document.querySelector('link[data-script-fonts="' + code + '"]')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.setAttribute('data-script-fonts', code);
+    document.head.appendChild(link);
+  }
   function applyDir(code) {
     applied = supported(code) ? code : 'en';
     document.documentElement.lang = code;
     document.documentElement.dir = RTL[code] ? 'rtl' : 'ltr';
+    loadScriptFonts(code);
   }
   window.AIFS_currentLang = current;
   window.AIFS_applyLangDir = applyDir;

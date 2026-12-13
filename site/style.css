@@ -100,6 +100,19 @@ html {
   }
 }
 
+:root:lang(th),
+:root:lang(th) .course-home {
+  --font-display: 'VT323', 'Kanit', ui-monospace, monospace;
+  --font-body: 'Source Serif 4', 'Source Serif Pro', 'Anuphan', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Anuphan', ui-monospace, 'Consolas', monospace;
+}
+:root:lang(th) body,
+:root:lang(th) p { line-height: 1.8; }
+:root:lang(th) h1,
+:root:lang(th) h2,
+:root:lang(th) h3,
+:root:lang(th) h4 { line-height: 1.35; letter-spacing: normal; }
+
 body {
   font-family: var(--font-body);
   font-size: 18px;
