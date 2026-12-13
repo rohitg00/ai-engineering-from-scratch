@@ -622,6 +622,9 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(saa.lessons.at(-1).path, /121-mcp-service-capstone$/);
   const saaMock = certifications.assessmentsById['aws-saa-c03-mock-01'];
   assert.equal(saaMock.timeLimitMinutes, 130);
+  for (const question of saaMock.questions.filter(question => question.type === 'multiple')) {
+    assert.ok(question.options.length >= 5, question.id);
+  }
   assert.deepEqual(
     saa.domains.map(domain => saaMock.questions.filter(question => question.domain === domain.id).length),
     [20, 16, 16, 13]

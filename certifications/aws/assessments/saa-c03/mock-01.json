@@ -178,12 +178,13 @@
       "options": [
         "Place a shared administrator key in the image",
         "Give the runtime only data-plane permissions",
+        "Give release a narrowly scoped deployment role",
         "Permit deployment from every runtime session",
-        "Give release a narrowly scoped deployment role"
+        "Use one role but set a shorter session timeout"
       ],
       "correct": [
         1,
-        3
+        2
       ],
       "explanation": "Runtime and release must have distinct principals and scope. A shared administrator key or runtime deployment authority would preserve the original privilege coupling.",
       "references": [
@@ -580,12 +581,13 @@
       "options": [
         "The public DNS domain and hosted zone",
         "The route table for every VPC subnet",
+        "The source account's default VPC endpoint",
         "The S3 object or its containing bucket policy",
         "The customer managed KMS key and its policy"
       ],
       "correct": [
-        2,
-        3
+        3,
+        4
       ],
       "explanation": "Cross-account access must allow the object request and the use of the encryption key. Routing and DNS configuration do not substitute for either permission check.",
       "references": [
@@ -800,13 +802,14 @@
       "prompt": "A NAT gateway in zone A serves large jobs in zone B. Which charges should be checked before moving to per-zone egress? Select two.",
       "options": [
         "Fixed charges for additional NAT gateways",
-        "Cross-AZ data transfer for the centralized path",
         "The hourly price of IAM role sessions",
+        "Cross-AZ data transfer for the centralized path",
+        "The monthly storage cost of flow logs",
         "The number of DNS domain registrations"
       ],
       "correct": [
         0,
-        1
+        2
       ],
       "explanation": "Centralization can add cross-zone data charges. Additional gateways can reduce those legs but add fixed fees. Evaluate the trade-off together with failure isolation and actual traffic.",
       "references": [
@@ -840,14 +843,15 @@
       "type": "multiple",
       "prompt": "Which two records justify a demonstrated recovery claim? Select two.",
       "options": [
-        "The snapshot icon color at the start",
+        "The number of dashboard widgets present",
         "Observed time until a representative transaction succeeds",
+        "The configured backup interval before the drill",
         "Gap from the last verified recovered transaction to the disruption",
-        "The number of dashboard widgets present"
+        "The snapshot icon color at the start"
       ],
       "correct": [
         1,
-        2
+        3
       ],
       "explanation": "Time until a representative transaction succeeds measures recovery time. The gap from the last verified recovered transaction to the disruption measures data loss in time. Dashboard appearance establishes neither.",
       "references": [
@@ -1063,14 +1067,15 @@
       "type": "multiple",
       "prompt": "An HTTPS status site caches static responses. Which pair covers viewer transport and private S3 origin authorization? Select two.",
       "options": [
-        "Configure plaintext viewer access only",
         "Grant the distribution constrained origin access",
+        "Require HTTPS on the viewer path",
+        "Attach a WAF rule for the viewer path",
         "Allow anonymous reads on the origin bucket",
-        "Require HTTPS on the viewer path"
+        "Configure plaintext viewer access only"
       ],
       "correct": [
-        1,
-        3
+        0,
+        1
       ],
       "explanation": "Viewer HTTPS protects transport to the distribution, while constrained origin access controls who may retrieve the content from the bucket. Those are separate boundaries.",
       "references": [
@@ -1104,14 +1109,15 @@
       "type": "multiple",
       "prompt": "A team queries two fields in years of event files on S3. Which two changes can reduce unnecessary scanning? Select two.",
       "options": [
-        "Convert to a columnar format such as Parquet",
         "Read all partitions before applying date filters",
+        "Convert to a columnar format such as Parquet",
         "Duplicate unused fields into additional JSON blobs",
+        "Bundle all events in one archival object",
         "Partition files on a consistently filtered event date"
       ],
       "correct": [
-        0,
-        3
+        1,
+        4
       ],
       "explanation": "Column projection and partition pruning can both cut scan volume. Reading everything first or duplicating unrelated fields increases or preserves unnecessary work.",
       "references": [
@@ -1266,14 +1272,15 @@
       "type": "multiple",
       "prompt": "A compliance reviewer wants evidence of encryption in transit and independent key authorization. Which pair should be tested? Select two.",
       "options": [
+        "The subnet has more than one route table",
+        "The key rotation interval meets policy",
         "The client actually negotiates TLS",
         "The storage bucket has a readable DNS name",
-        "The reader is allowed to decrypt with the key",
-        "The subnet has more than one route table"
+        "The reader is allowed to decrypt with the key"
       ],
       "correct": [
-        0,
-        2
+        2,
+        4
       ],
       "explanation": "TLS negotiation confirms protection on the transport path. Key access evidence establishes whether the reader can request decryption; a DNS name says nothing about either.",
       "references": [
