@@ -13,7 +13,7 @@ exams.
 |---|---|---|---|
 | [Claude Certifications](claude/README.md) | All four Claude credentials published in the July 2026 exam guides | [Claude onboarding](claude/GETTING_STARTED.md) | [Claude tracks](https://aiengineeringfromscratch.com/certifications.html) |
 | [MCPA Certification](mcpa/README.md) | Model Context Protocol Associate, aligned to the MCP 2026-07-28 specification | [MCPA onboarding](mcpa/GETTING_STARTED.md) | [MCPA track](https://aiengineeringfromscratch.com/certification?id=mcpa-f) |
-| [Google Cloud Certifications](google/README.md) | Planned: Professional Agentic Architect and Generative AI Leader | [Google onboarding](google/GETTING_STARTED.md) | [Google program preview](https://aiengineeringfromscratch.com/certifications.html#certProgram-google-certifications) |
+| [Google Cloud Certifications](google/README.md) | Generative AI Leader and Associate Cloud Engineer; Professional Agentic Architect in development | [Google onboarding](google/GETTING_STARTED.md) | [Google program](https://aiengineeringfromscratch.com/certifications.html#certProgram-google-certifications) |
 
 Each onboarding guide works with Claude Code, Codex, ChatGPT, Cursor, or
 another agent. For published tracks, the tutor skill picks a route, teaches
@@ -29,4 +29,3 @@ materials.
 - No exam dumps, confidential questions, pass guarantees, or answer-pattern tricks.
 - Practice results are raw curriculum scores, not official scaled scores.
 - Hands-on artifacts matter more than passive reading.
-

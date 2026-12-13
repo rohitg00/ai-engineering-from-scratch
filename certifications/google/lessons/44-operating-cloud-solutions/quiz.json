@@ -1,0 +1,78 @@
+{
+  "lesson": "44-operating-cloud-solutions",
+  "title": "Operate and Troubleshoot Google Cloud Services",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Canary errors spike while the stable revision stays healthy. What limits impact fastest?",
+      "options": [
+        "Return traffic to the stable revision",
+        "Set a larger memory size for stable",
+        "Delete the logging bucket immediately",
+        "Rotate the billing export dataset"
+      ],
+      "correct": 0,
+      "explanation": "With a healthy baseline, rollback removes the failing canary from the serving path while preserving its evidence."
+    },
+    {
+      "stage": "check",
+      "question": "Which GKE controller changes the number of Pod replicas?",
+      "options": [
+        "Vertical Pod Autoscaler",
+        "Cloud NAT autoscaler",
+        "Horizontal Pod Autoscaler",
+        "Cloud Run traffic manager"
+      ],
+      "correct": 2,
+      "explanation": "Horizontal autoscaling changes replica count. Vertical autoscaling changes or recommends per-Pod requests."
+    },
+    {
+      "stage": "check",
+      "question": "What should an operator check for an active provider incident affecting their projects?",
+      "options": [
+        "Cloud Billing budget settings",
+        "Personalized Service Health",
+        "Cloud IAM role definitions",
+        "Cloud DNS public zone exports"
+      ],
+      "correct": 1,
+      "explanation": "Personalized Service Health reports provider events relevant to the configured projects."
+    },
+    {
+      "stage": "check",
+      "question": "Which mechanism routes matched Cloud Logging entries to BigQuery?",
+      "options": [
+        "A Monitoring alert",
+        "An Ops Agent pipeline",
+        "A DNS forwarding zone",
+        "A Log Router sink"
+      ],
+      "correct": 3,
+      "explanation": "A sink selects matching log entries and routes them to a supported destination such as BigQuery."
+    },
+    {
+      "stage": "post",
+      "question": "Which action tests actual database recovery instead of backup creation?",
+      "options": [
+        "Restore to an isolated database",
+        "Rerun the same backup schedule",
+        "Increase production disk capacity",
+        "Add a snapshot inventory label"
+      ],
+      "correct": 0,
+      "explanation": "An isolated restore verifies the recovery process without overwriting production."
+    },
+    {
+      "stage": "post",
+      "question": "What should you inspect when new Pods cannot pull their image?",
+      "options": [
+        "Billing export lifetime and query cost",
+        "DNS records for the public front end",
+        "Artifact Registry access and Pod events",
+        "Maximum Cloud Run instance settings"
+      ],
+      "correct": 2,
+      "explanation": "Pod events reveal the pull error and repository access is required for private images."
+    }
+  ]
+}

@@ -545,7 +545,12 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.equal(google.status, undefined);
   assert.equal(google.tutorSkillPath, 'skills/google-certification/SKILL.md');
   assert.ok(certifications.tracks.some(track => track.id === 'google-gai-l'));
-  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 23);
+  const ace = certifications.tracks.find(track => track.id === 'google-ace');
+  assert.ok(ace);
+  assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
+  assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
+  assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 30);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
@@ -675,6 +680,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(googleDiscovery, /Generative AI Leader/);
   assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);
   assert.match(googleDiscovery, /href="certification\?id=google-gai-l"/);
+  assert.match(googleDiscovery, /href="certification\?id=google-ace"/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 
@@ -2140,6 +2146,10 @@ test('figure manifest deterministically routes only providers needed by lesson f
   assert.ok(usedIds.length > 500);
   assert.ok(Object.keys(first.providersByFigure).length < usedIds.length, 'runtime-local figures should not load a provider');
   assert.deepEqual(first.providersByFigure['tokenizer-bpe'], ['figures.js']);
+  for (const id of ['google-40-project-setup', 'google-41-compute-fit', 'google-42-data-placement',
+    'google-43-network-plan', 'google-44-operations', 'google-45-iam', 'google-46-mcp-release']) {
+    assert.deepEqual(first.providersByFigure[id], ['figures-google-certifications.js']);
+  }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));
     assert.deepEqual(indexes, [...indexes].sort((a, b) => a - b));

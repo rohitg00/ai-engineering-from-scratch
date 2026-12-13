@@ -1,0 +1,10 @@
+{
+  "access": "analytics",
+  "product": "BigQuery",
+  "location": "US",
+  "staging_location": "US",
+  "retained_days": 120,
+  "restore_tested": true,
+  "scale_across_regions": true,
+  "multi_region": true
+}
