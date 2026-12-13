@@ -39,5 +39,10 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(weakest(scores), ["identity-and-access-management", "incident-response"])
 
 
+    def test_missing_or_unknown_domain(self):
+        unnamed = {key: value for key, value in entry("detection").items() if key != "domain"}
+        self.assertEqual(grade([unnamed])["problems"], ["entry 1: unknown or missing domain"])
+        self.assertIn("unknown or missing domain", entry_problems(dict(entry("detection"), domain="networking")))
+
 if __name__ == "__main__":
     unittest.main()

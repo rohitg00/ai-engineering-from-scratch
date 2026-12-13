@@ -16,7 +16,8 @@ FORBIDDEN_MARKERS = ("AKIA", "-----BEGIN", "exam question")
 
 
 def entry_problems(entry):
-    problems = [f"missing {field}" for field in REQUIRED_FIELDS if not entry.get(field)]
+    problems = [] if entry.get("domain") in DOMAINS else ["unknown or missing domain"]
+    problems += [f"missing {field}" for field in REQUIRED_FIELDS if not entry.get(field)]
     text = " ".join(str(value) for value in entry.values())
     for marker in FORBIDDEN_MARKERS:
         if marker in text:

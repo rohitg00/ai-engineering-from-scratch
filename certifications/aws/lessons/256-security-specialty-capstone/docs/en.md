@@ -34,7 +34,7 @@ Each entry has a domain, a control, a negative test, evidence, and an owner. A n
 
 ### How the grader works
 
-The lab's `grade` checks each entry for the four required fields and rejects any entry containing forbidden content. It flags strings that look like an access key ID prefix, a PEM header, or the words "exam question," because a bundle must never carry real credentials, private keys, or reconstructed exam items. Only complete entries count toward coverage. The weighted coverage uses the SCS-C03 domain weights, so a bundle missing Identity and Access Management loses 20 points while one missing Incident Response loses 14. A complete bundle covers every domain with no problems.
+The lab's `grade` checks each entry for a known domain and the four required fields and rejects any entry containing forbidden content. It flags strings that look like an access key ID prefix, a PEM header, or the words "exam question," because a bundle must never carry real credentials, private keys, or reconstructed exam items. Only complete entries count toward coverage. The weighted coverage uses the SCS-C03 domain weights, so a bundle missing Identity and Access Management loses 20 points while one missing Incident Response loses 14. A complete bundle covers every domain with no problems.
 
 The grader checks structure, not truth. A reviewer must still read the evidence and confirm it shows what the entry claims. Treat a complete grade as "ready for review," not "secure."
 
