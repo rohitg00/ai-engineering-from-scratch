@@ -32,7 +32,7 @@
       "options": [
         "A routing policy on a private zone",
         "Public reads for every bucket object",
-        "Origin access control with scoped bucket policy",
+        "OAC with a scoped bucket policy",
         "A global security group ingress rule"
       ],
       "correct": 2,
