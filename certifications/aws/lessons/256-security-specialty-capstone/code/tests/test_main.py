@@ -19,7 +19,7 @@ class LessonTests(unittest.TestCase):
 
     def test_bundle_with_temporary_key_id_is_incomplete(self):
         bundle = [entry(domain) for domain in DOMAINS]
-        bundle[0]["evidence"] = "ASIAEXAMPLE"
+        bundle[0]["evidence"] = "ASIAIOSFODNN7EXAMPLE"
         self.assertFalse(grade(bundle)["complete"])
 
     def test_missing_domain(self):
@@ -34,7 +34,7 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(result["problems"], ["entry 1: missing negative_test"])
 
     def test_forbidden_key_material(self):
-        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence="AKIAEXAMPLE")))
+        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence="AKIAIOSFODNN7EXAMPLE")))
 
     def test_forbidden_exam_content(self):
         self.assertTrue(entry_problems(dict(entry("detection"), control="copied exam question")))
@@ -54,7 +54,8 @@ class LessonTests(unittest.TestCase):
         self.assertTrue(entry_problems(dict(entry("detection"), evidence="copied exam question")))
         self.assertEqual(entry_problems(dict(entry("detection"), owner="Nakia")), [])
         self.assertEqual(entry_problems(dict(entry("detection"), evidence="Slovakia audit")), [])
-        self.assertIn("contains forbidden content: ASIA", entry_problems(dict(entry("detection"), evidence="ASIAEXAMPLE")))
+        self.assertEqual(entry_problems(dict(entry("detection"), evidence="ASIAN REGION REVIEW")), [])
+        self.assertIn("contains forbidden content: ASIA", entry_problems(dict(entry("detection"), evidence="ASIAIOSFODNN7EXAMPLE")))
 
 if __name__ == "__main__":
     unittest.main()

@@ -14,7 +14,7 @@ DOMAINS = {
     "security-foundations-and-governance": 14,
 }
 REQUIRED_FIELDS = ("control", "negative_test", "evidence", "owner")
-ACCESS_KEY_ID = re.compile(r"\b(AKIA|ASIA)[A-Z0-9]+\b")
+ACCESS_KEY_ID = re.compile(r"\b(AKIA|ASIA)[A-Z0-9]{16}\b")
 FORBIDDEN_MARKERS = ("-----BEGIN",)
 FORBIDDEN_PHRASES = ("exam question",)
 
