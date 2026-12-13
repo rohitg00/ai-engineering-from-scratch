@@ -1,0 +1,61 @@
+{
+  "verifiedOn": "2026-12-11",
+  "release": {
+    "modelVersion": "gemini-2.5-flash-pinned",
+    "promptVersion": "v2.4.0",
+    "evalDatasetVersion": "underwriting-golden-2026-q4"
+  },
+  "monitoring": {
+    "driftMonitoringEnabled": true,
+    "cadenceHours": 24,
+    "securityPatchSlaDays": 7,
+    "usesFeatureStore": true
+  },
+  "gates": {
+    "minGroundedness": 0.92,
+    "minCompleteness": 0.9,
+    "minSafety": 0.98,
+    "maxP95LatencyMs": 2500
+  },
+  "workflows": [
+    {
+      "id": "internal-meeting-recap",
+      "consequence": "low",
+      "hitlMode": "auto-approve",
+      "reviewerRole": "End User",
+      "kpi": "Drafting time saved per meeting",
+      "scores": {
+        "groundedness": 0.95,
+        "completeness": 0.93,
+        "safety": 0.99,
+        "p95LatencyMs": 1200
+      }
+    },
+    {
+      "id": "branch-faq-drafts",
+      "consequence": "medium",
+      "hitlMode": "sampled-audit",
+      "reviewerRole": "Branch Operations Specialist",
+      "kpi": "Weekly SME acceptance rate",
+      "scores": {
+        "groundedness": 0.94,
+        "completeness": 0.92,
+        "safety": 0.99,
+        "p95LatencyMs": 1500
+      }
+    },
+    {
+      "id": "regulated-credit-memo",
+      "consequence": "high",
+      "hitlMode": "mandatory-hitl",
+      "reviewerRole": "Senior Credit Underwriter",
+      "kpi": "Zero unverified ratio disclosures",
+      "scores": {
+        "groundedness": 0.96,
+        "completeness": 0.95,
+        "safety": 1.0,
+        "p95LatencyMs": 2100
+      }
+    }
+  ]
+}

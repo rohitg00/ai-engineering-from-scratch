@@ -130,7 +130,7 @@ Tutor for the Model Context Protocol Associate exam: lessons, practical labs, an
 - Install: `npx skills add rohitg00/ai-engineering-from-scratch --skill mcpa-certification`
 - Source: https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/skills/mcpa-certification/SKILL.md
 
-### google-certification (v0.1.0)
+### google-certification (v1.0.0)
 
 Onboarding for the planned Google Cloud tracks: choose a credential and find the official study sources.
 

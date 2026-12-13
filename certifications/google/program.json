@@ -4,17 +4,17 @@
   "shortName": "Google Cloud",
   "provider": "Google Cloud",
   "publisher": "AI Engineering from Scratch",
-  "version": "0.1.0",
-  "status": "planned",
+  "version": "1.0.0",
   "lastVerified": "2026-12-11",
-  "guideVersion": "English PDFs linked from the official exam pages",
-  "guideEffective": "Not pinned to an effective date in this preview",
-  "summary": "Professional Agentic Architect and Generative AI Leader are planned. No Google lessons or practice exams are published yet.",
+  "guideVersion": "English PDFs linked from the official exam pages (checked 2026-12-11)",
+  "guideEffective": "2026",
+  "summary": "A free, open-source hands-on curriculum for Google Cloud AI certifications, starting with the published Professional Agentic Architect track.",
+  "promise": "Build, validate, evaluate, and govern the agentic architectures the Google Cloud exam blueprints test.",
   "accessNoticeTitle": "Official Google Cloud exam guides",
-  "accessNotice": "Use Google's current exam guides to start preparing while the AEFS tracks are in development.",
+  "accessNotice": "Exam registration is open directly through Google Cloud ($200 for Professional Agentic Architect, 2 hours, 50-60 questions, 1-year validity as checked 2026-12-11). Always verify current exam policies on Google's official pages.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
-  "scoringNotice": "Future practice scores will be raw curriculum scores, not official exam results or a prediction of a pass.",
-  "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions must be original.",
+  "scoringNotice": "Practice percentages in this curriculum are raw scores, not official Google Cloud exam results or a prediction of a pass.",
+  "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions are original.",
   "prerequisitesPath": "certifications/google/prerequisites.json",
   "officialLinks": [
     {
@@ -31,12 +31,14 @@
     },
     {
       "label": "Generative AI Leader exam guide",
-      "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+      "url": "https://services.google.com/fh/files/misc/generative-ai-leader_exam_guide_english.pdf"
     },
     {
       "label": "Vertex AI name changes",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
     }
   ],
-  "tracks": []
+  "tracks": [
+    "google-paa"
+  ]
 }
