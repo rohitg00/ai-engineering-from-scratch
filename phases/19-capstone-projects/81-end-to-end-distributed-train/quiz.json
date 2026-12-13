@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does a capstone matter when each lesson already had its own tests?",
       "options": [
-        "Composition is a separate property: pieces can pass unit tests but the integration deadlocks, the loss diverges, or the memory grows when they run together",
-        "Cosmetic",
-        "Slower",
-        "Easier to grade"
+        "Composition is a separate property: units can pass tests but the integration deadlocks, diverges, or leaks memory",
+        "Cosmetic; a capstone adds a final summary page to the course and does not test any new behaviour at all",
+        "Slower; the capstone reruns every earlier test in sequence so the total runtime is a better benchmark",
+        "Easier to grade, because the demo prints a letter grade for each student and posts it automatically"
       ],
       "correct": 0,
       "explanation": "End-to-end tests catch wiring bugs that no piece tests in isolation: rendezvous, barrier order, gather contracts."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What four invariants does the demo verify?",
       "options": [
-        "Speed",
-        "Tokens per second",
-        "Hardware",
-        "(a) loss runs to step 20 without NaN, (b) every rank's parameter norm agrees, (c) per-rank optimiser memory equals the ZeRO-1 formula, (d) the step-10 checkpoint reloads byte-equal"
+        "Step speed above a fixed threshold, peak GPU utilisation above 90 percent, and validation accuracy after 20 steps",
+        "Tokens per second above a threshold, wire bandwidth within five percent of the link limit, and loss below 1.0 at step 20",
+        "Hardware detection of the GPU model, the NCCL version, the driver build, the interconnect, and the cluster topology",
+        "Loss reaches step 20 without NaN, rank parameter norms agree, optimiser memory matches ZeRO-1, step-10 checkpoint reloads"
       ],
       "correct": 3,
       "explanation": "Each invariant catches a different composition bug: NaN catches divergence, norm-agree catches sync drift, memory catches sharding bugs, checkpoint catches write atomicity."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is the model a tiny GPT instead of an MLP?",
       "options": [
-        "Required",
-        "Look fancy",
-        "GPT adds LayerNorm running statistics, embedding gradient shape, and softmax+cross-entropy edge cases that an MLP would hide",
-        "Faster"
+        "Required by the ZeRO-1 formula",
+        "Look fancy in the demo output, since a GPT prints longer token samples than an MLP would at the end",
+        "GPT adds embedding gradient shapes and softmax+cross-entropy edge cases that an MLP would hide",
+        "Faster, because a tiny GPT trains in fewer steps than an MLP with the same parameter count"
       ],
       "correct": 2,
       "explanation": "MLP gradient sync was verified in lesson 77; the capstone needs a model with more edge cases to prove composition under realistic ops."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does self-terminating mean in this context?",
       "options": [
-        "Process kills itself",
-        "Fixed step count (20), exit 0 on completion, no human in the loop; if any piece deadlocks the demo never returns and CI catches it",
-        "Crash recovery",
-        "Manual"
+        "Process kills itself with a signal after the first step that produces a NaN loss, to save the cluster time",
+        "Fixed step count (20), exit 0 on completion, and no human; a deadlock means it never returns and CI catches it",
+        "Crash recovery: the demo restarts from its latest checkpoint whenever a rank fails and then carries on",
+        "Manual: an operator must type a stop command once the loss curve flattens, since there is no step limit"
       ],
       "correct": 1,
       "explanation": "A bounded run with exit 0 lets the test rig assert termination; while-True loops mask deadlocks."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "How does the demo combine DDP and ZeRO?",
       "options": [
-        "ZeRO only",
-        "Both at once",
-        "DDP-style broadcast at init for parameter sync, ZeRO-1's reduce_scatter+allgather replaces optimiser.step; DDP gradient allreduce is subsumed into ZeRO's reduce_scatter",
-        "DDP only"
+        "ZeRO replaces DDP; the DDP wrapper is removed, so each rank keeps its own copy of the weights and skips the broadcast",
+        "Both at once: DDP runs its full gradient allreduce and ZeRO-1 then runs a second reduce_scatter on the same buffers",
+        "DDP-style broadcast at init; ZeRO-1's reduce_scatter+allgather replaces optimiser.step and the gradient allreduce",
+        "DDP only; ZeRO-1 is switched off, so every rank holds the full optimiser state and runs optimiser.step locally"
       ],
       "correct": 2,
       "explanation": "ZeRO-1 owns the gradient sync via reduce_scatter, so DDP's separate allreduce is not needed; the broadcast at init is the only DDP-specific call that survives."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does production use wall-clock checkpoint cadence instead of step count?",
       "options": [
-        "Looks cleaner",
-        "Faster",
-        "Required by NCCL",
-        "Step time varies with sequence length and microbatch count; a 10-minute cadence catches the same compute regardless of model size"
+        "Looks cleaner in the training logs, since checkpoint times line up with the wall clock of the cluster nodes",
+        "Faster, because reading the clock is cheaper than the step counter comparison in the training loop",
+        "Required by NCCL, whose watchdog aborts any job that has not written a file within a fixed time window",
+        "Step time varies with sequence length and microbatch count; a 10-minute cadence covers the same compute"
       ],
       "correct": 3,
       "explanation": "The lesson uses step-based for clarity; production runs typically save every 5-15 minutes of wall-clock."

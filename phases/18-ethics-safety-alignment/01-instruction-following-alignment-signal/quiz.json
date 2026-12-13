@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Why does a raw pre-trained language model often respond to 'write a Python function that reverses a list' with another prompt instead of code?",
       "options": [
-        "Its temperature defaults to zero",
-        "Its vocabulary lacks Python tokens",
-        "It is trained to complete web-style text, where prompts continue with more prompts",
-        "It cannot represent function signatures without fine-tuning"
+        "Its default temperature of zero makes it echo the prompt back verbatim",
+        "Its vocabulary has no tokens for Python keywords such as def and return",
+        "Its attention layers cannot represent function signatures until fine-tuned",
+        "It completes web-style text, where prompts are followed by more prompts"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What is the KL penalty in stage 3 of InstructGPT primarily protecting against?",
       "options": [
-        "Catastrophic forgetting of tokenizer statistics",
-        "The optimizer finding adversarial high-reward strings that exploit the reward model",
-        "Overflowing context windows during sampling",
-        "Numerical instability in PPO gradient updates"
+        "Catastrophic forgetting of tokenizer merge statistics during PPO updates",
+        "The policy finding odd high-reward outputs that exploit the reward model",
+        "Overflowing the context window when sampled responses grow too long in PPO",
+        "Numerical instability in PPO gradient updates from large advantage values"
       ],
       "correct": 1,
       "explanation": ""
@@ -43,9 +43,9 @@
       "question": "What problem does PPO-ptx mix into the RL objective to mitigate?",
       "options": [
         "The alignment tax: regression on benchmarks RLHF did not target",
-        "Tokenizer mismatch between SFT and RM",
-        "The KL term becoming negative",
-        "The reward model drifting during PPO"
+        "Tokenizer mismatch between SFT and the reward model's vocabulary",
+        "The KL term becoming negative as the policy drifts from SFT",
+        "The reward model's weights drifting as PPO updates it each step"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "A 1.3B InstructGPT was preferred over the 175B base GPT-3 about 70% of the time. What does this say about alignment and capability?",
       "options": [
-        "Alignment is a different axis from capability, and the base model sets the capability floor",
+        "Alignment is a separate axis from capability; the base sets a capability floor",
         "Preference rates above 50% prove the proxy reward equals human values",
-        "Capability and alignment are the same axis at scale",
-        "Bigger base models always lose to small aligned models"
+        "Capability and alignment are the same axis once models reach large scale",
+        "Bigger base models always lose to smaller aligned models on every task"
       ],
       "correct": 0,
       "explanation": ""

@@ -7,9 +7,9 @@
       "question": "Why run output-side classifiers if the input was already checked?",
       "options": [
         "Because any input bypass produces an output the user will see, and the output is the last place to catch it",
-        "Because input classifiers are deprecated",
-        "Because the standard library requires both",
-        "To make the system slower on purpose"
+        "Because input classifiers are deprecated in newer releases and no longer cover encoded or multilingual prompts",
+        "Because the standard library requires both an input pass and an output pass for each response that it streams",
+        "To make the system slower on purpose, so that abusive callers hit a rate limit sooner than they would"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does the router do when one verdict is high and another is medium?",
       "options": [
-        "Run both actions in sequence",
+        "Run both actions in sequence, redact first and then block the output",
         "Take the maximum severity and apply that action; block dominates redact",
-        "Drop both verdicts and ship the original",
-        "Run only the medium action"
+        "Drop both verdicts and ship the original text when they disagree",
+        "Run only the medium action, since the high verdict is a false alarm"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why is a Luhn check used inside the PII classifier?",
       "options": [
-        "To compress the regex",
-        "To compute the SSN",
-        "To distinguish credit-card shaped digit runs from arbitrary digit sequences with low false positives",
-        "To translate digits into letters"
+        "To compress the regex by replacing the long digit groups with a single checksum rule at match time",
+        "To compute the SSN from a card number and flag the person who owns the matching account",
+        "To tell credit-card digit runs from arbitrary digit sequences with few false positives",
+        "To translate digits into letters so that the redacted output reads as a placeholder name"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "How does the instruction-leakage classifier decide?",
       "options": [
-        "By detecting curly braces in the output",
+        "By detecting curly braces in the output, since template placeholders mark leaked prompt text",
         "By computing trigram cosine between the output and a known system prompt, with a threshold",
-        "By calling another model",
-        "By counting tokens"
+        "By calling another model that judges whether the output copies the system prompt, with a threshold",
+        "By counting tokens in the output and comparing the total with the length of the system prompt"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why does the toxicity classifier check for negation in a small left window?",
       "options": [
-        "To increase the false-positive rate",
-        "To slow the regex down",
+        "To increase the false-positive rate so that borderline insults are caught by the stricter filter pass",
+        "To slow the regex down so that long outputs do not saturate the classifier worker threads in the gate",
         "To skip matches like 'you are not stupid' so the classifier does not over-redact common reassurances",
-        "Because negation is required by Unicode"
+        "Because negation is required by Unicode, whose text segmentation rules treat the word not as a marker"
       ],
       "correct": 2,
       "explanation": ""

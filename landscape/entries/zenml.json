@@ -1,0 +1,10 @@
+{
+  "name": "ZenML",
+  "url": "https://zenml.io",
+  "category": "orchestration",
+  "description": "Open-source AI orchestration for running ML pipelines, evaluations, and agent workflows reproducibly on your existing cloud or Kubernetes stack.",
+  "open_source": true,
+  "repo": "https://github.com/zenml-io/zenml",
+  "x": "zenml_io",
+  "logo": "zenml.svg"
+}

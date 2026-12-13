@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which best describes the original Mitchell et al. (2019) Model Card?",
       "options": [
-        "A model checkpoint manifest only",
-        "A regulatory legal contract",
-        "A 'nutrition label' for ML models: training data, intended use, factors, metrics, evaluation data, quantitative disaggregated analyses, ethical considerations, caveats",
-        "An OpenAPI specification"
+        "A model checkpoint manifest only, listing weight shards, file sizes, and checksums",
+        "A regulatory legal contract that binds the lab to disclose training data to auditors",
+        "A 'nutrition label' for ML models: data, intended use, metrics, ethical considerations",
+        "An OpenAPI specification describing the inference endpoints and their request schemas"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "What does Pushkarna et al. (Google 2022) Data Cards' telescopic / periscopic / microscopic layering provide?",
       "options": [
-        "A pre-RLHF audit checklist",
-        "A telescope-themed visualization library",
-        "A boundary-object framing where the same document serves different readers (non-experts, ML practitioners, auditors) via three zoom levels of detail",
-        "A privacy-preserving query interface"
+        "A privacy-preserving query interface that returns noisy answers about the dataset",
+        "One document serving non-experts, practitioners, and auditors through three zoom levels",
+        "A pre-RLHF audit checklist that auditors complete before reward model training begins",
+        "A telescope-themed visualization library for plotting embedding clusters in notebooks"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What scope does a System Card cover that Model Cards do not?",
       "options": [
-        "Only the tokenizer",
-        "End-to-end AI system: model + safety stack + deployment context, including security capabilities, prompt-injection protection, data-exfiltration detection, alignment, and incident response",
-        "Only the prompt template",
-        "Only the dataset"
+        "The tokenizer, including its vocabulary, merge rules, and special-token handling",
+        "Only the prompt template, including the system message, few-shot examples, and stop rules",
+        "The end-to-end system: model, safety stack, and deployment context, plus incident response",
+        "The dataset, including its sources, licenses, and collection methodology notes"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What did Liang et al. (2024) report about model-card detail and Hugging Face download rate?",
       "options": [
-        "Only ethical-considerations sections affected downloads",
-        "Detail decreased download rates",
+        "Only ethical-considerations sections affected downloads, while the training-data and metrics sections had no measurable effect on weekly download counts for any of the treated models in the study",
+        "Detail decreased download rates, because long cards slowed page loads and pushed users toward shorter model pages competing for the same task in the same listings",
         "Detailed model cards drive a +29.0% weekly download lift on HF for the treatment group vs control (diff-in-diff); adoption pressure is now market-driven, not only compliance-driven",
-        "Detail had no effect on downloads"
+        "Detail had no effect on downloads, since users pick models by leaderboard rank and rarely read the card text before running the weights in their own pipelines"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does Laminator (Duddu et al. 2024) contribute to documentation?",
       "options": [
-        "An automated benchmarking harness",
-        "Verifiable attestations via hardware TEE / cryptographic signatures, so the card can carry a proof-of-claim instead of just a claim",
-        "An LLM-based summary generator",
-        "A replacement for the Datasheets standard"
+        "An automated benchmarking harness that fills in the evaluation section of every card",
+        "Verifiable attestations via hardware TEEs and signatures, so cards carry proof of claims",
+        "An LLM-based summary generator that drafts the intended-use section from the repository",
+        "A replacement for the Datasheets standard, with a shorter questionnaire for datasets"
       ],
       "correct": 1,
       "explanation": ""

@@ -30,6 +30,7 @@
     - phases/19-capstone-projects/27-eval-harness-fixture-tasks
     - phases/19-capstone-projects/28-observability-otel-traces
     - phases/19-capstone-projects/29-end-to-end-coding-task-demo
+    - manuals/langchain-101
 
 - id: ai-safety
   title: AI Safety and Red Teaming
@@ -1243,6 +1244,7 @@
     - phases/16-multi-agent-and-swarms/22-production-scaling-queues-checkpoints
     - projects/durable-agent-jobs
     - projects/cloud-agent-with-aws-strands
+    - manuals/agent-substrate-101
 
 - id: eval-driven-agents
   title: Eval-Driven Agent Development

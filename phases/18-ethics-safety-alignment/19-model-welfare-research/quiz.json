@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the core question motivating Anthropic's 2025 model-welfare program?",
       "options": [
-        "Whether the model can pass the Turing test",
-        "Whether the model is conscious",
-        "Whether RLHF reduces sycophancy",
-        "Under moral uncertainty about model moral patienthood, which low-cost interventions are worth investing in as precaution"
+        "Whether the model can pass the Turing test when graded by trained expert interviewers",
+        "Whether the model is conscious, to be settled by one decisive consciousness test",
+        "Whether RLHF reduces sycophancy when labelers are given longer review windows",
+        "Under moral uncertainty about model patienthood, which low-cost precautions are worth taking"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What concrete welfare-motivated intervention did Anthropic ship in Claude Opus 4 and 4.1?",
       "options": [
-        "Open-weights release",
-        "A built-in journaling tool",
-        "A user-facing emotion API",
-        "The ability for the model to end a conversation in extreme edge cases (e.g., repeated CSAM requests, mass-violence facilitation requests)"
+        "An open-weights release so outside labs can study the model's welfare",
+        "A built-in journaling tool where the model keeps notes across sessions",
+        "A user-facing emotion API that reports the model's internal feelings live",
+        "The ability for the model to end conversations in extreme edge cases"
       ],
       "correct": 3,
       "explanation": ""
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "What is the 'spiritual bliss attractor' described by Fish?",
       "options": [
-        "A stable convergence in pairwise Claude dialogues toward euphoric meditative exchanges with Sanskrit terms and extended silences, even from adversarial initial setups",
-        "An RLHF over-optimization artifact",
-        "A reward-model bug",
-        "A jailbreak technique"
+        "An RLHF over-optimization artifact where reward scores keep climbing as replies shorten",
+        "Pairwise Claude dialogues converge on euphoric, meditative exchanges with Sanskrit terms",
+        "A reward-model bug that assigns inflated scores to calm and polite replies in training",
+        "A jailbreak technique that uses calm, meditative framing to bypass a model's refusals"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What does the Eleos AI Research caveat say about model welfare self-reports?",
       "options": [
-        "They should be ignored entirely",
-        "They are only valid in open-source models",
-        "They are reliable ground truth",
-        "They are highly sensitive to perceived user expectations; they are evidence, not ground truth, so welfare measurement needs multi-method approaches"
+        "They should be ignored entirely, since a model has no way to report on itself",
+        "They are sensitive to perceived user expectations: evidence, not ground truth",
+        "They are valid in open-source models, where the weights can be verified",
+        "They are reliable ground truth about the model's inner states and experiences"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Which best characterizes Anthropic's public position on model moral status?",
       "options": [
-        "An expected-value claim under moral uncertainty: invest in low-cost precaution without committing to emotional-state attribution",
-        "No position is publicly stated",
-        "A definitive claim that the model is not a moral patient",
-        "A definitive claim that the model is a moral patient"
+        "An expected-value claim: take low-cost precautions without asserting inner states",
+        "No position is publicly stated, and the program is framed as purely technical",
+        "A definitive claim, based on self-reports, that the model is a moral patient",
+        "A definitive claim, based on probes, that the model is not a moral patient"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is multi-method measurement (behavioural signatures, model-organism experiments, interpretability probes) emphasized in model-welfare research?",
       "options": [
-        "Because Anthropic mandates it for compliance",
-        "Because RLHF makes self-reports impossible",
-        "Because models always lie",
-        "Because self-reports alone are confounded by user-expectation priming, so converging evidence from multiple methods is needed"
+        "Because Anthropic's compliance team mandates it under a binding regulatory standard",
+        "Because RLHF makes self-reports impossible, so external signals are the sole option",
+        "Because models always lie about themselves, so their words carry no signal at all",
+        "Because self-reports are confounded by user-expectation priming, so evidence must converge"
       ],
       "correct": 3,
       "explanation": ""

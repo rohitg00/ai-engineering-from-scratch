@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does Reflexion replace in standard reinforcement learning?",
       "options": [
-        "Episodic memory with parametric memory",
+        "Episodic memory with parametric memory stored inside the model weights",
         "Gradient updates with natural-language reflections stored between trials",
-        "Policy networks with random search",
-        "Reward shaping with a constant reward"
+        "Policy networks with random search over a fixed set of candidate actions",
+        "Reward shaping with a constant reward added to every environment step"
       ],
       "correct": 1,
       "explanation": "Reflexion uses natural-language reflections in episodic memory instead of weight updates."
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "Why is self-evaluation a weaker signal than scalar feedback?",
       "options": [
-        "The model judging itself has no external grounding so it can rubber-stamp its own answer",
-        "It is slower to compute",
-        "It always requires a larger model",
-        "It cannot run on tools"
+        "It is slower to compute because the judge must re-read the full trajectory each time",
+        "It cannot run on tools, so the judge sees no real environment output",
+        "A self-judging model has no external grounding, so it can rubber-stamp its own answer",
+        "It always requires a larger model than the one that produced the original answer"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Self-eval lacks an external check, so a confident hallucination scores well; pair it with tool-grounded verification."
     },
     {
@@ -55,9 +55,9 @@
       "question": "Which case does the lesson list as a place where Reflexion does NOT help?",
       "options": [
         "An external transient failure like the network being down",
-        "HotpotQA multi-hop questions",
-        "Code generation where tests can score",
-        "ALFWorld navigation tasks"
+        "HotpotQA multi-hop questions answered from a Wikipedia search tool",
+        "Code generation where unit tests can score each attempt",
+        "ALFWorld navigation tasks in a simulated household"
       ],
       "correct": 0,
       "explanation": "Reflecting on a transient external outage produces a reflection that does not help future runs."
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "What is memory rot in the Reflexion pattern?",
       "options": [
-        "Losing reflections when the process restarts",
-        "The reflection prompt exceeds the context window",
-        "Reflections get encrypted by the provider",
-        "Episodic buffer fills with obsolete or wrong reflections and slows or biases future trials"
+        "Reflections get encrypted by the provider, so later trials cannot read them",
+        "The reflection prompt grows past the context window and the oldest entries are cut",
+        "The episodic buffer fills with obsolete or wrong reflections that bias later trials",
+        "Reflections are lost whenever the agent process restarts between two trials"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Accumulated stale or wrong reflections degrade behavior; mitigate with compaction or TTL."
     },
     {
@@ -79,9 +79,9 @@
       "question": "Which production pattern is the lesson's clearest match for Reflexion?",
       "options": [
         "Claude Code's CLAUDE.md learnings prepended to future sessions",
-        "Anthropic's prompt caching",
-        "Cursor's apply-edits flow",
-        "OpenAI's batch API"
+        "Anthropic's prompt caching of a long shared system prompt prefix",
+        "Cursor's apply-edits flow that merges a model diff into a file",
+        "OpenAI's batch API for discounted asynchronous completions"
       ],
       "correct": 0,
       "explanation": "CLAUDE.md learnings, pro-workflow's learn-rule, and Letta's sleep-time compute all externalize the episodic reflection buffer."

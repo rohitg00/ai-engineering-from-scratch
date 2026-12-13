@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is naive cosine search over raw chunks insufficient for cross-repo code retrieval?",
       "options": [
-        "Vector indexes cannot store payloads larger than 1KB",
-        "Cosine similarity is undefined on code embeddings",
-        "Embedding models do not see code as tokens",
-        "It poisons results on generated code, monorepo duplication, and rarely imported symbols"
+        "Vector indexes cannot store payloads larger than 1KB per chunk record",
+        "Cosine similarity is undefined for embeddings of source code files",
+        "Embedding models do not see code as tokens, just as raw bytes",
+        "Generated code and monorepo duplicates crowd out rarely imported symbols"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What does AST-aware chunking mean in the ingestion pipeline?",
       "options": [
-        "Splitting code into fixed 256-token windows",
-        "Compressing chunks with gzip before storage",
-        "Cutting at tree-sitter node boundaries such as function and class spans",
-        "Dropping comments and whitespace before embedding"
+        "Splitting code into fixed 256-token windows with a small overlap",
+        "Compressing chunks with gzip before storage to cut index size",
+        "Cutting at tree-sitter function and class node boundaries",
+        "Dropping comments and whitespace before embedding each chunk"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "Which three retrievable modalities does each chunk get in this pipeline?",
       "options": [
-        "Raw text, gzip, and hash",
-        "Token IDs, syntax tree, and call graph",
-        "AST, IR, and bytecode",
+        "Raw text, gzip bytes, and a content hash per chunk",
+        "Token IDs, a syntax tree, and a call graph per chunk",
+        "AST nodes, LLVM IR, and compiled bytecode per chunk",
         "Dense embedding, BM25 terms, and a natural-language summary"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the role of the cross-encoder reranker after the hybrid retrieval step?",
       "options": [
-        "It scores each query-candidate pair together for higher accuracy than cosine alone",
-        "It rewrites the chunks to remove generated code",
-        "It re-embeds the query in a different model",
-        "It compresses the chunks before sending to the synthesizer"
+        "It scores each query-candidate pair jointly, beating cosine alone",
+        "It rewrites each chunk to strip out generated code before ranking",
+        "It re-embeds the query with a second, larger embedding model",
+        "It compresses the chunks before sending them to the synthesizer"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why does the synthesizer reject answers without (repo/path:start-end) anchors?",
       "options": [
-        "Citation faithfulness gates the answer so users can verify each claim",
-        "Anchors are required by the vector database schema",
-        "Anchors reduce token cost on the synthesis call",
-        "Anchors are needed for downstream BM25 reranking"
+        "Citation faithfulness is gated so users can verify each claim",
+        "Anchors are required by the vector database payload schema on write",
+        "Anchors reduce token cost on the synthesis call by shortening output",
+        "Anchors are needed for the downstream BM25 reranking step to run"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does incremental re-index require to stay under 60 seconds on a 50-file push?",
       "options": [
-        "Dropping the symbol graph entirely",
-        "Throwing away the BM25 index and rebuilding it from scratch",
-        "Re-embedding the full 2M-LOC corpus on each commit",
-        "Re-embedding only chunks whose text changed and recomputing affected symbol edges"
+        "Dropping the symbol graph entirely and keeping only embeddings",
+        "Throwing away the BM25 index and rebuilding it from scratch on every push",
+        "Re-embedding the full 2M-LOC corpus in parallel on each commit",
+        "Re-embedding only changed chunks and recomputing affected symbol edges"
       ],
       "correct": 3,
       "explanation": ""

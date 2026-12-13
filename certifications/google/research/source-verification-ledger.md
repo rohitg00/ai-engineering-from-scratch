@@ -1,0 +1,64 @@
+# Google Cloud source verification ledger
+
+Recheck the exam page and linked guide for each track. Record the version or
+effective date if Google supplies one; otherwise cite the exact guide and the
+date checked. Agentic Architect and Generative AI Leader guide links were
+checked 2026-12-11.
+
+| Credential | Official page | Linked English guide |
+|---|---|---|
+| Professional Agentic Architect | [Exam page](https://cloud.google.com/learn/certification/agentic-architect) | [professional_agentic_architect_exam_guide_english.pdf](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) |
+| Generative AI Leader | [Exam page](https://cloud.google.com/learn/certification/generative-ai-leader) | [generative_ai_leader_exam_guide_english.pdf](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) |
+| Associate Cloud Engineer | [Exam page](https://cloud.google.com/learn/certification/cloud-engineer) | [Standard English exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) |
+| Professional Cloud Architect | [Exam page](https://cloud.google.com/learn/certification/cloud-architect) | [professional_cloud_architect_exam_guide_english.pdf](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) |
+
+## Associate Cloud Engineer standard exam
+
+Checked December 13, 2026 against the official exam page and the English PDF
+linked from its **Standard Exam Guide**. The PDF does not give a revision
+number, publication date, or effective date. Its four sections are:
+
+| Section | Approximate weight |
+|---|---:|
+| Setting up a cloud solution environment | 20% |
+| Planning and implementing a cloud solution | 30% |
+| Ensuring the successful operation of a cloud solution | 30% |
+| Configuring access and security | 20% |
+
+The standard exam is 2 hours, has 50–60 multiple-choice and multiple-select
+questions, and costs US$125 plus applicable tax. The credential is valid
+for three years. Google recommends six months or more of hands-on experience;
+it lists no formal prerequisite. Renewal is outside this track.
+
+The separate [HTML guide](https://cloud.google.com/learn/certification/guides/cloud-engineer)
+still showed a five-section blueprint when checked; the route follows the
+linked standard PDF, which covers Agent Runtime on Gemini Enterprise Agent
+Platform (formerly Vertex AI Agent Engine). The AEFS mock uses 50 items,
+the lower end of the official range.
+
+## Professional Cloud Architect standard exam (verified 2026-12-13)
+
+- Use the English **Standard Exam Guide PDF linked from the certification
+  page**. No version or effective date is printed in the verified PDF. The
+  older HTML guide lists different weights and cases, and the renewal exam
+  uses a different guide; neither is the blueprint for this route.
+- Standard format: 120 minutes, $200 before applicable taxes, 50–60 multiple
+  choice/multiple select questions, two-year validity, no formal prerequisite.
+- Approximate domain weights: design and planning 25%, provisioning 17.5%,
+  security and compliance 17.5%, process optimization 15%, implementation
+  12.5%, and operations excellence 12.5%.
+- Google lists Altostrat Media, Cymbal Retail, EHR Healthcare and KnightMotives
+  Automotive for the standard exam. Two appear on each exam, accounting for
+  20–30% of its questions. AEFS uses two different original cases: 14 questions
+  out of the 56-question mock (25%).
+- [Well-Architected Framework](https://docs.cloud.google.com/architecture/framework)
+  (reviewed by Google 2026-10-13; checked 2026-12-13) frames the design,
+  reliability, security, cost and operational trade-offs taught in the route.
+
+## Product name glossary
+
+- **Vertex AI → Gemini Enterprise Agent Platform.** Use [Google's name-change
+  crosswalk](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)
+  to verify which agent and model features were renamed. Retain the exact
+  wording of the linked exam guide when mapping its objectives. Do not assume
+  every product name, API identifier, or guide changed at the same time.

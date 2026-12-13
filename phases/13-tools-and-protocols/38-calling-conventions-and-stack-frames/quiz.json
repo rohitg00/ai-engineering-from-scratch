@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "The same C function double mixed(int i, double d, long long l, float f) is compiled for Linux x86-64 and for Windows x64. Which registers hold the four arguments?",
       "options": [
-        "Both use edi, xmm0, rsi, xmm1, because both ABIs fill integer and SSE lists in order",
-        "System V: edi, xmm0, rsi, xmm1 (two lists). Microsoft x64: ecx, xmm1, r8, xmm3 (one slot per position)",
-        "System V passes d and f on the stack, because SSE registers carry only return values",
-        "Both use ecx, xmm0, rdx, xmm1, because both ABIs start the integer list at rcx"
+        "Both use edi, xmm0, rsi, xmm1, because both ABIs fill the integer and SSE lists in order",
+        "System V: edi, xmm0, rsi, xmm1. Microsoft x64: ecx, xmm1, r8, xmm3 (one slot per position)",
+        "System V passes d and f on the stack",
+        "Both use ecx, xmm0, rdx, xmm1, because both ABIs start the integer list at rcx and rdx"
       ],
       "correct": 1,
       "explanation": "psABI 3.2.3 assigns INTEGER and SSE classes from two separate register lists. The Microsoft convention is positional: argument k uses RCX/RDX/R8/R9 or XMM0 to XMM3 for slot k, so a double in slot 1 goes to XMM1 and a float in slot 3 in XMM3."
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "The AArch64 keeps prologue is stp x29, x30, [sp, #-0x30]!; str x21, [sp, #0x10]; mov x29, sp; stp x20, x19, [sp, #0x20]. Where is the frame record?",
       "options": [
-        "At the top of the frame next to the caller, because the record must be above the saves",
+        "At the top of the frame next to the caller, above all the callee-saved register slots",
         "At sp+0 and sp+8 after the prologue: x29 at the lower address, x30 above, x29 points at it",
-        "Nowhere, because a function that saves x21 does not need a frame record",
+        "Nowhere: a function that saves x21 and x20 does not need a frame record at all",
         "In x19 and x20, because the stp of x20 and x19 stores the record last"
       ],
       "correct": 1,

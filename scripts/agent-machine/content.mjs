@@ -11,7 +11,7 @@ export const CONCEPT = {
   controller: "RUNTIME · LOOP",
 };
 
-const lesson = (path, title) => ({ href: `/lesson?path=${encodeURIComponent(path)}`, title });
+const lesson = (path, title) => ({ href: "/learn/" + path.split("/").slice(1).map(part => part.replace(/^\d+-/, "")).join("/"), path, title });
 
 export const INFO = {
   carriage: {

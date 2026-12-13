@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What is Gemini 2.5 Computer Use's distinguishing safety feature?",
       "options": [
-        "A per-step safety service that assesses each action before execution and rejects unsafe ones",
-        "Read-only mode by default",
-        "Hard-coded WAF rules",
-        "Mandatory CAPTCHAs"
+        "A per-step safety service that assesses each action and rejects unsafe ones",
+        "Read-only mode by default, so the agent cannot click buttons that submit forms",
+        "Hard-coded WAF rules that block known malicious domains before any request",
+        "Mandatory CAPTCHAs that the agent must solve before each page interaction"
       ],
       "correct": 0,
       "explanation": "Gemini 2.5 Computer Use ships a per-step safety classifier as a defining feature."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "What does the lesson identify as untrusted input across all three models?",
       "options": [
-        "Nothing; everything is trusted",
-        "Only HTTPS responses",
+        "HTTPS responses fetched from sites outside the allowlist",
+        "Nothing; everything the agent sees on screen is trusted equally",
         "Screenshots, DOM text, tool outputs, PDF content, anything retrieved",
-        "Only PDF content"
+        "Only PDF content, because other formats cannot carry instructions"
       ],
       "correct": 2,
       "explanation": "Only direct user instructions count as permission; everything else is untrusted."
@@ -42,7 +42,7 @@
       "stage": "check",
       "question": "Which OSWorld / WebArena numbers does the lesson cite for OpenAI CUA at launch?",
       "options": [
-        "Numbers not reported",
+        "Numbers not reported at launch, just a demo video",
         "OSWorld 99%, WebArena 99%",
         "OSWorld 0%, WebArena 0%",
         "OSWorld 38.1%, WebArena 58.1%, WebVoyager 87%"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is the principal attack the lesson highlights against computer-use agents?",
       "options": [
-        "Network outages",
-        "OS update lag",
-        "Slow rendering",
-        "A malicious page or PDF embedding instructions in retrieved content that the model treats as user intent"
+        "Network outages that cut the agent's connection partway through a long task",
+        "OS update lag, where an outdated desktop image exposes the agent to known exploits",
+        "Slow rendering, where pages load too late for the model to read the screenshot",
+        "A malicious page or PDF embedding instructions that the model treats as user intent"
       ],
       "correct": 3,
       "explanation": "Trusting screenshots or DOM text as permission is the canonical indirect-prompt-injection failure."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "When is human-in-the-loop confirmation specifically recommended?",
       "options": [
-        "Never",
+        "Never; confirmation prompts just slow the agent down",
         "On sensitive actions like login, purchase, file delete",
-        "Only when the model asks",
-        "On read-only navigation"
+        "When the model itself asks for a confirmation",
+        "On navigation like scrolling and page reads"
       ],
       "correct": 1,
       "explanation": "Sensitive actions (money, data exposure, new logins) require explicit human confirmation."

@@ -253,3 +253,10 @@ test('the API URL sends the same CORS header as the file it rewrites to', () => 
 test('the header marks Interviews as the current page on every interview route', () => {
   assert.match(fs.readFileSync(path.join(__dirname, 'header.js'), 'utf8'), /\/\^\\\/interviews\(\?:\\\/\|\$\)\/\.test\(location\.pathname\)/);
 });
+
+test('the index title leads with the search phrase and takes its count from the bank', () => {
+  const html = built.pages.find(item => item.href === '/interviews').html;
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  assert.equal(title, `AI Engineer Interview Questions: ${built.questions.length} with Answers (Free)`);
+  assert.ok(title.length <= 60, title);
+});

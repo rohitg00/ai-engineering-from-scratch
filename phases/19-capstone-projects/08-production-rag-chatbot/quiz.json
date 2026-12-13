@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does prompt caching matter so much in a regulated-domain RAG chatbot?",
       "options": [
-        "It eliminates hallucinations",
-        "At 60-80% hit rate it cuts per-query cost 3-5x by discounting stable prefix tokens",
-        "It removes the need for a vector database",
-        "It improves recall on the rerank stage"
+        "It eliminates hallucinations by pinning answers to cached text",
+        "At a 60-80% hit rate it cuts per-query cost 3-5x on stable prefixes",
+        "It removes the need for a vector database once prompts are cached",
+        "It improves recall on the rerank stage by caching top-k scores"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What goes into the cache header versus the uncached suffix of each request?",
       "options": [
-        "Random text padding to hit cache size",
-        "Only the retrieved documents",
-        "User question first, system prompt last",
-        "System prompt and static policies in the cache header, reranked context as cache extension, user question as the uncached suffix"
+        "Random text padding appended to reach the provider's minimum cache size",
+        "Only the retrieved documents, placed ahead of the system prompt",
+        "User question first, system prompt last, so each prefix is unique",
+        "Static policies cached up front; the user question is the uncached suffix"
       ],
       "correct": 3,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does the retrieval layer respect jurisdiction tags like GDPR or HIPAA?",
       "options": [
-        "It rewrites the user question per region",
-        "It blocks the response after generation only",
-        "It runs a separate index per country",
-        "Role and jurisdiction filters apply before the hybrid search merge so chunks outside the user's scope are never reranked"
+        "It rewrites the user question per region before it reaches the index",
+        "It blocks the response after generation only, using a final regex scan",
+        "It runs a separate vector index per country, role, and data class",
+        "Jurisdiction filters run before the merge, so out-of-scope chunks skip rerank"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Which layered guardrail combination does the synthesis stage pass output through?",
       "options": [
-        "Just an output PII regex",
-        "Only Llama Guard 4 on input",
-        "Llama Guard 4, NeMo Guardrails policy rails, and Presidio PII scrub, plus citation enforcement",
-        "A single LLM-judge faithfulness check"
+        "Just an output PII regex plus a blocklist of banned terms for output",
+        "Only Llama Guard 4 on input, before retrieval starts, with no output checks",
+        "Llama Guard 4, NeMo policy rails, a Presidio PII scrub, and citation checks",
+        "A single LLM-judge faithfulness check with a fixed score cutoff"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does the drift dashboard alert on?",
       "options": [
-        "A change in the underlying LLM provider",
+        "A change in the underlying LLM provider or model version tag",
         "Latency above 200ms",
-        "A retrieval-quality drop, for example a 5% week-over-week dip in nDCG or citation score",
-        "Any new document added to the index"
+        "A retrieval-quality drop, such as a 5% weekly dip in nDCG",
+        "Any new document added to the index by the nightly crawler"
       ],
       "correct": 2,
       "explanation": ""

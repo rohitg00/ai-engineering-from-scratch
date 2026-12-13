@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Which three chapters make up the GPAI Code of Practice (10 July 2025)?",
       "options": [
-        "Capability, Control, Compliance",
+        "Capability, Control, Compliance reporting",
         "Transparency, Copyright, Safety and Security",
-        "Privacy, Bias, Watermarking",
-        "Training, Inference, Deployment"
+        "Privacy, Bias, Watermarking and Provenance",
+        "Training data, Inference, Deployment stages"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does the February 2025 UK AISI rebrand to 'AI Security Institute' signal?",
       "options": [
-        "A narrower scope focused on frontier-capability security, dropping algorithmic bias and free-speech framings",
-        "Closure of UK frontier evaluation",
-        "Merger with the EU AI Office",
-        "Expansion into algorithmic bias"
+        "A narrower security focus on frontier capabilities, dropping bias and free-speech framings",
+        "Closure of UK frontier evaluation work, with its staff moved into the civil service",
+        "Merger with the EU AI Office to run shared frontier evaluations for both regions",
+        "Expansion into algorithmic bias and free-speech work across all public services"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What does the US CAISI rebrand (June 2025) signal in policy direction?",
       "options": [
-        "Mandatory open-source release of frontier models",
-        "Merger with FDA",
-        "A shift toward 'pro-growth AI policies,' with emphasis on standards and innovation support and reduced emphasis on pre-deployment evaluation",
-        "Stricter pre-deployment safety evaluation"
+        "Mandatory open-source release of frontier models above a set compute threshold",
+        "Merger with the FDA so that all AI systems are regulated as medical products",
+        "A shift toward 'pro-growth AI policies' and less emphasis on pre-deployment evaluation",
+        "Stricter pre-deployment safety evaluation, with mandatory government sign-off first"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "What is the headline obligation in Korea's AI Framework Act (effective January 2026)?",
       "options": [
-        "Identical adoption of the EU AI Act",
-        "Total prohibition of foreign AI providers",
-        "Mandatory open-weights for all generative models",
+        "Identical adoption of the EU AI Act, with the same four risk tiers, the same fines, and an EU enforcement office opened in Seoul to run audits",
+        "Total prohibition of foreign AI providers operating in Korea, enforced by blocking overseas model APIs, app stores, and cloud regions",
+        "Mandatory open-weights release for all generative models above a size threshold, with public audits of the full training data",
         "Article 12 establishes an AISI under MSIT and mandates local representatives, risk assessment, and safety measures for high-impact and generative AI"
       ],
       "correct": 3,

@@ -3,22 +3,22 @@
     {
       "stage": "pre",
       "question": "What is the primary difference between a Docker container and a virtual machine?",
-      "options": ["There is no practical difference", "Containers are slower but more secure than VMs", "Containers share the host OS kernel while VMs run their own full OS", "Containers can only run Linux while VMs support any OS"],
+      "options": ["No real difference; both boot a separate guest kernel", "Containers are slower than VMs but isolate more securely", "Containers share the host kernel; VMs run a full guest OS", "Containers can only run Linux while VMs support any OS"],
       "correct": 2,
       "explanation": "Containers share the host kernel and isolate at the process level, making them start in seconds. VMs run a complete guest OS with its own kernel, requiring more resources and slower startup."
     },
     {
       "stage": "pre",
       "question": "What is a Dockerfile?",
-      "options": ["A configuration file for the Docker daemon", "A set of instructions for building a Docker image layer by layer", "A file that lists running containers", "A log file that records container activity"],
+      "options": ["A configuration file for the Docker daemon's settings", "Instructions for building a Docker image layer by layer", "A file listing the containers running on the host", "A log file that records each container's activity"],
       "correct": 1,
       "explanation": "A Dockerfile contains sequential instructions (FROM, RUN, COPY, etc.) that Docker executes to build an image. Each instruction creates a cached layer."
     },
     {
       "stage": "post",
       "question": "Why are volume mounts critical for AI development with Docker?",
-      "options": ["Volumes allow multiple containers to share the same GPU", "Volumes make containers run faster by using host disk speed", "Volumes are required for Python packages to install correctly", "Volumes persist data (models, datasets, code) across container rebuilds so you don't re-download gigabytes each time"],
-      "correct": 3,
+      "options": ["They keep models, datasets, and code across container rebuilds", "Volumes are required for Python packages to install correctly", "Volumes allow multiple containers to share the same GPU", "Volumes make containers run faster by using host disk speed"],
+      "correct": 0,
       "explanation": "Without volumes, everything inside a container is lost when it stops. Volume mounts map host directories into the container, so model weights (14+ GB) and datasets survive rebuilds."
     },
     {
@@ -31,8 +31,8 @@
     {
       "stage": "post",
       "question": "In a Docker Compose file for AI, how does the 'ai-dev' service reach the 'qdrant' vector database?",
-      "options": ["By mounting a shared volume between the two containers", "By using the service name 'qdrant' as the hostname, since Compose creates a shared network", "By configuring a VPN between the containers", "By using the host machine's IP address and port"],
-      "correct": 1,
+      "options": ["By mounting a shared volume between the two containers", "By using the host machine's IP address and mapped port", "By configuring a VPN tunnel between the two containers", "By using 'qdrant' as the hostname on Compose's shared network"],
+      "correct": 3,
       "explanation": "Docker Compose automatically creates a shared network where services can reach each other by name. The ai-dev container connects to 'http://qdrant:6333' using the service name as hostname."
     }
   ]

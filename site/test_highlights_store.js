@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const StoreModule = require('./highlights-store');
 
+globalThis.AIFSLessonUrl = require('./progress.js').lessonUrl;
+
 const KEY = 'aifs:highlights:v2';
 const LESSON_PATH = 'phases/01-math-foundations/04-gradient-descent';
 const MANUAL_PATH = 'manuals/a2a-101';
@@ -56,7 +58,7 @@ test('the store keeps a version 2 record under its own key with page kind and ur
   const saved = JSON.parse(storage.getItem(KEY));
   assert.equal(saved.schemaVersion, 2);
   assert.equal(saved.pages[LESSON_PATH].kind, 'lesson');
-  assert.equal(saved.pages[LESSON_PATH].url, 'lesson.html?path=phases%2F01-math-foundations%2F04-gradient-descent');
+  assert.equal(saved.pages[LESSON_PATH].url, '/learn/math-foundations/gradient-descent');
   assert.equal(saved.pages[MANUAL_PATH].kind, 'manual');
   assert.equal(saved.pages[MANUAL_PATH].url, 'manual-a2a-101.html');
   assert.equal(saved.pages[LESSON_PATH].items[0].sectionOffset, 0.4);
@@ -65,6 +67,27 @@ test('the store keeps a version 2 record under its own key with page kind and ur
   assert.equal(updated.createdAt, item.createdAt);
   assert.equal(store.remove(LESSON_PATH, item.id), true);
   assert.deepEqual(store.pages().map(page => page.path), [MANUAL_PATH]);
+});
+
+test('a saved version 2 record with the old lesson URL opens at the clean URL and keeps its highlights', () => {
+  const saved = JSON.stringify({
+    schemaVersion: 2,
+    updatedAt: 1765000000000,
+    pages: { [LESSON_PATH]: { kind: 'lesson', title: 'Gradient Descent', url: 'lesson.html?path=phases%2F01-math-foundations%2F04-gradient-descent', items: [{ id: 'kept1', color: 'blue', note: 'my note', quote: { exact: 'steepest increase' }, position: { start: 120, end: 137, length: 600 } }] } },
+  });
+  const { storage, store } = storeWith({ [KEY]: saved });
+  const [page] = store.pages();
+  assert.equal(page.path, LESSON_PATH);
+  assert.equal(page.url, '/learn/math-foundations/gradient-descent');
+  assert.deepEqual(page.items.map(item => [item.id, item.note, item.quote.exact]), [['kept1', 'my note', 'steepest increase']]);
+  assert.equal(store.itemUrl(LESSON_PATH, page.items[0]), '/learn/math-foundations/gradient-descent?lang=en#hl-kept1');
+  const md = store.exportMarkdown(undefined, { origin: 'https://example.test' });
+  assert.match(md, /Source: https:\/\/example\.test\/learn\/math-foundations\/gradient-descent\n/);
+  assert.doesNotMatch(md + JSON.stringify(store.pages()), /lesson\.html\?path=/);
+  store.update(LESSON_PATH, 'kept1', { color: 'pink' });
+  const rewritten = JSON.parse(storage.getItem(KEY));
+  assert.equal(rewritten.pages[LESSON_PATH].url, '/learn/math-foundations/gradient-descent');
+  assert.equal(rewritten.pages[LESSON_PATH].items[0].note, 'my note');
 });
 
 test('version 1 data migrates to version 2 and the version 1 copy is kept', () => {
@@ -415,8 +438,8 @@ test('markdown export escapes notes and quotes so they stay plain text', () => {
 });
 
 test('open links carry the language a lesson highlight was made in', () => {
-  assert.equal(StoreModule.itemUrl(LESSON_PATH, { id: 'h1', lang: 'zh-tw' }), 'lesson.html?path=phases%2F01-math-foundations%2F04-gradient-descent&lang=zh-tw#hl-h1');
-  assert.equal(StoreModule.itemUrl(LESSON_PATH, { id: 'h1', lang: 'en' }), 'lesson.html?path=phases%2F01-math-foundations%2F04-gradient-descent&lang=en#hl-h1');
+  assert.equal(StoreModule.itemUrl(LESSON_PATH, { id: 'h1', lang: 'zh-tw' }), '/learn/math-foundations/gradient-descent?lang=zh-tw#hl-h1');
+  assert.equal(StoreModule.itemUrl(LESSON_PATH, { id: 'h1', lang: 'en' }), '/learn/math-foundations/gradient-descent?lang=en#hl-h1');
   assert.equal(StoreModule.itemUrl(MANUAL_PATH, { id: 'h2', lang: 'en' }), 'manual-a2a-101.html#hl-h2');
 });
 

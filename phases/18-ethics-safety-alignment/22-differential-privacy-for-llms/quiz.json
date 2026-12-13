@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does (epsilon, delta)-differential privacy guarantee for a randomized algorithm M?",
       "options": [
-        "For any two datasets differing in one example and any event S, P(M(D) in S) <= e^epsilon * P(M(D') in S) + delta, so any single individual's contribution cannot be reliably inferred",
-        "M is provably equivalent to a non-private algorithm",
-        "M does not memorize any training data ever",
-        "M is deterministic up to noise"
+        "For datasets differing in one example, P(M(D) in S) <= e^epsilon * P(M(D') in S) + delta",
+        "M is provably equivalent to a non-private algorithm when epsilon is below one",
+        "M does not memorize any training data ever, since noise is added at every step",
+        "M is deterministic up to additive noise, so each output is a fixed function of D"
       ],
       "correct": 0,
       "explanation": ""
@@ -31,9 +31,9 @@
       "question": "Why is LoRA + DP-SGD the common 2025 configuration?",
       "options": [
         "LoRA increases epsilon by design",
-        "LoRA removes the need for an accountant",
-        "Full DP-SGD on a frontier model is prohibitive; LoRA limits gradient updates to a small adapter, reducing per-example gradient storage while still providing DP guarantees on the adapter",
-        "It uses LoRA as a tokenizer"
+        "LoRA removes the need for a privacy accountant",
+        "Full DP-SGD is prohibitive at frontier scale; LoRA's small adapter cuts per-example gradients",
+        "It uses LoRA as a tokenizer, so private text does not reach the base model's weights"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How did the March 2025 audit (arXiv:2503.06808) resolve the canary-MIA vs training-data-extraction tension?",
       "options": [
-        "It eliminated the need for canaries entirely",
-        "It showed both measure the same property",
-        "It proved DP-SGD is unnecessary",
-        "It showed they measure different things: MIA on inserted canaries under-reports memorization because canaries are not optimized to be the 'most extractable' examples that actually matter for privacy"
+        "It eliminated the need for canaries entirely by replacing them with real user records",
+        "It showed both measure the same property once canaries are inserted at high frequency",
+        "It proved DP-SGD is unnecessary because canary tests already bound all memorization",
+        "They measure different things; canaries aren't the most extractable examples, so MIA under-reports"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What does PMixED (arXiv:2403.15638) provide as an alternative to DP training?",
       "options": [
-        "A new accountant for Renyi DP",
-        "Inference-time differential privacy via a mixture of experts on next-token distributions, with aggregation noise; avoids DP training entirely",
-        "A way to compute epsilon from epsilon-delta accounting alone",
-        "A faster DP-SGD variant"
+        "A new accountant for Renyi DP that tracks cumulative privacy loss across training steps",
+        "Inference-time DP via a mixture of experts on next-token distributions, with no DP training",
+        "A way to compute epsilon from epsilon-delta accounting alone, with no change to training",
+        "A faster DP-SGD variant that clips per batch rather than per example to save memory"
       ],
       "correct": 1,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What is the Differential Privacy Reversal via LLM Feedback attack?",
       "options": [
-        "An attack on tokenizer entropy",
-        "A countermeasure to canary insertion",
-        "Using a DP-trained model's confidence scores as an oracle to re-identify individuals, even when outputs do not leak directly",
-        "A method to reset epsilon to zero"
+        "An attack on tokenizer entropy that infers which merges came from private text",
+        "A countermeasure to canary insertion that filters inserted strings before training",
+        "Using a DP-trained model's confidence scores as an oracle to re-identify individuals",
+        "A method to reset epsilon to zero after each training epoch so privacy is restored"
       ],
       "correct": 2,
       "explanation": ""

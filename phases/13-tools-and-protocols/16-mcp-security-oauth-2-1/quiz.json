@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "What must a client do with an authorization response iss value?",
       "options": [
-        "Normalize it and compare hostnames",
-        "Store it as clientInfo",
-        "Ignore it after PKCE succeeds",
+        "Normalize it and compare hostnames before using the response",
+        "Store it as clientInfo and use it to label the registered client",
+        "Ignore it after PKCE succeeds, since the code verifier binds the response",
         "Compare it exactly with the recorded issuer before using the response"
       ],
       "correct": 3,
@@ -43,9 +43,9 @@
       "question": "How should a client key issuer-minted OAuth credentials and access tokens?",
       "options": [
         "Issuer-minted credentials by issuer and tokens by issuer plus resource",
-        "All registrations and tokens under one global client name",
-        "By the server display name only",
-        "By protocol session identifier"
+        "All registrations and tokens under one global client name and issuer",
+        "By the server display name only, reused across all of its issuers",
+        "By protocol session identifier, refreshed whenever the client reconnects"
       ],
       "correct": 0,
       "explanation": "Issuer and resource keys prevent minted credentials from crossing security authorities or audiences. A self-hosted CIMD URL remains portable."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "A resource returns 403 with scope notes:delete. What is the correct next step?",
       "options": [
-        "Add notes:delete locally without authorization",
-        "Explain the scope, obtain consent, authorize for it, then retry with a new request id",
-        "Send the MCP token to a downstream API",
-        "Reuse the current token and ignore the challenge"
+        "Add notes:delete to the local token scope list without authorization from the user",
+        "Explain the scope, get consent, authorize for it, then retry with a new request id",
+        "Send the MCP token on to the downstream API and retry the delete there",
+        "Reuse the current token and ignore the challenge, retrying with the same request id"
       ],
       "correct": 1,
       "explanation": "Step-up obtains a newly authorized token before retrying the operation."

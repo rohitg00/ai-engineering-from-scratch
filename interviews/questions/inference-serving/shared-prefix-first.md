@@ -36,7 +36,7 @@ On our L4 with Qwen/Qwen3-8B, vLLM 0.31.0 ran 4 groups of 16 prompts at 8 users.
 | 2,048 | 410 ms | 2,550 ms |
 | 4,096 | 375 ms | 13,353 ms |
 
-With the cache on, the first token took about 400 ms at every length. Without it, the first token grew with the shared part, because every request computed the whole prompt again. The 1,024 row is the cleanest comparison, because both runs held 1,410 MHz or more; there the cache cut the first token about 3 times and gave 50 percent more output. SGLang on the same card gave the same shape: 479 ms against 14,706 ms at 4,096 shared tokens, with the cache-off run throttled to 930 MHz.
+With the cache on, the first token took about 400 ms at every length. Without it, the first token grew with the shared part, because every request computed the whole prompt again. The 1,024 row is the cleanest comparison, because both runs held 1,410 MHz or more; there the cache cut the first token about 3 times and gave 50 percent more output. SGLang 1.0 on the same card gave the same shape: 486 ms against 14,537 ms at 4,096 shared tokens, with the cache-off run throttled to 975 MHz.
 
 ### Why the order decides
 

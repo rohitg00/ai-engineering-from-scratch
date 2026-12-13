@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why does WebArena self-host its four target apps?",
       "options": [
-        "To avoid TLS",
-        "To pin reproducible versions so evaluation is execution-based and not flaky",
-        "To save money",
-        "To run on GPUs"
+        "To avoid TLS handshake errors that real production sites return",
+        "To pin versions so evaluation is reproducible and execution-based",
+        "To save money on the API fees that live sites charge per agent",
+        "To run the four web apps on GPUs for faster page rendering"
       ],
       "correct": 1,
       "explanation": "Pinned self-hosted apps make execution-based evaluation reliable and comparable over time."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does OSWorld use real OS screenshots rather than accessibility APIs?",
       "options": [
-        "Screenshots cost less",
-        "Accessibility APIs leak PII",
+        "Screenshots cost less, since they need fewer tokens than any accessibility tree",
+        "Accessibility APIs leak PII, because they expose every window title and text field",
         "Accessibility APIs are too fast",
-        "Screenshots force the agent to do real GUI grounding in 1920x1080, matching production constraints"
+        "Screenshots force real GUI grounding in 1920x1080, matching production constraints"
       ],
       "correct": 3,
       "explanation": "Screenshot-driven evaluation forces pixel-to-element grounding, the actual production constraint."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does OSWorld-Human add on top of the base benchmark?",
       "options": [
-        "Manually curated gold action trajectories that surface a 1.4-2.7x agent step-inefficiency gap",
-        "A larger screen resolution",
-        "More tasks",
-        "A new OS"
+        "Curated gold action trajectories that expose a 1.4-2.7x agent step-inefficiency gap",
+        "A larger screen resolution that makes the grounding problem harder for every agent",
+        "More tasks, adding several hundred new apps and workflows to the base benchmark",
+        "A new OS, so the benchmark covers Windows, macOS, and Linux desktops alike"
       ],
       "correct": 0,
       "explanation": "Gold trajectories make trajectory efficiency measurable, not just success rate."
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "Which release-time number does the lesson cite for WebArena?",
       "options": [
-        "Best agent at 50% with human at 50%",
-        "Best agent at 0% across the board",
-        "Best agent at 99% with human at 100%",
-        "Best GPT-4 agent 14.41% success vs human 78.24%"
+        "Best GPT-4 agent 99% success vs human 100%",
+        "Best GPT-4 agent 14.41% success vs human 78.24%",
+        "Best agent at 50% success, matching human at 50%",
+        "Best GPT-4 agent 0% success across the board"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "The 14.41% vs 78.24% gap is the WebArena release-time number."
     },
     {
       "stage": "post",
       "question": "What does the lesson warn happens with screenshot-only evaluation when the agent uses DOM or accessibility APIs?",
       "options": [
-        "Nothing changes",
-        "Tests pass trivially",
-        "You exceed the rate limit",
-        "You miss the grounding challenge OSWorld is designed to measure"
+        "Nothing changes, since both input routes give the same score",
+        "Tests pass trivially because the DOM text reveals every answer",
+        "You exceed the rate limit of the accessibility API quickly",
+        "You skip the grounding challenge OSWorld is built to measure"
       ],
       "correct": 3,
       "explanation": "Evaluating an accessibility-API agent on screenshot-only benchmarks skips the grounding test."
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "Why is ignoring trajectory length a benchmarking failure?",
       "options": [
-        "Length is the only metric that matters",
-        "It hides cost and inefficiency that success rate alone misses (the 1.4-2.7x gap OSWorld-Human surfaces)",
-        "Trajectories are not measurable",
+        "Length is the metric that matters most, so success rate is secondary",
+        "It hides cost and inefficiency that success rate misses (OSWorld-Human's 1.4-2.7x gap)",
+        "Trajectories are not measurable, since step counts vary between runs of one task",
         "Trajectory length always matches gold"
       ],
       "correct": 1,

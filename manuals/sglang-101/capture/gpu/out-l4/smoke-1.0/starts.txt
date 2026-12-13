@@ -1,0 +1,9 @@
+# SGLang 1.0.0 in /data/sglang/.venv-1.0 on one NVIDIA L4. c1-default started with empty kernel caches, c1-default-warm with the caches of c1-default kept.
+== c1-default: python -m sglang.launch_server --model-path Qwen/Qwen3-8B --host 127.0.0.1 --port 30000 --enable-cache-report --enable-metrics --mem-fraction-static 0.85
+launched 2026-12-05 14:57:10 UTC
+[2026-12-05 14:59:19] Engine startup timings (s): load_weight=3.63, kv_cache_allocation=0.40, scheduler_e2e=106.62, cuda_graph={prefill=95.91, decode=2.18, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=117.51
+[2026-12-05 14:59:38] The server is fired up and ready to roll!
+== c1-default-warm: python -m sglang.launch_server --model-path Qwen/Qwen3-8B --host 127.0.0.1 --port 30000 --enable-cache-report --enable-metrics --mem-fraction-static 0.85
+launched 2026-12-05 15:01:20 UTC
+[2026-12-05 15:02:23] Engine startup timings (s): load_weight=3.58, kv_cache_allocation=0.39, scheduler_e2e=40.02, cuda_graph={prefill=29.44, decode=2.16, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=51.14
+[2026-12-05 15:02:25] The server is fired up and ready to roll!

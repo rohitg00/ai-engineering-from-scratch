@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "What is the GIL trap in Locust-based LLM load testing?",
       "options": [
-        "Client-side tokenization runs under the Python GIL and queues behind request generation, inflating reported inter-token latency",
-        "Locust requires CUDA",
-        "Locust only works on Windows",
-        "Locust does not support HTTP"
+        "Locust does not support HTTP, so streaming token responses cannot be measured at all",
+        "Tokenization runs under the Python GIL behind request generation, inflating reported inter-token latency",
+        "Locust requires CUDA on the load-generator host",
+        "Locust only works on Windows hosts, because its worker processes depend on Win32 sockets for load"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What is the prompt-uniformity trap?",
       "options": [
-        "Uniform prompts always slow the server down",
-        "Sampling from a real distribution under-represents long prompts",
-        "Looping the same prompt makes prefix caching look like full concurrent decode, inflating reported throughput",
-        "Uniform prompts require streaming"
+        "Uniform prompts always slow the server down because identical requests contend for one KV block",
+        "Sampling from a real distribution under-represents long prompts and hides tail latency",
+        "Looping one prompt makes prefix caching look like full concurrent decode, inflating reported throughput",
+        "Uniform prompts require streaming responses, or the server rejects repeated identical requests"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How does the lesson recommend building a realistic prompt distribution?",
       "options": [
-        "Random characters per request",
-        "Always use the same prompt to maximize cache hits",
+        "Random characters per request, generated at the target input length from a fixed seed",
+        "Always use the same prompt so the cache warms and throughput numbers stay comparable",
         "Hand-write 5 prompts and shuffle",
-        "Sample from a real distribution using mean and stddev (for example LLMPerf's --mean-input-tokens / --stddev-input-tokens) or replay real traffic"
+        "Sample a real distribution via mean and stddev (e.g. LLMPerf flags) or replay real traffic"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,8 +54,8 @@
       "stage": "post",
       "question": "Which 2026 tool combination is positioned as best for CI/CD SLA gates and Kubernetes-native distributed runs?",
       "options": [
-        "guidellm only",
-        "Vegeta only",
+        "guidellm, run as a single process from one workstation outside Kubernetes",
+        "Vegeta only, driven by shell scripts against a static list of HTTP targets",
         "k6 v2026.1.0 with the k6 Operator 1.0 GA (TestRun / PrivateLoadZone CRDs)",
         "Locust 2.43.3 stock"
       ],
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which failure mode does the soak load pattern catch?",
       "options": [
-        "Cold-start tail",
-        "Tokenizer GIL contention",
+        "Cold-start tail latency when the autoscaler adds replicas in the first minutes",
+        "Tokenizer GIL contention in the load generator at high concurrency levels",
         "Memory leaks, connection-pool drift, and observability overflow over hours",
-        "Cache eviction storms"
+        "Cache eviction storms when the prefix cache fills during a sudden burst"
       ],
       "correct": 2,
       "explanation": ""

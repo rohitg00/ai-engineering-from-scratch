@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does the capstone produce?",
       "options": [
-        "A monitoring dashboard",
-        "A versioned drop-in directory (agent-workbench-pack/) with the seven surfaces plus a bin/install.sh that lays them down idempotently",
-        "A research paper",
-        "A new LLM"
+        "A monitoring dashboard that charts token spend, latency, and gate verdicts per run",
+        "A versioned drop-in directory (agent-workbench-pack/) with seven surfaces and bin/install.sh",
+        "A research paper that compares workbench and baseline agents on three benchmarks",
+        "A new LLM that is fine-tuned on workbench traces so it follows AGENTS.md rules"
       ],
       "correct": 1,
       "explanation": "The pack is the recipe; each install is a serving."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does the pack carry a VERSION file?",
       "options": [
-        "To track agent IQ",
-        "For SEO",
-        "To advertise on Hacker News",
-        "Major bumps for schema/script changes that require migrations; minor for additions; patch for doc-only; the target repo records which version it was installed against"
+        "To track agent IQ across releases, scoring each pack version on a public reasoning benchmark",
+        "For SEO, so the pack's repository page ranks higher in search results for agent workbench terms",
+        "To advertise on Hacker News, where a version number in the post title earns more upvotes",
+        "Major for migrations, minor for additions, patch for docs; the target repo records its installed version"
       ],
       "correct": 3,
       "explanation": "Same shape as npm, Cargo, pyproject.toml; VERSION is the contract, not the marketing."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does cross-tool distribution look like in this pack?",
       "options": [
-        "One source file with symlinks (ln -s AGENTS.md CLAUDE.md, .cursor/rules/, .github/copilot-instructions.md) so the same source fans out to every coding agent",
-        "Manual copy per tool",
-        "Hard-code each tool's path",
-        "A vendor lock per tool"
+        "One source file with symlinks (ln -s AGENTS.md CLAUDE.md, .cursor/rules/) fanned out to every agent",
+        "Manual copy of the file into each tool's config folder, kept in sync by hand each week",
+        "Hard-code each tool's path inside the install script, with one branch per supported agent",
+        "A vendor lock per tool, with a separate paid license for every coding agent in the stack"
       ],
       "correct": 0,
       "explanation": "Nx's nx ai-setup is the reference; the pack's installer does the same with symlinks."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "How does the lesson recommend the uninstaller behave?",
       "options": [
-        "Delete only docs",
-        "Refuse on non-trivial state; never delete user agent_state.json, task_board.json, or outputs/; only remove schemas, scripts, docs, and AGENTS.md (with opt-out)",
-        "Delete everything including state",
-        "Disable git"
+        "Delete only the docs folder and leave every script, schema, and state file in place on disk",
+        "Refuse on non-trivial state; keep agent_state.json, task_board.json, and outputs/; remove schemas, scripts, docs",
+        "Delete everything including state, so the target repo returns to exactly its pre-install file tree",
+        "Disable git for the repo and remove the .git folder so the pack cannot touch history"
       ],
       "correct": 1,
       "explanation": "State belongs to the user; the pack does not own it."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What stays OUT of the pack?",
       "options": [
-        "Scripts",
-        "Schemas",
-        "Project-specific tasks, vendor SDK calls, team onboarding prose — the pack is framework-agnostic and lives next to onboarding, not inside it",
-        "The installer"
+        "Scripts that validate state, run probes, and generate handoff packets for each new session",
+        "Schemas for the state file, the task board, and the feedback records in each repo",
+        "Project-specific tasks, vendor SDK calls, and onboarding prose; the pack stays framework-agnostic",
+        "The installer that lays the surfaces down and the uninstaller that removes them"
       ],
       "correct": 2,
       "explanation": "Tasks belong on the target repo's board, not the pack; vendor SDK calls would lock the pack to one framework."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Through what channel does the pack ship to many coding agents at once?",
       "options": [
-        "SkillKit-style distribution (skillkit install agent-workbench-pack) lays it down across 32 AI agents from a single source",
-        "Email attachment",
-        "Hand-copy",
-        "GitHub release notes only"
+        "SkillKit-style distribution: skillkit install agent-workbench-pack covers 32 agents from one source",
+        "An email attachment sent to each agent's maintainer, with steps to install it by hand",
+        "Hand-copy of the folder into every agent's config directory on each developer machine",
+        "GitHub release notes only, where each agent's maintainer finds and copies the files"
       ],
       "correct": 0,
       "explanation": "Pack repo is the source of truth; SkillKit is the distribution channel; vendor lock-in collapses."

@@ -1,2 +1,2 @@
-[2026-10-18 14:28:40] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
-[2026-10-18 16:11:42] Decode batch, #running-req: 33, #token: 20422, token usage: 0.85, cuda graph: True, gen throughput (token/s): 311.50, #queue-req: 0
+[2026-12-05 15:37:33 PID2563954] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-05 16:42:42 PID2563954] Decode batch, #running-req: 33, #token: 17782, token usage: 0.74, cuda graph: True, gen throughput (token/s): 403.55, #queue-req: 0

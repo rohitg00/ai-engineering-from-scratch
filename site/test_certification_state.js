@@ -107,6 +107,7 @@ function loadTab({ storage, clock, page, search, certifications }) {
     Date: clock.Date,
     URLSearchParams,
     URL,
+    AIFSLessonUrl: lessonPath => '/lesson?path=' + encodeURIComponent(lessonPath),
     CERTIFICATIONS: certifications,
     console,
     setInterval(fn) { intervalId += 1; intervals.set(intervalId, fn); return intervalId; },
@@ -168,6 +169,57 @@ function certificationData(timeLimitMinutes) {
     assessmentsById: { 'mock-a': assessment },
   };
 }
+
+test('the catalog shows planned programs without counting them as available tracks', () => {
+  const certifications = certificationData(5);
+  certifications.programs.push({
+    id: 'preview',
+    name: 'Preview Program',
+    status: 'planned',
+    summary: 'Two tracks are planned.',
+    learnerGuidePath: 'certifications/preview/GETTING_STARTED.md',
+    disclaimer: 'Not affiliated with the provider.',
+  });
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = tab.el('certProgramSections').innerHTML;
+  const preview = html.split('id="certProgram-preview"')[1];
+  assert.match(preview, /Two tracks are planned\./);
+  assert.match(preview, /Read the onboarding guide/);
+  assert.doesNotMatch(preview, /cert-track-grid|certification\?id=/);
+  assert.match(tab.el('certProgramMeta').innerHTML, /Program available now/);
+  assert.doesNotMatch(tab.el('certProgramMeta').innerHTML, /Preview/);
+  assert.match(tab.el('certProgramNotice').innerHTML, /Not affiliated with the provider\./);
+});
+
+test('the Google catalog preview shows the official exam guides when planned', () => {
+  const certifications = certificationData(5);
+  const google = require('../certifications/google/program.json');
+  certifications.programs.push({ ...google, status: 'planned', tracks: [], learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = tab.el('certProgramSections').innerHTML;
+  const preview = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+  assert.match(preview, /class="cert-source-links"/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_agentic_architect_exam_guide_english\.pdf"[^>]*>Professional Agentic Architect exam guide/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/generative_ai_leader_exam_guide_english\.pdf"[^>]*>Generative AI Leader exam guide/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/professional_cloud_architect_exam_guide_english\.pdf"[^>]*>Professional Cloud Architect standard exam guide/);
+  assert.match(preview, /href="https:\/\/services\.google\.com\/fh\/files\/misc\/associate_cloud_engineer_exam_guide_english\.pdf"[^>]*>Associate Cloud Engineer exam guide/);
+});
+
+test('the ACE card and hero show the exam range rather than the mock length', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const ace = published.tracks.find(track => track.id === 'google-ace');
+  const certifications = {
+    ...published,
+    tracks: [ace],
+    programs: published.programs.filter(program => program.id === ace.programId),
+  };
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  assert.match(catalog.el('certProgramSections').innerHTML, /<strong>50–60<\/strong><span class="cert-fact-label">Questions<\/span>/);
+  const hero = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-ace', certifications });
+  assert.match(hero.el('trackHero').innerHTML, /Questions: 50–60/);
+  assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
+});
 
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));

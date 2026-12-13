@@ -174,6 +174,17 @@ test('cheat sheet annotated code copies the code parts without data attributes',
   }
 });
 
+test('cheat sheet Markdown keeps annotated code indented in a fenced listing', () => {
+  const { markdownSource } = require('./build-cheatsheets');
+  const { documentMarkdown } = require('../lib/html-markdown');
+  const built = buildCheatsheets({ edition: '2026-01-01' });
+  const page = built.pages.find(item => item.file === 'agent-harness.html');
+  const markdown = documentMarkdown(markdownSource(built, page), 'https://aiengineeringfromscratch.com/cheatsheets/agent-harness');
+  assert.ok(markdown.includes('```python\ndef _step(self) -> PullRequest | SessionResult:\n    budget_hit = self._check_budget()\n    if budget_hit is not None:\n        return budget_hit\n'));
+  assert.ok(markdown.includes('- `budget_hit = self._check_budget()` on every step'));
+  for (const item of built.pages) assert.doesNotMatch(markdownSource(built, item), /class="cs-ann"/, item.file);
+});
+
 test('the search helper builds filtered records and indexes the main content', () => {
   const record = interviewRecord({ url: '/interviews/kv-cache', title: 'KV cache', content: 'Why the cache grows.', topic: 'inference', level: 2, role: ['inference-engineer'] });
   assert.deepEqual(record, { url: '/interviews/kv-cache', content: 'Why the cache grows.', language: 'en', meta: { title: 'KV cache' }, filters: { type: ['Interview'], topic: ['inference'], level: ['2'], role: ['inference-engineer'] } });
@@ -230,8 +241,8 @@ test('lesson search records use the lesson route, the lesson name, type and phas
   const record = lessonRecord({ lessonPath: 'phases/03-deep-learning-core/01-the-perceptron', title: 'From data', phase: 'Deep Learning Core', markdown: LESSON_MD });
   const fenced = lessonRecord({ lessonPath: 'phases/03-deep-learning-core/01-the-perceptron', title: 'From data', phase: 'P', markdown: '```bash\n# not a title\n```\n\n# Real Title\n\nBody.' });
   assert.equal(fenced.meta.title, 'Real Title');
-  assert.equal(record.url, '/lesson?path=phases%2F03-deep-learning-core%2F01-the-perceptron');
-  assert.deepEqual(record.meta, { title: 'The Perceptron Lesson' });
+  assert.equal(record.url, '/learn/deep-learning-core/the-perceptron');
+  assert.deepEqual(record.meta, { title: 'The Perceptron Lesson', path: 'phases/03-deep-learning-core/01-the-perceptron' });
   assert.deepEqual(record.filters, { type: ['Lesson'], phase: ['Deep Learning Core'] });
   assert.equal(record.language, 'en');
   assert.match(record.content, /^The Perceptron Lesson\nA weighted sum and a decision\.\nStep 1: Weights\n/);
@@ -264,7 +275,7 @@ test('lesson search records read only English docs of published lessons', () => 
       { name: 'No path', status: 'complete', url: '' },
     ] }];
     const records = lessonSearchRecords({ repoRoot: repo, phases });
-    assert.deepEqual(records.map(record => [record.url, record.meta.title, record.filters.phase[0]]), [['/lesson?path=phases%2F01-math%2F01-vectors', 'Vectors', 'Math']]);
+    assert.deepEqual(records.map(record => [record.url, record.meta.title, record.filters.phase[0]]), [['/learn/math/vectors', 'Vectors', 'Math']]);
     assert.equal(records[0].content.includes('traducido'), false);
   } finally {
     fs.rmSync(repo, { recursive: true, force: true });
@@ -291,7 +302,7 @@ test('a term found only in a lesson body returns that lesson from a built index'
     await pagefind.init();
     const found = await pagefind.search('zorbification');
     const data = await Promise.all(found.results.map(result => result.data()));
-    assert.deepEqual(data.map(item => [item.url, item.meta.title, item.filters.type[0]]), [['/lesson?path=phases%2F03-deep-learning-core%2F01-the-perceptron', 'The Perceptron Lesson', 'Lesson']]);
+    assert.deepEqual(data.map(item => [item.url, item.meta.title, item.filters.type[0]]), [['/learn/deep-learning-core/the-perceptron', 'The Perceptron Lesson', 'Lesson']]);
     assert.equal((await pagefind.search('secret_fence_token')).results.length, 0);
     await pagefind.destroy();
   } finally {
@@ -306,8 +317,8 @@ test('a term found only in a lesson body returns that lesson from a built index'
 test('the palette turns Pagefind lesson records into lessons and shows each lesson once', () => {
   const lessonPath = 'phases/03-deep-learning-core/01-the-perceptron';
   const local = [{ kind: 'lesson', name: 'The Perceptron', phaseId: 3, lessonPath, url: `https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/${lessonPath}/` }];
-  const record = { url: `/lesson?path=${encodeURIComponent(lessonPath)}`, meta: { title: 'The Perceptron, renamed' }, excerpt: 'a <mark>weighted</mark> sum', filters: { type: ['Lesson'], phase: ['Deep Learning Core'] } };
-  const other = { url: '/lesson?path=phases%2F01-math%2F01-vectors', meta: { title: 'Vectors' }, excerpt: 'size', filters: { type: ['Lesson'], phase: ['Math'] } };
+  const record = { url: '/learn/deep-learning-core/the-perceptron', meta: { title: 'The Perceptron, renamed', path: lessonPath }, excerpt: 'a <mark>weighted</mark> sum', filters: { type: ['Lesson'], phase: ['Deep Learning Core'] } };
+  const other = { url: '/learn/math/vectors', meta: { title: 'Vectors', path: 'phases/01-math/01-vectors' }, excerpt: 'size', filters: { type: ['Lesson'], phase: ['Math'] } };
   const sheet = { url: '/cheatsheets/perceptron', meta: { title: 'Perceptron' }, excerpt: '', filters: { type: ['Cheat sheet'] } };
   const item = palette.pageItem(record);
   assert.equal(item.kind, 'lesson');
@@ -322,7 +333,7 @@ test('the palette turns Pagefind lesson records into lessons and shows each less
     ['page', '/cheatsheets/perceptron'],
   ]);
   assert.equal(merged[0], local[0]);
-  assert.equal(palette.lessonPathFromUrl('/lesson?path=..%2Fsecret'), '');
+  assert.equal(palette.lessonPathOf({ meta: { path: '../secret' } }), '');
   assert.equal(palette.lessonChip(item), 'Lesson');
   assert.deepEqual(palette.lessonMeta(item), ['Deep Learning Core']);
   assert.equal(palette.lessonChip(local[0]), 'Phase 03');
@@ -337,7 +348,7 @@ test('the palette loads Pagefind hits in batches until the extra results are ful
   const lessonPath = 'phases/01-math/01-vectors';
   const local = [{ kind: 'lesson', name: 'Vectors', phaseId: 1, lessonPath, url: '' }];
   const hit = data => ({ loaded: 0, data() { this.loaded += 1; return Promise.resolve(data); } });
-  const dupes = Array.from({ length: 7 }, () => hit({ url: `/lesson?path=${encodeURIComponent(lessonPath)}`, meta: { title: 'Vectors' }, excerpt: '', filters: { type: ['Lesson'], phase: ['Math'] } }));
+  const dupes = Array.from({ length: 7 }, () => hit({ url: '/learn/math/vectors', meta: { title: 'Vectors', path: lessonPath }, excerpt: '', filters: { type: ['Lesson'], phase: ['Math'] } }));
   const unique = Array.from({ length: 9 }, (_, index) => hit({ url: `/practice/p${index}`, meta: { title: `P${index}` }, excerpt: '', filters: { type: ['Practice'] } }));
   const results = dupes.concat(unique);
   const pages = await palette.loadPageBatches(results, local, 3, () => true);

@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "How does a client cancel an in-flight request over stdio in MCP 2026-07-28?",
       "options": [
-        "Call tasks/cancel for the JSON-RPC id",
+        "Call tasks/cancel with the JSON-RPC id of the running request",
         "Send notifications/cancelled with the active request id",
-        "Close a per-request SSE stream",
-        "Send a DELETE request to the MCP endpoint"
+        "Close the per-request SSE stream for that request",
+        "Send a DELETE request to the MCP endpoint for that request"
       ],
       "correct": 1,
       "explanation": "stdio has no per-request response stream, so the client sends the fire-and-forget notifications/cancelled notification."
@@ -43,9 +43,9 @@
       "question": "Progress keeps arriving before every idle timeout. Which deadline must still end a runaway request?",
       "options": [
         "An absolute maximum timeout measured from request start",
-        "The next pagination cursor expiry",
-        "The proxy keepalive interval",
-        "The Task polling interval"
+        "The next pagination cursor expiry time set by the server",
+        "The proxy keepalive interval configured on the gateway",
+        "The Task polling interval returned in the task record"
       ],
       "correct": 0,
       "explanation": "Valid progress may reset the idle clock, but an absolute maximum deadline must remain in force."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "A subscription SSE stream drops after several progress events. Which recovery plan fits MCP 2026-07-28?",
       "options": [
-        "Resume from Last-Event-ID and replay every in-flight mutation",
-        "Open a GET event stream and restore Mcp-Session-Id",
-        "Keep the old request id and assume no updates were lost",
-        "Open a new listen request, refetch authoritative state, and avoid unsafe mutation replay"
+        "Resume from Last-Event-ID and replay every in-flight mutation on the new stream",
+        "Open a GET event stream, restore Mcp-Session-Id, and continue the old request",
+        "Keep the old request id and assume no updates were lost during the drop",
+        "Open a new listen request, refetch state, and avoid replaying unsafe mutations"
       ],
       "correct": 3,
       "explanation": "Modern MCP streams are not resumable with Last-Event-ID. Recovery uses a new request plus authoritative refetch and explicit retry safety."

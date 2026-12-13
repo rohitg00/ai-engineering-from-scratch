@@ -17,6 +17,7 @@
  *           ranAt: number | null,
  *           evidenceAt: number | null
  *         },
+ *         checkpointSources: { "<checkpoint>": string },
  *         completedAt: number | null,
  *         completionSource: string,
  *         visitedAt: number
@@ -25,8 +26,39 @@
  *     updatedAt: number
  *   }
  */
+(function (root) {
+  'use strict';
+
+  var COURSE_LESSON = /^phases\/([a-z0-9][a-z0-9-]*)\/([a-z0-9][a-z0-9-]*)$/;
+
+  function isStaticPreview() {
+    var current = root && root.location || {};
+    var hostname = String(current.hostname || '').toLowerCase();
+    return current.protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1' ||
+      hostname === '::1' || hostname === '[::1]';
+  }
+
+  function lessonUrl(path, query) {
+    var extras = query || {};
+    var pairs = Object.keys(extras).filter(function (name) { return extras[name]; }).map(function (name) {
+      return encodeURIComponent(name) + '=' + encodeURIComponent(extras[name]);
+    });
+    var match = COURSE_LESSON.exec(path || '');
+    if (!match || isStaticPreview()) {
+      return 'lesson?path=' + encodeURIComponent(path) + (pairs.length ? '&' + pairs.join('&') : '');
+    }
+    return '/learn/' + match[1].replace(/^\d+-/, '') + '/' + match[2].replace(/^\d+-/, '') +
+      (pairs.length ? '?' + pairs.join('&') : '');
+  }
+
+  if (typeof module === 'object' && module.exports) module.exports = { lessonUrl: lessonUrl };
+  if (root) root.AIFSLessonUrl = lessonUrl;
+}(typeof window !== 'undefined' ? window : null));
+
 (function () {
   'use strict';
+
+  if (typeof window === 'undefined') return;
 
   var STORAGE_KEY = 'aifs:progress:v2';
   var LEGACY_STORAGE_KEY = 'aifs:progress:v1';
@@ -36,6 +68,7 @@
     ran: 'ranAt',
     evidence: 'evidenceAt'
   };
+  var SOURCE_LIMIT = 40;
   var listeners = [];
 
   function emptyCheckpoints() {
@@ -47,6 +80,7 @@
       answers: {},
       quizPassedAt: null,
       checkpoints: emptyCheckpoints(),
+      checkpointSources: {},
       completedAt: null,
       completionSource: '',
       visitedAt: 0
@@ -59,6 +93,20 @@
 
   function timestamp(value) {
     return Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : null;
+  }
+
+  function cleanSource(value) {
+    return typeof value === 'string' ? value.trim().slice(0, SOURCE_LIMIT) : '';
+  }
+
+  function normalizeSources(raw, checkpoints) {
+    var sources = {};
+    if (!raw || typeof raw !== 'object') return sources;
+    for (var name in CHECKPOINT_FIELDS) {
+      var source = cleanSource(raw[name]);
+      if (source && checkpoints[CHECKPOINT_FIELDS[name]]) sources[name] = source;
+    }
+    return sources;
   }
 
   function normalizeLesson(raw, fromLegacy) {
@@ -80,6 +128,7 @@
       completionSource: String(raw.completionSource || (fromLegacy && legacyCompletion ? 'migrated-v1' : '')),
       visitedAt: timestamp(raw.visitedAt) || 0
     };
+    lesson.checkpointSources = normalizeSources(raw.checkpointSources, lesson.checkpoints);
     if (raw.quizVersion !== undefined) lesson.quizVersion = raw.quizVersion;
     return lesson;
   }
@@ -95,27 +144,41 @@
     return state;
   }
 
-  function parseStored(key) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) {
-      return null;
-    }
+  // Keep the serialized snapshot so a failed edit cannot mutate the fallback.
+  var lastSaved = null;
+  var readable = true;
+
+  function parseStored(raw) {
+    try { return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
   }
 
   function persistWithoutNotification(state) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    if (!readable) return false;
+    try {
+      var raw = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, raw);
+      lastSaved = raw;
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   function read() {
-    var current = parseStored(STORAGE_KEY);
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var current = parseStored(raw);
+      var legacy = current ? null : parseStored(localStorage.getItem(LEGACY_STORAGE_KEY));
+    } catch (_) {
+      readable = false;
+      return normalizeState(parseStored(lastSaved), false);
+    }
+    readable = true;
+    lastSaved = current ? raw : null;
     if (current) return normalizeState(current, false);
-
-    var legacy = parseStored(LEGACY_STORAGE_KEY);
     if (!legacy) return emptyState();
     var migrated = normalizeState(legacy, true);
-    persistWithoutNotification(migrated);
+    if (!persistWithoutNotification(migrated)) lastSaved = JSON.stringify(migrated);
     return migrated;
   }
 
@@ -128,8 +191,9 @@
   function write(state) {
     state.schemaVersion = 2;
     state.updatedAt = Date.now();
-    persistWithoutNotification(state);
-    notify(state);
+    var saved = persistWithoutNotification(state);
+    notify(saved ? state : read());
+    return saved;
   }
 
   function ensureLesson(state, path) {
@@ -171,14 +235,20 @@
     write(state);
   }
 
-  function setCheckpoint(path, checkpoint, complete) {
+  function setCheckpoint(path, checkpoint, complete, source) {
     var field = CHECKPOINT_FIELDS[checkpoint];
     if (!path || !field) return;
     var state = read();
     var lesson = ensureLesson(state, path);
-    var next = complete === false ? null : Date.now();
-    if (!!lesson.checkpoints[field] === !!next) return;
-    lesson.checkpoints[field] = next;
+    var done = complete !== false;
+    var wasDone = !!lesson.checkpoints[field];
+    var previous = lesson.checkpointSources[checkpoint] || '';
+    var next = '';
+    if (done) next = source === undefined && wasDone ? previous : cleanSource(source);
+    if (done === wasDone && next === previous) return;
+    if (done !== wasDone) lesson.checkpoints[field] = done ? Date.now() : null;
+    if (next) lesson.checkpointSources[checkpoint] = next;
+    else delete lesson.checkpointSources[checkpoint];
     write(state);
   }
 
@@ -189,24 +259,27 @@
     setCheckpoint(path, checkpoint, !lesson.checkpoints[field]);
   }
 
-  function markLessonComplete(path, source) {
-    if (!path) return;
+  function setLessonComplete(path, done, source) {
+    if (!path) return false;
     var state = read();
     var lesson = ensureLesson(state, path);
-    if (lesson.completedAt) return;
-    lesson.completedAt = Date.now();
-    lesson.completionSource = String(source || 'learner');
-    write(state);
+    if (!!lesson.completedAt === done) {
+      // Another tab may have saved this change before its storage event arrived.
+      var saved = readable;
+      notify(state);
+      return saved;
+    }
+    lesson.completedAt = done ? Date.now() : null;
+    lesson.completionSource = done ? String(source || 'learner') : '';
+    return write(state);
+  }
+
+  function markLessonComplete(path, source) {
+    return setLessonComplete(path, true, source);
   }
 
   function unmarkLessonComplete(path) {
-    if (!path) return;
-    var state = read();
-    var lesson = ensureLesson(state, path);
-    if (!lesson.completedAt) return;
-    lesson.completedAt = null;
-    lesson.completionSource = '';
-    write(state);
+    return setLessonComplete(path, false);
   }
 
   function getLessonProgress(path) {
@@ -249,13 +322,30 @@
     return match ? match[1] : '';
   }
 
-  function completedLessonPaths() {
-    var state = read();
+  function completedLessonPaths(snapshot) {
+    var state = snapshot || read();
     var paths = [];
     for (var path in state.lessons) {
       if (state.lessons[path].completedAt) paths.push(path);
     }
     return paths;
+  }
+
+  function lastVisited(prefix, accept) {
+    var state = read();
+    var last = null;
+    var at = 0;
+    for (var path in state.lessons) {
+      if (!Object.prototype.hasOwnProperty.call(state.lessons, path)) continue;
+      if (prefix && path.indexOf(prefix) !== 0) continue;
+      if (accept && !accept(path)) continue;
+      var visited = state.lessons[path].visitedAt || 0;
+      if (visited > at) {
+        at = visited;
+        last = path;
+      }
+    }
+    return last;
   }
 
   function totalCompleted() {
@@ -271,8 +361,9 @@
     try {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(LEGACY_STORAGE_KEY);
+      lastSaved = null;
     } catch (_) {}
-    notify(emptyState());
+    notify(read());
   }
 
   function onChange(fn) {
@@ -305,6 +396,7 @@
     extractPath: extractPath,
     totalCompleted: totalCompleted,
     completedLessonPaths: completedLessonPaths,
+    lastVisited: lastVisited,
     reset: reset,
     onChange: onChange
   };

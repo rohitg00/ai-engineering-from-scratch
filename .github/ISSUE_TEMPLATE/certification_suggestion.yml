@@ -1,0 +1,56 @@
+name: Certification track or course suggestion
+description: Suggest a certification track, or a fix to an existing track's blueprint or route.
+title: "[certification] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tracks follow the public exam guide and current official documentation. Every lesson and practice question is original. No exam dumps, no confidential questions and no pass guarantees.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - New certification track
+        - Change to an existing track
+        - Course or study resource for a track
+    validations:
+      required: true
+  - type: input
+    id: credential
+    attributes:
+      label: Credential and issuer
+      placeholder: "Model Context Protocol Associate, by ..."
+    validations:
+      required: true
+  - type: input
+    id: guide
+    attributes:
+      label: Official exam guide or blueprint URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the guide
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What to add or change
+      description: The domains and weights from the guide, the lessons that already cover them, and the gaps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched `certifications/` and the open issues.
+          required: true
+        - label: I read the [certification rules](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/README.md#rules). Nothing here comes from a confidential exam.
+          required: true

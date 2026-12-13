@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "A team has a reusable review method and an existing API that supplies pull request data. Which design assigns each concern to the right primitive according to the runtime policy?",
       "options": [
-        "Put the review method in an Agent Skill and expose the API through an MCP tool",
-        "Replace the API with a longer user prompt",
-        "Put both the method and the API implementation in AGENTS.md",
-        "Use a lifecycle hook as the only source of review instructions"
+        "Put the review method in an Agent Skill and the API behind an MCP tool",
+        "Replace the API with a longer user prompt holding the pull request text",
+        "Put both the review method and the API implementation in AGENTS.md",
+        "Use a lifecycle hook as the only source of review and API instructions"
       ],
       "correct": 0,
       "explanation": "A skill carries reusable procedural knowledge, while MCP exposes an external capability. They can compose. AGENTS.md is better for repository-wide defaults, and a hook responds to lifecycle events rather than replacing either layer."
@@ -19,9 +19,9 @@
       "question": "Why should a validator require the SKILL.md name to match its containing directory?",
       "options": [
         "It guarantees every host supports the same invocation syntax",
-        "It gives discovery and packaging one stable identity instead of two conflicting names",
-        "It makes the Markdown heading render correctly",
-        "It allows the skill to bypass host permissions"
+        "It gives discovery and packaging a single stable identity",
+        "It makes the Markdown heading render correctly in every host",
+        "It allows the skill to bypass host permissions once validated"
       ],
       "correct": 1,
       "explanation": "Discovery tools frequently index a skill by both folder and frontmatter. Matching them prevents ambiguous catalog entries and broken installation paths. It does not grant authority or standardize a host's invocation UI."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "A SKILL.md contains a field that only one runtime understands. What is the portable interpretation?",
       "options": [
-        "Move the field into the skill name",
-        "Treat it as a host extension and validate it only under an explicit host policy",
-        "The field silently becomes part of the core standard",
-        "Every runtime must implement it before loading the skill"
+        "Move the field into the skill name so that every other host can read it",
+        "Treat it as a host extension, validated under an explicit host policy",
+        "The field silently becomes part of the core standard once one host uses it",
+        "Every runtime must implement it before it can load the skill at all"
       ],
       "correct": 1,
       "explanation": "Portable core metadata and host runtime extensions are separate contracts. An adapter may recognize an extension, but a core validator should not claim that the field has universal semantics."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does a valid Agent Skill grant by itself?",
       "options": [
-        "A universal slash command in every agent host",
+        "A universal slash command registered in every agent host it is installed in",
         "Discoverable procedural instructions, subject to the host runtime's policies",
-        "Permission to execute every bundled script",
-        "Automatic network access"
+        "Permission to execute every bundled script without a host approval prompt",
+        "Automatic network access for every script that the skill bundles with it"
       ],
       "correct": 1,
       "explanation": "The portable artifact supplies metadata and instructions. Discovery, invocation UI, tool access, approvals, and script execution remain runtime responsibilities, so validity is not equivalent to authority."

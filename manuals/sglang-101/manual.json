@@ -2,17 +2,17 @@
   "id": "sglang-101",
   "title": "SGLang 101",
   "subtitle": "Serving language models with SGLang, from one request to a fleet, with the judgment the flag list leaves out",
-  "summary": "How SGLang turns GPU memory and time into tokens, why each feature exists, and which defaults to trust. Local listings come from recorded runs of SGLang 0.5.22.",
+  "summary": "How SGLang turns GPU memory and time into tokens, why each feature exists, and which defaults to trust. Commands and defaults follow SGLang 1.0.0. L4 listings and numbers come from recorded runs of SGLang 1.0.0, and the DGX Spark, Mac, vLLM, and incident records from SGLang 0.5.22.",
   "audience": "You are an engineer who has called a model API and wants to serve an open model yourself. You know what a token and a GPU are. You have not read a serving engine's scheduler or cache, and you want to know which settings matter before you pay for them.",
-  "edition": "2026.10",
+  "edition": "2026.12",
   "status": "ready",
   "pin": {
     "subject": "SGLang",
-    "version": "0.5.22",
+    "version": "1.0.0",
     "source": "https://github.com/sgl-project/sglang",
-    "commit": "baa9befa381511cd4d56f83980951e5a45fffc6d",
-    "date": "2026-10-13",
-    "verified": "2026-10-16"
+    "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+    "date": "2026-12-04",
+    "verified": "2026-12-06"
   },
   "outcomes": [
     "Install SGLang, serve a model, and get the first answer from both of its APIs in about ten minutes.",
@@ -66,13 +66,23 @@
   "sources": [
     {
       "name": "SGLang source at the release tag",
-      "path": "v0.5.22 (baa9befa)",
+      "path": "v1.0.0 (168f85b3)",
       "usedFor": "every default and mechanism; files listed in each Sources line"
     },
     {
+      "name": "SGLang v1.0.0 release notes",
+      "path": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "usedFor": "what changed from 0.5 to 1.0: removed flags, admin routes, sgl-router, defaults, checked against the source"
+    },
+    {
       "name": "Captured runs",
-      "path": "capture/out/ (SGLang 0.5.22, MLX, Qwen3-0.6B-4bit, macOS 26.2 arm64)",
-      "usedFor": "every listing and every number marked as measured"
+      "path": "capture/out/ and capture/gpu/ (L4 on SGLang 1.0.0, two NVIDIA L4, Qwen3-8B; Mac, GB10 and vLLM on SGLang 0.5.22)",
+      "usedFor": "every listing and every number marked as measured, with the version named in each section"
+    },
+    {
+      "name": "SGLang source at the measured tag",
+      "path": "v0.5.22 (baa9befa)",
+      "usedFor": "the code that produced the 0.5.22 measurements, where it differs from 1.0"
     },
     {
       "name": "SGLang GitHub issues and pull requests",
@@ -86,7 +96,7 @@
     },
     {
       "name": "SGLang documentation at the release tag",
-      "path": "docs/ at baa9befa",
+      "path": "docs/ at 168f85b3",
       "usedFor": "documented behaviour, checked against the code"
     },
     {
@@ -124,7 +134,7 @@
   "plate": {
     "figure": "plate-sglang-request",
     "title": "One radix tree on one L4",
-    "caption": "On our L4, the system prompt is one shared node of the radix tree, and each repeat request attaches below it. The repeats had 2,998 of 2,999 tokens cached, and the first token came after 82.5 ms instead of 2,143.9 ms. From capture/gpu/out-l4/cache-experiment.txt and capture/gpu/out-l4/server-default.log."
+    "caption": "On our L4, the system prompt is one shared node of the radix tree, and each repeat request attaches below it. The repeats had 2,998 of 2,999 tokens cached, and the first token came after 80.7 ms instead of 913.2 ms, on SGLang 1.0.0. From capture/gpu/out-l4/cache-experiment.txt and capture/gpu/out-l4/server-default.log."
   },
   "parts": [
     {

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does a perplexity of 1.0 imply about a language model on the test corpus?",
       "options": [
-        "The model is broken",
+        "The model is broken, because a perplexity this low means the logits overflowed",
         "The model assigns probability 1 to every actual token; it is a perfect model",
-        "The model is uniform over the vocabulary",
-        "The corpus is empty"
+        "The model is uniform over the vocabulary and gives each token equal probability",
+        "The corpus is empty, so the average over zero tokens is defined as one by convention"
       ],
       "correct": 1,
       "explanation": "Perplexity equals exp(avg negative log-likelihood). When every token gets probability 1, the NLL is zero, and exp(0) is 1."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does the harness require non-negative log-probabilities from the adapter?",
       "options": [
-        "Numpy crashes on negatives",
-        "The bin edges in ECE assume positivity",
-        "Perplexity is undefined for negative values",
-        "Negative log-probabilities are non-negative by definition; receiving a negative value means the adapter sent log p, not -log p"
+        "Numpy crashes on negatives: its exp routines raise an error for any input below zero",
+        "The bin edges in ECE assume positivity, so negatives fall outside every bin",
+        "Perplexity is undefined for negative values because the exponential of a negative sum is below one",
+        "Negative log-probabilities are non-negative by definition; a negative value means the adapter sent log p"
       ],
       "correct": 3,
       "explanation": "-log p of a probability is non-negative. A negative value is a contract violation that would silently give perplexity < 1, which is impossible."
@@ -31,9 +31,9 @@
       "question": "What does expected calibration error measure?",
       "options": [
         "The average gap between bin-level confidence and bin-level accuracy, weighted by bin size",
-        "The cross-entropy of the predictions",
-        "The mean absolute distance between predicted and true labels",
-        "The variance of the softmax output"
+        "The cross-entropy of the predictions, averaged across bins and weighted by the bin sizes",
+        "The mean absolute distance between predicted and true labels, averaged over all predictions",
+        "The variance of the softmax output, averaged over the bins and weighted by their size"
       ],
       "correct": 0,
       "explanation": "ECE bins predictions by confidence, measures the gap between average confidence and average accuracy per bin, weights by bin size."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why does the implementation also return populated_bins alongside the ECE value?",
       "options": [
-        "It is the denominator of the Brier score",
-        "It is needed by numpy",
+        "It is the denominator of the Brier score when the bins are averaged across tasks",
+        "It is needed by numpy to allocate the histogram array that holds the bin counts",
         "It signals when too few bins are populated for the single number to be trustworthy",
-        "It is required for reliability diagrams"
+        "It is required for reliability diagrams, which the harness saves as PNG files per model"
       ],
       "correct": 2,
       "explanation": "With few populated bins the ECE is dominated by noise. Reporting the populated count lets the runner refuse to publish a misleading single number."
@@ -54,9 +54,9 @@
       "stage": "check",
       "question": "What does Brier score capture that ECE does not?",
       "options": [
-        "It does not need ground-truth labels",
-        "It is faster to compute",
-        "It works only on binary outcomes",
+        "It does not need ground-truth labels because it compares predictions with each other",
+        "It is faster to compute because it uses a single pass over the labels instead of two",
+        "It works only on binary outcomes, so multi-class tasks cannot be scored with it",
         "It penalises local miscalibration directly, since it is the per-prediction squared error"
       ],
       "correct": 3,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is calibration a per-model report rather than a per-task metric?",
       "options": [
-        "Calibration is too slow to compute per task",
-        "Tasks do not have probabilities",
-        "ECE requires the runner to know the model architecture",
-        "Single tasks have too few predictions to estimate bin statistics; the report aggregates across the whole eval"
+        "Calibration is too slow to compute per task, so it runs once per model after every task has finished",
+        "Tasks do not have probabilities, so the model adapter must produce the calibration numbers instead",
+        "ECE requires the runner to know the model architecture, which differs between tasks in one run of the harness",
+        "Single tasks have too few predictions to estimate bin statistics, so the report aggregates the whole eval"
       ],
       "correct": 3,
       "explanation": "Per-task calibration is dominated by noise. The runner pools confidence/correctness pairs across all tasks before computing ECE, Brier, and the reliability diagram."

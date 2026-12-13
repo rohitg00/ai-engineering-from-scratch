@@ -1,0 +1,22 @@
+{
+  "metric": "Cost per 1,000 successful jobs (USD)",
+  "limit": 38,
+  "monthly_budget_usd": 5500,
+  "options": [
+    {
+      "name": "Manual review for every job",
+      "observation": 52,
+      "monthly_usd": 3500
+    },
+    {
+      "name": "Risk-tiered review",
+      "observation": 34,
+      "monthly_usd": 4400
+    },
+    {
+      "name": "Replatform the entire workflow",
+      "observation": 26,
+      "monthly_usd": 7100
+    }
+  ]
+}

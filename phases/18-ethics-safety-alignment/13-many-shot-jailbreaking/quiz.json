@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Which context-window property does many-shot jailbreaking (MSJ) exploit?",
       "options": [
-        "Tokenizer ambiguities on Unicode characters",
-        "Very long context windows that admit hundreds of faux user-assistant turns of harmful compliance before the target query",
-        "Position embeddings rotating beyond 2048 tokens",
-        "Sliding-window attention truncating the system prompt"
+        "Tokenizer ambiguities on Unicode characters that split a word into odd pieces",
+        "Very long context windows that fit hundreds of fake turns of harmful compliance",
+        "Position embeddings that rotate past 2048 tokens and wrap attention scores",
+        "Sliding-window attention truncating the system prompt once the window fills up"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,8 +18,8 @@
       "stage": "check",
       "question": "How does attack success rate (ASR) scale with shot count in MSJ?",
       "options": [
-        "Step function at 100 shots",
-        "Linear with negative slope",
+        "Step function: near-zero ASR until 100 shots, then near-full",
+        "Linear with negative slope: each added shot lowers the ASR",
         "Logistic, plateauing at 50%",
         "Power-law in shot count; does not plateau, keeps climbing"
       ],
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "Why does MSJ share a mechanism with benign in-context learning (ICL)?",
       "options": [
-        "Both bypass tokenization",
-        "Both rely on RLHF",
-        "Both require a hidden scratchpad",
-        "Both depend on the model extracting task structure from in-context examples and executing it on the query"
+        "Both bypass tokenization by feeding raw bytes directly to the attention layers",
+        "Both rely on the model extracting task structure from examples and applying it",
+        "Both require a hidden scratchpad where the model writes its reasoning first",
+        "Both rely on RLHF to teach the model how to follow the examples it is shown"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What is the central defense dilemma for MSJ?",
       "options": [
-        "Defenses must run on every token of the response",
-        "Defenses need GPU clusters",
-        "Defenses must be applied at sampling temperature zero",
-        "Suppressing pattern extraction from long contexts would also disable benign in-context learning; defenses must distinguish harmful from benign patterns"
+        "Defenses must run on every token of the response, doubling inference cost",
+        "Defenses need dedicated GPU clusters that few deployers can afford to run",
+        "Defenses must be applied at sampling temperature zero, which flattens outputs",
+        "Suppressing pattern extraction would also kill benign in-context learning"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "How does MSJ interact with PAIR (Lesson 12)?",
       "options": [
-        "MSJ composes with PAIR; using PAIR to find an attack structure and then filling it with many shots can reach higher ASR than either alone",
-        "PAIR neutralizes MSJ",
-        "They are mutually exclusive",
+        "MSJ composes with PAIR; PAIR finds the structure and many shots fill it, raising ASR",
+        "PAIR neutralizes MSJ, because rewritten prompts break the faux-dialogue pattern",
+        "They are mutually exclusive, since PAIR needs short context and MSJ a long one",
         "PAIR only works on closed-source models"
       ],
       "correct": 0,

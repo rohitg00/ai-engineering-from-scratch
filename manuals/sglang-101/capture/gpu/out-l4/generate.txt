@@ -16,7 +16,7 @@ POST /generate
     315
   ],
   "meta_info": {
-    "id": "7ee1a61435254ded9127bec85c6315c5",
+    "id": "fff37e7da55345ab820e345f60727018",
     "finish_reason": {
       "type": "length",
       "length": 12
@@ -26,9 +26,9 @@ POST /generate
     "num_retractions": 0,
     "storage_prefetch_wait": 0.0,
     "storage_staging_wait": 0.0,
-    "forward_entry_time": 1792248220.9999006,
-    "prefill_finished_time": 1792248221.0666718,
-    "queue_time": 0.0003224560059607029,
+    "forward_entry_time": 1796484676.7705963,
+    "prefill_finished_time": 1796484676.8373477,
+    "queue_time": 0.0004109814763069153,
     "reasoning_tokens": 0,
     "completion_tokens": 12,
     "cached_tokens": 2,
@@ -44,20 +44,22 @@ POST /generate
       "host": 0
     },
     "dp_rank": null,
-    "e2e_latency": 0.7252887019421905,
-    "request_received_ts": 1792248220.998412,
-    "first_token_latency": 0.06825997028499842,
-    "api_server_dispatch_finish_ts": 1792248220.9990823,
-    "request_finished_ts": 1792248221.7237005,
-    "decode_throughput": 16.74203801142033,
-    "response_sent_to_client_ts": 1792248221.7244456
+    "e2e_latency": 0.7250392073765397,
+    "request_received_ts": 1796484676.7688227,
+    "first_token_latency": 0.06852502189576626,
+    "api_server_dispatch_finish_ts": 1796484676.769705,
+    "request_finished_ts": 1796484677.493862,
+    "decode_throughput": 16.755159664896752,
+    "other_queue": 0.0004109814763069153,
+    "prefill_latency": 0.06675148010253906,
+    "response_sent_to_client_ts": 1796484677.4944253
   }
 }
 POST /v1/chat/completions
 {
-  "id": "7414849fad46466b8a84dba45ef4f770",
+  "id": "4ca6ef5e132748adab667f0319dc673f",
   "object": "chat.completion",
-  "created": 1792248221,
+  "created": 1796484677,
   "model": "default",
   "choices": [
     {
@@ -79,7 +81,10 @@ POST /v1/chat/completions
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "reasoning_tokens": 0
+    "reasoning_tokens": 0,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
   },
   "metadata": {
     "weight_version": "default",

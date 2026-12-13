@@ -18,12 +18,12 @@
       "stage": "pre",
       "question": "Why is the queue mesh in this lesson an honest stand-in for NCCL on a real cluster?",
       "options": [
-        "It hardware-offloads reductions",
-        "It runs on CUDA cores",
-        "It implements the same wire pattern (ordered point-to-point sends around a ring), only the medium differs",
-        "It compresses messages"
+        "It hardware-offloads reductions to the network card in the same way that NCCL does on a real cluster",
+        "It uses the same wire pattern, ordered point-to-point sends around a ring; only the medium differs",
+        "It runs on CUDA cores through the same kernels that NCCL launches for reductions on a real cluster",
+        "It compresses messages with the same codec that NCCL applies to every message on a real cluster"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Algorithmic correctness depends on the wire pattern, not the medium; the queue ring exposes the same race shapes and chunk schedule as NCCL ring allreduce."
     },
     {
@@ -31,9 +31,9 @@
       "question": "After the reduce-scatter half of ring allreduce, what does rank r hold?",
       "options": [
         "The reduced sum for one chunk (one Nth of the tensor)",
-        "The reduced sum for two chunks",
-        "The full tensor unreduced",
-        "Nothing"
+        "The reduced sum for two chunks, one from each ring neighbour",
+        "The full tensor, still unreduced, from before the first step",
+        "Nothing yet; reduced values arrive in the gather half"
       ],
       "correct": 0,
       "explanation": "Reduce-scatter parks the sum of one chunk on one rank; the allgather half then rotates those completed chunks around the ring."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Why use tree broadcast instead of N-1 direct sends from the source?",
       "options": [
-        "Trees are mandatory in PyTorch",
-        "Direct sends drop packets",
+        "Trees are mandatory in PyTorch because the c10d backend rejects direct point-to-point sends",
+        "Direct sends drop packets when the source has more than two queued outstanding messages",
         "Trees double the holder set per round; depth is log2(N) so latency scales as log not N",
-        "Trees use less memory"
+        "Trees use less memory because the leaf ranks do not need to hold a copy of the tensor"
       ],
       "correct": 2,
       "explanation": "log2(N) hops dominate when latency per hop is the bottleneck; N-1 sequential sends pay that latency floor N times."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Why verify against torch.distributed gloo on the same input?",
       "options": [
-        "Gloo is faster",
-        "Gloo is the legal reference for collective semantics; byte-equal output proves your algorithm agrees with the spec before it runs on a real cluster",
-        "Gloo requires no setup",
-        "Gloo writes JSONL automatically"
+        "Gloo is faster than the hand-written ring",
+        "Gloo is the reference for collective semantics; byte-equal output proves your algorithm agrees with the spec",
+        "Gloo requires no setup, so it can run the same collectives with no process group or rendezvous at all",
+        "Gloo writes JSONL automatically, which the lesson then diffs line by line against the queue mesh logs"
       ],
       "correct": 1,
       "explanation": "Without a reference, the primitive looks correct until step 10000 of a real training run; gloo gives byte-equal ground truth on CPU."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "When does tree allreduce win over ring allreduce?",
       "options": [
-        "Always",
-        "When messages are large",
-        "Small messages or high-latency links; the log2(N) hop count beats the bandwidth term 2T(N-1)/N below the crossover",
-        "Never"
+        "On large clusters: log2(N) hops beat the ring at every message size",
+        "When messages are large, because the tree sends each byte over fewer links than the ring",
+        "Small messages or high-latency links; the log2(N) hop count beats the ring bandwidth term",
+        "Never: the ring has the lower bandwidth term at every message size"
       ],
       "correct": 2,
       "explanation": "NCCL picks ring above ~1 MB and tree below; the crossover is bandwidth-versus-latency on the given cluster topology."

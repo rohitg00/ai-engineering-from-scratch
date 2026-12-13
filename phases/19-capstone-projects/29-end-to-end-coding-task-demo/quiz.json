@@ -7,9 +7,9 @@
       "question": "Before reading the lesson: why does the end-to-end demo replace the LLM with a deterministic policy?",
       "options": [
         "Deterministic policies always outperform LLMs on coding tasks.",
-        "The lesson cannot afford the inference cost.",
-        "The LLM is too slow to run in tests.",
-        "The harness is what the lesson is testing; the policy is the substitutable seam."
+        "The lesson cannot afford the inference cost of long runs.",
+        "The LLM is too slow to run in tests on a typical laptop CPU.",
+        "The harness is what is tested; the policy is a swappable seam."
       ],
       "correct": 3,
       "explanation": "The harness contract does not care whether the policy is an LLM or a state machine. Removing the LLM removes the network and the variance and turns the lesson into a reproducible integration test."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "The bundled fixture's bug is an off-by-one in src/fizz.py: range(1, n) instead of range(1, n + 1). Where does the policy decide to apply the fix?",
       "options": [
-        "Inside the SURVEY state, by reading the file header.",
-        "Outside the state machine, in the gate chain.",
-        "Inside the VERIFY state, after the rerun.",
-        "Inside the INSPECT state, after the test failure has named the expected output."
+        "Inside the SURVEY state, by reading the file header comment block.",
+        "Outside the state machine, in the gate chain before each dispatch.",
+        "Inside the VERIFY state, after the rerun passes its assertions.",
+        "Inside the INSPECT state, once the failure names the expected output."
       ],
       "correct": 3,
       "explanation": "INSPECT is where the policy reads the failing test and learns the expected shape. The fix is identified there and written in the next FIX state."
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "The demo asserts the agent solves the fixture in fewer than 12 steps. The deterministic policy uses 5. What is a real-LLM agent likely to do, and how does the harness handle it?",
       "options": [
-        "The LLM cannot run inside this harness.",
-        "The LLM uses 5 steps too; the harness is unchanged.",
-        "The harness silently extends the budget.",
-        "The LLM may use more steps; the step_budget bounds the loop and an unsolved run is reported as a failure with a halted_reason."
+        "It may use more steps; step_budget bounds the loop and logs a halted_reason.",
+        "The LLM uses 5 steps too, so the harness is unchanged and the demo passes",
+        "The harness silently extends the budget until the LLM solves the task",
+        "The LLM cannot run inside this harness without a custom policy adapter."
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "The step budget is the loud, deterministic stopping criterion. An LLM that wanders gets capped and the report tells you exactly why."
     }
   ]

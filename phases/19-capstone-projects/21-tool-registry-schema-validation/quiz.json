@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why register a tool's schema separately from its handler?",
       "options": [
-        "Because handlers cannot return JSON",
-        "So the validator stays pure data, and the handler stays opaque code",
-        "Because schemas must be compiled",
-        "Because schemas have to live in YAML"
+        "Because handlers cannot return JSON without a schema attached",
+        "So the validator stays pure data and the handler stays opaque",
+        "Because schemas must be compiled before handlers can be loaded",
+        "Because schemas have to live in YAML files next to each handler"
       ],
       "correct": 1,
       "explanation": "Keeping the schema as data and the handler as code lets the validator be a pure function over the schema tree."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does the validator do when a schema specifies type integer but receives the value True?",
       "options": [
-        "Coerces to integer silently",
-        "Treats it as 1 and passes",
-        "Raises an unhandled exception",
-        "Returns a type error because bool is not integer in this validator"
+        "Coerces to integer silently and passes it on to the handler",
+        "Treats it as 1 and passes it to the handler as an integer",
+        "Raises an unhandled exception that stops the dispatcher loop",
+        "Returns a type error, since bool is not an integer here"
       ],
       "correct": 3,
       "explanation": "Python bool is a subclass of int, but the validator filters bool out of the integer check. JSON booleans and integers are distinct."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is the registry not a security boundary?",
       "options": [
-        "Because handlers are async",
+        "Because handlers are async and may run on another thread",
         "Because handlers can still misbehave after validation passes",
-        "Because the registry is in-process",
-        "Because the schema is JSON"
+        "Because the registry is in-process and shares handler memory",
+        "Because the schema is JSON and can be edited at runtime"
       ],
       "correct": 1,
       "explanation": "The registry checks shape. Behavior, timeouts, and isolation belong to the dispatcher and the sandbox."

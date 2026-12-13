@@ -1,6 +1,6 @@
 # Tokenizers: BPE, WordPiece, SentencePiece
 
-> Your LLM does not read English. It reads integers. The tokenizer decides whether those integers carry meaning or waste it.
+> A tokenizer turns text into the integers a language model reads, and it decides whether those integers carry meaning or waste it. A BPE tokenizer starts from single characters or bytes and repeatedly merges the most frequent adjacent pair until the vocabulary reaches its target size. In this lesson you implement BPE from scratch, write the WordPiece merge rule as an exercise, and learn how Unigram tokenization prunes a vocabulary instead of merging.
 
 **Type:** Build
 **Languages:** Python
@@ -9,7 +9,7 @@
 
 ## Learning Objectives
 
-- Implement BPE, WordPiece, and Unigram tokenization algorithms from scratch and compare their merge strategies
+- Implement BPE tokenization from scratch, write the WordPiece merge rule as an exercise, and compare both with Unigram, which prunes a vocabulary instead of merging
 - Explain how vocabulary size affects model efficiency: too small creates long sequences, too large wastes embedding parameters
 - Analyze tokenization artifacts across languages and code, identifying where specific tokenizers break down
 - Use the tiktoken and sentencepiece libraries to tokenize text and inspect the resulting token IDs

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does the feedback runner force the agent to do?",
       "options": [
-        "React to imagined output",
-        "React to facts: structured stdout/stderr/exit/duration records captured into the loop on every command",
-        "Skip verification",
-        "Use a different model"
+        "React to imagined output from the model's own prediction of the command result",
+        "React to facts: structured stdout, stderr, exit code, and duration of each command",
+        "Skip verification of its edits, trusting the model's own summary of the result",
+        "Use a different model for each command, chosen by the exit code of the last one"
       ],
       "correct": 1,
       "explanation": "The runner closes the gap between 'tests passed' (imagined) and 'tests actually ran and exited zero' (recorded)."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "How does feedback differ from telemetry?",
       "options": [
-        "Feedback is for the next turn of this run; telemetry is for operators reviewing runs across time (different files, different retention)",
-        "They are the same thing",
-        "Telemetry is paid",
-        "Telemetry uses OTel; feedback uses GraphQL"
+        "Feedback is for the next turn of this run; telemetry is for operators reviewing runs over time",
+        "They are the same thing, stored in one file and read by both the agent and operators",
+        "Telemetry is paid, while feedback is free and ships with every runtime build by default",
+        "Telemetry uses OTel spans; feedback uses GraphQL subscriptions over a WebSocket"
       ],
       "correct": 0,
       "explanation": "Both share fields but live in different files with different retention; feedback is intra-run, telemetry is cross-run."
@@ -30,7 +30,7 @@
       "stage": "check",
       "question": "Which field MUST appear in every feedback record?",
       "options": [
-        "exit_code (and a null exit must refuse to advance the loop)",
+        "exit_code (never null)",
         "embedding_vector",
         "model_id",
         "prompt_cache_token"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How does the runner truncate large outputs?",
       "options": [
-        "Compresses with gzip",
-        "Random sampling",
-        "First 10 lines only",
-        "Deterministic head + tail with a 'truncated N lines' marker so the same output always produces the same record"
+        "Compresses the full output with gzip and stores the compressed bytes inside each record",
+        "Random sampling of lines from the output, seeded again from the clock for each run",
+        "First 10 lines only, with the rest dropped and no marker left behind in the record",
+        "Deterministic head and tail plus a 'truncated N lines' marker, so one output gives one record"
       ],
       "correct": 3,
       "explanation": "Deterministic truncation keeps records replayable while bounding token cost; tails carry the failure summary."
@@ -54,12 +54,12 @@
       "stage": "check",
       "question": "Why redact at write time rather than read time?",
       "options": [
-        "Read-time redaction breaks JSON",
-        "The file on disk is what an attacker reaches; redacting only on read leaves secrets in JSONL files",
-        "It is faster",
-        "Compression"
+        "It is faster, since each record is cleaned once instead of again on every later read",
+        "Read-time redaction breaks JSON parsing",
+        "It improves compression, since redacted records shrink and fit under the rotation limit",
+        "An attacker reaches the file on disk; read-time redaction leaves secrets in the JSONL"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Redact lines matching Bearer, password=, api_key=, AKIA..., xox[baprs]- before append; auditing the patterns quarterly."
     },
     {
@@ -67,9 +67,9 @@
       "question": "What does parent_command_id give the workbench?",
       "options": [
         "Faster file I/O",
-        "Lower memory",
-        "Retries link to their parent attempt so the reviewer and audit see the failure chain; without it retries look like independent successes",
-        "Cheaper inference"
+        "Lower memory use, since each retry record stores a short pointer in place of the full parent",
+        "Retries link to a parent attempt, so audit sees the failure chain instead of independent successes",
+        "Cheaper inference, since the model reads one parent record in place of every earlier retry"
       ],
       "correct": 2,
       "explanation": "Parent linkage makes retry chains visible to the reviewer (Lesson 39) and the verification gate."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why cap feedback_record.jsonl at 1 MB with rotation?",
       "options": [
-        "Disks are too slow",
-        "The agent only reads the current file; rotation keeps runtime cost bounded while CI artifacts capture the full set",
-        "JSON does not handle larger files",
-        "The provider charges per byte"
+        "Disks are too slow to append to a log file that grows past one megabyte during a long run",
+        "The agent reads only the current file; rotation bounds runtime cost and CI artifacts keep the rest",
+        "JSON does not handle larger files, since parsers run out of memory at about 1 MB of input",
+        "The provider charges per byte, so any feedback file above 1 MB raises the cost of each call"
       ],
       "correct": 1,
       "explanation": "Bounded current file + rotated history is the same pattern logrotate uses; predictable cost in the hot loop."

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does subword tokenization buy you over word-level vocabularies?",
       "options": [
-        "Faster training",
-        "Smaller models",
-        "Better embeddings",
-        "Rare words decompose into known subword pieces, eliminating OOV while keeping vocabulary bounded"
+        "Faster training, because subword sequences are shorter than word ones",
+        "Smaller models, because the embedding table needs no rows for rare words",
+        "Better embeddings, because each subword piece gets equal training counts",
+        "Rare words split into known pieces, so no OOV and a bounded vocabulary"
       ],
       "correct": 3,
       "explanation": "Subword tokens cover any input by decomposition, removing the OOV problem of word-level vocab."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "Why does GPT-2 use byte-level BPE rather than character-level BPE?",
       "options": [
-        "Required by transformers",
-        "A 256-byte base vocabulary covers any UTF-8 input, guaranteeing no [UNK] tokens",
-        "Bytes are smaller",
-        "Byte BPE skips merges"
+        "Required by transformers, since attention needs aligned bytes",
+        "A 256-byte base vocabulary covers any UTF-8 input, so no [UNK]",
+        "Bytes are smaller than characters, so the vocabulary stays tiny",
+        "Byte BPE skips merges because every byte is already a token"
       ],
       "correct": 1,
       "explanation": "Byte-level BPE starts from 256 bytes so every input encodes; nothing is OOV."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does the Unigram tokenizer build its vocabulary?",
       "options": [
-        "Greedy frequent-pair merging",
-        "Random sampling",
-        "Start from a large candidate set, iteratively prune tokens whose removal least hurts corpus log-likelihood",
-        "Greedy IDF weighting"
+        "Greedy frequent-pair merging, starting from single characters and growing",
+        "Random sampling of word pieces from the corpus until a size limit is hit",
+        "Start with a large candidate set; prune tokens that least hurt likelihood",
+        "Greedy IDF weighting, keeping the pieces with the highest document scores"
       ],
       "correct": 2,
       "explanation": "Unigram fits a unigram LM and iteratively removes the least useful tokens to reach target vocab size."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What distinguishes WordPiece's merge criterion from BPE's?",
       "options": [
-        "WordPiece uses bytes",
-        "WordPiece skips merges",
-        "WordPiece is unsupervised",
-        "WordPiece merges pairs that maximize training-corpus likelihood, while BPE merges the most frequent pair"
+        "WordPiece starts from bytes as base units, whereas BPE uses characters",
+        "WordPiece skips merges and splits words with a fixed dictionary lookup",
+        "WordPiece is unsupervised while BPE needs labeled merge examples to train",
+        "WordPiece merges by corpus likelihood; BPE merges the most frequent pair"
       ],
       "correct": 3,
       "explanation": "WordPiece picks merges by likelihood; BPE picks by raw frequency."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Which tool trains a tokenizer directly on raw multilingual Unicode text?",
       "options": [
-        "spaCy",
-        "tiktoken",
-        "tokenizers-lite",
-        "SentencePiece (encodes whitespace as a special marker and trains BPE or Unigram)"
+        "spaCy's rule-based tokenizer for raw multilingual text",
+        "tiktoken, the OpenAI tokenizer library for GPT models",
+        "tokenizers-lite, a minimal wrapper for fixed vocabularies",
+        "SentencePiece, which trains BPE or Unigram on raw text"
       ],
       "correct": 3,
       "explanation": "SentencePiece trains BPE/Unigram on raw text without pre-tokenization; tiktoken only encodes."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why must production CI hash-check the deployed tokenizer.json?",
       "options": [
-        "Tokenizer drift produces different token IDs from those the model was trained on, silently corrupting outputs",
-        "To compress storage",
-        "It reduces vocabulary size",
-        "Required by Hugging Face"
+        "Tokenizer drift changes token IDs, silently corrupting model outputs",
+        "To compress storage by deduplicating identical vocabulary entries",
+        "It reduces vocabulary size by pruning unused merges at deploy time",
+        "Required by Hugging Face before a tokenizer can be loaded from Hub"
       ],
       "correct": 0,
       "explanation": "Even small tokenizer changes shift IDs; a hash check catches drift before it reaches users."
@@ -78,22 +78,22 @@
       "stage": "post",
       "question": "What is a common reason a single emoji takes many tokens?",
       "options": [
-        "Emojis are stop characters",
-        "Emojis are reserved",
-        "Multi-codepoint emojis encode into multiple UTF-8 bytes; without dedicated tokens each byte is its own subword",
-        "Emojis are stored as floats"
+        "Emojis are reserved symbols that expand into long Unicode name strings",
+        "An emoji spans several UTF-8 bytes, each its own token without a merge",
+        "Emojis are stored as floats, so each decimal digit becomes a token",
+        "Emojis are stop characters that the tokenizer splits into pieces again"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Composite emojis encode as several bytes; byte-level tokenizers may use multiple tokens per glyph."
     },
     {
       "stage": "post",
       "question": "What heuristic guides vocabulary size for a new monolingual transformer?",
       "options": [
-        "Match training corpus size",
-        "Roughly 32k for models under 1B parameters; 50-100k for 1-10B; 200k+ for multilingual or frontier models",
-        "Always 1M",
-        "Always 8000"
+        "Match vocabulary size to the training corpus word count",
+        "Roughly 32k for under 1B parameters, more for larger models",
+        "A fixed 8000 for every model",
+        "Always 1M"
       ],
       "correct": 1,
       "explanation": "Vocab size scales with model and language coverage; these are rough community defaults."

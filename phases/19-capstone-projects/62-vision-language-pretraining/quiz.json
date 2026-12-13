@@ -7,9 +7,9 @@
       "question": "What two distinct capabilities does combining InfoNCE and LM loss train into one model?",
       "options": [
         "Ranking (find the right image for a caption) and generation (write a caption for an image)",
-        "Compression and decompression",
-        "Speed and accuracy",
-        "Tokenization and detokenization"
+        "Compression of images into discrete codes and decompression of those codes back into pixels",
+        "Speed (fewer FLOPs per image at inference) and accuracy (lower loss on the training set)",
+        "Tokenization (split captions into subwords) and detokenization (join subwords into text)"
       ],
       "correct": 0,
       "explanation": "InfoNCE handles ranking; LM loss handles generation. CoCa, BLIP, and friends combine both in one training pass."
@@ -18,22 +18,22 @@
       "stage": "pre",
       "question": "In InfoNCE for a batch of N pairs, how many positive pairs and negative pairs are formed?",
       "options": [
+        "N positives along the diagonal and N negatives along the anti-diagonal of the matrix",
         "N positives along the diagonal of the similarity matrix and N*(N-1) negatives off-diagonal",
-        "N positives and N negatives",
-        "1 positive and N negatives",
+        "1 positive per batch along the diagonal and N negatives for each row of the matrix",
         "N^2 positives"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "The N matching pairs sit on the diagonal; everything off-diagonal is a negative."
     },
     {
       "stage": "check",
       "question": "Why is the contrastive temperature usually a learned parameter?",
       "options": [
-        "It avoids using Adam",
-        "PyTorch requires it",
-        "Learned tau is faster on GPU",
-        "Hand-tuning is fragile; letting tau learn allows the model to find the right softmax peakedness as the embedding scale evolves during training"
+        "It avoids using Adam on the two encoders",
+        "PyTorch requires it because the cross-entropy loss rejects logits that were not rescaled by a parameter",
+        "Learned tau is faster on GPU because the compiler fuses the similarity matmul with the softmax",
+        "Hand-tuning is fragile; a learned tau tracks the right softmax sharpness as the embedding scale evolves"
       ],
       "correct": 3,
       "explanation": "CLIP introduced learned log-tau so the contrastive softmax stays in the useful regime as embedding norms grow."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does ignore_index=PAD_ID accomplish in the LM cross-entropy?",
       "options": [
-        "Speeds up the loss",
-        "Encrypts pad tokens",
-        "Masks padding positions out of the loss so the model is not punished for predicting tokens after the caption ends",
-        "Reorders tokens"
+        "Speeds up the loss by shrinking the vocabulary dimension of the logits at padding positions",
+        "Encrypts pad tokens so the decoder cannot read them as part of the generated caption text",
+        "Masks padding positions out of the loss so the model is not punished for tokens after the caption",
+        "Reorders tokens so padding moves to the front of each caption before the loss is taken"
       ],
       "correct": 2,
       "explanation": "Padding positions carry no signal; ignoring them stops the loss from learning to predict pad."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is a 50-step demo on synthetic data enough to call the lesson complete?",
       "options": [
-        "The model reaches state of the art at 50 steps",
-        "50 steps is the maximum supported",
-        "The demo proves the gradient plumbing works end to end; production training shape is identical but runs for millions of steps on real data",
-        "Real data would change the architecture"
+        "The model reaches state of the art at 50 steps because the synthetic captions are easy to fit",
+        "50 steps is the maximum supported by the optimizer before its learning rate schedule expires",
+        "The demo proves the gradient plumbing works end to end; production uses the same shape on real data",
+        "Real data would change the architecture, so the lesson stops before that step is needed"
       ],
       "correct": 2,
       "explanation": "The dynamics demonstrated (both losses decrease, no NaN, stable tau) are the same dynamics a billion-image run would show; just scaled up."

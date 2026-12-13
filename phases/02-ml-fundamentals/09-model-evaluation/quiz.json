@@ -4,12 +4,12 @@
     "stage": "pre",
     "question": "Why should you never tune hyperparameters based on test set performance?",
     "options": [
-      "The test set is too small for reliable estimates",
-      "Adjusting the model based on test results effectively trains on the test set, making reported performance meaningless",
-      "Hyperparameters cannot be changed after training",
-      "The test set always has different features than the training set"
+      "Tuning on test results leaks the test set, making reported scores meaningless",
+      "Hyperparameters cannot be changed once the first training run finishes",
+      "The test set always has a different feature set than the training set",
+      "The test set is too small for reliable estimates after several tuning runs"
     ],
-    "correct": 1,
+    "correct": 0,
     "explanation": "Every time you adjust your model based on test performance, you leak test information into your modeling decisions. The test set must be used exactly once at the end for an unbiased estimate."
   },
   {
@@ -56,10 +56,10 @@
     "stage": "post",
     "question": "AUC-ROC = 0.5 for a binary classifier. What does this indicate?",
     "options": [
-      "The model perfectly separates the two classes",
-      "The model performs no better than random guessing at ranking positives above negatives",
-      "The model has 50% accuracy",
-      "The model has equal precision and recall"
+      "The model perfectly separates the two classes at every threshold",
+      "The model ranks positives above negatives no better than random guessing",
+      "The model has a 50% false-positive rate at its default threshold",
+      "The model has equal precision and recall at its best threshold"
     ],
     "correct": 1,
     "explanation": "AUC-ROC = 0.5 means the model's ranking of positive and negative examples is no better than random. AUC = 1.0 would be perfect separation. The metric is threshold-independent."

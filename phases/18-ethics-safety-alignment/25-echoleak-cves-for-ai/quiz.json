@@ -7,9 +7,9 @@
       "question": "Which best describes EchoLeak (CVE-2025-32711)?",
       "options": [
         "A zero-click AI command-injection flaw in Microsoft 365 Copilot (CVE-2025-32711, CVSS 9.3) causing unauthorized network information disclosure, with exfiltration via a CSP allowlisted/trusted Microsoft domain",
-        "A hardware vulnerability in NPUs",
-        "A supply-chain attack on PyPI",
-        "A jailbreak via long-context shot stuffing"
+        "A hardware vulnerability in neural processing units that lets a local attacker read other tenants' model weights through a shared cache timing side channel, which needs physical or local access to exploit",
+        "A supply-chain attack on the PyPI package index in which a typosquatted Copilot SDK package ran a post-install script that harvested developer tokens and uploaded them to a rogue server",
+        "A jailbreak via long-context shot stuffing in which hundreds of fake assistant turns precede a harmful request, steering the model into complying despite its safety training"
       ],
       "correct": 0,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "What makes EchoLeak 'zero-click'?",
       "options": [
-        "It runs in the operating-system kernel",
-        "It requires three clicks but no typing",
-        "The victim does not have to open the email; Copilot retrieves it as RAG context during routine queries and the injected instructions execute",
-        "It requires the user to click a link in a Teams chat"
+        "It runs inside the operating-system kernel, so no application is involved in the attack",
+        "It requires three clicks through a consent dialog but no typing from the victim",
+        "The victim need not open the email; Copilot retrieves it as RAG context and runs it",
+        "It requires the user to click a link in a Teams chat message from the attacker"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How did Microsoft/GitHub fix CamoLeak (CVSS 9.6, GitHub Copilot Chat)?",
       "options": [
-        "Increased context size",
-        "Added an XPIA prompt-injection filter",
-        "Switched the model to Llama Guard",
-        "Disabled image rendering entirely in Copilot Chat (cost: usability) because the alternative attack surface could not be bounded"
+        "Increased context size so that injected text would be pushed out of the active window",
+        "Added an XPIA prompt-injection filter and kept image rendering enabled for all users",
+        "Switched the underlying model to Llama Guard to screen every image request it makes",
+        "Disabled image rendering in Copilot Chat, trading usability for a bounded attack surface"
       ],
       "correct": 3,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What pattern in severity calibration did the EchoLeak disclosure reveal?",
       "options": [
-        "Vendors over-rated the initial CVSS score",
+        "Vendors over-rated the initial CVSS score, and independent reviewers then lowered the rating after finding the proof-of-concept could not exfiltrate anything beyond public metadata from the tenant",
         "All AI CVEs are automatically rated 10.0",
         "Vendors initially rated EchoLeak low (information disclosure); Aim Labs's MFA-code exfiltration proof-of-concept escalated the rating to 9.3 — defenders must push for comprehensive PoC for AI-specific vulnerabilities",
-        "Severity ratings are decided by OWASP only"
+        "Severity ratings are decided by OWASP only, so vendors must wait for the OWASP LLM Top 10 working group to publish a score before a CVE for an AI product can be assigned any severity"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Where do NIST and OWASP rank prompt injection as of 2024/2025?",
       "options": [
-        "NIST: outside scope; OWASP: not listed",
-        "Both call it a Tier-2 risk only",
-        "NIST: minor; OWASP: bottom of list",
+        "NIST: outside the scope of its generative AI guidance; OWASP: not listed anywhere among the application-layer risks it ranks for LLM applications",
+        "Both call it a Tier-2 risk only, ranked behind data poisoning and supply-chain issues, with no dedicated mitigation guidance in either document or its annexes",
+        "NIST: a minor concern relegated to an appendix; OWASP: ranked at the bottom of its LLM list as the lowest-priority application-layer threat",
         "NIST AI SPD 2024 frames prompt injection as a major information-security risk for generative AI; OWASP 2025 ranks it LLM01 (top application-layer threat)"
       ],
       "correct": 3,

@@ -1,35 +1,35 @@
 [
   {
     "question": "What is the key difference between zero-shot and few-shot prompting?",
-    "options": ["Zero-shot gives only the instruction; few-shot includes example input-output demonstrations before the actual query", "Zero-shot doesn't use a system prompt", "Few-shot uses a different model", "Zero-shot is faster"],
+    "options": ["Zero-shot gives just the instruction; few-shot adds worked examples before the query", "Zero-shot doesn't use a system prompt, while few-shot requires one to hold examples", "Few-shot uses a different model that was fine-tuned on the examples you supply", "Zero-shot is faster because it runs on a smaller distilled version of the model"],
     "correct": 0,
     "explanation": "Few-shot prompting includes worked examples (demonstrations) that show the model the expected pattern. This is like showing someone how to fill out a form before asking them to fill out their own.",
     "stage": "pre"
   },
   {
     "question": "What does 'Chain of Thought' prompting do?",
-    "options": ["It instructs the model to show intermediate reasoning steps before giving the final answer, improving accuracy on multi-step problems", "It generates longer responses", "It chains multiple API calls together", "It connects multiple models in sequence"],
+    "options": ["It has the model write intermediate reasoning steps before answering, aiding multi-step problems", "It generates longer responses by raising the maximum output token limit for each call", "It chains multiple API calls together, feeding each response into the next prompt", "It connects multiple models in sequence, with each one refining the last model's output"],
     "correct": 0,
     "explanation": "CoT prompting (e.g., 'Let's think step by step') gives the model 'scratch paper' to work through problems. On GSM8K math problems, this alone improved GPT-4o accuracy from 78% to 91%.",
     "stage": "pre"
   },
   {
     "question": "How does Tree-of-Thought differ from Chain-of-Thought?",
-    "options": ["It explores multiple reasoning paths in parallel and evaluates which path leads to the best answer", "It uses a tree data structure for storage", "It uses a different model", "It's just a longer chain of thought"],
+    "options": ["It explores several reasoning paths and evaluates which leads to the best answer", "It uses a tree data structure to store the prompts and outputs of each call", "It uses a different model that was trained on decision trees instead of text", "It's just a longer chain of thought with more steps before the final answer"],
     "correct": 0,
     "explanation": "CoT follows a single reasoning path. Tree-of-Thought generates multiple candidate paths, evaluates them (possibly with the LLM itself), and selects the best one. This helps on problems where the first reasoning path might be wrong.",
     "stage": "post"
   },
   {
     "question": "When selecting few-shot examples, what matters most?",
-    "options": ["Using the shortest examples", "Choosing diverse examples that cover different cases and demonstrate the exact format and reasoning pattern you want", "Using as many examples as possible", "Using examples from the test set"],
+    "options": ["Using the shortest examples, since they leave the most room in the context window", "Choosing diverse examples that cover different cases and show the exact format you want", "Using as many examples as possible, up to the limit of the context window size", "Using examples taken from the test set so the model sees the same kind of inputs"],
     "correct": 1,
     "explanation": "Example quality trumps quantity. 3-5 diverse, well-formatted examples that cover different edge cases teach the model the pattern better than 20 repetitive examples that waste context window tokens.",
     "stage": "post"
   },
   {
     "question": "Why does CoT prompting improve accuracy even though the model has the same knowledge with or without it?",
-    "options": ["It uses more compute", "It activates hidden model capabilities", "It changes the model weights", "Generating intermediate tokens creates a larger effective context for the final answer, allowing the model to condition on its own reasoning"],
+    "options": ["It uses more compute on each token, so each forward pass becomes more accurate overall", "It activates hidden capabilities that the model keeps switched off until it is asked to reason", "It changes the model weights temporarily, for the duration of a single conversation window", "Intermediate tokens extend the context, so the final answer conditions on the model's own reasoning"],
     "correct": 3,
     "explanation": "Without CoT, the model must jump directly to the answer in one token. With CoT, each intermediate step is a token the model conditions on for the next step. The model essentially 'thinks out loud,' building up to the answer.",
     "stage": "post"

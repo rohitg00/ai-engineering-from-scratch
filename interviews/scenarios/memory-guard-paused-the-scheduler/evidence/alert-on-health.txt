@@ -1,6 +1,6 @@
 title: the driver bursts and the position of the manual
 source: manuals/sglang-101/sections/3-2-mem-fraction-static-and-startup-sizing.md
-lines: 136-138
+lines: 138-140
 lang: text
 note: Read the last sentence of the position.
 ---

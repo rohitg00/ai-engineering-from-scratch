@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Which set best describes a complete training checkpoint?",
       "options": [
-        "Anything torch.save() can serialize",
-        "Model weights only",
-        "Model state, optimizer state, scheduler state, step counters, loss history, and RNG state for python, numpy, torch CPU, torch CUDA",
-        "Just the loss history"
+        "Anything torch.save() can serialize, including open file handles and the live data loader",
+        "Model, optimizer and scheduler state, step counters, loss history, and every RNG state in use",
+        "Model weights only, since optimizer and scheduler state are rebuilt from them on resume",
+        "Just the loss history and step counter, since the weights can be replayed from the logs"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Resume must walk the same trajectory. Without optimizer moments, scheduler position, and RNG state the resumed loss is a different curve."
     },
     {
@@ -19,9 +19,9 @@
       "question": "Why does the saver write to a temporary file and then rename instead of writing the target name directly?",
       "options": [
         "Faster I/O",
-        "POSIX rename within the same directory is atomic, so a crash mid-write leaves the previous good file in place rather than a half-written file at the target name",
-        "It dedupes the file",
-        "It bypasses fsync"
+        "POSIX rename within a directory is atomic, so a crash mid-write leaves the previous good file in place",
+        "It dedupes the file by hashing the temp copy and hard-linking identical shards across runs",
+        "It bypasses fsync, because rename forces the kernel to flush the data blocks to disk"
       ],
       "correct": 1,
       "explanation": "atomic_save calls os.replace from a temp file in the same directory. Cross-device renames lose atomicity, which is why the temp file must live in the target directory."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why does a sharded checkpoint store a sha256 in index.json per shard?",
       "options": [
-        "So the loader can detect a truncated or tampered shard at load time instead of silently merging a bad state_dict",
-        "Because torch requires it",
-        "For SEO",
-        "To compress the file"
+        "So the loader can detect a truncated or tampered shard instead of silently merging a bad state_dict",
+        "Because torch.load refuses to open a shard unless a matching digest sits in the index",
+        "So identical shards can be deduplicated across runs by content address in a shared store",
+        "To compress each shard by replacing repeated tensor blocks with a reference to the digest"
       ],
       "correct": 0,
       "explanation": "load_sharded_checkpoint checks each shard's actual hash against the recorded one, and the meta file's hash too, and raises before merging on any mismatch. Silent corruption is the worst failure mode."
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "How does resume continue at the right offset inside the current epoch?",
       "options": [
-        "It uses a special database",
-        "It skips to the next epoch boundary",
-        "It always restarts from step 0",
-        "TrainState records (epoch, batch_in_epoch) and the RNG state is restored, so the loader fast-forwards the generator past the batches already consumed before continuing"
+        "It skips to the next epoch boundary and replays the partial epoch's updates from the log",
+        "It queries a small database of consumed sample ids and filters them out of the loader every epoch",
+        "It always restarts from step 0 and lets the scheduler warmup recover the lost progress",
+        "TrainState records (epoch, batch_in_epoch) and the RNG is restored, so the loader skips the batches already consumed"
       ],
       "correct": 3,
       "explanation": "Without (epoch, batch_in_epoch) you snap to the next epoch boundary and waste work. Without RNG you see different batches. Both are required."
@@ -54,24 +54,24 @@
       "stage": "check",
       "question": "What does the schema field on the payload buy you?",
       "options": [
-        "A migration hook: future format changes bump the schema string and the loader can dispatch on it instead of breaking old runs",
-        "Nothing",
-        "Compression",
-        "A pretty filename"
+        "A checksum of the weights, to reject a file whose tensors were edited",
+        "Compression: the loader picks a codec from the schema string",
+        "A migration hook: format changes bump the schema string and the loader dispatches on it",
+        "A filename prefix, so the rotation policy can sort and prune old checkpoints by version"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "The lesson uses ckpt.v1; the next version is ckpt.v2 with a migrate function. Without the field, format evolution requires breakage."
     },
     {
       "stage": "post",
       "question": "Reading the resume demo summary, what does max_loss_diff_after_resume near 0 prove?",
       "options": [
-        "Nothing useful",
-        "That the disk is fast",
-        "That the model is good",
-        "That the post-resume loss trajectory matches the uninterrupted baseline within floating point noise, which means the RNG state and the optimizer state were both restored faithfully"
+        "That the checkpoint file was written quickly enough that no training step was lost during the save",
+        "That the resumed loss trajectory matches the uninterrupted baseline, so RNG and optimizer state were restored",
+        "That the resumed model beats the uninterrupted baseline on held-out accuracy after the same steps",
+        "That the resumed run reads batches faster than the baseline because shards stay in the page cache"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "If you forget RNG you see a different curve and a non-trivial diff. If you forget optimizer state the diff is huge. The near-zero number is the contract."
     }
   ]

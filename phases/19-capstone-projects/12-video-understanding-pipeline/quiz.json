@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is a scene-level index still needed even when a long-context VLM can read a 2-hour video natively?",
       "options": [
-        "Scene cuts are the only thing a VLM understands",
-        "Vector indexes do not support video files",
-        "Long-context VLMs cannot stream output",
-        "Ingesting 100 hours of video into a queryable corpus needs scene-level retrieval, even when individual videos can be read whole"
+        "Scene cuts are the only thing a VLM understands about long video",
+        "Vector indexes do not support video files, so scenes become text",
+        "Long-context VLMs cannot stream output while reading video frames",
+        "A 100-hour corpus needs scene-level retrieval even if each video fits"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "Which three vector types does each scene get in the multi-vector index?",
       "options": [
-        "Audio waveform, mel-spectrogram, and MFCCs",
-        "Pose, depth, and optical flow",
-        "Hash, gzip, and CRC",
+        "Audio waveform, mel-spectrogram, and MFCC vectors per scene",
+        "Pose, depth, and optical flow vectors for each scene clip",
+        "Hash, gzip, and CRC checksums stored for each scene file",
         "Caption embedding, keyframe embedding, and transcript embedding"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How are results from the three retrieval streams merged at query time?",
       "options": [
-        "Via reciprocal rank fusion across the three ranked lists",
-        "By averaging cosine similarities",
-        "By picking the caption hit only",
-        "By taking the union without scoring"
+        "Via reciprocal rank fusion over the three ranked lists",
+        "By averaging raw cosine similarities across the three streams",
+        "By picking the caption hit only and dropping the others",
+        "By taking the union of the three lists without scoring"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What does the temporal grounding step refine inside the top scene?",
       "options": [
-        "The (start, end) timestamp window that contains the answer",
-        "The keyframe embedding dimensionality",
-        "The transcript word timestamps from Whisper",
-        "The number of vectors stored in Qdrant"
+        "The (start, end) timestamp window containing the answer",
+        "The keyframe embedding dimensionality for the scene's frames",
+        "The transcript word timestamps from Whisper's decoder output",
+        "The number of vectors stored in Qdrant for the top scene"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Which question class is reported separately because it is a known hallucination hotspot?",
       "options": [
-        "Translation questions",
-        "Speaker identification questions",
-        "Counting and action-type questions, where VLMs miscount or mis-order events",
-        "Descriptive questions about scenery"
+        "Translation questions about non-English speech in the audio",
+        "Speaker identification questions across multi-person scenes",
+        "Counting and action-order questions, where VLMs miscount events",
+        "Descriptive questions about scenery and lighting in outdoor shots"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "Which grounding metric does the rubric measure on a held-out set?",
       "options": [
-        "Perplexity",
+        "Perplexity of the generated answer text",
         "Temporal-grounding intersection-over-union (IoU)",
-        "Acceptance rate",
+        "Acceptance rate of the generated answer set",
         "MRR@10"
       ],
       "correct": 1,
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Why does the pipeline require cited timestamps in answers?",
       "options": [
-        "Timestamps are required by Whisper output",
-        "Timestamps are required by Qdrant payloads",
-        "They reduce the embedding dimension",
-        "They let the viewer jump to the exact (video_id, start, end) so users can verify the claim"
+        "Timestamps are required by the Whisper output format for diarization",
+        "Timestamps are required by the Qdrant payload schema for filtering",
+        "They reduce the embedding dimension of each scene vector by half",
+        "They let viewers jump to the exact (video_id, start, end) and verify"
       ],
       "correct": 3,
       "explanation": ""

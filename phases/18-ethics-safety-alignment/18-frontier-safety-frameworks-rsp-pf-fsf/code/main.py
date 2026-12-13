@@ -64,7 +64,7 @@ def main() -> None:
     print("frontier capability, CBRN thresholds defined, AI R&D thresholds")
     print("emerging, competitor-adjustment clauses universal. no industry-")
     print("standard terminology. safety cases are the convergent artifact.")
-    print("UK AISI, US CAISI, EU AI Office provide the external counterpart.")
+    print("UK AISI, US CAISSI, EU AI Office provide the external counterpart.")
     print("=" * 78)
 
 

@@ -1,0 +1,72 @@
+# Google Cloud certification curriculum
+
+Independent community preparation for Google Cloud certifications.
+**Generative AI Leader (`GAI-L`)** is published with 11 lessons, a 12-question
+diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+**Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
+12-question diagnostic, a 50-question full mock, and a credential-free Cloud
+Run MCP release capstone.
+
+**Professional Cloud Architect (`PCA`)** is published with seven lessons, a
+12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
+**Professional Agentic Architect** is in active development using the six shared
+foundation lessons (`00`–`05`).
+
+This is an independent community curriculum. It is not affiliated with, endorsed
+by, sponsored by, or authorized by Google. It does not issue credentials or
+guarantee a passing result.
+
+## Published tracks
+
+| Code | Credential | Assessments | Official guide | Route |
+|---|---|---|---|---|
+| GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
+| ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
+| PCA | [Google Cloud Professional Cloud Architect](https://aiengineeringfromscratch.com/certification?id=google-pca) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
+
+## Lesson index
+
+### Shared Wave 1 foundations (`00`–`05`)
+- [00 — Separate Generative AI Capabilities from Foundation Model Limits](lessons/00-generative-ai-and-model-limits/)
+- [01 — Select the Right Google Foundation Model for the Workload](lessons/01-gemini-models-and-model-selection/)
+- [02 — Control Model Behavior with Prompt Design, Context, and Sampling](lessons/02-prompts-and-context/)
+- [03 — Anchor Outputs in Verified Evidence with Grounding and RAG](lessons/03-grounding-and-retrieval/)
+- [04 — Evaluate Model Outputs and Design Human-in-the-Loop Controls](lessons/04-output-evaluation-and-human-review/)
+- [05 — Govern AI Systems with Responsible AI, Privacy Controls, and SAIF](lessons/05-responsible-ai-and-data-governance/)
+
+### Generative AI Leader (`30`–`34`)
+- [30 — Choose the Right Google Cloud Generative AI Product Tier](lessons/30-google-cloud-product-selection/)
+- [31 — Prioritize High-Value Generative AI Use Cases and Workflows](lessons/31-use-case-and-workflow-prioritization/)
+- [32 — Drive Generative AI Adoption and Change Management](lessons/32-adoption-and-change-management/)
+- [33 — Measure Generative AI Business Value, Cost Drivers, and ROI](lessons/33-business-value-and-success-metrics/)
+- [34 — Design an Executive Generative AI Rollout Strategy Capstone](lessons/34-leader-rollout-strategy-capstone/)
+
+### Associate Cloud Engineer (`40`–`46`)
+- [40 — Set Up Projects, Billing, and Quotas](lessons/40-projects-billing-and-quotas/)
+- [41 — Choose and Deploy Google Cloud Compute](lessons/41-compute-and-deployment/)
+- [42 — Plan and Deploy Storage and Data Services](lessons/42-storage-and-data-solutions/)
+- [43 — Implement Networking and Review Infrastructure as Code](lessons/43-networking-and-infrastructure-as-code/)
+- [44 — Operate and Troubleshoot Google Cloud Services](lessons/44-operating-cloud-solutions/)
+- [45 — Manage IAM and Keyless Workload Identity](lessons/45-iam-and-workload-identity/)
+- [46 — Ship an Authenticated MCP Service on Cloud Run](lessons/46-cloud-run-mcp-service-capstone/)
+
+The route reuses the shared [Agent Runtime](lessons/30-agent-runtime-deployment/),
+[Cloud Run](lessons/31-cloud-run-deployment/), [MCP contract](lessons/25-mcp-tool-contracts/),
+and [responsible AI](lessons/05-responsible-ai-and-data-governance/) lessons as optional
+deep dives. The required route does not assume prior agent engineering experience.
+
+### Professional Cloud Architect (`60`–`66`)
+- [60 — Turn Cloud Requirements into Architecture Decisions](lessons/60-architecture-requirements-and-tradeoffs/)
+- [61 — Provision Hybrid Infrastructure and AI Workloads](lessons/61-hybrid-infrastructure-and-ai-workloads/)
+- [62 — Design Cloud Trust Boundaries and Prove Compliance](lessons/62-cloud-trust-boundaries-and-compliance/)
+- [63 — Optimize Cloud Processes and Unit Economics](lessons/63-process-optimization-and-cost/)
+- [64 — Ship a Cloud Migration with Evidence Gates](lessons/64-migration-and-implementation-gates/)
+- [65 — Operate Cloud Services with SLOs and Recovery Drills](lessons/65-reliability-and-operations/)
+- [66 — Defend a Cloud Architecture Packet](lessons/66-cloud-architecture-packet-capstone/)
+
+## Onboarding and authoring
+
+- Start with [GETTING_STARTED.md](GETTING_STARTED.md) or the [Google certification tutor skill](../../skills/google-certification/SKILL.md).
+- Compare overlap with Cloud Digital Leader in [CLOUD_DIGITAL_LEADER_BRIDGE.md](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+- Check the [source verification ledger](research/source-verification-ledger.md) for verified exam guide URLs and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
+- This program ships on GitHub and the website, outside the EPUB/PDF book workflow and machine-translation pipelines.

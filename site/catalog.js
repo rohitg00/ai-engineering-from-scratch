@@ -49,7 +49,48 @@
     else progress.unmarkLessonComplete(path);
   }
 
+  function languagesOf(lang) {
+    return String(lang || '').split(',').map(function (part) {
+      return part.trim();
+    }).filter(function (part) {
+      return part && part !== '—' && part !== '-';
+    });
+  }
+
+  function languageOptions(rows) {
+    var seen = Object.create(null);
+    var list = [];
+    for (var i = 0; i < rows.length; i++) {
+      var langs = languagesOf(rows[i].lang);
+      for (var j = 0; j < langs.length; j++) {
+        if (seen[langs[j]]) continue;
+        seen[langs[j]] = true;
+        list.push(langs[j]);
+      }
+    }
+    return list.sort(function (a, b) { return a.localeCompare(b); });
+  }
+
+  function jspiSupported(env) {
+    var nav = env && env.navigator;
+    var wasm = env && env.WebAssembly;
+    if (/iPad|iPhone|iPod/.test(nav && nav.userAgent || '')) return false;
+    return typeof wasm === 'object' && wasm !== null && ('Suspending' in wasm || 'Suspender' in wasm);
+  }
+
+  function runsWhere(map, path, jspi) {
+    var lessons = map && map.lessons;
+    if (!lessons || !path || !Object.prototype.hasOwnProperty.call(lessons, path)) return '';
+    var item = lessons[path];
+    if (!item || item.run !== 'browser') return 'local';
+    return item.jspi && !jspi ? 'local' : 'browser';
+  }
+
   var api = {
+    languagesOf: languagesOf,
+    languageOptions: languageOptions,
+    runsWhere: runsWhere,
+    jspiSupported: jspiSupported,
     lessonPathFromUrl: lessonPathFromUrl,
     lessonNumber: lessonNumber,
     compareLessonNumbers: compareLessonNumbers,

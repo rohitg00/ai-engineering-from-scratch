@@ -2,7 +2,7 @@
   'use strict';
 
   var TRANSLATIONS_BASE = 'https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/';
-  var ATTRS = ['aria-label', 'title', 'placeholder'];
+  var ATTRS = ['aria-label', 'aria-valuetext', 'title', 'placeholder'];
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, KBD: 1, SAMP: 1, TEXTAREA: 1, NOSCRIPT: 1, svg: 1, SVG: 1, MATH: 1 };
   var SKIP_SELECTOR = '.lang-picker, .mermaid-render, .mermaid-modal-body, .quiz-question-text, .quiz-option-text, .quiz-explanation, .nav-title, .sidebar-lesson-link, .toc-nav, [data-i18n-skip]';
   var ARTICLE_SELECTOR = '.lesson-article';
@@ -59,10 +59,16 @@
 
   function lookup(dict, key) {
     if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
-    var numbers = [];
-    var template = key.replace(NUMBER, function (number) { numbers.push(number); return '{n}'; });
-    if (!numbers.length || !Object.prototype.hasOwnProperty.call(dict, template)) return null;
-    return String(dict[template]).replace(/\{n\}/g, function () { return numbers.shift() || ''; });
+    var numbers = key.match(NUMBER);
+    if (!numbers) return null;
+    var index = 0;
+    var template = key.replace(NUMBER, function () {
+      return numbers.length === 1 ? '{n}' : '{n' + (++index) + '}';
+    });
+    if (!Object.prototype.hasOwnProperty.call(dict, template)) return null;
+    return String(dict[template]).replace(/\{n(\d*)\}/g, function (_, n) {
+      return numbers[(n || 1) - 1];
+    });
   }
 
   function translateText(text, dict) {

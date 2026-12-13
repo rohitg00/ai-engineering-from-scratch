@@ -16,7 +16,7 @@ const series = [
 module.exports = figure('fig-4-4c', {
   height: 340,
   title: 'On a 24 GB card each token got faster, but the server did not',
-  desc: 'Two ratios for Qwen3-8B with EAGLE-3 against the BF16 default on one NVIDIA L4, three seeds per point. Time per output token stays about two times shorter at every concurrency. Output throughput is 2.37 times higher at concurrency 1 and falls to 1.00 at 32 and 0.98 at 64, because the KV pool shrank from 24,094 to 9,951 tokens.',
+  desc: 'Two ratios for Qwen3-8B with EAGLE-3 against the BF16 default on one NVIDIA L4, three seeds per point. Time per output token stays about two times shorter at every concurrency. Output throughput is 2.35 times higher at concurrency 1 and falls to 1.00 at 32 and 0.92 at 64, because the KV pool shrank from 24,094 to 9,951 tokens.',
 }, f => {
   const c = chart(f, { x: 66, y: 64, w: 540, h: 222, xScale: 'log2', xDomain: [1, 64], yDomain: [0, 3], xTicks: [1, 2, 4, 8, 16, 32, 64], yTicks: [0, 1, 2, 3], xLabel: 'max concurrency', yLabel: 'ratio', yFormat: v => `x${v}` });
   f.rule(c.px(1), c.py(1), c.px(64), c.py(1), { hue: 'rose', dash: 'dashed' });

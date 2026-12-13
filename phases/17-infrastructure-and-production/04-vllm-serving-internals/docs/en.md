@@ -28,9 +28,9 @@ The 2026 production default is all three on. You need to understand what each on
 
 A KV cache is `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element` per sequence. For Llama 3.3 70B at 8192 tokens, that is roughly 1.25 GB per sequence in BF16. If you pre-reserve 8192 slots for every request but the average request only uses 1500 tokens, you waste roughly 82% of the HBM you reserved. Classic batching pays this waste.
 
-PagedAttention borrows the idea from OS virtual memory. KV cache is not contiguous per sequence. It is allocated in fixed-size blocks (default 16 tokens). Each sequence has a block table that maps its logical token positions to physical block IDs. When a sequence grows past its allocated blocks, one more block is added. When it finishes, its blocks return to the pool.
+PagedAttention borrows the idea from OS virtual memory. KV cache is not contiguous per sequence. It is allocated in fixed-size blocks (default 64 tokens in vLLM v0.34.0; 16 with the ROCm `ROCM_ATTN` backend). Each sequence has a block table that maps its logical token positions to physical block IDs. When a sequence grows past its allocated blocks, one more block is added. When it finishes, its blocks return to the pool.
 
-Fragmentation drops from 60-80% (classic) to under 4% (PagedAttention). You do not enable PagedAttention with a flag — it is the only allocator vLLM ships. The knob is `--gpu-memory-utilization` (default 0.9), which tells vLLM how much HBM to reserve for KV blocks after loading weights and activations.
+Fragmentation drops from 60-80% (classic) to under 4% (PagedAttention). You do not enable PagedAttention with a flag — it is the only allocator vLLM ships. The knob is `--gpu-memory-utilization`, the fraction of the GPU's HBM that one vLLM instance may use in total: KV blocks get what is left of that share after weights and activations, so 0.5 caps the whole instance at half the card. In vLLM v0.34.0 it defaults to 1.0 with the extensible KV cache, which is on by default on CUDA and ROCm and sizes the cache from measured free memory, and to 0.92 with the older estimate-based sizing. Leave it unset in the normal extensible-cache case. One exception to the cap: when `--kv-cache-memory-bytes` is set, vLLM sizes the KV cache to that many bytes and ignores `--gpu-memory-utilization`, so 0.5 no longer limits the instance to half the card.
 
 ### Continuous batching at the iteration level
 
@@ -132,7 +132,7 @@ This lesson produces `outputs/skill-vllm-scheduler-reader.md`. Given a serving c
 | ITL | "inter-token latency" | Time between consecutive decode tokens; dominated by batch size |
 | Goodput | "throughput that meets SLO" | Requests/sec that still hit TTFT and ITL targets (Phase 17 · 08 reports it as the share of requests) |
 | V1 scheduler | "the new scheduler" | vLLM's 2026 scheduler; runs continuous batching with chunked prefill |
-| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM reserved for KV blocks after weights and activations |
+| `--gpu-memory-utilization` | "the memory knob" | Fraction of HBM one instance may use in total; KV blocks get what is left after weights and activations. Ignored when `--kv-cache-memory-bytes` is set |
 
 ## Further Reading
 

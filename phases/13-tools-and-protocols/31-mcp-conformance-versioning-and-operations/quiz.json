@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Why is one successful SDK tools/list call insufficient conformance evidence?",
       "options": [
-        "The normalized value may hide wire fields, version behavior, proxy changes, and invalid responses",
-        "SDKs cannot call MCP tools",
-        "A successful call always selects the legacy era",
-        "Conformance applies only to Registry publishers"
+        "The normalized value may hide wire fields, version behavior, and invalid responses",
+        "SDKs cannot call MCP tools directly, so their results cannot count as evidence",
+        "A successful call selects the legacy era, so modern behavior goes untested",
+        "Conformance applies only to Registry publishers, not to gateways or clients here"
       ],
       "correct": 0,
       "explanation": "Conformance must inspect the raw request and response, selected version era, intermediaries, and SDK transformation."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "A modern probe returns JSON-RPC error -32021. What should a fallback-capable client do?",
       "options": [
-        "Immediately send initialize for the legacy era",
-        "Treat the peer as offline",
-        "Keep the modern era and correct or report the missing capability declaration",
-        "Ignore the error and retry without capabilities"
+        "Immediately send initialize for the legacy era, then retry the request",
+        "Treat the peer as offline and remove it from the configured server list",
+        "Keep the modern era and fix or report the missing capability declaration",
+        "Ignore the error and retry without capabilities in the request metadata"
       ],
       "correct": 2,
       "explanation": "A recognized modern error proves modern behavior. It is correction evidence, not permission to downgrade."
@@ -31,9 +31,9 @@
       "question": "How should a modern client handle a result with resultType complete and an unfamiliar additive field?",
       "options": [
         "Change resultType to input_required",
-        "Reject every result containing an unknown key",
-        "Accept the known result type and preserve or deliberately ignore the additive field according to its role",
-        "Treat the unfamiliar field as a legacy handshake"
+        "Reject every result containing an unknown key, because strict parsing is required",
+        "Accept the known result type and keep or deliberately ignore the extra field by role",
+        "Treat the unfamiliar field as a legacy handshake and switch to the legacy era"
       ],
       "correct": 2,
       "explanation": "Additive fields support forward compatibility. They are different from an unknown lifecycle discriminator."
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Which evidence best proves that a proxy preserved an origin protocol error?",
       "options": [
-        "Redacted ingress, origin, and egress status and body evidence with stable digests",
-        "A screenshot of the gateway dashboard",
-        "The SDK exception class alone",
-        "The proxy process uptime"
+        "Redacted ingress, origin, and egress status and body evidence with digests",
+        "A screenshot of the gateway dashboard taken while the error was returned",
+        "The SDK exception class alone, as caught by the client application code",
+        "The proxy process uptime, showing it stayed running during the request"
       ],
       "correct": 0,
       "explanation": "Three-boundary evidence reveals status collapse, body rewriting, and the exact hop where behavior changed."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "A candidate fails its negative transcripts and the previous version has no admission or health evidence. What should the release gate do?",
       "options": [
-        "Select the newest Registry version",
-        "Promote because golden transcripts passed",
-        "Roll back to the package tagged latest",
-        "Hold the release until an eligible rollback target or a corrected candidate is proven"
+        "Select the newest Registry version as the rollback target and release it",
+        "Promote because golden transcripts passed, and defer the negative failures",
+        "Roll back to the package tagged latest, since it is the newest one published",
+        "Hold the release until a rollback target or corrected candidate is proven"
       ],
       "correct": 3,
       "explanation": "A rollback without exact admission and health evidence is another unverified release, so the safe action is to hold."

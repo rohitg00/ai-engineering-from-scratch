@@ -1,0 +1,46 @@
+name: Site feature request
+description: Suggest a feature or a change to the website.
+title: "[site] "
+labels: ["enhancement", "frontend"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The site is static and built from the repository by `node site/build.js`. A broken page is a [bug report](https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=bug_report.yml). For a question or an idea that needs discussion first, start a discussion.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page URL, or "every page".
+      placeholder: https://aiengineeringfromscratch.com/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The task you could not finish, or what took too long.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: A sketch or screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds you tried
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues and discussions for this feature.
+          required: true
+        - label: I read [AGENTS.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/AGENTS.md), which lists the site build and its checks.
+          required: true
+        - label: I can open a pull request for this.
+          required: false

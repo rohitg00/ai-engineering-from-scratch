@@ -65,3 +65,26 @@ test('OpenAPI and MCP share typed contracts; descriptions, errors, identity and 
   assert.ok(!graph['@graph'].some(item => item['@type'] === 'Organization'));
   const llms = fs.readFileSync(path.join(__dirname,'../site/llms.txt'),'utf8'); assert.match(llms,/\/mcp/); assert.match(llms,/\/openapi.json/);
 });
+
+test('served discovery exposes the ARD manifest, the MCP card icons, and the WebMCP script', async t => {
+  const server = createServer().listen(0, '127.0.0.1'); await once(server, 'listening'); t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  for (const route of ['/.well-known/ard.json', '/ard.json']) {
+    const response = await fetch(base + route); assert.equal(response.status, 200, route);
+    assert.match(response.headers.get('content-type'), /^application\/json/, route); assert.equal(response.headers.get('access-control-allow-origin'), '*', route);
+    const manifest = await response.json(); assert.ok(manifest.entries.length >= 3, route);
+    for (const entry of manifest.entries) assert.match(entry.identifier, /^urn:air:aiengineeringfromscratch\.com:/);
+  }
+  const card = await (await fetch(base + '/.well-known/mcp.json')).json();
+  for (const icon of card.icons) {
+    const asset = await fetch(base + new URL(icon.src).pathname); assert.equal(asset.status, 200, icon.src); assert.equal(asset.headers.get('content-type'), icon.mimeType, icon.src);
+  }
+  for (const route of ['/', '/learn/setup-and-tooling/dev-environment']) {
+    const html = await (await fetch(base + route)).text();
+    const head = html.slice(0, html.indexOf('</head>'));
+    assert.ok(head.includes('<link rel="ard" href="/.well-known/ard.json">'), route);
+    const script = /<script src="(\/webmcp\.js[^"]*)" defer><\/script>/.exec(head); assert.ok(script, route);
+    const bundle = await fetch(base + script[1].replace(/&amp;/g, '&')); assert.equal(bundle.status, 200, route); assert.match(bundle.headers.get('content-type'), /javascript/);
+    assert.match(await bundle.text(), /document\.modelContext/);
+  }
+});

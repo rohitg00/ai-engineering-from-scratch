@@ -22,7 +22,7 @@
   },
   {
     "question": "Why might an SFT model produce lower perplexity on benchmarks but worse conversational quality?",
-    "options": ["The model is too small: below roughly 70 billion parameters, SFT can lift benchmark scores but never improves conversation", "SFT optimizes for pattern matching on training examples, not for the nuanced quality judgments humans care about -- that requires RLHF/DPO", "SFT data is too small to change behavior: tens of thousands of examples move the benchmark numbers but leave the chat style as it was", "The benchmarks are wrong for chat: perplexity is computed on the masked instruction tokens, so it never sees how the model actually answers"],
+    "options": ["The model is too small: below roughly 70 billion parameters, SFT can lift benchmark scores but does not improve conversation", "SFT optimizes for pattern matching on training examples, not for the nuanced quality judgments humans care about -- that requires RLHF/DPO", "SFT data is too small to change behavior: tens of thousands of examples move the benchmark numbers but leave the chat style as it was", "The benchmarks are wrong for chat: perplexity is computed on the masked instruction tokens, so it never sees how the model actually answers"],
     "correct": 1,
     "explanation": "SFT teaches the model to follow formats and produce plausible responses. It doesn't teach which response is better when multiple valid options exist. Human preference alignment (RLHF/DPO) addresses this gap.",
     "stage": "post"

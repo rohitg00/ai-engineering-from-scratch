@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What does extractive QA predict?",
       "options": [
-        "Start and end token indices of the answer span within a given passage",
-        "A retrieved passage ID",
-        "A generated natural-language answer",
-        "A confidence score only"
+        "Start and end token indices of the answer span in a passage",
+        "A retrieved passage ID from the document collection index",
+        "A generated natural-language answer written in free-form text",
+        "A confidence score only, with no answer text or span output"
       ],
       "correct": 0,
       "explanation": "Extractive QA outputs the span of the passage that contains the answer."
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "What two components define a basic RAG pipeline?",
       "options": [
-        "Tokenizer and POS tagger",
-        "An encoder and a decoder trained jointly",
-        "A reranker and a translator",
-        "A retriever (find relevant passages) and a reader (extract or generate the answer)"
+        "An encoder and a decoder trained jointly end to end on pairs",
+        "A tokenizer and a POS tagger feeding a rule-based answer matcher",
+        "A reranker and a translator that maps each query to documents",
+        "A retriever (finds passages) and a reader (produces the answer)"
       ],
       "correct": 3,
       "explanation": "RAG = retriever (finds relevant context) plus reader (answers from it)."
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "On SQuAD, what does Exact Match (EM) measure?",
       "options": [
+        "Per-word overlap between the prediction and the reference",
         "Token-level F1",
-        "Whether the prediction matches the reference exactly after normalization (lowercase, strip punctuation, remove articles)",
-        "Edit distance",
-        "Per-word overlap"
+        "An exact string match with the reference after normalization",
+        "Character edit distance between the prediction and reference"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "EM is strict equality after a defined normalization step; partial matches score zero."
     },
     {
       "stage": "check",
       "question": "What does deepset/roberta-base-squad2 add over a SQuAD 1.1 model?",
       "options": [
-        "Bigger context window",
-        "Multilingual support",
-        "Cross-lingual retrieval",
-        "Training on unanswerable questions so the model can predict a null answer"
+        "A bigger context window that fits several full documents",
+        "Multilingual support across the hundred most common languages",
+        "Cross-lingual retrieval over passages in other languages",
+        "Training on unanswerable questions so it can output no answer"
       ],
       "correct": 3,
       "explanation": "SQuAD 2.0 includes unanswerable items; models trained on it can predict 'no answer'."
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Which RAGAS dimension targets hallucinations specifically?",
       "options": [
-        "Context precision",
-        "Answer relevance",
-        "Faithfulness, measured by NLI entailment between answer claims and retrieved context",
-        "Context recall"
+        "Context precision, the share of retrieved chunks that are relevant",
+        "Answer relevance, how well the answer addresses the question",
+        "Faithfulness, scored by NLI entailment against the retrieved context",
+        "Context recall, how much of the needed evidence was retrieved"
       ],
       "correct": 2,
       "explanation": "Faithfulness checks each answer claim against retrieved context via NLI entailment."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why should you measure retrieval recall before evaluating reader accuracy?",
       "options": [
-        "Reader latency depends on it",
-        "If the correct passage is not in the top-k, the reader cannot succeed regardless of how good it is",
-        "Recall determines ROUGE",
-        "Required by transformers"
+        "Reader latency depends on it, because more hits mean more tokens",
+        "If the right passage misses the top-k, no reader can succeed",
+        "Recall determines the ROUGE score of the final generated answer",
+        "The transformers library requires it before a reader is loaded"
       ],
       "correct": 1,
       "explanation": "A reader cannot answer when the right passage is missing; retrieval recall bounds reader performance."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "Which prompt pattern reduces hallucinations in RAG generation?",
       "options": [
-        "Removing the question",
-        "Including more passages",
-        "Asking the model to be creative",
-        "Telling the model to answer only from the provided context and to reply 'I don't know' when the context is insufficient"
+        "Removing the question from the prompt so the model summarizes the passages",
+        "Including more passages in the prompt until the context window is full",
+        "Asking the model to be creative and fill gaps when the context is thin",
+        "Telling the model to answer only from the context, else say 'I don't know'"
       ],
       "correct": 3,
       "explanation": "Grounding + explicit refusal instructions cuts hallucination rates substantially."
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "When is extractive QA still preferred over generative RAG in 2026?",
       "options": [
-        "Regulated domains (legal, medical, audit) where literal quotation from authoritative sources is required",
-        "Open-domain trivia",
-        "Conversational QA",
-        "Multilingual support"
+        "Regulated domains like legal and audit, where literal quotes are required",
+        "Open-domain trivia where answers must be synthesized across many sources",
+        "Conversational QA where follow-up questions need fluent natural rephrasing",
+        "Multilingual support, since extractive readers cover more languages"
       ],
       "correct": 0,
       "explanation": "Extractive QA gives verbatim quotes from an authoritative corpus, which compliance contexts demand."

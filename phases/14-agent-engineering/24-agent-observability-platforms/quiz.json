@@ -18,12 +18,12 @@
       "stage": "pre",
       "question": "What is Arize Phoenix strongest at according to the lesson?",
       "options": [
-        "Deep agent-specific evaluation: trace clustering, anomaly detection, RAG retrieval relevancy, OpenInference auto-instrumentation",
-        "Automated optimization loop",
-        "Prompt versioning",
-        "Static analysis of code"
+        "Automated optimization loop that rewrites prompts and reruns tests until scores stop improving",
+        "Agent evaluation: trace clustering, anomaly detection, RAG relevancy, OpenInference instrumentation",
+        "Prompt versioning with a hosted registry, diffs, and per-environment release tags and rollbacks",
+        "Static analysis of agent code to find unsafe tool calls before deployment and in CI"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Phoenix focuses on behavioral drift and RAG evaluation with OpenInference auto-instrumentation."
     },
     {
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "What does the lesson say about vendor-published platform benchmarks?",
       "options": [
-        "They are definitive",
+        "They are definitive; skip your own evaluation",
         "Take them as directional; measure your own corpus",
-        "Only Opik's are reliable",
-        "They are forbidden by OpenTelemetry"
+        "Only Opik's are reliable, as it publishes its method",
+        "They are forbidden by OpenTelemetry's spec"
       ],
       "correct": 1,
       "explanation": "Even the cited 14x gap between Opik and Langfuse should be measured on your own data before deciding."
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why is tracing without evaluation considered expensive logging?",
       "options": [
-        "Providers charge for spans",
-        "You see runs but you do not score them, so regressions are invisible and bisection is impossible",
-        "Disk costs more than CPU",
-        "Spans cannot be replayed"
+        "Providers charge for every span, so traces nobody scores waste budget",
+        "You see runs but score none, so regressions stay invisible and bisection fails",
+        "Disk costs more than CPU, so storing traces outweighs any compute savings",
+        "Spans cannot be replayed, so a stored trace cannot reproduce a failure"
       ],
       "correct": 1,
       "explanation": "Evals are what turn traces into actionable quality signals."
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "What is the lesson's warning about self-rolled LLM-judges?",
       "options": [
-        "CRITIC applies: judges need external grounding for factual verification or they rubber-stamp",
-        "They must run on GPUs",
+        "CRITIC applies: judges need external grounding for facts or they rubber-stamp",
+        "They must run on GPUs, because judge models cannot be served from CPUs",
         "They are forbidden by Apache 2.0",
-        "They only work in TypeScript"
+        "They only work in TypeScript, since the judge SDK ships no Python bindings"
       ],
       "correct": 0,
       "explanation": "Without external tool-grounded verification, LLM-judges drift toward rubber-stamping (CRITIC, Lesson 5)."

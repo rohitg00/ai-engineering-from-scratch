@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Which two-tier fine ceiling does the EU AI Act define?",
       "options": [
-        "Up to €100K for any violation",
-        "Up to €15M or 3% global annual turnover for high-risk-system obligations (Art. 99(4)); up to €35M or 7% for prohibited AI practices (Art. 99(3))",
-        "Up to €1M flat for any violation",
-        "No financial penalties, only takedown orders"
+        "Up to €100K for any violation, with no turnover-based percentage cap",
+        "Up to €15M or 3% of turnover (high-risk, Art. 99(4)); up to €35M or 7% (prohibited, Art. 99(3))",
+        "Up to €1M flat for any violation, regardless of company size or revenue",
+        "No financial penalties, only takedown orders issued by national market surveillance authorities"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Why is post-processing PII cleanup not a defensible GDPR posture?",
       "options": [
-        "The model already saw the data, so real-time inference-layer redaction (before the LLM call) is the defensible 2026 standard",
-        "GDPR forbids redaction entirely",
-        "It is too slow at scale",
-        "Post-processing is identical to real-time"
+        "The model already saw the data, so redaction before the LLM call is the defensible standard",
+        "GDPR forbids redaction entirely because it counts as altering personal data without consent",
+        "It is too slow at scale because each stored response must be rescanned by a second model",
+        "Post-processing is identical to real-time redaction, since both remove data before storage"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "What is the practical difference between SOC 2 Type I and Type II?",
       "options": [
-        "Type I requires HIPAA BAA",
-        "Type I is more rigorous than Type II",
-        "Type I attests controls designed and documented; Type II attests controls operating effectively over 6-12 months",
-        "Type II is for startups only"
+        "Type I requires a signed HIPAA BAA, while Type II applies to non-health customer data sets",
+        "Type I is more rigorous than Type II because it audits every control for a full year",
+        "Type I attests control design; Type II attests controls operating effectively over 6-12 months",
+        "Type II is for startups only, while Type I is the version larger enterprises must hold"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What does cross-framework control mapping aim to deliver?",
       "options": [
-        "Eliminating audits",
-        "Replacing all frameworks with ISO 42001",
-        "One control policy that satisfies multiple framework requirements (e.g. access logging maps to ISO 27001 A.5.15-5.18, GDPR Art. 32, HIPAA §164.312(a))",
-        "More distinct controls per framework"
+        "Eliminating audits by having one framework's certification accepted automatically by every regulator",
+        "Replacing all frameworks with ISO 42001, which regulators treat as superseding SOC 2 and HIPAA",
+        "One control policy that satisfies several frameworks (e.g. access logging maps to ISO 27001, GDPR, HIPAA)",
+        "More distinct controls per framework, so each regulation has its own dedicated evidence trail"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "What does the lesson recommend for HIPAA + LLM workloads?",
       "options": [
-        "Use only on-prem models, never managed",
-        "Ship PHI to any provider; BAA is optional",
-        "HIPAA does not apply to LLMs",
-        "Never send PHI to an external AI service without a signed BAA; all three hyperscalers and major LLM API providers offer BAAs"
+        "Use only on-prem models, never managed ones, because no provider is able to sign a BAA at all",
+        "Ship PHI to any provider; BAA is optional if the data is encrypted in transit and at rest",
+        "HIPAA does not apply to LLMs, since model inference counts as processing not storage of PHI",
+        "Never send PHI to an external AI service without a signed BAA; major providers offer BAAs"
       ],
       "correct": 3,
       "explanation": ""

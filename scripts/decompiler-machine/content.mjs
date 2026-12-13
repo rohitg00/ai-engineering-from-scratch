@@ -13,7 +13,7 @@ export const CONCEPT = {
 
 export const PART_ORDER = ["header", "sections", "disasm", "cfg", "lift", "types", "structure", "pseudocode", "ledger", "carriage"];
 
-const lesson = (path, title) => ({ href: `/lesson?path=${encodeURIComponent(path)}`, title });
+const lesson = (path, title) => ({ href: "/learn/" + path.split("/").slice(1).map(part => part.replace(/^\d+-/, "")).join("/"), path, title });
 const RE = "phases/13-tools-and-protocols/";
 
 export const INFO = {

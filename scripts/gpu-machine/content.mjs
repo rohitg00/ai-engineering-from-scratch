@@ -1,4 +1,4 @@
-const lesson = (path, title) => ({ href: `/lesson?path=${encodeURIComponent(path)}`, title });
+const lesson = (path, title) => ({ href: "/learn/" + path.split("/").slice(1).map(part => part.replace(/^\d+-/, "")).join("/"), path, title });
 const manual = (anchor, title) => ({ href: `manual-sglang-101.html#${anchor}`, title });
 const P17 = "phases/17-infrastructure-and-production/";
 
@@ -113,14 +113,14 @@ export const INFO = {
 };
 
 export const SCENARIOS = [
-  { label: "Healthy L4", note: "BF16, 8 users, 112.62 tok/s.", config: {} },
+  { label: "Healthy L4", note: "BF16, 8 users, 112.48 tok/s.", config: {} },
   { label: "One user", note: "The weight read sets the step: 60.16 ms.", config: { users: 1 } },
   { label: "Pool full", note: "64 users, 37 fit, 27 wait.", config: { users: 64 } },
-  { label: "FP8 at 64 users", note: "142,369-token pool, 735.91 tok/s.", config: { dtype: "fp8", users: 64 } },
+  { label: "FP8 at 64 users", note: "142,369-token pool, 736.22 tok/s.", config: { dtype: "fp8", users: 64 } },
   { label: "Small pool, long prefix", note: "0.74, 2,048 shared tokens: the prefixes fall out.", config: { workload: "shared", shared: 2048, frac: "0.74" } },
   { label: "Same, with FP8", note: "107,299 tokens keep every prefix.", config: { workload: "shared", shared: 2048, frac: "0.74", dtype: "fp8" } },
   { label: "Radix cache off", note: "4,096 shared tokens computed again.", config: { workload: "shared", shared: 4096, radix: false } },
-  { label: "CUDA graphs off", note: "Launch gaps: 0.47 ms of 60.63.", config: { graphs: false, users: 1 } },
+  { label: "CUDA graphs off", note: "Launch gaps: 0.49 ms of 60.65.", config: { graphs: false, users: 1 } },
   { label: "Hot card", note: "Throttled clock: 103.38 ms per step.", config: { clock: "hot", users: 1 } },
   { label: "GB10, one user", note: "Unified memory, 32.52 ms per step.", config: { gpu: "gb10", users: 1 } },
   { label: "GB10 with FP8", note: "Half the bytes: 18.41 ms per step.", config: { gpu: "gb10", dtype: "fp8", users: 1 } },

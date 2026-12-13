@@ -1,0 +1,99 @@
+name: New project or capstone proposal
+description: Pitch a multi-stage project or a capstone before you build it.
+title: "[project] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A project teaches one useful artifact in four to eight stages. Each stage adds one behavior and has 5 or more tests. The reference path runs offline, with no API keys. Read [projects/SUBMITTING.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/projects/SUBMITTING.md) first.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Project (projects/)
+        - Capstone lesson (phases/19-capstone-projects)
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Working title
+    validations:
+      required: true
+  - type: textarea
+    id: artifact
+    attributes:
+      label: What the learner ends up with
+      description: The tool, service or report someone can use after the project. One paragraph.
+    validations:
+      required: true
+  - type: textarea
+    id: stages
+    attributes:
+      label: Proposed stages
+      description: Four to eight stages, one line each, each adding a distinct behavior.
+      placeholder: |
+        1.
+        2.
+        3.
+        4.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - "1"
+        - "2"
+        - "3"
+        - "4"
+        - "5"
+    validations:
+      required: true
+  - type: dropdown
+    id: languages
+    attributes:
+      label: Languages
+      multiple: true
+      options:
+        - Python
+        - TypeScript
+        - Rust
+        - Go
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: Lessons it builds on
+      placeholder: "phases/11-llm-engineering/06-rag"
+    validations:
+      required: true
+  - type: textarea
+    id: distinct
+    attributes:
+      label: How it differs from existing projects
+      description: Name the closest entries in `projects/` or `projects/roadmap.json` and what this one teaches that they do not.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: Specifications, papers or official documentation for the technical facts, each with the date you checked it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open and closed issues and `projects/roadmap.json`.
+          required: true
+        - label: I read [projects/SUBMITTING.md](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/projects/SUBMITTING.md). The project scrapes no personal data and evades no security control.
+          required: true
+        - label: I plan to build this project myself.
+          required: false

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Claude certification curriculum sources and assessments.
+"""Validate certification curriculum sources and assessments.
 
 Usage:
     python3 scripts/audit_certifications.py
@@ -153,6 +153,54 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         },
         "figureRuntime": "site/figures-mcpa-certifications.js",
         "lessonRefPrefix": "certifications/mcpa/lessons/",
+    },
+    "google": {
+        "entity": "google",
+        "commonFacts": {},
+        "examFacts": {
+            "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+        },
+        "expectedFigures": {
+            "00": "google-00-gen-ai-limits",
+            "01": "google-01-gemini-model-fit",
+            "02": "google-02-prompt-sampling",
+            "03": "google-03-grounding-rag",
+            "04": "google-04-eval-hitl-gate",
+            "05": "google-05-saif-governance",
+            "20": "google-20-agent-patterns",
+            "21": "google-21-low-code-workflow",
+            "22": "google-22-enterprise-data",
+            "23": "google-23-coding-sandbox",
+            "24": "google-24-skills-precedence",
+            "25": "google-25-mcp-contract",
+            "26": "google-26-adk-lifecycle",
+            "27": "google-27-session-memory",
+            "28": "google-28-multimodal-pipeline",
+            "29": "google-29-a2a-handoff",
+            "30-agent-runtime-deployment": "google-30-runtime-choice",
+            "31-cloud-run-deployment": "google-31-cloud-run-scale",
+            "30-google-cloud-product-selection": "google-30-product-selection",
+            "31-use-case-and-workflow-prioritization": "google-31-use-case-priority",
+            "32-adoption-and-change-management": "google-32-adoption-change",
+            "33-business-value-and-success-metrics": "google-33-business-value",
+            "34-leader-rollout-strategy-capstone": "google-34-leader-capstone",
+            "40": "google-40-project-setup",
+            "41": "google-41-compute-fit",
+            "42": "google-42-data-placement",
+            "43": "google-43-network-plan",
+            "44": "google-44-operations",
+            "45": "google-45-iam",
+            "46": "google-46-mcp-release",
+            "60": "google-60-architecture-requirements-and-tradeoffs",
+            "61": "google-61-hybrid-infrastructure-and-ai-workloads",
+            "62": "google-62-cloud-trust-boundaries-and-compliance",
+            "63": "google-63-process-optimization-and-cost",
+            "64": "google-64-migration-and-implementation-gates",
+            "65": "google-65-reliability-and-operations",
+            "66": "google-66-cloud-architecture-packet-capstone",
+        },
+        "figureRuntime": "site/figures-google-certifications.js",
+        "lessonRefPrefix": "certifications/google/lessons/",
     },
 }
 
@@ -466,7 +514,7 @@ def check_lesson(audit: Audit, lesson_dir: Path) -> None:
     for heading in PARITY_HEADINGS:
         if not re.search(rf"^##\s+{re.escape(heading)}\s*$", text, re.MULTILINE):
             audit.add("C029", doc_path, f"missing full-parity section '## {heading}'")
-    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name[:2])
+    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name) or EXPECTED_FIGURES.get(lesson_dir.name[:2])
     figure_ids = set(FIGURE_FENCE_RE.findall(text))
     if expected_figure and expected_figure not in figure_ids:
         audit.add("C029", doc_path, f"Interactive Lab must embed figure {expected_figure!r}")
@@ -575,8 +623,10 @@ def check_assessment(audit: Audit, path: Path, declaration: dict[str, Any], trac
         audit.add("C061", path, "assessment questions must be a non-empty array")
         return
     audit.questions_checked += len(questions)
-    if data.get("kind") == "mock" and len(questions) != track.get("exam", {}).get("items"):
-        audit.add("C062", path, f"full mock must match official item count {track.get('exam', {}).get('items')}; found {len(questions)}")
+    if data.get("kind") == "mock":
+        expected_count = declaration.get("questionCount", track.get("exam", {}).get("items"))
+        if len(questions) != expected_count:
+            audit.add("C062", path, f"full mock must match expected item count {expected_count}; found {len(questions)}")
     domain_ids = {domain.get("id") for domain in track.get("domains", []) if isinstance(domain, dict)}
     domain_objectives = {
         domain.get("id"): {
@@ -924,10 +974,16 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     disclaimer = str(program.get("disclaimer", "")).lower()
     if "not affiliated" not in disclaimer or "not" not in disclaimer or PROVIDER_ENTITY not in disclaimer:
         audit.add("C007", PROGRAM_PATH, f"disclaimer must state that the curriculum is not affiliated with {PROVIDER_ENTITY}")
+    if not FIGURE_RUNTIME_PATH.is_file():
+        audit.add("C029", FIGURE_RUNTIME_PATH, "missing certification figure runtime")
 
     declared_tracks = program.get("tracks")
-    if not isinstance(declared_tracks, list) or not declared_tracks:
+    if program.get("status") == "planned":
+        if declared_tracks != []:
+            audit.add("C005", PROGRAM_PATH, "planned programs must declare an empty tracks array")
+    elif not isinstance(declared_tracks, list) or not declared_tracks:
         audit.add("C005", PROGRAM_PATH, "tracks must be a non-empty array")
+    if not isinstance(declared_tracks, list):
         declared_tracks = []
     track_files = sorted(TRACKS_DIR.glob("*.json")) if TRACKS_DIR.is_dir() else []
     global_ids: set[str] = set()
@@ -961,9 +1017,21 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     check_prerequisite_graph(audit, program, tracks_by_id, actual_lesson_paths)
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
-    orphaned = actual_lesson_paths - referenced_lessons
-    if orphaned:
-        audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
+    planned_lessons: set[str] = set()
+    raw_planned = program.get("plannedLessons")
+    if raw_planned is not None:
+        if not isinstance(raw_planned, list) or not all(isinstance(item, str) and item.strip() for item in raw_planned):
+            audit.add("C018", PROGRAM_PATH, "plannedLessons must be an array of non-empty lesson paths when present")
+        else:
+            for item in raw_planned:
+                if item not in actual_lesson_paths:
+                    audit.add("C018", PROGRAM_PATH, f"plannedLessons path does not exist: {item!r}")
+                else:
+                    planned_lessons.add(item)
+    if program.get("status") != "planned":
+        orphaned = actual_lesson_paths - referenced_lessons - planned_lessons
+        if orphaned:
+            audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
 
 
 def render(audit: Audit) -> str:

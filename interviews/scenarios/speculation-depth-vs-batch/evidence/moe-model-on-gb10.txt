@@ -1,6 +1,6 @@
 title: EAGLE3 with its own draft on a mixture-of-experts model on the GB10
 source: manuals/sglang-101/sections/4-4-speculative-decoding.md
-lines: 112-117
+lines: 114-119
 lang: text
 note: Divide the baseline time per token by the EAGLE-3 time per token on each row.
 ---
