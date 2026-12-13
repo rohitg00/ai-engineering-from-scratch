@@ -1,0 +1,253 @@
+{
+  "id": "google-pde-diagnostic",
+  "version": 1,
+  "track": "google-pde",
+  "kind": "diagnostic",
+  "title": "Professional Data Engineer Diagnostic",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pde-diagnostic-001",
+      "domain": "design",
+      "objective": "Design for reliability and fidelity",
+      "type": "single",
+      "prompt": "A feature snapshot backup succeeded, but the recommendation team does not know how long it takes to recover usable data. What should the drill report?",
+      "options": [
+        "Elapsed isolated recovery and verified feature access",
+        "The replica's last observed allocation of slots",
+        "The name of the service's default data location",
+        "The backup start date and original warehouse size"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An isolated recovery drill measures the consumer experience; a successful copy does not establish recovery time. Start the clock at the incident and run a real report using the consumer's access scope.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-002",
+      "domain": "design",
+      "objective": "Design data migrations",
+      "type": "single",
+      "prompt": "An old and a new billing database show different totals during CDC. Before investigating transformations, what should be matched?",
+      "options": [
+        "The source and target change-log boundary",
+        "The count of available worker processes",
+        "The regions of the dashboard users",
+        "The names of the database administrator accounts"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Comparisons must be made at a shared source position, otherwise normal replication lag can look like bad data. First catch the destination up or pick an earlier shared checkpoint before diffing business rows.",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-003",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "A training data drop sometimes contains extra copies of an example. What distinguishes a valid replay from double-counting?",
+      "options": [
+        "The new run uses more processing slots",
+        "The log includes one entry per file retry",
+        "The new load finishes later than the earlier one",
+        "The published business-key set stays unchanged"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A repeat run should not create additional business records when replaying the same logical input. Compare the values as well as the keys, since one duplicate may otherwise overwrite valid data silently.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-004",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "An interaction arrives past the recommendation feature's allowed-lateness horizon. Offline training still needs it. What should be done?",
+      "options": [
+        "Preserve it in a correction stream or table",
+        "Publish the duplicate as a fresh business event",
+        "Pretend its event time was the receipt time",
+        "Remove the value and keep only server uptime"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A correction path preserves historical meaning and lets a controlled process reconcile the late contribution. Keep event time and source identity so the operator can determine which historical window to correct.",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-005",
+      "domain": "ingest",
+      "objective": "Deploy and operationalize the pipelines",
+      "type": "single",
+      "prompt": "A 90-day training dataset rebuild must not expose partial results to trainers. Where should the first attempt write?",
+      "options": [
+        "The original source object under the same path",
+        "A staged location outside the consumer interface",
+        "A new date in the consumer's production table",
+        "The shared table behind the live dashboard"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Staging lets operators validate an entire intended output before exposing it to consumers. Keep the current version visible if even one historical partition fails its release checks.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-006",
+      "domain": "store",
+      "objective": "Select storage systems",
+      "type": "single",
+      "prompt": "A team retains model binaries for rollback and retrieves them by exact object key. Which service family fits?",
+      "options": [
+        "An OLTP database storing every file as a row",
+        "A warehouse used for frequent point reads",
+        "A memory cache storing only the latest files",
+        "Object storage with suitable lifecycle management"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud Storage suits durable original objects; access and retention determine lifecycle choices. Neither a cache nor a warehouse provides the required durable, object-oriented access contract.",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-007",
+      "domain": "store",
+      "objective": "Plan for using a data warehouse",
+      "type": "single",
+      "prompt": "After a category join, order revenue grows although no orders were added. What is the first hypothesis to test?",
+      "options": [
+        "The query uses a different billing alert threshold",
+        "Some orders match more than one dimension row",
+        "The SQL worker received a new service key",
+        "The last catalog sync renamed the data domain"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A many-to-one assumption can fail silently and multiply measures after a join. Compare the number of matches for each order and reconcile revenue before optimizing the join.",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-008",
+      "domain": "analyze",
+      "objective": "Share data",
+      "type": "multiple",
+      "prompt": "A partner can query a model evaluation aggregate but must not read raw prompts. Which two outcomes should the acceptance test record? Select two.",
+      "options": [
+        "The allowed aggregate returns as the partner",
+        "The owner's maintenance export succeeds weekly",
+        "A raw source read is denied as the partner",
+        "The dashboard offers a dark color theme"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Effective consumer access is proven by testing both the authorized path and a denied direct source query. Using the partner principal also catches unintended raw access granted through an inherited role.",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-009",
+      "domain": "analyze",
+      "objective": "Prepare data for AI and ML",
+      "type": "single",
+      "prompt": "A support indexing job extracts a policy PDF into paragraphs. What preserves traceable citations after revisions?",
+      "options": [
+        "Log the dashboard quota for each paragraph",
+        "Use paragraph lengths as unique source identifiers",
+        "Stable chunk IDs with document version and location",
+        "Overwrite every document version with the latest title"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Bound references to a document revision and position so cited language can be independently checked. A current title alone cannot uniquely identify the exact passage that was used in a prior answer.",
+      "references": [
+        "certifications/google/lessons/127-data-for-ml-and-rag"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-010",
+      "domain": "operate",
+      "objective": "Monitor and troubleshoot processes",
+      "type": "single",
+      "prompt": "The inference monitoring table misses its freshness target after an upstream job never ran. What evidence leads the incident response?",
+      "options": [
+        "How many analysts can open yesterday's report",
+        "The size of SQL strings in completed jobs",
+        "Source arrival and the scheduler's run history",
+        "Average storage cost on successfully loaded days"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A missing source or schedule is investigated before paying to scale downstream processing. Follow timestamps from arrival through scheduled start and publication to locate the first missed transition.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-011",
+      "domain": "operate",
+      "objective": "Maintain awareness of failures and mitigate impact",
+      "type": "multiple",
+      "prompt": "A late correction should repair one training feature partition. Which two checks verify a bounded repair? Select two.",
+      "options": [
+        "The replay uses the intended date and input version",
+        "The operator runs every historic date from scratch",
+        "The new temporary table has a long name",
+        "Reconciliation confirms the repaired partition"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "A scoped repair pins the intended partition and verifies its output rather than expanding the blast radius. Checking unaffected partitions separately can show whether the repair rewrote data outside its intended scope.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-012",
+      "domain": "operate",
+      "objective": "Organize workloads based on business requirements",
+      "type": "single",
+      "prompt": "Ad hoc training analyses share warehouse capacity with time-critical feature preparation. What evidence justifies reservation isolation?",
+      "options": [
+        "Reports contain different dashboard color schemes",
+        "Critical queries have slower renders on one browser",
+        "Monthly exports have shorter column headers",
+        "Critical jobs queue when ad hoc demand spikes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Correlated capacity contention motivates isolation; unrelated dashboard differences do not show queue competition. Compare queue time and utilization across quiet and peak intervals to separate contention from a slow query plan.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    }
+  ]
+}

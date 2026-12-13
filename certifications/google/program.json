@@ -8,9 +8,9 @@
   "lastVerified": "2026-12-13",
   "guideVersion": "English PDFs linked from the official exam pages",
   "guideEffective": "Verified December 2026",
-  "summary": "Independent Google Cloud certification preparation featuring Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Machine Learning Engineer, Professional Cloud DevOps Engineer, and Professional Agentic Architect, each with a published lesson route, credential-free labs, and original practice assessments.",
+  "summary": "Independent Google Cloud certification preparation featuring Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Data Engineer, Professional Machine Learning Engineer, Professional Cloud DevOps Engineer, and Professional Agentic Architect, each with a published lesson route, credential-free labs, and original practice assessments.",
   "accessNoticeTitle": "Official Google Cloud exam guides",
-  "accessNotice": "Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Machine Learning Engineer, and Professional Agentic Architect all have published lesson routes, hands-on labs, diagnostics, and full mocks.",
+  "accessNotice": "Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Data Engineer, Professional Machine Learning Engineer, and Professional Agentic Architect all have published lesson routes, hands-on labs, diagnostics, and full mocks.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
   "scoringNotice": "Practice scores are raw curriculum percentages, not official Google Cloud exam results or a prediction of a pass.",
   "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions are original.",
@@ -65,6 +65,14 @@
       "url": "https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf"
     },
     {
+      "label": "Professional Data Engineer",
+      "url": "https://cloud.google.com/learn/certification/data-engineer"
+    },
+    {
+      "label": "Professional Data Engineer exam guide",
+      "url": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+    },
+    {
       "label": "Vertex AI name changes",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
     }
@@ -73,6 +81,7 @@
     "google-gai-l",
     "google-ace",
     "google-pca",
+    "google-pde",
     "google-pmle",
     "google-devops",
     "google-paa"
