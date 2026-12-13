@@ -76,7 +76,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [fleet rollout record](../outputs/decision-record.md) to `learning-artifacts/aws/225-decision-record.md`.
+Copy the [fleet rollout record](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/225-multi-account-and-fleet-automation/outputs/decision-record.md) to `learning-artifacts/aws/225-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Account and Region GPU quota, forecast accelerator spend and pilot failures

@@ -76,7 +76,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [infrastructure change review](../outputs/decision-record.md) to `learning-artifacts/aws/224-decision-record.md`.
+Copy the [infrastructure change review](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/224-infrastructure-lifecycle/outputs/decision-record.md) to `learning-artifacts/aws/224-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Index or document-store replacement, recovery plan and retrieval check

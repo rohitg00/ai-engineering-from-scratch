@@ -447,13 +447,12 @@ test('publishing the AWS track keeps its shared foundations visible', () => {
   }
 });
 
-test('AWS DevOps availability, recovery and capstone templates render as clickable links', () => {
+test('AWS DevOps templates render as clickable links', () => {
   const { parseCertifications } = require('./build');
   const { parseMd } = require('./lesson-markdown');
   const { tracks, lessonsByPath } = parseCertifications();
   const devops = tracks.find(track => track.id === 'aws-dop-c02');
-  for (const prefix of ['226-', '227-', '233-']) {
-    const { path: lessonPath } = devops.lessons.find(lesson => path.basename(lesson.path).startsWith(prefix));
+  for (const { path: lessonPath } of devops.lessons.filter(lesson => /^2[23]\d-/.test(path.basename(lesson.path)))) {
     const template = lessonPath + '/outputs/decision-record.md';
     const href = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + template;
     assert.ok(parseMd(lessonsByPath[lessonPath].markdown).includes('<a href="' + href + '"'), lessonPath);

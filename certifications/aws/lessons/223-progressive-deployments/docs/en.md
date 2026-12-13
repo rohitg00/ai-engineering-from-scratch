@@ -76,7 +76,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [rollout decision](../outputs/decision-record.md) to `learning-artifacts/aws/223-decision-record.md`.
+Copy the [rollout decision](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/223-progressive-deployments/outputs/decision-record.md) to `learning-artifacts/aws/223-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Candidate model revision, cohort-specific errors and accelerator overlap budget
