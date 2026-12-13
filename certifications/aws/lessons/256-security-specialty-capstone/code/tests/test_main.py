@@ -17,6 +17,11 @@ class LessonTests(unittest.TestCase):
         self.assertTrue(result["complete"])
         self.assertEqual(result["weighted_coverage"], 100)
 
+    def test_bundle_with_temporary_key_id_is_incomplete(self):
+        bundle = [entry(domain) for domain in DOMAINS]
+        bundle[0]["evidence"] = "ASIAEXAMPLE"
+        self.assertFalse(grade(bundle)["complete"])
+
     def test_missing_domain(self):
         result = grade([entry("detection")])
         self.assertIn("data-protection", result["missing_domains"])
@@ -48,6 +53,8 @@ class LessonTests(unittest.TestCase):
         self.assertTrue(entry_problems(dict(entry("detection"), evidence="Copied Exam Question")))
         self.assertTrue(entry_problems(dict(entry("detection"), evidence="copied exam question")))
         self.assertEqual(entry_problems(dict(entry("detection"), owner="Nakia")), [])
+        self.assertEqual(entry_problems(dict(entry("detection"), evidence="Slovakia audit")), [])
+        self.assertIn("contains forbidden content: ASIA", entry_problems(dict(entry("detection"), evidence="ASIAEXAMPLE")))
 
 if __name__ == "__main__":
     unittest.main()

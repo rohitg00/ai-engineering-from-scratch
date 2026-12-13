@@ -43,7 +43,7 @@ Services such as S3 and EBS use envelope encryption: KMS generates a data key, t
 
 ### Imported material and deletion
 
-With [imported key material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html) you remain responsible for the material while KMS uses a copy. You can set an expiration time and delete the material, then import the same material again later to restore use. Scheduling deletion of a KMS key instead requires a waiting period of 7 to 30 days, after which the key cannot be recovered and its ciphertext cannot be decrypted. The lab's `deletion_window_valid` checks the range and `can_decrypt_after` shows the effect of each event. Symmetric KMS ciphertext cannot be decrypted outside KMS, even when you imported the material.
+With [imported key material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html) you remain responsible for the material while KMS uses a copy. You can set an expiration time and delete the material, then import the same material again later to restore use. Scheduling deletion of a KMS key instead requires a waiting period of 7 to 30 days, after which the key cannot be recovered and KMS can no longer decrypt its ciphertext. The lab's `deletion_window_valid` checks the range and `can_decrypt_after` shows the effect of each event. Symmetric KMS ciphertext cannot be decrypted outside KMS, even when you imported the material. Ciphertext from an asymmetric key with imported material is different: if you kept a copy of the private key, you can still decrypt it outside AWS.
 
 ### Client-side or server-side
 

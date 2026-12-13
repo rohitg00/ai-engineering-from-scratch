@@ -3,6 +3,8 @@
 # Reference: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html
 # Synthetic local fixtures only; this demo does not call AWS.
 
+import re
+
 DOMAINS = {
     "detection": 16,
     "incident-response": 14,
@@ -12,7 +14,8 @@ DOMAINS = {
     "security-foundations-and-governance": 14,
 }
 REQUIRED_FIELDS = ("control", "negative_test", "evidence", "owner")
-FORBIDDEN_MARKERS = ("AKIA", "-----BEGIN")
+ACCESS_KEY_ID = re.compile(r"\b(AKIA|ASIA)[A-Z0-9]+\b")
+FORBIDDEN_MARKERS = ("-----BEGIN",)
 FORBIDDEN_PHRASES = ("exam question",)
 
 
@@ -20,6 +23,8 @@ def entry_problems(entry):
     problems = [] if entry.get("domain") in DOMAINS else ["unknown or missing domain"]
     problems += [f"missing {field}" for field in REQUIRED_FIELDS if not entry.get(field)]
     text = " ".join(str(value) for value in entry.values())
+    for match in ACCESS_KEY_ID.finditer(text):
+        problems.append(f"contains forbidden content: {match.group(1)}")
     for marker in FORBIDDEN_MARKERS:
         if marker in text:
             problems.append(f"contains forbidden content: {marker}")
