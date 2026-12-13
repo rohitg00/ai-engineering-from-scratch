@@ -61,6 +61,86 @@
   }
 
   LF.register({
+    'aws-199-rag-data-pipeline-capstone': scenarios("Capstone: Governed RAG Data Pipeline", "Fixture", [
+      ["Complete RAG corpus","[\"publish\",\"ready\",3,2]","The internal chunk is staged but absent in the public view."],
+      ["Missing staff runbook","[\"hold\",\"incomplete delivery\",0,0]","No partial manifest becomes visible."],
+      ["Unclassified RAG document","[\"hold\",\"invalid classification or content\",0,0]","A document cannot be admitted without an approved class."]
+    ]),
+    'aws-187-data-access-and-encryption': scenarios("Data Access and Encryption Boundaries", "Fixture", [
+      ["Curated evaluation reader","allow","All grants needed by this path are present."],
+      ["Inference logs lack KMS grant","missing key grant","A bucket grant does not supply decryption."],
+      ["Raw prompt access denied","explicit deny","The allow gates do not override denial."]
+    ]),
+    'aws-188-audit-and-privacy': scenarios("Audit Evidence, Privacy, and Retention", "Fixture", [
+      ["Approved masked training copy","allow release","Policy, masking evidence and audit agree."],
+      ["Training export to blocked Region","region not approved","An approved representation cannot override location policy."],
+      ["Raw identifiers in training export","require protected representation","Disclosure must respect the masking requirement."]
+    ]),
+    'aws-189-retrieval-ready-documents': scenarios("Retrieval-Ready Document Processing", "Fixture", [
+      ["Runbook without overlap","[[0,3,\"rotate keys before\"],[3,5,\"restarting workers\"]]","The second chunk starts after the first one."],
+      ["Runbook with overlap","[[0,3,\"rotate keys before\"],[2,5,\"before restarting workers\"]]","One word of context is repeated."],
+      ["Blank runbook","[]","Whitespace alone produces no chunk."]
+    ]),
+    'aws-184-sql-and-query-efficiency': scenarios("SQL Grain and Query Efficiency", "Fixture", [
+      ["Two credits for one inference run","[200,100,-15]","The naive join repeats the charge."],
+      ["Uncredited inference run","[100,100,0]","The left join preserves the charge."],
+      ["Other serving day","[0,0,0]","The report excludes other days."]
+    ]),
+    'aws-185-pipeline-observability': scenarios("Pipeline Observability and Triage", "Fixture", [
+      ["Stale RAG release","check publication","No newly served index despite current input."],
+      ["Embedding backlog","check consumer capacity","Lag exceeds budget and the source is current."],
+      ["Missing index telemetry","collect telemetry","Absence is not a healthy zero."]
+    ]),
+    'aws-186-data-quality-gates': scenarios("Data Quality Gates and Quarantine", "Fixture", [
+      ["Corpus at reject cap","[]","The ten-percent boundary is inclusive."],
+      ["Incomplete corpus inventory","[\"coverage\"]","Validity cannot compensate for missing input."],
+      ["Too many unparseable documents","[\"reject rate\"]","The ratio exceeds the declared limit."]
+    ]),
+    'aws-181-catalog-and-partitions': scenarios("Data Catalogs and Partition Pruning", "Fixture", [
+      ["One inference date","[[\"tue\"],90]","The predicate uses the partition key."],
+      ["All inference dates","[[\"mon\",\"tue\"],210]","No date is excluded by metadata."],
+      ["Unregistered log date","[[],0]","No matching partition is visible to the model."]
+    ]),
+    'aws-182-data-lifecycle-and-warehouse-loading': scenarios("Data Lifecycle and Warehouse Loading", "Fixture", [
+      ["Recent embedding snapshot","active","It is below the archive threshold."],
+      ["Embedding archive boundary","archive","The archive boundary is inclusive."],
+      ["Embedding snapshot on hold","hold","The hold takes priority over age."]
+    ]),
+    'aws-183-schema-evolution-and-lineage': scenarios("Schema Evolution and Data Lineage", "Fixture", [
+      ["Optional evaluator note","[]","Older name-based readers can ignore an evaluator note."],
+      ["Latency integer becomes text","[\"latency_ms: type changed\"]","An aggregation could have different semantics."],
+      ["Evaluator loses latency","[\"latency_ms: removed\"]","Consumers using the name can break."]
+    ]),
+    'aws-178-transform-and-publish': scenarios("Transform and Publish Curated Data", "Fixture", [
+      ["Clean latency batch","[\"publish\",0,[\"1.250\",\"0.010\"]]","Both readings can be converted exactly."],
+      ["Missing latency sample","[\"hold\",1,[]]","The only allowable reject count is zero."],
+      ["One quarantined sample","[\"publish\",1,[\"0.000\"]]","The zero is a real reading."]
+    ]),
+    'aws-179-orchestration-and-recovery': scenarios("Orchestration and Bounded Recovery", "Fixture", [
+      ["Recovered corpus extraction","[\"release\",\"ready\"]","All steps succeed within their budgets."],
+      ["Corpus role denied","[\"extract\",\"stop\"]","A permanent error blocks dependent work."],
+      ["Extraction retry exhausted","[\"extract\",\"exhausted\"]","The first call consumes the entire budget."]
+    ]),
+    'aws-180-data-store-selection': scenarios("Data Store Selection by Access Pattern", "Fixture", [
+      ["Online feature lookup","DynamoDB","The hot path is a known key lookup."],
+      ["Model registry transaction","RDS or Aurora","The request needs relational constraints."],
+      ["Ad hoc inference-log SQL","S3 and Athena","Occasional SQL can query curated files."]
+    ]),
+    'aws-175-dea-exam-blueprint': scenarios("DEA-C01 Exam Blueprint and Service Glossary", "Fixture", [
+      ["Full practice form","[22,17,14,12]","Largest remainders place two remaining slots."],
+      ["Scored-item illustration","[17,13,11,9]","All shares are exact integers."],
+      ["Ten RAG study slots","[3,3,2,2]","Remainders favor stores and governance."]
+    ]),
+    'aws-176-batch-ingestion-and-cdc': scenarios("Batch Ingestion and Change Data Capture", "Fixture", [
+      ["Nightly corpus snapshot","[\"a\",\"b\"]","Both records appear once."],
+      ["Old edit after corpus withdrawal","[]","A stale update cannot resurrect the record."],
+      ["Redelivered document edit","[\"b\"]","The same key and version do not create a second record."]
+    ]),
+    'aws-177-streaming-and-checkpoints': scenarios("Streaming, Shard Progress, and Checkpoints", "Fixture", [
+      ["Next inference event","[{\"a\":5},[\"commit\"]]","An acknowledged write advances only its shard."],
+      ["Inference event replay","[{\"a\":5},[\"replay\"]]","A committed position is not a new write."],
+      ["Gap beside a healthy shard","[{\"a\":4,\"b\":1},[\"gap\",\"commit\"]]","A gap does not block the unrelated shard."]
+    ]),
     'aws-00-exam-guides-and-versions': scenarios("Guide edition gate", "Booking record", [
       ["Current code, listed language","Edition and language match","Still confirm the price and delivery terms before booking."],
       ["Previous code, listed language","Wrong guide edition","Match the exam code, not just the credential title."],

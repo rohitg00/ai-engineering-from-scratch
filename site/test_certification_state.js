@@ -509,6 +509,44 @@ test('AIB-C01 practice inputs and capstone template are clickable in the lesson 
   }
 });
 
+test('the AWS DEA-C01 decision records render as clickable links with unique destinations', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-dea-c01');
+  for (const { path: lessonPath } of track.lessons) {
+    const artifact = lessonPath + '/outputs/decision-record.md';
+    const destination = 'learning-artifacts/aws/' + path.basename(lessonPath) + '-decision-record.md';
+    const html = parseMd(lessonsByPath[lessonPath].markdown);
+    assert.ok(html.includes('href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + artifact + '"'), lessonPath);
+    assert.ok(html.includes(destination), lessonPath);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', artifact)), artifact);
+  }
+});
+
+test('the published AWS DEA-C01 route links the three-digit lessons and timed practice', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const track = certifications.tracks.find(item => item.id === 'aws-dea-c01');
+  const first = track.lessons[0].path;
+  const last = track.lessons.at(-1);
+  assert.match(first, /\/175-/);
+  assert.match(last.path, /\/199-/);
+  assert.equal(last.role, 'capstone');
+  assert.equal(track.lessons.length, 16);
+  assert.deepEqual(track.domains.map(domain => domain.weight), [34, 26, 22, 18]);
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  assert.match(catalog.el('certProgramSections').innerHTML, /certification\?id=aws-dea-c01/);
+  assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
+  const page = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track',
+    search: '?id=aws-dea-c01', certifications });
+  assert.ok(page.el('trackHero').innerHTML.includes(encodeURIComponent(first)));
+  const mock = certifications.assessmentsById['aws-dea-c01-mock-01'];
+  assert.equal(mock.timeLimitMinutes, 130);
+  assert.equal(mock.questions.length, 65);
+  assert.ok(mock.questions.some(question => question.type === 'multiple'));
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

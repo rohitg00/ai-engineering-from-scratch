@@ -1,0 +1,78 @@
+{
+  "lesson": "186-data-quality-gates",
+  "title": "Data Quality Gates and Quarantine",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What denominator measures record reject rate?",
+      "options": [
+        "A count of all jobs configured for that input",
+        "Only rows the consumer selected",
+        "Only the remaining accepted records",
+        "All records received before the checks"
+      ],
+      "correct": 3,
+      "explanation": "Rejected rows stay in the population used to measure their rate."
+    },
+    {
+      "stage": "check",
+      "question": "What tests coverage of documents expected by the embedding job?",
+      "options": [
+        "Reconcile delivered parts to the manifest",
+        "Review only the oldest dashboard title",
+        "Compare worker image and policy names",
+        "Check only clean-row field validity"
+      ],
+      "correct": 0,
+      "explanation": "The manifest gives an expected input boundary."
+    },
+    {
+      "stage": "check",
+      "question": "Which rule detects repeated business keys?",
+      "options": [
+        "Freshness of the compute heartbeat",
+        "Uniqueness at the declared grain",
+        "Retention age of staged files",
+        "Cost ceiling on the warehouse"
+      ],
+      "correct": 1,
+      "explanation": "Uniqueness belongs at the business unit the dataset represents."
+    },
+    {
+      "stage": "check",
+      "question": "Why record a policy version?",
+      "options": [
+        "Prevent source contract changes automatically",
+        "Ensure worker retries never experience latency",
+        "Explain different decisions on the same input",
+        "Make archived files available without restore"
+      ],
+      "correct": 2,
+      "explanation": "The same counts can pass one threshold and fail another."
+    },
+    {
+      "stage": "post",
+      "question": "What should quarantine retain in routine diagnostics?",
+      "options": [
+        "Full unrestricted original private records",
+        "Long-lived administrator credentials for triage",
+        "Only the writer's successful completion flag",
+        "Stable reason codes and restricted pointers"
+      ],
+      "correct": 3,
+      "explanation": "Use restricted access and minimum evidence for rejected payloads."
+    },
+    {
+      "stage": "post",
+      "question": "When can a good reject rate coexist with a hold?",
+      "options": [
+        "The batch is missing expected input",
+        "Every received row has a valid key",
+        "The job starts within its schedule",
+        "A label uses an abbreviated name"
+      ],
+      "correct": 0,
+      "explanation": "Independent completeness checks can fail even with no invalid received row."
+    }
+  ]
+}
