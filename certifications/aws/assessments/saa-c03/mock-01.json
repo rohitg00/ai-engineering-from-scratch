@@ -336,7 +336,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "single",
-      "prompt": "A subnet's security group admits an internal API connection. Packets arrive at the server but replies are rejected by a stateless subnet control. What change fits?",
+      "prompt": "The server's security group admits an internal API connection. Packets arrive at the server but replies are rejected by a stateless subnet control. What change fits?",
       "options": [
         "Replace HTTPS with cleartext HTTP",
         "Add the needed ACL return rule",
@@ -842,14 +842,14 @@
       "options": [
         "The snapshot icon color at the start",
         "Observed time until a representative transaction succeeds",
-        "Age of the latest verified recovered transaction",
+        "Gap from the last verified recovered transaction to the disruption",
         "The number of dashboard widgets present"
       ],
       "correct": [
         1,
         2
       ],
-      "explanation": "The first measurement supports RTO and the second supports RPO. Inventory or visual presentation does not establish that a real transaction was recovered or could complete.",
+      "explanation": "Time until a representative transaction succeeds measures recovery time. The gap from the last verified recovered transaction to the disruption measures data loss in time. Dashboard appearance establishes neither.",
       "references": [
         "certifications/aws/lessons/107-backup-and-disaster-recovery"
       ]

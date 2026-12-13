@@ -1,12 +1,19 @@
-"""Start, exercise, and remove a loopback-only MCP deployment."""
+"""Start, exercise, and remove a loopback-only MCP deployment.
+
+Lesson: certifications/aws/lessons/121-mcp-service-capstone/docs/en.md
+Transport: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
+"""
 
 import json
 import socket
 from threading import Thread
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener
 
 from service import VERSION, loopback_service
+
+
+LOOPBACK_OPENER = build_opener(ProxyHandler({}))
 
 
 def exchange(url, method, params=None, *, notification=False, headers=None):
@@ -20,7 +27,7 @@ def exchange(url, method, params=None, *, notification=False, headers=None):
         **(headers or {}),
     })
     try:
-        with urlopen(request, timeout=3) as response:
+        with LOOPBACK_OPENER.open(request, timeout=3) as response:
             body = response.read()
             return response.status, json.loads(body) if body else None
     except HTTPError as error:

@@ -1,4 +1,8 @@
-"""Read-only SAA-C03 capstone tool using stateless MCP 2025-11-25."""
+"""Read-only SAA-C03 capstone tool using stateless MCP 2025-11-25.
+
+Lesson: certifications/aws/lessons/121-mcp-service-capstone/docs/en.md
+Transport: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
+"""
 
 import base64
 import json

@@ -2,6 +2,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -13,6 +14,7 @@ HEADERS = {"content-type": "application/json", "mcp-protocol-version": VERSION}
 
 
 class ServiceTests(unittest.TestCase):
+    @patch.dict("os.environ", {"http_proxy": "http://127.0.0.1:1", "no_proxy": ""})
     def test_local_deployment_and_teardown(self):
         self.assertEqual(exercise(), {
             "protocol": VERSION,

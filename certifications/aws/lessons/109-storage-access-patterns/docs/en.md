@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-Photo uploads need object keys and lifecycle rules. A shared Linux content tree needs concurrent POSIX-style access. A database on EC2 needs a low-latency block device. S3, EFS, and EBS solve those different interface requirements. EBS volumes are zonal; volume snapshots have different placement semantics. Some EBS types and instance combinations support specialized Multi-Attach, not a generic shared file service.
+Photo uploads need object keys and lifecycle rules. A shared Linux content tree needs concurrent POSIX-style access. A database on EC2 needs a low-latency block device. S3, EFS, and EBS solve those different interface requirements. Single-AZ EBS volumes are zonal; volume snapshots have different placement semantics. Some EBS types and instance combinations support specialized Multi-Attach, not a generic shared file service.
 
 ### Compare alternatives
 

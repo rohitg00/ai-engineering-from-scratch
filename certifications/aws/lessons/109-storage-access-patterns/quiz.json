@@ -65,12 +65,12 @@
     },
     {
       "stage": "post",
-      "question": "Which statement about EBS volume placement is correct?",
+      "question": "Which statement about single-AZ EBS volume placement is correct?",
       "options": [
         "A volume resides in one AWS AZ",
+        "A volume spans any peer VPC",
         "A volume is global by default",
-        "A volume lives in a DNS zone",
-        "A volume spans any peer VPC"
+        "A volume lives in a DNS zone"
       ],
       "correct": 0,
       "explanation": "Volume attachment is zonal; snapshot restore can produce a volume in a target AZ."

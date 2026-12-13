@@ -338,7 +338,7 @@
       "domain": "secure",
       "objective": "Design secure workloads and applications",
       "type": "multiple",
-      "prompt": "A local MCP tool demo is ready for an optional AWS trial. Which two records establish access isolation and cleanup? Select two.",
+      "prompt": "After an optional AWS trial of an MCP tool, which two records verify intended-caller access, rejection of unsigned requests, and cleanup? Select two.",
       "options": [
         "A follow-up inventory proves owned resources absent",
         "A message confirms only that deletion was requested",
@@ -349,7 +349,7 @@
         0,
         3
       ],
-      "explanation": "A positive and negative invocation check test admission at the actual boundary. A scoped follow-up confirms deletion, while URL reachability and submission alone do not.",
+      "explanation": "The invocation checks show that the intended caller can invoke the tool and that unsigned requests are rejected. They do not rule out access by other authenticated callers. A scoped inventory confirms cleanup; a deletion request alone does not.",
       "references": [
         "certifications/aws/lessons/121-mcp-service-capstone",
         "certifications/aws/lessons/05-teardown-and-evidence"
