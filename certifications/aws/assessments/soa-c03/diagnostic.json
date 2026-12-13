@@ -157,9 +157,9 @@
       "type": "multiple",
       "prompt": "A backup held in another account is encrypted under a customer managed key. Which two permissions should the decrypt path have? Select two.",
       "options": [
-        "An S3 bucket policy granting backup object reads",
-        "A global allow on all public bucket objects",
         "A shared IAM password across both accounts",
+        "A KMS alias with the same name in both accounts",
+        "A global allow on all public bucket objects",
         "An appropriate allow in the owning key policy",
         "An appropriate caller-side IAM permission"
       ],
