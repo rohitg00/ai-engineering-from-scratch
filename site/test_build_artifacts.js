@@ -514,6 +514,38 @@ test('shared site asset families use the expected cache keys on every page', () 
   );
 });
 
+test('AWS shared-core lessons keep their own order without an explicit track', () => {
+  const certs = parseCertifications();
+  const aws = certs.programs.find(program => program.id === 'aws-certifications');
+  const devops = certs.tracks.find(track => track.id === 'aws-dop-c02');
+  const lessonPath = 'certifications/aws/lessons/05-teardown-and-evidence';
+  const lessonHtml = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const initialize = lessonHtml.match(/^      function initializeLessonData\(\) \{[\s\S]*?^      \}/m);
+  assert.ok(initialize);
+
+  function neighbors(requestedTrackId) {
+    const context = {
+      lessonPath,
+      requestedTrackId,
+      originatingTrackId: '',
+      flatLessons: [],
+      document: { documentElement: {}, getElementById: () => null },
+      certificationData: () => certs,
+      findCertificationTrack: id => certs.tracks.find(track => track.id === id),
+      certificationTrackContains: (track, lesson) => track.lessons.some(ref => ref.path === lesson),
+      certificationRefPath: ref => typeof ref === 'string' ? ref : ref.path,
+      syncCertificationQuizProgressVersion: () => {},
+    };
+    vm.runInNewContext(initialize[0] + '\ninitializeLessonData();', context);
+    return context.flatLessons.slice(context.currentLessonIndex - 1, context.currentLessonIndex + 2).map(lesson => lesson.path);
+  }
+
+  const coreIndex = aws.plannedLessons.indexOf(lessonPath);
+  assert.deepEqual(neighbors(''), aws.plannedLessons.slice(coreIndex - 1, coreIndex + 2));
+  const devopsIndex = devops.lessons.findIndex(ref => ref.path === lessonPath);
+  assert.deepEqual(neighbors(devops.id), devops.lessons.slice(devopsIndex - 1, devopsIndex + 2).map(ref => ref.path));
+});
+
 test('build-time SEO manifests cover every readable lesson and expose canonical no-JavaScript discovery links', () => {
   const root = path.resolve(__dirname, '..');
   const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
