@@ -1,0 +1,78 @@
+{
+  "lesson": "209-vpc-connectivity-and-troubleshooting",
+  "title": "VPC connectivity and troubleshooting",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which matching VPC route normally wins for a private embedding request?",
+      "options": [
+        "The first route displayed in the console",
+        "The route with the highest port number",
+        "The subnet with the largest address range",
+        "The route with the most specific prefix"
+      ],
+      "correct": 3,
+      "explanation": "Longest-prefix matching takes precedence over a broader matching destination."
+    },
+    {
+      "stage": "check",
+      "question": "What is true for allowed security group connections?",
+      "options": [
+        "Replies use state tracked for the connection",
+        "The target port is opened in the process",
+        "Return traffic always needs a mirrored rule",
+        "Subnet ACLs stop applying to the connection"
+      ],
+      "correct": 0,
+      "explanation": "Stateful connection tracking is separate from stateless ACL evaluation and listener behavior."
+    },
+    {
+      "stage": "check",
+      "question": "An ACL allows an inbound TCP service. What else needs checking?",
+      "options": [
+        "Only the source's DNS alias value",
+        "Outbound client ephemeral port ranges",
+        "Only the target's IAM role trust",
+        "The EBS volume restore settings"
+      ],
+      "correct": 1,
+      "explanation": "The ACL is stateless, so responses must also match the allowed return direction."
+    },
+    {
+      "stage": "check",
+      "question": "What does Reachability Analyzer evaluate?",
+      "options": [
+        "Packet payloads and application responses",
+        "Database queries from the target queue",
+        "A supported path through configuration",
+        "Billing changes for the VPC endpoint"
+      ],
+      "correct": 2,
+      "explanation": "It analyzes configuration rather than sending traffic or exercising the listener."
+    },
+    {
+      "stage": "post",
+      "question": "What does a public NAT gateway support for private workers?",
+      "options": [
+        "Public access to every private resource",
+        "Unconditional route repair in public subnets",
+        "Arbitrary inbound connections to the worker",
+        "Outbound connections from private IPv4 hosts"
+      ],
+      "correct": 3,
+      "explanation": "The gateway translates outbound flows and allows corresponding replies, not unsolicited inbound initiation."
+    },
+    {
+      "stage": "post",
+      "question": "Routing looks valid and the port refuses connections. What should you check?",
+      "options": [
+        "The intended process and TCP socket",
+        "The volume's daily snapshot window",
+        "The workload's recovery point goal",
+        "The account-level cost allocation tags"
+      ],
+      "correct": 0,
+      "explanation": "A reachable network path does not guarantee a process is listening on the intended port."
+    }
+  ]
+}

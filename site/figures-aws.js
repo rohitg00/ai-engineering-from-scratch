@@ -371,6 +371,92 @@
       ["iam=False, errors_alarm=True, budget=True, tool_ok=True, deleted=True", "Reject", "A successful tool response does not demonstrate a successful lifecycle."],
       ["iam=True, errors_alarm=False, budget=True, tool_ok=True, deleted=True", "Reject", "A successful tool response does not demonstrate a successful lifecycle."]
     ]),
+    'aws-200-cloudops-operator-workflow': scenarios("Route operator evidence", "Signal, mutation and alarm state", [
+      ["Embedding queue at baseline","baseline","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Embedding queue ages after a model release","correlate","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Embedding worker errors without a release","triage","Fixture 3: compare the changed inputs with the decision table below."],
+      ["One slow embedding request","observe","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Release and alarm without retrieval impact","baseline","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-201-cloudwatch-metrics-logs-and-alarms': scenarios("Alarm window", "Recent samples", [
+      ["Two slow inference intervals","alarm","Fixture 1: compare the changed inputs with the decision table below."],
+      ["One slow inference interval","ok","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Missing request latency during idle time","ok","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Missing inference worker heartbeat","alarm","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Inference latency exactly at threshold","alarm","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-202-incident-remediation-and-performance': scenarios("Identify the limiting layer", "Backlog and saturation", [
+      ["Embedding queue within freshness objective","observe","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Model input volume saturated","storage","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Tokenizer CPU saturated","compute","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Retrieval metadata connections saturated","database","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Tokenizer CPU and input volume saturated","investigate","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-203-elasticity-and-high-availability': scenarios("Decide whether capacity is usable", "Healthy targets and work per target", [
+      ["Balanced GPU fleet at backlog target","hold","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Inference backlog above target","scale out","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Ready model targets in one zone","restore zone diversity","Fixture 3: compare the changed inputs with the decision table below."],
+      ["No ready model targets","restore service","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Uneven GPU counts across healthy zones","hold","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-204-backup-restore-and-disaster-recovery': scenarios("Evaluate a recovery drill", "Recovery point and elapsed time", [
+      ["RAG restore meets both objectives","objectives met","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Too much ingestion progress lost","RPO","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Retrieval becomes usable too late","RTO","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Both RAG recovery bounds missed","RPO + RTO","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Known document cannot be retrieved","invalid restore","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-205-cloudformation-and-safe-provisioning': scenarios("Gate a stack update", "Drift, replacement, and recovery evidence", [
+      ["Manual inference security group hotfix","reconcile drift","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Retrieval database replacement without a drill","require recovery proof","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Retrieval database replacement with restore proof","review for execution","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Stateless inference worker replacement","review for execution","Fixture 4: compare the changed inputs with the decision table below."],
+      ["In-place retrieval database change","review for execution","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-206-systems-manager-and-staged-rollouts': scenarios("Gate rollout progression", "Canary verdict, errors, and overlap", [
+      ["Healthy inference canary and no errors","advance batch","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Patch succeeds but model canary fails","stop rollout","Fixture 2: compare the changed inputs with the decision table below."],
+      ["GPU patch error limit reached","stop rollout","Fixture 3: compare the changed inputs with the decision table below."],
+      ["GPU patch still within the local gate","advance batch","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Duplicate GPU rollout already active","deduplicate","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-207-identity-and-compliance-evidence': scenarios("Choose the evidence source", "Question the responder must answer", [
+      ["Who changed the training bucket policy","CloudTrail","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Does the corpus bucket meet the rule","Config","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Can an external principal reach the corpus","IAM Access Analyzer","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Is training-role behavior suspicious","GuardDuty","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Was the training-data change safe","clarify the question","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-208-data-protection-and-key-operations': scenarios("Separate the authorization gates", "Resource, caller, and key permissions", [
+      ["Embedding bucket blocks the restore role","check resource authorization","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Embedding artifact key disabled","check key state","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Restore role IAM lacks decrypt","check cross-account key authorization","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Owning key policy denies the restore role","check cross-account key authorization","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Both accounts authorize embedding decrypt","authorization ready","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-209-vpc-connectivity-and-troubleshooting': scenarios("Trace a private TCP dependency", "Route, security group, ACL, and listener", [
+      ["Wrong RAG subnet association","route","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Embedding listener port blocked","security group","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Forward embedding request denied","forward ACL","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Return ephemeral ports blocked","return ACL","Fixture 4: compare the changed inputs with the decision table below."],
+      ["No embedding process accepts the port","listener","Fixture 5: compare the changed inputs with the decision table below."],
+      ["Network and embedding listener appear ready","test the application","Fixture 6: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-210-dns-and-content-delivery': scenarios("Trace stale responses", "Authoritative DNS, resolver, edge, and origin", [
+      ["Authoritative record points to old inference gateway","inspect authoritative DNS","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Resolver caches the old inference endpoint","inspect resolver cache","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Edge caches a stale public model manifest","inspect edge cache","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Origin serves the old model manifest","inspect origin response","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Gateway and model manifest agree","verify client response","Fixture 5: compare the changed inputs with the decision table below."]
+    ]),
+    'aws-219-cloudops-incident-capstone': scenarios("Gate production handoff", "Evidence gates", [
+      ["RAG incident lacks a validated timeline","collect incident evidence","Fixture 1: compare the changed inputs with the decision table below."],
+      ["Retrieval rollback lacks compatible restore proof","validate recovery or rollback","Fixture 2: compare the changed inputs with the decision table below."],
+      ["Rollback ran but new documents are not retrievable","continue workload verification","Fixture 3: compare the changed inputs with the decision table below."],
+      ["Only an internal RAG probe succeeded","seek independent verification","Fixture 4: compare the changed inputs with the decision table below."],
+      ["Client citation probe and second observer agree","close with evidence","Fixture 5: compare the changed inputs with the decision table below."],
+      ["Answers are fast but cite the wrong source version","continue workload verification","Fixture 6: compare the changed inputs with the decision table below."]
+    ]),
     'aws-240-scs-c03-blueprint-and-study-plan': scenarios("SCS edition by test date", "Booking scenario", [
       ["Test on December 1, 2025", "SCS-C02", "SCS-C02 was in use through December 1, 2025; study its guide."],
       ["Test on December 2, 2025 or later", "SCS-C03", "The test date, not the study material date, decides the edition."],

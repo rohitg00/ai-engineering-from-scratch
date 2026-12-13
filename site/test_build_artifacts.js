@@ -35,6 +35,22 @@ const {
 const { layout, renderCard, renderPixels } = require('../lib/og-render');
 const { PAGES, lessonCard, pageCard, trackCard } = require('../lib/og-cards');
 
+test('CloudOps practice records and capstone render as clickable links', () => {
+  const { parseMd } = require('./lesson-markdown');
+  const root = path.join(__dirname, '..');
+  const track = require('../certifications/aws/tracks/soa-c03.json');
+  const capstone = track.lessons.find(lesson => lesson.role === 'capstone').path;
+  const capstoneLink = 'https://aiengineeringfromscratch.com/lesson?path=' + capstone;
+  for (const lesson of track.lessons) {
+    const artifact = lesson.path + '/outputs/decision-record.md';
+    const artifactLink = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + artifact;
+    const html = parseMd(fs.readFileSync(path.join(root, lesson.path, 'docs/en.md'), 'utf8'));
+    assert.ok(fs.existsSync(path.join(root, artifact)), artifact);
+    assert.ok(html.includes('<a href="' + artifactLink + '"'), lesson.path);
+    if (lesson.path !== capstone) assert.ok(html.includes('<a href="' + capstoneLink + '"'), lesson.path);
+  }
+});
+
 function loadContentSource(options = {}) {
   const context = {
     URL,
@@ -672,6 +688,12 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   for (const caseName of ['Alder Cold Chain', 'Bramble Transit']) {
     assert.equal(pcaMock.questions.filter(question => question.prompt.startsWith(caseName + ':')).length, 7);
   }
+  const cloudOps = certifications.tracks.find(track => track.id === 'aws-soa-c03');
+  assert.ok(cloudOps);
+  assert.deepEqual(cloudOps.domains.map(domain => domain.weight), [22, 22, 22, 16, 18]);
+  assert.equal(cloudOps.lessons.filter(lesson => lesson.required).length, 12);
+  assert.match(cloudOps.lessons.at(-1).path, /219-cloudops-incident-capstone$/);
+  assert.equal(certifications.assessmentsById['aws-soa-c03-mock-01'].questions.length, 65);
   const pmle = certifications.tracks.find(track => track.id === 'google-pmle');
   assert.ok(pmle);
   assert.deepEqual(pmle.domains.map(domain => domain.weight), [13, 16, 21, 20, 18, 13]);
@@ -2308,6 +2330,12 @@ test('figure manifest deterministically routes only providers needed by lesson f
     const matches = awsIds.filter(id => id.startsWith(prefix));
     assert.equal(matches.length, 1, prefix);
     assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
+  const cloudOps = parseCertifications().tracks.find(track => track.id === 'aws-soa-c03');
+  for (const { path: lessonPath } of cloudOps.lessons) {
+    const id = 'aws-' + path.basename(lessonPath);
+    assert.ok(usedIds.includes(id), id);
+    assert.deepEqual(first.providersByFigure[id], ['figures-aws.js']);
   }
   const practitionerIds = awsIds.filter(id => /^aws-(4[0-9]|5[0-4])-/.test(id));
   assert.equal(practitionerIds.length, 15);

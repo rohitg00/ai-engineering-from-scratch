@@ -1,0 +1,1332 @@
+{
+  "id": "aws-soa-c03-mock-01",
+  "version": 1,
+  "track": "aws-soa-c03",
+  "kind": "mock",
+  "answerOrder": "balanced-shuffle",
+  "title": "CloudOps Engineer Full Mock",
+  "timeLimitMinutes": 130,
+  "summary": "Original 65-item timed practice with every item scored for study feedback. Raw AEFS percentages are not AWS scaled scores.",
+  "questions": [
+    {
+      "id": "soa-c03-mock-01-001",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+      "type": "single",
+      "prompt": "A batch embedding exporter sends no error samples on empty queues. The alarm pages overnight with no jobs. Which missing-data setting fits this error-only stream?",
+      "options": [
+        "Treat missing data as breaching by default",
+        "Shorten retention for all alarm history",
+        "Treat missing data as not breaching",
+        "Convert every idle period into a page"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Error-only telemetry need not emit in an idle interval. A separate expected heartbeat can detect a broken sender without interpreting silence as an error.",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-002",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement scalability and elasticity",
+      "type": "single",
+      "prompt": "New EC2 GPU inference workers take two minutes to load model weights. Scaling decisions use metrics before those instances do useful work. Which Auto Scaling setting is relevant?",
+      "options": [
+        "S3 multipart chunk size",
+        "Default instance warmup",
+        "Route 53 record weight",
+        "Database snapshot retention"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Instance warmup helps scaling policies avoid treating new instances as contributing immediately. It does not replace a readiness check for eligible workload targets.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-003",
+      "domain": "deployment-and-automation",
+      "objective": "Provision and maintain cloud resources",
+      "type": "single",
+      "prompt": "A model-serving stack update changes a property on its retrieval database. Which check should precede executing the update?",
+      "options": [
+        "Regenerate the CloudTrail event history",
+        "Search billing tags for the stack label",
+        "Compare dashboard themes before release",
+        "Review replacement in the change set"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A change set can show replacement risk and affected resources before the update executes. The operator can then assess data protection and service interruption.",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-004",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "single",
+      "prompt": "A training role's identity policy allows reading a corpus from S3. An organization SCP explicitly denies that action. What happens?",
+      "options": [
+        "The SCP grants access to the resource instead",
+        "The request succeeds for any assumed role",
+        "The identity policy overrides the SCP",
+        "The explicit deny takes precedence"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Allow from an identity policy cannot override an applicable explicit deny. The SCP limits effective member-account permissions rather than granting the action itself.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-005",
+      "domain": "networking-and-delivery",
+      "objective": "Implement and optimize networking features and connectivity",
+      "type": "single",
+      "prompt": "An embedding client sends a packet to 10.20.4.7. The route table lists 10.20.0.0/16 and 10.20.4.0/24 pointing to different targets. Which destination matches first?",
+      "options": [
+        "10.20.8.0/24",
+        "10.20.4.0/24",
+        "10.20.0.0/16",
+        "0.0.0.0/0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The /24 is the longest matching prefix and wins over the broader /16. A route to another /24 does not match the address.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-006",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement scalability and elasticity",
+      "type": "single",
+      "prompt": "A GPU worker embeds each document in two seconds. The target queue wait is 30 seconds. What backlog-per-worker target follows from this simple steady-rate estimate?",
+      "options": [
+        "30 items per worker",
+        "2 items per worker",
+        "15 items per worker",
+        "60 items per worker"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Thirty seconds divided by two seconds per item gives fifteen. Validate the estimate with observed processing time, variation and end-to-end age.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-007",
+      "domain": "deployment-and-automation",
+      "objective": "Provision and maintain cloud resources",
+      "type": "single",
+      "prompt": "A stack update replaces an EBS volume with a preloaded model artifact cache. The rollback plan needs the old physical volume retained. Which setting governs that replacement?",
+      "options": [
+        "DeletionPolicy on an unrelated instance",
+        "UpdateReplacePolicy on the volume",
+        "A maintenance window task priority",
+        "An account-level default event bus"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "UpdateReplacePolicy governs disposition during update-driven replacement. DeletionPolicy serves deletion or resource removal and is not the correct lever for the old replacement target.",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-008",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "multiple",
+      "prompt": "A team needs the caller on a training bucket policy modification and whether the bucket still meets its policy rule. Which two sources fit? Select two.",
+      "options": [
+        "CloudTrail management event for the modification",
+        "AWS Config rule evaluation for the resource",
+        "A CloudFront cache inventory for the site",
+        "An AWS Health event about the affected service",
+        "S3 lifecycle rule for the log bucket"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "CloudTrail can show the API caller and AWS Config evaluates resource configuration. Those sources answer different questions; evidence about object or cache lifecycle does not.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-009",
+      "domain": "networking-and-delivery",
+      "objective": "Troubleshoot network connectivity issues",
+      "type": "single",
+      "prompt": "A TCP SYN reaches the embedding server subnet, but its response is rejected by a stateless control. Where is the relevant rule?",
+      "options": [
+        "The outbound subnet network ACL",
+        "The inbound load balancer listener",
+        "The security group's state for this flow",
+        "The private hosted zone's VPC association"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Network ACLs are stateless and require rules in both directions. Check the return port range at that boundary rather than treating DNS as the cause.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-010",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+      "type": "single",
+      "prompt": "Mean inference duration is stable, but some users report that answers arrive very slowly. Which comparison is most useful?",
+      "options": [
+        "Compare tail latency and request count",
+        "Compare minimum latency and host count",
+        "Compare retention and service quotas",
+        "Compare summed latency and volume size"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Tail percentiles reveal a slow minority that a mean can conceal. Request volume gives context for how reliable that estimate is.",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-011",
+      "domain": "deployment-and-automation",
+      "objective": "Provision and maintain cloud resources",
+      "type": "single",
+      "prompt": "An inference fleet hotfix changed a supported property from its declared template value. What should happen before later stack updates depend on that value?",
+      "options": [
+        "Move the stack into a public subnet",
+        "Detect drift and reconcile intended state",
+        "Delete all change sets on the account",
+        "Mark the stack as immutable everywhere"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Drift detection can expose the difference. Reconciliation brings the reviewed template and deployed state into agreement or documents an approved exception until repair.",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-012",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "single",
+      "prompt": "An internal training corpus bucket has an external access finding. What does that finding establish?",
+      "options": [
+        "An analyzed policy permits qualifying external access",
+        "Every object was copied outside the trust zone",
+        "A customer definitely used the exposed credentials",
+        "A particular external user already downloaded the data"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Access Analyzer identifies a policy path outside the chosen trust zone for supported resources. Look for activity evidence separately before claiming exposure was used.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-013",
+      "domain": "networking-and-delivery",
+      "objective": "Troubleshoot network connectivity issues",
+      "type": "single",
+      "prompt": "A corrected route passes static path analysis, but the private embedding request still fails. Which next step fits?",
+      "options": [
+        "Check the listener and application response",
+        "Grant administrators general access to the VPC",
+        "Reduce the cache duration for all DNS records",
+        "Assume the managed analyzer exercised HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The analyzer tests supported configuration, not the application protocol. A valid path does not establish that a process is listening or ready.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-014",
+      "domain": "monitoring-and-performance",
+      "objective": "Identify and remediate issues by using monitoring and availability metrics",
+      "type": "multiple",
+      "prompt": "A GPU fleet alarm should open a bounded approval workflow rather than rebooting the workers. Which pair fits? Select two.",
+      "options": [
+        "Route the alarm state change through EventBridge",
+        "Write the CloudTrail record into a DNS zone",
+        "Configure a CloudWatch dashboard for the alarm",
+        "Set the queue visibility timeout to zero",
+        "Use a Systems Manager Automation runbook"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "EventBridge can receive alarm state changes, and Automation can orchestrate scoped steps including approval. Neither DNS records nor message visibility implements an approval workflow.",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-015",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement highly available and resilient environments",
+      "type": "single",
+      "prompt": "A conventional Multi-AZ RDS DB instance needs a readable destination for reports. The existing standby is not available to applications. What is appropriate?",
+      "options": [
+        "Add a supported read replica",
+        "Enable snapshots as a report endpoint",
+        "Query the standby by its AZ name",
+        "Use a second connection to the same host"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The traditional Multi-AZ standby exists for failover, not read scaling. A read replica addresses read traffic, with replication lag to account for.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-016",
+      "domain": "security-and-compliance",
+      "objective": "Implement strategies to protect data and infrastructure",
+      "type": "single",
+      "prompt": "Both accounts can locate an encrypted snapshot of retrieval metadata. The destination role has decrypt permission, but the owning key policy does not delegate use. What should change?",
+      "options": [
+        "Raise the role's maximum session duration",
+        "Authorize scoped use in the owning key policy",
+        "Allow all users to enumerate the vault",
+        "Switch the backup job to a different schedule"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cross-account authorization generally requires permission on the owning key side and the caller side. Locating the resource proves neither side's key permissions.",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-017",
+      "domain": "networking-and-delivery",
+      "objective": "Configure domains, DNS services, and content delivery",
+      "type": "single",
+      "prompt": "A private hosted zone returns the correct name from one VPC but another VPC cannot resolve it. What should you check first?",
+      "options": [
+        "Whether the old edge object uses storage encryption",
+        "Whether an unrelated load balancer assumes the app role",
+        "Whether the failing VPC is associated with the zone",
+        "Whether the public CloudFront cache key includes cookies"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The resolver used by the failing clients needs access to the private hosted zone. Edge cache settings are downstream of resolving the hostname.",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-018",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement performance optimization strategies for compute, storage, and database resources",
+      "type": "single",
+      "prompt": "An embedding worker is CPU-idle, but throughput loading model weights tracks the EBS instance cap. Increasing the volume's provisioned throughput did not help. What should be reviewed?",
+      "options": [
+        "The EC2 instance's EBS bandwidth",
+        "The volume's snapshot copy schedule",
+        "The subnet's number of free addresses",
+        "The queue's retention for dead letters"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Instance bandwidth can constrain aggregate EBS throughput even when a volume can deliver more. Confirm the cap and other attached volumes before resizing.",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-019",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement highly available and resilient environments",
+      "type": "single",
+      "prompt": "GPU instances run in two zones, but the inference load balancer sends all traffic to one zone's ready targets. What should the responder inspect first?",
+      "options": [
+        "Total allowed access keys by user",
+        "KMS grants attached to the latest AMI",
+        "The version of each billing dashboard",
+        "Target health and placement by zone"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Running capacity is not ready capacity. Confirm readiness and registration by zone before assuming the load balancer has healthy options in both.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-020",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "multiple",
+      "prompt": "A GPU runtime patch should only run on Sundays and halt further starts when errors climb. Which two controls help? Select two.",
+      "options": [
+        "A higher hard limit on DNS queries",
+        "Register an unrestricted State Manager association",
+        "A scheduled Systems Manager maintenance window",
+        "A maximum error setting for execution",
+        "A shorter CloudFront cache lifetime"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Maintenance Windows control scheduling, while rate controls constrain impact during execution. Neither edge caching nor DNS query limits controls fleet patch orchestration.",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-021",
+      "domain": "networking-and-delivery",
+      "objective": "Configure domains, DNS services, and content delivery",
+      "type": "single",
+      "prompt": "After health-based DNS failover for model serving, some clients still connect to the earlier gateway. What explains the staggered recovery?",
+      "options": [
+        "Recursive resolvers may cache previous answers",
+        "CloudFront rewrites authoritative DNS zone data",
+        "CloudTrail queues new responses until midnight",
+        "Subnet ACLs govern all DNS cache expiration"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A resolver or client may reuse an answer until the applicable TTL or cache policy expires. Failover does not instantly replace every cached answer.",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-022",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+      "type": "single",
+      "prompt": "A model-serving team needs an alarm metric for a structured weight-load error in future log entries, without scanning old ones. What produces it?",
+      "options": [
+        "A CloudTrail event data store",
+        "A CloudWatch Logs metric filter",
+        "A dashboard text annotation",
+        "An IAM policy condition key"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A metric filter publishes data for newly ingested matching events. Querying archived logs is useful for analysis but is not the same ongoing signal.",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-023",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement backup and restore strategies",
+      "type": "single",
+      "prompt": "A retrieval metadata backup at 15:00 is corrupt. The previous valid backup is from 14:45 and ingestion fails at 15:05. RPO is ten minutes. What is the measured loss window?",
+      "options": [
+        "20 minutes",
+        "10 minutes",
+        "5 minutes",
+        "15 minutes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The last usable point is 14:45, so the data-loss window is twenty minutes and exceeds RPO. Ignore unusable backups for that calculation.",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-024",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "A GPU runtime patch is approved for two out of 80 inference nodes first. What provides the strongest gate before expanding the target set?",
+      "options": [
+        "Rerun the same change continuously on both",
+        "Check real workload behavior on the canary",
+        "Wait only for tool output to say completed",
+        "Queue the remaining nodes before observing"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The canary's workload quality, not just the management command status, matters. Waiting on observable readiness limits the number of nodes exposed to a bad change.",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-025",
+      "domain": "security-and-compliance",
+      "objective": "Implement strategies to protect data and infrastructure",
+      "type": "multiple",
+      "prompt": "An auditor requires a private S3 REST origin for static model manifests served through CloudFront. Which pair fits? Select two.",
+      "options": [
+        "Enable public reads on the entire S3 bucket",
+        "Configure CloudFront origin access control",
+        "Set a CloudFront origin request policy alone",
+        "Scope bucket reads to the intended distribution",
+        "Expose a separate unauthenticated origin hostname"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Origin access control authenticates CloudFront requests, and a scoped bucket policy authorizes the intended distribution. Public reads undermine the required private origin boundary.",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-026",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+      "type": "single",
+      "prompt": "Two alarms compare the same metric and period. One uses one of three and one uses three of three. What will the one-of-three rule do?",
+      "options": [
+        "Ignore an isolated real breach",
+        "Require more consecutive breaches",
+        "React to fewer period breaches",
+        "Change the producer's sample interval"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only one period must breach in the first rule. This changes alarm sensitivity without changing the underlying producer or metric period.",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-027",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement backup and restore strategies",
+      "type": "single",
+      "prompt": "At 10:00, RAG metadata becomes unavailable. Restore begins at 10:10, the database is ready at 10:28, and end-to-end retrieval is verified at 10:43. What elapsed recovery time is measured?",
+      "options": [
+        "43 minutes",
+        "18 minutes",
+        "33 minutes",
+        "28 minutes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Recovery time is measured from disruption to verified usable service. Starting the restore and completing infrastructure provisioning are interim events within that period.",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-028",
+      "domain": "deployment-and-automation",
+      "objective": "Provision and maintain cloud resources",
+      "type": "single",
+      "prompt": "A valid change set exists but execution fails due to exhausted address capacity. What did the preview actually establish?",
+      "options": [
+        "That executions would always be authorized",
+        "Intended resource actions before execution",
+        "That approved capacity would be reserved",
+        "That the Region had free address space"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A preview describes intended changes; service quota, IAM and runtime constraints can still prevent them. Investigate the service error rather than assuming preview guarantees success.",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-029",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "single",
+      "prompt": "The training-data team wants to discover sensitive customer data in S3 rather than analyze EC2 vulnerability exposure. Which service fits?",
+      "options": [
+        "Amazon Inspector",
+        "Amazon Macie",
+        "Amazon Route 53",
+        "AWS Config"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Macie can discover sensitive data in S3, while Inspector assesses vulnerabilities in supported workloads. A compliance rules engine is not a data classification substitute.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-030",
+      "domain": "networking-and-delivery",
+      "objective": "Configure domains, DNS services, and content delivery",
+      "type": "single",
+      "prompt": "A web asset's bytes depend on the language query value but two languages share a cached result. Which change directly fixes future cache separation?",
+      "options": [
+        "Include the language value in the cache key",
+        "Reduce database backup expiration for both languages",
+        "Change the subnet associated with the origin",
+        "Use a single cache entry for all languages"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The key must distinguish requests that need different responses. Changing placement or retention does not partition language versions at the edge.",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-031",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement backup and restore strategies",
+      "type": "multiple",
+      "prompt": "A company copies backups to an audit account. Which two checks demonstrate the destination is usable without the source operator? Select two.",
+      "options": [
+        "Count the IAM groups in the source account",
+        "Compare both billing alarm threshold labels",
+        "Confirm the copy job appears in the source console",
+        "Verify access to the destination encryption key",
+        "Restore as the destination recovery principal"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "Destination authorization and a restore demonstrate real recovery capability in the expected boundary. Source-side inventory and billing labels do not test recovery access.",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-032",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "An ECS deployment of an embedding service fails readiness. An operator wants automatic rollback. What must also be available?",
+      "options": [
+        "A duplicate definition without a task execution role",
+        "A new Region with an unrelated target group",
+        "A health check that always passes by configuration",
+        "A previous completed deployment to roll back to"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Failure detection can return to a previous completed deployment when configured. Health checks must still reflect real service readiness, and a prior healthy deployment must exist.",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-033",
+      "domain": "security-and-compliance",
+      "objective": "Implement strategies to protect data and infrastructure",
+      "type": "single",
+      "prompt": "A service terminates TLS at the load balancer and sends plaintext to the target. Which statement describes the result?",
+      "options": [
+        "At-rest encryption secures the plaintext target connection",
+        "Every target connection is protected by the same session",
+        "ACM encrypts every later hop after certificate issuance",
+        "Only the incoming hop is protected by that TLS session"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "TLS applies to a specific connection. Configure encryption on any later hop that requires it, regardless of storage encryption or certificate automation.",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-034",
+      "domain": "networking-and-delivery",
+      "objective": "Implement and optimize networking features and connectivity",
+      "type": "multiple",
+      "prompt": "A private IPv4 workload needs to initiate Internet downloads without exposing a public listener. Which components fit? Select two.",
+      "options": [
+        "Internet gateway route for the NAT gateway subnet",
+        "A private service endpoint for S3 alone",
+        "Public address directly assigned to each worker",
+        "Private subnet route toward a public NAT gateway",
+        "Inbound public access to every ephemeral worker port"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Private routes direct outbound traffic through the NAT gateway, whose public subnet reaches the Internet gateway. Worker public addresses and unrestricted inbound rules are unnecessary.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-035",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement performance optimization strategies for compute, storage, and database resources",
+      "type": "multiple",
+      "prompt": "Embedding workers open bursts of short-lived connections to write RDS metadata; database CPU is mostly idle. Which measure and mitigation fit? Select two.",
+      "options": [
+        "Export daily EBS snapshot tags for review",
+        "Inspect the database snapshot retention schedule",
+        "Record connection count and wait behavior",
+        "Increase DNS TTL for the primary record",
+        "Evaluate pooling with Amazon RDS Proxy"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "Connection observations test whether churn is the limiting factor, and an appropriate proxy can pool supported connections. Neither DNS TTL nor snapshot tags addresses churn.",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-036",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "An inference pod never becomes ready; its events show the model-serving container image cannot be pulled. Which action is the best first step?",
+      "options": [
+        "Scale the failed pod's deployment immediately",
+        "Verify image path and registry access",
+        "Replace the service's client-facing certificate",
+        "Reset every subnet route in the cluster"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Replica count cannot fix a bad image reference or registry authorization. Check the documented event against the intended image and the runtime's access path.",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-037",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "single",
+      "prompt": "A threat finding arrives during an unrelated compliance audit. Which source is intended to surface suspicious AWS account behavior?",
+      "options": [
+        "Amazon GuardDuty",
+        "AWS Cost Explorer",
+        "AWS Backup",
+        "EC2 Image Builder"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GuardDuty produces threat detection findings. Backups, image building and cost analysis are useful operational functions but do not replace the threat signal.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-038",
+      "domain": "networking-and-delivery",
+      "objective": "Troubleshoot network connectivity issues",
+      "type": "single",
+      "prompt": "An operator wants accepted and rejected flow observations without retrieving packet contents. Which telemetry fits?",
+      "options": [
+        "A list of Route 53 records and their TTLs",
+        "CloudTrail management events on the account",
+        "The configured certificate renewal schedule",
+        "VPC Flow Logs on the relevant interfaces"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Flow Logs can record traffic metadata and acceptance or rejection; they do not contain payloads. Management events document configuration activity rather than observed packet flows.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-039",
+      "domain": "monitoring-and-performance",
+      "objective": "Identify and remediate issues by using monitoring and availability metrics",
+      "type": "single",
+      "prompt": "At 09:05 a latency spike occurs. At 09:06 an operator edits capacity. Which conclusion follows from these timestamps alone?",
+      "options": [
+        "The service definitely needed more hosts",
+        "The edit cured the slowdown completely",
+        "That edit did not initiate the spike",
+        "The edit caused the first client symptom"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The observed spike predates that edit, which rules it out as the initiating event. It may still affect subsequent impact or recovery.",
+      "references": [
+        "certifications/aws/lessons/200-cloudops-operator-workflow"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-040",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement backup and restore strategies",
+      "type": "single",
+      "prompt": "A team can pay to run a smaller recovery environment all the time; the application must already be working there when the primary fails. What posture fits?",
+      "options": [
+        "Rebuild all resources only after the outage",
+        "Warm standby with planned scale-up",
+        "Cold backup stored without infrastructure",
+        "Single-site operation with daily snapshots"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Warm standby keeps the application available at lower capacity. It can be scaled during failover instead of built entirely after the incident.",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-041",
+      "domain": "security-and-compliance",
+      "objective": "Implement strategies to protect data and infrastructure",
+      "type": "single",
+      "prompt": "Rotation succeeds, but a RAG worker caches its retrieval database credential for a week. What fix should be verified?",
+      "options": [
+        "Raise the load balancer idle timeout after rotation",
+        "Expose the latest database secret in execution logs",
+        "Refresh the cached value and retire the old credential",
+        "Freeze the rotation process after every successful run"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Rotation at the source is only part of the process. Confirm the worker refreshes and authenticates before retiring an older credential that it may still use.",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-042",
+      "domain": "networking-and-delivery",
+      "objective": "Configure domains, DNS services, and content delivery",
+      "type": "single",
+      "prompt": "An edge invalidation completes, but a returning user still sees the previous file until refreshing locally. Which independent cache is plausible?",
+      "options": [
+        "A disabled key rotation timer",
+        "A stale IAM permission boundary",
+        "An unexpired copy in the browser",
+        "A blocked EBS snapshot queue"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CloudFront invalidation does not invalidate a browser cache. Versioned names and appropriate client cache headers help manage asset freshness for returning users.",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-043",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement performance optimization strategies for compute, storage, and database resources",
+      "type": "single",
+      "prompt": "A right-sizing recommendation suggests a smaller instance for a serving fleet. Today's chart does not include the weekly model evaluation burst. What should happen before adopting it?",
+      "options": [
+        "Discard all older observations about demand",
+        "Apply it before inspecting peak telemetry",
+        "Validate sizing against a full demand cycle",
+        "Accept only recommendations for new subnets"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Recommendations are inputs rather than guarantees. The operator must check whether the relevant workload peaks and service objectives fit the proposed instance.",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-044",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement highly available and resilient environments",
+      "type": "single",
+      "prompt": "A load balancer marks a GPU target healthy, but the HTTP readiness route reports that model weights are not loaded. How should target health be improved?",
+      "options": [
+        "Replace health checks with billing alerts",
+        "Test the relevant HTTP readiness route",
+        "Reduce the public DNS cache duration",
+        "Move every target into one public subnet"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A health check should represent the readiness necessary to serve requests. A generic transport check can miss application configuration failures that block real traffic.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-045",
+      "domain": "deployment-and-automation",
+      "objective": "Provision and maintain cloud resources",
+      "type": "single",
+      "prompt": "A stack is being deleted but the durable S3 training corpus must remain. Which template control is relevant?",
+      "options": [
+        "UpdateReplacePolicy on the stack role",
+        "An alias routing weight on the bucket",
+        "Maximum errors on a patch task",
+        "DeletionPolicy on the bucket"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "DeletionPolicy governs what happens when the stack deletes an included resource. Retaining the bucket keeps a physical resource that still needs ownership and cleanup.",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-046",
+      "domain": "networking-and-delivery",
+      "objective": "Troubleshoot network connectivity issues",
+      "type": "multiple",
+      "prompt": "An embedding server's security group allows a request. Which separate gates can still stop the request? Select two.",
+      "options": [
+        "A network ACL rejecting return traffic",
+        "An allowed read on an unrelated S3 bucket",
+        "No process listening on the destination port",
+        "An outbound rule on a different VPC's firewall",
+        "A healthy bidirectional path on every subnet"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Stateful security group rules do not override subnet ACL or application readiness. Verify both the network return path and the service on the intended port.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-047",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+      "type": "single",
+      "prompt": "A regional service alarm looks normal while one target group returns errors. Which metric choice reduces the scope mismatch?",
+      "options": [
+        "Errors dimensioned to the target group",
+        "The number of roles attached to the group",
+        "The account's API action event frequency",
+        "Total monthly CloudWatch ingestion volume"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Use a signal with the same dimension as the failure. An aggregate can dilute the problem and make the local incident invisible.",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-048",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement scalability and elasticity",
+      "type": "single",
+      "prompt": "Maximum and desired capacity are both ten GPU targets. The inference workers are healthy but the backlog keeps rising in a load test. What controls scaling headroom?",
+      "options": [
+        "Reduce the scale-out target while staying capped",
+        "Lower the minimum without changing the maximum",
+        "Extend instance warmup while staying capped",
+        "Review the maximum with quotas and budget"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A target change cannot scale past the maximum. Review capacity need, budget, quota and downstream limits before raising the ceiling under controlled conditions.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-049",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "multiple",
+      "prompt": "A Systems Manager operation finds a node listed in the inventory but it does not receive a command. Which checks are in scope? Select two.",
+      "options": [
+        "Review the CloudTrail log bucket lifecycle",
+        "Inspect SSM Agent health and connectivity",
+        "Verify the managed-node role permissions",
+        "Increase the load balancer listener timeout",
+        "Change the retention of all EBS snapshots"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "An installed agent needs service connectivity and the right role, among other prerequisites. Load balancer listener and snapshot settings do not deliver SSM commands.",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-050",
+      "domain": "security-and-compliance",
+      "objective": "Implement strategies to protect data and infrastructure",
+      "type": "single",
+      "prompt": "An embedding artifact decrypt failure references a disabled key. The key policy already grants the restore role access. What kind of gate failed?",
+      "options": [
+        "Caller role trust only",
+        "TLS certificate identity",
+        "Key operational state",
+        "Object listing permission"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Permissions do not make a disabled KMS key usable. Verify why the key is disabled and recover under the applicable key management policy.",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-051",
+      "domain": "monitoring-and-performance",
+      "objective": "Identify and remediate issues by using monitoring and availability metrics",
+      "type": "single",
+      "prompt": "An event processor can replay messages. The remediation scales a pool by adding two workers each time. What change reduces repeated mutations?",
+      "options": [
+        "Increase the concurrency of the alarm actions",
+        "Set the intended capacity after a state check",
+        "Require a new request ID on every retry",
+        "Run the same increment in both locations"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A state check and target capacity make retries converge to the same intended result. Unconditional increments expand capacity on each duplicate.",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-052",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement backup and restore strategies",
+      "type": "single",
+      "prompt": "The team restores the retrieval metadata database to a point before accidental deletion. Why might RAG clients still fail immediately afterward?",
+      "options": [
+        "The recovered instance shares the old socket",
+        "The restore automatically removed all VPC routes",
+        "Snapshot permanence disables new reads",
+        "Clients still use the old endpoint"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A point-in-time restore creates a new instance. Clients must use an authorized, reachable endpoint, and application and data validation must precede cutover.",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-053",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "After a rollback, inference workers' CPU metrics return to normal, but clients using the old gateway still fail. What should the responder do before ending the incident?",
+      "options": [
+        "Delete the evidence for unsuccessful probes",
+        "Schedule a new deployment before validation",
+        "Verify client outcomes along the affected path",
+        "Close on the basis of system-wide averages"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Infrastructure signals are not sufficient when clients still see failure. End-to-end verification should cover the relevant resolver, edge, routes and dependency behavior.",
+      "references": [
+        "certifications/aws/lessons/219-cloudops-incident-capstone"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-054",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "single",
+      "prompt": "A Config finding changes to compliant after remediation. What proves it was the intended principal who changed the resource?",
+      "options": [
+        "A budget alert for the same affected Region",
+        "A GuardDuty dashboard showing no new findings",
+        "A current Config compliance badge by itself",
+        "A matching CloudTrail event and caller identity"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config establishes evaluated state, not accountability by itself. A scoped API event can attribute the action when resource, time and principal match.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-055",
+      "domain": "networking-and-delivery",
+      "objective": "Configure domains, DNS services, and content delivery",
+      "type": "single",
+      "prompt": "A failover record is correct and all resolver samples agree, but only edge requests return old content. What isolates the remaining issue?",
+      "options": [
+        "Compare edge cache headers with a fresh origin response",
+        "Replace EC2 roles for clients seeing the old response",
+        "Extend TTLs on every health-checked DNS record",
+        "Re-create the private zone before comparing responses"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "With name resolution consistent, compare representation freshness at edge and origin. This makes it possible to distinguish an edge cache issue from an origin problem.",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-056",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement highly available and resilient environments",
+      "type": "multiple",
+      "prompt": "Which two observations best demonstrate that a GPU inference service survives a zone interruption? Select two.",
+      "options": [
+        "The control plane reports the zone as available",
+        "Healthy targets remain in a separate zone",
+        "The pre-drill subnet list names two zones",
+        "The current bill includes multiple load balancers",
+        "Representative client requests stay within target"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "Placement and end-to-end outcomes test whether the workload remains available. Capacity diagrams and billing inventory do not demonstrate failover working under disruption.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-057",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "An EventBridge retry arrives after a job has already advanced to the next batch. Which choice avoids applying the same operation twice?",
+      "options": [
+        "Raise the allowed error count after retry",
+        "Replay every command before reading state",
+        "Generate a new random run ID at each delivery",
+        "Check a durable key for this operation and batch"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A stable key and a recorded decision allow the launcher to identify repeat work. A new identifier defeats deduplication and can increase side effects.",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-058",
+      "domain": "networking-and-delivery",
+      "objective": "Implement and optimize networking features and connectivity",
+      "type": "single",
+      "prompt": "A private connectivity option is needed to consume one supported service without routing to the broader provider VPC. What should be evaluated?",
+      "options": [
+        "A public IP address for every service client",
+        "An Internet gateway directly on each worker",
+        "VPC peering with unrestricted CIDR routes",
+        "An interface endpoint using AWS PrivateLink"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "PrivateLink interface endpoints can provide private access to supported services without full network peering. Verify support, endpoint policies, DNS and security groups for the target workflow.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-059",
+      "domain": "monitoring-and-performance",
+      "objective": "Identify and remediate issues by using monitoring and availability metrics",
+      "type": "single",
+      "prompt": "The customer endpoint returns failures but no one knows the Region serving affected users. Which action best starts diagnosis?",
+      "options": [
+        "Treat billing changes as the source of truth",
+        "Increase capacity in every running cluster",
+        "Sample failed requests and identify their scope",
+        "Delete the most recent regional deployment"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The observed access path establishes workload scope. Taking action everywhere before mapping the failing requests can introduce unrelated risk and bury useful evidence.",
+      "references": [
+        "certifications/aws/lessons/200-cloudops-operator-workflow"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-060",
+      "domain": "deployment-and-automation",
+      "objective": "Provision and maintain cloud resources",
+      "type": "single",
+      "prompt": "An engineer assumes drift-free means an undeclared property never changed. What limitation should they account for?",
+      "options": [
+        "Drift inventories every default emitted by a service",
+        "Drift blocks any manual update automatically",
+        "Drift compares supported explicitly defined properties",
+        "Drift reruns every prior deployment operation"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Drift detection does not check every default property or every resource. Confirm support and explicitly declared expected values before drawing an absence-of-change conclusion.",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-061",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement performance optimization strategies for compute, storage, and database resources",
+      "type": "single",
+      "prompt": "Demand is stable and completions fall as throttles increase at a downstream API. Which result would support a bounded retry change?",
+      "options": [
+        "Lower client traffic with unchanged oldest-message age",
+        "Higher attempts per message at the old completion rate",
+        "Lower queue age with useful completions restored",
+        "More worker capacity at the old throttle frequency"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Recovered completions and queue age demonstrate useful work. More attempts or workers can instead amplify a downstream bottleneck without improving user outcomes.",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-062",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement backup and restore strategies",
+      "type": "single",
+      "prompt": "A backup lifecycle rule keeps copies for 30 days. A compliance audit asks how much data can be lost from a bad write. Which evidence answers it?",
+      "options": [
+        "Elapsed time required to create a key",
+        "Total bytes held in the backup vault",
+        "The number of days before copies expire",
+        "Age of usable points near the failure"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Retention describes how long copies are available. A recovery-point test measures time back to a usable copy relative to the specific failure.",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-063",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+      "type": "single",
+      "prompt": "A model-serving log filter emits nothing after a release changed the format of weight-load errors. What should be checked before changing the alarm?",
+      "options": [
+        "Whether the Region has more VPC endpoints",
+        "Whether an unrelated bucket has lifecycle rules",
+        "Whether new events match the filter pattern",
+        "Whether the alert topic has an email owner"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The alarm can only evaluate the metric it receives. Confirm that ingested events have fields and values that match the producer-side filter.",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-064",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement highly available and resilient environments",
+      "type": "single",
+      "prompt": "Database failover completed but the application kept stale connections. What improves the next drill?",
+      "options": [
+        "Reserve more database storage before failure",
+        "Validate reconnect and client request recovery",
+        "Check only when the new primary appears",
+        "Change the maintenance time without testing"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Database-side failover and application recovery are distinct. Verify clients discard broken connections, reconnect to the intended endpoint, and complete real representative requests.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-065",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "A patch reaches its error limit while two tasks are in progress. What should appear in the handoff?",
+      "options": [
+        "Which actions ran and which were suppressed",
+        "An instruction to skip readiness verification",
+        "Only the name of the maintenance window",
+        "A claim that all mutations were reverted"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Already running actions may finish despite limits that block new starts. A handoff must identify the actual affected nodes and verify their final state.",
+      "references": [
+        "certifications/aws/lessons/219-cloudops-incident-capstone"
+      ]
+    }
+  ]
+}
