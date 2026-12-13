@@ -23,6 +23,12 @@ class DecisionTests(unittest.TestCase):
     def test_non_reversible_breach(self):
         self.assertEqual(decide(*(['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review'], 100, 100, True, False)), 'contain and escalate')
 
+    def test_confirmed_breach_below_sample_floor(self):
+        evidence = ['tested_artifact', 'iac_review', 'restore_drill', 'telemetry', 'incident_owner', 'security_review']
+        for reversible, outcome in [(True, 'revert and verify'), (False, 'contain and escalate')]:
+            with self.subTest(reversible=reversible):
+                self.assertEqual(decide(evidence, 99, 100, True, reversible), outcome)
+
 
 if __name__ == "__main__":
     unittest.main()
