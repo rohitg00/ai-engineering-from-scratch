@@ -4,16 +4,22 @@
 # Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html
 # Synthetic local fixtures only; this demo does not call AWS.
 
+from fnmatch import fnmatchcase
+
+
+def matches(action, patterns):
+    return any(fnmatchcase(action, pattern) for pattern in patterns)
+
 
 def scp_allows(path, scps, action, is_management_account=False):
     if is_management_account:
         return True, "SCPs do not affect the management account"
     for node in path:
         policy = scps.get(node, {"allow": {"*"}})
-        if action in policy.get("deny", set()):
+        if matches(action, policy.get("deny", set())):
             return False, f"denied at {node}"
         allowed = policy.get("allow", set())
-        if "*" not in allowed and action not in allowed:
+        if not matches(action, allowed):
             return False, f"not allowed at {node}"
     return True, "allowed by every level"
 

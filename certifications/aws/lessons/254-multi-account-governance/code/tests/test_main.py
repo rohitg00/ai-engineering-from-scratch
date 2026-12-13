@@ -36,5 +36,14 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(effective_declarative(PATH, policies), {"a": "1", "b": "2"})
 
 
+    def test_service_wildcard_allow(self):
+        scps = {"root": {"allow": {"s3:*"}}}
+        self.assertTrue(scp_allows(PATH, scps, "s3:GetObject")[0])
+        self.assertEqual(scp_allows(PATH, scps, "ec2:RunInstances"), (False, "not allowed at root"))
+
+    def test_service_wildcard_deny(self):
+        scps = {"ou": {"allow": {"*"}, "deny": {"organizations:*"}}}
+        self.assertEqual(scp_allows(PATH, scps, "organizations:LeaveOrganization"), (False, "denied at ou"))
+
 if __name__ == "__main__":
     unittest.main()
