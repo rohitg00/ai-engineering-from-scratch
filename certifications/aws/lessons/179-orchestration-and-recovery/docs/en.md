@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A library publishes a searchable catalog every morning. Ingestion can be triggered by S3 arrival or a schedule, but publication must wait for extraction, normalized schema checks, and a quality gate. EventBridge can route an event or run a schedule; it does not by itself model the completion of every downstream dependency. Options include Step Functions for explicit state-machine transitions, Glue workflows for Glue-centric chains, and MWAA for existing Apache Airflow DAGs and operator-based pipelines. Choose the orchestrator based on operational ownership, retry behavior, required integrations, and whether a team already manages a DAG ecosystem.
+An internal RAG pipeline refreshes its embedding input every morning. A schedule or an S3 arrival can start extraction, but the next index must not become active until extraction, schema validation, and the quality gate all finish. Use EventBridge as the trigger and an orchestrator to control dependencies, retries, and the publication boundary.
 
 ### Treat retries as decisions about state
 
@@ -42,9 +42,9 @@ aws-179-orchestration-and-recovery
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Recovered stage:** `[[["extract",["transient","ok"]],["check",["ok"]]],2]` → `["release","ready"]`. All steps succeed within their budgets.
-- **Blocked role:** `[[["extract",["denied"]],["check",["ok"]]],2]` → `["extract","stop"]`. A permanent error blocks dependent work.
-- **Deadline by attempts:** `[[["extract",["transient","ok"]]],1]` → `["extract","exhausted"]`. The first call consumes the entire budget.
+- **Recovered corpus extraction:** `[[["extract",["transient","ok"]],["check",["ok"]]],2]` → `["release","ready"]`. All steps succeed within their budgets.
+- **Corpus role denied:** `[[["extract",["denied"]],["check",["ok"]]],2]` → `["extract","stop"]`. A permanent error blocks dependent work.
+- **Extraction retry exhausted:** `[[["extract",["transient","ok"]]],1]` → `["extract","exhausted"]`. The first call consumes the entire budget.
 
 ## Practice Lab
 

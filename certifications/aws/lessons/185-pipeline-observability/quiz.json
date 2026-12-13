@@ -4,11 +4,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What measures consumer-visible output freshness?",
+      "question": "What measures the freshness of the index the RAG assistant actually serves?",
       "options": [
+        "Age of the newest worker image",
         "Count of account API calls",
         "Number of active job definitions",
-        "Age of the newest worker image",
         "Age of the last valid release"
       ],
       "correct": 3,

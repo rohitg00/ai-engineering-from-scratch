@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A museum lands dated exhibit-event objects in S3 and lets researchers use Athena for SQL. New records arriving under a path are not automatically a new table definition. The AWS Glue Data Catalog stores material such as columns, location and partition metadata; Athena or another compatible engine reads the underlying data. An AWS Glue crawler can discover layouts and infer a schema or partitions, but discovery is not a substitute for a schema review. An approved schema written explicitly may give more predictable behavior than allowing sparse or ambiguous files to change a production table. Separate permission to discover metadata from permission to read object contents.
+An inference evaluation pipeline lands dated Parquet logs in S3 and uses Athena to compare model versions. Glue Data Catalog stores the schema, location and partition metadata; landing a new prefix in a classic partitioned table does not automatically register it. Use a one-day regression report to measure the difference between pruning on the declared partition key and filtering only by model outcome.
 
 ### Design from the common predicate
 
@@ -42,9 +42,9 @@ aws-181-catalog-and-partitions
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **One date:** `[{"mon":120,"tue":90},["tue"]]` → `[["tue"],90]`. The predicate uses the partition key.
-- **No date filter:** `[{"mon":120,"tue":90},None]` → `[["mon","tue"],210]`. No date is excluded by metadata.
-- **Unregistered date:** `[{"mon":120},["wed"]]` → `[[],0]`. No matching partition is visible to the model.
+- **One inference date:** `[{"mon":120,"tue":90},["tue"]]` → `[["tue"],90]`. The predicate uses the partition key.
+- **All inference dates:** `[{"mon":120,"tue":90},None]` → `[["mon","tue"],210]`. No date is excluded by metadata.
+- **Unregistered log date:** `[{"mon":120},["wed"]]` → `[[],0]`. No matching partition is visible to the model.
 
 ## Practice Lab
 

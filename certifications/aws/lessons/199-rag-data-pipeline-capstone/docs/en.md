@@ -17,7 +17,7 @@
 
 ## Build the Decision
 
-A botanical garden wants one public plant guide and one staff-only maintenance guide in a retrieval system. The input is an authoritative synthetic snapshot: the delivery inventory identifies the exact set of document IDs and versions that should be present. The output is a new immutable list of retrieval-ready chunks. A logical pipeline is raw delivery → inventory reconciliation → schema and access checks → chunking and lineage → release. A reader sees a single published snapshot, filtered by class. No model, embedding endpoint, vector database, SDK, cloud account, or secret participates.
+Ship the data side of a support RAG assistant. Reconcile an authoritative S3-style inventory against synthetic document deliveries, chunk the complete corpus, and publish an immutable manifest as the handoff to embedding and indexing. At query time, the assistant must select the public or staff view before any retrieved text could be added to a model prompt. This exercise runs offline; it does not call an embedding or generation model.
 
 ### Reconcile before preparing the release
 
@@ -30,6 +30,8 @@ Determine what was delivered separately from which readers can see it. A documen
 Each chunk key is derived from source ID, declared version, the transformation identifier, offsets and normalized chunk content using a structured encoding and SHA-256. A re-run should produce the same release even if the input listing is reordered. A transformation revision or source version change can yield new identifiers. The manifest names document version, class, offsets, chunk text and its stable ID; the local publisher returns counts and outcome separately. A prepare failure returns the old release, unchanged. In production, use a transaction-capable table or a versioned manifest with a conditional pointer update: this in-memory assignment does not model concurrent publishers or failure after writing durable storage.
 
 ### Prove the failure cases
+
+To verify the serving boundary, the lab retrieves candidate prompt context by matching query words against only the chunks the caller is allowed to read. A public query for “rotate credentials” produces no context; a staff query returns the staff runbook. This deterministic lexical stand-in is not an embedding model or a vector search benchmark. In a real RAG application, a versioned embedding job would index this same approved manifest, the retriever would enforce the same entitlement boundary, and the generator would receive only the authorized context with its source identifiers.
 
 Run an initial valid snapshot, replay it with an exact duplicate and reordered documents, then remove one expected delivery. An approved reader should keep seeing the older complete release. Modify the inventory and publish an authoritative replacement to exercise removal, not just substitution. Compare a public reader, a staff reader and an unknown role. Add one release decision with a conflicting input and confirm no private content appears in the reason record. Reconcile the number of distinct source documents and chunks before calling the exercise finished.
 
@@ -49,9 +51,9 @@ aws-199-rag-data-pipeline-capstone
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Approved complete snapshot:** `[{"garden":1,"staff":2},[["garden",1,"public","read native plants in spring"],["staff",2,"internal","record maintenance weekly"]]]` → `["publish","ready",3,2]`. The internal chunk is staged but absent in the public view.
-- **Missing expected delivery:** `[{"garden":1,"staff":2},[["garden",1,"public","read native plants in spring"]]]` → `["hold","incomplete delivery",0,0]`. No partial manifest becomes visible.
-- **Unknown classification:** `[{"garden":1},[["garden",1,"unknown","read native plants in spring"]]]` → `["hold","invalid classification or content",0,0]`. A document cannot be admitted without an approved class.
+- **Complete RAG corpus:** `[{"help-center":1,"staff":2},[["help-center",1,"public","reset a forgotten password online"],["staff",2,"internal","rotate credentials after incidents"]]]` → `["publish","ready",3,2]`. The internal chunk is staged but absent in the public view.
+- **Missing staff runbook:** `[{"help-center":1,"staff":2},[["help-center",1,"public","reset a forgotten password online"]]]` → `["hold","incomplete delivery",0,0]`. No partial manifest becomes visible.
+- **Unclassified RAG document:** `[{"help-center":1},[["help-center",1,"unknown","reset a forgotten password online"]]]` → `["hold","invalid classification or content",0,0]`. A document cannot be admitted without an approved class.
 
 ## Practice Lab
 
@@ -61,7 +63,7 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-Add an approved internal document to the snapshot. Verify a public visitor cannot see it while staff can. Keep the inventory but delete the delivery and run against a previous release. Finally remove the entry from both inventory and input and explain why the successful replacement differs from the failed partial input.
+Add an approved internal document to the snapshot. Verify a public assistant cannot see it while staff can. Keep the inventory but delete the delivery and run against a previous release. Finally remove the entry from both inventory and input and explain why the successful replacement differs from the failed partial input.
 
 Write down the expected result before editing the fixture. If you get a different result, find the first input or predicate where your interpretation differs from the implementation. Then add a test for the new case so that a learner who changes the implementation has to preserve the rule or explicitly revise it.
 

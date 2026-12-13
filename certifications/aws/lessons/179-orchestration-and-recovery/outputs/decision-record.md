@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Corpus revision, failed RAG stage, attempt budget and visible index release:
 - Constraint that drives the decision:
 - Expected output before execution:
 

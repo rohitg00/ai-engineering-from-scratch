@@ -23,7 +23,8 @@ evidence bundle capstone and timed mock.
 
 For DEA-C01, take the [diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic),
 follow the [Data Engineer - Associate route](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01),
-and build the [offline retrieval data pipeline](lessons/199-rag-data-pipeline-capstone/docs/en.md).
+and build the [offline RAG data pipeline](lessons/199-rag-data-pipeline-capstone/docs/en.md).
+The route practices DEA exam objectives through AI workloads including feature ingestion, inference evaluation, and governed corpus publication.
 Take the 130-minute mock after the capstone and revisit labs linked from missed
 questions. For exams without a published route, use the shared foundations and
 the current official guide. This independent curriculum is not affiliated with,

@@ -18,8 +18,8 @@ def decide(readings, reject_limit):
 
 
 CASES = (
-    ("Clean delivery", [[1250,10],0]),
-    ("Missing reading", [[1000,None],0]),
+    ("Clean latency batch", [[1250,10],0]),
+    ("Missing latency sample", [[1000,None],0]),
     ("One permitted reject", [[0,-1],1]),
 )
 

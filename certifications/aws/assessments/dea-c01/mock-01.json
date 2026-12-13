@@ -12,7 +12,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.1 Perform data ingestion",
       "type": "single",
-      "prompt": "A bicycle share retains database change logs for a day and needs a one-time baseline followed by minute-by-minute changes. Which ingest strategy fits?",
+      "prompt": "A support assistant needs a one-time baseline of its database-backed corpus and minute-by-minute edits thereafter. The source retains change logs for one day. Which ingest strategy fits?",
       "options": [
         "Daily full exports through Transfer Family",
         "Athena CTAS against yesterday's extract",
@@ -32,7 +32,7 @@
       "domain": "data-store-management",
       "objective": "2.1 Choose a data store",
       "type": "single",
-      "prompt": "A point-of-sale service reads or updates a single independent register state by store and register ID thousands of times per second. Which store fits the primary pattern?",
+      "prompt": "A personalization endpoint reads or updates one precomputed feature record by tenant and entity ID thousands of times per second. Which store fits this primary pattern?",
       "options": [
         "Amazon DynamoDB by composite business key",
         "Amazon Redshift with a full table scan",
@@ -52,7 +52,7 @@
       "domain": "operations-and-support",
       "objective": "3.1 Automate data processing by using AWS services",
       "type": "single",
-      "prompt": "An overnight conversion must start at 01:00, then wait for a verified intermediate output before loading. Which design separates both responsibilities?",
+      "prompt": "An overnight RAG corpus conversion must start at 01:00, then wait for verified intermediate output before loading. Which design separates both responsibilities?",
       "options": [
         "A Glue crawler makes the load depend on elapsed time",
         "EventBridge Scheduler starts a Step Functions workflow",
@@ -72,7 +72,7 @@
       "domain": "security-and-governance",
       "objective": "4.1 Apply authentication mechanisms",
       "type": "single",
-      "prompt": "A Glue job needs object access across repeated runs without embedding employee credentials. Which design establishes the workload identity?",
+      "prompt": "A Glue job stages training data from S3 on repeated runs without embedding employee credentials. Which design establishes the workload identity?",
       "options": [
         "An IAM user key in the raw bucket",
         "A shared static access key per team",
@@ -92,7 +92,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.1 Perform data ingestion",
       "type": "single",
-      "prompt": "A venue wants three independently replayable consumers of ticket events from the past day. Which source should those consumers share?",
+      "prompt": "A model-serving platform needs independent consumers for inference features, drift monitoring and evaluation; each must replay the past day. Which source should they share?",
       "options": [
         "A daily Redshift unload manifest",
         "A Glue crawler run history",
@@ -112,7 +112,7 @@
       "domain": "data-store-management",
       "objective": "2.1 Choose a data store",
       "type": "single",
-      "prompt": "A team needs an order insert and a related stock adjustment under one relational transaction with constraints and joins. Which option fits?",
+      "prompt": "A model registry must insert a candidate version and update its deployment approval under one transaction with constraints and joins. Which option fits?",
       "options": [
         "An Aurora relational database",
         "An Athena external table definition",
@@ -173,7 +173,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.1 Perform data ingestion",
       "type": "single",
-      "prompt": "A sink applied version 7 of a permit but crashed before saving source progress. It receives version 7 again. What should it do?",
+      "prompt": "An ingestion sink applied version 7 of a support document before crashing without saving source progress. It receives version 7 again. What should it do before the next embedding batch?",
       "options": [
         "Insert a second row with a new identifier",
         "Change the new delivery to version 8",
@@ -193,7 +193,7 @@
       "domain": "data-store-management",
       "objective": "2.1 Choose a data store",
       "type": "multiple",
-      "prompt": "A nonprofit keeps immutable receipts in an object lake and runs quarterly SQL over only selected years and columns. Which two choices keep storage independent and limit scan work?",
+      "prompt": "An ML team keeps immutable inference events in an object lake and runs quarterly SQL over selected years and fields. Which two choices keep storage independent and limit scan work?",
       "options": [
         "Store columnar files under date partitions",
         "Read each object through a key-value scan",
@@ -214,7 +214,7 @@
       "domain": "operations-and-support",
       "objective": "3.1 Automate data processing by using AWS services",
       "type": "single",
-      "prompt": "A daily job is green in Airflow, but its consumer has had no readable release since yesterday. Which automation catches the harm directly?",
+      "prompt": "A nightly RAG refresh is green in Airflow, but the assistant has had no readable new corpus release since yesterday. Which automation catches the harm directly?",
       "options": [
         "Alert on age of the consumer-visible valid revision",
         "Page for every completed worker attempt",
@@ -235,7 +235,7 @@
       "domain": "security-and-governance",
       "objective": "4.2 Apply authorization mechanisms",
       "type": "single",
-      "prompt": "Analysts querying a registered lake table must be restricted to approved columns. Which action meets that requirement for a supported engine?",
+      "prompt": "Model evaluators querying a registered telemetry table may see approved metadata but not prompt columns. Which action meets that requirement for a supported engine?",
       "options": [
         "Create an archive lifecycle rule on the table prefix",
         "Grant only approved columns through Lake Formation",
@@ -255,17 +255,17 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.1 Perform data ingestion",
       "type": "single",
-      "prompt": "One station sends half the telemetry and dominates a partition. Ordering is only required within each sensor at that station. What key improves load distribution?",
+      "prompt": "One inference tenant produces half the telemetry and dominates a partition. Ordering is only required within each endpoint for that tenant. What key improves load distribution?",
       "options": [
-        "A constant for all stations",
-        "The station's stable identifier",
-        "The sensor's stable identifier",
+        "A constant for all tenants",
+        "The tenant's stable identifier",
+        "The stable endpoint ID",
         "A random value per event"
       ],
       "correct": [
         2
       ],
-      "explanation": "Stable sensor keys preserve the required per-sensor order while allowing keys at the busy station to distribute across different partitions or shards.",
+      "explanation": "Stable endpoint identifiers keep each endpoint's records together while distributing the busy tenant's endpoints across shards. Random keys would scatter records that must stay ordered.",
       "references": [
         "certifications/aws/lessons/177-streaming-and-checkpoints"
       ]
@@ -296,17 +296,17 @@
       "domain": "operations-and-support",
       "objective": "3.2 Analyze data by using AWS services",
       "type": "single",
-      "prompt": "A SQL report sums purchase amounts after joining one purchase to many discounts. Physical work looks efficient but totals are too high. How should the SQL change?",
+      "prompt": "A SQL report sums accelerator charges after joining one inference run to many credit events. Scans are efficient but cost totals are too high. How should the SQL change?",
       "options": [
-        "Preaggregate discounts at purchase grain before joining",
+        "Aggregate credits by run before joining",
         "Sum distinct amounts after the raw join",
         "Add a wider date range to the same join",
-        "Select extra discount columns for each purchase"
+        "Select more credit columns for each inference run"
       ],
       "correct": [
         0
       ],
-      "explanation": "Preaggregation restores the intended one-row-per-purchase join shape. Distinct amounts can discard valid purchases with identical values and do not repair the grain.",
+      "explanation": "Preaggregation restores one row per inference run. Distinct charges can discard valid runs with identical charges and do not repair the join grain.",
       "references": [
         "certifications/aws/lessons/184-sql-and-query-efficiency"
       ]
@@ -359,7 +359,7 @@
       "domain": "data-store-management",
       "objective": "2.2 Understand data cataloging systems",
       "type": "single",
-      "prompt": "New objects have arrived under a previously unregistered date prefix, and an Athena query on a classic Glue partitioned table returns zero rows. What should the operator verify first?",
+      "prompt": "Inference logs arrive under a previously unregistered date prefix. An Athena query on the classic Glue partitioned table returns zero rows for that date. What should the operator verify first?",
       "options": [
         "The Athena result bucket has been archived",
         "The crawler IAM role has a familiar display name",
@@ -379,7 +379,7 @@
       "domain": "operations-and-support",
       "objective": "3.2 Analyze data by using AWS services",
       "type": "single",
-      "prompt": "Athena queries daily snapshots in partitioned Parquet. A report usually needs two columns and a single day. Which rewrite reduces avoidable read work?",
+      "prompt": "Athena reads daily inference snapshots from partitioned Parquet. A model regression report needs two columns and a single day. Which rewrite reduces avoidable read work?",
       "options": [
         "Select every column and sort by the date",
         "Remove the date filter and sample output rows",
@@ -420,7 +420,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.1 Perform data ingestion",
       "type": "single",
-      "prompt": "A delivery service announces files as individual objects arrive. Which signal best establishes that an eight-part batch is ready to load?",
+      "prompt": "An embedding job needs eight corpus parts. The delivery service announces S3 objects individually. Which signal best establishes the batch is ready to load?",
       "options": [
         "A manifest reconciled to all eight objects",
         "A target query over the previous batch",
@@ -440,7 +440,7 @@
       "domain": "data-store-management",
       "objective": "2.2 Understand data cataloging systems",
       "type": "single",
-      "prompt": "A crawler changes an integer column to text after seeing one malformed file. The dashboard must enforce a reviewed schema. What's the right change?",
+      "prompt": "A crawler changes an integer latency column to text after one malformed inference log. A model evaluator must enforce a reviewed schema. What's the right change?",
       "options": [
         "Copy the crawler's log into the dashboard",
         "Control schema updates through a versioned contract",
@@ -461,7 +461,7 @@
       "domain": "operations-and-support",
       "objective": "3.2 Analyze data by using AWS services",
       "type": "multiple",
-      "prompt": "An analyst changes a Redshift query to reduce run time. Which two checks should precede calling the change an improvement?",
+      "prompt": "An analyst changes a Redshift inference-evaluation query to run faster. Which two checks should precede calling the change an improvement?",
       "options": [
         "Require both queries to use identical joins",
         "Measure resource use on representative workloads",
@@ -502,7 +502,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.2 Transform and process data",
       "type": "single",
-      "prompt": "A broker must join a large archive of JSON events to reference data and write partitioned Parquet before loading the analytics table. Which choice fits?",
+      "prompt": "An ML team joins a large archive of JSON inference events to endpoint metadata and writes partitioned Parquet for evaluation. Which choice fits?",
       "options": [
         "A Glue Data Catalog crawler",
         "A Redshift SQL permissions grant",
@@ -542,7 +542,7 @@
       "domain": "operations-and-support",
       "objective": "3.3 Maintain and monitor data pipelines",
       "type": "single",
-      "prompt": "A source heartbeat is fresh; queue age is climbing; the target's writes are slow. Which investigation best matches the evidence?",
+      "prompt": "The corpus source heartbeat is fresh, queue age for the embedding pipeline is climbing, and target writes are slow. Which investigation best matches the evidence?",
       "options": [
         "Increase the catalog crawler schedule frequency",
         "Check consumer throughput and sink capacity",
@@ -582,7 +582,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.2 Transform and process data",
       "type": "single",
-      "prompt": "A warehouse team already loads raw orders into staging tables and is instructed to transform them using warehouse compute. Which implementation aligns?",
+      "prompt": "A model-evaluation team loads raw inference records into Redshift staging tables and is instructed to transform them using warehouse compute. Which implementation aligns?",
       "options": [
         "Lambda conversion on upload events",
         "Glue conversion before every load",
@@ -622,7 +622,7 @@
       "domain": "operations-and-support",
       "objective": "3.3 Maintain and monitor data pipelines",
       "type": "single",
-      "prompt": "A job's most recent successful run is known, but a release-age metric stopped emitting after a deployment. What should an alarm treat this as?",
+      "prompt": "A RAG refresh job last ran successfully, but its index release-age metric stopped emitting after a deployment. What should an alarm treat this as?",
       "options": [
         "A guaranteed zero age for the new release",
         "A separately configured missing-data state",
@@ -662,7 +662,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.2 Transform and process data",
       "type": "single",
-      "prompt": "A consumer lists a public prefix and sometimes reads only three of four new output files. What change enables a coherent read without changing the file format?",
+      "prompt": "An embedding reader lists a public prefix and sometimes reads only three of four newly published corpus parts. What enables a coherent read without changing the file format?",
       "options": [
         "Filter by producer process identifier",
         "Start a crawler before writing parts",
@@ -682,7 +682,7 @@
       "domain": "data-store-management",
       "objective": "2.3 Manage the lifecycle of data",
       "type": "single",
-      "prompt": "A warehouse must ingest a set of CSVs already staged in S3. It should bulk load in parallel and verify declared parts. Which job fits?",
+      "prompt": "Redshift must ingest a set of model-evaluation CSVs already staged in S3. It should bulk load in parallel and verify declared parts. Which job fits?",
       "options": [
         "Use Redshift COPY with a file manifest",
         "Register each file as an IAM resource policy",
@@ -745,12 +745,12 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.2 Transform and process data",
       "type": "multiple",
-      "prompt": "A library is preparing files for a governed retrieval dataset. Which two checks belong before publication?",
+      "prompt": "A team prepares source files for a governed RAG index used by a support assistant. Which two checks belong before publication?",
       "options": [
         "Count a scheduled run as a passed check",
         "Grant broad raw access to all readers",
         "Verify required metadata and nonblank content",
-        "Confirm chapter offsets match staged text"
+        "Confirm chunk offsets match staged source text"
       ],
       "correct": [
         2,
@@ -787,7 +787,7 @@
       "domain": "operations-and-support",
       "objective": "3.3 Maintain and monitor data pipelines",
       "type": "single",
-      "prompt": "A per-document identifier was put on a standard health metric and thousands of time series appeared. What should the team change?",
+      "prompt": "A RAG team made each source document ID a dimension on its index health metric, creating thousands of time series. What should it change?",
       "options": [
         "Use a new stream for each document identifier",
         "Add one more metric dimension for every chunk",
@@ -807,7 +807,7 @@
       "domain": "security-and-governance",
       "objective": "4.5 Understand data privacy and governance",
       "type": "single",
-      "prompt": "A data steward needs to locate potentially sensitive material in supported S3 objects before deciding how to handle it. Which service is relevant?",
+      "prompt": "A training-data steward needs to discover potentially sensitive material in supported S3 objects before approving them for training. Which service is relevant?",
       "options": [
         "Amazon Macie for sensitive data discovery",
         "Amazon Redshift for warehouse query plans",
@@ -869,7 +869,7 @@
       "domain": "operations-and-support",
       "objective": "3.4 Ensure data quality",
       "type": "single",
-      "prompt": "An ingest receives 700 of 1,000 expected records and all 700 are valid. What should the gate report if exact coverage is required?",
+      "prompt": "A RAG index intake receives 700 of 1,000 expected document records and all 700 are valid. What should its pre-embedding gate report if exact coverage is required?",
       "options": [
         "Pass the batch because no row was malformed",
         "Treat the missing 300 as accepted with defaults",
@@ -929,7 +929,7 @@
       "domain": "data-store-management",
       "objective": "2.3 Manage the lifecycle of data",
       "type": "single",
-      "prompt": "A Redshift team needs a durable copy of selected query results in S3 for later reconstruction. Which first action fits?",
+      "prompt": "A Redshift team needs a durable copy of selected model evaluation query results in S3 for reconstruction. Which first action fits?",
       "options": [
         "Run Redshift COPY from the approved bucket",
         "Run Redshift UNLOAD to the approved bucket",
@@ -970,7 +970,7 @@
       "domain": "security-and-governance",
       "objective": "4.5 Understand data privacy and governance",
       "type": "single",
-      "prompt": "A private manual is withdrawn from a retrieval corpus, but an older serving export can still repopulate its index. What plan addresses this?",
+      "prompt": "A private manual is withdrawn from a RAG corpus, but an older serving export can still repopulate the vector index. What plan addresses this?",
       "options": [
         "Hide the manual on one dashboard and stop",
         "Delete the catalog description of the manual only",
@@ -992,7 +992,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.3 Orchestrate data pipelines",
       "type": "single",
-      "prompt": "An existing Airflow team needs to run its DAGs and operators with less infrastructure management. Which choice minimizes translation?",
+      "prompt": "An ML platform already uses Airflow to schedule evaluation DAGs and wants less infrastructure management without translating those operators. Which choice fits?",
       "options": [
         "Amazon EventBridge Scheduler",
         "Amazon Data Firehose",
@@ -1135,7 +1135,7 @@
       "domain": "data-store-management",
       "objective": "2.4 Design data models and schema evolution",
       "type": "single",
-      "prompt": "An auditor asks how one curated revision was rebuilt after a receipt correction. Which evidence answers reliably?",
+      "prompt": "An auditor asks how one curated training dataset revision was rebuilt after a source-label correction. Which evidence answers reliably?",
       "options": [
         "A screenshot of the final dashboard total",
         "Source object versions and transformation revision",
@@ -1175,7 +1175,7 @@
       "domain": "data-store-management",
       "objective": "2.4 Design data models and schema evolution",
       "type": "single",
-      "prompt": "A retrieval team changes preprocessing but retains the original document revisions. What should be versioned separately?",
+      "prompt": "A RAG team changes the preprocessing and chunking used by its embedding pipeline but retains the original document revisions. What should be versioned separately?",
       "options": [
         "The console's default sort preference",
         "Only the archive policy's display name",
@@ -1297,7 +1297,7 @@
       "domain": "ingestion-and-transformation",
       "objective": "1.4 Apply programming concepts",
       "type": "single",
-      "prompt": "A new overlap rule changes where document chunks begin. Which identifier change prevents old and new outputs from being confused?",
+      "prompt": "A new overlap rule changes where RAG document chunks begin. Which identifier change prevents old and new embedding inputs from being confused?",
       "options": [
         "Use the same IDs for every chunk from a page",
         "Include the chunking revision in chunk identity",

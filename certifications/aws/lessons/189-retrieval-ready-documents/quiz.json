@@ -28,10 +28,10 @@
     },
     {
       "stage": "check",
-      "question": "Why keep access classification with each chunk?",
+      "question": "Why preserve access classification on chunks offered to a RAG retriever?",
       "options": [
-        "Calculate the exact model token count",
         "Remove all need for a source identifier",
+        "Calculate the exact model token count",
         "Generate a new role session per word",
         "Enforce policies at the retrieval boundary"
       ],

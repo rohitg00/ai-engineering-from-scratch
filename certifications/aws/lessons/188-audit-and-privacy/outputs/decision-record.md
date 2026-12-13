@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Training-corpus classification, masking evidence, Region and API audit reference:
 - Constraint that drives the decision:
 - Expected output before execution:
 

@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A utility receives meter readings as JSON and wants a daily energy table for analytics. The upstream system writes energy in whole watt-hours, but analysts query kilowatt-hours. Choose a canonical representation, validate each raw record, and create a curated table with the units visible in the schema. A change in unit is a contract change even when the value is still numeric. Treat missing readings differently from genuine zeros so a data repair does not turn gaps into convincing but false totals.
+A team collects accelerator utilization telemetry for a model-serving evaluation dataset. One source emits inference latency in whole milliseconds; the curated training/evaluation table uses seconds. Normalize the units explicitly before publishing so a cost-versus-latency comparison does not silently mix units. A genuine zero and a missing or negative value are different evidence.
 
 ### Decide where computation belongs
 
@@ -42,9 +42,9 @@ aws-178-transform-and-publish
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Clean delivery:** `[[1250,10],0]` → `["publish",0,["1.250","0.010"]]`. Both readings can be converted exactly.
-- **Missing reading:** `[[1000,None],0]` → `["hold",1,[]]`. The only allowable reject count is zero.
-- **One permitted reject:** `[[0,-1],1]` → `["publish",1,["0.000"]]`. The zero is a real reading.
+- **Clean latency batch:** `[[1250,10],0]` → `["publish",0,["1.250","0.010"]]`. Both readings can be converted exactly.
+- **Missing latency sample:** `[[1000,None],0]` → `["hold",1,[]]`. The only allowable reject count is zero.
+- **One quarantined sample:** `[[0,-1],1]` → `["publish",1,["0.000"]]`. The zero is a real reading.
 
 ## Practice Lab
 
@@ -54,7 +54,7 @@ From this lesson directory, run:
 python3 code/main.py
 ```
 
-Change the rejection allowance from zero to one. Re-run the same mixed fixture and compare the pointer decision. Add a case with a valid zero reading and demonstrate why it produces a different output from a missing reading.
+Change the rejection allowance from zero to one. Re-run the same mixed fixture and compare the pointer decision. Add a case with a valid zero-latency sample and demonstrate why it produces a different output from a missing sample.
 
 Write down the expected result before editing the fixture. If you get a different result, find the first input or predicate where your interpretation differs from the implementation. Then add a test for the new case so that a learner who changes the implementation has to preserve the rule or explicitly revise it.
 

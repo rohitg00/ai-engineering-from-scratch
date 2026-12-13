@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Embedding snapshot or evaluation export, age, restore deadline and hold decision:
 - Constraint that drives the decision:
 - Expected output before execution:
 

@@ -17,9 +17,9 @@ def decide(text, size, overlap):
 
 
 CASES = (
-    ("Nonoverlapping text", ["red maple leaves turn gold",3,0]),
-    ("Overlapping text", ["red maple leaves turn gold",3,1]),
-    ("Blank source", ["   ",3,1]),
+    ("Runbook without overlap", ["rotate keys before restarting workers",3,0]),
+    ("Runbook with overlap", ["rotate keys before restarting workers",3,1]),
+    ("Blank runbook", ["   ",3,1]),
 )
 
 

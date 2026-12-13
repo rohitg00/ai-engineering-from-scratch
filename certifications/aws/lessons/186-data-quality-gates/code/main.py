@@ -18,9 +18,9 @@ def decide(expected, received, rejected, max_percent):
 
 
 CASES = (
-    ("Exact reject cap", [100,100,10,10]),
-    ("Unexpectedly short feed", [100,50,0,10]),
-    ("Too many rejects", [100,100,11,10]),
+    ("Corpus at reject cap", [100,100,10,10]),
+    ("Incomplete corpus inventory", [100,50,0,10]),
+    ("Too many unparseable documents", [100,100,11,10]),
 )
 
 

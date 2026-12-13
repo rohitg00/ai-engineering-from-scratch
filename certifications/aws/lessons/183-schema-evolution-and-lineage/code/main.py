@@ -22,9 +22,9 @@ def decide(old, new):
 
 
 CASES = (
-    ("Optional note", [{"fee":["int",False]},{"fee":["int",False],"note":["text",True]}]),
-    ("Numeric fee becomes text", [{"fee":["int",False]},{"fee":["text",False]}]),
-    ("Old column disappears", [{"fee":["int",True]},{}]),
+    ("Optional evaluator note", [{"latency_ms":["int",False]},{"latency_ms":["int",False],"note":["text",True]}]),
+    ("Latency integer becomes text", [{"latency_ms":["int",False]},{"latency_ms":["text",False]}]),
+    ("Evaluator loses latency", [{"latency_ms":["int",True]},{}]),
 )
 
 

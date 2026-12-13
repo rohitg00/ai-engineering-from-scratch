@@ -13,19 +13,19 @@ from main import decide
 
 class DecisionTests(unittest.TestCase):
     def test_case_1(self):
-        self.assertEqual(decide(*[{"fee":["int",False]},{"fee":["int",False],"note":["text",True]}]), [])
+        self.assertEqual(decide(*[{"latency_ms":["int",False]},{"latency_ms":["int",False],"note":["text",True]}]), [])
 
     def test_case_2(self):
-        self.assertEqual(decide(*[{"fee":["int",False]},{"fee":["text",False]}]), ["fee: type changed"])
+        self.assertEqual(decide(*[{"latency_ms":["int",False]},{"latency_ms":["text",False]}]), ["latency_ms: type changed"])
 
     def test_case_3(self):
-        self.assertEqual(decide(*[{"fee":["int",True]},{}]), ["fee: removed"])
+        self.assertEqual(decide(*[{"latency_ms":["int",True]},{}]), ["latency_ms: removed"])
 
     def test_case_4(self):
-        self.assertEqual(decide(*[{},{"fee":["int",False]}]), ["fee: added required"])
+        self.assertEqual(decide(*[{},{"latency_ms":["int",False]}]), ["latency_ms: added required"])
 
     def test_case_5(self):
-        self.assertEqual(decide(*[{"fee":["int",True]},{"fee":["text",False]}]), ["fee: type changed","fee: now required"])
+        self.assertEqual(decide(*[{"latency_ms":["int",True]},{"latency_ms":["text",False]}]), ["latency_ms: type changed","latency_ms: now required"])
 
 
 if __name__ == "__main__":

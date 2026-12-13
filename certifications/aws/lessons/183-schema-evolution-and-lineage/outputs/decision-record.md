@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Inference schema versions, affected evaluator and rollback/rebuild lineage:
 - Constraint that drives the decision:
 - Expected output before execution:
 

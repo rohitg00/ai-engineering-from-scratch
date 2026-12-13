@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A public agency wants to answer “who changed the retention configuration?” and “did an approved client read the document collection?” without recording document bodies in its audit lake. The first question concerns an API operation and configuration timeline. The second may involve data event configuration, application-level authorization, query evidence or a combination depending on the service and read path. A management event trail alone is not proof that every object-level read is recorded. Check the configured event selectors, account and Region scope, retention, and the identity that actually performed the operation. [CloudTrail event documentation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-events.html) distinguishes management and data events.
+A training-data steward must prove who changed corpus retention and whether an approved feature job accessed an object, without copying prompts or customer text into audit logs. Use API evidence and the pipeline's own decision record for different questions; scan supported S3 inputs for sensitive material and block disallowed exports even when their fields were masked.
 
 ### Preserve evidence with purpose
 
@@ -44,9 +44,9 @@ aws-188-audit-and-privacy
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Approved protected copy:** `["eu-west-1",["eu-west-1"],True,True,True]` → `"allow release"`. Policy, masking evidence and audit agree.
-- **Backup in a disallowed Region:** `["us-west-2",["eu-west-1"],True,True,True]` → `"region not approved"`. An approved representation cannot override location policy.
-- **Raw identified values:** `["eu-west-1",["eu-west-1"],True,False,True]` → `"require protected representation"`. Disclosure must respect the masking requirement.
+- **Approved masked training copy:** `["eu-west-1",["eu-west-1"],True,True,True]` → `"allow release"`. Policy, masking evidence and audit agree.
+- **Training export to blocked Region:** `["us-west-2",["eu-west-1"],True,True,True]` → `"region not approved"`. An approved representation cannot override location policy.
+- **Raw identifiers in training export:** `["eu-west-1",["eu-west-1"],True,False,True]` → `"require protected representation"`. Disclosure must respect the masking requirement.
 
 ## Practice Lab
 

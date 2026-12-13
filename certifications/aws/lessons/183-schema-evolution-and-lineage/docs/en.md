@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A civic permit dataset adds an optional inspection note. A second proposal replaces a numeric fee with a string that can contain a currency suffix. A third drops a column because it is unused in the latest dashboard. Compatibility is not a question of whether the new file can be written. It is a question of which producers, readers, historical partitions and workloads can still operate, with correct meaning, across the transition.
+An inference log adds an optional evaluator note. A second proposal replaces integer latency with text that includes a unit suffix. A third removes the latency column even though an older evaluation job still reads it. Judge compatibility using actual mixed-version reads, and record the input snapshot, transformation revision and schema used to produce every evaluation dataset.
 
 ### Make a compatibility contract
 
@@ -44,9 +44,9 @@ aws-183-schema-evolution-and-lineage
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Optional note:** `[{"fee":["int",False]},{"fee":["int",False],"note":["text",True]}]` → `[]`. Older name-based readers can ignore note.
-- **Numeric fee becomes text:** `[{"fee":["int",False]},{"fee":["text",False]}]` → `["fee: type changed"]`. An aggregation could have different semantics.
-- **Old column disappears:** `[{"fee":["int",True]},{}]` → `["fee: removed"]`. Consumers using the name can break.
+- **Optional evaluator note:** `[{"latency_ms":["int",False]},{"latency_ms":["int",False],"note":["text",True]}]` → `[]`. Older name-based readers can ignore an evaluator note.
+- **Latency integer becomes text:** `[{"latency_ms":["int",False]},{"latency_ms":["text",False]}]` → `["latency_ms: type changed"]`. An aggregation could have different semantics.
+- **Evaluator loses latency:** `[{"latency_ms":["int",True]},{}]` → `["latency_ms: removed"]`. Consumers using the name can break.
 
 ## Practice Lab
 

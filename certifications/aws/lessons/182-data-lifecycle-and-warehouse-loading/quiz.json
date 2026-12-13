@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which Redshift command bulk loads files from S3?",
+      "question": "Which Redshift command bulk loads inference evaluation files from S3?",
       "options": [
         "COPY",
         "UNLOAD",
-        "EXPLAIN",
-        "GRANT"
+        "GRANT",
+        "EXPLAIN"
       ],
       "correct": 0,
       "explanation": "COPY loads records; UNLOAD exports query results."

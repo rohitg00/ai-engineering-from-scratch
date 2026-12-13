@@ -55,6 +55,16 @@ def view(manifest, role):
     return tuple(entry for entry in manifest if entry["access"] in allowed)
 
 
+def retrieve(manifest, role, query):
+    terms = set(query.casefold().split())
+    matches = []
+    for entry in view(manifest, role):
+        score = len(terms.intersection(entry["text"].casefold().split()))
+        if score:
+            matches.append((-score, entry["id"], entry))
+    return tuple(entry for _, _, entry in sorted(matches, key=lambda match: match[:2]))
+
+
 def decide(inventory, records):
     reason, manifest = release((), inventory, records)
     return ["publish" if reason == "ready" else "hold", reason,
@@ -62,12 +72,15 @@ def decide(inventory, records):
 
 
 CASES = (
-    ("Approved complete snapshot", [{"garden":1,"staff":2},[["garden",1,"public","read native plants in spring"],["staff",2,"internal","record maintenance weekly"]]]),
-    ("Missing expected delivery", [{"garden":1,"staff":2},[["garden",1,"public","read native plants in spring"]]]),
-    ("Unknown classification", [{"garden":1},[["garden",1,"unknown","read native plants in spring"]]]),
+    ("Complete RAG corpus", [{"help-center":1,"staff":2},[["help-center",1,"public","reset a forgotten password online"],["staff",2,"internal","rotate credentials after incidents"]]]),
+    ("Missing staff runbook", [{"help-center":1,"staff":2},[["help-center",1,"public","reset a forgotten password online"]]]),
+    ("Unclassified RAG document", [{"help-center":1},[["help-center",1,"unknown","reset a forgotten password online"]]]),
 )
 
 
 if __name__ == "__main__":
     for label, args in CASES:
         print(f"{label}: {decide(*args)}")
+    _, manifest = release((), *CASES[0][1])
+    for role in ("public", "staff"):
+        print(f"{role} context sources: {[entry['doc'] for entry in retrieve(manifest, role, 'rotate credentials')]}")

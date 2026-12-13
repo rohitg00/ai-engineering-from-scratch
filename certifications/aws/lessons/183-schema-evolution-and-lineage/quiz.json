@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What defines schema compatibility?",
+      "question": "What defines compatibility between an inference log and an older evaluation job?",
       "options": [
         "Reader and writer compatibility contracts",
-        "The date the crawler last ran",
         "The name of the newest dataset",
-        "The number of objects in staging"
+        "The number of objects in staging",
+        "The date the crawler last ran"
       ],
       "correct": 0,
       "explanation": "A successful write is not proof that readers can still work."

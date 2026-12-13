@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- RAG pipeline task and exam domain:
 - Constraint that drives the decision:
 - Expected output before execution:
 

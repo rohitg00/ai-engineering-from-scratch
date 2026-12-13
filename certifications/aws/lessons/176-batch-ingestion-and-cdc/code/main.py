@@ -19,8 +19,8 @@ def decide(rows):
 
 
 CASES = (
-    ("Nightly copy", [[["a",1,"upsert"],["b",1,"upsert"]]]),
-    ("Old update after delete", [[["a",3,"delete"],["a",2,"upsert"]]]),
+    ("Nightly corpus snapshot", [[["a",1,"upsert"],["b",1,"upsert"]]]),
+    ("Old edit after corpus withdrawal", [[["a",3,"delete"],["a",2,"upsert"]]]),
     ("Redelivered update", [[["b",2,"upsert"],["b",2,"upsert"]]]),
 )
 

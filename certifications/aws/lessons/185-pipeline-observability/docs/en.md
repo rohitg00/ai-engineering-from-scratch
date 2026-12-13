@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-An archive runs a nightly import at midnight. At 02:00 the source and worker dashboards are green, but readers still see yesterday's release. A healthy compute fleet and empty error log can coexist with missing output. Monitor the observed age of the latest valid dataset, not only job status. Track source arrival age, worker throughput, backlog age, quality rejects, and sink commit timestamps with a logical run ID to join the evidence. Define the expected time and observation window so operators know where to look.
+A nightly RAG refresh appears green at 02:00, yet the assistant still cites yesterday's index. Measure the corpus source watermark, consumer lag, current transform failures, and the age of the release actually served. Those four signals isolate an input delay, a slow embedding queue, or an index publication failure without replaying the entire corpus.
 
 ### Separate an outage, a late source, and a disputed write
 
@@ -44,9 +44,9 @@ aws-185-pipeline-observability
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Quietly stale edition:** `[5,0,0,47]` → `"check publication"`. No visible new edition despite current input.
-- **Consumer backlog:** `[4,14,0,6]` → `"check consumer capacity"`. Lag exceeds budget and the source is current.
-- **Missing measurement:** `[5,None,0,9]` → `"collect telemetry"`. Absence is not a healthy zero.
+- **Stale RAG release:** `[5,0,0,47]` → `"check publication"`. No newly served index despite current input.
+- **Embedding backlog:** `[4,14,0,6]` → `"check consumer capacity"`. Lag exceeds budget and the source is current.
+- **Missing index telemetry:** `[5,None,0,9]` → `"collect telemetry"`. Absence is not a healthy zero.
 
 ## Practice Lab
 

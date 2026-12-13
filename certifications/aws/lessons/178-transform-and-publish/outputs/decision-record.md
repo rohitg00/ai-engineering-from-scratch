@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Inference latency in milliseconds, normalized seconds and rejected-record evidence:
 - Constraint that drives the decision:
 - Expected output before execution:
 

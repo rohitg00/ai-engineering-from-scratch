@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A transit team has four needs: fetch current vehicle state by identifier, write reservations with relational constraints, run complex analytics over repeated reporting slices, and keep raw immutable telemetry for occasional scans. A single database can sometimes support several of those needs, but a selection justified by access pattern and retention is easier to maintain than one justified by the word “scalable.” Start with a sample query, cardinality, latency requirement, write frequency, consistency expectation, and ownership of a mutable record.
+A personalization service must look up the current feature vector by entity ID, maintain transactional model-registry metadata, run repeated SQL over evaluation slices, and keep raw inference telemetry for occasional scans. Choose each store against its own latency, consistency, and query contract, not the fact that all four requests serve one model.
 
 ### Match the critical path
 
@@ -44,9 +44,9 @@ aws-180-data-store-selection
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Lookup by vehicle key:** `[["key"]]` → `"DynamoDB"`. The hot path is a known key lookup.
-- **Reservation transaction:** `[["relational"]]` → `"RDS or Aurora"`. The request needs relational constraints.
-- **Ad hoc archive analysis:** `[["object-sql"]]` → `"S3 and Athena"`. Occasional SQL can query curated files.
+- **Online feature lookup:** `[["key"]]` → `"DynamoDB"`. The hot path is a known key lookup.
+- **Model registry transaction:** `[["relational"]]` → `"RDS or Aurora"`. The request needs relational constraints.
+- **Ad hoc inference-log SQL:** `[["object-sql"]]` → `"S3 and Athena"`. Occasional SQL can query curated files.
 
 ## Practice Lab
 

@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Evaluation date filter, visible catalog partitions and bytes selected:
 - Constraint that drives the decision:
 - Expected output before execution:
 

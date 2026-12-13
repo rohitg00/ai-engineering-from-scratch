@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Corpus inventory, delivered and rejected documents, and embed-or-hold decision:
 - Constraint that drives the decision:
 - Expected output before execution:
 

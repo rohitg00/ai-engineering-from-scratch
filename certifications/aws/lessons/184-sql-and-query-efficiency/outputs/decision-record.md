@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Inference run IDs, accelerator charges, per-run credits and reconciled daily totals:
 - Constraint that drives the decision:
 - Expected output before execution:
 

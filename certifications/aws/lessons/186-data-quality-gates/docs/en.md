@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A conservation organization receives a vendor feed with expected visit counts by region. The parser rejects malformed events. The remaining rows look clean, so a team reports 100% validity. That is the wrong denominator: a quality gate should usually reconcile received, accepted, rejected and expected counts, with a separate rule for sources that legitimately send empty batches. A pipeline that accepts zero rows out of zero is not automatically ready. A release criterion needs both correctness and coverage.
+A retrieval index expects 100 documents in a signed inventory. Only 50 arrive, and every received document passes parsing. Publishing now would make the assistant answer from a partial corpus even though a validity metric reads 100%. Gate coverage against the inventory separately from malformed records, and quarantine failures before embedding.
 
 ### Use independent assertions
 
@@ -44,9 +44,9 @@ aws-186-data-quality-gates
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Exact reject cap:** `[100,100,10,10]` → `[]`. The ten-percent boundary is inclusive.
-- **Unexpectedly short feed:** `[100,50,0,10]` → `["coverage"]`. Validity cannot compensate for missing input.
-- **Too many rejects:** `[100,100,11,10]` → `["reject rate"]`. The ratio exceeds the declared limit.
+- **Corpus at reject cap:** `[100,100,10,10]` → `[]`. The ten-percent boundary is inclusive.
+- **Incomplete corpus inventory:** `[100,50,0,10]` → `["coverage"]`. Validity cannot compensate for missing input.
+- **Too many unparseable documents:** `[100,100,11,10]` → `["reject rate"]`. The ratio exceeds the declared limit.
 
 ## Practice Lab
 

@@ -16,12 +16,12 @@
     },
     {
       "stage": "check",
-      "question": "Which failure normally needs configuration review?",
+      "question": "Which failure in an embedding-input build normally needs configuration review?",
       "options": [
         "A short service throttle",
         "A persistent access denial",
-        "A temporary downstream overload",
-        "A documented transient response"
+        "A documented transient response",
+        "A temporary downstream overload"
       ],
       "correct": 1,
       "explanation": "Permission failures usually need a policy or identity change."

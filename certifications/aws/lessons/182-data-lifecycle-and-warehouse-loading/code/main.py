@@ -16,9 +16,9 @@ def decide(age_days, archive_at, expire_at, hold):
 
 
 CASES = (
-    ("Recent data", [29,30,90,False]),
-    ("Archive boundary", [30,30,90,False]),
-    ("Audit hold", [120,30,90,True]),
+    ("Recent embedding snapshot", [29,30,90,False]),
+    ("Embedding archive boundary", [30,30,90,False]),
+    ("Embedding snapshot on hold", [120,30,90,True]),
 )
 
 

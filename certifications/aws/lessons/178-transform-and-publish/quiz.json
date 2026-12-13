@@ -28,7 +28,7 @@
     },
     {
       "stage": "check",
-      "question": "What preserves precision in energy reconciliation?",
+      "question": "What preserves precision when converting inference latency from milliseconds to seconds?",
       "options": [
         "Binary float equality on all totals",
         "Arbitrary rounding of every input row",

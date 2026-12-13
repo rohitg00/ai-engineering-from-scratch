@@ -19,9 +19,9 @@ def decide(checkpoints, delivered):
 
 
 CASES = (
-    ("Expected next record", [{"a":4},[["a",5]]]),
-    ("Redelivery after restart", [{"a":5},[["a",5]]]),
-    ("Gap with healthy shard", [{"a":4},[["a",7],["b",1]]]),
+    ("Next inference event", [{"a":4},[["a",5]]]),
+    ("Inference event replay", [{"a":5},[["a",5]]]),
+    ("Gap beside a healthy shard", [{"a":4},[["a",7],["b",1]]]),
 )
 
 

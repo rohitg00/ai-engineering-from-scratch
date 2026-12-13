@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Corpus inventory, chunk IDs, simulated indexed release and public/staff retrieval evidence:
 - Constraint that drives the decision:
 - Expected output before execution:
 

@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Training or evaluation role, object/table/key grants and denied raw-prompt path:
 - Constraint that drives the decision:
 - Expected output before execution:
 

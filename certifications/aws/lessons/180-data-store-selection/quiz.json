@@ -16,12 +16,12 @@
     },
     {
       "stage": "check",
-      "question": "What suits predictable item-key access?",
+      "question": "What suits predictable key lookups of precomputed model features?",
       "options": [
         "Amazon DynamoDB",
-        "Amazon Managed Grafana",
         "AWS Glue Data Catalog",
-        "Amazon Redshift Spectrum"
+        "Amazon Redshift Spectrum",
+        "Amazon Managed Grafana"
       ],
       "correct": 0,
       "explanation": "DynamoDB supports targeted requests for known keys."

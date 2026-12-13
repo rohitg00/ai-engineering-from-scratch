@@ -6,7 +6,7 @@
   "shortName": "Data Engineer Associate",
   "level": "Associate",
   "accent": "orange",
-  "summary": "Build, operate, and govern batch and streaming data pipelines, then deliver a tested offline pipeline for retrieval-ready documents.",
+  "summary": "Practice DEA-C01 through AI data pipelines: ingest training features and inference events, govern evaluation data, and ship an offline RAG corpus from source snapshot to access-filtered retrieval.",
   "audience": "Data engineers and data architects who implement and maintain pipelines on AWS.",
   "recommendedExperience": [
     "AWS recommends the equivalent of 2–3 years of data engineering experience and at least 1–2 years of hands-on AWS experience."

@@ -16,11 +16,11 @@
 
 ## Build the Decision
 
-A harbor publishes an event whenever a berth changes state. Dispatchers want several independent consumers to replay recent changes, while the planning team mostly wants inexpensive objects for retrospective queries. A retained stream such as [Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/introduction.html) fits replayable consumers. Amazon MSK can fit a Kafka-based consumer ecosystem. A managed delivery pipeline such as [Amazon Data Firehose](https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html) is a separate choice: buffering and delivering into a supported destination are different requirements from exposing an arbitrary replay cursor to your own consumers. The same workload may need a stream upstream and a delivery path downstream.
+An inference service publishes request outcomes to a stream. An online feature consumer and a drift monitor must replay recent events independently; a delivery stream can land events in S3 for offline model evaluation. Only the feature consumer's durable write can justify advancing its checkpoint.
 
 ### Agree on the ordering boundary
 
-A partition key must spread load while preserving any per-key ordering your logic needs. Picking a single key for all berths constrains useful parallelism and can create a hot shard. Salting the key may improve distribution, but can split a logical key's order unless the consumer has a merge contract. Start by writing down which events actually need to be ordered. A monotonic cursor belongs to one logical shard; comparing sequence values across shards tells you nothing about which berth changed first. Event time is independent of consumer arrival time. A five-minute event-time window needs a lateness policy: emit corrections, divert late records, or accept loss within a documented bound.
+A partition key must spread load while preserving any per-key ordering your logic needs. Picking a single key for all models constrains useful parallelism and can create a hot shard. Salting the key may improve distribution, but can split a logical key's order unless the consumer has a merge contract. Start by writing down which events actually need to be ordered. A monotonic cursor belongs to one logical shard; comparing sequence values across shards tells you nothing about which berth changed first. Event time is independent of consumer arrival time. A five-minute event-time window needs a lateness policy: emit corrections, divert late records, or accept loss within a documented bound.
 
 ### Observe a reappearance after a crash
 
@@ -44,9 +44,9 @@ aws-177-streaming-and-checkpoints
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Expected next record:** `[{"a":4},[["a",5]]]` → `[{"a":5},["commit"]]`. An acknowledged write advances only its shard.
-- **Redelivery after restart:** `[{"a":5},[["a",5]]]` → `[{"a":5},["replay"]]`. A committed position is not a new write.
-- **Gap with healthy shard:** `[{"a":4},[["a",7],["b",1]]]` → `[{"a":4,"b":1},["gap","commit"]]`. A gap does not block the unrelated shard.
+- **Next inference event:** `[{"a":4},[["a",5]]]` → `[{"a":5},["commit"]]`. An acknowledged write advances only its shard.
+- **Inference event replay:** `[{"a":5},[["a",5]]]` → `[{"a":5},["replay"]]`. A committed position is not a new write.
+- **Gap beside a healthy shard:** `[{"a":4},[["a",7],["b",1]]]` → `[{"a":4,"b":1},["gap","commit"]]`. A gap does not block the unrelated shard.
 
 ## Practice Lab
 

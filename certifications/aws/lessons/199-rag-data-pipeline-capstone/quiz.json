@@ -16,12 +16,12 @@
     },
     {
       "stage": "check",
-      "question": "What should happen after an incomplete delivery?",
+      "question": "What should the RAG publisher do after an incomplete corpus delivery?",
       "options": [
-        "Advance the public pointer to staging",
+        "Drop all existing private chunk grants",
         "Keep serving the last good manifest",
         "Publish an empty replacement manifest",
-        "Drop all existing private chunk grants"
+        "Advance the public pointer to staging"
       ],
       "correct": 1,
       "explanation": "A failed revision must not replace a previously usable release."

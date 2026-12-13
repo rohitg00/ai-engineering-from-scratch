@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A fisheries group stores nightly observation files for three years. Analysts run daily SQL over the latest 30 days, while incident reviews need recent originals and auditors occasionally request older exports. Draw a table listing each copy, who needs it, how quickly it must be recovered, and whether a contract or hold prohibits removal. The policy for an immutable original may differ from the policy for a derived warehouse table. A lifecycle rule cannot decide that distinction from the file's extension alone.
+A model team keeps recent inference-evaluation data queryable in Redshift, exports reproducible summaries to S3, and retains versioned embedding snapshots so it can investigate incidents or roll back a RAG deployment. Assign each copy a retention and restore contract; cheap storage is a poor fit for a rollback snapshot if restoring it exceeds the serving recovery target.
 
 ### Load in parallel; reconcile separately
 
@@ -42,9 +42,9 @@ aws-182-data-lifecycle-and-warehouse-loading
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Recent data:** `[29,30,90,False]` → `"active"`. It is below the archive threshold.
-- **Archive boundary:** `[30,30,90,False]` → `"archive"`. The archive boundary is inclusive.
-- **Audit hold:** `[120,30,90,True]` → `"hold"`. The hold takes priority over age.
+- **Recent embedding snapshot:** `[29,30,90,False]` → `"active"`. It is below the archive threshold.
+- **Embedding archive boundary:** `[30,30,90,False]` → `"archive"`. The archive boundary is inclusive.
+- **Embedding snapshot on hold:** `[120,30,90,True]` → `"hold"`. The hold takes priority over age.
 
 ## Practice Lab
 

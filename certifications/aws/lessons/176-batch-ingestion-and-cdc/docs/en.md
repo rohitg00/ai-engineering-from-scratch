@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A transportation agency receives a nightly vehicle dimension snapshot and incident updates throughout the day. If yesterday's roster can be rebuilt every morning, a scheduled batch is easier to inspect than a perpetual stream. If downstream freshness is measured in minutes and the database supports log-based replication, a compatible AWS DMS full-load-and-CDC task can seed state and carry changes without repeatedly scanning the entire source. A third feed delivered as files might arrive via AWS Transfer Family or Amazon S3, and needs a boundary that proves the writer has completed the intended batch.
+An internal support assistant rebuilds its knowledge corpus from a nightly file snapshot and applies document edits and access withdrawals during the day. A full snapshot is easiest to reconstruct; a DMS full load followed by CDC is worth evaluating if the source database exposes changes and the embedding index must reflect withdrawals before the next nightly run.
 
 Name the key that must be unique at the destination before choosing an ingestion service. In a snapshot, distinguish source identity, the extract or object version, and the business key. If a producer sends the same object twice with two event IDs, deduplicating by event ID alone cannot protect the sink. A source key with an ordered change version describes the destination decision. Do not compare log positions across unrelated sources; ordering belongs to a declared stream or to a business key whose producer defines that order. Colliding versions with different operations are a contract violation, not a deterministic tie-break opportunity.
 
@@ -44,8 +44,8 @@ aws-176-batch-ingestion-and-cdc
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Nightly copy:** `[[["a",1,"upsert"],["b",1,"upsert"]]]` → `["a","b"]`. Both records appear once.
-- **Old update after delete:** `[[["a",3,"delete"],["a",2,"upsert"]]]` → `[]`. A stale update cannot resurrect the record.
+- **Nightly corpus snapshot:** `[[["a",1,"upsert"],["b",1,"upsert"]]]` → `["a","b"]`. Both records appear once.
+- **Old edit after corpus withdrawal:** `[[["a",3,"delete"],["a",2,"upsert"]]]` → `[]`. A stale update cannot resurrect the record.
 - **Redelivered update:** `[[["b",2,"upsert"],["b",2,"upsert"]]]` → `["b"]`. The same key and version do not create a second record.
 
 ## Practice Lab

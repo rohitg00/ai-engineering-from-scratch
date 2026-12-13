@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A support team wants to find relevant passages from a public handbook and internal supplements. The document pipeline needs to handle revised pages, access withdrawal, and replay before anyone adds a retrieval model. Choose a stable logical document ID, immutable source version, transformation version and access class. When an old version is superseded, rebuild or remove its chunk references in the serving manifest; appending new vectors while old ones remain visible is not a versioning strategy.
+A support assistant retrieves evidence from a public handbook and internal runbooks before constructing an LLM prompt. Prepare and version chunks before embedding, preserve source offsets for citations, and revoke old derived chunks when an internal document is withdrawn. The offline lab models the preprocessing contract, not a live vector database.
 
 ### Select a repeatable chunking rule
 
@@ -46,9 +46,9 @@ aws-189-retrieval-ready-documents
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Nonoverlapping text:** `["red maple leaves turn gold",3,0]` → `[[0,3,"red maple leaves"],[3,5,"turn gold"]]`. The second chunk starts after the first one.
-- **Overlapping text:** `["red maple leaves turn gold",3,1]` → `[[0,3,"red maple leaves"],[2,5,"leaves turn gold"]]`. One word of context is repeated.
-- **Blank source:** `["   ",3,1]` → `[]`. Whitespace alone produces no chunk.
+- **Runbook without overlap:** `["rotate keys before restarting workers",3,0]` → `[[0,3,"rotate keys before"],[3,5,"restarting workers"]]`. The second chunk starts after the first one.
+- **Runbook with overlap:** `["rotate keys before restarting workers",3,1]` → `[[0,3,"rotate keys before"],[2,5,"before restarting workers"]]`. One word of context is repeated.
+- **Blank runbook:** `["   ",3,1]` → `[]`. Whitespace alone produces no chunk.
 
 ## Practice Lab
 

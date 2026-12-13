@@ -4,12 +4,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What should anchor your study plan?",
+      "question": "What should anchor a study plan for a governed RAG data pipeline?",
       "options": [
         "The exam booking receipt",
-        "A salary survey summary",
+        "A services pricing page",
         "The official exam guide",
-        "A services pricing page"
+        "A salary survey summary"
       ],
       "correct": 2,
       "explanation": "The public guide defines domains and task scope."

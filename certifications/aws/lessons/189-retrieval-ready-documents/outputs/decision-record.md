@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- RAG input text, chunk offsets and effect of overlap on embedding input:
 - Constraint that drives the decision:
 - Expected output before execution:
 

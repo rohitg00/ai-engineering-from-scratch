@@ -14,9 +14,9 @@ def decide(region, allowed_regions, sensitive, masked, audit_recorded):
 
 
 CASES = (
-    ("Approved protected copy", ["eu-west-1",["eu-west-1"],True,True,True]),
-    ("Backup in a disallowed Region", ["us-west-2",["eu-west-1"],True,True,True]),
-    ("Raw identified values", ["eu-west-1",["eu-west-1"],True,False,True]),
+    ("Approved masked training copy", ["eu-west-1",["eu-west-1"],True,True,True]),
+    ("Training export to blocked Region", ["us-west-2",["eu-west-1"],True,True,True]),
+    ("Raw identifiers in training export", ["eu-west-1",["eu-west-1"],True,False,True]),
 )
 
 

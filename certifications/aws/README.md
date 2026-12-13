@@ -15,14 +15,6 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
 
-## Published routes
-
-| Exam | Route | Practice | Length |
-|---|---|---|---|
-| AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
-| SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
-| DEA-C01 | [Data Engineer - Associate](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01) ([manifest](tracks/dea-c01.json), [start lesson](lessons/175-dea-exam-blueprint/docs/en.md)) | [Diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic) and [65-question mock](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-mock-01) | 16 lessons |
-
 ## Shared core
 
 | Lesson | Focus |
@@ -47,6 +39,9 @@ are in [prerequisites.json](prerequisites.json).
 |---|---|---|---|---|
 | AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
 | SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
+| DEA-C01 | [Data Engineer - Associate](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01) ([manifest](tracks/dea-c01.json), [start lesson](lessons/175-dea-exam-blueprint/docs/en.md)) | [Diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic) and [65-question mock](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-mock-01) | [DEA-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html) | 16 lessons |
+
+DEA-C01 teaches exam objectives through AI data pipelines: capture corpus changes, prepare model features and evaluation logs, reconcile accelerator-serving costs, and publish a governed RAG corpus. Start with [lesson 175](lessons/175-dea-exam-blueprint/docs/en.md) and finish with the [offline RAG capstone](lessons/199-rag-data-pipeline-capstone/docs/en.md).
 
 The AIP-C01 route is the shared core (00-09) followed by lessons 10-39. All labs
 run offline against local fixtures. Optional live AWS exercises need your own

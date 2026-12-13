@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- RAG source freshness, embedding backlog and age of the served index:
 - Constraint that drives the decision:
 - Expected output before execution:
 

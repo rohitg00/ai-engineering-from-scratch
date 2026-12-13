@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Document ID, source revision, change operation and whether it enters the embedding batch:
 - Constraint that drives the decision:
 - Expected output before execution:
 

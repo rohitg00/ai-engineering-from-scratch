@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A research department prepares an analytics view with confidential columns. A Glue job curates raw objects, another role publishes the table, and analysts see only approved columns through an integrated engine. Draw the identity and permission chain before assigning policies. An assumed role establishes a temporary identity and a trust relationship; it does not establish authorization for every API or dataset. A source bucket policy granting object access does not automatically grant a Lake Formation table action or permission to use a KMS key. Different queries and integrations may use separate underlying principals. Map the real identity in each step rather than assuming the human session performs every service operation.
+A model evaluation team queries approved response metadata without reading raw prompts. A Glue role curates the raw S3 objects, a release role publishes the table, and an evaluator uses an integrated query engine. Trace the acting principal, IAM/S3 read permission, Lake Formation grant and KMS decrypt grant independently; a successful evaluator login does not authorize raw prompt downloads.
 
 ### Identify the decision layers
 
@@ -42,9 +42,9 @@ aws-187-data-access-and-encryption
 
 Predict each outcome before selecting its scenario. Name the input that controls the decision, then compare it with the fixture in the practice lab. The selector displays observations from the fixed examples; modifying your local fixture affects the Python lab, not this figure.
 
-- **Curated data reader:** `[True,False,True,True,True]` → `"allow"`. All grants needed by this path are present.
-- **Encrypted object, no key grant:** `[True,False,True,True,False]` → `"missing key grant"`. A bucket grant does not supply decryption.
-- **Explicit denial on a granted path:** `[True,True,True,True,True]` → `"explicit deny"`. The allow gates do not override denial.
+- **Curated evaluation reader:** `[True,False,True,True,True]` → `"allow"`. All grants needed by this path are present.
+- **Inference logs lack KMS grant:** `[True,False,True,True,False]` → `"missing key grant"`. A bucket grant does not supply decryption.
+- **Raw prompt access denied:** `[True,True,True,True,True]` → `"explicit deny"`. The allow gates do not override denial.
 
 ## Practice Lab
 

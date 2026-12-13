@@ -13,10 +13,10 @@ from main import decide
 
 class DecisionTests(unittest.TestCase):
     def test_case_1(self):
-        self.assertEqual(decide(*["red maple leaves turn gold",3,0]), [[0,3,"red maple leaves"],[3,5,"turn gold"]])
+        self.assertEqual(decide(*["rotate keys before restarting workers",3,0]), [[0,3,"rotate keys before"],[3,5,"restarting workers"]])
 
     def test_case_2(self):
-        self.assertEqual(decide(*["red maple leaves turn gold",3,1]), [[0,3,"red maple leaves"],[2,5,"leaves turn gold"]])
+        self.assertEqual(decide(*["rotate keys before restarting workers",3,1]), [[0,3,"rotate keys before"],[2,5,"before restarting workers"]])
 
     def test_case_3(self):
         self.assertEqual(decide(*["   ",3,1]), [])

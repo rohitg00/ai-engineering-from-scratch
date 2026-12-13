@@ -20,7 +20,7 @@ The AWS Certified Data Engineer - Associate (DEA-C01) exam has 65 multiple-choic
 
 Data Ingestion and Transformation accounts for 34% of scored content, Data Store Management 26%, Data Operations and Support 22%, and Data Security and Governance 18%. At 50 scored items the weights correspond to 17, 13, 11, and 9 items as a planning illustration; they are not a way to identify unscored content. This course grades every mock item. AWS uses scaled scoring (720 minimum on a scale from 100 to 1,000); neither 72% nor any other local percentage is an official passing threshold.
 
-A focused study plan can turn the guide into an allocation problem. Multiply a practice budget by each domain weight, take the integer floors, then award the remaining slots to the largest fractional remainders. Resolve ties by guide order. At 65 practice slots, the floors are 22, 16, 14, and 11. The remaining slots go to stores and security; the result is 22, 17, 14, and 12. That preserves the total without hiding a small domain in a rounded zero on a full mock. For a tiny study block, a zero means schedule another block, not omit the domain from your plan.
+Use an internal support assistant as the practice workload: capture edits to its document corpus, normalize data for an embedding job, validate the resulting index release, and prove that staff-only passages cannot reach public prompts. Map those four decisions to the four DEA domains before budgeting practice time.
 
 ### Service-name glossary
 
@@ -58,7 +58,7 @@ Predict each outcome before selecting its scenario. Name the input that controls
 
 - **Full practice form:** `[65]` → `[22,17,14,12]`. Largest remainders place two remaining slots.
 - **Scored-item illustration:** `[50]` → `[17,13,11,9]`. All shares are exact integers.
-- **Ten study slots:** `[10]` → `[3,3,2,2]`. Remainders favor stores and governance.
+- **Ten RAG study slots:** `[10]` → `[3,3,2,2]`. Remainders favor stores and governance.
 
 ## Practice Lab
 

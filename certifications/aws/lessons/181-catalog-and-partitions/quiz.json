@@ -16,11 +16,11 @@
     },
     {
       "stage": "check",
-      "question": "Which partition key fits daily traffic queries?",
+      "question": "Which partition key fits daily inference-evaluation queries?",
       "options": [
         "A date used in common filters",
-        "A random identifier per event",
         "An arbitrary row sequence number",
+        "A random identifier per event",
         "A unique event description string"
       ],
       "correct": 0,

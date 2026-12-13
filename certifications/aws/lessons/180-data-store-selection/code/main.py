@@ -21,9 +21,9 @@ def decide(patterns):
 
 
 CASES = (
-    ("Lookup by vehicle key", [["key"]]),
-    ("Reservation transaction", [["relational"]]),
-    ("Ad hoc archive analysis", [["object-sql"]]),
+    ("Online feature lookup", [["key"]]),
+    ("Model registry transaction", [["relational"]]),
+    ("Ad hoc inference-log SQL", [["object-sql"]]),
 )
 
 

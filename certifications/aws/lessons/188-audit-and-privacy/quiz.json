@@ -28,12 +28,12 @@
     },
     {
       "stage": "check",
-      "question": "Which service helps discover sensitive data in S3?",
+      "question": "Which service helps discover sensitive values in supported S3 training inputs?",
       "options": [
-        "Amazon EventBridge event bus rules",
+        "Amazon Redshift Spectrum",
         "Amazon Macie discovery jobs",
         "AWS Transfer Family",
-        "Amazon Redshift Spectrum"
+        "Amazon EventBridge event bus rules"
       ],
       "correct": 1,
       "explanation": "Macie supports sensitive data discovery but does not itself remediate every finding."

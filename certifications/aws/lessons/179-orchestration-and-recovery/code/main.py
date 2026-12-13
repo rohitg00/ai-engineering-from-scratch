@@ -18,9 +18,9 @@ def decide(steps, limit):
 
 
 CASES = (
-    ("Recovered stage", [[["extract",["transient","ok"]],["check",["ok"]]],2]),
-    ("Blocked role", [[["extract",["denied"]],["check",["ok"]]],2]),
-    ("Deadline by attempts", [[["extract",["transient","ok"]]],1]),
+    ("Recovered corpus extraction", [[["extract",["transient","ok"]],["check",["ok"]]],2]),
+    ("Corpus role denied", [[["extract",["denied"]],["check",["ok"]]],2]),
+    ("Extraction retry exhausted", [[["extract",["transient","ok"]]],1]),
 )
 
 

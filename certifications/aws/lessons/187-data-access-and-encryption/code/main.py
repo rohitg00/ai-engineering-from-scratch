@@ -15,9 +15,9 @@ def decide(authenticated, denied, object_read, catalog_read, decrypt):
 
 
 CASES = (
-    ("Curated data reader", [True,False,True,True,True]),
-    ("Encrypted object, no key grant", [True,False,True,True,False]),
-    ("Explicit denial on a granted path", [True,True,True,True,True]),
+    ("Curated evaluation reader", [True,False,True,True,True]),
+    ("Inference logs lack KMS grant", [True,False,True,True,False]),
+    ("Raw prompt access denied", [True,True,True,True,True]),
 )
 
 

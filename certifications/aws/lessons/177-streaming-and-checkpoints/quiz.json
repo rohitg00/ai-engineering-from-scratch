@@ -16,10 +16,10 @@
     },
     {
       "stage": "check",
-      "question": "What does a shard checkpoint represent here?",
+      "question": "What does an inference feature pipeline's shard checkpoint represent?",
       "options": [
-        "Oldest pending writer request",
         "Largest event timestamp observed",
+        "Oldest pending writer request",
         "Last durably committed position",
         "Last receipt seen on polling"
       ],

@@ -28,24 +28,24 @@
     },
     {
       "stage": "check",
-      "question": "Why not sum distinct fees?",
+      "question": "Why not sum distinct charges?",
       "options": [
-        "Different hires may share a fee",
-        "Every fee is a distinct partition",
-        "Each fee stores an event version",
-        "Distinct output always doubles sums"
+        "Different inference_runs may share a charge",
+        "Each charge stores an event version",
+        "Distinct output always doubles sums",
+        "Every charge is a distinct partition"
       ],
       "correct": 0,
       "explanation": "A value is not an identity for the row that earned it."
     },
     {
       "stage": "check",
-      "question": "Which technique preserves an unadjusted hire?",
+      "question": "Which technique preserves an inference run without credits?",
       "options": [
         "An inner join to adjustments",
         "A left join from the hire table",
-        "A filter requiring adjustment ID",
-        "An aggregation of adjustments alone"
+        "An aggregation of adjustments alone",
+        "A filter requiring adjustment ID"
       ],
       "correct": 1,
       "explanation": "A left join preserves nonmatching rows from the hire input."

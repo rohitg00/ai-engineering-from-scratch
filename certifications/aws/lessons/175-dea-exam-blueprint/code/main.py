@@ -20,7 +20,7 @@ def decide(slots):
 CASES = (
     ("Full practice form", [65]),
     ("Scored-item illustration", [50]),
-    ("Ten study slots", [10]),
+    ("Ten RAG study slots", [10]),
 )
 
 

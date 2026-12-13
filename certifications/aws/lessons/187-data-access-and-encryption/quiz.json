@@ -28,12 +28,12 @@
     },
     {
       "stage": "check",
-      "question": "Which mechanism scopes lake table or column access?",
+      "question": "Which mechanism scopes model evaluation readers to approved lake columns?",
       "options": [
-        "CloudWatch metric dimensions",
-        "Lake Formation permissions",
         "Kinesis checkpoint tags",
-        "S3 Lifecycle transitions"
+        "Lake Formation permissions",
+        "S3 Lifecycle transitions",
+        "CloudWatch metric dimensions"
       ],
       "correct": 1,
       "explanation": "Supported Lake Formation integrations evaluate governed data access."

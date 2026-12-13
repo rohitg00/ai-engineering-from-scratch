@@ -28,12 +28,12 @@
     },
     {
       "stage": "check",
-      "question": "What blocks a stale upsert after a delete?",
+      "question": "What blocks an old edit from reintroducing a withdrawn RAG document?",
       "options": [
-        "The original worker identifier",
+        "A fresh partition prefix",
         "The latest versioned tombstone",
         "A new retry counter value",
-        "A fresh partition prefix"
+        "The original worker identifier"
       ],
       "correct": 1,
       "explanation": "A tombstone preserves the delete version for comparison."

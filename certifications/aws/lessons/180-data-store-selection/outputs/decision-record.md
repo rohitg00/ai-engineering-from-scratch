@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- AI data access pattern, latency target, write contract and selected store:
 - Constraint that drives the decision:
 - Expected output before execution:
 

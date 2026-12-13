@@ -2,7 +2,7 @@
 
 ## Fixture and assumption
 
-- Synthetic input:
+- Feature-consumer shard position, durable feature write and replay decision:
 - Constraint that drives the decision:
 - Expected output before execution:
 

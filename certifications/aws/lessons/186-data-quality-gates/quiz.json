@@ -16,12 +16,12 @@
     },
     {
       "stage": "check",
-      "question": "What tests expected source coverage?",
+      "question": "What tests coverage of documents expected by the embedding job?",
       "options": [
         "Reconcile delivered parts to the manifest",
-        "Check only clean-row field validity",
+        "Review only the oldest dashboard title",
         "Compare worker image and policy names",
-        "Review only the oldest dashboard title"
+        "Check only clean-row field validity"
       ],
       "correct": 0,
       "explanation": "The manifest gives an expected input boundary."

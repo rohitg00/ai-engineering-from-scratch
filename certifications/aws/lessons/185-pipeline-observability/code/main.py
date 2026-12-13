@@ -18,9 +18,9 @@ def decide(source_age, backlog_age, failures, publish_age):
 
 
 CASES = (
-    ("Quietly stale edition", [5,0,0,47]),
-    ("Consumer backlog", [4,14,0,6]),
-    ("Missing measurement", [5,None,0,9]),
+    ("Stale RAG release", [5,0,0,47]),
+    ("Embedding backlog", [4,14,0,6]),
+    ("Missing index telemetry", [5,None,0,9]),
 )
 
 

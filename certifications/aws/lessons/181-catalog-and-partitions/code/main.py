@@ -9,9 +9,9 @@ def decide(partition_bytes, dates):
 
 
 CASES = (
-    ("One date", [{"mon":120,"tue":90},["tue"]]),
-    ("No date filter", [{"mon":120,"tue":90},None]),
-    ("Unregistered date", [{"mon":120},["wed"]]),
+    ("One inference date", [{"mon":120,"tue":90},["tue"]]),
+    ("All inference dates", [{"mon":120,"tue":90},None]),
+    ("Unregistered log date", [{"mon":120},["wed"]]),
 )
 
 
