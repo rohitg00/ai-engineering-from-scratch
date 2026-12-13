@@ -1,0 +1,43 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import DOMAINS, entry_problems, grade, weakest
+
+
+def entry(domain):
+    return {"domain": domain, "control": "c", "negative_test": "t", "evidence": "e", "owner": "o"}
+
+
+class LessonTests(unittest.TestCase):
+
+    def test_full_bundle(self):
+        result = grade([entry(domain) for domain in DOMAINS])
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["weighted_coverage"], 100)
+
+    def test_missing_domain(self):
+        result = grade([entry("detection")])
+        self.assertIn("data-protection", result["missing_domains"])
+        self.assertEqual(result["weighted_coverage"], 16)
+
+    def test_incomplete_entry_not_counted(self):
+        bad = dict(entry("detection"), negative_test="")
+        result = grade([bad])
+        self.assertEqual(result["weighted_coverage"], 0)
+        self.assertEqual(result["problems"], ["entry 1: missing negative_test"])
+
+    def test_forbidden_key_material(self):
+        self.assertIn("contains forbidden content: AKIA", entry_problems(dict(entry("detection"), evidence="AKIAEXAMPLE")))
+
+    def test_forbidden_exam_content(self):
+        self.assertTrue(entry_problems(dict(entry("detection"), control="copied exam question")))
+
+    def test_weakest_prefers_heavier_domain_on_tie(self):
+        scores = {"incident-response": 0.5, "identity-and-access-management": 0.5, "detection": 0.9}
+        self.assertEqual(weakest(scores), ["identity-and-access-management", "incident-response"])
+
+
+if __name__ == "__main__":
+    unittest.main()

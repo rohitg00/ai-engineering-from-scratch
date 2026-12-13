@@ -1027,14 +1027,16 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
     planned_lessons: set[str] = set()
-    raw_planned = program.get("plannedLessons")
-    if raw_planned is not None:
-        if not isinstance(raw_planned, list) or not all(isinstance(item, str) and item.strip() for item in raw_planned):
-            audit.add("C018", PROGRAM_PATH, "plannedLessons must be an array of non-empty lesson paths when present")
+    for field in ("plannedLessons", "sharedLessons"):
+        paths = program.get(field)
+        if paths is None:
+            continue
+        if not isinstance(paths, list) or not all(isinstance(item, str) and item.strip() for item in paths):
+            audit.add("C018", PROGRAM_PATH, f"{field} must be an array of non-empty lesson paths when present")
         else:
-            for item in raw_planned:
+            for item in paths:
                 if item not in actual_lesson_paths:
-                    audit.add("C018", PROGRAM_PATH, f"plannedLessons path does not exist: {item!r}")
+                    audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
                 else:
                     planned_lessons.add(item)
     if program.get("status") != "planned":
