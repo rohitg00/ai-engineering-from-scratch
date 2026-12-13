@@ -58,8 +58,12 @@ def review_packet(packet, decision):
     elif slo["good"] / slo["eligible"] * 100 < slo["target_percent"]:
         findings.append("Observed availability misses the SLO")
     recovery = packet["recovery"]
-    if selected and recovery["tested_rto_minutes"] != selected["observation"]:
-        findings.append("Tested restore time does not match the selected design's observation")
+    if selected:
+        restoration = selected.get("restoration_minutes")
+        if restoration is None:
+            findings.append("Missing evidence: selected design restoration_minutes")
+        elif recovery["tested_rto_minutes"] != restoration:
+            findings.append("Tested restore time does not match the selected design's observation")
     if recovery["tested_rto_minutes"] > recovery["rto_minutes"]:
         findings.append("Restore time exceeds RTO")
     if recovery["tested_rpo_minutes"] > recovery["rpo_minutes"]:

@@ -66,7 +66,7 @@ python3 certifications/google/lessons/66-cloud-architecture-packet-capstone/code
 python3 certifications/google/lessons/66-cloud-architecture-packet-capstone/code/main.py --budget 3500
 ```
 
-Start with Alder or adapt the packet to Bramble. Add a topology diagram and a one-page decision memo beside your JSON: who can stop deployment, how the workflow continues if its principal dependency fails, which quality signal is measured, and which limitation you would revisit before increasing traffic.
+Start with Alder or adapt the packet to Bramble. Set each candidate's `observation` to the measured decision metric (for Bramble, the policy-withdrawal delay) and record the separate restore drill result in `restoration_minutes`. Add a topology diagram and a one-page decision memo beside your JSON: who can stop deployment, how the workflow continues if its principal dependency fails, which quality signal is measured, and which limitation you would revisit before increasing traffic.
 
 Try a copy of the fixture with a different monthly estimate or a different observed value.
 Describe what caused your change: new requirements, a better measurement, or a different

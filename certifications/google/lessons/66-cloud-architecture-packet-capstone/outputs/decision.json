@@ -6,16 +6,19 @@
     {
       "name": "Backup-only recovery",
       "observation": 110,
+      "restoration_minutes": 110,
       "monthly_usd": 3500
     },
     {
       "name": "Warm regional recovery",
       "observation": 44,
+      "restoration_minutes": 44,
       "monthly_usd": 5700
     },
     {
       "name": "Active-active topology",
       "observation": 20,
+      "restoration_minutes": 20,
       "monthly_usd": 9900
     }
   ],

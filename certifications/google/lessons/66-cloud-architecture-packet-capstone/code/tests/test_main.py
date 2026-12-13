@@ -42,6 +42,31 @@ class DecisionTest(unittest.TestCase):
         self.assertEqual(review_packet(packet, evaluate(self.fixture)),
                          ["Tested restore time does not match the selected design's observation"])
 
+    def test_bramble_withdrawal_delay_is_not_a_restore_time(self):
+        self.fixture.update(
+            metric="Minutes until withdrawn policy stops appearing in drafts",
+            limit=15,
+            monthly_budget_usd=5500,
+            options=[{"name": "Managed retrieval", "observation": 12,
+                      "restoration_minutes": 44, "monthly_usd": 5000}],
+        )
+        packet = self.fixture["architecture_packet"]
+        packet["selected"] = "Managed retrieval"
+        packet["cost"]["baseline_components_usd"] = {"retrieval_and_staff": 5000}
+        decision = evaluate(self.fixture)
+        self.assertEqual(decision["selected"], "Managed retrieval")
+        self.assertEqual(review_packet(packet, decision), [])
+        packet["recovery"]["tested_rto_minutes"] = 12
+        self.assertEqual(review_packet(packet, decision),
+                         ["Tested restore time does not match the selected design's observation"])
+
+    def test_missing_design_restoration_is_reported(self):
+        packet = self.fixture["architecture_packet"]
+        del next(option for option in self.fixture["options"]
+                 if option["name"] == packet["selected"])["restoration_minutes"]
+        self.assertEqual(review_packet(packet, evaluate(self.fixture)),
+                         ["Missing evidence: selected design restoration_minutes"])
+
     def test_missing_sections_are_reported_together(self):
         packet = self.fixture["architecture_packet"]
         for key in ("selected", "recovery", "cost"):
