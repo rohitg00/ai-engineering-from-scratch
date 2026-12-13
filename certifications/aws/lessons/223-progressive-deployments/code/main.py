@@ -4,7 +4,7 @@
 def decide(compatible, candidate_requests, errors, minimum_requests, max_error_fraction):
     if not compatible:
         return "block rollout"
-    if candidate_requests < minimum_requests:
+    if candidate_requests == 0 or candidate_requests < minimum_requests:
         return "observe"
     if errors / candidate_requests >= max_error_fraction:
         return "roll back"

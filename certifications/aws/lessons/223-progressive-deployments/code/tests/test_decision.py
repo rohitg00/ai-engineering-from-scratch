@@ -23,6 +23,9 @@ class DecisionTests(unittest.TestCase):
     def test_no_traffic(self):
         self.assertEqual(decide(*(True, 0, 0, 10, 0.1)), 'observe')
 
+    def test_no_traffic_with_zero_sample_floor(self):
+        self.assertEqual(decide(*(True, 0, 0, 0, 0.1)), 'observe')
+
 
 if __name__ == "__main__":
     unittest.main()
