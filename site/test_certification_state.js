@@ -323,6 +323,24 @@ test('DevOps assessment answer keys are balanced and not periodic', () => {
   }
 });
 
+test('DevOps lessons render the review packet and route links as clickable anchors', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const route = tracks.find(track => track.id === 'google-devops').lessons.filter(lesson => lesson.required);
+  const capstone = route.at(-1).path;
+  const readerHref = lessonPath => 'https://aiengineeringfromscratch.com/lesson?path=' +
+    encodeURIComponent(lessonPath) + '&amp;track=google-devops';
+  for (const [index, lesson] of route.entries()) {
+    const html = parseMd(lessonsByPath[lesson.path].markdown);
+    const packet = lesson.path + '/outputs/review.json';
+    assert.ok(html.includes('href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + packet + '"'), packet);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', packet)), packet);
+    if (index > 0) assert.ok(html.includes('href="' + readerHref(route[index - 1].path) + '"'), lesson.path);
+    if (lesson.path !== capstone) assert.ok(html.includes('href="' + readerHref(capstone) + '"'), lesson.path);
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [100](../../100-govern-devops-environments/docs/en.md), [101](../../101-build-and-secure-delivery/docs/en.md), [102](../../102-release-apps-infrastructure-and-models/docs/en.md), [103](../../103-manage-service-reliability/docs/en.md), [104](../../104-observe-and-troubleshoot-workloads/docs/en.md), [105](../../105-optimize-performance-and-cost/docs/en.md)
+**Prerequisites:** [100](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F100-govern-devops-environments&track=google-devops), [101](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F101-build-and-secure-delivery&track=google-devops), [102](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F102-release-apps-infrastructure-and-models&track=google-devops), [103](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F103-manage-service-reliability&track=google-devops), [104](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F104-observe-and-troubleshoot-workloads&track=google-devops), [105](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F105-optimize-performance-and-cost&track=google-devops)
 **Time:** ~75 minutes
 
 ## Learning Objectives
@@ -46,7 +46,7 @@ Combine evidence from lessons 100 through 105 into your own annotated packet. Fi
 
 ## Shipped Artifact
 
-Copy the [reference review packet](../outputs/review.json) before editing. Pair your copy with a short decision record: evidence observed, decision taken, who owns the next action, and how you would verify the outcome. A simulation result does not replace operational evidence.
+Copy the [reference review packet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/lessons/119-devops-release-capstone/outputs/review.json) before editing. Pair your copy with a short decision record: evidence observed, decision taken, who owns the next action, and how you would verify the outcome. A simulation result does not replace operational evidence.
 
 ## Verify It
 

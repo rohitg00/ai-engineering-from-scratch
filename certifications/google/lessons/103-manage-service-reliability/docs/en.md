@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [102](../../102-release-apps-infrastructure-and-models/docs/en.md)
+**Prerequisites:** [102](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F102-release-apps-infrastructure-and-models&track=google-devops)
 **Time:** ~50 minutes
 
 ## Learning Objectives
@@ -46,7 +46,7 @@ Set bad requests to 99 and then 100 for the supplied 100,000-request window. Exp
 
 ## Shipped Artifact
 
-Copy the [reference review packet](../outputs/review.json) before editing. Pair your copy with a short decision record: evidence observed, decision taken, who owns the next action, and how you would verify the outcome. A simulation result does not replace operational evidence.
+Copy the [reference review packet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/lessons/103-manage-service-reliability/outputs/review.json) before editing. Pair your copy with a short decision record: evidence observed, decision taken, who owns the next action, and how you would verify the outcome. A simulation result does not replace operational evidence.
 
 ## Verify It
 
@@ -62,7 +62,7 @@ The default packet returns `clear` and exits zero. Pass a path to your copy to t
 
 ## Capstone Connection
 
-Carry your packet into the [DevOps release capstone](../../119-devops-release-capstone/docs/en.md). Preserve the evidence and the counterexample from your exercise so the final reviewer can distinguish an untested control from a verified one.
+Carry your packet into the [DevOps release capstone](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F119-devops-release-capstone&track=google-devops). Preserve the evidence and the counterexample from your exercise so the final reviewer can distinguish an untested control from a verified one.
 
 ## Official Sources
 
