@@ -72,7 +72,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [telemetry design](../outputs/decision-record.md) to `learning-artifacts/aws/`.
+Copy the [telemetry design](../outputs/decision-record.md) to `learning-artifacts/aws/228-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Source account, Region and retention

@@ -72,7 +72,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [alarm decision record](../outputs/decision-record.md) to `learning-artifacts/aws/`.
+Copy the [alarm decision record](../outputs/decision-record.md) to `learning-artifacts/aws/229-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Metric name, unit and dimensions

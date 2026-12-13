@@ -72,7 +72,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [incident timeline](../outputs/decision-record.md) to `learning-artifacts/aws/`.
+Copy the [incident timeline](../outputs/decision-record.md) to `learning-artifacts/aws/231-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Signal, timestamp and affected cohort

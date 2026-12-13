@@ -72,7 +72,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [security evidence record](../outputs/decision-record.md) to `learning-artifacts/aws/`.
+Copy the [security evidence record](../outputs/decision-record.md) to `learning-artifacts/aws/232-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Workload role scope and guardrails
