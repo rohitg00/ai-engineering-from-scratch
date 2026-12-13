@@ -614,10 +614,10 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   const securityControls = certifications.assessmentsById['aws-aif-c01-mock-01'].questions
     .find(question => question.id === 'aws-aif-c01-mock-01-015');
   assert.equal(securityControls.type, 'multiple');
-  assert.deepEqual(securityControls.correct.map(index => securityControls.options[index]), [
+  assert.deepEqual(new Set(securityControls.correct.map(index => securityControls.options[index])), new Set([
     'An authorization check on retrieval',
     'A sensitive-information filter',
-  ]);
+  ]));
   const google = programsById.get('google-certifications');
   assert.equal(google.status, undefined);
   assert.equal(google.tutorSkillPath, 'skills/google-certification/SKILL.md');

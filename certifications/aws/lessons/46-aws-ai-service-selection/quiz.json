@@ -1,17 +1,18 @@
 {
   "lesson": "46-aws-ai-service-selection",
   "title": "Choose an AWS AI Service",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which service extracts fields from scanned forms?",
       "options": [
-        "Amazon Translate",
-        "Amazon Polly",
+        "Amazon Transcribe",
         "Amazon Textract",
-        "Amazon Transcribe"
+        "Amazon Polly",
+        "Amazon Translate"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Textract extracts document content and structure; transcription, speech synthesis, and translation handle other needs."
     },
     {
@@ -20,8 +21,8 @@
       "options": [
         "Textract",
         "Unknown",
-        "Blocked",
-        "Bedrock"
+        "Bedrock",
+        "Blocked"
       ],
       "correct": 0,
       "explanation": "The lab rule returns 'Textract' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
@@ -30,12 +31,12 @@
       "stage": "check",
       "question": "Which service offers managed access to multiple foundation models?",
       "options": [
-        "AWS Config",
+        "Amazon Macie",
         "Amazon Rekognition",
-        "Amazon Bedrock",
-        "Amazon Macie"
+        "AWS Config",
+        "Amazon Bedrock"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Bedrock offers model access and tools for building GenAI applications."
     },
     {
@@ -43,23 +44,23 @@
       "question": "What is the service fit in fixture 2: task = transcribe audio?",
       "options": [
         "No result",
-        "Comprehend",
         "Quick",
-        "Transcribe"
+        "Transcribe",
+        "Comprehend"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "The lab rule returns 'Transcribe' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     },
     {
       "stage": "post",
       "question": "Which service offers a managed AI workspace for research and report creation?",
       "options": [
-        "Amazon CloudWatch",
-        "Amazon Quick",
+        "Amazon Rekognition",
         "Amazon SageMaker AI",
-        "Amazon Rekognition"
+        "Amazon CloudWatch",
+        "Amazon Quick"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Quick can use connected sources to produce reports without building a custom ML application."
     },
     {
@@ -67,8 +68,8 @@
       "question": "What fits a team that wants to research connected sources in a managed workspace?",
       "options": [
         "Quick",
-        "Comprehend",
         "No result",
+        "Comprehend",
         "Transcribe"
       ],
       "correct": 0,

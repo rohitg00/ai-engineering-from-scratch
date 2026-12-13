@@ -1,53 +1,54 @@
 {
   "lesson": "43-ml-lifecycle",
   "title": "The ML Lifecycle on AWS",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What follows training before deployment?",
       "options": [
-        "Realtime inference",
-        "Billing review",
         "Evaluation",
-        "Drift monitoring"
+        "Billing review",
+        "Drift monitoring",
+        "Realtime inference"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Held-out evaluation tests whether the trained model satisfies its acceptance criteria before it is deployed."
     },
     {
       "stage": "check",
       "question": "What is the next stage in fixture 1: data ready = False; trained = False; accepted = False; deployed = False; drift = False?",
       "options": [
-        "No result",
-        "prepare data",
+        "evaluate",
         "Not evaluated",
-        "evaluate"
+        "No result",
+        "prepare data"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "The lab rule returns 'prepare data' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     },
     {
       "stage": "check",
       "question": "What does input drift mean?",
       "options": [
-        "The host was encrypted",
+        "Input patterns changed",
         "All predictions are wrong",
-        "The model was retrained",
-        "Input patterns changed"
+        "The host was encrypted",
+        "The model was retrained"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Drift is a change in input patterns. It justifies investigating, not assuming every prediction is wrong."
     },
     {
       "stage": "check",
       "question": "What is the next stage in fixture 2: data ready = True; trained = False; accepted = False; deployed = False; drift = False?",
       "options": [
-        "Unknown",
         "deploy",
+        "train",
         "monitor",
-        "train"
+        "Unknown"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "The lab rule returns 'train' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     },
     {
@@ -55,23 +56,23 @@
       "question": "Which AWS platform supports custom training and deployment?",
       "options": [
         "Amazon Macie",
-        "SageMaker AI",
         "Amazon Polly",
+        "SageMaker AI",
         "AWS Config"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "SageMaker AI supports the custom ML lifecycle, while the other services solve different tasks."
     },
     {
       "stage": "post",
       "question": "What is the next stage in fixture 6: data ready = True; trained = True; accepted = True; deployed = True; drift = True?",
       "options": [
-        "investigate drift",
         "No result",
+        "investigate drift",
         "prepare data",
         "Not evaluated"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "The lab rule returns 'investigate drift' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     }
   ]

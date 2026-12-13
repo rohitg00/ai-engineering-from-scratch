@@ -1,25 +1,26 @@
 {
   "lesson": "44-generative-ai-fundamentals",
   "title": "Tokens, Context, and Foundation Models",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What representation supports vector similarity search?",
       "options": [
-        "Billing records",
         "Embeddings",
+        "Audit events",
         "Ground-truth labels",
-        "Audit events"
+        "Billing records"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Embeddings turn inputs into numerical vectors that can be compared for similarity."
     },
     {
       "stage": "check",
       "question": "What is the remaining tokens in fixture 1: window = 8000; instructions = 500; evidence = 6000; output = 1000?",
       "options": [
-        "-500",
         "-200",
+        "-500",
         "500",
         "400"
       ],
@@ -30,36 +31,36 @@
       "stage": "check",
       "question": "What is a token?",
       "options": [
-        "A unit of model input or output",
         "A permission to access a resource",
         "An average measured inference time",
-        "An AWS service role publication"
+        "An AWS service role publication",
+        "A unit of model input or output"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Tokenizers segment text or other media into model units; the unit need not match a word."
     },
     {
       "stage": "check",
       "question": "What is the remaining tokens in fixture 2: window = 8000; instructions = 500; evidence = 6500; output = 1000?",
       "options": [
-        "0",
         "-500",
+        "500",
         "400",
-        "500"
+        "0"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "The lab rule returns '0' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     },
     {
       "stage": "post",
       "question": "Before sending a long prompt, what should be reserved?",
       "options": [
-        "A larger training split",
         "A second access role",
+        "Room for required output",
         "A new governance owner",
-        "Room for required output"
+        "A larger training split"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "The simple shared budget must leave enough space for the expected output after accounting for inputs."
     },
     {
@@ -67,11 +68,11 @@
       "question": "What is the remaining tokens in fixture 5: window = 2000; instructions = 900; evidence = 800; output = 500?",
       "options": [
         "400",
-        "500",
         "-200",
-        "-500"
+        "-500",
+        "500"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "The lab rule returns '-200' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     }
   ]

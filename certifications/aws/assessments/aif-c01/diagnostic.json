@@ -5,6 +5,7 @@
   "kind": "diagnostic",
   "title": "AI Practitioner Diagnostic",
   "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "id": "aws-aif-c01-diagnostic-001",
@@ -13,17 +14,17 @@
       "type": "single",
       "prompt": "A generator outputs a plausible service policy but its citation does not support it. Which metric should record the error?",
       "options": [
-        "Grounding fidelity",
         "Median inference latency",
-        "Training job duration",
-        "Token utilization"
+        "Token utilization",
+        "Grounding fidelity",
+        "Training job duration"
       ],
       "explanation": "Grounding fidelity checks whether the answer is supported by authorized evidence. A useful-looking citation is not sufficient if the cited source does not entail the claim.",
       "references": [
         "certifications/aws/lessons/50-foundation-model-evaluation"
       ],
       "correct": [
-        0
+        2
       ]
     },
     {
@@ -33,17 +34,17 @@
       "type": "single",
       "prompt": "A team wants to convert existing support articles into spoken audio. Which AWS service fits?",
       "options": [
+        "Amazon Textract",
         "Amazon Translate",
         "Amazon Polly",
-        "Amazon Transcribe",
-        "Amazon Textract"
+        "Amazon Transcribe"
       ],
       "explanation": "Polly synthesizes speech from text. Textract extracts document data, Transcribe converts speech to text, and Translate handles translation rather than speech synthesis.",
       "references": [
         "certifications/aws/lessons/46-aws-ai-service-selection"
       ],
       "correct": [
-        1
+        2
       ]
     },
     {
@@ -53,17 +54,17 @@
       "type": "single",
       "prompt": "A successful pilot has too few observations from one region to estimate its error rate reliably. What should the team do?",
       "options": [
+        "Use only the overall score",
         "Ignore that region's examples",
-        "Expand that group's evaluation",
         "Call uncertainty proof of fairness",
-        "Use only the overall score"
+        "Expand that group's evaluation"
       ],
       "explanation": "Adding representative observations can improve the group's error estimate. Inadequate evidence is not proof of equal performance, and a pooled score can conceal subgroup issues.",
       "references": [
         "certifications/aws/lessons/51-responsible-ai-and-explainability"
       ],
       "correct": [
-        1
+        3
       ]
     },
     {
@@ -73,17 +74,17 @@
       "type": "single",
       "prompt": "A catalog team wants to detect groups of similar items without predefined categories. What fits?",
       "options": [
-        "Clustering",
         "Regression",
+        "Rule arithmetic",
         "Classification",
-        "Rule arithmetic"
+        "Clustering"
       ],
       "explanation": "Clustering discovers structure without labeled target classes. Regression predicts a number, classification assigns a known category, and arithmetic does not learn group structure.",
       "references": [
         "certifications/aws/lessons/41-ai-ml-use-cases"
       ],
       "correct": [
-        0
+        3
       ]
     },
     {
@@ -93,17 +94,17 @@
       "type": "single",
       "prompt": "All quality cases pass, but a test shows users can view data outside their assigned scope. What is appropriate?",
       "options": [
-        "Average access with model quality",
+        "Stop and fix the boundary",
         "Approve a limited release anyway",
         "Ask users to ignore private content",
-        "Stop and fix the boundary"
+        "Average access with model quality"
       ],
       "explanation": "The access violation is a release blocker independent of quality. Users should never receive unauthorized data simply because an average task metric exceeds its threshold.",
       "references": [
         "certifications/aws/lessons/54-ai-practitioner-capstone"
       ],
       "correct": [
-        3
+        0
       ]
     },
     {
@@ -113,17 +114,17 @@
       "type": "single",
       "prompt": "New labels arrive a week after predictions. How can the team measure production quality?",
       "options": [
-        "Use training loss as live quality",
-        "Compare prediction serialization",
         "Join outcomes to prior predictions",
-        "Treat latency as accuracy"
+        "Treat latency as accuracy",
+        "Use training loss as live quality",
+        "Compare prediction serialization"
       ],
       "explanation": "Joining the delayed labels to the correct prediction IDs makes it possible to measure production correctness. Traffic latency and historical training loss do not establish that quality.",
       "references": [
         "certifications/aws/lessons/43-ml-lifecycle"
       ],
       "correct": [
-        2
+        0
       ]
     },
     {
@@ -133,17 +134,17 @@
       "type": "single",
       "prompt": "A model app must limit what its service role reads. What is the right control?",
       "options": [
-        "A stronger system prompt",
         "IAM resource permissions",
-        "A lower sampling temperature",
-        "A report of token usage"
+        "A stronger system prompt",
+        "A report of token usage",
+        "A lower sampling temperature"
       ],
       "explanation": "IAM defines which resource operations the service role is allowed to perform. Prompt text, sampling parameters, and usage reporting do not create an authorization boundary.",
       "references": [
         "certifications/aws/lessons/52-ai-security-and-data-protection"
       ],
       "correct": [
-        1
+        0
       ]
     },
     {
@@ -153,17 +154,17 @@
       "type": "single",
       "prompt": "A team calls everything that produces a score generative AI. Which distinction corrects the label?",
       "options": [
-        "Prediction need not generate content",
+        "Scoring always requires fine-tuning",
         "Generative AI cannot predict values",
         "All scored outputs use prompts",
-        "Scoring always requires fine-tuning"
+        "Prediction need not generate content"
       ],
       "explanation": "A predictor can estimate a numeric target or assign a class without generating new content. The output and the method, not the presence of a score, determine the category.",
       "references": [
         "certifications/aws/lessons/40-exam-orientation"
       ],
       "correct": [
-        0
+        3
       ]
     },
     {
@@ -173,17 +174,17 @@
       "type": "single",
       "prompt": "A system turns product descriptions into vectors for comparison but does not write new text. What operation does it use?",
       "options": [
-        "Fine-tuning",
-        "Text generation",
+        "Context truncation",
         "Embedding",
-        "Context truncation"
+        "Text generation",
+        "Fine-tuning"
       ],
       "explanation": "Embeddings represent information as vectors that can be compared for similarity. The operation need not produce prose, update model weights, or discard context.",
       "references": [
         "certifications/aws/lessons/44-generative-ai-fundamentals"
       ],
       "correct": [
-        2
+        1
       ]
     },
     {
@@ -193,17 +194,17 @@
       "type": "single",
       "prompt": "A team needs a persistent behavior change and has approved input-response pairs. What could it compare with its prompt baseline?",
       "options": [
+        "Supervised fine-tuning",
         "A different budget alarm",
-        "Vector search only",
         "Managed data encryption",
-        "Supervised fine-tuning"
+        "Vector search only"
       ],
       "explanation": "Supervised fine-tuning can adapt behavior using demonstration pairs. A held-out evaluation can test whether that change is worthwhile relative to the simpler prompt-based approach.",
       "references": [
         "certifications/aws/lessons/49-foundation-model-adaptation"
       ],
       "correct": [
-        3
+        0
       ]
     },
     {
@@ -213,10 +214,10 @@
       "type": "multiple",
       "prompt": "A prompt requests one routing label, but the model occasionally returns commentary. What controls matter? Select two.",
       "options": [
-        "Test explicit label examples",
         "Validate against allowed labels",
-        "Publish every generated label",
-        "Expand the IAM role"
+        "Expand the IAM role",
+        "Test explicit label examples",
+        "Publish every generated label"
       ],
       "explanation": "Examples communicate expected behavior, and validation enforces the allowed label set. Publishing unchecked results or increasing AWS permissions makes no guarantee about output format.",
       "references": [
@@ -224,7 +225,7 @@
       ],
       "correct": [
         0,
-        1
+        2
       ]
     },
     {
@@ -234,17 +235,17 @@
       "type": "single",
       "prompt": "A maintenance assistant must answer with sources that change each shift. What design fits?",
       "options": [
-        "Retrieve approved shift notes",
-        "Fine-tune after each request",
+        "Hide references from readers",
         "Rely on a static model snapshot",
-        "Hide references from readers"
+        "Retrieve approved shift notes",
+        "Fine-tune after each request"
       ],
       "explanation": "Supplying current approved notes at runtime supports freshness without modifying weights. Including references also gives workers a path to check the generated answer against its source.",
       "references": [
         "certifications/aws/lessons/47-foundation-model-design-and-rag"
       ],
       "correct": [
-        0
+        2
       ]
     },
     {
@@ -254,10 +255,10 @@
       "type": "single",
       "prompt": "An auditor asks for the owner and next review of a control. Which artifact best answers?",
       "options": [
-        "An example model response",
+        "A generic AWS invoice",
         "A current control register",
         "A list of endpoint errors",
-        "A generic AWS invoice"
+        "An example model response"
       ],
       "explanation": "The register records accountability, review dates, and references to evidence. Runtime errors and invoices may support other questions but cannot replace a current control record.",
       "references": [
@@ -274,17 +275,17 @@
       "type": "single",
       "prompt": "An evaluator reserves every image of a particular bicycle frame for testing. Which risk does this reduce?",
       "options": [
-        "Stale deployment approvals",
-        "Insufficient output token room",
         "Excess inference capacity",
-        "Leakage across entity splits"
+        "Leakage across entity splits",
+        "Insufficient output token room",
+        "Stale deployment approvals"
       ],
       "explanation": "Multiple images of one frame may share details the model can memorize. Keeping each frame in a single split makes results better reflect generalization to new frames.",
       "references": [
         "certifications/aws/lessons/42-ml-data-and-learning"
       ],
       "correct": [
-        3
+        1
       ]
     },
     {
@@ -294,17 +295,17 @@
       "type": "single",
       "prompt": "An internal assistant drafts memos rapidly, but review costs more time than drafting manually. What is the productivity conclusion?",
       "options": [
-        "Count drafting only",
+        "Measure only output length",
         "Automate every approval",
-        "Recheck end-to-end benefit",
-        "Measure only output length"
+        "Count drafting only",
+        "Recheck end-to-end benefit"
       ],
       "explanation": "The workflow has no demonstrated time benefit once mandatory review is counted. The team should adjust its use case or controls before claiming productivity gains.",
       "references": [
         "certifications/aws/lessons/45-genai-value-and-limits"
       ],
       "correct": [
-        2
+        3
       ]
     }
   ]

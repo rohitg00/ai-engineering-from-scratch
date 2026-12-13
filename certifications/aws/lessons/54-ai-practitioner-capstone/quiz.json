@@ -1,6 +1,7 @@
 {
   "lesson": "54-ai-practitioner-capstone",
   "title": "AI Practitioner Pilot Review",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -8,19 +9,19 @@
       "options": [
         "A rollback owner was named",
         "The objective was satisfied",
-        "Unauthorized data was returned",
-        "Every critical case passed"
+        "Every critical case passed",
+        "Unauthorized data was returned"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "An authorized owner cannot waive the exercise's security blocker through sign-off alone."
     },
     {
       "stage": "check",
       "question": "What is the pilot decision in fixture 1: authorized = True; critical misses = 0; objective met = True; owner signed = True?",
       "options": [
-        "Not evaluated",
-        "ship pilot",
         "Unknown",
+        "ship pilot",
+        "Not evaluated",
         "No result"
       ],
       "correct": 1,
@@ -31,47 +32,47 @@
       "question": "What should reviewers do about missing evidence?",
       "options": [
         "Record missing as approved",
-        "Ignore the evidence owner",
+        "Keep the pilot in review",
         "Declare a verified release",
-        "Keep the pilot in review"
+        "Ignore the evidence owner"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "A missing item needs evidence and review, not automatic acceptance or a fabricated approval."
     },
     {
       "stage": "check",
       "question": "What is the pilot decision in fixture 2: authorized = False; critical misses = 0; objective met = True; owner signed = True?",
       "options": [
-        "review",
-        "Unknown",
         "stop",
+        "Unknown",
+        "review",
         "Blocked"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "The lab rule returns 'stop' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     },
     {
       "stage": "post",
       "question": "Which packet item makes a release reversible?",
       "options": [
-        "A named rollback owner",
         "A high average demo score",
         "An example prompt title",
-        "A list of model names"
+        "A list of model names",
+        "A named rollback owner"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "A named owner with rollback authority can intervene when live evidence invalidates the release decision."
     },
     {
       "stage": "post",
       "question": "What is the pilot decision in fixture 5: authorized = True; critical misses = 0; objective met = True; owner signed = False?",
       "options": [
-        "review",
+        "Blocked",
         "stop",
-        "Unknown",
-        "Blocked"
+        "review",
+        "Unknown"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "The lab rule returns 'review' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     }
   ]

@@ -1,17 +1,18 @@
 {
   "lesson": "53-ai-governance-and-compliance",
   "title": "Governance, Compliance, and Audit Evidence",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What records eligible AWS API activity?",
       "options": [
-        "Textract",
-        "CloudTrail",
         "Amazon Polly",
-        "CloudFront"
+        "CloudFront",
+        "Textract",
+        "CloudTrail"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "CloudTrail can capture supported API activity and identity details, depending on configuration."
     },
     {
@@ -19,9 +20,9 @@
       "question": "A review expires tomorrow, and policy includes its expiration day. How is it classified today?",
       "options": [
         "Current",
-        "Expired",
         "Missing",
-        "Unknown"
+        "Unknown",
+        "Expired"
       ],
       "correct": 0,
       "explanation": "The review is still current because the expiration date has not passed."
@@ -30,24 +31,24 @@
       "stage": "check",
       "question": "What is an expired approval suitable for?",
       "options": [
+        "Historical evidence",
         "An automatic new approval",
-        "Current authorization",
         "An exemption for every release",
-        "Historical evidence"
+        "Current authorization"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "An expired approval can document past decisions, but current release evidence must meet the current gate."
     },
     {
       "stage": "check",
       "question": "What is the missing or expired in fixture 2: required = ['review']; records = {'review': 19}; today = 20?",
       "options": [
-        "['a', 'b']",
-        "['review']",
         "No result",
-        "['approval']"
+        "['approval']",
+        "['review']",
+        "['a', 'b']"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "The lab rule returns \"['review']\" for these inputs. Compare this fixture with the other rows to see which input changes the decision."
     },
     {
@@ -55,23 +56,23 @@
       "question": "Which AWS service provides access to AWS compliance reports?",
       "options": [
         "AWS Config",
+        "AWS Artifact",
         "AWS Budgets",
-        "AWS PrivateLink",
-        "AWS Artifact"
+        "AWS PrivateLink"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Artifact provides on-demand access to eligible AWS compliance reports, which do not replace customer control evidence."
     },
     {
       "stage": "post",
       "question": "Does an expired optional record make a required record missing?",
       "options": [
-        "Yes, for every control",
         "Yes, if retained",
-        "No, it is not required",
-        "No, it makes it current"
+        "Yes, for every control",
+        "No, it makes it current",
+        "No, it is not required"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Only records required by the gate can be marked missing or expired by the fixture. Optional evidence does not change those requirements."
     }
   ]
