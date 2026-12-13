@@ -50,7 +50,7 @@ def validate(plan):
     durations = [w.get("expected_seconds", 0) for w in plan.get("workloads", []) if w.get("pattern") != "batch"]
     durations = [d for d in durations if not isinstance(d, bool) and isinstance(d, (int, float))]
     client = plan.get("client_timeout_seconds", 0)
-    if isinstance(client, bool) or not isinstance(client, (int, float)) or not 0 < client < float("inf") or client < max(durations, default=0):
+    if durations and (isinstance(client, bool) or not isinstance(client, (int, float)) or not 0 < client < float("inf") or client < max(durations)):
         issues.append("client timeout is shorter than the longest expected generation")
     if not plan.get("per_tenant_quota"):
         issues.append("set per-tenant quotas at the API front door")

@@ -80,5 +80,10 @@ class LessonTests(unittest.TestCase):
         self.plan["client_timeout_seconds"] = float("inf")
         self.assertEqual(len(validate(self.plan)), 1)
 
+    def test_batch_only_plan_needs_no_client_timeout(self):
+        self.plan["workloads"] = [w for w in self.plan["workloads"] if w["pattern"] == "batch"]
+        del self.plan["client_timeout_seconds"]
+        self.assertEqual(validate(self.plan), [])
+
 if __name__ == "__main__":
     unittest.main()
