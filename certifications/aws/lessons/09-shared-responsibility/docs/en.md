@@ -58,7 +58,7 @@ Keep your experiments local. Before running your own scenario, put the input and
 
 ## Shipped Artifact
 
-Copy the [responsibility-matrix template](../outputs/responsibility-matrix.md) to `learning-artifacts/aws/` and fill it out using a new synthetic scenario.
+Copy the [responsibility-matrix template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/09-shared-responsibility/outputs/responsibility-matrix.md) to `learning-artifacts/aws/` and fill it out using a new synthetic scenario.
 
 - Workload and service boundary
 - Customer control, named owner, and observed evidence

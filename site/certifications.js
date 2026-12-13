@@ -394,7 +394,7 @@
       var cards = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
         return renderTrackCard(track, cardIndex++);
       }).join('');
-      var foundations = Array.isArray(program.plannedLessons)
+      var foundations = (program.status === 'planned' || program.showSharedFoundations === true) && Array.isArray(program.plannedLessons)
         ? program.plannedLessons.map(findKnownLesson).filter(function (lesson) {
           return lesson && lesson.programId === program.id;
         }).map(function (lesson) {

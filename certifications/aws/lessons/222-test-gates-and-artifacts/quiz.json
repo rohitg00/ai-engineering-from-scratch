@@ -1,7 +1,7 @@
 {
   "lesson": "222-test-gates-and-artifacts",
   "title": "Test Gates and Immutable Artifacts",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -9,22 +9,22 @@
       "options": [
         "A full load test",
         "A live smoke test",
-        "A disaster drill",
-        "A fast unit test"
+        "A fast unit test",
+        "A disaster drill"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Fast unit checks provide early feedback before slower environment-dependent tests."
     },
     {
       "stage": "check",
       "question": "Which identifier directly pins the content of an image?",
       "options": [
-        "Its content digest",
         "Its registry alias",
         "Its build hostname",
+        "Its content digest",
         "Its release label"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "A digest identifies bytes independently of deployment labels or executor names."
     },
     {
@@ -33,10 +33,10 @@
       "options": [
         "Every future request will be correct",
         "No later model revision can regress",
-        "The tested fixture met its threshold",
-        "All environments passed load testing"
+        "All environments passed load testing",
+        "The tested fixture met its threshold"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "An evaluation establishes evidence for the measured fixture and conditions, not unlimited behavior."
     },
     {
@@ -55,12 +55,12 @@
       "stage": "post",
       "question": "A rollback digest must be available for 30 days, but lifecycle expiry is 14 days. What should change?",
       "options": [
-        "Rebuild any missing image on rollback",
         "Preserve rollback images for 30 days",
+        "Rebuild any missing image on rollback",
         "Store the newest tag for another week",
         "Reduce reporting retention to 14 days"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Retention must cover rollback artifacts for the agreed window, not merely their labels."
     },
     {
@@ -68,11 +68,11 @@
       "question": "A passing report names a different digest. What should the gate decide?",
       "options": [
         "Wait: one extra report retention day",
+        "Block: evidence is for another artifact",
         "Advance: any passing test is sufficient",
-        "Advance: tags can be compared later",
-        "Block: evidence is for another artifact"
+        "Advance: tags can be compared later"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "The candidate cannot inherit validation evidence from content it does not match."
     }
   ]

@@ -3311,7 +3311,7 @@
   <script src="code-copy.js?v=20261103a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
   <script src="lesson-figures.js?v=3acd4ab62b2f"></script>
-  <script src="figure-manifest.js?v=964f66ae5a23"></script>
+  <script src="figure-manifest.js?v=c3b96110f163"></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -3799,6 +3799,7 @@
         certificationFoundation = !certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certs.programs)
           ? certs.programs.find(function (program) {
             return program.id === certificationLesson.programId &&
+              (program.status === 'planned' || program.showSharedFoundations === true) &&
               Array.isArray(program.plannedLessons) && program.plannedLessons.includes(lessonPath);
           }) || null : null;
         if (!certificationTrack && !certificationOriginTrack && !certificationFoundation && certificationLesson && Array.isArray(certificationLesson.trackIds)) {

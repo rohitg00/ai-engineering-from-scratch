@@ -1,7 +1,7 @@
 {
   "lesson": "220-dop-orientation-and-glossary",
   "title": "DOP-C02 Orientation and Service Glossary",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -9,22 +9,22 @@
       "options": [
         "DOP-C01",
         "SOA-C03",
-        "SAP-C03",
-        "DOP-C02"
+        "DOP-C02",
+        "SAP-C03"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Use the exact DOP-C02 exam code to match the official guide to the booking."
     },
     {
       "stage": "check",
       "question": "What does an 80% mock result report?",
       "options": [
-        "Raw practice performance",
         "An AWS scaled result",
         "A guaranteed exam pass",
+        "Raw practice performance",
         "An official AWS percentile"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "The mock reports practice results only and does not calculate an AWS scaled score."
     },
     {
@@ -32,11 +32,11 @@
       "question": "What determines a pacing budget of 2 minutes 24 seconds per item?",
       "options": [
         "75 minutes over 65 items",
-        "150 minutes over 65 items",
         "180 minutes over 75 items",
+        "150 minutes over 65 items",
         "180 minutes over 100 items"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Divide the full 180-minute time limit by all 75 items, including the unidentified unscored items."
     },
     {
@@ -45,22 +45,22 @@
       "options": [
         "EKS",
         "ECS",
-        "ECR",
-        "EC2"
+        "EC2",
+        "ECR"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "ECR stores images; ECS and EKS run container workloads and EC2 provides compute."
     },
     {
       "stage": "post",
       "question": "What should you do if the credential title matches but the guide code does not?",
       "options": [
-        "Ignore codes with similar titles",
         "Switch to the booked edition",
+        "Ignore codes with similar titles",
         "Use the higher-numbered guide",
         "Compare exam fees instead"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Booking and study scope match on the exam code, not only the certification title."
     },
     {
@@ -68,11 +68,11 @@
       "question": "What is the appropriate source for current language availability?",
       "options": [
         "A course practice score",
+        "The official credential listing",
         "A general service glossary",
-        "An archived release dashboard",
-        "The official credential listing"
+        "An archived release dashboard"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Booking details and available languages should be checked with the current official credential listing."
     }
   ]

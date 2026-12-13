@@ -1,0 +1,22 @@
+{
+  "metric": "Recovery time (min)",
+  "limit": 45,
+  "monthly_budget_usd": 6500,
+  "options": [
+    {
+      "name": "Restore from backup",
+      "observation": 90,
+      "monthly_usd": 3200
+    },
+    {
+      "name": "Warm standby",
+      "observation": 35,
+      "monthly_usd": 4800
+    },
+    {
+      "name": "Active-active",
+      "observation": 10,
+      "monthly_usd": 9300
+    }
+  ]
+}

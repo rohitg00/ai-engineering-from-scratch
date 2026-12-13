@@ -1,7 +1,7 @@
 {
   "lesson": "233-devops-release-capstone",
   "title": "Capstone: Release and Recover an Inference Service",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -9,22 +9,22 @@
       "options": [
         "Region alias and team distribution list",
         "Release branch and dashboard colors",
-        "Alarm description and job start time",
-        "Image digest and model revision"
+        "Image digest and model revision",
+        "Alarm description and job start time"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Pin image content and deployed model so the implementation and inference behavior can be traced."
     },
     {
       "stage": "check",
       "question": "What counts as restore evidence for the release packet?",
       "options": [
-        "A screenshot of the policy editor alone",
         "Verified service recovery within objectives",
+        "A screenshot of the policy editor alone",
         "An unused backup name in a comment",
         "A replication job scheduled for later"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "A restore drill has to prove usable service and measure recovery objectives."
     },
     {
@@ -43,36 +43,36 @@
       "stage": "check",
       "question": "What must happen when the canary breaches and state is no longer reversible?",
       "options": [
-        "Contain impact and escalate safely",
         "Promote to increase candidate data volume",
+        "Contain impact and escalate safely",
         "Revert traffic and ignore data compatibility",
         "Retire recovery evidence as no longer needed"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "A rollback that cannot operate against current state may compound failure; contain rather than forcing it."
     },
     {
       "stage": "post",
       "question": "A compatible rollback completes. What should you verify next?",
       "options": [
+        "The previously failing user path recovers",
         "More Regions now have the package",
         "The rollback started with an empty log",
-        "The previously failing user path recovers",
         "The old documentation title gets shorter"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Verify that the original symptom receded instead of treating a successful action as recovered user impact."
     },
     {
       "stage": "post",
       "question": "Why hold a healthy canary when the infrastructure review is missing?",
       "options": [
-        "Rollout health cannot replace change review",
         "Every healthy result means data is missing",
         "Infrastructure evidence is only needed after failure",
-        "Canaries never provide usable evidence"
+        "Canaries never provide usable evidence",
+        "Rollout health cannot replace change review"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Different controls address separate risks; passing user signals do not establish an approved infrastructure change."
     }
   ]

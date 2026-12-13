@@ -1,7 +1,7 @@
 {
   "lesson": "224-infrastructure-lifecycle",
   "title": "Infrastructure as Code and Drift",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -21,10 +21,10 @@
       "options": [
         "A CloudTrail identity lookup",
         "A CloudWatch alarm history",
-        "A CloudFormation change set",
-        "A Secrets Manager rotation"
+        "A Secrets Manager rotation",
+        "A CloudFormation change set"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "The change set previews resource changes, including potential replacement."
     },
     {
@@ -44,11 +44,11 @@
       "question": "What does a non-drifted result establish?",
       "options": [
         "No future updates can replace resources",
-        "Checked settings match expectations",
         "Nested resources were inspected",
+        "Checked settings match expectations",
         "Every application dependency is healthy"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Drift status is scoped to what was checked and does not certify unsupported settings or application health."
     },
     {
@@ -56,11 +56,11 @@
       "question": "When should a parent stack use nested stacks?",
       "options": [
         "To create new accounts by OU policy",
+        "To compose reusable stack components",
         "To publish audit API events in a trail",
-        "To route errors to different Regions",
-        "To compose reusable stack components"
+        "To route errors to different Regions"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Nested stacks let a parent compose components managed as part of the parent lifecycle."
     },
     {
@@ -68,11 +68,11 @@
       "question": "Which case needs a recovery plan before approval?",
       "options": [
         "Renaming a nonfunctional test label",
-        "Replacing a data-bearing resource",
         "Reading a generated template locally",
-        "Rewording a stack description only"
+        "Rewording a stack description only",
+        "Replacing a data-bearing resource"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "A stateful replacement can destroy or disconnect data, so preservation and recovery need explicit review."
     }
   ]

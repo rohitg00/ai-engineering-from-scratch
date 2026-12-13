@@ -56,7 +56,7 @@ Keep your experiments local. In addition to the examples, design a negative case
 
 ## Shipped Artifact
 
-Copy the [permission-review template](../outputs/permission-review.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
+Copy the [permission-review template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/03-iam-and-temporary-credentials/outputs/permission-review.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
 
 - Synthetic principal and temporary credential lifetime
 - One permitted action and resource pair

@@ -1,7 +1,7 @@
 {
   "lesson": "225-multi-account-and-fleet-automation",
   "title": "Multi-Account and Fleet Automation",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -21,10 +21,10 @@
       "options": [
         "Create role identity permissions",
         "Replace permission set assignments",
-        "Deploy a rotation Lambda function",
-        "Bound maximum available permissions"
+        "Bound maximum available permissions",
+        "Deploy a rotation Lambda function"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "SCPs set a ceiling in member accounts, rather than granting new permissions."
     },
     {
@@ -33,34 +33,34 @@
       "options": [
         "Config rules only",
         "Metric filters",
-        "StackSets",
-        "Nested stacks only"
+        "Nested stacks only",
+        "StackSets"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "StackSets independently target AWS accounts and Regions for a common template."
     },
     {
       "stage": "check",
       "question": "What applies desired managed-node configuration on a schedule?",
       "options": [
-        "A State Manager association",
         "A one-time Run Command",
         "A single human SSH session",
-        "An image lifecycle policy"
+        "An image lifecycle policy",
+        "A State Manager association"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "A recurring State Manager association is better suited than one-time actions."
     },
     {
       "stage": "post",
       "question": "Why cap concurrency in a fleet update?",
       "options": [
+        "Limit simultaneous changes",
         "Remove all audit evidence",
         "Combine the OUs automatically",
-        "Limit simultaneous changes",
         "Increase permissions gradually"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A concurrency limit constrains how many targets can change simultaneously."
     },
     {
@@ -68,11 +68,11 @@
       "question": "The pilot selected three nodes and has no errors, but only two results. What is safest?",
       "options": [
         "Declare the third node successful",
-        "Wait for the remaining evidence",
         "Start the entire fleet update",
+        "Wait for the remaining evidence",
         "Raise the allowed pilot error count"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Missing evidence means the pilot has not demonstrated that all targeted nodes succeeded."
     }
   ]

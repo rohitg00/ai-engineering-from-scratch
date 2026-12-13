@@ -1,3 +1,8 @@
+# Offline tests for the AWS shared core scenario.
+# Lesson: certifications/aws/lessons/01-aws-service-glossary/docs/en.md
+# Reference: https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

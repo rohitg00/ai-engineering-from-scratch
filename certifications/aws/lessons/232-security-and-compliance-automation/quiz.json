@@ -1,7 +1,7 @@
 {
   "lesson": "232-security-and-compliance-automation",
   "title": "Security and Compliance Automation",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -43,24 +43,24 @@
       "stage": "check",
       "question": "What checks supported configuration state against rules?",
       "options": [
-        "Amazon EventBridge",
         "AWS Config",
+        "Amazon EventBridge",
         "Amazon Inspector",
         "AWS CloudTrail"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "AWS Config evaluates supported resource configurations, while CloudTrail tracks captured API activity."
     },
     {
       "stage": "post",
       "question": "How should an independent audit trail be administered?",
       "options": [
-        "By roles separate from deploy permissions",
         "By identity names inferred from logs",
         "By every production build role equally",
-        "By any worker that can fetch an image"
+        "By any worker that can fetch an image",
+        "By roles separate from deploy permissions"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Separation of duties protects audit evidence from principals that routinely mutate workloads."
     },
     {

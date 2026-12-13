@@ -1164,7 +1164,7 @@ function renderCertificationDiscovery(certifications, certificationManifest) {
     const sources = program.accessNotice && sourceLinks
       ? `          <aside class="cert-access-notice" aria-label="${htmlEscape((program.shortName || program.name || 'Certification') + ' official exam access')}"><div><strong>${htmlEscape(program.accessNoticeTitle || 'Official exam access')}</strong><p>${htmlEscape(program.accessNotice)}</p></div><div class="cert-source-links" aria-label="Official certification sources">${sourceLinks}</div></aside>\n`
       : '';
-    const foundations = Array.isArray(program.plannedLessons)
+    const foundations = (program.status === 'planned' || program.showSharedFoundations === true) && Array.isArray(program.plannedLessons)
       ? program.plannedLessons.map(lessonPath => (certifications.lessonsByPath || {})[lessonPath])
         .filter(lesson => lesson && lesson.programId === program.id)
         .map(lesson => `<li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.name)}</a></li>`).join('')

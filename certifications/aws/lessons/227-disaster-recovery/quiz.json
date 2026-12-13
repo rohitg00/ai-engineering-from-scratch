@@ -1,18 +1,18 @@
 {
   "lesson": "227-disaster-recovery",
   "title": "Disaster Recovery and Restore Drills",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What does RPO bound?",
       "options": [
         "Maximum interruption before recovery",
-        "Allowed duration of log retention",
         "Acceptable amount of data-loss time",
+        "Allowed duration of log retention",
         "Time needed to rotate a credential"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "RPO describes allowable data loss as time, while RTO describes service interruption."
     },
     {
@@ -43,24 +43,24 @@
       "stage": "check",
       "question": "What should be validated before failback?",
       "options": [
+        "New writes are reconciled safely",
         "The source branch has been renamed",
         "The old DNS name is shorter",
-        "The alarm has fewer dimensions",
-        "New writes are reconciled safely"
+        "The alarm has fewer dimensions"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Failback can lose new writes unless the original location is reconciled and tested."
     },
     {
       "stage": "post",
       "question": "Which case meets a 25-minute RTO and 3-minute RPO after verification?",
       "options": [
-        "24 minutes down and 2 minutes lost",
         "26 minutes down and 3 minutes lost",
         "24 minutes down and 4 minutes lost",
+        "24 minutes down and 2 minutes lost",
         "26 minutes down and 4 minutes lost"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Both the outage duration and observed age of restored data must fit within their objectives."
     },
     {
@@ -69,10 +69,10 @@
       "options": [
         "Full-capacity secondary site",
         "Multi-site active/active",
-        "Backup and restore",
-        "Reduced warm standby"
+        "Reduced warm standby",
+        "Backup and restore"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Backup and restore generally provisions more of the recovery environment after a failure."
     }
   ]
