@@ -41,7 +41,11 @@ https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/<pat
      `google-paa-mock-02` from `certifications/google/assessments/google-paa/`.
    - Route missed objectives back to their referenced lessons and record scores in
      `GOOGLE-CERTIFICATION.md`.
-4. Use local, credential-free study material by default. Do not provision
+4. When the host can run `node` 20 or later and open a local browser, offer
+   `lesson-screen` once per session to show the lesson figures and code traces.
+   Clicks on the lesson screen never count as quiz answers; always grade
+   `quiz.json` and assessments in the terminal.
+5. Use local, credential-free study material by default. Do not provision
    resources, request credentials, or start a paid lab. Remind learners to check
    cost and teardown instructions before opting in to a live lab.
 
