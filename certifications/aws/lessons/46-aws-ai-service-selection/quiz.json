@@ -1,0 +1,79 @@
+{
+  "lesson": "46-aws-ai-service-selection",
+  "title": "Choose an AWS AI Service",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service extracts fields from scanned forms?",
+      "options": [
+        "Amazon Transcribe",
+        "Amazon Textract",
+        "Amazon Polly",
+        "Amazon Translate"
+      ],
+      "correct": 1,
+      "explanation": "Textract extracts document content and structure; transcription, speech synthesis, and translation handle other needs."
+    },
+    {
+      "stage": "check",
+      "question": "What is the service fit in fixture 1: task = extract document fields?",
+      "options": [
+        "Textract",
+        "Unknown",
+        "Bedrock",
+        "Blocked"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns 'Textract' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "Which service offers managed access to multiple foundation models?",
+      "options": [
+        "Amazon Macie",
+        "Amazon Rekognition",
+        "AWS Config",
+        "Amazon Bedrock"
+      ],
+      "correct": 3,
+      "explanation": "Bedrock offers model access and tools for building GenAI applications."
+    },
+    {
+      "stage": "check",
+      "question": "What is the service fit in fixture 2: task = transcribe audio?",
+      "options": [
+        "No result",
+        "Quick",
+        "Transcribe",
+        "Comprehend"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns 'Transcribe' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "Which service offers a managed AI workspace for research and report creation?",
+      "options": [
+        "Amazon Rekognition",
+        "Amazon SageMaker AI",
+        "Amazon CloudWatch",
+        "Amazon Quick"
+      ],
+      "correct": 3,
+      "explanation": "Quick can use connected sources to produce reports without building a custom ML application."
+    },
+    {
+      "stage": "post",
+      "question": "What fits a team that wants to research connected sources in a managed workspace?",
+      "options": [
+        "Quick",
+        "No result",
+        "Comprehend",
+        "Transcribe"
+      ],
+      "correct": 0,
+      "explanation": "Quick is the managed workspace choice; the other named services analyze existing text or transcribe audio."
+    }
+  ]
+}

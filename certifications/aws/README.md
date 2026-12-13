@@ -2,9 +2,12 @@
 
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
-an SDK, or paid usage. The AWS Certified Generative AI Developer - Professional
-(AIP-C01) and Security Specialty (SCS-C03) routes are published with diagnostics
-and full mocks; other exam routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
+an SDK, or paid usage. The [AI Practitioner (AIF-C01)](#ai-practitioner),
+[Generative AI Developer - Professional (AIP-C01)](#published-routes), and
+[Security Specialty (SCS-C03)](#published-routes) routes
+each include a diagnostic and full mock exams. Use the
+[official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html)
+for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
 endorsed by, sponsored by, or authorized by AWS. It does not issue credentials
@@ -14,6 +17,30 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 [AWS tutor skill](../../skills/aws-certification/SKILL.md). Exam and product
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
+
+## AI Practitioner
+
+| Exam code | Track | Required route |
+| --- | --- | --- |
+| AIF-C01 | [AI Practitioner](tracks/aif-c01.json) | 15 lessons |
+
+1. New to AWS? Read the optional [Cloud Practitioner bridge](CLOUD_PRACTITIONER_BRIDGE.md).
+2. Take the [diagnostic](assessments/aif-c01/diagnostic.json) and start with [exam orientation](lessons/40-exam-orientation/docs/en.md).
+3. Follow the required lessons in the [track manifest](tracks/aif-c01.json) and consult the [service glossary](SERVICE_GLOSSARY.md).
+4. Complete the [pilot review capstone](lessons/54-ai-practitioner-capstone/docs/en.md) and take the [65-question full mock](assessments/aif-c01/mock-01.json).
+
+The AIF-C01 guide is version 1.2, published October 29, 2026.
+See the [track source ledger](research/aif-c01.md) for the December 13, 2026 check.
+The 90-minute mock uses the curriculum's four-option assessment format and
+scores all 65 items. The real exam includes 15 unidentified unscored items and
+uses five or more options for multiple-response items. Raw practice percentages
+are not AWS scaled scores and do not predict a pass.
+
+All labs run offline. If you choose to repeat a decision live, first get sandbox
+approval, choose a Region, estimate and approve total cost, and set spending
+alerts. Alerts do not automatically cap spend. Use only non-sensitive fixtures,
+name a teardown owner, and confirm that created resources, indexes, log storage,
+and temporary access grants are removed when the work is done.
 
 ## Shared core
 

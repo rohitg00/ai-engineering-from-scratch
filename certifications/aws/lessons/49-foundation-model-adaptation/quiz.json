@@ -1,0 +1,79 @@
+{
+  "lesson": "49-foundation-model-adaptation",
+  "title": "Training and Adapting Foundation Models",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which method supplies daily facts without weight changes?",
+      "options": [
+        "Distillation",
+        "Retrieval",
+        "Fine-tuning",
+        "Pretraining"
+      ],
+      "correct": 1,
+      "explanation": "Retrieval updates the context at request time, not the model parameters."
+    },
+    {
+      "stage": "check",
+      "question": "What is the first experiment in fixture 1: fresh facts = True; behavior gap = True; approved examples = True; domain corpus = True?",
+      "options": [
+        "retrieval",
+        "Unknown",
+        "No result",
+        "Blocked"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns 'retrieval' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "Which data fits supervised fine-tuning for a response style?",
+      "options": [
+        "Approved input-response pairs",
+        "The deployment cost estimates",
+        "An unpaired corpus of archives",
+        "A debug log of failed requests"
+      ],
+      "correct": 0,
+      "explanation": "Demonstrations teach the desired responses for inputs, unlike unpaired domain text."
+    },
+    {
+      "stage": "check",
+      "question": "What is the first experiment in fixture 2: fresh facts = False; behavior gap = True; approved examples = True; domain corpus = False?",
+      "options": [
+        "retrieval",
+        "Not evaluated",
+        "fine-tuning pilot",
+        "prompt first"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns 'fine-tuning pilot' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "What should be kept separate from adaptation examples?",
+      "options": [
+        "The retention of prior versions",
+        "The description of the issue",
+        "A list of cost assumptions",
+        "A held-out evaluation set"
+      ],
+      "correct": 3,
+      "explanation": "A held-out test provides an independent check of behavior on examples not used in training."
+    },
+    {
+      "stage": "post",
+      "question": "What is the first experiment in fixture 5: fresh facts = False; behavior gap = False; approved examples = False; domain corpus = False?",
+      "options": [
+        "Not evaluated",
+        "prompt first",
+        "No result",
+        "retrieval"
+      ],
+      "correct": 1,
+      "explanation": "The lab rule returns 'prompt first' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}
