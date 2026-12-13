@@ -3796,16 +3796,16 @@
             certificationOriginTrack = requestedTrack;
           }
         }
-        if (!certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
+        certificationFoundation = !certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certs.programs)
+          ? certs.programs.find(function (program) {
+            return program.id === certificationLesson.programId &&
+              Array.isArray(program.plannedLessons) && program.plannedLessons.includes(lessonPath);
+          }) || null : null;
+        if (!certificationFoundation && !certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
           certificationTrack = findCertificationTrack(certificationLesson.trackIds[0]);
         }
         certificationMode = !!(certificationTrack && certificationTrackContains(certificationTrack, lessonPath));
         certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
-        certificationFoundation = !certificationMode && !certificationSupplementalMode && certificationLesson && Array.isArray(certs.programs)
-          ? certs.programs.find(function (program) {
-            return program.id === certificationLesson.programId && program.status === 'planned' &&
-              Array.isArray(program.plannedLessons) && program.plannedLessons.includes(lessonPath);
-          }) || null : null;
         learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation
           ? findLearningPath(requestedLearningPathId)
           : null;

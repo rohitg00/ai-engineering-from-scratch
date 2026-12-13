@@ -283,6 +283,20 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const nav = context.addBottomNav('');
   assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
   assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+
+  context.CERTIFICATIONS = published;
+  context.flatLessons = [];
+  context.lessonPath = program.plannedLessons.at(-1);
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, false);
+  assert.equal(context.currentLessonIndex, program.plannedLessons.length - 1);
+  assert.doesNotMatch(context.addBottomNav(''), /lesson-nav-btn next/);
+
+  context.flatLessons = [];
+  context.requestedTrackId = 'aws-mla-c02';
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, true);
+  assert.match(context.addBottomNav(''), /55-batch-and-stream-ingestion&track=aws-mla-c02/);
 });
 
 test('the AWS shared foundation artifact templates render as clickable links', () => {
