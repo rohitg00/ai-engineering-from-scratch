@@ -1,6 +1,6 @@
 {
   "lesson": "110-elastic-compute",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Elastic Compute",
   "questions": [
     {
@@ -19,12 +19,12 @@
       "stage": "check",
       "question": "A container needs to render for hours without host management. Which option fits?",
       "options": [
-        "An ECS container task on Fargate",
         "A CloudFront edge cache behavior",
         "An S3 Object Lambda access point",
+        "An ECS container task on Fargate",
         "A Lambda function per render"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Fargate runs container tasks without managing hosts and can suit workloads beyond Lambda's duration limit."
     },
     {
@@ -32,11 +32,11 @@
       "question": "What is the effect of a Lambda function's reserved concurrency setting?",
       "options": [
         "It allocates provisioned environments",
-        "It reserves and caps concurrency",
         "It expands the account concurrency quota",
-        "It eliminates all cold starts"
+        "It eliminates all cold starts",
+        "It reserves and caps concurrency"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Reserved concurrency dedicates capacity and imposes a maximum; provisioned concurrency addresses pre-initialization."
     },
     {
@@ -55,12 +55,12 @@
       "stage": "post",
       "question": "A function repeatedly hits its configured concurrency cap. Which measure addresses that cause?",
       "options": [
+        "Review concurrency and downstream quotas",
         "Add another HTTP cache header",
         "Rotate the function execution role",
-        "Review concurrency and downstream quotas",
         "Move logs to a longer retention period"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Raising safe available concurrency or buffering excess demand addresses throttles, not warmup alone."
     },
     {

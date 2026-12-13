@@ -1,6 +1,6 @@
 {
   "lesson": "109-storage-access-patterns",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Storage Access Patterns",
   "questions": [
     {
@@ -21,22 +21,22 @@
       "options": [
         "The application's identity provider",
         "The storage retention policy age",
-        "The S3 object lifecycle deadline",
-        "The throughput ceiling in MiB/s"
+        "The throughput ceiling in MiB/s",
+        "The S3 object lifecycle deadline"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Large operations can exhaust the byte-rate ceiling even when the operation count is low."
     },
     {
       "stage": "check",
       "question": "Which storage model best fits an upload API with key-based retrieval?",
       "options": [
-        "Object storage service",
         "Shared POSIX volume",
         "Instance swap space",
-        "Zonal block disk"
+        "Zonal block disk",
+        "Object storage service"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Object storage serves named objects without depending on a file mount or a zonal block device."
     },
     {
@@ -44,11 +44,11 @@
       "question": "Which service best matches a zonal block device for EC2?",
       "options": [
         "Amazon SQS",
+        "Amazon EBS",
         "Amazon S3",
-        "Amazon EFS",
-        "Amazon EBS"
+        "Amazon EFS"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "EBS supplies persistent block devices attached to compatible instances within an Availability Zone."
     },
     {
@@ -56,23 +56,23 @@
       "question": "When is an EBS IOPS limit most likely to dominate a byte-rate limit?",
       "options": [
         "An expired role session",
-        "Many small random operations",
         "A single object archive restore",
-        "A few very large operations"
+        "A few very large operations",
+        "Many small random operations"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Each small I/O still consumes an operation but moves comparatively few bytes."
     },
     {
       "stage": "post",
       "question": "Which statement about EBS volume placement is correct?",
       "options": [
+        "A volume resides in one AWS AZ",
         "A volume is global by default",
         "A volume lives in a DNS zone",
-        "A volume resides in one AWS AZ",
         "A volume spans any peer VPC"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Volume attachment is zonal; snapshot restore can produce a volume in a target AZ."
     }
   ]

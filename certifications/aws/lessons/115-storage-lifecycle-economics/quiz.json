@@ -1,6 +1,6 @@
 {
   "lesson": "115-storage-lifecycle-economics",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Storage Lifecycle Economics",
   "questions": [
     {
@@ -8,11 +8,11 @@
       "question": "What should be included when modeling archived object access?",
       "options": [
         "Only the destination bucket age",
-        "Retrieval price and restore time",
         "Only the aggregate object count",
-        "Only the lowest storage rate"
+        "Only the lowest storage rate",
+        "Retrieval price and restore time"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "A cheap shelf price can fail both the access deadline and expected total bill."
     },
     {
@@ -20,11 +20,11 @@
       "question": "Which archive class provides immediate access without requesting a restore?",
       "options": [
         "An offline export in cold storage",
-        "S3 Glacier Flexible Retrieval",
         "S3 Glacier Instant Retrieval",
+        "S3 Glacier Flexible Retrieval",
         "S3 Glacier Deep Archive"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Instant Retrieval offers real-time access; the other listed S3 archive classes require restoration."
     },
     {
@@ -33,22 +33,22 @@
       "options": [
         "Encrypted versions in an IAM role",
         "Only unsuccessful object uploads",
-        "Noncurrent versions and delete markers",
-        "Only the source bucket ACL rules"
+        "Only the source bucket ACL rules",
+        "Noncurrent versions and delete markers"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Lifecycle version rules determine what happens to noncurrent versions and markers."
     },
     {
       "stage": "check",
       "question": "When are early deletion charges relevant?",
       "options": [
+        "Removal before the tier's minimum duration",
         "Creating a role in the destination account",
         "Requesting a key from a regional endpoint",
-        "Comparing two routes in one subnet",
-        "Removal before the tier's minimum duration"
+        "Comparing two routes in one subnet"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Some tiers bill a minimum storage duration; deleting sooner can generate a remaining-duration charge."
     },
     {
@@ -57,22 +57,22 @@
       "options": [
         "Temporary IAM sessions never expire",
         "Viewer HTTPS creates a second bucket",
-        "CloudFront DNS never removes records",
-        "Versions can remain billable"
+        "Versions can remain billable",
+        "CloudFront DNS never removes records"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Expiring current objects alone does not necessarily remove noncurrent versions."
     },
     {
       "stage": "post",
       "question": "What makes an access tier economically unsuitable even at low storage cost?",
       "options": [
-        "It fails the recovery deadline",
         "It has an official short name",
+        "It fails the recovery deadline",
         "It stores objects under prefixes",
         "It allows encrypted requests"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Missing a required restore time disqualifies the option before ranking costs."
     }
   ]

@@ -1,30 +1,30 @@
 {
   "lesson": "114-ingestion-and-transformation",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Ingestion and Transformation",
   "questions": [
     {
       "stage": "pre",
       "question": "Which service supports recent event replay for stream consumers?",
       "options": [
+        "Kinesis Data Streams",
         "CloudWatch alarm history",
         "Amazon S3 Glacier Deep Archive",
-        "Kinesis Data Streams",
         "Amazon Route 53 Resolver"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Consumers can read retained stream records again, subject to the stream's configured retention."
     },
     {
       "stage": "check",
       "question": "Which format helps Athena read relevant columns rather than whole rows?",
       "options": [
-        "Apache Parquet",
         "Uncompressed JSON lines",
         "Uncompressed text logs",
+        "Apache Parquet",
         "Single-column CSV strings"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Parquet stores columns independently so supported engines can avoid scanning unneeded column data."
     },
     {
@@ -33,10 +33,10 @@
       "options": [
         "The consumer group name",
         "The S3 destination suffix",
-        "The partition key value",
-        "The producer account age"
+        "The producer account age",
+        "The partition key value"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "The key influences shard placement; uneven keys can concentrate traffic."
     },
     {
@@ -44,23 +44,23 @@
       "question": "Which service can buffer records for delivery into S3?",
       "options": [
         "Amazon Route 53",
-        "Amazon Data Firehose",
         "AWS Direct Connect",
-        "AWS Network Firewall"
+        "AWS Network Firewall",
+        "Amazon Data Firehose"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Firehose is a managed delivery service with configurable buffering and supported destinations such as S3."
     },
     {
       "stage": "post",
       "question": "How do meaningful partitions reduce Athena work?",
       "options": [
-        "Extend retention for every query",
         "Avoid scanning irrelevant partitions",
+        "Extend retention for every query",
         "Read every unneeded field in parallel",
         "Remove authorization for storage"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Predicate filters can prune partitions so the engine reads less data."
     },
     {
@@ -68,11 +68,11 @@
       "question": "What protects a retryable transform from writing duplicates?",
       "options": [
         "A longer IAM role trust policy",
+        "A deliberate overwrite or dedupe rule",
         "A larger DNS resolver cache",
-        "An unrelated budget threshold",
-        "A deliberate overwrite or dedupe rule"
+        "An unrelated budget threshold"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Reprocessing must preserve the intended output semantics on repeated inputs."
     }
   ]

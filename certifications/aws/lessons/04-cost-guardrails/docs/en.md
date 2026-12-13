@@ -54,7 +54,7 @@ Keep your experiments local. In addition to the examples, design a negative case
 
 ## Shipped Artifact
 
-Copy the [cost-plan template](../outputs/cost-plan.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
+Copy the [cost-plan template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/04-cost-guardrails/outputs/cost-plan.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
 
 - Work unit, price assumption, planned attempts, and estimated total
 - Ceiling, retry allowance, and independent run stop

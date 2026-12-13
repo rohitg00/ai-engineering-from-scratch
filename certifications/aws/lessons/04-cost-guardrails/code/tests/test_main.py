@@ -1,3 +1,8 @@
+# Offline tests for the AWS shared core scenario.
+# Lesson: certifications/aws/lessons/04-cost-guardrails/docs/en.md
+# Reference: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

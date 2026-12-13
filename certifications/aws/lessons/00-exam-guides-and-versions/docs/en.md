@@ -58,7 +58,7 @@ Keep your experiments local. In addition to the examples, design a negative case
 
 ## Shipped Artifact
 
-Copy the [exam-evidence template](../outputs/exam-evidence.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
+Copy the [exam-evidence template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/00-exam-guides-and-versions/outputs/exam-evidence.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
 
 - Credential title, delivery language, and booking code
 - Guide URL and edition; credential or booking URL

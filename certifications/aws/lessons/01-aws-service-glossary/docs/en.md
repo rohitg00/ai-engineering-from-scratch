@@ -62,7 +62,7 @@ Keep your experiments local. In addition to the examples, design a negative case
 
 ## Shipped Artifact
 
-Copy the [service-decision template](../outputs/service-decision.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
+Copy the [service-decision template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/01-aws-service-glossary/outputs/service-decision.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
 
 - Requirement and exact service name
 - What the service provides and what it does not provide

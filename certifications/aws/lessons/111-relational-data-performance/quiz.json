@@ -1,6 +1,6 @@
 {
   "lesson": "111-relational-data-performance",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Relational Data Performance",
   "questions": [
     {
@@ -20,47 +20,47 @@
       "question": "Where should a read requiring immediate visibility of a committed write go?",
       "options": [
         "An asynchronous replica endpoint",
-        "The relational writer endpoint",
         "A cache populated once daily",
-        "A consumer snapshot in S3"
+        "A consumer snapshot in S3",
+        "The relational writer endpoint"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Unless additional guarantees are established, asynchronously replicated state may not yet reflect the write."
     },
     {
       "stage": "check",
       "question": "Which signal most directly suggests lock contention?",
       "options": [
+        "Rising database lock waits",
         "A smaller average database row",
         "Alarming volume of NAT traffic",
-        "More objects aging into archives",
-        "Rising database lock waits"
+        "More objects aging into archives"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Lock waits identify a database coordination problem; pooling is not a direct fix for conflicting transactions."
     },
     {
       "stage": "check",
       "question": "Which symptom best supports adding a pooler?",
       "options": [
+        "Connections spike and churn on retries",
         "Write locks serialize all transactions",
         "Queries require a new covering index",
-        "Connections spike and churn on retries",
         "A table scan spills large temporary files"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A pooler mitigates frequent opening and closing of database connections, not every database bottleneck."
     },
     {
       "stage": "post",
       "question": "What should drive whether reporting can use a replica?",
       "options": [
-        "Tolerance for replica lag",
         "Its choice of IAM user name",
         "The S3 upload interface",
+        "Tolerance for replica lag",
         "The location of build logs"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "An asynchronous replica can be behind the writer; the workload must tolerate that lag."
     },
     {
@@ -68,11 +68,11 @@
       "question": "Where should a reporting query tuning decision begin?",
       "options": [
         "Enable every backup option",
-        "Rename the database endpoint",
         "Observe a query plan and timings",
+        "Rename the database endpoint",
         "Change the CloudFront origin"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "The plan and observations identify whether indexing, scanning, joins, or another bottleneck dominate."
     }
   ]

@@ -1,6 +1,6 @@
 {
   "lesson": "121-mcp-service-capstone",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "MCP Service Capstone",
   "questions": [
     {
@@ -8,11 +8,11 @@
       "question": "Which identity receives AWS logging permissions for a Lambda tool service?",
       "options": [
         "The MCP caller's local profile",
-        "The function's execution role",
         "The public DNS resolver identity",
-        "The unsigned HTTP client identity"
+        "The unsigned HTTP client identity",
+        "The function's execution role"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Lambda uses the execution role to call AWS services; authorization to invoke the function is a separate concern."
     },
     {
@@ -21,10 +21,10 @@
       "options": [
         "The endpoint is hidden from DNS",
         "Every successful caller can alter IAM",
-        "Every request is accepted without signing",
-        "The intended caller works and others fail"
+        "The intended caller works and others fail",
+        "Every request is accepted without signing"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "The proof must include a positive access test and a denied request, not just endpoint reachability."
     },
     {
@@ -55,24 +55,24 @@
       "stage": "post",
       "question": "Which protocol step establishes compatible capabilities before a tool call?",
       "options": [
+        "Initialization and its completion notification",
         "Adding a second Lambda execution role",
         "An unauthenticated resource deletion",
-        "Initialization and its completion notification",
         "Starting a new console root session"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Initialization establishes the agreed protocol version and advertised capability set."
     },
     {
       "stage": "post",
       "question": "What should the read-only tool do with an unknown inventory key?",
       "options": [
-        "Return a bounded tool error",
         "Issue a privileged AWS API request",
         "Retry forever until a record appears",
-        "Run a shell command with the key"
+        "Run a shell command with the key",
+        "Return a bounded tool error"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Unknown inputs stay within a fixed error response without unrelated effects or retries."
     }
   ]

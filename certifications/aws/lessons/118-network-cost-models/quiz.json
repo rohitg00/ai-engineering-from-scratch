@@ -1,6 +1,6 @@
 {
   "lesson": "118-network-cost-models",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Network Cost Models",
   "questions": [
     {
@@ -20,11 +20,11 @@
       "question": "When can CDN caching reduce origin data transfer?",
       "options": [
         "When every viewer requests unique content",
-        "When repeated accesses hit cached content",
         "When clients only upload unique objects",
-        "When the origin always disables caching"
+        "When the origin always disables caching",
+        "When repeated accesses hit cached content"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Origin requests are avoided on cache hits, not merely because a distribution exists."
     },
     {
@@ -32,23 +32,23 @@
       "question": "Which entry belongs in a network cost model?",
       "options": [
         "Only total requests per instance",
+        "Each cross-zone and processing leg",
         "Only the Region that owns the bill",
-        "Only the logical payload size",
-        "Each cross-zone and processing leg"
+        "Only the logical payload size"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Each applicable leg can have a separate charge even when one logical transfer generated it."
     },
     {
       "stage": "check",
       "question": "Which cost can a centralized NAT design add for workers in another AZ?",
       "options": [
+        "Cross-zone data transfer",
         "Log metric retention for each request",
         "Object archive retrieval duration",
-        "Cross-zone data transfer",
         "Lambda provisioned concurrency"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Traffic may cross zone boundaries to reach centralized egress, affecting both cost and resilience."
     },
     {
@@ -68,11 +68,11 @@
       "question": "What is the first step in pricing a cross-Region pipeline?",
       "options": [
         "Create the cheapest archive first",
-        "Map source, destination, and each hop",
         "Multiply inbound bytes only once",
+        "Map source, destination, and each hop",
         "Count private keys in each Region"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Placement and the actual network path establish which pricing rules apply."
     }
   ]

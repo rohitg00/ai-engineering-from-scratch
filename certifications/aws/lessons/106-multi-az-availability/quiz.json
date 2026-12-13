@@ -1,6 +1,6 @@
 {
   "lesson": "106-multi-az-availability",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Multi-AZ Availability",
   "questions": [
     {
@@ -20,23 +20,23 @@
       "question": "A service needs two replicas during an outage. Which two-zone layout meets the count gate?",
       "options": [
         "Three targets in one AZ",
-        "Two targets in each AZ",
         "One target in each AZ",
-        "Two targets plus one standby target"
+        "Two targets plus one standby target",
+        "Two targets in each AZ"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Even if either zone disappears, the other must still contain at least two targets."
     },
     {
       "stage": "check",
       "question": "What best verifies application recovery after database failover?",
       "options": [
+        "A write from a reconnected client",
         "A smaller snapshot storage bill",
         "A green load balancer DNS lookup",
-        "A write from a reconnected client",
         "An unchanged number of backups"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "The evidence must show the application reconnects and can actually write to the current writer."
     },
     {
@@ -44,11 +44,11 @@
       "question": "What weakness remains with four replicas in the same AZ?",
       "options": [
         "A distinct IAM trust domain",
-        "A shared zone failure boundary",
         "Insufficient Region-level DNS records",
+        "A shared zone failure boundary",
         "Read traffic crossing a different Region"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "All four replicas can disappear together even when total healthy capacity is high."
     },
     {
@@ -57,22 +57,22 @@
       "options": [
         "Only on a static file endpoint",
         "After terminating all access permanently",
-        "Only before the initial deployment",
-        "Across the failover and reconnect window"
+        "Across the failover and reconnect window",
+        "Only before the initial deployment"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "The test needs to prove that clients recover while the address or active writer changes."
     },
     {
       "stage": "post",
       "question": "Why might two healthy targets be necessary after failover?",
       "options": [
-        "To meet the surviving service capacity",
         "To delete old backups automatically",
+        "To meet the surviving service capacity",
         "To satisfy public DNS authority",
         "To renew credentials across Regions"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "An available target is not evidence that surviving throughput satisfies demand."
     }
   ]

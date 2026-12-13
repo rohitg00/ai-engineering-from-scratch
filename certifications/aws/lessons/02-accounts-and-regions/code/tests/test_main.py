@@ -1,3 +1,8 @@
+# Offline tests for the AWS shared core scenario.
+# Lesson: certifications/aws/lessons/02-accounts-and-regions/docs/en.md
+# Reference: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

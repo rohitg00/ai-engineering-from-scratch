@@ -1,6 +1,6 @@
 {
   "lesson": "119-observability-and-budget-guardrails",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Observability and Budget Guardrails",
   "questions": [
     {
@@ -9,22 +9,22 @@
       "options": [
         "AWS CloudTrail",
         "AWS Cost Explorer",
-        "Amazon CloudWatch",
-        "AWS Organizations"
+        "AWS Organizations",
+        "Amazon CloudWatch"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "CloudWatch alarms can evaluate service or application metrics over configured periods."
     },
     {
       "stage": "check",
       "question": "What does an AWS Budgets email establish when received?",
       "options": [
-        "Notification routing worked",
         "The next bill must be lower",
+        "Notification routing worked",
         "Resource teardown is complete",
         "All cloud spending has stopped"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Arrival validates the alert route, but it is not enforcement of an immediate spending ceiling."
     },
     {
@@ -32,11 +32,11 @@
       "question": "What is a useful independent spending guardrail?",
       "options": [
         "Unlimited retries on usage failure",
-        "A workload request or expiry limit",
         "An alert sent only once per year",
-        "An unmonitored forecast dashboard"
+        "An unmonitored forecast dashboard",
+        "A workload request or expiry limit"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Workload limits reduce the exposure time or work admitted while billing reports catch up."
     },
     {
@@ -44,23 +44,23 @@
       "question": "Which signal should be used for account API activity?",
       "options": [
         "A NAT utilization chart",
-        "AWS CloudTrail events",
         "An archive restore counter",
+        "AWS CloudTrail events",
         "An application p95 latency metric"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "CloudTrail records supported AWS API events for account activity auditing."
     },
     {
       "stage": "post",
       "question": "What should a canary alarm test verify?",
       "options": [
+        "The recipient and delivery path",
         "A permanent increase in concurrency",
         "That teardown happens instantly",
-        "The recipient and delivery path",
         "That all costs have stopped"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Induce a safe synthetic condition and observe the message at its intended destination."
     },
     {
@@ -68,11 +68,11 @@
       "question": "What should a production log avoid?",
       "options": [
         "A documented filter pattern",
+        "Credentials and sensitive tool payloads",
         "A bounded retention period",
-        "Approved latency and error counts",
-        "Credentials and sensitive tool payloads"
+        "Approved latency and error counts"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Log only the minimum operational evidence; credentials and private payloads should not be collected."
     }
   ]

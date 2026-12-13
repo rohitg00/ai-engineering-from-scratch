@@ -1,6 +1,6 @@
 {
   "lesson": "104-ingress-and-edge-protection",
-  "answerOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "title": "Ingress and Edge Protection",
   "questions": [
     {
@@ -43,12 +43,12 @@
       "stage": "check",
       "question": "Which load balancer can route an HTTP request based on its path?",
       "options": [
+        "Application Load Balancer",
         "Network Load Balancer",
         "Gateway Load Balancer",
-        "A NAT gateway translator",
-        "Application Load Balancer"
+        "A NAT gateway translator"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "ALB uses application-layer routing conditions such as paths and hosts."
     },
     {
@@ -56,23 +56,23 @@
       "question": "What can a ready check reveal that a TCP connect does not?",
       "options": [
         "Whether the client cable is connected",
+        "Whether app dependencies are usable",
         "Whether the instance has a private IP",
-        "Whether DNS has a valid answer",
-        "Whether app dependencies are usable"
+        "Whether DNS has a valid answer"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "A readiness endpoint can test the application's ability to serve a request, not just accept a connection."
     },
     {
       "stage": "post",
       "question": "What explicitly protects content between the client and edge against cleartext transfer?",
       "options": [
-        "Viewer HTTPS policy",
         "Origin Access Control",
         "Origin cache key normalization",
-        "Route 53 latency routing"
+        "Route 53 latency routing",
+        "Viewer HTTPS policy"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Viewer HTTPS controls the client connection and should not be conflated with private origin authorization."
     }
   ]
