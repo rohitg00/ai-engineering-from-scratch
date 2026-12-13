@@ -1,5 +1,6 @@
 {
   "lesson": "107-backup-and-disaster-recovery",
+  "answerOrder": "shuffled",
   "title": "Backup and Disaster Recovery",
   "questions": [
     {
@@ -19,11 +20,11 @@
       "question": "A twelve-minute loss exceeds a ten-minute RPO. The restore finished below the RTO. What happened?",
       "options": [
         "The restore missed both objectives",
-        "The restore missed only its RTO",
         "The restore missed only its RPO",
+        "The restore missed only its RTO",
         "The restore met both objectives"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "The data-loss requirement failed regardless of how quickly the service returned."
     },
     {
@@ -55,11 +56,11 @@
       "question": "Which approach keeps a reduced but functional environment running for recovery?",
       "options": [
         "Backup and restore only",
-        "A scaled warm standby",
         "Cold storage retention only",
+        "A scaled warm standby",
         "Single-region snapshots only"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Warm standby runs a scaled-down functional footprint and expands on activation."
     },
     {

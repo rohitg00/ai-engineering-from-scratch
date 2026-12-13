@@ -1,5 +1,6 @@
 {
   "lesson": "110-elastic-compute",
+  "answerOrder": "shuffled",
   "title": "Elastic Compute",
   "questions": [
     {
@@ -7,23 +8,23 @@
       "question": "What is provisioned concurrency in Lambda intended to reduce?",
       "options": [
         "The need for IAM policy",
-        "Latency when starting an environment",
         "S3 lifecycle transitions",
-        "Cross-Region replication lag"
+        "Cross-Region replication lag",
+        "Latency when starting an environment"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "It pre-initializes environments; it does not replace caller or execution authorization."
     },
     {
       "stage": "check",
       "question": "A container needs to render for hours without host management. Which option fits?",
       "options": [
+        "An ECS container task on Fargate",
         "A CloudFront edge cache behavior",
         "An S3 Object Lambda access point",
-        "An ECS container task on Fargate",
         "A Lambda function per render"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Fargate runs container tasks without managing hosts and can suit workloads beyond Lambda's duration limit."
     },
     {
@@ -31,23 +32,23 @@
       "question": "What is the effect of a Lambda function's reserved concurrency setting?",
       "options": [
         "It allocates provisioned environments",
+        "It reserves and caps concurrency",
         "It expands the account concurrency quota",
-        "It eliminates all cold starts",
-        "It reserves and caps concurrency"
+        "It eliminates all cold starts"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Reserved concurrency dedicates capacity and imposes a maximum; provisioned concurrency addresses pre-initialization."
     },
     {
       "stage": "check",
       "question": "Which runtime fits a workload requiring a custom kernel module?",
       "options": [
-        "EC2 with OS control",
         "Fargate with service discovery",
+        "EC2 with OS control",
         "CloudFront with origin failover",
         "Lambda with reserved capacity"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "EC2 exposes guest OS control that managed function and Fargate platforms do not provide."
     },
     {
@@ -55,11 +56,11 @@
       "question": "A function repeatedly hits its configured concurrency cap. Which measure addresses that cause?",
       "options": [
         "Add another HTTP cache header",
-        "Review concurrency and downstream quotas",
         "Rotate the function execution role",
+        "Review concurrency and downstream quotas",
         "Move logs to a longer retention period"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Raising safe available concurrency or buffering excess demand addresses throttles, not warmup alone."
     },
     {

@@ -561,6 +561,19 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
     saa.domains.map(domain => saaMock.questions.filter(question => question.domain === domain.id).length),
     [20, 16, 16, 13]
   );
+  const saaBanks = [
+    saaMock.questions,
+    certifications.assessmentsById['aws-saa-c03-diagnostic'].questions,
+    ...saa.lessons.filter(lesson => /\/1\d\d-/.test(lesson.path))
+      .map(lesson => certifications.lessonsByPath[lesson.path].quiz.questions),
+  ];
+  for (const questions of saaBanks) {
+    const singles = questions.map(question => [question.correct].flat())
+      .filter(indices => indices.length === 1).map(indices => indices[0]);
+    const counts = [0, 1, 2, 3].map(index => singles.filter(answer => answer === index).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1);
+    assert.ok(singles.slice(4).some((answer, index) => answer !== singles[index]), 'answer positions repeat every four questions');
+  }
   assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 30);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {

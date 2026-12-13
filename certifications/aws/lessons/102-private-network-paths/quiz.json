@@ -1,5 +1,6 @@
 {
   "lesson": "102-private-network-paths",
+  "answerOrder": "shuffled",
   "title": "Private Network Paths",
   "questions": [
     {
@@ -8,10 +9,10 @@
       "options": [
         "Resource policy on each destination",
         "Subnet translation of source addresses",
-        "Connection state for return traffic",
-        "Domain names used by each request"
+        "Domain names used by each request",
+        "Connection state for return traffic"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Security groups are stateful, in contrast to stateless network ACL rules."
     },
     {
@@ -19,11 +20,11 @@
       "question": "A private subnet needs same-Region S3 without NAT. Which change fits?",
       "options": [
         "Add a cross-Region peering route",
+        "Add an S3 gateway endpoint route",
         "Attach a NAT gateway to each host",
-        "Attach a public internet gateway",
-        "Add an S3 gateway endpoint route"
+        "Attach a public internet gateway"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "The gateway endpoint adds the service route to associated route tables; IAM still controls object access."
     },
     {
@@ -43,11 +44,11 @@
       "question": "Which mechanism can block an unsolicited flow at a subnet boundary?",
       "options": [
         "An object lifecycle rule",
-        "A network ACL rule",
         "An encryption context field",
+        "A network ACL rule",
         "An IAM role session"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Network ACLs allow or deny packet flows at the subnet boundary independently of IAM."
     },
     {

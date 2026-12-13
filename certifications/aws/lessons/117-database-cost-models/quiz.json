@@ -1,5 +1,6 @@
 {
   "lesson": "117-database-cost-models",
+  "answerOrder": "shuffled",
   "title": "Database Cost Models",
   "questions": [
     {
@@ -19,11 +20,11 @@
       "question": "What should size a database cost model besides compute and storage?",
       "options": [
         "Only the default instance tags",
-        "I/O, backups, and replica charges",
         "Only the count of IAM roles",
-        "Only its short service name"
+        "Only its short service name",
+        "I/O, backups, and replica charges"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Several metered and fixed components drive the bill and can change substantially across usage patterns."
     },
     {
@@ -31,35 +32,35 @@
       "question": "Before removing a replica to save money, what should the team check?",
       "options": [
         "S3 object ownership preferences",
-        "Whether all disk labels are unique",
         "Read capacity and failover",
+        "Whether all disk labels are unique",
         "The application logo and hostname"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A lower price is not an improvement if removal violates performance or resilience objectives."
     },
     {
       "stage": "check",
       "question": "When is provisioned capacity easiest to model?",
       "options": [
+        "With predictable measured demand",
         "With only a storage growth estimate",
         "With no measurements at all",
-        "When each invocation uses a random Region",
-        "With predictable measured demand"
+        "When each invocation uses a random Region"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Provisioning can be sized around observed throughput with appropriate scaling and headroom."
     },
     {
       "stage": "post",
       "question": "Does one product action always equal one DynamoDB billing unit?",
       "options": [
-        "No, item size and API matter",
         "Yes, if storage remains below one GB",
         "Yes, regardless of read consistency",
+        "No, item size and API matter",
         "No, but only because of item TTL"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Billing units depend on operation, size, and relevant consistency or transaction semantics."
     },
     {

@@ -1,5 +1,6 @@
 {
   "lesson": "105-queues-events-and-workflows",
+  "answerOrder": "shuffled",
   "title": "Queues, Events, and Workflows",
   "questions": [
     {
@@ -8,10 +9,10 @@
       "options": [
         "A permanent record after deletion",
         "One delivery for each consumer",
-        "Possible repeated delivery",
-        "Ordered delivery across key groups"
+        "Ordered delivery across key groups",
+        "Possible repeated delivery"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Standard queues allow repeated delivery; consumers must protect side effects from duplication."
     },
     {
@@ -20,10 +21,10 @@
       "options": [
         "Before writing the business record",
         "As soon as the message is received",
-        "When the visibility timer expires",
-        "After the state change is durable"
+        "After the state change is durable",
+        "When the visibility timer expires"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Deleting too early can permanently lose work if the process stops before committing its result."
     },
     {
@@ -43,11 +44,11 @@
       "question": "Which component isolates repeatedly failing queue items?",
       "options": [
         "A cache eviction policy",
-        "A dead-letter queue",
         "A snapshot restore job",
+        "A dead-letter queue",
         "A public NAT gateway"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Use a dead-letter queue and a redrive policy to isolate failures for later diagnosis."
     },
     {
@@ -56,10 +57,10 @@
       "options": [
         "Delete the message before computing",
         "Allocate a new key on every attempt",
-        "Commit with a stable idempotency key",
-        "Treat every delivery as a new job"
+        "Treat every delivery as a new job",
+        "Commit with a stable idempotency key"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "A stable business key lets repeated attempts detect an already committed effect."
     },
     {
@@ -67,11 +68,11 @@
       "question": "Which component should hold work until a slower consumer is ready?",
       "options": [
         "A Route 53 record",
+        "An SQS work queue",
         "A WAF rule group",
-        "An IAM permission boundary",
-        "An SQS work queue"
+        "An IAM permission boundary"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "SQS retains pending messages and lets consumers process at an independent pace."
     }
   ]

@@ -1,5 +1,6 @@
 {
   "lesson": "116-compute-purchasing",
+  "answerOrder": "shuffled",
   "title": "Compute Purchasing",
   "questions": [
     {
@@ -30,24 +31,24 @@
       "stage": "check",
       "question": "What is the key obligation of a Savings Plan?",
       "options": [
+        "A predictable hourly spend commitment",
         "Using a fixed instance for all jobs",
         "Accepting all unused Spot capacity",
-        "Running only at scheduled times",
-        "A predictable hourly spend commitment"
+        "Running only at scheduled times"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Savings Plans trade a commitment to eligible hourly usage spend for discounts."
     },
     {
       "stage": "check",
       "question": "Which observation should precede a compute commitment?",
       "options": [
-        "Measure baseline usage and headroom",
         "Buy additional zones without measurement",
         "Ignore memory and burst performance",
+        "Measure baseline usage and headroom",
         "Commit to the maximum forecast first"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Rightsizing and recurring baseline estimates prevent locking in usage that may not materialize."
     },
     {
@@ -55,11 +56,11 @@
       "question": "Which pricing option can interrupt an instance?",
       "options": [
         "A Compute Savings Plan",
-        "EC2 Spot Instances",
         "An AWS Budgets notification",
-        "An On-Demand Capacity Reservation"
+        "An On-Demand Capacity Reservation",
+        "EC2 Spot Instances"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Spot capacity can be reclaimed, making graceful interruption handling necessary."
     },
     {
@@ -67,11 +68,11 @@
       "question": "What is a likely consequence of migration after buying a commitment?",
       "options": [
         "Capacity automatically doubles for less",
-        "Every service becomes an eligible SKU",
         "Eligible hourly usage may decline",
+        "Every service becomes an eligible SKU",
         "A commitment expires on deployment"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A shift in eligible demand can strand committed spend that was justified by an earlier workload."
     }
   ]

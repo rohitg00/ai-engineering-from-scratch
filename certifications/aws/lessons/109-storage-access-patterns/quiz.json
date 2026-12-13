@@ -1,5 +1,6 @@
 {
   "lesson": "109-storage-access-patterns",
+  "answerOrder": "shuffled",
   "title": "Storage Access Patterns",
   "questions": [
     {
@@ -43,11 +44,11 @@
       "question": "Which service best matches a zonal block device for EC2?",
       "options": [
         "Amazon SQS",
-        "Amazon EBS",
         "Amazon S3",
-        "Amazon EFS"
+        "Amazon EFS",
+        "Amazon EBS"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "EBS supplies persistent block devices attached to compatible instances within an Availability Zone."
     },
     {
@@ -55,11 +56,11 @@
       "question": "When is an EBS IOPS limit most likely to dominate a byte-rate limit?",
       "options": [
         "An expired role session",
-        "A single object archive restore",
         "Many small random operations",
+        "A single object archive restore",
         "A few very large operations"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Each small I/O still consumes an operation but moves comparatively few bytes."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "A volume is global by default",
         "A volume lives in a DNS zone",
-        "A volume spans any peer VPC",
-        "A volume resides in one AWS AZ"
+        "A volume resides in one AWS AZ",
+        "A volume spans any peer VPC"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Volume attachment is zonal; snapshot restore can produce a volume in a target AZ."
     }
   ]

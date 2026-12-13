@@ -1,5 +1,6 @@
 {
   "lesson": "108-scaling-and-load-distribution",
+  "answerOrder": "shuffled",
   "title": "Scaling and Load Distribution",
   "questions": [
     {
@@ -8,10 +9,10 @@
       "options": [
         "Add replicas without a scaling policy",
         "Reserve account capacity by itself",
-        "Avoid request latency under all loads",
-        "Route traffic to healthy targets"
+        "Route traffic to healthy targets",
+        "Avoid request latency under all loads"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Load balancing distributes traffic across targets; scaling requires its own capacity control."
     },
     {
@@ -30,12 +31,12 @@
       "stage": "check",
       "question": "What should limit worker scale-out when a database is overwhelmed?",
       "options": [
-        "Count of registered DNS records",
         "Safe database connection limits",
+        "Count of registered DNS records",
         "Size of the newest worker image",
         "Number of CloudWatch log groups"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Workers can amplify connection saturation, so align producer capacity with the downstream constraint."
     },
     {
@@ -44,10 +45,10 @@
       "options": [
         "NAT translation rules",
         "Changing role trust",
-        "Scheduled scaling",
-        "Object expiration"
+        "Object expiration",
+        "Scheduled scaling"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Scheduled scaling can adjust capacity ahead of known traffic rather than waiting for a reactive metric."
     },
     {
@@ -66,12 +67,12 @@
       "stage": "post",
       "question": "Why account for warmup in scaling?",
       "options": [
-        "New targets may not serve demand yet",
         "It disables subnet route checks",
+        "New targets may not serve demand yet",
         "It creates reserved capacity plans",
         "It ensures client clocks use UTC"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Capacity is not useful until new resources are ready; metrics should account for that delay."
     }
   ]

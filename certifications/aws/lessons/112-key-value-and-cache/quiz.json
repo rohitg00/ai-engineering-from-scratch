@@ -1,5 +1,6 @@
 {
   "lesson": "112-key-value-and-cache",
+  "answerOrder": "shuffled",
   "title": "Key-Value Stores and Caches",
   "questions": [
     {
@@ -19,11 +20,11 @@
       "question": "What consistency is available on a DynamoDB global secondary index?",
       "options": [
         "Strong reads in each Region",
-        "Serializable index reads",
         "Eventually consistent reads",
+        "Serializable index reads",
         "Strong reads in one AZ"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A GSI supports eventually consistent reads, so it is not a substitute for a strong base-table read."
     },
     {
@@ -32,22 +33,22 @@
       "options": [
         "Increase the TTL on unrelated records",
         "Add irrelevant attributes to each item",
-        "Add a cache for all write requests",
-        "Distribute writes across deliberate shards"
+        "Distribute writes across deliberate shards",
+        "Add a cache for all write requests"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Sharding can distribute write load if the application's retrieval and aggregation logic can accommodate it."
     },
     {
       "stage": "check",
       "question": "Which key part provides ordering within a partition key in DynamoDB?",
       "options": [
-        "The sort key",
         "The table ARN",
         "The key policy",
+        "The sort key",
         "The backup key"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "The sort key supports range and ordered access within the selected partition key."
     },
     {
@@ -55,23 +56,23 @@
       "question": "Which access pattern is least likely to gain from a cache?",
       "options": [
         "Many clients read the same title",
-        "Each request has a unique cache key",
         "The same public config is served repeatedly",
-        "A product preview repeats all afternoon"
+        "A product preview repeats all afternoon",
+        "Each request has a unique cache key"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Caching depends on reuse; a key that is never reused cannot produce useful hits."
     },
     {
       "stage": "post",
       "question": "When a cache-aside lookup misses, what typically happens?",
       "options": [
+        "The app reads from the source of truth",
         "The app switches every read to a backup",
         "The app removes the source record",
-        "The app reads from the source of truth",
         "The app always rejects the request"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "The application falls through to the backing store and can populate the cache."
     }
   ]

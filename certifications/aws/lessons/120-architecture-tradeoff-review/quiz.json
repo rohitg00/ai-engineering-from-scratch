@@ -1,5 +1,6 @@
 {
   "lesson": "120-architecture-tradeoff-review",
+  "answerOrder": "shuffled",
   "title": "Architecture Trade-off Review",
   "questions": [
     {
@@ -8,10 +9,10 @@
       "options": [
         "When it lists an alternative",
         "When it documents its owner",
-        "When it uses a managed service",
-        "When a hard requirement fails"
+        "When a hard requirement fails",
+        "When it uses a managed service"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Preferences only rank feasible designs; they cannot compensate for a violated stakeholder gate."
     },
     {
@@ -31,11 +32,11 @@
       "question": "Which fact should reopen the chosen design?",
       "options": [
         "The ordering of equal-cost alternatives",
-        "Observed data loss beyond the approved RPO",
         "A routine update to a readme heading",
-        "A renaming of an unreferenced fixture"
+        "A renaming of an unreferenced fixture",
+        "Observed data loss beyond the approved RPO"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Exceeding a recovery objective disproves an assumption on which the original decision depended."
     },
     {
@@ -44,34 +45,34 @@
       "options": [
         "Ignore degraded-mode performance",
         "Assume every service has equal cost",
-        "Use shared workload assumptions",
-        "Choose the newest named service"
+        "Choose the newest named service",
+        "Use shared workload assumptions"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Consistent metrics and assumptions expose which trade-offs actually distinguish feasible candidates."
     },
     {
       "stage": "post",
       "question": "What is evidence that a cheaper single-zone design fails?",
       "options": [
+        "A failed write during zone loss",
         "It uses the same application image",
         "It has a shorter deployment time",
-        "The diagram lists fewer objects",
-        "A failed write during zone loss"
+        "The diagram lists fewer objects"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "A representative degraded-mode write tests the hard availability requirement directly."
     },
     {
       "stage": "post",
       "question": "What should accompany accepting a known limitation?",
       "options": [
-        "Named owner and review trigger",
         "An undated list of trial runs",
+        "Named owner and review trigger",
         "Only a product feature table",
         "A second tool with the same limit"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "The owner and trigger make the limitation actionable when the underlying conditions change."
     }
   ]

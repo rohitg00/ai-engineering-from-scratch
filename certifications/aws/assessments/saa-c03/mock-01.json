@@ -1,6 +1,7 @@
 {
   "id": "aws-saa-c03-mock-01",
-  "version": 1,
+  "version": 2,
+  "answerOrder": "shuffled",
   "track": "aws-saa-c03",
   "kind": "mock",
   "title": "Solutions Architect Associate Full Mock",
@@ -13,13 +14,13 @@
       "type": "single",
       "prompt": "A rotating lab instructor must access logs for the current class, then lose access without key cleanup. Which approach fits?",
       "options": [
-        "Federate into a class-scoped role",
         "Send one long-lived key per shift",
+        "Federate into a class-scoped role",
         "Keep the previous employee's session",
         "Create a shared IAM user for class"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Role sessions are temporary and can be scoped to the class. Shared or distributed long-lived credentials persist and complicate ownership and revocation.",
       "references": [
@@ -34,13 +35,13 @@
       "type": "single",
       "prompt": "A receipts queue delivers a record twice after worker interruption. The first worker committed output before losing its connection. Which change prevents duplicate receipts?",
       "options": [
-        "Lower visibility below processing duration",
         "Use a stable idempotency key at commit",
+        "Lower visibility below processing duration",
         "Generate a unique business ID per retry",
         "Immediately acknowledge on receive"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "A stable key lets the second attempt recognize the committed business effect. A fresh identifier prevents deduplication, and premature acknowledgement risks losing work.",
       "references": [
@@ -54,13 +55,13 @@
       "type": "single",
       "prompt": "Several Linux web workers in separate AZs need concurrent access to the same hierarchical file tree without changing the application interface. What should the design use?",
       "options": [
+        "A Regional Amazon EFS file system",
         "An instance-store disk on each worker",
         "An S3 lifecycle rule for file locking",
-        "A Regional Amazon EFS file system",
         "An EBS volume attached across all AZs"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A Regional EFS file system supports shared file access using mount targets. Independent local files or zonal block attachments do not create a multi-AZ shared file tree.",
       "references": [
@@ -75,12 +76,12 @@
       "prompt": "An audit document must be available immediately, but downloads are rare. Which class meets the timing constraint among the listed archives?",
       "options": [
         "S3 Glacier Deep Archive",
+        "S3 Glacier Instant Retrieval",
         "Offline backups on removable storage",
-        "S3 Glacier Flexible Retrieval",
-        "S3 Glacier Instant Retrieval"
+        "S3 Glacier Flexible Retrieval"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Instant Retrieval provides immediate object access without restore. The alternatives need restoration or manual retrieval and therefore cannot satisfy a requirement for immediate requests.",
       "references": [
@@ -94,13 +95,13 @@
       "type": "single",
       "prompt": "A central role can assume a role in a member account, but an SCP denies the target API. What should an architect conclude?",
       "options": [
-        "The applicable SCP restricts the session",
         "The trust policy overrides the SCP denial",
         "A longer session duration bypasses it",
+        "The applicable SCP restricts the session",
         "A resource tag reverses the SCP denial"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A successful role assumption establishes caller identity, not universal access. The organization restriction still applies to the denied API in the affected member account.",
       "references": [
@@ -116,12 +117,12 @@
       "prompt": "A submission system needs to hand work to independent slow workers without making the client wait. Which pattern fits?",
       "options": [
         "Use synchronous callback chains",
-        "Put submissions on an SQS queue",
         "Store jobs in ALB target groups",
-        "Write each job to Route 53 records"
+        "Write each job to Route 53 records",
+        "Put submissions on an SQS queue"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A queue buffers pending work and separates acceptance latency from execution latency. Synchronous calls tie the producer to the consumer path; DNS and target groups do not hold work.",
       "references": [
@@ -137,11 +138,11 @@
       "options": [
         "Raise object storage lifecycle expiration days",
         "Lower CloudWatch alarm periods for errors",
-        "Raise effective throughput after checking host limits",
-        "Set the IAM session length to an hour"
+        "Set the IAM session length to an hour",
+        "Raise effective throughput after checking host limits"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The measured byte-rate ceiling, not operation count, is the likely limit in the described workload. Check both volume and host limits before paying for more throughput.",
       "references": [
@@ -157,11 +158,11 @@
       "options": [
         "The number of role trust relationships",
         "Only DNS records pointing to the bucket",
-        "Only the newest lifecycle policy timestamp",
-        "Noncurrent versions and retained delete markers"
+        "Noncurrent versions and retained delete markers",
+        "Only the newest lifecycle policy timestamp"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Expiring current keys does not necessarily remove their historical versions. Inspect actual inventory and version lifecycle rules before concluding that storage costs should be zero.",
       "references": [
@@ -175,14 +176,14 @@
       "type": "multiple",
       "prompt": "A runtime role and a release role have been merged. Which two changes restore separation? Select two.",
       "options": [
-        "Give the runtime only data-plane permissions",
-        "Give release a narrowly scoped deployment role",
         "Place a shared administrator key in the image",
-        "Permit deployment from every runtime session"
+        "Permit deployment from every runtime session",
+        "Give the runtime only data-plane permissions",
+        "Give release a narrowly scoped deployment role"
       ],
       "correct": [
-        0,
-        1
+        2,
+        3
       ],
       "explanation": "Runtime and release must have distinct principals and scope. A shared administrator key or runtime deployment authority would preserve the original privilege coupling.",
       "references": [
@@ -197,13 +198,13 @@
       "type": "single",
       "prompt": "A workflow validates a report, branches on the result, and retries the export step without repeating validation. Which option fits?",
       "options": [
-        "An AWS Step Functions state machine",
         "A single periodic S3 Lifecycle rule",
         "A global Route 53 routing policy",
-        "A static set of security group rules"
+        "A static set of security group rules",
+        "An AWS Step Functions state machine"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A state machine records step structure, handles branch decisions and can apply a retry to an individual state. Storage, DNS and networking rules cannot coordinate these steps.",
       "references": [
@@ -217,13 +218,13 @@
       "type": "single",
       "prompt": "A report API serves immutable exports by identifier over HTTPS. The company wants durability and object lifecycle without maintaining shared mounts. What fits?",
       "options": [
-        "A mounted EFS volume only",
         "Amazon S3 object storage",
+        "A mounted EFS volume only",
         "EBS mounted on a single worker",
         "Local instance-store volumes"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Object storage matches key-based retrieval and managed lifecycle without a mounted filesystem. Local disks and mounted alternatives add constraints not required by the report API.",
       "references": [
@@ -239,11 +240,11 @@
       "options": [
         "Total bucket count in the payer account",
         "Monthly storage unit price by itself",
-        "Total modeled costs for real access and retention",
-        "The alphabetical order of tier names"
+        "The alphabetical order of tier names",
+        "Total modeled costs for real access and retention"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Storage, access, minimum duration, and transition costs combine to determine the bill. Comparing storage price alone can select the more expensive tier under the actual workload.",
       "references": [
@@ -317,13 +318,13 @@
       "type": "single",
       "prompt": "One team reliably uses baseline compute every hour, but a migration will replace the instance type. What should it evaluate before buying a commitment?",
       "options": [
+        "Eligible spend after the planned migration",
         "Whether every Spot job can use one AZ",
         "Whether an archive supports direct reads",
-        "Eligible spend after the planned migration",
         "The exact length of IAM session tokens"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A commitment is valuable only to the extent eligible usage consumes it. Recalculate the stable baseline with the migration assumptions before choosing plan coverage.",
       "references": [
@@ -357,13 +358,13 @@
       "type": "single",
       "prompt": "A single AZ can be lost at peak. The API needs three healthy replicas throughout the event. Which two-zone allocation meets the requirement without scale-up?",
       "options": [
-        "Three in each of the two zones",
         "Five in one zone and one in the other",
+        "Three in each of the two zones",
         "Four in one zone and two in the other",
         "Two in each of the two zones"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Either zone must independently support three healthy targets. Total replica count alone does not prove the service survives loss of whichever side has more capacity.",
       "references": [
@@ -458,12 +459,12 @@
       "prompt": "A compute team needs containerized workers that run many hours with little host administration. What fits?",
       "options": [
         "One Lambda invocation per worker",
-        "ECS tasks on Fargate",
         "EC2 with individual manual launch scripts",
+        "ECS tasks on Fargate",
         "S3 buckets with parallel multipart uploads"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Fargate can run long-lived container tasks without a fleet to patch. Lambda duration limits and manual instance operation conflict with the stated requirements.",
       "references": [
@@ -477,13 +478,13 @@
       "type": "single",
       "prompt": "A team needs guaranteed matching EC2 capacity for a planned event, not necessarily a lower unit rate. Which option addresses capacity directly?",
       "options": [
+        "An On-Demand Capacity Reservation",
         "An EC2 Spot request with no fallback",
         "A Compute Savings Plan purchase alone",
-        "An On-Demand Capacity Reservation",
         "An S3 Standard-IA storage tier change"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "An On-Demand Capacity Reservation reserves matching capacity in a specified AZ. A Savings Plan primarily targets eligible usage discounts and does not guarantee physical capacity.",
       "references": [
@@ -517,13 +518,13 @@
       "type": "single",
       "prompt": "A failover surfaced errors that lasted after the new writer became available. Clients held old connections. What should a revised rehearsal prove?",
       "options": [
-        "A client reconnects and commits a new write",
         "A backup job alarm can be acknowledged",
         "A database identifier appears in inventory",
-        "A DNS answer exists before failover"
+        "A DNS answer exists before failover",
+        "A client reconnects and commits a new write"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The application must abandon obsolete connections and establish a working write path to the new writer. Resource availability alone does not establish that client operations recover.",
       "references": [
@@ -537,13 +538,13 @@
       "type": "single",
       "prompt": "A connection storm overwhelms a supported RDS engine. CPU improves briefly when clients stop opening new connections. Which control helps?",
       "options": [
-        "Run a daily cross-Region backup copy",
         "Use RDS Proxy for connection pooling",
+        "Run a daily cross-Region backup copy",
         "Increase S3 multipart upload thresholds",
         "Use a Route 53 geolocation policy"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "RDS Proxy pools and reuses connections for supported engines, directly addressing churn. Backups, DNS policy and object storage settings do not reduce database connection churn.",
       "references": [
@@ -577,14 +578,14 @@
       "type": "multiple",
       "prompt": "A partner in a second account must read a private SSE-KMS object using its own role. Which two resources need appropriate authorization? Select two.",
       "options": [
-        "The public DNS domain and hosted zone",
-        "The route table for every VPC subnet",
         "The S3 object or its containing bucket policy",
-        "The customer managed KMS key and its policy"
+        "The customer managed KMS key and its policy",
+        "The public DNS domain and hosted zone",
+        "The route table for every VPC subnet"
       ],
       "correct": [
-        2,
-        3
+        0,
+        1
       ],
       "explanation": "Cross-account access must allow the object request and the use of the encryption key. Routing and DNS configuration do not substitute for either permission check.",
       "references": [
@@ -599,12 +600,12 @@
       "prompt": "An expense application must resume within 40 minutes and lose at most five minutes of changes. A test restores in 28 minutes and loses eight minutes. What is true?",
       "options": [
         "Both objectives fail the test",
+        "RTO passes but RPO fails",
         "RPO passes but RTO fails",
-        "Both objectives pass the test",
-        "RTO passes but RPO fails"
+        "Both objectives pass the test"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Observed restore time is under 40 minutes, but the eight-minute data gap exceeds the allowed five. Fast recovery does not compensate for excess data loss.",
       "references": [
@@ -618,13 +619,13 @@
       "type": "single",
       "prompt": "A purchase confirmation reads the row just written and must never show stale state due to replication lag. Where should it read?",
       "options": [
-        "The writer endpoint",
         "A local replica with unknown lag",
         "A read cache with a one-day TTL",
-        "A nightly snapshot of purchases"
+        "A nightly snapshot of purchases",
+        "The writer endpoint"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The writer endpoint can serve the committed state without asynchronous replica lag. Existing replica, snapshot, or cache data may represent a state before the latest purchase.",
       "references": [
@@ -658,13 +659,13 @@
       "type": "single",
       "prompt": "A support agent pastes a valid presigned download URL into a public incident note. What property creates risk?",
       "options": [
+        "The link delegates the signed request",
         "The link rewrites the bucket's policies",
         "The link grants an AWS console session",
-        "The link delegates the signed request",
         "The link permanently exposes a KMS key"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A valid URL is a bearer capability for the specific signed request while valid. It neither discloses the signing key nor modifies the bucket policy.",
       "references": [
@@ -679,12 +680,12 @@
       "prompt": "A design uses fast asynchronous replication. An operator accidentally deletes a set of records and the deletion replicates. What other control is useful?",
       "options": [
         "A second DNS name for the same writer",
+        "Independently recoverable historical backups",
         "A lower cache TTL on static assets",
-        "A larger instance in the primary Region",
-        "Independently recoverable historical backups"
+        "A larger instance in the primary Region"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Historical backups provide a way to recover records before the bad change. Replicas can propagate incorrect writes and cannot by themselves protect against logical corruption.",
       "references": [
@@ -698,13 +699,13 @@
       "type": "single",
       "prompt": "A voting table takes most writes under one DynamoDB partition key. Which change targets write distribution?",
       "options": [
-        "Shard the key and aggregate intentional reads",
         "Create a cache for every new vote ID",
+        "Shard the key and aggregate intentional reads",
         "Move the dashboard to another Region",
         "Add a long TTL to each vote record"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Distributing the logical key across shards spreads writes. TTL, dashboard placement, and caching unique requests do not directly relieve concentration of storage-side writes.",
       "references": [
@@ -739,12 +740,12 @@
       "prompt": "A bucket is encrypted at rest but policy allows public reads. What addresses the exposure first?",
       "options": [
         "Transition frequently read files to another class",
-        "Rotate the encryption key and change its alias",
         "Remove public grants and enable Block Public Access",
+        "Rotate the encryption key and change its alias",
         "Require a longer TLS cipher suite name"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Encryption at rest does not protect against a permitted object request. The public authorization must be corrected and protected against unintended reintroduction.",
       "references": [
@@ -760,11 +761,11 @@
       "options": [
         "A stateless cold file archive",
         "Single-AZ local snapshotting",
-        "Backup and restore only",
-        "Warm standby"
+        "Warm standby",
+        "Backup and restore only"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Warm standby keeps a functional smaller environment running and scales it on failover. The cold alternatives require more deployment and restore work before accepting traffic.",
       "references": [
@@ -778,13 +779,13 @@
       "type": "single",
       "prompt": "A cache-aside service sees nearly all requests with unique session IDs in the cache key even though results are public and identical by city. What improves reuse?",
       "options": [
-        "Key by city after validating public data rules",
         "Reuse one key for all private user records",
         "Delete the backing store after first fill",
-        "Retain every session entry for a year"
+        "Retain every session entry for a year",
+        "Key by city after validating public data rules"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The reusable data identity belongs in the key. Verify that authorization and data variation permit sharing; combining private records could disclose data and retaining unused keys wastes capacity.",
       "references": [
@@ -819,13 +820,13 @@
       "type": "single",
       "prompt": "A private photo archive uses a standard S3 bucket origin behind CloudFront. Direct public bucket access must remain unavailable. Which design fits?",
       "options": [
-        "Put the bucket in a private hosted zone",
         "Configure OAC and a scoped bucket policy",
+        "Put the bucket in a private hosted zone",
         "Use an anonymous S3 access point policy",
         "Use the website endpoint with public read"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Origin Access Control signs requests to a supported bucket origin. A scoped bucket policy grants the distribution access without offering a public origin bypass.",
       "references": [
@@ -841,12 +842,12 @@
       "options": [
         "The snapshot icon color at the start",
         "Observed time until a representative transaction succeeds",
-        "The number of dashboard widgets present",
-        "Age of the latest verified recovered transaction"
+        "Age of the latest verified recovered transaction",
+        "The number of dashboard widgets present"
       ],
       "correct": [
         1,
-        3
+        2
       ],
       "explanation": "The first measurement supports RTO and the second supports RPO. Inventory or visual presentation does not establish that a real transaction was recovered or could complete.",
       "references": [
@@ -880,13 +881,13 @@
       "type": "single",
       "prompt": "A global CDN is enabled but almost every request has a unique nonessential cache key value. What reduces origin traffic if responses are genuinely interchangeable?",
       "options": [
+        "Remove the nonessential cache key variation",
         "Use a separate origin per cache key",
         "Lower every object's TTL to zero",
-        "Increase the number of IAM role sessions",
-        "Remove the nonessential cache key variation"
+        "Increase the number of IAM role sessions"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A normalized key allows equivalent requests to share a cached response. Validate that removed variations are not needed for authorization or representation before changing cache policy.",
       "references": [
@@ -900,13 +901,13 @@
       "type": "single",
       "prompt": "A portal exposes both an orders API and a help site under one HTTP hostname. Which service can choose a target based on path?",
       "options": [
-        "Application Load Balancer",
         "Gateway Load Balancer",
+        "Application Load Balancer",
         "A public NAT gateway",
         "Network Load Balancer"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "An Application Load Balancer can match application-layer properties such as HTTP paths, while the alternatives do not give the workload that routing behavior.",
       "references": [
@@ -921,12 +922,12 @@
       "prompt": "Workers block on a remote database and backlog is increasing while CPU is low. Which metric better estimates unmet work per active replica?",
       "options": [
         "Average EBS snapshot retention age",
-        "SQS backlog per in-service worker",
         "Number of route table associations",
+        "SQS backlog per in-service worker",
         "Number of KMS aliases in the Region"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Queue backlog per worker reflects unfinished demand relative to current capacity, whereas low CPU can coexist with workers blocked on I/O or a saturated dependency.",
       "references": [
@@ -941,12 +942,12 @@
       "prompt": "A company wants hub-and-spoke routing among a growing number of VPCs. Which option avoids a full mesh of individual peering connections?",
       "options": [
         "A CloudFront cache behavior",
-        "A single VPC peering pair",
         "AWS Transit Gateway",
+        "A single VPC peering pair",
         "An S3 gateway endpoint"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Transit Gateway is a regional routing hub for supported attachments. VPC peering is non-transitive and a single pair cannot route traffic among all spokes.",
       "references": [
@@ -960,13 +961,13 @@
       "type": "single",
       "prompt": "The team receives a budget alert tomorrow for a workload that can create thousands of calls in minutes. What addresses immediate runaway usage?",
       "options": [
+        "Bound work admission and invocation rates",
         "Keep resource expiry off during the test",
         "Enable unlimited retries for throttling",
-        "Increase the budget email recipient list",
-        "Bound work admission and invocation rates"
+        "Increase the budget email recipient list"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Financial alerts are delayed evidence, not a real-time circuit breaker. Independent controls cap admitted work and reduce exposure while the team monitors spend and technical signals.",
       "references": [
@@ -981,13 +982,13 @@
       "type": "single",
       "prompt": "Public traffic includes HTTP bursts matching known request attributes. Which control can make an application-layer filtering decision at CloudFront?",
       "options": [
-        "AWS WAF rule configuration",
         "EFS throughput configuration",
         "EC2 Capacity Reservation",
+        "AWS WAF rule configuration",
         "AWS Budgets cost planning"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "WAF can inspect matching HTTP request properties and apply rules at the supported entry point. Capacity, billing, and file throughput features solve different problems.",
       "references": [
@@ -1001,13 +1002,13 @@
       "type": "single",
       "prompt": "Every weekday a large batch starts at the same time. New instances need several minutes to become ready. What fits?",
       "options": [
-        "Scale down at the scheduled start time",
         "Schedule enough capacity before the batch",
+        "Scale down at the scheduled start time",
         "Only react once worker errors increase",
         "Disable checks while starting new workers"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Scheduled capacity ahead of the known burst absorbs warmup time. A delayed reaction or hiding health failures does not make usable capacity available at the deadline.",
       "references": [
@@ -1062,13 +1063,13 @@
       "type": "multiple",
       "prompt": "An HTTPS status site caches static responses. Which pair covers viewer transport and private S3 origin authorization? Select two.",
       "options": [
-        "Grant the distribution constrained origin access",
         "Configure plaintext viewer access only",
+        "Grant the distribution constrained origin access",
         "Allow anonymous reads on the origin bucket",
         "Require HTTPS on the viewer path"
       ],
       "correct": [
-        0,
+        1,
         3
       ],
       "explanation": "Viewer HTTPS protects transport to the distribution, while constrained origin access controls who may retrieve the content from the bucket. Those are separate boundaries.",
@@ -1083,13 +1084,13 @@
       "type": "single",
       "prompt": "A fleet has 150 fixed work items at four seconds each. There are no new arrivals and no bottlenecks beyond workers. At least how many workers are needed for an ideal 100-second drain?",
       "options": [
-        "Six workers",
         "Five workers",
+        "Six workers",
         "Four workers",
         "Three workers"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Total work is 600 worker-seconds. In the ideal fixture each worker contributes 100 seconds to the interval, so six workers are the minimum.",
       "references": [
@@ -1103,14 +1104,14 @@
       "type": "multiple",
       "prompt": "A team queries two fields in years of event files on S3. Which two changes can reduce unnecessary scanning? Select two.",
       "options": [
-        "Read all partitions before applying date filters",
         "Convert to a columnar format such as Parquet",
         "Partition files on a consistently filtered event date",
+        "Read all partitions before applying date filters",
         "Duplicate unused fields into additional JSON blobs"
       ],
       "correct": [
-        1,
-        2
+        0,
+        1
       ],
       "explanation": "Column projection and partition pruning can both cut scan volume. Reading everything first or duplicating unrelated fields increases or preserves unnecessary work.",
       "references": [
@@ -1125,12 +1126,12 @@
       "prompt": "A campus app has a strict in-Region rule and a preference for fewer operational tasks. How should a proposal using cross-Region persistence be treated?",
       "options": [
         "Give it full points for managed operations",
-        "Reject it before ranking preferences",
         "Approve it with a new tag for residency",
-        "Use the lowest-cost Region automatically"
+        "Use the lowest-cost Region automatically",
+        "Reject it before ranking preferences"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Residency is a hard constraint, so a design that breaks it is infeasible. Preferences only differentiate proposals that have already passed the mandatory gates.",
       "references": [
@@ -1147,11 +1148,11 @@
       "options": [
         "Compare pricing only, before failure results",
         "Skip the test because both designs use AWS",
-        "Exclude the design with no surviving writer",
-        "Assign the same resilience score to each"
+        "Assign the same resilience score to each",
+        "Exclude the design with no surviving writer"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A mandatory failure condition invalidates the first proposal before cost comparison. Document the failed write, then compare trade-offs among options that pass the hard requirements.",
       "references": [
@@ -1166,12 +1167,12 @@
       "prompt": "A sink gets duplicate readings after a partial job retry. Which transform rule makes retries safe for deterministic aggregate output?",
       "options": [
         "Append using a different batch ID every time",
+        "Upsert by stable window and sensor identity",
         "Advance the checkpoint before writing any data",
-        "Discard every record in recently used windows",
-        "Upsert by stable window and sensor identity"
+        "Discard every record in recently used windows"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Writing with stable output identifiers lets the same retry reproduce the intended aggregate. Appending with attempt identifiers can duplicate results, and premature checkpoints can lose data.",
       "references": [
@@ -1185,13 +1186,13 @@
       "type": "single",
       "prompt": "An account administrator wants a policy that places an organizational ceiling on rights without granting service permissions. Which control fits?",
       "options": [
-        "A service control policy",
         "An EC2 instance profile",
         "A security group ingress rule",
+        "A service control policy",
         "A CloudFront signed URL"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "An SCP limits the permissions available to affected identities in member accounts. An identity or resource policy must still grant the required service access.",
       "references": [
@@ -1205,13 +1206,13 @@
       "type": "single",
       "prompt": "Several independent consumers need their own copy of a billing event and durable backlog. What pattern meets both requirements?",
       "options": [
-        "Store filenames in a shared DNS TXT record",
         "Fan out with SNS to separate SQS queues",
+        "Store filenames in a shared DNS TXT record",
         "Use a single synchronous Lambda call chain",
         "Share one SQS queue across all consumers"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "SNS can distribute a copy to each subscribed queue. Separate queues preserve independent backlog, while consumers sharing one queue normally compete to receive work.",
       "references": [
@@ -1247,11 +1248,11 @@
       "options": [
         "A password copied from the console sign-in",
         "A second long-lived credentials file",
-        "A session token baked into the image",
-        "An IAM role attached via instance profile"
+        "An IAM role attached via instance profile",
+        "A session token baked into the image"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "An instance profile exposes temporary role credentials to the instance, where compatible SDK providers can renew them. Copied tokens expire and static keys require rotation.",
       "references": [
@@ -1266,13 +1267,13 @@
       "prompt": "A compliance reviewer wants evidence of encryption in transit and independent key authorization. Which pair should be tested? Select two.",
       "options": [
         "The client actually negotiates TLS",
-        "The reader is allowed to decrypt with the key",
         "The storage bucket has a readable DNS name",
-        "The subnet has more than one route table"
+        "The subnet has more than one route table",
+        "The reader is allowed to decrypt with the key"
       ],
       "correct": [
         0,
-        1
+        3
       ],
       "explanation": "TLS negotiation confirms protection on the transport path. Key access evidence establishes whether the reader can request decryption; a DNS name says nothing about either.",
       "references": [
@@ -1307,12 +1308,12 @@
       "prompt": "A health check tests only whether a TCP socket opens. The app returns errors when a required data store is unavailable. What improves the evidence?",
       "options": [
         "Change the storage lifecycle to weekly",
-        "Probe a bounded dependency-aware readiness path",
         "Enable another subnet ACL return rule",
+        "Probe a bounded dependency-aware readiness path",
         "Use a longer DNS record TTL for clients"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A TCP handshake proves only reachability. A bounded application probe can evaluate whether a target can safely serve work given the required dependency and failure behavior.",
       "references": [

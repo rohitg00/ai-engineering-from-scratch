@@ -1,5 +1,6 @@
 {
   "lesson": "104-ingress-and-edge-protection",
+  "answerOrder": "shuffled",
   "title": "Ingress and Edge Protection",
   "questions": [
     {
@@ -7,11 +8,11 @@
       "question": "Which service applies application request inspection rules at supported ingress points?",
       "options": [
         "AWS KMS",
+        "AWS WAF",
         "Amazon EBS",
-        "AWS Config",
-        "AWS WAF"
+        "AWS Config"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "WAF operates at the application request layer and can make decisions based on properties of requests."
     },
     {
@@ -31,11 +32,11 @@
       "question": "What checks whether edge filtering can be bypassed?",
       "options": [
         "Check request counts only at the edge",
-        "Try authorized edge and direct origin paths",
         "Measure average edge cache-hit ratio",
+        "Try authorized edge and direct origin paths",
         "Compare HTTP client TLS ciphers only"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "The test must show that normal traffic works at the edge and the equivalent direct origin path is denied."
     },
     {
@@ -44,10 +45,10 @@
       "options": [
         "Network Load Balancer",
         "Gateway Load Balancer",
-        "Application Load Balancer",
-        "A NAT gateway translator"
+        "A NAT gateway translator",
+        "Application Load Balancer"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "ALB uses application-layer routing conditions such as paths and hosts."
     },
     {

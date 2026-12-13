@@ -1,5 +1,6 @@
 {
   "lesson": "103-data-and-key-controls",
+  "answerOrder": "shuffled",
   "title": "Data and Key Controls",
   "questions": [
     {
@@ -42,24 +43,24 @@
       "stage": "check",
       "question": "Which setting protects against broadly public S3 permissions?",
       "options": [
-        "S3 Block Public Access",
         "S3 Transfer Acceleration",
+        "S3 Block Public Access",
         "S3 lifecycle expiration",
         "S3 inventory schedule"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Block Public Access overrides or prevents public access in supported cases; encryption does not serve that purpose."
     },
     {
       "stage": "post",
       "question": "What should rotating key material not be expected to do?",
       "options": [
-        "Keep older ciphertext decryptable",
         "Revoke a reader's authorization",
+        "Keep older ciphertext decryptable",
         "Produce key-management evidence",
         "Change the backing key material"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Rotation changes key material, not who is authorized to use the logical key."
     },
     {

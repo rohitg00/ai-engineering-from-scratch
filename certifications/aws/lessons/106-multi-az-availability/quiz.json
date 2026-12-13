@@ -1,5 +1,6 @@
 {
   "lesson": "106-multi-az-availability",
+  "answerOrder": "shuffled",
   "title": "Multi-AZ Availability",
   "questions": [
     {
@@ -43,35 +44,35 @@
       "question": "What weakness remains with four replicas in the same AZ?",
       "options": [
         "A distinct IAM trust domain",
+        "A shared zone failure boundary",
         "Insufficient Region-level DNS records",
-        "Read traffic crossing a different Region",
-        "A shared zone failure boundary"
+        "Read traffic crossing a different Region"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "All four replicas can disappear together even when total healthy capacity is high."
     },
     {
       "stage": "post",
       "question": "Where should availability testing place client retries?",
       "options": [
-        "Across the failover and reconnect window",
         "Only on a static file endpoint",
         "After terminating all access permanently",
-        "Only before the initial deployment"
+        "Only before the initial deployment",
+        "Across the failover and reconnect window"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "The test needs to prove that clients recover while the address or active writer changes."
     },
     {
       "stage": "post",
       "question": "Why might two healthy targets be necessary after failover?",
       "options": [
-        "To delete old backups automatically",
         "To meet the surviving service capacity",
+        "To delete old backups automatically",
         "To satisfy public DNS authority",
         "To renew credentials across Regions"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "An available target is not evidence that surviving throughput satisfies demand."
     }
   ]
