@@ -13,13 +13,13 @@
       "type": "single",
       "prompt": "An operator still has Editor after the project binding is removed. Which source should you inspect next?",
       "options": [
-        "The project's billing export configuration",
         "An inherited policy on the folder or organization",
+        "The project's billing export configuration",
         "The metadata labels on the operator's account",
         "A firewall rule on the subnet gateway"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "A role can come from an ancestor's allow policy, so a project edit alone may not remove it. Check memberships and bindings on the applicable ancestors.",
       "references": [
@@ -34,12 +34,12 @@
       "prompt": "After a small Cloud Run rollout, the new revision times out and the stable revision is healthy. What should the operator change first?",
       "options": [
         "Raise the timeout on the failing revision",
-        "Change the region of the registry image",
         "Route traffic back to the stable revision",
+        "Change the region of the registry image",
         "Set the old revision to zero traffic"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Routing back uses the known healthy revision without changing the failing container. A timeout adjustment, registry move, or full cutover does not address the immediate outage.",
       "references": [
@@ -54,12 +54,12 @@
       "prompt": "A retailer needs hourly scans of historical sales and simple SQL aggregation. It does not need low-latency row mutations. Which service fits?",
       "options": [
         "Cloud Bigtable",
-        "Cloud SQL",
         "Firestore",
-        "BigQuery"
+        "BigQuery",
+        "Cloud SQL"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "BigQuery is designed for analytical scans and aggregation. Cloud SQL, Firestore, and Bigtable serve different workloads such as transactional updates, document reads, or keyed access.",
       "references": [
@@ -73,13 +73,13 @@
       "type": "single",
       "prompt": "A partner team must create sandboxes governed by restrictions on external addresses. Where should it create the projects?",
       "options": [
-        "In a sandbox folder with the policy",
-        "In the same region as production",
+        "In a separate Cloud Billing account",
         "In a project set with the same label",
-        "In a separate Cloud Billing account"
+        "In the same region as production",
+        "In a sandbox folder with the policy"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The folder establishes a real inheritance boundary for organization policy. Labels, geography, and payer selection can group resources for other purposes but do not apply that policy.",
       "references": [
@@ -93,13 +93,13 @@
       "type": "multiple",
       "prompt": "Finance wants a warning as a single sandbox approaches its budget and a historical cost dataset. Which two settings address those goals?",
       "options": [
-        "A Cloud Billing export to BigQuery",
-        "A CPU quota for the sandbox project",
         "An audit log sink for VM changes",
-        "A budget filtered to the sandbox project"
+        "A budget filtered to the sandbox project",
+        "A CPU quota for the sandbox project",
+        "A Cloud Billing export to BigQuery"
       ],
       "correct": [
-        0,
+        1,
         3
       ],
       "explanation": "A filtered budget delivers threshold notifications for the sandbox, and a billing export makes usage available for analysis. CPU quotas and VM audit entries address unrelated controls.",
@@ -114,13 +114,13 @@
       "type": "single",
       "prompt": "A Cloud Run caller receives an authentication error after sending a token minted for a different service. What should change?",
       "options": [
-        "Add the caller to the Cloud Billing account",
         "Mint an ID token with this service as audience",
         "Use the runtime service account's private key",
+        "Add the caller to the Cloud Billing account",
         "Move the Cloud Run container to a new region"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "An authenticated Cloud Run call needs a supported token with the intended audience, and the caller also needs authorization. Changing region or billing does not fix audience mismatch.",
       "references": [
@@ -135,12 +135,12 @@
       "prompt": "Two teams need workloads in different projects to share centrally managed subnets. Which design supports that split?",
       "options": [
         "Two isolated networks using the same CIDRs",
-        "One public load balancer with two backends",
         "Shared VPC with host and service projects",
-        "A Cloud NAT gateway in each project"
+        "A Cloud NAT gateway in each project",
+        "One public load balancer with two backends"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Shared VPC lets a host project own network infrastructure while service projects attach approved workloads. Duplicate CIDRs, load balancing, or outbound NAT do not share subnets.",
       "references": [
@@ -156,11 +156,11 @@
       "options": [
         "Both services in the same Spot pool",
         "Only the transactional service nodes",
-        "Neither service because Spot is zonal",
-        "Only the checkpointed media workers"
+        "Only the checkpointed media workers",
+        "Neither service because Spot is zonal"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Spot capacity can be reclaimed, so workers need a recovery path. The transaction service cannot tolerate that behavior, while checkpoints make interruption manageable for the media job.",
       "references": [
@@ -174,13 +174,13 @@
       "type": "single",
       "prompt": "A VM deployment needs eight more regional vCPUs; the project has five available and the machine type is supported. What should the engineer do before retrying unchanged?",
       "options": [
-        "Request additional regional CPU quota",
+        "Enable Compute Engine in another project",
         "Increase the size of its billing budget",
         "Move the project to a different folder",
-        "Enable Compute Engine in another project"
+        "Request additional regional CPU quota"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Regional support does not imply available project quota. The unchanged request exceeds headroom, and neither a budget nor a folder placement creates additional quota.",
       "references": [
@@ -194,13 +194,13 @@
       "type": "single",
       "prompt": "A team has nightly database backups but has promised a short recovery time. What evidence is missing?",
       "options": [
-        "The count of backup snapshots available",
         "Elapsed time from a representative restore",
-        "A screenshot of the backup schedule",
-        "The storage class for the audit logs"
+        "The count of backup snapshots available",
+        "The storage class for the audit logs",
+        "A screenshot of the backup schedule"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Only a timed representative restore measures how quickly the team can recover. Backup metadata gives useful inventory but does not establish how long recovery will take.",
       "references": [
@@ -216,12 +216,12 @@
       "options": [
         "A Log Router sink to BigQuery",
         "A Cloud DNS decision log",
-        "A Cloud Monitoring metric alert",
-        "A higher Cloud Run max instance setting"
+        "A higher Cloud Run max instance setting",
+        "A Cloud Monitoring metric alert"
       ],
       "correct": [
         0,
-        2
+        3
       ],
       "explanation": "A Cloud Monitoring metric alert evaluates the application counter against the configured condition. A Log Router sink routes matching log entries to BigQuery for durable analysis. Neither DNS logs nor Cloud Run scaling provides those two controls.",
       "references": [
@@ -235,13 +235,13 @@
       "type": "single",
       "prompt": "A CI system running outside Google Cloud needs temporary credentials without storing a Google key. What should it use?",
       "options": [
-        "A user password synced from Cloud Identity",
         "A public binding for its deployment service",
-        "A shared default VM service account JSON key",
-        "A workload identity pool with a trusted provider"
+        "A workload identity pool with a trusted provider",
+        "A user password synced from Cloud Identity",
+        "A shared default VM service account JSON key"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A workload identity pool can trust an external identity provider and exchange its credentials for short-lived access. A shared static key or public role widens access.",
       "references": [
