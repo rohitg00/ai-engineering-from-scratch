@@ -173,7 +173,7 @@
       "domain": "detection",
       "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
       "type": "multiple",
-      "prompt": "A CloudWatch alarm tied to a log metric filter for denied corpus writes never enters ALARM, although matching text is present. Which two causes should the team check?",
+      "prompt": "A CloudWatch alarm tied to a log metric filter for denied corpus writes never enters ALARM, although denial messages are present in the logs. Which two causes should the team check?",
       "options": [
         "The alarm on the metric uses the wrong statistic or threshold",
         "The log group is encrypted with a customer managed KMS key",
@@ -184,7 +184,7 @@
         0,
         2
       ],
-      "explanation": "Metric filters only count events that match their pattern, and an alarm with the wrong statistic or threshold never changes state even when counts rise.",
+      "explanation": "A visible denial message does not prove it matches the filter's expected structure. If the filter emits a metric for the corpus denials, verify the alarm is evaluating it with the intended statistic and threshold.",
       "references": [
         "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
       ]
@@ -447,7 +447,7 @@
       "correct": [
         1
       ],
-      "explanation": "Origin access control lets CloudFront sign requests to S3, and a bucket policy that allows only that distribution blocks direct reads.",
+      "explanation": "Origin access control lets CloudFront sign requests to S3, and a private origin bucket policy scoped to that distribution authorizes the signed reads without granting public S3 access.",
       "references": [
         "certifications/aws/lessons/245-edge-protection-and-waf"
       ]
@@ -1072,7 +1072,7 @@
       "correct": [
         3
       ],
-      "explanation": "Secrets Manager rotation updates the credential on a schedule, and applications that fetch it at run time pick up the new value.",
+      "explanation": "Secrets Manager can rotate the retrieval database credential on a schedule. Use a rotation strategy that keeps connections available, such as alternating users where supported, and have the assistant refresh cached credentials and reconnect.",
       "references": [
         "certifications/aws/lessons/253-secrets-integrity-and-retention"
       ]

@@ -60,7 +60,7 @@
         "Delete the image and all prior revisions"
       ],
       "correct": 0,
-      "explanation": "Routing traffic back restores the known baseline. Keep the failed revision and telemetry for diagnosis."
+      "explanation": "Routing traffic back to the healthy revision restores the approved-source baseline. Keep sanitized telemetry from the failed revision to diagnose the withdrawn result."
     },
     {
       "stage": "post",

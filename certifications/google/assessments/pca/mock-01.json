@@ -22,7 +22,7 @@
       "correct": [
         3
       ],
-      "explanation": "Recovery should be established by the user-visible behavior that was impaired, not solely by process startup or backend control-plane state.",
+      "explanation": "Confirm the impaired user journey, for example by running a synthetic policy lookup and checking that the assistant produces a draft with the expected source. Process startup alone cannot prove the recovery.",
       "references": [
         "certifications/google/lessons/65-reliability-and-operations"
       ]
@@ -223,7 +223,7 @@
       "correct": [
         2
       ],
-      "explanation": "Business continuity covers customer communication and essential business operations while recovery occurs; a working technical restore does not establish that teams can coordinate the response.",
+      "explanation": "The business continuity plan assigns staff communications and ownership of manual handling for urgent tickets. A successful technical restore cannot show that those duties are covered during an outage.",
       "references": [
         "certifications/google/lessons/63-process-optimization-and-cost"
       ]
@@ -233,7 +233,7 @@
       "domain": "security-compliance",
       "objective": "Design for security",
       "type": "single",
-      "prompt": "A training data project already uses IAM. The owner also wants a supported managed data service to block requests crossing its service perimeter. Which mechanism adds that control?",
+      "prompt": "A training data project already uses IAM. The owner also needs a service perimeter to restrict cross-boundary requests to its supported managed data services. Which mechanism adds that control?",
       "options": [
         "VPC Service Controls",
         "Cloud Build substitutions",
@@ -297,7 +297,7 @@
       "options": [
         "Approved locations for data and copies",
         "Length of the operations document",
-        "Estimated reduction in status calls alone",
+        "Estimated reduction in missed alerts alone",
         "Preference for one common runtime"
       ],
       "correct": [

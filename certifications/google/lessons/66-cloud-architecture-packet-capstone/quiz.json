@@ -17,10 +17,10 @@
     },
     {
       "stage": "check",
-      "question": "A restored telemetry database is eight minutes behind and its RPO is fifteen. What passes?",
+      "question": "A restored telemetry database is eight minutes behind and its RPO is fifteen minutes. What passes?",
       "options": [
-        "The automated failover time target",
         "The end-to-end SLO for a month",
+        "The automated failover time target",
         "The observed recovery point",
         "The explicit deployment rollback"
       ],
@@ -37,7 +37,7 @@
         "A venue for the review meeting"
       ],
       "correct": 1,
-      "explanation": "Observable tests and a responsible owner let reviewers verify the claimed boundary and maintain it."
+      "explanation": "Record successful access to approved telemetry and denied access to restricted sources, along with the owner responsible for rerunning both tests."
     },
     {
       "stage": "check",

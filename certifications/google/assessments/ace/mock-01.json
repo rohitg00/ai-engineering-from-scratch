@@ -77,7 +77,7 @@
         "Cloud Trace for request spans",
         "Cloud DNS for private zone delegation",
         "Cloud Logging with a revision filter",
-        "Cloud Billing export to estimate tax"
+        "Cloud Billing export for model SKU spend"
       ],
       "correct": [
         0,
@@ -699,7 +699,7 @@
       "domain": "cloud-operations",
       "objective": "Manage data lifecycle, jobs, backups, restore, and encryption",
       "type": "single",
-      "prompt": "An evaluation pipeline finished, but the BigQuery table it should populate is empty. What should the operator check first?",
+      "prompt": "A Dataflow evaluation pipeline finished, but the BigQuery table it should populate is empty. What should the operator check first?",
       "options": [
         "Replace the folder's audit log retention policy",
         "Add capacity to the unrelated GKE node pool",
@@ -709,7 +709,7 @@
       "correct": [
         3
       ],
-      "explanation": "The running product records job execution and possible sink errors, giving evidence about records reaching the destination. Scaling unrelated resources or changing alert thresholds provides no diagnosis.",
+      "explanation": "Dataflow job state, output counters, and sink errors show whether the evaluation records made it to BigQuery. Scaling unrelated resources or changing alert thresholds provides no diagnosis.",
       "references": [
         "certifications/google/lessons/44-operating-cloud-solutions"
       ]
@@ -739,7 +739,7 @@
       "domain": "cloud-operations",
       "objective": "Investigate incidents with metrics, logging, diagnostics, and service health",
       "type": "single",
-      "prompt": "An inference VM needs guest logs and host memory metrics that are absent from the basic dashboard. What should be configured?",
+      "prompt": "An inference VM needs guest logs and guest memory metrics that are absent from the basic dashboard. What should be configured?",
       "options": [
         "Cloud NAT with additional reserved external addresses",
         "Ops Agent with the required VM telemetry inputs",

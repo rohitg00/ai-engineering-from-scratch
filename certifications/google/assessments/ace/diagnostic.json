@@ -15,7 +15,7 @@
       "prompt": "A contractor still has Editor in the model-serving project after you remove the project binding. Where should you inspect for a grant that still applies?",
       "options": [
         "The project's billing export configuration",
-        "The metadata labels on the operator's account",
+        "The metadata labels on the contractor's account",
         "A firewall rule on the subnet gateway",
         "An inherited policy on the folder or organization"
       ],
@@ -155,15 +155,15 @@
       "type": "single",
       "prompt": "A model evaluation job can resume from checkpoints but live inference must not be interrupted. Which deployment suits discounted interruptible capacity?",
       "options": [
-        "Only the checkpointed media workers",
+        "Only the evaluation job",
         "Both services in the same Spot pool",
-        "Only the transactional service nodes",
+        "Only the live inference replicas",
         "Neither service because Spot is zonal"
       ],
       "correct": [
         0
       ],
-      "explanation": "Spot capacity can be reclaimed, so workers need a recovery path. The transaction service cannot tolerate that behavior, while checkpoints make interruption manageable for the media job.",
+      "explanation": "Spot capacity can be reclaimed. The evaluation workers can resume from checkpoints after interruption, while the live inference service in this scenario cannot tolerate that interruption.",
       "references": [
         "certifications/google/lessons/41-compute-and-deployment"
       ]

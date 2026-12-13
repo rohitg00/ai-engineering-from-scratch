@@ -13,7 +13,7 @@
         "Policy, boundary, session, and resource tag set"
       ],
       "correct": 2,
-      "explanation": "Each entry must show what is in place, what must fail, proof, and who owns it."
+      "explanation": "Record the index access control, a forbidden request to test, evidence of the denial, and the owner responsible for the control."
     },
     {
       "stage": "check",
