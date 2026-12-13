@@ -6,16 +6,14 @@ diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](C
 **Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
 12-question diagnostic, a 50-question full mock, and a credential-free Cloud
 Run MCP release capstone.
-
 **Professional Cloud Architect (`PCA`)** is published with seven lessons, a
 12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
-
 **Professional Machine Learning Engineer (`PMLE`)** is published with eight
 lessons, a 12-question diagnostic, a 55-question full mock, and a credential-free
 ML release capstone. The route follows the English guide dated June 1, 2026.
-
-**Professional Agentic Architect** is in active development using the six shared
-foundation lessons (`00`–`05`).
+**Professional Agentic Architect (`PAA`)** is published with 25 lessons, a
+deployed ADK + MCP capstone, a 15-question diagnostic, and two 55-question full
+mocks.
 
 This is an independent community curriculum. It is not affiliated with, endorsed
 by, sponsored by, or authorized by Google. It does not issue credentials or
@@ -25,27 +23,49 @@ guarantee a passing result.
 
 | Code | Credential | Assessments | Official guide | Route |
 |---|---|---|---|---|
-| GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
-| ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
-| PCA | [Google Cloud Professional Cloud Architect](https://aiengineeringfromscratch.com/certification?id=google-pca) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
-| PMLE | Google Cloud Professional Machine Learning Engineer | Diagnostic (12) + Full Mock (55, 120 min) | [June 1, 2026 exam guide PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 lessons |
+| GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
+| ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
+| PCA | [Google Cloud Professional Cloud Architect](tracks/pca.json) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
+| PMLE | [Google Cloud Professional Machine Learning Engineer](tracks/pmle.json) | Diagnostic (12) + Full Mock (55, 120 min) | [June 1, 2026 exam guide PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 lessons |
+| PAA | [Professional Agentic Architect](tracks/google-paa.json) | Diagnostic (15) + 2 Full Mocks (55 each, 120 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 lessons |
 
 ## Lesson index
 
-### Shared Wave 1 foundations (`00`–`05`)
-- [00 — Separate Generative AI Capabilities from Foundation Model Limits](lessons/00-generative-ai-and-model-limits/)
-- [01 — Select the Right Google Foundation Model for the Workload](lessons/01-gemini-models-and-model-selection/)
-- [02 — Control Model Behavior with Prompt Design, Context, and Sampling](lessons/02-prompts-and-context/)
-- [03 — Anchor Outputs in Verified Evidence with Grounding and RAG](lessons/03-grounding-and-retrieval/)
-- [04 — Evaluate Model Outputs and Design Human-in-the-Loop Controls](lessons/04-output-evaluation-and-human-review/)
-- [05 — Govern AI Systems with Responsible AI, Privacy Controls, and SAIF](lessons/05-responsible-ai-and-data-governance/)
+### Shared Wave 1 foundations (`00`-`05`)
+- [00 - Separate Generative AI Capabilities from Foundation Model Limits](lessons/00-generative-ai-and-model-limits/)
+- [01 - Select the Right Google Foundation Model for the Workload](lessons/01-gemini-models-and-model-selection/)
+- [02 - Control Model Behavior with Prompt Design, Context, and Sampling](lessons/02-prompts-and-context/)
+- [03 - Anchor Outputs in Verified Evidence with Grounding and RAG](lessons/03-grounding-and-retrieval/)
+- [04 - Evaluate Model Outputs and Design Human-in-the-Loop Controls](lessons/04-output-evaluation-and-human-review/)
+- [05 - Govern AI Systems with Responsible AI, Privacy Controls, and SAIF](lessons/05-responsible-ai-and-data-governance/)
 
-### Generative AI Leader (`30`–`34`)
-- [30 — Choose the Right Google Cloud Generative AI Product Tier](lessons/30-google-cloud-product-selection/)
-- [31 — Prioritize High-Value Generative AI Use Cases and Workflows](lessons/31-use-case-and-workflow-prioritization/)
-- [32 — Drive Generative AI Adoption and Change Management](lessons/32-adoption-and-change-management/)
-- [33 — Measure Generative AI Business Value, Cost Drivers, and ROI](lessons/33-business-value-and-success-metrics/)
-- [34 — Design an Executive Generative AI Rollout Strategy Capstone](lessons/34-leader-rollout-strategy-capstone/)
+### Generative AI Leader (`30`-`34`)
+- [30 - Choose the Right Google Cloud Generative AI Product Tier](lessons/30-google-cloud-product-selection/)
+- [31 - Prioritize High-Value Generative AI Use Cases and Workflows](lessons/31-use-case-and-workflow-prioritization/)
+- [32 - Drive Generative AI Adoption and Change Management](lessons/32-adoption-and-change-management/)
+- [33 - Measure Generative AI Business Value, Cost Drivers, and ROI](lessons/33-business-value-and-success-metrics/)
+- [34 - Design an Executive Generative AI Rollout Strategy Capstone](lessons/34-leader-rollout-strategy-capstone/)
+
+### Professional Agentic Architect (`20`-`38`)
+- [20 - Agent Patterns and Orchestration](lessons/20-agent-patterns-and-orchestration/)
+- [21 - Low-Code Agent Design](lessons/21-low-code-agent-design/)
+- [22 - Enterprise Data and Workflow Integrations](lessons/22-enterprise-data-and-workflow-integrations/)
+- [23 - Coding Agents on Google Cloud](lessons/23-coding-agents-on-google-cloud/)
+- [24 - Repository Instructions and Reusable Skills](lessons/24-repository-instructions-and-reusable-skills/)
+- [25 - MCP Tool Contracts](lessons/25-mcp-tool-contracts/)
+- [26 - ADK Agent Development](lessons/26-adk-agent-development/)
+- [27 - State and Sessions](lessons/27-state-and-sessions/)
+- [28 - Multimodal and Structured Agent Inputs](lessons/28-multimodal-and-structured-agent-inputs/)
+- [29 - A2A Delegation](lessons/29-a2a-delegation/)
+- [30 - Agent Runtime Deployment](lessons/30-agent-runtime-deployment/)
+- [31 - Cloud Run Deployment](lessons/31-cloud-run-deployment/)
+- [32 - Agent Evaluation Datasets and Rubrics](lessons/32-agent-evaluation-datasets-and-rubrics/)
+- [33 - Regression Testing and Trace Debugging](lessons/33-regression-testing-and-trace-debugging/)
+- [34 - Latency, Cost, and Rollout Controls](lessons/34-latency-cost-and-rollout-controls/)
+- [35 - Agent Identity and Policy Boundaries](lessons/35-agent-identity-and-policy-boundaries/)
+- [36 - Secrets, Prompt Injection, and Data Boundaries](lessons/36-secrets-prompt-injection-and-data-boundaries/)
+- [37 - Human Approval, Auditability, and Governance](lessons/37-human-approval-auditability-and-governance/)
+- [38 - Architect Capstone: Deployed ADK and MCP Agent](lessons/38-architect-capstone-deployed-adk-mcp/)
 
 ### Associate Cloud Engineer (`40`–`46`)
 - [40 — Set Up Projects, Billing, and Quotas](lessons/40-projects-billing-and-quotas/)

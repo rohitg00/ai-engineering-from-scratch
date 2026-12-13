@@ -1,0 +1,27 @@
+{
+  "service_id": "ops-agent-governance",
+  "registry_governance": {
+    "registered_in_agent_registry": true,
+    "owner_team": "platform-sre@company.example",
+    "risk_tier": "high",
+    "review_cycle_days": 90
+  },
+  "hitl_approvals": {
+    "required_for_irreversible_actions": true,
+    "payload_hash_bound": true,
+    "approval_ttl_minutes": 15,
+    "high_impact_actions": ["delete_replica", "modify_iam_policy", "issue_refund_over_500"]
+  },
+  "audit_logs": {
+    "admin_activity_enabled": true,
+    "data_access_enabled": true,
+    "retention_lock_enabled": true,
+    "retention_days": 365,
+    "required_fields": ["trace_id", "caller_id", "agent_identity", "tool_name", "payload_hash", "approver_id"]
+  },
+  "kill_switch": {
+    "enabled": true,
+    "mechanism": "agent_registry_disable_and_iam_deny",
+    "max_activation_seconds": 30
+  }
+}

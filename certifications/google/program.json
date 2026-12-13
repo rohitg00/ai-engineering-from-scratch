@@ -8,9 +8,9 @@
   "lastVerified": "2026-12-13",
   "guideVersion": "English PDFs linked from the official exam pages",
   "guideEffective": "Verified December 2026",
-  "summary": "Independent preparation for Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, and Professional Machine Learning Engineer, with original practice exams and credential-free labs.",
+  "summary": "Independent Google Cloud certification preparation featuring Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Machine Learning Engineer, and Professional Agentic Architect, each with a published lesson route, credential-free labs, and original practice assessments.",
   "accessNoticeTitle": "Official Google Cloud exam guides",
-  "accessNotice": "Published tracks each have an ordered lesson route, a diagnostic, and a full mock. The architecture route includes two original practice cases and a decision packet capstone. Professional Agentic Architect is in development using the shared foundation lessons.",
+  "accessNotice": "Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Machine Learning Engineer, and Professional Agentic Architect all have published lesson routes, hands-on labs, diagnostics, and full mocks.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
   "scoringNotice": "Practice scores are raw curriculum percentages, not official Google Cloud exam results or a prediction of a pass.",
   "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions are original.",
@@ -65,20 +65,7 @@
     "google-gai-l",
     "google-ace",
     "google-pca",
-    "google-pmle"
-  ],
-  "plannedLessons": [
-    "certifications/google/lessons/20-agent-patterns-and-orchestration",
-    "certifications/google/lessons/21-low-code-agent-design",
-    "certifications/google/lessons/22-enterprise-data-and-workflow-integrations",
-    "certifications/google/lessons/23-coding-agents-on-google-cloud",
-    "certifications/google/lessons/24-repository-instructions-and-reusable-skills",
-    "certifications/google/lessons/25-mcp-tool-contracts",
-    "certifications/google/lessons/26-adk-agent-development",
-    "certifications/google/lessons/27-state-and-sessions",
-    "certifications/google/lessons/28-multimodal-and-structured-agent-inputs",
-    "certifications/google/lessons/29-a2a-delegation",
-    "certifications/google/lessons/30-agent-runtime-deployment",
-    "certifications/google/lessons/31-cloud-run-deployment"
+    "google-pmle",
+    "google-paa"
   ]
 }
