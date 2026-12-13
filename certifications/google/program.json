@@ -5,12 +5,12 @@
   "provider": "Google Cloud",
   "publisher": "AI Engineering from Scratch",
   "version": "1.0.0",
-  "lastVerified": "2026-12-11",
-  "guideVersion": "2026 English PDFs linked from the official exam pages",
+  "lastVerified": "2026-12-13",
+  "guideVersion": "English PDFs linked from the official exam pages",
   "guideEffective": "Verified December 2026",
-  "summary": "Independent Google Cloud certification preparation featuring Generative AI Leader (11 lessons, diagnostic, and 50-question full mock) and Professional Agentic Architect (25 lessons, capstone, diagnostic, and two 55-question full mocks).",
+  "summary": "Independent Google Cloud certification preparation featuring Generative AI Leader (11 lessons, diagnostic, and 50-question full mock), Associate Cloud Engineer (7 lessons, capstone, diagnostic, and 50-question full mock), and Professional Agentic Architect (25 lessons, capstone, diagnostic, and two 55-question full mocks).",
   "accessNoticeTitle": "Official Google Cloud exam guides",
-  "accessNotice": "Both Generative AI Leader and Professional Agentic Architect are live on top of the six shared foundation lessons, with hands-on labs, diagnostics, and full mocks.",
+  "accessNotice": "Generative AI Leader, Associate Cloud Engineer, and Professional Agentic Architect are all live with hands-on labs, diagnostics, and full mocks.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
   "scoringNotice": "Practice scores are raw curriculum percentages, not official Google Cloud exam results or a prediction of a pass.",
   "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions are original.",
@@ -23,6 +23,14 @@
     {
       "label": "Generative AI Leader exam guide",
       "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+    },
+    {
+      "label": "Associate Cloud Engineer",
+      "url": "https://cloud.google.com/learn/certification/cloud-engineer"
+    },
+    {
+      "label": "Associate Cloud Engineer exam guide",
+      "url": "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf"
     },
     {
       "label": "Professional Agentic Architect",
@@ -39,6 +47,7 @@
   ],
   "tracks": [
     "google-gai-l",
+    "google-ace",
     "google-paa"
   ]
 }

@@ -1,11 +1,11 @@
 # Start preparing for a Google Cloud certification
 
-AEFS publishes independent study paths for Google Cloud's AI credentials, built
-on the six shared foundation lessons (`00`-`05`):
+AEFS publishes independent study paths for Google Cloud credentials:
 
 | If your goal is… | AEFS route | Official Google Cloud page |
 |---|---|---|
 | Choose generative AI products, govern risk, and lead adoption | **Live:** [Generative AI Leader (`gai-l`)](tracks/gai-l.json) - 11 lessons, diagnostic, 50-question mock, and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
+| Set up, deploy, operate, and secure cloud workloads | **Live:** [Associate Cloud Engineer (`ace`)](tracks/ace.json) - seven lessons, diagnostic, 50-question mock, and a Cloud Run MCP capstone | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
 | Design, build, evaluate, deploy, and govern agents on Google Cloud | **Live:** [Professional Agentic Architect (`google-paa`)](tracks/google-paa.json) - 25 lessons, capstone, diagnostic, and two 55-question mocks | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
 Use [the Google certification tutor](../../skills/google-certification/SKILL.md)
@@ -14,6 +14,12 @@ to choose a route, work through lessons interactively, and track progress in
 `google-certification`; in Claude Code, run `/google-certification`. See the
 [source verification ledger](research/source-verification-ledger.md) for guide
 links and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
+
+For ACE, start with the [diagnostic](assessments/ace/diagnostic.json) or open
+the [web track](https://aiengineeringfromscratch.com/certification?id=google-ace)
+to take it interactively. Pick a 14-day or 28-day plan from the track manifest.
+Work through lessons 40–46, then take the 120-minute [full mock](assessments/ace/mock-01.json).
+The labs run offline by default; the capstone's cloud runbook is optional.
 
 AEFS is not affiliated with Google. Check Google's official pages for current
 exam details.

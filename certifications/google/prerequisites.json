@@ -103,6 +103,32 @@
     ],
     "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp": [
       "certifications/google/lessons/37-human-approval-auditability-and-governance"
+    ],
+    "certifications/google/lessons/40-projects-billing-and-quotas": [],
+    "certifications/google/lessons/41-compute-and-deployment": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/42-storage-and-data-solutions": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/43-networking-and-infrastructure-as-code": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/44-operating-cloud-solutions": [
+      "certifications/google/lessons/41-compute-and-deployment",
+      "certifications/google/lessons/42-storage-and-data-solutions",
+      "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+    ],
+    "certifications/google/lessons/45-iam-and-workload-identity": [
+      "certifications/google/lessons/40-projects-billing-and-quotas"
+    ],
+    "certifications/google/lessons/46-cloud-run-mcp-service-capstone": [
+      "certifications/google/lessons/40-projects-billing-and-quotas",
+      "certifications/google/lessons/41-compute-and-deployment",
+      "certifications/google/lessons/42-storage-and-data-solutions",
+      "certifications/google/lessons/43-networking-and-infrastructure-as-code",
+      "certifications/google/lessons/44-operating-cloud-solutions",
+      "certifications/google/lessons/45-iam-and-workload-identity"
     ]
   }
 }

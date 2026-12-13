@@ -1,11 +1,14 @@
 # Google Cloud certification curriculum
 
-Independent community preparation for Google Cloud's AI certifications. Both
-**Generative AI Leader (`GAI-L`)** (11 lessons, diagnostic, 50-question mock,
-and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md)) and
-**Professional Agentic Architect (`PAA`)** (25 lessons, deployed ADK + MCP
-capstone, diagnostic, and two 55-question mocks) are published on top of the
-six shared foundation lessons (`00`-`05`).
+Independent community preparation for Google Cloud certifications.
+**Generative AI Leader (`GAI-L`)** is published with 11 lessons, a 12-question
+diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+**Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
+12-question diagnostic, a 50-question full mock, and a credential-free Cloud
+Run MCP release capstone.
+**Professional Agentic Architect (`PAA`)** is published with 25 lessons (on top
+of the six shared foundation lessons `00`-`05`), a deployed ADK + MCP capstone,
+a 15-question diagnostic, and two 55-question full mocks.
 
 This is an independent community curriculum. It is not affiliated with, endorsed
 by, sponsored by, or authorized by Google. It does not issue credentials or
@@ -16,6 +19,7 @@ guarantee a passing result.
 | Code | Credential | Assessments | Official guide | Route |
 |---|---|---|---|---|
 | GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
+| ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 | PAA | [Professional Agentic Architect](tracks/google-paa.json) | Diagnostic (15) + 2 Full Mocks (55 each, 120 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 lessons |
 
 ## Lesson index
@@ -55,6 +59,20 @@ guarantee a passing result.
 - [36 - Secrets, Prompt Injection, and Data Boundaries](lessons/36-secrets-prompt-injection-and-data-boundaries/)
 - [37 - Human Approval, Auditability, and Governance](lessons/37-human-approval-auditability-and-governance/)
 - [38 - Architect Capstone: Deployed ADK and MCP Agent](lessons/38-architect-capstone-deployed-adk-mcp/)
+
+### Associate Cloud Engineer (`40`–`46`)
+- [40 — Set Up Projects, Billing, and Quotas](lessons/40-projects-billing-and-quotas/)
+- [41 — Choose and Deploy Google Cloud Compute](lessons/41-compute-and-deployment/)
+- [42 — Plan and Deploy Storage and Data Services](lessons/42-storage-and-data-solutions/)
+- [43 — Implement Networking and Review Infrastructure as Code](lessons/43-networking-and-infrastructure-as-code/)
+- [44 — Operate and Troubleshoot Google Cloud Services](lessons/44-operating-cloud-solutions/)
+- [45 — Manage IAM and Keyless Workload Identity](lessons/45-iam-and-workload-identity/)
+- [46 — Ship an Authenticated MCP Service on Cloud Run](lessons/46-cloud-run-mcp-service-capstone/)
+
+The route reuses the shared [Agent Runtime](lessons/30-agent-runtime-deployment/),
+[Cloud Run](lessons/31-cloud-run-deployment/), [MCP contract](lessons/25-mcp-tool-contracts/),
+and [responsible AI](lessons/05-responsible-ai-and-data-governance/) lessons as optional
+deep dives. The required route does not assume prior agent engineering experience.
 
 ## Onboarding and authoring
 
