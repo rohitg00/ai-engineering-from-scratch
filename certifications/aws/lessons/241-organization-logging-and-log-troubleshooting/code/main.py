@@ -41,6 +41,6 @@ def retention_days_short(log_sources, minimum_days):
 if __name__ == "__main__":
     trail = {"organization_trail": True, "multi_region": True, "log_file_validation": False, "kms_encrypted": True}
     print("trail gaps:", trail_gaps(trail))
-    print("data event gaps:", data_event_gaps(["payroll", "evidence"], ["evidence"]))
+    print("data event gaps:", data_event_gaps(["policy-corpus", "evidence"], ["evidence"]))
     print(diagnose_missing_logs({"logging_enabled": True, "bucket_policy_allows_service": True,
                                  "kms_encrypted": True, "key_policy_allows_service": False}))

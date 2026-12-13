@@ -6,7 +6,7 @@
   "shortName": "Security Specialty",
   "level": "Specialty",
   "accent": "red",
-  "summary": "Detect, respond to, and prevent security events across an AWS organization with offline labs, a diagnostic, a full mock, and an evidence bundle capstone.",
+  "summary": "Detect, respond to, and prevent security events in a multi-account Amazon Bedrock assistant, with offline labs, a diagnostic, a full mock, and a security evidence bundle capstone.",
   "audience": "Security engineers, cloud architects, and platform engineers who secure AWS workloads and organizations.",
   "recommendedExperience": [
     "AWS targets candidates with 3 to 5 years of experience designing and implementing security solutions in the cloud.",

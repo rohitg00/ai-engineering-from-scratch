@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A team moves a web tier into a subnet with a custom network ACL. They allow inbound 443 and outbound 443 and expect HTTPS to work. Clients time out. The security group is fine. The problem is the response: it leaves the server toward the client's ephemeral port, such as 50123, and the outbound ACL allows only 443. SCS-C03 Task 3.3 asks you to design and troubleshoot network security controls. Most failures in this task come from mixing up stateful and stateless behavior.
+Trace a retrieval client connecting to an isolated inference endpoint. Mark request and return ports separately for any stateless network ACL, then explain why the same responses do not require a mirrored rule for the stateful security group.
+
+A team moves a inference API tier into a subnet with a custom network ACL. They allow inbound 443 and outbound 443 and expect HTTPS to work. Clients time out. The security group is fine. The problem is the response: it leaves the server toward the client's ephemeral port, such as 50123, and the outbound ACL allows only 443. SCS-C03 Task 3.3 asks you to design and troubleshoot network security controls. Most failures in this task come from mixing up stateful and stateless behavior.
 
 ### Security groups are stateful
 

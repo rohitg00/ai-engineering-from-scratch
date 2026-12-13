@@ -12,7 +12,7 @@
       "domain": "detection",
       "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
       "type": "single",
-      "prompt": "A company wants GuardDuty findings from 40 accounts in one place, with new accounts covered automatically. What should the security team configure?",
+      "prompt": "An ML platform spans 40 AWS accounts. The security team wants GuardDuty findings in one place and wants new member accounts covered automatically. What should it configure?",
       "options": [
         "A GuardDuty detector in each account that emails findings to the team",
         "An SCP that requires GuardDuty to be enabled before each account is created",
@@ -32,7 +32,7 @@
       "domain": "detection",
       "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
       "type": "single",
-      "prompt": "Security Hub shows the same misconfigured bucket as three findings from different checks. The on-call engineer should open one ticket at the highest severity. What logic should the router use?",
+      "prompt": "Security Hub reports the same exposed grounding corpus bucket in three findings from different checks. The on-call engineer wants one ticket at the highest severity. What logic should the router use?",
       "options": [
         "Deduplicate by resource and keep the highest severity",
         "Keep the first finding received and drop the rest",
@@ -52,7 +52,7 @@
       "domain": "detection",
       "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
       "type": "single",
-      "prompt": "Which service is best suited to discover and classify personal data stored in S3 buckets across an organization?",
+      "prompt": "The AI governance team must discover personal data already present in candidate S3 training corpora across its organization. Which service is best suited?",
       "options": [
         "Amazon Macie",
         "AWS Firewall Manager",
@@ -73,7 +73,7 @@
       "domain": "detection",
       "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
       "type": "single",
-      "prompt": "A team needs an alert within minutes whenever a high-severity GuardDuty finding appears. What is the simplest design?",
+      "prompt": "The model-serving platform needs an alert within minutes of a high-severity GuardDuty finding. What is the simplest design?",
       "options": [
         "A weekly Athena query over exported findings in Amazon S3",
         "An EventBridge rule on high severity findings that targets an SNS topic",
@@ -93,7 +93,7 @@
       "domain": "detection",
       "objective": "Design and implement logging solutions",
       "type": "single",
-      "prompt": "A security lake must collect CloudTrail, VPC Flow Logs, and Route 53 Resolver logs in a common schema for several analytics tools. Which service fits?",
+      "prompt": "Security investigators need CloudTrail, VPC Flow Logs, and Route 53 Resolver logs from ML workloads in a common schema for several analytics tools. Which service fits?",
       "options": [
         "Amazon Security Lake",
         "Amazon Inspector",
@@ -113,7 +113,7 @@
       "domain": "detection",
       "objective": "Design and implement logging solutions",
       "type": "single",
-      "prompt": "Responders need to see which domain names a compromised instance resolved. Which log source provides that?",
+      "prompt": "Responders need to see which domain names a compromised inference worker resolved. Which log source provides that?",
       "options": [
         "CloudTrail management events",
         "VPC Flow Logs for the subnet",
@@ -133,7 +133,7 @@
       "domain": "detection",
       "objective": "Design and implement logging solutions",
       "type": "single",
-      "prompt": "A company wants evidence that CloudTrail log files were not modified after delivery. What should it enable?",
+      "prompt": "Auditors want evidence that delivered CloudTrail files documenting training-data access have not been modified. What should the team enable?",
       "options": [
         "Log file integrity validation on the trail",
         "CloudTrail Insights on the organization trail",
@@ -153,7 +153,7 @@
       "domain": "detection",
       "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
       "type": "single",
-      "prompt": "An organization trail shows no events from one member account's new Region. The trail is a single-Region trail. What should change?",
+      "prompt": "An organization trail is single-Region and shows no events from a member account's new embedding Region. What should change?",
       "options": [
         "Add a second bucket in the new Region",
         "Disable log file validation in that Region",
@@ -173,7 +173,7 @@
       "domain": "detection",
       "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
       "type": "multiple",
-      "prompt": "A CloudWatch alarm on a log metric filter never enters the ALARM state, although matching text appears in the logs. Which two causes should the team check?",
+      "prompt": "A CloudWatch alarm tied to a log metric filter for denied corpus writes never enters ALARM, although denial messages are present in the logs. Which two causes should the team check?",
       "options": [
         "The alarm on the metric uses the wrong statistic or threshold",
         "The log group is encrypted with a customer managed KMS key",
@@ -184,7 +184,7 @@
         0,
         2
       ],
-      "explanation": "Metric filters only count events that match their pattern, and an alarm with the wrong statistic or threshold never changes state even when counts rise.",
+      "explanation": "A visible denial message does not prove it matches the filter's expected structure. If the filter emits a metric for the corpus denials, verify the alarm is evaluating it with the intended statistic and threshold.",
       "references": [
         "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
       ]
@@ -215,7 +215,7 @@
       "domain": "incident-response",
       "objective": "Design and test an incident response plan",
       "type": "single",
-      "prompt": "Which item belongs in an incident response plan before any incident occurs?",
+      "prompt": "The assistant's security team is drafting an incident response plan, before any model-serving incident. Which item belongs in it?",
       "options": [
         "A list of instances that will be terminated during response",
         "The root cause for the next incident that will happen",
@@ -235,7 +235,7 @@
       "domain": "incident-response",
       "objective": "Design and test an incident response plan",
       "type": "single",
-      "prompt": "Every finding type that pages on call must have a runbook. How can the team verify this continuously?",
+      "prompt": "Every finding type that pages the inference on-call team must have a runbook. How can the team verify this continuously?",
       "options": [
         "Count the total number of runbooks stored in the wiki",
         "Compare paging finding types with the set of runbook triggers",
@@ -255,7 +255,7 @@
       "domain": "incident-response",
       "objective": "Design and test an incident response plan",
       "type": "single",
-      "prompt": "A team wants to test that its automated response to a stopped instance works without waiting for a real event. Which service helps?",
+      "prompt": "An ML platform team wants to test its automated response to a stopped training instance without waiting for an actual event. Which service helps?",
       "options": [
         "AWS Trusted Advisor resilience checks",
         "AWS Artifact",
@@ -275,7 +275,7 @@
       "domain": "incident-response",
       "objective": "Respond to security events",
       "type": "single",
-      "prompt": "A responder must revoke an attacker's existing sessions for a compromised IAM role without deleting the role. What should they do?",
+      "prompt": "A responder must revoke existing sessions of a compromised model-deployment IAM role without deleting the role. What should they do?",
       "options": [
         "Change the role's name so its ARN no longer matches",
         "Rotate the access keys of every IAM user in the account",
@@ -295,7 +295,7 @@
       "domain": "incident-response",
       "objective": "Respond to security events",
       "type": "multiple",
-      "prompt": "Which two steps preserve evidence from a compromised EC2 instance before containment?",
+      "prompt": "Which two steps preserve evidence from a compromised self-hosted inference instance before containment?",
       "options": [
         "Capture memory before stopping the instance",
         "Rebuild the instance from the original AMI",
@@ -316,7 +316,7 @@
       "domain": "incident-response",
       "objective": "Respond to security events",
       "type": "single",
-      "prompt": "After containment, a team rebuilds the instance from a hardened image and rotates its secrets. Which phase does this belong to?",
+      "prompt": "After containing an embedding worker, the team rebuilds it from a hardened image and rotates its secrets. Which phase does this belong to?",
       "options": [
         "Eradication and recovery",
         "Detection",
@@ -356,7 +356,7 @@
       "domain": "incident-response",
       "objective": "Design and test an incident response plan",
       "type": "single",
-      "prompt": "Public S3 buckets must be fixed automatically within minutes of detection. Which design fits?",
+      "prompt": "Public access on training-data S3 buckets must be remediated automatically within minutes of detection. Which design fits?",
       "options": [
         "A Trusted Advisor check viewed in the console",
         "A monthly script run by the storage team",
@@ -376,7 +376,7 @@
       "domain": "incident-response",
       "objective": "Design and test an incident response plan",
       "type": "single",
-      "prompt": "A remediation Lambda function blocks IAM users after a finding. A false positive locked out a developer. What should the team add?",
+      "prompt": "An automated response blocked the wrong IAM user during a review of suspicious model artifact access. What should the team add to its remediation Lambda workflow?",
       "options": [
         "A larger memory setting for the Lambda function",
         "An allow list check and an approval step for high-impact actions",
@@ -396,7 +396,7 @@
       "domain": "infrastructure-security",
       "objective": "Design, implement, and troubleshoot security controls for network edge services",
       "type": "multiple",
-      "prompt": "An ALB behind CloudFront is being attacked directly, bypassing the web ACL on the distribution. Which two controls stop the bypass?",
+      "prompt": "Traffic is reaching the inference API's ALB directly, bypassing the WAF web ACL on CloudFront. Which two defensive controls stop that bypass?",
       "options": [
         "Move the web ACL from CloudFront to an Amazon S3 bucket policy",
         "Allow only the CloudFront managed prefix list in the ALB security group",
@@ -417,7 +417,7 @@
       "domain": "infrastructure-security",
       "objective": "Design, implement, and troubleshoot security controls for network edge services",
       "type": "single",
-      "prompt": "A team wants to see what a new WAF rule would block before enforcing it. Which action should the rule use first?",
+      "prompt": "The team wants to measure which draft requests a new WAF rule would block before enforcing it. Which action should the rule use first?",
       "options": [
         "Allow",
         "Count",
@@ -437,7 +437,7 @@
       "domain": "infrastructure-security",
       "objective": "Design, implement, and troubleshoot security controls for network edge services",
       "type": "single",
-      "prompt": "An S3 bucket serves a website through CloudFront. Users can still fetch objects directly from the bucket URL. What fixes this?",
+      "prompt": "CloudFront serves synthetic evaluation examples from a regular S3 bucket origin, but clients can fetch them directly from S3. What fixes this?",
       "options": [
         "Add a WAF rate-based rule to the CloudFront distribution",
         "Use origin access control and allow only CloudFront in the bucket policy",
@@ -447,7 +447,7 @@
       "correct": [
         1
       ],
-      "explanation": "Origin access control lets CloudFront sign requests to S3, and a bucket policy that allows only that distribution blocks direct reads.",
+      "explanation": "Origin access control lets CloudFront sign requests to S3, and a private origin bucket policy scoped to that distribution authorizes the signed reads without granting public S3 access.",
       "references": [
         "certifications/aws/lessons/245-edge-protection-and-waf"
       ]
@@ -457,7 +457,7 @@
       "domain": "infrastructure-security",
       "objective": "Design, implement, and troubleshoot security controls for network edge services",
       "type": "single",
-      "prompt": "A company needs DDoS response team support and cost protection for scaling during attacks. Which offering fits?",
+      "prompt": "A public inference API needs support from a DDoS response team and protection against eligible scaling charges during attacks. Which offering fits?",
       "options": [
         "AWS WAF managed rules",
         "AWS Shield Standard",
@@ -477,7 +477,7 @@
       "domain": "infrastructure-security",
       "objective": "Design, implement, and troubleshoot security controls for compute workloads",
       "type": "single",
-      "prompt": "Administrators need shell access to private instances without opening port 22 or managing SSH keys. What should they use?",
+      "prompt": "Administrators need shell access to private GPU training workers without opening port 22 or managing SSH keys. What should they use?",
       "options": [
         "A shared key pair stored in Amazon S3",
         "A bastion host with an open port 22",
@@ -497,7 +497,7 @@
       "domain": "infrastructure-security",
       "objective": "Design, implement, and troubleshoot security controls for compute workloads",
       "type": "single",
-      "prompt": "A container image pipeline should block promotion when an image has critical vulnerabilities. Which service provides the scan results?",
+      "prompt": "An inference image pipeline must block promotion when the container has critical vulnerabilities. Which service provides scan results?",
       "options": [
         "AWS Shield",
         "Amazon Macie",
@@ -579,7 +579,7 @@
       "domain": "infrastructure-security",
       "objective": "Design and troubleshoot network security controls",
       "type": "single",
-      "prompt": "Application servers should accept traffic only from the load balancer, even as load balancer IPs change. How should the security group rule be written?",
+      "prompt": "Inference replicas should accept connections only from their load balancer, even when its IPs change. How should the security group rule be written?",
       "options": [
         "Allow 0.0.0.0/0 and rely on the network ACL",
         "Allow the whole VPC CIDR block as the source range for the rule",
@@ -599,7 +599,7 @@
       "domain": "infrastructure-security",
       "objective": "Design and troubleshoot network security controls",
       "type": "single",
-      "prompt": "A company must inspect and filter traffic between VPCs with stateful domain-based rules. Which service fits?",
+      "prompt": "A security team needs to inspect and filter traffic between its training and serving VPCs using stateful domain-based rules. Which service fits?",
       "options": [
         "Amazon VPC Reachability Analyzer",
         "AWS Network Firewall",
@@ -619,7 +619,7 @@
       "domain": "infrastructure-security",
       "objective": "Design and troubleshoot network security controls",
       "type": "single",
-      "prompt": "A security team wants to find every path from the internet to databases in its VPCs without sending traffic. Which tool helps?",
+      "prompt": "A platform team wants to find internet paths to its RAG databases without sending traffic. Which tool helps?",
       "options": [
         "VPC Flow Logs",
         "Amazon Inspector",
@@ -639,7 +639,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authentication strategies",
       "type": "single",
-      "prompt": "A workforce of 2,000 employees signs in with a corporate identity provider and needs access to 60 AWS accounts. What should the company use?",
+      "prompt": "Two thousand employees use a corporate identity provider and need AWS console access across 60 ML accounts. What should the company use?",
       "options": [
         "IAM Identity Center federated with the identity provider",
         "A shared IAM user per team with MFA turned on",
@@ -659,7 +659,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authentication strategies",
       "type": "single",
-      "prompt": "An on-premises server needs temporary AWS credentials without storing access keys. It already has a certificate from a corporate CA. What fits?",
+      "prompt": "An on-premises preprocessing job needs short-lived AWS credentials to upload training data, has a certificate from the corporate CA, and cannot store access keys. What fits?",
       "options": [
         "IAM Roles Anywhere",
         "Amazon Cognito user pools",
@@ -699,7 +699,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authentication strategies",
       "type": "single",
-      "prompt": "A partner needs to download one file from S3 for the next hour without AWS credentials. What is the simplest option?",
+      "prompt": "A partner needs to download one synthetic model evaluation report from S3 within the next hour without AWS credentials. What is the simplest option?",
       "options": [
         "A VPC endpoint shared with the partner",
         "A public bucket policy for one hour",
@@ -759,7 +759,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authorization strategies",
       "type": "single",
-      "prompt": "A company wants one policy that lets engineers access only resources tagged with their own project. Which approach fits?",
+      "prompt": "One policy should let engineers access only resources tagged for their assigned ML project. Which approach fits?",
       "options": [
         "One IAM group per project with a separate policy for each",
         "A permissions boundary listing every project's resource ARNs",
@@ -779,7 +779,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authorization strategies",
       "type": "single",
-      "prompt": "A delegated administrator can create IAM roles. How can the company ensure those roles never exceed a set of permissions?",
+      "prompt": "A delegated ML account administrator creates job roles. How can the company ensure those roles never exceed a set of permissions?",
       "options": [
         "Attach a session policy to the administrator's own role",
         "Grant the administrator read-only access in production",
@@ -840,7 +840,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authorization strategies",
       "type": "single",
-      "prompt": "An SCP denies s3:DeleteBucket. A bucket policy allows a member account role to delete the bucket. Can the role delete it?",
+      "prompt": "An SCP denies s3:DeleteBucket, but the policy on a training bucket allows a member-account role to delete it. Can the role delete the bucket?",
       "options": [
         "No, the SCP deny applies",
         "No, unless it is the root user",
@@ -860,7 +860,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authorization strategies",
       "type": "single",
-      "prompt": "An Access Analyzer finding shows a KMS key policy that allows a principal from an unknown account. What should the team do first?",
+      "prompt": "Access Analyzer reports that the training corpus KMS key policy allows a principal from an unknown account. What should the team do first?",
       "options": [
         "Rotate the key material and keep the policy as it is",
         "Archive the finding so it no longer appears in reports",
@@ -880,7 +880,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authentication strategies",
       "type": "single",
-      "prompt": "Which pattern should replace long-lived access keys used by a Lambda function?",
+      "prompt": "Which pattern should replace long-lived keys used by the embedding-trigger Lambda function?",
       "options": [
         "A key in the function's code package",
         "An execution role for the function",
@@ -901,7 +901,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data in transit",
       "type": "single",
-      "prompt": "A VPC endpoint for S3 must not be usable to copy data to buckets outside the organization. What enforces this?",
+      "prompt": "The training VPC's S3 endpoint must not allow data copies to buckets outside the organization. What enforces this for requests using the endpoint?",
       "options": [
         "A bucket policy on the company buckets requiring the endpoint",
         "An endpoint policy that allows only buckets in the organization",
@@ -921,7 +921,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data in transit",
       "type": "single",
-      "prompt": "An Application Load Balancer must reject clients that negotiate TLS 1.0 or 1.1. What should be changed?",
+      "prompt": "An inference API's ALB must reject clients negotiating TLS 1.0 or 1.1. What should change?",
       "options": [
         "The listener's security policy",
         "The ALB access log settings",
@@ -941,7 +941,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data in transit",
       "type": "single",
-      "prompt": "A SaaS provider wants consumers in other VPCs to reach its service privately, without VPC peering. Which option fits?",
+      "prompt": "An internal inference provider wants consumers in other VPCs to reach its model gateway privately without VPC peering. Which option fits?",
       "options": [
         "A transit gateway shared through AWS Resource Access Manager",
         "AWS Client VPN for each consumer's application traffic",
@@ -961,7 +961,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data at rest",
       "type": "single",
-      "prompt": "Data in S3 must be encrypted with a key whose policy the company controls and that another account can use. Which key type is required?",
+      "prompt": "A model artifact stored in S3 must be encrypted with a KMS key whose policy the company controls and can share with a deployment account. Which key type is required?",
       "options": [
         "An AWS owned KMS key",
         "An AWS managed KMS key",
@@ -1001,7 +1001,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data at rest",
       "type": "multiple",
-      "prompt": "A backup vault must stay immutable even if an attacker gains administrator access to the account. Which two controls help?",
+      "prompt": "Backups of approved training inputs must remain recoverable even if an attacker gains administrator access to the workload account. Which two controls help?",
       "options": [
         "Copies of backups in a separate account",
         "AWS Backup Vault Lock in compliance mode",
@@ -1012,7 +1012,7 @@
         0,
         1
       ],
-      "explanation": "A locked vault prevents deletion during retention, and copies in another account keep backups outside the compromised account's control. Lesson 253 (Secrets, Integrity, and Retention) practices this decision with synthetic fixtures.",
+      "explanation": "After the compliance lock's grace period, retained recovery points cannot be deleted early. A copy in a separately controlled account limits the compromised workload administrator's reach. Lesson 253 (Secrets, Integrity, and Retention) practices this decision with synthetic fixtures.",
       "references": [
         "certifications/aws/lessons/253-secrets-integrity-and-retention"
       ]
@@ -1022,7 +1022,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data at rest",
       "type": "single",
-      "prompt": "Which statement about S3 Object Lock governance mode is accurate?",
+      "prompt": "Model approval records are protected by S3 Object Lock in governance mode. Which statement about early deletion is accurate?",
       "options": [
         "No user can delete protected versions until the retention period ends",
         "It works on buckets without S3 Versioning enabled at the time",
@@ -1042,7 +1042,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data at rest",
       "type": "single",
-      "prompt": "Data must be unreadable to the storage service itself. Which approach fits?",
+      "prompt": "A regulation requires approved training inputs to be unreadable to the storage service itself. Which approach fits?",
       "options": [
         "Server-side encryption with an S3 key",
         "Server-side encryption with a KMS key",
@@ -1062,7 +1062,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
       "type": "single",
-      "prompt": "A database credential must change every 30 days without application downtime. Which approach fits?",
+      "prompt": "The retrieval database credential must rotate every 30 days without downtime for the assistant. Which approach fits?",
       "options": [
         "A Parameter Store string parameter edited by an operator monthly",
         "A CloudFormation stack update that changes the password template parameter",
@@ -1072,7 +1072,7 @@
       "correct": [
         3
       ],
-      "explanation": "Secrets Manager rotation updates the credential on a schedule, and applications that fetch it at run time pick up the new value.",
+      "explanation": "Secrets Manager can rotate the retrieval database credential on a schedule. Use a rotation strategy that keeps connections available, such as alternating users where supported, and have the assistant refresh cached credentials and reconnect.",
       "references": [
         "certifications/aws/lessons/253-secrets-integrity-and-retention"
       ]
@@ -1102,7 +1102,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
       "type": "single",
-      "prompt": "Application logs sometimes contain credit card numbers. Logs are sent to CloudWatch Logs. What reduces exposure?",
+      "prompt": "A draft assistant sometimes writes payment card numbers to CloudWatch Logs. The team will stop logging them at the source; which additional log control reduces exposure?",
       "options": [
         "A subscription filter that forwards logs to S3",
         "A CloudWatch Logs data protection policy that masks the data",
@@ -1112,7 +1112,7 @@
       "correct": [
         1
       ],
-      "explanation": "Data protection policies detect and mask sensitive data in log events, so users without unmask permission do not see it.",
+      "explanation": "A data protection policy detects and masks sensitive fields in newly ingested events for viewers without unmask permission. It does not retroactively mask older events or replace source-side redaction.",
       "references": [
         "certifications/aws/lessons/253-secrets-integrity-and-retention"
       ]
@@ -1142,7 +1142,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
       "type": "single",
-      "prompt": "Which policy type can prevent principals outside the organization from accessing S3 buckets in member accounts, even if a bucket policy allows them?",
+      "prompt": "Which policy type can stop outside principals from accessing a training bucket in a member account even if its bucket policy allows access?",
       "options": [
         "A resource control policy",
         "A permissions boundary",
@@ -1162,7 +1162,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
       "type": "single",
-      "prompt": "A company wants a baseline that blocks public EBS snapshot sharing in all accounts and stays in place as EC2 adds new APIs. What should it use?",
+      "prompt": "The organization needs to block public sharing of GPU-worker EBS snapshots across accounts, with the configuration maintained as EC2 adds APIs. What should it use?",
       "options": [
         "A backup policy",
         "A declarative policy",
@@ -1202,7 +1202,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Develop a strategy to centrally deploy and manage AWS accounts",
       "type": "single",
-      "prompt": "Which practice keeps the management account safest?",
+      "prompt": "A team wants to put model inference in the AWS Organizations management account. Which practice is safest for that account?",
       "options": [
         "Attach SCPs to the management account itself",
         "Store member root passwords in the account",
@@ -1223,7 +1223,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Implement a secure and consistent deployment strategy for cloud resources",
       "type": "single",
-      "prompt": "A pipeline must stop templates that create buckets without SSE-KMS default encryption using the approved customer managed key. Which tool fits before deployment?",
+      "prompt": "An ML pipeline must reject templates that create S3 corpus buckets without default SSE-KMS encryption using the approved key. Which tool fits before deployment?",
       "options": [
         "AWS Artifact reports reviewed by the release team",
         "Amazon Detective graphs of recent deployments",
@@ -1243,7 +1243,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Implement a secure and consistent deployment strategy for cloud resources",
       "type": "single",
-      "prompt": "A baseline stack must deploy to every account in an OU, including accounts created later. What should the team use?",
+      "prompt": "An audit baseline stack must deploy to every model-serving account in an OU, including accounts created later. What should the team use?",
       "options": [
         "AWS Service Catalog portfolios per account",
         "StackSets with service-managed permissions",
@@ -1253,7 +1253,7 @@
       "correct": [
         1
       ],
-      "explanation": "StackSets with service-managed permissions can deploy automatically to new accounts added to the target OUs. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
+      "explanation": "StackSets with service-managed permissions can deploy to new accounts in targeted OUs when automatic deployment is enabled. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
       "references": [
         "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
       ]
@@ -1263,7 +1263,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Implement a secure and consistent deployment strategy for cloud resources",
       "type": "single",
-      "prompt": "A network team wants one place to apply WAF rules and security group policies across 50 accounts. Which service fits?",
+      "prompt": "The network team wants to apply WAF rules and security group policies to inference services across 50 accounts from one place. Which service fits?",
       "options": [
         "AWS Config",
         "AWS Control Tower",
@@ -1304,7 +1304,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Evaluate the compliance of AWS resources",
       "type": "single",
-      "prompt": "A security lead must show leadership that each domain has a working control. Which evidence is strongest?",
+      "prompt": "A security lead must show that controls on the assistant work, not just that they were configured. Which evidence is strongest?",
       "options": [
         "A list of the services turned on in each account",
         "A dated test showing the control blocked a request",

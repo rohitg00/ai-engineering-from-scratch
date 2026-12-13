@@ -16,6 +16,8 @@
 
 ## The Concept
 
+Trace calls from an internal agent to the embedding endpoint, the retrieval service, and its document store. Private reachability does not authorize the caller; keep a separate IAM check at the service. Reserve subnet space for a worker pool before applying its Terraform plan.
+
 Google Cloud VPC networks are global; subnets are regional. Shared VPC centralizes networking in a host project while service projects use its subnets. VPC Network Peering connects eligible non-overlapping networks and is not transitive. Use Cloud VPN for IPsec connectivity or Cloud Interconnect for dedicated or partner-provisioned connectivity with suitable redundancy. Cloud NAT provides outbound connectivity for supported resources without external IPv4 addresses; it does not create an inbound path.
 
 Specify firewall source, destination, direction, protocol, port, and target; use supported secure Tags or service account targeting according to policy type. Select an internal versus external load balancer first, then decide reach, protocol, and Network Service Tier support. Premium Tier uses Google's backbone for more of the path; Standard Tier is regional for supported external products.
@@ -48,7 +50,7 @@ Move the stage control from left to right. At each stop, identify what evidence 
 
 ## Practice Lab
 
-Add a subnet that overlaps the existing service subnet, inspect the rejection, and choose a free block. Compare the approved plan with an unreviewed plan that deletes an existing subnet.
+Propose a subnet for embedding workers that overlaps the existing serving subnet. Inspect the rejection and choose a free block. Document how to distinguish an endpoint DNS failure from successful connection followed by an IAM denial. Compare the approved plan with an unreviewed plan that deletes an existing subnet.
 
 ## Shipped Artifact
 

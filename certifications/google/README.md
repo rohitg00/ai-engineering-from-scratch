@@ -5,7 +5,7 @@ Independent community preparation for Google Cloud certifications.
 diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](CLOUD_DIGITAL_LEADER_BRIDGE.md).
 **Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
 12-question diagnostic, a 50-question full mock, and a credential-free Cloud
-Run MCP release capstone.
+Run MCP policy retrieval capstone for an AI agent.
 **Professional Cloud Architect (`PCA`)** is published with seven lessons, a
 12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
 **Professional Machine Learning Engineer (`PMLE`)** is published with eight

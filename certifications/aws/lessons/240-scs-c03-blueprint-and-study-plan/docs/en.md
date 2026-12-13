@@ -17,6 +17,8 @@
 
 ## Build the Decision
 
+Build a study plan from the six SCS-C03 domains using one workload: a multi-account support assistant that retrieves policy documents from S3 and calls Amazon Bedrock. Track missed decisions by blueprint objective, not by the AI service name in the scenario.
+
 A security engineer books the AWS Certified Security - Specialty exam and downloads a popular question bank. The bank is organized around "Threat Detection and Incident Response" and "Security Logging and Monitoring." Those were SCS-C02 domain names. The current edition is SCS-C03, and AWS reorganized those two domains into **Detection** and **Incident Response**. Studying from the old structure is not fatal, but it hides where the current guide puts weight and which new skills it names.
 
 ### Read the guide edition first

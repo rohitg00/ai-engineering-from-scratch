@@ -4,11 +4,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What proves the private service is not callable anonymously?",
+      "question": "What verifies that anonymous callers cannot invoke the agent's retrieval tool?",
       "options": [
         "A request without identity is rejected",
-        "A low maximum instance count is set",
         "An authorized client can list tools",
+        "A low maximum instance count is set",
         "A public DNS record is absent"
       ],
       "correct": 0,
@@ -16,24 +16,24 @@
     },
     {
       "stage": "check",
-      "question": "What identifies the exact container to roll out?",
+      "question": "What identifies the exact policy-retrieval container to roll out?",
       "options": [
-        "A mutable image tag alone",
+        "A billing notification ID",
         "The image digest",
         "The image region",
-        "A billing notification ID"
+        "A mutable image tag alone"
       ],
       "correct": 1,
       "explanation": "An image digest identifies immutable content, unlike a tag that may point to a different build later."
     },
     {
       "stage": "check",
-      "question": "What should a trusted caller supply to Cloud Run authentication?",
+      "question": "What should the agent supply when invoking its Cloud Run retrieval tool?",
       "options": [
         "An API key",
-        "A refresh token in the MCP payload",
+        "A JSON key copied from the runtime",
         "A service-audience ID token",
-        "A JSON key copied from the runtime"
+        "A refresh token in the MCP payload"
       ],
       "correct": 2,
       "explanation": "For service-to-service authentication, Cloud Run expects an ID token for the intended service audience."
@@ -52,15 +52,15 @@
     },
     {
       "stage": "post",
-      "question": "What should happen first if a canary breaches the release gate?",
+      "question": "A retrieval canary returns a withdrawn policy. What should happen first if the stable revision still passes the release gate?",
       "options": [
         "Restore stable revision traffic",
-        "Delete the image and all prior revisions",
         "Suppress the release alert",
-        "Disable identity checks until it recovers"
+        "Disable identity checks until it recovers",
+        "Delete the image and all prior revisions"
       ],
       "correct": 0,
-      "explanation": "Routing traffic back restores the known baseline. Keep the failed revision and telemetry for diagnosis."
+      "explanation": "Routing traffic back to the healthy revision restores the approved-source baseline. Keep sanitized telemetry from the failed revision to diagnose the withdrawn result."
     },
     {
       "stage": "post",

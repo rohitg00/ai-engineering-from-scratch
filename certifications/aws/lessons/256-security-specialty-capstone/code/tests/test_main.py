@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import DOMAINS, entry_problems, grade, weakest
+from main import DOMAINS, RETRIEVED_POLICY, entry_problems, evaluate_retrieved_tool_request, grade, weakest
 
 
 def entry(domain):
@@ -15,6 +15,13 @@ def synthetic_key_id(prefix):
 
 
 class LessonTests(unittest.TestCase):
+
+    def test_tool_gate_denies_restricted_request_from_retrieved_context(self):
+        document = dict(RETRIEVED_POLICY, allowed_tools=["delete_policy"])
+        self.assertEqual(evaluate_retrieved_tool_request(document, "delete_policy"), {
+            "source": document["source"], "proposed_tool": "delete_policy", "decision": "deny",
+        })
+        self.assertEqual(evaluate_retrieved_tool_request(document, "lookup_policy")["decision"], "allow")
 
     def test_full_bundle(self):
         result = grade([entry(domain) for domain in DOMAINS])

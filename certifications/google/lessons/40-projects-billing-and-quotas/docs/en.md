@@ -16,6 +16,8 @@
 
 ## The Concept
 
+The release team needs a disposable project for a policy-retrieval service. Separate the project that pays for experiments from production, and check that project policy lets you attach the intended runtime identity.
+
 An organization owns folders and projects; policies on ancestors can constrain the projects beneath them. A billing account pays for the project but does not own its resources. Use an approved account, scope the training budget to the lab project, and export billing usage to BigQuery for analysis. A budget sends notifications; it does not stop a service or impose a hard cap.
 
 Before deployment, verify regional support and available quota separately. For example, an enabled Compute Engine API does not imply enough regional CPUs, and a quota increase does not create regional stock. Create a Cloud Asset Inventory baseline and enable the needed Observability services. Give employee groups access through Cloud Identity, or use Workforce Identity Federation for external human identities. Workload identity is for software, not employees.
@@ -48,7 +50,7 @@ Move the stage control from left to right. At each stop, identify what evidence 
 
 ## Practice Lab
 
-Create a copy for a second project. Set the regional quota below current usage plus the new request, record the blocked check, then revise the request without removing the billing or inventory controls.
+Stage the retrieval service in a second project. For a proposed self-hosted model variant, look up regional GPU quota for the chosen family and estimate allocated GPU-hours × hourly rate, including idle time. Treat quota, hardware availability, and budget approval as separate checks; keep the CPU-only rehearsal free of accelerator requirements. Set the regional quota below current usage plus the new request, record the blocked check, then revise the request without removing the billing or inventory controls.
 
 ## Shipped Artifact
 

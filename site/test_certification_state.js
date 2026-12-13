@@ -467,6 +467,31 @@ test('returning after the limit without answering records no attempt', () => {
   assert.match(back.el('assessmentMount').innerHTML, /assessmentForm/);
 });
 
+test('reordered assessment versions do not reuse a previous attempt or draft', () => {
+  const storage = sharedStorage();
+  const clock = makeClock(START);
+  const previous = certificationData(30);
+  const old = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications: previous });
+  old.answer('q1', 0);
+  old.submit();
+  const second = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications: previous });
+  clock.time += MINUTE;
+  second.answer('q1', 0);
+  assert.equal(storedAttempts(storage).length, 1);
+  assert.deepEqual(storedMeta(storage).draft.answers, { q1: [0] });
+
+  const updated = certificationData(30);
+  const assessment = updated.assessmentsById['mock-a'];
+  assessment.version = 2;
+  assessment.questions[0].options.reverse();
+  assessment.questions[0].correct = 1;
+  const current = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a&result=latest', certifications: updated });
+  assert.match(current.el('assessmentMount').innerHTML, /assessmentForm/);
+  assert.doesNotMatch(current.el('assessmentMount').innerHTML, /is-selected|\schecked/);
+  assert.equal(current.api.getDraft('mock-a', 2), null);
+  assert.equal(current.api.getAttempts('mock-a', 2).length, 0);
+});
+
 test('an expired legacy draft with no answers is discarded instead of submitted', () => {
   const storage = sharedStorage();
   const clock = makeClock(START);

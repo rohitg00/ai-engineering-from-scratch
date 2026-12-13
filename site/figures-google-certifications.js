@@ -376,7 +376,7 @@
       ['Shared broad roles', 4, 2700], ['Scoped identities and perimeter', 0, 4100], ['Dedicated isolated stack', 0, 6400]
     ]),
     'google-63-process-optimization-and-cost': makeArchitectureReview('Process optimization', 'Cost per 1,000 successful jobs (USD)', 38, 5500, [
-      ['Manual review for every job', 52, 3500], ['Risk-tiered review', 34, 4400], ['Replatform the entire workflow', 26, 7100]
+      ['Manual review for every job', 52, 7800], ['Risk-tiered review', 34, 5100], ['Replatform the entire workflow', 26, 3900]
     ]),
     'google-64-migration-and-implementation-gates': makeArchitectureReview('Implementation', 'Unreconciled records', 0, 4800, [
       ['Immediate write cutover', 42, 1900], ['Replication and reconciliation', 0, 3900], ['Multi-month dual operation', 0, 6900]

@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-An organization has 40 engineers with IAM users and access keys, a data center job that uploads files with a key created three years ago, and a SaaS monitoring vendor that assumes a role in each account. The vendor's role trusts the vendor's account but has no condition. Another customer of the same vendor could configure the vendor to use your role ARN, and the vendor would assume it on their behalf. SCS-C03 Task 4.1 asks you to design, implement, and troubleshoot authentication strategies. This lesson replaces each long-lived credential with one that expires and closes the confused deputy.
+Draw the identities for the policy publisher, the nightly embedding job, and the external monitoring provider. The third-party role should be scoped to telemetry and use a customer-specific external ID; the job gets short-lived credentials for its own corpus prefix.
+
+An organization has 40 engineers with IAM users and access keys, a data center job that uploads training manifests with a key created three years ago, and a SaaS monitoring vendor that assumes a role in each account. The vendor's role trusts the vendor's account but has no condition. Another customer of the same vendor could configure the vendor to use your role ARN, and the vendor would assume it on their behalf. SCS-C03 Task 4.1 asks you to design, implement, and troubleshoot authentication strategies. This lesson replaces each long-lived credential with one that expires and closes the confused deputy.
 
 ### Match the actor to the mechanism
 

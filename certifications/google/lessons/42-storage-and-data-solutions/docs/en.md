@@ -16,6 +16,8 @@
 
 ## The Concept
 
+The policy assistant needs three different reads: fetch source documents by object key, scan evaluation runs by date, and look up semantically related policy chunks. Treat Cloud Storage as source storage and BigQuery as the evaluation warehouse; choose a vector search serving layer separately, with source IDs and versions so withdrawn chunks can be removed.
+
 Classify the workload by access pattern before choosing a SKU. Cloud Storage stores objects, Filestore provides managed NFS, and managed Lustre fits supported parallel high-throughput file workloads. Cloud SQL fits conventional relational workloads; AlloyDB is a PostgreSQL-compatible option for demanding workloads, and Spanner fits horizontally scalable strongly consistent relational systems. Firestore serves documents, Bigtable serves high-throughput keyed access, BigQuery serves analytical scans, and Memorystore serves cached state.
 
 Start with Standard for often-read objects; Nearline, Coldline, and Archive trade storage price for retrieval and minimum-duration costs. An export or staged load can use Cloud Storage; large migrations may need Storage Transfer Service. Pub/Sub and managed Kafka transport events; Dataflow processes them. Redundant placement is availability, not point-in-time recovery; a durable plan needs an independent recovery mechanism and a demonstrated restore.
@@ -46,7 +48,7 @@ Move the stage control from left to right. At each stop, identify what evidence 
 
 ## Practice Lab
 
-Change the warehouse fixture to infrequently accessed object storage. Pick a class compatible with the retention and read frequency, then record the result of deliberately introducing a location mismatch in the original warehouse plan.
+Use the warehouse fixture for a staged evaluation export. Then model rarely accessed evaluation snapshots as objects. Pick a class compatible with the retention and read frequency, then record the result of deliberately introducing a location mismatch in the original warehouse plan.
 
 ## Shipped Artifact
 
