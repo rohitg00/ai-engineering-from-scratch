@@ -83,5 +83,17 @@ class LessonTests(unittest.TestCase):
         find(self.plan)["max_results"]["maximum"] = -1
         self.assertIn("max_results bounds must satisfy 1 <= minimum <= maximum", validate(self.plan))
 
+    def test_float_result_bounds_are_accepted(self):
+        def find(node):
+            if isinstance(node, dict):
+                if "max_results" in node:
+                    return node
+                return next((f for f in map(find, node.values()) if f is not None), None)
+            if isinstance(node, list):
+                return next((f for f in map(find, node) if f is not None), None)
+            return None
+        find(self.plan)["max_results"].update(minimum=1.0, maximum=8.0)
+        self.assertEqual(validate(self.plan), [])
+
 if __name__ == "__main__":
     unittest.main()
