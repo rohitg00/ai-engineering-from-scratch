@@ -1,0 +1,27 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import decide
+
+
+class DecisionTests(unittest.TestCase):
+    def test_case_1(self):
+        self.assertEqual(decide(*[{"fee":["int",False]},{"fee":["int",False],"note":["text",True]}]), [])
+
+    def test_case_2(self):
+        self.assertEqual(decide(*[{"fee":["int",False]},{"fee":["text",False]}]), ["fee: type changed"])
+
+    def test_case_3(self):
+        self.assertEqual(decide(*[{"fee":["int",True]},{}]), ["fee: removed"])
+
+    def test_case_4(self):
+        self.assertEqual(decide(*[{},{"fee":["int",False]}]), ["fee: added required"])
+
+    def test_case_5(self):
+        self.assertEqual(decide(*[{"fee":["int",True]},{"fee":["text",False]}]), ["fee: type changed","fee: now required"])
+
+
+if __name__ == "__main__":
+    unittest.main()

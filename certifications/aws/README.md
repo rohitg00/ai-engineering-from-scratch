@@ -3,7 +3,7 @@
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
 an SDK, or paid usage. The AWS Certified Generative AI Developer - Professional
-(AIP-C01) and Security Specialty (SCS-C03) routes are published with diagnostics
+(AIP-C01), Security Specialty (SCS-C03), and Data Engineer - Associate (DEA-C01) routes are published with diagnostics
 and full mocks; other exam routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
@@ -14,6 +14,14 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 [AWS tutor skill](../../skills/aws-certification/SKILL.md). Exam and product
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
+
+## Published routes
+
+| Exam | Route | Practice | Length |
+|---|---|---|---|
+| AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
+| SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
+| DEA-C01 | [Data Engineer - Associate](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01) ([manifest](tracks/dea-c01.json), [start lesson](lessons/175-dea-exam-blueprint/docs/en.md)) | [Diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic) and [65-question mock](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-mock-01) | 16 lessons |
 
 ## Shared core
 

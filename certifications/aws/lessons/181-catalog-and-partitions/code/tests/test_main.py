@@ -1,0 +1,27 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from main import decide
+
+
+class DecisionTests(unittest.TestCase):
+    def test_case_1(self):
+        self.assertEqual(decide(*[{"mon":120,"tue":90},["tue"]]), [["tue"],90])
+
+    def test_case_2(self):
+        self.assertEqual(decide(*[{"mon":120,"tue":90},None]), [["mon","tue"],210])
+
+    def test_case_3(self):
+        self.assertEqual(decide(*[{"mon":120},["wed"]]), [[],0])
+
+    def test_case_4(self):
+        self.assertEqual(decide(*[{"mon":5},[]]), [[],0])
+
+    def test_case_5(self):
+        self.assertEqual(decide(*[{"mon":5},["mon","mon"]]), [["mon"],5])
+
+
+if __name__ == "__main__":
+    unittest.main()

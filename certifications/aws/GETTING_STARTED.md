@@ -19,6 +19,12 @@ diagnostic, complete the shared core and lessons 10-39 in order, and use the two
 full mocks to find weak domains. Preparing for Security Specialty? Start the
 [SCS-C03 route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)
 with the diagnostic, then follow its ordered lessons and finish with the
-evidence bundle capstone and timed mock. Other AWS exam routes are not published
-yet; map those to the official guide and use the shared foundations. This independent curriculum is not affiliated with, endorsed by,
-sponsored by, or authorized by AWS; it does not issue AWS credentials.
+evidence bundle capstone and timed mock.
+
+For DEA-C01, take the [diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic),
+follow the [Data Engineer - Associate route](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01),
+and build the [offline retrieval data pipeline](lessons/199-rag-data-pipeline-capstone/docs/en.md).
+Take the 130-minute mock after the capstone and revisit labs linked from missed
+questions. For exams without a published route, use the shared foundations and
+the current official guide. This independent curriculum is not affiliated with,
+endorsed by, sponsored by, or authorized by AWS; it does not issue AWS credentials.

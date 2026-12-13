@@ -226,6 +226,58 @@
       "certifications/aws/lessons/253-secrets-integrity-and-retention",
       "certifications/aws/lessons/254-multi-account-governance",
       "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/175-dea-exam-blueprint": [],
+    "certifications/aws/lessons/176-batch-ingestion-and-cdc": [
+      "certifications/aws/lessons/175-dea-exam-blueprint"
+    ],
+    "certifications/aws/lessons/177-streaming-and-checkpoints": [
+      "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+    ],
+    "certifications/aws/lessons/178-transform-and-publish": [
+      "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+    ],
+    "certifications/aws/lessons/179-orchestration-and-recovery": [
+      "certifications/aws/lessons/177-streaming-and-checkpoints",
+      "certifications/aws/lessons/178-transform-and-publish"
+    ],
+    "certifications/aws/lessons/180-data-store-selection": [
+      "certifications/aws/lessons/175-dea-exam-blueprint"
+    ],
+    "certifications/aws/lessons/181-catalog-and-partitions": [
+      "certifications/aws/lessons/180-data-store-selection"
+    ],
+    "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading": [
+      "certifications/aws/lessons/180-data-store-selection"
+    ],
+    "certifications/aws/lessons/183-schema-evolution-and-lineage": [
+      "certifications/aws/lessons/181-catalog-and-partitions"
+    ],
+    "certifications/aws/lessons/184-sql-and-query-efficiency": [
+      "certifications/aws/lessons/181-catalog-and-partitions"
+    ],
+    "certifications/aws/lessons/185-pipeline-observability": [
+      "certifications/aws/lessons/179-orchestration-and-recovery"
+    ],
+    "certifications/aws/lessons/186-data-quality-gates": [
+      "certifications/aws/lessons/178-transform-and-publish",
+      "certifications/aws/lessons/184-sql-and-query-efficiency"
+    ],
+    "certifications/aws/lessons/187-data-access-and-encryption": [
+      "certifications/aws/lessons/181-catalog-and-partitions"
+    ],
+    "certifications/aws/lessons/188-audit-and-privacy": [
+      "certifications/aws/lessons/185-pipeline-observability",
+      "certifications/aws/lessons/187-data-access-and-encryption"
+    ],
+    "certifications/aws/lessons/189-retrieval-ready-documents": [
+      "certifications/aws/lessons/183-schema-evolution-and-lineage",
+      "certifications/aws/lessons/186-data-quality-gates",
+      "certifications/aws/lessons/188-audit-and-privacy"
+    ],
+    "certifications/aws/lessons/199-rag-data-pipeline-capstone": [
+      "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading",
+      "certifications/aws/lessons/189-retrieval-ready-documents"
     ]
   }
 }
