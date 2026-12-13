@@ -203,6 +203,26 @@ function createMcpTestDom() {
   return { document, el, findAll };
 }
 
+test('PCA single-select answer keys are balanced and not periodic', () => {
+  const certifications = parseCertifications();
+  const track = certifications.tracks.find(item => item.id === 'google-pca');
+  const banks = [
+    ...track.assessments.map(ref => certifications.assessmentsById[ref.id]),
+    ...track.lessons.map(ref => certifications.lessonsByPath[ref.path].quiz),
+  ];
+  for (const bank of banks) {
+    const key = bank.questions
+      .filter(question => question.type !== 'multiple')
+      .map(question => Array.isArray(question.correct) ? question.correct[0] : question.correct);
+    const counts = [0, 1, 2, 3].map(position => key.filter(item => item === position).length);
+    const label = bank.id || bank.lesson;
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, label);
+    for (const period of [1, 2, 3, 4]) {
+      assert.ok(key.some((position, index) => position !== key[index % period]), label + ': period ' + period);
+    }
+  }
+});
+
 test('PCA figures select the cheapest eligible option and react to independent limits', () => {
   const dom = createMcpTestDom();
   const controls = {};

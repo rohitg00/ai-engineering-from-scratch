@@ -1,29 +1,30 @@
 {
   "lesson": "63-process-optimization-and-cost",
   "title": "Optimize Cloud Processes and Unit Economics",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which denominator suits cost per successful job?",
       "options": [
-        "Jobs passing all quality checks",
         "Workers allocated to the job",
         "All records entering the queue",
-        "Every attempt including retries"
+        "Every attempt including retries",
+        "Jobs passing all quality checks"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "The unit metric should represent delivered value rather than work attempted or capacity purchased."
     },
     {
       "stage": "check",
       "question": "How should a new workflow be compared to its baseline?",
       "options": [
-        "Count retries as new outcomes",
         "Use comparable workload mixes",
+        "Count retries as new outcomes",
         "Exclude frequent exception paths",
         "Compare peak to quiet periods"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Comparable windows and denominators isolate whether the workflow itself improved."
     },
     {
@@ -43,23 +44,23 @@
       "question": "What does a budget notification do by default?",
       "options": [
         "Cancel outstanding commitments",
+        "Notify at configured thresholds",
         "Stop every API in all projects",
-        "Change application retry policy",
-        "Notify at configured thresholds"
+        "Change application retry policy"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Notifications inform an owner; actual limits require separate context-specific controls."
     },
     {
       "stage": "post",
       "question": "Which action improves continuity even if restore is not finished?",
       "options": [
-        "Activate a staffed manual workflow",
         "Close the incident after status mail",
         "Recompute monthly committed spend",
-        "Refresh standby database metrics only"
+        "Refresh standby database metrics only",
+        "Activate a staffed manual workflow"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Business continuity includes keeping critical workflows usable before the technical restore completes."
     },
     {
@@ -67,11 +68,11 @@
       "question": "Which incident follow-up is actionable?",
       "options": [
         "Ask responders to be careful",
-        "Assign a named owner and deadline",
         "Delete dashboards with bad data",
+        "Assign a named owner and deadline",
         "Mark all suspected changes final"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "An action with ownership and deadline can be verified in a later review."
     }
   ]

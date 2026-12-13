@@ -1,29 +1,30 @@
 {
   "lesson": "61-hybrid-infrastructure-and-ai-workloads",
   "title": "Provision Hybrid Infrastructure and AI Workloads",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Who owns the centralized network in Shared VPC?",
       "options": [
-        "The host project",
         "The workload identity",
+        "The host project",
         "The billing account",
         "The service project"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "The host project provides the shared network; service projects can attach eligible resources to it."
     },
     {
       "stage": "check",
       "question": "Which service publishes a private endpoint without peering entire network ranges?",
       "options": [
-        "Cloud CDN signed URLs",
         "Private Service Connect",
+        "Cloud CDN signed URLs",
         "Cloud DNS forwarding",
         "Cloud NAT translation"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Private Service Connect consumes or exposes a service rather than connecting entire address spaces."
     },
     {
@@ -32,10 +33,10 @@
       "options": [
         "Strictly timed singleton tasks",
         "Always-available database primaries",
-        "Checkpointable batch jobs",
-        "Non-retriable control loops"
+        "Non-retriable control loops",
+        "Checkpointable batch jobs"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Checkpointable jobs can restart after interruption and recover useful progress."
     },
     {
@@ -67,11 +68,11 @@
       "question": "What is the safest first choice for a narrow OCR workflow?",
       "options": [
         "Create a custom GPU runtime",
-        "Benchmark a prebuilt vision API",
         "Train a new foundation model",
+        "Benchmark a prebuilt vision API",
         "Reserve a large training cluster"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Test the simplest candidate against representative inputs before taking on training and serving overhead."
     }
   ]

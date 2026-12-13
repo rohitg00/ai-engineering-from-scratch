@@ -5,6 +5,7 @@
   "kind": "diagnostic",
   "title": "Professional Cloud Architect Diagnostic",
   "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "id": "pca-diagnostic-001",
@@ -15,11 +16,11 @@
       "options": [
         "A database size for next year",
         "A standard frontend framework",
-        "The name of the managed runtime",
-        "An owner and completeness target"
+        "An owner and completeness target",
+        "The name of the managed runtime"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "The customer journey and a measurable target determine how storage durability and retry behavior will be evaluated before selecting a platform.",
       "references": [
@@ -33,13 +34,13 @@
       "type": "single",
       "prompt": "Hourly inventory aggregates must not compete with writes in an existing OLTP database. Which change best separates them?",
       "options": [
-        "Replicate data to analytic storage",
         "Raise the transaction isolation level",
         "Apply a larger connection pool",
-        "Run aggregates inside each write"
+        "Run aggregates inside each write",
+        "Replicate data to analytic storage"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "An analytic copy isolates the monitoring and reporting workload from request-time writes while preserving the source as the sole write authority.",
       "references": [
@@ -54,12 +55,12 @@
       "prompt": "Which Google Cloud service exchanges routes over BGP for dynamic hybrid connectivity?",
       "options": [
         "Cloud CDN",
-        "Cloud Router",
         "Cloud Armor",
+        "Cloud Router",
         "Cloud Scheduler"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Cloud Router provides dynamic route exchange in supported hybrid designs; the data path and failure tolerance still need independent review.",
       "references": [
@@ -73,13 +74,13 @@
       "type": "single",
       "prompt": "An ML team needs auditable preparation, training, evaluation and registration with the same steps on reruns. What should they provision?",
       "options": [
+        "Versioned Agent Platform Pipelines",
         "One manual deployment script per operator",
         "Permanent interactive training notebooks",
-        "Versioned Agent Platform Pipelines",
         "A shared artifact version named latest"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Versioned pipeline steps and recorded inputs make experiments reproducible and preserve evidence about which model cleared the acceptance gate before registration.",
       "references": [
@@ -113,13 +114,13 @@
       "type": "single",
       "prompt": "A medical application copies object data to another region for recovery. What should an architect verify before enabling the copy?",
       "options": [
-        "The backup location is permitted",
         "The export archive is compressed",
         "The compute dashboard is healthy",
+        "The backup location is permitted",
         "The primary bucket has a label"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Recovery is part of the data lifecycle; an allowed primary location does not automatically authorize a copy elsewhere or change retention requirements.",
       "references": [
@@ -154,12 +155,12 @@
       "prompt": "Two proposals report different savings because one excludes manual review. What is the first correction?",
       "options": [
         "Discard all non-compute charges",
-        "Choose the cheapest API alone",
         "Agree on shared cost boundaries",
+        "Choose the cheapest API alone",
         "Require identical hardware in both"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Total cost must reflect comparable work, including manual labor and shared services, so the decision does not externalize recurring costs.",
       "references": [
@@ -213,13 +214,13 @@
       "type": "single",
       "prompt": "Clients report slow downloads only in one geography. Which measurement is most useful first?",
       "options": [
-        "Global mean database CPU",
         "User-facing latency by region",
+        "Global mean database CPU",
         "Aggregate object counts by day",
         "Total monthly export volume"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Segmenting the end-user latency by geography helps establish the scope and whether global averages are concealing a local network or application failure.",
       "references": [
@@ -234,12 +235,12 @@
       "prompt": "The application can boot from a data backup, but the recovered record is two hours old and RPO is 15 minutes. What conclusion follows?",
       "options": [
         "The restoration time missed its target",
-        "The availability objective was achieved",
         "The recovery point missed its target",
+        "The availability objective was achieved",
         "The latest deployment failed its health check"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Recovery point measures data age or loss. The result says nothing about the time to boot unless that elapsed time was also observed.",
       "references": [

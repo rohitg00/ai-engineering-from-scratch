@@ -1,29 +1,30 @@
 {
   "lesson": "62-cloud-trust-boundaries-and-compliance",
   "title": "Design Cloud Trust Boundaries and Prove Compliance",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which mechanism constrains permitted resource configurations?",
       "options": [
         "Billing export labels",
-        "Organization Policy",
         "Cloud CDN cache keys",
-        "Cloud Load Balancing"
+        "Cloud Load Balancing",
+        "Organization Policy"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Organization Policy governs allowable configurations rather than networking, billing metadata, or caching."
     },
     {
       "stage": "check",
       "question": "An inherited grant still gives project access. Where should review start?",
       "options": [
+        "The grant's ancestor scope",
         "The service's health checks",
         "The project's billing alerts",
-        "The grant's ancestor scope",
         "The DNS forwarding zone"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Removing a local binding does not remove a grant inherited from its parent."
     },
     {
@@ -42,12 +43,12 @@
       "stage": "check",
       "question": "Which claim requires an explicit backup location check?",
       "options": [
-        "Data residency compliance",
         "Alert delivery timing",
         "Frontend cache hit rate",
+        "Data residency compliance",
         "VM startup latency"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Copies and restored data can be subject to the same residency obligations as primary data."
     },
     {
@@ -67,11 +68,11 @@
       "question": "What best proves a trust boundary blocks unintended access?",
       "options": [
         "A list of project display names",
-        "A topology label saying private",
         "An observed denied request",
+        "A topology label saying private",
         "A monthly security meeting"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Test a realistic outside identity as well as authorized paths, and retain the evidence."
     }
   ]

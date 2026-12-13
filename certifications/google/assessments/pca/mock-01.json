@@ -5,6 +5,7 @@
   "kind": "mock",
   "title": "Professional Cloud Architect Full Mock",
   "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "id": "pca-mock-01-001",
@@ -14,12 +15,12 @@
       "prompt": "An operator says the service is restored after a restart. What evidence should the runbook request before closure?",
       "options": [
         "A successful process exit code alone",
-        "Successful user journey probes",
         "The newest chart's refreshed timestamp",
-        "A screenshot of the deployment list"
+        "A screenshot of the deployment list",
+        "Successful user journey probes"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Recovery should be established by the user-visible behavior that was impaired, not solely by process startup or backend control-plane state.",
       "references": [
@@ -35,11 +36,11 @@
       "options": [
         "Estimate only storage transfer volume",
         "Assume device count scales linearly",
-        "Benchmark model throughput and cost",
-        "Choose the newest accelerator by name"
+        "Choose the newest accelerator by name",
+        "Benchmark model throughput and cost"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Representative benchmarks cover model compatibility, utilization, checkpoint overhead, throughput and cost, including scaling effects not captured by a nominal device count.",
       "references": [
@@ -55,11 +56,11 @@
       "options": [
         "The registry's project display name",
         "A screenshot of the merge message",
-        "A tag shared by every environment",
-        "Provenance and deployed digest"
+        "Provenance and deployed digest",
+        "A tag shared by every environment"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Artifact provenance and an immutable digest link what ran to the approved build. A tag, commit screenshot, or registry name alone does not.",
       "references": [
@@ -73,13 +74,13 @@
       "type": "single",
       "prompt": "A service uses one region because policy restricts all data to it. Which trigger merits reopening the ADR?",
       "options": [
-        "Policy approves a second location",
         "Review moves to another weekday",
+        "Policy approves a second location",
         "The service gets a new name in the roadmap",
         "A dashboard gains another series"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A permitted second location changes the constraint that originally ruled out a regional recovery alternative; other changes do not change eligibility.",
       "references": [
@@ -93,13 +94,13 @@
       "type": "single",
       "prompt": "A Kubernetes-native platform requires specific custom controllers as well as pod networking and scheduling. Which compute option best fits?",
       "options": [
-        "Cloud SQL for PostgreSQL",
         "Google Kubernetes Engine",
+        "Cloud SQL for PostgreSQL",
         "Cloud Storage with lifecycle rules",
         "Cloud Run functions"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "GKE exposes Kubernetes primitives needed to deploy controllers and configure workloads, whereas serverless function runtimes intentionally abstract control over Kubernetes administration.",
       "references": [
@@ -113,13 +114,13 @@
       "type": "single",
       "prompt": "Three teams need shared routing and centrally managed subnets while retaining separate application projects. Which setup fits?",
       "options": [
+        "Shared VPC host and service projects",
         "Individual VPCs with no routing links",
         "Public IPs on every application VM",
-        "Shared VPC host and service projects",
         "One project with shared editor access"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Shared VPC separates the host network from application service projects, supporting centralized network administration without forcing a single application project.",
       "references": [
@@ -134,12 +135,12 @@
       "prompt": "A real-time application uses three synchronous downstream services. What must the design validate for a p95 goal?",
       "options": [
         "Total monthly instance count",
+        "End-to-end latency at peak",
         "The sum of database table sizes",
-        "Individual mean latencies at idle",
-        "End-to-end latency at peak"
+        "Individual mean latencies at idle"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Tail latency depends on the whole request path under load, including retries and queueing; averages or static inventory do not prove it.",
       "references": [
@@ -153,13 +154,13 @@
       "type": "single",
       "prompt": "A retailer needs tax calculations that already exist as a supported external service. What justifies evaluating buy before build?",
       "options": [
-        "Review of integration fit and terms",
         "The vendor brand replaces any risk review",
+        "Review of integration fit and terms",
         "The decision to remove all monitoring",
         "An ownership plan without support costs"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A fit check compares external dependencies, contracts, costs and capabilities with a custom option instead of assuming external ownership removes risk.",
       "references": [
@@ -175,12 +176,12 @@
       "options": [
         "Automatic escalation to all production",
         "An owner for verification and recovery",
-        "Removal of every operational safeguard",
-        "A bounded scope and abort threshold"
+        "A bounded scope and abort threshold",
+        "Removal of every operational safeguard"
       ],
       "correct": [
         1,
-        3
+        2
       ],
       "explanation": "A bounded scope and abort threshold protect users; explicit ownership ensures the system can be recovered and the claims of the drill can be verified.",
       "references": [
@@ -195,12 +196,12 @@
       "prompt": "A logistics team does not know if a new warehouse system improves operations. Which success measure best connects the design to the business problem?",
       "options": [
         "Age of the newest container image",
-        "Time to reconcile shipment exceptions",
         "Count of infrastructure pull requests",
-        "Number of hosts provisioned by region"
+        "Number of hosts provisioned by region",
+        "Time to reconcile shipment exceptions"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The time to reconcile exceptions measures whether the intended process actually improved; infrastructure activity does not establish the impact on operators.",
       "references": [
@@ -234,13 +235,13 @@
       "type": "single",
       "prompt": "A project used IAM roles correctly, but the owner also wants a supported managed data service to block requests crossing its service perimeter. Which mechanism adds that control?",
       "options": [
+        "VPC Service Controls",
         "Cloud Build substitutions",
         "Autoscaling by CPU target",
-        "Cloud CDN signed URLs",
-        "VPC Service Controls"
+        "Cloud CDN signed URLs"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "VPC Service Controls adds contextual data boundary controls for supported services; it complements identity permissions and is not replaced by networking or deployment settings.",
       "references": [
@@ -254,13 +255,13 @@
       "type": "single",
       "prompt": "A private web app needs identity-based employee access without making each operator a project administrator. What should be assessed?",
       "options": [
-        "Identity-Aware Proxy with IAM roles",
         "A larger perimeter around billing",
         "A broad public ingress allow rule",
-        "Shared credentials in browser storage"
+        "Shared credentials in browser storage",
+        "Identity-Aware Proxy with IAM roles"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Identity-Aware Proxy provides identity-aware access for supported applications, and scoped roles avoid giving each user unnecessary control over project resources.",
       "references": [
@@ -275,12 +276,12 @@
       "prompt": "A development team holds deploy rights and can also disable the production encryption key. What is the cleanest redesign?",
       "options": [
         "Rotate the key after every deployment",
-        "Split deploy and key administration roles",
         "Allow deployments only after office hours",
-        "Move the same rights to a new project"
+        "Move the same rights to a new project",
+        "Split deploy and key administration roles"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Separation of duties limits what a compromised or mistaken deployer can do by keeping production key administration with a different accountable role.",
       "references": [
@@ -294,13 +295,13 @@
       "type": "single",
       "prompt": "Alder Cold Chain: Dispatch wants fewer status calls, and tracking data must stay in approved EU locations. What should the review treat as a hard filter?",
       "options": [
+        "Approved locations for data and copies",
         "Length of the operations document",
         "Estimated reduction in status calls alone",
-        "Approved locations for data and copies",
         "Preference for one common runtime"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Residency rules can disqualify a design regardless of benefit or runtime preference, and apply to primary data, replicas and backups.",
       "references": [
@@ -315,13 +316,13 @@
       "type": "single",
       "prompt": "Alder Cold Chain: Forecast load is within a tracking API's compute quota, but the relational store saturates before it reaches 200 ms p95. Which experiment helps choose a design?",
       "options": [
+        "Load-test the API and storage together",
         "Review only the daily latency median",
         "Increase API replicas without testing",
-        "Switch all reads to the analytics dataset",
-        "Load-test the API and storage together"
+        "Switch all reads to the analytics dataset"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "An end-to-end benchmark at representative peak traffic reveals whether the limiting data dependency actually meets the user-visible service target during the expected demand.",
       "references": [
@@ -336,13 +337,13 @@
       "type": "single",
       "prompt": "Alder Cold Chain: The scanner ingest service is a stateless container with uneven traffic; the warehouse database remains the source of truth during the pilot. Which runtime imposes the least cluster management?",
       "options": [
-        "Cloud Run with bounded scaling",
         "A dedicated VM per scanner fleet",
         "GKE Standard with self-managed pools",
+        "Cloud Run with bounded scaling",
         "Compute Engine with a custom image"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Cloud Run runs the container without managing cluster nodes, and scaling bounds can protect the legacy database during the initial pilot.",
       "references": [
@@ -380,11 +381,11 @@
       "options": [
         "The author of the cost spreadsheet",
         "The team selling the backup tool",
-        "The accountable data policy owner",
-        "The owner of the UI design system"
+        "The owner of the UI design system",
+        "The accountable data policy owner"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Data location obligations apply to backups and recovery copies. The accountable privacy or policy owner must review the planned location rather than assume lower cost grants an exception.",
       "references": [
@@ -400,12 +401,12 @@
       "prompt": "Alder Cold Chain: Replication lag has reached zero before planned cutover, but scanner retries might have duplicated writes. What should dispatch check next?",
       "options": [
         "The total size of audit log files",
+        "Data invariants and retry effects",
         "Only the tracker instance count",
-        "Only the average response time",
-        "Data invariants and retry effects"
+        "Only the average response time"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Zero replication lag does not prove the source operations were unique or the business records reconcile; validate replays and domain invariants before moving the writer.",
       "references": [
@@ -420,13 +421,13 @@
       "type": "single",
       "prompt": "Alder Cold Chain: The warm standby achieved service recovery in 44 minutes, but restored data was 19 minutes old. RTO is 60 and RPO is 15. What is the decision?",
       "options": [
-        "Pass time, hold for data-loss fixes",
         "Treat both measurements as one target",
         "Pass both and promote the design now",
-        "Fail time but pass the data-loss target"
+        "Fail time but pass the data-loss target",
+        "Pass time, hold for data-loss fixes"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The design meets RTO and misses RPO; both bounds are independently necessary, so do not mark the rehearsal ready until the data recovery gap is addressed.",
       "references": [
@@ -442,12 +443,12 @@
       "prompt": "A company migrates existing software under a processor-based license. What belongs in a pre-migration estimate?",
       "options": [
         "First dashboard's frontend framework",
-        "Licensing terms at target capacity",
         "Names of all previous sprint owners",
-        "The target project's display color"
+        "The target project's display color",
+        "Licensing terms at target capacity"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "License rules can change the cost and feasible resource types, so estimate using the target topology and confirm terms before choosing it.",
       "references": [
@@ -461,13 +462,13 @@
       "type": "multiple",
       "prompt": "A public appointment API targets quick recovery with tightly bounded data loss. Which two candidate results directly test those requirements?",
       "options": [
-        "Time to restore successful requests",
         "Size of the primary database instance",
         "Monthly count of deployment approvals",
+        "Time to restore successful requests",
         "Age of recovered data at restoration"
       ],
       "correct": [
-        0,
+        2,
         3
       ],
       "explanation": "The elapsed restoration time and data age directly test RTO and RPO. Approvals and instance size do not establish either outcome.",
@@ -482,13 +483,13 @@
       "type": "single",
       "prompt": "A team is deprecating a field used by several consumers. What should precede removal?",
       "options": [
+        "Measure usage and migrate clients",
         "Change its type without a version plan",
         "Give only the gateway team a deadline",
-        "Measure usage and migrate clients",
         "Remove it before the next client release"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Telemetry shows whether callers still depend on the field; compatible changes and a migration window prevent breaking old clients during deployment.",
       "references": [
@@ -504,11 +505,11 @@
       "options": [
         "Resize every storage volume first",
         "Decommission legacy DNS entries",
-        "Remove the legacy write endpoint",
-        "Map its live dependency paths"
+        "Map its live dependency paths",
+        "Remove the legacy write endpoint"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Discovery and dependency mapping expose the actual callers and routes that must remain connected and tested in the first migration wave.",
       "references": [
@@ -522,13 +523,13 @@
       "type": "single",
       "prompt": "An engineering team suspects a change increased intermittent 503 responses. Which sequence offers a useful diagnosis?",
       "options": [
-        "Segment failures by release and trace path",
         "Reduce sampling until the alert stops",
         "Replace the service mesh and compare later",
+        "Segment failures by release and trace path",
         "Scale every component before collecting data"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Segmentation and traces identify scope and potential causes without mutating several variables, which would make it harder to identify what actually resolved the incident.",
       "references": [
@@ -543,12 +544,12 @@
       "prompt": "After a production incident, responders attribute it to an operator error. What should the review prioritize?",
       "options": [
         "Replacing the most recent responder",
-        "Contributing conditions and owned fixes",
         "Deleting the operation's audit history",
+        "Contributing conditions and owned fixes",
         "Adding a manual approval to all work"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A useful review identifies the conditions that made the failure possible and assigns corrective actions, rather than relying on blame or indiscriminate process overhead.",
       "references": [
@@ -562,14 +563,14 @@
       "type": "multiple",
       "prompt": "A write API must handle client retries after timeouts. Which two practices should the deployment checklist require?",
       "options": [
-        "A retry path that bypasses authorization",
         "A stable key for each logical write",
         "An integration test for repeated delivery",
+        "A retry path that bypasses authorization",
         "A unique logical operation on every retry"
       ],
       "correct": [
-        1,
-        2
+        0,
+        1
       ],
       "explanation": "Stable operation identity enables deduplication, and an integration test proves the service applies a repeated request safely after timeouts or network disruptions.",
       "references": [
@@ -583,13 +584,13 @@
       "type": "single",
       "prompt": "A team needs transactional SQL and compatibility with a modest existing PostgreSQL application. Which option should it evaluate first?",
       "options": [
+        "Managed Cloud SQL for PostgreSQL",
         "Cloud Storage for per-row updates",
         "BigQuery as the synchronous write store",
-        "Managed Cloud SQL for PostgreSQL",
         "Cloud CDN as the primary record store"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Cloud SQL supports the requested engine and relational write behavior without requiring the application to adopt an unrelated storage model.",
       "references": [
@@ -604,13 +605,13 @@
       "prompt": "Which two checks directly validate a retention policy for regulated files?",
       "options": [
         "Deletion timing under retention rules",
-        "The same policy for derived copies",
         "Number of views in the console",
+        "The same policy for derived copies",
         "Provisioned CPU for the uploader"
       ],
       "correct": [
         0,
-        1
+        2
       ],
       "explanation": "Validation must check when restricted files can be deleted and whether derived copies are governed too. Compute and views do not address retention.",
       "references": [
@@ -624,13 +625,13 @@
       "type": "single",
       "prompt": "A test suite uses local emulators. What should a targeted staging test add?",
       "options": [
+        "Real service authorization and quota checks",
         "The same fixture strings tested locally",
         "A second local fake of cloud networking",
-        "More unit tests without a service call",
-        "Real service authorization and quota checks"
+        "More unit tests without a service call"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A real staging environment can validate identity and service limits that emulators do not model, complementing—not replacing—fast local functional tests.",
       "references": [
@@ -685,12 +686,12 @@
       "prompt": "A new release receives 5% of traffic and shows high errors only on a low-volume path. What should the team do before ramping?",
       "options": [
         "Increase allocation to every user immediately",
-        "Accept global averages as the only gate",
         "Hold the ramp and compare path-level data",
+        "Accept global averages as the only gate",
         "Remove checks on low-volume endpoints"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A global average can mask a serious path-level regression. Keep exposure bounded and gather comparable samples or restore the prior release when the evidence warrants it.",
       "references": [
@@ -706,11 +707,11 @@
       "options": [
         "Use broad VPC Network Peering",
         "Add internet access to both backends",
-        "Mirror the producer subnet CIDRs",
-        "Publish via Private Service Connect"
+        "Publish via Private Service Connect",
+        "Mirror the producer subnet CIDRs"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Private Service Connect provides service-oriented private access without exposing the producer's whole network. Authorization and DNS still need independent configuration.",
       "references": [
@@ -724,13 +725,13 @@
       "type": "single",
       "prompt": "Bramble Transit: Fare and detour policies change frequently, and every draft needs evidence. Which pilot best preserves flexibility and requires no training run?",
       "options": [
-        "Ground drafts in approved policy retrieval",
         "Predict replies from past ticket labels",
         "Deploy a blank chatbot to production",
+        "Ground drafts in approved policy retrieval",
         "Fine-tune on a quarterly policy snapshot"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Managed retrieval can surface current sources and citations without retraining. The pilot can validate freshness and evidence before choosing a more complex design.",
       "references": [
@@ -746,12 +747,12 @@
       "prompt": "Bramble Transit: A separate pilot reads stop names from a photo; custom training is not required. What is the best initial technical comparison?",
       "options": [
         "A dedicated cluster for training a model",
-        "A prebuilt vision API on sample images",
         "A general data warehouse as the OCR runtime",
+        "A prebuilt vision API on sample images",
         "An accelerator reservation without benchmarking"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A representative test of a dedicated API gives a quick fitness check for a narrow extraction task before committing to model training and serving.",
       "references": [
@@ -788,12 +789,12 @@
       "prompt": "Bramble Transit: A publisher fears unauthorized incident text could be included in prompts or debugging logs. Which two controls directly reduce the exposure?",
       "options": [
         "Give all staff the same document role",
-        "Increase trace sampling for all users",
         "Redact sensitive fields before logging",
+        "Increase trace sampling for all users",
         "Restrict retrieval to authorized sources"
       ],
       "correct": [
-        2,
+        1,
         3
       ],
       "explanation": "Source authorization prevents restricted content being retrieved, and redaction prevents sensitive fields from persisting in logs; broader access or logging makes exposure worse.",
@@ -810,12 +811,12 @@
       "prompt": "Bramble Transit: Monthly inference spend fell, but agents now spend twice as long correcting replies. Which metric should determine whether economics improved?",
       "options": [
         "Token cost per draft alone",
+        "Full cost per approved draft",
         "Monthly runtime billing by region",
-        "Count of endpoint deployments",
-        "Full cost per approved draft"
+        "Count of endpoint deployments"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Include review and rework in the cost per approved output, otherwise a cost decrease in inference can hide a worse business result.",
       "references": [
@@ -873,12 +874,12 @@
       "prompt": "A CMEK-protected backup must be restored. Which dependency should be tested explicitly?",
       "options": [
         "The primary application can create VMs",
-        "Every developer can rotate the key",
         "Recovery identity can use the required key",
+        "Every developer can rotate the key",
         "The key name matches the bucket name"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Restoration depends on key availability and a correctly scoped recovery identity. Test access without granting generalized key administration to the recovery team.",
       "references": [
@@ -894,12 +895,12 @@
       "options": [
         "Ongoing operator support time",
         "Count of slides in the planning deck",
-        "Cross-region data transfer fees",
-        "Number of engineering team names"
+        "Number of engineering team names",
+        "Cross-region data transfer fees"
       ],
       "correct": [
         0,
-        2
+        3
       ],
       "explanation": "Labor and egress are recurring operating costs influenced by design, so excluding them biases comparisons even when compute capacity does not change.",
       "references": [
@@ -954,12 +955,12 @@
       "prompt": "An archive is read almost daily during month-end audits. What should drive the default storage class decision?",
       "options": [
         "The number of files per transfer",
-        "Access, retrieval and duration costs",
         "Only the advertised storage rate",
-        "The owner's choice of bucket labels"
+        "The owner's choice of bucket labels",
+        "Access, retrieval and duration costs"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Compare costs across the entire workload, including read fees and minimum storage duration, rather than optimizing only the storage price.",
       "references": [
@@ -1013,13 +1014,13 @@
       "type": "single",
       "prompt": "An infrastructure plan would replace a database unexpectedly. What should happen before applying it?",
       "options": [
-        "Investigate and obtain an explicit review",
         "Ignore the plan exit code and retry later",
+        "Investigate and obtain an explicit review",
         "Apply immediately and enable more logging",
         "Skip review by changing the project label"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "An unexpected destructive replacement changes the deployment risk. Review dependency effects, protection settings, and rollback or restore evidence before authorizing any apply.",
       "references": [
@@ -1033,13 +1034,13 @@
       "type": "single",
       "prompt": "A company wants to reject creation of resources in disallowed regions. Which control belongs in the design?",
       "options": [
-        "A larger global load balancing quota",
         "A resource location organization policy",
+        "A larger global load balancing quota",
         "A metric filter in the billing project",
         "A resource tag without enforcement"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Organization Policy can constrain supported resource configurations, whereas tags, cost alerts and quotas are not by themselves location policy enforcement.",
       "references": [
@@ -1055,11 +1056,11 @@
       "options": [
         "A screenshot of idle accelerators",
         "A mutable alias with no run metadata",
-        "Artifact version and promotion evidence",
-        "An estimate of notebook startup time"
+        "An estimate of notebook startup time",
+        "Artifact version and promotion evidence"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A traceable artifact identifier tied to the passing validation run lets reviewers connect deployed behavior to the evidence used for promotion.",
       "references": [
@@ -1073,13 +1074,13 @@
       "type": "single",
       "prompt": "A company needs shared POSIX-style file access for a compatible legacy workload. Which storage type should be evaluated first?",
       "options": [
+        "A managed file share",
         "An object event notification",
         "A document database index",
-        "An analytical data warehouse",
-        "A managed file share"
+        "An analytical data warehouse"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A shared file service gives applications file-based access semantics; query engines and objects are not drop-in replacements for those assumptions.",
       "references": [
@@ -1093,13 +1094,13 @@
       "type": "single",
       "prompt": "An auditor requests proof that only authorized identities accessed regulated records. Which evidence is most relevant?",
       "options": [
-        "Protected audit logs and access review",
         "Uptime reports for the dashboard",
         "A list of supported database versions",
+        "Protected audit logs and access review",
         "A spreadsheet of monthly workloads"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Data access audit evidence and permission review support the claim. Verify the required logs are enabled, restricted, retained, and appropriate for the regulation.",
       "references": [
@@ -1134,12 +1135,12 @@
       "prompt": "A build succeeds locally but deployment frequently produces different binaries in staging and production. Which technical process addresses this?",
       "options": [
         "Rebuild with local tools in every stage",
-        "Select artifact tags by convention alone",
         "Build once and promote a versioned artifact",
+        "Select artifact tags by convention alone",
         "Add longer deployment approval windows"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A versioned immutable artifact ties production to the same binary tested in staging, so environment differences do not silently include different builds.",
       "references": [
