@@ -3,15 +3,20 @@
     "europe-west1"
   ],
   "network_host": "net-host",
-  "other_environment_identities": [
-    "staging-build"
-  ],
   "environments": [
     {
       "name": "prod",
       "region": "europe-west1",
       "project": "orders-prod",
       "identity": "prod-deploy",
+      "terraform_deletions": 0,
+      "approved_deletions": false
+    },
+    {
+      "name": "staging",
+      "region": "europe-west1",
+      "project": "orders-staging",
+      "identity": "staging-build",
       "terraform_deletions": 0,
       "approved_deletions": false
     }

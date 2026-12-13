@@ -27,6 +27,10 @@ class ReviewTests(unittest.TestCase):
         self.plan['environments'][0]['identity'] = 'staging-build'
         self.assertIn("prod: deployment identity crosses environment boundary", evaluate(self.plan))
 
+    def test_holds_staging_when_it_uses_production_identity(self):
+        self.plan['environments'][1]['identity'] = 'prod-deploy'
+        self.assertIn("staging: deployment identity crosses environment boundary", evaluate(self.plan))
+
     def test_requires_deletion_review(self):
         self.plan['environments'][0]['terraform_deletions'] = 1
         self.assertIn("prod: review destructive infrastructure changes", evaluate(self.plan))

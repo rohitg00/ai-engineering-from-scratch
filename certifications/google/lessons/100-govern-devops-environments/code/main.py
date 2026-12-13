@@ -3,6 +3,7 @@
 # Source: https://cloud.google.com/resource-manager/docs/organization-policy/overview
 # Offline policy rehearsal; does not call Google Cloud.
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -10,13 +11,14 @@ from pathlib import Path
 def evaluate(plan):
     findings = []
     permitted_regions = set(plan["permitted_regions"])
+    identity_uses = Counter(env["identity"] for env in plan["environments"])
     for env in plan["environments"]:
         name = env["name"]
         if env["region"] not in permitted_regions:
             findings.append(f"{name}: region outside approved footprint")
         if env["project"] == plan["network_host"]:
             findings.append(f"{name}: workload belongs in a service project")
-        if env["identity"] in plan["other_environment_identities"]:
+        if identity_uses[env["identity"]] > 1:
             findings.append(f"{name}: deployment identity crosses environment boundary")
         if env["terraform_deletions"] and not env["approved_deletions"]:
             findings.append(f"{name}: review destructive infrastructure changes")

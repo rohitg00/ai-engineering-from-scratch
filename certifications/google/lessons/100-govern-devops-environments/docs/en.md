@@ -42,7 +42,7 @@ Step through the review rail. Before advancing, name evidence for the current st
 
 ## Practice Lab
 
-Change one production field at a time: move its region outside Europe, switch its project to the network host, or reuse staging's deployer. For each failure, explain what organizational control would catch it and what control the local validator cannot represent. Add a second environment with a justified Terraform deletion; compare the simulation's approval flag with the real backup and review evidence you would require.
+Change one production field at a time: move its region outside Europe, switch its project to the network host, or reuse staging's deployer. For each failure, explain what organizational control would catch it and what control the local validator cannot represent. Record a justified Terraform deletion in staging; compare the simulation's approval flag with the real backup and review evidence you would require.
 
 ## Shipped Artifact
 
