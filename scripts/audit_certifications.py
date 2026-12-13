@@ -205,7 +205,9 @@ PROVIDERS: dict[str, dict[str, Any]] = {
     "aws": {
         "entity": "aws",
         "commonFacts": {},
-        "examFacts": {},
+        "examFacts": {
+            "aws-aib-c01": {"items": 85, "timeLimitMinutes": 170, "feeUsd": 50},
+        },
         "expectedFigures": {
             "00": "aws-00-exam-guides-and-versions",
             "01": "aws-01-aws-service-glossary",
@@ -217,6 +219,16 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "07": "aws-07-model-selection",
             "08": "aws-08-offline-simulator-harness",
             "09": "aws-09-shared-responsibility",
+            "80": "aws-80-aib-exam-and-decision-brief",
+            "81": "aws-81-ai-literacy-and-solution-fit",
+            "82": "aws-82-genai-adaptation-and-evaluation",
+            "83": "aws-83-ai-portfolio-and-sourcing",
+            "84": "aws-84-ai-business-value-and-roi",
+            "85": "aws-85-responsible-ai-and-human-oversight",
+            "86": "aws-86-ai-governance-and-risk",
+            "87": "aws-87-ai-readiness-and-data-foundations",
+            "88": "aws-88-ai-adoption-and-scaling",
+            "89": "aws-89-ai-strategy-capstone",
         },
         "figureRuntime": "site/figures-aws.js",
         "lessonRefPrefix": "certifications/aws/lessons/",
@@ -1037,19 +1049,21 @@ def run_provider_audit(audit: Audit, slug: str) -> None:
     check_prerequisite_graph(audit, program, tracks_by_id, actual_lesson_paths)
     if PROVIDER_AI_NATIVE_SURFACE:
         check_ai_native_learning_surface(audit, actual_lesson_paths)
-    planned_lessons: set[str] = set()
-    raw_planned = program.get("plannedLessons")
-    if raw_planned is not None:
-        if not isinstance(raw_planned, list) or not all(isinstance(item, str) and item.strip() for item in raw_planned):
-            audit.add("C018", PROGRAM_PATH, "plannedLessons must be an array of non-empty lesson paths when present")
-        else:
-            for item in raw_planned:
-                if item not in actual_lesson_paths:
-                    audit.add("C018", PROGRAM_PATH, f"plannedLessons path does not exist: {item!r}")
-                else:
-                    planned_lessons.add(item)
+    program_lessons: set[str] = set()
+    for field in ("plannedLessons", "sharedLessons"):
+        paths = program.get(field)
+        if paths is None:
+            continue
+        if not isinstance(paths, list) or not all(isinstance(item, str) and item.strip() for item in paths):
+            audit.add("C018", PROGRAM_PATH, f"{field} must be an array of non-empty lesson paths when present")
+            continue
+        for item in paths:
+            if item not in actual_lesson_paths:
+                audit.add("C018", PROGRAM_PATH, f"{field} path does not exist: {item!r}")
+            else:
+                program_lessons.add(item)
     if program.get("status") != "planned":
-        orphaned = actual_lesson_paths - referenced_lessons - planned_lessons
+        orphaned = actual_lesson_paths - referenced_lessons - program_lessons
         if orphaned:
             audit.add("C018", LESSONS_DIR, f"orphan certification lessons are not referenced by any track: {sorted(orphaned)}")
 

@@ -3311,7 +3311,7 @@
   <script src="code-copy.js?v=20261103a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
   <script src="lesson-figures.js?v=3acd4ab62b2f"></script>
-  <script src="figure-manifest.js?v=314f4df936de"></script>
+  <script src="figure-manifest.js?v=7399ca96dc51"></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -3803,8 +3803,8 @@
         certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
         certificationFoundation = !certificationMode && !certificationSupplementalMode && certificationLesson && Array.isArray(certs.programs)
           ? certs.programs.find(function (program) {
-            return program.id === certificationLesson.programId && program.status === 'planned' &&
-              Array.isArray(program.plannedLessons) && program.plannedLessons.includes(lessonPath);
+            var paths = program.status === 'planned' ? program.plannedLessons : program.sharedLessons;
+            return program.id === certificationLesson.programId && Array.isArray(paths) && paths.includes(lessonPath);
           }) || null : null;
         learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation
           ? findLearningPath(requestedLearningPathId)
@@ -3821,7 +3821,8 @@
         }
 
         if (certificationMode || certificationFoundation) {
-          var certRefs = certificationMode ? certificationTrack.lessons : certificationFoundation.plannedLessons;
+          var certRefs = certificationMode ? certificationTrack.lessons
+            : certificationFoundation.status === 'planned' ? certificationFoundation.plannedLessons : certificationFoundation.sharedLessons;
           for (var ci = 0; ci < certRefs.length; ci++) {
             var certRef = certRefs[ci];
             var certPath = certificationRefPath(certRef);

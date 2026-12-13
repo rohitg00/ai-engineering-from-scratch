@@ -25,4 +25,4 @@ The certification page says the exam does not assess AWS service knowledge. The 
 | Pricing Calculator / Cost Explorer | Compare projected costs / inspect incurred AWS spend, respectively; neither estimates workflow value on its own. |
 | AWS Marketplace | One procurement channel to compare vendor products in build-buy-partner decisions. |
 
-Cross-track version glossary: SAP-C02 to SAP-C03 (November 17, 2026); DVA-C02 to DVA-C03 (December 1, 2026); MLA-C01 to MLA-C02 (beta, standard planned for early 2027); SysOps Administrator is now CloudOps Engineer; Machine Learning Specialty retired. These migrations are program context, not AIB-C01 objectives.
+See the [AWS program source ledger](source-verification-ledger.md) and [version glossary](../lessons/00-exam-guides-and-versions/docs/en.md) for other exam migrations. They are program context, not AIB-C01 objectives.
