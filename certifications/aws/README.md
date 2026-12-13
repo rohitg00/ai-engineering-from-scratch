@@ -2,8 +2,9 @@
 
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
-an SDK, or paid usage. Continue into Security Specialty below,
-or use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) to choose another credential.
+an SDK, or paid usage. The AWS Certified Generative AI Developer - Professional
+(AIP-C01) and Security Specialty (SCS-C03) routes are published with diagnostics
+and full mocks; other exam routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
 endorsed by, sponsored by, or authorized by AWS. It does not issue credentials
@@ -13,23 +14,6 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 [AWS tutor skill](../../skills/aws-certification/SKILL.md). Exam and product
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
-
-## Published tracks
-
-| Exam code | Route | Lessons |
-|---|---|---|
-| SCS-C03 | [Security Specialty](tracks/scs-c03.json) · [Interactive route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03) | 23 lessons |
-
-The SCS-C03 route contains six shared foundations and 17 security lessons
-(240–256). Take the [18-question diagnostic](assessments/scs-c03/diagnostic.json)
-first. Finish with the [evidence bundle capstone](lessons/256-security-specialty-capstone/docs/en.md)
-and the [65-question full mock](assessments/scs-c03/mock-01.json) in 170 minutes.
-The mock uses 10 detection, 9 incident response, 12 infrastructure security,
-13 identity and access management, 12 data protection, and 9 governance
-questions, a whole-question approximation of the official weights. All mock
-items count toward your raw practice score; the official exam includes 15
-unscored items. The official exam also uses ordering and matching items, which
-this mock does not reproduce.
 
 ## Shared core
 
@@ -48,3 +32,63 @@ this mock does not reproduce.
 
 Follow the table in order on your first pass. The machine-readable prerequisites
 are in [prerequisites.json](prerequisites.json).
+
+## Published routes
+
+| Exam | Credential | Assessments | Official guide | Route |
+|---|---|---|---|---|
+| AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
+| SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
+
+The AIP-C01 route is the shared core (00-09) followed by lessons 10-39. All labs
+run offline against local fixtures. Optional live AWS exercises need your own
+account, a cost ceiling from lesson 04, and a verified teardown from lesson 05.
+
+| Lesson | Focus |
+|---|---|
+| 10 | [AIP-C01 blueprint and route](lessons/10-aip-exam-blueprint-and-route/docs/en.md) |
+| 11 | [GenAI solution design](lessons/11-genai-solution-design/docs/en.md) |
+| 12 | [Dynamic model routing and switching](lessons/12-dynamic-model-routing-and-switching/docs/en.md) |
+| 13 | [Cross-Region resilience](lessons/13-cross-region-resilience/docs/en.md) |
+| 14 | [Custom model lifecycle](lessons/14-custom-model-lifecycle/docs/en.md) |
+| 15 | [Data validation and multimodal inputs](lessons/15-data-validation-and-multimodal-inputs/docs/en.md) |
+| 16 | [Vector store design](lessons/16-vector-store-design/docs/en.md) |
+| 17 | [Chunking, embeddings, and hybrid search](lessons/17-chunking-embeddings-and-hybrid-search/docs/en.md) |
+| 18 | [Query handling and retrieval access](lessons/18-query-handling-and-retrieval-access/docs/en.md) |
+| 19 | [Prompt management and governance](lessons/19-prompt-management-and-governance/docs/en.md) |
+| 20 | [Strands Agents and Agent Squad](lessons/20-strands-agents-and-agent-squad/docs/en.md) |
+| 21 | [Safeguarded agent workflows](lessons/21-safeguarded-agent-workflows/docs/en.md) |
+| 22 | [MCP servers on Lambda and ECS](lessons/22-mcp-servers-on-lambda-and-ecs/docs/en.md) |
+| 23 | [AgentCore Runtime, Gateway, and Memory](lessons/23-agentcore-runtime-gateway-memory/docs/en.md) |
+| 24 | [FM API integration patterns](lessons/24-fm-api-integration-patterns/docs/en.md) |
+| 25 | [Model deployment and capacity](lessons/25-model-deployment-and-capacity/docs/en.md) |
+| 26 | [Enterprise integration architecture](lessons/26-enterprise-integration-architecture/docs/en.md) |
+| 27 | [Amazon Bedrock Guardrails](lessons/27-bedrock-guardrails/docs/en.md) |
+| 28 | [Prompt injection and output validation](lessons/28-prompt-injection-and-output-validation/docs/en.md) |
+| 29 | [Data security and privacy](lessons/29-data-security-and-privacy/docs/en.md) |
+| 30 | [AI governance and responsible AI](lessons/30-ai-governance-and-responsible-ai/docs/en.md) |
+| 31 | [GenAI monitoring and observability](lessons/31-genai-monitoring-and-observability/docs/en.md) |
+| 32 | [Token and cost optimization](lessons/32-token-and-cost-optimization/docs/en.md) |
+| 33 | [Latency and throughput optimization](lessons/33-latency-and-throughput-optimization/docs/en.md) |
+| 34 | [Retrieval and pipeline performance](lessons/34-retrieval-and-pipeline-performance/docs/en.md) |
+| 35 | [GenAI evaluation systems](lessons/35-genai-evaluation-systems/docs/en.md) |
+| 36 | [RAG and agent evaluation](lessons/36-rag-and-agent-evaluation/docs/en.md) |
+| 37 | [Troubleshooting GenAI applications](lessons/37-troubleshooting-genai-applications/docs/en.md) |
+| 38 | [AIP-C01 scenario strategy and review](lessons/38-aip-scenario-strategy-and-review/docs/en.md) |
+| 39 | [Capstone: guarded Strands agent on AgentCore](lessons/39-agentcore-agent-capstone/docs/en.md) |
+
+Take the [diagnostic](assessments/aip/diagnostic.json) before lesson 10, the
+[first mock](assessments/aip/mock-01.json) after lesson 37, and the
+[second mock](assessments/aip/mock-02.json) after the capstone. The route,
+domain weights, and study plans are in [tracks/aip.json](tracks/aip.json).
+
+The SCS-C03 route ([tracks/scs-c03.json](tracks/scs-c03.json), [interactive route](https://aiengineeringfromscratch.com/certification?id=aws-scs-c03)) contains six shared foundations and 17 security lessons
+(240–256). Take the [18-question diagnostic](assessments/scs-c03/diagnostic.json)
+first. Finish with the [evidence bundle capstone](lessons/256-security-specialty-capstone/docs/en.md)
+and the [65-question full mock](assessments/scs-c03/mock-01.json) in 170 minutes.
+The mock uses 10 detection, 9 incident response, 12 infrastructure security,
+13 identity and access management, 12 data protection, and 9 governance
+questions, a whole-question approximation of the official weights. All mock
+items count toward your raw practice score; the official exam includes 15
+unscored items. The official exam also uses ordering and matching items, which
+this mock does not reproduce.

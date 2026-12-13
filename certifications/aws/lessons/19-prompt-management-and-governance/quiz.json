@@ -1,0 +1,78 @@
+{
+  "lesson": "19-prompt-management-and-governance",
+  "title": "Govern Prompts as Versioned, Tested Assets",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should production invoke a numbered prompt version instead of the draft?",
+      "options": [
+        "Drafts cannot hold variables or model settings",
+        "Versions skip guardrails",
+        "Drafts cost more tokens",
+        "Draft edits would change production at once"
+      ],
+      "correct": 3,
+      "explanation": "Numbered versions are immutable snapshots, so editing the draft never changes production."
+    },
+    {
+      "stage": "check",
+      "question": "How are variables written in a Bedrock Prompt Management template?",
+      "options": [
+        "{{variable}}",
+        "$variable",
+        "<variable/>",
+        "%variable%"
+      ],
+      "correct": 0,
+      "explanation": "Prompt Management uses double curly braces for template variables."
+    },
+    {
+      "stage": "check",
+      "question": "Which service shows who updated a prompt and when?",
+      "options": [
+        "Amazon Kendra",
+        "AWS CloudTrail",
+        "Amazon Inspector",
+        "AWS Backup"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail records management API calls, including prompt creation and updates."
+    },
+    {
+      "stage": "check",
+      "question": "Where should a hard rule against harmful content be enforced?",
+      "options": [
+        "In the model ID and its version",
+        "Only in prompt wording",
+        "In a Bedrock guardrail as well",
+        "In the UI CSS"
+      ],
+      "correct": 2,
+      "explanation": "Guardrails evaluate inputs and outputs independently of the prompt, which injected text can override."
+    },
+    {
+      "stage": "post",
+      "question": "A known sequence classifies a request and branches to one of three prompts. What fits?",
+      "options": [
+        "A Glue crawler",
+        "A SageMaker endpoint",
+        "An autonomous agent",
+        "Bedrock Prompt Flows"
+      ],
+      "correct": 3,
+      "explanation": "Flows connect prompts and condition nodes when the sequence is known in advance."
+    },
+    {
+      "stage": "post",
+      "question": "A user reports a bad answer. What should happen before you change the prompt?",
+      "options": [
+        "Add the input to the regression set",
+        "Delete the old versions from the catalog",
+        "Disable logging",
+        "Raise the temperature"
+      ],
+      "correct": 0,
+      "explanation": "Adding the case to the regression set ensures the fix is verified and stays fixed."
+    }
+  ]
+}

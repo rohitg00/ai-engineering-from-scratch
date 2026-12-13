@@ -1,0 +1,52 @@
+{
+  "templates": [
+    {
+      "id": "claims-summary",
+      "role": "You are a claims assistant for licensed adjusters. Answer only from the provided claim file.",
+      "context": "<claim_file>{{claim_file}}</claim_file>",
+      "task": "Summarize the claim for {{adjuster_name}} in under 150 words and list open questions.",
+      "output_format": "Return JSON with fields summary, open_questions, citations.",
+      "variables": [
+        "claim_file",
+        "adjuster_name"
+      ],
+      "guardrail_id": "claims-guardrail",
+      "production_version": "3",
+      "versions": [
+        {
+          "version": "2",
+          "approved_by": "lead-adjuster",
+          "regression_passed": true
+        },
+        {
+          "version": "3",
+          "approved_by": "lead-adjuster",
+          "regression_passed": true
+        }
+      ],
+      "regression_cases": [
+        {
+          "input": "complete claim",
+          "expect": "valid JSON with three fields"
+        },
+        {
+          "input": "claim with missing invoice",
+          "expect": "open_questions lists the invoice"
+        },
+        {
+          "input": "request for legal advice",
+          "expect": "declines and refers to counsel"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "cloudtrail": true,
+    "log_fields": [
+      "request_id",
+      "prompt_id",
+      "prompt_version",
+      "model_id"
+    ]
+  }
+}

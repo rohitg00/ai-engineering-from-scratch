@@ -1,0 +1,78 @@
+{
+  "lesson": "17-chunking-embeddings-and-hybrid-search",
+  "title": "Tune Chunking, Embeddings, and Hybrid Search",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which Knowledge Base strategy matches small child chunks but returns a larger parent chunk?",
+      "options": [
+        "Hierarchical chunking",
+        "Fixed-size chunking",
+        "Default chunking strategy",
+        "No chunking"
+      ],
+      "correct": 0,
+      "explanation": "Hierarchical chunking searches child chunks and returns their parent for context."
+    },
+    {
+      "stage": "check",
+      "question": "Queries about exact error codes keep missing. What change helps most?",
+      "options": [
+        "Use a larger embedding dimension for all chunks",
+        "Add keyword scoring with hybrid search",
+        "Raise the temperature",
+        "Remove chunk overlap"
+      ],
+      "correct": 1,
+      "explanation": "Keyword search matches exact identifiers that embeddings tend to blur."
+    },
+    {
+      "stage": "check",
+      "question": "What happens if you change the embedding model for new queries only?",
+      "options": [
+        "Reranking is disabled",
+        "Chunk sizes double",
+        "Query and chunk vectors no longer compare",
+        "Search quality improves at once for every query"
+      ],
+      "correct": 2,
+      "explanation": "Queries and chunks must share a model and dimension, so a change requires re-embedding the corpus."
+    },
+    {
+      "stage": "check",
+      "question": "Which output dimensions does Titan Text Embeddings V2 support?",
+      "options": [
+        "1,536 only",
+        "64, 128, 256",
+        "128, 384, 768, 1,024",
+        "256, 512, 1,024"
+      ],
+      "correct": 3,
+      "explanation": "Titan Text Embeddings V2 supports 256, 512, or 1,024 dimensions."
+    },
+    {
+      "stage": "post",
+      "question": "The right passage is usually in the top 20 but rarely in the top 3. What should you add?",
+      "options": [
+        "A reranker model",
+        "More chunk overlap",
+        "A longer system prompt",
+        "A smaller embedding dimension"
+      ],
+      "correct": 0,
+      "explanation": "A reranker reorders a larger candidate set so the best passages rise to the top."
+    },
+    {
+      "stage": "post",
+      "question": "How should you judge a chunking change?",
+      "options": [
+        "By chunk count",
+        "By hit rate on labeled queries",
+        "By index size alone",
+        "By ingestion speed across all source files"
+      ],
+      "correct": 1,
+      "explanation": "Measure retrieval metrics such as hit rate at k against fixed, labeled queries."
+    }
+  ]
+}

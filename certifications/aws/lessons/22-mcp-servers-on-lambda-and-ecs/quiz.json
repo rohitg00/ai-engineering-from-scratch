@@ -1,0 +1,78 @@
+{
+  "lesson": "22-mcp-servers-on-lambda-and-ecs",
+  "title": "Host MCP Tools on Lambda and Amazon ECS",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which MCP method does a client call to discover a server's tools?",
+      "options": [
+        "tools/list",
+        "server/info",
+        "resources/call",
+        "tools/describe"
+      ],
+      "correct": 0,
+      "explanation": "Clients call tools/list to discover tools and tools/call to invoke them."
+    },
+    {
+      "stage": "check",
+      "question": "A tool runs for 45 minutes. Where should it run?",
+      "options": [
+        "A CloudFront edge function",
+        "Amazon ECS with Fargate",
+        "An S3 event",
+        "Lambda"
+      ],
+      "correct": 1,
+      "explanation": "Lambda functions time out after 30 minutes, so longer-running tools belong on containers."
+    },
+    {
+      "stage": "check",
+      "question": "How should an MCP tool report that a claim was not found?",
+      "options": [
+        "A JSON-RPC protocol error",
+        "An HTTP 500",
+        "A result with isError set",
+        "An empty response"
+      ],
+      "correct": 2,
+      "explanation": "Tool execution failures are returned as results with isError so the model can adapt."
+    },
+    {
+      "stage": "check",
+      "question": "Which tool is the best fit for Lambda hosting?",
+      "options": [
+        "A 30-minute batch job",
+        "A long-lived browser session holder",
+        "A GPU image renderer",
+        "A stateless 2-second lookup"
+      ],
+      "correct": 3,
+      "explanation": "Short stateless calls fit Lambda's request model and scale to zero."
+    },
+    {
+      "stage": "post",
+      "question": "Why authorize tool calls from the caller identity, not arguments?",
+      "options": [
+        "The model can be steered to send any argument",
+        "Arguments are too long",
+        "MCP forbids arguments",
+        "Identity lookups are cheaper than validating each of the arguments"
+      ],
+      "correct": 0,
+      "explanation": "Model-supplied arguments can be influenced by injected content; identity comes from authentication."
+    },
+    {
+      "stage": "post",
+      "question": "Which AgentCore capability turns existing Lambda functions into MCP tools without writing a server?",
+      "options": [
+        "AgentCore Memory",
+        "AgentCore Gateway",
+        "AgentCore Browser",
+        "AgentCore Code Interpreter"
+      ],
+      "correct": 1,
+      "explanation": "Gateway converts APIs and Lambda functions into MCP-compatible tools."
+    }
+  ]
+}

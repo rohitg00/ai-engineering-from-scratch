@@ -1,0 +1,78 @@
+{
+  "lesson": "39-agentcore-agent-capstone",
+  "title": "Capstone: Ship a Guarded Strands Agent with an MCP Tool on AgentCore",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why does the capstone check that the agent's prompt version matches the governance record?",
+      "options": [
+        "AgentCore requires it",
+        "It lowers token cost",
+        "It speeds retrieval for the agent on every turn",
+        "Versions drift between files in real systems"
+      ],
+      "correct": 3,
+      "explanation": "Cross-checks catch the drift that happens when pieces are built separately."
+    },
+    {
+      "stage": "check",
+      "question": "Every tool the agent can call must have what in the evaluation suite?",
+      "options": [
+        "At least one scenario that uses it",
+        "A cost discount",
+        "A public endpoint",
+        "A separate guardrail version for each tool"
+      ],
+      "correct": 0,
+      "explanation": "An untested tool is an unverified capability."
+    },
+    {
+      "stage": "check",
+      "question": "What makes the live path safe to run?",
+      "options": [
+        "A larger model",
+        "A cost ceiling and verified teardown",
+        "Disabling tracing",
+        "Skipping evaluation to save cost on the run"
+      ],
+      "correct": 1,
+      "explanation": "Budget limits and teardown evidence bound cost and leave nothing running."
+    },
+    {
+      "stage": "check",
+      "question": "Which AgentCore setting protects the capstone's tools from unauthenticated callers?",
+      "options": [
+        "Runtime idle timeout of 15 minutes",
+        "Memory event expiry",
+        "Gateway inbound authorization",
+        "Code Interpreter"
+      ],
+      "correct": 2,
+      "explanation": "Inbound authorization on the gateway controls who can call its tools."
+    },
+    {
+      "stage": "post",
+      "question": "The happy path passes but no refusal scenario exists. Is the bundle ready?",
+      "options": [
+        "Only if cost is low",
+        "Yes, the happy path is enough",
+        "Only if latency is low and costs stay under budget",
+        "No, refusals and attacks must be tested"
+      ],
+      "correct": 3,
+      "explanation": "Safety behavior must be shown, not assumed."
+    },
+    {
+      "stage": "post",
+      "question": "What is the final test of a good evidence bundle beyond the checker?",
+      "options": [
+        "A reviewer could rebuild and justify the agent from it",
+        "It has the most files",
+        "It uses every AWS service",
+        "It skips governance because the automated checker already passed it"
+      ],
+      "correct": 0,
+      "explanation": "The bundle should let someone else understand, rebuild, and trust the system."
+    }
+  ]
+}
