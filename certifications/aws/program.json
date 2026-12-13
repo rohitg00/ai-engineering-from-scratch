@@ -5,11 +5,11 @@
   "provider": "Amazon Web Services",
   "publisher": "AI Engineering from Scratch",
   "version": "1.0.0",
-  "status": "planned",
+  "status": "published",
   "lastVerified": "2026-12-13",
   "guideVersion": "Exam-code editions in the official AWS Certification Exam Guides",
   "guideEffective": "Verified December 2026",
-  "summary": "Start with ten credential-free AWS foundations lessons. Exam-specific routes and assessments are not yet published.",
+  "summary": "Start with ten credential-free AWS foundations lessons, then follow the AWS Certified Generative AI Developer - Professional (AIP-C01) route with a diagnostic and two full mocks.",
   "accessNoticeTitle": "Official AWS exam guides",
   "accessNotice": "Use the guide matching your exam code and language. Start the offline shared core from the GitHub learner guide.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by AWS. It does not issue credentials or reproduce confidential exam questions.",
@@ -34,7 +34,9 @@
       "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"
     }
   ],
-  "tracks": [],
+  "tracks": [
+    "aws-aip"
+  ],
   "plannedLessons": [
     "certifications/aws/lessons/00-exam-guides-and-versions",
     "certifications/aws/lessons/01-aws-service-glossary",

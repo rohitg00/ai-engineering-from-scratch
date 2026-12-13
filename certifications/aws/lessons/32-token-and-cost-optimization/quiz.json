@@ -1,0 +1,78 @@
+{
+  "lesson": "32-token-and-cost-optimization",
+  "title": "Optimize Token Use and Cost",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which part of a request usually costs more per token?",
+      "options": [
+        "Request headers",
+        "Tool names",
+        "Cached input tokens",
+        "Output tokens"
+      ],
+      "correct": 3,
+      "explanation": "Output tokens are typically priced higher than input tokens."
+    },
+    {
+      "stage": "check",
+      "question": "Why must variable content come after a cache checkpoint?",
+      "options": [
+        "Any change to the prefix causes a cache miss",
+        "Caches only hold the user text that follows the prefix",
+        "It enables streaming",
+        "It lowers output tokens"
+      ],
+      "correct": 0,
+      "explanation": "The cache matches a stable prefix; variable content before the checkpoint changes the prefix."
+    },
+    {
+      "stage": "check",
+      "question": "Which change cuts input tokens without losing relevant context?",
+      "options": [
+        "Add every tool to each request for flexibility",
+        "Rerank and send fewer, better chunks",
+        "Send all 20 chunks",
+        "Raise max tokens"
+      ],
+      "correct": 1,
+      "explanation": "Reranking lets you keep the most relevant passages and drop the rest."
+    },
+    {
+      "stage": "check",
+      "question": "What is a typical prompt cache time to live on Bedrock models?",
+      "options": [
+        "Thirty days",
+        "One day",
+        "Five minutes, reset on each hit",
+        "Until you delete it or the model changes"
+      ],
+      "correct": 2,
+      "explanation": "Many models support a five-minute TTL that resets with each cache hit; some offer longer."
+    },
+    {
+      "stage": "post",
+      "question": "A cheaper model saves 60% but scores below the quality threshold. What do you do?",
+      "options": [
+        "Disable evaluation",
+        "Lower the threshold silently so the cheaper model passes",
+        "Switch anyway",
+        "Keep the current model or improve the cheaper path"
+      ],
+      "correct": 3,
+      "explanation": "An optimization must still pass the quality bar."
+    },
+    {
+      "stage": "post",
+      "question": "Users ask the same policy question hundreds of times a day. What saves the most?",
+      "options": [
+        "An answer cache with invalidation on source change",
+        "More history turns kept in every single request context",
+        "A larger model",
+        "Priority tier"
+      ],
+      "correct": 0,
+      "explanation": "Caching repeated answers avoids model calls entirely, as long as stale answers are invalidated."
+    }
+  ]
+}

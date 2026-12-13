@@ -26,6 +26,136 @@
     "certifications/aws/lessons/09-shared-responsibility": [
       "certifications/aws/lessons/02-accounts-and-regions",
       "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/10-aip-exam-blueprint-and-route": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/11-genai-solution-design": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/10-aip-exam-blueprint-and-route"
+    ],
+    "certifications/aws/lessons/12-dynamic-model-routing-and-switching": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/11-genai-solution-design"
+    ],
+    "certifications/aws/lessons/13-cross-region-resilience": [
+      "certifications/aws/lessons/02-accounts-and-regions",
+      "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+    ],
+    "certifications/aws/lessons/14-custom-model-lifecycle": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+    ],
+    "certifications/aws/lessons/15-data-validation-and-multimodal-inputs": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/11-genai-solution-design"
+    ],
+    "certifications/aws/lessons/16-vector-store-design": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+    ],
+    "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search": [
+      "certifications/aws/lessons/16-vector-store-design"
+    ],
+    "certifications/aws/lessons/18-query-handling-and-retrieval-access": [
+      "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+    ],
+    "certifications/aws/lessons/19-prompt-management-and-governance": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/11-genai-solution-design"
+    ],
+    "certifications/aws/lessons/20-strands-agents-and-agent-squad": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/18-query-handling-and-retrieval-access"
+    ],
+    "certifications/aws/lessons/21-safeguarded-agent-workflows": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+    ],
+    "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs": [
+      "certifications/aws/lessons/18-query-handling-and-retrieval-access",
+      "certifications/aws/lessons/21-safeguarded-agent-workflows"
+    ],
+    "certifications/aws/lessons/23-agentcore-runtime-gateway-memory": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/20-strands-agents-and-agent-squad",
+      "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+    ],
+    "certifications/aws/lessons/24-fm-api-integration-patterns": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/13-cross-region-resilience"
+    ],
+    "certifications/aws/lessons/25-model-deployment-and-capacity": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/14-custom-model-lifecycle",
+      "certifications/aws/lessons/24-fm-api-integration-patterns"
+    ],
+    "certifications/aws/lessons/26-enterprise-integration-architecture": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/24-fm-api-integration-patterns"
+    ],
+    "certifications/aws/lessons/27-bedrock-guardrails": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/19-prompt-management-and-governance"
+    ],
+    "certifications/aws/lessons/28-prompt-injection-and-output-validation": [
+      "certifications/aws/lessons/21-safeguarded-agent-workflows",
+      "certifications/aws/lessons/27-bedrock-guardrails"
+    ],
+    "certifications/aws/lessons/29-data-security-and-privacy": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/16-vector-store-design",
+      "certifications/aws/lessons/26-enterprise-integration-architecture"
+    ],
+    "certifications/aws/lessons/30-ai-governance-and-responsible-ai": [
+      "certifications/aws/lessons/14-custom-model-lifecycle",
+      "certifications/aws/lessons/19-prompt-management-and-governance",
+      "certifications/aws/lessons/27-bedrock-guardrails"
+    ],
+    "certifications/aws/lessons/31-genai-monitoring-and-observability": [
+      "certifications/aws/lessons/24-fm-api-integration-patterns",
+      "certifications/aws/lessons/29-data-security-and-privacy"
+    ],
+    "certifications/aws/lessons/32-token-and-cost-optimization": [
+      "certifications/aws/lessons/12-dynamic-model-routing-and-switching",
+      "certifications/aws/lessons/25-model-deployment-and-capacity",
+      "certifications/aws/lessons/31-genai-monitoring-and-observability"
+    ],
+    "certifications/aws/lessons/33-latency-and-throughput-optimization": [
+      "certifications/aws/lessons/24-fm-api-integration-patterns",
+      "certifications/aws/lessons/25-model-deployment-and-capacity",
+      "certifications/aws/lessons/32-token-and-cost-optimization"
+    ],
+    "certifications/aws/lessons/34-retrieval-and-pipeline-performance": [
+      "certifications/aws/lessons/16-vector-store-design",
+      "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search",
+      "certifications/aws/lessons/33-latency-and-throughput-optimization"
+    ],
+    "certifications/aws/lessons/35-genai-evaluation-systems": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/19-prompt-management-and-governance",
+      "certifications/aws/lessons/27-bedrock-guardrails"
+    ],
+    "certifications/aws/lessons/36-rag-and-agent-evaluation": [
+      "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search",
+      "certifications/aws/lessons/20-strands-agents-and-agent-squad",
+      "certifications/aws/lessons/35-genai-evaluation-systems"
+    ],
+    "certifications/aws/lessons/37-troubleshooting-genai-applications": [
+      "certifications/aws/lessons/24-fm-api-integration-patterns",
+      "certifications/aws/lessons/31-genai-monitoring-and-observability",
+      "certifications/aws/lessons/36-rag-and-agent-evaluation"
+    ],
+    "certifications/aws/lessons/38-aip-scenario-strategy-and-review": [
+      "certifications/aws/lessons/10-aip-exam-blueprint-and-route",
+      "certifications/aws/lessons/37-troubleshooting-genai-applications"
+    ],
+    "certifications/aws/lessons/39-agentcore-agent-capstone": [
+      "certifications/aws/lessons/05-teardown-and-evidence",
+      "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
+      "certifications/aws/lessons/27-bedrock-guardrails",
+      "certifications/aws/lessons/36-rag-and-agent-evaluation"
     ]
   }
 }

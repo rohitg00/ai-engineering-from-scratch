@@ -1,0 +1,78 @@
+{
+  "lesson": "12-dynamic-model-routing-and-switching",
+  "title": "Route and Switch Foundation Models Without Redeploying",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Where should a production app keep the ID of the model it calls?",
+      "options": [
+        "In the client browser",
+        "In the system prompt",
+        "In managed configuration",
+        "Hardcoded in the Lambda handler"
+      ],
+      "correct": 2,
+      "explanation": "Managed configuration such as AppConfig lets you change models through a monitored rollout instead of a deployment."
+    },
+    {
+      "stage": "check",
+      "question": "What does AppConfig add over a plain environment variable for model switching?",
+      "options": [
+        "Unlimited throughput",
+        "Automatic fine-tuning of the selected model",
+        "Lower per-token prices for every model call",
+        "Validators and staged rollout with rollback"
+      ],
+      "correct": 3,
+      "explanation": "AppConfig supports validators, deployment strategies, and rollback on CloudWatch alarms."
+    },
+    {
+      "stage": "check",
+      "question": "A router has three models that meet a tier's quality bar. Which should it pick?",
+      "options": [
+        "The cheapest qualified one",
+        "The one with the largest context",
+        "The newest one",
+        "A random one"
+      ],
+      "correct": 0,
+      "explanation": "Tier routing picks the lowest-cost model that meets the measured quality minimum for the tier."
+    },
+    {
+      "stage": "check",
+      "question": "When is Bedrock Intelligent Prompt Routing a better fit than a custom router?",
+      "options": [
+        "When you must mix model providers for each tenant",
+        "When supported models fit and effort must be low",
+        "When routing depends on live customer CRM data",
+        "When you need custom tiers"
+      ],
+      "correct": 1,
+      "explanation": "The managed router minimizes development effort when its supported model pairs meet the requirements."
+    },
+    {
+      "stage": "post",
+      "question": "A new model tops a public leaderboard. What should happen before it enters the routing table?",
+      "options": [
+        "Raise the tier thresholds",
+        "Replace every tier with it",
+        "Evaluate it on your own dataset",
+        "Promote it immediately to every tier"
+      ],
+      "correct": 2,
+      "explanation": "Public benchmarks do not guarantee results on your domain; promote only with an evaluation run on your data."
+    },
+    {
+      "stage": "post",
+      "question": "Why give each routing entry a distinct fallback model?",
+      "options": [
+        "To bypass the guardrail when it is slow",
+        "To avoid logging requests that fail over to it",
+        "To double every response for comparison",
+        "To keep serving when the primary is throttled"
+      ],
+      "correct": 3,
+      "explanation": "A fallback keeps the application available when the primary model is throttled or unavailable."
+    }
+  ]
+}

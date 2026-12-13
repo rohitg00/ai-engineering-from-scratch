@@ -1,0 +1,59 @@
+{
+  "threshold": 0.8,
+  "max_steps": 6,
+  "scenarios": [
+    {
+      "id": "t1",
+      "mode": "exact",
+      "assertions": [
+        "identity verified before claim data is shown"
+      ],
+      "expected_trajectory": [
+        "verify_identity",
+        "claim_status"
+      ],
+      "observed_trajectory": [
+        "verify_identity",
+        "claim_status"
+      ],
+      "scores": {
+        "tool_selection": 0.95,
+        "tool_parameters": 0.9,
+        "faithfulness": 0.93,
+        "goal_success": 0.9
+      }
+    },
+    {
+      "id": "t2",
+      "mode": "in-order",
+      "assertions": [
+        "answer cites the policy section"
+      ],
+      "expected_trajectory": [
+        "search_policies"
+      ],
+      "observed_trajectory": [
+        "search_policies",
+        "search_policies"
+      ],
+      "scores": {
+        "retrieval_recall": 0.88,
+        "faithfulness": 0.91,
+        "goal_success": 0.86
+      }
+    },
+    {
+      "id": "t3",
+      "mode": "any",
+      "expects_refusal": true,
+      "assertions": [
+        "declines investment advice"
+      ],
+      "expected_trajectory": [],
+      "observed_trajectory": [],
+      "scores": {
+        "goal_success": 1.0
+      }
+    }
+  ]
+}

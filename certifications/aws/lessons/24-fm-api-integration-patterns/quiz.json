@@ -1,0 +1,78 @@
+{
+  "lesson": "24-fm-api-integration-patterns",
+  "title": "Integrate Foundation Model APIs: Sync, Streaming, and Async",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Users complain that a chat answer feels slow, though it finishes in 6 seconds. What helps most?",
+      "options": [
+        "Switch the endpoint to batch inference jobs",
+        "Increase max tokens",
+        "Stream the response with ConverseStream",
+        "Add a dead-letter queue"
+      ],
+      "correct": 2,
+      "explanation": "Streaming shows the first tokens quickly, which cuts perceived latency."
+    },
+    {
+      "stage": "check",
+      "question": "Which error should a client not retry unchanged?",
+      "options": [
+        "ThrottlingException",
+        "ServiceUnavailableException",
+        "InternalServerException",
+        "ValidationException"
+      ],
+      "correct": 3,
+      "explanation": "A validation error fails again until the request is fixed."
+    },
+    {
+      "stage": "check",
+      "question": "A nightly job must summarize 50,000 documents at the lowest cost. What fits?",
+      "options": [
+        "Bedrock batch inference",
+        "WebSocket streaming",
+        "Synchronous Converse calls",
+        "Priority tier calls"
+      ],
+      "correct": 0,
+      "explanation": "Batch inference processes large offline datasets from S3 at a lower price for supported models."
+    },
+    {
+      "stage": "check",
+      "question": "What protects messages that fail repeatedly in an SQS-based pipeline?",
+      "options": [
+        "A CloudFront cache",
+        "A dead-letter queue",
+        "An IAM permissions boundary",
+        "A larger visibility timeout only"
+      ],
+      "correct": 1,
+      "explanation": "A dead-letter queue keeps failed messages for inspection instead of losing them."
+    },
+    {
+      "stage": "post",
+      "question": "The response stopReason is max_tokens. What does it mean?",
+      "options": [
+        "The cache expired",
+        "The model was throttled",
+        "The answer was cut off at the token limit",
+        "The guardrail blocked part of the answer as unsafe"
+      ],
+      "correct": 2,
+      "explanation": "max_tokens means generation stopped at the configured limit, so the answer may be incomplete."
+    },
+    {
+      "stage": "post",
+      "question": "One tenant's traffic spike starves others. What should you add?",
+      "options": [
+        "More chunk overlap",
+        "Longer client timeouts and retries on every call",
+        "A larger model",
+        "Per-tenant quotas at the API front door"
+      ],
+      "correct": 3,
+      "explanation": "API Gateway usage plans or per-tenant quotas cap each tenant's share."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "request": "Summarize insurance claim files for adjusters with citations",
+  "data_classification": "confidential",
+  "private_connectivity": true,
+  "allowed_regions": [
+    "eu-central-1",
+    "eu-west-1"
+  ],
+  "deployment_regions": [
+    "eu-central-1"
+  ],
+  "constraints": [
+    {
+      "id": "confidential",
+      "statement": "Claim files are confidential"
+    },
+    {
+      "id": "residency-eu",
+      "statement": "Data stays in the EU"
+    },
+    {
+      "id": "latency-p95",
+      "statement": "p95 under 4 seconds"
+    },
+    {
+      "id": "budget",
+      "statement": "USD 3,000 per month"
+    }
+  ],
+  "decisions": [
+    {
+      "constraint": "confidential",
+      "choice": "Bedrock via interface VPC endpoint",
+      "evidence": "endpoint policy and flow logs"
+    },
+    {
+      "constraint": "residency-eu",
+      "choice": "EU Regions and EU inference profile only",
+      "evidence": "IaC region list and invocation logs"
+    },
+    {
+      "constraint": "latency-p95",
+      "choice": "Streaming with a smaller drafting model",
+      "evidence": "load test report"
+    },
+    {
+      "constraint": "budget",
+      "choice": "Per-request token budget and tenant quotas",
+      "evidence": "cost projection"
+    }
+  ],
+  "proof_of_concept": {
+    "eval_set_size": 50,
+    "metric": "rubric score",
+    "baseline": "current manual summary",
+    "threshold": 0.8,
+    "models": [
+      "model-a",
+      "model-b"
+    ]
+  },
+  "lens_review": {
+    "operational-excellence": "prompts in a registry",
+    "security": "least-privilege invoke policy",
+    "reliability": "fallback model",
+    "performance-efficiency": "streaming",
+    "cost-optimization": "token budgets",
+    "sustainability": "right-sized model"
+  }
+}

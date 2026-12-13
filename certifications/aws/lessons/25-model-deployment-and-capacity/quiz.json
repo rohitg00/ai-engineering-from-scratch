@@ -1,0 +1,78 @@
+{
+  "lesson": "25-model-deployment-and-capacity",
+  "title": "Choose Model Deployment and Capacity Options",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which option gives guaranteed throughput for one model in exchange for paying by the hour?",
+      "options": [
+        "Flex tier",
+        "Provisioned Throughput",
+        "Batch inference",
+        "On-demand Standard tier"
+      ],
+      "correct": 1,
+      "explanation": "Provisioned Throughput buys model units with fixed throughput, billed whether used or not."
+    },
+    {
+      "stage": "check",
+      "question": "Background evaluation calls can tolerate extra latency. Which tier lowers cost?",
+      "options": [
+        "Priority",
+        "Reserved instances",
+        "Flex",
+        "Provisioned"
+      ],
+      "correct": 2,
+      "explanation": "Flex is discounted for workloads that accept longer latency."
+    },
+    {
+      "stage": "check",
+      "question": "Traffic is spiky with long idle periods. What usually costs least?",
+      "options": [
+        "Six-month Provisioned Throughput",
+        "Priority tier",
+        "A always-on GPU endpoint",
+        "On-demand pay per token"
+      ],
+      "correct": 3,
+      "explanation": "Pay-per-token avoids paying for idle capacity."
+    },
+    {
+      "stage": "check",
+      "question": "You need an open-weight model Bedrock does not offer, with a custom container. Where do you host it?",
+      "options": [
+        "SageMaker AI endpoint",
+        "AWS Glue",
+        "Bedrock Flex tier",
+        "Bedrock batch inference"
+      ],
+      "correct": 0,
+      "explanation": "SageMaker AI endpoints host custom models and serving stacks."
+    },
+    {
+      "stage": "post",
+      "question": "Why leave headroom over peak in provisioned capacity?",
+      "options": [
+        "To qualify for volume pricing discounts",
+        "So traffic spikes do not throttle",
+        "To enable streaming",
+        "To allow caching"
+      ],
+      "correct": 1,
+      "explanation": "Capacity sized to the average or exact peak throttles on the next spike."
+    },
+    {
+      "stage": "post",
+      "question": "What must happen before routing traffic to a smaller distilled model?",
+      "options": [
+        "Increase chunk size",
+        "Delete the larger model from the account",
+        "Evaluate it on the same test set",
+        "Enable Priority tier"
+      ],
+      "correct": 2,
+      "explanation": "The smaller model must meet the same quality bar on the same evaluation set."
+    }
+  ]
+}
