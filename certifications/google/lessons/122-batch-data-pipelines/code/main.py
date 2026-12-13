@@ -10,7 +10,7 @@ import sys
 def transform(rows):
     accepted, rejected, seen = [], [], set()
     for row in rows:
-        key, amount = row["id"], row["amount"]
+        key, amount = row.get("id"), row.get("amount")
         if not key or key in seen or type(amount) is not int or amount < 0:
             rejected.append(row)
         else:

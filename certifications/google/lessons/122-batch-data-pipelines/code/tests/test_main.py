@@ -40,6 +40,11 @@ class LabTests(unittest.TestCase):
         accepted, rejected = transform([{'id': 'D', 'amount': '2'}])
         self.assertEqual((len(accepted), len(rejected)), (0, 1))
 
+    def test_missing_fields_are_quarantined(self):
+        malformed = [{'amount': 4}, {'id': 'D'}]
+        valid = {'id': 'D', 'amount': 4}
+        self.assertEqual(transform([*malformed, valid]), ([valid], malformed))
+
 
 if __name__ == "__main__":
     unittest.main()
