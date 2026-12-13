@@ -2,17 +2,18 @@
 
 AEFS provides independent study paths for Google Cloud credentials:
 
-| If your goal is… | AEFS status | Official Google page |
+| If your goal is… | AEFS route | Official Google Cloud page |
 |---|---|---|
 | Choose generative AI products, govern risk, and lead adoption | **Live:** [Generative AI Leader (`gai-l`)](tracks/gai-l.json) — 11 lessons, diagnostic, 50-question mock, and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
 | Set up, deploy, operate, and secure cloud workloads | **Live:** [Associate Cloud Engineer (`ace`)](tracks/ace.json) — seven lessons, diagnostic, 50-question mock, and a Cloud Run MCP capstone | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
 | Design and operate cloud solutions against business, security, and reliability requirements | **Live:** [Professional Cloud Architect (`pca`)](tracks/pca.json) — 7 lessons, diagnostic, 56-question standard-exam mock, [practice casebook](PCA_CASEBOOK.md), and architecture packet | [Professional Cloud Architect](https://cloud.google.com/learn/certification/cloud-architect) |
 | Train, serve, and operate predictive and generative models | **Live:** [Professional Machine Learning Engineer (`pmle`)](tracks/pmle.json) — eight offline lessons, diagnostic, 55-question mock, and a monitored release capstone | [Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) |
-| Design, build, evaluate, and deploy agents on Google Cloud | **In development** (shared foundation lessons `00`–`05` are live) | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
+| Design, build, evaluate, deploy, and govern agents on Google Cloud | **Live:** [Professional Agentic Architect (`google-paa`)](tracks/google-paa.json) — 25 lessons, capstone, diagnostic, and two 55-question mocks | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
 Use [the Google certification tutor](../../skills/google-certification/SKILL.md)
-to choose a route and work through lessons interactively. In a compatible agent,
-ask it to use `google-certification`; in Claude Code, run `/google-certification`.
+to choose a route, work through lessons interactively, and track progress in
+`GOOGLE-CERTIFICATION.md`. In a compatible agent, ask it to use
+`google-certification`; in Claude Code, run `/google-certification`.
 
 Before running a lab or its tests, use a local checkout or download the lesson's
 `code/` and `outputs/` directories into the same lesson directory. From that

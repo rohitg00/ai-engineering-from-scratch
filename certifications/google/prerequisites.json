@@ -21,14 +21,20 @@
       "certifications/google/lessons/00-generative-ai-and-model-limits",
       "certifications/google/lessons/04-output-evaluation-and-human-review"
     ],
-    "certifications/google/lessons/20-agent-patterns-and-orchestration": [],
+    "certifications/google/lessons/20-agent-patterns-and-orchestration": [
+      "certifications/google/lessons/01-gemini-models-and-model-selection",
+      "certifications/google/lessons/02-prompts-and-context",
+      "certifications/google/lessons/05-responsible-ai-and-data-governance"
+    ],
     "certifications/google/lessons/21-low-code-agent-design": [
       "certifications/google/lessons/20-agent-patterns-and-orchestration"
     ],
     "certifications/google/lessons/22-enterprise-data-and-workflow-integrations": [
+      "certifications/google/lessons/03-grounding-and-retrieval",
       "certifications/google/lessons/21-low-code-agent-design"
     ],
     "certifications/google/lessons/23-coding-agents-on-google-cloud": [
+      "certifications/google/lessons/20-agent-patterns-and-orchestration",
       "certifications/google/lessons/22-enterprise-data-and-workflow-integrations"
     ],
     "certifications/google/lessons/24-repository-instructions-and-reusable-skills": [
@@ -67,13 +73,36 @@
       "certifications/google/lessons/05-responsible-ai-and-data-governance",
       "certifications/google/lessons/31-use-case-and-workflow-prioritization"
     ],
+    "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics": [
+      "certifications/google/lessons/04-output-evaluation-and-human-review",
+      "certifications/google/lessons/31-cloud-run-deployment"
+    ],
     "certifications/google/lessons/33-business-value-and-success-metrics": [
       "certifications/google/lessons/04-output-evaluation-and-human-review",
       "certifications/google/lessons/31-use-case-and-workflow-prioritization"
     ],
+    "certifications/google/lessons/33-regression-testing-and-trace-debugging": [
+      "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics"
+    ],
+    "certifications/google/lessons/34-latency-cost-and-rollout-controls": [
+      "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+    ],
     "certifications/google/lessons/34-leader-rollout-strategy-capstone": [
       "certifications/google/lessons/32-adoption-and-change-management",
       "certifications/google/lessons/33-business-value-and-success-metrics"
+    ],
+    "certifications/google/lessons/35-agent-identity-and-policy-boundaries": [
+      "certifications/google/lessons/05-responsible-ai-and-data-governance",
+      "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+    ],
+    "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries": [
+      "certifications/google/lessons/35-agent-identity-and-policy-boundaries"
+    ],
+    "certifications/google/lessons/37-human-approval-auditability-and-governance": [
+      "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+    ],
+    "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp": [
+      "certifications/google/lessons/37-human-approval-auditability-and-governance"
     ],
     "certifications/google/lessons/40-projects-billing-and-quotas": [],
     "certifications/google/lessons/41-compute-and-deployment": [
