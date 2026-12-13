@@ -13,7 +13,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
       "type": "single",
-      "prompt": "A nightly exporter sends no samples on empty queues. The alarm wakes the pager on quiet nights. Which setting fits an error-only stream?",
+      "prompt": "A batch embedding exporter sends no error samples on empty queues. The alarm pages overnight with no jobs. Which missing-data setting fits this error-only stream?",
       "options": [
         "Treat missing data as breaching by default",
         "Shorten retention for all alarm history",
@@ -33,7 +33,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement scalability and elasticity",
       "type": "single",
-      "prompt": "A transcoder takes two minutes to initialize. Scale-in begins before newly launched instances do useful work. Which Auto Scaling setting is relevant?",
+      "prompt": "New EC2 GPU inference workers take two minutes to load model weights. Scaling decisions use metrics before those instances do useful work. Which Auto Scaling setting is relevant?",
       "options": [
         "S3 multipart chunk size",
         "Default instance warmup",
@@ -53,7 +53,7 @@
       "domain": "deployment-and-automation",
       "objective": "Provision and maintain cloud resources",
       "type": "single",
-      "prompt": "A template changes a property on a stateful resource. Which check should precede executing the update?",
+      "prompt": "A model-serving stack update changes a property on its retrieval database. Which check should precede executing the update?",
       "options": [
         "Regenerate the CloudTrail event history",
         "Search billing tags for the stack label",
@@ -73,7 +73,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement and manage security and compliance tools and policies",
       "type": "single",
-      "prompt": "A member-account role's identity policy allows an action. An organization SCP explicitly denies that action. What happens to the request?",
+      "prompt": "A training role's identity policy allows reading a corpus from S3. An organization SCP explicitly denies that action. What happens?",
       "options": [
         "The SCP grants access to the resource instead",
         "The request succeeds for any assumed role",
@@ -93,7 +93,7 @@
       "domain": "networking-and-delivery",
       "objective": "Implement and optimize networking features and connectivity",
       "type": "single",
-      "prompt": "A route table has 10.20.0.0/16 and 10.20.4.0/24 pointing to different targets. A packet goes to 10.20.4.7. Which destination matches first?",
+      "prompt": "An embedding client sends a packet to 10.20.4.7. The route table lists 10.20.0.0/16 and 10.20.4.0/24 pointing to different targets. Which destination matches first?",
       "options": [
         "10.20.8.0/24",
         "10.20.4.0/24",
@@ -113,7 +113,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement scalability and elasticity",
       "type": "single",
-      "prompt": "A thumbnail worker fleet processes each item in two seconds. The target wait is 30 seconds. What backlog-per-worker target follows from this simple steady-rate estimate?",
+      "prompt": "A GPU worker embeds each document in two seconds. The target queue wait is 30 seconds. What backlog-per-worker target follows from this simple steady-rate estimate?",
       "options": [
         "30 items per worker",
         "2 items per worker",
@@ -133,7 +133,7 @@
       "domain": "deployment-and-automation",
       "objective": "Provision and maintain cloud resources",
       "type": "single",
-      "prompt": "An incremental stack update replaces a volume. The rollback plan needs the old physical volume retained. Which setting governs that replacement?",
+      "prompt": "A stack update replaces an EBS volume with a preloaded model artifact cache. The rollback plan needs the old physical volume retained. Which setting governs that replacement?",
       "options": [
         "DeletionPolicy on an unrelated instance",
         "UpdateReplacePolicy on the volume",
@@ -153,7 +153,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement and manage security and compliance tools and policies",
       "type": "multiple",
-      "prompt": "A security team needs the caller on a modification and whether the resource still meets policy. Which two sources fit? Select two.",
+      "prompt": "A team needs the caller on a training bucket policy modification and whether the bucket still meets its policy rule. Which two sources fit? Select two.",
       "options": [
         "CloudTrail management event for the modification",
         "AWS Config rule evaluation for the resource",
@@ -175,7 +175,7 @@
       "domain": "networking-and-delivery",
       "objective": "Troubleshoot network connectivity issues",
       "type": "single",
-      "prompt": "A TCP SYN enters an allowed subnet, but the response is rejected by a stateless control. Where is the relevant rule?",
+      "prompt": "A TCP SYN reaches the embedding server subnet, but its response is rejected by a stateless control. Where is the relevant rule?",
       "options": [
         "The outbound subnet network ACL",
         "The inbound load balancer listener",
@@ -195,7 +195,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
       "type": "single",
-      "prompt": "A checkout service's mean duration is stable but customers report occasional very slow payments. Which comparison is most useful?",
+      "prompt": "Mean inference duration is stable, but some users report that answers arrive very slowly. Which comparison is most useful?",
       "options": [
         "Compare tail latency and request count",
         "Compare minimum latency and host count",
@@ -215,7 +215,7 @@
       "domain": "deployment-and-automation",
       "objective": "Provision and maintain cloud resources",
       "type": "single",
-      "prompt": "A hotfix made a supported property differ from its explicitly declared template value. What should happen before later updates depend on that value?",
+      "prompt": "An inference fleet hotfix changed a supported property from its declared template value. What should happen before later stack updates depend on that value?",
       "options": [
         "Move the stack into a public subnet",
         "Detect drift and reconcile intended state",
@@ -235,7 +235,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement and manage security and compliance tools and policies",
       "type": "single",
-      "prompt": "A bucket intended for internal use has an external access finding. What does that finding establish?",
+      "prompt": "An internal training corpus bucket has an external access finding. What does that finding establish?",
       "options": [
         "An analyzed policy permits qualifying external access",
         "Every object was copied outside the trust zone",
@@ -255,7 +255,7 @@
       "domain": "networking-and-delivery",
       "objective": "Troubleshoot network connectivity issues",
       "type": "single",
-      "prompt": "A change fixes a route and static path analysis reports success. The application request still fails. Which next step fits?",
+      "prompt": "A corrected route passes static path analysis, but the private embedding request still fails. Which next step fits?",
       "options": [
         "Check the listener and application response",
         "Grant administrators general access to the VPC",
@@ -275,7 +275,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Identify and remediate issues by using monitoring and availability metrics",
       "type": "multiple",
-      "prompt": "A support team wants an alarm to open a bounded approval workflow, not immediately reboot the fleet. Which pair fits? Select two.",
+      "prompt": "A GPU fleet alarm should open a bounded approval workflow rather than rebooting the workers. Which pair fits? Select two.",
       "options": [
         "Route the alarm state change through EventBridge",
         "Write the CloudTrail record into a DNS zone",
@@ -317,7 +317,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement strategies to protect data and infrastructure",
       "type": "single",
-      "prompt": "Both accounts can locate an encrypted backup. The destination role has decrypt permission but the owning key policy does not delegate use. What should change?",
+      "prompt": "Both accounts can locate an encrypted snapshot of retrieval metadata. The destination role has decrypt permission, but the owning key policy does not delegate use. What should change?",
       "options": [
         "Raise the role's maximum session duration",
         "Authorize scoped use in the owning key policy",
@@ -357,7 +357,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement performance optimization strategies for compute, storage, and database resources",
       "type": "single",
-      "prompt": "An ETL worker is CPU-idle but volume throughput tracks the EBS instance cap. Increasing the volume's throughput did not help. What should be reviewed?",
+      "prompt": "An embedding worker is CPU-idle, but throughput loading model weights tracks the EBS instance cap. Increasing the volume's provisioned throughput did not help. What should be reviewed?",
       "options": [
         "The EC2 instance's EBS bandwidth",
         "The volume's snapshot copy schedule",
@@ -377,7 +377,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement highly available and resilient environments",
       "type": "single",
-      "prompt": "Instances in two zones are running, but all requests go to one zone's ready targets. What should the responder inspect first?",
+      "prompt": "GPU instances run in two zones, but the inference load balancer sends all traffic to one zone's ready targets. What should the responder inspect first?",
       "options": [
         "Total allowed access keys by user",
         "KMS grants attached to the latest AMI",
@@ -397,7 +397,7 @@
       "domain": "deployment-and-automation",
       "objective": "Automate the management of existing resources",
       "type": "multiple",
-      "prompt": "A managed-node patch should only run on Sundays and halt further starts when errors climb. Which two controls help? Select two.",
+      "prompt": "A GPU runtime patch should only run on Sundays and halt further starts when errors climb. Which two controls help? Select two.",
       "options": [
         "A higher hard limit on DNS queries",
         "Register an unrestricted State Manager association",
@@ -419,7 +419,7 @@
       "domain": "networking-and-delivery",
       "objective": "Configure domains, DNS services, and content delivery",
       "type": "single",
-      "prompt": "After health-based DNS failover, some clients still connect to the earlier destination. What explains the staggered recovery?",
+      "prompt": "After health-based DNS failover for model serving, some clients still connect to the earlier gateway. What explains the staggered recovery?",
       "options": [
         "Recursive resolvers may cache previous answers",
         "CloudFront rewrites authoritative DNS zone data",
@@ -439,7 +439,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
       "type": "single",
-      "prompt": "A team wants an alarm on a structured error string from now on, without scanning old entries. What produces the alarm metric?",
+      "prompt": "A model-serving team needs an alarm metric for a structured weight-load error in future log entries, without scanning old ones. What produces it?",
       "options": [
         "A CloudTrail event data store",
         "A CloudWatch Logs metric filter",
@@ -459,7 +459,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement backup and restore strategies",
       "type": "single",
-      "prompt": "A backup at 15:00 is corrupt. The previous valid one is from 14:45; the outage starts at 15:05. RPO is ten minutes. What is the measured loss window?",
+      "prompt": "A retrieval metadata backup at 15:00 is corrupt. The previous valid backup is from 14:45 and ingestion fails at 15:05. RPO is ten minutes. What is the measured loss window?",
       "options": [
         "20 minutes",
         "10 minutes",
@@ -479,7 +479,7 @@
       "domain": "deployment-and-automation",
       "objective": "Automate the management of existing resources",
       "type": "single",
-      "prompt": "A change is approved for two of 80 nodes first. What provides the strongest gate before expanding the target set?",
+      "prompt": "A GPU runtime patch is approved for two out of 80 inference nodes first. What provides the strongest gate before expanding the target set?",
       "options": [
         "Rerun the same change continuously on both",
         "Check real workload behavior on the canary",
@@ -499,7 +499,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement strategies to protect data and infrastructure",
       "type": "multiple",
-      "prompt": "An auditor requires a private S3 REST origin for static content served through CloudFront. Which pair fits? Select two.",
+      "prompt": "An auditor requires a private S3 REST origin for static model manifests served through CloudFront. Which pair fits? Select two.",
       "options": [
         "Enable public reads on the entire S3 bucket",
         "Configure CloudFront origin access control",
@@ -541,7 +541,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement backup and restore strategies",
       "type": "single",
-      "prompt": "A restore begins at 10:10 after a disruption at 10:00. Instance readiness is 10:28, and validated user access returns at 10:43. What elapsed recovery time is measured?",
+      "prompt": "At 10:00, RAG metadata becomes unavailable. Restore begins at 10:10, the database is ready at 10:28, and end-to-end retrieval is verified at 10:43. What elapsed recovery time is measured?",
       "options": [
         "43 minutes",
         "18 minutes",
@@ -581,7 +581,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement and manage security and compliance tools and policies",
       "type": "single",
-      "prompt": "The control team wants to discover sensitive customer data in S3 rather than analyze EC2 vulnerability exposure. Which service fits?",
+      "prompt": "The training-data team wants to discover sensitive customer data in S3 rather than analyze EC2 vulnerability exposure. Which service fits?",
       "options": [
         "Amazon Inspector",
         "Amazon Macie",
@@ -643,7 +643,7 @@
       "domain": "deployment-and-automation",
       "objective": "Automate the management of existing resources",
       "type": "single",
-      "prompt": "After an ECS deployment fails readiness, an operator wants automatic rollback. What must also be available?",
+      "prompt": "An ECS deployment of an embedding service fails readiness. An operator wants automatic rollback. What must also be available?",
       "options": [
         "A duplicate definition without a task execution role",
         "A new Region with an unrelated target group",
@@ -705,7 +705,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement performance optimization strategies for compute, storage, and database resources",
       "type": "multiple",
-      "prompt": "A RDS application opens bursts of short-lived connections and CPU is mostly idle. Which measure and mitigation fit? Select two.",
+      "prompt": "Embedding workers open bursts of short-lived connections to write RDS metadata; database CPU is mostly idle. Which measure and mitigation fit? Select two.",
       "options": [
         "Export daily EBS snapshot tags for review",
         "Inspect the database snapshot retention schedule",
@@ -727,7 +727,7 @@
       "domain": "deployment-and-automation",
       "objective": "Automate the management of existing resources",
       "type": "single",
-      "prompt": "A pod never becomes ready; its events show the container image cannot be pulled. Which action is the best first step?",
+      "prompt": "An inference pod never becomes ready; its events show the model-serving container image cannot be pulled. Which action is the best first step?",
       "options": [
         "Scale the failed pod's deployment immediately",
         "Verify image path and registry access",
@@ -827,7 +827,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement strategies to protect data and infrastructure",
       "type": "single",
-      "prompt": "Rotation is successful, but a worker caches a database credential for a week. What fix should be verified?",
+      "prompt": "Rotation succeeds, but a RAG worker caches its retrieval database credential for a week. What fix should be verified?",
       "options": [
         "Raise the load balancer idle timeout after rotation",
         "Expose the latest database secret in execution logs",
@@ -867,7 +867,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement performance optimization strategies for compute, storage, and database resources",
       "type": "single",
-      "prompt": "A right-sizing recommendation suggests a smaller instance. The service has a weekly burst not visible in today's chart. What should happen before adopting it?",
+      "prompt": "A right-sizing recommendation suggests a smaller instance for a serving fleet. Today's chart does not include the weekly model evaluation burst. What should happen before adopting it?",
       "options": [
         "Discard all older observations about demand",
         "Apply it before inspecting peak telemetry",
@@ -887,7 +887,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement highly available and resilient environments",
       "type": "single",
-      "prompt": "A load balancer marks a target healthy, but the HTTP readiness route identifies missing app configuration. How should target health be improved?",
+      "prompt": "A load balancer marks a GPU target healthy, but the HTTP readiness route reports that model weights are not loaded. How should target health be improved?",
       "options": [
         "Replace health checks with billing alerts",
         "Test the relevant HTTP readiness route",
@@ -907,7 +907,7 @@
       "domain": "deployment-and-automation",
       "objective": "Provision and maintain cloud resources",
       "type": "single",
-      "prompt": "The stack is being deleted but the durable object store must remain. Which template control is relevant?",
+      "prompt": "A stack is being deleted but the durable S3 training corpus must remain. Which template control is relevant?",
       "options": [
         "UpdateReplacePolicy on the stack role",
         "An alias routing weight on the bucket",
@@ -927,7 +927,7 @@
       "domain": "networking-and-delivery",
       "objective": "Troubleshoot network connectivity issues",
       "type": "multiple",
-      "prompt": "One instance security group allows a connection correctly. Which separate gates can still stop service? Select two.",
+      "prompt": "An embedding server's security group allows a request. Which separate gates can still stop the request? Select two.",
       "options": [
         "A network ACL rejecting return traffic",
         "An allowed read on an unrelated S3 bucket",
@@ -969,7 +969,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement scalability and elasticity",
       "type": "single",
-      "prompt": "The configured maximum capacity is ten and desired capacity is ten. The workload is healthy but the backlog keeps rising in a load test. What controls scaling headroom?",
+      "prompt": "Maximum and desired capacity are both ten GPU targets. The inference workers are healthy but the backlog keeps rising in a load test. What controls scaling headroom?",
       "options": [
         "Reduce the scale-out target while staying capped",
         "Lower the minimum without changing the maximum",
@@ -1011,7 +1011,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement strategies to protect data and infrastructure",
       "type": "single",
-      "prompt": "A decrypt failure references a disabled key. The key policy already grants the caller access. What kind of gate failed?",
+      "prompt": "An embedding artifact decrypt failure references a disabled key. The key policy already grants the restore role access. What kind of gate failed?",
       "options": [
         "Caller role trust only",
         "TLS certificate identity",
@@ -1051,7 +1051,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement backup and restore strategies",
       "type": "single",
-      "prompt": "After accidental deletion, the team restores an RDS instance to a point before the deletion. Why might clients still fail immediately after the restore?",
+      "prompt": "The team restores the retrieval metadata database to a point before accidental deletion. Why might RAG clients still fail immediately afterward?",
       "options": [
         "The recovered instance shares the old socket",
         "The restore automatically removed all VPC routes",
@@ -1071,7 +1071,7 @@
       "domain": "deployment-and-automation",
       "objective": "Automate the management of existing resources",
       "type": "single",
-      "prompt": "A rollback restores CPU metrics, but old clients still fail. What should the responder do before ending the incident?",
+      "prompt": "After a rollback, inference workers' CPU metrics return to normal, but clients using the old gateway still fail. What should the responder do before ending the incident?",
       "options": [
         "Delete the evidence for unsuccessful probes",
         "Schedule a new deployment before validation",
@@ -1131,7 +1131,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement highly available and resilient environments",
       "type": "multiple",
-      "prompt": "Which two observations best demonstrate resilience to a zone interruption? Select two.",
+      "prompt": "Which two observations best demonstrate that a GPU inference service survives a zone interruption? Select two.",
       "options": [
         "The control plane reports the zone as available",
         "Healthy targets remain in a separate zone",
@@ -1273,7 +1273,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
       "type": "single",
-      "prompt": "A new log filter emits nothing after release. What should be checked before changing the alarm?",
+      "prompt": "A model-serving log filter emits nothing after a release changed the format of weight-load errors. What should be checked before changing the alarm?",
       "options": [
         "Whether the Region has more VPC endpoints",
         "Whether an unrelated bucket has lifecycle rules",

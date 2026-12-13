@@ -13,7 +13,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Identify and remediate issues by using monitoring and availability metrics",
       "type": "single",
-      "prompt": "Two accounts have identically named queues. A graph only identifies the queue name. What is missing before correlating an event?",
+      "prompt": "Two accounts have identically named queues for RAG embedding jobs. A graph only identifies the queue name. What is missing before correlating a model release with degraded document freshness?",
       "options": [
         "The account and Region of the affected metric",
         "The current AWS certification renewal charge",
@@ -33,7 +33,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement scalability and elasticity",
       "type": "multiple",
-      "prompt": "Which two measured counts help distinguish launched capacity from usable capacity? Select two.",
+      "prompt": "A GPU inference fleet is slow to load model weights after scaling. Which two measured counts distinguish launched capacity from serving capacity? Select two.",
       "options": [
         "Daily bucket lifecycle transitions",
         "Ready targets passing workload checks",
@@ -55,7 +55,7 @@
       "domain": "deployment-and-automation",
       "objective": "Provision and maintain cloud resources",
       "type": "single",
-      "prompt": "A change preview lists possible replacement and nobody has practiced restoring the durable data. What is the sensible gate?",
+      "prompt": "A model-serving stack change set lists possible replacement of the database that maps embeddings to source documents. Nobody has practiced recovery. What is the sensible gate?",
       "options": [
         "Delete the change set and deploy directly",
         "Approve the change since preview succeeded",
@@ -75,7 +75,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement and manage security and compliance tools and policies",
       "type": "single",
-      "prompt": "A team wants to check whether an S3 configuration meets its documented policy, not who modified it. What helps?",
+      "prompt": "The owner of an S3 training corpus wants to check whether its bucket configuration meets documented policy, not who modified it. What helps?",
       "options": [
         "An AWS Config rule evaluation",
         "A KMS alias name search",
@@ -95,7 +95,7 @@
       "domain": "networking-and-delivery",
       "objective": "Troubleshoot network connectivity issues",
       "type": "single",
-      "prompt": "The route and stateful rule permit a connection, but responses fail after a subnet ACL edit. What should be verified?",
+      "prompt": "A private RAG API reaches an embedding server under its route and stateful rule, but replies fail after an ACL edit. What should be verified?",
       "options": [
         "The subnet tag names the correct organization",
         "The return rule matches the client port range",
@@ -115,7 +115,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement backup and restore strategies",
       "type": "single",
-      "prompt": "The latest valid backup is six minutes old and recovery takes 82 minutes. RPO is ten minutes and RTO is an hour. What missed?",
+      "prompt": "The latest valid backup of retrieval metadata is six minutes old and verifying known-document retrieval takes 82 minutes from the incident. RPO is ten minutes and RTO is an hour. What missed?",
       "options": [
         "Neither RPO nor RTO",
         "RPO only",
@@ -155,7 +155,7 @@
       "domain": "security-and-compliance",
       "objective": "Implement strategies to protect data and infrastructure",
       "type": "multiple",
-      "prompt": "A backup held in another account is encrypted under a customer managed key. Which two permissions should the decrypt path have? Select two.",
+      "prompt": "Another account holds a snapshot of a retrieval metadata database encrypted under a customer managed key. Which two permissions should the decrypt path have? Select two.",
       "options": [
         "A shared IAM password across both accounts",
         "A KMS alias with the same name in both accounts",
@@ -217,7 +217,7 @@
       "domain": "deployment-and-automation",
       "objective": "Automate the management of existing resources",
       "type": "single",
-      "prompt": "An on-call engineer rolls back a queue worker and a local probe passes, but clients still time out. What must the handoff include?",
+      "prompt": "An on-call engineer rolls back an embedding worker and a local probe passes, but the customer RAG endpoint still times out. What must the handoff include?",
       "options": [
         "The instruction to close after a command succeeds",
         "The failed client check and an owner to investigate",
@@ -277,7 +277,7 @@
       "domain": "monitoring-and-performance",
       "objective": "Implement performance optimization strategies for compute, storage, and database resources",
       "type": "single",
-      "prompt": "Connections use all available database slots and queue age grows. Which explanation should you test first?",
+      "prompt": "Embedding workers open database connections to write retrieval metadata. All connection slots are in use and queue age grows. Which explanation should you test first?",
       "options": [
         "The DNS delegation did not propagate",
         "The worker is waiting for database access",
@@ -297,7 +297,7 @@
       "domain": "reliability-and-continuity",
       "objective": "Implement highly available and resilient environments",
       "type": "single",
-      "prompt": "After removing a zone, the target pool remains up but completion time jumps above its client objective. What should the team record?",
+      "prompt": "After removing a zone, GPU inference stays up but completion time rises above the client objective. What should the team record?",
       "options": [
         "Service stayed up but missed its objective",
         "The drill succeeded because some targets remained",
