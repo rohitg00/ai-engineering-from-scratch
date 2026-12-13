@@ -8,10 +8,10 @@ REQUIRED_EVIDENCE = {
 
 
 def decide(evidence, samples, minimum_samples, breach, reversible):
-    if REQUIRED_EVIDENCE - set(evidence):
-        return "hold for evidence"
     if breach:
         return "revert and verify" if reversible else "contain and escalate"
+    if REQUIRED_EVIDENCE - set(evidence):
+        return "hold for evidence"
     if samples < minimum_samples:
         return "observe canary"
     return "promote"

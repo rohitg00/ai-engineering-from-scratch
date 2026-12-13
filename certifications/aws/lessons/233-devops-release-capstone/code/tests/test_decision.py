@@ -34,6 +34,12 @@ class DecisionTests(unittest.TestCase):
         evidence = REQUIRED_EVIDENCE - {'accelerator_budget_review'}
         self.assertEqual(decide(evidence, 100, 100, False, True), 'hold for evidence')
 
+    def test_confirmed_breach_without_gpu_overlap_budget_approval(self):
+        evidence = REQUIRED_EVIDENCE - {'accelerator_budget_review'}
+        for reversible, outcome in [(True, 'revert and verify'), (False, 'contain and escalate')]:
+            with self.subTest(reversible=reversible):
+                self.assertEqual(decide(evidence, 100, 100, True, reversible), outcome)
+
 
 if __name__ == "__main__":
     unittest.main()
