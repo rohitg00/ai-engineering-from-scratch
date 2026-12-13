@@ -1,3 +1,8 @@
+"""Tests for the offline plan validator.
+
+Lesson: certifications/google/lessons/43-networking-and-infrastructure-as-code/docs/en.md
+"""
+
 import json
 from pathlib import Path
 import sys
@@ -37,3 +42,7 @@ class LessonTests(unittest.TestCase):
     def test_invalid_address(self):
         self.plan.update({"ingress":"not-a-cidr"})
         self.assertIn("invalid network prefix", validate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

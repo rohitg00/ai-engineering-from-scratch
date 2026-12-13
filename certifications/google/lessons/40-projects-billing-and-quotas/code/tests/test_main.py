@@ -1,3 +1,8 @@
+"""Tests for the offline plan validator.
+
+Lesson: certifications/google/lessons/40-projects-billing-and-quotas/docs/en.md
+"""
+
 import json
 from pathlib import Path
 import sys
@@ -46,6 +51,15 @@ class LessonTests(unittest.TestCase):
         del self.plan["used"]
         self.assertIn("current quota usage is required", validate(self.plan))
 
+    def test_invalid_quota_values(self):
+        for field, value in (("used", -4), ("requested", "5"), ("quota", True)):
+            with self.subTest(field=field, value=value):
+                self.assertIn("quota values must be nonnegative numbers", validate({**self.plan, field: value}))
+
     def test_operational_baseline(self):
         self.plan.update({"inventory":False})
         self.assertIn("operational baseline", validate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

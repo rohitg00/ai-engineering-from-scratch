@@ -1,3 +1,8 @@
+"""Tests for the offline plan validator.
+
+Lesson: certifications/google/lessons/42-storage-and-data-solutions/docs/en.md
+"""
+
 import json
 from pathlib import Path
 import sys
@@ -30,6 +35,12 @@ class LessonTests(unittest.TestCase):
         del self.plan["storage_class"]
         self.assertIn("choose a supported Cloud Storage class", validate(self.plan))
 
+    def test_database_without_cloud_storage_does_not_require_a_class(self):
+        self.plan.update(access="relational", product="Cloud SQL")
+        del self.plan["staging_location"]
+        del self.plan["storage_class"]
+        self.assertEqual(validate(self.plan), [])
+
     def test_unknown_storage_class(self):
         self.plan["storage_class"] = "DeepArchive"
         self.assertIn("choose a supported Cloud Storage class", validate(self.plan))
@@ -49,3 +60,7 @@ class LessonTests(unittest.TestCase):
     def test_restore_has_not_been_verified(self):
         self.plan.update({"restore_tested":False})
         self.assertIn("restore has not been verified", validate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

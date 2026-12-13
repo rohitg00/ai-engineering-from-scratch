@@ -1,3 +1,8 @@
+"""Tests for the offline plan validator.
+
+Lesson: certifications/google/lessons/45-iam-and-workload-identity/docs/en.md
+"""
+
 import json
 from pathlib import Path
 import sys
@@ -33,3 +38,7 @@ class LessonTests(unittest.TestCase):
     def test_required_least_privilege_grants_are_missing_or_extra(self):
         self.plan.update({"bindings":[]})
         self.assertIn("required least-privilege grants are missing or extra", validate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

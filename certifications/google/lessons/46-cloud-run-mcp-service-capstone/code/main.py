@@ -26,9 +26,10 @@ def validate(plan):
     created = set(plan.get("created", []))
     if not re.fullmatch(r".+@sha256:[0-9a-f]{64}", plan.get("image", "")):
         issues.append("image digest is required")
-    if not plan.get("iam_check") or not caller or not plan.get("runtime") or caller == plan.get("runtime") or caller in {"allUsers", "allAuthenticatedUsers"} or plan.get("invokers") != [caller]:
+    if plan.get("iam_check") is not True or not caller or not plan.get("runtime") or caller == plan.get("runtime") or caller in {"allUsers", "allAuthenticatedUsers"} or plan.get("invokers") != [caller]:
         issues.append("invocation must use IAM and distinct identities")
-    if not 1 <= plan.get("max_instances", 0) <= 3 or plan.get("min_instances") != 0:
+    maximum, minimum = plan.get("max_instances"), plan.get("min_instances")
+    if type(maximum) is not int or not 1 <= maximum <= 3 or type(minimum) is not int or minimum != 0:
         issues.append("lab scaling limits are outside policy")
     if not (0 < plan.get("budget_usd", 0) <= 25 and 0 < plan.get("timebox_minutes", 0) <= 60 and {50, 90, 100}.issubset(plan.get("budget_alerts", []))):
         issues.append("budget notifications or timebox are missing")

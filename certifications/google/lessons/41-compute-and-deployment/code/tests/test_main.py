@@ -1,3 +1,8 @@
+"""Tests for the offline plan validator.
+
+Lesson: certifications/google/lessons/41-compute-and-deployment/docs/en.md
+"""
+
 import json
 from pathlib import Path
 import sys
@@ -41,3 +46,7 @@ class LessonTests(unittest.TestCase):
     def test_gpu_support_was_not_checked(self):
         self.plan.update({"requires_gpu":True})
         self.assertIn("GPU support was not checked", validate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

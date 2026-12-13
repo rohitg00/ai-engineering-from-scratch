@@ -24,9 +24,12 @@ def validate(plan):
         issues.append("API enablement")
     if not plan.get("regional_support"):
         issues.append("regional availability")
+    used, requested, quota = (plan.get(field) for field in ("used", "requested", "quota"))
     if "used" not in plan:
         issues.append("current quota usage is required")
-    elif plan.get("requested", 0) + plan["used"] > plan.get("quota", 0):
+    elif not all(type(value) in (int, float) and 0 <= value < float("inf") for value in (used, requested, quota)):
+        issues.append("quota values must be nonnegative numbers")
+    elif requested + used > quota:
         issues.append("quota headroom")
     if not (plan.get("observability") and plan.get("inventory")):
         issues.append("operational baseline")

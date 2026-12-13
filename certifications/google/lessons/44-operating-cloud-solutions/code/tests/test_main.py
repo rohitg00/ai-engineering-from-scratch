@@ -1,3 +1,8 @@
+"""Tests for the offline plan validator.
+
+Lesson: certifications/google/lessons/44-operating-cloud-solutions/docs/en.md
+"""
+
 import json
 from pathlib import Path
 import sys
@@ -18,6 +23,12 @@ class LessonTests(unittest.TestCase):
         self.plan.update({"decision":"increase-instances"})
         self.assertIn("decision does not match the incident evidence", validate(self.plan))
 
+    def test_invalid_counts(self):
+        for field, value in (("canary_errors", -1), ("stable_errors", 101), ("canary_requests", 50.5)):
+            with self.subTest(field=field, value=value):
+                plan = {**self.plan, "decision": "continue-canary", field: value}
+                self.assertIn("error and request counts are inconsistent", validate(plan))
+
     def test_restore_readiness_is_unverified(self):
         self.plan.update({"backup_restore_verified":False})
         self.assertIn("restore readiness is unverified", validate(self.plan))
@@ -37,3 +48,7 @@ class LessonTests(unittest.TestCase):
     def test_healthy_canary(self):
         self.plan.update({"canary_errors":1})
         self.assertEqual(recommend(self.plan), "continue-canary")
+
+
+if __name__ == "__main__":
+    unittest.main()

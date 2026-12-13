@@ -23,7 +23,10 @@ def recommend(plan):
 
 def validate(plan):
     issues = []
-    if plan.get("decision") != recommend(plan):
+    counts = [(plan.get(f"{group}_errors"), plan.get(f"{group}_requests")) for group in ("canary", "stable")]
+    if not all(type(errors) is int and type(requests) is int and 0 <= errors <= requests for errors, requests in counts):
+        issues.append("error and request counts are inconsistent")
+    elif plan.get("decision") != recommend(plan):
         issues.append("decision does not match the incident evidence")
     if not plan.get("backup_restore_verified"):
         issues.append("restore readiness is unverified")

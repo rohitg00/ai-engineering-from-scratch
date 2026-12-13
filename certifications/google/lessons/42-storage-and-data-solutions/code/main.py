@@ -25,13 +25,14 @@ def validate(plan):
     if plan.get("staging_location") and plan["staging_location"] != plan.get("location"):
         issues.append("incompatible staging location")
     storage_class = plan.get("storage_class")
-    if not isinstance(storage_class, str) or storage_class not in MINIMUM_DAYS:
-        issues.append("choose a supported Cloud Storage class")
-    else:
-        if plan.get("retained_days", 0) < MINIMUM_DAYS[storage_class]:
-            issues.append("insufficient retention for storage class")
-        if plan.get("frequent_reads") and storage_class != "Standard":
-            issues.append("frequent reads should use Standard in this lab")
+    if plan.get("product") == "Cloud Storage" or plan.get("staging_location") or "storage_class" in plan:
+        if not isinstance(storage_class, str) or storage_class not in MINIMUM_DAYS:
+            issues.append("choose a supported Cloud Storage class")
+        else:
+            if plan.get("retained_days", 0) < MINIMUM_DAYS[storage_class]:
+                issues.append("insufficient retention for storage class")
+            if plan.get("frequent_reads") and storage_class != "Standard":
+                issues.append("frequent reads should use Standard in this lab")
     if plan.get("scale_across_regions") and not plan.get("multi_region"):
         issues.append("regional redundancy is missing")
     if not plan.get("restore_tested"):
