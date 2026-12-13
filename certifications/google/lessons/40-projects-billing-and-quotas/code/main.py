@@ -24,7 +24,9 @@ def validate(plan):
         issues.append("API enablement")
     if not plan.get("regional_support"):
         issues.append("regional availability")
-    if plan.get("requested", 0) + plan.get("used", 0) > plan.get("quota", 0):
+    if "used" not in plan:
+        issues.append("current quota usage is required")
+    elif plan.get("requested", 0) + plan["used"] > plan.get("quota", 0):
         issues.append("quota headroom")
     if not (plan.get("observability") and plan.get("inventory")):
         issues.append("operational baseline")

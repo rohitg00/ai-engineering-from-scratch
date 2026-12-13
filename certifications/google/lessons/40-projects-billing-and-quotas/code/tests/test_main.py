@@ -42,6 +42,10 @@ class LessonTests(unittest.TestCase):
         self.plan.update({"requested":9})
         self.assertIn("quota headroom", validate(self.plan))
 
+    def test_missing_current_quota_usage(self):
+        del self.plan["used"]
+        self.assertIn("current quota usage is required", validate(self.plan))
+
     def test_operational_baseline(self):
         self.plan.update({"inventory":False})
         self.assertIn("operational baseline", validate(self.plan))
