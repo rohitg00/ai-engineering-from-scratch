@@ -12,9 +12,9 @@
       "domain": "design",
       "objective": "Design for reliability and fidelity",
       "type": "single",
-      "prompt": "A scheduled backup is green, but nobody knows how long reopening partner reports takes. What should a drill report?",
+      "prompt": "A feature snapshot backup succeeded, but the recommendation team does not know how long it takes to recover usable data. What should the drill report?",
       "options": [
-        "Elapsed isolated recovery and verified report access",
+        "Elapsed isolated recovery and verified feature access",
         "The replica's last observed allocation of slots",
         "The name of the service's default data location",
         "The backup start date and original warehouse size"
@@ -52,7 +52,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "A recurring file drop sometimes contains extra copies of a record. What distinguishes a valid replay from double-counting?",
+      "prompt": "A training data drop sometimes contains extra copies of an example. What distinguishes a valid replay from double-counting?",
       "options": [
         "The new run uses more processing slots",
         "The log includes one entry per file retry",
@@ -72,7 +72,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "A meter event is more delayed than the stream accepts. The audit team still needs it. What should be done?",
+      "prompt": "An interaction arrives past the recommendation feature's allowed-lateness horizon. Offline training still needs it. What should be done?",
       "options": [
         "Preserve it in a correction stream or table",
         "Publish the duplicate as a fresh business event",
@@ -92,7 +92,7 @@
       "domain": "ingest",
       "objective": "Deploy and operationalize the pipelines",
       "type": "single",
-      "prompt": "A 90-day rebuild should not expose partial results. Where should the first attempt write?",
+      "prompt": "A 90-day training dataset rebuild must not expose partial results to trainers. Where should the first attempt write?",
       "options": [
         "The original source object under the same path",
         "A staged location outside the consumer interface",
@@ -112,7 +112,7 @@
       "domain": "store",
       "objective": "Select storage systems",
       "type": "single",
-      "prompt": "A media service keeps large originals for later retrieval by object key. Which service family fits?",
+      "prompt": "A team retains model binaries for rollback and retrieves them by exact object key. Which service family fits?",
       "options": [
         "An OLTP database storing every file as a row",
         "A warehouse used for frequent point reads",
@@ -152,7 +152,7 @@
       "domain": "analyze",
       "objective": "Share data",
       "type": "multiple",
-      "prompt": "A partner can query a sanctioned aggregate, but must not read source details. Which two outcomes should the acceptance test record? Select two.",
+      "prompt": "A partner can query a model evaluation aggregate but must not read raw prompts. Which two outcomes should the acceptance test record? Select two.",
       "options": [
         "The allowed aggregate returns as the partner",
         "The owner's maintenance export succeeds weekly",
@@ -193,7 +193,7 @@
       "domain": "operate",
       "objective": "Monitor and troubleshoot processes",
       "type": "single",
-      "prompt": "A report misses its freshness target after an upstream job never ran. What evidence leads the incident response?",
+      "prompt": "The inference monitoring table misses its freshness target after an upstream job never ran. What evidence leads the incident response?",
       "options": [
         "How many analysts can open yesterday's report",
         "The size of SQL strings in completed jobs",
@@ -213,7 +213,7 @@
       "domain": "operate",
       "objective": "Maintain awareness of failures and mitigate impact",
       "type": "multiple",
-      "prompt": "A late backfill must fix just one partition. Which two checks verify a bounded repair? Select two.",
+      "prompt": "A late correction should repair one training feature partition. Which two checks verify a bounded repair? Select two.",
       "options": [
         "The replay uses the intended date and input version",
         "The operator runs every historic date from scratch",
@@ -234,7 +234,7 @@
       "domain": "operate",
       "objective": "Organize workloads based on business requirements",
       "type": "single",
-      "prompt": "Ad hoc analyses and time-critical serving jobs share capacity. What evidence would justify reservation isolation?",
+      "prompt": "Ad hoc training analyses share warehouse capacity with time-critical feature preparation. What evidence justifies reservation isolation?",
       "options": [
         "Reports contain different dashboard color schemes",
         "Critical queries have slower renders on one browser",

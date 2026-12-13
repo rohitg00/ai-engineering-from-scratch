@@ -12,7 +12,7 @@
       "domain": "design",
       "objective": "Design for security and compliance",
       "type": "single",
-      "prompt": "A healthcare analyst must see metrics for one clinic without seeing names or accessing the source. Which design fits?",
+      "prompt": "A clinical model evaluator needs one clinic's quality metrics without seeing patient names or querying source rows. Which design fits?",
       "options": [
         "Use a second key to encrypt the same raw data",
         "Copy source rows to a broadly shared project",
@@ -22,7 +22,7 @@
       "correct": [
         2
       ],
-      "explanation": "An authorized view can enforce the intended read surface; the analyst must not also have access to the source. Hiding a field in a dashboard does not block a direct query from a user with dataset access.",
+      "explanation": "An authorized view can enforce the intended read surface; the evaluator must not also have access to the source. Hiding a field in a dashboard does not block a direct query from a user with dataset access.",
       "references": [
         "certifications/google/lessons/120-data-system-design"
       ]
@@ -32,7 +32,7 @@
       "domain": "design",
       "objective": "Design for security and compliance",
       "type": "single",
-      "prompt": "A contract restricts identifiable exports to the EU. The warehouse is in the EU, but a worker exports a retry copy to another location. What should change?",
+      "prompt": "A fraud-training contract restricts identifiable records to the EU. The training warehouse is in the EU, but a worker exports a retry copy outside it. What should change?",
       "options": [
         "Move only the final report to an approved region",
         "Encrypt the retry files with platform-managed keys",
@@ -52,7 +52,7 @@
       "domain": "design",
       "objective": "Design for security and compliance",
       "type": "multiple",
-      "prompt": "What two checks should an independent reviewer request before approving two teams' access to the same production dataset? Select two.",
+      "prompt": "A labeling team and a model evaluation team share a warehouse dataset but have different access scopes. Which two checks should a reviewer request before approving access? Select two.",
       "options": [
         "Run permitted and denied reads as each consumer",
         "Verify effective grants, including inherited roles",
@@ -73,7 +73,7 @@
       "domain": "design",
       "objective": "Design for reliability and fidelity",
       "type": "single",
-      "prompt": "A corrupt transformation appears quickly in a cross-region replica. Which rehearsal mitigates this failure?",
+      "prompt": "A bad feature transform rapidly corrupts both the training table and its cross-region replica. Which rehearsal mitigates this failure?",
       "options": [
         "Increase concurrency for the existing replica",
         "Make a third synchronous replica of production",
@@ -93,7 +93,7 @@
       "domain": "design",
       "objective": "Design for reliability and fidelity",
       "type": "single",
-      "prompt": "An isolated restore takes 25 minutes and loses 20 minutes of committed history. The RTO is 30 and the RPO is 10. What is the result?",
+      "prompt": "An isolated restore of recommendation features takes 25 minutes and loses 20 minutes of changes. RTO is 30 minutes and RPO is 10. What is the result?",
       "options": [
         "Recovery time passes; recovery point fails",
         "Both targets fail because recovery used a restore",
@@ -133,7 +133,7 @@
       "domain": "design",
       "objective": "Design for flexibility and portability",
       "type": "single",
-      "prompt": "A company wants to bring warehouse snapshots to a second provider later. Which preparation reduces migration risk?",
+      "prompt": "A team may retrain on a second provider and needs to reproduce its warehouse feature snapshots there. Which preparation reduces migration risk?",
       "options": [
         "Require the destination to share production IAM roles",
         "Export portable formats and record semantic dependencies",
@@ -193,7 +193,7 @@
       "domain": "design",
       "objective": "Design data migrations",
       "type": "multiple",
-      "prompt": "A move includes a large offline archive and a constantly updated orders table. Which two methods address the different needs? Select two.",
+      "prompt": "A move includes immutable labeled audio and a continuously updated table of annotation status. Which two methods address the different needs? Select two.",
       "options": [
         "Use an ordered change stream after a snapshot",
         "Use report extracts as both authoritative sources",
@@ -234,7 +234,7 @@
       "domain": "ingest",
       "objective": "Plan the data pipelines",
       "type": "single",
-      "prompt": "A nightly feed has a file per merchant. How should a rerun find the same inputs after one merchant resubmits?",
+      "prompt": "A classifier training feed has one object per annotation team. How should a rerun select identical input after a team resubmits an object?",
       "options": [
         "Read each newest object with the same filename",
         "Ask the reporting job for its newest table ID",
@@ -254,7 +254,7 @@
       "domain": "ingest",
       "objective": "Plan the data pipelines",
       "type": "multiple",
-      "prompt": "A batch load cannot decrypt a staging object. Which two facts should you verify first? Select two.",
+      "prompt": "A training dataset load cannot decrypt a staged object containing labels. Which two facts should you verify first? Select two.",
       "options": [
         "The report theme used by the warehouse analyst",
         "That identity's permission to use the applicable key",
@@ -275,7 +275,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "A team wants to reuse an existing Spark job and dependency set for episodic batch work. Which candidate should it evaluate first?",
+      "prompt": "A model team wants to reuse an existing Spark tokenizer and dependency set to build an occasional training corpus. Which candidate should it evaluate first?",
       "options": [
         "Dataproc with a suitable Spark execution mode",
         "BigQuery BI Engine for accelerated dashboards",
@@ -295,7 +295,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "SQL analysts manage dependent warehouse models and need assertions in their existing BigQuery workflow. What fits?",
+      "prompt": "Analysts build dependent feature and evaluation tables in BigQuery SQL and need managed assertions. What fits?",
       "options": [
         "Dataform for the BigQuery transformations",
         "Transfer Appliance for model orchestration",
@@ -315,7 +315,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "A producer sends records with new columns and sometimes a string where a number is required. What allows repair without publishing bad values?",
+      "prompt": "A producer adds fields to inference logs and sometimes sends token counts as strings. What allows repair without publishing bad values?",
       "options": [
         "Remove schema checks before the warehouse load",
         "Drop all input records with unexpected metadata",
@@ -355,7 +355,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "A device reconnects and its old reading reaches the worker after midnight. Yesterday's report has a permitted update period. What fits?",
+      "prompt": "An interaction reaches a recommendation feature pipeline after midnight. Yesterday's window is still within allowed lateness. What fits?",
       "options": [
         "Use event time and revise the earlier window",
         "Shift every old observation to the report date",
@@ -365,7 +365,7 @@
       "correct": [
         0
       ],
-      "explanation": "Event time places the reading in yesterday's window; the update policy determines whether it can still revise that result. Receipt time would move the reading to the wrong period, even if the old window is still editable.",
+      "explanation": "Event time places the interaction in yesterday's window; the update policy determines whether it can still revise that result. Receipt time would move the reading to the wrong period, even if the old window is still editable.",
       "references": [
         "certifications/google/lessons/123-streaming-data-pipelines"
       ]
@@ -375,7 +375,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "A hot customer key delays one processing worker and stream backlog rises. Which change deserves evaluation?",
+      "prompt": "A popular item key delays one streaming worker building recommendation features. Counts can be combined. What change deserves evaluation?",
       "options": [
         "Write all other customer data to the same key",
         "Redistribute combinable work before the final group",
@@ -395,7 +395,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "multiple",
-      "prompt": "A stream emits repeated cumulative window totals and a downstream query doubles results. Which two changes work together? Select two.",
+      "prompt": "A recommendation feature sink saves repeated cumulative window totals, and offline training counts them twice. Which two changes work together? Select two.",
       "options": [
         "Group output by ingestion worker identity",
         "Keep or query only the latest revision",
@@ -416,7 +416,7 @@
       "domain": "ingest",
       "objective": "Build the pipelines",
       "type": "single",
-      "prompt": "A partner endpoint can retry after committing an external side effect. What lets a repeated call be safe?",
+      "prompt": "An embedding vendor may retry a request after it already committed an external write. What makes the repeated call safe?",
       "options": [
         "Add CPU to the upstream transport broker",
         "Use an idempotency key at that endpoint",
@@ -436,7 +436,7 @@
       "domain": "ingest",
       "objective": "Deploy and operationalize the pipelines",
       "type": "single",
-      "prompt": "A failed validation leaves some staged rows. What behavior makes the retry safe for consumers?",
+      "prompt": "A failed check leaves partial evaluation rows in staging. What behavior makes a retry safe for model evaluators?",
       "options": [
         "Switch consumers to a partly loaded staging table",
         "Expose staged rows before retrying for diagnosis",
@@ -456,7 +456,7 @@
       "domain": "ingest",
       "objective": "Deploy and operationalize the pipelines",
       "type": "single",
-      "prompt": "A data job only sequences a transfer API and a few managed query calls; the team wants serverless orchestration. Which service is appropriate?",
+      "prompt": "An offline model-evaluation data job sequences a transfer API and a few managed query calls. The team wants serverless orchestration. Which service fits?",
       "options": [
         "Transfer Appliance for step retries",
         "Bigtable for pipeline scheduling",
@@ -476,7 +476,7 @@
       "domain": "ingest",
       "objective": "Deploy and operationalize the pipelines",
       "type": "single",
-      "prompt": "A template adds a column to a shared sink. Which pipeline promotion control most directly protects consumers?",
+      "prompt": "A pipeline template adds a column to a shared inference-log sink consumed by evaluation jobs. Which promotion control protects consumers?",
       "options": [
         "Approve promotion after inspecting worker uptime",
         "Give the CI identity the production owner role",
@@ -496,7 +496,7 @@
       "domain": "store",
       "objective": "Select storage systems",
       "type": "single",
-      "prompt": "A lookup path needs high throughput by account key and no relational joins. Which service should a team benchmark?",
+      "prompt": "Online model serving needs high-throughput feature lookups by account key, with no relational joins. Which service should the team benchmark?",
       "options": [
         "BigQuery with daily batch query priority",
         "Cloud Storage with an Archive lifecycle rule",
@@ -536,7 +536,7 @@
       "domain": "store",
       "objective": "Select storage systems",
       "type": "multiple",
-      "prompt": "Raw objects are read daily for 15 days and then retained and rarely accessed. Which two observations should guide a class transition? Select two.",
+      "prompt": "Raw audio for speech-model evaluation is read daily for 15 days, then retained but rarely read. Which two observations should guide a storage class transition? Select two.",
       "options": [
         "Number of fields in the catalog owner profile",
         "Read patterns before and after the transition",
@@ -637,7 +637,7 @@
       "domain": "store",
       "objective": "Use a data lake",
       "type": "single",
-      "prompt": "Several analytics engines need governed access to supported files in a lake. What should the team evaluate?",
+      "prompt": "Multiple engines need governed file access to a lake of training and evaluation data. What should the team evaluate?",
       "options": [
         "A persistent database instance as the only copy",
         "Supported BigLake tables with scoped access",
@@ -657,7 +657,7 @@
       "domain": "store",
       "objective": "Design for a data platform",
       "type": "single",
-      "prompt": "Each source domain owns a data product, but consumers cannot find its owner or trace inputs. What is the next platform improvement?",
+      "prompt": "Each product domain owns a training data product, but model teams cannot find its owner or trace its inputs. What should the platform improve?",
       "options": [
         "Give all domains broad rights over every raw bucket",
         "Create a different glossary for each report consumer",
@@ -677,7 +677,7 @@
       "domain": "store",
       "objective": "Design for a data platform",
       "type": "single",
-      "prompt": "A team cataloged a restricted dataset. A new analyst can see metadata but cannot read rows. What does this show?",
+      "prompt": "A team catalogs a restricted prompt archive. An evaluator sees the metadata but cannot read prompts. What does this show?",
       "options": [
         "The analyst should use a service owner key",
         "Every catalog entry must grant table access",
@@ -697,7 +697,7 @@
       "domain": "analyze",
       "objective": "Prepare data for visualization",
       "type": "single",
-      "prompt": "A dashboard runs a daily date-filtered query but reads every partition. What is the first diagnostic?",
+      "prompt": "A model-quality dashboard filters to one day but scans every inference-log partition. What is the first diagnostic?",
       "options": [
         "Inspect the predicate and bytes processed",
         "Enable more slots without comparing query plans",
@@ -717,7 +717,7 @@
       "domain": "analyze",
       "objective": "Prepare data for visualization",
       "type": "single",
-      "prompt": "A repeatedly queried supported aggregate changes only as the source updates. What can reduce repeat work?",
+      "prompt": "An eligible evaluation aggregate is queried repeatedly and changes only when source data updates. What can reduce repeat work?",
       "options": [
         "Evaluate a BigQuery materialized view",
         "Publish the source with wider access",
@@ -737,7 +737,7 @@
       "domain": "analyze",
       "objective": "Prepare data for visualization",
       "type": "multiple",
-      "prompt": "A regional sales dashboard must suppress personal fields even if users know the original table name. Which two controls address that? Select two.",
+      "prompt": "An inference-quality dashboard must hide raw prompt fields from regional evaluators even if they know the source name. Which two controls address that? Select two.",
       "options": [
         "Increase dashboard cache size during peak hours",
         "Test that report consumers cannot read the source",
@@ -798,7 +798,7 @@
       "domain": "analyze",
       "objective": "Share data",
       "type": "single",
-      "prompt": "A publisher wants authorized subscribers to query a listing without sending each one manual extracts. What fits?",
+      "prompt": "An evaluation dataset publisher wants approved subscribers to query a listing without sending each team manual extracts. What fits?",
       "options": [
         "BigQuery sharing with linked datasets",
         "One shared password for warehouse readers",
@@ -818,7 +818,7 @@
       "domain": "analyze",
       "objective": "Share data",
       "type": "single",
-      "prompt": "An analyst can filter a view, but the team also plans to send monthly CSV exports. What new decision is required?",
+      "prompt": "A team can filter a governed evaluation view but plans to send monthly CSV exports for training. What new decision is required?",
       "options": [
         "Increase the original dataset's column count",
         "Set separate access and retention for copies",
@@ -838,7 +838,7 @@
       "domain": "operate",
       "objective": "Optimize resources",
       "type": "single",
-      "prompt": "A compatible Spark job runs once nightly. Startup delay is acceptable and the cluster is idle otherwise. What would you compare first?",
+      "prompt": "A compatible Spark job builds a daily training dataset. Startup delay is acceptable and the cluster is idle otherwise. What would you compare first?",
       "options": [
         "A larger always-on cluster with the same schedule",
         "A standby cluster in each consumer region",
@@ -858,7 +858,7 @@
       "domain": "operate",
       "objective": "Optimize resources",
       "type": "single",
-      "prompt": "A team considers a capacity purchase based on one slow query. What additional evidence helps most?",
+      "prompt": "A model-data team considers a capacity purchase based on one slow evaluation query. What additional evidence helps most?",
       "options": [
         "The editor's preferred dashboard theme",
         "Representative usage, queue delay, and cost",
@@ -878,7 +878,7 @@
       "domain": "operate",
       "objective": "Design automation and repeatability",
       "type": "single",
-      "prompt": "A backfill reruns a successful task but writes today's partition instead of the missed one. What should change?",
+      "prompt": "A training-data backfill writes today's feature partition instead of the missed one. What should change?",
       "options": [
         "Find the latest date in the output table",
         "Pass the original logical interval to writes",
@@ -898,7 +898,7 @@
       "domain": "operate",
       "objective": "Design automation and repeatability",
       "type": "single",
-      "prompt": "A failed quality gate still triggers publication. Which design is needed?",
+      "prompt": "A failed quality gate still publishes the evaluation set for a model promotion job. Which design is needed?",
       "options": [
         "Retry publication until the upstream check finishes",
         "Run all jobs in parallel to reduce scheduling delay",
@@ -918,7 +918,7 @@
       "domain": "operate",
       "objective": "Organize workloads based on business requirements",
       "type": "multiple",
-      "prompt": "A backfill consumes capacity while executive reports queue. Which two changes can protect reports? Select two.",
+      "prompt": "A training backfill consumes warehouse slots while time-critical model quality reports queue. Which two changes can protect the reports? Select two.",
       "options": [
         "Assign reports dedicated capacity where appropriate",
         "Replace every analytical query with a point lookup",
@@ -939,7 +939,7 @@
       "domain": "operate",
       "objective": "Monitor and troubleshoot processes",
       "type": "single",
-      "prompt": "Source arrival is normal, but queue times and slot usage rise sharply before SLA misses. What is the strongest next check?",
+      "prompt": "Feature source arrivals are normal, but warehouse queue times and slot usage rise before the model's freshness SLA is missed. What is the strongest next check?",
       "options": [
         "Grant data readers write permission on the sink",
         "Correlate job queue and reservation assignment",
@@ -959,7 +959,7 @@
       "domain": "operate",
       "objective": "Monitor and troubleshoot processes",
       "type": "single",
-      "prompt": "Pipeline jobs report success but an expected market is absent from the table. What alert is missing?",
+      "prompt": "Every inference telemetry job reports success, but an expected market is absent from the evaluation table. What alert is missing?",
       "options": [
         "Percent of active warehouse project labels",
         "Consumer-visible partition coverage by market",
@@ -979,7 +979,7 @@
       "domain": "operate",
       "objective": "Maintain awareness of failures and mitigate impact",
       "type": "multiple",
-      "prompt": "An operator repaired a two-day corruption. Which two observations are necessary to approve recovery? Select two.",
+      "prompt": "An operator repairs two days of corrupt model training features. Which two observations are necessary to approve recovery? Select two.",
       "options": [
         "Count planned capacity reservations for next month",
         "Confirm the original corrupted table still has a label",
@@ -1001,7 +1001,7 @@
       "domain": "operate",
       "objective": "Maintain awareness of failures and mitigate impact",
       "type": "single",
-      "prompt": "A regional failover is available but the active dataset was already corrupted. What recovery path matters most?",
+      "prompt": "Regional failover is available, but the inference-log dataset was already corrupted and the bad writes replicated. What recovery path matters most?",
       "options": [
         "Fail over immediately to a synchronized corrupt copy",
         "Restore a clean version and validate before switching",
