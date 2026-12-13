@@ -1,0 +1,39 @@
+# Rehearse a Production DevOps Release
+# Lesson: certifications/google/lessons/119-devops-release-capstone/docs/en.md
+# Source: https://cloud.google.com/deploy/docs/overview
+# Offline policy rehearsal; does not call Google Cloud.
+import argparse
+import json
+from pathlib import Path
+
+
+def evaluate(plan):
+    findings = []
+    if not plan["stage_approved"] or not plan["prod_approved"]:
+        findings.append("Record staging and production approvals")
+    if not plan["staged_digest"] or plan["staged_digest"] != plan["production_digest"]:
+        findings.append("Production candidate does not match staging evidence")
+    if not plan["rollback_verified"] or not plan["rollback_release"]:
+        findings.append("Verify a named rollback release")
+    if not plan["slo_clear"] or not plan["telemetry_clear"]:
+        findings.append("Pause promotion until reliability and telemetry clear")
+    if plan["cost_per_success_cents"] > plan["cost_limit_cents"]:
+        findings.append("Pause promotion: unit cost exceeds the release ceiling")
+    return findings
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", nargs="?", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "outputs" / "review.json")
+    args = parser.parse_args()
+    try:
+        findings = evaluate(json.loads(args.plan.read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        parser.exit(2, f"Invalid review packet: {exc}\n")
+    print(json.dumps({"decision": "hold" if findings else "clear", "findings": findings}, indent=2))
+    return int(bool(findings))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

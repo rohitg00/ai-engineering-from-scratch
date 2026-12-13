@@ -623,6 +623,90 @@
         { name: 'Credentials', detail: 'Use short-lived tokens and check inherited bindings.' }
       ]
     }),
+    'google-100-org-policy': makePipeline({
+      title: 'FIG_G100 · Environment boundaries',
+      hint: 'inspect evidence at each stage',
+      caption: 'Review destructive changes and restoration evidence before apply.',
+      controlLabel: 'Review stage',
+      formula: 'Hierarchy → Identity → Plan',
+      steps: [
+        { name: 'Hierarchy', detail: 'Put workloads in service projects and name the inherited policy.' },
+        { name: 'Identity', detail: 'Separate staging from production deployment authority.' },
+        { name: 'Plan', detail: 'Review destructive changes and restoration evidence before apply.' }
+      ]
+    }),
+    'google-101-supply-chain': makePipeline({
+      title: 'FIG_G101 · Artifact promotion',
+      hint: 'inspect evidence at each stage',
+      caption: 'Require a target-specific approval and enforce the admission policy.',
+      controlLabel: 'Review stage',
+      formula: 'Build → Attest → Promote',
+      steps: [
+        { name: 'Build', detail: 'Test a content-addressed image and record its digest.' },
+        { name: 'Attest', detail: 'Attach evidence to that same digest without exposing runtime secrets.' },
+        { name: 'Promote', detail: 'Require a target-specific approval and enforce the admission policy.' }
+      ]
+    }),
+    'google-102-progressive-release': makePipeline({
+      title: 'FIG_G102 · Progressive release',
+      hint: 'inspect evidence at each stage',
+      caption: 'Advance, hold, or restore the previous compatible version.',
+      controlLabel: 'Review stage',
+      formula: 'Qualify → Expose → Decide',
+      steps: [
+        { name: 'Qualify', detail: 'Select application, infrastructure, or model evidence.' },
+        { name: 'Expose', detail: 'Set sample size, cohort, and success threshold before rollout.' },
+        { name: 'Decide', detail: 'Advance, hold, or restore the previous compatible version.' }
+      ]
+    }),
+    'google-103-error-budget': makePipeline({
+      title: 'FIG_G103 · Reliability decision',
+      hint: 'inspect evidence at each stage',
+      caption: 'Choose a bounded response and check the same user-facing signal.',
+      controlLabel: 'Review stage',
+      formula: 'Measure → Budget → Mitigate',
+      steps: [
+        { name: 'Measure', detail: 'Define good and eligible requests in a stated time window.' },
+        { name: 'Budget', detail: 'Compare observed bad events to the allowed error budget.' },
+        { name: 'Mitigate', detail: 'Choose a bounded response and check the same user-facing signal.' }
+      ]
+    }),
+    'google-104-correlated-telemetry': makePipeline({
+      title: 'FIG_G104 · Telemetry correlation',
+      hint: 'inspect evidence at each stage',
+      caption: 'Check competing explanations and route a useful alert.',
+      controlLabel: 'Review stage',
+      formula: 'Scope → Correlate → Verify',
+      steps: [
+        { name: 'Scope', detail: 'Use metrics to isolate revision, route, and time window.' },
+        { name: 'Correlate', detail: 'Join structured logs and spans by the same trace identifier.' },
+        { name: 'Verify', detail: 'Check competing explanations and route a useful alert.' }
+      ]
+    }),
+    'google-105-unit-economics': makePipeline({
+      title: 'FIG_G105 · Unit cost',
+      hint: 'inspect evidence at each stage',
+      caption: 'Revert or continue with a defined and measurable exit condition.',
+      controlLabel: 'Review stage',
+      formula: 'Normalize → Guard → Decide',
+      steps: [
+        { name: 'Normalize', detail: 'Compare total attributable spend per eligible success.' },
+        { name: 'Guard', detail: 'Check p95, quality, and interruptibility before accepting savings.' },
+        { name: 'Decide', detail: 'Revert or continue with a defined and measurable exit condition.' }
+      ]
+    }),
+    'google-119-release-capstone': makePipeline({
+      title: 'FIG_G119 · Release review',
+      hint: 'inspect evidence at each stage',
+      caption: 'Rehearse the named rollback and capture recovery evidence.',
+      controlLabel: 'Review stage',
+      formula: 'Qualify → Canary → Recover',
+      steps: [
+        { name: 'Qualify', detail: 'Confirm staging digest, approvals, and runtime boundaries.' },
+        { name: 'Canary', detail: 'Verify live reliability, telemetry, and unit cost at bounded exposure.' },
+        { name: 'Recover', detail: 'Rehearse the named rollback and capture recovery evidence.' }
+      ]
+    }),
     'google-46-mcp-release': makePipeline({
       title: 'FIG_G46 · Ship an Authenticated MCP Service on Cloud Run',
       hint: 'inspect evidence at each stage',

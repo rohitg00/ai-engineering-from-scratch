@@ -1,0 +1,19 @@
+{
+  "permitted_regions": [
+    "europe-west1"
+  ],
+  "network_host": "net-host",
+  "other_environment_identities": [
+    "staging-build"
+  ],
+  "environments": [
+    {
+      "name": "prod",
+      "region": "europe-west1",
+      "project": "orders-prod",
+      "identity": "prod-deploy",
+      "terraform_deletions": 0,
+      "approved_deletions": false
+    }
+  ]
+}

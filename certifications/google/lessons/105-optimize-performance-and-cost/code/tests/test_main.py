@@ -1,0 +1,40 @@
+import json
+from pathlib import Path
+import sys
+import unittest
+
+LESSON = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(LESSON / "code"))
+from main import evaluate
+
+
+class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads((LESSON / "outputs" / "review.json").read_text(encoding="utf-8"))
+
+    def test_reference_packet_clears(self):
+        self.assertEqual(evaluate(self.plan), [])
+
+    def test_requires_successful_work(self):
+        self.plan['candidate']['successes'] = 0
+        self.assertIn("Unit cost needs successful work in both windows", evaluate(self.plan))
+
+    def test_rejects_no_unit_cost_gain(self):
+        self.plan['candidate']['cost_cents'] = 2000
+        self.assertIn("No improvement in cost per successful operation", evaluate(self.plan))
+
+    def test_guards_tail_latency(self):
+        self.plan['candidate']['p95_ms'] = 351
+        self.assertIn("Candidate exceeds the latency guardrail", evaluate(self.plan))
+
+    def test_guards_quality(self):
+        self.plan['candidate']['quality_bps'] = 9599
+        self.assertIn("Candidate misses the quality floor", evaluate(self.plan))
+
+    def test_guards_noninterruptible_work(self):
+        self.plan['spot'] = True
+        self.assertIn("Use non-Spot capacity for noninterruptible work", evaluate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

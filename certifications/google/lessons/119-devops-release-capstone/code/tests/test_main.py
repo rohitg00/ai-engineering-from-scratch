@@ -1,0 +1,44 @@
+import json
+from pathlib import Path
+import sys
+import unittest
+
+LESSON = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(LESSON / "code"))
+from main import evaluate
+
+
+class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads((LESSON / "outputs" / "review.json").read_text(encoding="utf-8"))
+
+    def test_reference_packet_clears(self):
+        self.assertEqual(evaluate(self.plan), [])
+
+    def test_requires_production_approval(self):
+        self.plan['prod_approved'] = False
+        self.assertIn("Record staging and production approvals", evaluate(self.plan))
+
+    def test_pins_production_to_staging(self):
+        self.plan['production_digest'] = 'sha256:' + 'b' * 64
+        self.assertIn("Production candidate does not match staging evidence", evaluate(self.plan))
+
+    def test_rejects_missing_digests_even_when_they_match(self):
+        self.plan.update(staged_digest="", production_digest="")
+        self.assertIn("Production candidate does not match staging evidence", evaluate(self.plan))
+
+    def test_requires_verified_rollback(self):
+        self.plan['rollback_verified'] = False
+        self.assertIn("Verify a named rollback release", evaluate(self.plan))
+
+    def test_requires_telemetry(self):
+        self.plan['telemetry_clear'] = False
+        self.assertIn("Pause promotion until reliability and telemetry clear", evaluate(self.plan))
+
+    def test_enforces_unit_cost_ceiling(self):
+        self.plan['cost_per_success_cents'] = 6
+        self.assertIn("Pause promotion: unit cost exceeds the release ceiling", evaluate(self.plan))
+
+
+if __name__ == "__main__":
+    unittest.main()

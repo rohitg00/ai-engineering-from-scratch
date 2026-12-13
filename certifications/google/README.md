@@ -9,6 +9,9 @@ Run MCP release capstone.
 
 **Professional Cloud Architect (`PCA`)** is published with seven lessons, a
 12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
+**Professional Cloud DevOps Engineer (`DEVOPS`)** is published with seven
+lessons, a 12-question diagnostic, a 50-question full mock, and an offline
+production release rehearsal.
 **Professional Agentic Architect** is in active development using the six shared
 foundation lessons (`00`–`05`).
 
@@ -23,6 +26,7 @@ guarantee a passing result.
 | GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
 | ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 | PCA | [Google Cloud Professional Cloud Architect](https://aiengineeringfromscratch.com/certification?id=google-pca) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
+| DEVOPS | Google Cloud Professional Cloud DevOps Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [November 23, 2026 English guide PDF](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf) | 7 lessons |
 
 ## Lesson index
 
@@ -63,6 +67,15 @@ deep dives. The required route does not assume prior agent engineering experienc
 - [64 — Ship a Cloud Migration with Evidence Gates](lessons/64-migration-and-implementation-gates/)
 - [65 — Operate Cloud Services with SLOs and Recovery Drills](lessons/65-reliability-and-operations/)
 - [66 — Defend a Cloud Architecture Packet](lessons/66-cloud-architecture-packet-capstone/)
+
+### Professional Cloud DevOps Engineer (`100`–`105`, `119`)
+- [100 — Govern DevOps Environments](lessons/100-govern-devops-environments/)
+- [101 — Build and Secure Delivery Pipelines](lessons/101-build-and-secure-delivery/)
+- [102 — Release Applications, Infrastructure, and Models](lessons/102-release-apps-infrastructure-and-models/)
+- [103 — Manage Service Reliability and Incidents](lessons/103-manage-service-reliability/)
+- [104 — Observe and Troubleshoot Workloads](lessons/104-observe-and-troubleshoot-workloads/)
+- [105 — Optimize Performance and Cost](lessons/105-optimize-performance-and-cost/)
+- [119 — Rehearse a Production DevOps Release](lessons/119-devops-release-capstone/)
 
 ## Onboarding and authoring
 

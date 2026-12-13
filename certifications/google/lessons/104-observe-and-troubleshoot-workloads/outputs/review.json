@@ -1,0 +1,19 @@
+{
+  "incident_trace": "test-trace-42",
+  "slow_span_ms": 300,
+  "spans": [
+    {
+      "trace_id": "test-trace-42",
+      "service": "inventory",
+      "duration_ms": 475
+    }
+  ],
+  "logs": [
+    {
+      "trace_id": "test-trace-42",
+      "service": "checkout",
+      "message": "inventory deadline"
+    }
+  ],
+  "alert_owner": "checkout-oncall"
+}

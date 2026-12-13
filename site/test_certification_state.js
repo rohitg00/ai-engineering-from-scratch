@@ -300,6 +300,17 @@ test('the AWS shared foundation artifact templates render as clickable links', (
   }
 });
 
+test('DevOps publishes both practice assessments and the weighted English exam blueprint', () => {
+  const published = require('./build').parseCertifications();
+  const devops = published.tracks.find(track => track.id === 'google-devops');
+  const hero = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-devops', certifications: published });
+  assert.match(hero.el('trackHero').innerHTML, /Questions: 50–60/);
+  assert.equal(published.assessmentsById['google-devops-diagnostic'].questions.length, 12);
+  const mock = published.assessmentsById['google-devops-mock-01'];
+  assert.equal(mock.timeLimitMinutes, 120);
+  assert.deepEqual(devops.domains.map(domain => mock.questions.filter(question => question.domain === domain.id).length), [9, 15, 9, 11, 6]);
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

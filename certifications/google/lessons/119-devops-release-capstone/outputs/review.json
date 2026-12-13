@@ -1,0 +1,12 @@
+{
+  "stage_approved": true,
+  "prod_approved": true,
+  "staged_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "production_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rollback_verified": true,
+  "rollback_release": "checkout-v19",
+  "slo_clear": true,
+  "telemetry_clear": true,
+  "cost_per_success_cents": 4,
+  "cost_limit_cents": 5
+}

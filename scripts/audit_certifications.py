@@ -159,6 +159,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "commonFacts": {},
         "examFacts": {
             "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+            "google-devops": {"items": 50, "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
         },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
@@ -198,6 +199,13 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "64": "google-64-migration-and-implementation-gates",
             "65": "google-65-reliability-and-operations",
             "66": "google-66-cloud-architecture-packet-capstone",
+            "100": "google-100-org-policy",
+            "101": "google-101-supply-chain",
+            "102": "google-102-progressive-release",
+            "103": "google-103-error-budget",
+            "104": "google-104-correlated-telemetry",
+            "105": "google-105-unit-economics",
+            "119": "google-119-release-capstone",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",

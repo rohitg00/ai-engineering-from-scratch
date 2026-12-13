@@ -55,6 +55,29 @@ the lower end of the official range.
   (reviewed by Google 2026-10-13; checked 2026-12-13) frames the design,
   reliability, security, cost and operational trade-offs taught in the route.
 
+## Professional Cloud DevOps Engineer standard exam
+
+Verified December 13, 2026 against the [official exam page](https://cloud.google.com/learn/certification/cloud-devops-engineer)
+and the [English guide effective November 23, 2026](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf)
+(the PDF filename begins with `112326`). The exam page also links an older guide;
+the new English guide supplies this track's objectives and approximate weights.
+
+| Section | Guide weight | AEFS mock items |
+|---|---:|---:|
+| Foundational infrastructure and organizational governance | 18% | 9 |
+| CI/CD and continuous testing for application, infrastructure, and ML workloads | 30% | 15 |
+| Site reliability engineering practices | 18% | 9 |
+| Observability practices and troubleshooting | 22% | 11 |
+| Performance and cost optimization | 12% | 6 |
+
+Google lists 2 hours, 50–60 multiple-choice questions, US$200 plus applicable
+tax, English and Japanese, online or test-center proctoring, and two-year
+validity for the standard exam. It lists no prerequisites and recommends at
+least three years of industry experience, including at least one year designing
+and managing production systems on Google Cloud. This track follows the new
+English blueprint; it does not infer the timing of any Japanese refresh.
+The independent mock uses 50 items and raw practice scores.
+
 ## Product name glossary
 
 - **Vertex AI → Gemini Enterprise Agent Platform.** Use [Google's name-change
