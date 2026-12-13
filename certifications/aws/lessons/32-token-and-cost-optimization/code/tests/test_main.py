@@ -69,6 +69,13 @@ class LessonTests(unittest.TestCase):
         self.plan["caching"]["enabled"] = False
         self.assertGreater(request_cost(self.plan), base)
 
+    def test_variable_prefix_is_billed_as_cache_write(self):
+        self.plan["caching"]["enabled"] = False
+        uncached = request_cost(self.plan)
+        self.plan["caching"]["enabled"] = True
+        self.plan["prompt_layout"] = ["system", "tools", "retrieved", "cache_point", "history", "timestamp", "user"]
+        self.assertGreater(request_cost(self.plan), uncached)
+
 
 if __name__ == "__main__":
     unittest.main()

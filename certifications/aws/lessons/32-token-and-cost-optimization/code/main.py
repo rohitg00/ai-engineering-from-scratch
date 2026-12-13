@@ -20,24 +20,31 @@ def effective_hit_rate(plan):
     return plan["caching"]["hit_rate"]
 
 
-STATIC_PARTS = {"system": "system_tokens", "tools": "tool_tokens"}
+def part_tokens(ctx):
+    return {
+        "system": ctx["system_tokens"],
+        "tools": ctx["tool_tokens"],
+        "history": ctx["turn_tokens"] * ctx["history_turns"],
+        "retrieved": ctx["chunk_tokens"] * ctx["chunks"],
+        "user": ctx["user_tokens"],
+    }
 
 
 def cached_tokens(plan):
     layout = plan.get("prompt_layout", [])
     if not plan["caching"]["enabled"] or "cache_point" not in layout:
         return 0
-    return sum(plan["context"][STATIC_PARTS[part]] for part in layout[:layout.index("cache_point")] if part in STATIC_PARTS)
+    tokens = part_tokens(plan["context"])
+    return sum(tokens.get(part, 0) for part in layout[:layout.index("cache_point")])
 
 
 def request_cost(plan):
     p, ctx = plan["prices_per_1k"], plan["context"]
-    static = ctx["system_tokens"] + ctx["tool_tokens"]
-    variable = ctx["chunk_tokens"] * ctx["chunks"] + ctx["turn_tokens"] * ctx["history_turns"] + ctx["user_tokens"]
+    total = sum(part_tokens(ctx).values())
     cached = cached_tokens(plan)
     hit = effective_hit_rate(plan)
     cost = cached * (hit * p["cache_read"] + (1 - hit) * p.get("cache_write", p["input"])) / 1000
-    cost += (static - cached + variable) * p["input"] / 1000
+    cost += (total - cached) * p["input"] / 1000
     cost += ctx["max_output_tokens"] * p["output"] / 1000
     return cost
 
