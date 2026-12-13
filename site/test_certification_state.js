@@ -221,6 +221,23 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('the Google catalog section renders both published tracks', () => {
+  const certifications = certificationData(5);
+  const google = require('../certifications/google/program.json');
+  const gailTrack = require('../certifications/google/tracks/gai-l.json');
+  const paaTrack = require('../certifications/google/tracks/google-paa.json');
+  certifications.programs.push({ ...google, learnerGuidePath: 'certifications/google/GETTING_STARTED.md' });
+  certifications.tracks.push({ ...gailTrack, programId: google.id });
+  certifications.tracks.push({ ...paaTrack, programId: google.id });
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = tab.el('certProgramSections').innerHTML;
+  const section = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+  assert.match(section, /Generative AI Leader/);
+  assert.match(section, /certification\?id=google-gai-l/);
+  assert.match(section, /Professional Agentic Architect/);
+  assert.match(section, /certification\?id=google-paa/);
+});
+
 test('PMLE shows the official question range separately from the weighted mock', () => {
   const { parseCertifications } = require('./build');
   const certifications = parseCertifications();
