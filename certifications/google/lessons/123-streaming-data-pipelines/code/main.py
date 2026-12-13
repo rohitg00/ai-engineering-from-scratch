@@ -10,9 +10,10 @@ import sys
 def aggregate(events, width, lateness):
     seen, totals, corrections = {}, {}, []
     duplicates = 0
+    watermark = None
     for event in events:
         window = event["time"] // width * width
-        watermark = event["watermark"]
+        watermark = event["watermark"] if watermark is None else max(watermark, event["watermark"])
         seen = {key: expiry for key, expiry in seen.items() if expiry >= watermark}
         if watermark > window + width + lateness:
             corrections.append(event["id"])

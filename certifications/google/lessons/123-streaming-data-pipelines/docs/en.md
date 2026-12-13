@@ -30,7 +30,7 @@ Subscriber delivery guarantees, worker retry behavior, and external sink writes 
 
 A late correction path stores events outside the permitted window in a controlled destination. It should record affected windows, the reason for correction, and how updates are reconciled. Keep raw history long enough to regenerate the affected results. Compare age of the oldest unprocessed event, duplicate counts, late counts, and freshness of the served data. High events per second does not show whether a market's midnight window is complete.
 
-The model receives an explicit watermark alongside each event. It evicts deduplication state after the deadline, accepts an event exactly at the modeled deadline, and routes an event after it to correction. It does not implement Beam triggers, runner watermark computation, or concurrent sinks. Hold the event timestamp constant while changing only the watermark: if the event crosses the correction boundary you can explain the change in output without confusing window assignment with a publication policy.
+The model receives an explicit watermark alongside each event and retains the highest observed value. It evicts deduplication state after the deadline, accepts an event exactly at the modeled deadline, and routes an event after it to correction. It does not implement Beam triggers, runner watermark computation, or concurrent sinks. Hold the event timestamp constant while changing only the watermark: if the event crosses the correction boundary you can explain the change in output without confusing window assignment with a publication policy.
 
 ## Interactive Lab
 
