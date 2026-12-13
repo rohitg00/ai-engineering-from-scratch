@@ -77,5 +77,9 @@ class LessonTests(unittest.TestCase):
         del self.plan["trace"][0]["tokens"]
         self.assertEqual(validate(self.plan), ["every trace step needs a nonnegative integer token count"])
 
+    def test_nan_approval_threshold_is_blocked(self):
+        self.plan["approval"]["issue_refund"]["threshold"] = float("nan")
+        self.assertIn("approval for issue_refund needs a nonnegative threshold", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

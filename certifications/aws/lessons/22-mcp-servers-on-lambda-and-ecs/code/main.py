@@ -14,6 +14,11 @@ LAMBDA_MAX_SECONDS = 1800
 LAMBDA_MAX_MEMORY_MB = 10240
 
 
+def placeable(tool):
+    values = (tool.get("max_runtime_seconds"), tool.get("memory_mb", 128))
+    return all(not isinstance(v, bool) and isinstance(v, (int, float)) and 0 < v < float("inf") for v in values)
+
+
 def placement(tool):
     if tool["max_runtime_seconds"] > LAMBDA_MAX_SECONDS or tool.get("stateful") or tool.get("gpu"):
         return "ecs"
@@ -25,9 +30,8 @@ def placement(tool):
 def validate(plan):
     issues = []
     for tool in plan.get("tools", []):
-        runtime = tool.get("max_runtime_seconds")
-        if isinstance(runtime, bool) or not isinstance(runtime, (int, float)) or runtime <= 0:
-            issues.append(f"tool {tool.get('name')} needs a positive max_runtime_seconds")
+        if not placeable(tool):
+            issues.append(f"tool {tool.get('name')} needs a positive max_runtime_seconds and memory_mb")
         elif tool.get("host") not in {"lambda", "ecs"}:
             issues.append(f"tool {tool.get('name')} needs a lambda or ecs host")
         elif placement(tool) == "ecs" and tool.get("host") == "lambda":
@@ -51,7 +55,7 @@ def validate(plan):
 
 def report(plan):
     for tool in plan.get("tools", []):
-        print(f"{str(tool.get('name')):<16} host {str(tool.get('host')):<7} recommended {placement(tool) if 'max_runtime_seconds' in tool else 'unknown'}")
+        print(f"{str(tool.get('name')):<16} host {str(tool.get('host')):<7} recommended {placement(tool) if placeable(tool) else 'unknown'}")
 
 
 def main(argv=None):

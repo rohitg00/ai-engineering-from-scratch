@@ -61,8 +61,11 @@ def numeric_issue(plan):
     if plan.get("caching", {}).get("enabled") and (isinstance(rate, bool) or not isinstance(rate, (int, float)) or not 0 <= rate <= 1):
         return "cache hit rate must be between 0 and 1"
     cap = plan.get("context", {}).get("max_output_tokens")
-    if isinstance(cap, bool) or not isinstance(cap, (int, float)) or cap <= 0:
+    if isinstance(cap, bool) or not isinstance(cap, (int, float)) or not 0 < cap < float("inf"):
         return "cap output tokens"
+    requests = plan.get("requests_per_month")
+    if isinstance(requests, bool) or not isinstance(requests, (int, float)) or not 0 <= requests < float("inf"):
+        return "requests_per_month must be a nonnegative number"
     return None
 
 

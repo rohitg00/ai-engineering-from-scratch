@@ -58,5 +58,12 @@ class LessonTests(unittest.TestCase):
         self.plan["tiers"] = {}
         self.assertIn("define at least one routing tier", validate(self.plan))
 
+    def test_empty_tiers_still_report_missing_alarm(self):
+        self.plan["tiers"] = {}
+        self.plan["rollout"]["rollback_alarm"] = None
+        issues = validate(self.plan)
+        self.assertIn("define at least one routing tier", issues)
+        self.assertIn("configuration rollout needs a rollback alarm", issues)
+
 if __name__ == "__main__":
     unittest.main()

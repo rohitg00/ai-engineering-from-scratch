@@ -59,5 +59,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn("alarm throttles needs a metric and a numeric threshold", issues)
         self.assertTrue(any("add alarms for" in i for i in issues))
 
+    def test_null_metric_is_blocked(self):
+        self.plan["alarms"][0]["metric"] = None
+        self.assertIn("alarm throttles needs a metric and a numeric threshold", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

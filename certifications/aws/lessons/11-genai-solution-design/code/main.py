@@ -29,7 +29,7 @@ def validate(plan):
     if not allowed or any(region not in allowed for region in plan.get("deployment_regions", [])):
         issues.append("deployment regions must stay inside the residency allowlist")
     poc = plan.get("proof_of_concept", {})
-    if not poc.get("baseline") or isinstance(poc.get("threshold"), bool) or not isinstance(poc.get("threshold"), (int, float)) or poc.get("eval_set_size", 0) < 30:
+    if not poc.get("baseline") or isinstance(poc.get("threshold"), bool) or not isinstance(poc.get("threshold"), (int, float)) or not abs(poc.get("threshold")) < float("inf") or poc.get("eval_set_size", 0) < 30:
         issues.append("proof of concept needs a baseline, a threshold, and at least 30 fixed examples")
     if len({m for m in poc.get("models", []) if isinstance(m, str) and m.strip()}) < 2:
         issues.append("compare at least two candidate models in the proof of concept")

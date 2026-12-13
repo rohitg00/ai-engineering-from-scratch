@@ -12,10 +12,13 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "retrieval-tuning.json"
 
 def num(value):
-    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
 
 
 def valid_row(row):
+    ef = row.get("ef_search")
+    if isinstance(ef, bool) or not isinstance(ef, int) or ef < 1:
+        return False
     return num(row.get("recall_at_k")) and 0 <= row["recall_at_k"] <= 1 and num(row.get("p95_ms")) and row["p95_ms"] >= 0
 
 
@@ -29,7 +32,11 @@ def validate(plan):
     issues = []
     bad = [s.get("ef_search") for s in plan.get("sweep", []) if not valid_row(s)]
     if bad:
-        issues.append(f"sweep rows {bad} need recall from 0 to 1 and a nonnegative p95")
+        issues.append(f"sweep rows {bad} need a positive integer ef_search, recall from 0 to 1 and a nonnegative p95")
+    target, budget = plan.get("recall_target"), plan.get("latency_budget_ms")
+    if not num(target) or not 0 <= target <= 1 or not num(budget) or budget < 0:
+        issues.append("set a recall target from 0 to 1 and a nonnegative latency budget")
+        return issues
     best = choose(plan)
     if best is None:
         issues.append("no setting meets the recall target within the latency budget")

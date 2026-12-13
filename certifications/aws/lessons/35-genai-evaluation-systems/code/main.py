@@ -15,7 +15,7 @@ CATEGORIES = {"common", "edge", "safety"}
 
 
 def num(value):
-    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
 
 
 def validate(plan):
@@ -23,13 +23,15 @@ def validate(plan):
     data = plan.get("dataset", {})
     counts = data.get("counts", {})
     for category in sorted(CATEGORIES):
-        if counts.get(category, 0) < 10:
+        count = counts.get(category, 0)
+        if isinstance(count, bool) or not isinstance(count, int) or count < 10:
             issues.append(f"dataset needs at least 10 {category} cases")
     holdout = data.get("holdout_fraction")
     if not data.get("version") or isinstance(holdout, bool) or not isinstance(holdout, (int, float)) or not 0 < holdout < 1:
         issues.append("version the dataset and keep a holdout")
     judge = plan.get("judge", {})
-    if judge.get("human_agreement", 0) < 0.8:
+    agreement = judge.get("human_agreement", 0)
+    if not num(agreement) or not 0.8 <= agreement <= 1:
         issues.append("calibrate the judge to at least 0.8 agreement with human labels")
     if judge.get("family") == plan.get("candidate", {}).get("family"):
         issues.append("use a judge from a different model family when possible")

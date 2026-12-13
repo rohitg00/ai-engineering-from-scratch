@@ -52,6 +52,11 @@ def validate(plan):
     if not counts_ok(plan):
         issues.append("each domain needs integer counts with 0 <= correct <= total")
         return issues
+    planned = plan.get("planned_hours", {})
+    hours = [plan.get("review_hours")] + (list(planned.values()) if isinstance(planned, dict) else [None])
+    if any(isinstance(h, bool) or not isinstance(h, (int, float)) or not 0 <= h < float("inf") for h in hours):
+        issues.append("review_hours and planned_hours must be finite nonnegative numbers")
+        return issues
     total = sum(r["total"] for r in plan["results"].values())
     if total != plan.get("items", 0):
         issues.append("domain totals must add up to the item count")

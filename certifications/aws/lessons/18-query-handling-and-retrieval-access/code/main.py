@@ -58,6 +58,10 @@ def validate(plan):
     results = props.get("max_results", {})
     if "max_results" in props and results.get("type") != "integer":
         issues.append("max_results must be an integer")
+    elif "max_results" in props and not all(isinstance(results.get(k), int) and not isinstance(results.get(k), bool) for k in ("minimum", "maximum")):
+        issues.append("max_results needs integer minimum and maximum bounds")
+    elif "max_results" in props and not 1 <= results["minimum"] <= results["maximum"]:
+        issues.append("max_results bounds must satisfy 1 <= minimum <= maximum")
     elif results.get("maximum", 1000) > 10:
         issues.append("max_results must be bounded at 10 or fewer")
     if FORBIDDEN & set(props):

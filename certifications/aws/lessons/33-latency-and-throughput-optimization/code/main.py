@@ -29,6 +29,10 @@ def latency(plan):
 
 
 def dependency_issue(plan):
+    model = plan.get("model")
+    fields = ("prefill_ms_per_1k", "input_tokens", "max_output_tokens", "output_tokens_per_second")
+    if not isinstance(model, dict) or any(isinstance(model.get(f), bool) or not isinstance(model.get(f), (int, float)) or not 0 <= model[f] < float("inf") for f in fields) or model["output_tokens_per_second"] <= 0:
+        return "model timings must be finite numbers with a positive output_tokens_per_second"
     names = [s["name"] for s in plan.get("stages", [])]
     if len(names) != len(set(names)):
         return "stage names must be unique"

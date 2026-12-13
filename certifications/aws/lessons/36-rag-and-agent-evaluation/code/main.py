@@ -15,7 +15,7 @@ MODES = {"exact", "in-order", "any"}
 
 
 def num(value):
-    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
 
 
 def match(expected, observed, mode):
@@ -53,9 +53,17 @@ def scores_ok(scenario):
     return required_scores(scenario) <= set(scores) and all(num(v) for v in scores.values())
 
 
+def threshold_ok(plan):
+    threshold = plan.get("threshold", 0.8)
+    return num(threshold) and 0 <= threshold <= 1
+
+
 def validate(plan):
     issues = []
     threshold = plan.get("threshold", 0.8)
+    if not threshold_ok(plan):
+        issues.append("threshold must be a number from 0 to 1")
+        return issues
     for scenario in plan.get("scenarios", []):
         sid = scenario.get("id")
         if not scenario.get("assertions"):
@@ -84,7 +92,7 @@ def validate(plan):
 
 def report(plan):
     for scenario in plan.get("scenarios", []):
-        verdict = diagnose(scenario["scores"], plan.get("threshold", 0.8)) if scores_ok(scenario) else "missing or invalid scores"
+        verdict = diagnose(scenario["scores"], plan.get("threshold", 0.8)) if scores_ok(scenario) and threshold_ok(plan) else "missing or invalid scores"
         print(f"{scenario['id']}: {verdict}")
 
 

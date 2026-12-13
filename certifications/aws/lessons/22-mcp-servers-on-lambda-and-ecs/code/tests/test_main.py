@@ -64,5 +64,9 @@ class LessonTests(unittest.TestCase):
         del self.plan["tools"][0]["max_runtime_seconds"]
         self.assertTrue(any("positive max_runtime_seconds" in i for i in validate(self.plan)))
 
+    def test_null_memory_is_blocked(self):
+        self.plan["tools"][0]["memory_mb"] = None
+        self.assertTrue(any("max_runtime_seconds and memory_mb" in i for i in validate(self.plan)))
+
 if __name__ == "__main__":
     unittest.main()

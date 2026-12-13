@@ -59,12 +59,16 @@ class LessonTests(unittest.TestCase):
 
 
     def test_missing_hybrid_and_text_chunk_size_are_blocked(self):
-        message = "set integer chunk size and overlap below it, and a hybrid section, before retrieval"
+        message = "set integer chunk size and overlap below it, and a hybrid keyword_weight from 0 to 1, before retrieval"
         broken = dict(self.plan)
         del broken["hybrid"]
         self.assertEqual(validate(broken), [message])
         self.plan["chunking"]["max_tokens"] = "20"
         self.assertEqual(validate(self.plan), [message])
+
+    def test_empty_hybrid_section_is_blocked(self):
+        self.plan["hybrid"] = {}
+        self.assertEqual(len(validate(self.plan)), 1)
 
 if __name__ == "__main__":
     unittest.main()

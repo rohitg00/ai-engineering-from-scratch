@@ -24,7 +24,7 @@ WEAK = 0.6
 
 
 def num(value):
-    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
 
 
 def iso_date(value):
@@ -41,8 +41,9 @@ def share(plan, domain):
 
 def validate(plan):
     issues = []
+    exam = plan.get("exam") if isinstance(plan.get("exam"), dict) else {}
     for key, value in EXAM.items():
-        if plan.get("exam", {}).get(key) != value:
+        if exam.get(key) != value:
             issues.append(f"exam fact {key} must be {value}")
     version = plan.get("guide_version")
     if not isinstance(version, str) or not version.strip() or not iso_date(plan.get("verified")):

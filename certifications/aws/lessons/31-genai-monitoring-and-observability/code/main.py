@@ -16,8 +16,9 @@ LOG_FIELDS = {"request_id", "session_id", "model_id", "prompt_version", "guardra
 
 def well_formed(alarm):
     threshold = alarm.get("threshold")
-    numeric = not isinstance(threshold, bool) and isinstance(threshold, (int, float))
-    return numeric and alarm.get("comparison") in {"above", "below"} and "metric" in alarm
+    numeric = not isinstance(threshold, bool) and isinstance(threshold, (int, float)) and abs(threshold) < float("inf")
+    metric = alarm.get("metric")
+    return numeric and alarm.get("comparison") in {"above", "below"} and isinstance(metric, str) and bool(metric.strip())
 
 
 def firing(plan, sample):

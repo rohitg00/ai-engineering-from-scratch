@@ -15,7 +15,7 @@ REQUIRED_METADATA = {"doc_id", "source", "last_modified", "domain", "access_labe
 
 
 def num(value):
-    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
 
 
 def validate(plan):
@@ -44,6 +44,8 @@ def validate(plan):
     target = sync.get("freshness_target_minutes")
     if not num(target) or target < 0:
         issues.append("freshness target must be a nonnegative number of minutes")
+    elif not num(plan.get("freshness_requirement_minutes", 0)) or plan.get("freshness_requirement_minutes", 0) < 0:
+        issues.append("freshness requirement must be a nonnegative number of minutes")
     elif target > plan.get("freshness_requirement_minutes", 0):
         issues.append("freshness target exceeds the requirement")
     if not sync.get("handles_deletes"):

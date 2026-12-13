@@ -57,5 +57,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn('lens review must record all six pillars', validate(self.plan))
 
 
+    def test_infinite_threshold_is_blocked(self):
+        self.plan["proof_of_concept"]["threshold"] = float("inf")
+        self.assertIn("proof of concept needs a baseline, a threshold, and at least 30 fixed examples", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

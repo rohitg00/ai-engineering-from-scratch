@@ -63,5 +63,11 @@ class LessonTests(unittest.TestCase):
         self.plan["selected_ef_search"] = 64
         self.assertIn("measure at least three settings", validate(self.plan))
 
+    def test_missing_ef_search_and_text_target_are_blocked(self):
+        del self.plan["sweep"][1]["ef_search"]
+        self.assertTrue(any("positive integer ef_search" in i for i in validate(self.plan)))
+        self.plan["recall_target"] = "0.95"
+        self.assertIn("set a recall target from 0 to 1 and a nonnegative latency budget", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

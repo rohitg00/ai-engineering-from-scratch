@@ -49,7 +49,7 @@ def validate(plan):
         if not positive(rule.get("wait_timeout_seconds")):
             issues.append(f"approval for {tool} needs an expiry")
         threshold = rule.get("threshold")
-        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or threshold < 0:
+        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold < float("inf"):
             issues.append(f"approval for {tool} needs a nonnegative threshold")
     for tool in plan.get("write_tools", []):
         if tool not in plan.get("idempotent_tools", []):

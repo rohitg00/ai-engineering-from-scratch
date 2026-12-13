@@ -62,5 +62,9 @@ class LessonTests(unittest.TestCase):
         del self.plan["workloads"][1]["caller_timeout_seconds"]
         self.assertIn("workload classify is missing timing fields", validate(self.plan))
 
+    def test_null_expected_seconds_is_blocked(self):
+        self.plan["workloads"][0]["expected_seconds"] = None
+        self.assertIn("workload chat is missing timing fields", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

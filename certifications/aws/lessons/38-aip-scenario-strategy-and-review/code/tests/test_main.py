@@ -73,5 +73,13 @@ class LessonTests(unittest.TestCase):
         self.plan["planned_hours"][domain] = 2.09
         self.assertFalse(any(i.startswith(domain) for i in validate(self.plan)))
 
+    def test_infinite_or_negative_hours_are_blocked(self):
+        message = "review_hours and planned_hours must be finite nonnegative numbers"
+        self.plan["planned_hours"]["ai-safety-security-governance"] = float("inf")
+        self.assertEqual(validate(self.plan), [message])
+        self.plan["planned_hours"] = {}
+        self.plan["review_hours"] = -10
+        self.assertEqual(validate(self.plan), [message])
+
 if __name__ == "__main__":
     unittest.main()

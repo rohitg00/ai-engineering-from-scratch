@@ -67,5 +67,12 @@ class LessonTests(unittest.TestCase):
         self.plan["candidate"]["scores"]["correctness"] = 0.85
         self.assertEqual(validate(self.plan), [])
 
+    def test_text_count_and_infinite_agreement_are_blocked(self):
+        self.plan["dataset"]["counts"]["safety"] = "30"
+        self.plan["judge"]["human_agreement"] = float("inf")
+        issues = validate(self.plan)
+        self.assertIn("dataset needs at least 10 safety cases", issues)
+        self.assertIn("calibrate the judge to at least 0.8 agreement with human labels", issues)
+
 if __name__ == "__main__":
     unittest.main()

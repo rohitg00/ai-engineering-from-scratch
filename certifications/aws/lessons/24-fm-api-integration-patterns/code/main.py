@@ -23,7 +23,8 @@ def recommend(workload):
 
 def complete(workload):
     needed = {"person": ("expected_seconds",), "service": ("expected_seconds", "caller_timeout_seconds")}.get(workload.get("waiting"), ())
-    return all(not isinstance(workload.get(k), bool) and isinstance(workload.get(k), (int, float)) for k in needed)
+    values = [workload.get(k) for k in needed] + [workload.get("items", 0)]
+    return all(not isinstance(v, bool) and isinstance(v, (int, float)) for v in values)
 
 
 def validate(plan):
@@ -43,7 +44,10 @@ def validate(plan):
     bad = set(retry.get("retry_on", [])) - RETRYABLE
     if bad:
         issues.append(f"do not retry {sorted(bad)}")
-    if plan.get("client_timeout_seconds", 0) < max((w.get("expected_seconds", 0) for w in plan.get("workloads", []) if w.get("pattern") != "batch"), default=0):
+    durations = [w.get("expected_seconds", 0) for w in plan.get("workloads", []) if w.get("pattern") != "batch"]
+    durations = [d for d in durations if not isinstance(d, bool) and isinstance(d, (int, float))]
+    client = plan.get("client_timeout_seconds", 0)
+    if isinstance(client, bool) or not isinstance(client, (int, float)) or client < max(durations, default=0):
         issues.append("client timeout is shorter than the longest expected generation")
     if not plan.get("per_tenant_quota"):
         issues.append("set per-tenant quotas at the API front door")

@@ -85,5 +85,12 @@ class LessonTests(unittest.TestCase):
         self.plan["prompt_layout"].insert(0, self.plan["prompt_layout"][0])
         self.assertIn("list each prompt part once in the layout", validate(self.plan))
 
+    def test_nan_cap_and_negative_traffic_are_blocked(self):
+        self.plan["context"]["max_output_tokens"] = float("nan")
+        self.assertIn("cap output tokens", validate(self.plan))
+        self.plan["context"]["max_output_tokens"] = 500
+        self.plan["requests_per_month"] = -300000
+        self.assertIn("requests_per_month must be a nonnegative number", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

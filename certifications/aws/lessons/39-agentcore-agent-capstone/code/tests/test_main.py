@@ -83,5 +83,9 @@ class LessonTests(unittest.TestCase):
         self.assertIn("record cost_per_turn_usd and cost_budget_usd", issues)
         self.assertIn("record p95_ms and latency_budget_ms", issues)
 
+    def test_huge_integer_cost_is_reported(self):
+        self.plan["operations"]["cost_per_turn_usd"] = 10 ** 400
+        self.assertIn("cost per turn exceeds budget", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

@@ -58,5 +58,12 @@ class LessonTests(unittest.TestCase):
         self.plan["stores"].append({"name": "log-index", "classification": "confidential", "derived_from": "invocation-logs", "kms_key": "customer-managed", "readers": ["audit-role"], "retention_days": 90, "region": self.plan["stores"][0]["region"]})
         self.assertIn("log-index needs PII handling", validate(self.plan))
 
+    def test_pii_survives_two_derivations(self):
+        region = self.plan["stores"][0]["region"]
+        base = {"classification": "confidential", "kms_key": "customer-managed", "readers": ["audit-role"], "retention_days": 90, "region": region}
+        self.plan["stores"].append(dict(base, name="log-index", derived_from="invocation-logs", pii_handling="restricted"))
+        self.plan["stores"].append(dict(base, name="eval-copy", derived_from="log-index"))
+        self.assertIn("eval-copy needs PII handling", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

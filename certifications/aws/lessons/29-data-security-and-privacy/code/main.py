@@ -18,8 +18,13 @@ def validate(plan):
     regions = set(plan.get("approved_regions", []))
     sources = {s.get("name"): s for s in plan.get("stores", [])}
 
-    def has_pii(store):
-        return bool(store.get("may_contain_pii")) or store.get("classification") == "pii"
+    def has_pii(store, seen=()):
+        if store.get("may_contain_pii") or store.get("classification") == "pii":
+            return True
+        parent = sources.get(store.get("derived_from"))
+        if parent is None or parent.get("name") in seen or parent.get("pii_handling") == "redact-before-store":
+            return False
+        return has_pii(parent, seen + (store.get("name"),))
 
     for store in plan.get("stores", []):
         name = store.get("name")
@@ -29,7 +34,7 @@ def validate(plan):
             issues.append(f"{name} needs a customer managed KMS key")
         if sensitive and (len(store.get("readers", [])) > 3 or "*" in store.get("readers", [])):
             issues.append(f"{name} readers must be narrow")
-        if (has_pii(store) or (parent and has_pii(parent) and parent.get("pii_handling") != "redact-before-store")) and store.get("pii_handling") not in {"redact-before-store", "guardrail-mask", "restricted"}:
+        if has_pii(store) and store.get("pii_handling") not in {"redact-before-store", "guardrail-mask", "restricted"}:
             issues.append(f"{name} needs PII handling")
         days = store.get("retention_days")
         if isinstance(days, bool) or not isinstance(days, int) or days < 1:

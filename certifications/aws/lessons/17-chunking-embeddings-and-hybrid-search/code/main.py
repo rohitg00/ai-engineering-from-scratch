@@ -54,14 +54,17 @@ def usable(plan):
     cfg = plan.get("chunking", {})
     size, overlap = cfg.get("max_tokens"), cfg.get("overlap_tokens")
     ints = all(isinstance(v, int) and not isinstance(v, bool) for v in (size, overlap))
-    return ints and 0 <= overlap < size and isinstance(plan.get("hybrid"), dict)
+    hybrid = plan.get("hybrid")
+    weight = hybrid.get("keyword_weight") if isinstance(hybrid, dict) else None
+    numeric = not isinstance(weight, bool) and isinstance(weight, (int, float)) and 0 <= weight <= 1
+    return ints and 0 <= overlap < size and numeric
 
 
 def validate(plan):
     issues = []
     cfg = plan.get("chunking", {})
     if not usable(plan):
-        issues.append("set integer chunk size and overlap below it, and a hybrid section, before retrieval")
+        issues.append("set integer chunk size and overlap below it, and a hybrid keyword_weight from 0 to 1, before retrieval")
         return issues
     if not 0.05 <= cfg.get("overlap_tokens", 0) / max(cfg.get("max_tokens", 1), 1) <= 0.2:
         issues.append("overlap should be 5-20% of the chunk size")

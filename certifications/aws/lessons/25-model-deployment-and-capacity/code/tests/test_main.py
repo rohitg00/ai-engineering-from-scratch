@@ -61,5 +61,10 @@ class LessonTests(unittest.TestCase):
         del self.plan["workloads"][0]["interactive"]
         self.assertIn(f"workload {name} needs a true or false interactive flag", validate(self.plan))
 
+    def test_text_busy_hours_are_blocked(self):
+        name = self.plan["workloads"][0]["id"]
+        self.plan["workloads"][0]["busy_hours_per_day"] = "16"
+        self.assertIn(f"workload {name} needs numeric turnaround_hours and busy_hours_per_day", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

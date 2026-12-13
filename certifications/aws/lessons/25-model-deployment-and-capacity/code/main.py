@@ -12,7 +12,12 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "capacity-plan.json"
 
 def number(value):
-    return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
+
+
+def ready(workload):
+    fields = ("turnaround_hours", "busy_hours_per_day")
+    return isinstance(workload.get("interactive"), bool) and all(number(workload[k]) for k in fields if k in workload)
 
 
 def recommend(workload):
@@ -32,6 +37,9 @@ def validate(plan):
         if not isinstance(workload.get("interactive"), bool):
             issues.append(f"workload {name} needs a true or false interactive flag")
             continue
+        if not ready(workload):
+            issues.append(f"workload {name} needs numeric turnaround_hours and busy_hours_per_day")
+            continue
         expected = recommend(workload)
         if workload.get("option") != expected:
             issues.append(f"workload {name} should use {expected}")
@@ -50,7 +58,7 @@ def validate(plan):
 
 def report(plan):
     for workload in plan.get("workloads", []):
-        print(f"{str(workload.get('id')):<14} plan {str(workload.get('option')):<12} recommended {recommend(workload) if isinstance(workload.get('interactive'), bool) else 'unknown'}")
+        print(f"{str(workload.get('id')):<14} plan {str(workload.get('option')):<12} recommended {recommend(workload) if ready(workload) else 'unknown'}")
 
 
 def main(argv=None):

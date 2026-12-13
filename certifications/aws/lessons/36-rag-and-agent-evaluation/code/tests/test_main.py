@@ -67,5 +67,9 @@ class LessonTests(unittest.TestCase):
         self.plan["scenarios"][0]["scores"]["goal_success"] = float("nan")
         self.assertIn("scenario t1 scores must be finite numbers", validate(self.plan))
 
+    def test_text_threshold_is_blocked(self):
+        self.plan["threshold"] = "0.8"
+        self.assertEqual(validate(self.plan), ["threshold must be a number from 0 to 1"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,8 +33,7 @@ def validate(plan):
     tiers = plan.get("tiers")
     if not isinstance(tiers, dict) or not tiers:
         issues.append("define at least one routing tier")
-        return issues
-    for tier in tiers:
+    for tier in (tiers if isinstance(tiers, dict) else {}):
         if route(plan, tier) is None:
             issues.append(f"tier {tier} has no qualified model")
     alarm = plan.get("rollout", {}).get("rollback_alarm")

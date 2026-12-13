@@ -60,5 +60,9 @@ class LessonTests(unittest.TestCase):
         self.assertTrue(any("nonnegative size_gib" in i for i in issues))
         self.assertIn("freshness target must be a nonnegative number of minutes", issues)
 
+    def test_null_freshness_requirement_is_blocked(self):
+        self.plan["freshness_requirement_minutes"] = None
+        self.assertIn("freshness requirement must be a nonnegative number of minutes", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

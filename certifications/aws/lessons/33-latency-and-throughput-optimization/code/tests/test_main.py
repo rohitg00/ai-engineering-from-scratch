@@ -66,5 +66,9 @@ class LessonTests(unittest.TestCase):
         self.plan["first_token_stage"] = "rewrite"
         self.assertEqual(validate(self.plan), ["first_token_stage must name a generate stage"])
 
+    def test_zero_generation_speed_is_blocked(self):
+        self.plan["model"]["output_tokens_per_second"] = 0
+        self.assertEqual(validate(self.plan), ["model timings must be finite numbers with a positive output_tokens_per_second"])
+
 if __name__ == "__main__":
     unittest.main()
