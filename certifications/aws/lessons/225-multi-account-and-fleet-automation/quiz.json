@@ -1,6 +1,7 @@
 {
   "lesson": "225-multi-account-and-fleet-automation",
   "title": "Multi-Account and Fleet Automation",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -20,10 +21,10 @@
       "options": [
         "Create role identity permissions",
         "Replace permission set assignments",
-        "Bound maximum available permissions",
-        "Deploy a rotation Lambda function"
+        "Deploy a rotation Lambda function",
+        "Bound maximum available permissions"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "SCPs set a ceiling in member accounts, rather than granting new permissions."
     },
     {
@@ -32,10 +33,10 @@
       "options": [
         "Config rules only",
         "Metric filters",
-        "Nested stacks only",
-        "StackSets"
+        "StackSets",
+        "Nested stacks only"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "StackSets independently target AWS accounts and Regions for a common template."
     },
     {
@@ -55,11 +56,11 @@
       "question": "Why cap concurrency in a fleet update?",
       "options": [
         "Remove all audit evidence",
-        "Limit simultaneous changes",
         "Combine the OUs automatically",
+        "Limit simultaneous changes",
         "Increase permissions gradually"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "A concurrency limit constrains how many targets can change simultaneously."
     },
     {
@@ -67,11 +68,11 @@
       "question": "The pilot selected three nodes and has no errors, but only two results. What is safest?",
       "options": [
         "Declare the third node successful",
-        "Start the entire fleet update",
         "Wait for the remaining evidence",
+        "Start the entire fleet update",
         "Raise the allowed pilot error count"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Missing evidence means the pilot has not demonstrated that all targeted nodes succeeded."
     }
   ]

@@ -1,17 +1,18 @@
 {
   "lesson": "223-progressive-deployments",
   "title": "Progressive Deployments and Rollback",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What does a canary rollout do first?",
       "options": [
         "Rewrite the schema after the last step",
-        "Expose a small fraction to the candidate",
         "Replace all traffic in the first step",
+        "Expose a small fraction to the candidate",
         "Run the old release in only one zone"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "A canary samples candidate behavior with limited exposure before further promotion."
     },
     {
@@ -19,11 +20,11 @@
       "question": "What is a common blue/green cost tradeoff?",
       "options": [
         "Giving up traffic routing control",
-        "Keeping only one revision available",
         "Temporarily operating two environments",
+        "Keeping only one revision available",
         "Removing the candidate deployment group"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Keeping both environments live for testing and reversal usually costs temporary overlap capacity."
     },
     {
@@ -42,24 +43,24 @@
       "stage": "check",
       "question": "Why can fleet-wide errors miss a bad candidate?",
       "options": [
-        "Healthy old traffic dilutes the signal",
         "High volumes disable error rate metrics",
+        "Healthy old traffic dilutes the signal",
         "All retries necessarily go to standby",
         "Aliases prevent old traffic from counting"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "A small failing exposure can make little difference to an aggregate dominated by old traffic."
     },
     {
       "stage": "post",
       "question": "Why retain old columns during an expand-and-contract rollout?",
       "options": [
-        "They let the load balancer decrypt logs",
         "The prior revision may still need them",
+        "They let the load balancer decrypt logs",
         "They guarantee the image tag stays fixed",
         "They enforce candidate error thresholds"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Preserving old interfaces allows both revisions to read shared state until rollback is retired."
     },
     {

@@ -1,10 +1,11 @@
 {
   "id": "aws-dop-c02-diagnostic",
-  "version": 1,
+  "version": 2,
   "track": "aws-dop-c02",
   "kind": "diagnostic",
   "title": "DevOps Engineer Professional Diagnostic",
   "timeLimitMinutes": 45,
+  "answerOrder": "shuffled",
   "questions": [
     {
       "id": "dop-c02-diagnostic-001",
@@ -13,13 +14,13 @@
       "type": "single",
       "prompt": "A packaging team needs separate build compute and a service to coordinate promotion. Which pairing fits?",
       "options": [
-        "CodeBuild executes; CodePipeline orchestrates",
         "CodeDeploy executes; Config orchestrates",
+        "CodeBuild executes; CodePipeline orchestrates",
         "CodePipeline executes; CodeBuild orchestrates",
         "CloudTrail executes; CodeDeploy orchestrates"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "CodeBuild provides the build environment and runs build commands. CodePipeline coordinates actions and stages; neither CloudTrail nor Config runs the build.",
       "references": [
@@ -59,11 +60,11 @@
       "options": [
         "The build executor hostname",
         "The repository display name",
-        "The verified content digest",
-        "The image tag without its digest"
+        "The image tag without its digest",
+        "The verified content digest"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A digest directly identifies image content. A mutable tag or repository name can refer to multiple releases, and the build hostname says nothing about content.",
       "references": [
@@ -79,11 +80,11 @@
       "options": [
         "An unqualified function ARN",
         "An ECR lifecycle rule",
-        "A CloudFormation output",
-        "A weighted function alias"
+        "A weighted function alias",
+        "A CloudFormation output"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A weighted alias can distribute invocation traffic across published versions. Unqualified invocations do not select that alias, and lifecycle rules and outputs do not route traffic.",
       "references": [
@@ -97,13 +98,13 @@
       "type": "single",
       "prompt": "A proposed stack update may replace a shared database. What should the approver inspect before executing?",
       "options": [
-        "The change set and replacement policy",
         "The CloudTrail trail retention settings",
         "The deployed stack's output names",
+        "The change set and replacement policy",
         "The application alarm evaluation periods"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "The change set previews replacements, and UpdateReplacePolicy controls the old resource on replacement. None of the other settings previews or preserves a replacement.",
       "references": [
@@ -117,13 +118,13 @@
       "type": "single",
       "prompt": "New project accounts need a governed landing zone and standardized provisioning. Which AWS capability fits?",
       "options": [
-        "CloudFormation nested stacks",
         "Control Tower Account Factory",
+        "CloudFormation nested stacks",
         "Systems Manager Patch Manager",
         "CloudWatch cross-account observability"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Account Factory provisions accounts under a Control Tower landing zone. Nested stacks manage resources, Patch Manager patches nodes, and CloudWatch shares observability data.",
       "references": [
@@ -139,12 +140,12 @@
       "prompt": "One patch attempt in a pilot group failed and its root cause is unknown. What should the automation do if permitted pilot errors are zero?",
       "options": [
         "Count unreported nodes as healthy",
-        "Replace the tags on failed nodes",
         "Stop scheduling the next wave",
+        "Replace the tags on failed nodes",
         "Send the next wave to all nodes"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A single failure exhausts a zero-error rollout budget. Hold expansion and review outcomes; relabeling nodes or excluding missing evidence does not prove safety.",
       "references": [
@@ -158,13 +159,13 @@
       "type": "single",
       "prompt": "A two-zone fleet can process 40 requests per second per zone. Peak demand is 70 requests per second. What does the loss of one zone expose?",
       "options": [
+        "A surviving capacity shortfall of 30 per second",
         "No capacity risk if the health check succeeds",
         "A surviving capacity surplus of 10 per second",
-        "No capacity risk while both zones are registered",
-        "A surviving capacity shortfall of 30 per second"
+        "No capacity risk while both zones are registered"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Only 40 requests per second remain after the failure, leaving a 30 request-per-second gap. Health check success and registration do not add serving capacity.",
       "references": [
@@ -178,13 +179,13 @@
       "type": "single",
       "prompt": "Daily demand reliably jumps at noon but nodes initialize slowly. What should the team try before relying on reactive scaling?",
       "options": [
-        "Schedule capacity before the recurring spike",
         "Shorten the load balancer DNS record name",
+        "Schedule capacity before the recurring spike",
         "Raise the deployment rollback error limit",
         "Lengthen log retention before the spike"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A scheduled adjustment can start capacity early enough for the known spike. Changing rollback, retention or naming does not make nodes ready sooner.",
       "references": [
@@ -198,13 +199,13 @@
       "type": "single",
       "prompt": "A drill restores service after 18 minutes from data that was 7 minutes old. The targets are 20 minutes RTO and 5 minutes RPO. What passed?",
       "options": [
-        "RPO only",
         "RTO only",
+        "RPO only",
         "Neither target",
         "Both targets"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "RTO compares interruption duration with 20 minutes; RPO compares lost-data time with 5 minutes. The restore is fast enough but the recovery point is stale.",
       "references": [
@@ -222,11 +223,11 @@
       "options": [
         "CloudWatch composite alarm rules",
         "CloudTrail management event history",
-        "CloudWatch Logs subscription filters",
-        "CloudWatch metric math expressions"
+        "CloudWatch metric math expressions",
+        "CloudWatch Logs subscription filters"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Subscriptions forward matching new log events to supported destinations. Metric math and alarms process signals, and CloudTrail event history is a separate AWS API activity source.",
       "references": [
@@ -260,13 +261,13 @@
       "type": "single",
       "prompt": "A telemetry stream publishes one heartbeat per minute and any two missed intervals should raise an alert. How should the alarm treat missing datapoints?",
       "options": [
-        "Breaching for this heartbeat signal",
         "Replaced silently by last week's mean",
         "Ignored for the full alarm lifetime",
-        "Always healthy for every metric"
+        "Always healthy for every metric",
+        "Breaching for this heartbeat signal"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Missing samples are the symptom for this heartbeat, so treating them as breaches can drive the alert. That policy is not automatically appropriate for sparse metrics.",
       "references": [
@@ -281,12 +282,12 @@
       "prompt": "A matched infrastructure event needs an operator email without adding custom email code. What target fits?",
       "options": [
         "A CloudWatch dashboard with no alarm",
-        "An SNS topic with a subscription",
         "A spare SQS queue without a consumer",
+        "An SNS topic with a subscription",
         "A Config recorder with no rule"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "An SNS topic can deliver a notification to a subscribed operator. A queue can buffer work, but without a consumer it does not email anyone.",
       "references": [
@@ -322,11 +323,11 @@
       "options": [
         "Only the candidate image build platform",
         "Only the syntax of the source commit",
-        "The change-set names of unrelated stacks",
-        "A shared dependency used by both cohorts"
+        "A shared dependency used by both cohorts",
+        "The change-set names of unrelated stacks"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Failure across both cohorts weakens a candidate-only explanation. Check shared dependencies and impact boundaries rather than declaring the last deployment the cause from timing alone.",
       "references": [
@@ -340,13 +341,13 @@
       "type": "single",
       "prompt": "A team wants to cap what its role can be granted without granting it new permissions. What fits at the role level?",
       "options": [
-        "An IAM permissions boundary",
         "A Secrets Manager rotation schedule",
         "A pipeline manual approval",
-        "An IAM role session name"
+        "An IAM role session name",
+        "An IAM permissions boundary"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A permissions boundary sets a maximum for identity-based permissions on a role. It does not supply permissions by itself; the other features are not policy ceilings.",
       "references": [
@@ -381,13 +382,13 @@
       "type": "single",
       "prompt": "An auditor asks which principal modified a resource yesterday. Which evidence should the team check first?",
       "options": [
+        "A matching CloudTrail API event",
         "The latest vulnerability severity total",
         "The deployment artifact retention date",
-        "A matching CloudTrail API event",
         "The resource's current alarm state"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "CloudTrail API events can identify actor, action and time when captured. Alarm state and findings totals describe other signals; artifact retention is unrelated.",
       "references": [
@@ -401,13 +402,13 @@
       "type": "single",
       "prompt": "A capstone reviewer confirms the release has a tested restore and healthy canary but the security review was never recorded. What is the disposition?",
       "options": [
+        "Hold promotion for missing evidence",
         "Advance because the restore succeeded",
         "Contain and escalate as a known breach",
-        "Advance because the cohort looks healthy",
-        "Hold promotion for missing evidence"
+        "Advance because the cohort looks healthy"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Security review is independent of recovery and rollout measurements. Missing evidence is a reason to hold rather than a confirmed breach or a successful release.",
       "references": [

@@ -1,6 +1,7 @@
 {
   "lesson": "222-test-gates-and-artifacts",
   "title": "Test Gates and Immutable Artifacts",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -31,23 +32,23 @@
       "question": "What does a stored passing evaluation establish?",
       "options": [
         "Every future request will be correct",
-        "The tested fixture met its threshold",
         "No later model revision can regress",
+        "The tested fixture met its threshold",
         "All environments passed load testing"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "An evaluation establishes evidence for the measured fixture and conditions, not unlimited behavior."
     },
     {
       "stage": "check",
       "question": "What separates a test record from a release gate?",
       "options": [
+        "The pipeline blocks on failed results",
         "The archive keeps reports for 30 days",
         "The build logs list each test suite",
-        "The pipeline blocks on failed results",
         "The report header includes the release date"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A gate enforces an outcome; storing the result alone does not alter promotion behavior."
     },
     {
@@ -55,23 +56,23 @@
       "question": "A rollback digest must be available for 30 days, but lifecycle expiry is 14 days. What should change?",
       "options": [
         "Rebuild any missing image on rollback",
+        "Preserve rollback images for 30 days",
         "Store the newest tag for another week",
-        "Reduce reporting retention to 14 days",
-        "Preserve rollback images for 30 days"
+        "Reduce reporting retention to 14 days"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Retention must cover rollback artifacts for the agreed window, not merely their labels."
     },
     {
       "stage": "post",
       "question": "A passing report names a different digest. What should the gate decide?",
       "options": [
-        "Block: evidence is for another artifact",
         "Wait: one extra report retention day",
         "Advance: any passing test is sufficient",
-        "Advance: tags can be compared later"
+        "Advance: tags can be compared later",
+        "Block: evidence is for another artifact"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "The candidate cannot inherit validation evidence from content it does not match."
     }
   ]

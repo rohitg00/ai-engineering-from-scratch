@@ -546,6 +546,25 @@ test('AWS shared-core lessons keep their own order without an explicit track', (
   assert.deepEqual(neighbors(devops.id), devops.lessons.slice(devopsIndex - 1, devopsIndex + 2).map(ref => ref.path));
 });
 
+test('AWS DevOps answer positions do not repeat a fixed cycle', () => {
+  const root = path.resolve(__dirname, '..');
+  const track = parseCertifications().tracks.find(entry => entry.id === 'aws-dop-c02');
+  const banks = [
+    ...track.assessments.map(entry => entry.path),
+    ...track.lessons.filter(entry => /\/2[23]\d-/.test(entry.path)).map(entry => entry.path + '/quiz.json'),
+  ];
+  assert.equal(banks.length, 16);
+  for (const bank of banks) {
+    const { questions } = JSON.parse(fs.readFileSync(path.join(root, bank), 'utf8'));
+    for (const size of [1, 2]) {
+      const keys = questions.map(question => [question.correct].flat()).filter(key => key.length === size).map(String);
+      if (!keys.length) continue;
+      const period = size === 1 ? 4 : 6;
+      assert.ok(keys.slice(period).some((key, i) => key !== keys[i]), `${bank} repeats its first ${period} answer positions`);
+    }
+  }
+});
+
 test('build-time SEO manifests cover every readable lesson and expose canonical no-JavaScript discovery links', () => {
   const root = path.resolve(__dirname, '..');
   const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));

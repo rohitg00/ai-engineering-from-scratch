@@ -1,10 +1,11 @@
 {
   "id": "aws-dop-c02-mock-01",
-  "version": 1,
+  "version": 2,
   "track": "aws-dop-c02",
   "kind": "mock",
   "title": "DevOps Engineer Professional Full Mock",
   "timeLimitMinutes": 180,
+  "answerOrder": "shuffled",
   "questions": [
     {
       "id": "dop-c02-mock-01-007",
@@ -14,12 +15,12 @@
       "prompt": "An image passes all tests, but the test job publishes results sometimes and times out other times. What should the release policy do on timeout?",
       "options": [
         "Continue if the candidate was built recently",
+        "Require a complete report before promotion",
         "Use the latest green result for any digest",
-        "Cast the missing result to a passing status",
-        "Require a complete report before promotion"
+        "Cast the missing result to a passing status"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Missing evidence is not a pass, and the archived result must apply to the same candidate. Build recency does not show tests completed for this release.",
       "references": [
@@ -34,13 +35,13 @@
       "prompt": "A team adds a deployment action in another account. Which TWO checks validate the role path?",
       "options": [
         "Confirm tool-side access can assume the role",
+        "Confirm target trust names the tool-side principal",
         "Confirm stage names match in both accounts",
-        "Confirm the source branch can be renamed",
-        "Confirm target trust names the tool-side principal"
+        "Confirm the source branch can be renamed"
       ],
       "correct": [
         0,
-        3
+        1
       ],
       "explanation": "Both sides of role assumption matter: identity permission and the target role's trust policy. Names of stages and branches are not STS authorizations.",
       "references": [
@@ -58,14 +59,14 @@
       "type": "multiple",
       "prompt": "A release team standardizes telemetry across accounts. Which TWO choices support correlation without leaking sensitive content?",
       "options": [
-        "Use full customer prompts as metric dimensions",
         "Record a synthetic request ID in structured logs",
-        "Standardize revision and service fields across teams",
-        "Log decrypted API tokens only during failures"
+        "Use full customer prompts as metric dimensions",
+        "Log decrypted API tokens only during failures",
+        "Standardize revision and service fields across teams"
       ],
       "correct": [
-        1,
-        2
+        0,
+        3
       ],
       "explanation": "Correlation IDs and stable fields support querying across services without recording private payloads. Logging tokens or using raw prompts as dimensions risks exposure and cardinality.",
       "references": [
@@ -100,12 +101,12 @@
       "prompt": "Workforce access must be managed across member accounts without a static IAM user in each one. What fits?",
       "options": [
         "A single common production code signing role",
-        "IAM Identity Center permission sets",
         "A separate permanent access key per account",
-        "A shared database password for administrators"
+        "A shared database password for administrators",
+        "IAM Identity Center permission sets"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "IAM Identity Center assigns workforce access to accounts via permission sets. Shared static access and application credentials weaken accountability and do not supply federated workforce management.",
       "references": [
@@ -142,11 +143,11 @@
       "options": [
         "An SNS topic with only an email subscription",
         "An alarm that keeps no event copies",
-        "A log query displayed on a dashboard",
-        "An SQS queue before the worker"
+        "An SQS queue before the worker",
+        "A log query displayed on a dashboard"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "SQS buffers messages for a consumer. Email subscriptions notify operators, and querying or alarming over signals does not provide a consumer work queue.",
       "references": [
@@ -182,12 +183,12 @@
       "prompt": "A new operator may launch roles only up to a limited set of identity permissions. Which control bounds that grant while leaving each role with its own policy?",
       "options": [
         "Rename the production OU after each deployment",
-        "Apply required IAM permissions boundaries to new roles",
         "Put the maximum policy in the operator notes",
+        "Apply required IAM permissions boundaries to new roles",
         "Use one identical session name for every new role"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A permissions boundary defines a maximum for identity-based grants; each role still needs its own policy. Names and notes do not constrain effective permissions.",
       "references": [
@@ -203,12 +204,12 @@
       "prompt": "A roll-forward automation changes traffic weights at fixed intervals, even when the live canary is in alarm. What should be wired before the next run?",
       "options": [
         "A log export scheduled after promotion",
-        "An automatic threshold increase after each step",
         "An alarm decision that stops further shifting",
+        "An automatic threshold increase after each step",
         "A build retry when the old version is healthy"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The rollout controller needs an evaluated health decision before exposing more traffic. Time intervals and offline report storage do not enforce a stop when evidence is bad.",
       "references": [
@@ -224,11 +225,11 @@
       "options": [
         "Grant the development group production access during builds",
         "Permit the source repository webhook to run stack updates directly",
-        "Reuse a human login role for all deployment stages",
-        "Use a scoped target deployment role trusted by the pipeline"
+        "Use a scoped target deployment role trusted by the pipeline",
+        "Reuse a human login role for all deployment stages"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A scoped target role limits the trusted principal and update actions. Extending human or webhook permissions bypasses that managed trust and widens the production boundary.",
       "references": [
@@ -246,13 +247,13 @@
       "type": "single",
       "prompt": "The secondary Region served new writes during an outage. What should happen before switching traffic back?",
       "options": [
-        "Reconcile data and verify the original Region",
         "Return traffic and later inspect replication status",
         "Delete writes created in the secondary Region",
-        "Restore the original Region from an older snapshot directly"
+        "Restore the original Region from an older snapshot directly",
+        "Reconcile data and verify the original Region"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Failback must protect newer writes and verify readiness. Moving clients before reconciliation or restoring older state may hide or lose writes made during the outage.",
       "references": [
@@ -269,12 +270,12 @@
       "prompt": "A nightly patch applies to hundreds of test hosts but must limit simultaneous changes. Which pair of settings directly controls rollout size and when errors halt expansion?",
       "options": [
         "Rule priority and log retention",
-        "Concurrency and error thresholds",
         "Event age and archive duration",
+        "Concurrency and error thresholds",
         "Stack timeout and creation policy"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Concurrency controls parallel work, and the error threshold limits expansion after failures. Timeouts, priority and event retention do not count concurrent fleet operations.",
       "references": [
@@ -328,13 +329,13 @@
       "type": "single",
       "prompt": "Release engineers see that an image tag now resolves to different bytes than the tested manifest. What prevents accidental promotion of that replacement?",
       "options": [
-        "Deploy the digest recorded by the gate",
         "Approve the original tag string again",
+        "Deploy the digest recorded by the gate",
         "Add another mutable tag to the image",
         "Compare only the two repository names"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A recorded digest pins the tested content regardless of tag changes. A second tag, approval of the old label and matching repository names do not verify bytes.",
       "references": [
@@ -348,14 +349,14 @@
       "type": "multiple",
       "prompt": "A baseline must cover enrolled project accounts, not the security OU. Which TWO controls define and verify that boundary?",
       "options": [
+        "Target all OUs and rely on a shared stack name",
         "Target only the intended OU in the StackSet",
         "Compare deployed stack instances with the approved inventory",
-        "Target all OUs and rely on a shared stack name",
         "Use each stack's display name as authorization"
       ],
       "correct": [
-        0,
-        1
+        1,
+        2
       ],
       "explanation": "Explicit targeting limits propagation and checking stack-instance inventory validates deployment. Display names are not boundaries, and all-OU targeting violates the stated scope.",
       "references": [
@@ -371,12 +372,12 @@
       "prompt": "An application team wants a package present on tagged managed instances continuously, not only on the day it first deploys. Which SSM capability fits?",
       "options": [
         "A single Automation execution",
-        "State Manager association",
         "One isolated Run Command",
-        "A CloudFormation stack output"
+        "A CloudFormation stack output",
+        "State Manager association"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A State Manager association is suited to periodically applying desired configuration. One-off commands and runbooks may do the initial work but do not create recurring enforcement on their own.",
       "references": [
@@ -390,13 +391,13 @@
       "type": "single",
       "prompt": "A model version changes without a container rebuild; the team needs reproducible incident evidence. What should it retain?",
       "options": [
+        "The image digest, model revision and inference settings",
         "The branch name, registry URL and stage display label",
         "The alert severity, team alias and billing region",
-        "The image digest, model revision and inference settings",
         "The EC2 hostname, task count and deployment window"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "The behavior depends on deployed content, model and runtime parameters. Naming, capacity and organizational metadata can supplement but cannot reproduce the release on their own.",
       "references": [
@@ -410,13 +411,13 @@
       "type": "single",
       "prompt": "A restore starts eight minutes after detection and finishes thirty minutes later. Traffic cutover and validation add fourteen minutes. Which number represents recovery time from detection?",
       "options": [
+        "52 minutes",
         "30 minutes",
         "44 minutes",
-        "38 minutes",
-        "52 minutes"
+        "38 minutes"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Recovery time from detection includes the wait, restore and cutover with validation: 8 + 30 + 14. Timing only data copying or skipping a phase understates interruption.",
       "references": [
@@ -432,13 +433,13 @@
       "type": "single",
       "prompt": "A workload uses a supported rotation integration but must not create its own data-encryption keys. Which design separates the duties?",
       "options": [
-        "Rotate credentials in Secrets Manager; authorize keys in KMS",
         "Pass keys and passwords through manual approval titles",
         "Rotate database passwords by changing a KMS alias",
+        "Rotate credentials in Secrets Manager; authorize keys in KMS",
         "Use an unencrypted artifact as the key authority"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Secrets Manager manages secret values and supported rotation; KMS governs cryptographic keys and use permissions. The services do not replace each other's control plane.",
       "references": [
@@ -453,12 +454,12 @@
       "prompt": "A candidate serves HTTP 200 but the deployed inference endpoint ignores a safety configuration. Which test best catches it immediately after deployment?",
       "options": [
         "A unit test mocking the service response as successful",
-        "A smoke test asserting a representative endpoint response",
         "A synthesis test checking the count of stack resources",
+        "A smoke test asserting a representative endpoint response",
         "A container checksum comparison across build workers"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A post-deployment smoke test verifies the deployed path and representative behavior. A synthesized resource count, a success mock and a checksum do not execute that path.",
       "references": [
@@ -473,12 +474,12 @@
       "prompt": "An IaC change will replace a stateful resource, but the old instance must remain available for recovery. Which setting controls that replacement disposition?",
       "options": [
         "Stack output export",
-        "DeletionPolicy alone",
         "UpdateReplacePolicy",
+        "DeletionPolicy alone",
         "Change set description"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "UpdateReplacePolicy controls the old physical resource when a resource is replaced during an update. DeletionPolicy by itself does not cover that update replacement case.",
       "references": [
@@ -492,13 +493,13 @@
       "type": "single",
       "prompt": "A CDK pull request changes a high-level construct and a reviewer fears that a managed resource will be replaced. What should the reviewer do?",
       "options": [
+        "Synthesize and inspect the generated change set",
         "Review only the construct's exposed method names",
         "Review only the environment's metric dashboard",
-        "Apply the stack, then inspect change history",
-        "Synthesize and inspect the generated change set"
+        "Apply the stack, then inspect change history"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "CDK synthesizes CloudFormation templates, and a change set can preview infrastructure impact. Source method names and metrics don't show replacement; applying first is too late.",
       "references": [
@@ -533,12 +534,12 @@
       "prompt": "A configured EventBridge target remains unreachable after its allowed retries, and the team needs the event for later inspection. What should it add?",
       "options": [
         "A dedicated CloudWatch log metric dimension",
-        "A supported target dead-letter queue",
         "A production deployment approval step",
+        "A supported target dead-letter queue",
         "A backup plan for the source repository"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A supported target DLQ stores certain undelivered events for inspection and deliberate replay. Dimensions, approvals and source backups do not capture failed target deliveries.",
       "references": [
@@ -553,12 +554,12 @@
       "prompt": "A service owner believes a quota change caused yesterday's outage because its timestamp lines up. What would most strengthen that hypothesis?",
       "options": [
         "Evidence the email about the change had been opened",
-        "Proof a different account used the same Region",
         "Evidence affected calls exhausted that quota during impact",
+        "Proof a different account used the same Region",
         "Proof the deployment name included yesterday's date"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Showing quota exhaustion in the affected call path links the change to observed failures. Time correlation and incidental metadata do not establish a mechanism.",
       "references": [
@@ -574,11 +575,11 @@
       "options": [
         "The alert route should be removed in production",
         "The old revision error rate applies to the candidate",
-        "The revision meets a zero-percent error budget",
-        "The revision error rate cannot yet be established"
+        "The revision error rate cannot yet be established",
+        "The revision meets a zero-percent error budget"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "With no observed requests there is no denominator for a measured error rate. Silence, previous-cohort data and alarm configuration cannot establish candidate health.",
       "references": [
@@ -592,14 +593,14 @@
       "type": "multiple",
       "prompt": "Production identifies long-lived deployment keys shared across teams. Which TWO steps improve the target state?",
       "options": [
-        "Record plaintext key values in audit events",
-        "Add the old keys to all target accounts",
         "Remove the superseded keys after cutover verification",
-        "Replace them with narrowly scoped assumed roles"
+        "Record plaintext key values in audit events",
+        "Replace them with narrowly scoped assumed roles",
+        "Add the old keys to all target accounts"
       ],
       "correct": [
-        2,
-        3
+        0,
+        2
       ],
       "explanation": "Short-lived sessions reduce standing access, and removing superseded keys eliminates the old path after migration. Copying or logging key material increases exposure.",
       "references": [
@@ -615,13 +616,13 @@
       "prompt": "Teams deploy API changes incrementally to a fleet that shares a database. Which TWO choices protect a rollback?",
       "options": [
         "Retain a validated prior revision and its configuration",
-        "Remove old columns before the first traffic step",
         "Keep old and new schemas compatible during rollout",
+        "Remove old columns before the first traffic step",
         "Reconstruct the old revision after a breach occurs"
       ],
       "correct": [
         0,
-        2
+        1
       ],
       "explanation": "Compatible shared state and a known-good revision retain a rollback path. Dropping old columns or relying on later reconstruction can make reversion fail.",
       "references": [
@@ -679,11 +680,11 @@
       "options": [
         "Use a shared developer session in every target",
         "Reuse one administrator credential in all stages",
-        "Use a separate scoped deployment role per target",
-        "Create an artifact bucket per target and omit roles"
+        "Create an artifact bucket per target and omit roles",
+        "Use a separate scoped deployment role per target"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Separate roles express different target permissions and trust. Bucket separation alone is not API authorization, and broad shared credentials erase the deployment trust boundary.",
       "references": [
@@ -701,13 +702,13 @@
       "type": "single",
       "prompt": "A pipeline in a tooling account starts a production deployment; the target action can read S3 but fails to decrypt the artifact. What should the team check first?",
       "options": [
+        "KMS key and principal permissions",
         "Deployment group traffic configuration",
         "The CodeBuild report group threshold",
-        "CloudWatch alarm missing-data policy",
-        "KMS key and principal permissions"
+        "CloudWatch alarm missing-data policy"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Cross-account SSE-KMS access needs key authorization and identity permission. Reading the object is insufficient, and deployment health settings apply after retrieving the artifact.",
       "references": [
@@ -726,12 +727,12 @@
       "prompt": "An auditor finds that a live property differs from a CloudFormation template. Which TWO steps belong in reconciliation?",
       "options": [
         "Accept every live difference as the new baseline",
-        "Choose approved code or restore declared state",
         "Delete stack history to clear its drift result",
+        "Choose approved code or restore declared state",
         "Inspect and confirm supported property drift"
       ],
       "correct": [
-        1,
+        2,
         3
       ],
       "explanation": "Confirm which supported configuration actually differs and reconcile through review. Blindly accepting differences or losing history cannot establish intended state or demonstrate correction.",
@@ -746,13 +747,13 @@
       "type": "single",
       "prompt": "The new revision contributes 9 errors for 100 requests. The old revision contributes 1 error for 900 requests. What is the new revision's rate?",
       "options": [
-        "9 percent",
         "10 percent",
+        "9 percent",
         "1 percent",
         "0.9 percent"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "The selected cohort's numerator and denominator give 9 divided by 100. Combining cohort counts describes the aggregate rather than the candidate's release-specific outcome.",
       "references": [
@@ -767,12 +768,12 @@
       "prompt": "A planned rollout should shift equal increments every ten minutes rather than one small batch followed by all remaining traffic. Which scheme fits?",
       "options": [
         "Pure shadow traffic mirroring",
-        "Linear traffic shifting",
         "Two-step canary shifting",
-        "All-at-once shifting"
+        "All-at-once shifting",
+        "Linear traffic shifting"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A linear rollout moves traffic in repeated equal increments. A two-step canary uses an initial sample then the remainder; mirroring is not a serving traffic shift.",
       "references": [
@@ -806,13 +807,13 @@
       "type": "multiple",
       "prompt": "An audit destination should remain protected if a deploy role is compromised or accidentally overused. Which TWO choices support that goal?",
       "options": [
-        "Use a narrow policy limiting who can change audit settings",
         "Let every app pipeline replace the audit destination",
+        "Use a narrow policy limiting who can change audit settings",
         "Grant the deploy role unrestricted audit deletion",
         "Keep audit storage administration separate from deployment"
       ],
       "correct": [
-        0,
+        1,
         3
       ],
       "explanation": "Separation of duties and scoped audit permissions limit who can tamper with evidence. Broad deletion and replacement authority bypass those protections.",
@@ -827,13 +828,13 @@
       "type": "single",
       "prompt": "New nodes need several minutes to warm caches and pass health checks. Which plan best avoids overestimating early capacity?",
       "options": [
+        "Measure warmup and verify ready nodes under peak load",
         "Count requested capacity from the scaling event as served",
         "Disable warmup and test only cached requests",
-        "Treat launched nodes as ready as soon as requested",
-        "Measure warmup and verify ready nodes under peak load"
+        "Treat launched nodes as ready as soon as requested"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Launch is not readiness, especially with cold caches. Measure warming and actual ready throughput instead of counting requested resources or testing only already warmed requests.",
       "references": [
@@ -867,13 +868,13 @@
       "type": "single",
       "prompt": "Which service assesses covered workloads for package vulnerabilities, rather than serving mainly as a central findings hub?",
       "options": [
-        "AWS CloudTrail",
         "Amazon Inspector",
+        "AWS CloudTrail",
         "AWS Security Hub",
         "AWS CloudFormation"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Inspector evaluates supported workloads for vulnerabilities. Security Hub can aggregate findings, CloudTrail covers recorded API calls, and CloudFormation manages declared infrastructure rather than packages.",
       "references": [
@@ -888,12 +889,12 @@
       "prompt": "A 2-of-3 alert has one breaching sample and two known healthy samples. Its newest sample caused the single breach. How should it behave for this window?",
       "options": [
         "Alarm because two known samples are healthy",
-        "Insufficient data because a breach is present",
         "No alarm because only one sample breaches",
+        "Insufficient data because a breach is present",
         "Alarm because the latest sample breaches"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The M-of-N rule requires two breaching datapoints out of three, and all three were observed. Recency of the single breach does not satisfy the threshold.",
       "references": [
@@ -907,13 +908,13 @@
       "type": "single",
       "prompt": "A load-balanced service removes every target when a global dependency has a transient timeout. What is a better first design review?",
       "options": [
+        "Distinguish target health from shared dependency failure",
         "Disable dependency monitoring for the entire service",
         "Mark every node unhealthy at a shorter timeout",
-        "Add a larger deregistration delay to all target groups",
-        "Distinguish target health from shared dependency failure"
+        "Add a larger deregistration delay to all target groups"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "When a shared dependency fails, ejecting all instances can compound the outage. Use appropriate target-level checks while monitoring shared dependency symptoms separately and retaining diagnosis.",
       "references": [
@@ -927,13 +928,13 @@
       "type": "single",
       "prompt": "A CI role's identity policy permits an action, but an applicable SCP explicitly denies it. What is the outcome?",
       "options": [
-        "The applicable SCP denial prevails",
         "The resource ARN renames the denied action",
         "The pipeline approval overrides both policies",
-        "The role's allow always takes priority"
+        "The role's allow always takes priority",
+        "The applicable SCP denial prevails"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "An applicable explicit deny prevents the action regardless of an identity allow. An approval can authorize workflow progress but cannot override the policy evaluation.",
       "references": [
@@ -969,12 +970,12 @@
       "prompt": "An operations tool should act on approved configuration findings from one test account only. Where should it reject other accounts before target invocation?",
       "options": [
         "In the DLQ's message visibility timeout",
-        "In the metrics dashboard's time range",
         "In the EventBridge rule's event pattern",
+        "In the metrics dashboard's time range",
         "In the log group's retention settings"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The rule filters by event attributes such as account and source before invoking targets. Retention, display range and queue visibility do not limit what the rule matches.",
       "references": [
@@ -989,12 +990,12 @@
       "prompt": "A fleet update needs to stop expanding after a failure. What else should the team assume about work in progress?",
       "options": [
         "All started work will always be cancelled instantly",
+        "Some already running operations may still finish",
         "Every target will roll back before the stop returns",
-        "Unreported operations can be counted as successful",
-        "Some already running operations may still finish"
+        "Unreported operations can be counted as successful"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Error thresholds can limit new launches, but stopping expansion need not cancel in-flight work or roll it back. Track results and partial changes explicitly.",
       "references": [
@@ -1008,13 +1009,13 @@
       "type": "single",
       "prompt": "An outage follows a release, but the old revision uses a schema no longer present. Which next action is safest?",
       "options": [
-        "Stop expanding exposure and contain the fault",
         "Unconditionally replay the deployment automation",
+        "Stop expanding exposure and contain the fault",
         "Drop the new schema without reviewing writes",
         "Return all traffic to the old revision immediately"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "An incompatible rollback could create another outage or lose data. Pause changes and choose a containment path that respects the surviving state before considering data recovery.",
       "references": [
@@ -1050,11 +1051,11 @@
       "options": [
         "Change the stack namespace to the backup name",
         "Increase CloudWatch metric retention in both Regions",
-        "Verify the restore identity has required key access",
-        "Move the source code to a public repository"
+        "Move the source code to a public repository",
+        "Verify the restore identity has required key access"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Discovery of an encrypted object does not permit decryption. Verify applicable key authorization and restore permissions before an emergency; unrelated metadata cannot repair a denial.",
       "references": [
@@ -1109,13 +1110,13 @@
       "prompt": "Maintenance automation could change resources beyond its approved tag scope. Which TWO defenses should be used?",
       "options": [
         "Skip scope validation for replayed events",
+        "Expand the role to simplify troubleshooting",
         "Constrain the role and target scope",
-        "Recheck resource eligibility just before writing",
-        "Expand the role to simplify troubleshooting"
+        "Recheck resource eligibility just before writing"
       ],
       "correct": [
-        1,
-        2
+        2,
+        3
       ],
       "explanation": "Runtime validation plus narrow permissions limits surprises when metadata changes. Expanding authority or exempting retries increases the risk of changes outside the approved fleet.",
       "references": [
@@ -1130,12 +1131,12 @@
       "prompt": "A stateless service needs instant traffic reversal and can afford temporarily duplicate capacity. Which pattern best fits?",
       "options": [
         "In-place with one common server environment",
-        "Blue/green with both environments retained",
         "Rolling with no previous revision retained",
-        "All-at-once replacement of the original fleet"
+        "All-at-once replacement of the original fleet",
+        "Blue/green with both environments retained"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Blue/green keeps the original healthy as traffic switches to the replacement. The alternatives overwrite or discard original serving capacity, making immediate reversal more difficult.",
       "references": [
@@ -1150,13 +1151,13 @@
       "prompt": "The requirement is continued service during a single-AZ loss, with no Region failover requirement. Which TWO conditions should a test demonstrate?",
       "options": [
         "Surviving serving capacity meets peak demand",
-        "Traffic routes only to healthy surviving targets",
         "All services use the same target health check",
-        "All instances are launched in the primary zone"
+        "All instances are launched in the primary zone",
+        "Traffic routes only to healthy surviving targets"
       ],
       "correct": [
         0,
-        1
+        3
       ],
       "explanation": "Redundant routing and enough working capacity together establish service through the failure. Single-zone placement or uniform check design alone cannot satisfy a lost-zone scenario.",
       "references": [
@@ -1170,13 +1171,13 @@
       "type": "multiple",
       "prompt": "After a release rollback returns a successful API response, which TWO observations verify the user impact has abated?",
       "options": [
+        "The previously failing synthetic request succeeds",
         "The rollout job has a new unique identifier",
         "The previous build has a shorter image tag",
-        "The previously failing synthetic request succeeds",
         "The affected cohort's user-error metric recovers"
       ],
       "correct": [
-        2,
+        0,
         3
       ],
       "explanation": "Restored user behavior and a recovered symptom metric verify mitigation. Deployment identifiers and artifact names show administrative details, not whether the system serves requests successfully.",
@@ -1212,13 +1213,13 @@
       "type": "single",
       "prompt": "A release rehearsal can fail over the database but traffic still routes to unavailable inference targets. What must the packet show before declaring the drill successful?",
       "options": [
+        "Serving traffic through the recovery path",
         "A second copy of the original image",
         "A new alert even without serving traffic",
-        "Serving traffic through the recovery path",
         "A successful database restore job alone"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A recovered storage layer does not demonstrate service restoration. Full recovery includes routing to functioning targets and proving that an application request succeeds through the designed path.",
       "references": [
@@ -1234,11 +1235,11 @@
       "options": [
         "A log subscription without an alarm target",
         "An anomaly band on the release artifact count",
-        "A CloudTrail trail with multi-Region delivery",
-        "A composite alarm over the child states"
+        "A composite alarm over the child states",
+        "A CloudTrail trail with multi-Region delivery"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A composite alarm evaluates rules over alarm states and can express the conjunction. Artifact anomaly bands, trail delivery and log forwarding do not combine those two alarm states.",
       "references": [
@@ -1252,13 +1253,13 @@
       "type": "single",
       "prompt": "A team wants to detect current configuration noncompliance and identify who made an API change. Which pairing fits?",
       "options": [
-        "AWS Config for state; CloudTrail for the actor",
         "CloudTrail for state; AWS Config for the actor",
         "Amazon Inspector for state; CloudWatch for the actor",
+        "AWS Config for state; CloudTrail for the actor",
         "Security Hub for state; ECR for the actor"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "AWS Config can evaluate supported resource state against rules. CloudTrail provides recorded AWS API activity and identity evidence; the other services have different purposes.",
       "references": [
@@ -1293,14 +1294,14 @@
       "type": "multiple",
       "prompt": "A compliance team stores backups in a second Region and asks for evidence it can use them. Which TWO results belong in the drill report?",
       "options": [
-        "The existence of a backup policy name alone",
         "An observed recovery point and elapsed recovery time",
-        "The count of labels on the production deployment",
-        "A verified application check after restore"
+        "A verified application check after restore",
+        "The existence of a backup policy name alone",
+        "The count of labels on the production deployment"
       ],
       "correct": [
-        1,
-        3
+        0,
+        1
       ],
       "explanation": "Recovery is proved by usable restored service and measured RTO/RPO evidence. The name of a policy and deployment metadata say little about restore correctness or timing.",
       "references": [
@@ -1316,14 +1317,14 @@
       "type": "multiple",
       "prompt": "Which TWO safeguards keep a production release packet useful without exposing credential material?",
       "options": [
-        "Record redacted evidence that controls ran",
         "Attach the full decrypted credential to the review",
-        "Copy private user payloads into a public test log",
-        "Use synthetic fixtures for shared examples"
+        "Record redacted evidence that controls ran",
+        "Use synthetic fixtures for shared examples",
+        "Copy private user payloads into a public test log"
       ],
       "correct": [
-        0,
-        3
+        1,
+        2
       ],
       "explanation": "Redacted evidence and synthetic inputs preserve review value without confidential material. Credential values and private payloads turn practice or audit data into an exposure risk.",
       "references": [
@@ -1339,11 +1340,11 @@
       "options": [
         "Retain credential-bearing logs for more days",
         "Encrypt the image registry a second time",
-        "Remove secret values from application logs",
-        "Make the secret value an artifact checksum"
+        "Make the secret value an artifact checksum",
+        "Remove secret values from application logs"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "At-rest encryption does not prevent exposure via a readable log. Remove the emit path and address any existing exposure; registry encryption and retention do not eliminate disclosure.",
       "references": [
@@ -1419,12 +1420,12 @@
       "prompt": "An administrator says an SCP Allow statement gave a new member role access. What explains a remaining denial if no identity policy grants the action?",
       "options": [
         "SCPs only affect the management account",
-        "The SCP cannot grant role permissions",
         "SCPs apply only after a resource alarm",
+        "The SCP cannot grant role permissions",
         "The OU name must match the role ARN"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "An SCP defines a maximum in member accounts, not a grant. An applicable authorization still needs to permit the action; naming and alarms are unrelated.",
       "references": [
@@ -1439,14 +1440,14 @@
       "type": "multiple",
       "prompt": "A team migrated an alert but pages are never acknowledged. Which two operational details should it add?",
       "options": [
-        "A linked runbook with the first validation step",
-        "An explicit alarm owner and routing destination",
         "A wider list of dimensions with no escalation path",
-        "A compressed log format with no alert recipient"
+        "A linked runbook with the first validation step",
+        "A compressed log format with no alert recipient",
+        "An explicit alarm owner and routing destination"
       ],
       "correct": [
-        0,
-        1
+        1,
+        3
       ],
       "explanation": "Routing and ownership tell the team who responds; a linked runbook makes the page actionable. More dimensions or changed log encoding do not repair the response process.",
       "references": [
@@ -1500,13 +1501,13 @@
       "type": "single",
       "prompt": "An investigator needs to confirm historical logs before enabling subscriptions. Which assumption is safe?",
       "options": [
-        "Subscriptions do not backfill earlier log events",
         "Linked observability exports the group's history",
         "Subscriptions replay every event in the group",
-        "Creating a subscription extends log retention"
+        "Creating a subscription extends log retention",
+        "Subscriptions do not backfill earlier log events"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Subscriptions forward new matching events, not events from before the subscription was attached. Retrieve historical logs through a separate supported path while they remain available.",
       "references": [
@@ -1521,12 +1522,12 @@
       "prompt": "A release manager must review a preproduction test report before the tested revision reaches production. Where should approval occur?",
       "options": [
         "After the production fleet finishes deployment",
-        "After testing and before production promotion",
         "Inside the live application health-check handler",
-        "Before the source artifact enters the pipeline"
+        "Before the source artifact enters the pipeline",
+        "After testing and before production promotion"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Approval belongs at the evidence boundary after tests and before exposure. Earlier approval has no test outcome; later approval and health-check code cannot guard promotion.",
       "references": [
@@ -1545,12 +1546,12 @@
       "prompt": "A tax engine misses a contract change despite passing unit tests against mocked responses. What should run before promotion?",
       "options": [
         "Additional lint checks against inline documentation",
-        "A production traffic shift without a smoke test",
         "Integration tests using the actual test dependency",
+        "A production traffic shift without a smoke test",
         "A dependency scan on the image registry alone"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Integration coverage against the real test dependency can catch the contract change. Lint and scans address other risks; shifting production traffic is not a prepromotion test.",
       "references": [

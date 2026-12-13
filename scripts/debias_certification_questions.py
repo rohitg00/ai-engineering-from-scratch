@@ -2,9 +2,10 @@
 """Deterministically balance answer positions in certification question banks.
 
 The lesson quizzes and assessment files are hand-authored, but option order is
-mechanical. This script assigns balanced correct-position cycles per file while
-preserving each option's correctness. It is idempotent because it canonicalizes
-correct and incorrect option text before applying a content-seeded order.
+mechanical. This script assigns balanced correct positions per file while
+preserving each option's correctness. Files with `"answerOrder": "shuffled"`
+shuffle the balanced positions instead of repeating a cycle. The script
+canonicalizes correct and incorrect option text before applying a seeded order.
 
 Usage:
     python3 scripts/debias_certification_questions.py
@@ -73,10 +74,24 @@ def stable_order(values: list[str], seed: int) -> list[str]:
     return ordered
 
 
+def balanced_targets(
+    relative_path: str, group: tuple[int, int], count: int, shuffle: bool,
+) -> list[tuple[int, ...]]:
+    option_count, correct_count = group
+    cycles = target_cycles(option_count, correct_count)
+    if not cycles:
+        return []
+    offset = seed_for(relative_path, f"answer-cycle:{option_count}:{correct_count}") % len(cycles)
+    targets = [cycles[(offset + index) % len(cycles)] for index in range(count)]
+    if shuffle:
+        random.Random(seed_for(relative_path, f"shuffled-answers:{option_count}:{correct_count}")).shuffle(targets)
+    return targets
+
+
 def rewrite_question(
     relative_path: str,
     question: dict[str, Any],
-    group_index: int,
+    target: tuple[int, ...] | None,
 ) -> tuple[bool, str | None]:
     options = question.get("options")
     parsed = correct_indices(question)
@@ -96,11 +111,8 @@ def rewrite_question(
 
     correct_values = [options[index] for index in indices]
     incorrect_values = [option for index, option in enumerate(options) if index not in indices]
-    cycles = target_cycles(len(options), len(indices))
-    if not cycles:
+    if target is None:
         return False, "no target answer cycle"
-    offset = seed_for(relative_path, f"answer-cycle:{len(options)}:{len(indices)}") % len(cycles)
-    target = cycles[(offset + group_index) % len(cycles)]
     identity = question_text(question)
     correct_values = stable_order(correct_values, seed_for(relative_path, identity + ":correct"))
     incorrect_values = stable_order(incorrect_values, seed_for(relative_path, identity + ":incorrect"))
@@ -123,6 +135,16 @@ def questions_in(data: Any) -> list[dict[str, Any]]:
     return questions if isinstance(questions, list) else []
 
 
+def question_group(question: Any) -> tuple[int, int] | None:
+    if not isinstance(question, dict):
+        return None
+    options = question.get("options")
+    parsed = correct_indices(question)
+    if not isinstance(options, list) or parsed is None:
+        return None
+    return len(options), len(parsed[0])
+
+
 def process(path: Path) -> tuple[
     int,
     list[str],
@@ -132,22 +154,26 @@ def process(path: Path) -> tuple[
     data = json.loads(path.read_text(encoding="utf-8"))
     questions = questions_in(data)
     relative = path.relative_to(ROOT).as_posix()
+    groups = [question_group(question) for question in questions]
+    counts = collections.Counter(group for group in groups if group is not None)
+    shuffle = isinstance(data, dict) and data.get("answerOrder") == "shuffled"
+    targets = {
+        group: balanced_targets(relative, group, count, shuffle)
+        for group, count in counts.items()
+    }
     group_seen: collections.Counter[tuple[int, int]] = collections.Counter()
     distributions: dict[int, collections.Counter[tuple[int, ...]]] = collections.defaultdict(collections.Counter)
     errors: list[str] = []
     changed = 0
-    for index, question in enumerate(questions):
+    for index, (question, group) in enumerate(zip(questions, groups)):
         if not isinstance(question, dict):
             errors.append(f"question[{index}] is not an object")
             continue
-        options = question.get("options")
-        parsed = correct_indices(question)
-        if not isinstance(options, list) or parsed is None:
+        if group is None:
             errors.append(f"question[{index}] has invalid options or correct indices")
             continue
-        indices, _ = parsed
-        group = (len(options), len(indices))
-        did_change, error = rewrite_question(relative, question, group_seen[group])
+        target = targets[group][group_seen[group]] if targets[group] else None
+        did_change, error = rewrite_question(relative, question, target)
         group_seen[group] += 1
         if error:
             errors.append(f"question[{index}] {error}")

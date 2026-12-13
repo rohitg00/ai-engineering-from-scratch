@@ -1,6 +1,7 @@
 {
   "lesson": "230-event-driven-remediation",
   "title": "Event Routing and Safe Remediation",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -18,24 +19,24 @@
       "stage": "check",
       "question": "What does an SQS queue add before a worker?",
       "options": [
-        "Buffered work and consumer pacing",
         "Automatic rollback of cloud changes",
         "A dedicated email list for alerts",
+        "Buffered work and consumer pacing",
         "Direct replacement of alert policies"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "A durable queue decouples event producers and the rate consumers handle work."
     },
     {
       "stage": "check",
       "question": "How should automated remediation handle a stale finding?",
       "options": [
-        "Repeat the mutation with a larger scope",
         "Recheck the resource before changing it",
+        "Repeat the mutation with a larger scope",
         "Replace monitoring with periodic restarts",
         "Discard all future changes for the service"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Live state determines whether the finding still requires action."
     },
     {
@@ -44,10 +45,10 @@
       "options": [
         "The automation role was created",
         "The alarm has existed for a full day",
-        "The intended change has been verified",
-        "The event ID was seen once in a log"
+        "The event ID was seen once in a log",
+        "The intended change has been verified"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Durable completion should represent success, not merely that an event was accepted."
     },
     {
@@ -55,11 +56,11 @@
       "question": "What does a target dead-letter queue store?",
       "options": [
         "Every successful action's rollback plan",
+        "Qualifying undelivered events",
         "A list of the billing cost of retries",
-        "All audit records regardless of retention",
-        "Qualifying undelivered events"
+        "All audit records regardless of retention"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "A target DLQ can collect applicable failed deliveries; review and any replay are separate."
     },
     {

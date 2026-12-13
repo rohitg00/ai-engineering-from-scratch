@@ -1,6 +1,7 @@
 {
   "lesson": "227-disaster-recovery",
   "title": "Disaster Recovery and Restore Drills",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -30,12 +31,12 @@
       "stage": "check",
       "question": "What must a restore drill measure besides data copy time?",
       "options": [
-        "Time to validate service after cutover",
         "Time to open a development pull request",
+        "Time to validate service after cutover",
         "An image's size after compression",
         "Log retention in a different test team"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Usable recovery includes obtaining a response through dependency startup and traffic routing, not only copying data."
     },
     {
@@ -43,23 +44,23 @@
       "question": "What should be validated before failback?",
       "options": [
         "The source branch has been renamed",
-        "New writes are reconciled safely",
         "The old DNS name is shorter",
-        "The alarm has fewer dimensions"
+        "The alarm has fewer dimensions",
+        "New writes are reconciled safely"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Failback can lose new writes unless the original location is reconciled and tested."
     },
     {
       "stage": "post",
       "question": "Which case meets a 25-minute RTO and 3-minute RPO after verification?",
       "options": [
+        "24 minutes down and 2 minutes lost",
         "26 minutes down and 3 minutes lost",
         "24 minutes down and 4 minutes lost",
-        "24 minutes down and 2 minutes lost",
         "26 minutes down and 4 minutes lost"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Both the outage duration and observed age of restored data must fit within their objectives."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "Full-capacity secondary site",
         "Multi-site active/active",
-        "Reduced warm standby",
-        "Backup and restore"
+        "Backup and restore",
+        "Reduced warm standby"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Backup and restore generally provisions more of the recovery environment after a failure."
     }
   ]

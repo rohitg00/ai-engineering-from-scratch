@@ -1,6 +1,7 @@
 {
   "lesson": "226-availability-and-scaling",
   "title": "Availability and Scaling Under Load",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -8,10 +9,10 @@
       "options": [
         "Every software dependency loss",
         "All AWS Region loss",
-        "Availability Zone loss",
-        "All AWS account loss"
+        "All AWS account loss",
+        "Availability Zone loss"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "A Multi-AZ arrangement tolerates an AZ failure only when the surviving design is sufficient; it is not multi-Region."
     },
     {
@@ -19,11 +20,11 @@
       "question": "What is the surviving count for healthy zone sizes 3, 3 and 4 after the largest zone disappears?",
       "options": [
         "10",
+        "6",
         "7",
-        "4",
-        "6"
+        "4"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Subtract the largest zone's four workers from the ten serving workers."
     },
     {
@@ -43,11 +44,11 @@
       "question": "What does a warmup estimate account for?",
       "options": [
         "Total age of stored log records",
-        "Time until new capacity is effective",
         "How long a stopped worker stays listed",
+        "Time until new capacity is effective",
         "Time to update the certificate authority"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "New capacity may need initialization before meeting measured throughput or health requirements."
     },
     {
@@ -56,10 +57,10 @@
       "options": [
         "Move every worker to one zone",
         "Keep the six-worker zone primary",
-        "Rebalance to four workers each",
-        "Switch both zones to one subnet"
+        "Switch both zones to one subnet",
+        "Rebalance to four workers each"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Balanced placement leaves four after a zone loss, compared with two in the original worst case."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "Measuring the process readiness state",
         "Reporting unhealthy individual targets",
-        "Tracking the local serving port status",
-        "Ejecting every otherwise viable target"
+        "Ejecting every otherwise viable target",
+        "Tracking the local serving port status"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Ejecting all workers because a dependency fails can compound the outage; diagnose dependency health separately."
     }
   ]

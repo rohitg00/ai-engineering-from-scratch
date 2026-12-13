@@ -1,6 +1,7 @@
 {
   "lesson": "232-security-and-compliance-automation",
   "title": "Security and Compliance Automation",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -19,11 +20,11 @@
       "question": "What authorizes an IAM principal to assume a particular target role on the target side?",
       "options": [
         "The KMS key description",
-        "The target role trust policy",
         "The pipeline alarm action set",
-        "The artifact retention configuration"
+        "The artifact retention configuration",
+        "The target role trust policy"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Role trust identifies permitted assuming principals; caller authorization must also allow the request when required."
     },
     {
@@ -43,11 +44,11 @@
       "question": "What checks supported configuration state against rules?",
       "options": [
         "Amazon EventBridge",
+        "AWS Config",
         "Amazon Inspector",
-        "AWS CloudTrail",
-        "AWS Config"
+        "AWS CloudTrail"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "AWS Config evaluates supported resource configurations, while CloudTrail tracks captured API activity."
     },
     {

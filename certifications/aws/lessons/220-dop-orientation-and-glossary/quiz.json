@@ -1,6 +1,7 @@
 {
   "lesson": "220-dop-orientation-and-glossary",
   "title": "DOP-C02 Orientation and Service Glossary",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -8,34 +9,34 @@
       "options": [
         "DOP-C01",
         "SOA-C03",
-        "DOP-C02",
-        "SAP-C03"
+        "SAP-C03",
+        "DOP-C02"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Use the exact DOP-C02 exam code to match the official guide to the booking."
     },
     {
       "stage": "check",
       "question": "What does an 80% mock result report?",
       "options": [
+        "Raw practice performance",
         "An AWS scaled result",
         "A guaranteed exam pass",
-        "An official AWS percentile",
-        "Raw practice performance"
+        "An official AWS percentile"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "The mock reports practice results only and does not calculate an AWS scaled score."
     },
     {
       "stage": "check",
       "question": "What determines a pacing budget of 2 minutes 24 seconds per item?",
       "options": [
-        "180 minutes over 75 items",
         "75 minutes over 65 items",
         "150 minutes over 65 items",
+        "180 minutes over 75 items",
         "180 minutes over 100 items"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Divide the full 180-minute time limit by all 75 items, including the unidentified unscored items."
     },
     {
@@ -43,11 +44,11 @@
       "question": "Which shorthand points to the managed container image registry?",
       "options": [
         "EKS",
-        "ECR",
         "ECS",
+        "ECR",
         "EC2"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "ECR stores images; ECS and EKS run container workloads and EC2 provides compute."
     },
     {
@@ -55,11 +56,11 @@
       "question": "What should you do if the credential title matches but the guide code does not?",
       "options": [
         "Ignore codes with similar titles",
-        "Use the higher-numbered guide",
         "Switch to the booked edition",
+        "Use the higher-numbered guide",
         "Compare exam fees instead"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Booking and study scope match on the exam code, not only the certification title."
     },
     {

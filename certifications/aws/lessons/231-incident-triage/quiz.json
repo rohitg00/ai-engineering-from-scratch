@@ -1,17 +1,18 @@
 {
   "lesson": "231-incident-triage",
   "title": "Production Incident Triage",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What should the first incident timeline identify?",
       "options": [
-        "Affected traffic and first reliable signals",
         "The least busy engineer's shift history",
+        "Affected traffic and first reliable signals",
         "Every unrelated change since project inception",
         "The presumed root cause before reviewing logs"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Scope and trustworthy timestamps let responders test hypotheses against actual impact."
     },
     {
@@ -19,23 +20,23 @@
       "question": "What does a matching change timestamp prove?",
       "options": [
         "A guaranteed successful rollback",
-        "Useful temporal correlation only",
         "A complete verified causal chain",
-        "No possibility of other contributors"
+        "No possibility of other contributors",
+        "Useful temporal correlation only"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Timing alone is correlation; verify the mechanism and reachability in the affected path."
     },
     {
       "stage": "check",
       "question": "What should you do when a healthy prior release remains compatible and only the canary fails?",
       "options": [
+        "Pause rollout and revert candidate traffic",
         "Shift all traffic to reproduce the issue",
         "Rebuild the prior release from a branch",
-        "Pause rollout and revert candidate traffic",
         "Replace the audit log with a summary"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A known-good compatible rollback limits impact before a longer causal investigation."
     },
     {
@@ -44,10 +45,10 @@
       "options": [
         "When one engineer is on call for the service",
         "When test logs are retained for a month",
-        "When the deployment group uses stable names",
-        "When shared state no longer supports it"
+        "When shared state no longer supports it",
+        "When the deployment group uses stable names"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Incompatible schema or other state can break the prior revision after traffic is reverted."
     },
     {
