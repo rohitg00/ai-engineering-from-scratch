@@ -1,0 +1,79 @@
+{
+  "lesson": "143-tests-events-and-ai-assisted-development",
+  "title": "Test with Events, Mocks, and AI-Assisted Tools",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A RAG ingestion handler passes unit tests but fails on the first manual uploaded to S3. What is the most likely gap?",
+      "options": [
+        "The S3 bucket had versioning turned off",
+        "The fixture did not match the real event shape",
+        "The unit tests ran in the wrong Region",
+        "The function memory was set too low for tests"
+      ],
+      "correct": 1,
+      "explanation": "A fixture that does not match the documented S3 event shape lets the handler pass tests it would fail in production."
+    },
+    {
+      "stage": "check",
+      "question": "Which command runs the ingestion handler locally against a saved S3 JSON event?",
+      "options": [
+        "sam logs --tail",
+        "sam build --use-container --cached",
+        "sam local invoke -e event.json",
+        "sam deploy --guided"
+      ],
+      "correct": 2,
+      "explanation": "sam local invoke runs the function in a local container with the event file you pass."
+    },
+    {
+      "stage": "check",
+      "question": "How do you run deployed tests of a new prompt version before production traffic moves?",
+      "options": [
+        "Edit $LATEST in the console and test there",
+        "Run only unit tests with every call stubbed",
+        "Point a test alias at the new version",
+        "Test on the live alias"
+      ],
+      "correct": 2,
+      "explanation": "A test alias on the new version lets deployed tests run before the live alias shifts."
+    },
+    {
+      "stage": "check",
+      "question": "An AI-generated test for the context trimmer passes on both the real function and a broken one that never trims. What does that show?",
+      "options": [
+        "The test is strong and ready to ship",
+        "The test cannot catch that defect",
+        "The mutant is identical to the code",
+        "The function needs a larger timeout"
+      ],
+      "correct": 1,
+      "explanation": "A test that passes on the mutant cannot fail when that defect is introduced, so it is weak."
+    },
+    {
+      "stage": "post",
+      "question": "What does Kiro's spec-driven workflow produce before implementation?",
+      "options": [
+        "Requirements, a design, and a task list",
+        "A CloudFormation change set only",
+        "A finished deployment pipeline and its stages",
+        "A signed release tag only"
+      ],
+      "correct": 0,
+      "explanation": "Kiro specs consist of requirements, a design, and implementation tasks."
+    },
+    {
+      "stage": "post",
+      "question": "Unit tests for an answer function fail at random because the model words answers differently each run. What fixes the unit tests?",
+      "options": [
+        "Retry each failed test until the wording matches",
+        "Delete the assertions and keep only the model call",
+        "Raise the model temperature",
+        "Stub the model; assert on what the code owns"
+      ],
+      "correct": 3,
+      "explanation": "A deterministic stub removes cost and randomness; unit tests then check the prompt, trimming, and parsing the code owns."
+    }
+  ]
+}

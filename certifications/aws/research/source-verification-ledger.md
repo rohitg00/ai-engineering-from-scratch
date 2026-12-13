@@ -59,3 +59,10 @@ was unavailable in this session.
 | [In-scope services](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/dea-01-in-scope-services.html) | Non-exhaustive. Includes S3 and S3 Tables, Glue and Lake Formation, Athena, EMR, Redshift, Aurora and DynamoDB, Kinesis Data Streams, managed delivery (Firehose), MSK, DMS, MWAA, Step Functions, EventBridge, CloudWatch, CloudTrail, KMS, Macie and Bedrock. Domain 4 also explicitly names IAM. |
 
 Track-specific verification: [DevOps Engineer - Professional (DOP-C02)](dop-c02.md).
+
+## Developer Associate (DVA-C03)
+
+| Verified | Source | Evidence used |
+|---|---|---|
+| 2026-12-13 | [DVA-C03 guide](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html), [credential page](https://aws.amazon.com/certification/certified-developer-associate/) | Development with AWS Services 30%; Security 26%; Testing and Deployment 22%; Troubleshooting and Optimization 22%. 65 questions (50 scored, 15 unscored); 130 minutes; listed US fee $150; scaled passing score 720; valid three years. DVA-C02 delivery ends November 30, 2026. Out of scope includes architecture design, CI/CD pipeline design, foundation model selection, prompt engineering, and RAG architecture design. |
+| 2026-12-13 | [Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html), [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html), [Kinesis quotas](https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html), [CodeDeploy configurations](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html), [Bedrock data protection](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) | DVA-C03 lessons 130-149: queue visibility timeout at least six times the function timeout; 10,240 MB memory, 1,800-second timeout, five layers, and 4 KB environment variables; 1 MB/s or 1,000 records/s writes per provisioned shard; predefined canary, linear, and all-at-once configurations; Bedrock does not use prompts and completions to train models. |

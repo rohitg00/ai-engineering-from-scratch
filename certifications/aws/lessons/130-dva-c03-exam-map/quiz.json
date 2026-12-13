@@ -1,0 +1,79 @@
+{
+  "lesson": "130-dva-c03-exam-map",
+  "title": "Map the DVA-C03 Developer Blueprint",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which DVA-C03 domain carries the largest share of scored content?",
+      "options": [
+        "Testing and Deployment at 22 percent",
+        "Troubleshooting and Optimization at 22 percent",
+        "Development with AWS Services at 30 percent",
+        "Security at 26 percent"
+      ],
+      "correct": 2,
+      "explanation": "The DVA-C03 guide weights Development with AWS Services at 30 percent, the largest of the four domains."
+    },
+    {
+      "stage": "check",
+      "question": "A practice scenario asks you to design the company's RAG architecture. How should you treat it?",
+      "options": [
+        "As core Domain 1 practice that the exam weights most",
+        "As out of scope; architecture design is excluded",
+        "As a Troubleshooting task about root causes",
+        "As a Security domain task about access"
+      ],
+      "correct": 1,
+      "explanation": "The guide lists designing architectures as a job task outside the target candidate's scope; configuring components inside an existing design remains in scope."
+    },
+    {
+      "stage": "check",
+      "question": "Which statement about DVA-C03 scoring is accurate?",
+      "options": [
+        "Fifty items are scored and fifteen are unscored",
+        "All 65 items count toward the final score",
+        "Scores are raw percentages out of one hundred points",
+        "Unscored items are labeled during the exam"
+      ],
+      "correct": 0,
+      "explanation": "The guide states that 50 questions affect the score and 15 unidentified unscored questions do not; results are scaled from 100 to 1,000."
+    },
+    {
+      "stage": "check",
+      "question": "Which task fits the DVA-C03 candidate rather than an excluded role?",
+      "options": [
+        "Selecting the foundation model for a product",
+        "Designing the organization's shared CI/CD pipelines",
+        "Administering IAM users and groups for teams",
+        "Applying an existing guardrail to model calls"
+      ],
+      "correct": 3,
+      "explanation": "Filtering and controlling model inputs and outputs is Skill 2.3.3, while model selection, pipeline design, and IAM user administration are excluded."
+    },
+    {
+      "stage": "post",
+      "question": "What was the last day to take DVA-C02?",
+      "options": [
+        "September 29, 2026",
+        "November 30, 2026",
+        "October 27, 2026",
+        "December 1, 2026"
+      ],
+      "correct": 1,
+      "explanation": "AWS opened DVA-C03 registration on October 27, 2026, kept DVA-C02 through November 30, 2026, and started DVA-C03 on December 1, 2026."
+    },
+    {
+      "stage": "post",
+      "question": "Which addition is new in DVA-C03 compared with DVA-C02?",
+      "options": [
+        "A task on AI service security risks",
+        "A task on S3 presigned URL access",
+        "A task on Lambda environment variables",
+        "A task on DynamoDB partition keys"
+      ],
+      "correct": 0,
+      "explanation": "Task 2.3 on identifying and mitigating risks of integrating AI services is new; the other topics were already covered by the earlier guide."
+    }
+  ]
+}

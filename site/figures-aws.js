@@ -875,6 +875,116 @@
       ["RAG release evidence accepted — 1 / 1 / 1 / 1 / 1","PASS","The fixture meets the modeled gate."],
       ["approval budget and rollout evidence repaired — 1 / 1 / 1 / 1 / 1","PASS","The owners accepted fresh security, cost, and operations evidence."],
       ["tool approval, retry cost and cutover unproved — 1 / 0 / 0 / 1 / 0","BLOCK","Collect evidence on approval expiry, retry costs, and the cutover drill before release."]
+    ]),
+    'aws-130-dva-c03-exam-map': scenarios("DVA-C03 scope gate", "Proposed study task", [
+      ["Configure a DLQ for an SQS consumer", "In scope: Development with AWS Services", "Handling Lambda and queue errors is a developer task in Task 1.2."],
+      ["Design a multi-Region microservice architecture", "Out of scope", "The guide lists architecture design as out of scope for this candidate."],
+      ["Apply an existing guardrail to model calls", "In scope: Security", "Applying input and output filtering is Task 2.3; designing the safety framework is not."]
+    ]),
+    'aws-131-decoupling-and-event-patterns': scenarios("Integration choice", "Requirement", [
+      ["User needs the generated answer now", "Synchronous API", "The response must carry the answer, so a queue would only add a wait."],
+      ["Scorer, analytics, and feedback each read every answer", "SNS topic with an SQS queue per consumer", "Each consumer gets its own copy and its own buffer."],
+      ["Only low-confidence answers need human review", "EventBridge rule with a content pattern", "The rule filters events before any reviewer runs."],
+      ["5,000 manuals uploaded at once", "SQS queue in front of the embedding worker", "The backlog drains at a rate the model quota accepts instead of throttling."]
+    ]),
+    'aws-132-sdk-retries-and-idempotency': scenarios("Retry decision", "Error on attempt 1 of 3", [
+      ["ThrottlingException from InvokeModel, request ID key", "Retry after backoff", "Model throttling is transient and the request ID makes the repeat safe."],
+      ["AccessDeniedException on the model", "Do not retry", "The same request will be denied again; grant model access."],
+      ["ValidationException: prompt too long", "Do not retry", "The same input fails every time; trim the retrieved context first."],
+      ["Timeout storing the answer, no idempotency key", "Do not retry blindly", "The first write may have succeeded; add a key before retrying."]
+    ]),
+    'aws-133-api-gateway-validation-and-stages': scenarios("Front-door outcome", "Request", [
+      ["/ask on prod, valid token, missing question", "400 Bad Request", "The validator rejects the body before the function or the model runs."],
+      ["/ask on prod, no token", "401 Unauthorized", "The authorizer has nothing to evaluate, so the integration never runs."],
+      ["/ask from a key over its usage plan rate", "429 Too Many Requests", "Throttling stops the flood before it spends model quota."],
+      ["/ask on dev, valid request", "200 via alias dev", "The stage variable selects the alias with the prompt under test."]
+    ]),
+    'aws-134-streaming-data-with-kinesis': scenarios("Partition key effect", "Key choice for 4 shards", [
+      ["Conversation ID, 50,000 chats", "Load spreads across shards", "Each conversation keeps its order and no single shard carries most traffic."],
+      ["Model name, 3 values", "Hot shard likely", "Three keys can reach at most three shards, and the busiest model dominates."],
+      ["Random value per record", "Even load, no per-conversation order", "Spreading is perfect but a chat's events no longer share a shard."]
+    ]),
+    'aws-135-lambda-configuration-and-vpc': scenarios("Configuration review", "Function setup", [
+      ["Embedding worker in a VPC, calls Bedrock Runtime, no endpoint or NAT", "Model calls time out", "A VPC function has no public IP; add an interface endpoint or a NAT route."],
+      ["Timeout 60 s, chunk queue visibility 120 s", "Visibility timeout too short", "Lambda recommends at least six times the function timeout, so 360 s here; otherwise chunks are embedded twice."],
+      ["VECTOR_DB_PASSWORD in environment variables", "Move to Secrets Manager", "Environment variables are configuration, not a secret store; MODEL_ID can stay."]
+    ]),
+    'aws-136-lambda-event-sources-and-failures': scenarios("Failure path by invocation model", "Event source", [
+      ["Manual uploaded to S3 (asynchronous)", "Lambda retries, then on-failure destination", "Without a destination or DLQ, the exhausted event is discarded and the manual is never indexed."],
+      ["Chunk queue in SQS (event source mapping)", "Chunk returns; DLQ after maxReceiveCount", "The DLQ is set on the source queue's redrive policy; report batch item failures to spare good chunks."],
+      ["Inference event stream in Kinesis (event source mapping)", "Shard waits while the batch retries", "Bisect the batch and set an on-failure destination so token dashboards keep moving."]
+    ]),
+    'aws-137-dynamodb-keys-and-access-patterns': scenarios("Read plan", "Lookup (table key: conversationId + turnAt)", [
+      ["conversationId and turnAt known", "GetItem", "The full primary key identifies one turn."],
+      ["conversationId known, last hour of turns for the context window", "Query on the table", "Partition key equality plus a sort key condition."],
+      ["feedback = DOWN, strongly consistent", "Not supported on a GSI", "Use an eventually consistent GSI query or change the requirement."]
+    ]),
+    'aws-138-caching-and-data-lifecycle': scenarios("Cache and lifecycle outcome", "Scenario", [
+      ["Same question asked again within the answer TTL", "Cache hit", "The cached answer is returned with no retrieval or model call."],
+      ["Same question after the index version changed", "Cache miss", "The key includes the index version, so the old answer is not served."],
+      ["Conversation turn with TTL 10 minutes ago", "Filter it out", "TTL deletion runs in the background, so the turn can still be read."],
+      ["Prompt log object aged 120 days", "Glacier Flexible Retrieval", "Past the 90-day transition but before the 365-day expiration."]
+    ]),
+    'aws-139-application-auth-and-federation': scenarios("Token check", "Access token presented to the RAG API", [
+      ["Right pool, right client, not expired, has rag/ask on /ask", "Valid", "Authentication and authorization both pass."],
+      ["Right pool and client, expired one minute ago", "Expired", "A correct signature does not extend the expiry."],
+      ["Valid token without the rag/ingest scope on a document upload", "Missing scope", "The user may ask questions but this method needs another permission."]
+    ]),
+    'aws-140-encryption-and-sensitive-data': scenarios("Protection choice", "Data or requirement", [
+      ["Encrypt a 2 MB policy document before indexing", "GenerateDataKey envelope encryption", "KMS Encrypt accepts at most 4 KB, so encrypt locally with a data key."],
+      ["Vector store password rotated every 30 days", "AWS Secrets Manager", "Managed rotation and scoped access fit credentials."],
+      ["Vector store host must never see plaintext chunks", "Client-side encryption", "Server-side encryption decrypts inside the service on read."],
+      ["Email address pasted into a prompt and logged", "Mask with a data protection policy", "Prompts are sensitive fields; redact before logging or before the model call."]
+    ]),
+    'aws-141-securing-ai-service-integrations': scenarios("Agent tool call decision", "Tool call requested by the model", [
+      ["lookup_order on the user's own order", "Allow", "The session user owns the order and the tool is not sensitive."],
+      ["issue_refund on another user's order", "Deny: cross-user access", "The model's arguments cannot widen the user's permissions."],
+      ["issue_refund of 250 on own order, no approval", "Hold for human approval", "Refunds above the threshold need a recorded approval."]
+    ]),
+    'aws-142-packaging-and-environment-config': scenarios("Package choice", "Function build", [
+      ["Answer handler calling a hosted model, 12 MB zipped", ".zip archive", "Well inside the direct upload and unzipped limits."],
+      ["Local reranker model and runtime, 600 MB unzipped", "Container image", "Over the 250 MB unzipped limit for .zip plus layers."],
+      ["Same 30 MB tokenizer used by eight functions", ".zip with a shared layer", "One layer version is uploaded once and pinned by each function."]
+    ]),
+    'aws-143-tests-events-and-ai-assisted-development': scenarios("Test review", "Test or fixture", [
+      ["Manual-upload fixture missing Records[0].s3.object.key", "Reject the fixture", "The handler reads that path, so the test would not match a real event."],
+      ["Generated trimmer test passes on real and broken code", "Weak test", "It cannot fail, so it does not protect the behavior."],
+      ["Unit test asserts the model's exact wording", "Reject the test", "Model output varies; stub the model and assert on what the code controls."],
+      ["Deployed test against the test alias", "Integration evidence", "The live alias moves only after this passes."]
+    ]),
+    'aws-144-container-images-and-orchestration': scenarios("Container release check", "Setting", [
+      ["Image rag-reranker:latest, tag mutability on", "Pin by digest or immutable tag", "The tag can move after evaluation, so production may serve an untested model."],
+      ["Model server requests 1 GPU on Fargate", "Use EC2 GPU container instances", "Fargate does not support the gpu parameter."],
+      ["Model server reads weights from S3, only an execution role set", "Add a task role", "The execution role serves the agent, not application calls."],
+      ["Desired 4 GPU tasks, minimum 50%, maximum 200%", "Between 2 and 8 tasks, 8 GPUs at peak", "Spare GPUs for the surge cost money; maximum 100% needs none but halves capacity."]
+    ]),
+    'aws-145-iac-and-pipelines': scenarios("Pipeline gate", "Change reaching production", [
+      ["Prompt and code change, tests and answer evaluation passed, no replacements", "Auto-approve allowed", "Every check passed and no stateful resource is replaced."],
+      ["Change set replaces the OpenSearch domain holding the vector index", "Manual approval required", "Replacing it deletes every embedding; a person must decide."],
+      ["Answer evaluation failed on the fixed question set", "Reject the release", "A failed check stops the pipeline before production."],
+      ["Deploy stage placed before the Test stage", "Reject the pipeline", "Production must deploy only artifacts that passed tests."]
+    ]),
+    'aws-146-deployment-strategies-and-rollback': scenarios("Traffic shift and rollback", "Model upgrade configuration, alarm at minute 3", [
+      ["LambdaCanary10Percent5Minutes", "Rolled back at 10%", "The alarm fired before the remaining 90% shifted at minute 5."],
+      ["LambdaLinear10PercentEvery1Minute", "Rolled back at 40%", "Linear added 10% at minutes 0 to 3 before the alarm."],
+      ["LambdaAllAtOnce", "Rolled back at 100%", "Every request reached the bad version before the alarm."]
+    ]),
+    'aws-147-root-cause-analysis': scenarios("Signal to first cause", "Evidence", [
+      ["Stack events: 5 failures, first is ConversationsTable UPDATE_FAILED", "Read ConversationsTable's reason", "Later failures say resource update cancelled."],
+      ["Trace: Bedrock InvokeModel ThrottlingException, 2.1 s of 2.4 s", "Model quota throttling", "Retries against the model quota consume the time, not handler code."],
+      ["Logs: 120 AccessDeniedException after the 14:00 model switch", "Role lacks the new model ARN", "Errors start with the release and share one type."]
+    ]),
+    'aws-148-observability-and-alerts': scenarios("Signal design", "Need during an incident", [
+      ["Track token spend per model", "EMF metrics InputTokens and OutputTokens by ModelId", "Extracted from logs without a synchronous metric API call."],
+      ["Find /ask traces for one tenant", "X-Ray annotation tenant", "Annotations are indexed; metadata is not searchable."],
+      ["Model server still loading weights", "Fail readiness, pass liveness", "It should not get traffic, and a restart would never let it finish."],
+      ["Page only on sustained errors", "Alarm with 3 of 5 datapoints", "One spike does not page; a sustained problem does."]
+    ]),
+    'aws-149-performance-and-readiness-capstone': scenarios("Tuning decision", "Measurement", [
+      ["200 questions/s at 0.3 s average", "About 60 concurrent executions", "Concurrency is roughly rate times duration."],
+      ["1024 MB meets 400 ms at lower GB-s than 512 MB", "Choose 1024 MB", "Duration fell faster than memory rose."],
+      ["2,000 questions/day: $72 tokens vs $720 GPU per month", "On-demand tokens", "A dedicated GPU is paid for mostly idle hours at this traffic."],
+      ["New Bedrock client per invocation", "Create clients outside the handler", "Warm invocations should reuse clients and connections."]
     ])
   });
 })();

@@ -37,6 +37,11 @@ take the diagnostic and study architecture through model serving, RAG pipelines,
 and accelerator cost decisions. Finish with the offline MCP retrieval capstone
 and timed mock.
 
+For [DVA-C03](https://aiengineeringfromscratch.com/certification?id=aws-dva-c03),
+take the [diagnostic](assessments/dva-c03/diagnostic.json), study the shared
+core lessons in the route and lessons 130–149, then sit the 65-question
+[full mock](assessments/dva-c03/mock-01.json) in 130 minutes.
+
 For [SAP-C03](https://aiengineeringfromscratch.com/certification?id=aws-sap-c03),
 take the diagnostic, finish the AI workload labs and RAG architecture packet,
 then sit the timed mock.

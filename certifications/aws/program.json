@@ -38,6 +38,10 @@
       "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
     },
     {
+      "label": "Developer - Associate (DVA-C03) guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+    },
+    {
       "label": "Security - Specialty (SCS-C03) guide",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
     },
@@ -68,6 +72,7 @@
     "aws-scs-c03",
     "aws-aib-c01",
     "aws-saa-c03",
+    "aws-dva-c03",
     "aws-sap-c03",
     "aws-dea-c01",
     "aws-soa-c03",
