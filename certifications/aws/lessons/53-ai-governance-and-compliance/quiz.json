@@ -41,10 +41,10 @@
     },
     {
       "stage": "check",
-      "question": "What is the missing or expired in fixture 2: required = ['review']; records = {'review': 19}; today = 20?",
+      "question": "Which required records are missing or expired in fixture 2: required = ['review']; records = {'review': 19}; today = 20?",
       "options": [
-        "No result",
         "['approval']",
+        "No result",
         "['review']",
         "['a', 'b']"
       ],
