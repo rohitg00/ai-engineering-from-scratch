@@ -220,6 +220,29 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('published AWS catalog keeps all shared foundations alongside DevOps', () => {
+  const { parseCertifications, renderCertificationDiscovery, buildSeoManifests, parseReadme, parseRoadmap } = require('./build');
+  const root = path.resolve(__dirname, '..');
+  const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
+  const phases = parseReadme(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), roadmap);
+  const certifications = parseCertifications();
+  const aws = certifications.programs.find(program => program.id === 'aws-certifications');
+  const { certificationManifest } = buildSeoManifests(phases, certifications);
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  for (const html of [
+    renderCertificationDiscovery(certifications, certificationManifest),
+    fs.readFileSync(path.join(__dirname, 'certifications.html'), 'utf8'),
+    catalog.el('certProgramSections').innerHTML,
+  ]) {
+    const section = html.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
+    assert.match(section, /href="certification\?id=aws-dop-c02"/);
+    const list = section.match(/<h3>Shared foundations<\/h3><ol>(.*?)<\/ol>/);
+    assert.ok(list);
+    assert.equal(aws.plannedLessons.length, 10);
+    assert.deepEqual(Array.from(list[1].matchAll(/href="lesson\?path=([^"]+)"/g), match => decodeURIComponent(match[1])), aws.plannedLessons);
+  }
+});
+
 test('the AWS scaffold exposes the shared foundation and planned-program onboarding', () => {
   const { parseCertifications, renderCertificationDiscovery } = require('./build');
   const published = parseCertifications();
