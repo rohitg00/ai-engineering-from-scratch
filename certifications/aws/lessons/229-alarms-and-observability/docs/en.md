@@ -67,7 +67,7 @@ Each printed line pairs the case name with its observed decision. The input orde
 | known healthy | ok |
 | inclusive threshold | alarm |
 
-Set two of three samples above the limit, then remove one high sample. Compare missing-as-breaching and insufficient-data behavior.
+Set two of three samples above the limit, then replace one high sample with `None` to represent an unreported interval. Compare missing-as-breaching and insufficient-data behavior.
 
 Add your own case to the local demo with the same input shape. In your notes, state a constraint the fixture does not model.
 Keep expected answers separate from implementation: decide the outcome before calling the function. Then change one input back
