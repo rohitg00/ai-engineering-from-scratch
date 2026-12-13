@@ -828,6 +828,11 @@
     transform: none;
     padding: 8px 10px;
   }
+  .ls-promo { padding: 14px; gap: 10px; }
+  .ls-promo-actions { width: 100%; gap: 8px; }
+  .ls-promo-actions .ls-button { flex: 1 1 135px; min-height: 44px; padding: 8px; font-size: 0.75rem; }
+  .ls-promo h2 { text-wrap: balance; }
+  .ls-promo p { font-size: 0.9rem; }
   .ls-page {
     padding-top: calc(var(--header-offset) + 16px);
   }

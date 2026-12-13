@@ -13,10 +13,13 @@ exams.
 |---|---|---|---|
 | [Claude Certifications](claude/README.md) | All four Claude credentials published in the July 2026 exam guides | [Claude onboarding](claude/GETTING_STARTED.md) | [Claude tracks](https://aiengineeringfromscratch.com/certifications.html) |
 | [MCPA Certification](mcpa/README.md) | Model Context Protocol Associate, aligned to the MCP 2026-07-28 specification | [MCPA onboarding](mcpa/GETTING_STARTED.md) | [MCPA track](https://aiengineeringfromscratch.com/certification?id=mcpa-f) |
+| [Google Cloud Certifications](google/README.md) | Planned: Professional Agentic Architect and Generative AI Leader | [Google onboarding](google/GETTING_STARTED.md) | [Google program preview](https://aiengineeringfromscratch.com/certifications.html#certProgram-google-certifications) |
 
 Each onboarding guide works with Claude Code, Codex, ChatGPT, Cursor, or
-another agent: the tutor skill picks a route, teaches one lesson at a time,
-runs the labs, and saves your progress in the repository.
+another agent. For published tracks, the tutor skill picks a route, teaches
+one lesson at a time, runs the labs, and saves your progress in the repository.
+For planned tracks, the tutor helps you choose an exam and find official study
+materials.
 
 ## Rules
 

@@ -33,8 +33,11 @@
     .guide-page pre { background: var(--bg-surface, rgba(0,0,0,.04)); border: 1px solid var(--rule-soft); padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.6; }
     .guide-page code { font-family: var(--font-mono); font-size: .88em; overflow-wrap: anywhere; }
     .guide-page pre code { overflow-wrap: normal; }
-    .guide-page h2 { scroll-margin-top: 80px; }
-    .guide-toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 28px 0 8px; padding: 14px 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+    .guide-page h2 { scroll-margin-top: var(--header-offset); }
+    .guide-toc a { display: flex; align-items: center; gap: 9px; min-height: 42px; counter-increment: step; text-decoration: none; }
+    .guide-toc a::before { content: counter(step, decimal-leading-zero); color: var(--ink-mute); }
+    .guide-toc a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+    .guide-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 2px 14px; counter-reset: step; margin: 28px 0 8px; padding: 14px 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
     @media (max-width: 640px) { .trust-page { padding: 56px 0 56px; } }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -76,7 +79,12 @@
   <main class="container" id="main"><article class="trust-page guide-page">
     <p class="about-eyebrow">Start here</p>
     <h1>How to work through a lesson</h1>
-    <p>Every lesson has the same parts in the same order. This page tells you what to do in each part, where to run the code, and what to do when an exercise stops you. Read it once before your first lesson, then come back when a step is not clear.</p>
+    <p>Pick a lesson and work through it with this guide. You’ll build a small version yourself, try the library, then turn what you learned into a tool you can use again.</p>
+
+    <nav class="course-routes" aria-label="Follow along">
+      <a href="/learn/setup-and-tooling/dev-environment">Open the first lesson →</a>
+      <a href="catalog.html">Choose another lesson</a>
+    </nav>
 
     <nav class="guide-toc" aria-label="On this page">
       <a href="#setup">Set up once</a>

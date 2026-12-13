@@ -1,0 +1,78 @@
+{
+  "lesson": "34-leader-rollout-strategy-capstone",
+  "title": "Design an Executive Generative AI Rollout Strategy Capstone",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "An executive board asks for a three-quarter Google Cloud generative AI roadmap. What is the strongest wave sequence to balance speed, risk, and organizational learning?",
+      "options": [
+        "Pre-train a custom foundation model first",
+        "Start with governed Workspace quick wins, then enterprise RAG, then custom APIs",
+        "Deploy autonomous high-risk underwriting before writing an acceptable-use policy",
+        "Buy seat licenses for every tool without defining any baseline KPIs or owners"
+      ],
+      "correct": 1,
+      "explanation": "Sequencing low-risk Workspace quick wins, ACL-grounded enterprise search, and finally custom Agent Platform workflows builds capability safely."
+    },
+    {
+      "stage": "check",
+      "question": "Before a high-risk Wave 3 claims-triage assistant graduates from pilot to production, which set of controls must be signed off together?",
+      "options": [
+        "Disabling Security Command Center alerts so the operations queue stays quieter",
+        "Higher sampling temperature and extra slides",
+        "Pinned eval baselines, SAIF security controls, mandatory HITL, and FinOps caps",
+        "Replacing least-privilege IAM roles with shared project-owner pilot credentials"
+      ],
+      "correct": 2,
+      "explanation": "Production high-risk systems require verified evaluation baselines, SAIF security, named human sign-off, and budget guardrails."
+    },
+    {
+      "stage": "check",
+      "question": "Which stakeholder group owns verifying that a RAG knowledge base preserves document-level access controls and monitors for post-launch quality drift?",
+      "options": [
+        "External social media agencies",
+        "Regional facility managers who oversee physical office badge printing",
+        "New-hire interns rotating through quarterly marketing campaign copywriting",
+        "Data and Cloud Platform owners partnering with Security"
+      ],
+      "correct": 3,
+      "explanation": "Data and platform owners manage source pipelines, ACL enforcement, versioned evals, and drift monitoring in partnership with Security."
+    },
+    {
+      "stage": "check",
+      "question": "A Wave 2 Gemini Enterprise rollout passes security review, but frontline teams report irrelevant answers because old policy PDFs remain indexed alongside new ones. What is the root cause?",
+      "options": [
+        "Missing data lifecycle governance and source ownership in the retrieval store",
+        "Using low sampling temperature instead of maximum creative randomness",
+        "Publishing an acceptable-use policy before selecting department champions",
+        "Insufficient GPU compute in regional zones"
+      ],
+      "correct": 0,
+      "explanation": "Stale or conflicting source documents degrade RAG accuracy; data owners must retire outdated files and govern index freshness."
+    },
+    {
+      "stage": "post",
+      "question": "Why must every rollout wave define an explicit exit gate KPI before funding moves to the next wave?",
+      "options": [
+        "So teams never need to collect frontline feedback from pilot participants",
+        "To verify measurable value, safety, and adoption before scaling spend",
+        "To satisfy a required font size",
+        "Because Google Cloud automatically shuts down projects after thirty days"
+      ],
+      "correct": 1,
+      "explanation": "Objective exit gates prevent scaling broken pilots and ensure each wave proves adoption, quality, and net business value."
+    },
+    {
+      "stage": "post",
+      "question": "How should a generative AI leader align IT security, legal, finance, and business units during a company-wide rollout?",
+      "options": [
+        "Delegate every legal, privacy, and budget decision to a single prompt engineer",
+        "Keep each department isolated until launch",
+        "Assign explicit sign-off gates per stakeholder tied to shared rollout KPIs",
+        "Wait for a compliance audit after production launch before engaging legal teams"
+      ],
+      "correct": 2,
+      "explanation": "Clear stakeholder sign-off gates align security, legal, finance, and business owners early, avoiding late-stage launch blocks."
+    }
+  ]
+}

@@ -428,7 +428,7 @@ function catalogLadderHtml(data) {
 function writeCatalogLinks(data, siteDir) {
   const file = path.join(siteDir, 'projects.html');
   const html = fs.readFileSync(file, 'utf8');
-  const pattern = /(<div class="pj-ladder" id="pjLadder" aria-live="polite">)[\s\S]*?(<\/div>\s*<\/section>\s*<section class="pj-container pj-section" id="submit")/;
+  const pattern = /(<div class="pj-ladder" id="pjLadder"[^>]*>)[\s\S]*?(<\/div>\s*<\/section>\s*<section class="pj-container pj-section" id="submit")/;
   ensure(pattern.test(html), 'projects.html: project ladder not found');
   const output = html.replace(pattern, (_, open, close) => open + catalogLadderHtml(data) + close);
   if (output !== html) fs.writeFileSync(file, output, 'utf8');

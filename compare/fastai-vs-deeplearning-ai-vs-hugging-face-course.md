@@ -9,7 +9,7 @@ searches: 10
 difficulty: 0
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-20. Labs returned no difficulty score for this phrase, so 0 here means not scored."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/03-deep-learning-core/03-backpropagation
   - phases/04-computer-vision/05-transfer-learning
@@ -43,7 +43,7 @@ faq:
     a: "Both accept beginners who can code. fast.ai asks for about a year of coding and high school math, and starts from working models. The Deep Learning Specialization expects intermediate Python, recommends basic linear algebra, and builds networks from the ground up in Python and TensorFlow. Pick by whether you prefer examples first or foundations first."
 ---
 
-Choose fast.ai for a free, practical deep learning course that starts from working models. Choose DeepLearning.AI for structured video courses with graded work and certificates on a paid plan. Choose the Hugging Face courses for free, text-based training on its own libraries. AI Engineering from Scratch is a free written curriculum that builds each part by hand.
+Choose fast.ai for a free, practical deep learning course that starts from working models. Choose DeepLearning.AI for structured video courses with graded work and certificates on a paid plan. Choose the Hugging Face courses for free, text-based training on its own libraries. Choose AI Engineering from Scratch, which publishes this page, for a free written curriculum where you build each part by hand.
 
 This page is written by the maintainers of AI Engineering from Scratch.
 

@@ -9,7 +9,7 @@ searches: 3600
 difficulty: 39
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-19. The book's title phrase (1,300 searches) is reserved for a separate guide, so this page targets the course name."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/07-transformers-deep-dive/02-self-attention-from-scratch
   - phases/07-transformers-deep-dive/07-gpt-causal-language-modeling
@@ -38,7 +38,7 @@ faq:
   - q: "Which is harder, CS336 or the book?"
     a: "CS336 asks for much more. It expects proficiency in Python, experience with deep learning and systems optimization, college calculus and linear algebra, probability, and a prior machine learning course, and says students get minimal scaffolding. The book's repository names a strong foundation in Python, Manning's page adds some machine learning knowledge, and an appendix introduces PyTorch."
   - q: "Can I use all three together?"
-    a: "Yes. A workable order is the book first for a complete small model on a laptop, then CS336's assignments for systems, data and scaling work at a harder level. Our own curriculum's lessons can serve as a written reference on single topics, and as the next step when you move to building applications."
+    a: "Yes. A workable order is the book first for a complete small model on a laptop, then CS336's assignments for systems, data and scaling work at a harder level. AI Engineering from Scratch, which publishes this page, has lessons that can serve as a written reference on single topics, and as the next step when you move to building applications."
 ---
 
 Read Sebastian Raschka's Build a Large Language Model (From Scratch) if you want one guided project that runs on a laptop. Follow Stanford CS336 if you already know deep learning and want graduate-level assignments with little scaffolding, including systems and data work. AI Engineering from Scratch covers the same core in free written lessons and continues into applications.

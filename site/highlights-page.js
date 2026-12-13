@@ -474,8 +474,10 @@
       if (!total) {
         return add(el('div', { className: 'hlp-empty' }),
           el('h2', null, 'No highlights yet'),
-          el('p', null, 'Select text in any lesson or manual and choose a colour to save a highlight. It shows up here, and you can add a note to it.'),
-          add(el('p'), el('a', { href: 'catalog.html' }, 'Browse the lessons'), doc.createTextNode(' or '), el('a', { href: 'manuals.html' }, 'open a manual'), doc.createTextNode('.')));
+          add(el('p'), el('mark', null, 'Select a passage'), doc.createTextNode(' in a lesson or manual and choose a colour. Add a note about why it matters.')),
+          add(el('div', { className: 'hlp-start' }),
+            el('a', { className: 'btn btn-primary', href: 'catalog.html' }, 'Browse the lessons'),
+            el('a', { className: 'btn btn-secondary', href: 'manuals.html' }, 'Open a manual')));
       }
       var reset = el('button', { type: 'button', className: 'btn btn-secondary' }, 'Clear filters');
       reset.addEventListener('click', function () { clearFilters(true); });
@@ -514,6 +516,7 @@
       var hasAny = lastResult.total > 0;
       filters.hidden = !hasAny;
       toolbar.hidden = !hasAny;
+      count.className = hasAny ? 'hlp-count' : 'hlp-count hlp-count-empty';
       count.textContent = countLabel(lastResult);
       clearButton.disabled = !isFiltered(criteria);
       renderNotices();

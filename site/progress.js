@@ -144,27 +144,41 @@
     return state;
   }
 
-  function parseStored(key) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) {
-      return null;
-    }
+  // Keep the serialized snapshot so a failed edit cannot mutate the fallback.
+  var lastSaved = null;
+  var readable = true;
+
+  function parseStored(raw) {
+    try { return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
   }
 
   function persistWithoutNotification(state) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    if (!readable) return false;
+    try {
+      var raw = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, raw);
+      lastSaved = raw;
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   function read() {
-    var current = parseStored(STORAGE_KEY);
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var current = parseStored(raw);
+      var legacy = current ? null : parseStored(localStorage.getItem(LEGACY_STORAGE_KEY));
+    } catch (_) {
+      readable = false;
+      return normalizeState(parseStored(lastSaved), false);
+    }
+    readable = true;
+    lastSaved = current ? raw : null;
     if (current) return normalizeState(current, false);
-
-    var legacy = parseStored(LEGACY_STORAGE_KEY);
     if (!legacy) return emptyState();
     var migrated = normalizeState(legacy, true);
-    persistWithoutNotification(migrated);
+    if (!persistWithoutNotification(migrated)) lastSaved = JSON.stringify(migrated);
     return migrated;
   }
 
@@ -177,8 +191,9 @@
   function write(state) {
     state.schemaVersion = 2;
     state.updatedAt = Date.now();
-    persistWithoutNotification(state);
-    notify(state);
+    var saved = persistWithoutNotification(state);
+    notify(saved ? state : read());
+    return saved;
   }
 
   function ensureLesson(state, path) {
@@ -244,24 +259,27 @@
     setCheckpoint(path, checkpoint, !lesson.checkpoints[field]);
   }
 
-  function markLessonComplete(path, source) {
-    if (!path) return;
+  function setLessonComplete(path, done, source) {
+    if (!path) return false;
     var state = read();
     var lesson = ensureLesson(state, path);
-    if (lesson.completedAt) return;
-    lesson.completedAt = Date.now();
-    lesson.completionSource = String(source || 'learner');
-    write(state);
+    if (!!lesson.completedAt === done) {
+      // Another tab may have saved this change before its storage event arrived.
+      var saved = readable;
+      notify(state);
+      return saved;
+    }
+    lesson.completedAt = done ? Date.now() : null;
+    lesson.completionSource = done ? String(source || 'learner') : '';
+    return write(state);
+  }
+
+  function markLessonComplete(path, source) {
+    return setLessonComplete(path, true, source);
   }
 
   function unmarkLessonComplete(path) {
-    if (!path) return;
-    var state = read();
-    var lesson = ensureLesson(state, path);
-    if (!lesson.completedAt) return;
-    lesson.completedAt = null;
-    lesson.completionSource = '';
-    write(state);
+    return setLessonComplete(path, false);
   }
 
   function getLessonProgress(path) {
@@ -304,8 +322,8 @@
     return match ? match[1] : '';
   }
 
-  function completedLessonPaths() {
-    var state = read();
+  function completedLessonPaths(snapshot) {
+    var state = snapshot || read();
     var paths = [];
     for (var path in state.lessons) {
       if (state.lessons[path].completedAt) paths.push(path);
@@ -313,13 +331,14 @@
     return paths;
   }
 
-  function lastVisited(prefix) {
+  function lastVisited(prefix, accept) {
     var state = read();
     var last = null;
     var at = 0;
     for (var path in state.lessons) {
       if (!Object.prototype.hasOwnProperty.call(state.lessons, path)) continue;
       if (prefix && path.indexOf(prefix) !== 0) continue;
+      if (accept && !accept(path)) continue;
       var visited = state.lessons[path].visitedAt || 0;
       if (visited > at) {
         at = visited;
@@ -342,8 +361,9 @@
     try {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(LEGACY_STORAGE_KEY);
+      lastSaved = null;
     } catch (_) {}
-    notify(emptyState());
+    notify(read());
   }
 
   function onChange(fn) {

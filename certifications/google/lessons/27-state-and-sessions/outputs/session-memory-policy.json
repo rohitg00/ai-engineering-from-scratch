@@ -1,0 +1,42 @@
+{
+  "agent_id": "b2b-support-adk",
+  "tenant_isolation": {
+    "source": "verified_auth_claims",
+    "required_scope_keys": ["tenant_id", "user_id"]
+  },
+  "compaction": {
+    "trigger_tokens": 12000,
+    "preserve_structured_facts": true,
+    "drop_raw_tool_blobs": true
+  },
+  "pii_controls": {
+    "scrub_pii_before_memory_promotion": true,
+    "blocked_memory_fields": ["card_number", "ssn", "access_token"]
+  },
+  "tiers": [
+    {
+      "name": "short_term_session",
+      "service": "Agent Platform Sessions",
+      "ttl_hours": 24,
+      "scope_keys": ["tenant_id", "user_id", "session_id"]
+    },
+    {
+      "name": "long_term_memory",
+      "service": "Memory Bank",
+      "ttl_hours": 2160,
+      "scope_keys": ["tenant_id", "user_id"]
+    },
+    {
+      "name": "idempotency_cache",
+      "service": "Memorystore for Redis",
+      "ttl_hours": 1,
+      "scope_keys": ["tenant_id", "idempotency_key"]
+    },
+    {
+      "name": "approval_checkpoints",
+      "service": "Firestore",
+      "ttl_hours": 720,
+      "scope_keys": ["tenant_id", "workflow_id"]
+    }
+  ]
+}

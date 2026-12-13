@@ -1,0 +1,41 @@
+# Google Cloud certification curriculum
+
+Independent community preparation for Google Cloud's AI certifications.
+**Generative AI Leader (`GAI-L`)** is published with 11 lessons, a 12-question
+diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+**Professional Agentic Architect** is in active development using the six shared
+foundation lessons (`00`–`05`).
+
+This is an independent community curriculum. It is not affiliated with, endorsed
+by, sponsored by, or authorized by Google. It does not issue credentials or
+guarantee a passing result.
+
+## Published track
+
+| Code | Credential | Assessments | Official guide | Route |
+|---|---|---|---|---|
+| GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
+
+## Lesson index
+
+### Shared Wave 1 foundations (`00`–`05`)
+- [00 — Separate Generative AI Capabilities from Foundation Model Limits](lessons/00-generative-ai-and-model-limits/)
+- [01 — Select the Right Google Foundation Model for the Workload](lessons/01-gemini-models-and-model-selection/)
+- [02 — Control Model Behavior with Prompt Design, Context, and Sampling](lessons/02-prompts-and-context/)
+- [03 — Anchor Outputs in Verified Evidence with Grounding and RAG](lessons/03-grounding-and-retrieval/)
+- [04 — Evaluate Model Outputs and Design Human-in-the-Loop Controls](lessons/04-output-evaluation-and-human-review/)
+- [05 — Govern AI Systems with Responsible AI, Privacy Controls, and SAIF](lessons/05-responsible-ai-and-data-governance/)
+
+### Generative AI Leader (`30`–`34`)
+- [30 — Choose the Right Google Cloud Generative AI Product Tier](lessons/30-google-cloud-product-selection/)
+- [31 — Prioritize High-Value Generative AI Use Cases and Workflows](lessons/31-use-case-and-workflow-prioritization/)
+- [32 — Drive Generative AI Adoption and Change Management](lessons/32-adoption-and-change-management/)
+- [33 — Measure Generative AI Business Value, Cost Drivers, and ROI](lessons/33-business-value-and-success-metrics/)
+- [34 — Design an Executive Generative AI Rollout Strategy Capstone](lessons/34-leader-rollout-strategy-capstone/)
+
+## Onboarding and authoring
+
+- Start with [GETTING_STARTED.md](GETTING_STARTED.md) or the [Google certification tutor skill](../../skills/google-certification/SKILL.md).
+- Compare overlap with Cloud Digital Leader in [CLOUD_DIGITAL_LEADER_BRIDGE.md](CLOUD_DIGITAL_LEADER_BRIDGE.md).
+- Check the [source verification ledger](research/source-verification-ledger.md) for verified exam guide URLs and Vertex AI -> Gemini Enterprise Agent Platform naming notes.
+- This program ships on GitHub and the website, outside the EPUB/PDF book workflow and machine-translation pipelines.

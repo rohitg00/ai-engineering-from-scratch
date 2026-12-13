@@ -9,7 +9,7 @@ searches: 30
 difficulty: 5
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-14"
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/10-llms-from-scratch/01-tokenizers
   - phases/11-llm-engineering/01-prompt-engineering
@@ -42,10 +42,10 @@ faq:
   - q: "Should I follow the roadmap or take a course?"
     a: "Do both, in that order of weight. Use the roadmap once to see the field and mark what you already know. Then spend your time in a course or on a project, because that is where the skill forms. Return to the roadmap every few weeks to check for gaps."
   - q: "Which course matches the roadmap.sh scope most closely?"
-    a: "For applied scope only, DataTalks.Club's LLM Zoomcamp is close: a free ten-week course on retrieval, vector search, agents, evaluation and monitoring. AI Engineering from Scratch covers the same applied topics in its LLM engineering, tools and agent phases, and adds the model-building phases the roadmap leaves out by design."
+    a: "For applied scope only, DataTalks.Club's LLM Zoomcamp is close: a free course of six weeks of modules plus a final project on retrieval, vector search, agents, evaluation and monitoring. AI Engineering from Scratch covers the same applied topics in its LLM engineering, tools and agent phases, and adds the model-building phases the roadmap leaves out by design."
 ---
 
-The roadmap.sh AI Engineer roadmap is a map: more than 200 topic nodes that show what an applied AI engineer should know. A full course is the material itself, with explanations, code to run and checks on your understanding. Use the roadmap to plan and to find gaps. Use a course to learn each topic.
+The roadmap.sh AI Engineer roadmap is a map: more than 200 topic nodes that show what an applied AI engineer should know. A full course is the material itself, with explanations, code to run and checks on your understanding. Use the roadmap to plan and to find gaps. Use a course to learn each topic; this page uses AI Engineering from Scratch, which we publish, as the example.
 
 ## roadmap.sh AI Engineer roadmap vs a full course at a glance
 

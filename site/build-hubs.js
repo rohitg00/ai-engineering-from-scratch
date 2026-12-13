@@ -720,7 +720,8 @@ function phasePage(phase, context) {
   const main = `<main id="main" class="hub-page"><div class="container hub-wrap">${breadcrumbHtml(crumbs)}`
     + `<header class="hub-hero"><p class="hub-kicker">${escapeHtml(phase.number)} · ${escapeHtml(phase.name)}</p><h1>${escapeHtml(phase.headline)}</h1>`
     + `<p class="hub-lede">${escapeHtml(phase.lede)}</p><ul class="hub-stats">${stats.join('')}</ul>`
-    + (phase.sheets.length ? `<p class="hub-sheet">Cheat sheets: ${phase.sheets.map(sheet => `<a href="${escapeHtml(sheet.href)}">${escapeHtml(sheet.title)}</a>`).join(', ')}</p>` : '')
+    + (start ? `<nav class="hub-start" aria-label="Phase lessons"><a href="${start.lesson.href}">Start with ${escapeHtml(start.lesson.title)} →</a><a href="${phase.href}#lessons">All lessons</a></nav>` : '')
+    + (phase.sheets.length ? `<details class="hub-sheet"><summary>Cheat sheets (${phase.sheets.length})</summary><ul>${phase.sheets.map(sheet => `<li><a href="${escapeHtml(sheet.href)}">${escapeHtml(sheet.title)}</a></li>`).join('')}</ul></details>` : '')
     + `${intro.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</header>`
     + startHtml
     + `<section class="hub-section" aria-labelledby="lessons"><h2 id="lessons">All ${count(phase.lessons.length, 'lesson')} in ${escapeHtml(phase.number)}</h2><ol class="hub-lessons">${phase.lessons.map(lesson => lessonItemHtml(lesson, false)).join('')}</ol></section>`

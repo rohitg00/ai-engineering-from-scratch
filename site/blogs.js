@@ -35,7 +35,8 @@
     var empty = document.getElementById('writing-empty');
     var reset = document.getElementById('writing-reset');
     var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-writing-filter]'));
-    var kind = 'all';
+    var format = new URLSearchParams(window.location.search).get('format');
+    var kind = format === 'blog' || format === 'guide' ? format : 'all';
     var entries = cards.map(function (card) {
       return { card: card, kind: card.getAttribute('data-kind'), text: card.textContent.toLowerCase() };
     });
@@ -55,6 +56,12 @@
       });
       count.textContent = visible + ' of ' + cards.length + ' articles and guides';
       empty.hidden = visible !== 0;
+      var url = new URL(window.location.href);
+      if (kind === 'all') url.searchParams.delete('format');
+      else url.searchParams.set('format', kind);
+      if (search.value.trim()) url.searchParams.set('search', search.value.trim());
+      else url.searchParams.delete('search');
+      if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url.href);
     }
 
     buttons.forEach(function (button) {
