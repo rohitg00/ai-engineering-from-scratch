@@ -49,6 +49,13 @@ class ReadinessTests(unittest.TestCase):
         del self.packet["rollback"]["versions"]["index"]
         self.assert_pending("rollback_ready")
 
+    def test_missing_rollback_evidence_blocks(self):
+        for parent, key in ((None, "rollback"), ("rollback", "restore_tested"), ("rollback", "versions")):
+            with self.subTest(key=key):
+                self.packet = json.loads(DEFAULT_PACKET.read_text())
+                del (self.packet if parent is None else self.packet[parent])[key]
+                self.assert_pending("rollback_ready")
+
 
 if __name__ == "__main__":
     unittest.main()

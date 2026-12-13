@@ -14,7 +14,8 @@ VERSION_KEYS = ("model", "transform", "prompt", "tool_contract", "index")
 
 def evaluate(packet):
     candidate = packet["candidate"]
-    rollback = packet["rollback"]
+    rollback = packet.get("rollback")
+    rollback_versions = rollback.get("versions") if isinstance(rollback, dict) else None
     data = packet["data"]
     quality = packet["quality"]
     rollout = packet["rollout"]
@@ -30,8 +31,8 @@ def evaluate(packet):
         rollout["candidate_error_rate"] <= rollout["baseline_error_rate"],
         "read_only_tool": security["tool_actions"] == ["LookupWorkOrder"] and
         security["write_denied"] is True,
-        "rollback_ready": rollback["restore_tested"] is True and
-        all(rollback["versions"].get(key) for key in VERSION_KEYS),
+        "rollback_ready": isinstance(rollback_versions, dict) and rollback.get("restore_tested") is True and
+        all(rollback_versions.get(key) for key in VERSION_KEYS),
     }
     pending = [name for name, passed in gates.items() if not passed]
     return {"disposition": "review required" if pending else "ready for review",
