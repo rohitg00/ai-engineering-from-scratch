@@ -12,7 +12,8 @@ DOMAINS = {
     "security-foundations-and-governance": 14,
 }
 REQUIRED_FIELDS = ("control", "negative_test", "evidence", "owner")
-FORBIDDEN_MARKERS = ("AKIA", "-----BEGIN", "exam question")
+FORBIDDEN_MARKERS = ("AKIA", "-----BEGIN")
+FORBIDDEN_PHRASES = ("exam question",)
 
 
 def entry_problems(entry):
@@ -20,8 +21,11 @@ def entry_problems(entry):
     problems += [f"missing {field}" for field in REQUIRED_FIELDS if not entry.get(field)]
     text = " ".join(str(value) for value in entry.values())
     for marker in FORBIDDEN_MARKERS:
-        if marker.lower() in text.lower():
+        if marker in text:
             problems.append(f"contains forbidden content: {marker}")
+    for phrase in FORBIDDEN_PHRASES:
+        if phrase in text.lower():
+            problems.append(f"contains forbidden content: {phrase}")
     return problems
 
 

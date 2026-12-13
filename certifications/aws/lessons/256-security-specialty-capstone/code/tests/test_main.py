@@ -47,6 +47,7 @@ class LessonTests(unittest.TestCase):
     def test_forbidden_marker_ignores_case(self):
         self.assertTrue(entry_problems(dict(entry("detection"), evidence="Copied Exam Question")))
         self.assertTrue(entry_problems(dict(entry("detection"), evidence="copied exam question")))
+        self.assertEqual(entry_problems(dict(entry("detection"), owner="Nakia")), [])
 
 if __name__ == "__main__":
     unittest.main()
