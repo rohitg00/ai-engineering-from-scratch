@@ -30,7 +30,7 @@ In the current guide, Agent Platform Pipelines orchestrate reproducible ML steps
 
 ## Work through the fixture
 
-The fixture's backlog is unprocessed telemetry after a warehouse outage. Estimate how many fitting or ingestion jobs can use Spot without missing the replication deadline; write down the restart and checkpoint assumptions.
+The fixture's backlog is unprocessed telemetry after a warehouse outage. The table reports aggregate drain times, not job counts. For a separate Spot estimate, choose a backlog size in jobs, a per-worker processing rate, and the number of reliable and Spot workers. State how much time a Spot interruption costs, including restart and lost work since the last checkpoint. Then estimate how many jobs can run on Spot while all jobs still finish by the 50-minute replication deadline. Check which jobs could still finish if no Spot capacity returns.
 
 The team has a monthly ceiling of **$5,100** and accepts at most **50** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 

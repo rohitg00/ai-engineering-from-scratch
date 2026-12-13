@@ -50,7 +50,7 @@ Move the stage control from left to right. At each stop, identify what evidence 
 
 ## Practice Lab
 
-Write an IAM grant manifest for the policy retrieval tool. Explain why the agent can invoke the tool without being able to read the corpus bucket directly. Then add a broad inherited Editor grant in the fixture, and document which ancestor needs the correction.
+Write an IAM grant manifest for the policy retrieval tool. Use `service/policy-retrieval` and `bucket/policy-corpus` as the grant targets. Explain why the agent can invoke the tool without being able to read the corpus bucket directly. Then add a broad inherited Editor grant in the fixture, and document which ancestor needs the correction.
 
 ## Shipped Artifact
 

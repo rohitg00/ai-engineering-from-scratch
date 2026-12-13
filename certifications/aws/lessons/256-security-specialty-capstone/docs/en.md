@@ -58,7 +58,11 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo grades a two-entry bundle: the detection entry counts, and the data protection entry is rejected for missing evidence, so weighted coverage is 16. Add evidence to the data protection entry and predict the new coverage. Draw the ingest and request paths, including the corpus, index, model endpoint, log archive, and staff review. For the infrastructure entry, test that a document cannot cause a restricted operation; for IAM, show that the retrieval role cannot write or delete corpus objects. Then add one entry per remaining domain from your own artifacts and rerun until the result is complete. Finally, pass your mock domain scores to `weakest` and write the two lessons you will revisit.
+The demo grades a two-entry bundle: the detection entry counts, and the data protection entry is rejected for missing evidence, so weighted coverage is 16. Add evidence to the data protection entry and predict the new coverage. Draw the ingest and request paths, including the corpus, index, model endpoint, log archive, and staff review.
+
+For infrastructure evidence, use the demo's synthetic retrieved policy and two mock tool proposals. Confirm that the same document context yields `allow` for `lookup_policy` and `deny` for `delete_policy`. Record the source ID, proposed tool, and decision. The local gate uses a fixed allowlist, independent of the retrieved document; the demo neither runs a model nor executes a tool. This tests the authorization decision, not deployed Bedrock behavior.
+
+For IAM, show that the retrieval role cannot write or delete corpus objects. Then add one entry per remaining domain from your own artifacts and rerun until the result is complete. Finally, pass your mock domain scores to `weakest` and write the two lessons you will revisit.
 
 ## Shipped Artifact
 

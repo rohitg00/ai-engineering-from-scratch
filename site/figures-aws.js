@@ -244,8 +244,8 @@
       ["Object deletions not logged", "Data events not selected", "Management events do not include S3 object-level activity."]
     ]),
     'aws-242-threat-detection-and-findings': scenarios("Finding route after suppression", "Finding", [
-      ["Scanner port probe, scoped rule", "Archived by suppression rule", "The rule matches both the finding type and the scanner's source IP address."],
-      ["Same type from another source", "Page on-call and open incident", "The scoped rule does not match this source, so high severity pages."],
+      ["Approved embedding worker scan", "Archived by suppression rule", "The rule matches the finding type, embedding worker, and approved scanner IP."],
+      ["High-severity inference worker probe", "Page on-call and open incident", "The finding is outside the suppression scope, so high severity pages."],
       ["Medium finding", "Ticket for triage within one business day", "Medium severity goes to the triage queue in this synthetic policy."]
     ]),
     'aws-243-incident-response-readiness': scenarios("Runbook readiness", "Runbook state", [

@@ -251,15 +251,21 @@ test('PCA figures select the cheapest eligible option and react to independent l
   for (const lesson of pca.lessons) {
     const slug = path.basename(lesson.path);
     const fixture = require(path.join(__dirname, '..', lesson.path, 'outputs/decision.json'));
-    const [cheap, middle, expensive] = fixture.options;
+    const byCost = fixture.options.slice().sort((a, b) => a.monthly_usd - b.monthly_usd);
+    const cheap = byCost[0];
+    const expensive = byCost[byCost.length - 1];
+    const eligible = byCost.find(option =>
+      option.observation <= fixture.limit && option.monthly_usd <= fixture.monthly_budget_usd);
     const host = dom.el('div');
     figures['google-' + slug](host);
     const selected = () => dom.findAll(host, node => node.className === 'cf-status')[0].innerHTML.split('<small>')[0];
     const svg = dom.findAll(host, node => node.tagName === 'SVG')[0];
     const children = svg.childNodes.length;
-    assert.equal(selected(), middle.name, slug);
-    controls.budget(cheap.monthly_usd);
+    assert.equal(selected(), eligible ? eligible.name : 'No eligible design', slug);
+    controls.budget(cheap.monthly_usd - 100);
     assert.equal(selected(), 'No eligible design', slug);
+    controls.budget(cheap.monthly_usd);
+    assert.equal(selected(), cheap.observation <= fixture.limit ? cheap.name : 'No eligible design', slug);
     controls.limit(cheap.observation);
     assert.equal(selected(), cheap.name, slug);
     controls.budget(expensive.monthly_usd);
