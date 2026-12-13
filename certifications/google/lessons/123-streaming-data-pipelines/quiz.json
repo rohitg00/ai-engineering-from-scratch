@@ -34,7 +34,7 @@
         "The consumer's receive attempt",
         "The transport message timestamp",
         "The subscription's routing name",
-        "The stable ID for the sale event"
+        "The stable interaction ID"
       ],
       "correct": 3,
       "explanation": "Stable business identity works across new transport IDs for retried publications."
