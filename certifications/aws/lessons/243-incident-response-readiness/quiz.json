@@ -6,48 +6,48 @@
       "stage": "pre",
       "question": "What should every runbook step name besides the action?",
       "options": [
-        "The finding severity and its color code",
-        "The Region and the default VPC ID",
         "The cost center, budget alarm, and account tags",
-        "An owner, a role, and the evidence produced"
+        "The Region and the default VPC ID",
+        "An owner, a role, and the evidence produced",
+        "The finding severity and its color code"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "A step is executable only if someone owns it, has a role that can do it, and produces evidence."
     },
     {
       "stage": "check",
       "question": "Why provision responder roles before an incident?",
       "options": [
-        "Responders can act without waiting for new access",
         "Roles cannot be created during an incident",
+        "It removes the need for any approvals",
         "GuardDuty needs the role to emit findings",
-        "It removes the need for any approvals"
+        "Responders can act without waiting for new access"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Pre-approved roles let responders act at once; creating access under pressure is slow and error-prone."
     },
     {
       "stage": "check",
       "question": "Which service runs repeatable response steps as Automation runbooks?",
       "options": [
-        "Amazon Macie",
         "AWS Systems Manager",
+        "Amazon Macie",
         "AWS Artifact",
         "AWS Shield Standard"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Systems Manager Automation runbooks perform steps such as isolation or snapshots the same way each time."
     },
     {
       "stage": "check",
       "question": "A runbook has never been exercised. How should a readiness check treat it?",
       "options": [
-        "As ready because no step has failed",
         "As ready if every step has an owner",
         "As stale and needing a rehearsal",
+        "As ready because no step has failed",
         "As exempt until its first real incident"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A plan that was never rehearsed has unknown gaps, so it is stale until exercised."
     },
     {
@@ -56,22 +56,22 @@
       "options": [
         "Retention: the finding expires too soon",
         "Severity: the finding should be low",
-        "Routing: EventBridge cannot match it",
-        "Coverage: responders must improvise"
+        "Coverage: responders must improvise",
+        "Routing: EventBridge cannot match it"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Every paged finding type should map to a runbook trigger; otherwise the response is improvised."
     },
     {
       "stage": "post",
       "question": "What is a break-glass path for?",
       "options": [
-        "Access when normal federation is unavailable",
         "Deleting logs after an incident closes",
         "Skipping MFA for routine admin work",
-        "Granting developers permanent admin rights"
+        "Granting developers permanent admin rights",
+        "Access when normal federation is unavailable"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Break-glass access is a tested emergency path used when the usual identity provider or roles cannot be used."
     }
   ]

@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Which evidence is lost when a compromised instance is stopped?",
       "options": [
-        "Memory and running process state",
         "EBS snapshots already taken",
+        "Memory and running process state",
         "CloudTrail events already delivered",
         "VPC Flow Logs in CloudWatch Logs"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Volatile state exists only while the instance runs; snapshots and delivered logs survive."
     },
     {
@@ -19,59 +19,59 @@
       "question": "A responder swaps in a security group with no rules. What happens to a tracked connection?",
       "options": [
         "It is dropped at once by the change",
-        "It continues until the connection times out",
         "It is logged and then blocked by GuardDuty",
+        "It continues until the connection times out",
         "It moves to the default security group"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Changing security group rules does not immediately interrupt tracked connections."
     },
     {
       "stage": "check",
       "question": "Which control breaks existing connections for a subnet immediately?",
       "options": [
-        "A new IAM permissions boundary",
         "An AWS WAF rate-based rule",
-        "A network ACL deny entry",
-        "A Route 53 Resolver query log"
+        "A new IAM permissions boundary",
+        "A Route 53 Resolver query log",
+        "A network ACL deny entry"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Network ACLs are stateless, so a deny entry in either direction breaks existing flows."
     },
     {
       "stage": "check",
       "question": "What does revoking active sessions for an IAM role do?",
       "options": [
-        "Deletes the role and its trust policy",
+        "Denies credentials issued before a set time",
         "Blocks every new session for one hour",
-        "Rotates the instance profile key pair",
-        "Denies credentials issued before a set time"
+        "Deletes the role and its trust policy",
+        "Rotates the instance profile key pair"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "IAM attaches a deny for sessions issued before the chosen time; newer sessions keep working."
     },
     {
       "stage": "post",
       "question": "Which step should come before isolating an instance?",
       "options": [
+        "Write the root cause review",
         "Tag it and snapshot its volumes",
         "Rebuild it from a hardened image",
-        "Rotate the exposed credentials",
-        "Write the root cause review"
+        "Rotate the exposed credentials"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Preserve evidence first; rebuilding, rotating, and review come after containment."
     },
     {
       "stage": "post",
       "question": "How should recovery treat a compromised instance?",
       "options": [
+        "Detach its role and reuse the host",
         "Clean it in place and keep it running",
         "Replace it from a known-good image",
-        "Restart it to clear the attacker",
-        "Detach its role and reuse the host"
+        "Restart it to clear the attacker"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Rebuilding from a hardened image avoids leaving unknown persistence on the old instance."
     }
   ]
