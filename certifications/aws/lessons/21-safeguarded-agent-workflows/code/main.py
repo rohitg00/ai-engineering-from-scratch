@@ -17,7 +17,7 @@ def positive(value):
 def replay(plan):
     limits, findings, tokens, previous = plan["limits"], [], 0, None
     for index, step in enumerate(plan["trace"], start=1):
-        tokens += step["tokens"]
+        tokens += step.get("tokens", 0)
         call = (step.get("tool"), step.get("args"))
         if index > limits["max_iterations"]:
             findings.append("iteration cap exceeded")
