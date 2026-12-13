@@ -157,7 +157,9 @@ PROVIDERS: dict[str, dict[str, Any]] = {
     "google": {
         "entity": "google",
         "commonFacts": {},
-        "examFacts": {},
+        "examFacts": {
+            "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+        },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
             "01": "google-01-gemini-model-fit",
@@ -189,6 +191,13 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "44": "google-44-operations",
             "45": "google-45-iam",
             "46": "google-46-mcp-release",
+            "60": "google-60-architecture-requirements-and-tradeoffs",
+            "61": "google-61-hybrid-infrastructure-and-ai-workloads",
+            "62": "google-62-cloud-trust-boundaries-and-compliance",
+            "63": "google-63-process-optimization-and-cost",
+            "64": "google-64-migration-and-implementation-gates",
+            "65": "google-65-reliability-and-operations",
+            "66": "google-66-cloud-architecture-packet-capstone",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
@@ -614,8 +623,10 @@ def check_assessment(audit: Audit, path: Path, declaration: dict[str, Any], trac
         audit.add("C061", path, "assessment questions must be a non-empty array")
         return
     audit.questions_checked += len(questions)
-    if data.get("kind") == "mock" and len(questions) != track.get("exam", {}).get("items"):
-        audit.add("C062", path, f"full mock must match official item count {track.get('exam', {}).get('items')}; found {len(questions)}")
+    if data.get("kind") == "mock":
+        expected_count = declaration.get("questionCount", track.get("exam", {}).get("items"))
+        if len(questions) != expected_count:
+            audit.add("C062", path, f"full mock must match expected item count {expected_count}; found {len(questions)}")
     domain_ids = {domain.get("id") for domain in track.get("domains", []) if isinstance(domain, dict)}
     domain_objectives = {
         domain.get("id"): {

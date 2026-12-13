@@ -203,6 +203,71 @@ function createMcpTestDom() {
   return { document, el, findAll };
 }
 
+test('PCA single-select answer keys are balanced and not periodic', () => {
+  const certifications = parseCertifications();
+  const track = certifications.tracks.find(item => item.id === 'google-pca');
+  const banks = [
+    ...track.assessments.map(ref => certifications.assessmentsById[ref.id]),
+    ...track.lessons.map(ref => certifications.lessonsByPath[ref.path].quiz),
+  ];
+  for (const bank of banks) {
+    const key = bank.questions
+      .filter(question => question.type !== 'multiple')
+      .map(question => Array.isArray(question.correct) ? question.correct[0] : question.correct);
+    const counts = [0, 1, 2, 3].map(position => key.filter(item => item === position).length);
+    const label = bank.id || bank.lesson;
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, label);
+    for (const period of [1, 2, 3, 4]) {
+      assert.ok(key.some((position, index) => position !== key[index % period]), label + ': period ' + period);
+    }
+  }
+});
+
+test('PCA figures select the cheapest eligible option and react to independent limits', () => {
+  const dom = createMcpTestDom();
+  const controls = {};
+  const figures = {};
+  const window = {
+    LF: {
+      el(tag, attrs, children) {
+        const node = dom.el(tag, attrs, children);
+        node.classList = { toggle() {} };
+        return node;
+      },
+      svgEl: dom.el,
+      slider(state, key) {
+        controls[key] = value => {
+          state[key] = value;
+          state._render();
+        };
+        return dom.el('input');
+      },
+      register(entries) { Object.assign(figures, entries); },
+    },
+  };
+  const source = path.join(__dirname, 'figures-google-certifications.js');
+  vm.runInNewContext(fs.readFileSync(source, 'utf8'), { window, document: dom.document });
+  const pca = require('../certifications/google/tracks/pca.json');
+  for (const lesson of pca.lessons) {
+    const slug = path.basename(lesson.path);
+    const fixture = require(path.join(__dirname, '..', lesson.path, 'outputs/decision.json'));
+    const [cheap, middle, expensive] = fixture.options;
+    const host = dom.el('div');
+    figures['google-' + slug](host);
+    const selected = () => dom.findAll(host, node => node.className === 'cf-status')[0].innerHTML.split('<small>')[0];
+    const svg = dom.findAll(host, node => node.tagName === 'SVG')[0];
+    const children = svg.childNodes.length;
+    assert.equal(selected(), middle.name, slug);
+    controls.budget(cheap.monthly_usd);
+    assert.equal(selected(), 'No eligible design', slug);
+    controls.limit(cheap.observation);
+    assert.equal(selected(), cheap.name, slug);
+    controls.budget(expensive.monthly_usd);
+    assert.equal(selected(), cheap.name, slug);
+    assert.equal(svg.childNodes.length, children, slug);
+  }
+});
+
 function loadMcpLabLogic() {
   const file = path.join(__dirname, 'figures-mcp.js');
   const source = fs.readFileSync(file, 'utf8');
@@ -550,7 +615,17 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
   assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
-  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 30);
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 37);
+  const pca = certifications.tracks.find(track => track.id === 'google-pca');
+  assert.equal(pca.exam.questionCount, '50–60');
+  assert.deepEqual(pca.lessons.map(ref => ref.path.split('/').at(-1).slice(0, 2)), ['60', '61', '62', '63', '64', '65', '66']);
+  assert.deepEqual(pca.domains.map(domain => domain.weight), [25, 17.5, 17.5, 15, 12.5, 12.5]);
+  const pcaMock = certifications.assessmentsById['google-pca-mock-01'];
+  assert.equal(pcaMock.questions.length, 56);
+  assert.equal(pcaMock.timeLimitMinutes, 120);
+  for (const caseName of ['Alder Cold Chain', 'Bramble Transit']) {
+    assert.equal(pcaMock.questions.filter(question => question.prompt.startsWith(caseName + ':')).length, 7);
+  }
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
@@ -681,6 +756,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);
   assert.match(googleDiscovery, /href="certification\?id=google-gai-l"/);
   assert.match(googleDiscovery, /href="certification\?id=google-ace"/);
+  assert.match(googleDiscovery, /href="certification\?id=google-pca"/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 

@@ -6,6 +6,9 @@ diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](C
 **Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
 12-question diagnostic, a 50-question full mock, and a credential-free Cloud
 Run MCP release capstone.
+
+**Professional Cloud Architect (`PCA`)** is published with seven lessons, a
+12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
 **Professional Agentic Architect** is in active development using the six shared
 foundation lessons (`00`–`05`).
 
@@ -19,6 +22,7 @@ guarantee a passing result.
 |---|---|---|---|---|
 | GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
 | ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
+| PCA | [Google Cloud Professional Cloud Architect](https://aiengineeringfromscratch.com/certification?id=google-pca) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
 
 ## Lesson index
 
@@ -50,6 +54,15 @@ The route reuses the shared [Agent Runtime](lessons/30-agent-runtime-deployment/
 [Cloud Run](lessons/31-cloud-run-deployment/), [MCP contract](lessons/25-mcp-tool-contracts/),
 and [responsible AI](lessons/05-responsible-ai-and-data-governance/) lessons as optional
 deep dives. The required route does not assume prior agent engineering experience.
+
+### Professional Cloud Architect (`60`–`66`)
+- [60 — Turn Cloud Requirements into Architecture Decisions](lessons/60-architecture-requirements-and-tradeoffs/)
+- [61 — Provision Hybrid Infrastructure and AI Workloads](lessons/61-hybrid-infrastructure-and-ai-workloads/)
+- [62 — Design Cloud Trust Boundaries and Prove Compliance](lessons/62-cloud-trust-boundaries-and-compliance/)
+- [63 — Optimize Cloud Processes and Unit Economics](lessons/63-process-optimization-and-cost/)
+- [64 — Ship a Cloud Migration with Evidence Gates](lessons/64-migration-and-implementation-gates/)
+- [65 — Operate Cloud Services with SLOs and Recovery Drills](lessons/65-reliability-and-operations/)
+- [66 — Defend a Cloud Architecture Packet](lessons/66-cloud-architecture-packet-capstone/)
 
 ## Onboarding and authoring
 

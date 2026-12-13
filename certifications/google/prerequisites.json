@@ -100,6 +100,25 @@
       "certifications/google/lessons/43-networking-and-infrastructure-as-code",
       "certifications/google/lessons/44-operating-cloud-solutions",
       "certifications/google/lessons/45-iam-and-workload-identity"
+    ],
+    "certifications/google/lessons/60-architecture-requirements-and-tradeoffs": [],
+    "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads": [
+      "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+    ],
+    "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance": [
+      "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+    ],
+    "certifications/google/lessons/63-process-optimization-and-cost": [
+      "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+    ],
+    "certifications/google/lessons/64-migration-and-implementation-gates": [
+      "certifications/google/lessons/63-process-optimization-and-cost"
+    ],
+    "certifications/google/lessons/65-reliability-and-operations": [
+      "certifications/google/lessons/64-migration-and-implementation-gates"
+    ],
+    "certifications/google/lessons/66-cloud-architecture-packet-capstone": [
+      "certifications/google/lessons/65-reliability-and-operations"
     ]
   }
 }
