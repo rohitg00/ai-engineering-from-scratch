@@ -143,6 +143,8 @@ def shuffled_positions(relative: str, questions: list[dict[str, Any]]) -> dict[t
         rng.shuffle(order)
         orders[option_count, correct_count] = order
     return orders
+
+
 def process(path: Path) -> tuple[
     int,
     list[str],
