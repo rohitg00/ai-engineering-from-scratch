@@ -1,6 +1,6 @@
 {
   "id": "aws-dop-c02-diagnostic",
-  "version": 4,
+  "version": 5,
   "track": "aws-dop-c02",
   "kind": "diagnostic",
   "title": "DevOps Engineer Professional Diagnostic",
@@ -157,7 +157,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement highly available solutions to meet resilience and business requirements.",
       "type": "single",
-      "prompt": "A GPU inference fleet can sustain 40 requests per second per AZ after loading the model. Peak demand is 70. What does the loss of one AZ expose?",
+      "prompt": "A GPU inference fleet runs in exactly two Availability Zones, each sustaining 40 requests per second after loading the model. Peak demand is 70 requests per second. What does the loss of one AZ expose?",
       "options": [
         "A surviving capacity shortfall of 30 per second",
         "No capacity risk if the health check succeeds",
