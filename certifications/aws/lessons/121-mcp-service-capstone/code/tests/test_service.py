@@ -45,6 +45,9 @@ class ServiceTests(unittest.TestCase):
     def test_retrieval_returns_no_context_without_overlap(self):
         self.assertIsNone(retrieve("volcano"))
 
+    def test_retrieval_ignores_overlap_on_common_words(self):
+        self.assertIsNone(retrieve("Where is the volcano?"))
+
     def test_rejects_blank_or_oversized_retrieval_query(self):
         for query in ("  ", "x" * 161):
             with self.subTest(query=query):

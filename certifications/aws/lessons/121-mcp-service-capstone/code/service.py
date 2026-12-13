@@ -12,6 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 VERSION = "2025-11-25"
 MAX_BYTES = 4096
+STOP_WORDS = frozenset("a an and are for how in is it of on or that the to was what when where which who with".split())
 CORPUS = {
     "evaluation": "Evaluate each model revision on the same held-out questions.",
     "rollback": "Restore the previous index snapshot and pin its embedding model revision.",
@@ -28,10 +29,14 @@ TOOL = {
 }
 
 
+def terms(text):
+    return set(re.findall(r"[a-z]+", text.lower())) - STOP_WORDS
+
+
 def retrieve(query):
-    words = set(re.findall(r"[a-z]+", query.lower()))
+    words = terms(query)
     score, source = max(
-        (len(words & set(re.findall(r"[a-z]+", passage.lower()))), source)
+        (len(words & terms(passage)), source)
         for source, passage in CORPUS.items()
     )
     return f"{source}: {CORPUS[source]}" if score else None

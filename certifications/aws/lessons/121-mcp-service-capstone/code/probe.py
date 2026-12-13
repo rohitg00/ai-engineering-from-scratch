@@ -48,7 +48,7 @@ def exercise():
             notification, _ = exchange(url, "notifications/initialized", notification=True)
             _, tools = exchange(url, "tools/list")
             _, known = exchange(url, "tools/call", {"name": "retrieve_context", "arguments": {"query": "restore index snapshot"}})
-            _, unknown = exchange(url, "tools/call", {"name": "retrieve_context", "arguments": {"query": "volcano"}})
+            _, unknown = exchange(url, "tools/call", {"name": "retrieve_context", "arguments": {"query": "Where is the volcano?"}})
             origin, _ = exchange(url, "tools/list", headers={"Origin": "https://example.invalid"})
         finally:
             server.shutdown()
