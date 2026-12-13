@@ -30,16 +30,19 @@ TOOL = {
 
 
 def terms(text):
-    return set(re.findall(r"[a-z]+", text.lower())) - STOP_WORDS
+    words = set(re.findall(r"[a-z]+", text.lower())) - STOP_WORDS
+    return {re.sub(r"(\w{3,})at(?:e[ds]?|ing|ion[s]?)$", r"\1ate", word) for word in words}
 
 
 def retrieve(query):
     words = terms(query)
-    score, source = max(
-        (len(words & terms(passage)), source)
-        for source, passage in CORPUS.items()
-    )
-    return f"{source}: {CORPUS[source]}" if score else None
+    scores = {source: len(words & terms(passage)) for source, passage in CORPUS.items()}
+    best = max(scores.values())
+    matches = [source for source, score in scores.items() if score == best]
+    if not best or len(matches) != 1:
+        return None
+    source = matches[0]
+    return f"{source}: {CORPUS[source]}"
 
 
 def respond(method, headers, raw):

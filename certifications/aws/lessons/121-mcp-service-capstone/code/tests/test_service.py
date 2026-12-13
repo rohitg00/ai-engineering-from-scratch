@@ -48,6 +48,14 @@ class ServiceTests(unittest.TestCase):
     def test_retrieval_ignores_overlap_on_common_words(self):
         self.assertIsNone(retrieve("Where is the volcano?"))
 
+    def test_retrieval_normalizes_evaluated_and_evaluation(self):
+        for query in ("What is the model evaluated on?", "model evaluation"):
+            with self.subTest(query=query):
+                self.assertEqual(retrieve(query), "evaluation: Evaluate each model revision on the same held-out questions.")
+
+    def test_retrieval_does_not_choose_between_equal_matches(self):
+        self.assertIsNone(retrieve("model"))
+
     def test_rejects_blank_or_oversized_retrieval_query(self):
         for query in ("  ", "x" * 161):
             with self.subTest(query=query):
