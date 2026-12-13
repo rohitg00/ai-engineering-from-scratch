@@ -1,6 +1,6 @@
 # Design a Governed Data Platform
 
-> Translate business requirements into a contract before you approve a data workload.
+> Design a regional training data contract for a fraud classifier.
 
 **Type:** Build
 **Languages:** Python
@@ -16,11 +16,11 @@
 
 ## The Concept
 
-A retail cooperative wants sales by region, but identifiable purchase records must stay in an approved geography. Separate raw events, curated facts, and broader aggregates. Write down what is allowed to leave the raw tier before choosing a service. A hash that consistently identifies a customer can still expose that customer's behavior across purchases. Ask whether an analyst can combine the output with a second table to reidentify people. Name the dataset owner who can approve a change in use or investigate a policy violation.
+A payments consortium trains a fraud classifier across several markets. Identifiable transaction and chargeback records must stay in the approved geography. Researchers receive only approved, lineage-tracked training features and evaluation aggregates. Consistently hashed account IDs can still be linked across datasets. Name the data owner who can approve a new feature, training purpose, or export.
 
 ### Trace the boundaries
 
-Draw the path from arrival through staging, processing, query results, backups, and logs. Google Cloud service locations, organization policy constraints, and replication controls address related but not identical concerns. A regional dataset does not prove that another process cannot export it elsewhere. Check which services support resource-location policy and inspect where the workers, sinks, and backups are created. Give a production pipeline a dedicated writer identity scoped to its source and destination. A reporting reader generally needs the curated interface rather than a raw-table grant. List inherited grants and test with the intended principal. Separate production from development and use generated rows for tests.
+Draw the path from arrival through staging, processing, query results, backups, and logs. Google Cloud service locations, organization policy constraints, and replication controls address related but not identical concerns. A regional dataset does not prove that another process cannot export it elsewhere. Check which services support resource-location policy and inspect where the workers, sinks, and backups are created. Give a production pipeline a dedicated writer identity scoped to its source and destination. A training reader generally needs the curated interface rather than a raw-table grant. List inherited grants and test with the intended principal. Separate production from development and use generated rows for tests.
 
 Encryption at rest does not stop a principal with legitimate query access from reading plaintext. Customer-managed keys can give the organization control of access and lifecycle. Record the key's location and who may rotate or disable it, then test whether the intended recovery environment can still decrypt the backup. Limit rows and columns separately: a consumer allowed to see a regional market need not see every field for that market. A view that drops email does not help if the same principal can read the source. Include a negative test for unintended direct source access.
 
@@ -28,7 +28,7 @@ Encryption at rest does not stop a principal with legitimate query access from r
 
 Record the recovery point objective (RPO), the maximum lost history, and the recovery time objective (RTO), the maximum time to restore an agreed level of service. A replica can improve availability yet quickly propagate a bad delete. Restore a known clean version to isolation, check actual data loss, reconcile counts and totals, and test when the consumer can query fresh enough data. Store the cutoff and finish timestamps independently. A passed backup job indicates that a copy was made, not that a restoration meets the contract.
 
-Choose the consistency requirement at each boundary. An order service may need atomic updates across several related rows. Reporting can often tolerate eventual ingestion if users know which completed partitions they can query. Define a freshness indicator such as the share of expected hourly partitions available by their deadline. That indicator says more about the product than the uptime of a component. For a migration or provider exit, consider portable snapshots and track which SQL functions, IAM rules, catalog fields, and runbooks still need translation.
+Choose the consistency requirement at each boundary. An order service may need atomic updates across several related rows. Offline training can tolerate eventual ingestion if each run pins completed, labeled partitions. Define a freshness indicator such as the share of expected hourly partitions available by their deadline. That indicator says more about the product than the uptime of a component. For a migration or provider exit, consider portable snapshots and track which SQL functions, IAM rules, catalog fields, and runbooks still need translation.
 
 The design fixture encodes one approved location, exact grants for two identities, and two distinct rehearsal thresholds. Its synthetic labels are not Google Cloud location rules. It does not try to infer inherited IAM or legal compliance. Treat it as a short contract you can annotate with the production evidence it would need.
 
@@ -42,13 +42,13 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Move raw data outside the approved region, then restore the region and grant the reader access to raw rows. Finally, exceed the measured recovery time without exceeding tolerated loss.
+Move raw chargeback labels outside the approved region, then restore the region and grant the training reader access to raw rows. Finally, breach the restore-time target without breaching tolerated loss. Decide whether the next training run can use the restored snapshot.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 
 ## Shipped Artifact
 
-Copy [`outputs/design.json`](../outputs/design.json) outside the lesson directory. The file contains one reference scenario; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
+Copy [`outputs/design.json`](../outputs/design.json) outside the lesson directory. The file contains the reference fraud training contract; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
 
 ## Verify It
 

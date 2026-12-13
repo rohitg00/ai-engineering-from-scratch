@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What should a storage shortlist apply before price ranking?",
+      "question": "Which evidence should drive the storage choice for online model features?",
       "options": [
         "Product names",
         "The service owner's team size",

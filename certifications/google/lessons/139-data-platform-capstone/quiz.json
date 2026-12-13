@@ -5,19 +5,19 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "When is a rerun proof of idempotence?",
+      "question": "When does a replay prove the training partition is idempotent?",
       "options": [
         "Logical published output stays identical",
-        "The second task starts at a later time",
+        "An engineer manually removes duplicates",
         "Logs contain the same number of lines",
-        "An engineer manually removes duplicates"
+        "The second task starts at a later time"
       ],
       "correct": 0,
       "explanation": "An idempotent publication yields the same logical result from the same input without manual repair."
     },
     {
       "stage": "check",
-      "question": "Which release test addresses unauthorized raw access?",
+      "question": "Which test checks a model evaluator cannot read raw inputs?",
       "options": [
         "Verify that the editor can read raw data",
         "Check only the curated dashboard load time",
@@ -65,15 +65,15 @@
     },
     {
       "stage": "post",
-      "question": "What evidence goes beyond the release validator's five gates?",
+      "question": "Which evidence still belongs in the notes outside the six modeled gates?",
       "options": [
-        "The expected warehouse revenue total",
+        "The measured restoration time",
         "Feature time and document provenance",
-        "The digest of the rerun batch partition",
-        "The measured restoration time"
+        "The expected warehouse evaluation total",
+        "The digest of the rerun batch partition"
       ],
       "correct": 1,
-      "explanation": "The packet can record AI-serving evidence separately because the release fixture does not gate it."
+      "explanation": "The retrieval canary gates access to selected chunks. Feature times and citation provenance are additional release evidence."
     }
   ]
 }

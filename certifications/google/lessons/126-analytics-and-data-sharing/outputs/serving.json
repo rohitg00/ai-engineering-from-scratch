@@ -7,7 +7,7 @@
   "columns": [
     "market",
     "day",
-    "revenue"
+    "eval_cases"
   ],
   "direct_raw_access": false,
   "bytes_processed": 1200,
@@ -16,14 +16,14 @@
     {
       "market": "fr",
       "day": "2026-12-12",
-      "revenue": 90,
-      "email": "never-share@example.invalid"
+      "eval_cases": 90,
+      "prompt": "Synthetic customer prompt A"
     },
     {
       "market": "ca",
       "day": "2026-12-12",
-      "revenue": 70,
-      "email": "not-shared@example.invalid"
+      "eval_cases": 70,
+      "prompt": "Synthetic customer prompt B"
     }
   ]
 }

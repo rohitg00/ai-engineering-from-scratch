@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What does a replay manifest pin?",
+      "question": "What does a classifier training replay manifest pin?",
       "options": [
         "The last worker start time",
         "The input object generations",
-        "The current warehouse bill",
-        "The dashboard export directory"
+        "The dashboard export directory",
+        "The current warehouse bill"
       ],
       "correct": 1,
       "explanation": "Pinning object generations ensures a retry can read the same source rather than a newer file."
@@ -65,11 +65,11 @@
     },
     {
       "stage": "post",
-      "question": "Record counts match but sales differ. What must be reconciled?",
+      "question": "Training row counts match but token totals differ. What must be reconciled?",
       "options": [
         "Accepted amounts and business totals",
-        "Log sizes and retries",
         "The number of deployed worker nodes",
+        "Log sizes and retries",
         "Write permissions on the staging bucket"
       ],
       "correct": 0,

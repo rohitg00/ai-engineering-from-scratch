@@ -6,7 +6,7 @@
   "shortName": "Professional Data Engineer",
   "level": "Professional",
   "accent": "blue",
-  "summary": "Design governed data systems, build replayable pipelines, serve analytics and AI, and rehearse recovery before releasing a data product.",
+  "summary": "Design governed data systems through model training, online features, inference analytics, and a rehearsed retrieval data release.",
   "audience": "Data engineers and platform practitioners designing, building, and operating data workloads on Google Cloud.",
   "recommendedExperience": [
     "Google recommends 3+ years of industry experience, including 1+ years designing and managing solutions using Google Cloud",

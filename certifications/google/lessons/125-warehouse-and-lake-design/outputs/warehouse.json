@@ -1,30 +1,30 @@
 {
   "facts": [
     {
-      "order": "01",
-      "sku": "book",
-      "amount": 7
+      "request_id": "01",
+      "model_version": "support-v1",
+      "tokens": 7
     },
     {
-      "order": "02",
-      "sku": "pen",
-      "amount": 3
+      "request_id": "02",
+      "model_version": "summary-v2",
+      "tokens": 3
     }
   ],
   "dimension": [
     {
-      "sku": "book",
-      "category": "print"
+      "model_version": "support-v1",
+      "model_family": "retrieval"
     },
     {
-      "sku": "pen",
-      "category": "supply"
+      "model_version": "summary-v2",
+      "model_family": "summarization"
     }
   ],
   "catalog": {
-    "owner": "commerce",
+    "owner": "model-evaluation",
     "classification": "internal",
-    "lineage": "orders/2026-12-12"
+    "lineage": "inference-logs/2026-12-12"
   },
   "expected_total": 10
 }

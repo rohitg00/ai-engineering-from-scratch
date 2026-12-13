@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What is an RPO?",
+      "question": "What does the fraud training data's recovery point objective limit?",
       "options": [
-        "Percent of jobs meeting deadlines",
+        "Maximum time before access returns",
         "The maximum amount of lost history",
         "Expected delay in scheduled loads",
-        "Maximum time before access returns"
+        "Percent of jobs meeting deadlines"
       ],
       "correct": 1,
       "explanation": "The recovery point objective describes lost history; elapsed recovery time is the RTO."

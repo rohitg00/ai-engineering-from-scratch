@@ -1,6 +1,6 @@
 # Process Late and Duplicate Events
 
-> Assign events to event-time windows before you approve a data workload.
+> Build a replayable streaming feature for a recommendation model.
 
 **Type:** Build
 **Languages:** Python
@@ -16,19 +16,19 @@
 
 ## The Concept
 
-A store's inventory sensor can reconnect after closing and send measurements in a burst. Pub/Sub can decouple devices from the processors; Beam on Dataflow can transform, aggregate, and write events. Transport does not choose the store's definition of a minute or determine whether two publications refer to the same observation. Require a stable business event identifier and specify whose timestamps are authoritative. A producer retry should retain the previous business identifier even if a new transport message ID is assigned.
+A recommendation model uses recent item-interaction counts as an online feature. A disconnected client can send old interactions in a burst; counting retries twice changes the model's input. Pub/Sub decouples clients from processing, and Beam on Dataflow can window and aggregate interactions. Require a stable interaction ID and use the interaction timestamp rather than worker arrival time.
 
 ### Use the clock the question asks about
 
 Event time is when the observation happened. Processing time is when a worker sees it; ingestion time is another observable boundary. Use event time for historical totals and an operational clock to observe delay. Fixed event-time windows of 60 seconds starting at zero contain timestamp 59 in the first window and timestamp 60 in the next. A watermark is an estimate of event-time completeness, not proof the source has no older records left. Triggers decide when to publish a pane. Ask whether readers see early results, on-time results, and revisions or only a finalized output.
 
-An allowed-lateness horizon determines how long the system can keep state and update the window. A longer horizon catches more delayed devices but keeps more state and makes stability of results harder to promise. A sink storing the latest totals should use an output key that identifies the window and group. Appending each cumulative update and summing every version inflates totals. If the sink stores incremental deltas instead, its deduplication contract must prevent the same delta from being applied twice. Select the output model with the consumer who will read it.
+An allowed-lateness horizon determines how long the system can keep state and update the window. A longer horizon catches more delayed interactions but keeps more state and makes stability of results harder to promise. A sink storing the latest totals should use an output key that identifies the window and group. Appending each cumulative update and summing every version inflates totals. If the sink stores incremental deltas instead, its deduplication contract must prevent the same delta from being applied twice. Select the output model with the consumer who will read it.
 
 ### Specify the boundaries of delivery guarantees
 
 Subscriber delivery guarantees, worker retry behavior, and external sink writes are different boundaries. Stable business IDs help keep repeated publisher retries from inflating results. Record the deduplication retention horizon; memory cannot grow indefinitely while IDs remain globally remembered forever. Use an idempotent sink or appropriate transaction mechanism for externally visible effects. Track key distribution: a single dominant grouping key can delay one stage while total utilization or throughput appears healthy. Route schema or quality failures to quarantine rather than retrying permanently invalid events forever.
 
-A late correction path stores events outside the permitted window in a controlled destination. It should record affected windows, the reason for correction, and how updates are reconciled. Keep raw history long enough to regenerate the affected results. Compare age of the oldest unprocessed event, duplicate counts, late counts, and freshness of the served data. High events per second does not show whether a market's midnight window is complete.
+A late correction path stores events outside the permitted window in a controlled destination. It should record affected windows, the reason for correction, and how updates are reconciled. Keep raw history long enough to regenerate the affected results. Compare age of the oldest unprocessed event, duplicate counts, late counts, and freshness of the served data. High events per second does not show whether the model's active feature window is complete.
 
 The model receives an explicit watermark alongside each event and retains the highest observed value. It evicts deduplication state after the deadline, accepts an event exactly at the modeled deadline, and routes an event after it to correction. It does not implement Beam triggers, runner watermark computation, or concurrent sinks. Hold the event timestamp constant while changing only the watermark: if the event crosses the correction boundary you can explain the change in output without confusing window assignment with a publication policy.
 
@@ -42,13 +42,13 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Lower event c's observed watermark from 93 to 90. Predict the resulting total and correction list before checking. Then change the duplicate ID and explain why transport metadata cannot detect semantic duplicates.
+Lower interaction c's observed watermark from 93 to 90. Predict which feature window is revised and which interactions require an offline correction. Then change the duplicate ID and explain how reconstructed training features could diverge from what the serving model saw.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 
 ## Shipped Artifact
 
-Copy [`outputs/stream.json`](../outputs/stream.json) outside the lesson directory. The file contains one reference scenario; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
+Copy [`outputs/stream.json`](../outputs/stream.json) outside the lesson directory. The file contains the reference recommendation feature stream; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
 
 ## Verify It
 

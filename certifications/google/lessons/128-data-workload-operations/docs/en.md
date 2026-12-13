@@ -1,6 +1,6 @@
 # Operate and Recover Data Workloads
 
-> Distinguish freshness, latency, and capacity signals before you approve a data workload.
+> Recover model-data freshness before paying for more capacity.
 
 **Type:** Build
 **Languages:** Python
@@ -16,13 +16,13 @@
 
 ## The Concept
 
-An inventory report is 35 minutes behind its source. The recent deployment appears healthy and most queries succeed, so the first impulse is to increase capacity. That may help if jobs are queued behind a backfill, but capacity will not fix an upstream file that never arrived. Start from the product SLO and reconstruct stage timestamps: arrival, validation, transform start and finish, and query visibility. A worker uptime graph can look normal while a downstream table stops receiving updates. Separate stage efficiency from end-to-end freshness.
+A recommendation model's features are 35 minutes behind while a historical backfill runs. A GPU may sit idle waiting for a dataset or be saturated generating embeddings; neither explains a warehouse queue by itself. Start from the feature freshness SLO, then separate source arrival, warehouse queue and execution, GPU batch queue and time, and visibility to the model. More slots or GPUs cannot repair a missing upstream shard.
 
 ### Locate the bottleneck before buying capacity
 
-Inspect Cloud Monitoring and Cloud Logging for pipeline lag, errors, rejections, retries, input volume, and skew. Correlate a job's identity and timestamp with warehouse job metadata and scheduler logs. In BigQuery, queue time, slot usage, and query plan can separate contention from a poorly written query. BigQuery reservations and assignments can separate workloads such as critical reporting and bulk processing within a chosen capacity model. Use job priorities when the workload can tolerate waiting; batch priority is a scheduling decision, not proof of capacity isolation. Compare on-demand costs and an Editions capacity configuration for representative usage and SLOs. Don't infer spend directly from one latency chart or from averages that hide peak periods.
+Inspect Cloud Monitoring and Cloud Logging for pipeline lag, errors, rejections, retries, input volume, and skew. Correlate a job's identity and timestamp with warehouse job metadata and scheduler logs. In BigQuery, queue time, slot usage, and query plan can separate contention from a poorly written query. BigQuery reservations and assignments can separate workloads such as fresh feature extraction and bulk dataset rebuilds within a chosen capacity model. Use job priorities when the workload can tolerate waiting; batch priority is a scheduling decision, not proof of capacity isolation. Compare on-demand costs and an Editions capacity configuration for representative usage and SLOs. Don't infer spend directly from one latency chart or from averages that hide peak periods.
 
-Decide whether intermittent Dataproc jobs should run in ephemeral clusters or a suitable serverless batch, and when sustained workload demands justify a persistent cluster. Retaining an idle cluster may cost more than repeated provisioning, while strict startup requirements may reverse the trade-off. Use resource and budget visibility with named owners. Verify whether costs, throttles, or scheduling delay explain the symptom before scaling, then track whether the change actually improves the consumer's delay.
+Decide whether intermittent Dataproc jobs should run in ephemeral clusters or a suitable serverless batch, and when sustained workload demands justify a persistent cluster. Retaining an idle cluster may cost more than repeated provisioning, while strict startup requirements may reverse the trade-off. Use resource and budget visibility with named owners. Verify whether costs, throttles, or scheduling delay explain the symptom before scaling, then track whether the change improves the consumer's delay. Compare GPU-hours and cost per accepted embedding across batch sizes; check CPU input stalls and queue time separately from accelerator utilization. BigQuery reservations do not reserve GPU capacity.
 
 ### Make repairs narrow and repeatable
 
@@ -42,13 +42,13 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Lower slot utilization but keep queue time high. Compare that result with an unhealthy source, then correct the diagnosis evidence. Point the replay at a different date and check whether improved aggregate freshness alone can approve the recovery.
+Lower slot utilization but keep queue time high. Compare that result with an unhealthy source and name the missing evidence before adjusting capacity. Replay the wrong date even though the latest feature slice is fresh. Explain what breaks when the model rebuilds historical training examples.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 
 ## Shipped Artifact
 
-Copy [`outputs/recovery.json`](../outputs/recovery.json) outside the lesson directory. The file contains one reference scenario; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
+Copy [`outputs/recovery.json`](../outputs/recovery.json) outside the lesson directory. The file contains the reference feature recovery rehearsal; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
 
 ## Verify It
 

@@ -5,22 +5,22 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What is fact table grain?",
+      "question": "What does fact table grain specify in the model telemetry warehouse?",
       "options": [
-        "Which service stores backups",
+        "Which query job ran first",
         "How long rows stay cached",
         "What each row represents",
-        "Which query job ran first"
+        "Which service stores backups"
       ],
       "correct": 2,
       "explanation": "Grain identifies the real-world event or entity represented by exactly one fact row."
     },
     {
       "stage": "check",
-      "question": "One order matches two product rows. What can happen?",
+      "question": "One inference request matches two model-version dimension rows. What can happen?",
       "options": [
         "The warehouse drops both copies",
-        "The order's ID changes automatically",
+        "The request ID changes automatically",
         "The joined result counts it twice",
         "The join becomes an atomic write"
       ],

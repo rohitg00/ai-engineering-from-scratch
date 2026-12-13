@@ -31,7 +31,7 @@ class LabTests(unittest.TestCase):
 
     def test_reconcile(self):
         plan = self.plan
-        plan['facts'][0]['amount'] = 8
+        plan['facts'][0]['tokens'] = 8
         self.assertIn("joined total differs", validate(plan))
 
     def test_catalog(self):

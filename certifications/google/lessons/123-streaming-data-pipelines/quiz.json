@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which timestamp defines the business window for a stock reading?",
+      "question": "Which timestamp defines a recommendation feature's interaction window?",
       "options": [
-        "The subscription creation time",
+        "The dashboard's refresh time",
         "The worker's start timestamp",
         "The producer's event timestamp",
-        "The dashboard's refresh time"
+        "The subscription creation time"
       ],
       "correct": 2,
       "explanation": "Event-time windows place records where the underlying observation occurred."
@@ -29,10 +29,10 @@
     },
     {
       "stage": "check",
-      "question": "A retry publishes a new transport message for the same sale. What identifies it?",
+      "question": "A retry emits another message for the same recommendation interaction. What identifies the event?",
       "options": [
-        "The transport message timestamp",
         "The consumer's receive attempt",
+        "The transport message timestamp",
         "The subscription's routing name",
         "The stable ID for the sale event"
       ],

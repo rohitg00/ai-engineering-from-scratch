@@ -14,8 +14,8 @@ def transform(rows):
         if not isinstance(row, dict):
             rejected.append(row)
             continue
-        key, amount = row.get("id"), row.get("amount")
-        if not isinstance(key, str) or not key or key in seen or type(amount) is not int or amount < 0:
+        key, token_count = row.get("id"), row.get("token_count")
+        if not isinstance(key, str) or not key or key in seen or type(token_count) is not int or token_count < 0:
             rejected.append(row)
         else:
             accepted.append(row)
@@ -27,8 +27,8 @@ def publish(tables, plan):
     accepted, rejected = transform(plan["rows"])
     if len(accepted) != plan["expected_accepted"]:
         return ["accepted row count did not reconcile"]
-    if sum(row["amount"] for row in accepted) != plan["expected_total"]:
-        return ["accepted amount did not reconcile"]
+    if sum(row["token_count"] for row in accepted) != plan["expected_tokens"]:
+        return ["accepted token count did not reconcile"]
     if len(rejected) != plan["expected_rejects"]:
         return ["reject count did not reconcile"]
     tables[plan["partition"]] = {"generation": plan["generation"], "rows": deepcopy(accepted)}

@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What measures a data product falling behind?",
+      "question": "What measures an online model's feature data falling behind?",
       "options": [
         "Mean size of deployed job packages",
         "Counts of worker identities in the project",
@@ -41,11 +41,11 @@
     },
     {
       "stage": "check",
-      "question": "What can protect urgent queries from heavy backfills?",
+      "question": "What can protect urgent feature queries from historical training backfills?",
       "options": [
-        "More worker retries on the backfill DAG",
-        "A longer object retention setting",
         "Splitting cost reports by billing month",
+        "A longer object retention setting",
+        "More worker retries on the backfill DAG",
         "Dedicated capacity for critical jobs"
       ],
       "correct": 3,

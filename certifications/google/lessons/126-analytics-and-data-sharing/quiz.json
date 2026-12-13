@@ -29,12 +29,12 @@
     },
     {
       "stage": "check",
-      "question": "A partner needs aggregate results but not raw reads. What fits?",
+      "question": "A partner needs aggregate evaluation results but not raw prompts. What fits?",
       "options": [
+        "A BI Engine reservation for the partner",
         "Source project Editor",
-        "A private name for the unfiltered table",
         "An authorized view over the source",
-        "A BI Engine reservation for the partner"
+        "A private name for the unfiltered table"
       ],
       "correct": 2,
       "explanation": "An authorized view lets consumers query approved results without granting source table permissions."

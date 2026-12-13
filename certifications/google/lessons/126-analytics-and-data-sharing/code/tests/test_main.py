@@ -26,7 +26,7 @@ class LabTests(unittest.TestCase):
 
     def test_sensitive_column(self):
         plan = self.plan
-        plan['columns'].append('email')
+        plan['columns'].append('prompt')
         self.assertIn("projection exposes unapproved columns", validate(plan))
 
     def test_sensitive_row(self):
@@ -41,7 +41,7 @@ class LabTests(unittest.TestCase):
 
     def test_projection(self):
         plan = self.plan
-        self.assertEqual(project(plan), [{'market': 'fr', 'day': '2026-12-12', 'revenue': 90}])
+        self.assertEqual(project(plan), [{'market': 'fr', 'day': '2026-12-12', 'eval_cases': 90}])
 
 
 if __name__ == "__main__":

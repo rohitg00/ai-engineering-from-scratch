@@ -39,6 +39,17 @@ class LabTests(unittest.TestCase):
         plan['restore_minutes'] = 61
         self.assertIn("isolated recovery", validate(plan))
 
+    def test_retrieval_canary_blocks_revoked_access(self):
+        self.plan['revoked_chunk_returned'] = True
+        self.assertIn("retrieval canary", validate(self.plan))
+
+    def test_retrieval_canary_requires_candidate_and_positive_control(self):
+        for key, value in (('canary_index', self.plan['rollback_index']),
+                           ('allowed_chunk_returned', False),
+                           ('rollback_index', self.plan['candidate_index'])):
+            with self.subTest(key=key):
+                self.assertIn("retrieval canary", validate({**self.plan, key: value}))
+
 
 if __name__ == "__main__":
     unittest.main()

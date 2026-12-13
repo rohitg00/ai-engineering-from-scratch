@@ -1,6 +1,6 @@
 # Build a Replayable Batch Pipeline
 
-> Choose a processing engine by workload before you approve a data workload.
+> Build and replay a daily partition of labeled training examples.
 
 **Type:** Build
 **Languages:** Python
@@ -16,7 +16,7 @@
 
 ## The Concept
 
-Each store deposits a daily sales file. Some files are resent after a network timeout, and restarting the workflow has counted the same sales twice. An upload signal tells you an object arrived, not that every store delivered a valid file. Define the expected sources, destination partition, schema, identity, and network path. The run manifest names immutable input versions so an operator knows whether a restart will rerun the same source or accidentally pick up a replacement file.
+Annotation teams deposit daily labeled examples for a support-ticket classifier. A retry duplicated examples and distorted class frequencies. An upload signal says an object arrived, not that every expected annotation batch is valid. Record immutable input generations, the target training partition, schema, identity, and network path before processing.
 
 ### Select an engine and operating model
 
@@ -26,9 +26,9 @@ An orchestrator such as Cloud Composer can schedule a dependent DAG. Workflows c
 
 ### Test at the publication boundary
 
-Stage transformed rows under a run identifier before exposing them. Reconcile accepted amounts, row counts, and rejects against the manifest. Record rejected input with source lineage and reason, under restricted access and retention. Publish atomically at the granularity readers need. Replacing one intended partition works when the source generation contains the complete partition. A keyed merge can fit row-level changes if the source supplies stable keys and ordering. Neither strategy prevents races unless concurrent writers have a defined coordination or transactional mechanism.
+Stage transformed rows under a run identifier before exposing them. Reconcile accepted token totals, row counts, and rejects against the manifest. Record rejected input with source lineage and reason, under restricted access and retention. Publish atomically at the granularity readers need. Replacing one intended partition works when the source generation contains the complete partition. A keyed merge can fit row-level changes if the source supplies stable keys and ordering. Neither strategy prevents races unless concurrent writers have a defined coordination or transactional mechanism.
 
-The local contract treats the first valid record for each ID as accepted and amounts as nonnegative integer cents. A different contract might allow negative refund rows or place all conflicting duplicates in quarantine. Keep the rejected rows separate from the metric you display. A failed validation must leave the last good partition available. Compare logical output rather than run timestamps when checking repeatability.
+The local contract treats the first valid record for each ID as accepted and token counts as nonnegative integers. A stricter contract could check class coverage or quarantine all conflicting duplicates. Keep the rejected rows separate from the metric you display. A failed validation must leave the last good partition available. Compare logical output rather than run timestamps when checking repeatability.
 
 Backfills have a wider operating impact than ordinary publication. Use a separate backfill priority or capacity budget; don't make today's SLA depend on reprocessing the whole year. Rerun a bounded affected partition using its immutable manifest and documented transformation version. Publish only after the same assertions as a normal run, and record why a historic value changed. If a correction races with a scheduled run, require the current writer to prove its input version is still appropriate before replacing the result.
 
@@ -42,13 +42,13 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Read the replay test and inspect how two runs use the same table. Change an accepted amount without updating the expected total, then try adding a valid zero-cent row without updating the expected accepted count. Try a duplicate ID and predict whether the partition should advance.
+Replay the same training partition and compare the published rows. Change the token count on an accepted example, then separately add a valid zero-token example without updating the manifest. Try a duplicate example ID. Explain why matching a token total alone cannot establish completeness.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 
 ## Shipped Artifact
 
-Copy [`outputs/batch.json`](../outputs/batch.json) outside the lesson directory. The file contains one reference scenario; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
+Copy [`outputs/batch.json`](../outputs/batch.json) outside the lesson directory. The file contains the reference classifier training partition; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
 
 ## Verify It
 

@@ -11,15 +11,15 @@ from collections import Counter
 
 def validate(plan):
     issues = []
-    keys = Counter(row["sku"] for row in plan["dimension"])
-    order_ids = [row["order"] for row in plan["facts"]]
-    if len(order_ids) != len(set(order_ids)):
+    keys = Counter(row["model_version"] for row in plan["dimension"])
+    request_ids = [row["request_id"] for row in plan["facts"]]
+    if len(request_ids) != len(set(request_ids)):
         issues.append("fact grain violated")
-    if any(keys[row["sku"]] == 0 for row in plan["facts"]):
+    if any(keys[row["model_version"]] == 0 for row in plan["facts"]):
         issues.append("missing dimension match")
-    if any(keys[row["sku"]] > 1 for row in plan["facts"]):
+    if any(keys[row["model_version"]] > 1 for row in plan["facts"]):
         issues.append("join fans out")
-    total = sum(row["amount"] * keys[row["sku"]] for row in plan["facts"])
+    total = sum(row["tokens"] * keys[row["model_version"]] for row in plan["facts"])
     if total != plan["expected_total"]:
         issues.append("joined total differs")
     if any(not plan["catalog"].get(key) for key in ("owner", "classification", "lineage")):

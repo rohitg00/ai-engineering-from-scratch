@@ -40,8 +40,8 @@ class LabTests(unittest.TestCase):
         self.assertIn("corrections differs", validate(plan))
 
     def test_stale_watermark_cannot_reopen_an_evicted_window(self):
-        first = {'id': 'a', 'time': 20, 'watermark': 22, 'amount': 4}
-        next_window = {'id': 'd', 'time': 66, 'watermark': 93, 'amount': 5}
+        first = {'id': 'a', 'time': 20, 'watermark': 22, 'interaction_count': 4}
+        next_window = {'id': 'd', 'time': 66, 'watermark': 93, 'interaction_count': 5}
         result = aggregate([first, next_window, first], 60, 30)
         self.assertEqual(result, {"totals": {"0": 4, "60": 5}, "duplicates": 0, "corrections": ["a"]})
 

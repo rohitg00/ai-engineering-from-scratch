@@ -659,7 +659,7 @@
       controlLabel: 'Review stage',
       formula: 'Boundary → Identity → Recovery',
       steps: [
-        { name: 'Boundary', detail: 'Write maximum tolerated data loss, recovery time, allowed regions, and freshness targets.' },
+        { name: 'Boundary', detail: 'Set the permitted geography and recovery limits for fraud training data.' },
         { name: 'Identity', detail: 'Give the processing identity only source read and destination write access.' },
         { name: 'Recovery', detail: 'Restore to an isolated target and measure actual recovery against both limits.' }
       ]
@@ -684,7 +684,7 @@
       formula: 'Stage → Validate → Publish',
       steps: [
         { name: 'Stage', detail: 'Record input generations in a manifest before transforming any rows.' },
-        { name: 'Validate', detail: 'Quarantine rejected rows and reconcile accepted amounts before publishing.' },
+        { name: 'Validate', detail: 'Quarantine rejected examples and reconcile row and token counts before training.' },
         { name: 'Publish', detail: 'Replace the intended output partition so a repeated run is idempotent.' }
       ]
     }),
@@ -695,7 +695,7 @@
       controlLabel: 'Review stage',
       formula: 'Window → Deduplicate → Correct',
       steps: [
-        { name: 'Window', detail: 'Assign windows using the producer timestamp, not worker wall time.' },
+        { name: 'Window', detail: 'Build the recommendation feature using interaction time, not worker wall time.' },
         { name: 'Deduplicate', detail: 'Deduplicate with stable event IDs within the modeled retention horizon.' },
         { name: 'Correct', detail: 'Route late events beyond the horizon to a separate correction path.' }
       ]
@@ -707,7 +707,7 @@
       controlLabel: 'Review stage',
       formula: 'Access → Constraints → Economics',
       steps: [
-        { name: 'Access', detail: 'Identify point lookups, relational transactions, scans, or object retrieval.' },
+        { name: 'Access', detail: 'Separate keyed feature reads, inference-log scans, and model artifact reads.' },
         { name: 'Constraints', detail: 'Reject services that cannot honor data location, transaction, or latency needs.' },
         { name: 'Economics', detail: 'Compare read, write, compute, and retention charges after filtering by capability.' }
       ]
@@ -720,7 +720,7 @@
       formula: 'Land → Curate → Discover',
       steps: [
         { name: 'Land', detail: 'Land immutable objects and preserve source generations for replay.' },
-        { name: 'Curate', detail: 'Define the warehouse fact grain and check that dimension joins do not multiply facts.' },
+        { name: 'Curate', detail: 'Join inference requests to model versions without inflating token totals.' },
         { name: 'Discover', detail: 'Catalog owner, classification, lineage, and access for each published dataset.' }
       ]
     }),
@@ -733,7 +733,7 @@
       steps: [
         { name: 'Measure', detail: 'Compare bytes and elapsed time for selective and broad queries.' },
         { name: 'Authorize', detail: 'Apply masking and authorized views according to the consumer contract.' },
-        { name: 'Share', detail: 'Publish the governed dataset without granting access to the raw source.' }
+        { name: 'Share', detail: 'Publish partner evaluation counts without granting access to raw prompts.' }
       ]
     }),
     'google-127-data-for-ml-and-rag': makePipeline({
@@ -756,7 +756,7 @@
       formula: 'Observe → Diagnose → Recover',
       steps: [
         { name: 'Observe', detail: 'Read freshness and volume against the named data-product indicators.' },
-        { name: 'Diagnose', detail: 'Separate quota or saturation from upstream failure using stage metrics.' },
+        { name: 'Diagnose', detail: 'Separate warehouse queueing and GPU delays from a missing input shard.' },
         { name: 'Recover', detail: 'Restore a known version, replay affected partitions, and verify downstream freshness.' }
       ]
     }),
@@ -769,7 +769,7 @@
       steps: [
         { name: 'Replay', detail: 'Check a repeated batch and deduplicated stream against expected output.' },
         { name: 'Restore', detail: 'Prove isolated recovery, reconcile counts, and verify consumer access.' },
-        { name: 'Release', detail: 'Only release when every evidence gate passes; otherwise preserve the previous version.' }
+        { name: 'Release', detail: 'Check allowed and revoked RAG chunks on the candidate index before switching.' }
       ]
     })
   });

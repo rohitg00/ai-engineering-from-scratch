@@ -1,6 +1,6 @@
 # Design a Warehouse and Governed Data Lake
 
-> Define fact and dimension grain before you approve a data workload.
+> Preserve the grain and provenance of inference telemetry.
 
 **Type:** Build
 **Languages:** Python
@@ -16,13 +16,13 @@
 
 ## The Concept
 
-A publishing cooperative receives order files from shops that disagree on product labels. Sales and finance need daily summaries, but finance must be able to trace a number back to a file generation. Keep an immutable raw landing tier, a validated tier with consistent types and keys, and a consumer tier that states which metric definitions apply. Put object ingestion time and source provenance in the landing metadata. Reprocessing should be possible without editing the input by hand. Store permissions separately by tier so access to an aggregate does not imply access to the raw events.
+A support assistant produces inference logs across model versions. Evaluators need daily token metrics by model family and must trace changes back to the deployed revision and source object. Land immutable logs, validate request IDs and types, and publish a curated evaluation tier with documented metrics. Raw prompts are more sensitive than aggregates; give each tier its own access policy.
 
 ### Choose a grain and enforce it
 
-A fact table's grain is what one row means. The fixture models one order per row; real order datasets often instead need one row per order line or one row per event in an order lifecycle. Make the grain executable as a uniqueness assertion, using the complete grain key. Product dimensions can retain history when historic labels matter, but then the join has to select the version valid for the order. If two dimension rows match one order, the join produces two fact rows and a summed measure is wrong. If no row matches, an inner join can silently drop the order. Use reconciliation by count and amount after any operation that can alter the grain.
+A fact table's grain is what one row means. The fixture models one inference request per row; evaluation may instead require one row per request and attempt, or per request and rubric dimension. Make the grain executable as a uniqueness assertion, using the complete grain key. Model dimensions can retain history when historic labels matter, but then the join has to select the version that served the request. If two dimension rows match one request, the join produces two fact rows and a summed measure is wrong. If no row matches, an inner join can silently drop the request. Use reconciliation by request count and token count after any operation that can alter the grain.
 
-A normalized model can simplify governance and updates to shared dimensions. BigQuery can also use nested and repeated fields for some hierarchical data patterns, such as order lines read together as part of an order. Denormalization is not automatically faster for every workload, and unnesting arrays changes the grain. Measure the queries people actually use. Choose a partition key aligned with common time filters and a clustering arrangement that matches selective predicates. If a partition is too small or most queries cross many partitions, the design may not produce the expected savings. Check processed bytes and real elapsed time rather than extrapolating from table size alone.
+A normalized model can simplify governance and updates to shared dimensions. BigQuery can also use nested and repeated fields for some hierarchical data patterns, such as retrieved chunks read together as part of an inference request. Denormalization is not automatically faster for every workload, and unnesting arrays changes the grain. Measure the queries people actually use. Choose a partition key aligned with common time filters and a clustering arrangement that matches selective predicates. If a partition is too small or most queries cross many partitions, the design may not produce the expected savings. Check processed bytes and real elapsed time rather than extrapolating from table size alone.
 
 ### Make data discoverable without making it public
 
@@ -42,13 +42,13 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Duplicate the book dimension row without changing a fact. Then remove the dimension row entirely. Compare the two failures and the different effect on total. Remove the lineage entry separately and explain why the join can pass despite the resulting release issue.
+Duplicate the model-version dimension row without changing a request, then remove that dimension row. Compare the effects on joined token usage. Remove lineage separately and explain why correct counts still cannot justify promoting a model if the evaluation run cannot be reproduced.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 
 ## Shipped Artifact
 
-Copy [`outputs/warehouse.json`](../outputs/warehouse.json) outside the lesson directory. The file contains one reference scenario; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
+Copy [`outputs/warehouse.json`](../outputs/warehouse.json) outside the lesson directory. The file contains the reference inference telemetry warehouse; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
 
 ## Verify It
 

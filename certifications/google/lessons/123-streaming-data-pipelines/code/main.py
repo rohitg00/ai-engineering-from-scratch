@@ -22,7 +22,7 @@ def aggregate(events, width, lateness):
         else:
             seen[event["id"]] = window + width + lateness
             key = str(window)
-            totals[key] = totals.get(key, 0) + event["amount"]
+            totals[key] = totals.get(key, 0) + event["interaction_count"]
     return {"totals": totals, "duplicates": duplicates, "corrections": corrections}
 
 

@@ -14,6 +14,10 @@ def validate(plan):
         "stream reconciliation": plan["stream_unique"] == plan["stream_published"]
         and plan["known_late"] == plan["corrected_late"],
         "authorized access": plan["consumer_can_read"] and not plan["consumer_can_read_raw"],
+        "retrieval canary": plan["candidate_index"] != plan["rollback_index"]
+        and plan["canary_index"] == plan["candidate_index"]
+        and plan["allowed_chunk_returned"]
+        and not plan["revoked_chunk_returned"],
         "isolated recovery": plan["isolated_restore"]
         and plan["loss_minutes"] <= plan["rpo_minutes"]
         and plan["restore_minutes"] <= plan["rto_minutes"],

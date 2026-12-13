@@ -1,6 +1,6 @@
 # Serve and Share Analytics Safely
 
-> Diagnose dashboard scans before adding capacity before you approve a data workload.
+> Share model evaluation metrics without exposing raw prompts.
 
 **Type:** Build
 **Languages:** Python
@@ -16,7 +16,7 @@
 
 ## The Concept
 
-An operations dashboard runs every few minutes for several partners. It needs daily revenue for each partner's own market, not names or contact details. A report that accidentally scans an entire transaction history can cost much more than its design budget. Start by recording output grain, freshness, the query pattern, the people who can see each column, and the partner that owns each row. A faster dashboard that shares records outside the contract is still a failed release.
+A model platform shares daily evaluation counts with partners. Each partner may see only its market's aggregate, not individual prompts or other markets. Start by naming the grain, freshness, query patterns, and permitted fields. An optimization that scans less but discloses restricted prompts still fails the release.
 
 ### Tune from observed query behavior
 
@@ -30,7 +30,7 @@ Authorized views can expose intended results without granting consumers raw sour
 
 BigQuery sharing (Analytics Hub) is a mechanism for publishing controlled listings and granting subscribers access through linked datasets in supported scenarios. Publishing a listing is distinct from granting broad access to underlying sources. Check location and organization restrictions, and decide how a listing will be revoked or replaced when a contract changes. A report export is a separate boundary: access controls on a live source do not automatically follow downloaded files.
 
-The lab shows filtering and projection in ordinary Python, not an enforcement mechanism for BigQuery. It tests the consumer scope, absence of direct raw access, and a scan budget. A global revenue total may be fine to publish from a reviewed aggregate but does not justify access to global row-level sales. Release evidence should contain actual allowed and denied queries and representative query costs.
+The lab shows filtering and projection in ordinary Python, not an enforcement mechanism for BigQuery. It tests the consumer scope, absence of direct raw access, and a scan budget. An aggregate evaluation count does not justify access to underlying prompts. Even aggregated counts may need suppression when a slice is small. Release evidence should contain actual allowed and denied queries and representative query costs.
 
 ## Interactive Lab
 
@@ -42,13 +42,13 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Add email to the projected columns and test; repeat with an extra market. Clear both changes, then enable direct raw access. Compare the three access failures with a run that only raises the observed bytes above budget.
+Project a raw prompt and try adding an unauthorized market. Clear both changes, enable direct raw access, and compare the failures with a run that only exceeds the scan budget. Document separately whether the partner can reuse the published counts for model training or evaluation.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 
 ## Shipped Artifact
 
-Copy [`outputs/serving.json`](../outputs/serving.json) outside the lesson directory. The file contains one reference scenario; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
+Copy [`outputs/serving.json`](../outputs/serving.json) outside the lesson directory. The file contains the reference partner evaluation interface; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
 
 ## Verify It
 

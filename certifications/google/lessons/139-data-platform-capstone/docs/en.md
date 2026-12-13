@@ -1,6 +1,6 @@
 # Verify a Data Platform Release
 
-> Assemble a release packet from upstream evidence before you approve a data workload.
+> Make a go-or-no-go decision for a recommendation and RAG data release.
 
 **Type:** Build
 **Languages:** Python
@@ -16,13 +16,13 @@
 
 ## The Concept
 
-A cooperative is releasing a new inventory data product. It receives nightly inventory snapshots and in-day adjustments, publishes a curated warehouse for partners, and sends approved documentation into a retrieval index for support. A completed pipeline job does not warrant publication until the product owner can trace the release across data quality, replay, access, and recovery. The capstone ship decision must be reversible. Use the prior version as a rollback target until the new version clears a canary and the relevant reporting windows have been reconciled.
+A retailer is releasing data for a recommendation model and a support assistant. Nightly labeled snapshots build training partitions; live interactions update recommendation features; a governed warehouse shares evaluation counts; approved policy documents feed a retrieval index. Reconcile these paths before either consumer switches to the candidate. Keep the previous release available until canary checks pass.
 
 ### Define the evidence packet
 
 Write a design note first: approved locations, authoritative sources, data owners, publication schedule, and permitted consumers. Name the identities that land raw data, curate warehouse data, and read only the consumer interface. Include an explicit source-to-target mapping. A data flow should show where snapshot generations are recorded, how event IDs remain stable, where long-delayed events go, and how corrected results are reflected. Add the warehouse grain and any time-dependent join rules. Write which feature snapshots and chunks a model or retrieval system may use and how a revoked document gets removed.
 
-Collect reproducible evidence. Use the batch fixture to publish the same partition twice, and compare logical checksums rather than wall time. Use the stream fixture to record accepted unique events, duplicates, windows, and very late corrections. For the warehouse, reconcile counts and a meaningful business total. For reporting, run an approved read and attempt a raw-table read under the consumer identity. Include the result of both; a successful approved read alone does not demonstrate isolation. Preserve feature times or document provenance for the approved AI surface. The release fixture has explicit gates for warehouse, batch, stream, access, and restore; carry the extra design and AI evidence in the accompanying note.
+Collect reproducible evidence. Use the batch fixture to publish the same partition twice, and compare logical checksums rather than wall time. Use the stream fixture to record accepted unique events, duplicates, windows, and very late corrections. For the warehouse, reconcile evaluation counts. As the model-evaluation consumer, read the approved view and attempt a raw-table read. Include the result of both; a successful approved read alone does not demonstrate isolation. Pin the candidate and rollback retrieval indexes. As the intended support principal, record an allowed chunk returned as a positive control and a revoked chunk absent from the result. Use the candidate index for both probes; a successful query against the old index is not evidence. The fixture also gates warehouse, batch, stream, access, and restore. Keep point-in-time feature checks and citation provenance in the accompanying note.
 
 ### Rehearse failure and define release authority
 
@@ -42,13 +42,13 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Create one passing packet and at least two failing copies. Change the replay digest in one and exceed the recovery point in another while meeting recovery time. Write a release decision that lists the responsible operator, rollback trigger, and missing observation.
+Create a passing packet and three failing copies. Change the replay digest, breach RPO while meeting RTO, and record a revoked chunk returned by the retrieval canary. For each, name who blocks publication, what evidence must be regenerated, and what stays pinned to the previous release.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 
 ## Shipped Artifact
 
-Copy [`outputs/release-evidence.json`](../outputs/release-evidence.json) outside the lesson directory. The file contains one reference scenario; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
+Copy [`outputs/release-evidence.json`](../outputs/release-evidence.json) outside the lesson directory. The file contains the reference AI data release evidence packet; annotate your copy with a separate list of production observations that would be necessary to approve the plan. Keep the unmodified fixture as a control for the experiment.
 
 ## Verify It
 

@@ -20,7 +20,7 @@ def validate(plan):
         issues.append("location contract violated")
     if plan["direct_raw_access"]:
         issues.append("consumer bypasses sharing boundary")
-    if not set(plan["columns"]) <= {"market", "day", "revenue"}:
+    if not set(plan["columns"]) <= {"market", "day", "eval_cases"}:
         issues.append("projection exposes unapproved columns")
     if not set(plan["allowed_markets"]) <= {"fr"}:
         issues.append("projection exposes unapproved markets")
