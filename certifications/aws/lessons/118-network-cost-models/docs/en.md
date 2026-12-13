@@ -90,8 +90,9 @@ from the printed result. Add an evidence requirement for it instead.
 
 ## Shipped Artifact
 
-In **What This Lesson Ships** or the lesson folder, find `outputs/decision-worksheet.md`. Copy it to
-`learning-artifacts/aws/` before editing it. Record the original decision
+In **What This Lesson Ships** or the lesson folder, find `outputs/decision-worksheet.md`.
+Create `learning-artifacts/aws/118-network-cost-models/` and copy the worksheet there
+before editing it. Record the original decision
 and your counterexample so another learner can reproduce both results.
 Use a new synthetic workload rather than reusing the service names as evidence.
 
