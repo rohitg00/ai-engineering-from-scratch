@@ -1,6 +1,6 @@
 {
   "id": "aws-dop-c02-diagnostic",
-  "version": 5,
+  "version": 6,
   "track": "aws-dop-c02",
   "kind": "diagnostic",
   "title": "DevOps Engineer Professional Diagnostic",
@@ -197,7 +197,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
       "type": "single",
-      "prompt": "A recovery drill restores grounded RAG answers in 18 minutes, but the most recent retrievable source changes are 7 minutes old. The targets are 20 minutes RTO and 5 minutes RPO. What passed?",
+      "prompt": "A recovery drill restores grounded RAG answers 18 minutes after the outage began, but the latest recoverable source changes were made 7 minutes before the outage. The targets are 20 minutes RTO and 5 minutes RPO. What passed?",
       "options": [
         "RPO only",
         "Neither target",
