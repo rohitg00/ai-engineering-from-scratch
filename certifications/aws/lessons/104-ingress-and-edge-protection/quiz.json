@@ -1,0 +1,79 @@
+{
+  "lesson": "104-ingress-and-edge-protection",
+  "answerOrder": "balanced-shuffle",
+  "title": "Ingress and Edge Protection",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service inspects requests for static model cards at supported ingress points?",
+      "options": [
+        "Amazon EBS",
+        "AWS WAF",
+        "AWS Config",
+        "AWS KMS"
+      ],
+      "correct": 1,
+      "explanation": "WAF operates at the application request layer and can make decisions based on properties of requests."
+    },
+    {
+      "stage": "check",
+      "question": "Which CloudFront feature authorizes access to a supported private S3 origin?",
+      "options": [
+        "Origin Access Control",
+        "S3 website hosting",
+        "Elastic IP allocation",
+        "Route 53 failover routing"
+      ],
+      "correct": 0,
+      "explanation": "Origin Access Control allows private S3 REST origin access without making the bucket public."
+    },
+    {
+      "stage": "check",
+      "question": "What checks whether edge filtering can be bypassed?",
+      "options": [
+        "Check request counts only at the edge",
+        "Measure average edge cache-hit ratio",
+        "Try authorized edge and direct origin paths",
+        "Compare HTTP client TLS ciphers only"
+      ],
+      "correct": 2,
+      "explanation": "The test must show that normal traffic works at the edge and the equivalent direct origin path is denied."
+    },
+    {
+      "stage": "check",
+      "question": "Which load balancer can route an HTTP request based on its path?",
+      "options": [
+        "Application Load Balancer",
+        "Network Load Balancer",
+        "Gateway Load Balancer",
+        "A NAT gateway translator"
+      ],
+      "correct": 0,
+      "explanation": "ALB uses application-layer routing conditions such as paths and hosts."
+    },
+    {
+      "stage": "post",
+      "question": "What can a ready check reveal that a TCP connect does not?",
+      "options": [
+        "Whether the client cable is connected",
+        "Whether app dependencies are usable",
+        "Whether the instance has a private IP",
+        "Whether DNS has a valid answer"
+      ],
+      "correct": 1,
+      "explanation": "A readiness endpoint can test the application's ability to serve a request, not just accept a connection."
+    },
+    {
+      "stage": "post",
+      "question": "What explicitly protects content between the client and edge against cleartext transfer?",
+      "options": [
+        "Origin Access Control",
+        "Origin cache key normalization",
+        "Route 53 latency routing",
+        "Viewer HTTPS policy"
+      ],
+      "correct": 3,
+      "explanation": "Viewer HTTPS controls the client connection and should not be conflated with private origin authorization."
+    }
+  ]
+}

@@ -299,6 +299,21 @@ test('the AWS scaffold exposes the shared foundation and planned-program onboard
   assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
 });
 
+test('the published AWS catalog keeps all shared foundations separate from SAA', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const aws = certifications.programs.find(program => program.id === 'aws-certifications');
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = catalog.el('certProgramSections').innerHTML;
+  const foundations = html.split('<h3>Shared foundations</h3>')[1].split('</ol>')[0];
+  assert.equal(aws.status, 'published');
+  assert.equal(aws.sharedLessons.length, 10);
+  for (const lessonPath of aws.sharedLessons) {
+    assert.ok(foundations.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '"'), lessonPath);
+  }
+  assert.match(html, /href="certification\?id=aws-saa-c03"/);
+});
+
 test('the published AWS catalog keeps all shared foundations separate from SCS', () => {
   const { parseCertifications } = require('./build');
   const certifications = parseCertifications();
@@ -318,11 +333,11 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const { parseCertifications } = require('./build');
   const published = parseCertifications();
   const program = published.programs.find(entry => entry.id === 'aws-certifications');
-  const offRoute = program.sharedLessons[5];
+  const [lastSaaFoundation, firstSkipped] = program.sharedLessons.slice(5);
   const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
   const context = vm.createContext({
     CERTIFICATIONS: published,
-    lessonPath: offRoute,
+    lessonPath: lastSaaFoundation,
     flatLessons: [],
     currentLessonIndex: -1,
     originatingTrackId: '',
@@ -346,7 +361,14 @@ test('the lesson reader follows the shared foundation order without an exam trac
   assert.deepEqual(Array.from(context.flatLessons, lesson => lesson.path), program.sharedLessons);
   const nav = context.addBottomNav('');
   assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(program.sharedLessons[4]) + '"'));
-  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(program.sharedLessons[6]) + '"'));
+  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(firstSkipped) + '"'));
+
+  context.flatLessons = [];
+  context.requestedTrackId = 'aws-saa-c03';
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, true);
+  assert.equal(context.certificationFoundation, null);
+  assert.ok(context.addBottomNav('').includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(program.sharedLessons[9]) + '&track=aws-saa-c03"'));
 
   context.flatLessons = [];
   context.lessonPath = program.sharedLessons[6];

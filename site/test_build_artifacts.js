@@ -634,6 +634,33 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
   assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
+  const saa = certifications.tracks.find(track => track.id === 'aws-saa-c03');
+  assert.equal(saa.programId, 'aws-certifications');
+  assert.deepEqual(saa.domains.map(domain => domain.weight), [30, 26, 24, 20]);
+  assert.equal(saa.lessons.length, 29);
+  assert.match(saa.lessons.at(-1).path, /121-mcp-service-capstone$/);
+  const saaMock = certifications.assessmentsById['aws-saa-c03-mock-01'];
+  assert.equal(saaMock.timeLimitMinutes, 130);
+  for (const question of saaMock.questions.filter(question => question.type === 'multiple')) {
+    assert.ok(question.options.length >= 5, question.id);
+  }
+  assert.deepEqual(
+    saa.domains.map(domain => saaMock.questions.filter(question => question.domain === domain.id).length),
+    [20, 16, 16, 13]
+  );
+  const saaBanks = [
+    saaMock.questions,
+    certifications.assessmentsById['aws-saa-c03-diagnostic'].questions,
+    ...saa.lessons.filter(lesson => /\/1\d\d-/.test(lesson.path))
+      .map(lesson => certifications.lessonsByPath[lesson.path].quiz.questions),
+  ];
+  for (const questions of saaBanks) {
+    const singles = questions.map(question => [question.correct].flat())
+      .filter(indices => indices.length === 1).map(indices => indices[0]);
+    const counts = [0, 1, 2, 3].map(index => singles.filter(answer => answer === index).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1);
+    assert.ok(singles.slice(4).some((answer, index) => answer !== singles[index]), 'answer positions repeat every four questions');
+  }
   assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 52);
   const pca = certifications.tracks.find(track => track.id === 'google-pca');
   assert.equal(pca.exam.questionCount, '50–60');
@@ -774,6 +801,30 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   );
   for (const program of certifications.programs) {
     assert.ok(certificationDiscovery.includes(program.learnerGuidePath), `${program.id} discovery lacks its learner guide`);
+  }
+  const awsDiscovery = certificationDiscovery.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
+  const awsFoundations = programsById.get('aws-certifications').sharedLessons;
+  const bareFoundations = awsDiscovery.split('<h3>Shared foundations</h3>')[1].split('</ol>')[0];
+  for (const lessonPath of awsFoundations) {
+    assert.ok(bareFoundations.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '"'), lessonPath);
+  }
+  const lastSaaFoundation = lessonManifest.lessons[awsFoundations[5]];
+  assert.equal(lastSaaFoundation.next.path, awsFoundations[6]);
+  assert.equal(lastSaaFoundation.navigationByTrack['aws-saa-c03'].next.path, awsFoundations[9]);
+  const saaRoute = certifications.tracks.find(track => track.id === 'aws-saa-c03').lessons;
+  for (const { path: lessonPath } of saaRoute) {
+    assert.ok(awsDiscovery.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '&amp;track=aws-saa-c03"'), lessonPath);
+  }
+  const firstSaaLesson = lessonManifest.lessons[saaRoute[7].path];
+  const priorSaaLesson = firstSaaLesson.navigationByTrack['aws-saa-c03'].previous;
+  assert.equal(priorSaaLesson.path, awsFoundations[9]);
+  assert.equal(lessonManifest.lessons[priorSaaLesson.path].navigationByTrack['aws-saa-c03'].next.path, firstSaaLesson.path);
+  const aipTrack = certifications.tracks.find(track => track.id === 'aws-aip');
+  assert.equal(aipTrack.lessons.length, 40);
+  assert.equal(lastSaaFoundation.navigationByTrack[aipTrack.id].next.path, awsFoundations[6]);
+  assert.match(awsDiscovery, /href="certification\?id=aws-aip"/);
+  for (const { path: lessonPath } of aipTrack.lessons) {
+    assert.ok(awsDiscovery.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '&amp;track=aws-aip"'), lessonPath);
   }
   const googleDiscovery = certificationDiscovery.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
   assert.match(googleDiscovery, /Generative AI Leader/);
@@ -2262,6 +2313,13 @@ test('figure manifest deterministically routes only providers needed by lesson f
   assert.equal(practitionerIds.length, 15);
   for (const id of practitionerIds) {
     assert.deepEqual(first.providersByFigure[id], ['figures-aws-ai-practitioner.js']);
+  }
+
+  for (let number = 100; number <= 121; number++) {
+    const prefix = `aws-${number}-`;
+    const matches = usedIds.filter(id => id.startsWith(prefix));
+    assert.equal(matches.length, 1, prefix);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
   }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));
