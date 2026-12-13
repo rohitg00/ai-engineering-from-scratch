@@ -16,6 +16,8 @@
 
 ## The Concept
 
+The agent calls a Cloud Run MCP tool to retrieve approved source text. Distinguish the caller's right to invoke the service from the runtime's right to read the corpus, and from the application's responsibility to enforce document access. A private endpoint is not carte blanche to retrieve every document.
+
 An allow binding grants a role to a principal on a resource. Ancestor allow policies also apply to descendants; removing a project binding does not remove an ancestor's grant. Prefer a predefined role at the narrowest resource and use a custom role only for a documented permissions gap. Avoid broad basic roles for routine operations. Audit deny policies and organization restrictions separately.
 
 Use different identities for deployment, invocation, and runtime. On Cloud Run, an authorized deployer needs permission to use the runtime service account (typically Service Account User on that account); a caller needs Run Invoker on the service and an appropriate ID token. A runtime identity needs narrowly scoped downstream permissions, not the deployer's rights.
@@ -24,7 +26,7 @@ Use short-lived impersonation instead of downloading keys. Workload Identity Fed
 
 ## Trace the caller and the work it requests
 
-An agent reads a synthetic catalog through an MCP service. The cloud edge checks whether the caller may invoke the service. Inside the service, the attached runtime identity reads the required catalog object. The caller does not need direct access to the bucket, and the runtime does not need permission to approve or deploy a new revision. Write those as separate actions with a resource and principal for each. If one binding silently allows both actions, investigate whether it grants more than either actor needs.
+An agent reads a synthetic policy passage through an MCP service. The cloud edge checks whether the caller may invoke the service. Inside the service, the attached runtime identity reads the required policy object. The caller does not need direct access to the bucket, and the runtime does not need permission to approve or deploy a new revision. Write those as separate actions with a resource and principal for each. If one binding silently allows both actions, investigate whether it grants more than either actor needs.
 
 ### Run the IAM review from the resource outward
 
@@ -48,7 +50,7 @@ Move the stage control from left to right. At each stop, identify what evidence 
 
 ## Practice Lab
 
-Write an IAM grant manifest for the catalog MCP service. Then add a broad inherited Editor grant in the fixture, and document which ancestor needs the correction.
+Write an IAM grant manifest for the policy retrieval tool. Use `service/policy-retrieval` and `bucket/policy-corpus` as the grant targets. Explain why the agent can invoke the tool without being able to read the corpus bucket directly. Then add a broad inherited Editor grant in the fixture, and document which ancestor needs the correction.
 
 ## Shipped Artifact
 

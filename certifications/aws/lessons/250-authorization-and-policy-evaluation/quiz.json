@@ -1,0 +1,79 @@
+{
+  "lesson": "250-authorization-and-policy-evaluation",
+  "title": "Authorization and Policy Evaluation",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "An identity policy allows an action and a bucket policy explicitly denies it. What is the result?",
+      "options": [
+        "Decided by the newest policy",
+        "Denied by the explicit deny",
+        "Allowed only for the bucket owner",
+        "Allowed by the identity policy"
+      ],
+      "correct": 1,
+      "explanation": "An explicit deny in any applicable policy overrides every allow."
+    },
+    {
+      "stage": "check",
+      "question": "A role's boundary allows only GetObject. Its identity policy allows PutObject. Can it upload?",
+      "options": [
+        "Yes, if the bucket has versioning",
+        "No, the boundary caps the permissions",
+        "No, until the SCP grants PutObject",
+        "Yes, identity policies grant access"
+      ],
+      "correct": 1,
+      "explanation": "Effective permissions are the intersection of the identity policy and the boundary."
+    },
+    {
+      "stage": "check",
+      "question": "What does a cross-account S3 read require?",
+      "options": [
+        "Allows in the identity and bucket policies",
+        "Only an allow in the caller's SCP",
+        "A permissions boundary attached to the bucket",
+        "Only an allow in the bucket policy"
+      ],
+      "correct": 0,
+      "explanation": "For cross-account access, both the caller's identity policy and the resource policy must allow the action."
+    },
+    {
+      "stage": "check",
+      "question": "Which policy type limits what external principals can do to your resources?",
+      "options": [
+        "Service-linked role policies",
+        "Service control policies",
+        "Permissions boundaries",
+        "Resource control policies"
+      ],
+      "correct": 3,
+      "explanation": "RCPs set the maximum permissions on resources in member accounts, including for outside principals."
+    },
+    {
+      "stage": "post",
+      "question": "An ABAC policy compares project tags. A resource has no project tag. What happens?",
+      "options": [
+        "The equality condition fails and denies",
+        "The principal tag is copied to it",
+        "The policy allows every principal",
+        "The SCP decides the request instead"
+      ],
+      "correct": 0,
+      "explanation": "A missing tag on either side fails a simple equality comparison, so the allow does not apply."
+    },
+    {
+      "stage": "post",
+      "question": "Which tool reports resources shared with principals outside the organization?",
+      "options": [
+        "Amazon Inspector",
+        "Network Access Analyzer",
+        "IAM Access Analyzer",
+        "AWS Trusted Advisor"
+      ],
+      "correct": 2,
+      "explanation": "Access Analyzer evaluates resource policies against a zone of trust such as your organization."
+    }
+  ]
+}

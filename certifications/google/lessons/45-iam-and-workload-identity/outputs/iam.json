@@ -1,6 +1,6 @@
 {
   "deployer": "release-ci",
-  "caller": "catalog-agent",
+  "caller": "policy-agent",
   "runtime": "mcp-runtime",
   "long_lived_keys": false,
   "inherited_roles": [],
@@ -11,14 +11,14 @@
       "resource": "serviceAccount/mcp-runtime"
     },
     {
-      "principal": "catalog-agent",
+      "principal": "policy-agent",
       "role": "roles/run.invoker",
-      "resource": "service/catalog-mcp"
+      "resource": "service/policy-retrieval"
     },
     {
       "principal": "mcp-runtime",
       "role": "roles/storage.objectViewer",
-      "resource": "bucket/catalog-data"
+      "resource": "bucket/policy-corpus"
     }
   ]
 }

@@ -1,0 +1,316 @@
+{
+  "id": "aws-soa-c03-diagnostic",
+  "version": 1,
+  "track": "aws-soa-c03",
+  "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
+  "title": "CloudOps Engineer Diagnostic",
+  "timeLimitMinutes": 30,
+  "summary": "Original 15-question baseline with coverage across all five public domains.",
+  "questions": [
+    {
+      "id": "soa-c03-diagnostic-001",
+      "domain": "monitoring-and-performance",
+      "objective": "Identify and remediate issues by using monitoring and availability metrics",
+      "type": "single",
+      "prompt": "Two accounts have identically named queues for RAG embedding jobs. A graph only identifies the queue name. What is missing before correlating a model release with degraded document freshness?",
+      "options": [
+        "The account and Region of the affected metric",
+        "The current AWS certification renewal charge",
+        "The monthly limit on DNS record changes",
+        "The total number of managed user policies"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A matching name is not enough across accounts and Regions. Correlate within the actual telemetry scope or risk blaming an unrelated change.",
+      "references": [
+        "certifications/aws/lessons/200-cloudops-operator-workflow"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-002",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement scalability and elasticity",
+      "type": "multiple",
+      "prompt": "A GPU inference fleet is slow to load model weights after scaling. Which two measured counts distinguish launched capacity from serving capacity? Select two.",
+      "options": [
+        "Daily bucket lifecycle transitions",
+        "Ready targets passing workload checks",
+        "Running instances in the fleet",
+        "Total application deployment authors",
+        "The target group's configured deregistration delay"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Running instances and ready targets measure separate stages. Compare them with desired capacity to detect warmup problems, health failures or target registration issues.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-003",
+      "domain": "deployment-and-automation",
+      "objective": "Provision and maintain cloud resources",
+      "type": "single",
+      "prompt": "A model-serving stack change set lists possible replacement of the database that maps embeddings to source documents. Nobody has practiced recovery. What is the sensible gate?",
+      "options": [
+        "Delete the change set and deploy directly",
+        "Approve the change since preview succeeded",
+        "Hold execution until recovery is tested",
+        "Grant broader access to all deployment owners"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Change previews show intended actions, not a proven path to recover. A representative restore drill is needed before accepting data-bearing replacement risk.",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-004",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "single",
+      "prompt": "The owner of an S3 training corpus wants to check whether its bucket configuration meets documented policy, not who modified it. What helps?",
+      "options": [
+        "An AWS Config rule evaluation",
+        "A KMS alias name search",
+        "CloudTrail user identity context alone",
+        "An EC2 scaling activity log"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Config rules evaluate supported recorded configurations against a rule. CloudTrail identity evidence is useful for who changed something but does not itself evaluate compliance.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-005",
+      "domain": "networking-and-delivery",
+      "objective": "Troubleshoot network connectivity issues",
+      "type": "single",
+      "prompt": "A private RAG API reaches an embedding server under its route and stateful rule, but replies fail after an ACL edit. What should be verified?",
+      "options": [
+        "The subnet tag names the correct organization",
+        "The return rule matches the client port range",
+        "The KMS key expiry is later than the request",
+        "The DNS query uses a preferred hosted zone"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A stateless ACL requires an applicable rule for the return packet. The initiating direction passing does not cause a separate stateless return rule to be bypassed.",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-006",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement backup and restore strategies",
+      "type": "single",
+      "prompt": "The latest valid backup of retrieval metadata is six minutes old and verifying known-document retrieval takes 82 minutes from the incident. RPO is ten minutes and RTO is an hour. What missed?",
+      "options": [
+        "Neither RPO nor RTO",
+        "RPO only",
+        "Both RPO and RTO",
+        "RTO only"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Six minutes is inside the loss tolerance, whereas 82 minutes exceeds time to recover. Judge the two objectives independently and require a validated restore.",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-007",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "A staged patch should no longer start commands, yet a previously started command reports success. What should be inferred?",
+      "options": [
+        "All other tasks must have succeeded too",
+        "The patch tool ignored every rate control",
+        "An in-flight command may have finished",
+        "The workload passed application checks automatically"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A threshold can restrict additional starts without cancelling work already executing. Collect the outcome for each target rather than inferring fleet health from one status.",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-008",
+      "domain": "security-and-compliance",
+      "objective": "Implement strategies to protect data and infrastructure",
+      "type": "multiple",
+      "prompt": "Another account holds a snapshot of a retrieval metadata database encrypted under a customer managed key. Which two permissions should the decrypt path have? Select two.",
+      "options": [
+        "A shared IAM password across both accounts",
+        "A KMS alias with the same name in both accounts",
+        "A global allow on all public bucket objects",
+        "An appropriate allow in the owning key policy",
+        "An appropriate caller-side IAM permission"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "Cross-account key use requires authorization on both sides for the intended operation. No public object permission or long-lived shared password is required for decryption.",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-009",
+      "domain": "networking-and-delivery",
+      "objective": "Configure domains, DNS services, and content delivery",
+      "type": "single",
+      "prompt": "Clients still see an old IP immediately after Route 53 updates. Which evidence best distinguishes cached answers from wrong configuration?",
+      "options": [
+        "Inspect only object metadata at the CDN origin",
+        "Compare CPU usage across the two host groups",
+        "Compare authoritative and recursive DNS answers",
+        "Inspect only the selected TLS certificate issuer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Authoritative and recursive answers let you tell whether DNS data is already correct at the source but retained by a resolver until its cached answer expires.",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-010",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+      "type": "single",
+      "prompt": "A two-of-three model sees a high sample, a normal sample, and a high sample again. What does it do?",
+      "options": [
+        "Require every sample to breach",
+        "Wait for a fourth datapoint",
+        "Ignore the first breach as stale",
+        "Alarm on two breaches"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The configured count refers to the evaluation window, not a consecutive sequence. Both high samples contribute and together meet the two-of-three rule.",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-011",
+      "domain": "deployment-and-automation",
+      "objective": "Automate the management of existing resources",
+      "type": "single",
+      "prompt": "An on-call engineer rolls back an embedding worker and a local probe passes, but the customer RAG endpoint still times out. What must the handoff include?",
+      "options": [
+        "The instruction to close after a command succeeds",
+        "The failed client check and an owner to investigate",
+        "A claim that the network has fully recovered",
+        "A clean status with the probe result omitted"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A local probe can bypass the failing path. The handoff should make the unresolved impact visible and assign verification or further triage to an owner.",
+      "references": [
+        "certifications/aws/lessons/219-cloudops-incident-capstone"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-012",
+      "domain": "security-and-compliance",
+      "objective": "Implement and manage security and compliance tools and policies",
+      "type": "single",
+      "prompt": "A finding says a resource is externally accessible. The incident manager asks whether it was actually used. What should happen?",
+      "options": [
+        "Treat policy compliance as proof of data transfer",
+        "Assume the finding documents a completed access",
+        "Delete the policy before capturing its evidence",
+        "Collect scoped access activity separately"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A permission finding establishes a possible path, not activity on that path. Look for observed data or API access with logging coverage appropriate to the resource.",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-013",
+      "domain": "networking-and-delivery",
+      "objective": "Configure domains, DNS services, and content delivery",
+      "type": "single",
+      "prompt": "A team's CloudFront invalidation did not fix users on cached asset URLs. What makes the next release more predictable?",
+      "options": [
+        "Use one shared cache key for every release asset",
+        "Wait for DNS maintenance before naming assets",
+        "Delete the origin path and reuse the same URL",
+        "Publish and reference version-specific asset URLs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A versioned URL directs clients to a new cache identity. Edge invalidation alone does not clear external client caches or make old names identify new bytes.",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-014",
+      "domain": "monitoring-and-performance",
+      "objective": "Implement performance optimization strategies for compute, storage, and database resources",
+      "type": "single",
+      "prompt": "Embedding workers open database connections to write retrieval metadata. All connection slots are in use and queue age grows. Which explanation should you test first?",
+      "options": [
+        "The DNS delegation did not propagate",
+        "The worker is waiting for database access",
+        "Every worker is using all of its CPU",
+        "The queue expired all waiting messages"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Connection saturation gives a concrete hypothesis to test with connection wait evidence. Backlog by itself does not establish that adding compute will help.",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-015",
+      "domain": "reliability-and-continuity",
+      "objective": "Implement highly available and resilient environments",
+      "type": "single",
+      "prompt": "After removing a zone, GPU inference stays up but completion time rises above the client objective. What should the team record?",
+      "options": [
+        "Service stayed up but missed its objective",
+        "The drill succeeded because some targets remained",
+        "The availability result follows the target count alone",
+        "The test proved the snapshot schedule worked"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Remaining targets do not guarantee acceptable workload behavior. Record the partial result and verify capacity and response time against the customer objective during failover.",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "server": {
+    "transport": "streamable-http",
+    "auth": "oauth",
+    "authorize_from": "identity",
+    "tool_errors": "isError-result"
+  },
+  "tools": [
+    {
+      "name": "claim_status",
+      "max_runtime_seconds": 3,
+      "memory_mb": 256,
+      "stateful": false,
+      "host": "lambda",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id"
+        ]
+      },
+      "max_result_kb": 8
+    },
+    {
+      "name": "currency_convert",
+      "max_runtime_seconds": 1,
+      "memory_mb": 128,
+      "stateful": false,
+      "host": "lambda",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "max_result_kb": 2
+    },
+    {
+      "name": "bulk_reconcile",
+      "max_runtime_seconds": 2400,
+      "memory_mb": 8192,
+      "stateful": true,
+      "host": "ecs",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "batch_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "batch_id"
+        ]
+      },
+      "max_result_kb": 64
+    }
+  ]
+}

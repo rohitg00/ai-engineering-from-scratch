@@ -1,0 +1,79 @@
+{
+  "lesson": "133-api-gateway-validation-and-stages",
+  "title": "Validate, Transform, and Stage APIs with API Gateway",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Where is the cheapest place to reject an /ask request to a RAG API that lacks the required question field?",
+      "options": [
+        "In a CloudWatch error alarm",
+        "In the conversation table's condition check",
+        "In an API Gateway request validator",
+        "Inside the Lambda handler before the model call"
+      ],
+      "correct": 2,
+      "explanation": "A validator rejects the request before the function or the model runs, so nothing is billed and the client learns which field is missing."
+    },
+    {
+      "stage": "check",
+      "question": "A chat request arrives with no credentials at a method protected by a Cognito authorizer. What does the client receive?",
+      "options": [
+        "502 Bad Gateway from the integration",
+        "401 Unauthorized from the gateway",
+        "429 Too Many Requests from throttling",
+        "400 Bad Request from validation"
+      ],
+      "correct": 1,
+      "explanation": "With no token, the Cognito authorizer has nothing to evaluate and API Gateway returns 401 before the integration runs."
+    },
+    {
+      "stage": "check",
+      "question": "The prod stage should invoke the alias with the approved prompt, and dev the alias under test, with one integration definition. What enables this?",
+      "options": [
+        "A usage plan that selects the alias name",
+        "A stage variable used in the integration URI",
+        "A mapping template that renames the stage",
+        "Two copies of the inference function code"
+      ],
+      "correct": 1,
+      "explanation": "An integration URI ending in ${stageVariables.alias} lets each stage select a different Lambda alias."
+    },
+    {
+      "stage": "check",
+      "question": "A front-end team needs a stable /ask endpoint that returns a canned answer before the inference function exists. Which feature fits?",
+      "options": [
+        "A Lambda authorizer that allows every call",
+        "A proxy integration to a placeholder function",
+        "A usage plan with no rate quota",
+        "An API Gateway mock integration response"
+      ],
+      "correct": 3,
+      "explanation": "A mock integration returns a fixed response with no backend, so no function runs and no model is called."
+    },
+    {
+      "stage": "post",
+      "question": "A client sends question but the inference function expects prompt. Which REST API feature avoids changing either side?",
+      "options": [
+        "A mapping template",
+        "A stage deployment",
+        "A request validator",
+        "A usage plan key"
+      ],
+      "correct": 0,
+      "explanation": "A request mapping template renames fields between the public contract and the backend contract."
+    },
+    {
+      "stage": "post",
+      "question": "One API key floods the /ask endpoint and burns model quota for everyone. Which feature limits that key before any inference runs?",
+      "options": [
+        "A stage variable that points to a new alias",
+        "A request validator on the question field",
+        "A usage plan with throttling for that API key",
+        "A response mapping that drops the answer"
+      ],
+      "correct": 2,
+      "explanation": "Usage plans set rate and burst limits per API key, so the gateway returns 429 before the function or the model is invoked."
+    }
+  ]
+}

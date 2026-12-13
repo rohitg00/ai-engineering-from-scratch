@@ -1,0 +1,78 @@
+{
+  "lesson": "178-transform-and-publish",
+  "title": "Transform and Publish Curated Data",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In ELT, where is the final transformation executed?",
+      "options": [
+        "In the loaded destination",
+        "In the transport serializer",
+        "In the raw file uploader",
+        "In the upstream extract job"
+      ],
+      "correct": 0,
+      "explanation": "ELT loads data before transforming with destination compute."
+    },
+    {
+      "stage": "check",
+      "question": "What should a consumer follow to avoid partial output?",
+      "options": [
+        "A listing of the staging prefix",
+        "A committed revision manifest",
+        "A worker heartbeat timestamp",
+        "A count of active writer tasks"
+      ],
+      "correct": 1,
+      "explanation": "Only a committed manifest names the complete visible revision."
+    },
+    {
+      "stage": "check",
+      "question": "What preserves precision when converting inference latency from milliseconds to seconds?",
+      "options": [
+        "Binary float equality on all totals",
+        "Arbitrary rounding of every input row",
+        "Integer source units or decimal arithmetic",
+        "Consumer-specific text sorting rules"
+      ],
+      "correct": 2,
+      "explanation": "Integer units or decimal math preserve exact conversion and sums."
+    },
+    {
+      "stage": "check",
+      "question": "What is a genuine zero reading?",
+      "options": [
+        "An unverified replay cursor",
+        "An unreceived source row",
+        "A schema conversion failure",
+        "A valid measured value"
+      ],
+      "correct": 3,
+      "explanation": "The transformer validates zero differently from absence."
+    },
+    {
+      "stage": "post",
+      "question": "What happens when rejects exceed the allowance?",
+      "options": [
+        "Keep the previous public revision",
+        "Treat the failed values as zeros",
+        "Delete the previous valid manifest",
+        "Expose the partial staging prefix"
+      ],
+      "correct": 0,
+      "explanation": "Hold the new revision instead of silently changing its coverage."
+    },
+    {
+      "stage": "post",
+      "question": "Which option fits a distributed Spark transformation?",
+      "options": [
+        "A CloudTrail lookup query",
+        "An AWS Glue Spark job",
+        "A catalog-only crawler run",
+        "A KMS key rotation schedule"
+      ],
+      "correct": 1,
+      "explanation": "Spark jobs run the transformation; crawlers discover metadata."
+    }
+  ]
+}

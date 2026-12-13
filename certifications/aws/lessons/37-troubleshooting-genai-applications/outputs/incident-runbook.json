@@ -1,0 +1,39 @@
+{
+  "incidents": [
+    {
+      "id": "i1",
+      "symptom": "errors at peak",
+      "signal": "ThrottlingException",
+      "fix": "backoff-and-capacity",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i2",
+      "symptom": "long chats fail",
+      "signal": "ValidationException:input-too-long",
+      "fix": "trim-context",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i3",
+      "symptom": "answers stop mid-sentence",
+      "signal": "stop_reason:max_tokens",
+      "fix": "raise-max-tokens",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i4",
+      "symptom": "wrong policy limit",
+      "signal": "retrieval:miss",
+      "fix": "fix-retrieval",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i5",
+      "symptom": "agent never finishes",
+      "signal": "agent:repeated-tool",
+      "fix": "fix-tool-contract",
+      "added_to_eval_suite": true
+    }
+  ]
+}

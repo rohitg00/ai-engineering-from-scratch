@@ -1,0 +1,79 @@
+{
+  "lesson": "232-security-and-compliance-automation",
+  "title": "Security and Compliance Automation",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which component governs use of cryptographic keys?",
+      "options": [
+        "AWS Key Management Service",
+        "AWS Config",
+        "AWS CloudTrail",
+        "AWS CodePipeline"
+      ],
+      "correct": 0,
+      "explanation": "KMS manages key use and authorization rather than workload events or release orchestration."
+    },
+    {
+      "stage": "check",
+      "question": "What authorizes an IAM principal to assume a particular target role on the target side?",
+      "options": [
+        "The KMS key description",
+        "The pipeline alarm action set",
+        "The artifact retention configuration",
+        "The target role trust policy"
+      ],
+      "correct": 3,
+      "explanation": "Role trust identifies permitted assuming principals; caller authorization must also allow the request when required."
+    },
+    {
+      "stage": "check",
+      "question": "Which control rotates supported application secret values?",
+      "options": [
+        "IAM role session duration",
+        "CloudFormation drift status",
+        "Secrets Manager rotation",
+        "A metric alarm action"
+      ],
+      "correct": 2,
+      "explanation": "Secrets Manager can coordinate supported rotation and store current secret values."
+    },
+    {
+      "stage": "check",
+      "question": "What checks supported configuration state against rules?",
+      "options": [
+        "AWS Config",
+        "Amazon EventBridge",
+        "Amazon Inspector",
+        "AWS CloudTrail"
+      ],
+      "correct": 0,
+      "explanation": "AWS Config evaluates supported resource configurations, while CloudTrail tracks captured API activity."
+    },
+    {
+      "stage": "post",
+      "question": "How should an independent audit trail be administered?",
+      "options": [
+        "By identity names inferred from logs",
+        "By every production build role equally",
+        "By any worker that can fetch an image",
+        "By roles separate from deploy permissions"
+      ],
+      "correct": 3,
+      "explanation": "Separation of duties protects audit evidence from principals that routinely mutate workloads."
+    },
+    {
+      "stage": "post",
+      "question": "The manifest has green checks but the role uses a shared permanent credential. What should the gate do?",
+      "options": [
+        "Advance because encryption alone suffices",
+        "Block until the credential control passes",
+        "Ignore the gap while test scores improve",
+        "Record the credential in the release ticket"
+      ],
+      "correct": 1,
+      "explanation": "Functional checks and encryption do not replace the required short-lived and scoped access."
+    }
+  ]
+}

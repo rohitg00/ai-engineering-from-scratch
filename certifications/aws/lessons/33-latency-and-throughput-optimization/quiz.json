@@ -1,0 +1,78 @@
+{
+  "lesson": "33-latency-and-throughput-optimization",
+  "title": "Reduce Latency and Raise Throughput",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which latency number do streaming users notice most?",
+      "options": [
+        "Index size",
+        "Batch job duration in hours",
+        "Total tokens",
+        "Time to first token"
+      ],
+      "correct": 3,
+      "explanation": "With streaming, users see output once the first token arrives."
+    },
+    {
+      "stage": "check",
+      "question": "The input guardrail and retrieval run one after the other. What can cut TTFT?",
+      "options": [
+        "Run them in parallel",
+        "Raise max tokens",
+        "Disable streaming",
+        "Add more chunks to each prompt"
+      ],
+      "correct": 0,
+      "explanation": "Independent stages can run concurrently, shortening the critical path."
+    },
+    {
+      "stage": "check",
+      "question": "Why does a longer prompt raise TTFT?",
+      "options": [
+        "It disables caching always",
+        "The model must process more input before generating",
+        "It forces batch mode for any prompt above the limit",
+        "It adds a guardrail"
+      ],
+      "correct": 1,
+      "explanation": "Prompt processing time grows with input length."
+    },
+    {
+      "stage": "check",
+      "question": "Throttles rise as traffic grows. Which change raises effective throughput?",
+      "options": [
+        "A smaller chunk overlap",
+        "Removing retries and failing fast on every throttle",
+        "Cross-Region inference profiles or a quota increase",
+        "Longer prompts"
+      ],
+      "correct": 2,
+      "explanation": "Inference profiles spread load across Regions, and quota increases raise limits."
+    },
+    {
+      "stage": "post",
+      "question": "Why set a latency budget on p95 instead of the average?",
+      "options": [
+        "p95 is always lower",
+        "Averages are not measurable",
+        "AWS bills each request by the p95 value",
+        "Tail latency drives user complaints"
+      ],
+      "correct": 3,
+      "explanation": "A good average can hide a slow tail that many users experience."
+    },
+    {
+      "stage": "post",
+      "question": "Which option gives preferential processing for latency-sensitive calls on supported models?",
+      "options": [
+        "Priority tier",
+        "Flex tier",
+        "S3 Glacier",
+        "Batch inference"
+      ],
+      "correct": 0,
+      "explanation": "The Priority tier moves requests ahead of Standard for faster responses."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "226-availability-and-scaling",
+  "title": "Availability and Scaling Under Load",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What failure scope does Multi-AZ directly address?",
+      "options": [
+        "Every software dependency loss",
+        "Availability Zone loss",
+        "All AWS Region loss",
+        "All AWS account loss"
+      ],
+      "correct": 1,
+      "explanation": "A Multi-AZ arrangement tolerates an AZ failure only when the surviving design is sufficient; it is not multi-Region."
+    },
+    {
+      "stage": "check",
+      "question": "What is the surviving count for healthy zone sizes 3, 3 and 4 after the largest zone disappears?",
+      "options": [
+        "10",
+        "7",
+        "6",
+        "4"
+      ],
+      "correct": 2,
+      "explanation": "Subtract the largest zone's four workers from the ten serving workers."
+    },
+    {
+      "stage": "check",
+      "question": "Which scaling input tracks queue pressure rather than fleet size alone?",
+      "options": [
+        "Number of image repositories",
+        "Log retention days per account",
+        "Backlog per active worker",
+        "Number of infrastructure stacks"
+      ],
+      "correct": 2,
+      "explanation": "Per-worker backlog relates waiting work to available processing capacity."
+    },
+    {
+      "stage": "check",
+      "question": "What does a warmup estimate account for?",
+      "options": [
+        "Time until new capacity is effective",
+        "Total age of stored log records",
+        "How long a stopped worker stays listed",
+        "Time to update the certificate authority"
+      ],
+      "correct": 0,
+      "explanation": "New capacity may need initialization before meeting measured throughput or health requirements."
+    },
+    {
+      "stage": "post",
+      "question": "Eight workers are spread 6 and 2 across zones. What improves worst-case survival without adding workers?",
+      "options": [
+        "Move every worker to one zone",
+        "Keep the six-worker zone primary",
+        "Switch both zones to one subnet",
+        "Rebalance to four workers each"
+      ],
+      "correct": 3,
+      "explanation": "Balanced placement leaves four after a zone loss, compared with two in the original worst case."
+    },
+    {
+      "stage": "post",
+      "question": "What should a target health check avoid if a shared dependency fails?",
+      "options": [
+        "Ejecting every otherwise viable target",
+        "Measuring the process readiness state",
+        "Reporting unhealthy individual targets",
+        "Tracking the local serving port status"
+      ],
+      "correct": 0,
+      "explanation": "Ejecting all workers because a dependency fails can compound the outage; diagnose dependency health separately."
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "id": "aws-scs-c03",
+  "slug": "scs-c03",
+  "examCode": "SCS-C03",
+  "credential": "AWS Certified Security - Specialty",
+  "shortName": "Security Specialty",
+  "level": "Specialty",
+  "accent": "red",
+  "summary": "Detect, respond to, and prevent security events in a multi-account Amazon Bedrock assistant, with offline labs, a diagnostic, a full mock, and a security evidence bundle capstone.",
+  "audience": "Security engineers, cloud architects, and platform engineers who secure AWS workloads and organizations.",
+  "recommendedExperience": [
+    "AWS targets candidates with 3 to 5 years of experience designing and implementing security solutions in the cloud.",
+    "There are no formal prerequisites."
+  ],
+  "exam": {
+    "items": 65,
+    "timeLimitMinutes": 170,
+    "feeUsd": 300,
+    "passingScaledScore": 750,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "Multiple choice, multiple response, ordering, and matching (50 scored, 15 unscored)",
+    "delivery": "Pearson VUE testing center or online proctored exam",
+    "guideVersion": "SCS-C03",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
+  },
+  "domains": [
+    {
+      "id": "detection",
+      "name": "Detection",
+      "weight": 16,
+      "objectives": [
+        "Design and implement monitoring and alerting solutions for an AWS account or organization",
+        "Design and implement logging solutions",
+        "Troubleshoot security monitoring, logging, and alerting solutions"
+      ]
+    },
+    {
+      "id": "incident-response",
+      "name": "Incident Response",
+      "weight": 14,
+      "objectives": [
+        "Design and test an incident response plan",
+        "Respond to security events"
+      ]
+    },
+    {
+      "id": "infrastructure-security",
+      "name": "Infrastructure Security",
+      "weight": 18,
+      "objectives": [
+        "Design, implement, and troubleshoot security controls for network edge services",
+        "Design, implement, and troubleshoot security controls for compute workloads",
+        "Design and troubleshoot network security controls"
+      ]
+    },
+    {
+      "id": "identity-and-access-management",
+      "name": "Identity and Access Management",
+      "weight": 20,
+      "objectives": [
+        "Design, implement, and troubleshoot authentication strategies",
+        "Design, implement, and troubleshoot authorization strategies"
+      ]
+    },
+    {
+      "id": "data-protection",
+      "name": "Data Protection",
+      "weight": 18,
+      "objectives": [
+        "Design and implement controls for data in transit",
+        "Design and implement controls for data at rest",
+        "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials"
+      ]
+    },
+    {
+      "id": "security-foundations-and-governance",
+      "name": "Security Foundations and Governance",
+      "weight": 14,
+      "objectives": [
+        "Develop a strategy to centrally deploy and manage AWS accounts",
+        "Implement a secure and consistent deployment strategy for cloud resources",
+        "Evaluate the compliance of AWS resources"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "identity-and-access-management"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting",
+      "domains": [
+        "detection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/242-threat-detection-and-findings",
+      "domains": [
+        "detection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/243-incident-response-readiness",
+      "domains": [
+        "incident-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/244-forensics-containment-and-recovery",
+      "domains": [
+        "incident-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/245-edge-protection-and-waf",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/247-generative-ai-application-guardrails",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/248-network-security-controls",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/249-authentication-and-temporary-credentials",
+      "domains": [
+        "identity-and-access-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/250-authorization-and-policy-evaluation",
+      "domains": [
+        "identity-and-access-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/251-data-in-transit-and-private-access",
+      "domains": [
+        "data-protection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest",
+      "domains": [
+        "data-protection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/253-secrets-integrity-and-retention",
+      "domains": [
+        "data-protection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/254-multi-account-governance",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/256-security-specialty-capstone",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-scs-c03-diagnostic",
+      "path": "certifications/aws/assessments/scs-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Security Specialty Diagnostic",
+      "timeLimitMinutes": 45
+    },
+    {
+      "id": "aws-scs-c03-mock-01",
+      "path": "certifications/aws/assessments/scs-c03/mock-01.json",
+      "kind": "mock",
+      "title": "Security Specialty Full Mock",
+      "timeLimitMinutes": 170
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "scs-c03-21-day",
+      "label": "21-day focused plan",
+      "durationDays": 21,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "Days 1-2: diagnostic, foundations, and the SCS-C03 blueprint (00-03, 06, 09, 240)",
+        "Days 3-6: logging, detection, incident response, and forensics (241-244)",
+        "Days 7-10: edge, compute, generative AI, and network controls (245-248)",
+        "Days 11-14: authentication, authorization, and data protection (249-253)",
+        "Days 15-17: governance and compliance evidence (254-255)",
+        "Days 18-21: evidence bundle capstone (256), timed 65-question mock, and domain review"
+      ]
+    },
+    {
+      "id": "scs-c03-42-day",
+      "label": "42-day steady plan",
+      "durationDays": 42,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "Week 1: diagnostic, foundations, and blueprint (00-03, 06, 09, 240)",
+        "Week 2: detection and incident response (241-244)",
+        "Week 3: infrastructure security (245-248)",
+        "Week 4: identity and access management (249-250)",
+        "Week 5: data protection (251-253)",
+        "Week 6: governance, capstone, timed full mock, and review (254-256)"
+      ]
+    }
+  ]
+}

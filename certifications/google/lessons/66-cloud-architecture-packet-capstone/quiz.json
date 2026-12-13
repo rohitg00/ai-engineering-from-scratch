@@ -5,48 +5,48 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What makes an architecture decision record reviewable?",
+      "question": "What makes a decision record for the excursion model's serving design reviewable?",
       "options": [
         "Only the monthly forecast total",
         "Alternatives and decision rationale",
-        "Only the name of the service",
-        "Only the selected region code"
+        "Only the selected region code",
+        "Only the name of the service"
       ],
       "correct": 1,
       "explanation": "A reviewer needs the constraints and reason for rejecting plausible alternatives."
     },
     {
       "stage": "check",
-      "question": "A restored database is eight minutes behind and RPO is fifteen. What passes?",
+      "question": "A restored telemetry database is eight minutes behind and its RPO is fifteen minutes. What passes?",
       "options": [
         "The end-to-end SLO for a month",
-        "The explicit deployment rollback",
+        "The automated failover time target",
         "The observed recovery point",
-        "The automated failover time target"
+        "The explicit deployment rollback"
       ],
       "correct": 2,
       "explanation": "Data age validates this measured RPO only; recovery time and SLO require other observations."
     },
     {
       "stage": "check",
-      "question": "What evidence should accompany a trust-boundary claim?",
+      "question": "What evidence should accompany a claim that a training job can read approved telemetry but not restricted sources?",
       "options": [
-        "A service color key and icon",
+        "A project naming convention",
         "A permission test and owner",
-        "A venue for the review meeting",
-        "A project naming convention"
+        "A service color key and icon",
+        "A venue for the review meeting"
       ],
       "correct": 1,
-      "explanation": "Observable tests and a responsible owner let reviewers verify the claimed boundary and maintain it."
+      "explanation": "Record successful access to approved telemetry and denied access to restricted sources, along with the owner responsible for rerunning both tests."
     },
     {
       "stage": "check",
-      "question": "Which figure is needed alongside a baseline cost estimate?",
+      "question": "Which figure is needed alongside the baseline estimate for model training and serving?",
       "options": [
-        "Count of diagram arrows",
+        "Length of the fallback memo",
         "Developers in the meeting",
         "Cost under surge demand",
-        "Length of the fallback memo"
+        "Count of diagram arrows"
       ],
       "correct": 2,
       "explanation": "A surge estimate tests whether a design remains affordable when baseline assumptions no longer hold."

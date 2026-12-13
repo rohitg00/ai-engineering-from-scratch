@@ -16,7 +16,9 @@
 
 ## Reason through the design
 
-Architecture starts with a business outcome. A parcel business wants customers to know where a package is during regional disruption. That does not imply that every internal dashboard must have the same availability target as the customer tracking API. Ask which user journey creates loss, under what traffic and failure conditions, and what loss the business can absorb. Document the answer as a measurable requirement and ask its owner to sign off. A requirement without an owner will be hard to renegotiate when the cost estimate changes.
+Alder Cold Chain is moving a parcel tracking system while piloting a model that flags temperature excursions for dispatch. Write separate success criteria for customer tracking and the pilot: tracking must continue when inference is down, while model misses and false alerts belong in a separate evaluation. Bramble Transit uses the same discipline for policy-backed drafts.
+
+Architecture starts with a business outcome. For Alder, the existing tracking path still needs to tell customers where a package is during regional disruption. Compare that hard requirement with the optional excursion alert, which can safely degrade to a rule-based threshold. That does not imply that every internal dashboard must have the same availability target as the customer tracking API. Ask which user journey creates loss, under what traffic and failure conditions, and what loss the business can absorb. Document the answer as a measurable requirement and ask its owner to sign off. A requirement without an owner will be hard to renegotiate when the cost estimate changes.
 
 Separate functional requirements (look up a parcel and return its latest status) from quality attributes (return within 200 ms at p95 under 4,000 requests per second) and boundaries (do not export shipment records outside approved locations). Ask which commitments are hard constraints, which are targets, and which are simply preferences. Capture both a recovery time objective (RTO), the tolerated time to restore service, and a recovery point objective (RPO), the tolerated amount of data loss expressed in time. Low RTO is not proof of low RPO.
 
@@ -27,6 +29,8 @@ For stateless HTTP containers, compare Cloud Run's managed request-driven runtim
 Migration is a separate decision. Start with discovery and dependency mapping, divide workloads into waves, and assign cutover and rollback criteria before changing routing. Test application behavior against the destination using representative workloads. Confirm license and egress assumptions in the new topology. A pilot that preserves the legacy write path can test read parity, but once a new system accepts writes the rollback plan must address reconciliation, not just DNS. Future improvements should be tied to a trigger such as saturation, an approaching quota, changed policy, or higher operational burden.
 
 ## Work through the fixture
+
+Treat the fixture's recovery result as readiness evidence for tracking and rule-based alerts. Write a different acceptance gate for the shadow model using excursion recall and false alerts per shift.
 
 The team has a monthly ceiling of **$6,500** and accepts at most **45** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 

@@ -1,6 +1,7 @@
 {
   "id": "google-ace-diagnostic",
-  "version": 1,
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
   "track": "google-ace",
   "kind": "diagnostic",
   "title": "Associate Cloud Engineer Diagnostic",
@@ -11,15 +12,15 @@
       "domain": "access-and-security",
       "objective": "Manage resource-level IAM, inheritance, and role selection",
       "type": "single",
-      "prompt": "An operator still has Editor after the project binding is removed. Which source should you inspect next?",
+      "prompt": "A contractor still has Editor in the model-serving project after you remove the project binding. Where should you inspect for a grant that still applies?",
       "options": [
-        "An inherited policy on the folder or organization",
         "The project's billing export configuration",
-        "The metadata labels on the operator's account",
-        "A firewall rule on the subnet gateway"
+        "The metadata labels on the contractor's account",
+        "A firewall rule on the subnet gateway",
+        "An inherited policy on the folder or organization"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A role can come from an ancestor's allow policy, so a project edit alone may not remove it. Check memberships and bindings on the applicable ancestors.",
       "references": [
@@ -31,7 +32,7 @@
       "domain": "cloud-operations",
       "objective": "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
       "type": "single",
-      "prompt": "After a small Cloud Run rollout, the new revision times out and the stable revision is healthy. What should the operator change first?",
+      "prompt": "A new Cloud Run revision of a policy assistant times out on inference requests while the stable revision is healthy. What should the operator change first?",
       "options": [
         "Raise the timeout on the failing revision",
         "Route traffic back to the stable revision",
@@ -51,15 +52,15 @@
       "domain": "planning-and-implementation",
       "objective": "Choose and deploy storage, databases, and data pipelines; load data and maintain redundancy",
       "type": "single",
-      "prompt": "A retailer needs hourly scans of historical sales and simple SQL aggregation. It does not need low-latency row mutations. Which service fits?",
+      "prompt": "An evaluation team wants hourly SQL aggregation over a large history of model scores, not low-latency row updates. Which service fits?",
       "options": [
         "Cloud Bigtable",
         "Firestore",
-        "BigQuery",
-        "Cloud SQL"
+        "Cloud SQL",
+        "BigQuery"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "BigQuery is designed for analytical scans and aggregation. Cloud SQL, Firestore, and Bigtable serve different workloads such as transactional updates, document reads, or keyed access.",
       "references": [
@@ -71,15 +72,15 @@
       "domain": "cloud-environment",
       "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
       "type": "single",
-      "prompt": "A partner team must create sandboxes governed by restrictions on external addresses. Where should it create the projects?",
+      "prompt": "A team needs AI experiment sandboxes subject to an existing policy restricting external IP addresses. Where should it create the projects?",
       "options": [
+        "In a sandbox folder with the policy",
         "In a separate Cloud Billing account",
         "In a project set with the same label",
-        "In the same region as production",
-        "In a sandbox folder with the policy"
+        "In the same region as production"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "The folder establishes a real inheritance boundary for organization policy. Labels, geography, and payer selection can group resources for other purposes but do not apply that policy.",
       "references": [
@@ -91,7 +92,7 @@
       "domain": "cloud-environment",
       "objective": "Configure billing accounts, project links, budgets, alerts, and exports",
       "type": "multiple",
-      "prompt": "Finance wants a warning as a single sandbox approaches its budget and a historical cost dataset. Which two settings address those goals?",
+      "prompt": "Finance wants a warning when the GPU sandbox approaches its budget and a dataset for analyzing historical spend. Which two settings address those goals?",
       "options": [
         "An audit log sink for VM changes",
         "A budget filtered to the sandbox project",
@@ -112,15 +113,15 @@
       "domain": "access-and-security",
       "objective": "Separate service identities and use keyless impersonation or workload federation",
       "type": "single",
-      "prompt": "A Cloud Run caller receives an authentication error after sending a token minted for a different service. What should change?",
+      "prompt": "An agent calls a private Cloud Run retrieval tool using an ID token minted for the model gateway. Authentication fails. What should change?",
       "options": [
-        "Mint an ID token with this service as audience",
         "Use the runtime service account's private key",
         "Add the caller to the Cloud Billing account",
-        "Move the Cloud Run container to a new region"
+        "Move the Cloud Run container to a new region",
+        "Mint an ID token with this service as audience"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "An authenticated Cloud Run call needs a supported token with the intended audience, and the caller also needs authorization. Changing region or billing does not fix audience mismatch.",
       "references": [
@@ -152,17 +153,17 @@
       "domain": "planning-and-implementation",
       "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
       "type": "single",
-      "prompt": "A media job can restart from checkpoints but a transactional service cannot. Which deployment suits discounted interruptible capacity?",
+      "prompt": "A model evaluation job can resume from checkpoints but live inference must not be interrupted. Which deployment suits discounted interruptible capacity?",
       "options": [
+        "Only the evaluation job",
         "Both services in the same Spot pool",
-        "Only the transactional service nodes",
-        "Only the checkpointed media workers",
+        "Only the live inference replicas",
         "Neither service because Spot is zonal"
       ],
       "correct": [
-        2
+        0
       ],
-      "explanation": "Spot capacity can be reclaimed, so workers need a recovery path. The transaction service cannot tolerate that behavior, while checkpoints make interruption manageable for the media job.",
+      "explanation": "Spot capacity can be reclaimed. The evaluation workers can resume from checkpoints after interruption, while the live inference service in this scenario cannot tolerate that interruption.",
       "references": [
         "certifications/google/lessons/41-compute-and-deployment"
       ]
@@ -172,15 +173,15 @@
       "domain": "cloud-environment",
       "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
       "type": "single",
-      "prompt": "A VM deployment needs eight more regional vCPUs; the project has five available and the machine type is supported. What should the engineer do before retrying unchanged?",
+      "prompt": "An embedding worker pool needs eight additional regional vCPUs; five are available and the machine type is supported. What should the engineer do before retrying the same plan?",
       "options": [
         "Enable Compute Engine in another project",
         "Increase the size of its billing budget",
-        "Move the project to a different folder",
-        "Request additional regional CPU quota"
+        "Request additional regional CPU quota",
+        "Move the project to a different folder"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Regional support does not imply available project quota. The unchanged request exceeds headroom, and neither a budget nor a folder placement creates additional quota.",
       "references": [
@@ -194,13 +195,13 @@
       "type": "single",
       "prompt": "A team has nightly database backups but has promised a short recovery time. What evidence is missing?",
       "options": [
-        "Elapsed time from a representative restore",
         "The count of backup snapshots available",
         "The storage class for the audit logs",
+        "Elapsed time from a representative restore",
         "A screenshot of the backup schedule"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Only a timed representative restore measures how quickly the team can recover. Backup metadata gives useful inventory but does not establish how long recovery will take.",
       "references": [
@@ -233,7 +234,7 @@
       "domain": "access-and-security",
       "objective": "Separate service identities and use keyless impersonation or workload federation",
       "type": "single",
-      "prompt": "A CI system running outside Google Cloud needs temporary credentials without storing a Google key. What should it use?",
+      "prompt": "An external CI pipeline builds model-serving containers and needs temporary Google credentials without storing a key. What should it use?",
       "options": [
         "A public binding for its deployment service",
         "A workload identity pool with a trusted provider",

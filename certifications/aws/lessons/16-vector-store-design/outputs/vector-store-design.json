@@ -1,0 +1,37 @@
+{
+  "store": "opensearch-service",
+  "embedding_model": "titan-text-embeddings-v2",
+  "metadata": [
+    "doc_id",
+    "source",
+    "last_modified",
+    "author",
+    "domain",
+    "language",
+    "access_label"
+  ],
+  "mandatory_filters": [
+    "access_label"
+  ],
+  "indexes": [
+    {
+      "name": "claims-chunks",
+      "domain": "claims",
+      "size_gib": 120,
+      "primary_shards": 6
+    },
+    {
+      "name": "product-chunks",
+      "domain": "product",
+      "size_gib": 40,
+      "primary_shards": 2
+    }
+  ],
+  "freshness_requirement_minutes": 30,
+  "sync": {
+    "mode": "incremental",
+    "trigger": "s3-event-to-ingestion-job",
+    "freshness_target_minutes": 15,
+    "handles_deletes": true
+  }
+}

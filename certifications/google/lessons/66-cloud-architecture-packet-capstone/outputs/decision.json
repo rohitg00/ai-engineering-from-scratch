@@ -24,9 +24,9 @@
     "selected": "Warm regional recovery",
     "adrs": [
       {
-        "decision": "Reuse the relational engine for the first migration wave",
-        "alternative": "Rewrite storage and API together",
-        "reason": "Isolate migration from API compatibility changes."
+        "decision": "Reuse the relational tracking engine and feed approved telemetry into the excursion model asynchronously",
+        "alternative": "Rewrite the tracking API to synchronously call the excursion model",
+        "reason": "Preserve the tracking API contract and keep inference latency and outages off the tracking request path."
       },
       {
         "decision": "Keep warm recovery capacity in the second approved region",
@@ -36,10 +36,10 @@
     ],
     "boundaries": [
       {
-        "flow": "Tracking service to shipment database",
-        "principal": "Separate tracking runtime service account",
-        "control": "Private connectivity and read-only tracking role",
-        "evidence": "Role review and denied write test",
+        "flow": "Excursion model training job to approved telemetry snapshots",
+        "principal": "Separate training runtime service account",
+        "control": "Regional storage and read-only access scoped to approved telemetry",
+        "evidence": "Role review, denied write test, and denied read of restricted telemetry",
         "owner": "Privacy engineering"
       },
       {
@@ -63,19 +63,20 @@
       "tested_rto_minutes": 44,
       "tested_rpo_minutes": 8,
       "owner": "SRE incident commander",
-      "restore_evidence": "Isolated drill: the latest recovered committed write preceded the disruption by eight minutes, and tracking probes succeeded 44 minutes after disruption",
+      "restore_evidence": "Isolated drill: the latest recovered committed write preceded the disruption by eight minutes, and tracking probes and rule-based excursion alerts succeeded 44 minutes after disruption",
       "cutover_rollback": "Pause writes, reconcile acknowledged updates in reverse to the legacy author, then restore routing"
     },
     "cost": {
       "baseline_components_usd": {
-        "compute": 1900,
+        "compute": 1300,
+        "training_and_inference": 600,
         "database_and_backups": 2100,
         "network_and_egress": 700,
         "observability_and_operations": 1000
       },
       "surge_usd": 7800,
       "owner": "FinOps",
-      "surge_action": "Escalate projected overspend and defer analytics backfills"
+      "surge_action": "Escalate projected overspend and defer model retraining while keeping the temperature-threshold fallback"
     }
   }
 }

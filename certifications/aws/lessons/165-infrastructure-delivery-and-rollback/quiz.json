@@ -1,0 +1,78 @@
+{
+  "lesson": "165-infrastructure-delivery-and-rollback",
+  "title": "Infrastructure Delivery and Rollback",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What makes an image, weights and tokenizer bundle safe to promote?",
+      "options": [
+        "The pipeline retries every failed step",
+        "The build tag is shared across branches",
+        "The tested digest is the deployed digest",
+        "The version name is a recent timestamp"
+      ],
+      "correct": 2,
+      "explanation": "The tested digest is the deployed digest fits the stated boundary. A syntactically valid stack and a successful deployment command do not prove healthy user behavior."
+    },
+    {
+      "stage": "check",
+      "question": "A model serving construct synthesizes different network resources across two Regions. What should reviewers inspect before deployment?",
+      "options": [
+        "Only the commit diff between process runs",
+        "Only the exported deployment role name",
+        "The stack status from last month's release",
+        "The synthesized templates for both Regions"
+      ],
+      "correct": 3,
+      "explanation": "Synthesized output shows the actual proposed resources and settings per target. Historical status or abstract construct diffs can omit Region-specific consequences."
+    },
+    {
+      "stage": "check",
+      "question": "New model-serving stacks must roll out to 40 accounts with bounded failures per Region. Which choice fits?",
+      "options": [
+        "A staged CloudFormation StackSets operation",
+        "Manual recreation of resources in each Region",
+        "One independent changed template per account",
+        "A broad cross-account administrator runbook"
+      ],
+      "correct": 0,
+      "explanation": "StackSets supports multi-account deployment and bounded wave controls. Staging a standard stack makes failures observable without relying on divergent manual copies."
+    },
+    {
+      "stage": "check",
+      "question": "A pipeline scans the container for a model endpoint in test but rebuilds it for production. Which fix ensures the approved image is deployed?",
+      "options": [
+        "Increase scanning concurrency for later jobs",
+        "Promote the verified artifact by digest",
+        "Rebuild from the branch on every deploy",
+        "Scan any image under the same mutable tag"
+      ],
+      "correct": 1,
+      "explanation": "Promoting the same digest preserves artifact identity across stages. Matching mutable tags or sources do not establish equivalence of the deployed bytes."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Osprey Parks model rollout gate (failed model probes / requests / max percent / same bundle / verified)?",
+      "options": [
+        "5 / 100 / 2 / 1 / 1",
+        "1 / 100 / 2 / 0 / 1",
+        "2 / 100 / 2 / 1 / 1",
+        "-1 / 100 / 2 / 1 / 1"
+      ],
+      "correct": 2,
+      "explanation": "The baseline meets all fixture requirements. The immutable identity and verification signal are computed outside the lab."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the model rollout fixture blocks the change?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review",
+        "Promote using the alternate case as proof",
+        "Record the block and collect missing evidence"
+      ],
+      "correct": 3,
+      "explanation": "A passing alternate does not override the failed requirement. Static checks cannot substitute for an AI quality canary and verified model bundle."
+    }
+  ]
+}

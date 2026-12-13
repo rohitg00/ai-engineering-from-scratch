@@ -1,0 +1,79 @@
+{
+  "lesson": "45-genai-value-and-limits",
+  "title": "GenAI Capabilities, Limits, and Business Value",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is a fluent unsupported claim called?",
+      "options": [
+        "Drift",
+        "Classification",
+        "Encryption",
+        "Hallucination"
+      ],
+      "correct": 3,
+      "explanation": "A hallucination can sound authoritative without a factual basis."
+    },
+    {
+      "stage": "check",
+      "question": "What is the minutes saved in fixture 1: manual = 30; drafting = 5; review = 10; rework = 3?",
+      "options": [
+        "12",
+        "8",
+        "0",
+        "-3"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns '12' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "What belongs in the assisted time cost?",
+      "options": [
+        "Drafting and rework only",
+        "Manual baseline only",
+        "Drafting only",
+        "Drafting, review, and rework"
+      ],
+      "correct": 3,
+      "explanation": "All work needed to produce an acceptable result counts, including review and correction."
+    },
+    {
+      "stage": "check",
+      "question": "What is the minutes saved in fixture 2: manual = 15; drafting = 5; review = 10; rework = 0?",
+      "options": [
+        "0",
+        "12",
+        "8",
+        "-3"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns '0' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "What should an assistant do when a binding date is unknown?",
+      "options": [
+        "Copy the last known date",
+        "Escalate for confirmation",
+        "Increase its output limit",
+        "Generate the likeliest date"
+      ],
+      "correct": 1,
+      "explanation": "A binding date should come from authoritative evidence, not a model guess."
+    },
+    {
+      "stage": "post",
+      "question": "What is the minutes saved in fixture 5: manual = 20; drafting = 4; review = 3; rework = 13?",
+      "options": [
+        "8",
+        "-3",
+        "0",
+        "12"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns '0' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}

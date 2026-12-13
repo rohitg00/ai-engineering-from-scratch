@@ -1,0 +1,78 @@
+{
+  "lesson": "177-streaming-and-checkpoints",
+  "title": "Streaming, Shard Progress, and Checkpoints",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service offers retained shards for custom consumers?",
+      "options": [
+        "Amazon Data Firehose",
+        "Kinesis Data Streams",
+        "Amazon S3 Glacier",
+        "AWS Glue Data Catalog"
+      ],
+      "correct": 1,
+      "explanation": "Kinesis Data Streams offers replayable records within retention."
+    },
+    {
+      "stage": "check",
+      "question": "What does an inference feature pipeline's shard checkpoint represent?",
+      "options": [
+        "Largest event timestamp observed",
+        "Oldest pending writer request",
+        "Last durably committed position",
+        "Last receipt seen on polling"
+      ],
+      "correct": 2,
+      "explanation": "Resume from durable progress rather than from an incomplete operation."
+    },
+    {
+      "stage": "check",
+      "question": "What causes one hot shard?",
+      "options": [
+        "Saving a checkpoint after writes",
+        "Recording an extra metric label",
+        "Adding an independent consumer group",
+        "Concentrating writes on one key"
+      ],
+      "correct": 3,
+      "explanation": "Skewed key selection concentrates traffic and reduces parallelism."
+    },
+    {
+      "stage": "check",
+      "question": "What is required after older positions expire?",
+      "options": [
+        "An independent durable recovery source",
+        "A shared cursor from another consumer",
+        "A larger retry interval configuration",
+        "An earlier iterator on expired storage"
+      ],
+      "correct": 0,
+      "explanation": "Retention limits replay unless another durable copy exists."
+    },
+    {
+      "stage": "post",
+      "question": "Which clock sets an event-time window?",
+      "options": [
+        "The worker's last restart timestamp",
+        "The timestamp carried by the event",
+        "The sink's most recent flush time",
+        "The current wall clock at query"
+      ],
+      "correct": 1,
+      "explanation": "Event time refers to when the source event occurred."
+    },
+    {
+      "stage": "post",
+      "question": "What is wrong with incrementing Kinesis sequence numbers?",
+      "options": [
+        "They are shared across all streams",
+        "They are only event-time minutes",
+        "They are opaque service positions",
+        "They identify delivery batch sizes"
+      ],
+      "correct": 2,
+      "explanation": "The lab's consecutive integers are not AWS sequence semantics."
+    }
+  ]
+}

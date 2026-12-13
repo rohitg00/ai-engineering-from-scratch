@@ -1,0 +1,69 @@
+# Storage, Lakehouse, and Database Boundaries
+
+> A nightly feature export cannot enforce the one-revision-per-run rule.
+
+**Type:** Build
+**Languages:** Python
+**Prerequisites:** 151-event-driven-and-container-platforms
+**Time:** ~45 minutes
+
+## Learning Objectives
+
+- Separate transactional state from reporting state
+- Measure write latency without overlooking state correctness
+- Quantify dataset assignment latency in ms for the training dataset publication scenario
+- Validate both normal and adverse evidence before proposing a change
+
+## Case Study: Kestrel Market
+
+Kestrel Market maintains one approved dataset revision per model training run. A release service must publish assignments atomically while data scientists independently reproduce historical feature scans. An overnight export is too stale to decide which revision a job may read.
+
+## Design the Decision
+
+Use a DynamoDB conditional write to assign one approved revision to a run, or an Aurora transaction when the approval spans related entities. Design keys around the run or team and avoid treating a read replica as the writer. Keep the transaction independent of data-lake publication so a delayed snapshot cannot authorize a conflicting run.
+
+Use S3 objects for a versioned analytical dataset. A catalog describes tables; Lake Formation can govern supported analytical access, while query engines still need compatible permissions and underlying storage access. Iceberg can provide table snapshots for consumers that must reproduce analysis against a known dataset version. Glue jobs can transform records and Athena can query data in place. Distinguish a useful analytic snapshot from an operational restore point, and measure source lag, transform delay and publish time separately. Consider a file protocol only where clients actually depend on shared file semantics, not for a new object-native pipeline.
+
+The design review checks 1.5 Design data, storage, and database architectures. The task descriptions are from the public AWS guide; the cases, exercises and practice questions in this course are original. Use the [SAP-C03 domain guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html) to trace the decision to the current blueprint. The question in this case is not which service name sounds closest; it is which option preserves the workload’s stated contract when an assumption stops holding.
+
+### Review the boundary
+
+Before comparing services, write down the decision owner and the event that starts the measurement. Define the evidence the owner actually trusts. The fixture measures **reservation write p99 in ms** against the **maximum assignment latency**. Allow at most one in 100 writes above 75 ms and zero incorrect run-to-revision assignments. These are synthetic observations, not AWS prices, defaults, or measured guarantees. A nightly feature export cannot enforce the one-revision-per-run rule. Capture the raw observation, the time of collection and the validation used to decide whether it was reliable.
+
+Review one steady case and one failure case separately. Race two dataset assignments for one run, then rerun feature extraction against a pinned Iceberg snapshot. Make an explicit decision about what is allowed to proceed while evidence is missing. A reviewer should be able to reconstruct your decision without treating the figure’s passing state as authorization to provision anything.
+
+## Interactive Lab
+
+```figure
+aws-155-storage-data-and-database-boundaries
+```
+
+Read the fields in the order shown above the selector. Predict the verdict before selecting “training run uses incorrect revision”. What still appears healthy in that case, and what actual requirement stops approval? Compare the alternate fixture with the baseline and identify which field changed the decision margin. In the capstone, a gate should tell an operator which evidence to obtain next, rather than simply labeling the system unhealthy.
+
+## Practice Lab
+
+From this lesson directory, run:
+
+```bash
+python3 code/main.py
+```
+
+The function receives `requests`, `slow_writes`, `incorrect_assignments`. The fixture counts writes above 75 ms and rejects wrong dataset assignments even when latency passes. Keep each input in its stated unit; none refers to a live account. The demo compares three training dataset publication cases: dataset assignments stay consistent; all writes within latency budget; training run uses incorrect revision. In a copy of the fixture, change one field at a time so you can attribute the verdict to a specific decision rule. Test the additional adverse record `(100, 2, 0)`; explain what it reveals beyond the supplied boundary failure.
+
+Then draft a test in business terms that this function cannot settle. For Kestrel Market, race two dataset assignments for one run, then rerun feature extraction against a pinned Iceberg snapshot. Separate the outcome you can model in a tuple from the end-to-end evidence needed to verify the architecture. Save both kinds of evidence; do not claim the local simulation proves actual AWS behavior.
+
+## Shipped Artifact
+
+Copy the [Training dataset consistency matrix](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md) into `learning-artifacts/aws/`. Complete the fields for **Run-to-revision write invariant**, **Pinned feature snapshot identity**, and **Partition choices and acceptable lag**. Include observation times and the expected result for the extra adverse case. Have another reviewer repeat a decision from the logged inputs and identify an assumption that would change their choice.
+
+## Verify It
+
+```bash
+python3 -m unittest discover -s code/tests -v
+```
+
+Expect the first two fixtures to report `PASS` and the third `BLOCK`. The tests confirm the expected decisions and reject negative or non-integer measurements. Compare your additional result with the original tests and record why it belongs in the decision sheet. Complete the six-question quiz and keep the explanation of a plausible alternative that failed.
+
+## Capstone Connection
+
+Attach the authoritative write invariant, consistency requirement, and report snapshot reference. Report reproducibility is distinct from transaction durability. Keep the work offline by default; any optional AWS exercise starts with explicit approval, region and budget limits, and a verified teardown inventory. This independent community curriculum is not affiliated with, endorsed by, sponsored by, or authorized by AWS.
