@@ -3,6 +3,7 @@
   "version": 1,
   "track": "aws-dea-c01",
   "kind": "mock",
+  "answerOrder": "balanced-shuffle",
   "title": "Data Engineer Associate Full Mock",
   "summary": "Work through 65 original scenarios in 130 minutes. All questions count toward the local raw score. Multiple-response items use the AEFS four-option format and exact-set grading.",
   "timeLimitMinutes": 130,
@@ -15,12 +16,12 @@
       "prompt": "A support assistant needs a one-time baseline of its database-backed corpus and minute-by-minute edits thereafter. The source retains change logs for one day. Which ingest strategy fits?",
       "options": [
         "Daily full exports through Transfer Family",
+        "DMS full load followed by CDC",
         "Athena CTAS against yesterday's extract",
-        "Glue crawler after each table update",
-        "DMS full load followed by CDC"
+        "Glue crawler after each table update"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "DMS can seed the destination and consume supported source logs. Batch-only alternatives do not carry the changes at the required cadence.",
       "references": [
@@ -34,13 +35,13 @@
       "type": "single",
       "prompt": "A personalization endpoint reads or updates one precomputed feature record by tenant and entity ID thousands of times per second. Which store fits this primary pattern?",
       "options": [
-        "Amazon DynamoDB by composite business key",
         "Amazon Redshift with a full table scan",
+        "Amazon DynamoDB by composite business key",
         "AWS Glue Data Catalog with per-item partitions",
         "Amazon Athena over a daily CSV export"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "DynamoDB fits targeted key reads and writes with planned key distribution. The alternatives do not expose the desired low-latency per-item update path.",
       "references": [
@@ -55,12 +56,12 @@
       "prompt": "An overnight RAG corpus conversion must start at 01:00, then wait for verified intermediate output before loading. Which design separates both responsibilities?",
       "options": [
         "A Glue crawler makes the load depend on elapsed time",
-        "EventBridge Scheduler starts a Step Functions workflow",
         "An Athena table schedules its own file arrival",
+        "EventBridge Scheduler starts a Step Functions workflow",
         "A CloudTrail trail retries each conversion run"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A schedule supplies the trigger, and the state machine can express dependencies and checks. Observing a task start or a fixed delay does not prove completion.",
       "references": [
@@ -74,13 +75,13 @@
       "type": "single",
       "prompt": "A Glue job stages training data from S3 on repeated runs without embedding employee credentials. Which design establishes the workload identity?",
       "options": [
+        "An IAM role assumed by the workload",
         "An IAM user key in the raw bucket",
         "A shared static access key per team",
-        "An IAM role assumed by the workload",
         "A database password in a Glue script"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A scoped IAM role provides temporary credentials for the workload identity. Shared static keys and embedded passwords do not provide the intended session controls.",
       "references": [
@@ -94,13 +95,13 @@
       "type": "single",
       "prompt": "A model-serving platform needs independent consumers for inference features, drift monitoring and evaluation; each must replay the past day. Which source should they share?",
       "options": [
+        "A retained Kinesis data stream",
         "A daily Redshift unload manifest",
         "A Glue crawler run history",
-        "A Firehose delivery error bucket",
-        "A retained Kinesis data stream"
+        "A Firehose delivery error bucket"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A retained stream supplies records within its configured retention. Each consumer tracks its own progress instead of using the status of a delivery destination.",
       "references": [
@@ -114,13 +115,13 @@
       "type": "single",
       "prompt": "A model registry must insert a candidate version and update its deployment approval under one transaction with constraints and joins. Which option fits?",
       "options": [
-        "An Aurora relational database",
         "An Athena external table definition",
         "An S3 Standard object prefix",
-        "An Amazon MSK topic partition"
+        "An Amazon MSK topic partition",
+        "An Aurora relational database"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A relational engine fits transactions and integrity constraints across these entities. Object and streaming systems do not provide these relational semantics by themselves.",
       "references": [
@@ -135,12 +136,12 @@
       "prompt": "A small serverless task must launch a job on S3 arrival but must not process the entire 200 GB file itself. How should it be used?",
       "options": [
         "As a scheduler that grants readers permissions",
-        "As a trigger that submits the larger job",
         "As a long-running single-process file converter",
-        "As a replacement for all workflow state"
+        "As a replacement for all workflow state",
+        "As a trigger that submits the larger job"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A Lambda handler can launch downstream processing without doing the heavy work itself. Choose compute for the data volume, timeout, and recovery requirements.",
       "references": [
@@ -155,13 +156,13 @@
       "type": "single",
       "prompt": "A legacy database still requires a password for ingestion. The team needs secret storage and scheduled rotation without including the value in Git. Which service fits?",
       "options": [
+        "AWS Secrets Manager with rotation configured",
         "Amazon S3 with a public event notification",
         "AWS Glue Data Catalog with secret columns",
-        "AWS Secrets Manager with rotation configured",
         "AWS CloudTrail with a management event selector"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Secrets Manager can store and rotate supported credentials without committing them to source. Catalog metadata and audit events are not credential management systems.",
       "references": [
@@ -177,11 +178,11 @@
       "options": [
         "Insert a second row with a new identifier",
         "Change the new delivery to version 8",
-        "Reset the source to its oldest watermark",
-        "Treat the committed version as already applied"
+        "Treat the committed version as already applied",
+        "Reset the source to its oldest watermark"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Versioned writes make a replay safe after a missing checkpoint update. The source may redeliver a write that was already made durable.",
       "references": [
@@ -196,13 +197,13 @@
       "prompt": "An ML team keeps immutable inference events in an object lake and runs quarterly SQL over selected years and fields. Which two choices keep storage independent and limit scan work?",
       "options": [
         "Store columnar files under date partitions",
-        "Read each object through a key-value scan",
         "Query with Athena over the object lake",
+        "Read each object through a key-value scan",
         "Move receipt status into stream offsets"
       ],
       "correct": [
         0,
-        2
+        1
       ],
       "explanation": "Athena can query the independent object store, while column selection and partition pruning can reduce bytes scanned. Neither stream offsets nor key scans fit this access path.",
       "references": [
@@ -238,12 +239,12 @@
       "prompt": "Model evaluators querying a registered telemetry table may see approved metadata but not prompt columns. Which action meets that requirement for a supported engine?",
       "options": [
         "Create an archive lifecycle rule on the table prefix",
-        "Grant only approved columns through Lake Formation",
         "Grant full raw read and mask dashboards visually",
-        "Set a CloudWatch alarm on broad S3 access"
+        "Set a CloudWatch alarm on broad S3 access",
+        "Grant only approved columns through Lake Formation"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Lake Formation can govern supported query access at column scope. Broad direct raw access would also need to be prevented so the control is meaningful.",
       "references": [
@@ -257,13 +258,13 @@
       "type": "single",
       "prompt": "One inference tenant produces half the telemetry and dominates a partition. Ordering is only required within each endpoint for that tenant. What key improves load distribution?",
       "options": [
+        "The stable endpoint ID",
         "A constant for all tenants",
         "The tenant's stable identifier",
-        "The stable endpoint ID",
         "A random value per event"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Stable endpoint identifiers keep each endpoint's records together while distributing the busy tenant's endpoints across shards. Random keys would scatter records that must stay ordered.",
       "references": [
@@ -319,12 +320,12 @@
       "prompt": "An analyst can read the approved SQL view but also downloads unrestricted raw data directly. What must the policy change address?",
       "options": [
         "Rotate the unrelated warehouse sort key",
-        "Remove the unintended direct access path",
         "Add an additional approved SQL column",
-        "Increase monitoring on the successful view only"
+        "Increase monitoring on the successful view only",
+        "Remove the unintended direct access path"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Least privilege applies to alternate access paths, not just the approved engine. Monitoring does not prevent direct reads that bypass the intended governed view.",
       "references": [
@@ -339,14 +340,14 @@
       "type": "multiple",
       "prompt": "A consumer must recover after an outage longer than stream retention. Which two provisions should the design make?",
       "options": [
-        "Reuse the current stream tip as history",
         "Save an independent durable raw copy",
-        "Rotate consumer keys after every retry",
-        "Track a reconstructable sink watermark"
+        "Track a reconstructable sink watermark",
+        "Reuse the current stream tip as history",
+        "Rotate consumer keys after every retry"
       ],
       "correct": [
-        1,
-        3
+        0,
+        1
       ],
       "explanation": "An independent copy preserves otherwise expired records, while a watermark identifies the affected replay boundary. Retrying or moving the cursor cannot restore expired history.",
       "references": [
@@ -363,11 +364,11 @@
       "options": [
         "The Athena result bucket has been archived",
         "The crawler IAM role has a familiar display name",
-        "The catalog partition points at the new prefix",
-        "The input objects use the cheapest storage class"
+        "The input objects use the cheapest storage class",
+        "The catalog partition points at the new prefix"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The table can miss objects when its partition metadata does not name the location. Zero rows alone cannot establish that an expected arrival was empty.",
       "references": [
@@ -382,12 +383,12 @@
       "prompt": "Athena reads daily inference snapshots from partitioned Parquet. A model regression report needs two columns and a single day. Which rewrite reduces avoidable read work?",
       "options": [
         "Select every column and sort by the date",
+        "Project those columns and filter the partition key",
         "Remove the date filter and sample output rows",
-        "Query all data and filter after exporting",
-        "Project those columns and filter the partition key"
+        "Query all data and filter after exporting"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Columnar projection and partition pruning avoid reading unrelated columns and dates. Sorting or filtering after the lake scan cannot remove that underlying work.",
       "references": [
@@ -403,12 +404,12 @@
       "options": [
         "Authorization to use the customer-managed key",
         "A scheduled CloudWatch retention task",
-        "A table alias with the external account name",
-        "Permission for the scoped object read"
+        "Permission for the scoped object read",
+        "A table alias with the external account name"
       ],
       "correct": [
         0,
-        3
+        2
       ],
       "explanation": "The cross-account path needs appropriate object access and KMS authorization, including relevant policies in each account. Aliases and log schedules supply neither.",
       "references": [
@@ -422,13 +423,13 @@
       "type": "single",
       "prompt": "An embedding job needs eight corpus parts. The delivery service announces S3 objects individually. Which signal best establishes the batch is ready to load?",
       "options": [
-        "A manifest reconciled to all eight objects",
         "A target query over the previous batch",
+        "A manifest reconciled to all eight objects",
         "A successful notification for one object",
         "A catalog crawler started by a timer"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A batch is ready when every declared part is present. A single arrival or crawler start does not provide that completeness evidence.",
       "references": [
@@ -442,13 +443,13 @@
       "type": "single",
       "prompt": "A crawler changes an integer latency column to text after one malformed inference log. A model evaluator must enforce a reviewed schema. What's the right change?",
       "options": [
-        "Copy the crawler's log into the dashboard",
         "Control schema updates through a versioned contract",
+        "Copy the crawler's log into the dashboard",
         "Use the malformed dataset as the reference schema",
         "Schedule the crawler to run more frequently"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Treat discovery as input to review, not approval. Keep an explicit schema contract and reject or quarantine inputs that violate it before exposing a release.",
       "references": [
@@ -465,12 +466,12 @@
       "options": [
         "Require both queries to use identical joins",
         "Measure resource use on representative workloads",
-        "Reconcile results at the intended business grain",
-        "Match the final SQL string length exactly"
+        "Match the final SQL string length exactly",
+        "Reconcile results at the intended business grain"
       ],
       "correct": [
         1,
-        2
+        3
       ],
       "explanation": "Validate result semantics independently of resource behavior, then compare performance under comparable workloads. Neither string length nor identical physical plans establishes a useful improvement.",
       "references": [
@@ -486,11 +487,11 @@
       "options": [
         "An image scan on the data crawler",
         "A second archive transition policy",
-        "TLS for requests to the endpoint",
-        "An additional partition in the object key"
+        "An additional partition in the object key",
+        "TLS for requests to the endpoint"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "At-rest encryption protects stored bytes. TLS is a separate transport control and does not grant or replace permissions for encrypted stored objects.",
       "references": [
@@ -504,13 +505,13 @@
       "type": "single",
       "prompt": "An ML team joins a large archive of JSON inference events to endpoint metadata and writes partitioned Parquet for evaluation. Which choice fits?",
       "options": [
+        "An AWS Glue Spark ETL job",
         "A Glue Data Catalog crawler",
         "A Redshift SQL permissions grant",
-        "An S3 archive transition rule",
-        "An AWS Glue Spark ETL job"
+        "An S3 archive transition rule"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Glue Spark can perform the distributed join and produce curated files before loading. Metadata discovery and lifecycle changes do not execute the transformation.",
       "references": [
@@ -524,13 +525,13 @@
       "type": "single",
       "prompt": "A regional forecast query reads every month despite filtering a day value from a nonpartition column. What should be changed to allow metadata pruning?",
       "options": [
-        "Filter on the table's actual date partition key",
         "Select every column for better inspection",
         "Increase the file retention before querying",
-        "Create more small files within each partition"
+        "Create more small files within each partition",
+        "Filter on the table's actual date partition key"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The engine can exclude whole locations when the predicate addresses the partition key. Selecting fewer rows after all locations are read is not equivalent.",
       "references": [
@@ -565,12 +566,12 @@
       "prompt": "A research export replaces customer names with reversible tokens. Which conclusion is valid?",
       "options": [
         "The source can now be shared without separate review",
-        "The export is irreversibly anonymous in every context",
         "The representation is protected but may still be linkable",
+        "The export is irreversibly anonymous in every context",
         "The data no longer requires any access policy"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A reversible mapping is pseudonymization, not proof of anonymization. Consider linkage or access to the mapping before changing classification and sharing rules.",
       "references": [
@@ -585,12 +586,12 @@
       "prompt": "A model-evaluation team loads raw inference records into Redshift staging tables and is instructed to transform them using warehouse compute. Which implementation aligns?",
       "options": [
         "Lambda conversion on upload events",
+        "Redshift SQL after bulk loading",
         "Glue conversion before every load",
-        "DMS filtering before target delivery",
-        "Redshift SQL after bulk loading"
+        "DMS filtering before target delivery"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "This is an ELT workflow: load first, then transform in the warehouse. Running an upstream transform before load changes the team's desired execution boundary.",
       "references": [
@@ -604,13 +605,13 @@
       "type": "single",
       "prompt": "A researcher needs to discover which columns a governed lake table has. Another process must convert its ORC data to Parquet. Which component serves the first need?",
       "options": [
-        "The Glue Data Catalog table definition",
         "A Step Functions task retry configuration",
+        "The Glue Data Catalog table definition",
         "An S3 object lifecycle expiration rule",
         "A Kinesis Data Streams consumer checkpoint"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "The catalog describes the table metadata. An actual processing job or query that writes files is responsible for changing the object format.",
       "references": [
@@ -625,12 +626,12 @@
       "prompt": "A RAG refresh job last ran successfully, but its index release-age metric stopped emitting after a deployment. What should an alarm treat this as?",
       "options": [
         "A guaranteed zero age for the new release",
-        "A separately configured missing-data state",
         "Proof that upstream throughput increased",
+        "A separately configured missing-data state",
         "A successful cutover to the newest manifest"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "An absent sample is not a measured zero. Treat missing data explicitly and inspect the telemetry path before making a claim about freshness.",
       "references": [
@@ -704,13 +705,13 @@
       "type": "single",
       "prompt": "The pipeline output changed after a runtime policy was edited. An operator needs the API actor and time of that edit. Which data source should they inspect?",
       "options": [
-        "Only Kinesis producer partition key values",
         "Relevant AWS CloudTrail management events",
+        "Only Kinesis producer partition key values",
         "Athena workgroup result-file row counts",
         "The output table's current scanned bytes"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "CloudTrail management events can identify a captured policy change and actor. Workload volume and output statistics do not reveal who made that API call.",
       "references": [
@@ -726,13 +727,13 @@
       "prompt": "An audit must identify who called a configuration API and which internal validation rule the next worker applied. Which two sources address these questions?",
       "options": [
         "CloudTrail records for the configuration API",
-        "Structured application logs for the gate decision",
         "Public bucket inventory for the API actor",
-        "A billing forecast for the validation rule"
+        "A billing forecast for the validation rule",
+        "Structured application logs for the gate decision"
       ],
       "correct": [
         0,
-        1
+        3
       ],
       "explanation": "CloudTrail provides the captured API actor and time. Application logs tie a rule and result to the run; billing and inventories do not supply that evidence.",
       "references": [
@@ -791,11 +792,11 @@
       "options": [
         "Use a new stream for each document identifier",
         "Add one more metric dimension for every chunk",
-        "Remove both the health metric and all correlation IDs",
-        "Keep bounded metric dimensions and trace IDs in logs"
+        "Keep bounded metric dimensions and trace IDs in logs",
+        "Remove both the health metric and all correlation IDs"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Use a bounded grouping for metrics while preserving specific trace identifiers in structured logs. Operators can correlate incidents without a separate time series per document.",
       "references": [
@@ -830,12 +831,12 @@
       "prompt": "A lab converts exact whole watt-hours to kilowatt-hours for reconciliation. Which representation preserves a reading of 1005 Wh without binary floating-point effects?",
       "options": [
         "1 as a whole kilowatt-hour integer",
-        "1.005 as an exact scale-three decimal",
         "1.01 as a scale-two rounded total",
-        "1.005 as a binary float equality target"
+        "1.005 as a binary float equality target",
+        "1.005 as an exact scale-three decimal"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The source unit requires three decimal places in kWh, and fixed-scale decimal arithmetic can represent that value exactly for comparisons and reconciliations.",
       "references": [
@@ -849,13 +850,13 @@
       "type": "multiple",
       "prompt": "An object deletion in a versioned source collection must be verified across the data lake and a downstream export. Which two details should be checked?",
       "options": [
-        "Whether the export still contains copies",
         "Whether the query engine's logo changed",
+        "Whether the export still contains copies",
         "Whether noncurrent source versions remain",
         "Whether the hottest shard gained capacity"
       ],
       "correct": [
-        0,
+        1,
         2
       ],
       "explanation": "An S3 delete marker can leave historical bytes intact, and a separate export can retain data independently. Both need to be reconciled to the deletion policy.",
@@ -871,13 +872,13 @@
       "type": "single",
       "prompt": "A RAG index intake receives 700 of 1,000 expected document records and all 700 are valid. What should its pre-embedding gate report if exact coverage is required?",
       "options": [
+        "Fail the completeness check despite valid rows",
         "Pass the batch because no row was malformed",
         "Treat the missing 300 as accepted with defaults",
-        "Fail the completeness check despite valid rows",
         "Use yesterday's expected count instead of today's"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Validity evaluates the rows that arrived; completeness evaluates the expected population. The unseen 300 records cannot be treated as accepted evidence of source coverage.",
       "references": [
@@ -911,13 +912,13 @@
       "type": "single",
       "prompt": "Six Glue jobs coordinated by different timers often publish before two predecessors finish. The team wants a Glue-centric managed dependency graph. Which option fits?",
       "options": [
-        "AWS Glue workflows",
         "AWS Glue Data Catalog",
         "AWS CloudTrail Lake",
+        "AWS Glue workflows",
         "Amazon S3 Lifecycle"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A Glue workflow can coordinate dependent Glue jobs and crawlers. Independent timers and metadata services do not demonstrate that all predecessors finished.",
       "references": [
@@ -952,12 +953,12 @@
       "prompt": "A provider sends duplicate business IDs and occasionally omits an entire partition. Which two checks distinguish these failures?",
       "options": [
         "Compare schema names without reading the manifest",
-        "Assert uniqueness at the documented data grain",
         "Count just records that passed field validation",
+        "Assert uniqueness at the documented data grain",
         "Reconcile arrival against the expected partition inventory"
       ],
       "correct": [
-        1,
+        2,
         3
       ],
       "explanation": "A key-uniqueness check reveals duplicates and partition reconciliation reveals missing coverage. One aggregate valid-row count can hide both of the provider's reported problems.",
@@ -996,11 +997,11 @@
       "options": [
         "Amazon EventBridge Scheduler",
         "Amazon Data Firehose",
-        "AWS Step Functions",
-        "Amazon MWAA"
+        "Amazon MWAA",
+        "AWS Step Functions"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "MWAA runs managed Apache Airflow. A state machine or scheduler may solve some orchestration needs but requires changing how the existing DAGs execute.",
       "references": [
@@ -1014,13 +1015,13 @@
       "type": "single",
       "prompt": "Older consumers ignore unknown columns, and new consumers tolerate an absent note. Which producer change can use the same contract under those assumptions?",
       "options": [
-        "Add an optional inspection note",
         "Rename the original document identifier",
         "Change the fee amount to arbitrary text",
-        "Drop a field used by older queries"
+        "Drop a field used by older queries",
+        "Add an optional inspection note"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "An optional addition under both stated reader assumptions does not remove or alter existing fields. The other proposals can break readers or change semantics.",
       "references": [
@@ -1035,12 +1036,12 @@
       "prompt": "A schema gate quarantines invalid records. Routine logs are readable by an operations group that may not access raw records. What should the gate write there?",
       "options": [
         "The full original row with all metadata",
-        "A stable reject reason and restricted reference",
         "Unredacted copies of every related source row",
-        "The secrets used to access the quarantined files"
+        "The secrets used to access the quarantined files",
+        "A stable reject reason and restricted reference"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Use minimum diagnostic evidence and keep original data in a restricted store. Routine logs should not become an alternative public location for quarantined data.",
       "references": [
@@ -1116,13 +1117,13 @@
       "type": "single",
       "prompt": "An annual backfill and today's ingest can finish in either order. Readers must never move back to an older release. Which publish guard meets that requirement?",
       "options": [
-        "Condition a pointer update on the intended revision",
         "Retry backfills until the latest daily work finishes",
         "Use the completion time as the only business key",
+        "Condition a pointer update on the intended revision",
         "Extend the timeout for every live worker"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A conditional update can prevent an older logical release from replacing a newer one. Finishing last does not imply a run contains the newest dataset.",
       "references": [
@@ -1138,12 +1139,12 @@
       "prompt": "An auditor asks how one curated training dataset revision was rebuilt after a source-label correction. Which evidence answers reliably?",
       "options": [
         "A screenshot of the final dashboard total",
-        "Source object versions and transformation revision",
         "Only the worker's current process identifier",
+        "Source object versions and transformation revision",
         "Only the latest human-readable report title"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Lineage ties a concrete release to source and transformation versions. A mutable name or final aggregate alone does not identify reproducible inputs.",
       "references": [
@@ -1157,13 +1158,13 @@
       "type": "single",
       "prompt": "A state-machine step gets an access-denied result and downstream validation requires its output. What should happen next?",
       "options": [
+        "Block dependents and inspect the failed grant",
         "Restart ingestion using today's current snapshot",
         "Advance release and record missing validation",
-        "Block dependents and inspect the failed grant",
         "Retry the same request for the full budget"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A persistent authorization error should surface to the operator, and dependent steps lack the artifact they need. Unchanged retries do not supply a missing grant.",
       "references": [
@@ -1177,13 +1178,13 @@
       "type": "single",
       "prompt": "A RAG team changes the preprocessing and chunking used by its embedding pipeline but retains the original document revisions. What should be versioned separately?",
       "options": [
+        "The transformation that creates the chunks",
         "The console's default sort preference",
         "Only the archive policy's display name",
-        "Only the most recent role session label",
-        "The transformation that creates the chunks"
+        "Only the most recent role session label"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Source versions identify input content; a transformation revision identifies how that input was split. The same source can produce different chunk boundaries.",
       "references": [
@@ -1197,13 +1198,13 @@
       "type": "single",
       "prompt": "A packaging change makes two synthetically different input versions use the same idempotency key. Which test most directly catches it?",
       "options": [
-        "Publish both versions and assert distinct write identities",
         "Run the same version twice and compare both logs",
+        "Publish both versions and assert distinct write identities",
         "Check that the implementation starts without a network",
         "Measure the number of files in the package"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Running distinct versions checks that the key separates intentionally different work. A duplicate replay test only verifies the opposite property: identical input stays identical.",
       "references": [
@@ -1219,12 +1220,12 @@
       "prompt": "One source file now requires a previously optional field, but historical partitions cannot provide it. What test should block a silent semantic break?",
       "options": [
         "Read only new partitions with the old scheduler",
-        "Run representative mixed old and new partition reads",
         "Count current job definitions before deployment",
+        "Run representative mixed old and new partition reads",
         "Compare the object listing size to yesterday's"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Mixed historical reads directly exercise the new requirement against old data. A new-partition-only test can pass while backfills and older reports fail.",
       "references": [
@@ -1240,12 +1241,12 @@
       "prompt": "A worker assumes the next Kinesis sequence number is the current number plus one. Which revision is appropriate?",
       "options": [
         "Use one counter across every active shard",
-        "Treat the largest observed sequence as delivered",
         "Use the documented stream iterator or checkpoint",
+        "Treat the largest observed sequence as delivered",
         "Replace the position with local processing time"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Kinesis sequence numbers are provider positions, not contiguous integers. A documented iterator or checkpoint mechanism preserves the consumer's correct shard-scoped resume semantics.",
       "references": [
@@ -1260,12 +1261,12 @@
       "prompt": "A conversion routine counts Python booleans as acceptable integer measurements. Which regression best checks the contract?",
       "options": [
         "Reject both True and the integer 1",
+        "Reject True while accepting integer 1",
         "Convert all boolean values to strings",
-        "Accept all nonempty values as readings",
-        "Reject True while accepting integer 1"
+        "Accept all nonempty values as readings"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "The test distinguishes a Boolean flag from a real numeric reading, even though a broad Python integer-type test could otherwise accept both.",
       "references": [
@@ -1279,13 +1280,13 @@
       "type": "single",
       "prompt": "A team has separate sandbox and production stacks and must review configuration drift before deployment. Which technique helps reproducibility?",
       "options": [
-        "Version CloudFormation templates and environment inputs",
         "Keep the only deployment notes in a job log",
+        "Version CloudFormation templates and environment inputs",
         "Store resource differences only in output file names",
         "Copy the active console configuration manually"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Infrastructure as code makes intended resources and parameters reviewable and reproducible. Manual console steps or output names do not define a repeatable deployment contract.",
       "references": [
@@ -1300,12 +1301,12 @@
       "prompt": "A new overlap rule changes where RAG document chunks begin. Which identifier change prevents old and new embedding inputs from being confused?",
       "options": [
         "Use the same IDs for every chunk from a page",
-        "Include the chunking revision in chunk identity",
         "Replace document identity with worker start time",
+        "Include the chunking revision in chunk identity",
         "Hash only the number of chunks produced"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Including the transformation revision lets the serving layer distinguish artifacts made with different rules, while stable document identity still links the chunks to their source.",
       "references": [
@@ -1320,12 +1321,12 @@
       "prompt": "An event-triggered worker writes a file and exits. After a timeout its orchestrator cannot tell whether the write happened. Which handler design best supports retries?",
       "options": [
         "Choose a new random destination for each attempt",
-        "Mark progress before attempting the destination write",
         "Probe or overwrite one deterministic output identity",
+        "Mark progress before attempting the destination write",
         "Swallow the timeout and publish immediately"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Ambiguous outcomes require commit evidence or idempotent writes. Random output identities can duplicate results, and early progress may obscure work that never committed.",
       "references": [

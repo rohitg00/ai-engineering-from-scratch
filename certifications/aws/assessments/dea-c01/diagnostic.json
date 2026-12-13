@@ -3,6 +3,7 @@
   "version": 1,
   "track": "aws-dea-c01",
   "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
   "title": "Data Engineer Associate Diagnostic",
   "summary": "Identify which guide domains to practice first. These original scenarios produce a raw practice result, not a scaled AWS score.",
   "timeLimitMinutes": 25,
@@ -15,12 +16,12 @@
       "prompt": "A RAG corpus must be rebuilt every Sunday from a complete versioned file snapshot, not a change log. Which option meets that need without a stream consumer?",
       "options": [
         "Use an API audit trail for the source rows",
-        "Use a crawler to replace the table records",
         "Schedule a batch load from the snapshot",
+        "Use a crawler to replace the table records",
         "Read changes continuously from an empty stream"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The required cadence and complete files support batch ingestion. Crawler metadata, API activity and an unavailable log stream cannot substitute for the source snapshot.",
       "references": [
@@ -37,11 +38,11 @@
       "options": [
         "Use IAM role names as index values",
         "Run a key-value request for each column",
-        "Store all raw records as CloudTrail events",
-        "Query curated S3 files with Athena"
+        "Query curated S3 files with Athena",
+        "Store all raw records as CloudTrail events"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Athena can query object-backed tables without staging every record in a transactional system. The alternatives target access control, audit, or inconsistent query patterns.",
       "references": [
@@ -75,13 +76,13 @@
       "type": "single",
       "prompt": "A scheduled feature job currently uses a developer's static key to fetch approved objects. What is the better default?",
       "options": [
-        "Give every developer the same encryption key",
         "Run it with its own scoped temporary role",
+        "Give every developer the same encryption key",
         "Embed the key in a job parameter visible to readers",
         "Create a shared operator identity with a static key"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "A dedicated role avoids employee credentials and supports scoped temporary credentials. Shared or embedded static credentials add exposure and make ownership harder to verify.",
       "references": [
@@ -97,11 +98,11 @@
       "options": [
         "Discard the unit and keep both values unchanged",
         "Convert all missing values into measured zeros",
-        "Normalize units explicitly before publishing",
-        "Infer the unit from the displayed magnitude"
+        "Infer the unit from the displayed magnitude",
+        "Normalize units explicitly before publishing"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "An explicit contract makes the representation comparable and repeatable. Numeric magnitude cannot reliably identify the unit, and substituting zero changes measured totals.",
       "references": [
@@ -118,11 +119,11 @@
       "options": [
         "The table automatically creates a warehouse replica",
         "The catalog publishes a separate object backup",
-        "The crawler copies every record into the catalog",
-        "The catalog stores metadata pointing at the data"
+        "The catalog stores metadata pointing at the data",
+        "The crawler copies every record into the catalog"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A technical catalog records schema and locations. Processing or loading may separately create a copy, but registration by itself does not copy the underlying objects.",
       "references": [
@@ -177,13 +178,13 @@
       "type": "multiple",
       "prompt": "A nightly job sees a documented retryable timeout while publishing. Which two measures preserve the release contract?",
       "options": [
-        "Use the same logical write identity",
         "Publish despite missing prior validation",
         "Promote every attempt as a new dataset",
+        "Use the same logical write identity",
         "Use bounded retry attempts and time"
       ],
       "correct": [
-        0,
+        2,
         3
       ],
       "explanation": "A retry budget constrains transient handling, and the stable identity makes ambiguous writes reconcilable. Skipping validation or publishing every attempt can corrupt the serving lifecycle.",
@@ -219,12 +220,12 @@
       "prompt": "A daily report counts distinct device events but sums a device fee after joining to many event rows. Which technique fixes fee inflation?",
       "options": [
         "Replace all joins with a larger partition filter",
+        "Aggregate events to one row per device first",
         "Use distinct fee values rather than device IDs",
-        "Drop devices whose fee matches any other fee",
-        "Aggregate events to one row per device first"
+        "Drop devices whose fee matches any other fee"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A per-device event aggregation restores the intended join grain. Identical fees can belong to multiple legitimate devices and must not be deduplicated by amount.",
       "references": [
@@ -238,14 +239,14 @@
       "type": "multiple",
       "prompt": "An investigation needs the captured caller of a bucket configuration API and the worker's reject decision. Which two sources fit?",
       "options": [
-        "Storage pricing records for the API caller",
         "Structured application logs for the reject rule",
-        "CloudTrail for the captured API action",
-        "Catalog documentation for the actual reject"
+        "Storage pricing records for the API caller",
+        "Catalog documentation for the actual reject",
+        "CloudTrail for the captured API action"
       ],
       "correct": [
-        1,
-        2
+        0,
+        3
       ],
       "explanation": "CloudTrail measures captured API activity, while the application log describes the worker's own decision. Pricing and schema records do not supply those two facts.",
       "references": [
@@ -280,14 +281,14 @@
       "type": "multiple",
       "prompt": "An inference log revision drops a field required by two model evaluators. Which two actions reduce compatibility risk?",
       "options": [
-        "Use a newer scheduler to hide the change",
-        "Change the dataset name but retain the break",
         "Keep a temporary compatible representation",
-        "Validate old queries against the release"
+        "Use a newer scheduler to hide the change",
+        "Validate old queries against the release",
+        "Change the dataset name but retain the break"
       ],
       "correct": [
-        2,
-        3
+        0,
+        2
       ],
       "explanation": "A compatible representation provides migration time and representative reads verify it. Renaming and scheduling do not correct a broken reader contract.",
       "references": [
@@ -301,13 +302,13 @@
       "type": "single",
       "prompt": "A scheduled job must wait for a file check before making a warehouse table visible. What should manage that sequence?",
       "options": [
-        "An orchestrated dependency with an explicit success gate",
         "A separate timer set later than the check",
         "A new lifecycle class for written files",
-        "An API audit lookup on the source role"
+        "An API audit lookup on the source role",
+        "An orchestrated dependency with an explicit success gate"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A dependency gate proceeds only after the check actually succeeds. A timer estimates completion but cannot distinguish blocked validation from successful validation.",
       "references": [
@@ -322,12 +323,12 @@
       "prompt": "A source document was withdrawn, but a shared RAG index still answers queries for it. What should be included in the withdrawal?",
       "options": [
         "Leave the index until the next unrelated import",
-        "Remove the serving entry and reconcile rebuild copies",
         "Delete only the program's public index documentation",
-        "Change the query tool's label for the old record"
+        "Change the query tool's label for the old record",
+        "Remove the serving entry and reconcile rebuild copies"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Derived indexes and rebuild inputs can retain withdrawn material. Cover both the visible artifact and any copies that could reconstruct the removed content.",
       "references": [

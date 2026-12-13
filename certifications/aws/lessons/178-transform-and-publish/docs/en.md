@@ -30,7 +30,7 @@ For a real distributed writer, use a transaction-capable table or coordinate an 
 
 ### Model boundary
 
-Here a completed Python list represents staging, and the return value represents a publication decision rather than an actual table transaction. The example expresses kWh as a string with three decimal places; a warehouse table could use a fixed-scale decimal column.
+Here a completed Python list represents staging, and the return value represents a publication decision rather than an actual table transaction. The example expresses seconds as a string with three decimal places; a warehouse table could use a fixed-scale decimal column.
 
 The examples use synthetic data and Python's standard library only. No AWS account, SDK, credentials, or network access is required. This is an independent community curriculum, not affiliated with, endorsed by, sponsored by, or authorized by AWS. Review the linked public documentation for provider behavior; the model below exercises the decision rule rather than reproducing a managed service.
 
