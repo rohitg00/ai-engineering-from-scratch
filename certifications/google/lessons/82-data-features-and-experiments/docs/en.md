@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [Choose Low-Code Models and AI APIs](../../81-low-code-model-and-api-selection/docs/en.md)
+**Prerequisites:** [Choose Low-Code Models and AI APIs](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F81-low-code-model-and-api-selection&track=google-pmle)
 **Time:** ~55 minutes
 
 ## Learning Objectives
@@ -46,7 +46,7 @@ Run the reference scenario first. Save two variants: one that leaves the origina
 
 ## Shipped Artifact
 
-Use [data-lineage.json](../outputs/data-lineage.json) as a reference, and copy it to a separate file for the exercise. Keep the original unchanged. Store your expected result and the justification beside your own artifact so that a reviewer can distinguish a measured fact from a simplifying assumption.
+Use [data-lineage.json](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/lessons/82-data-features-and-experiments/outputs/data-lineage.json) as a reference, and copy it to a separate file for the exercise. Keep the original unchanged. Store your expected result and the justification beside your own artifact so that a reviewer can distinguish a measured fact from a simplifying assumption.
 
 ## Verify It
 
@@ -61,7 +61,7 @@ To run your own scenario, pass its JSON file as the first argument to the script
 
 ## Capstone Connection
 
-Supply the time cutoff, feature values, and lineage fields as evidence for the capstone. [Continue to the release capstone](../../87-ml-release-capstone/docs/en.md).
+Supply the time cutoff, feature values, and lineage fields as evidence for the capstone. [Continue to the release capstone](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F87-ml-release-capstone&track=google-pmle).
 
 ## Official Sources
 

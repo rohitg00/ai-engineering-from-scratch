@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [Monitor and Protect AI Solutions](../../86-model-monitoring-and-responsible-ai/docs/en.md)
+**Prerequisites:** [Monitor and Protect AI Solutions](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F86-model-monitoring-and-responsible-ai&track=google-pmle)
 **Time:** ~75 minutes
 
 ## Learning Objectives
@@ -46,7 +46,7 @@ Run the reference scenario first. Save two variants: one that leaves the origina
 
 ## Shipped Artifact
 
-Use [release.json](../outputs/release.json) as a reference, and copy it to a separate file for the exercise. Keep the original unchanged. Store your expected result and the justification beside your own artifact so that a reviewer can distinguish a measured fact from a simplifying assumption.
+Use [release.json](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/lessons/87-ml-release-capstone/outputs/release.json) as a reference, and copy it to a separate file for the exercise. Keep the original unchanged. Store your expected result and the justification beside your own artifact so that a reviewer can distinguish a measured fact from a simplifying assumption.
 
 ## Verify It
 

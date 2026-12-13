@@ -4,7 +4,7 @@
 
 **Type:** Build
 **Languages:** Python
-**Prerequisites:** [Orchestrate ML Pipelines and Retraining](../../85-ml-pipelines-and-retraining/docs/en.md)
+**Prerequisites:** [Orchestrate ML Pipelines and Retraining](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F85-ml-pipelines-and-retraining&track=google-pmle)
 **Time:** ~55 minutes
 
 ## Learning Objectives
@@ -46,7 +46,7 @@ Run the reference scenario first. Save two variants: one that leaves the origina
 
 ## Shipped Artifact
 
-Use [monitoring.json](../outputs/monitoring.json) as a reference, and copy it to a separate file for the exercise. Keep the original unchanged. Store your expected result and the justification beside your own artifact so that a reviewer can distinguish a measured fact from a simplifying assumption.
+Use [monitoring.json](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/lessons/86-model-monitoring-and-responsible-ai/outputs/monitoring.json) as a reference, and copy it to a separate file for the exercise. Keep the original unchanged. Store your expected result and the justification beside your own artifact so that a reviewer can distinguish a measured fact from a simplifying assumption.
 
 ## Verify It
 
@@ -61,7 +61,7 @@ To run your own scenario, pass its JSON file as the first argument to the script
 
 ## Capstone Connection
 
-Give the release packet a monitoring owner, a minimum labeled sample, and a rollback trigger. [Continue to the release capstone](../../87-ml-release-capstone/docs/en.md).
+Give the release packet a monitoring owner, a minimum labeled sample, and a rollback trigger. [Continue to the release capstone](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F87-ml-release-capstone&track=google-pmle).
 
 ## Official Sources
 
