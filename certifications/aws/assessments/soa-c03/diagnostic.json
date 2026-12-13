@@ -36,13 +36,14 @@
       "prompt": "Which two measured counts help distinguish launched capacity from usable capacity? Select two.",
       "options": [
         "Daily bucket lifecycle transitions",
-        "Total application deployment authors",
         "Ready targets passing workload checks",
-        "Running instances in the fleet"
+        "Running instances in the fleet",
+        "Total application deployment authors",
+        "The target group's configured deregistration delay"
       ],
       "correct": [
-        2,
-        3
+        1,
+        2
       ],
       "explanation": "Running instances and ready targets measure separate stages. Compare them with desired capacity to detect warmup problems, health failures or target registration issues.",
       "references": [
@@ -156,14 +157,15 @@
       "type": "multiple",
       "prompt": "A backup held in another account is encrypted under a customer managed key. Which two permissions should the decrypt path have? Select two.",
       "options": [
+        "An S3 bucket policy granting backup object reads",
         "A global allow on all public bucket objects",
+        "A shared IAM password across both accounts",
         "An appropriate allow in the owning key policy",
-        "An appropriate caller-side IAM permission",
-        "A shared IAM password across both accounts"
+        "An appropriate caller-side IAM permission"
       ],
       "correct": [
-        1,
-        2
+        3,
+        4
       ],
       "explanation": "Cross-account key use requires authorization on both sides for the intended operation. No public object permission or long-lived shared password is required for decryption.",
       "references": [
