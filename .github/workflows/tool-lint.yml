@@ -1,0 +1,19 @@
+name: Tool Schema Linter
+
+on:
+  pull_request:
+    paths:
+      - 'phases/13-tools-and-protocols/05-tool-schema-design/**'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run tool schema linter
+        run: |
+          cd phases/13-tools-and-protocols/05-tool-schema-design
+          python code/main.py
