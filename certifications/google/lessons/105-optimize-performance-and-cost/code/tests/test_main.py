@@ -23,6 +23,17 @@ class ReviewTests(unittest.TestCase):
         self.plan['candidate'].update(successes=0, p95_ms=None)
         self.assertEqual(evaluate(self.plan), ["Unit cost needs successful work in both windows"])
 
+    def test_zero_successes_cannot_mask_missing_latency_limit(self):
+        self.plan['candidate'].update(successes=0, p95_ms=None)
+        del self.plan['latency_limit_ms']
+        with self.assertRaisesRegex(KeyError, "latency_limit_ms"):
+            evaluate(self.plan)
+
+    def test_rejects_null_latency_with_successful_work(self):
+        self.plan['candidate']['p95_ms'] = None
+        with self.assertRaisesRegex(ValueError, "p95_ms"):
+            evaluate(self.plan)
+
     def test_rejects_no_unit_cost_gain(self):
         self.plan['candidate']['cost_cents'] = 2000
         self.assertIn("No improvement in cost per successful operation", evaluate(self.plan))
