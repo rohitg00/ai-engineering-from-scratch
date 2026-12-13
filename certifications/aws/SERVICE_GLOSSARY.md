@@ -48,3 +48,5 @@ MLA-C01 and is in beta as of December 13, 2026, with standard delivery planned
 for early 2027. SysOps Administrator Associate was renamed CloudOps Engineer
 Associate. Machine Learning Specialty retired March 31, 2026. Questions keyed
 to replaced exams may not reflect the new blueprints.
+See the [shared source ledger](research/source-verification-ledger.md) for
+AWS's version comparison and transition notices.

@@ -201,6 +201,28 @@
       "required": true
     }
   ],
+  "deepDives": [
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "label": "IAM and temporary credentials",
+      "reason": "Review how AWS roles and short-lived credentials support least privilege."
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "label": "Cost guardrails",
+      "reason": "Compare budget alerts and ways to limit the cost of a live experiment."
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "label": "Amazon Bedrock fundamentals",
+      "reason": "Review where managed inference fits before comparing full application designs."
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "label": "Shared responsibility",
+      "reason": "Practice separating AWS controls from controls you configure and verify."
+    }
+  ],
   "assessments": [
     {
       "id": "aws-aif-c01-diagnostic",
