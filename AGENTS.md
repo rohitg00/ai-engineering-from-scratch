@@ -204,6 +204,10 @@ For Google Cloud certification preparation, follow
 `skills/google-certification/SKILL.md`. Teach published tracks from their
 route manifests, and point learners to official sources for planned tracks.
 
+For AWS certification preparation, follow `skills/aws-certification/SKILL.md`.
+Use the offline shared core and published routes only; refer to official AWS
+guides for planned tracks.
+
 ### Interview practice learner mode
 
 When a user asks for a mock interview, an interview question, an incident

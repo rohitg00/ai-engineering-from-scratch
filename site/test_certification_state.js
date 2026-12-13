@@ -220,6 +220,36 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('the AWS scaffold exposes the shared foundation and planned-program onboarding', () => {
+  const { parseCertifications, renderCertificationDiscovery } = require('./build');
+  const published = parseCertifications();
+  const aws = published.programs.find(program => program.id === 'aws-certifications');
+  const certifications = {
+    ...published,
+    programs: [{ ...aws, status: 'planned' }],
+    tracks: [],
+  };
+  const foundation = Object.values(published.lessonsByPath)
+    .filter(lesson => lesson.programId === aws.id && /^0[0-9]-/.test(lesson.slug));
+  assert.equal(foundation.length, 10);
+  assert.ok(foundation.every(lesson => lesson.quiz.questions.length === 6));
+  const html = renderCertificationDiscovery(certifications, {});
+  assert.match(html, /certProgram-aws-certifications/);
+  assert.match(html, /certifications\/aws\/GETTING_STARTED\.md/);
+  assert.match(html, /skills\/aws-certification\/SKILL\.md/);
+  assert.match(html, /docs\.aws\.amazon\.com\/aws-certification/);
+  for (const lesson of foundation) {
+    assert.ok(html.includes('lesson?path=' + encodeURIComponent(lesson.path)), lesson.path);
+  }
+  assert.doesNotMatch(html, /cert-track-grid/);
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications: {
+    ...certifications,
+    programs: [...certifications.programs, ...published.programs.filter(program => program.id !== aws.id)],
+    tracks: published.tracks.filter(track => track.programId !== aws.id),
+  } });
+  assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

@@ -1,0 +1,78 @@
+{
+  "lesson": "04-cost-guardrails",
+  "title": "Cost Guardrails",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What can a plain cost alert do by itself?",
+      "options": [
+        "Delete all running resources",
+        "Notify about reported spend",
+        "Block every charge instantly",
+        "Guarantee a zero-cost run"
+      ],
+      "correct": 1,
+      "explanation": "An alert is a signal, not an immediate enforcement control."
+    },
+    {
+      "stage": "check",
+      "question": "With 10 cents spent, 15 attempts at 2 cents each project what total?",
+      "options": [
+        "50 cents",
+        "30 cents",
+        "40 cents",
+        "25 cents"
+      ],
+      "correct": 2,
+      "explanation": "Add the planned cost of 30 cents to the 10 cents already spent."
+    },
+    {
+      "stage": "check",
+      "question": "What happens when projected spend equals the fixture's ceiling?",
+      "options": [
+        "The run is rejected",
+        "The estimate is discarded",
+        "The unit price is reset",
+        "The run is permitted"
+      ],
+      "correct": 3,
+      "explanation": "The stated fixture rule allows equality."
+    },
+    {
+      "stage": "check",
+      "question": "Which step makes retry exposure explicit?",
+      "options": [
+        "Count all planned attempts",
+        "Count successful results only",
+        "Estimate from response count",
+        "Exclude failed requests always"
+      ],
+      "correct": 0,
+      "explanation": "An attempt-based bound includes duplicate work and retries."
+    },
+    {
+      "stage": "post",
+      "question": "The job ended. Which cost can still remain?",
+      "options": [
+        "CPU for completed work",
+        "Storage for retained logs",
+        "Future requests not issued",
+        "Outputs never persisted"
+      ],
+      "correct": 1,
+      "explanation": "Stored logs have a separate lifecycle and can accrue cost."
+    },
+    {
+      "stage": "post",
+      "question": "Billing alerts lag. Which control still reduces new lab work?",
+      "options": [
+        "Ignore retry work in estimates",
+        "Increase the cost threshold",
+        "Enforce a local attempt limit",
+        "Wait for a dashboard refresh"
+      ],
+      "correct": 2,
+      "explanation": "A workload-side attempt limit applies without waiting for billing data."
+    }
+  ]
+}

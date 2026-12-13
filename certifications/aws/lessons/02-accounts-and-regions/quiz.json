@@ -1,0 +1,78 @@
+{
+  "lesson": "02-accounts-and-regions",
+  "title": "Accounts And Regions",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which boundary contains Availability Zones?",
+      "options": [
+        "A Region",
+        "A model interface",
+        "A workload role",
+        "A budget plan"
+      ],
+      "correct": 0,
+      "explanation": "Availability Zones are distinct locations within a Region."
+    },
+    {
+      "stage": "check",
+      "question": "Which check comes first in the offline placement gate?",
+      "options": [
+        "The backup interval",
+        "The approved account",
+        "The requested zone",
+        "The model endpoint"
+      ],
+      "correct": 1,
+      "explanation": "The Region and zone allowlists are nested inside the account."
+    },
+    {
+      "stage": "check",
+      "question": "The Region exists for prod but not for lab. What should the fixture return?",
+      "options": [
+        "Unapproved account",
+        "Unapproved zone",
+        "Unapproved Region",
+        "Approved location"
+      ],
+      "correct": 2,
+      "explanation": "The account is known, but this Region is outside its inventory."
+    },
+    {
+      "stage": "check",
+      "question": "Two zones in one Region help with which concern?",
+      "options": [
+        "Account ownership and verification",
+        "All workload data residency requirements",
+        "Isolation across geographic Regions",
+        "Some failures within the Region"
+      ],
+      "correct": 3,
+      "explanation": "Zone diversity and Region diversity address different failure scopes."
+    },
+    {
+      "stage": "post",
+      "question": "The console shows an allowed Region. What still needs review for residency?",
+      "options": [
+        "Replication and processing paths",
+        "Local operating system version",
+        "Display language and time zone",
+        "Primary account nickname only"
+      ],
+      "correct": 0,
+      "explanation": "A Region selector alone does not disclose every downstream data path."
+    },
+    {
+      "stage": "post",
+      "question": "What belongs in a placement review?",
+      "options": [
+        "Only a familiar zone string",
+        "Scope, owner, and data paths",
+        "A live account access key",
+        "Only the service display name"
+      ],
+      "correct": 1,
+      "explanation": "Explicit scope and data paths make authorization and residency assumptions reviewable."
+    }
+  ]
+}
