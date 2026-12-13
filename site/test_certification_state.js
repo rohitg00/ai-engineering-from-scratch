@@ -257,7 +257,7 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const [first, second, third] = program.plannedLessons;
   const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
   const context = vm.createContext({
-    CERTIFICATIONS: { programs: [{ ...program, status: 'planned' }], tracks: [], lessonsByPath: published.lessonsByPath },
+    CERTIFICATIONS: published,
     lessonPath: second,
     flatLessons: [],
     currentLessonIndex: -1,
@@ -282,6 +282,32 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const nav = context.addBottomNav('');
   assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
   assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+  context.lessonPath = first;
+  context.flatLessons = [];
+  context.initializeLessonData();
+  assert.equal(context.currentLessonIndex, 0);
+  assert.deepEqual(Array.from(context.flatLessons, entry => entry.path), program.plannedLessons);
+  assert.ok(context.addBottomNav('').includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(second) + '"'));
+});
+
+test('the AWS catalog exposes shared foundations alongside published routes', () => {
+  const { parseCertifications, renderCertificationDiscovery } = require('./build');
+  const published = parseCertifications();
+  const aws = published.programs.find(program => program.id === 'aws-certifications');
+  assert.notEqual(aws.status, 'planned');
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications: published });
+  const awsCatalog = catalog.el('certProgramSections').innerHTML.split('aria-labelledby="certProgram-aws-certifications"')[1];
+  const discovery = renderCertificationDiscovery(published, {
+    tracks: { 'aws-soa-c03': { title: 'CloudOps Engineer', description: 'CloudOps route', lessons: [] } },
+  });
+  for (const html of [awsCatalog, discovery]) {
+    assert.match(html, /Shared foundations/);
+    for (const lessonPath of aws.plannedLessons) {
+      assert.ok(html.includes('lesson?path=' + encodeURIComponent(lessonPath)), lessonPath);
+    }
+  }
+  assert.match(awsCatalog, /certification\?id=aws-soa-c03/);
+  assert.match(discovery, /certification\?id=aws-soa-c03/);
 });
 
 function storedAttempts(storage) {
