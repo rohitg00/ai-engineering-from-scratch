@@ -32,6 +32,12 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "traffic counts"):
             evaluate(self.plan)
 
+    def test_rejects_negative_traffic_and_nonpositive_minimum(self):
+        for requests, minimum in ((-1, 1000), (0, 0), (1000, -1)):
+            with self.subTest(requests=requests, minimum=minimum):
+                with self.assertRaisesRegex(ValueError, "minimum must be positive"):
+                    evaluate({**self.plan, "requests": requests, "minimum_requests": minimum})
+
     def test_requires_application_checks(self):
         self.plan['workload'] = 'application'
         self.assertIn("smoke_passed", evaluate(self.plan))

@@ -21,6 +21,8 @@ def evaluate(plan):
         requests, minimum = plan["requests"], plan["minimum_requests"]
         if type(requests) is not int or type(minimum) is not int:
             raise ValueError("Canary traffic counts must be integers")
+        if requests < 0 or minimum <= 0:
+            raise ValueError("Canary requests cannot be negative and the minimum must be positive")
         if requests < minimum:
             findings.append("Insufficient canary traffic")
     if not plan["previous_release"]:

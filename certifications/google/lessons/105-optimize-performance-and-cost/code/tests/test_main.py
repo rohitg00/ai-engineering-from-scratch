@@ -63,6 +63,12 @@ class ReviewTests(unittest.TestCase):
         self.plan['spot'] = True
         self.assertIn("Use non-Spot capacity for noninterruptible work", evaluate(self.plan))
 
+    def test_rejects_text_capacity_flags(self):
+        for key in ("spot", "interruptible"):
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, "must be booleans"):
+                    evaluate({**self.plan, "spot": True, key: "false"})
+
 
 if __name__ == "__main__":
     unittest.main()

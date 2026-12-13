@@ -4,6 +4,7 @@
 # Offline policy rehearsal; does not call Google Cloud.
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 
@@ -18,6 +19,10 @@ def evaluate(plan):
     rollback_verified, rollback_release = plan["rollback_verified"], plan["rollback_release"]
     slo_clear, telemetry_clear = plan["slo_clear"], plan["telemetry_clear"]
     cost, ceiling = plan["cost_per_success_cents"], plan["cost_limit_cents"]
+    if not all(isinstance(flag, bool) for flag in (stage_approved, prod_approved, rollback_verified, slo_clear, telemetry_clear)):
+        raise ValueError("Approval, rollback, reliability, and telemetry flags must be booleans")
+    if not all(type(value) is int or (type(value) is float and math.isfinite(value)) for value in (cost, ceiling)):
+        raise ValueError("Cost and cost limit must be finite numbers")
     if not stage_approved or not prod_approved:
         findings.append("Record staging and production approvals")
     if not isinstance(staged, str) or not SHA256_DIGEST.fullmatch(staged) or staged != production:

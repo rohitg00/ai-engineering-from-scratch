@@ -63,6 +63,18 @@ class ReviewTests(unittest.TestCase):
         self.plan['cost_per_success_cents'] = 6
         self.assertIn("Pause promotion: unit cost exceeds the release ceiling", evaluate(self.plan))
 
+    def test_rejects_text_gate_flags(self):
+        for key in ("stage_approved", "prod_approved", "rollback_verified", "slo_clear", "telemetry_clear"):
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, "flags must be booleans"):
+                    evaluate({**self.plan, key: "false"})
+
+    def test_rejects_invalid_cost_and_limit(self):
+        for cost, limit in (("10", "5"), (True, 5), (3, float("inf")), (float("nan"), 5)):
+            with self.subTest(cost=cost, limit=limit):
+                with self.assertRaisesRegex(ValueError, "must be finite numbers"):
+                    evaluate({**self.plan, "cost_per_success_cents": cost, "cost_limit_cents": limit})
+
 
 if __name__ == "__main__":
     unittest.main()

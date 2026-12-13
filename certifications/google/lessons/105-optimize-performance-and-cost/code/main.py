@@ -29,6 +29,8 @@ def evaluate(plan):
     quality = finite_number(candidate, "quality_bps")
     quality_floor = finite_number(plan, "quality_floor_bps")
     spot, interruptible = plan["spot"], plan["interruptible"]
+    if not isinstance(spot, bool) or not isinstance(interruptible, bool):
+        raise ValueError("spot and interruptible must be booleans")
     if min(baseline_successes, candidate_successes) <= 0:
         return ["Unit cost needs successful work in both windows"]
     if candidate_cost * baseline_successes >= baseline_cost * candidate_successes:
