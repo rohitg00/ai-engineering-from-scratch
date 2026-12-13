@@ -290,7 +290,7 @@
       "id": "aws-aif-c01-mock-01-015",
       "domain": "security-compliance-and-governance",
       "objective": "5.1: Explain methods to secure AI systems.",
-      "type": "single",
+      "type": "multiple",
       "prompt": "An application must reduce sensitive content in outputs and independently limit document access. Which two controls address these distinct jobs?",
       "options": [
         "An authorization check on retrieval",
@@ -303,6 +303,7 @@
         "certifications/aws/lessons/52-ai-security-and-data-protection"
       ],
       "correct": [
+        0,
         2
       ]
     },

@@ -611,6 +611,13 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(practitioner.domains.map(domain => domain.weight), [20, 24, 28, 14, 14]);
   assert.equal(practitioner.lessons.filter(lesson => lesson.required).length, 15);
   assert.match(practitioner.lessons.at(-1).path, /54-ai-practitioner-capstone$/);
+  const securityControls = certifications.assessmentsById['aws-aif-c01-mock-01'].questions
+    .find(question => question.id === 'aws-aif-c01-mock-01-015');
+  assert.equal(securityControls.type, 'multiple');
+  assert.deepEqual(securityControls.correct.map(index => securityControls.options[index]), [
+    'An authorization check on retrieval',
+    'A sensitive-information filter',
+  ]);
   const google = programsById.get('google-certifications');
   assert.equal(google.status, undefined);
   assert.equal(google.tutorSkillPath, 'skills/google-certification/SKILL.md');
