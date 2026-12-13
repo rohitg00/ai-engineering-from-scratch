@@ -160,6 +160,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "examFacts": {
             "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
             "google-paa": {"items": 55, "questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200},
+            "google-devops": {"items": 50, "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
         },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
@@ -214,6 +215,13 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "85": "google-85-pipeline",
             "86": "google-86-monitoring",
             "87": "google-87-release",
+            "100": "google-100-org-policy",
+            "101": "google-101-supply-chain",
+            "102": "google-102-progressive-release",
+            "103": "google-103-error-budget",
+            "104": "google-104-correlated-telemetry",
+            "105": "google-105-unit-economics",
+            "119": "google-119-release-capstone",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",

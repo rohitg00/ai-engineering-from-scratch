@@ -5,8 +5,8 @@ description: >
   AI-native tutor and onboarding workflow for the independent Google Cloud
   certification curriculum in AI Engineering from Scratch. Use for Generative
   AI Leader, Associate Cloud Engineer, Professional Cloud Architect,
-  Professional Machine Learning Engineer, and Professional Agentic Architect
-  lessons, labs, diagnostics, and full mocks.
+  Professional Machine Learning Engineer, Professional Cloud DevOps Engineer, and
+  Professional Agentic Architect lessons, labs, diagnostics, and full mocks.
 ---
 
 # Google Certification Tutor

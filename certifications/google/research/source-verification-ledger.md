@@ -84,6 +84,43 @@ one year designing and managing solutions with Google Cloud. The exam does not
 directly assess coding, but basic Python and SQL help with snippets. Renewal is
 outside the scope of this track.
 
+## Professional Cloud DevOps Engineer standard exam
+
+Verified December 13, 2026 against the [official exam page](https://cloud.google.com/learn/certification/cloud-devops-engineer)
+and the [English guide effective November 23, 2026](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf)
+(the PDF filename begins with `112326`). The exam page also links an older guide;
+the new English guide supplies this track's objectives and approximate weights.
+
+| Section | Guide weight | AEFS mock items |
+|---|---:|---:|
+| Foundational infrastructure and organizational governance | 18% | 9 |
+| CI/CD and continuous testing for application, infrastructure, and ML workloads | 30% | 15 |
+| Site reliability engineering practices | 18% | 9 |
+| Observability practices and troubleshooting | 22% | 11 |
+| Performance and cost optimization | 12% | 6 |
+
+Google lists 2 hours, 50–60 multiple-choice questions, US$200 plus applicable
+tax, English and Japanese, online or test-center proctoring, and two-year
+validity for the standard exam. It lists no prerequisites and recommends at
+least three years of industry experience, including at least one year designing
+and managing production systems on Google Cloud. This track follows the new
+English blueprint; it does not infer the timing of any Japanese refresh.
+The independent mock uses 50 items and raw practice scores.
+
+### AI workload examples
+
+Verified December 13, 2026 against Google Cloud documentation:
+
+| Scenario | Official source and verified behavior |
+|---|---|
+| Canary a model-serving container | [Cloud Run revision rollouts](https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration) documents splitting traffic between revisions and routing it back to an earlier revision. |
+| Scale a GKE inference workload | [Horizontal Pod autoscaling](https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler) changes the number of Pods; [cluster autoscaling](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler) adds nodes when unschedulable Pods need capacity. |
+| Compare CPU and GPU inference capacity | [Cloud Run GPU configuration](https://cloud.google.com/run/docs/configuring/services/gpu) documents attaching GPUs to serving containers. |
+| Checkpoint a restartable embedding backfill | [Compute Engine Spot VMs](https://cloud.google.com/compute/docs/instances/spot) documents discounted pricing and possible preemption at any time. |
+
+The lab's RAG quality thresholds, sample sizes, and unit costs are illustrative
+release policy, not Google Cloud defaults or prices.
+
 ## Product name glossary
 
 - **Vertex AI → Gemini Enterprise Agent Platform.** Use [Google's name-change

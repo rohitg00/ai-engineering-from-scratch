@@ -586,6 +586,47 @@ test('AWS DevOps availability, recovery and capstone templates render as clickab
   }
 });
 
+test('DevOps publishes both practice assessments and the weighted English exam blueprint', () => {
+  const published = require('./build').parseCertifications();
+  const devops = published.tracks.find(track => track.id === 'google-devops');
+  const hero = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-devops', certifications: published });
+  assert.match(hero.el('trackHero').innerHTML, /Questions: 50–60/);
+  assert.equal(published.assessmentsById['google-devops-diagnostic'].questions.length, 12);
+  const mock = published.assessmentsById['google-devops-mock-01'];
+  assert.equal(mock.timeLimitMinutes, 120);
+  assert.deepEqual(devops.domains.map(domain => mock.questions.filter(question => question.domain === domain.id).length), [9, 15, 9, 11, 6]);
+});
+
+test('DevOps assessment answer keys are balanced and not periodic', () => {
+  const { assessmentsById } = require('./build').parseCertifications();
+  for (const id of ['google-devops-diagnostic', 'google-devops-mock-01']) {
+    const key = assessmentsById[id].questions.map(question => question.correct[0]);
+    const counts = [0, 1, 2, 3].map(position => key.filter(answer => answer === position).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, id);
+    for (const period of [1, 2, 3, 4]) {
+      assert.ok(key.some((answer, index) => answer !== key[index % period]), id + ': period ' + period);
+    }
+  }
+});
+
+test('DevOps lessons render the review packet and route links as clickable anchors', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const route = tracks.find(track => track.id === 'google-devops').lessons.filter(lesson => lesson.required);
+  const capstone = route.at(-1).path;
+  const readerHref = lessonPath => 'https://aiengineeringfromscratch.com/lesson?path=' +
+    encodeURIComponent(lessonPath) + '&amp;track=google-devops';
+  for (const [index, lesson] of route.entries()) {
+    const html = parseMd(lessonsByPath[lesson.path].markdown);
+    const packet = lesson.path + '/outputs/review.json';
+    assert.ok(html.includes('href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + packet + '"'), packet);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', packet)), packet);
+    if (index > 0) assert.ok(html.includes('href="' + readerHref(route[index - 1].path) + '"'), lesson.path);
+    if (lesson.path !== capstone) assert.ok(html.includes('href="' + readerHref(capstone) + '"'), lesson.path);
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

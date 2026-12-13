@@ -1,0 +1,78 @@
+{
+  "lesson": "119-devops-release-capstone",
+  "title": "Rehearse a Production DevOps Release",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What links the RAG serving image qualified in staging to the production candidate?",
+      "options": [
+        "An environment-independent latest tag",
+        "A common prefix in both release names",
+        "An exact, matching artifact digest",
+        "A branch name shared by two builds"
+      ],
+      "correct": 2,
+      "explanation": "Match immutable content, not labels that can point to different bytes."
+    },
+    {
+      "stage": "check",
+      "question": "What evidence belongs in the rollback record?",
+      "options": [
+        "A list of unrelated deployments that passed",
+        "Only the time of the upcoming review",
+        "Only a screenshot of the promote button",
+        "Named stable release and recovery signal"
+      ],
+      "correct": 3,
+      "explanation": "Identify what to restore and how the operator will know restoration helped."
+    },
+    {
+      "stage": "check",
+      "question": "A RAG canary is quiet because retrieval telemetry stopped at deployment. What should happen?",
+      "options": [
+        "Hold promotion until telemetry is verified",
+        "Promote because the dashboard has no errors",
+        "Approve based on the candidate file name",
+        "Skip verification and add more live traffic"
+      ],
+      "correct": 0,
+      "explanation": "An evidence gap cannot establish health; restore and test telemetry first."
+    },
+    {
+      "stage": "check",
+      "question": "Who should authorize an exception to a residency constraint?",
+      "options": [
+        "The model that proposed the deployment",
+        "The accountable policy owner under review",
+        "The build runner that detected the issue",
+        "The operator who last viewed the project"
+      ],
+      "correct": 1,
+      "explanation": "Approved exceptions need accountable ownership and documented scope."
+    },
+    {
+      "stage": "post",
+      "question": "Why record whether the previous ranker supports the current retrieval-index schema?",
+      "options": [
+        "It determines how long builds retain logs",
+        "It increases the allowed error-budget burn rate",
+        "A traffic rollback cannot undo every data change",
+        "It changes which tags the registry supports"
+      ],
+      "correct": 2,
+      "explanation": "The previous executable may fail against migrated state, so rehearse version compatibility."
+    },
+    {
+      "stage": "post",
+      "question": "The RAG release packet shows incompatible image digests and a failed cost ceiling per grounded answer. What should the owner do?",
+      "options": [
+        "Approve after fixing just the cost report",
+        "Skip the capstone and retry next month",
+        "Approve after renaming the staged artifact",
+        "Hold and track each unmet gate separately"
+      ],
+      "correct": 3,
+      "explanation": "Each failure invalidates a different required claim and each deserves separate evidence before promotion."
+    }
+  ]
+}
