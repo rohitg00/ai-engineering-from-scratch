@@ -4,7 +4,7 @@
 def decide(in_scope, short_lived, encrypted, finding_blocked, audit_present):
     if not in_scope:
         return "block unapproved scope"
-    if not short_lived or not encrypted or finding_blocked:
+    if not short_lived or not encrypted or finding_blocked is not False:
         return "block failed control"
     return "approved" if audit_present else "require audit evidence"
 
