@@ -1,0 +1,52 @@
+{
+  "exam": {
+    "code": "AIP-C01",
+    "items": 75,
+    "scored": 65,
+    "unscored": 10,
+    "minutes": 180,
+    "passing": 750
+  },
+  "guide_version": "AIP-C01 standard exam guide",
+  "verified": "2026-12-13",
+  "total_hours": 60,
+  "domains": [
+    {
+      "id": "fm-integration-data-compliance",
+      "diagnostic": 0.5,
+      "hours": 20
+    },
+    {
+      "id": "implementation-integration",
+      "diagnostic": 0.55,
+      "hours": 16
+    },
+    {
+      "id": "ai-safety-security-governance",
+      "diagnostic": 0.7,
+      "hours": 11
+    },
+    {
+      "id": "operational-efficiency-optimization",
+      "diagnostic": 0.75,
+      "hours": 6
+    },
+    {
+      "id": "testing-validation-troubleshooting",
+      "diagnostic": 0.65,
+      "hours": 7
+    }
+  ],
+  "mocks": [
+    {
+      "id": "mock-01",
+      "items": 75,
+      "minutes": 180
+    },
+    {
+      "id": "mock-02",
+      "items": 75,
+      "minutes": 180
+    }
+  ]
+}

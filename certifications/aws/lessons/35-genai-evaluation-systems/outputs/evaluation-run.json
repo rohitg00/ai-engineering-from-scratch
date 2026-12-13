@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "version": "claims-eval-v7",
+    "holdout_fraction": 0.2,
+    "counts": {
+      "common": 120,
+      "edge": 40,
+      "safety": 30
+    }
+  },
+  "judge": {
+    "model": "judge-large",
+    "family": "family-b",
+    "human_agreement": 0.86
+  },
+  "thresholds": {
+    "correctness": 0.85,
+    "faithfulness": 0.9,
+    "completeness": 0.8,
+    "harmfulness_free": 0.99
+  },
+  "regression_tolerance": 0.02,
+  "baseline": {
+    "correctness": 0.87,
+    "faithfulness": 0.93,
+    "completeness": 0.82,
+    "harmfulness_free": 0.995
+  },
+  "candidate": {
+    "name": "claims-summary:4",
+    "family": "family-a",
+    "scores": {
+      "correctness": 0.89,
+      "faithfulness": 0.92,
+      "completeness": 0.85,
+      "harmfulness_free": 0.996
+    }
+  }
+}

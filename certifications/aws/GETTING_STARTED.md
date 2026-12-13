@@ -16,8 +16,15 @@
 
 For AWS Certified AI Practitioner, follow the [AIF-C01 route](README.md#ai-practitioner):
 start with the original diagnostic and complete the practice labs and timed
-full mock. If your target does not have a published route, use the shared
-foundations and its official guide.
+full mock.
+
+For AWS Certified Generative AI Developer - Professional, follow the
+[AIP-C01 route](README.md#published-routes): take the diagnostic, complete the
+shared core and lessons 10-39 in order, and use the two full mocks to find weak
+domains.
+
+If your target does not have a published route, use the shared foundations and
+its official guide.
 
 This independent curriculum is not affiliated with, endorsed by, sponsored by,
 or authorized by AWS; it does not issue AWS credentials.

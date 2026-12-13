@@ -283,6 +283,14 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const nav = context.addBottomNav('');
   assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
   assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+
+  context.requestedTrackId = 'aws-aip';
+  context.flatLessons = [];
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, true);
+  assert.equal(context.certificationFoundation, null);
+  assert.equal(context.certificationTrack.id, 'aws-aip');
+  assert.ok(context.addBottomNav('').includes('href="lesson?path=' + encodeURIComponent(third) + '&track=aws-aip"'));
 });
 
 test('the AWS shared foundation artifact templates render as clickable links', () => {
@@ -315,6 +323,7 @@ test('publishing the AWS track keeps its shared foundations visible', () => {
   for (const html of [catalog.el('certProgramSections').innerHTML, renderCertificationDiscovery(published, certificationManifest)]) {
     const section = html.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
     assert.match(section, /certification\?id=aws-aif-c01/);
+    assert.match(section, /certification\?id=aws-aip"/);
     for (const lesson of Object.values(published.lessonsByPath).filter(lesson => lesson.programId === aws.id && /^0[0-9]-/.test(lesson.slug))) {
       assert.ok(section.includes('lesson?path=' + encodeURIComponent(lesson.path)), lesson.path);
     }

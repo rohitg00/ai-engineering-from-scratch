@@ -3311,7 +3311,7 @@
   <script src="code-copy.js?v=20261103a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
   <script src="lesson-figures.js?v=3acd4ab62b2f"></script>
-  <script src="figure-manifest.js?v=26a3d6d4e9c6"></script>
+  <script src="figure-manifest.js?v=25186f615ddf"></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -3796,18 +3796,18 @@
             certificationOriginTrack = requestedTrack;
           }
         }
-        if (!certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
-          certificationTrack = findCertificationTrack(certificationLesson.trackIds[0]);
-        }
-        certificationMode = !!(certificationTrack && certificationTrackContains(certificationTrack, lessonPath));
-        certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
-        certificationFoundation = !certificationMode && !certificationSupplementalMode && certificationLesson && Array.isArray(certs.programs)
+        certificationFoundation = !certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certs.programs)
           ? certs.programs.find(function (program) {
             return program.id === certificationLesson.programId;
           }) || null : null;
         var foundationPaths = certificationFoundation &&
           (certificationFoundation.foundationLessons ?? (certificationFoundation.status === 'planned' ? certificationFoundation.plannedLessons : null));
         if (!Array.isArray(foundationPaths) || !foundationPaths.includes(lessonPath)) certificationFoundation = null;
+        if (!certificationTrack && !certificationOriginTrack && !certificationFoundation && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
+          certificationTrack = findCertificationTrack(certificationLesson.trackIds[0]);
+        }
+        certificationMode = !!(certificationTrack && certificationTrackContains(certificationTrack, lessonPath));
+        certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
         learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation
           ? findLearningPath(requestedLearningPathId)
           : null;

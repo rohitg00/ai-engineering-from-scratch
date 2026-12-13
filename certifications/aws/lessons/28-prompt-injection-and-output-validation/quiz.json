@@ -1,0 +1,78 @@
+{
+  "lesson": "28-prompt-injection-and-output-validation",
+  "title": "Defend Against Prompt Injection and Validate Outputs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Instructions hidden in a PDF inside your knowledge base are an example of what?",
+      "options": [
+        "Model drift",
+        "Cross-Region data residency",
+        "Indirect prompt injection",
+        "Throttling"
+      ],
+      "correct": 2,
+      "explanation": "Indirect injection hides instructions in content the application feeds the model."
+    },
+    {
+      "stage": "check",
+      "question": "Which layer limits damage when an injection succeeds?",
+      "options": [
+        "More chunk overlap",
+        "Higher temperature",
+        "A longer system prompt with stricter warnings",
+        "Least-privilege tools scoped to the caller"
+      ],
+      "correct": 3,
+      "explanation": "Scoped tools mean a manipulated agent still cannot reach data or actions outside its job."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen before acting on a model's proposed refund?",
+      "options": [
+        "Validate schema and business rules",
+        "Act at once",
+        "Cache the answer for later similar requests",
+        "Lower max tokens"
+      ],
+      "correct": 0,
+      "explanation": "Outputs are unverified until schema and business-rule checks pass."
+    },
+    {
+      "stage": "check",
+      "question": "Why wrap retrieved text in labeled delimiters?",
+      "options": [
+        "To compress tokens",
+        "To mark it as data, not instructions",
+        "To bypass guardrails",
+        "To enable streaming of the retrieved text"
+      ],
+      "correct": 1,
+      "explanation": "Delimiters separate untrusted content from trusted instructions, though they are not enough alone."
+    },
+    {
+      "stage": "post",
+      "question": "Only the final output check ever catches attacks in testing. What does that suggest?",
+      "options": [
+        "Disable the attack suite",
+        "The design is ideal",
+        "Earlier layers need work",
+        "Remove the output check"
+      ],
+      "correct": 2,
+      "explanation": "Defense in depth means several layers should catch attacks; one working layer is a single point of failure."
+    },
+    {
+      "stage": "post",
+      "question": "Model output will be shown in a web page. What extra step is needed?",
+      "options": [
+        "Translate it",
+        "Sign it with a KMS key",
+        "Shorten it",
+        "Escape or sanitize it"
+      ],
+      "correct": 3,
+      "explanation": "Escaping prevents injected markup or script from running in the browser."
+    }
+  ]
+}

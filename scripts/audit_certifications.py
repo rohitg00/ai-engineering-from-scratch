@@ -205,7 +205,16 @@ PROVIDERS: dict[str, dict[str, Any]] = {
     "aws": {
         "entity": "aws",
         "commonFacts": {},
-        "examFacts": {},
+        "examFacts": {
+            "aws-aip": {
+                "items": 75,
+                "timeLimitMinutes": 180,
+                "feeUsd": 300,
+                "passingScaledScore": 750,
+                "scoreScale": "100-1000",
+                "validityMonths": 36,
+            },
+        },
         "expectedFigures": {
             "00": "aws-00-exam-guides-and-versions",
             "01": "aws-01-aws-service-glossary",
@@ -217,6 +226,36 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "07": "aws-07-model-selection",
             "08": "aws-08-offline-simulator-harness",
             "09": "aws-09-shared-responsibility",
+            "10": "aws-10-aip-exam-blueprint-and-route",
+            "11": "aws-11-genai-solution-design",
+            "12": "aws-12-dynamic-model-routing-and-switching",
+            "13": "aws-13-cross-region-resilience",
+            "14": "aws-14-custom-model-lifecycle",
+            "15": "aws-15-data-validation-and-multimodal-inputs",
+            "16": "aws-16-vector-store-design",
+            "17": "aws-17-chunking-embeddings-and-hybrid-search",
+            "18": "aws-18-query-handling-and-retrieval-access",
+            "19": "aws-19-prompt-management-and-governance",
+            "20": "aws-20-strands-agents-and-agent-squad",
+            "21": "aws-21-safeguarded-agent-workflows",
+            "22": "aws-22-mcp-servers-on-lambda-and-ecs",
+            "23": "aws-23-agentcore-runtime-gateway-memory",
+            "24": "aws-24-fm-api-integration-patterns",
+            "25": "aws-25-model-deployment-and-capacity",
+            "26": "aws-26-enterprise-integration-architecture",
+            "27": "aws-27-bedrock-guardrails",
+            "28": "aws-28-prompt-injection-and-output-validation",
+            "29": "aws-29-data-security-and-privacy",
+            "30": "aws-30-ai-governance-and-responsible-ai",
+            "31": "aws-31-genai-monitoring-and-observability",
+            "32": "aws-32-token-and-cost-optimization",
+            "33": "aws-33-latency-and-throughput-optimization",
+            "34": "aws-34-retrieval-and-pipeline-performance",
+            "35": "aws-35-genai-evaluation-systems",
+            "36": "aws-36-rag-and-agent-evaluation",
+            "37": "aws-37-troubleshooting-genai-applications",
+            "38": "aws-38-aip-scenario-strategy-and-review",
+            "39": "aws-39-agentcore-agent-capstone",
         },
         "figureRuntime": "site/figures-aws.js",
         "lessonRefPrefix": "certifications/aws/lessons/",
@@ -345,14 +384,16 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             continue
         options = question.get("options")
         correct = normalized_correct(question)
-        if not isinstance(options, list) or len(options) != 4 or correct is None:
+        if not isinstance(options, list) or not 4 <= len(options) <= 6 or correct is None:
             continue
         if any(index < 0 or index >= len(options) for index in correct):
             continue
-        answer_sets[len(correct)][correct] += 1
+        answer_sets[(len(options), len(correct))][correct] += 1
         valid_count += 1
         correct_set = set(correct)
         incorrect = [index for index in range(len(options)) if index not in correct_set]
+        if not incorrect:
+            continue
         for metric, lengths in (
             ("characters", [len(str(option)) for option in options]),
             ("words", [len(re.findall(r"\w+", str(option))) for option in options]),
@@ -370,14 +411,14 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             if lengths.count(correct_length) == 1 and correct_length == max(lengths):
                 unique_longest_correct += 1
 
-    for correct_count, observed in sorted(answer_sets.items()):
-        possible = list(combinations(range(4), correct_count))
+    for (option_count, correct_count), observed in sorted(answer_sets.items()):
+        possible = list(combinations(range(option_count), correct_count))
         frequencies = [observed.get(answer_set, 0) for answer_set in possible]
         if frequencies and max(frequencies) - min(frequencies) > 1:
             audit.add(
                 "C066",
                 path,
-                f"answer positions for {correct_count}-answer items are imbalanced: {dict(observed)}",
+                f"answer positions for {correct_count}-answer items with {option_count} options are imbalanced: {dict(observed)}",
             )
 
     fixed_guess_hits = sum(max(counter.values(), default=0) for counter in answer_sets.values())
@@ -591,8 +632,10 @@ def check_assessment_question(
         audit.add("C054", path, f"{location}.type must be single or multiple")
     options = question.get("options")
     correct = question.get("correct")
-    if not isinstance(options, list) or len(options) != 4 or not all(isinstance(item, str) and item.strip() for item in options):
-        audit.add("C055", path, f"{location}.options must contain exactly 4 non-empty strings")
+    sizes = range(4, 7) if question_type == "multiple" else range(4, 5)
+    if not isinstance(options, list) or len(options) not in sizes or not all(isinstance(item, str) and item.strip() for item in options):
+        expected = "4 to 6" if question_type == "multiple" else "exactly 4"
+        audit.add("C055", path, f"{location}.options must contain {expected} non-empty strings")
     elif len(set(options)) != len(options):
         audit.add("C055", path, f"{location}.options must be unique")
     if not isinstance(correct, list) or not correct or not all(isinstance(item, int) and not isinstance(item, bool) for item in correct):
