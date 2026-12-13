@@ -44,7 +44,7 @@
       "options": [
         "A source log has the weekday value",
         "A bucket has a description field",
-        "Approved analyst queries succeed on curated records",
+        "Analysts can query approved data",
         "A release contains the expected count"
       ],
       "correct": 2,

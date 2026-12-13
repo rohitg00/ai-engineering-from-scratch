@@ -1,3 +1,8 @@
+# Offline tests for the AWS DEA-C01 scenario.
+# Lesson: certifications/aws/lessons/199-rag-data-pipeline-capstone/docs/en.md
+# Reference: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path
@@ -43,6 +48,13 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual({entry["doc"] for entry in view(self.manifest, "public")}, {"garden"})
         self.assertEqual({entry["doc"] for entry in view(self.manifest, "staff")}, {"garden", "staff"})
         self.assertEqual(view(self.manifest, "unknown"), ())
+
+    def test_published_chunks_cannot_be_changed_through_a_view(self):
+        chunk = view(self.manifest, "public")[0]
+        original = chunk["text"]
+        with self.assertRaises(TypeError):
+            chunk["text"] = "replaced"
+        self.assertEqual(view(self.manifest, "public")[0]["text"], original)
 
     def test_replacement_removes_old_entries_and_changes_revision_ids(self):
         replacement = ("garden", 2, "public", self.guide[-1])

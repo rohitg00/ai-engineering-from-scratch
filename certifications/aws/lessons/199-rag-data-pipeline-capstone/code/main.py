@@ -5,6 +5,7 @@
 
 import hashlib
 import json
+from types import MappingProxyType
 
 TRANSFORM = "word-window-4-overlap-1:v1"
 READERS = {"public": {"public"}, "staff": {"public", "internal"}}
@@ -17,11 +18,11 @@ def chunks(record):
         end = min(start + 4, len(words))
         content = " ".join(words[start:end])
         identity = json.dumps([doc, version, TRANSFORM, start, end, content])
-        yield {
+        yield MappingProxyType({
             "id": hashlib.sha256(identity.encode()).hexdigest(),
             "doc": doc, "version": version, "access": access,
             "transform": TRANSFORM, "start": start, "end": end, "text": content,
-        }
+        })
         if end == len(words):
             break
 

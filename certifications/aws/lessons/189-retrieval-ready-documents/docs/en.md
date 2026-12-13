@@ -64,7 +64,7 @@ Write down the expected result before editing the fixture. If you get a differen
 
 ## Shipped Artifact
 
-Copy [the decision record](../outputs/decision-record.md) to `learning-artifacts/aws/189-retrieval-ready-documents-decision-record.md`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
+Copy [the decision record](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/189-retrieval-ready-documents/outputs/decision-record.md) to `learning-artifacts/aws/189-retrieval-ready-documents-decision-record.md`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
 
 Record document identity and version, transformation settings, output offsets, access classification, and a procedure for removing a superseded or revoked representation.
 

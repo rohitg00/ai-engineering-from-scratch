@@ -388,6 +388,21 @@ test('the AWS shared foundation artifact templates render as clickable links', (
   }
 });
 
+test('the AWS DEA-C01 decision records render as clickable links with unique destinations', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-dea-c01');
+  for (const { path: lessonPath } of track.lessons) {
+    const artifact = lessonPath + '/outputs/decision-record.md';
+    const destination = 'learning-artifacts/aws/' + path.basename(lessonPath) + '-decision-record.md';
+    const html = parseMd(lessonsByPath[lessonPath].markdown);
+    assert.ok(html.includes('href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + artifact + '"'), lessonPath);
+    assert.ok(html.includes(destination), lessonPath);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', artifact)), artifact);
+  }
+});
+
 test('the published AWS DEA-C01 route links the three-digit lessons and timed practice', () => {
   const { parseCertifications } = require('./build');
   const certifications = parseCertifications();

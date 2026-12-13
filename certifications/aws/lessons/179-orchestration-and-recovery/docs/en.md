@@ -60,7 +60,7 @@ Write down the expected result before editing the fixture. If you get a differen
 
 ## Shipped Artifact
 
-Copy [the decision record](../outputs/decision-record.md) to `learning-artifacts/aws/179-orchestration-and-recovery-decision-record.md`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
+Copy [the decision record](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/179-orchestration-and-recovery/outputs/decision-record.md) to `learning-artifacts/aws/179-orchestration-and-recovery-decision-record.md`. Record the original experiment and the variant you ran. Preserve the inputs, the expected and observed decisions, and the assumption that would most change the decision if it were false. Keep synthetic values in the artifact, not account identifiers, record payloads, or private data.
 
 Include a state table with input version, current step, terminal result, and replay action. Identify the side effect where an idempotency key is required.
 

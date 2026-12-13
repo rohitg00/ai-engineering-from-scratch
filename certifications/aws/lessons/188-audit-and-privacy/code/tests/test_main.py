@@ -1,3 +1,8 @@
+# Offline tests for the AWS DEA-C01 scenario.
+# Lesson: certifications/aws/lessons/188-audit-and-privacy/docs/en.md
+# Reference: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

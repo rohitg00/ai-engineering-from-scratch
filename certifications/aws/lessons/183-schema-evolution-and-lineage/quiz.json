@@ -67,7 +67,7 @@
       "question": "What does a schema conversion tool not prove?",
       "options": [
         "That an operator started a migration",
-        "That existing application queries remain equivalent",
+        "That application queries stay equivalent",
         "That a valid type mapping can be proposed",
         "Ability to represent a renamed column"
       ],
