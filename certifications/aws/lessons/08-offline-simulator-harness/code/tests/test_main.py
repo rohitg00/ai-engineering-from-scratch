@@ -30,6 +30,10 @@ class LessonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay("a", {"a": "maybe"})
 
+    def test_unhashable_fixture_result_rejected(self):
+        with self.assertRaises(ValueError):
+            replay("a", {"a": []})
+
 
 if __name__ == "__main__":
     unittest.main()
