@@ -8,7 +8,7 @@ REQUIRED_STEP_FIELDS = ("owner", "role", "evidence")
 
 def step_gaps(runbook):
     gaps = []
-    for index, step in enumerate(runbook["steps"], start=1):
+    for index, step in enumerate(runbook.get("steps", []), start=1):
         for field in REQUIRED_STEP_FIELDS:
             if not step.get(field):
                 gaps.append(f"step {index} missing {field}")
@@ -22,6 +22,8 @@ def is_stale(runbook, today, max_age_days):
 
 def readiness(runbook, today, max_age_days=90):
     gaps = step_gaps(runbook)
+    if not runbook.get("steps"):
+        gaps.insert(0, "no response steps")
     if not runbook.get("trigger"):
         gaps.insert(0, "no trigger finding type")
     if is_stale(runbook, today, max_age_days):

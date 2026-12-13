@@ -67,7 +67,7 @@ Write down why the order matters for the payroll question. If logging was stoppe
 
 ## Shipped Artifact
 
-Copy the [logging coverage checklist](../outputs/logging-coverage-checklist.md) to `learning-artifacts/aws/` and complete it for a synthetic organization.
+Copy the [logging coverage checklist](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/241-organization-logging-and-log-troubleshooting/outputs/logging-coverage-checklist.md) to `learning-artifacts/aws/` and complete it for a synthetic organization.
 
 - Coverage, destination, encryption, retention, and integrity evidence for each source
 - The owner who approves changes to each log path

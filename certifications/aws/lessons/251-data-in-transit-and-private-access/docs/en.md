@@ -59,7 +59,7 @@ The demo denies the request from outside the endpoint, allows the one through it
 
 ## Shipped Artifact
 
-Copy the [transit encryption review](../outputs/transit-encryption-review.md) to `learning-artifacts/aws/` and complete it.
+Copy the [transit encryption review](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/251-data-in-transit-and-private-access/outputs/transit-encryption-review.md) to `learning-artifacts/aws/` and complete it.
 
 - Each data path with its encryption, minimum version, private path, enforcement, and failing test
 - The bucket policy conditions you use

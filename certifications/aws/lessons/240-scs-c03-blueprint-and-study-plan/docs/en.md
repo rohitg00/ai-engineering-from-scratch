@@ -72,7 +72,7 @@ Keep a record of your inputs. Predict which domain gets the most hours before yo
 
 ## Shipped Artifact
 
-Copy the [study plan worksheet](../outputs/scs-study-plan.md) to `learning-artifacts/aws/` and fill it in.
+Copy the [study plan worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan/outputs/scs-study-plan.md) to `learning-artifacts/aws/` and fill it in.
 
 - Exam code, guide date, booking language, and delivery choice
 - Confidence and planned hours for all six domains

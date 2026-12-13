@@ -20,7 +20,7 @@ def entry_problems(entry):
     problems += [f"missing {field}" for field in REQUIRED_FIELDS if not entry.get(field)]
     text = " ".join(str(value) for value in entry.values())
     for marker in FORBIDDEN_MARKERS:
-        if marker in text:
+        if marker.lower() in text.lower():
             problems.append(f"contains forbidden content: {marker}")
     return problems
 

@@ -35,7 +35,7 @@ The lab's `evaluate` follows these rules and returns the deciding reason. The re
 
 ### Boundaries and session policies
 
-A permissions boundary is a managed policy that sets the maximum permissions an identity policy can grant to a user or role. Delegated administrators often must attach a boundary to any role they create, so they cannot create a role more powerful than themselves. A session policy is passed when assuming a role and limits that session further. Both are intersections, not additions.
+A permissions boundary is a managed policy that sets the maximum permissions an identity policy can grant to a user or role. Delegated administrators often must attach an approved boundary to any role they create, so the role can never exceed what that boundary allows, even when its identity policy is broader. A session policy is passed when assuming a role and limits that session further. Both are intersections, not additions.
 
 ### ABAC for scale
 
@@ -65,7 +65,7 @@ The demo shows the boundary blocking `PutObject`, a cross-account read missing t
 
 ## Shipped Artifact
 
-Copy the [authorization decision record](../outputs/authorization-decision-record.md) to `learning-artifacts/aws/` and complete it for one failing request.
+Copy the [authorization decision record](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/250-authorization-and-policy-evaluation/outputs/authorization-decision-record.md) to `learning-artifacts/aws/` and complete it for one failing request.
 
 - The state of each policy type and the first deciding layer
 - The smallest change that fixes the failure and a negative test

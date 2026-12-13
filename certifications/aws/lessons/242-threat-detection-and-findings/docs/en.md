@@ -11,7 +11,7 @@
 
 - Explain what GuardDuty, Security Hub, Macie, Inspector, and Detective each contribute
 - Route findings by severity to paging, ticketing, or review queues
-- Write suppression rules that are scoped to a resource, not only a finding type
+- Write suppression rules that are scoped to a resource or source, not only a finding type
 - Deduplicate repeated findings without losing the highest severity
 - Use delegated administration so detection covers the whole organization
 
@@ -25,7 +25,7 @@ A platform team enables Amazon GuardDuty in every account. Within a week the on-
 
 ### Organize for the whole organization
 
-Use a delegated administrator account, typically a security tooling account, for each detection service so members are enrolled automatically and findings are visible in one place. Aggregate findings to one Region for a single view. The management account should not be the daily operations account for detection.
+Use a delegated administrator account, typically a security tooling account, for each detection service so findings are visible in one place. Delegation alone does not enroll members: configure automatic enablement for existing and new member accounts in every Region you use, because preferences such as GuardDuty auto-enable are set per Region and can be left at none, then verify that each account is enrolled. Aggregate findings to one Region for a single view. The management account should not be the daily operations account for detection.
 
 ### Route by severity and ownership
 
@@ -33,7 +33,7 @@ Findings flow to Amazon EventBridge, where rules match on fields such as source,
 
 ### Suppress narrowly
 
-A suppression rule archives findings that match its criteria. A rule that matches only the finding type silences that behavior everywhere, including on resources you did not mean to exclude. The lab's `unsafe_rules` flags any rule whose match fields are only the type. Scope a rule to the finding type and the specific resource, such as the scanner instance, and record who approved it and when it is reviewed. Suppression is applied before routing, so a suppressed critical finding never pages anyone; this is why its scope matters.
+A suppression rule archives findings that match its criteria. A rule that matches only the finding type silences that behavior everywhere, including on resources you did not mean to exclude. The lab's `unsafe_rules` flags any rule whose match fields are only the type. Scope a rule to the finding type and a specific resource or source. In a port probe finding the resource is the probed instance and the scanner appears as the remote IP address, so scope the scanner rule to the type and the scanner's IP address, and record who approved it and when it is reviewed. Suppression is applied before routing, so a suppressed critical finding never pages anyone; this is why its scope matters.
 
 ### Deduplicate without losing signal
 
@@ -45,7 +45,7 @@ The same finding type on the same resource can arrive many times. Group them by 
 aws-242-threat-detection-and-findings
 ```
 
-Pick each finding and predict its route before reading the result. Compare a scanner finding covered by a scoped rule with the same finding type on a web server. The findings are synthetic and the figure does not query AWS.
+Pick each finding and predict its route before reading the result. Compare a scanner finding covered by a scoped rule with the same finding type from another source. The findings are synthetic and the figure does not query AWS.
 
 ## Practice Lab
 
@@ -55,16 +55,16 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo routes a low port probe to weekly review, archives the same type on the scanner instance, and pages for a high credential finding. Now add a rule that matches only the port probe type and run `unsafe_rules` on the rule list. Predict what happens to the web server finding under that rule. Then raise the web server finding to high and confirm the broad rule still archives it.
+The demo routes a low port probe to weekly review, archives the same type from the scanner's IP address, and pages for a high credential finding. Now add a rule that matches only the port probe type and run `unsafe_rules` on the rule list. Predict what happens to the probe from another source under that rule. Then raise that finding to high and confirm the broad rule still archives it.
 
 Record which rule you would reject in review and the reason. Write the rule you would approve in its place.
 
 ## Shipped Artifact
 
-Copy the [finding routing matrix](../outputs/finding-routing-matrix.md) to `learning-artifacts/aws/` and complete it.
+Copy the [finding routing matrix](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/242-threat-detection-and-findings/outputs/finding-routing-matrix.md) to `learning-artifacts/aws/` and complete it.
 
 - A route, owner, and response time for each finding source and severity
-- Each suppression rule with type and resource scope, reason, reviewer, and review date
+- Each suppression rule with type and resource or source scope, reason, reviewer, and review date
 - One reproduction showing an input finding and its expected route
 
 Use synthetic resource names. Keep the checked-in matrix unchanged.

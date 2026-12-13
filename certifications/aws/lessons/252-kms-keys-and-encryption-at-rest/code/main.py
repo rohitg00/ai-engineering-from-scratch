@@ -22,7 +22,7 @@ def key_policy_allows(key_policy, principal, operation):
         return False
     if principal in key_policy.get("allow", {}).get(operation, set()):
         return True
-    return key_policy.get("delegate_to_iam", False) and principal in key_policy.get("iam_allowed", set())
+    return key_policy.get("delegate_to_iam", False) and principal in key_policy.get("iam_allowed", {}).get(operation, set())
 
 
 def deletion_window_valid(days):
@@ -42,6 +42,6 @@ def can_decrypt_after(event, key_material_origin):
 if __name__ == "__main__":
     print(choose_key({"cross_account": True}))
     print(choose_key({"own_key_material": True}))
-    policy = {"allow": {"Decrypt": {"role/report-reader"}}, "delegate_to_iam": False, "iam_allowed": {"role/admin"}}
+    policy = {"allow": {"Decrypt": {"role/report-reader"}}, "delegate_to_iam": False, "iam_allowed": {"Decrypt": {"role/admin"}}}
     print("admin decrypt:", key_policy_allows(policy, "role/admin", "Decrypt"))
     print("window 5 days valid:", deletion_window_valid(5))

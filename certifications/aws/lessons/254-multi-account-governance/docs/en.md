@@ -66,7 +66,7 @@ The demo denies leaving the organization at the workload OU, reports root creden
 
 ## Shipped Artifact
 
-Copy the [organization guardrail map](../outputs/organization-guardrail-map.md) to `learning-artifacts/aws/` and complete it.
+Copy the [organization guardrail map](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/254-multi-account-governance/outputs/organization-guardrail-map.md) to `learning-artifacts/aws/` and complete it.
 
 - The OU structure and purpose
 - Each policy with type, attachment, intent, and a test that must fail

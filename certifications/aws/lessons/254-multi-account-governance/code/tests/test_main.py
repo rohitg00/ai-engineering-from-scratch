@@ -45,5 +45,17 @@ class LessonTests(unittest.TestCase):
         scps = {"ou": {"allow": {"*"}, "deny": {"organizations:*"}}}
         self.assertEqual(scp_allows(PATH, scps, "organizations:LeaveOrganization"), (False, "denied at ou"))
 
+    def test_action_matching_ignores_case(self):
+        scps = {"root": {"deny": {"s3:GetObject"}, "allow": {"*"}}}
+        self.assertFalse(scp_allows(PATH, scps, "s3:getobject")[0])
+        self.assertFalse(scp_allows(PATH, scps, "s3:GetObject")[0])
+
+    def test_root_credential_check_skips_management_account(self):
+        account = {"role": "management", "root_credentials_present": True,
+                   "security_services_delegated": True, "ai_opt_out": True}
+        self.assertEqual(account_baseline_gaps(account), [])
+        self.assertEqual(account_baseline_gaps(dict(account, role="member")),
+                         ["member account still has root user credentials"])
+
 if __name__ == "__main__":
     unittest.main()

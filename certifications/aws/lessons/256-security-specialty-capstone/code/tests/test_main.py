@@ -44,5 +44,9 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(grade([unnamed])["problems"], ["entry 1: unknown or missing domain"])
         self.assertIn("unknown or missing domain", entry_problems(dict(entry("detection"), domain="networking")))
 
+    def test_forbidden_marker_ignores_case(self):
+        self.assertTrue(entry_problems(dict(entry("detection"), evidence="Copied Exam Question")))
+        self.assertTrue(entry_problems(dict(entry("detection"), evidence="copied exam question")))
+
 if __name__ == "__main__":
     unittest.main()

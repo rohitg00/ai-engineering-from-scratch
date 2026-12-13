@@ -16,13 +16,13 @@
       "options": [
         "Create a suppression rule that matches the port probe finding type only",
         "Lower the EventBridge rule threshold so that only high severity findings are routed",
-        "Create a suppression rule that matches the finding type and the scanner instance",
+        "Create a suppression rule that matches the finding type and the scanner's IP",
         "Disable GuardDuty in the account that hosts the scanner instance"
       ],
       "correct": [
         2
       ],
-      "explanation": "A rule scoped to both type and resource archives only the scanner's findings, so the same behavior on other instances still reaches responders.",
+      "explanation": "In a port probe finding the probed instance is the resource and the scanner appears as the remote IP address, so a rule scoped to the type and that IP archives only the scanner's probes while probes from other sources still reach responders.",
       "references": [
         "certifications/aws/lessons/242-threat-detection-and-findings"
       ]

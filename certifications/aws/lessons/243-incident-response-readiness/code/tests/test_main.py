@@ -37,6 +37,9 @@ class LessonTests(unittest.TestCase):
     def test_coverage(self):
         self.assertEqual(coverage([runbook()], ["T", "U"]), ["U"])
 
+    def test_runbook_without_steps_is_not_ready(self):
+        empty = {"trigger": "T", "steps": [], "last_tested_day": 100, "break_glass_tested": True}
+        self.assertEqual(readiness(empty, 120), {"ready": False, "gaps": ["no response steps"]})
 
 if __name__ == "__main__":
     unittest.main()

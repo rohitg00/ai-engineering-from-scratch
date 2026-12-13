@@ -8,7 +8,7 @@ from fnmatch import fnmatchcase
 
 
 def matches(action, patterns):
-    return any(fnmatchcase(action, pattern) for pattern in patterns)
+    return any(fnmatchcase(action.lower(), pattern.lower()) for pattern in patterns)
 
 
 def scp_allows(path, scps, action, is_management_account=False):
@@ -26,7 +26,7 @@ def scp_allows(path, scps, action, is_management_account=False):
 
 def account_baseline_gaps(account):
     gaps = []
-    if account.get("root_credentials_present"):
+    if account.get("root_credentials_present") and account.get("role") != "management":
         gaps.append("member account still has root user credentials")
     if not account.get("security_services_delegated"):
         gaps.append("security services not managed by the delegated administrator")

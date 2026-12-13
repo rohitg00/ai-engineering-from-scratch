@@ -1223,7 +1223,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Implement a secure and consistent deployment strategy for cloud resources",
       "type": "single",
-      "prompt": "A pipeline must stop templates that create buckets without encryption before deployment. Which tool fits?",
+      "prompt": "A pipeline must stop templates that create buckets without SSE-KMS default encryption using the approved customer managed key. Which tool fits before deployment?",
       "options": [
         "AWS Artifact reports reviewed by the release team",
         "Amazon Detective graphs of recent deployments",
@@ -1233,7 +1233,7 @@
       "correct": [
         2
       ],
-      "explanation": "CloudFormation Guard evaluates templates against policy-as-code rules, so a pipeline can fail before insecure resources are created. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
+      "explanation": "CloudFormation Guard evaluates templates against policy-as-code rules, so a pipeline can fail before a bucket without the required SSE-KMS configuration is created. S3 applies SSE-S3 by default, so the rule checks for the approved key explicitly. Lesson 255 (Secure Deployment and Compliance Evidence) practices this decision with synthetic fixtures.",
       "references": [
         "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
       ]
@@ -1314,7 +1314,7 @@
       "correct": [
         1
       ],
-      "explanation": "A negative test with a date proves the control works now, while lists and slides only claim that something is in place.",
+      "explanation": "A dated negative test shows the control blocked a request when it was tested, while lists and slides only claim that something is in place. Current assurance still needs fresh evidence and a retest after relevant changes.",
       "references": [
         "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence",
         "certifications/aws/lessons/256-security-specialty-capstone"

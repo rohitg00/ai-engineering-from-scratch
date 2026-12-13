@@ -37,6 +37,11 @@ class LessonTests(unittest.TestCase):
         found = find_plaintext_secrets({"db_password": "x", "region": "eu", "token": "arn:aws:secretsmanager:x"})
         self.assertEqual(found, ["db_password"])
 
+    def test_secret_references_in_other_partitions(self):
+        config = {"gov_token": "arn:aws-us-gov:secretsmanager:us-gov-west-1:111122223333:secret:t",
+                  "api_token": "arn:aws:secretsmanager:eu-west-2:111122223333:secret:t",
+                  "db_password": "arn:aws:s3:::not-a-secret"}
+        self.assertEqual(find_plaintext_secrets(config), ["db_password"])
 
 if __name__ == "__main__":
     unittest.main()

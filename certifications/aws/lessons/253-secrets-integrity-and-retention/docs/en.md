@@ -33,7 +33,7 @@ Object Lock protects specific versions. New versions and delete markers can stil
 
 ### Back up beyond the blast radius
 
-The guide lists AWS Backup, Amazon Data Lifecycle Manager, and AWS DataSync for replication and backup, and names ransomware protection as a goal. Copy backups to a separate account and use AWS Backup Vault Lock to make the vault immutable for its retention period. S3 Glacier Vault Lock does the same for Glacier vaults. Test restores on a schedule; a backup you have not restored is a hypothesis.
+The guide lists AWS Backup, Amazon Data Lifecycle Manager, and AWS DataSync for replication and backup, and names ransomware protection as a goal. Copy backups to a separate account and use AWS Backup Vault Lock in compliance mode, which becomes immutable once its grace time ends. Governance mode can be removed by users with the right IAM permissions, so turning on Vault Lock alone does not guarantee immutable retention. S3 Glacier Vault Lock does the same for Glacier vaults. Test restores on a schedule; a backup you have not restored is a hypothesis.
 
 ### Store and rotate secrets
 
@@ -63,7 +63,7 @@ The demo allows the governance bypass, refuses the compliance delete, reports an
 
 ## Shipped Artifact
 
-Copy the [retention and secrets plan](../outputs/retention-and-secrets-plan.md) to `learning-artifacts/aws/` and complete it.
+Copy the [retention and secrets plan](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/253-secrets-integrity-and-retention/outputs/retention-and-secrets-plan.md) to `learning-artifacts/aws/` and complete it.
 
 - Retention controls with mode, period, and who can shorten them
 - Integrity evidence and the backup copy location with a restore test

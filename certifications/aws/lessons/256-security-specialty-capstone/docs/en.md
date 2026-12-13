@@ -62,7 +62,7 @@ The demo grades a two-entry bundle: the detection entry counts, and the data pro
 
 ## Shipped Artifact
 
-Copy the [security evidence bundle](../outputs/security-evidence-bundle.md) to `learning-artifacts/aws/` and complete it.
+Copy the [security evidence bundle](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/256-security-specialty-capstone/outputs/security-evidence-bundle.md) to `learning-artifacts/aws/` and complete it.
 
 - One entry per domain with control, negative test, evidence, owner, and source artifact
 - Your full mock raw score and the two weakest domains

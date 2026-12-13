@@ -34,7 +34,12 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(evaluate(acl, {"ip": "x", "path": "/", "headers": {"x-origin": "s"}})["action"], "allow")
 
     def test_s3_without_oac(self):
-        self.assertEqual(len(origin_exposure({"type": "s3"})), 1)
+        self.assertEqual(len(origin_exposure({"type": "s3", "bucket_policy_restricted": True})), 1)
+
+    def test_s3_needs_oac_and_bucket_policy(self):
+        self.assertEqual(len(origin_exposure({"type": "s3", "origin_access_control": True})), 1)
+        self.assertEqual(origin_exposure({"type": "s3", "origin_access_control": True,
+                                          "bucket_policy_restricted": True}), [])
 
     def test_protected_alb(self):
         self.assertEqual(origin_exposure({"type": "alb", "cloudfront_prefix_list_only": True,
@@ -47,6 +52,13 @@ class LessonTests(unittest.TestCase):
             {"name": "b", "priority": 5, "kind": "ip_set", "ips": {"x"}, "action": "block"}]}
         with self.assertRaises(ValueError):
             evaluate(acl, {"ip": "x", "path": "/"})
+
+    def test_captcha_stops_without_token(self):
+        acl = {"default_action": "allow", "rules": [
+            {"name": "login-captcha", "priority": 1, "kind": "path_prefix", "prefix": "/login", "action": "captcha"}]}
+        self.assertEqual(evaluate(acl, {"ip": "x", "path": "/login"})["action"], "captcha")
+        result = evaluate(acl, {"ip": "x", "path": "/login", "token_valid": True})
+        self.assertEqual((result["action"], result["counted"]), ("allow", ["login-captcha"]))
 
 if __name__ == "__main__":
     unittest.main()

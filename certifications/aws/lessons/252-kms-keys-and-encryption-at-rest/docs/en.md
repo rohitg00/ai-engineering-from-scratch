@@ -43,7 +43,7 @@ Services such as S3 and EBS use envelope encryption: KMS generates a data key, t
 
 ### Imported material and deletion
 
-With [imported key material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html) you remain responsible for the material while KMS uses a copy. You can set an expiration time and delete the material, then import the same material again later to restore use. Scheduling deletion of a KMS key instead requires a waiting period of 7 to 30 days, after which the key cannot be recovered and its ciphertext cannot be decrypted. The lab's `deletion_window_valid` checks the range and `can_decrypt_after` shows the effect of each event. KMS does not support decrypting KMS ciphertext outside KMS, even when you imported the material.
+With [imported key material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html) you remain responsible for the material while KMS uses a copy. You can set an expiration time and delete the material, then import the same material again later to restore use. Scheduling deletion of a KMS key instead requires a waiting period of 7 to 30 days, after which the key cannot be recovered and its ciphertext cannot be decrypted. The lab's `deletion_window_valid` checks the range and `can_decrypt_after` shows the effect of each event. Symmetric KMS ciphertext cannot be decrypted outside KMS, even when you imported the material.
 
 ### Client-side or server-side
 
@@ -65,11 +65,11 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo chooses a customer managed key for a cross-account share, imported material for the compliance officer, shows the administrator blocked by the key policy, and rejects a five-day deletion window. Set `delegate_to_iam` to true and predict the administrator's result. Then call `can_decrypt_after` for expired imported material and explain how you would restore access.
+The demo chooses a customer managed key for a cross-account share, imported material for the compliance officer, shows the administrator blocked by the key policy, and rejects a five-day deletion window. The lab keys `iam_allowed` by operation, so an IAM grant for `Decrypt` does not grant other key operations. Set `delegate_to_iam` to true and predict the administrator's result. Then call `can_decrypt_after` for expired imported material and explain how you would restore access.
 
 ## Shipped Artifact
 
-Copy the [key management decision](../outputs/key-management-decision.md) to `learning-artifacts/aws/` and complete it for two synthetic data sets.
+Copy the [key management decision](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/252-kms-keys-and-encryption-at-rest/outputs/key-management-decision.md) to `learning-artifacts/aws/` and complete it for two synthetic data sets.
 
 - The requirement, key type, policy owners, users, rotation, and deletion plan
 - A key policy check with a negative test

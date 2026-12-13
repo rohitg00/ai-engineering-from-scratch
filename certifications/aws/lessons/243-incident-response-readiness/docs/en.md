@@ -68,7 +68,7 @@ Write one sentence for each gap explaining what would happen during a real event
 
 ## Shipped Artifact
 
-Copy the [runbook template](../outputs/runbook-template.md) to `learning-artifacts/aws/` and complete it for one synthetic finding type.
+Copy the [runbook template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/243-incident-response-readiness/outputs/runbook-template.md) to `learning-artifacts/aws/` and complete it for one synthetic finding type.
 
 - Trigger, severity, last exercise, and break-glass test date
 - At least three steps with owner, role, evidence, and automation choice

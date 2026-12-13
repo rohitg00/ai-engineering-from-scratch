@@ -66,7 +66,7 @@ Then run `long_lived_key_findings` on a synthetic list of the engineers' keys an
 
 ## Shipped Artifact
 
-Copy the [authentication matrix](../outputs/authentication-matrix.md) to `learning-artifacts/aws/` and complete it.
+Copy the [authentication matrix](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/249-authentication-and-temporary-credentials/outputs/authentication-matrix.md) to `learning-artifacts/aws/` and complete it.
 
 - The mechanism, lifetime, MFA or device check, and logging for each actor
 - One trust policy review with a negative test

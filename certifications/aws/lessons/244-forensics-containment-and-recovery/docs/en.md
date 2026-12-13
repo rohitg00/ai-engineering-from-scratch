@@ -57,11 +57,11 @@ python3 code/main.py
 
 The demo reports two problems with the engineer's plan: a snapshot after isolation and a terminated instance. Rewrite the plan in a correct order and rerun until `order_violations` returns an empty list. Then call `isolation_effect` with `connection_tracked=False` and explain why the result differs.
 
-Write down the exact time you would pass as the revocation boundary for a role, and why it must be before the earliest suspicious API call.
+Write down the exact time you would pass as the revocation boundary for a role, and why it must be after the compromised credentials were issued, normally the time you revoke. Then confirm that the old session fails and a newly issued session works.
 
 ## Shipped Artifact
 
-Copy the [containment plan](../outputs/containment-plan.md) to `learning-artifacts/aws/` and complete it for a synthetic incident.
+Copy the [containment plan](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/244-forensics-containment-and-recovery/outputs/containment-plan.md) to `learning-artifacts/aws/` and complete it for a synthetic incident.
 
 - Ordered actions with phases and evidence
 - The isolation method and its effect on tracked connections

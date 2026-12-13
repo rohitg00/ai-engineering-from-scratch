@@ -59,7 +59,7 @@ The demo lists three violations, blocks the deploy, and summarizes one rule. Fix
 
 ## Shipped Artifact
 
-Copy the [deployment and evidence checklist](../outputs/deployment-and-evidence-checklist.md) to `learning-artifacts/aws/` and complete it.
+Copy the [deployment and evidence checklist](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/255-secure-deployment-and-compliance-evidence/outputs/deployment-and-evidence-checklist.md) to `learning-artifacts/aws/` and complete it.
 
 - Each pipeline check with its tool, whether it blocks, and the exception process
 - The rollout method for baselines

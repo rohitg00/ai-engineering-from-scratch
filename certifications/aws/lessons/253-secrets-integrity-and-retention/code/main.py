@@ -4,6 +4,10 @@
 # Reference: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
 # Synthetic local fixtures only; this demo does not call AWS.
 
+import re
+
+SECRET_ARN = re.compile(r"^arn:aws(-[a-z]+)*:secretsmanager:")
+
 
 def can_delete_version(version, today, principal):
     if version.get("legal_hold"):
@@ -34,7 +38,7 @@ def rotation_due(secret, today):
 def find_plaintext_secrets(config):
     suspicious = ("password", "secret", "token", "apikey")
     return sorted(key for key, value in config.items()
-                  if any(word in key.lower() for word in suspicious) and not str(value).startswith("arn:aws:secretsmanager:"))
+                  if any(word in key.lower() for word in suspicious) and not SECRET_ARN.match(str(value)))
 
 
 if __name__ == "__main__":

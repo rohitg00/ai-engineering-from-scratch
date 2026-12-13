@@ -57,7 +57,7 @@ The demo blocks a prompt attack, masks an email address and account ID, and refu
 
 ## Shipped Artifact
 
-Copy the [guardrail plan](../outputs/genai-guardrail-plan.md) to `learning-artifacts/aws/` and complete it for a synthetic assistant.
+Copy the [guardrail plan](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/247-generative-ai-application-guardrails/outputs/genai-guardrail-plan.md) to `learning-artifacts/aws/` and complete it for a synthetic assistant.
 
 - A control, placement, test case, and expected result for at least five OWASP LLM risks
 - Each tool with its scope, approval requirement, and role

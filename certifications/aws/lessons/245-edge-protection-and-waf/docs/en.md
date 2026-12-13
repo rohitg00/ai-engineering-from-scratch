@@ -21,7 +21,7 @@ A team puts an application behind Amazon CloudFront and attaches an AWS WAF web 
 
 ### Rules run in priority order
 
-[AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) evaluates the rules in a web ACL in order of priority, starting with the lowest number. When a rule matches with a terminating action, such as Allow or Block, evaluation stops and that action applies. A Count action records the match and evaluation continues. CAPTCHA and Challenge actions ask the client for proof before letting the request through. If no rule terminates, the web ACL's default action applies.
+[AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) evaluates the rules in a web ACL in order of priority, starting with the lowest number. When a rule matches with a terminating action, such as Allow or Block, evaluation stops and that action applies. A Count action records the match and evaluation continues. CAPTCHA and Challenge actions ask the client for proof before letting the request through. In the lab, a request without a valid token stops at that rule, and a request with a valid token continues as if the rule only counted. If no rule terminates, the web ACL's default action applies.
 
 The lab's `evaluate` follows this logic with four synthetic match kinds: IP set, path prefix, rate counter, and header check. It returns the terminating rule and the rules that only counted. Counting is how you test a new rule safely: deploy it in Count, review what it would have matched, then switch it to Block.
 
@@ -35,7 +35,7 @@ A rate-based rule counts requests per aggregation key, such as source IP, over a
 
 ### Close the origin
 
-Edge controls only apply to traffic that passes through the edge. For an S3 origin, use CloudFront [origin access control](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) and a bucket policy that allows only the distribution, so the bucket is not read directly. For an Application Load Balancer origin, restrict its security group to the CloudFront origin-facing managed prefix list and have CloudFront add a custom header that the load balancer or its web ACL checks. The prefix list alone is not enough, because any CloudFront distribution uses those addresses. The lab's `origin_exposure` returns the gaps for each origin type.
+Edge controls only apply to traffic that passes through the edge. For an S3 origin, use CloudFront [origin access control](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) and a bucket policy that allows only the distribution, so the bucket is not read directly. Turning on origin access control does not remove public access that the bucket policy still grants, so the lab checks both. For an Application Load Balancer origin, restrict its security group to the CloudFront origin-facing managed prefix list and have CloudFront add a custom header that the load balancer or its web ACL checks. The prefix list alone is not enough, because any CloudFront distribution uses those addresses. The lab's `origin_exposure` returns the gaps for each origin type.
 
 The SCS-C03 guide also names CloudFront security headers, CORS configuration, and AWS IoT policies in this task. Treat them the same way: name the request they allow or block and test both cases.
 
@@ -59,7 +59,7 @@ The demo shows the partner flood blocked by the rate rule, with the admin path c
 
 ## Shipped Artifact
 
-Copy the [web ACL review](../outputs/web-acl-review.md) to `learning-artifacts/aws/` and complete it.
+Copy the [web ACL review](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/245-edge-protection-and-waf/outputs/web-acl-review.md) to `learning-artifacts/aws/` and complete it.
 
 - Each rule with priority, match, action, a test request, and the expected result
 - The default action and its reason

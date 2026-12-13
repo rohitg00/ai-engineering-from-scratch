@@ -63,7 +63,7 @@ Write down which control you would change to stop the web to database flow and w
 
 ## Shipped Artifact
 
-Copy the [network flow review](../outputs/network-flow-review.md) to `learning-artifacts/aws/` and complete it.
+Copy the [network flow review](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/248-network-security-controls/outputs/network-flow-review.md) to `learning-artifacts/aws/` and complete it.
 
 - Each required flow with its decision at every layer
 - A segmentation table for your tiers

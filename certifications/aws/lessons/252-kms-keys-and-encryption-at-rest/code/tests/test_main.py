@@ -19,7 +19,7 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(choose_key({"keys_outside_aws": True, "single_tenant_hsm": True}), "external key store")
 
     def test_key_policy_must_delegate(self):
-        policy = {"allow": {}, "delegate_to_iam": False, "iam_allowed": {"admin"}}
+        policy = {"allow": {}, "delegate_to_iam": False, "iam_allowed": {"Decrypt": {"admin"}}}
         self.assertFalse(key_policy_allows(policy, "admin", "Decrypt"))
         policy["delegate_to_iam"] = True
         self.assertTrue(key_policy_allows(policy, "admin", "Decrypt"))
@@ -38,6 +38,10 @@ class LessonTests(unittest.TestCase):
         self.assertFalse(can_decrypt_after("imported material expired", "imported"))
         self.assertFalse(can_decrypt_after("key deleted", "aws"))
 
+    def test_iam_grant_is_per_operation(self):
+        policy = {"allow": {}, "delegate_to_iam": True, "iam_allowed": {"Decrypt": {"admin"}}}
+        self.assertTrue(key_policy_allows(policy, "admin", "Decrypt"))
+        self.assertFalse(key_policy_allows(policy, "admin", "ScheduleKeyDeletion"))
 
 if __name__ == "__main__":
     unittest.main()

@@ -39,8 +39,8 @@ def deduplicate(findings):
 
 
 if __name__ == "__main__":
-    rules = [{"name": "scanner", "match": {"type": "Recon:EC2/PortProbeUnprotectedPort", "resource": "i-scanner"}}]
-    sample = {"type": "Recon:EC2/PortProbeUnprotectedPort", "resource": "i-web", "severity": "low"}
+    rules = [{"name": "scanner", "match": {"type": "Recon:EC2/PortProbeUnprotectedPort", "remote_ip": "10.0.5.20"}}]
+    sample = {"type": "Recon:EC2/PortProbeUnprotectedPort", "resource": "i-web", "remote_ip": "203.0.113.9", "severity": "low"}
     print(route(sample, rules))
-    print(route(dict(sample, resource="i-scanner"), rules))
+    print(route(dict(sample, remote_ip="10.0.5.20"), rules))
     print(route({"type": "CredentialAccess", "resource": "role/app", "severity": "high"}, rules))

@@ -5,6 +5,7 @@
 # Synthetic local fixtures only; this demo does not call AWS.
 
 TERMINATING = {"allow", "block"}
+TOKEN_ACTIONS = {"captcha", "challenge"}
 
 
 def rule_matches(rule, request, counters):
@@ -29,7 +30,7 @@ def evaluate(web_acl, request, counters=None):
     for rule in sorted(web_acl["rules"], key=lambda r: r["priority"]):
         if not rule_matches(rule, request, counters):
             continue
-        if rule["action"] in TERMINATING:
+        if rule["action"] in TERMINATING or (rule["action"] in TOKEN_ACTIONS and not request.get("token_valid")):
             return {"action": rule["action"], "rule": rule["name"], "counted": counted}
         counted.append(rule["name"])
     return {"action": web_acl["default_action"], "rule": "default", "counted": counted}
@@ -37,8 +38,11 @@ def evaluate(web_acl, request, counters=None):
 
 def origin_exposure(origin):
     issues = []
-    if origin["type"] == "s3" and not origin.get("origin_access_control"):
-        issues.append("bucket readable without CloudFront origin access control")
+    if origin["type"] == "s3":
+        if not origin.get("origin_access_control"):
+            issues.append("bucket readable without CloudFront origin access control")
+        if not origin.get("bucket_policy_restricted"):
+            issues.append("bucket policy does not restrict reads to the distribution")
     if origin["type"] == "alb":
         if not origin.get("cloudfront_prefix_list_only"):
             issues.append("load balancer accepts traffic that bypasses CloudFront")

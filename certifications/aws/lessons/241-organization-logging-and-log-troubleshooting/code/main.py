@@ -7,12 +7,15 @@ REQUIRED_TRAIL = {
     "organization_trail": "trail does not cover every member account",
     "multi_region": "trail misses events from other Regions",
     "log_file_validation": "digest files cannot prove the logs were not changed",
-    "kms_encrypted": "log objects are not encrypted with a customer managed key",
 }
+CMK_GAP = "log objects are not encrypted with a customer managed key"
 
 
-def trail_gaps(trail):
-    return [message for key, message in REQUIRED_TRAIL.items() if not trail.get(key)]
+def trail_gaps(trail, separate_decrypt_control=True):
+    gaps = [message for key, message in REQUIRED_TRAIL.items() if not trail.get(key)]
+    if separate_decrypt_control and not trail.get("kms_encrypted"):
+        gaps.append(CMK_GAP)
+    return gaps
 
 
 def data_event_gaps(sensitive_buckets, data_event_buckets):
