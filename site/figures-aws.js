@@ -426,7 +426,7 @@
     'aws-149-performance-and-readiness-capstone': scenarios("Tuning decision", "Measurement", [
       ["200 questions/s at 0.3 s average", "About 60 concurrent executions", "Concurrency is roughly rate times duration."],
       ["1024 MB meets 400 ms at lower GB-s than 512 MB", "Choose 1024 MB", "Duration fell faster than memory rose."],
-      ["2,000 questions/day: $72 tokens vs $730 GPU per month", "On-demand tokens", "A dedicated GPU is paid for mostly idle hours at this traffic."],
+      ["2,000 questions/day: $72 tokens vs $720 GPU per month", "On-demand tokens", "A dedicated GPU is paid for mostly idle hours at this traffic."],
       ["New Bedrock client per invocation", "Create clients outside the handler", "Warm invocations should reuse clients and connections."]
     ])
   });

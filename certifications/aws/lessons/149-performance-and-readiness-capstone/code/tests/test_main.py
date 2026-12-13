@@ -43,7 +43,7 @@ class LessonTests(unittest.TestCase):
     def test_inference_cost_comparison(self):
         tokens = monthly_token_cost(2000, 1500, 300, "0.50", "1.50")
         self.assertEqual(tokens, Decimal("72"))
-        self.assertEqual(monthly_gpu_cost("1.00", 1), Decimal("730"))
+        self.assertEqual(monthly_gpu_cost("1.00", 1), Decimal("720"))
         self.assertEqual(cheaper_serving(tokens, monthly_gpu_cost("1.00", 1)), "on-demand tokens")
         busy = monthly_token_cost(100000, 1500, 300, "0.50", "1.50")
         self.assertEqual(cheaper_serving(busy, monthly_gpu_cost("1.00", 1)), "dedicated GPU")

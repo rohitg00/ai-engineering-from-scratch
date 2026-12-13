@@ -89,7 +89,7 @@ Hand the filled file to a teammate without explaining your setup aloud. Ask them
 python3 -m unittest discover -s code/tests -v
 ```
 
-The default run prints 60 concurrent executions, 1024 MB as the cheapest setting under 400 ms, 10 versus 1 send calls for ten chunks, 3 versus 1 connections, 72 versus 730 dollars a month with on-demand tokens as the cheaper option, and a weighted readiness score with Security flagged below 70%. The tests cover each function's edge cases.
+The default run prints 60 concurrent executions, 1024 MB as the cheapest setting under 400 ms, 10 versus 1 send calls for ten chunks, 3 versus 1 connections, 72 versus 720 dollars a month with on-demand tokens as the cheaper option, and a weighted readiness score with Security flagged below 70%. The tests cover each function's edge cases.
 
 If a result differs, restore the original fixture and change one field at a time until you find the input that moved the outcome. Then complete the lesson quiz and save one sentence about the most tempting wrong answer next to your artifact.
 

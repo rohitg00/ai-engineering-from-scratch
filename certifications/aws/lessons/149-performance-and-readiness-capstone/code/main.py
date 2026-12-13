@@ -33,9 +33,9 @@ def monthly_token_cost(requests_per_day, input_tokens, output_tokens, input_per_
     return per_request * Decimal(requests_per_day) * Decimal(days)
 
 
-def monthly_gpu_cost(hourly_price, instances, hours=730):
+def monthly_gpu_cost(hourly_price, instances, days=30):
     """Dedicated accelerator cost: paid every hour the instances run, busy or idle."""
-    return Decimal(str(hourly_price)) * Decimal(instances) * Decimal(hours)
+    return Decimal(str(hourly_price)) * Decimal(instances) * Decimal(24 * days)
 
 
 def cheaper_serving(on_demand, dedicated):

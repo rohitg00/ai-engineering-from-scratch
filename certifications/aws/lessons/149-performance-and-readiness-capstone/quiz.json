@@ -53,12 +53,12 @@
     },
     {
       "stage": "post",
-      "question": "2,000 questions a day cost about $72 a month in on-demand tokens; one GPU instance costs $730 a month. Which fits?",
+      "question": "2,000 questions a day cost about $72 a month in on-demand tokens; one GPU instance costs $720 a month. Which fits?",
       "options": [
         "Neither, since cost cannot be compared",
         "On-demand tokens, since idle hours cost nothing",
-        "Both, split evenly between them",
-        "Dedicated GPU, since it is always faster"
+        "Dedicated GPU, since it is always faster",
+        "Both, split evenly between them"
       ],
       "correct": 1,
       "explanation": "At low traffic the dedicated instance is paid for mostly idle hours; per-token pricing is cheaper."
