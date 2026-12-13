@@ -1,30 +1,30 @@
 {
   "lesson": "127-data-for-ml-and-rag",
   "title": "Prepare Point-in-Time Features and RAG Documents",
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which value can a point-in-time feature use?",
       "options": [
         "One backfilled even if not yet available",
-        "One known by the prediction time",
         "One stored by a different entity",
-        "One with the largest future value"
+        "One with the largest future value",
+        "One known by the prediction time"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Both observation and availability cutoffs must hold for the same entity."
     },
     {
       "stage": "check",
       "question": "A ticket arrives after prediction with an older event time. What should training do?",
       "options": [
-        "Add it if the training label is known",
         "Exclude it from that prediction",
+        "Add it if the training label is known",
         "Average its value with current features",
         "Move its arrival time to the event time"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "The record was not available to the deployed system at that time, regardless of its event timestamp."
     },
     {
@@ -43,12 +43,12 @@
       "stage": "check",
       "question": "What lets users trace an answer passage?",
       "options": [
-        "A source version and page reference",
         "A chunk's position in a score array",
+        "A source version and page reference",
         "The model's maximum context length",
         "The destination index billing account"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Document identifiers, versions, and passage locations connect retrieved text to the original evidence."
     },
     {

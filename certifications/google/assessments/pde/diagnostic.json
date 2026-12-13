@@ -5,7 +5,7 @@
   "kind": "diagnostic",
   "title": "Professional Data Engineer Diagnostic",
   "timeLimitMinutes": 25,
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "id": "pde-diagnostic-001",
@@ -34,13 +34,13 @@
       "type": "single",
       "prompt": "An old and a new billing database show different totals during CDC. Before investigating transformations, what should be matched?",
       "options": [
+        "The source and target change-log boundary",
         "The count of available worker processes",
         "The regions of the dashboard users",
-        "The source and target change-log boundary",
         "The names of the database administrator accounts"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Comparisons must be made at a shared source position, otherwise normal replication lag can look like bad data. First catch the destination up or pick an earlier shared checkpoint before diffing business rows.",
       "references": [
@@ -54,13 +54,13 @@
       "type": "single",
       "prompt": "A recurring file drop sometimes contains extra copies of a record. What distinguishes a valid replay from double-counting?",
       "options": [
-        "The published business-key set stays unchanged",
         "The new run uses more processing slots",
         "The log includes one entry per file retry",
-        "The new load finishes later than the earlier one"
+        "The new load finishes later than the earlier one",
+        "The published business-key set stays unchanged"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A repeat run should not create additional business records when replaying the same logical input. Compare the values as well as the keys, since one duplicate may otherwise overwrite valid data silently.",
       "references": [
@@ -74,13 +74,13 @@
       "type": "single",
       "prompt": "A meter event is more delayed than the stream accepts. The audit team still needs it. What should be done?",
       "options": [
+        "Preserve it in a correction stream or table",
         "Publish the duplicate as a fresh business event",
         "Pretend its event time was the receipt time",
-        "Remove the value and keep only server uptime",
-        "Preserve it in a correction stream or table"
+        "Remove the value and keep only server uptime"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A correction path preserves historical meaning and lets a controlled process reconcile the late contribution. Keep event time and source identity so the operator can determine which historical window to correct.",
       "references": [
@@ -95,12 +95,12 @@
       "prompt": "A 90-day rebuild should not expose partial results. Where should the first attempt write?",
       "options": [
         "The original source object under the same path",
-        "A new date in the consumer's production table",
         "A staged location outside the consumer interface",
+        "A new date in the consumer's production table",
         "The shared table behind the live dashboard"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Staging lets operators validate an entire intended output before exposing it to consumers. Keep the current version visible if even one historical partition fails its release checks.",
       "references": [
@@ -115,12 +115,12 @@
       "prompt": "A media service keeps large originals for later retrieval by object key. Which service family fits?",
       "options": [
         "An OLTP database storing every file as a row",
-        "Object storage with suitable lifecycle management",
         "A warehouse used for frequent point reads",
-        "A memory cache storing only the latest files"
+        "A memory cache storing only the latest files",
+        "Object storage with suitable lifecycle management"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Cloud Storage suits durable original objects; access and retention determine lifecycle choices. Neither a cache nor a warehouse provides the required durable, object-oriented access contract.",
       "references": [
@@ -135,12 +135,12 @@
       "prompt": "After a category join, order revenue grows although no orders were added. What is the first hypothesis to test?",
       "options": [
         "The query uses a different billing alert threshold",
+        "Some orders match more than one dimension row",
         "The SQL worker received a new service key",
-        "The last catalog sync renamed the data domain",
-        "Some orders match more than one dimension row"
+        "The last catalog sync renamed the data domain"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A many-to-one assumption can fail silently and multiply measures after a join. Compare the number of matches for each order and reconcile revenue before optimizing the join.",
       "references": [
@@ -156,12 +156,12 @@
       "options": [
         "The allowed aggregate returns as the partner",
         "The owner's maintenance export succeeds weekly",
-        "The dashboard offers a dark color theme",
-        "A raw source read is denied as the partner"
+        "A raw source read is denied as the partner",
+        "The dashboard offers a dark color theme"
       ],
       "correct": [
         0,
-        3
+        2
       ],
       "explanation": "Effective consumer access is proven by testing both the authorized path and a denied direct source query. Using the partner principal also catches unintended raw access granted through an inherited role.",
       "references": [
@@ -176,12 +176,12 @@
       "prompt": "A support indexing job extracts a policy PDF into paragraphs. What preserves traceable citations after revisions?",
       "options": [
         "Log the dashboard quota for each paragraph",
-        "Stable chunk IDs with document version and location",
         "Use paragraph lengths as unique source identifiers",
+        "Stable chunk IDs with document version and location",
         "Overwrite every document version with the latest title"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Bound references to a document revision and position so cited language can be independently checked. A current title alone cannot uniquely identify the exact passage that was used in a prior answer.",
       "references": [
@@ -197,11 +197,11 @@
       "options": [
         "How many analysts can open yesterday's report",
         "The size of SQL strings in completed jobs",
-        "Average storage cost on successfully loaded days",
-        "Source arrival and the scheduler's run history"
+        "Source arrival and the scheduler's run history",
+        "Average storage cost on successfully loaded days"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A missing source or schedule is investigated before paying to scale downstream processing. Follow timestamps from arrival through scheduled start and publication to locate the first missed transition.",
       "references": [
@@ -215,13 +215,13 @@
       "type": "multiple",
       "prompt": "A late backfill must fix just one partition. Which two checks verify a bounded repair? Select two.",
       "options": [
-        "The operator runs every historic date from scratch",
         "The replay uses the intended date and input version",
+        "The operator runs every historic date from scratch",
         "The new temporary table has a long name",
         "Reconciliation confirms the repaired partition"
       ],
       "correct": [
-        1,
+        0,
         3
       ],
       "explanation": "A scoped repair pins the intended partition and verifies its output rather than expanding the blast radius. Checking unaffected partitions separately can show whether the repair rewrote data outside its intended scope.",
@@ -238,11 +238,11 @@
       "options": [
         "Reports contain different dashboard color schemes",
         "Critical queries have slower renders on one browser",
-        "Critical jobs queue when ad hoc demand spikes",
-        "Monthly exports have shorter column headers"
+        "Monthly exports have shorter column headers",
+        "Critical jobs queue when ad hoc demand spikes"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Correlated capacity contention motivates isolation; unrelated dashboard differences do not show queue competition. Compare queue time and utilization across quiet and peak intervals to separate contention from a slow query plan.",
       "references": [

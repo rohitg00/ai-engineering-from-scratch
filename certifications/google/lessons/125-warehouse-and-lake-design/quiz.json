@@ -1,7 +1,7 @@
 {
   "lesson": "125-warehouse-and-lake-design",
   "title": "Design a Warehouse and Governed Data Lake",
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -9,10 +9,10 @@
       "options": [
         "Which service stores backups",
         "How long rows stay cached",
-        "Which query job ran first",
-        "What each row represents"
+        "What each row represents",
+        "Which query job ran first"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Grain identifies the real-world event or entity represented by exactly one fact row."
     },
     {
@@ -31,12 +31,12 @@
       "stage": "check",
       "question": "Which check catches a missing dimension after an inner join?",
       "options": [
-        "Reconcile joined facts and totals",
         "Measure location of the staging bucket",
         "Count only columns in the result",
-        "Inspect encryption key rotation dates"
+        "Inspect encryption key rotation dates",
+        "Reconcile joined facts and totals"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Missing matches can remove facts and change business totals even though the query succeeded."
     },
     {
@@ -44,23 +44,23 @@
       "question": "Why preserve raw object generations?",
       "options": [
         "Reduce query capacity on every join",
+        "Replay the original snapshot",
         "Make the product catalog editable",
-        "Grant consumers access to more fields",
-        "Replay the original snapshot"
+        "Grant consumers access to more fields"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Immutable input versions let a corrected transformation reproduce the exact ingest boundary."
     },
     {
       "stage": "post",
       "question": "Which metadata helps trace a published metric?",
       "options": [
-        "Password rotation time for backups",
         "Lineage to the exact input generation",
+        "Password rotation time for backups",
         "Connection pool size at the source",
         "Default project color, display label, and icon"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Lineage links the output back to its inputs so operators can audit or replay the processing."
     },
     {
@@ -68,11 +68,11 @@
       "question": "In federated governance, what can be shared centrally?",
       "options": [
         "A single mutable copy of every table",
-        "Universal raw access for all analysts",
         "Common rules for ownership and classification",
+        "Universal raw access for all analysts",
         "Every domain's production writer role"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Standards can be common while individual domains own and operate their data products."
     }
   ]

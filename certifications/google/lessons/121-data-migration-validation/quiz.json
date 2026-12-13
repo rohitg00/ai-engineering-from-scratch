@@ -1,7 +1,7 @@
 {
   "lesson": "121-data-migration-validation",
   "title": "Validate a Data Migration and Cutover",
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -19,12 +19,12 @@
       "stage": "check",
       "question": "A team needs database changes in an analytics sink. Which service fits supported CDC sources?",
       "options": [
-        "Datastream for CDC",
         "BigQuery BI Engine",
         "Storage Transfer Service",
-        "Transfer Appliance shipment"
+        "Transfer Appliance shipment",
+        "Datastream for CDC"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Datastream captures supported database changes; an appliance or object transfer does not provide continuous CDC."
     },
     {
@@ -32,11 +32,11 @@
       "question": "Two tables have equal counts but one account is wrong. Which check helps?",
       "options": [
         "Compare duration of both jobs",
-        "Compare values by stable key",
         "Compare number of sink partitions",
+        "Compare values by stable key",
         "Compare export sizes"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Keyed comparisons catch different values that do not change the overall row count."
     },
     {
@@ -44,11 +44,11 @@
       "question": "Why fence the old writer before final cutover?",
       "options": [
         "Force every reader to drop its cache",
+        "Record the final write position",
         "Guarantee all schema changes are safe",
-        "Prevent backups",
-        "Record the final write position"
+        "Prevent backups"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "A write fence gives replication a definite final position to catch before clients are redirected."
     },
     {
@@ -67,12 +67,12 @@
       "stage": "post",
       "question": "Lag meets budget but the target trails the write fence. What should happen?",
       "options": [
-        "Ignore offsets and compare file dates",
         "Wait for the final write position",
+        "Ignore offsets and compare file dates",
         "Skip checks for unchanged dimensions",
         "Switch at dashboard refresh"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Meeting the usual lag budget is not the same as applying every write acknowledged before the fence."
     }
   ]

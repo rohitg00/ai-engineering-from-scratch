@@ -1,7 +1,7 @@
 {
   "lesson": "123-streaming-data-pipelines",
   "title": "Process Late and Duplicate Events",
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -9,10 +9,10 @@
       "options": [
         "The subscription creation time",
         "The worker's start timestamp",
-        "The dashboard's refresh time",
-        "The producer's event timestamp"
+        "The producer's event timestamp",
+        "The dashboard's refresh time"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Event-time windows place records where the underlying observation occurred."
     },
     {
@@ -20,11 +20,11 @@
       "question": "What does a watermark estimate?",
       "options": [
         "Total number of devices connected",
-        "Next scheduled retry",
         "Progress through event-time data",
+        "Next scheduled retry",
         "Maximum throughput of every shard"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "The estimate may advance before all old events arrive, so it is not proof of completeness."
     },
     {
@@ -33,10 +33,10 @@
       "options": [
         "The transport message timestamp",
         "The consumer's receive attempt",
-        "The stable ID for the sale event",
-        "The subscription's routing name"
+        "The subscription's routing name",
+        "The stable ID for the sale event"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Stable business identity works across new transport IDs for retried publications."
     },
     {
@@ -44,23 +44,23 @@
       "question": "How should a sink serving latest totals handle revised panes?",
       "options": [
         "Ignore the output window completely",
-        "Upsert by group and window",
         "Reassign revisions to worker time",
+        "Upsert by group and window",
         "Sum every update"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "A per-window output key allows updates without double counting successive cumulative totals."
     },
     {
       "stage": "post",
       "question": "Which action fits an event past the allowed-lateness deadline?",
       "options": [
+        "Send it to controlled correction",
         "Use receipt time",
         "Delete its originating time metadata",
-        "Increase the event's stock count field",
-        "Send it to controlled correction"
+        "Increase the event's stock count field"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "A separate correction path records the real event without reopening bounded stream state indefinitely."
     },
     {

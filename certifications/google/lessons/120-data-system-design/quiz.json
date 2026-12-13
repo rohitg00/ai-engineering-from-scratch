@@ -1,18 +1,18 @@
 {
   "lesson": "120-data-system-design",
   "title": "Design a Governed Data Platform",
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What is an RPO?",
       "options": [
         "Percent of jobs meeting deadlines",
+        "The maximum amount of lost history",
         "Expected delay in scheduled loads",
-        "Maximum time before access returns",
-        "The maximum amount of lost history"
+        "Maximum time before access returns"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "The recovery point objective describes lost history; elapsed recovery time is the RTO."
     },
     {
@@ -21,10 +21,10 @@
       "options": [
         "The backup restoration worker",
         "The raw transformation worker",
-        "The landing-data writer",
-        "The curated-data reporting consumer"
+        "The curated-data reporting consumer",
+        "The landing-data writer"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "A reporting principal should receive the narrow interface required by its job, not general raw-table access."
     },
     {
@@ -33,10 +33,10 @@
       "options": [
         "Repeat the bad write against staging",
         "Raise the warehouse's query capacity",
-        "Restore a known clean backup",
-        "Add a replica"
+        "Add a replica",
+        "Restore a known clean backup"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "An independent clean version can restore history that synchronized copies have already lost."
     },
     {
@@ -44,11 +44,11 @@
       "question": "Where should temporary staging be checked for residency?",
       "options": [
         "Only for data encrypted with Google keys",
-        "Along with results, backups, and source data",
         "Only if the final dataset is multi-regional",
+        "Along with results, backups, and source data",
         "Only after the final report has been published"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Temporary data is still within the obligation when it contains protected records."
     },
     {

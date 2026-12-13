@@ -5,7 +5,7 @@
   "kind": "mock",
   "title": "Professional Data Engineer Full Mock",
   "timeLimitMinutes": 120,
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "id": "pde-mock-001",
@@ -15,12 +15,12 @@
       "prompt": "A healthcare analyst must see metrics for one clinic without seeing names or accessing the source. Which design fits?",
       "options": [
         "Use a second key to encrypt the same raw data",
-        "Use an authorized view with scoped rows and columns",
         "Copy source rows to a broadly shared project",
+        "Use an authorized view with scoped rows and columns",
         "Grant dataset Viewer and hide fields in Looker"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "An authorized view can enforce the intended read surface; the analyst must not also have access to the source. Hiding a field in a dashboard does not block a direct query from a user with dataset access.",
       "references": [
@@ -55,13 +55,13 @@
       "prompt": "What two checks should an independent reviewer request before approving two teams' access to the same production dataset? Select two.",
       "options": [
         "Run permitted and denied reads as each consumer",
+        "Verify effective grants, including inherited roles",
         "Inspect the file sizes in the ingestion manifest",
-        "Measure the cold start of the transformation job",
-        "Verify effective grants, including inherited roles"
+        "Measure the cold start of the transformation job"
       ],
       "correct": [
         0,
-        3
+        1
       ],
       "explanation": "Effective permissions and principal-level negative tests catch access that an intended role configuration on paper can miss. Looking only at direct grants can miss a grant inherited through a group or an ancestor policy.",
       "references": [
@@ -76,12 +76,12 @@
       "prompt": "A corrupt transformation appears quickly in a cross-region replica. Which rehearsal mitigates this failure?",
       "options": [
         "Increase concurrency for the existing replica",
-        "Restore and reconcile an earlier isolated backup",
         "Make a third synchronous replica of production",
-        "Retry the bad transformation on the secondary"
+        "Retry the bad transformation on the secondary",
+        "Restore and reconcile an earlier isolated backup"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Replication can propagate corruption. An isolated known-good version is needed to test recoverable history. Verify both the restored totals and the consumer's ability to query before promoting that recovery copy.",
       "references": [
@@ -95,13 +95,13 @@
       "type": "single",
       "prompt": "An isolated restore takes 25 minutes and loses 20 minutes of committed history. The RTO is 30 and the RPO is 10. What is the result?",
       "options": [
+        "Recovery time passes; recovery point fails",
         "Both targets fail because recovery used a restore",
         "Recovery point passes; recovery time fails",
-        "Recovery time passes; recovery point fails",
         "Both targets pass because service is available"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Elapsed recovery time meets its limit. Lost history exceeds the independent recovery point target. Compute lost history from the incident cutoff and the restored data boundary, not from elapsed wall time.",
       "references": [
@@ -117,11 +117,11 @@
       "options": [
         "Require immediate dashboard updates; allow partial checkout",
         "Allow delayed checkout consistency and report without lag",
-        "Use eventually consistent writes for both paths",
-        "Require atomic checkout writes; allow lag in reporting"
+        "Require atomic checkout writes; allow lag in reporting",
+        "Use eventually consistent writes for both paths"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Invariant-sensitive state changes require atomicity at checkout, while the stated reporting contract permits delayed ingestion. Keep the atomic stock and purchase invariant independent of the visibility deadline for analytical reports.",
       "references": [
@@ -155,13 +155,13 @@
       "type": "single",
       "prompt": "A transactional migration must minimize write downtime. Which sequence fits?",
       "options": [
-        "Snapshot, apply changes, fence, reconcile, switch",
         "Export latest rows, switch, then start CDC",
         "Stop CDC, catch up files, then record offsets",
-        "Switch readers and writers, then compare old logs"
+        "Switch readers and writers, then compare old logs",
+        "Snapshot, apply changes, fence, reconcile, switch"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A consistent snapshot plus replay captures writes during copy; a final fence and reconciliation precede the switch. Define the snapshot's log position and confirm the destination reaches the last acknowledged write.",
       "references": [
@@ -195,14 +195,14 @@
       "type": "multiple",
       "prompt": "A move includes a large offline archive and a constantly updated orders table. Which two methods address the different needs? Select two.",
       "options": [
-        "Use report extracts as both authoritative sources",
-        "Keep both workloads permanently stopped during copying",
         "Use an ordered change stream after a snapshot",
-        "Use a bulk option for the immutable archive"
+        "Use report extracts as both authoritative sources",
+        "Use a bulk option for the immutable archive",
+        "Keep both workloads permanently stopped during copying"
       ],
       "correct": [
-        2,
-        3
+        0,
+        2
       ],
       "explanation": "Immutable historical data tolerates bulk movement; live mutable data needs change capture and a defined cutover boundary. The archive does not require live mutation capture, but each order change must be accounted for in order.",
       "references": [
@@ -237,12 +237,12 @@
       "prompt": "A nightly feed has a file per merchant. How should a rerun find the same inputs after one merchant resubmits?",
       "options": [
         "Read each newest object with the same filename",
-        "Read the pinned generations from the manifest",
         "Ask the reporting job for its newest table ID",
+        "Read the pinned generations from the manifest",
         "Use every object modified since the last rerun"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Object generations pin the versions actually used. New filename matches may silently substitute different data. Record a deliberate correction in a new manifest instead of changing what the earlier run meant.",
       "references": [
@@ -277,13 +277,13 @@
       "type": "single",
       "prompt": "A team wants to reuse an existing Spark job and dependency set for episodic batch work. Which candidate should it evaluate first?",
       "options": [
+        "Dataproc with a suitable Spark execution mode",
         "BigQuery BI Engine for accelerated dashboards",
         "Cloud Storage with a lifecycle transition rule",
-        "Pub/Sub with a longer message retention period",
-        "Dataproc with a suitable Spark execution mode"
+        "Pub/Sub with a longer message retention period"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Dataproc supports Spark. Evaluate compatible dependencies and ephemeral execution rather than rewriting by default. Compare a compatible serverless batch or ephemeral configuration when the job need not keep workers running.",
       "references": [
@@ -297,13 +297,13 @@
       "type": "single",
       "prompt": "SQL analysts manage dependent warehouse models and need assertions in their existing BigQuery workflow. What fits?",
       "options": [
-        "Transfer Appliance for model orchestration",
         "Dataform for the BigQuery transformations",
+        "Transfer Appliance for model orchestration",
         "Cloud Logging to publish the dimensional model",
         "Cloud NAT to schedule dependent queries"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Dataform supports managed SQL transformations and assertions in BigQuery. A logging or routing service cannot own the warehouse dependency graph and assert its outputs.",
       "references": [
@@ -318,12 +318,12 @@
       "prompt": "A producer sends records with new columns and sometimes a string where a number is required. What allows repair without publishing bad values?",
       "options": [
         "Remove schema checks before the warehouse load",
-        "Quarantine type violations with source versions",
         "Drop all input records with unexpected metadata",
-        "Fill changed fields with zeros immediately"
+        "Fill changed fields with zeros immediately",
+        "Quarantine type violations with source versions"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Preserving original versions and making type failures explicit supports a reviewed schema change or correction. Silently filling an invalid amount could change revenue while the input row count appears normal.",
       "references": [
@@ -357,13 +357,13 @@
       "type": "single",
       "prompt": "A device reconnects and its old reading reaches the worker after midnight. Yesterday's report has a permitted update period. What fits?",
       "options": [
-        "Shift every old observation to the report date",
         "Use event time and revise the earlier window",
+        "Shift every old observation to the report date",
         "Use receipt time and increase today's count",
         "Drop all records sent on a new connection"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Event time places the reading in yesterday's window; the update policy determines whether it can still revise that result. Receipt time would move the reading to the wrong period, even if the old window is still editable.",
       "references": [
@@ -377,13 +377,13 @@
       "type": "single",
       "prompt": "A hot customer key delays one processing worker and stream backlog rises. Which change deserves evaluation?",
       "options": [
-        "Redistribute combinable work before the final group",
         "Write all other customer data to the same key",
+        "Redistribute combinable work before the final group",
         "Increase only the subscription's retention policy",
         "Set the output table's lifecycle policy to Archive"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Partial aggregation across keys where semantics permit can reduce skew before a final combine. Longer retention may prevent loss during delay, but does not distribute the work allocated to that hot key.",
       "references": [
@@ -397,14 +397,14 @@
       "type": "multiple",
       "prompt": "A stream emits repeated cumulative window totals and a downstream query doubles results. Which two changes work together? Select two.",
       "options": [
+        "Group output by ingestion worker identity",
         "Keep or query only the latest revision",
         "Key output by window and stable group",
-        "Group output by ingestion worker identity",
         "Reassign old events to the latest processing day"
       ],
       "correct": [
-        0,
-        1
+        1,
+        2
       ],
       "explanation": "Stable window/group identity and latest-revision semantics prevent successive cumulative totals from adding together. Grouping by worker would replace a business key with an implementation detail that changes on retry.",
       "references": [
@@ -440,11 +440,11 @@
       "options": [
         "Switch consumers to a partly loaded staging table",
         "Expose staged rows before retrying for diagnosis",
-        "Publish the partition only after validation passes",
-        "Append missing rows using the current local date"
+        "Append missing rows using the current local date",
+        "Publish the partition only after validation passes"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Staging keeps unfinished attempts out of the published interface; the validated partition is committed at the intended boundary. Retry may replace the same partition later; it should never expose work from a failed attempt.",
       "references": [
@@ -460,11 +460,11 @@
       "options": [
         "Transfer Appliance for step retries",
         "Bigtable for pipeline scheduling",
-        "Dataflow for transport encryption",
-        "Workflows for managed API calls"
+        "Workflows for managed API calls",
+        "Dataflow for transport encryption"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Workflows can coordinate service calls. It does not replace a processing engine, warehouse, or storage system. Keep substantive transformation in an appropriate processing system rather than loading it into orchestration steps.",
       "references": [
@@ -498,13 +498,13 @@
       "type": "single",
       "prompt": "A lookup path needs high throughput by account key and no relational joins. Which service should a team benchmark?",
       "options": [
-        "Bigtable with load-distributed row keys",
         "BigQuery with daily batch query priority",
         "Cloud Storage with an Archive lifecycle rule",
+        "Bigtable with load-distributed row keys",
         "Dataplex catalog with ingestion metadata"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Bigtable is a candidate for low-latency high-volume key access, but the key layout needs a realistic benchmark. Benchmark representative key distribution and peak concurrency rather than only uniformly spaced requests.",
       "references": [
@@ -518,13 +518,13 @@
       "type": "single",
       "prompt": "A global order system needs relational updates across related rows and strong consistency at scale. Which service best fits that stated contract?",
       "options": [
-        "Spanner in a suitable configuration",
         "Memorystore with an eviction threshold",
         "Bigtable with monotonically ordered keys",
-        "BigQuery with authorized dataset views"
+        "BigQuery with authorized dataset views",
+        "Spanner in a suitable configuration"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Spanner is designed for scalable relational transactions; the other choices serve different access patterns. A cache lacks the authoritative relational write boundary, and an analytical view is not an order transaction.",
       "references": [
@@ -579,13 +579,13 @@
       "type": "single",
       "prompt": "A warehouse defines one row per order line. Which uniqueness assertion preserves that grain?",
       "options": [
-        "The delivery date and market pair",
         "The pair of order and line identifiers",
+        "The delivery date and market pair",
         "Only product category across the warehouse",
         "The ingest job and partition size pair"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "The composite business key identifies one line within an order; order ID alone would reject valid multiple-line orders. Reassert the grain after enrichment so lookup dimensions cannot silently multiply records.",
       "references": [
@@ -619,13 +619,13 @@
       "type": "single",
       "prompt": "Product labels change and historical reports must show the name at order time. How should the product dimension be joined?",
       "options": [
-        "Match product key and order-time validity",
         "Use every historical row with the same key",
         "Match product key and newest ingest timestamp",
+        "Match product key and order-time validity",
         "Use category alone across the full history"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "An as-of join chooses the dimension version valid for the order rather than duplicating facts across versions. Test that dimension validity intervals do not overlap, or two rows may still match the as-of predicate.",
       "references": [
@@ -639,13 +639,13 @@
       "type": "single",
       "prompt": "Several analytics engines need governed access to supported files in a lake. What should the team evaluate?",
       "options": [
-        "Supported BigLake tables with scoped access",
         "A persistent database instance as the only copy",
+        "Supported BigLake tables with scoped access",
         "A public bucket to eliminate reader permissions",
         "A report cache containing the full raw dataset"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "BigLake can provide governed access to supported external lake data without granting broad public access. Check supported engines, file formats, and connection identity before assuming all lake readers can share the policy.",
       "references": [
@@ -681,11 +681,11 @@
       "options": [
         "The analyst should use a service owner key",
         "Every catalog entry must grant table access",
-        "Discovery and data authorization are distinct",
-        "Catalog metadata always reflects row policies"
+        "Catalog metadata always reflects row policies",
+        "Discovery and data authorization are distinct"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Metadata visibility need not grant access to underlying records; use the appropriate data authorization workflow. The analyst can route a request through the owner without being entitled to the underlying records.",
       "references": [
@@ -699,13 +699,13 @@
       "type": "single",
       "prompt": "A dashboard runs a daily date-filtered query but reads every partition. What is the first diagnostic?",
       "options": [
+        "Inspect the predicate and bytes processed",
         "Enable more slots without comparing query plans",
         "Replace the chart theme and export format",
-        "Inspect the predicate and bytes processed",
         "Change data retention before examining SQL"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Check whether the predicate supports partition pruning and measure processed bytes before adding capacity. Adding slots can leave scanned bytes unchanged when the partition predicate was the real issue.",
       "references": [
@@ -719,13 +719,13 @@
       "type": "single",
       "prompt": "A repeatedly queried supported aggregate changes only as the source updates. What can reduce repeat work?",
       "options": [
+        "Evaluate a BigQuery materialized view",
         "Publish the source with wider access",
         "Add a daily replica of the reporting UI",
-        "Evaluate a BigQuery materialized view",
         "Increase object retention on raw logs"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A suitable materialized view can reuse computed results; confirm eligibility, refresh behavior, and costs. Compare a scheduled derived table if the SQL features or update interval do not fit the materialized view.",
       "references": [
@@ -741,12 +741,12 @@
       "options": [
         "Increase dashboard cache size during peak hours",
         "Test that report consumers cannot read the source",
-        "Expose only approved fields through a governed interface",
-        "Add a bucket lifecycle rule for old pipeline logs"
+        "Add a bucket lifecycle rule for old pipeline logs",
+        "Expose only approved fields through a governed interface"
       ],
       "correct": [
         1,
-        2
+        3
       ],
       "explanation": "Both a restricted interface and effective raw-source denial are necessary; hiding fields in a UI is insufficient. Check inherited bindings as well as direct ones; either can create a separate raw read path.",
       "references": [
@@ -761,12 +761,12 @@
       "prompt": "A fraud dataset uses a chargeback update recorded after prediction as a feature. What correction is needed?",
       "options": [
         "Include the update if it arrived before training",
+        "Join only values available by prediction time",
         "Increase the amount of post-outcome training data",
-        "Mix classes evenly before exporting the feature table",
-        "Join only values available by prediction time"
+        "Mix classes evenly before exporting the feature table"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "The deployed model could not have had the later update. Rebuilding training as of prediction time removes this leakage. A later training run may have the field in storage, but it was unavailable during the historical prediction.",
       "references": [
@@ -782,11 +782,11 @@
       "options": [
         "Keep old permissions until the next training cycle",
         "Rebuild all dashboards before checking permissions",
-        "Require a higher vector similarity for that source",
-        "Enforce current visibility before returning passages"
+        "Enforce current visibility before returning passages",
+        "Require a higher vector similarity for that source"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Similarity cannot authorize disclosure. The returned passage must honor current access, including revocations. Disable stale visibility in the retrieval path so revoked text cannot reach the model before filtering.",
       "references": [
@@ -800,13 +800,13 @@
       "type": "single",
       "prompt": "A publisher wants authorized subscribers to query a listing without sending each one manual extracts. What fits?",
       "options": [
+        "BigQuery sharing with linked datasets",
         "One shared password for warehouse readers",
         "Unrestricted exports to a public bucket",
-        "BigQuery sharing with linked datasets",
         "A daily email attachment with raw tables"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Controlled listings and linked datasets can share queryable data without unmanaged copies. Check subscriber permissions and location constraints rather than creating a public export.",
       "references": [
@@ -821,12 +821,12 @@
       "prompt": "An analyst can filter a view, but the team also plans to send monthly CSV exports. What new decision is required?",
       "options": [
         "Increase the original dataset's column count",
+        "Set separate access and retention for copies",
         "Extend the warehouse query priority to the CSV",
-        "Change the supplied view's column aliases only",
-        "Set separate access and retention for copies"
+        "Change the supplied view's column aliases only"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Downloaded copies are outside the live query policy and require separate controls. Define how the receiver can retain, redistribute, and delete the copy outside the live warehouse.",
       "references": [
@@ -880,13 +880,13 @@
       "type": "single",
       "prompt": "A backfill reruns a successful task but writes today's partition instead of the missed one. What should change?",
       "options": [
-        "Pass the original logical interval to writes",
         "Find the latest date in the output table",
+        "Pass the original logical interval to writes",
         "Schedule a second copy without input timestamps",
         "Use the worker's current clock for every retry"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "The original logical interval makes replays deterministic and shields unrelated output partitions. Passing the interval explicitly helps a later operator trace the source generation used for the repaired date.",
       "references": [
@@ -902,11 +902,11 @@
       "options": [
         "Retry publication until the upstream check finishes",
         "Run all jobs in parallel to reduce scheduling delay",
-        "Change the output to a warmer storage class",
-        "Make successful validation a publish dependency"
+        "Make successful validation a publish dependency",
+        "Change the output to a warmer storage class"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A DAG must encode readiness: no publish task should run until the applicable validation passes. Retries address transient errors, not a reason to publish while an upstream business check still fails.",
       "references": [
@@ -922,12 +922,12 @@
       "options": [
         "Assign reports dedicated capacity where appropriate",
         "Replace every analytical query with a point lookup",
-        "Schedule or cap backfills outside critical peaks",
-        "Increase archival object retention for historical data"
+        "Increase archival object retention for historical data",
+        "Schedule or cap backfills outside critical peaks"
       ],
       "correct": [
         0,
-        2
+        3
       ],
       "explanation": "Isolation and planned backfill limits address contention without changing report definitions. Batch priority alone does not specify separate capacity; inspect actual assignments and operating windows.",
       "references": [
@@ -941,13 +941,13 @@
       "type": "single",
       "prompt": "Source arrival is normal, but queue times and slot usage rise sharply before SLA misses. What is the strongest next check?",
       "options": [
-        "Correlate job queue and reservation assignment",
         "Grant data readers write permission on the sink",
+        "Correlate job queue and reservation assignment",
         "Start a new bulk migration from the source",
         "Turn off alerts while replaying every partition"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Job queue evidence and reservations test whether contention or workload assignment explains the delay. Compare the queues with upstream timestamps so a missing data arrival is not mistaken for warehouse contention.",
       "references": [
@@ -961,13 +961,13 @@
       "type": "single",
       "prompt": "Pipeline jobs report success but an expected market is absent from the table. What alert is missing?",
       "options": [
-        "Consumer-visible partition coverage by market",
         "Percent of active warehouse project labels",
+        "Consumer-visible partition coverage by market",
         "Total volume of stored infrastructure logs",
         "Number of authenticated workers in the project"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A green job is not a business-level completeness signal. Monitor the expected market and time coverage. Publish expected segment coverage independently so a partially populated table can be detected promptly.",
       "references": [
@@ -981,13 +981,13 @@
       "type": "multiple",
       "prompt": "An operator repaired a two-day corruption. Which two observations are necessary to approve recovery? Select two.",
       "options": [
-        "Verify freshness and authorized reads after replay",
         "Count planned capacity reservations for next month",
         "Confirm the original corrupted table still has a label",
+        "Verify freshness and authorized reads after replay",
         "Reconcile the repaired partitions against clean input"
       ],
       "correct": [
-        0,
+        2,
         3
       ],
       "explanation": "Repair is successful only if the scoped data is correct and the intended consumer can read it on time. Keep the compared input and output versions so a reviewer can reproduce the release decision.",
@@ -1004,12 +1004,12 @@
       "prompt": "A regional failover is available but the active dataset was already corrupted. What recovery path matters most?",
       "options": [
         "Fail over immediately to a synchronized corrupt copy",
-        "Increase dashboard capacity to mask the downstream bug",
         "Restore a clean version and validate before switching",
+        "Increase dashboard capacity to mask the downstream bug",
         "Drop every older version before restoring the data"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Failover addresses unavailability, not logical damage already propagated. An independently verified clean version is required. Reconciliation and an actual consumer read are needed after restoring the version; geographic availability does not prove integrity.",
       "references": [

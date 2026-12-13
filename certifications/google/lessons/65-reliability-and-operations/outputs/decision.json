@@ -1,0 +1,22 @@
+{
+  "metric": "Failed requests per 10,000",
+  "limit": 10,
+  "monthly_budget_usd": 5200,
+  "options": [
+    {
+      "name": "Global release at once",
+      "observation": 34,
+      "monthly_usd": 2600
+    },
+    {
+      "name": "Bounded canary and rollback",
+      "observation": 8,
+      "monthly_usd": 4300
+    },
+    {
+      "name": "Parallel full production stacks",
+      "observation": 3,
+      "monthly_usd": 6200
+    }
+  ]
+}

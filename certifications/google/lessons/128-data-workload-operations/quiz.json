@@ -1,18 +1,18 @@
 {
   "lesson": "128-data-workload-operations",
   "title": "Operate and Recover Data Workloads",
-  "answerPositionOrder": "shuffled",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What measures a data product falling behind?",
       "options": [
         "Mean size of deployed job packages",
-        "Delay until the expected output is visible",
         "Counts of worker identities in the project",
+        "Delay until the expected output is visible",
         "Number of reserved addresses per region"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Consumer-facing delay reflects the actual data product, even when worker health appears normal."
     },
     {
@@ -21,10 +21,10 @@
       "options": [
         "Increase every warehouse reservation",
         "Move files to a colder storage class",
-        "Verify arrival and repair upstream",
-        "Retry all downstream queries immediately"
+        "Retry all downstream queries immediately",
+        "Verify arrival and repair upstream"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Scaling the destination cannot process a partition that never reached the pipeline."
     },
     {
@@ -32,11 +32,11 @@
       "question": "A backfill should target which interval?",
       "options": [
         "The current worker clock at retry time",
+        "The affected logical data interval",
         "The most recent visible report date",
-        "The entire data history every time",
-        "The affected logical data interval"
+        "The entire data history every time"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "A stable logical interval scopes the fix and prevents a re-run from rewriting the wrong period."
     },
     {
@@ -45,10 +45,10 @@
       "options": [
         "More worker retries on the backfill DAG",
         "A longer object retention setting",
-        "Dedicated capacity for critical jobs",
-        "Splitting cost reports by billing month"
+        "Splitting cost reports by billing month",
+        "Dedicated capacity for critical jobs"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Capacity assignments isolate workloads in supported reservation configurations."
     },
     {
@@ -67,12 +67,12 @@
       "stage": "post",
       "question": "Why might a replica not solve logical corruption?",
       "options": [
-        "It forces all SQL queries into batch mode",
         "A copy can faithfully replicate corruption",
+        "It forces all SQL queries into batch mode",
         "It disables metadata replication",
         "It always drops rows during normal operation"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Replica behavior can preserve the corrupted write, so recovery may require a clean historical version."
     }
   ]
