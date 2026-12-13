@@ -1,0 +1,30 @@
+{
+  "facts": [
+    {
+      "order": "01",
+      "sku": "book",
+      "amount": 7
+    },
+    {
+      "order": "02",
+      "sku": "pen",
+      "amount": 3
+    }
+  ],
+  "dimension": [
+    {
+      "sku": "book",
+      "category": "print"
+    },
+    {
+      "sku": "pen",
+      "category": "supply"
+    }
+  ],
+  "catalog": {
+    "owner": "commerce",
+    "classification": "internal",
+    "lineage": "orders/2026-12-12"
+  },
+  "expected_total": 10
+}

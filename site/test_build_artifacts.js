@@ -550,7 +550,14 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
   assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
-  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 30);
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 40);
+  const pde = certifications.tracks.find(track => track.id === 'google-pde');
+  assert.ok(pde);
+  assert.deepEqual(pde.domains.map(domain => domain.weight), [22, 25, 20, 15, 18]);
+  assert.equal(pde.lessons.filter(lesson => lesson.required).length, 10);
+  assert.match(pde.lessons.at(-1).path, /139-data-platform-capstone$/);
+  assert.equal(certifications.assessmentsById['google-pde-diagnostic'].questions.length, 12);
+  assert.equal(certifications.assessmentsById['google-pde-mock-01'].questions.length, 50);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
@@ -681,6 +688,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);
   assert.match(googleDiscovery, /href="certification\?id=google-gai-l"/);
   assert.match(googleDiscovery, /href="certification\?id=google-ace"/);
+  assert.match(googleDiscovery, /href="certification\?id=google-pde"/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 

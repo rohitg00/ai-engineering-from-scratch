@@ -6,6 +6,9 @@ diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](C
 **Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
 12-question diagnostic, a 50-question full mock, and a credential-free Cloud
 Run MCP release capstone.
+**Professional Data Engineer (`PDE`)** is published with ten lessons, a
+12-question diagnostic, a 50-question full mock, and an offline data platform
+release rehearsal.
 **Professional Agentic Architect** is in active development using the six shared
 foundation lessons (`00`–`05`).
 
@@ -19,6 +22,7 @@ guarantee a passing result.
 |---|---|---|---|---|
 | GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
 | ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
+| PDE | Google Cloud Professional Data Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide v4.2](https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf) | 10 lessons |
 
 ## Lesson index
 
@@ -50,6 +54,19 @@ The route reuses the shared [Agent Runtime](lessons/30-agent-runtime-deployment/
 [Cloud Run](lessons/31-cloud-run-deployment/), [MCP contract](lessons/25-mcp-tool-contracts/),
 and [responsible AI](lessons/05-responsible-ai-and-data-governance/) lessons as optional
 deep dives. The required route does not assume prior agent engineering experience.
+
+### Professional Data Engineer (`120`–`128`, `139`)
+
+- [120 — Design a Governed Data Platform](lessons/120-data-system-design/)
+- [121 — Validate a Data Migration and Cutover](lessons/121-data-migration-validation/)
+- [122 — Build a Replayable Batch Pipeline](lessons/122-batch-data-pipelines/)
+- [123 — Process Late and Duplicate Events](lessons/123-streaming-data-pipelines/)
+- [124 — Choose Storage from Access Patterns](lessons/124-data-storage-selection/)
+- [125 — Design a Warehouse and Governed Data Lake](lessons/125-warehouse-and-lake-design/)
+- [126 — Serve and Share Analytics Safely](lessons/126-analytics-and-data-sharing/)
+- [127 — Prepare Point-in-Time Features and RAG Documents](lessons/127-data-for-ml-and-rag/)
+- [128 — Operate and Recover Data Workloads](lessons/128-data-workload-operations/)
+- [139 — Verify a Data Platform Release](lessons/139-data-platform-capstone/)
 
 ## Onboarding and authoring
 

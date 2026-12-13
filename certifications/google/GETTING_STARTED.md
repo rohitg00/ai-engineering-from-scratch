@@ -6,6 +6,7 @@ AEFS provides independent study paths for Google Cloud credentials:
 |---|---|---|
 | Choose generative AI products, govern risk, and lead adoption | **Live:** [Generative AI Leader (`gai-l`)](tracks/gai-l.json) — 11 lessons, diagnostic, 50-question mock, and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
 | Set up, deploy, operate, and secure cloud workloads | **Live:** [Associate Cloud Engineer (`ace`)](tracks/ace.json) — seven lessons, diagnostic, 50-question mock, and a Cloud Run MCP capstone | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
+| Design, build, and operate governed data systems | **Live:** [Professional Data Engineer (`pde`)](tracks/pde.json) — ten lessons, diagnostic, 50-question mock, and a data platform release rehearsal | [Professional Data Engineer](https://cloud.google.com/learn/certification/data-engineer) |
 | Design, build, evaluate, and deploy agents on Google Cloud | **In development** (shared foundation lessons `00`–`05` are live) | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
 Use [the Google certification tutor](../../skills/google-certification/SKILL.md)
@@ -19,6 +20,12 @@ the [web track](https://aiengineeringfromscratch.com/certification?id=google-ace
 to take it interactively. Pick a 14-day or 28-day plan from the track manifest.
 Work through lessons 40–46, then take the 120-minute [full mock](assessments/ace/mock-01.json).
 The labs run offline by default; the capstone's cloud runbook is optional.
+
+For PDE, start with the [diagnostic](assessments/pde/diagnostic.json) on the
+[web track](https://aiengineeringfromscratch.com/certification?id=google-pde).
+Follow the 14-day or 28-day plan, rehearse the release in lesson 139, then take
+the 120-minute [full mock](assessments/pde/mock-01.json). All PDE labs use local
+fixtures and require no cloud credentials.
 
 AEFS is not affiliated with Google. Check Google's official pages for current
 exam details.

@@ -1,0 +1,13 @@
+{
+  "freshness_minutes": 35,
+  "max_freshness": 20,
+  "source_healthy": true,
+  "queue_ms": 450,
+  "saturation_ms": 300,
+  "slot_utilization": 0.98,
+  "repair": "isolate-capacity",
+  "target_partition": "2026-12-12",
+  "replay_partition": "2026-12-12",
+  "recovery_freshness": 9,
+  "restore_verified": true
+}

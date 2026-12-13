@@ -1,0 +1,29 @@
+{
+  "consumer_region": "eu",
+  "source_region": "eu",
+  "allowed_markets": [
+    "fr"
+  ],
+  "columns": [
+    "market",
+    "day",
+    "revenue"
+  ],
+  "direct_raw_access": false,
+  "bytes_processed": 1200,
+  "bytes_budget": 2000,
+  "rows": [
+    {
+      "market": "fr",
+      "day": "2026-12-12",
+      "revenue": 90,
+      "email": "never-share@example.invalid"
+    },
+    {
+      "market": "ca",
+      "day": "2026-12-12",
+      "revenue": 70,
+      "email": "not-shared@example.invalid"
+    }
+  ]
+}

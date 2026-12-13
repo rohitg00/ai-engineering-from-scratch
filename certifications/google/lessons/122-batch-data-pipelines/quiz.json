@@ -1,0 +1,78 @@
+{
+  "lesson": "122-batch-data-pipelines",
+  "title": "Build a Replayable Batch Pipeline",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a replay manifest pin?",
+      "options": [
+        "The last worker start time",
+        "The current warehouse bill",
+        "The input object generations",
+        "The dashboard export directory"
+      ],
+      "correct": 2,
+      "explanation": "Pinning object generations ensures a retry can read the same source rather than a newer file."
+    },
+    {
+      "stage": "check",
+      "question": "Which tool manages dependent warehouse-native SQL models and assertions?",
+      "options": [
+        "Cloud Storage",
+        "Cloud Logging",
+        "Transfer Appliance",
+        "Dataform SQL workflows"
+      ],
+      "correct": 3,
+      "explanation": "Dataform provides a dependency workflow and assertions for SQL transformations in BigQuery."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen to an invalid input row?",
+      "options": [
+        "Quarantine it with source lineage",
+        "Replace it with zero",
+        "Replace it with the previous row",
+        "Publish it and drop the run log"
+      ],
+      "correct": 0,
+      "explanation": "Quarantine preserves evidence while keeping an invalid observation out of published data."
+    },
+    {
+      "stage": "check",
+      "question": "How can a complete daily partition be replayed without duplicates?",
+      "options": [
+        "Append results with fresh run IDs",
+        "Replace only that target partition",
+        "Use an unrelated target date on retry",
+        "Increase the batch processing slots"
+      ],
+      "correct": 1,
+      "explanation": "Replacement is idempotent when the full intended output is computed before the target partition changes."
+    },
+    {
+      "stage": "post",
+      "question": "When does Composer's retry make a sink safe?",
+      "options": [
+        "Whenever the pipeline is scheduled",
+        "When its retries are set to infinity",
+        "Only if publication handles repeats",
+        "When the input filename is shortened"
+      ],
+      "correct": 2,
+      "explanation": "A repeated task is expected behavior; the write strategy must still prevent duplicate or partial publication."
+    },
+    {
+      "stage": "post",
+      "question": "Record counts match but sales differ. What must be reconciled?",
+      "options": [
+        "The number of deployed worker nodes",
+        "Log sizes and retries",
+        "Write permissions on the staging bucket",
+        "Accepted amounts and business totals"
+      ],
+      "correct": 3,
+      "explanation": "When amounts matter, row counts alone cannot prove that the transformed result is correct."
+    }
+  ]
+}

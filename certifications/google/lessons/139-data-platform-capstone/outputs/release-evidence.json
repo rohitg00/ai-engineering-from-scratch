@@ -1,0 +1,17 @@
+{
+  "source_total": 1800,
+  "served_total": 1800,
+  "first_digest": "manifest-91/rows-16",
+  "replay_digest": "manifest-91/rows-16",
+  "stream_unique": 130,
+  "stream_published": 130,
+  "known_late": 4,
+  "corrected_late": 4,
+  "consumer_can_read": true,
+  "consumer_can_read_raw": false,
+  "rpo_minutes": 20,
+  "rto_minutes": 60,
+  "loss_minutes": 6,
+  "restore_minutes": 37,
+  "isolated_restore": true
+}

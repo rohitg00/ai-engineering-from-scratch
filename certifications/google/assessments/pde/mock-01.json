@@ -1,0 +1,1019 @@
+{
+  "id": "google-pde-mock-01",
+  "version": 1,
+  "track": "google-pde",
+  "kind": "mock",
+  "title": "Professional Data Engineer Full Mock",
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "id": "pde-mock-001",
+      "domain": "design",
+      "objective": "Design for security and compliance",
+      "type": "single",
+      "prompt": "A healthcare analyst must see metrics for one clinic without seeing names or accessing the source. Which design fits?",
+      "options": [
+        "Grant dataset Viewer and hide fields in Looker",
+        "Copy source rows to a broadly shared project",
+        "Use an authorized view with scoped rows and columns",
+        "Use a second key to encrypt the same raw data"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An authorized view can enforce the intended read surface; the analyst must not also have access to the source. Hiding a field in a dashboard does not block a direct query from a user with dataset access.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-002",
+      "domain": "design",
+      "objective": "Design for security and compliance",
+      "type": "single",
+      "prompt": "A contract restricts identifiable exports to the EU. The warehouse is in the EU, but a worker exports a retry copy to another location. What should change?",
+      "options": [
+        "Include staging and retry destinations in the boundary",
+        "Move only the final report to an approved region",
+        "Give analysts a dedicated BI capacity reservation",
+        "Encrypt the retry files with platform-managed keys"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The obligation covers intermediate copies as well as final tables. Encryption and capacity do not fix where data is stored. Inventory writes along both normal and error paths, including worker destinations and temporary exports.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-003",
+      "domain": "design",
+      "objective": "Design for security and compliance",
+      "type": "multiple",
+      "prompt": "What two checks should an independent reviewer request before approving two teams' access to the same production dataset? Select two.",
+      "options": [
+        "Verify effective grants, including inherited roles",
+        "Inspect the file sizes in the ingestion manifest",
+        "Run permitted and denied reads as each consumer",
+        "Measure the cold start of the transformation job"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Effective permissions and principal-level negative tests catch access that an intended role configuration on paper can miss. Looking only at direct grants can miss a grant inherited through a group or an ancestor policy.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-004",
+      "domain": "design",
+      "objective": "Design for reliability and fidelity",
+      "type": "single",
+      "prompt": "A corrupt transformation appears quickly in a cross-region replica. Which rehearsal mitigates this failure?",
+      "options": [
+        "Make a third synchronous replica of production",
+        "Increase concurrency for the existing replica",
+        "Retry the bad transformation on the secondary",
+        "Restore and reconcile an earlier isolated backup"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Replication can propagate corruption. An isolated known-good version is needed to test recoverable history. Verify both the restored totals and the consumer's ability to query before promoting that recovery copy.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-005",
+      "domain": "design",
+      "objective": "Design for reliability and fidelity",
+      "type": "single",
+      "prompt": "An isolated restore takes 25 minutes and loses 20 minutes of committed history. The RTO is 30 and the RPO is 10. What is the result?",
+      "options": [
+        "Both targets pass because service is available",
+        "Recovery time passes; recovery point fails",
+        "Recovery point passes; recovery time fails",
+        "Both targets fail because recovery used a restore"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Elapsed recovery time meets its limit. Lost history exceeds the independent recovery point target. Compute lost history from the incident cutoff and the restored data boundary, not from elapsed wall time.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-006",
+      "domain": "design",
+      "objective": "Design for reliability and fidelity",
+      "type": "single",
+      "prompt": "A checkout commits a purchase and adjusts stock together. The warehouse can lag one hour. Which contract fits?",
+      "options": [
+        "Require immediate dashboard updates; allow partial checkout",
+        "Allow delayed checkout consistency and report without lag",
+        "Require atomic checkout writes; allow lag in reporting",
+        "Use eventually consistent writes for both paths"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Invariant-sensitive state changes require atomicity at checkout, while the stated reporting contract permits delayed ingestion. Keep the atomic stock and purchase invariant independent of the visibility deadline for analytical reports.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-007",
+      "domain": "design",
+      "objective": "Design for flexibility and portability",
+      "type": "single",
+      "prompt": "A company wants to bring warehouse snapshots to a second provider later. Which preparation reduces migration risk?",
+      "options": [
+        "Export portable formats and record semantic dependencies",
+        "Require the destination to share production IAM roles",
+        "Save only UI screenshots and a current schema diagram",
+        "Rewrite existing file formats as private encodings"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Portable data and documented SQL, metadata, and policy dependencies help a second team reproduce behavior. Document metric definitions and lineage as well as the schema; copying files alone cannot reproduce business semantics.",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-008",
+      "domain": "design",
+      "objective": "Design data migrations",
+      "type": "single",
+      "prompt": "A transactional migration must minimize write downtime. Which sequence fits?",
+      "options": [
+        "Export latest rows, switch, then start CDC",
+        "Switch readers and writers, then compare old logs",
+        "Stop CDC, catch up files, then record offsets",
+        "Snapshot, apply changes, fence, reconcile, switch"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A consistent snapshot plus replay captures writes during copy; a final fence and reconciliation precede the switch. Define the snapshot's log position and confirm the destination reaches the last acknowledged write.",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-009",
+      "domain": "design",
+      "objective": "Design data migrations",
+      "type": "single",
+      "prompt": "A target already accepts customer writes but must roll back. Which additional evidence matters most?",
+      "options": [
+        "The earlier source export was compressed and encrypted",
+        "New-side acknowledged writes can be reconciled",
+        "The old DNS record still has the same TTL",
+        "Neither system used a larger database instance"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A return to the old system must account for commits accepted after cutover. Restoring the earlier baseline or reverting DNS alone would lose orders accepted by the target.",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-010",
+      "domain": "design",
+      "objective": "Design data migrations",
+      "type": "multiple",
+      "prompt": "A move includes a large offline archive and a constantly updated orders table. Which two methods address the different needs? Select two.",
+      "options": [
+        "Use report extracts as both authoritative sources",
+        "Use a bulk option for the immutable archive",
+        "Keep both workloads permanently stopped during copying",
+        "Use an ordered change stream after a snapshot"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Immutable historical data tolerates bulk movement; live mutable data needs change capture and a defined cutover boundary. The archive does not require live mutation capture, but each order change must be accounted for in order.",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-011",
+      "domain": "design",
+      "objective": "Design data migrations",
+      "type": "single",
+      "prompt": "At the same replication position, customer counts and grand totals match. Which remaining defect can keyed checks detect?",
+      "options": [
+        "A billing change on the destination project",
+        "A longer retention policy for worker logs",
+        "Offsetting errors in two customer balances",
+        "A smaller compression ratio on exported files"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Positive and negative keyed errors can cancel at the grand-total level without either customer value being correct. Compare the full key set as well, since an unexpected record can offset a missing one.",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-012",
+      "domain": "ingest",
+      "objective": "Plan the data pipelines",
+      "type": "single",
+      "prompt": "A nightly feed has a file per merchant. How should a rerun find the same inputs after one merchant resubmits?",
+      "options": [
+        "Read the pinned generations from the manifest",
+        "Read each newest object with the same filename",
+        "Ask the reporting job for its newest table ID",
+        "Use every object modified since the last rerun"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Object generations pin the versions actually used. New filename matches may silently substitute different data. Record a deliberate correction in a new manifest instead of changing what the earlier run meant.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-013",
+      "domain": "ingest",
+      "objective": "Plan the data pipelines",
+      "type": "multiple",
+      "prompt": "A batch load cannot decrypt a staging object. Which two facts should you verify first? Select two.",
+      "options": [
+        "The actual identity performing the load",
+        "That identity's permission to use the applicable key",
+        "The report theme used by the warehouse analyst",
+        "Whether the batch is assigned a long partition name"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Permission checks must use the service identity and key actually involved in the failing operation. Check the exact KMS key at the source; permissions on unrelated keys cannot authorize this read.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-014",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "A team wants to reuse an existing Spark job and dependency set for episodic batch work. Which candidate should it evaluate first?",
+      "options": [
+        "Pub/Sub with a longer message retention period",
+        "Cloud Storage with a lifecycle transition rule",
+        "BigQuery BI Engine for accelerated dashboards",
+        "Dataproc with a suitable Spark execution mode"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Dataproc supports Spark. Evaluate compatible dependencies and ephemeral execution rather than rewriting by default. Compare a compatible serverless batch or ephemeral configuration when the job need not keep workers running.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-015",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "SQL analysts manage dependent warehouse models and need assertions in their existing BigQuery workflow. What fits?",
+      "options": [
+        "Transfer Appliance for model orchestration",
+        "Dataform for the BigQuery transformations",
+        "Cloud NAT to schedule dependent queries",
+        "Cloud Logging to publish the dimensional model"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Dataform supports managed SQL transformations and assertions in BigQuery. A logging or routing service cannot own the warehouse dependency graph and assert its outputs.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-016",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "A producer sends records with new columns and sometimes a string where a number is required. What allows repair without publishing bad values?",
+      "options": [
+        "Fill changed fields with zeros immediately",
+        "Remove schema checks before the warehouse load",
+        "Quarantine type violations with source versions",
+        "Drop all input records with unexpected metadata"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Preserving original versions and making type failures explicit supports a reviewed schema change or correction. Silently filling an invalid amount could change revenue while the input row count appears normal.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-017",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "An enrichment model occasionally returns malformed attributes during ingest. What protects authoritative downstream fields?",
+      "options": [
+        "Validate structured output before publishing it",
+        "Accept every answer if the prompt is versioned",
+        "Repeat the inference until a long answer appears",
+        "Store generated fields directly as verified facts"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A versioned prompt is insufficient; validate the response contract and quarantine or route unresolved outputs. Record the input and model versions so questionable enrichments can be traced and reprocessed under review.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-018",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "A device reconnects and its old reading reaches the worker after midnight. Yesterday's report has a permitted update period. What fits?",
+      "options": [
+        "Use receipt time and increase today's count",
+        "Drop all records sent on a new connection",
+        "Shift every old observation to the report date",
+        "Use event time and revise the earlier window"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Event time places the reading in yesterday's window; the update policy determines whether it can still revise that result. Receipt time would move the reading to the wrong period, even if the old window is still editable.",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-019",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "A hot customer key delays one processing worker and stream backlog rises. Which change deserves evaluation?",
+      "options": [
+        "Increase only the subscription's retention policy",
+        "Redistribute combinable work before the final group",
+        "Write all other customer data to the same key",
+        "Set the output table's lifecycle policy to Archive"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Partial aggregation across keys where semantics permit can reduce skew before a final combine. Longer retention may prevent loss during delay, but does not distribute the work allocated to that hot key.",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-020",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "multiple",
+      "prompt": "A stream emits repeated cumulative window totals and a downstream query doubles results. Which two changes work together? Select two.",
+      "options": [
+        "Group output by ingestion worker identity",
+        "Reassign old events to the latest processing day",
+        "Key output by window and stable group",
+        "Keep or query only the latest revision"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Stable window/group identity and latest-revision semantics prevent successive cumulative totals from adding together. Grouping by worker would replace a business key with an implementation detail that changes on retry.",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-021",
+      "domain": "ingest",
+      "objective": "Build the pipelines",
+      "type": "single",
+      "prompt": "A partner endpoint can retry after committing an external side effect. What lets a repeated call be safe?",
+      "options": [
+        "Add CPU to the upstream transport broker",
+        "Flush all events from the most recent window",
+        "Use an idempotency key at that endpoint",
+        "Turn off worker logs for repeated record IDs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Idempotency belongs at the side-effect boundary; worker or transport guarantees alone cannot prevent repeated effects. The endpoint must recognize the same key consistently, including when the caller retries after a timeout.",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-022",
+      "domain": "ingest",
+      "objective": "Deploy and operationalize the pipelines",
+      "type": "single",
+      "prompt": "A failed validation leaves some staged rows. What behavior makes the retry safe for consumers?",
+      "options": [
+        "Publish the partition only after validation passes",
+        "Expose staged rows before retrying for diagnosis",
+        "Append missing rows using the current local date",
+        "Switch consumers to a partly loaded staging table"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Staging keeps unfinished attempts out of the published interface; the validated partition is committed at the intended boundary. Retry may replace the same partition later; it should never expose work from a failed attempt.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-023",
+      "domain": "ingest",
+      "objective": "Deploy and operationalize the pipelines",
+      "type": "single",
+      "prompt": "A data job only sequences a transfer API and a few managed query calls; the team wants serverless orchestration. Which service is appropriate?",
+      "options": [
+        "Dataflow for transport encryption",
+        "Bigtable for pipeline scheduling",
+        "Transfer Appliance for step retries",
+        "Workflows for managed API calls"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Workflows can coordinate service calls. It does not replace a processing engine, warehouse, or storage system. Keep substantive transformation in an appropriate processing system rather than loading it into orchestration steps.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-024",
+      "domain": "ingest",
+      "objective": "Deploy and operationalize the pipelines",
+      "type": "single",
+      "prompt": "A template adds a column to a shared sink. Which pipeline promotion control most directly protects consumers?",
+      "options": [
+        "Approve promotion after inspecting worker uptime",
+        "Test contract compatibility against fixtures first",
+        "Give the CI identity the production owner role",
+        "Choose the newest template dependency at deploy time"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A release gate should verify schema compatibility and expected outputs before publishing the modified template. Worker uptime does not show that existing readers can use the changed output with their current contract.",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-025",
+      "domain": "store",
+      "objective": "Select storage systems",
+      "type": "single",
+      "prompt": "A lookup path needs high throughput by account key and no relational joins. Which service should a team benchmark?",
+      "options": [
+        "BigQuery with daily batch query priority",
+        "Cloud Storage with an Archive lifecycle rule",
+        "Bigtable with load-distributed row keys",
+        "Dataplex catalog with ingestion metadata"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Bigtable is a candidate for low-latency high-volume key access, but the key layout needs a realistic benchmark. Benchmark representative key distribution and peak concurrency rather than only uniformly spaced requests.",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-026",
+      "domain": "store",
+      "objective": "Select storage systems",
+      "type": "single",
+      "prompt": "A global order system needs relational updates across related rows and strong consistency at scale. Which service best fits that stated contract?",
+      "options": [
+        "Spanner in a suitable configuration",
+        "Bigtable with monotonically ordered keys",
+        "BigQuery with authorized dataset views",
+        "Memorystore with an eviction threshold"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spanner is designed for scalable relational transactions; the other choices serve different access patterns. A cache lacks the authoritative relational write boundary, and an analytical view is not an order transaction.",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-027",
+      "domain": "store",
+      "objective": "Select storage systems",
+      "type": "multiple",
+      "prompt": "Raw objects are read daily for 15 days and then retained and rarely accessed. Which two observations should guide a class transition? Select two.",
+      "options": [
+        "Read patterns before and after the transition",
+        "Number of fields in the catalog owner profile",
+        "Mean job labels across all reporting queries",
+        "Minimum durations and retrieval fees"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Lifecycle economics depend on actual retrieval and retention, not just the lower cold-storage byte price. Frequent early retrieval can favor a warm class initially even if longer-term retention favors a colder one.",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-028",
+      "domain": "store",
+      "objective": "Select storage systems",
+      "type": "single",
+      "prompt": "A PostgreSQL-compatible application needs ordinary relational queries and a modest read/write load. What is the simplest managed candidate to benchmark?",
+      "options": [
+        "Dataproc for Hadoop workloads",
+        "BigQuery for fleet analytics",
+        "Memorystore as the durable ledger",
+        "Cloud SQL for PostgreSQL"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud SQL supports conventional managed PostgreSQL; the scenario does not require a different data model. Check extensions and recovery requirements before deciding the managed deployment size.",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-029",
+      "domain": "store",
+      "objective": "Plan for using a data warehouse",
+      "type": "single",
+      "prompt": "A warehouse defines one row per order line. Which uniqueness assertion preserves that grain?",
+      "options": [
+        "The delivery date and market pair",
+        "The pair of order and line identifiers",
+        "Only product category across the warehouse",
+        "The ingest job and partition size pair"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The composite business key identifies one line within an order; order ID alone would reject valid multiple-line orders. Reassert the grain after enrichment so lookup dimensions cannot silently multiply records.",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-030",
+      "domain": "store",
+      "objective": "Plan for using a data warehouse",
+      "type": "single",
+      "prompt": "Analysts frequently filter transactions to recent days and then by a selective merchant. What design should be tested first?",
+      "options": [
+        "Merchant partitioning and random clustering",
+        "Date clustering and new labels on the view",
+        "Date partitioning and merchant clustering",
+        "New staging prefixes and unchanged table layout"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Test partition pruning by date with block pruning for frequent merchant predicates under representative workloads. Measure scan bytes and latency under realistic merchant frequencies before claiming the layout fixes the workload.",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-031",
+      "domain": "store",
+      "objective": "Plan for using a data warehouse",
+      "type": "single",
+      "prompt": "Product labels change and historical reports must show the name at order time. How should the product dimension be joined?",
+      "options": [
+        "Match product key and order-time validity",
+        "Match product key and newest ingest timestamp",
+        "Use category alone across the full history",
+        "Use every historical row with the same key"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An as-of join chooses the dimension version valid for the order rather than duplicating facts across versions. Test that dimension validity intervals do not overlap, or two rows may still match the as-of predicate.",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-032",
+      "domain": "store",
+      "objective": "Use a data lake",
+      "type": "single",
+      "prompt": "Several analytics engines need governed access to supported files in a lake. What should the team evaluate?",
+      "options": [
+        "A public bucket to eliminate reader permissions",
+        "A persistent database instance as the only copy",
+        "A report cache containing the full raw dataset",
+        "Supported BigLake tables with scoped access"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "BigLake can provide governed access to supported external lake data without granting broad public access. Check supported engines, file formats, and connection identity before assuming all lake readers can share the policy.",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-033",
+      "domain": "store",
+      "objective": "Design for a data platform",
+      "type": "single",
+      "prompt": "Each source domain owns a data product, but consumers cannot find its owner or trace inputs. What is the next platform improvement?",
+      "options": [
+        "Give all domains broad rights over every raw bucket",
+        "Require common catalog ownership and lineage metadata",
+        "Create a different glossary for each report consumer",
+        "Store the lineage only on each worker's local disk"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Federated ownership works with common discovery and governance standards without granting universal write access. Keep location and access approval separate from the ability to search for an asset or owner.",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-034",
+      "domain": "store",
+      "objective": "Design for a data platform",
+      "type": "single",
+      "prompt": "A team cataloged a restricted dataset. A new analyst can see metadata but cannot read rows. What does this show?",
+      "options": [
+        "Every catalog entry must grant table access",
+        "Catalog metadata always reflects row policies",
+        "Discovery and data authorization are distinct",
+        "The analyst should use a service owner key"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Metadata visibility need not grant access to underlying records; use the appropriate data authorization workflow. The analyst can route a request through the owner without being entitled to the underlying records.",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-035",
+      "domain": "analyze",
+      "objective": "Prepare data for visualization",
+      "type": "single",
+      "prompt": "A dashboard runs a daily date-filtered query but reads every partition. What is the first diagnostic?",
+      "options": [
+        "Inspect the predicate and bytes processed",
+        "Replace the chart theme and export format",
+        "Change data retention before examining SQL",
+        "Enable more slots without comparing query plans"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Check whether the predicate supports partition pruning and measure processed bytes before adding capacity. Adding slots can leave scanned bytes unchanged when the partition predicate was the real issue.",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-036",
+      "domain": "analyze",
+      "objective": "Prepare data for visualization",
+      "type": "single",
+      "prompt": "A repeatedly queried supported aggregate changes only as the source updates. What can reduce repeat work?",
+      "options": [
+        "Increase object retention on raw logs",
+        "Publish the source with wider access",
+        "Add a daily replica of the reporting UI",
+        "Evaluate a BigQuery materialized view"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A suitable materialized view can reuse computed results; confirm eligibility, refresh behavior, and costs. Compare a scheduled derived table if the SQL features or update interval do not fit the materialized view.",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-037",
+      "domain": "analyze",
+      "objective": "Prepare data for visualization",
+      "type": "multiple",
+      "prompt": "A regional sales dashboard must suppress personal fields even if users know the original table name. Which two controls address that? Select two.",
+      "options": [
+        "Increase dashboard cache size during peak hours",
+        "Expose only approved fields through a governed interface",
+        "Test that report consumers cannot read the source",
+        "Add a bucket lifecycle rule for old pipeline logs"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Both a restricted interface and effective raw-source denial are necessary; hiding fields in a UI is insufficient. Check inherited bindings as well as direct ones; either can create a separate raw read path.",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-038",
+      "domain": "analyze",
+      "objective": "Prepare data for AI and ML",
+      "type": "single",
+      "prompt": "A fraud dataset uses a chargeback update recorded after prediction as a feature. What correction is needed?",
+      "options": [
+        "Include the update if it arrived before training",
+        "Join only values available by prediction time",
+        "Increase the amount of post-outcome training data",
+        "Mix classes evenly before exporting the feature table"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The deployed model could not have had the later update. Rebuilding training as of prediction time removes this leakage. A later training run may have the field in storage, but it was unavailable during the historical prediction.",
+      "references": [
+        "certifications/google/lessons/127-data-for-ml-and-rag"
+      ]
+    },
+    {
+      "id": "pde-mock-039",
+      "domain": "analyze",
+      "objective": "Prepare data for AI and ML",
+      "type": "single",
+      "prompt": "A document's permissions change after embedding. What does the retrieval release require?",
+      "options": [
+        "Rebuild all dashboards before checking permissions",
+        "Require a higher vector similarity for that source",
+        "Enforce current visibility before returning passages",
+        "Keep old permissions until the next training cycle"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Similarity cannot authorize disclosure. The returned passage must honor current access, including revocations. Disable stale visibility in the retrieval path so revoked text cannot reach the model before filtering.",
+      "references": [
+        "certifications/google/lessons/127-data-for-ml-and-rag"
+      ]
+    },
+    {
+      "id": "pde-mock-040",
+      "domain": "analyze",
+      "objective": "Share data",
+      "type": "single",
+      "prompt": "A publisher wants authorized subscribers to query a listing without sending each one manual extracts. What fits?",
+      "options": [
+        "BigQuery sharing with linked datasets",
+        "Unrestricted exports to a public bucket",
+        "One shared password for warehouse readers",
+        "A daily email attachment with raw tables"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Controlled listings and linked datasets can share queryable data without unmanaged copies. Check subscriber permissions and location constraints rather than creating a public export.",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-041",
+      "domain": "analyze",
+      "objective": "Share data",
+      "type": "single",
+      "prompt": "An analyst can filter a view, but the team also plans to send monthly CSV exports. What new decision is required?",
+      "options": [
+        "Extend the warehouse query priority to the CSV",
+        "Change the supplied view's column aliases only",
+        "Increase the original dataset's column count",
+        "Set separate access and retention for copies"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Downloaded copies are outside the live query policy and require separate controls. Define how the receiver can retain, redistribute, and delete the copy outside the live warehouse.",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-042",
+      "domain": "operate",
+      "objective": "Optimize resources",
+      "type": "single",
+      "prompt": "A compatible Spark job runs once nightly. Startup delay is acceptable and the cluster is idle otherwise. What would you compare first?",
+      "options": [
+        "A larger always-on cluster with the same schedule",
+        "Job-scoped or serverless batch execution",
+        "A persistent cluster for every pipeline stage",
+        "A standby cluster in each consumer region"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "When idle time dominates, ephemeral or serverless Spark execution is worth comparing against startup needs and unit costs. Compare total recurring cost and completion time, including provisioning overhead and the idle hours removed.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-043",
+      "domain": "operate",
+      "objective": "Optimize resources",
+      "type": "single",
+      "prompt": "A team considers a capacity purchase based on one slow query. What additional evidence helps most?",
+      "options": [
+        "The editor's preferred dashboard theme",
+        "The number of labels on the source bucket",
+        "Representative usage, queue delay, and cost",
+        "Whether today's backup finished before noon"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Capacity choices depend on workload patterns and actual contention, not one unrepresentative operation. Inspect representative utilization and bytes processed to see whether capacity is actually the limiting resource.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-044",
+      "domain": "operate",
+      "objective": "Design automation and repeatability",
+      "type": "single",
+      "prompt": "A backfill reruns a successful task but writes today's partition instead of the missed one. What should change?",
+      "options": [
+        "Pass the original logical interval to writes",
+        "Use the worker's current clock for every retry",
+        "Find the latest date in the output table",
+        "Schedule a second copy without input timestamps"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The original logical interval makes replays deterministic and shields unrelated output partitions. Passing the interval explicitly helps a later operator trace the source generation used for the repaired date.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-045",
+      "domain": "operate",
+      "objective": "Design automation and repeatability",
+      "type": "single",
+      "prompt": "A failed quality gate still triggers publication. Which design is needed?",
+      "options": [
+        "Retry publication until the upstream check finishes",
+        "Change the output to a warmer storage class",
+        "Run all jobs in parallel to reduce scheduling delay",
+        "Make successful validation a publish dependency"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A DAG must encode readiness: no publish task should run until the applicable validation passes. Retries address transient errors, not a reason to publish while an upstream business check still fails.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-046",
+      "domain": "operate",
+      "objective": "Organize workloads based on business requirements",
+      "type": "multiple",
+      "prompt": "A backfill consumes capacity while executive reports queue. Which two changes can protect reports? Select two.",
+      "options": [
+        "Assign reports dedicated capacity where appropriate",
+        "Increase archival object retention for historical data",
+        "Schedule or cap backfills outside critical peaks",
+        "Replace every analytical query with a point lookup"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Isolation and planned backfill limits address contention without changing report definitions. Batch priority alone does not specify separate capacity; inspect actual assignments and operating windows.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-047",
+      "domain": "operate",
+      "objective": "Monitor and troubleshoot processes",
+      "type": "single",
+      "prompt": "Source arrival is normal, but queue times and slot usage rise sharply before SLA misses. What is the strongest next check?",
+      "options": [
+        "Start a new bulk migration from the source",
+        "Correlate job queue and reservation assignment",
+        "Grant data readers write permission on the sink",
+        "Turn off alerts while replaying every partition"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Job queue evidence and reservations test whether contention or workload assignment explains the delay. Compare the queues with upstream timestamps so a missing data arrival is not mistaken for warehouse contention.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-048",
+      "domain": "operate",
+      "objective": "Monitor and troubleshoot processes",
+      "type": "single",
+      "prompt": "Pipeline jobs report success but an expected market is absent from the table. What alert is missing?",
+      "options": [
+        "Number of authenticated workers in the project",
+        "Total volume of stored infrastructure logs",
+        "Consumer-visible partition coverage by market",
+        "Percent of active warehouse project labels"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A green job is not a business-level completeness signal. Monitor the expected market and time coverage. Publish expected segment coverage independently so a partially populated table can be detected promptly.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-049",
+      "domain": "operate",
+      "objective": "Maintain awareness of failures and mitigate impact",
+      "type": "multiple",
+      "prompt": "An operator repaired a two-day corruption. Which two observations are necessary to approve recovery? Select two.",
+      "options": [
+        "Confirm the original corrupted table still has a label",
+        "Reconcile the repaired partitions against clean input",
+        "Count planned capacity reservations for next month",
+        "Verify freshness and authorized reads after replay"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Repair is successful only if the scoped data is correct and the intended consumer can read it on time. Keep the compared input and output versions so a reviewer can reproduce the release decision.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations",
+        "certifications/google/lessons/139-data-platform-capstone"
+      ]
+    },
+    {
+      "id": "pde-mock-050",
+      "domain": "operate",
+      "objective": "Maintain awareness of failures and mitigate impact",
+      "type": "single",
+      "prompt": "A regional failover is available but the active dataset was already corrupted. What recovery path matters most?",
+      "options": [
+        "Restore a clean version and validate before switching",
+        "Fail over immediately to a synchronized corrupt copy",
+        "Increase dashboard capacity to mask the downstream bug",
+        "Drop every older version before restoring the data"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Failover addresses unavailability, not logical damage already propagated. An independently verified clean version is required. Reconciliation and an actual consumer read are needed after restoring the version; geographic availability does not prove integrity.",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    }
+  ]
+}

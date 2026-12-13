@@ -100,6 +100,38 @@
       "certifications/google/lessons/43-networking-and-infrastructure-as-code",
       "certifications/google/lessons/44-operating-cloud-solutions",
       "certifications/google/lessons/45-iam-and-workload-identity"
+    ],
+    "certifications/google/lessons/120-data-system-design": [],
+    "certifications/google/lessons/121-data-migration-validation": [
+      "certifications/google/lessons/120-data-system-design"
+    ],
+    "certifications/google/lessons/122-batch-data-pipelines": [
+      "certifications/google/lessons/120-data-system-design"
+    ],
+    "certifications/google/lessons/123-streaming-data-pipelines": [
+      "certifications/google/lessons/122-batch-data-pipelines"
+    ],
+    "certifications/google/lessons/124-data-storage-selection": [
+      "certifications/google/lessons/120-data-system-design"
+    ],
+    "certifications/google/lessons/125-warehouse-and-lake-design": [
+      "certifications/google/lessons/124-data-storage-selection"
+    ],
+    "certifications/google/lessons/126-analytics-and-data-sharing": [
+      "certifications/google/lessons/125-warehouse-and-lake-design"
+    ],
+    "certifications/google/lessons/127-data-for-ml-and-rag": [
+      "certifications/google/lessons/125-warehouse-and-lake-design"
+    ],
+    "certifications/google/lessons/128-data-workload-operations": [
+      "certifications/google/lessons/122-batch-data-pipelines",
+      "certifications/google/lessons/123-streaming-data-pipelines"
+    ],
+    "certifications/google/lessons/139-data-platform-capstone": [
+      "certifications/google/lessons/121-data-migration-validation",
+      "certifications/google/lessons/126-analytics-and-data-sharing",
+      "certifications/google/lessons/127-data-for-ml-and-rag",
+      "certifications/google/lessons/128-data-workload-operations"
     ]
   }
 }

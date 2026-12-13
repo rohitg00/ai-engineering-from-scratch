@@ -1,0 +1,78 @@
+{
+  "lesson": "125-warehouse-and-lake-design",
+  "title": "Design a Warehouse and Governed Data Lake",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is fact table grain?",
+      "options": [
+        "How long rows stay cached",
+        "What each row represents",
+        "Which query job ran first",
+        "Which service stores backups"
+      ],
+      "correct": 1,
+      "explanation": "Grain identifies the real-world event or entity represented by exactly one fact row."
+    },
+    {
+      "stage": "check",
+      "question": "One order matches two product rows. What can happen?",
+      "options": [
+        "The order's ID changes automatically",
+        "The warehouse drops both copies",
+        "The joined result counts it twice",
+        "The join becomes an atomic write"
+      ],
+      "correct": 2,
+      "explanation": "Each matching dimension row produces a join result, so sums can be inflated."
+    },
+    {
+      "stage": "check",
+      "question": "Which check catches a missing dimension after an inner join?",
+      "options": [
+        "Count only columns in the result",
+        "Measure location of the staging bucket",
+        "Inspect encryption key rotation dates",
+        "Reconcile joined facts and totals"
+      ],
+      "correct": 3,
+      "explanation": "Missing matches can remove facts and change business totals even though the query succeeded."
+    },
+    {
+      "stage": "check",
+      "question": "Why preserve raw object generations?",
+      "options": [
+        "Replay the original snapshot",
+        "Grant consumers access to more fields",
+        "Reduce query capacity on every join",
+        "Make the product catalog editable"
+      ],
+      "correct": 0,
+      "explanation": "Immutable input versions let a corrected transformation reproduce the exact ingest boundary."
+    },
+    {
+      "stage": "post",
+      "question": "Which metadata helps trace a published metric?",
+      "options": [
+        "Default project color, display label, and icon",
+        "Connection pool size at the source",
+        "Lineage to the exact input generation",
+        "Password rotation time for backups"
+      ],
+      "correct": 2,
+      "explanation": "Lineage links the output back to its inputs so operators can audit or replay the processing."
+    },
+    {
+      "stage": "post",
+      "question": "In federated governance, what can be shared centrally?",
+      "options": [
+        "Every domain's production writer role",
+        "A single mutable copy of every table",
+        "Universal raw access for all analysts",
+        "Common rules for ownership and classification"
+      ],
+      "correct": 3,
+      "explanation": "Standards can be common while individual domains own and operate their data products."
+    }
+  ]
+}

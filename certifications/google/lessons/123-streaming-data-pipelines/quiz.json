@@ -1,0 +1,78 @@
+{
+  "lesson": "123-streaming-data-pipelines",
+  "title": "Process Late and Duplicate Events",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which timestamp defines the business window for a stock reading?",
+      "options": [
+        "The worker's start timestamp",
+        "The dashboard's refresh time",
+        "The subscription creation time",
+        "The producer's event timestamp"
+      ],
+      "correct": 3,
+      "explanation": "Event-time windows place records where the underlying observation occurred."
+    },
+    {
+      "stage": "check",
+      "question": "What does a watermark estimate?",
+      "options": [
+        "Progress through event-time data",
+        "Maximum throughput of every shard",
+        "Total number of devices connected",
+        "Next scheduled retry"
+      ],
+      "correct": 0,
+      "explanation": "The estimate may advance before all old events arrive, so it is not proof of completeness."
+    },
+    {
+      "stage": "check",
+      "question": "A retry publishes a new transport message for the same sale. What identifies it?",
+      "options": [
+        "The transport message timestamp",
+        "The stable ID for the sale event",
+        "The consumer's receive attempt",
+        "The subscription's routing name"
+      ],
+      "correct": 1,
+      "explanation": "Stable business identity works across new transport IDs for retried publications."
+    },
+    {
+      "stage": "check",
+      "question": "How should a sink serving latest totals handle revised panes?",
+      "options": [
+        "Sum every update",
+        "Reassign revisions to worker time",
+        "Upsert by group and window",
+        "Ignore the output window completely"
+      ],
+      "correct": 2,
+      "explanation": "A per-window output key allows updates without double counting successive cumulative totals."
+    },
+    {
+      "stage": "post",
+      "question": "Which action fits an event past the allowed-lateness deadline?",
+      "options": [
+        "Send it to controlled correction",
+        "Use receipt time",
+        "Increase the event's stock count field",
+        "Delete its originating time metadata"
+      ],
+      "correct": 0,
+      "explanation": "A separate correction path records the real event without reopening bounded stream state indefinitely."
+    },
+    {
+      "stage": "post",
+      "question": "Longer allowed lateness generally trades what?",
+      "options": [
+        "Fewer partitions with earlier finality",
+        "More revisions and retained state",
+        "Lower storage with constant finality",
+        "Fixed costs with faster delivery"
+      ],
+      "correct": 1,
+      "explanation": "Keeping windows open catches delayed data but prolongs state retention and the revision period."
+    }
+  ]
+}

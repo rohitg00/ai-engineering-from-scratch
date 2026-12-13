@@ -1,0 +1,20 @@
+{
+  "partition": "2026-12-12",
+  "generation": 91,
+  "rows": [
+    {
+      "id": "AA",
+      "amount": 180
+    },
+    {
+      "id": "BB",
+      "amount": -1
+    },
+    {
+      "id": "CC",
+      "amount": 50
+    }
+  ],
+  "expected_total": 230,
+  "expected_rejects": 1
+}
