@@ -117,13 +117,14 @@
       "type": "multiple",
       "prompt": "Which TWO practices make a model integration resilient to a regional capacity problem?",
       "options": [
-        "Disabling throttling alarms during peaks",
         "Unlimited immediate retries against the same primary Region",
         "A cross-Region inference profile within allowed geographies",
-        "A circuit breaker that sends traffic to a fallback path"
+        "A single hard-coded Region endpoint in clients",
+        "A circuit breaker that sends traffic to a fallback path",
+        "Disabling throttling alarms during peaks"
       ],
       "correct": [
-        2,
+        1,
         3
       ],
       "explanation": "A breaker stops hammering a failing path, and cross-Region inference spreads load across allowed Regions. Immediate unlimited retries worsen overload, and hiding alarms does not help.",
@@ -563,12 +564,13 @@
       "options": [
         "A maximum number of iterations per run",
         "A higher model temperature",
+        "A larger context window for the agent model",
         "A limit on repeated identical tool calls",
         "A longer tool description for every tool"
       ],
       "correct": [
         0,
-        2
+        3
       ],
       "explanation": "Iteration and repetition limits bound how long an agent can loop. Temperature and descriptions do not enforce a stop. Review Bound Agent Loops with Stops, Limits, and Human Review to practice this decision.",
       "references": [
@@ -663,13 +665,14 @@
       "prompt": "Which TWO are valid AgentCore Gateway target types?",
       "options": [
         "OpenAPI-described REST APIs",
+        "Amazon EBS snapshots",
+        "AWS Lambda functions",
         "Amazon Route 53 zones",
-        "Amazon S3 Glacier vaults",
-        "AWS Lambda functions"
+        "Amazon S3 Glacier vaults"
       ],
       "correct": [
         0,
-        3
+        2
       ],
       "explanation": "Gateway can expose Lambda functions and OpenAPI or Smithy described APIs, as well as MCP servers, as tools. Storage vaults and DNS zones are not targets.",
       "references": [
@@ -784,7 +787,7 @@
       "domain": "implementation-integration",
       "objective": "Task 2.3: Design and implement enterprise integration architectures",
       "type": "single",
-      "prompt": "An agent needs records from an on-premises system that cannot be copied to AWS. What fits best?",
+      "prompt": "An agent needs records from an on-premises system. Policy allows transient reads over private connectivity but forbids storing copies of the records in AWS. What fits best?",
       "options": [
         "Emailing exports to the agent",
         "A nightly export to a public S3 bucket",
@@ -794,7 +797,7 @@
       "correct": [
         3
       ],
-      "explanation": "Querying in place over private connectivity respects the no-copy rule. Exports and fine-tuning copy data, and public buckets expose it.",
+      "explanation": "Querying in place over private connectivity reads records transiently without storing a copy, which the policy allows. Exports and fine-tuning create persistent copies in AWS, and a public bucket also exposes the data.",
       "references": [
         "certifications/aws/lessons/26-enterprise-integration-architecture"
       ]
@@ -849,12 +852,13 @@
       "options": [
         "ThrottlingException",
         "AccessDeniedException",
+        "ResourceNotFoundException",
         "ValidationException",
         "ServiceUnavailableException"
       ],
       "correct": [
         0,
-        3
+        4
       ],
       "explanation": "Throttling and temporary service unavailability are transient. Access and validation errors need a fix, not a retry. Review Integrate Foundation Model APIs: Sync, Streaming, and Async to practice this decision.",
       "references": [
@@ -990,14 +994,15 @@
       "type": "multiple",
       "prompt": "An agent acts on a JSON plan returned by a model. Which TWO checks should run before acting?",
       "options": [
-        "Lower maxTokens for the next call",
         "Validate the JSON against a schema",
-        "Cache the plan for later similar requests",
-        "Enforce business rules such as amount limits"
+        "Enforce business rules such as amount limits",
+        "Lower maxTokens for the next call",
+        "Raise the temperature for a second plan",
+        "Cache the plan for later similar requests"
       ],
       "correct": [
-        1,
-        3
+        0,
+        1
       ],
       "explanation": "Schema validation and business rules catch malformed or unsafe plans before any action. Caching and token limits do not validate content.",
       "references": [
@@ -1072,14 +1077,15 @@
       "type": "multiple",
       "prompt": "Agent memory stores user preferences that may include personal data. Which TWO controls apply?",
       "options": [
+        "Plain-text storage for faster search",
         "PII handling before records are stored",
-        "Expiry or retention limits on stored records",
+        "A larger memory index for speed",
         "Public read access for easier debugging",
-        "A larger memory index for speed"
+        "Expiry or retention limits on stored records"
       ],
       "correct": [
-        0,
-        1
+        1,
+        4
       ],
       "explanation": "Memory is a data store, so it needs retention limits and PII handling like any other. Public access and size changes do not protect data.",
       "references": [
@@ -1359,13 +1365,14 @@
       "prompt": "Which TWO additions help trace a slow agent request across retrieval, tools, and generation?",
       "options": [
         "Longer log retention alone for every group",
+        "A larger NAT gateway",
         "AgentCore Observability traces",
         "Per-step spans with AWS X-Ray or OpenTelemetry",
-        "A larger NAT gateway"
+        "A higher model temperature"
       ],
       "correct": [
-        1,
-        2
+        2,
+        3
       ],
       "explanation": "Distributed traces with spans per step, including AgentCore Observability, show where time is spent. Retention or network size does not.",
       "references": [
@@ -1438,7 +1445,7 @@
       "domain": "testing-validation-troubleshooting",
       "objective": "Task 5.1: Implement evaluation systems for GenAI",
       "type": "single",
-      "prompt": "Retrieval recall is high, but faithfulness is low. Where should the team look first?",
+      "prompt": "Evaluation shows the relevant passages rank first in the context sent to the model, yet faithfulness is low. Where should the team look first?",
       "options": [
         "The Region used by the cross-Region inference profile",
         "Generation grounding and prompt instructions",
@@ -1448,7 +1455,7 @@
       "correct": [
         1
       ],
-      "explanation": "The right passages were retrieved, so the failure is in how the model uses them. Retrieval settings are not the cause.",
+      "explanation": "High recall alone does not clear retrieval. Here the relevant passages also rank first and reach the model in usable form, so the failure is in how the model uses them. Check grounding instructions and prompt structure next.",
       "references": [
         "certifications/aws/lessons/36-rag-and-agent-evaluation"
       ]

@@ -118,14 +118,15 @@
       "type": "multiple",
       "prompt": "Which TWO controls make a production prompt change traceable and reversible in Amazon Bedrock Prompt Management?",
       "options": [
-        "Store the prompt inside each Lambda function",
         "Point production at a numbered prompt version",
         "Edit the working draft directly in production",
+        "Store the prompt inside each Lambda function",
+        "Copy the prompt text into a shared wiki page",
         "Record an approval with the regression results"
       ],
       "correct": [
-        1,
-        3
+        0,
+        4
       ],
       "explanation": "Versions are immutable snapshots, so production can point at one and roll back to another, and an approval tied to regression results shows why it changed. Editing drafts or copying prompts into code loses that trail.",
       "references": [
@@ -262,14 +263,15 @@
       "type": "multiple",
       "prompt": "A RAG assistant reads web pages that may contain hidden text telling the model to email data out. Which TWO controls reduce the risk?",
       "options": [
-        "Give the agent a broad email tool for convenience",
-        "Raise the temperature to vary responses",
         "Limit tools to least privilege for the caller",
-        "Mark retrieved text as data with clear delimiters"
+        "Give the agent a broad email tool for convenience",
+        "Mark retrieved text as data with clear delimiters",
+        "Increase maxTokens so answers explain more",
+        "Raise the temperature to vary responses"
       ],
       "correct": [
-        2,
-        3
+        0,
+        2
       ],
       "explanation": "Indirect injection arrives in content, so delimiting it as data and restricting what tools can do limits the damage. A broad email tool expands the blast radius, and temperature is unrelated.",
       "references": [
@@ -367,7 +369,8 @@
         "The number of IAM roles in the account",
         "Sampled grounding or faithfulness scores",
         "User feedback rates per prompt version",
-        "A count of HTTP 5xx errors only"
+        "A count of HTTP 5xx errors only",
+        "The number of model IDs in the catalog"
       ],
       "correct": [
         1,

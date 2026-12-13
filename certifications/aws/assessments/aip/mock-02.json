@@ -96,7 +96,7 @@
       "domain": "fm-integration-data-compliance",
       "objective": "Task 1.2: Select and configure FMs",
       "type": "single",
-      "prompt": "A model is only available in one Region with limited capacity. Traffic must survive capacity spikes. Which option fits?",
+      "prompt": "An application invokes a model in one Region where capacity is limited, and Amazon Bedrock offers a compatible cross-Region inference profile for that model. Traffic must survive capacity spikes. Which option fits?",
       "options": [
         "Use a cross-Region inference profile for that model",
         "Disable retries during peaks",
@@ -180,13 +180,14 @@
       "prompt": "Which TWO steps belong in a pipeline before promoting a new custom model version?",
       "options": [
         "Evaluate it against the production baseline",
-        "Turn off alarms during the rollout",
         "Register it with lineage and approval status",
+        "Skip evaluation when training loss improves",
+        "Turn off alarms during the rollout",
         "Delete the previous version from the registry"
       ],
       "correct": [
         0,
-        2
+        1
       ],
       "explanation": "Baseline comparison and a registered, approved version make promotion safe and reversible. Deleting the last version or muting alarms removes the safety net.",
       "references": [
@@ -541,7 +542,7 @@
       "domain": "implementation-integration",
       "objective": "Task 2.1: Implement agentic AI solutions and tool integrations",
       "type": "single",
-      "prompt": "Which IAM feature caps the permissions an agent's tool role can ever receive, even if a broader policy is attached?",
+      "prompt": "Which IAM feature caps the identity-based permissions an agent's tool role can receive, even if a broader identity policy is attached?",
       "options": [
         "A resource tag",
         "A permissions boundary",
@@ -551,7 +552,7 @@
       "correct": [
         1
       ],
-      "explanation": "Permissions boundaries set the maximum permissions for a role. Tags, alarms, and lifecycle rules do not limit IAM permissions. Review Bound Agent Loops with Stops, Limits, and Human Review to practice this decision.",
+      "explanation": "A permissions boundary sets the maximum permissions that identity-based policies can grant a role. It does not limit access granted directly by resource-based policies, so review those separately. Tags, alarms, and lifecycle rules do not limit IAM permissions. Review Bound Agent Loops with Stops, Limits, and Human Review to practice this decision.",
       "references": [
         "certifications/aws/lessons/21-safeguarded-agent-workflows",
         "certifications/aws/lessons/03-iam-and-temporary-credentials"
@@ -584,13 +585,14 @@
       "type": "multiple",
       "prompt": "Which TWO workloads fit MCP servers on ECS better than on Lambda?",
       "options": [
-        "A server that streams results for several minutes",
         "A stateless 1-second database lookup by customer ID",
+        "A server that streams results for several minutes",
         "A single-use webhook that returns at once",
-        "A server that keeps a warm in-memory cache"
+        "A server that keeps a warm in-memory cache",
+        "A stateless function that formats one date"
       ],
       "correct": [
-        0,
+        1,
         3
       ],
       "explanation": "Long-running streams and warm caches need persistent containers. Short stateless calls fit Lambda. Review Host MCP Tools on Lambda and Amazon ECS to practice this decision.",
@@ -665,14 +667,15 @@
       "type": "multiple",
       "prompt": "Which TWO capabilities does Amazon Bedrock AgentCore provide as managed services?",
       "options": [
-        "A relational database engine built for agent state",
+        "A managed email service for agent alerts",
         "Runtime for hosting agents in isolated sessions",
+        "Gateway for turning APIs into agent tools",
         "A content delivery network for agents",
-        "Gateway for turning APIs into agent tools"
+        "A relational database engine built for agent state"
       ],
       "correct": [
         1,
-        3
+        2
       ],
       "explanation": "AgentCore includes Runtime, Gateway, Memory, Identity, Observability, and built-in tools. It does not provide a database engine or CDN. Review Run Agents on AgentCore Runtime, Gateway, and Memory to practice this decision.",
       "references": [
@@ -893,12 +896,13 @@
       "options": [
         "Word filters for specific banned terms",
         "Prompt caching for repeated prompts",
+        "Model invocation logging to Amazon S3",
         "Content filters for categories such as hate and violence",
         "Contextual grounding checks for the citations"
       ],
       "correct": [
         0,
-        2
+        3
       ],
       "explanation": "Content filters score harmful categories and word filters block specific terms. Grounding checks support, and caching is unrelated. Review Configure Amazon Bedrock Guardrails to practice this decision.",
       "references": [
@@ -992,14 +996,15 @@
       "type": "multiple",
       "prompt": "Which TWO controls protect a vector store built from sensitive documents?",
       "options": [
-        "Public access for easier debugging",
         "Narrow IAM access for readers",
-        "Encryption with an appropriate KMS key",
-        "A denied topic in the guardrail"
+        "A higher chunk overlap for the index",
+        "A denied topic in the guardrail",
+        "Public access for easier debugging",
+        "Encryption with an appropriate KMS key"
       ],
       "correct": [
-        1,
-        2
+        0,
+        4
       ],
       "explanation": "Encryption and narrow access protect stored vectors. Public access exposes them, and denied topics do not control storage. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
       "references": [
@@ -1117,13 +1122,14 @@
       "prompt": "Which TWO items belong in a GenAI release record for governance?",
       "options": [
         "An accountable approver and date",
-        "Model, prompt, and guardrail versions",
         "A screenshot of the console theme",
+        "Model, prompt, and guardrail versions",
+        "The color scheme of the chat widget",
         "The team's favorite model rankings"
       ],
       "correct": [
         0,
-        1
+        2
       ],
       "explanation": "Versions and an accountable approval make a release traceable. Preferences and screenshots are not governance evidence. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
       "references": [
@@ -1220,12 +1226,13 @@
       "options": [
         "Moving all traffic to the Priority tier for speed",
         "Sending full history on every turn",
+        "Raising maxTokens on every request",
         "An answer cache invalidated when sources change",
         "Routing simple questions to a cheaper model"
       ],
       "correct": [
-        2,
-        3
+        3,
+        4
       ],
       "explanation": "Caching repeated answers and routing simple work to cheaper models cut tokens and price. Full history and Priority tier raise cost.",
       "references": [
@@ -1402,14 +1409,15 @@
       "type": "multiple",
       "prompt": "Which TWO metrics apply to evaluating retrieval in a RAG evaluation job?",
       "options": [
-        "Model latency",
-        "Context coverage",
         "Output token count",
+        "GPU memory utilization",
+        "Context coverage",
+        "Model latency",
         "Context relevance"
       ],
       "correct": [
-        1,
-        3
+        2,
+        4
       ],
       "explanation": "Context relevance and coverage judge whether retrieved passages fit and cover the question. Tokens and latency are operational. Review Build Evaluation Systems for Foundation Model Outputs to practice this decision.",
       "references": [
@@ -1526,14 +1534,15 @@
       "type": "multiple",
       "prompt": "A call fails with AccessDeniedException for a newly chosen model. Which TWO checks apply?",
       "options": [
+        "The prompt is below the cache point limit",
+        "The IAM policy allows the action on that model",
         "The request is retried with exponential backoff and jitter",
         "The temperature is within range",
-        "The IAM policy allows the action on that model",
         "Model access is enabled in that Region"
       ],
       "correct": [
-        2,
-        3
+        1,
+        4
       ],
       "explanation": "Access errors come from IAM permissions or model access settings. Retries and temperature do not fix permissions. Review Troubleshoot GenAI Applications to practice this decision.",
       "references": [

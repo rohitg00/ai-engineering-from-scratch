@@ -630,8 +630,10 @@ def check_assessment_question(
         audit.add("C054", path, f"{location}.type must be single or multiple")
     options = question.get("options")
     correct = question.get("correct")
-    if not isinstance(options, list) or len(options) != 4 or not all(isinstance(item, str) and item.strip() for item in options):
-        audit.add("C055", path, f"{location}.options must contain exactly 4 non-empty strings")
+    sizes = range(4, 7) if question_type == "multiple" else range(4, 5)
+    if not isinstance(options, list) or len(options) not in sizes or not all(isinstance(item, str) and item.strip() for item in options):
+        expected = "4 to 6" if question_type == "multiple" else "exactly 4"
+        audit.add("C055", path, f"{location}.options must contain {expected} non-empty strings")
     elif len(set(options)) != len(options):
         audit.add("C055", path, f"{location}.options must be unique")
     if not isinstance(correct, list) or not correct or not all(isinstance(item, int) and not isinstance(item, bool) for item in correct):
