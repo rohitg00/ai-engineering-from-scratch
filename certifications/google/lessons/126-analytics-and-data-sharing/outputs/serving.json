@@ -1,0 +1,29 @@
+{
+  "consumer_region": "eu",
+  "source_region": "eu",
+  "allowed_markets": [
+    "fr"
+  ],
+  "columns": [
+    "market",
+    "day",
+    "eval_cases"
+  ],
+  "direct_raw_access": false,
+  "bytes_processed": 1200,
+  "bytes_budget": 2000,
+  "rows": [
+    {
+      "market": "fr",
+      "day": "2026-12-12",
+      "eval_cases": 90,
+      "prompt": "Synthetic customer prompt A"
+    },
+    {
+      "market": "ca",
+      "day": "2026-12-12",
+      "eval_cases": 70,
+      "prompt": "Synthetic customer prompt B"
+    }
+  ]
+}

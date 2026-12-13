@@ -294,6 +294,16 @@ test('PMLE banks balance single-select positions without repeating a fixed cycle
   }
 });
 
+test('the PDE card and hero distinguish the official exam range from the 50-item mock', () => {
+  const certifications = require('./build').parseCertifications();
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = catalog.el('certProgramSections').innerHTML;
+  assert.match(html, /<strong>40–50<\/strong><span class="cert-fact-label">Questions<\/span>/);
+  const hero = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-pde', certifications });
+  assert.match(hero.el('trackHero').innerHTML, /Questions: 40–50/);
+  assert.deepEqual(certifications.tracks.find(track => track.id === 'google-pde').exam.languages, ['English', 'Japanese']);
+});
+
 test('the AWS scaffold exposes the shared foundation and planned-program onboarding', () => {
   const { parseCertifications, renderCertificationDiscovery } = require('./build');
   const published = parseCertifications();
