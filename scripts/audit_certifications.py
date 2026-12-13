@@ -33,7 +33,7 @@ PUBLIC_CERT_PAGES = (
     ROOT / "site" / "assessment.html",
 )
 
-LESSON_NAME_RE = re.compile(r"^[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+LESSON_NAME_RE = re.compile(r"^[0-9]{2,3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FIELD_RE = re.compile(r"^\*\*(?P<name>[^*]+):\*\*\s*(?P<value>.+)$", re.MULTILINE)
 H1_RE = re.compile(r"^#\s+\S", re.MULTILINE)
@@ -201,6 +201,25 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
+    },
+    "aws": {
+        "entity": "aws",
+        "commonFacts": {},
+        "examFacts": {},
+        "expectedFigures": {
+            "00": "aws-00-exam-guides-and-versions",
+            "01": "aws-01-aws-service-glossary",
+            "02": "aws-02-accounts-and-regions",
+            "03": "aws-03-iam-and-temporary-credentials",
+            "04": "aws-04-cost-guardrails",
+            "05": "aws-05-teardown-and-evidence",
+            "06": "aws-06-bedrock-fundamentals",
+            "07": "aws-07-model-selection",
+            "08": "aws-08-offline-simulator-harness",
+            "09": "aws-09-shared-responsibility",
+        },
+        "figureRuntime": "site/figures-aws.js",
+        "lessonRefPrefix": "certifications/aws/lessons/",
     },
 }
 
@@ -498,7 +517,7 @@ def check_lesson_quiz(audit: Audit, lesson_dir: Path) -> None:
 def check_lesson(audit: Audit, lesson_dir: Path) -> None:
     audit.lessons_checked += 1
     if not LESSON_NAME_RE.fullmatch(lesson_dir.name):
-        audit.add("C020", lesson_dir, "lesson directory must use NN-kebab-case")
+        audit.add("C020", lesson_dir, "lesson directory must use a two- or three-digit prefix and kebab-case")
     doc_path = lesson_dir / "docs" / "en.md"
     if not doc_path.is_file():
         audit.add("C020", doc_path, "missing docs/en.md")
@@ -514,7 +533,8 @@ def check_lesson(audit: Audit, lesson_dir: Path) -> None:
     for heading in PARITY_HEADINGS:
         if not re.search(rf"^##\s+{re.escape(heading)}\s*$", text, re.MULTILINE):
             audit.add("C029", doc_path, f"missing full-parity section '## {heading}'")
-    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name) or EXPECTED_FIGURES.get(lesson_dir.name[:2])
+    prefix = lesson_dir.name.partition("-")[0]
+    expected_figure = EXPECTED_FIGURES.get(lesson_dir.name) or EXPECTED_FIGURES.get(prefix)
     figure_ids = set(FIGURE_FENCE_RE.findall(text))
     if expected_figure and expected_figure not in figure_ids:
         audit.add("C029", doc_path, f"Interactive Lab must embed figure {expected_figure!r}")

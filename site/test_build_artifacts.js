@@ -603,7 +603,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.equal(certificationManifest.version, 1);
   assert.deepEqual(
     certifications.programs.map(program => program.id).sort(),
-    ['claude-certifications', 'google-certifications', 'mcpa-certification']
+    ['aws-certifications', 'claude-certifications', 'google-certifications', 'mcpa-certification']
   );
   const programsById = new Map(certifications.programs.map(program => [program.id, program]));
   const google = programsById.get('google-certifications');
@@ -2225,6 +2225,13 @@ test('figure manifest deterministically routes only providers needed by lesson f
   for (const id of ['google-40-project-setup', 'google-41-compute-fit', 'google-42-data-placement',
     'google-43-network-plan', 'google-44-operations', 'google-45-iam', 'google-46-mcp-release']) {
     assert.deepEqual(first.providersByFigure[id], ['figures-google-certifications.js']);
+  }
+  const awsIds = usedIds.filter(id => /^aws-\d{2}-/.test(id));
+  for (let number = 0; number < 10; number++) {
+    const prefix = `aws-${String(number).padStart(2, '0')}-`;
+    const matches = awsIds.filter(id => id.startsWith(prefix));
+    assert.equal(matches.length, 1, prefix);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
   }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));

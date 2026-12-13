@@ -3311,7 +3311,7 @@
   <script src="code-copy.js?v=20261103a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
   <script src="lesson-figures.js?v=3acd4ab62b2f"></script>
-  <script src="figure-manifest.js?v=dded8e8825a5"></script>
+  <script src="figure-manifest.js?v=314f4df936de"></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -3419,6 +3419,7 @@
       var embeddedLesson = readEmbeddedLesson();
       var certificationTrack = null;
       var certificationOriginTrack = null;
+      var certificationFoundation = null;
       var certificationLesson = null;
       var certificationMode = false;
       var certificationSupplementalMode = false;
@@ -3800,7 +3801,12 @@
         }
         certificationMode = !!(certificationTrack && certificationTrackContains(certificationTrack, lessonPath));
         certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
-        learningPath = !certificationMode && !certificationSupplementalMode
+        certificationFoundation = !certificationMode && !certificationSupplementalMode && certificationLesson && Array.isArray(certs.programs)
+          ? certs.programs.find(function (program) {
+            return program.id === certificationLesson.programId && program.status === 'planned' &&
+              Array.isArray(program.plannedLessons) && program.plannedLessons.includes(lessonPath);
+          }) || null : null;
+        learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation
           ? findLearningPath(requestedLearningPathId)
           : null;
         learningPathMode = !!(learningPath && learningPathContains(learningPath, lessonPath));
@@ -3814,12 +3820,14 @@
           if (langPicker) langPicker.hidden = true;
         }
 
-        if (certificationMode) {
-          for (var ci = 0; ci < certificationTrack.lessons.length; ci++) {
-            var certRef = certificationTrack.lessons[ci];
+        if (certificationMode || certificationFoundation) {
+          var certRefs = certificationMode ? certificationTrack.lessons : certificationFoundation.plannedLessons;
+          for (var ci = 0; ci < certRefs.length; ci++) {
+            var certRef = certRefs[ci];
             var certPath = certificationRefPath(certRef);
             if (!certPath) continue;
             var embedded = certs.lessonsByPath[certPath] || null;
+            if (certificationFoundation && (!embedded || embedded.programId !== certificationFoundation.id)) continue;
             var core = embedded ? null : phaseLessonForPath(certPath);
             var display = embedded || (core && core.lesson) || {};
             flatLessons.push({
@@ -3950,14 +3958,19 @@
           return;
         }
 
-        if (certificationMode) {
-          var certHtml = '<div class="sidebar-phase-nav"><a href="certification?id=' + encodeURIComponent(certificationTrack.id) + '">&larr; Back to ' + escapeHtml(certificationTrack.examCode || certificationTrack.shortName || 'track') + '</a></div>';
-          certHtml += '<div class="sidebar-phase-header">' + escapeHtml(certificationTrack.examCode || 'Certification') + ' · ' + escapeHtml(certificationTrack.shortName || certificationTrack.credential || certificationTrack.title || 'Study path') + '</div>';
+        if (certificationMode || certificationFoundation) {
+          var certHtml = certificationMode
+            ? '<div class="sidebar-phase-nav"><a href="certification?id=' + encodeURIComponent(certificationTrack.id) + '">&larr; Back to ' + escapeHtml(certificationTrack.examCode || certificationTrack.shortName || 'track') + '</a></div>'
+            : '<div class="sidebar-phase-nav"><a href="certifications.html">&larr; Back to certifications</a></div>';
+          var certTitle = certificationMode
+            ? (certificationTrack.examCode || 'Certification') + ' · ' + (certificationTrack.shortName || certificationTrack.credential || certificationTrack.title || 'Study path')
+            : (certificationFoundation.shortName || certificationFoundation.name) + ' · Shared foundations';
+          certHtml += '<div class="sidebar-phase-header">' + escapeHtml(certTitle) + '</div>';
           for (var ci = 0; ci < flatLessons.length; ci++) {
             var certLesson = flatLessons[ci];
             var certActive = certLesson.path === lessonPath;
             var certProgress = lessonProgressClass(certLesson.path, true);
-            certHtml += '<a class="sidebar-lesson-link' + (certActive ? ' active' : '') + '" href="' + window.AIFSLessonUrl(certLesson.path, { track: certificationTrack.id }) + '">';
+            certHtml += '<a class="sidebar-lesson-link' + (certActive ? ' active' : '') + '" href="' + window.AIFSLessonUrl(certLesson.path, certificationMode ? { track: certificationTrack.id } : null) + '">';
             certHtml += '<span class="sidebar-lesson-dot ' + certProgress + '"></span>';
             certHtml += escapeHtml(certLesson.lessonName) + '</a>';
           }
@@ -4642,7 +4655,7 @@
       }
 
       function renderLessonNextStep(article) {
-        if (!article || certificationMode || learningPathMode || !window.AIFSNextStep) return;
+        if (!article || certificationMode || certificationFoundation || learningPathMode || !window.AIFSNextStep) return;
         var mount = document.createElement('div');
         mount.className = 'next-step next-step--compact lesson-next-step';
         mount.hidden = true;
@@ -6948,7 +6961,7 @@
           return;
         }
 
-        if (currentLessonIndex < 0 || typeof PHASES === 'undefined') {
+        if (certificationFoundation || currentLessonIndex < 0 || typeof PHASES === 'undefined') {
           var stalePanel = document.getElementById('learningPathPanel');
           if (stalePanel) stalePanel.remove();
           return;
@@ -7033,7 +7046,7 @@
       function renderContinuePanel(container) {
         if (currentLessonIndex < 0) return;
 
-        if (certificationMode) {
+        if (certificationMode || certificationFoundation) {
           var certContinue = document.createElement('div');
           certContinue.className = 'ai-panel ai-panel--continue';
           var certNext = null;
@@ -7043,8 +7056,8 @@
           var continueHtml = '<div class="ai-panel-header"><div class="ai-panel-icon">N</div><div class="ai-panel-title">Continue Certification Prep</div></div><div class="continue-panel">';
           if (!certNext) continueHtml += '<div class="phase-finished">You reached the end of this lesson path.</div>';
           continueHtml += '<div class="continue-links">';
-          if (certNext) continueHtml += '<a class="continue-link" href="' + window.AIFSLessonUrl(certNext.path, { track: certificationTrack.id }) + '">Next: ' + escapeHtml(certNext.lessonName) + '</a>';
-          continueHtml += '<a class="continue-link" href="certification?id=' + encodeURIComponent(certificationTrack.id) + '">Track overview and practice</a>';
+          if (certNext) continueHtml += '<a class="continue-link" href="' + window.AIFSLessonUrl(certNext.path, certificationMode ? { track: certificationTrack.id } : null) + '">Next: ' + escapeHtml(certNext.lessonName) + '</a>';
+          if (certificationMode) continueHtml += '<a class="continue-link" href="certification?id=' + encodeURIComponent(certificationTrack.id) + '">Track overview and practice</a>';
           continueHtml += '<a class="continue-link" href="certifications.html">All certification tracks</a></div>';
           continueHtml += '<div class="continue-callout">Practice results are course percentages, not official scaled exam scores. Use them to find the next domain to study.</div></div>';
           certContinue.innerHTML = continueHtml;

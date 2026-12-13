@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "lessons": {
+    "certifications/aws/lessons/00-exam-guides-and-versions": [],
+    "certifications/aws/lessons/01-aws-service-glossary": [],
+    "certifications/aws/lessons/02-accounts-and-regions": [],
+    "certifications/aws/lessons/03-iam-and-temporary-credentials": [
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/04-cost-guardrails": [
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/05-teardown-and-evidence": [
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/06-bedrock-fundamentals": [
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/07-model-selection": [
+      "certifications/aws/lessons/06-bedrock-fundamentals"
+    ],
+    "certifications/aws/lessons/08-offline-simulator-harness": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/06-bedrock-fundamentals"
+    ],
+    "certifications/aws/lessons/09-shared-responsibility": [
+      "certifications/aws/lessons/02-accounts-and-regions",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ]
+  }
+}

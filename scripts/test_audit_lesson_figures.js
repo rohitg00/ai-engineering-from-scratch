@@ -31,11 +31,13 @@ test('fences keep their config and list every lesson that uses them', t => {
   lesson(root, 'phases/01-a/01-b', '# A\n\n```figure\nkv-cache-sizer\n```\n\n```python\nprint(1)\n```\n');
   lesson(root, 'phases/01-a/02-c', '# B\n\n```figure\niso-machine   {"machine":"kv-cache"}\n```\n\n```figure\nkv-cache-sizer\n```\n');
   lesson(root, 'certifications/claude/lessons/01-d', '# C\n\n```figure\r\ncf-lanes\r\n```\n');
+  lesson(root, 'certifications/aws/lessons/100-foo', '# AWS\n\n```figure\naws-100-foo\n```\n');
   fs.writeFileSync(path.join(root, 'phases/01-a/01-b/docs/fr.md'), '```figure\nignored-translation\n```\n');
 
   const fences = discoverFences(root);
 
-  assert.deepEqual([...fences.keys()].sort(), ['cf-lanes', 'iso-machine {"machine":"kv-cache"}', 'kv-cache-sizer']);
+  assert.deepEqual([...fences.keys()].sort(), ['aws-100-foo', 'cf-lanes', 'iso-machine {"machine":"kv-cache"}', 'kv-cache-sizer']);
+  assert.deepEqual(fences.get('aws-100-foo'), ['certifications/aws/lessons/100-foo/docs/en.md']);
   assert.deepEqual(fences.get('kv-cache-sizer'), ['phases/01-a/01-b/docs/en.md', 'phases/01-a/02-c/docs/en.md']);
 });
 

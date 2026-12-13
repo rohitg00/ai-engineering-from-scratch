@@ -221,6 +221,85 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('the AWS scaffold exposes the shared foundation and planned-program onboarding', () => {
+  const { parseCertifications, renderCertificationDiscovery } = require('./build');
+  const published = parseCertifications();
+  const aws = published.programs.find(program => program.id === 'aws-certifications');
+  const certifications = {
+    ...published,
+    programs: [{ ...aws, status: 'planned' }],
+    tracks: [],
+  };
+  const foundation = Object.values(published.lessonsByPath)
+    .filter(lesson => lesson.programId === aws.id && /^0[0-9]-/.test(lesson.slug));
+  assert.equal(foundation.length, 10);
+  assert.ok(foundation.every(lesson => lesson.quiz.questions.length === 6));
+  const html = renderCertificationDiscovery(certifications, {});
+  assert.match(html, /certProgram-aws-certifications/);
+  assert.match(html, /certifications\/aws\/GETTING_STARTED\.md/);
+  assert.match(html, /skills\/aws-certification\/SKILL\.md/);
+  assert.match(html, /docs\.aws\.amazon\.com\/aws-certification/);
+  for (const lesson of foundation) {
+    assert.ok(html.includes('lesson?path=' + encodeURIComponent(lesson.path)), lesson.path);
+  }
+  assert.doesNotMatch(html, /cert-track-grid/);
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications: {
+    ...certifications,
+    programs: [...certifications.programs, ...published.programs.filter(program => program.id !== aws.id)],
+    tracks: published.tracks.filter(track => track.programId !== aws.id),
+  } });
+  assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
+});
+
+test('the lesson reader follows the shared foundation order without an exam track', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const program = published.programs.find(entry => entry.id === 'aws-certifications');
+  const [first, second, third] = program.plannedLessons;
+  const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const context = vm.createContext({
+    CERTIFICATIONS: { programs: [{ ...program, status: 'planned' }], tracks: [], lessonsByPath: published.lessonsByPath },
+    lessonPath: second,
+    flatLessons: [],
+    currentLessonIndex: -1,
+    originatingTrackId: '',
+    requestedTrackId: '',
+    requestedLearningPathId: '',
+    findLearningPath: () => null,
+    syncCertificationQuizProgressVersion() {},
+    document: { documentElement: {}, getElementById: () => null },
+    window: { AIFSLessonUrl: (lessonPath, query) => 'lesson?path=' + encodeURIComponent(lessonPath) + (query ? '&track=' + query.track : '') },
+    escapeHtml: value => value,
+  });
+  for (const name of ['certificationData', 'certificationRefPath', 'certificationTrackContains', 'findCertificationTrack', 'initializeLessonData', 'addBottomNav']) {
+    const start = source.indexOf('      function ' + name + '(');
+    assert.notEqual(start, -1, name);
+    const end = source.indexOf('\n      }', start);
+    vm.runInContext(source.slice(start, end + '\n      }'.length), context);
+  }
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, false);
+  assert.equal(context.currentLessonIndex, 1);
+  const nav = context.addBottomNav('');
+  assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
+  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+});
+
+test('the AWS shared foundation artifact templates render as clickable links', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { programs, lessonsByPath } = parseCertifications();
+  const aws = programs.find(program => program.id === 'aws-certifications');
+  for (const lessonPath of aws.plannedLessons) {
+    const lesson = lessonsByPath[lessonPath];
+    const html = parseMd(lesson.markdown);
+    const match = html.match(/<a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/([^"]+)"[^>]*>[^<]+ template<\/a>/);
+    assert.ok(match, lessonPath);
+    assert.ok(match[1].startsWith(lessonPath + '/outputs/'), match[1]);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', match[1])), match[1]);
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }
