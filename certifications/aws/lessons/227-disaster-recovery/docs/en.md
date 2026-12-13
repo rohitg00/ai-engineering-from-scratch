@@ -76,7 +76,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [recovery drill worksheet](../outputs/decision-record.md) to `learning-artifacts/aws/227-decision-record.md`.
+Copy the [recovery drill worksheet](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/227-disaster-recovery/outputs/decision-record.md) to `learning-artifacts/aws/227-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Latest retrievable document change and time until grounded answers resume

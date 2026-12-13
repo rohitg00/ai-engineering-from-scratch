@@ -413,6 +413,20 @@ test('the AWS shared foundation artifact templates render as clickable links', (
   }
 });
 
+test('AWS DevOps availability, recovery and capstone templates render as clickable links', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const devops = tracks.find(track => track.id === 'aws-dop-c02');
+  for (const prefix of ['226-', '227-', '233-']) {
+    const { path: lessonPath } = devops.lessons.find(lesson => path.basename(lesson.path).startsWith(prefix));
+    const template = lessonPath + '/outputs/decision-record.md';
+    const href = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + template;
+    assert.ok(parseMd(lessonsByPath[lessonPath].markdown).includes('<a href="' + href + '"'), lessonPath);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', template)), template);
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

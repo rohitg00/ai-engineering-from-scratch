@@ -76,7 +76,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 
 ## Shipped Artifact
 
-Copy the [availability budget](../outputs/decision-record.md) to `learning-artifacts/aws/226-decision-record.md`.
+Copy the [availability budget](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/226-availability-and-scaling/outputs/decision-record.md) to `learning-artifacts/aws/226-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
 - Ready GPU throughput, queue delay after AZ loss and accelerator cost
