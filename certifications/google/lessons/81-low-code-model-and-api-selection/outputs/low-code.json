@@ -1,0 +1,5 @@
+{
+  "task": "forecast",
+  "labeled": true,
+  "warehouse_sql": true
+}

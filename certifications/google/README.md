@@ -9,6 +9,11 @@ Run MCP release capstone.
 
 **Professional Cloud Architect (`PCA`)** is published with seven lessons, a
 12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
+
+**Professional Machine Learning Engineer (`PMLE`)** is published with eight
+lessons, a 12-question diagnostic, a 55-question full mock, and a credential-free
+ML release capstone. The route follows the English guide dated June 1, 2026.
+
 **Professional Agentic Architect** is in active development using the six shared
 foundation lessons (`00`–`05`).
 
@@ -23,6 +28,7 @@ guarantee a passing result.
 | GAI-L | Google Cloud Generative AI Leader | Diagnostic (12) + Full Mock (50, 90 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 lessons |
 | ACE | Google Cloud Associate Cloud Engineer | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 | PCA | [Google Cloud Professional Cloud Architect](https://aiengineeringfromscratch.com/certification?id=google-pca) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
+| PMLE | Google Cloud Professional Machine Learning Engineer | Diagnostic (12) + Full Mock (55, 120 min) | [June 1, 2026 exam guide PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 lessons |
 
 ## Lesson index
 
@@ -49,6 +55,16 @@ guarantee a passing result.
 - [44 — Operate and Troubleshoot Google Cloud Services](lessons/44-operating-cloud-solutions/)
 - [45 — Manage IAM and Keyless Workload Identity](lessons/45-iam-and-workload-identity/)
 - [46 — Ship an Authenticated MCP Service on Cloud Run](lessons/46-cloud-run-mcp-service-capstone/)
+
+### Professional Machine Learning Engineer (`80`–`87`)
+- [80 — Plan a Production ML Project](lessons/80-ml-lifecycle-and-exam-orientation/)
+- [81 — Choose Low-Code Models and AI APIs](lessons/81-low-code-model-and-api-selection/)
+- [82 — Prepare ML Data and Track Experiments](lessons/82-data-features-and-experiments/)
+- [83 — Scale Training and Tune Models](lessons/83-training-systems-and-tuning/)
+- [84 — Serve, Scale, and Roll Back Models](lessons/84-inference-scaling-and-rollout/)
+- [85 — Orchestrate ML Pipelines and Retraining](lessons/85-ml-pipelines-and-retraining/)
+- [86 — Monitor and Protect AI Solutions](lessons/86-model-monitoring-and-responsible-ai/)
+- [87 — Capstone: Release a Monitored ML Model](lessons/87-ml-release-capstone/)
 
 The route reuses the shared [Agent Runtime](lessons/30-agent-runtime-deployment/),
 [Cloud Run](lessons/31-cloud-run-deployment/), [MCP contract](lessons/25-mcp-tool-contracts/),

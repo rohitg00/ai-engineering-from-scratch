@@ -1,0 +1,79 @@
+{
+  "lesson": "80-ml-lifecycle-and-exam-orientation",
+  "title": "Plan a Production ML Project",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should the release charter define first?",
+      "options": [
+        "The accelerator count",
+        "The registry region",
+        "The operational decision",
+        "The preferred container"
+      ],
+      "correct": 2,
+      "explanation": "Define the decision before choosing model or infrastructure."
+    },
+    {
+      "stage": "check",
+      "question": "When must a dispatch score arrive?",
+      "options": [
+        "At the next training run",
+        "At the next billing review",
+        "After the route is complete",
+        "Before the action cutoff"
+      ],
+      "correct": 3,
+      "explanation": "A late score cannot influence dispatch, regardless of its accuracy."
+    },
+    {
+      "stage": "check",
+      "question": "What anchors a useful quality gain?",
+      "options": [
+        "The newest model's name",
+        "The largest dataset size",
+        "The highest trial budget",
+        "The current rule's score"
+      ],
+      "correct": 3,
+      "explanation": "A credible baseline shows whether the existing workflow would improve."
+    },
+    {
+      "stage": "check",
+      "question": "Which evidence belongs beside global recall?",
+      "options": [
+        "Recall on required slices",
+        "A list of package names",
+        "The default notebook zone",
+        "The analyst's UI theme"
+      ],
+      "correct": 0,
+      "explanation": "Aggregate quality can conceal systematically poor performance in required groups."
+    },
+    {
+      "stage": "post",
+      "question": "When can a missing required slice pass?",
+      "options": [
+        "Whenever aggregate quality rises",
+        "Only after coverage is established",
+        "Whenever latency meets budget",
+        "After another model is trained"
+      ],
+      "correct": 1,
+      "explanation": "An unobserved required group is missing evidence, not a pass."
+    },
+    {
+      "stage": "post",
+      "question": "How should practice scores be interpreted?",
+      "options": [
+        "As local study feedback",
+        "As official prerequisite credit",
+        "As scaled Google scores",
+        "As a pass guarantee"
+      ],
+      "correct": 0,
+      "explanation": "The mock reports practice accuracy, not an official scaled result."
+    }
+  ]
+}
