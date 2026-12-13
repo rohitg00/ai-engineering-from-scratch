@@ -1,6 +1,6 @@
 {
   "id": "aws-dop-c02-mock-01",
-  "version": 4,
+  "version": 5,
   "track": "aws-dop-c02",
   "kind": "mock",
   "title": "DevOps Engineer Professional Full Mock",
@@ -1089,7 +1089,7 @@
       "type": "single",
       "prompt": "Every container in a RAG service reports healthy, but users cannot retrieve citations. How can operators monitor the complete retrieval-to-answer path on a schedule?",
       "options": [
-        "Run a CloudWatch Synthetics canary for checkout",
+        "Run a CloudWatch Synthetics canary that verifies a citation",
         "Track the published build's compressed image size",
         "Extend the existing instance log group retention",
         "Collect more frequent CPU metrics from the hosts"
@@ -1097,7 +1097,7 @@
       "correct": [
         0
       ],
-      "explanation": "An application-path canary exercises checkout behavior. Infrastructure metrics, artifact sizes and log retention can help diagnosis but cannot prove customers can complete the flow.",
+      "explanation": "A scheduled canary sends a known question through the RAG query API and verifies that the answer cites the expected source. Host metrics, image size and log retention do not test the retrieval-to-answer path.",
       "references": [
         "certifications/aws/lessons/229-alarms-and-observability"
       ]
