@@ -56,5 +56,13 @@ class LessonTests(unittest.TestCase):
         self.assertIn('tool claim_status must bound its result size', validate(self.plan))
 
 
+    def test_lambda_allows_thirty_minute_tools(self):
+        self.assertEqual(placement({"max_runtime_seconds": 1500}), "lambda")
+        self.assertEqual(placement({"max_runtime_seconds": 1801}), "ecs")
+
+    def test_missing_runtime_is_blocked(self):
+        del self.plan["tools"][0]["max_runtime_seconds"]
+        self.assertTrue(any("positive max_runtime_seconds" in i for i in validate(self.plan)))
+
 if __name__ == "__main__":
     unittest.main()

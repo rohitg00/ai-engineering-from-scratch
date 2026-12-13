@@ -10,7 +10,7 @@ from pathlib import Path
 
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "mcp-hosting-plan.json"
 
-LAMBDA_MAX_SECONDS = 900
+LAMBDA_MAX_SECONDS = 1800
 LAMBDA_MAX_MEMORY_MB = 10240
 
 
@@ -25,7 +25,10 @@ def placement(tool):
 def validate(plan):
     issues = []
     for tool in plan.get("tools", []):
-        if tool.get("host") not in {"lambda", "ecs"}:
+        runtime = tool.get("max_runtime_seconds")
+        if isinstance(runtime, bool) or not isinstance(runtime, (int, float)) or runtime <= 0:
+            issues.append(f"tool {tool.get('name')} needs a positive max_runtime_seconds")
+        elif tool.get("host") not in {"lambda", "ecs"}:
             issues.append(f"tool {tool.get('name')} needs a lambda or ecs host")
         elif placement(tool) == "ecs" and tool.get("host") == "lambda":
             issues.append(f"tool {tool.get('name')} belongs on ecs")

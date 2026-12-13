@@ -26,7 +26,7 @@ Match the tool to the runtime.
 | Tool shape | Lambda | ECS with Fargate |
 |---|---|---|
 | Short, stateless lookup or calculation | Good fit | Works, but idle cost |
-| Runs longer than 15 minutes | Not possible (15-minute maximum) | Good fit |
+| Runs longer than 30 minutes | Not possible (30-minute maximum) | Good fit |
 | Holds sessions, caches, or open connections | Awkward | Good fit |
 | Large dependencies or custom binaries | Limited (10 GB image) | Good fit |
 | Needs a GPU | Not possible | Not supported on Fargate; use Amazon ECS on GPU-capable EC2 instances |

@@ -16,15 +16,15 @@
     },
     {
       "stage": "check",
-      "question": "A tool runs for 25 minutes. Where should it run?",
+      "question": "A tool runs for 45 minutes. Where should it run?",
       "options": [
         "A CloudFront edge function",
         "Amazon ECS with Fargate",
-        "Lambda",
-        "An S3 event"
+        "An S3 event",
+        "Lambda"
       ],
       "correct": 1,
-      "explanation": "Lambda has a 15-minute maximum, so long-running tools belong on containers."
+      "explanation": "Lambda functions time out after 30 minutes, so longer-running tools belong on containers."
     },
     {
       "stage": "check",
