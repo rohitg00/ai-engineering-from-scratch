@@ -159,6 +159,7 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "commonFacts": {},
         "examFacts": {
             "google-pca": {"questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200, "validityMonths": 24},
+            "google-paa": {"items": 55, "questionCount": "50–60", "timeLimitMinutes": 120, "feeUsd": 200},
         },
         "expectedFigures": {
             "00": "google-00-gen-ai-limits",
@@ -179,6 +180,13 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "29": "google-29-a2a-handoff",
             "30-agent-runtime-deployment": "google-30-runtime-choice",
             "31-cloud-run-deployment": "google-31-cloud-run-scale",
+            "32-agent-evaluation-datasets-and-rubrics": "google-32-eval-rubric",
+            "33-regression-testing-and-trace-debugging": "google-33-trace-debug",
+            "34-latency-cost-and-rollout-controls": "google-34-cost-rollout",
+            "35": "google-35-identity-pab",
+            "36": "google-36-model-armor",
+            "37": "google-37-governance-audit",
+            "38": "google-38-capstone-adk-mcp",
             "30-google-cloud-product-selection": "google-30-product-selection",
             "31-use-case-and-workflow-prioritization": "google-31-use-case-priority",
             "32-adoption-and-change-management": "google-32-adoption-change",
@@ -198,6 +206,14 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "64": "google-64-migration-and-implementation-gates",
             "65": "google-65-reliability-and-operations",
             "66": "google-66-cloud-architecture-packet-capstone",
+            "80": "google-80-lifecycle",
+            "81": "google-81-low-code",
+            "82": "google-82-data-lineage",
+            "83": "google-83-training",
+            "84": "google-84-serving",
+            "85": "google-85-pipeline",
+            "86": "google-86-monitoring",
+            "87": "google-87-release",
         },
         "figureRuntime": "site/figures-google-certifications.js",
         "lessonRefPrefix": "certifications/google/lessons/",
@@ -206,7 +222,16 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "entity": "aws",
         "commonFacts": {},
         "examFacts": {
+            "aws-aip": {
+                "items": 75,
+                "timeLimitMinutes": 180,
+                "feeUsd": 300,
+                "passingScaledScore": 750,
+                "scoreScale": "100-1000",
+                "validityMonths": 36,
+            },
             "aws-aib-c01": {"items": 85, "timeLimitMinutes": 170, "feeUsd": 50},
+            "aws-scs-c03": {"items": 65, "timeLimitMinutes": 170, "feeUsd": 300, "passingScaledScore": 750, "validityMonths": 36},
         },
         "expectedFigures": {
             "00": "aws-00-exam-guides-and-versions",
@@ -229,9 +254,68 @@ PROVIDERS: dict[str, dict[str, Any]] = {
             "87": "aws-87-ai-readiness-and-data-foundations",
             "88": "aws-88-ai-adoption-and-scaling",
             "89": "aws-89-ai-strategy-capstone",
+            "10": "aws-10-aip-exam-blueprint-and-route",
+            "11": "aws-11-genai-solution-design",
+            "12": "aws-12-dynamic-model-routing-and-switching",
+            "13": "aws-13-cross-region-resilience",
+            "14": "aws-14-custom-model-lifecycle",
+            "15": "aws-15-data-validation-and-multimodal-inputs",
+            "16": "aws-16-vector-store-design",
+            "17": "aws-17-chunking-embeddings-and-hybrid-search",
+            "18": "aws-18-query-handling-and-retrieval-access",
+            "19": "aws-19-prompt-management-and-governance",
+            "20": "aws-20-strands-agents-and-agent-squad",
+            "21": "aws-21-safeguarded-agent-workflows",
+            "22": "aws-22-mcp-servers-on-lambda-and-ecs",
+            "23": "aws-23-agentcore-runtime-gateway-memory",
+            "24": "aws-24-fm-api-integration-patterns",
+            "25": "aws-25-model-deployment-and-capacity",
+            "26": "aws-26-enterprise-integration-architecture",
+            "27": "aws-27-bedrock-guardrails",
+            "28": "aws-28-prompt-injection-and-output-validation",
+            "29": "aws-29-data-security-and-privacy",
+            "30": "aws-30-ai-governance-and-responsible-ai",
+            "31": "aws-31-genai-monitoring-and-observability",
+            "32": "aws-32-token-and-cost-optimization",
+            "33": "aws-33-latency-and-throughput-optimization",
+            "34": "aws-34-retrieval-and-pipeline-performance",
+            "35": "aws-35-genai-evaluation-systems",
+            "36": "aws-36-rag-and-agent-evaluation",
+            "37": "aws-37-troubleshooting-genai-applications",
+            "38": "aws-38-aip-scenario-strategy-and-review",
+            "39": "aws-39-agentcore-agent-capstone",
+            "240": "aws-240-scs-c03-blueprint-and-study-plan",
+            "241": "aws-241-organization-logging-and-log-troubleshooting",
+            "242": "aws-242-threat-detection-and-findings",
+            "243": "aws-243-incident-response-readiness",
+            "244": "aws-244-forensics-containment-and-recovery",
+            "245": "aws-245-edge-protection-and-waf",
+            "246": "aws-246-compute-hardening-and-vulnerability-management",
+            "247": "aws-247-generative-ai-application-guardrails",
+            "248": "aws-248-network-security-controls",
+            "249": "aws-249-authentication-and-temporary-credentials",
+            "250": "aws-250-authorization-and-policy-evaluation",
+            "251": "aws-251-data-in-transit-and-private-access",
+            "252": "aws-252-kms-keys-and-encryption-at-rest",
+            "253": "aws-253-secrets-integrity-and-retention",
+            "254": "aws-254-multi-account-governance",
+            "255": "aws-255-secure-deployment-and-compliance-evidence",
+            "256": "aws-256-security-specialty-capstone",
         },
         "figureRuntime": "site/figures-aws.js",
         "lessonRefPrefix": "certifications/aws/lessons/",
+    },
+}
+
+
+OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS = {
+    "google-pmle": {
+        "low-code-ai": 13,
+        "data-and-model-collaboration": 16,
+        "training-at-scale": 21,
+        "serving-and-scaling": 20,
+        "ml-orchestration": 18,
+        "ai-monitoring": 13,
     },
 }
 
@@ -357,14 +441,16 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             continue
         options = question.get("options")
         correct = normalized_correct(question)
-        if not isinstance(options, list) or len(options) != 4 or correct is None:
+        if not isinstance(options, list) or not 4 <= len(options) <= 6 or correct is None:
             continue
         if any(index < 0 or index >= len(options) for index in correct):
             continue
-        answer_sets[len(correct)][correct] += 1
+        answer_sets[(len(options), len(correct))][correct] += 1
         valid_count += 1
         correct_set = set(correct)
         incorrect = [index for index in range(len(options)) if index not in correct_set]
+        if not incorrect:
+            continue
         for metric, lengths in (
             ("characters", [len(str(option)) for option in options]),
             ("words", [len(re.findall(r"\w+", str(option))) for option in options]),
@@ -382,14 +468,14 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             if lengths.count(correct_length) == 1 and correct_length == max(lengths):
                 unique_longest_correct += 1
 
-    for correct_count, observed in sorted(answer_sets.items()):
-        possible = list(combinations(range(4), correct_count))
+    for (option_count, correct_count), observed in sorted(answer_sets.items()):
+        possible = list(combinations(range(option_count), correct_count))
         frequencies = [observed.get(answer_set, 0) for answer_set in possible]
         if frequencies and max(frequencies) - min(frequencies) > 1:
             audit.add(
                 "C066",
                 path,
-                f"answer positions for {correct_count}-answer items are imbalanced: {dict(observed)}",
+                f"answer positions for {correct_count}-answer items with {option_count} options are imbalanced: {dict(observed)}",
             )
 
     fixed_guess_hits = sum(max(counter.values(), default=0) for counter in answer_sets.values())
@@ -603,8 +689,10 @@ def check_assessment_question(
         audit.add("C054", path, f"{location}.type must be single or multiple")
     options = question.get("options")
     correct = question.get("correct")
-    if not isinstance(options, list) or len(options) != 4 or not all(isinstance(item, str) and item.strip() for item in options):
-        audit.add("C055", path, f"{location}.options must contain exactly 4 non-empty strings")
+    sizes = range(4, 7) if question_type == "multiple" else range(4, 5)
+    if not isinstance(options, list) or len(options) not in sizes or not all(isinstance(item, str) and item.strip() for item in options):
+        expected = "4 to 6" if question_type == "multiple" else "exactly 4"
+        audit.add("C055", path, f"{location}.options must contain {expected} non-empty strings")
     elif len(set(options)) != len(options):
         audit.add("C055", path, f"{location}.options must be unique")
     if not isinstance(correct, list) or not correct or not all(isinstance(item, int) and not isinstance(item, bool) for item in correct):
@@ -745,7 +833,16 @@ def check_track(audit: Audit, path: Path, track: Any, global_ids: set[str]) -> t
         objectives = domain.get("objectives")
         if not isinstance(objectives, list) or not objectives or not all(isinstance(item, str) and item.strip() for item in objectives):
             audit.add("C015", path, f"domain[{index}].objectives must be a non-empty string array")
-    if abs(weight_total - 100.0) > 0.05:
+    guide_weights = OFFICIAL_APPROXIMATE_DOMAIN_WEIGHTS.get(track_id)
+    if guide_weights is not None:
+        actual_weights = {
+            domain.get("id"): domain.get("weight")
+            for domain in domains
+            if isinstance(domain, dict) and isinstance(domain.get("id"), str)
+        }
+        if actual_weights != guide_weights:
+            audit.add("C014", path, f"domain weights must match the approximate percentages published in the guide: {guide_weights}")
+    elif abs(weight_total - 100.0) > 0.05:
         audit.add("C014", path, f"domain weights must total 100; found {weight_total:g}")
     lesson_paths: set[str] = set()
     lessons = track.get("lessons")

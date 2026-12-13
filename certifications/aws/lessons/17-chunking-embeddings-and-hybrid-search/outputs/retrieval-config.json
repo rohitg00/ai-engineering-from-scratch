@@ -1,0 +1,62 @@
+{
+  "chunking": {
+    "strategy": "fixed-size",
+    "max_tokens": 20,
+    "overlap_tokens": 2
+  },
+  "embedding": {
+    "model": "titan-text-embeddings-v2",
+    "dimensions": 512,
+    "query_dimensions": 512
+  },
+  "hybrid": {
+    "keyword_weight": 0.5,
+    "top_k": 1
+  },
+  "synonyms": {
+    "refund": "reimburse",
+    "reimbursement": "reimburse",
+    "repaid": "reimburse",
+    "car": "vehicle",
+    "auto": "vehicle",
+    "delayed": "delay",
+    "covers": "cover",
+    "covered": "cover"
+  },
+  "corpus": [
+    {
+      "id": "policy",
+      "text": "Customers are repaid for vehicle rental costs within 14 days when a covered claim is approved by an adjuster after inspection of the damaged car and receipts"
+    },
+    {
+      "id": "errors",
+      "text": "Error code CLM-4471 means the claim form is missing a signature page and the adjuster must request it before payment can be released to the customer account"
+    },
+    {
+      "id": "travel",
+      "text": "Travel insurance covers delayed baggage after twelve hours with a daily allowance for essentials and requires the airline report reference number"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "query": "How fast do we refund an auto rental?",
+      "relevant": "policy#0"
+    },
+    {
+      "id": "q2",
+      "query": "What does CLM-4471 mean?",
+      "relevant": "errors#0"
+    },
+    {
+      "id": "q3",
+      "query": "Do we cover delayed baggage?",
+      "relevant": "travel#0"
+    },
+    {
+      "id": "q4",
+      "query": "Where is my CLM-4471 refund?",
+      "relevant": "errors#0"
+    }
+  ]
+}
