@@ -636,4 +636,110 @@
       ]
     })
   });
+  LF.register({
+    'google-80-lifecycle': makePipeline({
+      title: "Plan a Production ML Project",
+      hint: 'inspect the evidence at each stage',
+      caption: "Turn a business decision into measurable release criteria.",
+      controlLabel: 'Review stage',
+      formula: 'Decision → Baseline → Gates → Owner',
+      steps: [
+        { name: "Decision", detail: "State which action the score changes and when it must arrive." },
+        { name: "Baseline", detail: "Compare against the current rule on the same holdout." },
+        { name: "Gates", detail: "Check model improvement, subgroup quality, and service latency independently." },
+        { name: "Owner", detail: "Assign approval, monitoring, and a safe fallback before launch." }
+      ]
+    }),
+    'google-81-low-code': makePipeline({
+      title: "Choose Low-Code Models and AI APIs",
+      hint: 'inspect the evidence at each stage',
+      caption: "Start with the smallest managed solution that meets the task.",
+      controlLabel: 'Review stage',
+      formula: 'Task → Data → Fit → Measure',
+      steps: [
+        { name: "Task", detail: "Separate prediction, extraction, and generation." },
+        { name: "Data", detail: "Locate labeled data and determine where it can be processed." },
+        { name: "Fit", detail: "Match the narrowest managed product to the requirements." },
+        { name: "Measure", detail: "Evaluate output quality, latency, and cost with representative samples." }
+      ]
+    }),
+    'google-82-data-lineage': makePipeline({
+      title: "Prepare ML Data and Track Experiments",
+      hint: 'inspect the evidence at each stage',
+      caption: "Make training snapshots and model comparisons reproducible.",
+      controlLabel: 'Review stage',
+      formula: 'Ingest → Join → Compare → Record',
+      steps: [
+        { name: "Ingest", detail: "Register inputs, permissions, and valid event times." },
+        { name: "Join", detail: "Only join values that were available at each prediction time." },
+        { name: "Compare", detail: "Compare candidates on an identical split and metric." },
+        { name: "Record", detail: "Record dataset, code, parameters, and model lineage." }
+      ]
+    }),
+    'google-83-training': makePipeline({
+      title: "Scale Training and Tune Models",
+      hint: 'inspect the evidence at each stage',
+      caption: "Choose model complexity and hardware from observed bottlenecks.",
+      controlLabel: 'Review stage',
+      formula: 'Baseline → Profile → Scale → Tune',
+      steps: [
+        { name: "Baseline", detail: "Establish quality and cost with a small repeatable run." },
+        { name: "Profile", detail: "Measure memory, accelerator utilization, and reader throughput." },
+        { name: "Scale", detail: "Change input throughput, precision, or parallelism to match the bottleneck." },
+        { name: "Tune", detail: "Tune against validation metrics and reserve the final test set." }
+      ]
+    }),
+    'google-84-serving': makePipeline({
+      title: "Serve, Scale, and Roll Back Models",
+      hint: 'inspect the evidence at each stage',
+      caption: "Test inference capacity and rollout safety before moving traffic.",
+      controlLabel: 'Review stage',
+      formula: 'Package → Load test → Canary → Rollback',
+      steps: [
+        { name: "Package", detail: "Version model, dependencies, and the feature contract together." },
+        { name: "Load test", detail: "Measure sustained per-replica throughput under the latency objective." },
+        { name: "Canary", detail: "Observe the candidate on a small randomized share before expanding." },
+        { name: "Rollback", detail: "Route back to a known healthy version when guardrails are breached." }
+      ]
+    }),
+    'google-85-pipeline': makePipeline({
+      title: "Orchestrate ML Pipelines and Retraining",
+      hint: 'inspect the evidence at each stage',
+      caption: "Automate candidate generation without automating bad releases.",
+      controlLabel: 'Review stage',
+      formula: 'Validate → Train → Evaluate → Promote',
+      steps: [
+        { name: "Validate", detail: "Fail fast on invalid schemas or incomplete data." },
+        { name: "Train", detail: "Produce a versioned candidate keyed to immutable inputs." },
+        { name: "Evaluate", detail: "Compare against the baseline on the agreed holdout and slices." },
+        { name: "Promote", detail: "Promote only after approval of the evidence and rollback path." }
+      ]
+    }),
+    'google-86-monitoring': makePipeline({
+      title: "Monitor and Protect AI Solutions",
+      hint: 'inspect the evidence at each stage',
+      caption: "Diagnose production changes before retraining or rolling back.",
+      controlLabel: 'Review stage',
+      formula: 'Detect → Compare → Label → Respond',
+      steps: [
+        { name: "Detect", detail: "Check volumes, versions, latency, and error budgets." },
+        { name: "Compare", detail: "Compare same-window training and serving transforms before diagnosing drift." },
+        { name: "Label", detail: "Use recent labels and slice metrics to evaluate outcome changes." },
+        { name: "Respond", detail: "Isolate unsafe behavior, roll back bad versions, and validate before retraining." }
+      ]
+    }),
+    'google-87-release': makePipeline({
+      title: "Capstone: Release a Monitored ML Model",
+      hint: 'inspect the evidence at each stage',
+      caption: "Build the evidence packet that makes a promotion reversible.",
+      controlLabel: 'Review stage',
+      formula: 'Record → Validate → Canary → Decide',
+      steps: [
+        { name: "Record", detail: "Record a baseline, candidate, data version, and owner." },
+        { name: "Validate", detail: "Review both quality and access evidence before serving." },
+        { name: "Canary", detail: "Test realistic traffic and rehearse rollback to a known good version." },
+        { name: "Decide", detail: "Promote, hold, or roll back on recorded signals." }
+      ]
+    })
+  });
 })();

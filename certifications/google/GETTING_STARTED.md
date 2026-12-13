@@ -7,6 +7,7 @@ AEFS provides independent study paths for Google Cloud credentials:
 | Choose generative AI products, govern risk, and lead adoption | **Live:** [Generative AI Leader (`gai-l`)](tracks/gai-l.json) — 11 lessons, diagnostic, 50-question mock, and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
 | Set up, deploy, operate, and secure cloud workloads | **Live:** [Associate Cloud Engineer (`ace`)](tracks/ace.json) — seven lessons, diagnostic, 50-question mock, and a Cloud Run MCP capstone | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
 | Design and operate cloud solutions against business, security, and reliability requirements | **Live:** [Professional Cloud Architect (`pca`)](tracks/pca.json) — 7 lessons, diagnostic, 56-question standard-exam mock, [practice casebook](PCA_CASEBOOK.md), and architecture packet | [Professional Cloud Architect](https://cloud.google.com/learn/certification/cloud-architect) |
+| Train, serve, and operate predictive and generative models | **Live:** [Professional Machine Learning Engineer (`pmle`)](tracks/pmle.json) — eight offline lessons, diagnostic, 55-question mock, and a monitored release capstone | [Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) |
 | Design, build, evaluate, and deploy agents on Google Cloud | **In development** (shared foundation lessons `00`–`05` are live) | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
 Use [the Google certification tutor](../../skills/google-certification/SKILL.md)
@@ -27,6 +28,12 @@ the [web track](https://aiengineeringfromscratch.com/certification?id=google-ace
 to take it interactively. Pick a 14-day or 28-day plan from the track manifest.
 Work through lessons 40–46, then take the 120-minute [full mock](assessments/ace/mock-01.json).
 The labs run offline by default; the capstone's cloud runbook is optional.
+
+For PMLE, take the [diagnostic](assessments/pmle/diagnostic.json) from the
+[web track](https://aiengineeringfromscratch.com/certification?id=google-pmle),
+follow the 14-day or 28-day plan through lessons 80–87, then take the 120-minute
+[full mock](assessments/pmle/mock-01.json). The capstone rehearses promotion,
+rollback, and incident escalation without deploying resources.
 
 AEFS is not affiliated with Google. Check Google's official pages for current
 exam details.

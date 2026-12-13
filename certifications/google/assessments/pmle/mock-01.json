@@ -1,0 +1,1113 @@
+{
+  "id": "google-pmle-mock-01",
+  "version": 1,
+  "track": "google-pmle",
+  "kind": "mock",
+  "title": "Professional Machine Learning Engineer Full Mock",
+  "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pmle-mock-1-01",
+      "domain": "low-code-ai",
+      "objective": "Develop ML models using BigQuery ML or Agent Platform AutoML",
+      "type": "single",
+      "prompt": "A grocer has perishable inventory demand by day. The only difference between two prototype reports is the split. Which split best reflects the next-month forecast?",
+      "options": [
+        "Hold out the last complete month",
+        "Hold out every tenth row at random",
+        "Hold out the newest rows only from training features",
+        "Use all months for both fit and score"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A chronological holdout preserves the information available when the prediction would actually be made. Random splits or reused test rows can leak future patterns.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-01",
+      "domain": "data-and-model-collaboration",
+      "objective": "Explore, preprocess, and govern data and features for ML",
+      "type": "single",
+      "prompt": "A streaming feature counts events in an event-time window and must handle late arrivals at scale. Which engine matches the requirement?",
+      "options": [
+        "A scheduled copy that overwrites all timestamps",
+        "A Beam pipeline running on Dataflow",
+        "An interactive per-row call to Model Garden",
+        "A single in-memory Python notebook"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Beam on Dataflow supports event-time streaming processing. Define watermarks, trigger behavior, and allowed lateness explicitly so that feature freshness and updates have predictable meaning.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-01",
+      "domain": "training-at-scale",
+      "objective": "Choose model and service architecture for cost, latency, scale, and interpretability",
+      "type": "single",
+      "prompt": "A regulated lender needs a reviewable first model for a numeric risk score and has a compact tabular dataset. Which baseline is defensible?",
+      "options": [
+        "A large model with no explanation record",
+        "A generative service trained on pasted histories",
+        "An interpretable model with slice validation",
+        "A random sampler with a dashboard ranking"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Start with an interpretable predictor that matches the inputs and review requirements. Compare quality and fairness evidence before accepting additional operational or explanation complexity.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-01",
+      "domain": "serving-and-scaling",
+      "objective": "Package, serve, version, and roll out models for batch and online inference",
+      "type": "single",
+      "prompt": "A candidate model needs custom tokenization and dependencies not present in the available serving image. How should it be packaged?",
+      "options": [
+        "Build a pinned custom prediction container",
+        "Choose any stock image with model weights",
+        "Store the tokenizer name only in release notes",
+        "Perform secret manual transforms after deployment"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Package the actual dependencies and preprocessing contract with the artifact so it can be reproduced and tested. A framework name alone cannot pin the serving behavior.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-01",
+      "domain": "ml-orchestration",
+      "objective": "Build end-to-end pipelines for validation, training, and preprocessing parity",
+      "type": "single",
+      "prompt": "The warehouse changes kilometers to meters without renaming the field. The trainer sees plausible integers. What catches the break earliest?",
+      "options": [
+        "Rely on the unchanged column type alone",
+        "Increase training epochs and plot loss later",
+        "Validate units and expected ranges before training",
+        "Cache previous test scores across snapshots"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Schema checks need semantic validations such as units and range, not just types. Train-time acceptance of unexpected values can silently corrupt a downstream model.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-01",
+      "domain": "ai-monitoring",
+      "objective": "Identify safety, privacy, bias, and explainability risks",
+      "type": "single",
+      "prompt": "Overall false-positive rates are flat, but a new cohort is seldom reviewed. Which evidence makes a subgroup safety review meaningful?",
+      "options": [
+        "Attributions only for the largest cohort",
+        "Labeled slice rates and sample sizes",
+        "The median size of all model requests",
+        "One global error percentage per week"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Aggregate rates can hide subgroup harm. A slice estimate needs representative labels, sufficient samples and severity context; absence of an alert is not enough.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-02",
+      "domain": "low-code-ai",
+      "objective": "Develop ML models using BigQuery ML or Agent Platform AutoML",
+      "type": "single",
+      "prompt": "A team wants groups of similar customers but has no target column. Which supervised alternative should it avoid using as its first experiment?",
+      "options": [
+        "Clustering on standardized behavioral features",
+        "An unlabeled segmentation baseline in SQL",
+        "Binary classification with fabricated targets",
+        "Exploratory dimensionality reduction on the data"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Invented targets turn the assignment into a different problem and can disguise arbitrary groups. Clustering attempts to find structure without needing class labels.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-02",
+      "domain": "data-and-model-collaboration",
+      "objective": "Explore, preprocess, and govern data and features for ML",
+      "type": "single",
+      "prompt": "A hospital's training task needs age bands, not full dates of birth. Which feature design minimizes exposure?",
+      "options": [
+        "Paste birth dates into shared experiment logs",
+        "Copy exact birth dates into model metadata",
+        "Derive age bands in a governed boundary",
+        "Export identifiers before testing feature utility"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only expose the information the model needs and enforce permissions at the data boundary. Limited derived attributes still require appropriate governance and access controls.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-02",
+      "domain": "training-at-scale",
+      "objective": "Choose model and service architecture for cost, latency, scale, and interpretability",
+      "type": "single",
+      "prompt": "A retailer predicts a weekly value with a strong seasonal pattern. Which baseline gives a credible comparison before a deep model?",
+      "options": [
+        "A classifier on randomized future weeks",
+        "An image model trained on chart screenshots",
+        "A seasonal time-series baseline",
+        "A text generator with no time index"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A seasonal baseline covers an obvious predictive signal with low complexity. Compare both approaches over the same future-period split and relevant error measures.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-02",
+      "domain": "serving-and-scaling",
+      "objective": "Package, serve, version, and roll out models for batch and online inference",
+      "type": "single",
+      "prompt": "An organization runs GKE for a prediction service that needs custom resource scheduling and network policies. What most directly supports the constraints?",
+      "options": [
+        "Deploy a controlled serving workload on GKE",
+        "Switch to a managed API with fixed scheduling",
+        "Move the model to nightly batch prediction",
+        "Run the inference service inside a notebook"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GKE gives the team orchestration control, in exchange for operational responsibilities. Batch or notebook solutions change the service contract rather than satisfying the requirements.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-02",
+      "domain": "ml-orchestration",
+      "objective": "Build end-to-end pipelines for validation, training, and preprocessing parity",
+      "type": "single",
+      "prompt": "An org wants a managed DAG for artifact-based training, evaluation, and registration. It has no existing general-purpose scheduler dependency. What fits?",
+      "options": [
+        "A dashboard that only compares model scores",
+        "Agent Platform Pipelines for the ML DAG",
+        "An untracked loop in a shared notebook",
+        "Separate endpoint requests for each pipeline stage"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An ML-aware managed DAG provides repeatable artifact flow and task execution. Loose scripts and dashboards do not establish dependency order or reproducible run state.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-02",
+      "domain": "ai-monitoring",
+      "objective": "Identify safety, privacy, bias, and explainability risks",
+      "type": "single",
+      "prompt": "A local explanation assigns a high value to one feature for a single score. What is safe to conclude?",
+      "options": [
+        "The explanation proves there is no bias",
+        "The feature explains all model decisions equally",
+        "Altering that input will cause the real outcome",
+        "The method attributed influence in this case"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Attribution describes how a method assigns model influence under its background assumptions. It is not causal, global, or independent evidence that the overall system is fair.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-03",
+      "domain": "low-code-ai",
+      "objective": "Develop ML models using BigQuery ML or Agent Platform AutoML",
+      "type": "single",
+      "prompt": "An operations team needs a numeric estimate of remaining battery life from current readings, not a failure class. Its data and daily queries are in BigQuery. What fits?",
+      "options": [
+        "A classifier predicting only pass or fail",
+        "A language model tuned for short responses",
+        "A clustering model with unsupervised segments",
+        "A regression model trained in BigQuery ML"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The target is a continuous quantity and SQL-native regression keeps the workflow near the existing data. Classification would lose the numeric time estimate.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-03",
+      "domain": "data-and-model-collaboration",
+      "objective": "Explore, preprocess, and govern data and features for ML",
+      "type": "single",
+      "prompt": "An analyst iterates on simple joins and grouped counts over a warehouse table. Which approach avoids a needless data copy?",
+      "options": [
+        "Transform the data in BigQuery SQL",
+        "Run a bespoke streaming cluster for each join",
+        "Dump the entire table into a notebook",
+        "Preprocess data with image classification calls"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Relational operations can execute where the data already resides. A notebook export increases handling and presents more places to govern without adding a needed capability.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-03",
+      "domain": "training-at-scale",
+      "objective": "Choose model and service architecture for cost, latency, scale, and interpretability",
+      "type": "single",
+      "prompt": "A ranking model improves offline quality but takes five times as long and misses the request deadline. How should the decision be revised?",
+      "options": [
+        "Compare faster candidates under the same SLO",
+        "Remove the deadline from evaluation reports",
+        "Pick the model with highest offline score",
+        "Switch to a larger model to improve recall"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A model that cannot deliver on time may be unusable even at superior quality. Evaluate actual operating constraints and compare on one representative benchmark.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-03",
+      "domain": "serving-and-scaling",
+      "objective": "Package, serve, version, and roll out models for batch and online inference",
+      "type": "single",
+      "prompt": "A team must know which container and model produced historical response errors. What should it add?",
+      "options": [
+        "Log complete sensitive request payloads",
+        "Record a mutable training job display name",
+        "Log model and container revisions per request",
+        "Reuse the latest alias in all historical logs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Immutable release identifiers make regressions traceable without collecting confidential payloads. A latest alias or display name can point to different artifacts later.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-03",
+      "domain": "ml-orchestration",
+      "objective": "Build end-to-end pipelines for validation, training, and preprocessing parity",
+      "type": "single",
+      "prompt": "A data team already uses managed Airflow for warehouse loads and wants to trigger training after several downstream batch tasks. What is reasonable?",
+      "options": [
+        "Coordinate the dependencies in an Airflow DAG",
+        "Start training from a shared engineer notebook",
+        "Replace warehouse loads with prediction calls",
+        "Run every DAG component in one serving container"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Existing general-purpose orchestration fits upstream scheduling and cross-system dependencies. Dedicated execution services can still run the individual ML training or evaluation jobs.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-03",
+      "domain": "ai-monitoring",
+      "objective": "Identify safety, privacy, bias, and explainability risks",
+      "type": "single",
+      "prompt": "A team wants a Google Cloud control to screen generative prompts and responses for configured safety and data risks. What should it evaluate alongside permissions?",
+      "options": [
+        "A dashboard of accelerator utilization",
+        "Model Armor with task-specific safety tests",
+        "A larger maximum context length only",
+        "A nightly table export without filters"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Model Armor can provide screening within a layered defense. Verify detection and false positives on representative samples; screening does not replace data authorization or minimization.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-04",
+      "domain": "low-code-ai",
+      "objective": "Develop ML models using BigQuery ML or Agent Platform AutoML",
+      "type": "single",
+      "prompt": "A managed tabular classification objective is supported for a labeled export. The team has no framework code, does not need SQL-native serving, and wants managed model search. What is most direct?",
+      "options": [
+        "Agent Platform AutoML for tabular data",
+        "A Document AI extractor over CSV renders",
+        "A foundation model prompt with few examples",
+        "A hand-authored distributed GKE training job"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The labeled tabular objective matches managed AutoML. A custom training stack adds operational work and document extraction is not the intended prediction task.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-04",
+      "domain": "data-and-model-collaboration",
+      "objective": "Prototype models using governed notebooks",
+      "type": "single",
+      "prompt": "A notebook run depends on a hidden cell that updates the working dataframe. How do you preserve a repeatable prototype?",
+      "options": [
+        "Save only the notebook's final screenshot",
+        "Move the transform into versioned code",
+        "Ask collaborators to rerun cells in any order",
+        "Record the package name but not the version"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Explicit execution order, pinned inputs, and versioned code make the run repeatable. A screenshot or an implicit notebook state cannot reconstruct a model reliably.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-04",
+      "domain": "training-at-scale",
+      "objective": "Train, troubleshoot, and tune models and foundation models",
+      "type": "single",
+      "prompt": "A research model needs a custom loss and private package not supported by a prebuilt image. Which training approach fits?",
+      "options": [
+        "Train a BigQuery ML classifier with default settings",
+        "Use AutoML and change only the project name",
+        "Call an inference endpoint instead of running a job",
+        "Use Agent Platform custom training and a pinned container"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A custom training container can supply the dependencies and code required for the loss. Record versions and verify a small successful run before scaling.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-04",
+      "domain": "serving-and-scaling",
+      "objective": "Package, serve, version, and roll out models for batch and online inference",
+      "type": "single",
+      "prompt": "A team wants to detect a new version's latency regression before exposing most callers. Which method is most direct?",
+      "options": [
+        "Random offline splitting of historical labels",
+        "Retune the champion during the deployment",
+        "Full traffic migration on the first hour",
+        "Canary with a small traffic share and stop rules"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A limited canary measures live health at bounded exposure. Set enough observation time and samples, and revert instead of expanding if an operational guardrail fails.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout",
+        "certifications/google/lessons/87-ml-release-capstone"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-04",
+      "domain": "ml-orchestration",
+      "objective": "Build end-to-end pipelines for validation, training, and preprocessing parity",
+      "type": "single",
+      "prompt": "A feature transform scales values using a learned mean and variance. Which approach keeps the evaluation unbiased and serving consistent?",
+      "options": [
+        "Fit on training data and reuse the artifact",
+        "Learn the scaler on test rows before splitting",
+        "Compute parameters from each validation batch",
+        "Refit the scaler separately for each Online request"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fitting on training data avoids leaking holdout statistics. Reusing the fitted artifact keeps numerical transformations consistent across evaluation and production input paths.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-04",
+      "domain": "ai-monitoring",
+      "objective": "Monitor, test, and troubleshoot predictive and generative AI systems",
+      "type": "single",
+      "prompt": "Warehouse logs show new inputs became more common after a regional launch, while label quality is still unknown. What is established?",
+      "options": [
+        "Guaranteed business impact regression",
+        "Input distribution drift",
+        "Evidence that no drift occurred",
+        "Change in the target relationship"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An observed change in input frequencies demonstrates distribution change. Testing concept drift or quality regression requires labels or another suitable estimate of outcomes.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-05",
+      "domain": "low-code-ai",
+      "objective": "Build AI solutions with Google Cloud AI APIs and foundation models",
+      "type": "single",
+      "prompt": "A Gemini application cites prices that changed yesterday. Its formatting and instruction following are already good. How should the team test the fix?",
+      "options": [
+        "Fine-tune on last month's complete price list",
+        "Use a larger model with unchanged context",
+        "Ground answers in current authorized price data",
+        "Lower temperature without changing inputs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Missing current facts are a context problem. Retrieve evidence at request time and evaluate citations; model tuning is not a reliable mechanism for data freshness.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-05",
+      "domain": "data-and-model-collaboration",
+      "objective": "Prototype models using governed notebooks",
+      "type": "single",
+      "prompt": "Two analysts need hosted notebooks with controlled permissions for prototyping. Their environment must not embed a static application key. Which setup fits?",
+      "options": [
+        "Run unpinned copies against production data",
+        "Use managed notebooks with scoped identity",
+        "Use personal notebooks with a shared key",
+        "Publish an unauthenticated shared notebook"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Workbench or Colab Enterprise can support governed interactive work. A scoped runtime identity and controlled datasets are preferable to granting trust based on a notebook URL.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-05",
+      "domain": "training-at-scale",
+      "objective": "Train, troubleshoot, and tune models and foundation models",
+      "type": "single",
+      "prompt": "A training job exits before the first batch with a permission error opening its versioned bucket. What should be checked first?",
+      "options": [
+        "Change the loss and validation schedule",
+        "Increase accelerator memory on every worker",
+        "Verify the job identity's scoped read access",
+        "Retry under a shared long-lived user key"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The first failure occurs on data access and should be diagnosed at that boundary. Hardware and optimization settings cannot grant storage permissions to the job.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-05",
+      "domain": "serving-and-scaling",
+      "objective": "Package, serve, version, and roll out models for batch and online inference",
+      "type": "single",
+      "prompt": "Product needs to know if a recommendation change improves conversions, not only whether serving remains healthy. What protocol fits?",
+      "options": [
+        "A deployment canary checking only error rate",
+        "A replay that replaces all holdout labels",
+        "A weekly report of overall endpoint volume",
+        "A randomized A/B test with an outcome metric"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Randomized treatment assignment and a predefined outcome support a business-impact comparison. Operational health alone cannot estimate a lift attributable to the model change.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-05",
+      "domain": "ml-orchestration",
+      "objective": "Build end-to-end pipelines for validation, training, and preprocessing parity",
+      "type": "single",
+      "prompt": "A cache returns old training results after hyperparameters change. Which key is missing a required dimension?",
+      "options": [
+        "Logged release time plus every immutable input",
+        "Full snapshot, parameters, and code key",
+        "Complete version key with explicit transform digest",
+        "Snapshot and code key missing parameters"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A deterministic step can reuse outputs only when all relevant inputs are the same. Hyperparameters change training behavior and belong in its content identity.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-05",
+      "domain": "ai-monitoring",
+      "objective": "Monitor, test, and troubleshoot predictive and generative AI systems",
+      "type": "single",
+      "prompt": "Input distribution appears stable but delayed labels now show lower accuracy using unchanged preprocessing. What hypothesis merits investigation?",
+      "options": [
+        "The input-to-target relationship changed",
+        "The model's baseline was never measured",
+        "The input distribution necessarily shifted",
+        "The cached artifact turned into a dataset"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A degradation with stable measured inputs can indicate concept drift. Confirm evaluation integrity, label arrival, and behavioral change before selecting a retraining or rollback policy.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-06",
+      "domain": "low-code-ai",
+      "objective": "Build AI solutions with Google Cloud AI APIs and foundation models",
+      "type": "single",
+      "prompt": "A team must pick a video generation model for product explainers. Before adoption, which comparison is most useful?",
+      "options": [
+        "Select the cheapest text-only endpoint",
+        "Select a translation API with language coverage",
+        "Compare Imagen outputs only on still frames",
+        "Evaluate Veo candidates on video requirements"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Veo targets video generation. A representative evaluation should measure temporal consistency, task quality, safety, latency, and price rather than substituting a still-image benchmark.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-06",
+      "domain": "data-and-model-collaboration",
+      "objective": "Track, compare, and evaluate ML experiments and artifacts",
+      "type": "single",
+      "prompt": "An LLM judge labels an answer correct even though its citation does not support the claim. What should the team do before comparing variants?",
+      "options": [
+        "Increase the number of model variants",
+        "Accept the judgment if the prose is fluent",
+        "Calibrate the rubric against human labels",
+        "Rank variants using the judge's latency"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Treat the judge as another fallible model. Human-reviewed examples reveal systematic misses and provide a benchmark for whether the rubric measures evidence use.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-06",
+      "domain": "training-at-scale",
+      "objective": "Train, troubleshoot, and tune models and foundation models",
+      "type": "single",
+      "prompt": "A vision dataset is stored as many large objects. How should a team reproduce exactly which images were used in training?",
+      "options": [
+        "Overwrite the input manifest after each run",
+        "Pin an object-version manifest and split",
+        "Store only the current bucket name",
+        "Use a fresh random object sample per retry"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Object references and split versions make a run repeatable even as the bucket changes. A bucket alone does not identify the bytes or their assignments.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-06",
+      "domain": "serving-and-scaling",
+      "objective": "Scale online inference with suitable endpoints, features, hardware, and capacity",
+      "type": "single",
+      "prompt": "At the target tail latency, a worker handles 80 requests per second after reserve. Peak demand is 241 requests per second. What floor meets the forecast?",
+      "options": [
+        "Two workers",
+        "Three workers",
+        "One worker",
+        "Four workers"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Three workers provide only 240 requests per second at the measured reserve. Round capacity up and verify the estimate under realistic arrival patterns and failures.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-06",
+      "domain": "ml-orchestration",
+      "objective": "Build end-to-end pipelines for validation, training, and preprocessing parity",
+      "type": "single",
+      "prompt": "A team runs many independent distributed preprocessing tasks in Python inside a managed pipeline. Which distinction supports using Ray?",
+      "options": [
+        "Use Ray for computation inside orchestrated steps",
+        "Use the deployment API as a preprocessing schema",
+        "Use the model endpoint to schedule Python workers",
+        "Use Ray as an immutable dataset catalog only"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Distributed execution and lifecycle orchestration solve different problems. Keep artifact dependencies and release gates explicit while using a suitable parallel runtime for the step.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-06",
+      "domain": "ai-monitoring",
+      "objective": "Monitor, test, and troubleshoot predictive and generative AI systems",
+      "type": "single",
+      "prompt": "A dashboard reports an attribution shift after a release; quality is unchanged. What is the next useful comparison?",
+      "options": [
+        "Treat the shift as proof of harmful outcomes",
+        "Remove the feature across production at once",
+        "Compare endpoint CPU instead of model versions",
+        "Compare attributions on a fixed replay set"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A fixed replay set helps separate effects of a new version from changed population or explanation configuration. Attribution drift alone is not a quality verdict.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-07",
+      "domain": "low-code-ai",
+      "objective": "Build AI solutions with Google Cloud AI APIs and foundation models",
+      "type": "single",
+      "prompt": "A support assistant answers correctly using two Gemini models, but the smaller one sometimes triggers another request. Which cost measure decides the business trade-off?",
+      "options": [
+        "Candidate response size in characters",
+        "Maximum context length per model",
+        "Listed price per input token only",
+        "Total spend divided by accepted answers"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Measure successful outcomes and include retries and fallback traffic. A cheaper request can be more expensive per useful answer if it needs repetitions.",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-07",
+      "domain": "data-and-model-collaboration",
+      "objective": "Track, compare, and evaluate ML experiments and artifacts",
+      "type": "single",
+      "prompt": "A later run score improves, but its author cannot identify the test snapshot. Which evidence makes the improvement reproducible?",
+      "options": [
+        "Save the runtime name without input versions",
+        "Record lineage and compare identical splits",
+        "Record only the final accuracy number",
+        "Repeat the winner on its training data"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An apparent gain can come from easier data rather than better modeling. Track the snapshot, split, code and artifact and compare the same evaluation set.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-07",
+      "domain": "training-at-scale",
+      "objective": "Train, troubleshoot, and tune models and foundation models",
+      "type": "single",
+      "prompt": "A tuning sweep needs to select settings without overfitting the final score report. Which design is sound?",
+      "options": [
+        "Tune on validation and reserve a test set",
+        "Use training loss as the final release SLO",
+        "Rank trials using the final test set",
+        "Fit preprocessing on validation and test rows"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Validation is part of model selection and is not independent evidence after many comparisons. A held-out test remains untouched until the final comparison.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-07",
+      "domain": "serving-and-scaling",
+      "objective": "Scale online inference with suitable endpoints, features, hardware, and capacity",
+      "type": "single",
+      "prompt": "A prediction service slows under bursts because a shared database throttles feature fetches. Which change targets the bottleneck?",
+      "options": [
+        "Change the best model's registry alias",
+        "Measure and relieve feature lookup throttling",
+        "Double replica count without further testing",
+        "Raise model precision to use more memory"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "More inference replicas do not increase the shared upstream quota and can add concurrent pressure. Test lookup efficiency, cached freshness and capacity under burst conditions.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-07",
+      "domain": "ml-orchestration",
+      "objective": "Set retraining policy and automate integration, delivery, and training",
+      "type": "single",
+      "prompt": "A CI job passes all component tests and builds a training image. What additional evidence should precede production promotion?",
+      "options": [
+        "Rerun the same unit tests against more locales",
+        "Use image success as proof of quality",
+        "Assume the new model is safe after registration",
+        "Assess a versioned candidate against model gates"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "CI proves properties of code and packaging, not candidate behavior. Release needs a validated dataset, relevant model metrics, and successful deployment checks.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-07",
+      "domain": "ai-monitoring",
+      "objective": "Monitor, test, and troubleshoot predictive and generative AI systems",
+      "type": "multiple",
+      "prompt": "A new summarizer produces fluent but unsupported claims. Which two checks directly test grounding before promotion? Select two.",
+      "options": [
+        "Verify claims against source passages",
+        "Compare only average output length",
+        "Review a sample with human annotators",
+        "Measure endpoint memory at peak"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "A claim-to-source comparison targets the factual failure, and human review checks whether the rubric and evidence matching work. Resource use and length are not grounding signals.",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-08",
+      "domain": "data-and-model-collaboration",
+      "objective": "Track, compare, and evaluate ML experiments and artifacts",
+      "type": "single",
+      "prompt": "An auditor asks which run produced a deployed model and which transform artifact it used. What should the lineage graph connect?",
+      "options": [
+        "Dataset, execution, transform, and model versions",
+        "Developer names, notebook titles, and timestamps",
+        "Test accuracy, team names, and dashboard tags",
+        "Billing accounts, regions, and display names"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A lineage record connects artifacts to the executions that consumed or produced them. Names and dates alone cannot generally resolve the exact inputs and dependencies.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-08",
+      "domain": "training-at-scale",
+      "objective": "Choose training hardware and distributed training strategies",
+      "type": "single",
+      "prompt": "A network no longer fits on one accelerator even with one sample per batch. What does not solve the memory bottleneck?",
+      "options": [
+        "Recomputing activations to reduce peak memory",
+        "Adding data-parallel replicas of the full model",
+        "Sharding parameters across compatible devices",
+        "Testing lower precision with convergence checks"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Data parallelism retains a full replica per device, so the per-device memory problem remains. Sharding or targeted memory reductions address the constraint directly.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-08",
+      "domain": "serving-and-scaling",
+      "objective": "Scale online inference with suitable endpoints, features, hardware, and capacity",
+      "type": "single",
+      "prompt": "An online feature is six hours older than the training contract permits. What should the service do?",
+      "options": [
+        "Silently substitute the last available value",
+        "Retrain immediately on stale feature values",
+        "Increase prediction concurrency only",
+        "Enforce its tested stale-feature fallback"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The service must apply a predefined and evaluated response to stale inputs. Silently treating them as current changes model behavior outside the tested contract.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-08",
+      "domain": "ml-orchestration",
+      "objective": "Set retraining policy and automate integration, delivery, and training",
+      "type": "single",
+      "prompt": "A backfill produces a new model from an older snapshot. It arrives after a newer snapshot's candidate. How should deployment avoid reverting silently?",
+      "options": [
+        "Rename the most recent job's model to champion",
+        "Delete the champion whenever a backfill completes",
+        "Let registration time decide all releases",
+        "Gate promotion on approved versions and freshness"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Completion time does not imply data recency or model suitability. An explicit promotion policy preserves approval, snapshot identity, and rollback history across backfills.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-09",
+      "domain": "data-and-model-collaboration",
+      "objective": "Track, compare, and evaluate ML experiments and artifacts",
+      "type": "single",
+      "prompt": "A team reports 99 percent accuracy on a rare issue that affects one in a thousand rows. What should a comparison against the baseline add?",
+      "options": [
+        "Average feature age and example row length",
+        "Precision and recall at actionable thresholds",
+        "Training duration and data volume only",
+        "One aggregate accuracy from each notebook"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Accuracy can remain high while missing almost every positive. Use threshold metrics and inspect the costs and capacity for interventions on the intended population.",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-09",
+      "domain": "training-at-scale",
+      "objective": "Choose training hardware and distributed training strategies",
+      "type": "single",
+      "prompt": "A small tabular pipeline fits in memory and is mostly serial preprocessing. Which evidence supports keeping CPU training?",
+      "options": [
+        "A TPU supports a different example in a blog",
+        "A second accelerator was unused on another task",
+        "A profiled CPU run meets the deadline and budget",
+        "A GPU has a larger advertised memory figure"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Choose hardware based on measured performance and compatibility for this workload. More expensive compute does not help if the critical work is not accelerated.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-09",
+      "domain": "serving-and-scaling",
+      "objective": "Scale online inference with suitable endpoints, features, hardware, and capacity",
+      "type": "single",
+      "prompt": "A team needs online scoring for sporadic but deadline-sensitive requests. Which experiment informs minimum capacity?",
+      "options": [
+        "Measure cold and warm latency under burst arrivals",
+        "Benchmark only one long-running warm replica",
+        "Skip profiling if CPU utilization appears low",
+        "Use average daily request rate as the sole input"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sporadic traffic can suffer cold starts and burst queuing even with low average utilization. Realistic arrival profiles support minimum replica and autoscaling choices.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-09",
+      "domain": "ml-orchestration",
+      "objective": "Set retraining policy and automate integration, delivery, and training",
+      "type": "single",
+      "prompt": "An offline candidate improves average utility but fails a required slice floor. What is the next pipeline action?",
+      "options": [
+        "Fail all data ingestion permanently",
+        "Change the floor after seeing the result",
+        "Register evidence and block promotion",
+        "Promote with the failing slice hidden"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Required slice checks are explicit release gates. Preserve candidate and evaluation evidence for diagnosis rather than lowering a criterion after looking at one result.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-10",
+      "domain": "training-at-scale",
+      "objective": "Choose training hardware and distributed training strategies",
+      "type": "single",
+      "prompt": "A team moves a GPU training job to TPU. What must be tested before comparing prices?",
+      "options": [
+        "Compare advertised device clocks without workload data",
+        "Assume GPU kernels are portable unchanged",
+        "Verify runtime, operations, and input compatibility",
+        "Measure the invoice before running the code"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Runtime and operation support differ across accelerator stacks. Verify correctness, compilation and data throughput before drawing cost or scaling conclusions from the new platform.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-10",
+      "domain": "serving-and-scaling",
+      "objective": "Scale online inference with suitable endpoints, features, hardware, and capacity",
+      "type": "single",
+      "prompt": "A high-throughput service considers dynamic batching. What simultaneous effect must be tested?",
+      "options": [
+        "Notebook package version and sample count",
+        "Throughput gain and queuing delay",
+        "Registry size and number of model owners",
+        "Accuracy of the old batch-only baseline"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Batching may amortize compute but increases time that a request waits for other requests. Test end-to-end percentiles, not just model execution speed.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-10",
+      "domain": "ml-orchestration",
+      "objective": "Set retraining policy and automate integration, delivery, and training",
+      "type": "single",
+      "prompt": "A training policy checks for new examples nightly, but reliable labels arrive a week later. When should training run?",
+      "options": [
+        "Whenever the latest unlabeled rows arrive",
+        "After any increase in cloud billing",
+        "Only when endpoint replicas are doubled",
+        "After enough eligible mature labels arrive"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Triggering on raw arrivals ignores label delay and may train against incomplete outcomes. Mature and versioned labels are needed for a valid retraining evaluation.",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-11",
+      "domain": "training-at-scale",
+      "objective": "Choose training hardware and distributed training strategies",
+      "type": "single",
+      "prompt": "A distributed run doubles devices but latency per step barely improves. The profiler shows synchronization time increased. What is most useful next?",
+      "options": [
+        "Measure communication and effective batch size",
+        "Increase replicas without profiling again",
+        "Disable gradient updates on half the workers",
+        "Declare that the validation score must improve"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Synchronization can consume the gain from adding devices. Evaluate topology, batch sizing, and communication overhead together while checking convergence and cost per completed run.",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-11",
+      "domain": "serving-and-scaling",
+      "objective": "Scale online inference with suitable endpoints, features, hardware, and capacity",
+      "type": "single",
+      "prompt": "A model must run on devices with no dependable network. What serving option should be validated?",
+      "options": [
+        "A remote synchronous call to a private endpoint",
+        "An HTTP call with unlimited client retries",
+        "Local inference on supported edge hardware",
+        "A large cloud batch job per tap"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An offline requirement places inference on the device. Validate artifact size, resource limits, compatibility, update mechanisms and quality under an edge runtime before release.",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    }
+  ]
+}
