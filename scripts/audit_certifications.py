@@ -384,11 +384,11 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             continue
         options = question.get("options")
         correct = normalized_correct(question)
-        if not isinstance(options, list) or len(options) != 4 or correct is None:
+        if not isinstance(options, list) or not 4 <= len(options) <= 6 or correct is None:
             continue
         if any(index < 0 or index >= len(options) for index in correct):
             continue
-        answer_sets[len(correct)][correct] += 1
+        answer_sets[(len(options), len(correct))][correct] += 1
         valid_count += 1
         correct_set = set(correct)
         incorrect = [index for index in range(len(options)) if index not in correct_set]
@@ -409,14 +409,14 @@ def check_answer_quality(audit: Audit, path: Path, questions: list[Any]) -> None
             if lengths.count(correct_length) == 1 and correct_length == max(lengths):
                 unique_longest_correct += 1
 
-    for correct_count, observed in sorted(answer_sets.items()):
-        possible = list(combinations(range(4), correct_count))
+    for (option_count, correct_count), observed in sorted(answer_sets.items()):
+        possible = list(combinations(range(option_count), correct_count))
         frequencies = [observed.get(answer_set, 0) for answer_set in possible]
         if frequencies and max(frequencies) - min(frequencies) > 1:
             audit.add(
                 "C066",
                 path,
-                f"answer positions for {correct_count}-answer items are imbalanced: {dict(observed)}",
+                f"answer positions for {correct_count}-answer items with {option_count} options are imbalanced: {dict(observed)}",
             )
 
     fixed_guess_hits = sum(max(counter.values(), default=0) for counter in answer_sets.values())
