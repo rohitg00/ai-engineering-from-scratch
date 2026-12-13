@@ -211,7 +211,7 @@
       "id": "ace-diagnostic-011",
       "domain": "cloud-operations",
       "objective": "Investigate incidents with metrics, logging, diagnostics, and service health",
-      "type": "single",
+      "type": "multiple",
       "prompt": "An operations team wants alerts from an application counter and a durable warehouse copy of matched log entries. Which two options fit?",
       "options": [
         "A Log Router sink to BigQuery",
@@ -220,9 +220,10 @@
         "A higher Cloud Run max instance setting"
       ],
       "correct": [
+        0,
         2
       ],
-      "explanation": "The alert evaluates a time-series signal, and the sink routes matching entries to a destination for analysis. DNS and resource scaling do not perform either task.",
+      "explanation": "A Cloud Monitoring metric alert evaluates the application counter against the configured condition. A Log Router sink routes matching log entries to BigQuery for durable analysis. Neither DNS logs nor Cloud Run scaling provides those two controls.",
       "references": [
         "certifications/google/lessons/44-operating-cloud-solutions"
       ]
