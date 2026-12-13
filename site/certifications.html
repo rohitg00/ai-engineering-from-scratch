@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Certification Preparation - AI Engineering from Scratch</title>
-  <meta name="description" content="Free, independent, open-source preparation paths for AI engineering certifications.">
+  <meta name="description" content="Compare AWS, Claude, Google Cloud and MCPA certification tracks by exam code, length and question count. Practice with free hands-on labs and timed mock exams.">
   <link rel="canonical" href="https://aiengineeringfromscratch.com/certifications.html">
   <meta property="og:title" content="Certification Preparation · AI Engineering from Scratch">
   <meta property="og:description" content="Study the systems, practice the decisions, and measure your readiness with original open-source material.">
@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261208a">
-  <link rel="stylesheet" href="certifications.css?v=20260925a">
+  <link rel="stylesheet" href="certification-badges.css">
+  <link rel="stylesheet" href="certifications.css?v=20261213a">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -46,20 +47,30 @@
   <main id="main" class="cert-page">
     <section class="cert-hero cert-container" aria-labelledby="certProgramTitle">
       <div class="cert-intro">
-        <div class="cert-eyebrow" id="certProgramKicker">AI CERTIFICATION PREPARATION</div>
-        <h1 id="certProgramTitle">AI certification curriculum</h1>
-        <p class="cert-lede" id="certProgramSummary">Free, independent learning paths for the certifications shaping AI engineering.</p>
-        <div class="cert-meta-row" id="certProgramMeta"></div>
-        <div class="cert-track-hero-actions" aria-label="Certification learning options">
-          <a class="cert-action" href="#certProgramSections">Choose a certification</a>
-          <a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/README.md" target="_blank" rel="noopener" aria-label="Browse every certification curriculum on GitHub, opens in a new tab">Browse the curricula on GitHub</a>
-          <span class="cert-coming-soon" role="status">More certifications coming soon</span>
+        <div class="cert-eyebrow">Free, independent study</div>
+        <h1 id="certProgramTitle">AI certification prep</h1>
+        <p class="cert-lede">Run the labs, take a timed mock exam and revisit the lessons behind each mistake.</p>
+        <div class="cert-track-hero-actions">
+          <a class="cert-action" href="#certDirectory">Choose a track <span aria-hidden="true">↓</span></a>
+          <a class="cert-action secondary" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/README.md" target="_blank" rel="noopener">GitHub guide <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <nav id="certTrackIndex" aria-label="Open a certification path" hidden></nav>
+      <div id="certTrackIndex" role="group" aria-label="Filter tracks by program" hidden></div>
     </section>
 
-    <div class="cert-program-sections" id="certProgramSections" aria-live="polite">
+    <div id="certDirectory" tabindex="-1" class="cert-container">
+      <div id="certFilters" class="cert-filters" role="search" aria-label="Find certification tracks" hidden>
+        <label class="cert-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="certTrackSearch" type="search" placeholder="Search by exam name or code" aria-label="Search by exam name or code" autocapitalize="none" spellcheck="false" autocomplete="off">
+        </label>
+        <span id="certResultCount" role="status" aria-atomic="true"></span>
+        <button type="button" id="certReset" hidden>Clear filters</button>
+      </div>
+      <p class="cert-empty" id="certNoResults" hidden>No matching tracks. Try a shorter name or clear the filters to see every program.</p>
+    </div>
+
+    <div class="cert-program-sections" id="certProgramSections">
           <!-- GENERATED:CERTIFICATION-DISCOVERY:START -->
         <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-aws-certifications">
           <div class="cert-section-heading"><div><div class="cert-eyebrow">Amazon Web Services</div><h2 id="certProgram-aws-certifications">AWS Certification Curriculum</h2></div><p>Start with ten credential-free AWS foundations lessons, or choose a published exam route with offline labs, a diagnostic, and at least one timed mock.</p></div>
@@ -606,29 +617,29 @@
     </div>
 
     <section class="cert-container cert-section cert-method" aria-labelledby="methodTitle">
-      <div class="cert-eyebrow">HOW THIS WORKS</div>
-      <h2 id="methodTitle">Learn. Build. Decide under pressure.</h2>
+      <h2 id="methodTitle">How to study for your exam</h2>
       <div class="cert-method-grid">
-        <article><span>01</span><h3>Learn the mechanism</h3><p>Study the concepts behind the blueprint instead of memorizing product vocabulary.</p></article>
-        <article><span>02</span><h3>Build the system</h3><p>Use labs and artifacts to make architecture, tooling, evaluation, and safety decisions concrete.</p></article>
-        <article><span>03</span><h3>Practice the judgment</h3><p>Use original scenarios, timed mocks, and domain feedback to find your weak decisions.</p></article>
+        <article><span>01</span><h3>Take the diagnostic</h3><p>Start with a short practice set. Pick the topic where you missed the most questions.</p></article>
+        <article><span>02</span><h3>Work through a lab</h3><p>Open the lesson linked to a missed question. Run the example, change one input and explain what changed.</p></article>
+        <article><span>03</span><h3>Try a timed mock</h3><p>Take the full practice exam. Review the explanations, then repeat the labs that exposed gaps.</p></article>
       </div>
+      <div class="cert-meta-row" id="certProgramMeta"></div>
     </section>
 
     <aside class="cert-container cert-notice" id="certProgramNotice" aria-label="Important certification notice">
       <strong>Independent preparation</strong>
-      <p>This is an independent, open-source learning resource. It is not an official exam, is not affiliated with or endorsed by any certification provider, and cannot guarantee a passing result. Registration, eligibility, fees, and official scoring remain with each exam provider.</p>
+      <p>This independent community curriculum is not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, AWS, Google, the Agentic AI Foundation, or the Linux Foundation. Each provider sets its own exam fees, eligibility rules and passing scores. We do not issue credentials or guarantee a passing result.</p>
     </aside>
   </main>
 
   <footer class="site-footer"><div class="container footer-inner"><p>AI Engineering from Scratch · open source · free forever.</p><div class="footer-links"><a href="index.html">Home</a><a href="catalog.html">Course catalog</a><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">GitHub</a><a href="sponsors.html">Sponsor us</a></div></div></footer>
 
   <script src="data.js?v=20260821c"></script>
-  <script src="certification-data.js?v=20260925a"></script>
+  <script src="certification-catalog.js"></script>
   <script src="progress.js?v=20260822a"></script>
   <script src="certification-progress.js?v=20260808c"></script>
   <script src="header.js?v=20261207a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
-  <script src="certifications.js?v=20261213a" defer></script>
+  <script src="certifications.js?v=20261213b" defer></script>
 </body>
 </html>
