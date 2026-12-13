@@ -3310,8 +3310,8 @@
   <script src="header.js?v=20261207a" defer></script>
   <script src="code-copy.js?v=20261103a" defer></script>
   <script src="cmdpalette.js?v=20261103a" defer></script>
-  <script src="lesson-figures.js?v=3acd4ab62b2f"></script>
-  <script src="figure-manifest.js?v=aa4be0a69651"></script>
+  <script src="lesson-figures.js?v=376f1e8b3471"></script>
+  <script src="figure-manifest.js?v=f4e57715bd70"></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -4259,9 +4259,17 @@
           + lang + '/' + path + '/docs/' + lang + '.md';
 
         if (!retried || !lessonQuizPromise) {
-          lessonQuizPromise = fetchRepositoryFile(path + '/quiz.json')
-            .then(function (res) { return res.json(); })
-            .catch(function () { return null; });
+          var englishQuiz = function () {
+            return fetchRepositoryFile(path + '/quiz.json').then(function (res) { return res.json(); });
+          };
+          var quizSource = lang === 'en'
+            ? englishQuiz()
+            : fetch('https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/translations/i18n/'
+                + lang + '/' + path + '/quiz.json').then(function (res) {
+                if (!res.ok) throw new Error('fetch-failed');
+                return res.json();
+              }).catch(englishQuiz);
+          lessonQuizPromise = quizSource.catch(function () { return null; });
         }
         var quizPromiseForRequest = lessonQuizPromise;
         var embeddedMarkdown = embeddedLessonMarkdown(path, lang);
