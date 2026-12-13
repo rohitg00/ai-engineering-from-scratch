@@ -9,7 +9,7 @@
     {
       "name": "ai-engineering-from-scratch",
       "displayName": "AI Engineering from Scratch",
-      "description": "Eighteen agent skills that turn your coding agent into an AI engineering tutor: placement quiz, lesson tutor, phase quizzes, focused MCP, Agent Skills and reverse-engineering paths, certification prep and course authoring helpers.",
+      "description": "Agent skills that turn your coding agent into an AI engineering tutor: placement quiz, lesson tutor, phase quizzes, focused MCP, Agent Skills and reverse-engineering paths, certification prep and course authoring helpers.",
       "source": "./skills",
       "author": {
         "name": "rohitg00",
