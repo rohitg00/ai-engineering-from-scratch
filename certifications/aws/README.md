@@ -2,8 +2,9 @@
 
 Build AWS foundations or choose a published exam route. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
-an SDK, or paid usage. The [AI Practitioner route](#ai-practitioner) and
-the other [published routes](#published-routes) each include a diagnostic
+an SDK, or paid usage. The [AI Practitioner route](#ai-practitioner),
+[Solutions Architect Associate route](#solutions-architect-associate), and
+other [published routes](#published-routes) each include a diagnostic
 and at least one full mock. Use the
 [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html)
 for current scope.
@@ -128,6 +129,8 @@ this mock does not reproduce.
 
 The AIB-C01 route ([tracks/aib-c01.json](tracks/aib-c01.json), [interactive route](https://aiengineeringfromscratch.com/certification?id=aws-aib-c01)) starts with [lesson 80](lessons/80-aib-exam-and-decision-brief/docs/en.md) and includes a 13-question diagnostic, an original 85-question beta mock, and a strategy memo capstone. No AWS core lessons or service setup are required for this business-focused route. See the [AIB-C01 source ledger](research/aib-c01-source-verification.md) for the distinction between beta and general exam facts.
 
+### Solutions Architect Associate
+
 The [SAA-C03 route](tracks/saa-c03.json) contains seven shared foundations and
 22 architecture lessons (100–121) on model serving, RAG ingestion and retrieval,
 and accelerator cost decisions. Take the [diagnostic](assessments/saa-c03/diagnostic.json),
@@ -138,11 +141,15 @@ consult the [service glossary](saa-c03-glossary.md), deploy and remove the local
 weights. All mock items count toward the raw practice score; the official exam
 includes 15 unscored items.
 
+### Solutions Architect Professional
+
 The [SAP-C03 route](tracks/sap-c03.json) adds 18 AI workload case studies
 (150–167) to the shared core. Take the [diagnostic](assessments/sap-c03/diagnostic.json),
 build the [RAG and agent architecture packet](lessons/167-solution-architecture-packet/docs/en.md),
 and take the [full mock](assessments/sap-c03/mock-01.json). Use the
 [service glossary](research/sap-c03-service-glossary.md) alongside the route.
+
+### Data Engineer Associate
 
 The [DEA-C01 route](tracks/dea-c01.json) teaches exam objectives through AI
 data pipelines: capture corpus changes, prepare model features and evaluation
@@ -150,8 +157,12 @@ logs, reconcile accelerator-serving costs, and publish a governed RAG corpus.
 Start with [lesson 175](lessons/175-dea-exam-blueprint/docs/en.md) and finish with
 the [offline RAG capstone](lessons/199-rag-data-pipeline-capstone/docs/en.md).
 
+### CloudOps Engineer Associate
+
 For SOA-C03, [start CloudOps here](lessons/200-cloudops-operator-workflow/docs/en.md)
 and use the [blueprint](tracks/soa-c03.json) and [service glossary](tracks/soa-c03-service-glossary.md).
+
+### DevOps Engineer Professional
 
 The [DOP-C02 route](tracks/dop-c02.json) includes seven shared foundations
 and 14 lessons (220–233) that follow a RAG workload through release and operations.

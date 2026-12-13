@@ -38,13 +38,14 @@ and accelerator cost decisions. Finish with the offline MCP retrieval capstone
 and timed mock.
 
 For [DVA-C03](https://aiengineeringfromscratch.com/certification?id=aws-dva-c03),
-take the [diagnostic](assessments/dva-c03/diagnostic.json), study the shared
-core lessons in the route and lessons 130–149, then sit the 65-question
+take the [diagnostic](assessments/dva-c03/diagnostic.json), follow the
+[route manifest](tracks/dva-c03.json) through the required shared core and
+lessons 130–149, then sit the 65-question
 [full mock](assessments/dva-c03/mock-01.json) in 130 minutes.
 
 For [SAP-C03](https://aiengineeringfromscratch.com/certification?id=aws-sap-c03),
-take the diagnostic, finish the AI workload labs and RAG architecture packet,
-then sit the timed mock.
+take the diagnostic, follow the [route manifest](tracks/sap-c03.json) through
+the AI workload labs and RAG architecture packet, then sit the timed mock.
 
 For DEA-C01, take the [diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic),
 follow the [Data Engineer - Associate route](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01),
