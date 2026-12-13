@@ -17,3 +17,44 @@ recall, exam dumps, or private exam material.
 | 2026-12-13 | [AWS Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html), [AWS Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-billing.html) | Region and zone terminology; billing reports complement but do not replace resource inspection. |
 | 2026-12-13 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) | Billing and notifications can lag usage; an alert by itself is not a hard cap. |
 | 2026-12-13 | [Amazon Bedrock overview](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) | Bedrock offers managed foundation model access through multiple inference interfaces. The core does not pin a model catalog or promise region coverage. |
+
+## Machine Learning Engineer - Associate (MLA-C02)
+
+Checked 2026-12-13 through Exa. No separate guide revision number is shown;
+use the **MLA-C02** edition of the [public guide](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html)
+and [PDF](https://docs.aws.amazon.com/pdfs/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.pdf).
+The [comparison](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html)
+supplies the twelve task statements used in the track. Scope and naming follow
+the [in-scope services](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-in-scope-services.html)
+and [service mentions](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-service-mentions.html).
+
+| Official content domain | Scored weight |
+|---|---:|
+| Data Preparation for ML and AI | 28% |
+| ML Model and Foundation Model (FM) Development | 24% |
+| Deployment and Orchestration of ML and AI Workflows | 24% |
+| Operating, Monitoring, and Securing ML and AI Solutions | 24% |
+
+The English beta opened for registration September 1, 2026 and for delivery
+September 29. September 28 was the last day for MLA-C01 in English. The
+[booking overview](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/)
+shows **ME1-C02**, 85 questions, 170 minutes, US$75, Pearson VUE test center
+or online proctoring, and three-year credential validity. The AWS [September
+training update](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
+announces January 14, 2027 for GA delivery and the retirement of MLA-C01 in
+Japanese, Korean, and Simplified Chinese. The booking page still said GA was
+TBD; the [launch announcement](https://aws.amazon.com/blogs/training-and-certification/updates-to-aws-certified-machine-learning-engineer-associate-mla-c02/)
+said early 2027. Verify live scheduling and language before booking.
+
+AWS [exam policies](https://aws.amazon.com/certification/policies/before-testing/)
+list US$150 standard Associate pricing. The guide describes 50 scored and 15
+unscored questions and a 720 passing score on a 100–1,000 scale; do not use
+those figures to infer the beta's scored-item split or infer a GA duration
+from the beta. AEFS mocks explicitly match the beta length. Their
+multiple-response items use four options because the AEFS schema requires
+four; the AWS guide specifies five or more. Practice results are raw scores.
+
+Each lesson links to official product documentation for its decision. Labs
+use synthetic measurements, not claims about service quotas, availability,
+or current prices. Check the selected model, Region, deployment mode, and
+permission requirements in the linked docs before using live resources.

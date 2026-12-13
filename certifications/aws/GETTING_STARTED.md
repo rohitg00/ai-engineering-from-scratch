@@ -14,7 +14,14 @@
    `skills/aws-certification/SKILL.md` and start the AWS core. My target exam
    is [name and code].” Claude Code discovers the mirrored skill automatically.
 
-No exam-specific route or mock is published yet. For now, map your next study
-topics to the official guide and work through the shared foundations at your
-own pace. This independent curriculum is not affiliated with, endorsed by,
+For **Machine Learning Engineer - Associate (MLA-C02)**, take the
+[diagnostic](assessments/mla-c02/diagnostic.json), then follow the
+[track manifest](tracks/mla-c02.json) from the shared core through lesson 79.
+Use the [service-name glossary](mla-c02-service-glossary.md) as you study.
+After the capstone, take the two beta-length mocks on separate days and revisit
+the linked lessons for each missed objective. For any target without a
+published route, continue with the shared foundations and match your next
+study topics to the official guide.
+
+This independent curriculum is not affiliated with, endorsed by,
 sponsored by, or authorized by AWS; it does not issue AWS credentials.
