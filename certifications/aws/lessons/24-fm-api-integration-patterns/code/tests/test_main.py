@@ -70,5 +70,15 @@ class LessonTests(unittest.TestCase):
         self.plan["workloads"][0]["items"] = None
         self.assertEqual(validate(self.plan), [])
 
+    def test_missing_waiting_and_bad_timings_are_blocked(self):
+        del self.plan["workloads"][0]["waiting"]
+        self.assertIn("workload chat is missing timing fields", validate(self.plan))
+        self.plan["workloads"][0]["waiting"] = "person"
+        self.plan["workloads"][0]["expected_seconds"] = -1
+        self.assertIn("workload chat is missing timing fields", validate(self.plan))
+        self.plan["workloads"][0]["expected_seconds"] = 8
+        self.plan["client_timeout_seconds"] = float("inf")
+        self.assertEqual(len(validate(self.plan)), 1)
+
 if __name__ == "__main__":
     unittest.main()

@@ -64,5 +64,9 @@ class LessonTests(unittest.TestCase):
         self.plan["freshness_requirement_minutes"] = None
         self.assertIn("freshness requirement must be a nonnegative number of minutes", validate(self.plan))
 
+    def test_huge_integer_index_size_is_blocked(self):
+        self.plan["indexes"][0]["size_gib"] = 10 ** 400
+        self.assertTrue(validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

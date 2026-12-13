@@ -63,5 +63,11 @@ class LessonTests(unittest.TestCase):
         self.plan["alarms"][0]["metric"] = None
         self.assertIn("alarm throttles needs a metric and a numeric threshold", validate(self.plan))
 
+    def test_text_sample_value_is_blocked(self):
+        case = self.plan["samples"][0]
+        metric = next(iter(case["values"]))
+        case["values"][metric] = "0"
+        self.assertIn(f"sample {case['id']} has non-numeric values for ['{metric}']", validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

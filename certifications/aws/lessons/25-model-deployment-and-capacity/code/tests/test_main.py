@@ -70,5 +70,12 @@ class LessonTests(unittest.TestCase):
         self.plan["workloads"][0]["turnaround_hours"] = None
         self.assertEqual(validate(self.plan), [])
 
+    def test_out_of_range_hours_are_blocked(self):
+        for index, field, value in ((3, "turnaround_hours", -1), (0, "busy_hours_per_day", 25)):
+            plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+            plan["workloads"][index][field] = value
+            name = plan["workloads"][index]["id"]
+            self.assertIn(f"workload {name} needs numeric turnaround_hours and busy_hours_per_day", validate(plan))
+
 if __name__ == "__main__":
     unittest.main()

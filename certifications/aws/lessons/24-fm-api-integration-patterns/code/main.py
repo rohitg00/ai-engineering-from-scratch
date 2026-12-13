@@ -24,8 +24,10 @@ def recommend(workload):
 def complete(workload):
     needed = {"person": ("expected_seconds",), "service": ("expected_seconds", "caller_timeout_seconds")}
     waiting = workload.get("waiting")
+    if waiting not in ("person", "service", "nobody"):
+        return False
     values = [workload.get(k) for k in needed[waiting]] if waiting in needed else [workload.get("items", 0)]
-    return all(not isinstance(v, bool) and isinstance(v, (int, float)) for v in values)
+    return all(not isinstance(v, bool) and isinstance(v, (int, float)) and 0 <= v < float("inf") for v in values)
 
 
 def validate(plan):
@@ -48,7 +50,7 @@ def validate(plan):
     durations = [w.get("expected_seconds", 0) for w in plan.get("workloads", []) if w.get("pattern") != "batch"]
     durations = [d for d in durations if not isinstance(d, bool) and isinstance(d, (int, float))]
     client = plan.get("client_timeout_seconds", 0)
-    if isinstance(client, bool) or not isinstance(client, (int, float)) or client < max(durations, default=0):
+    if isinstance(client, bool) or not isinstance(client, (int, float)) or not 0 < client < float("inf") or client < max(durations, default=0):
         issues.append("client timeout is shorter than the longest expected generation")
     if not plan.get("per_tenant_quota"):
         issues.append("set per-tenant quotas at the API front door")

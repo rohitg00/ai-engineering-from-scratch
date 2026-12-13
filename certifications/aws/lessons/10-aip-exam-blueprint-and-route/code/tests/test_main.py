@@ -79,5 +79,9 @@ class LessonTests(unittest.TestCase):
         self.plan["exam"] = None
         self.assertIn("exam fact items must be 75", validate(self.plan))
 
+    def test_huge_integer_hours_are_blocked(self):
+        self.plan["total_hours"] = 10 ** 400
+        self.assertTrue(validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

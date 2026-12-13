@@ -12,7 +12,7 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "capstone-bundle.json"
 
 def num(value):
-    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
+    return not isinstance(value, bool) and ((isinstance(value, int) and abs(value) < 1e300) or (isinstance(value, float) and math.isfinite(value)))
 
 
 def validate(plan):

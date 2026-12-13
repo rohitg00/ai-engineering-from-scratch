@@ -21,11 +21,15 @@ def well_formed(alarm):
     return numeric and alarm.get("comparison") in {"above", "below"} and isinstance(metric, str) and bool(metric.strip())
 
 
+def sample_value(value):
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and abs(value) < float("inf")
+
+
 def firing(plan, sample):
     fired = []
     for alarm in filter(well_formed, plan["alarms"]):
         value = sample.get(alarm["metric"])
-        if value is None:
+        if value is None or not sample_value(value):
             continue
         if (alarm["comparison"] == "above" and value > alarm["threshold"]) or (alarm["comparison"] == "below" and value < alarm["threshold"]):
             fired.append(alarm["name"])
@@ -52,6 +56,10 @@ def validate(plan):
     if not plan.get("scheduled_eval", {}).get("cron"):
         issues.append("schedule a quality evaluation on sampled traffic")
     for case in plan.get("samples", []):
+        bad = sorted(k for k, v in case["values"].items() if v is not None and not sample_value(v))
+        if bad:
+            issues.append(f"sample {case['id']} has non-numeric values for {bad}")
+            continue
         if sorted(firing(plan, case["values"])) != sorted(case["expect"]):
             issues.append(f"sample {case['id']} fired {firing(plan, case['values'])}")
     return issues

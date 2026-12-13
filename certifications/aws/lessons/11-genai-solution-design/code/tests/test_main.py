@@ -61,5 +61,11 @@ class LessonTests(unittest.TestCase):
         self.plan["proof_of_concept"]["threshold"] = float("inf")
         self.assertIn("proof of concept needs a baseline, a threshold, and at least 30 fixed examples", validate(self.plan))
 
+    def test_null_or_infinite_eval_set_is_blocked(self):
+        message = "proof of concept needs a baseline, a threshold, and at least 30 fixed examples"
+        for size in (None, float("inf")):
+            self.plan["proof_of_concept"]["eval_set_size"] = size
+            self.assertIn(message, validate(self.plan))
+
 if __name__ == "__main__":
     unittest.main()

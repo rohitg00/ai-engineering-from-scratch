@@ -12,7 +12,7 @@ from pathlib import Path
 DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "capacity-plan.json"
 
 def number(value):
-    return not isinstance(value, bool) and (isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)))
+    return not isinstance(value, bool) and ((isinstance(value, int) and abs(value) < 1e300) or (isinstance(value, float) and math.isfinite(value)))
 
 
 def ready(workload):
@@ -20,8 +20,8 @@ def ready(workload):
         return False
     if workload.get("custom_model") and workload.get("custom_requires_provisioned"):
         return True
-    field = "busy_hours_per_day" if workload["interactive"] else "turnaround_hours"
-    return field not in workload or number(workload[field])
+    field, limit = ("busy_hours_per_day", 24) if workload["interactive"] else ("turnaround_hours", float("inf"))
+    return field not in workload or (number(workload[field]) and 0 <= workload[field] <= limit)
 
 
 def recommend(workload):
