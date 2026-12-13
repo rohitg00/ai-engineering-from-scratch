@@ -1,3 +1,8 @@
+# Offline tests for the AWS shared core scenario.
+# Lesson: certifications/aws/lessons/03-iam-and-temporary-credentials/docs/en.md
+# Reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

@@ -1,3 +1,8 @@
+# Offline tests for the AWS shared core scenario.
+# Lesson: certifications/aws/lessons/09-shared-responsibility/docs/en.md
+# Reference: https://aws.amazon.com/compliance/shared-responsibility-model/
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

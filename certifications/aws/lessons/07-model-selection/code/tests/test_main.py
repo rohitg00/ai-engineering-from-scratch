@@ -1,3 +1,8 @@
+# Offline tests for the AWS shared core scenario.
+# Lesson: certifications/aws/lessons/07-model-selection/docs/en.md
+# Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+# All fixtures are synthetic; no AWS services are called.
+
 import sys
 import unittest
 from pathlib import Path

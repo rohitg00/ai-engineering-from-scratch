@@ -54,7 +54,7 @@ Keep your experiments local. In addition to the examples, design a negative case
 
 ## Shipped Artifact
 
-Copy the [placement-review template](../outputs/placement-review.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
+Copy the [placement-review template](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/02-accounts-and-regions/outputs/placement-review.md) into `learning-artifacts/aws/` and fill it out for a second synthetic scenario, not the demo's default case. Include these fields:
 
 - Synthetic account alias and owner
 - Approved Region and, if relevant, its zones
