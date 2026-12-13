@@ -21,6 +21,8 @@ def transform(rows):
 
 def publish(tables, plan):
     accepted, rejected = transform(plan["rows"])
+    if len(accepted) != plan["expected_accepted"]:
+        return ["accepted row count did not reconcile"]
     if sum(row["amount"] for row in accepted) != plan["expected_total"]:
         return ["accepted amount did not reconcile"]
     if len(rejected) != plan["expected_rejects"]:

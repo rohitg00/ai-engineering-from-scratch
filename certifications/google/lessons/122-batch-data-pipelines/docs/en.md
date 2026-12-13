@@ -42,7 +42,7 @@ Move the stage slider one step at a time. For each stage, name one observation t
 
 ## Practice Lab
 
-Read the replay test and inspect how two runs use the same table. Before a modified run, change an accepted amount without updating the expected total. Try a duplicate ID and predict whether the partition should advance.
+Read the replay test and inspect how two runs use the same table. Change an accepted amount without updating the expected total, then try adding a valid zero-cent row without updating the expected accepted count. Try a duplicate ID and predict whether the partition should advance.
 
 For each attempt, write your prediction before running the check. Preserve the input, expected outcome, and actual output so that a reviewer can reproduce each decision. If an outcome surprises you, trace it to the contract or an explicit simplification in the model instead of silently updating the expected value.
 

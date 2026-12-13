@@ -15,6 +15,7 @@
       "amount": 50
     }
   ],
+  "expected_accepted": 2,
   "expected_total": 230,
   "expected_rejects": 1
 }

@@ -19,6 +19,19 @@ class LabTests(unittest.TestCase):
         plan['expected_total'] += 1
         self.assertIn("accepted amount did not reconcile", validate(plan))
 
+    def test_unexpected_zero_amount_row_preserves_last_good_partition(self):
+        tables = {}
+        self.assertEqual(publish(tables, self.plan), [])
+        partition = self.plan['partition']
+        previous = tables[partition]
+        changed = {
+            **self.plan,
+            'generation': self.plan['generation'] + 1,
+            'rows': [*self.plan['rows'], {'id': 'DD', 'amount': 0}],
+        }
+        self.assertEqual(publish(tables, changed), ["accepted row count did not reconcile"])
+        self.assertIs(tables[partition], previous)
+
     def test_rejects(self):
         plan = self.plan
         plan['expected_rejects'] = 0
