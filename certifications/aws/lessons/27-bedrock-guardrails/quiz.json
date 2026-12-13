@@ -1,0 +1,78 @@
+{
+  "lesson": "27-bedrock-guardrails",
+  "title": "Configure Amazon Bedrock Guardrails",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why can a guardrail stop an attack that a system prompt instruction cannot?",
+      "options": [
+        "It runs outside the model on inputs and outputs",
+        "It encrypts the prompt",
+        "It lowers the temperature",
+        "It uses a larger model to review each of the answers"
+      ],
+      "correct": 0,
+      "explanation": "Guardrails evaluate content independently, so injected text cannot override them."
+    },
+    {
+      "stage": "check",
+      "question": "Which guardrail policy targets hallucinated answers in a RAG app?",
+      "options": [
+        "Profanity filter with custom words",
+        "Contextual grounding checks",
+        "Word filters",
+        "Denied topics"
+      ],
+      "correct": 1,
+      "explanation": "Grounding checks score whether a response is supported by the source and relevant to the query."
+    },
+    {
+      "stage": "check",
+      "question": "A support summary should keep flowing but never expose customer emails. Which action fits?",
+      "options": [
+        "Raise the content filter",
+        "Add a denied topic",
+        "Mask the email",
+        "Block the request"
+      ],
+      "correct": 2,
+      "explanation": "Masking replaces the value so the conversation continues without exposing it."
+    },
+    {
+      "stage": "check",
+      "question": "How can you apply a Bedrock guardrail to output from a SageMaker AI endpoint?",
+      "options": [
+        "Use a word filter stored in S3",
+        "You cannot",
+        "Add it to the IAM policy",
+        "Call the ApplyGuardrail API"
+      ],
+      "correct": 3,
+      "explanation": "ApplyGuardrail evaluates any text without invoking a Bedrock model."
+    },
+    {
+      "stage": "post",
+      "question": "A new guardrail blocks attacks but also 20% of legitimate questions. What should you do?",
+      "options": [
+        "Tune it against labeled allowed cases",
+        "Remove output checks",
+        "Ship it",
+        "Point production at the draft version now"
+      ],
+      "correct": 0,
+      "explanation": "Measure false blocks on legitimate cases and tune policies until both targets are met."
+    },
+    {
+      "stage": "post",
+      "question": "An insurance assistant must not give investment advice. Which policy fits?",
+      "options": [
+        "A PII filter",
+        "A denied topic",
+        "A grounding check",
+        "A word filter for 'money'"
+      ],
+      "correct": 1,
+      "explanation": "Denied topics describe subjects the application must refuse, with example phrases."
+    }
+  ]
+}

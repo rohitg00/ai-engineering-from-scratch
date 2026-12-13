@@ -1,0 +1,27 @@
+{
+  "residency": "eu",
+  "inference_profile": "eu.example-text-model-v1",
+  "breaker": {
+    "failure_threshold": 3,
+    "cooldown_ticks": 2
+  },
+  "retry": {
+    "backoff": "exponential",
+    "jitter": true,
+    "max_attempts": 3
+  },
+  "fallback_chain": [
+    "eu.example-small-model-v1"
+  ],
+  "degraded_response": "The summary is delayed; we will email it when it is ready.",
+  "outcomes": [
+    "ok",
+    "throttled",
+    "throttled",
+    "throttled",
+    "throttled",
+    "throttled",
+    "ok",
+    "ok"
+  ]
+}
