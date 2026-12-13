@@ -53,9 +53,16 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
         findings.append("canary_percent must be bounded between 1 and 25")
     if not roll.get("auto_rollback"):
         findings.append("rollout.auto_rollback must be true")
-    triggers = [str(t).lower() for t in roll.get("rollback_triggers", [])]
+    raw_triggers = roll.get("rollback_triggers")
+    triggers = [str(t).lower() for t in raw_triggers] if isinstance(raw_triggers, list) else []
+    required_trigger_groups = (
+        ("error", "5xx", "failure", "fault"),
+        ("latency", "response time", "p95", "p99", "timeout"),
+        ("cost", "spend", "budget", "burn"),
+    )
     if not triggers or not all(
-        any(kind in trigger for trigger in triggers) for kind in ("error", "latency", "cost")
+        any(keyword in trigger for trigger in triggers for keyword in group)
+        for group in required_trigger_groups
     ):
         findings.append("rollout.rollback_triggers must cover error, latency, and cost breaches")
 

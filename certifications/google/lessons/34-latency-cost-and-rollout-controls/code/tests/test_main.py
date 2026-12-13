@@ -49,6 +49,23 @@ class CostRolloutPolicyTests(unittest.TestCase):
         result = main.validate_policy(broken)
         self.assertEqual(result["status"], "blocked")
 
+    def test_null_rollback_triggers_reports_finding_without_crashing(self):
+        broken = copy.deepcopy(self.policy)
+        broken["rollout"]["rollback_triggers"] = None
+        result = main.validate_policy(broken)
+        self.assertEqual(result["status"], "blocked")
+        self.assertTrue(any("rollback_triggers" in f for f in result["findings"]))
+
+    def test_equivalent_rollback_trigger_wording_passes(self):
+        reworded = copy.deepcopy(self.policy)
+        reworded["rollout"]["rollback_triggers"] = [
+            "HTTP 5xx rate above 1%",
+            "response time exceeds 2500ms",
+            "hourly spend exceeds budget",
+        ]
+        result = main.validate_policy(reworded)
+        self.assertEqual(result["status"], "approved")
+
 
 if __name__ == "__main__":
     unittest.main()

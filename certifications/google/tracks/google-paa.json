@@ -16,6 +16,7 @@
   ],
   "exam": {
     "items": 55,
+    "questionCount": "50–60",
     "timeLimitMinutes": 120,
     "feeUsd": 200,
     "validityMonths": 12,
