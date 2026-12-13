@@ -53,7 +53,7 @@ test('the workflow and agent definitions follow the pre-lesson check', () => {
   const concept = lesson.ids.indexOf('the-concept');
   assert.ok(concept >= 0);
   assert.equal(quizPlacement(lesson.ids).pre, concept);
-  assert.match(lesson.markdown, /^## The Concept\n\n### Workflows vs agents\n/m);
+  assert.match(lesson.markdown, /^## The Concept\r?\n\r?\n### Workflows vs agents\r?\n/m);
 });
 
 test('translated headings keep the English placement', () => {
