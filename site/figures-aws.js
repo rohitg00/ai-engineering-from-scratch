@@ -1,4 +1,4 @@
-/* Interactive scenario selectors for the AWS shared certification core. */
+/* Interactive scenario selectors for the AWS shared core and AIP-C01 route. */
 (function () {
   'use strict';
 
@@ -81,6 +81,156 @@
       ["EC2 / guest OS patching","Customer","The customer operates the guest OS for this workload."],
       ["Lambda / guest OS patching","Not exposed to customer","Customers still own their code and dependency choices."],
       ["Lambda / data classification","Customer","The managed service does not choose which customer data is appropriate."]
+    ]),
+    'aws-10-aip-exam-blueprint-and-route': scenarios("AIP-C01 study-hour split", "Diagnostic result", [
+      ["All domains at 70% or more", "Weighted split: 31/26/20/12/11", "No weak domain, so hours follow the blueprint weights."],
+      ["Domain 3 at 45%", "Domain 3 keeps at least 20% of hours", "A weak domain never drops below its weighted share."],
+      ["Domain 5 at 55%, others strong", "Extra hours go to Domain 5", "Low weight does not mean low priority when the score is weak."]
+    ]),
+    'aws-11-genai-solution-design': scenarios("Design decision trace", "Proposed component", [
+      ["Interface VPC endpoint for Bedrock", "Kept: traces to the no-internet constraint", "Every component needs a requirement it satisfies."],
+      ["Vector store with no retrieval need", "Removed: untraced complexity", "A component with no requirement adds cost and risk."],
+      ["Proof of concept with 3 sample prompts", "Rejected: no baseline or threshold", "Evidence needs a fixed set, a baseline, and a pass bar."]
+    ]),
+    'aws-12-dynamic-model-routing-and-switching': scenarios("Model routing table", "Request tier", [
+      ["Simple FAQ, three models qualify", "Cheapest qualified model", "Pick the lowest cost among models that pass the tier's quality bar."],
+      ["Primary model throttled", "Distinct fallback model serves", "A fallback must differ from the primary to add resilience."],
+      ["New model tops a public leaderboard", "Held until it passes your evaluation", "Public rankings do not replace your own dataset."]
+    ]),
+    'aws-13-cross-region-resilience': scenarios("Cross-Region inference and breaker", "Situation", [
+      ["EU personal data, capacity spike", "eu. inference profile", "The geographic profile keeps processing inside the EU."],
+      ["Five failures in a row", "Breaker opens, fallback serves", "Open state skips the failing path until the cool-down ends."],
+      ["Every model path down", "Honest degraded response", "Tell the user what is unavailable instead of guessing."]
+    ]),
+    'aws-14-custom-model-lifecycle': scenarios("Customization choice", "Need", [
+      ["Facts change every week", "Retrieval, not fine-tuning", "Retraining weekly is slow and costly; retrieval stays current."],
+      ["Consistent house style across answers", "Fine-tune with LoRA adapters", "Style is a behavior, which adaptation teaches well."],
+      ["Canary alarm on online quality", "Roll back to the previous version", "The registry keeps the last approved version ready."]
+    ]),
+    'aws-15-data-validation-and-multimodal-inputs': scenarios("Input validation gate", "Incoming record", [
+      ["Policy PDF with text and metadata", "Accepted to the Knowledge Base", "It passes schema, size, and content checks."],
+      ["Empty PDF from a scanner", "Quarantined with a reason", "Bad inputs produce confident bad answers if they reach retrieval."],
+      ["Call recording", "Transcribe first, then validate text", "Audio must become text before a text model can use it."]
+    ]),
+    'aws-16-vector-store-design': scenarios("Vector store fit", "Requirement", [
+      ["Lowest operational overhead for RAG", "Knowledge Base with a managed store", "Bedrock manages parsing, chunking, embedding, and sync."],
+      ["Vectors next to relational data", "Aurora PostgreSQL with pgvector", "Joins with transactional rows stay in one database."],
+      ["One document changed", "Incremental ingestion job", "Only changed sources are re-embedded."]
+    ]),
+    'aws-17-chunking-embeddings-and-hybrid-search': scenarios("Chunking and hybrid search", "Corpus or query", [
+      ["Long manuals with sections", "Hierarchical chunking", "Child chunks match precisely; parents supply context."],
+      ["Query uses exact product codes", "Hybrid keyword plus vector search", "Keyword scoring catches exact tokens that embeddings blur."],
+      ["Embedding model changed", "Re-embed the whole index", "Vectors from different models do not compare."]
+    ]),
+    'aws-18-query-handling-and-retrieval-access': scenarios("Query handling", "User query", [
+      ["Two questions in one message", "Decompose into sub-queries", "Each part retrieves its own evidence."],
+      ["Tenant ID passed as a tool argument", "Rejected: take it from identity", "A model-supplied tenant can be steered to another tenant."],
+      ["Vague follow-up question", "Rewrite with conversation context", "Expansion adds the missing terms before retrieval."]
+    ]),
+    'aws-19-prompt-management-and-governance': scenarios("Prompt release gate", "Change", [
+      ["Edit the production prompt draft", "Create a new version first", "Production points at an immutable version, not the draft."],
+      ["New version passes the regression set", "Promote with an approval record", "Evidence plus approval makes the change traceable."],
+      ["Failure found in production", "Add the input to the regression set", "Every failure becomes a future test."]
+    ]),
+    'aws-20-strands-agents-and-agent-squad': scenarios("Agent routing", "Incoming message", [
+      ["Matches one agent's keywords", "Routed to that agent", "The classifier uses input, agent descriptions, and history."],
+      ["Ties between two agents", "Routed to the default agent", "A configured default is safer than a guess."],
+      ["Single role, few tools", "Keep one Strands agent", "Add agents only when roles need their own prompt or context."]
+    ]),
+    'aws-21-safeguarded-agent-workflows': scenarios("Safeguarded agent step", "Agent action", [
+      ["Refund above the approval limit", "Pauses for human approval", "Step Functions waits on a task token before acting."],
+      ["Same tool called five times", "Stopped at the repetition limit", "Limits stop runaway loops and cost."],
+      ["Tool fails", "Structured error returned to the model", "A readable error lets the agent recover or stop cleanly."]
+    ]),
+    'aws-22-mcp-servers-on-lambda-and-ecs': scenarios("MCP server hosting", "Tool workload", [
+      ["Stateless 2-second lookup", "AWS Lambda", "Short, stateless calls fit per-request compute."],
+      ["Long-lived sessions or streaming", "Amazon ECS on Fargate", "Containers keep connections and state between calls."],
+      ["Customer ID from the model", "Rejected: derive from identity", "Arguments the model controls can be steered."]
+    ]),
+    'aws-23-agentcore-runtime-gateway-memory': scenarios("AgentCore plan check", "Configuration", [
+      ["Gateway with OAuth inbound auth", "Accepted", "Callers must authenticate before tools are reachable."],
+      ["Memory namespace without actorId", "Rejected: records could mix users", "Actor-scoped namespaces keep each user's memory separate."],
+      ["Session idle for 15 minutes", "Runtime session ends by default", "Idle timeout and 8-hour maximum lifetime bound sessions."]
+    ]),
+    'aws-24-fm-api-integration-patterns': scenarios("FM API pattern", "Workload", [
+      ["Chat user waits for an answer", "ConverseStream", "Streaming shows tokens as they arrive."],
+      ["Nightly summaries of 50,000 files", "Batch inference", "Batch suits large, non-urgent jobs at lower cost."],
+      ["ThrottlingException under load", "Retry with backoff and jitter", "Throttling is retryable; validation errors are not."]
+    ]),
+    'aws-25-model-deployment-and-capacity': scenarios("Capacity choice", "Traffic profile", [
+      ["Steady high volume, strict latency", "Provisioned Throughput", "Reserved capacity gives predictable throughput."],
+      ["Spiky interactive traffic", "On-demand with headroom", "Pay per token and keep quota headroom for peaks."],
+      ["Non-urgent background jobs", "Flex or Batch", "Lower priority tiers trade speed for price."]
+    ]),
+    'aws-26-enterprise-integration-architecture': scenarios("Integration pattern", "Requirement", [
+      ["React to new documents in S3", "Amazon EventBridge rule", "Events trigger processing without polling."],
+      ["Traffic must stay private", "Interface VPC endpoint", "PrivateLink keeps calls off the public internet."],
+      ["On-premises records needed", "Tool over Direct Connect", "Query the source in place instead of copying data."]
+    ]),
+    'aws-27-bedrock-guardrails': scenarios("Guardrail outcome", "Text checked", [
+      ["Request for investment advice", "Blocked by a denied topic", "Denied topics stop off-scope subjects."],
+      ["Answer contains an email address", "Masked by the PII filter", "Mask keeps the answer useful while hiding the value."],
+      ["Answer not supported by the source", "Blocked by contextual grounding", "Grounding checks compare the answer with the reference."]
+    ]),
+    'aws-28-prompt-injection-and-output-validation': scenarios("Injection defense", "Input source", [
+      ["User asks to ignore instructions", "Prompt attack filter blocks it", "Direct injection is caught on input."],
+      ["Retrieved page hides instructions", "Treated as delimited data", "Indirect injection arrives through content, not the user."],
+      ["Model returns HTML for a web page", "Escaped before rendering", "Output handling prevents script injection."]
+    ]),
+    'aws-29-data-security-and-privacy': scenarios("Data protection check", "Data store", [
+      ["Vector index built from confidential docs", "Inherits confidential controls", "Embeddings are derived from the text and can leak it."],
+      ["Key policy must be audited", "Customer managed KMS key", "You control the key policy and see its use in CloudTrail."],
+      ["Agent memory with PII", "PII handling plus expiry", "Memory is a data store with retention rules."]
+    ]),
+    'aws-30-ai-governance-and-responsible-ai': scenarios("Governance record", "Release", [
+      ["Model, prompt, and guardrail versions listed", "Traceable release", "Lineage links answers to the versions that produced them."],
+      ["No approval recorded", "Release blocked", "Governance needs an accountable approver."],
+      ["Users cannot see sources", "Add citations and AI disclosure", "Transparency supports trust and appeal."]
+    ]),
+    'aws-31-genai-monitoring-and-observability': scenarios("GenAI monitoring signal", "Observation", [
+      ["InvocationThrottles rising", "Capacity or quota problem", "Throttles show requests above quota."],
+      ["Input tokens per request doubled", "Retrieval or history grew", "Token growth points at the context, not the model."],
+      ["HTTP 200 but grounding falling", "Quality alarm, not error alarm", "GenAI can degrade while every call succeeds."]
+    ]),
+    'aws-32-token-and-cost-optimization': scenarios("Cost lever", "Change", [
+      ["Stable 4,200-token prefix cached", "Large input savings", "Cache reads cost far less than fresh input tokens."],
+      ["Variable text before the cache point", "Cache miss every call", "Any change to the prefix breaks the cache."],
+      ["Send 20 chunks instead of 4", "Higher cost, little gain", "Rerank and send fewer, better chunks."]
+    ]),
+    'aws-33-latency-and-throughput-optimization': scenarios("Latency path", "Change", [
+      ["Run guardrail beside query rewrite", "No added critical path", "Parallel stages overlap in time."],
+      ["Double the input tokens", "Time to first token rises", "The model must process more input before generating."],
+      ["Stream the answer", "Users see text sooner", "Streaming improves perceived latency, not total time."]
+    ]),
+    'aws-34-retrieval-and-pipeline-performance': scenarios("ANN tuning", "ef_search setting", [
+      ["64", "Fast but recall 0.91", "Below the 0.95 recall target."],
+      ["128", "Recall 0.96 at 81 ms", "Meets recall inside the 120 ms budget."],
+      ["256", "Recall 0.97 at 140 ms", "Breaks the latency budget."]
+    ]),
+    'aws-35-genai-evaluation-systems': scenarios("Evaluation gate", "Result", [
+      ["All metrics above thresholds", "Release allowed", "Every metric must pass on its own."],
+      ["Correctness up, harmfulness worse", "Release blocked", "A blended score would hide the safety drop."],
+      ["Judge from the same family as the model", "Rejected judge setup", "Separate families reduce self-preference bias."]
+    ]),
+    'aws-36-rag-and-agent-evaluation': scenarios("Layered diagnosis", "Scores", [
+      ["Recall high, faithfulness low", "Fix generation grounding", "Retrieval found the passage; the answer ignored it."],
+      ["Tool selection low", "Fix tool selection first", "Parameter accuracy matters only with the right tool."],
+      ["Right answer in 12 steps", "Step limit exceeded", "Extra steps cost tokens and time."]
+    ]),
+    'aws-37-troubleshooting-genai-applications': scenarios("Runbook lookup", "Signal", [
+      ["ThrottlingException", "Backoff and capacity", "Account quotas were exceeded."],
+      ["stopReason max_tokens", "Raise maxTokens", "The output limit cut the answer."],
+      ["Same tool called repeatedly", "Fix the tool contract", "Raising the cap stops the loop but not its cause."]
+    ]),
+    'aws-38-aip-scenario-strategy-and-review': scenarios("Scenario reading", "Phrase in the stem", [
+      ["Least operational overhead", "Prefer the managed feature", "The optimization phrase decides between valid options."],
+      ["Data must stay in the EU", "Remove global options", "Hard constraints eliminate first."],
+      ["Choose two", "Judge each option alone", "Multiple response is several true or false calls."]
+    ]),
+    'aws-39-agentcore-agent-capstone': scenarios("Capstone cross-check", "Bundle change", [
+      ["Prompt version bumped in agent only", "Blocked: governance mismatch", "Versions must agree across the bundle."],
+      ["New tool with no scenario", "Blocked: untested tool", "Every callable tool needs an evaluation scenario."],
+      ["Live run, all resources verified absent", "Teardown accepted", "Created and verified-absent lists match."]
     ])
   });
 })();

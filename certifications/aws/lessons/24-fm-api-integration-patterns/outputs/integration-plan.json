@@ -1,0 +1,42 @@
+{
+  "client_timeout_seconds": 60,
+  "per_tenant_quota": true,
+  "retry": {
+    "mode": "adaptive",
+    "max_attempts": 4,
+    "retry_on": [
+      "ThrottlingException",
+      "ServiceUnavailableException"
+    ]
+  },
+  "workloads": [
+    {
+      "id": "chat",
+      "waiting": "person",
+      "expected_seconds": 8,
+      "pattern": "streaming"
+    },
+    {
+      "id": "classify",
+      "waiting": "service",
+      "expected_seconds": 1,
+      "caller_timeout_seconds": 5,
+      "pattern": "sync"
+    },
+    {
+      "id": "summaries",
+      "waiting": "nobody",
+      "expected_seconds": 20,
+      "items": 200,
+      "pattern": "queue",
+      "dead_letter_queue": "summaries-dlq"
+    },
+    {
+      "id": "backfill",
+      "waiting": "nobody",
+      "expected_seconds": 15,
+      "items": 50000,
+      "pattern": "batch"
+    }
+  ]
+}

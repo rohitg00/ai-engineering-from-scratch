@@ -1,0 +1,82 @@
+{
+  "alarms": [
+    {
+      "name": "throttles",
+      "category": "errors",
+      "metric": "InvocationThrottles",
+      "comparison": "above",
+      "threshold": 5
+    },
+    {
+      "name": "p95-latency",
+      "category": "latency",
+      "metric": "p95_latency_ms",
+      "comparison": "above",
+      "threshold": 6000
+    },
+    {
+      "name": "token-spend",
+      "category": "tokens",
+      "metric": "daily_cost_usd",
+      "comparison": "above",
+      "threshold": 200
+    },
+    {
+      "name": "guardrail-spike",
+      "category": "safety",
+      "metric": "guardrail_interventions_per_hour",
+      "comparison": "above",
+      "threshold": 50
+    },
+    {
+      "name": "grounding-drop",
+      "category": "quality",
+      "metric": "sampled_grounding",
+      "comparison": "below",
+      "threshold": 0.8
+    }
+  ],
+  "log_fields": [
+    "request_id",
+    "session_id",
+    "model_id",
+    "prompt_version",
+    "guardrail_version",
+    "tenant"
+  ],
+  "tracing": {
+    "per_step": true,
+    "provider": "x-ray"
+  },
+  "invocation_logging": {
+    "enabled": true,
+    "kms": true,
+    "destination": "cloudwatch-logs"
+  },
+  "scheduled_eval": {
+    "cron": "cron(0 2 * * ? *)",
+    "sample_rate": 0.02
+  },
+  "samples": [
+    {
+      "id": "s1",
+      "values": {
+        "InvocationThrottles": 0,
+        "p95_latency_ms": 3200,
+        "sampled_grounding": 0.91
+      },
+      "expect": []
+    },
+    {
+      "id": "s2",
+      "values": {
+        "daily_cost_usd": 340,
+        "sampled_grounding": 0.72
+      },
+      "expect": [
+        "token-spend",
+        "grounding-drop"
+      ]
+    }
+  ]
+}

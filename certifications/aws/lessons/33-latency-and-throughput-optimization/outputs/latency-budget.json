@@ -1,0 +1,48 @@
+{
+  "percentile": "p95",
+  "streaming": true,
+  "budget_ms": {
+    "ttft": 1500,
+    "total": 6000
+  },
+  "model": {
+    "input_tokens": 3000,
+    "prefill_ms_per_1k": 150,
+    "max_output_tokens": 400,
+    "output_tokens_per_second": 100
+  },
+  "first_token_stage": "generate",
+  "stages": [
+    {
+      "name": "input-guardrail",
+      "ms": 250
+    },
+    {
+      "name": "rewrite",
+      "ms": 300
+    },
+    {
+      "name": "retrieve",
+      "ms": 350,
+      "after": [
+        "rewrite"
+      ]
+    },
+    {
+      "name": "rerank",
+      "ms": 200,
+      "after": [
+        "retrieve"
+      ]
+    },
+    {
+      "name": "generate",
+      "kind": "generate",
+      "ms": 0,
+      "after": [
+        "input-guardrail",
+        "rerank"
+      ]
+    }
+  ]
+}

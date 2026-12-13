@@ -1,0 +1,78 @@
+{
+  "lesson": "11-genai-solution-design",
+  "title": "Design a GenAI Solution from Requirements",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which kind of requirement usually decides between otherwise valid designs in a professional scenario?",
+      "options": [
+        "Operational constraints",
+        "The output format of answers",
+        "The UI framework",
+        "The preferred SDK language"
+      ],
+      "correct": 0,
+      "explanation": "Latency, cost, classification, and residency constraints eliminate designs that would otherwise work."
+    },
+    {
+      "stage": "check",
+      "question": "A design adds a vector store that no requirement needs. What is the right review finding?",
+      "options": [
+        "It is required for every Bedrock app",
+        "It is untraced complexity to remove",
+        "It improves sustainability",
+        "It satisfies residency"
+      ],
+      "correct": 1,
+      "explanation": "A decision that traces to no constraint or requirement adds cost and operations without a stated benefit."
+    },
+    {
+      "stage": "check",
+      "question": "What makes a proof of concept evidence rather than a demo?",
+      "options": [
+        "A recorded screen video",
+        "Using the largest available model",
+        "A fixed set, baseline, and threshold",
+        "A few strong sample answers from experts"
+      ],
+      "correct": 2,
+      "explanation": "A fixed evaluation set, a baseline, and a pre-stated threshold let you decide objectively."
+    },
+    {
+      "stage": "check",
+      "question": "Claim data is confidential and must not cross the public internet to reach Bedrock. Which control fits?",
+      "options": [
+        "A CloudFront distribution",
+        "An S3 static website",
+        "A public API key",
+        "An interface VPC endpoint"
+      ],
+      "correct": 3,
+      "explanation": "Interface VPC endpoints (AWS PrivateLink) keep Bedrock traffic on the AWS network from your VPC."
+    },
+    {
+      "stage": "post",
+      "question": "Which framework provides a pillar-by-pillar review for generative AI workloads?",
+      "options": [
+        "The Generative AI Lens",
+        "AWS Cloud Adoption Framework",
+        "The AWS Pricing Calculator",
+        "AWS Organizations SCPs"
+      ],
+      "correct": 0,
+      "explanation": "The Well-Architected Generative AI Lens applies the six pillars to generative workloads."
+    },
+    {
+      "stage": "post",
+      "question": "Why run the proof of concept through the Converse API?",
+      "options": [
+        "It disables throttling",
+        "Models can change without code changes",
+        "It is the only Bedrock API with streaming",
+        "It removes token costs"
+      ],
+      "correct": 1,
+      "explanation": "The Converse API gives a consistent request shape across models, so swapping candidates is a configuration change."
+    }
+  ]
+}
