@@ -5,13 +5,17 @@
 import argparse
 import json
 from pathlib import Path
+import re
+
+SHA256_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 
 
 def evaluate(plan):
     findings = []
     if not plan["stage_approved"] or not plan["prod_approved"]:
         findings.append("Record staging and production approvals")
-    if not plan["staged_digest"] or plan["staged_digest"] != plan["production_digest"]:
+    staged = plan["staged_digest"]
+    if not isinstance(staged, str) or not SHA256_DIGEST.fullmatch(staged) or staged != plan["production_digest"]:
         findings.append("Production candidate does not match staging evidence")
     if not plan["rollback_verified"] or not plan["rollback_release"]:
         findings.append("Verify a named rollback release")

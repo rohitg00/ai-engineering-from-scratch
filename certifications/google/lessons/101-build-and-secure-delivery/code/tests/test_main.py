@@ -19,6 +19,12 @@ class ReviewTests(unittest.TestCase):
         self.plan['candidate_digest'] = 'sha256:' + 'b' * 64
         self.assertIn("Promote the digest that passed tests", evaluate(self.plan))
 
+    def test_rejects_matching_mutable_tags_and_short_digests(self):
+        for reference in ("orders:latest", "sha256:abc"):
+            with self.subTest(reference=reference):
+                self.plan.update(tested_digest=reference, candidate_digest=reference, attested_digest=reference)
+                self.assertIn("Pin the candidate to an immutable SHA-256 digest", evaluate(self.plan))
+
     def test_requires_keyless_auth(self):
         self.plan['auth'] = 'service-account-key'
         self.assertIn("Replace persistent pipeline credentials", evaluate(self.plan))

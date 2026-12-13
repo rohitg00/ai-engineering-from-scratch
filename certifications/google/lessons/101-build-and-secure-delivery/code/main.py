@@ -5,10 +5,16 @@
 import argparse
 import json
 from pathlib import Path
+import re
+
+SHA256_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 
 
 def evaluate(plan):
     findings = []
+    candidate = plan["candidate_digest"]
+    if not isinstance(candidate, str) or not SHA256_DIGEST.fullmatch(candidate):
+        findings.append("Pin the candidate to an immutable SHA-256 digest")
     if not plan["tested_digest"] or plan["tested_digest"] != plan["candidate_digest"]:
         findings.append("Promote the digest that passed tests")
     if plan["attested_digest"] != plan["candidate_digest"]:

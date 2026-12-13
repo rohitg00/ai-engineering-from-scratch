@@ -27,6 +27,12 @@ class ReviewTests(unittest.TestCase):
         self.plan.update(staged_digest="", production_digest="")
         self.assertIn("Production candidate does not match staging evidence", evaluate(self.plan))
 
+    def test_rejects_matching_mutable_tags_and_short_digests(self):
+        for reference in ("orders:latest", "sha256:abc"):
+            with self.subTest(reference=reference):
+                self.plan.update(staged_digest=reference, production_digest=reference)
+                self.assertIn("Production candidate does not match staging evidence", evaluate(self.plan))
+
     def test_requires_verified_rollback(self):
         self.plan['rollback_verified'] = False
         self.assertIn("Verify a named rollback release", evaluate(self.plan))
