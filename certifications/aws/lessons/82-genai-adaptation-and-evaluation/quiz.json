@@ -1,4 +1,5 @@
 {
+  "answerOrder": "balanced-shuffle",
   "lesson": "82-genai-adaptation-and-evaluation",
   "title": "GenAI Adaptation and Evaluation",
   "questions": [
@@ -42,24 +43,24 @@
       "stage": "check",
       "question": "A sourced answer contradicts the source. Which measure detects it?",
       "options": [
+        "Claim-to-source support",
         "Index count by document",
         "Volume of retrieved passages",
-        "Median prompt length",
-        "Claim-to-source support"
+        "Median prompt length"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Citation support checks whether the cited passage entails the claim, not just whether a citation appears."
     },
     {
       "stage": "post",
       "question": "When is fine-tuning a plausible next test?",
       "options": [
-        "Repeated style errors after tested prompts",
         "A missing budget for reviewer time",
         "A need to deny access to certain records",
-        "A need to read today's live handbook"
+        "A need to read today's live handbook",
+        "Repeated style errors after tested prompts"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Tuning can adapt a stable behavior, whereas fresh facts and access checks need other controls."
     },
     {

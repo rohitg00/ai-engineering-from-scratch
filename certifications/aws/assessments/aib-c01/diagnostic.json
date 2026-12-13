@@ -1,4 +1,5 @@
 {
+  "answerOrder": "balanced-shuffle",
   "id": "aws-aib-c01-diagnostic",
   "version": 1,
   "track": "aws-aib-c01",
@@ -33,13 +34,13 @@
       "type": "single",
       "prompt": "Frontline staff will review AI drafts instead of creating each one. What should a training exercise test?",
       "options": [
-        "Whether they can spot weak evidence and escalate",
         "Whether they can generate the longest draft possible",
+        "Whether they can spot weak evidence and escalate",
         "Whether they can recite every vendor's price tier",
         "Whether they can activate the maximum number of seats"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "The new role requires independent judgment and an ability to intervene. Account activation and prompt length do not show that someone can review safely.",
       "references": [
@@ -54,12 +55,12 @@
       "prompt": "A proposal says “use generative AI this year.” What must the business owner add first?",
       "options": [
         "A model name and seat count",
-        "A measurable outcome and comparator",
         "A list of technical trends other teams use",
+        "A measurable outcome and comparator",
         "A universal template for company prompts"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A workflow outcome and a comparator give the team a basis to decide whether AI creates value and whether a simpler change works better.",
       "references": [
@@ -73,13 +74,13 @@
       "type": "single",
       "prompt": "An assistant reports a sudden jump in harmful output rate. What does a useful alert include?",
       "options": [
+        "An incident owner and containment trigger",
         "A count of enrolled employees",
         "A history of chart colors shown during pilot training",
-        "An incident owner and containment trigger",
         "A note suggesting more activity before it is reviewed"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "The alert should initiate action within a known response window. Ownership and an established containment step make it an operational control rather than just a display.",
       "references": [
@@ -94,12 +95,12 @@
       "prompt": "A finance team wants to block every purchase above a fixed cap. What should it start with?",
       "options": [
         "A model estimating average spend",
+        "A deterministic approval constraint",
         "A generative purchase recommendation",
-        "An agent permitted to set the threshold",
-        "A deterministic approval constraint"
+        "An agent permitted to set the threshold"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A known cap is enforced exactly by a rule. Prediction and generation are useful for different tasks and should not replace this policy constraint.",
       "references": [
@@ -113,13 +114,13 @@
       "type": "single",
       "prompt": "The AI trial saves USD 800 and costs USD 1,000 over one month. What is monthly ROI?",
       "options": [
-        "negative 20%",
         "positive 80%",
         "negative 25%",
+        "negative 20%",
         "positive 20%"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "The loss is USD 200 after subtracting the full cost from the benefit. Divide that loss by the USD 1,000 investment, not by the benefit, to get negative 20 percent.",
       "references": [
@@ -134,12 +135,12 @@
       "prompt": "A transformation plan has no funded support or owners. Which next step addresses readiness?",
       "options": [
         "Purchase accounts for all teams before choosing roles",
-        "Resource a bounded pilot with named owners",
         "Measure model knowledge among staff",
+        "Resource a bounded pilot with named owners",
         "Retire current workflows to force executive agreement"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Readiness becomes concrete when roles and capacity exist. A bounded pilot tests that those commitments support the intended workflow without assuming enterprise scale.",
       "references": [
@@ -155,11 +156,11 @@
       "options": [
         "Accept both labels without documenting the difference",
         "Train on the larger set and call it representative",
-        "Agree a definition and validate the source mapping",
-        "Ask end users to ignore inconsistent predictions"
+        "Ask end users to ignore inconsistent predictions",
+        "Agree a definition and validate the source mapping"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A common definition is needed to interpret the target. Verify that records map to it and that important cases are not systematically lost.",
       "references": [
@@ -173,13 +174,13 @@
       "type": "single",
       "prompt": "A recommendation might deny a person a time-sensitive service. What review design fits that risk?",
       "options": [
+        "Human review and override before the denial",
         "Automatic denial followed by a usage report",
         "A warning in the interface after denial",
-        "Escalation only if the model labels itself uncertain",
-        "Human review and override before the denial"
+        "Escalation only if the model labels itself uncertain"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Consequential decisions need meaningful intervention before harm. A post-action notice and subjective model confidence do not reliably prevent an incorrect denial.",
       "references": [
@@ -193,13 +194,13 @@
       "type": "single",
       "prompt": "A pilot's time savings look good but the manual fallback was never tested. What should happen before the next wave?",
       "options": [
-        "Test fallback under realistic load",
         "Change the dashboard to display only time savings",
         "Expand since the pilot found value",
-        "Retire the old procedure to eliminate duplication"
+        "Retire the old procedure to eliminate duplication",
+        "Test fallback under realistic load"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The rollout needs continuity even if the AI fails. Rehearse returning work to a staffed path before more teams depend on it.",
       "references": [
@@ -235,11 +236,11 @@
       "options": [
         "Fine-tuning once on old procedures",
         "Using examples from a prior year",
-        "Retrieval from current authorized procedures",
-        "Increasing response length and randomness"
+        "Increasing response length and randomness",
+        "Retrieval from current authorized procedures"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Retrieval can supply current authorized context at inference. It still needs effective-date controls, but does not rely on weights trained on past documents.",
       "references": [
@@ -253,13 +254,13 @@
       "type": "single",
       "prompt": "Which role should formally accept residual risk after controls are tested?",
       "options": [
+        "The person with assigned risk acceptance authority",
         "The provider's sales engineer by default",
         "The person who wrote the initial description",
-        "Any user who clicked the pilot enrollment form",
-        "The person with assigned risk acceptance authority"
+        "Any user who clicked the pilot enrollment form"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Approval is an accountability decision, not implicit agreement. It belongs to the authority identified by the organization's governance model for that risk level.",
       "references": [

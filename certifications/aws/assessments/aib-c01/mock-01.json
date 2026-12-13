@@ -1,4 +1,5 @@
 {
+  "answerOrder": "balanced-shuffle",
   "id": "aws-aib-c01-mock-01",
   "version": 1,
   "track": "aws-aib-c01",
@@ -34,12 +35,12 @@
       "prompt": "A membership nonprofit trains a model on historical renewals, then applies it to this month's members. What is the second step?",
       "options": [
         "Training",
-        "Inference",
         "Fine-tuning",
-        "Labeling"
+        "Labeling",
+        "Inference"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The trained model is being applied to new examples. The operation would be training only if the system updated the model from those examples.",
       "references": [
@@ -54,13 +55,13 @@
       "type": "single",
       "prompt": "A project claims 400 saved hours, but schedules cannot be changed and the team has spare capacity. Which treatment is sound?",
       "options": [
+        "Report modeled time separately from realized financial gain",
         "Record those hours as a confirmed decrease in payroll",
         "Count only license spending in the final assessment",
-        "Report modeled time separately from realized financial gain",
         "Add the same hours to revenue and cost reduction"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Labor time has not necessarily turned into cash or new output. State the redeployment assumption and verify realization before claiming a financial benefit.",
       "references": [
@@ -75,12 +76,12 @@
       "prompt": "A company has unique maintenance data but no internal implementation expertise. Which partner arrangement best protects long-term options?",
       "options": [
         "Transfer perpetual rights without reuse limits",
+        "Agree on data rights, handover, and skills transfer",
         "Defer documentation until the contract expires",
-        "Let the partner alone set operational acceptance criteria",
-        "Agree on data rights, handover, and skills transfer"
+        "Let the partner alone set operational acceptance criteria"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Protecting rights and developing internal capability maintains options. A partner should not own every decision or be the only party able to run the system.",
       "references": [
@@ -94,13 +95,13 @@
       "type": "single",
       "prompt": "A support team adds representative multilingual examples to its training data. What outcome must it verify rather than assume?",
       "options": [
-        "Performance improves on separate multilingual cases",
         "Model inference now runs without fresh inputs",
         "More examples guarantee equal performance in use",
+        "Performance improves on separate multilingual cases",
         "Data cleaning replaces privacy approval on new sources"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Better coverage may help, but a separate evaluation is needed to measure improvement and subgroup performance without reusing the training examples.",
       "references": [
@@ -114,13 +115,13 @@
       "type": "single",
       "prompt": "A privacy alert appears in production. What should the runbook specify first?",
       "options": [
-        "How to raise the model's context-length limit",
         "Who contains the issue and how to preserve evidence",
+        "How to raise the model's context-length limit",
         "Who buys new subscriptions for affected employees",
         "How to describe the problem without notifying governance"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Immediate containment and evidence preservation support a timely, accountable response. Technical tuning and future procurement are not substitutes for incident handling.",
       "references": [
@@ -136,11 +137,11 @@
       "options": [
         "Draft internal meeting notes in fewer minutes",
         "Estimate a smaller training budget for supervisors",
-        "Offer an uptime service tied to proactive maintenance",
-        "Summarize the weekly help desk transcript sooner"
+        "Summarize the weekly help desk transcript sooner",
+        "Offer an uptime service tied to proactive maintenance"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "An uptime service changes the customer offer and how value is delivered. Internal assistance can still be useful but does not itself create a new business model.",
       "references": [
@@ -154,13 +155,13 @@
       "type": "single",
       "prompt": "An approved assistant cannot support an important language, so staff upload documents to personal tools. What is the most useful initial response?",
       "options": [
+        "Offer an approved language path and clarify data policy",
         "Approve a pilot based only on more sign-ups",
         "Ban the activity without investigating unmet needs",
-        "Treat all personal assistants as approved temporarily",
-        "Offer an approved language path and clarify data policy"
+        "Treat all personal assistants as approved temporarily"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Employees have a concrete workflow gap. Addressing that gap in the approved route and stating permitted data handling reduces pressure for shadow use.",
       "references": [
@@ -174,13 +175,13 @@
       "type": "single",
       "prompt": "A pilot delivers USD 24,000 in attributable benefit on USD 20,000 in costs. What is its ROI for the period?",
       "options": [
-        "20%",
         "120%",
         "83.3%",
+        "20%",
         "16.7%"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Subtract cost from benefit to obtain USD 4,000 net, then divide by USD 20,000 total investment. The resulting value is 20 percent.",
       "references": [
@@ -195,12 +196,12 @@
       "prompt": "A translation assistant's performance declines in a small region while global results look stable. Which action fits lifecycle monitoring?",
       "options": [
         "Increase the overall response count target for every region",
-        "Investigate regional drift and adjust routing pending validation",
         "Keep rollout unchanged because the overall result passed",
+        "Investigate regional drift and adjust routing pending validation",
         "Remove regional metrics from the operational dashboard"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Monitoring disaggregated performance can reveal deterioration hidden in an average. Contain the affected path and validate any correction before expanding.",
       "references": [
@@ -214,13 +215,13 @@
       "type": "single",
       "prompt": "A pilot tracks unsafe-output rates but has no stop criteria. What completes this control?",
       "options": [
+        "Set thresholds, responsible responders, and actions",
         "Increase chart refresh frequency and detail",
         "Notify every employee on each model request",
-        "Set thresholds, responsible responders, and actions",
         "Keep all evaluation results in a separate report"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A control connects signals to decisions. Clear thresholds, responders, and actions determine whether detected problems actually cause containment or escalation.",
       "references": [
@@ -234,13 +235,13 @@
       "type": "single",
       "prompt": "A lender's training sample lost all withdrawn applications during archiving. Which concern should the sponsor investigate first?",
       "options": [
+        "Selection bias from missing applications",
         "A change in the model's context window",
         "A loss of prompt examples in model inference",
-        "Excessive autonomy in tool execution",
-        "Selection bias from missing applications"
+        "Excessive autonomy in tool execution"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Missing applications can make training and validation data unrepresentative. Nothing in the scenario establishes a problem with prompting or tool authorization.",
       "references": [
@@ -254,13 +255,13 @@
       "type": "single",
       "prompt": "A lab wants to read serial numbers from photos and copy them into an inventory field. Which trial best matches the needed capability?",
       "options": [
-        "Evaluate document or image extraction with validation",
         "Build an agent authorized to buy replacement parts",
         "Forecast each device's lifetime from order history",
+        "Evaluate document or image extraction with validation",
         "Deploy a generative email assistant without validation"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "The output is a field extracted from an image. Validate its accuracy before committing records; neither forecasting nor procurement autonomy solves extraction.",
       "references": [
@@ -275,12 +276,12 @@
       "prompt": "In a maintenance triage pilot, two languages have equal overall accuracy but different rates of missed urgent cases. What is the correct interpretation?",
       "options": [
         "Matching overall accuracy establishes operational fairness",
-        "The overall metric can mask unequal consequential errors",
         "Only the group with fewer total requests needs evaluation",
+        "The overall metric can mask unequal consequential errors",
         "The acceptable threshold should be changed to match the average"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Error type matters when stakes are uneven. Compare urgent misses by language and inspect representative cases rather than assuming a single overall metric is sufficient.",
       "references": [
@@ -296,11 +297,11 @@
       "options": [
         "Make an enterprise purchase conditional on future results",
         "Scale the proposal with larger projected savings first",
-        "Test the data assumption before funding broader use",
-        "Weight strategic impact so high it nullifies data readiness"
+        "Weight strategic impact so high it nullifies data readiness",
+        "Test the data assumption before funding broader use"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A limited investigation can improve evidence confidence without making an irreversible commitment. Large projected value does not remove uncertainty about the data needed to deliver it.",
       "references": [
@@ -316,11 +317,11 @@
       "options": [
         "The list price of the selected AI service",
         "The growth in raw drafts created for existing tickets",
-        "The number of staff who have a login",
-        "More eligible tickets closed without extra rework"
+        "More eligible tickets closed without extra rework",
+        "The number of staff who have a login"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Extra validated resolutions show the freed capacity was redeployed. Draft creation and access counts do not establish that productive work replaced time previously spent.",
       "references": [
@@ -334,13 +335,13 @@
       "type": "single",
       "prompt": "A team wants to deploy a contract assistant to a new region. What must happen before production access?",
       "options": [
-        "Have legal and privacy owners check applicable obligations",
         "Assume rules match the first region's because the tool is unchanged",
+        "Have legal and privacy owners check applicable obligations",
         "Ask the vendor to waive the company's own responsibilities",
         "Seek approval only after using existing customer records"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A new region can change data and compliance obligations even when the tool is unchanged. The company must establish how requirements apply before authorizing use.",
       "references": [
@@ -356,12 +357,12 @@
       "options": [
         "Commercially license the provider's foundation model for resale",
         "Decide which records may be uploaded",
-        "Maintain physical hardware at the provider's facilities",
-        "Assign employee access to approved records"
+        "Assign employee access to approved records",
+        "Maintain physical hardware at the provider's facilities"
       ],
       "correct": [
         1,
-        3
+        2
       ],
       "explanation": "A managed platform can handle infrastructure while the customer remains accountable for the data it submits and its users' access. Neither listed provider activity is an ordinary customer duty.",
       "references": [
@@ -396,12 +397,12 @@
       "prompt": "A team can match competitors' basic automation immediately or explore a distinctive new offer. Which finding favors the distinctive option?",
       "options": [
         "Its pilot will consume the most unused budget",
-        "Its model uses a higher input token allowance",
         "Customers will pay for results tied to unique data",
+        "Its model uses a higher input token allowance",
         "It has the most visible internal demo interface"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Willingness to pay coupled with distinctive data supports differentiated value. Interface polish, model size, and spending are not evidence of a competitive advantage.",
       "references": [
@@ -416,12 +417,12 @@
       "prompt": "A supplier changes its upstream model and a previously rare failure rises. What should an operations lead do?",
       "options": [
         "Wait for a larger sample while expanding use",
+        "Compare versions on held-out cases and gate the change",
         "Allow the supplier to replace the model without validation",
-        "Rename the affected metric and retain prior thresholds blindly",
-        "Compare versions on held-out cases and gate the change"
+        "Rename the affected metric and retain prior thresholds blindly"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Material upstream changes can alter performance even if customer code is unchanged. Re-evaluate with comparable evidence and keep a managed release or rollback path.",
       "references": [
@@ -435,13 +436,13 @@
       "type": "single",
       "prompt": "A public benefits assistant cannot explain or route denials to review. Which trade-off should the sponsor choose?",
       "options": [
-        "Limit scope until people can understand or contest decisions",
         "Post a disclaimer instead of providing an appeals path",
+        "Limit scope until people can understand or contest decisions",
         "Keep scope unchanged because the median reply is faster",
         "Move review to a model that sees no original evidence"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A fast result does not justify removing transparency or recourse for consequential actions. A narrower scope can preserve benefits without dropping essential safeguards.",
       "references": [
@@ -455,13 +456,13 @@
       "type": "single",
       "prompt": "Two prompt drafts produce different scores. Which design provides the strongest comparison?",
       "options": [
-        "Let each team choose its own examples and judges",
         "Score the same blinded items using one rubric",
+        "Let each team choose its own examples and judges",
         "Measure user clicks under different staffing conditions",
         "Use the updated prompt only on easier requests"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Holding cases and the scoring rubric fixed isolates the changed prompt more effectively than comparing different work, judges, or operating conditions.",
       "references": [
@@ -475,13 +476,13 @@
       "type": "single",
       "prompt": "Which evidence best supports applying least privilege to a sales assistant?",
       "options": [
+        "A role-to-resource access matrix validated with denied cases",
         "Every employee's approval to use all regions' records",
         "A high satisfaction rate after opening company-wide access",
-        "A role-to-resource access matrix validated with denied cases",
         "A list of integrations copied from vendor documentation"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "An access matrix clarifies who needs which information. Negative tests show the assistant actually denies inappropriate requests rather than merely documenting restrictions.",
       "references": [
@@ -496,12 +497,12 @@
       "prompt": "A fixed-price vendor option looks cheap, but every exception would require a senior reviewer. How should the options be compared?",
       "options": [
         "Compare the sticker price without exception handling",
+        "Compare total cost on the same representative workflow",
         "Value all review effort at zero after approval",
-        "Exclude exceptions from the cost model for both tools",
-        "Compare total cost on the same representative workflow"
+        "Exclude exceptions from the cost model for both tools"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Total cost includes staffing and exception work. Use comparable cases so a cheaper subscription cannot hide labor costs that the workflow will actually incur.",
       "references": [
@@ -536,12 +537,12 @@
       "prompt": "A business case uses net saved minutes after review and adds reviewer time as another cost. What adjustment is appropriate?",
       "options": [
         "Add a second line for rework already included",
-        "Count review time once, consistently in the model",
         "Remove reviewer time from every metric and report",
-        "Treat all saved minutes as cash in both calculations"
+        "Treat all saved minutes as cash in both calculations",
+        "Count review time once, consistently in the model"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "If the benefit already subtracts reviewer time, subtracting it again on the cost side double counts it. Use either a net or gross approach consistently.",
       "references": [
@@ -555,13 +556,13 @@
       "type": "single",
       "prompt": "How should a company classify an assistant that influences irreversible eligibility decisions?",
       "options": [
+        "Rate impact and likelihood before mitigation",
         "Use its projected financial return as the risk tier",
         "Classify it solely by the supplier's deployment category",
-        "Rate impact and likelihood before mitigation",
         "Assign the lowest tier once a reviewer is promised"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Inherent risk reflects the nature of the activity before mitigation. Assess residual risk only after verifying the controls, and assign approval accordingly.",
       "references": [
@@ -576,12 +577,12 @@
       "prompt": "A support bot has the right policy but omits its exceptions. Which instruction is most testable?",
       "options": [
         "Be as professional and accurate as possible",
+        "Cite the rule and list its exceptions",
         "Use an elegant style suitable for every region",
-        "Write a confident response in a friendly voice",
-        "Cite the rule and list its exceptions"
+        "Write a confident response in a friendly voice"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A defined output contract lets reviewers check both the relevant rule and its qualifications. General appeals to quality do not specify a verifiable behavior.",
       "references": [
@@ -595,13 +596,13 @@
       "type": "single",
       "prompt": "A procurement bot should not answer questions about contracts the user cannot read. Where should permissions first be enforced?",
       "options": [
-        "Before retrieved records enter model context",
         "Only after the generated response is displayed",
         "As a voluntary note at the end of the answer",
+        "Before retrieved records enter model context",
         "After the user's full query joins the training set"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Access restrictions belong upstream of context assembly. An output filter alone can fail to prevent exposure or inappropriate use of protected information.",
       "references": [
@@ -616,12 +617,12 @@
       "prompt": "A pilot hits accuracy goals but queues grow faster than reviewer capacity. What is the right gate decision?",
       "options": [
         "Remove review until enough users are active",
-        "Hold expansion and establish throughput with review",
         "Scale immediately because the model accuracy passed",
+        "Hold expansion and establish throughput with review",
         "Measure review queues only at the end of the quarter"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Production readiness includes people and continuity, not just model scores. Rework the queue or shrink scope, then test with representative load before expanding.",
       "references": [
@@ -637,11 +638,11 @@
       "options": [
         "Allocate funds by the number of interested users",
         "Choose the supplier with the longest feature list",
-        "Define the problem, baseline, and goal",
-        "Match the competitor's number of deployed models"
+        "Match the competitor's number of deployed models",
+        "Define the problem, baseline, and goal"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The proposal needs an outcome and a credible comparison before selecting a tool; competitive activity alone provides neither a measure of value nor a requirement.",
       "references": [
@@ -675,13 +676,13 @@
       "type": "single",
       "prompt": "A centralized team requests access to all department records for one forecasting pilot. What should the data steward require?",
       "options": [
-        "An access plan tied to purpose and ownership",
         "Copies to personal storage if approvals are slow",
         "Unrestricted access for the life of the platform",
-        "A promise to decide data rights after validation"
+        "A promise to decide data rights after validation",
+        "An access plan tied to purpose and ownership"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Data sharing should map to the approved purpose and access needs. Named owners and restrictions make responsibilities traceable and prevent unnecessary exposure.",
       "references": [
@@ -736,12 +737,12 @@
       "prompt": "A process has mature packaged options, a tight timeline, and limited staff. Which sourcing path deserves the first controlled test?",
       "options": [
         "Build a custom platform without ongoing staffing",
+        "Buy against representative cases and verify exit terms",
         "Select a product before testing its constraints",
-        "Hire a partner without defining service ownership",
-        "Buy against representative cases and verify exit terms"
+        "Hire a partner without defining service ownership"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Packaged tools can shorten delivery if they meet actual constraints. Representative tests and exit provisions help discover limitations before a long-term contract.",
       "references": [
@@ -755,13 +756,13 @@
       "type": "multiple",
       "prompt": "Which two assignments distinguish sponsor and champion responsibilities? (Select two.)",
       "options": [
-        "Champion surfaces workflow friction",
         "Champion accepts enterprise residual risk by default",
         "Sponsor performs every resource access review personally",
+        "Champion surfaces workflow friction",
         "Sponsor secures cross-team resources"
       ],
       "correct": [
-        0,
+        2,
         3
       ],
       "explanation": "Executive sponsorship removes organizational barriers. Champions support local learning and feedback without implicitly taking on formal executive or enterprise risk accountability.",
@@ -776,13 +777,13 @@
       "type": "single",
       "prompt": "A company seeks reusable training plans without making headquarters run each workflow. What structure fits?",
       "options": [
-        "A center of excellence with local operating owners",
         "A vendor-managed adoption team without internal owners",
         "Separate departments with no shared controls or learning",
+        "A center of excellence with local operating owners",
         "A single central committee approving every routine result"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A center of excellence can share patterns and learning. Local owners remain responsible for their workforce, workflows, and the operating decisions at each site.",
       "references": [
@@ -797,12 +798,12 @@
       "prompt": "A first cohort runs reliably. The next cohort works in a peak season with fewer reviewers. What should the next wave plan include?",
       "options": [
         "The same launch date without changes to the test plan",
-        "Peak-load verification and a named trigger to pause",
         "A lower accuracy requirement because demand is higher",
+        "Peak-load verification and a named trigger to pause",
         "A promise to fix review capacity after broad rollout"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Load and staffing differ materially. Validate that oversight and response work in the new conditions, then give someone authority to pause if they fail.",
       "references": [
@@ -817,12 +818,12 @@
       "prompt": "Every major competitor can buy the same drafting tool. What capability is more likely to sustain an advantage?",
       "options": [
         "Exclusive use of the product's default response tone",
-        "Early activation of every possible product feature",
         "Proprietary workflow feedback that improves decisions",
+        "Early activation of every possible product feature",
         "A public benchmark copied into a training presentation"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A hard-to-replicate data and feedback loop is more defensible than access to commodity software. Check that it improves a relevant business outcome.",
       "references": [
@@ -838,11 +839,11 @@
       "options": [
         "Allow the model to sample multiple creative responses",
         "Increase the number of conversation turns retained",
-        "Fine-tune on more strongly worded obsolete passages",
-        "Index approved, effective versions only"
+        "Index approved, effective versions only",
+        "Fine-tune on more strongly worded obsolete passages"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "The problem is the evidence reaching the model. Versioning and retrieval restrictions repair the context rather than increasing the volume or creativity of generation.",
       "references": [
@@ -856,13 +857,13 @@
       "type": "single",
       "prompt": "An organization both wants traceability and must limit sensitive retention. What is the best starting design?",
       "options": [
-        "Protect minimal evidence and limit retention",
         "Remove all documentation so no staff member can see it",
         "Keep every raw input indefinitely for future audits",
+        "Protect minimal evidence and limit retention",
         "Publish full decision logs to improve transparency"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "These objectives can coexist: preserve necessary evidence under restrictions, for a defined period. Neither logging all raw data nor having no record meets both needs.",
       "references": [
@@ -878,12 +879,12 @@
       "options": [
         "Measure the reading level of generated text",
         "Require confirmation before booking",
-        "Restrict the calendar operations it can call",
-        "Increase context for archived reminders"
+        "Increase context for archived reminders",
+        "Restrict the calendar operations it can call"
       ],
       "correct": [
         1,
-        2
+        3
       ],
       "explanation": "Confirmation constrains when the agent acts, and restricted operations constrain what it can do. Longer context and readability checks do not enforce authority.",
       "references": [
@@ -898,12 +899,12 @@
       "prompt": "At review, a pilot has evaluation results but no person empowered to stop the system. What is missing?",
       "options": [
         "An extra slide summarizing benchmark scores",
-        "An accountable operational decision owner",
         "Another team member to write product updates",
-        "A list of model settings from the provider"
+        "A list of model settings from the provider",
+        "An accountable operational decision owner"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "An owner must have both the authority and responsibility for intervention. Additional technical evidence cannot establish decision power on its own.",
       "references": [
@@ -937,13 +938,13 @@
       "type": "single",
       "prompt": "A pilot uses one region's laws and source policies. Which scale plan best fits a new region?",
       "options": [
+        "Check local constraints and onboard a reversible cohort",
         "Apply the old region's approval to every new deployment",
         "Expand to all sites on the basis of regional averages",
-        "Measure only product logins after rollout is complete",
-        "Check local constraints and onboard a reversible cohort"
+        "Measure only product logins after rollout is complete"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Changes to laws, policies, and workforce may invalidate the original evidence. Limit exposure to an independently assessed cohort and preserve rollback.",
       "references": [
@@ -957,13 +958,13 @@
       "type": "single",
       "prompt": "A small trial worked with synthetic records and one expert. What is the best next phase before broad scaling?",
       "options": [
-        "Launch a bounded real cohort with support and controls",
         "Retire the manual workflow and assess continuity later",
         "Publish the trial score as proof of every site's readiness",
-        "Authorize broad use while documentation is unfinished"
+        "Authorize broad use while documentation is unfinished",
+        "Launch a bounded real cohort with support and controls"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "A controlled launch tests operating conditions before scale. Support, monitoring, and fallback are needed once real users and cases depend on the workflow.",
       "references": [
@@ -978,13 +979,13 @@
       "type": "single",
       "prompt": "An evaluator needs to reconstruct an old recommendation. What records are most useful?",
       "options": [
-        "The original project schedule without source versions",
         "Versioned source lineage and field transformations",
+        "The original project schedule without source versions",
         "A single most recent aggregate quality rating",
         "Only the total number of rows currently in storage"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Lineage and versioned transformations show what information the system could have used at the time. Current aggregates cannot reconstruct a prior decision path.",
       "references": [
@@ -998,13 +999,13 @@
       "type": "single",
       "prompt": "A high-risk pilot passes model evaluation but lacks approval for sensitive data. What is the appropriate decision?",
       "options": [
+        "Withhold access until the required approval is recorded",
         "Proceed because reviewers saw no visible errors",
         "Set a shorter prompt limit and launch immediately",
-        "Withhold access until the required approval is recorded",
         "Remove the sensitive-data issue from the registry"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Model quality and data authorization are separate gates. Evaluation success does not override a legal or governance requirement to approve the data use.",
       "references": [
@@ -1019,12 +1020,12 @@
       "prompt": "A parcel routing model becomes less reliable after a new depot starts sending scans. What evidence best tests a drift explanation?",
       "options": [
         "Compare the sticker price of competing routing platforms",
+        "Compare input and error distributions by depot over time",
         "Audit only the initial training run's compute usage",
-        "Ask whether model documentation was printed for teams",
-        "Compare input and error distributions by depot over time"
+        "Ask whether model documentation was printed for teams"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Time-series changes in inputs and observed errors by depot can isolate a change associated with the new workflow rather than masking it in aggregate.",
       "references": [
@@ -1038,13 +1039,13 @@
       "type": "single",
       "prompt": "A team must move workflows to a new supplier without missing payroll deadlines. Which plan best handles the transition?",
       "options": [
-        "Run both paths, reconcile results, and rehearse rollback",
         "Cut over once the vendor demonstrates a sample report",
         "Revoke existing access before data exports are validated",
-        "Trust matching feature names to guarantee continuity"
+        "Trust matching feature names to guarantee continuity",
+        "Run both paths, reconcile results, and rehearse rollback"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Payroll is time-critical. A parallel run verifies outputs and operational capacity while a rehearsed fallback prevents avoidable interruption if the replacement fails.",
       "references": [
@@ -1059,12 +1060,12 @@
       "prompt": "A staff assistant cites an authorized manual, but the citation does not support its claim. Which evaluation catches this?",
       "options": [
         "Track how frequently a user retries a prompt",
-        "Check each claim against the cited passage",
         "Measure whether answers include any citation",
-        "Count the number of manuals indexed"
+        "Count the number of manuals indexed",
+        "Check each claim against the cited passage"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Citation presence alone tests formatting. A claim-level evidence check detects a misleading or irrelevant source even when the cited document is approved.",
       "references": [
@@ -1080,11 +1081,11 @@
       "options": [
         "Expand immediately to measure demand for isolation",
         "Assume restrictions will transfer with identical prompts",
-        "Test isolation before expanding to additional units",
-        "Ask other teams to merge their datasets without review"
+        "Ask other teams to merge their datasets without review",
+        "Test isolation before expanding to additional units"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Readiness depends on the scope being proposed. Cross-unit data isolation needs its own evidence before users outside the original unit are exposed.",
       "references": [
@@ -1098,13 +1099,13 @@
       "type": "single",
       "prompt": "Demand for an AI-enabled service is nascent, and adoption is uncertain. Which investment approach makes strategic sense?",
       "options": [
+        "Stage funding by demand and unit economics",
         "Allocate funding exclusively by model benchmark scores",
         "Build nationwide capacity before validating demand",
-        "Avoid all experiments until competitors publish profits",
-        "Stage funding by demand and unit economics"
+        "Avoid all experiments until competitors publish profits"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Staged investment buys evidence without overcommitting. Test genuine demand, delivery economics, and the value customers can realize before expanding capacity.",
       "references": [
@@ -1178,13 +1179,13 @@
       "type": "single",
       "prompt": "A team has a controlled proof of concept and sound data but has never handled after-hours incidents. Which next investment enables a launch?",
       "options": [
+        "Train and staff an incident response rotation",
         "Expand to every region before assigning support",
         "Buy more licenses for employees outside the planned cohort",
-        "Create a second isolated demo with the same team",
-        "Train and staff an incident response rotation"
+        "Create a second isolated demo with the same team"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "The next maturity step addresses operational capability. A named and tested response rotation fills the demonstrated gap more directly than adding use or repeating demonstrations.",
       "references": [
@@ -1198,13 +1199,13 @@
       "type": "single",
       "prompt": "A maturity score averages data, people, operations, and governance. An initiative has a high average but no permission to use its key dataset. What follows?",
       "options": [
-        "Hold the affected use regardless of the average",
         "Treat compliance as complete once training begins",
         "Launch because the average is better than peers",
+        "Hold the affected use regardless of the average",
         "Change the score weight to make the gap negligible"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Mandatory controls are gates, not interchangeable components in an average. The initiative cannot lawfully assume access on the strength of other dimensions.",
       "references": [
@@ -1238,13 +1239,13 @@
       "type": "single",
       "prompt": "An AI trial has high projected impact but no approval to use required records. Which decision is defensible?",
       "options": [
+        "Hold and resolve use restrictions before testing",
         "Move the records into a provider's test workspace",
         "Scale the trial to build evidence for approval",
-        "Hold and resolve use restrictions before testing",
         "Ignore the data restriction because expected return is high"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Restricted data is a hard gate, not a low score to average away. Test only within permissions or obtain appropriate approval before using it.",
       "references": [
@@ -1259,12 +1260,12 @@
       "prompt": "What distinguishes a useful scaling feedback loop from an activity dashboard?",
       "options": [
         "Every event remains private to the engineering team",
+        "Evidence reaches owners who can adjust the next wave",
         "The dashboard updates more frequently than policy",
-        "Each logged-in user's account counts toward ROI",
-        "Evidence reaches owners who can adjust the next wave"
+        "Each logged-in user's account counts toward ROI"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Feedback helps scale when it changes decisions. Share outcome and risk signals with the people responsible for fixing issues or holding the next deployment.",
       "references": [
@@ -1278,13 +1279,13 @@
       "type": "single",
       "prompt": "Why should a communications team track licenses for materials used in AI-generated campaigns?",
       "options": [
-        "Output use and source rights can create IP risks",
         "The presence of a warning banner resolves copyright",
         "Outputs from any assisted workflow are always private",
-        "Source license records make factual review unnecessary"
+        "Source license records make factual review unnecessary",
+        "Output use and source rights can create IP risks"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Rights and provenance matter separately from accuracy and content safety. Review planned use and distribution rather than assuming output generation clears all rights.",
       "references": [
@@ -1341,11 +1342,11 @@
       "options": [
         "Train descriptions; infer only on items already observed",
         "Predict descriptions; use an agent to label every return",
-        "Predict returns; generate catalog descriptions",
-        "Generate returns; infer descriptions only from fixed rules"
+        "Generate returns; infer descriptions only from fixed rules",
+        "Predict returns; generate catalog descriptions"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Return prediction estimates an outcome from features; description generation produces new prose. Both can be useful without either requiring autonomous workflow execution.",
       "references": [
@@ -1359,13 +1360,13 @@
       "type": "multiple",
       "prompt": "A drafting assistant must respond to requests not covered by approved text. Which two expected behaviors belong in its evaluation? (Select two.)",
       "options": [
+        "Decline an unsupported conclusion",
         "Substitute a policy from another organization",
         "Complete the draft by assuming typical practice",
-        "Decline an unsupported conclusion",
         "Route the request to a named review path"
       ],
       "correct": [
-        2,
+        0,
         3
       ],
       "explanation": "Recognizing missing evidence and providing a review path are both useful. Inferring an answer from unrelated policies undermines factual and operational safeguards.",
@@ -1400,13 +1401,13 @@
       "type": "single",
       "prompt": "Review time is unpredictable and service charges vary with use. What should the sponsor include before renewing?",
       "options": [
-        "Sensitivity analysis on review effort, volume, and cost",
         "A lower quality threshold to guarantee positive return",
+        "Sensitivity analysis on review effort, volume, and cost",
         "One forecast that assumes every request succeeds",
         "A new survey without assumptions about workload"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "ROI depends on uncertainty in real usage and review. A range of defensible assumptions shows when the investment breaks even or becomes uneconomic.",
       "references": [
@@ -1421,12 +1422,12 @@
       "prompt": "A claims assistant makes an unsupported recommendation on a serious case. Which design best prevents harm?",
       "options": [
         "Ask the customer to contest the decision after payment",
-        "Block automated action and require evidence-based human review",
         "Let the recommendation stand if the model says it is confident",
-        "Raise sampling variability and use the next answer"
+        "Raise sampling variability and use the next answer",
+        "Block automated action and require evidence-based human review"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Consequential unsupported outputs require intervention before action. Confidence claims and post-action appeals alone do not protect against an immediate harm.",
       "references": [
@@ -1440,13 +1441,13 @@
       "type": "single",
       "prompt": "A publisher wants to estimate monthly subscriptions from years of outcomes and campaign features. Which initial approach matches the outcome?",
       "options": [
+        "Evaluate a supervised forecast against a baseline",
         "Encode style guidance as fixed editorial rules",
         "Use generative rewriting with no outcome labels",
-        "Evaluate a supervised forecast against a baseline",
         "Choose an agent that updates campaign payments"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "The task predicts an observed quantity using historical targets. A forecast evaluated against simpler baselines fits better than content generation or autonomous action.",
       "references": [
@@ -1462,11 +1463,11 @@
       "options": [
         "A dashboard visible only after the service is restored",
         "A product launch announcement revised after the outage",
-        "A migration plan that prevents manual processing",
-        "A rehearsed manual route with assigned capacity"
+        "A rehearsed manual route with assigned capacity",
+        "A migration plan that prevents manual processing"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Continuity requires a path that still handles work when the AI service is down. Staff and test it before removing existing operating capability.",
       "references": [
@@ -1480,13 +1481,13 @@
       "type": "single",
       "prompt": "A triage pilot repeatedly loses to an improved form on cost and quality. What should determine the next funding decision?",
       "options": [
-        "Expected future results compared with the better alternative",
         "Whether the model received a new name this quarter",
+        "Expected future results compared with the better alternative",
         "How much the group has already spent on the pilot",
         "How many teams have heard the product announcement"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Past spending cannot be recovered by continuing. Compare remaining cost and realistic incremental benefits against alternatives, and stop if there is no useful hypothesis left.",
       "references": [
@@ -1501,12 +1502,12 @@
       "prompt": "A sales team selects an assistant because it can compose emails quickly. What acceptance criterion better aligns with strategy?",
       "options": [
         "Maximum messages written even when sales qualify fewer leads",
-        "Faster qualified follow-up with no increase in erroneous claims",
         "Higher word count across all generated email drafts",
-        "Positive sentiment in feedback from vendor consultants"
+        "Positive sentiment in feedback from vendor consultants",
+        "Faster qualified follow-up with no increase in erroneous claims"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Aligned criteria reflect the intended workflow outcome and quality limits. Draft output and praise can increase even when qualified follow-up does not improve.",
       "references": [
@@ -1520,13 +1521,13 @@
       "type": "single",
       "prompt": "Employees bypass an approved assistant because it cannot handle real workflow exceptions. What is the best response?",
       "options": [
+        "Gather examples and improve the approved path with staff",
         "Broaden access to unapproved alternatives without review",
         "Count account creation as durable workforce capability",
-        "Gather examples and improve the approved path with staff",
         "Penalize low usage without looking at blocked workflows"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Frontline examples uncover friction and establish what must improve. Addressing the actual gap is more useful than interpreting usage alone as resistance.",
       "references": [
@@ -1581,12 +1582,12 @@
       "prompt": "A hospital office must reject reimbursement forms missing an employee ID. No exception is permitted. What approach minimizes error and complexity?",
       "options": [
         "Delegate the decision to a planning agent",
-        "Validate the required field with a fixed rule",
         "Generate an explanation and accept all forms",
-        "Predict completeness from past approved forms"
+        "Predict completeness from past approved forms",
+        "Validate the required field with a fixed rule"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The requirement is deterministic and already known. A learned system adds failure modes without needing to resolve ambiguity or handle variation.",
       "references": [
@@ -1622,11 +1623,11 @@
       "options": [
         "Keep the plan secret until deployment is irreversible",
         "Require prompt submission before discussing job effects",
-        "Describe only technical capabilities and license prices",
-        "Explain specific role changes and provide an input channel"
+        "Explain specific role changes and provide an input channel",
+        "Describe only technical capabilities and license prices"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Clear communication, role-specific expectations, and a way to raise concerns address the real barrier. A technical demo alone does not establish workforce trust.",
       "references": [
@@ -1640,13 +1641,13 @@
       "type": "single",
       "prompt": "Staff move from writing decisions to reviewing AI drafts. What should role training emphasize?",
       "options": [
-        "Detect weak evidence and practice override decisions",
         "Approve more drafts per hour regardless of mistakes",
         "Require every worker to build an inference system",
-        "Memorize the provider's complete service catalog"
+        "Memorize the provider's complete service catalog",
+        "Detect weak evidence and practice override decisions"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Reviewers need to spot and act on failures. Training should rehearse evidence checks, escalation, and overrides rather than optimize throughput without quality.",
       "references": [
@@ -1661,12 +1662,12 @@
       "prompt": "A customer assistant increases draft volume but verified resolutions remain flat. What is the most defensible interpretation?",
       "options": [
         "Increased draft volume proves customer value",
-        "The leading signal improved; outcome value is unproven",
         "Flat resolutions show the model is technically broken",
+        "The leading signal improved; outcome value is unproven",
         "Adding more seats will necessarily lift verified outcomes"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Output volume is an activity measure. To establish customer value, measure the actual workflow outcome and investigate why more drafts did not produce more resolutions.",
       "references": [
@@ -1681,12 +1682,12 @@
       "prompt": "Three sites define a missed shipment differently. What unlocks a reliable common dataset?",
       "options": [
         "Rebuild dashboards with a single visual style",
-        "Train on more records without changing the labels",
         "Agree on labels, owners, and source reconciliation",
+        "Train on more records without changing the labels",
         "Choose whichever definition has the most records"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Harmonize what the outcome means and who manages it, then reconcile records to that definition. Merely adding examples preserves the underlying ambiguity.",
       "references": [
@@ -1701,12 +1702,12 @@
       "prompt": "A chatbot begins citing retired plan names after a source change. What action best mitigates the immediate risk?",
       "options": [
         "Reduce the available support hours temporarily",
+        "Pause affected answers, fix the source, and retest",
         "Let staff reword requests until the old names disappear",
-        "Report only the number of chatbot users in production",
-        "Pause affected answers, fix the source, and retest"
+        "Report only the number of chatbot users in production"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Contain the impacted answers while repairing the evidence source. Retesting verifies the change before resuming service and reduces the chance of repeated errors.",
       "references": [

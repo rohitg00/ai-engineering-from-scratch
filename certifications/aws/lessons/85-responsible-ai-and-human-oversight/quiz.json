@@ -1,4 +1,5 @@
 {
+  "answerOrder": "balanced-shuffle",
   "lesson": "85-responsible-ai-and-human-oversight",
   "title": "Responsible AI and Human Oversight",
   "questions": [
@@ -6,12 +7,12 @@
       "stage": "pre",
       "question": "What should fairness testing look for in maintenance triage?",
       "options": [
-        "Urgent misses across relevant groups",
         "A consistent format for logged timestamps",
+        "Urgent misses across relevant groups",
         "An equal number of requests per property",
         "Equal storage costs across all buildings"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Errors can fall disproportionately on certain groups even when average performance is good."
     },
     {
@@ -19,23 +20,23 @@
       "question": "What makes pre-action review meaningful?",
       "options": [
         "A confidence score displayed without sources",
-        "Authority to override with evidence and time",
         "An acknowledgment button after final action",
+        "Authority to override with evidence and time",
         "An appeal process with no practical owner"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Reviewers must have the means and authority to stop a potentially harmful action."
     },
     {
       "stage": "check",
       "question": "A high-impact queue has no reviewer. Which fallback fits?",
       "options": [
+        "Use the established manual escalation path",
         "Hide pending requests until staff return",
         "Auto-approve cases above the average score",
-        "Use the established manual escalation path",
         "Send all cases back to the assistant for retry"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Capacity failure does not remove the need for oversight; a manual pathway preserves continuity."
     },
     {
@@ -44,22 +45,22 @@
       "options": [
         "Hide the original request from reviewers",
         "Show the model choice before every review",
-        "Reward acceptance speed across the team",
-        "Request independent judgments on a sample"
+        "Request independent judgments on a sample",
+        "Reward acceptance speed across the team"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Independent assessments help detect overreliance on model suggestions."
     },
     {
       "stage": "post",
       "question": "Which control supports privacy and audit together?",
       "options": [
-        "Retain minimal necessary protected evidence",
         "Publish full transcripts with reviewer names",
         "Delete all records before a decision is reviewed",
-        "Keep every prompt indefinitely to support appeals"
+        "Keep every prompt indefinitely to support appeals",
+        "Retain minimal necessary protected evidence"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Limit retention and access while keeping evidence necessary for oversight."
     },
     {

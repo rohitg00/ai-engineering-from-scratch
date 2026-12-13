@@ -320,6 +320,24 @@ test('the AWS AI Business Strategist route publishes beta preparation alongside 
   assert.equal(published.assessmentsById['aws-aib-c01-diagnostic'].questions.length, 13);
 });
 
+test('AIB-C01 answer keys are balanced without repeating a position cycle', () => {
+  const { parseCertifications } = require('./build');
+  const { assessmentsById, lessonsByPath, tracks } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-aib-c01');
+  const banks = [
+    ...track.assessments.map(({ id }) => assessmentsById[id]),
+    ...track.lessons.map(({ path }) => lessonsByPath[path].quiz),
+  ];
+  for (const bank of banks) {
+    const positions = bank.questions
+      .map(({ correct }) => Array.isArray(correct) ? (correct.length === 1 ? correct[0] : null) : correct)
+      .filter(position => position !== null);
+    const counts = [0, 1, 2, 3].map(position => positions.filter(answer => answer === position).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, bank.id || bank.lesson);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), bank.id || bank.lesson);
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

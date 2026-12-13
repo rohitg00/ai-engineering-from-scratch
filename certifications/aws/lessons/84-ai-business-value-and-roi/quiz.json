@@ -1,4 +1,5 @@
 {
+  "answerOrder": "balanced-shuffle",
   "lesson": "84-ai-business-value-and-roi",
   "title": "AI Business Value and Return on Investment",
   "questions": [
@@ -6,12 +7,12 @@
       "stage": "pre",
       "question": "What is needed before comparing pilot and baseline handling times?",
       "options": [
-        "The same license term for every employee",
         "Comparable eligibility rules and workload mix",
+        "The same license term for every employee",
         "Identical bills from the model provider",
         "A fixed number of generated output tokens"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Changes in case mix can explain apparent improvements; define eligibility and compare like with like."
     },
     {
@@ -32,22 +33,22 @@
       "options": [
         "72%",
         "28.6%",
-        "140%",
-        "40%"
+        "40%",
+        "140%"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Net value is 2,000, and net value divided by total cost of 5,000 is 40 percent."
     },
     {
       "stage": "check",
       "question": "How should modeled time savings be presented?",
       "options": [
-        "As capacity value with a redeployment assumption",
         "As guaranteed cash even if staffing is unchanged",
+        "As capacity value with a redeployment assumption",
         "As a license rebate in the provider cost column",
         "As both new revenue and lower payroll by default"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Time freed only becomes value through a defensible use or savings assumption."
     },
     {
@@ -55,11 +56,11 @@
       "question": "What helps manage consumption-priced AI?",
       "options": [
         "Approval to run all requests without limits",
-        "Cost per accepted result and usage thresholds",
         "The cheapest model without quality comparisons",
-        "Number of purchased seats in the approval group"
+        "Number of purchased seats in the approval group",
+        "Cost per accepted result and usage thresholds"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Measure unit economics on usable results and protect against runaway usage with thresholds."
     },
     {
@@ -67,11 +68,11 @@
       "question": "The pilot saves time but correction rates breach a ceiling. What now?",
       "options": [
         "Raise the ceiling after seeing the data",
-        "Remove corrections from the outcome report",
         "Pause expansion and investigate quality",
+        "Remove corrections from the outcome report",
         "Scale while savings keep ROI positive"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A quality guardrail was a condition of proceeding. Financial benefit does not override it."
     }
   ]
