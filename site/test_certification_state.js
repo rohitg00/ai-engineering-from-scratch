@@ -298,6 +298,8 @@ test('the AWS shared foundation artifact templates render as clickable links', (
     assert.ok(match[1].startsWith(lessonPath + '/outputs/'), match[1]);
     assert.ok(fs.existsSync(path.join(__dirname, '..', match[1])), match[1]);
   }
+  const orientation = lessonsByPath['certifications/aws/lessons/00-exam-guides-and-versions'];
+  assert.match(parseMd(orientation.markdown), /<a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/certifications\/aws\/research\/source-verification-ledger\.md"[^>]*>verification ledger<\/a>/);
 });
 
 test('publishing the AWS track keeps its shared foundations visible', () => {
