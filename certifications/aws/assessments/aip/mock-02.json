@@ -552,7 +552,7 @@
       "correct": [
         1
       ],
-      "explanation": "A permissions boundary sets the maximum permissions that identity-based policies can grant a role. It does not limit access granted directly by resource-based policies, so review those separately. Tags, alarms, and lifecycle rules do not limit IAM permissions. Review Bound Agent Loops with Stops, Limits, and Human Review to practice this decision.",
+      "explanation": "A permissions boundary caps what identity-based policies can grant the role. A resource-based policy that names the role ARN is still limited by the boundary; only a grant made directly to a role-session principal is not, and explicit denies always apply. Tags, alarms, and lifecycle rules do not limit IAM permissions. Review Bound Agent Loops with Stops, Limits, and Human Review to practice this decision.",
       "references": [
         "certifications/aws/lessons/21-safeguarded-agent-workflows",
         "certifications/aws/lessons/03-iam-and-temporary-credentials"
@@ -586,7 +586,7 @@
       "prompt": "Which TWO workloads fit MCP servers on ECS better than on Lambda?",
       "options": [
         "A stateless 1-second database lookup by customer ID",
-        "A server that streams results for several minutes",
+        "A server that runs a 45-minute job per call",
         "A single-use webhook that returns at once",
         "A server that keeps a warm in-memory cache",
         "A stateless function that formats one date"
@@ -595,7 +595,7 @@
         1,
         3
       ],
-      "explanation": "Long-running streams and warm caches need persistent containers. Short stateless calls fit Lambda. Review Host MCP Tools on Lambda and Amazon ECS to practice this decision.",
+      "explanation": "Calls that run past the 30-minute Lambda timeout and servers that keep a warm in-memory cache need persistent containers. Short stateless calls fit Lambda. Review Host MCP Tools on Lambda and Amazon ECS to practice this decision.",
       "references": [
         "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
       ]
