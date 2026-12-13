@@ -25,7 +25,7 @@
         "Cut lookup time without increasing wrong decisions"
       ],
       "correct": 3,
-      "explanation": "The first choice states a measurable outcome and a quality constraint rather than prescribing a solution."
+      "explanation": "Reducing lookup time without increasing wrong decisions states a measurable outcome and a quality constraint rather than prescribing a solution."
     },
     {
       "stage": "check",
