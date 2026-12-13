@@ -25,6 +25,8 @@ Store container builds in ECR by digest to preserve identity; mutable tags may m
 
 Choose review criteria before you run the gate. A deterministic inference fixture can record a minimum task-quality score and a max p95 latency under a specified load; it cannot prove model quality under an unseen distribution. Track package checks, provenance and evaluation evidence separately so a fast model can't win by trading away required accuracy.
 
+A RAG prompt revision can pass unit tests but fail to produce grounded answers when connected to the actual retrieval service. Integration checks use a seeded staging index; an offline evaluation scores whether synthetic answers cite the expected passages. Smoke-test the deployed inference path, then block promotion if quality, integration evidence or the tested manifest is missing. Inspect the model and index revisions even when the container is unchanged.
+
 ### Decide which report can block which action
 
 Imagine a release with a unit pass, a 92-point offline quality score under a minimum of 90, an unknown integration result and a smoke test planned after staging deployment. The unit and quality evidence are useful, but they cannot prove that the integration ran. Allow the smoke test only where the rollout design permits staging exposure, and block production until all required evidence maps to the same artifact identity. An owner may revise a threshold through review; automatically reducing it after a failure hides the failure.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Compare the floor case with a missing seeded-index integration report. Change only the grounding score to one point below the floor and show why the gate still fails with a healthy staging path.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [gate evidence bundle](../outputs/decision-record.md) to `learning-artifacts/aws/222-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Seeded evaluation dataset, grounding score and staging retrieval result
 - Artifact digest and model revision
 - Test report and evaluated workload
 - Quality threshold and measured value

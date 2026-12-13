@@ -25,6 +25,8 @@ For Lambda, publish a version and shift a weighted alias between versions. For s
 
 Traffic rollback does not reverse an incompatible database change. Prefer an expand-and-contract migration so both versions can read persisted state during rollout; remove older structures only after rollback is no longer needed. Likewise, keep the old model and configuration retrievable rather than assuming reverting an image reverts the model.
 
+For a model-serving update, [SageMaker AI deployment guardrails](https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html) support blue/green deployments with canary and linear shifting on eligible endpoints. Treat the candidate in the simulator as a new inference fleet. Send comparable synthetic prompts to both revisions, count candidate timeouts separately, and check that the rollback version still understands the stored inference metadata. Two live GPU fleets can exceed the overlap budget even when either fleet alone is affordable.
+
 ### Work a rollout observation
 
 At 5% exposure, assess requests per cohort rather than expecting a precise fraction in a small sample. If the old revision serves 950 requests with no errors and the candidate serves 50 with 5 errors, the whole service shows 0.5% errors but the candidate shows 10%. The gate should evaluate whether 50 samples are enough and whether a 10% error rate breaches its threshold. Record behavior for insufficient samples, missing samples and hard safety failures separately; the classroom simulator focuses on sample and error thresholds, not emergency controls.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Treat the cohort errors as failed inference requests. Change only the candidate request count and determine whether you now have enough evidence to decide; then determine how the larger rollout would affect GPU overlap cost.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [rollout decision](../outputs/decision-record.md) to `learning-artifacts/aws/223-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Candidate model revision, cohort-specific errors and accelerator overlap budget
 - Deployment target and compatible revisions
 - Candidate request floor and alarm threshold
 - Observation and traffic shift schedule

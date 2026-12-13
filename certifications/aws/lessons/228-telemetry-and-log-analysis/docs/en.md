@@ -25,6 +25,8 @@ CloudWatch cross-account observability gives a monitoring account visibility int
 
 Use low-cardinality metric dimensions such as service and deployment cohort. Keep request IDs in logs or traces; a dimension per request produces a new time series per request. When calculating an error rate, fix the cohort and time range and anchor the numerator to that cohort's traffic. Zero observations do not establish a zero error rate.
 
+Instrument the RAG query by model revision, prompt revision and retrieval outcome. Compare p95 inference latency, input/output tokens and GPU saturation where applicable rather than equating one signal with another. [Bedrock reports token counts in CloudWatch](https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-cw.html); [SageMaker AI exposes GPU utilization on GPU-backed endpoints](https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html). Keep raw prompts and retrieved text out of the shared log; correlate synthetic request IDs in logs, not metric dimensions. The lab counts failed inferences by revision.
+
 ### Investigate without losing the denominator
 
 Suppose prod reports 51 failures across 1,000 requests. Structured logs show the new cohort served 50 of those requests and produced 50 failures. The fleet-wide rate of 5.1% and the candidate rate of 100% answer different questions. If the logs show only errors, you cannot compute a total request rate from that stream without a separate denominator. Define a log query over events that capture successes and failures, or pair a failure counter with a compatible request metric.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Treat revisions as model releases, and mark a timeout as a failed inference. Move the analysis window and explain which timed-out requests leave the denominator.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [telemetry design](../outputs/decision-record.md) to `learning-artifacts/aws/228-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Synthetic request ID, model revision, token usage and per-revision error rate
 - Source account, Region and retention
 - Dimensions and log redaction strategy
 - Query with time and revision scope

@@ -25,6 +25,8 @@ Use Secrets Manager to hold values and coordinate supported rotation, and let wo
 
 CloudTrail provides audit events; AWS Config evaluates supported resource configurations and rules; GuardDuty detects threats using available telemetry; Inspector evaluates covered workloads for vulnerabilities; Security Hub aggregates and manages findings. Centralize access to evidence and separate the role that changes resources from the role that maintains audit destinations. A finding by itself isn't a preventive control; classify whether the objective needs denial, detection or correction.
 
+Scope the RAG release role to its own account and approved encrypted model artifacts. Separate deployment from the KMS and audit-storage administrators; trace whether the workload identity can read only its authorized document collection. Show a redacted release finding and an authorized decrypt without recording model inputs, retrieved passages or secrets. The simulator treats a blocking image finding independently from encryption and audit evidence.
+
 ### Test a control and its evidence independently
 
 A developer can deploy only to one application account and must never administer the log archive. Review the role trust and effective permissions at deployment time, then confirm a harmless synthetic event arrives at a destination administered separately. For a denied call, trace the intended role session, relevant boundary and resource policy using the recorded actor and target, then correct the smallest misconfiguration. Giving the role unrestricted production access erases the control rather than solving the documented permission problem.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Use the deployment role for a model image and an encrypted document bucket. Hold the trust and encryption inputs fixed, then remove the audit evidence to distinguish missing proof from an observed control failure.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [security evidence record](../outputs/decision-record.md) to `learning-artifacts/aws/232-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Scoped model-artifact access, encrypted document store and redacted review evidence
 - Workload role scope and guardrails
 - Key and secret handling review
 - Audit source and evidence retention

@@ -25,6 +25,8 @@ Fleet automation has a different target: existing managed nodes, not accounts. S
 
 The local gate models wave progression, not the exact Systems Manager delivery semantics. A real threshold can stop new targets without cancelling actions already in flight. Monitor for partial rollouts and retry only the documented safe subset.
 
+Provision model-serving accounts into a pilot OU, then roll out a logging and budget-alert baseline with StackSets. Track EC2 GPU service quotas by account and Region separately from actual accelerator availability and the budget ceiling; an SCP constrains permissions, not spending, and a budget alert alone is not a hard cap. In the fleet exercise, a driver or inference-runtime update is allowed on a small set of tagged managed GPU nodes before a second wave gets permission to start.
+
 ### Start with the blast radius
 
 Consider six accounts, each in two approved Regions, and a new event logging stack. A single StackSet review should identify the intended OUs, the approved Regions, a pilot target and how to compare actual stack instances to the expected inventory. Do not use the management account as a test of an SCP that will apply to member accounts. When a new project account enters the OU, verify the baseline instance lands in the expected Regions rather than treating account creation as proof of baseline deployment.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Treat selected targets as tagged GPU hosts undergoing a driver update. Record what can still be running if the pilot exceeds the configured error budget, and verify enough unpatched capacity remains.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [fleet rollout record](../outputs/decision-record.md) to `learning-artifacts/aws/225-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Account and Region GPU quota, forecast accelerator spend and pilot failures
 - OU and account baseline
 - Tagged pilot group and limits
 - Observation and registered error threshold

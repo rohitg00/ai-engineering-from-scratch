@@ -23,6 +23,8 @@ The official [DOP-C02 exam guide](https://docs.aws.amazon.com/aws-certification/
 
 Read the constraints before choosing a service: identify the trigger, the account and Region boundary, the allowable recovery time and data loss, and the evidence that proves the operation worked. “Least operational overhead” can change the answer even when two designs are technically feasible. Budget about 2 minutes 24 seconds per item on a first timed mock; mark uncertain items and leave time for review.
 
+Plan a DevOps route around a retrieval-augmented generation (RAG) service: a query API retrieves product-support passages and sends them to a model. The same workload connects all six domains: pin the model and index revisions in the delivery manifest; review the retrieval stack; size accelerator capacity; measure grounded-answer quality; rehearse a failed rollout; and prove the deployment role cannot read unrelated data.
+
 ### DOP-C02 service-name glossary
 
 | Short name | Full name | Recognize it when |
@@ -75,6 +77,8 @@ Identify one input change that would reverse the outcome. If two cases should ha
 
 ## Practice Lab
 
+Use the matching-guide case to start a study plan for the RAG workload. Change the exam code and explain why an unchanged workload is not a reason to use the wrong blueprint.
+
 From the lesson directory, run the demo:
 
 ```bash
@@ -104,6 +108,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [booking decision](../outputs/decision-record.md) to `learning-artifacts/aws/220-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- RAG workload and one DevOps decision per domain
 - Booked code and matching guide edition
 - Language verified from booking page
 - Local price and budget

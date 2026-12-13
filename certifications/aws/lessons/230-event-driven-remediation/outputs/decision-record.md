@@ -1,5 +1,7 @@
 # Event-remediation contract
 
+RAG workload, affected revision and the objective or threshold being tested:
+
 Use synthetic inputs. Do not include AWS credentials, customer information,
 or production identifiers.
 

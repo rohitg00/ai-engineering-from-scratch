@@ -18,6 +18,16 @@ web guide for scope and the v1.6 PDF for the revision number.
 | [Domain 6: Security and Compliance](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html) | 17%; tasks 6.1-6.3: IAM at scale, automated security controls and data protection, and security monitoring and audit. |
 | [In-scope AWS services](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/dop-02-in-scope-services.html) | AWS scope reference for the track's service glossary. The study glossary is selective; use the official list and exam Help for exact naming. |
 
+Workload examples checked against AWS documentation via Exa on December 13,
+2026. The examples are operational contexts, not additional DOP-C02 objectives.
+
+| Official source | Scenario detail verified |
+|---|---|
+| [SageMaker AI deployment guardrails](https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html) | Blue/green canary and linear traffic shifting on eligible inference endpoints. |
+| [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) | OpenSearch Serverless is a vector-store option for a customer-managed Knowledge Base. |
+| [EC2 Auto Scaling based on SQS](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html) | Target tracking can use backlog per instance rather than raw queue depth. |
+| [Bedrock CloudWatch metrics](https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-cw.html) and [SageMaker AI CloudWatch metrics](https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html) | Bedrock reports token counts; SageMaker AI reports GPU utilization on GPU-backed endpoints. |
+
 The manifest retains the guide's public task statements as objectives. The mock
 allocates 17, 13, 11, 11, 10 and 13 original items to domains 1-6 respectively,
 approximating AWS's scored-content weights over 75 practice items. Every practice

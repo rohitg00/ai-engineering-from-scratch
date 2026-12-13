@@ -25,6 +25,8 @@ Assume a consumer can receive repeats or observe stale context. Use an idempoten
 
 Set a bounded retry policy and configure a target dead-letter queue if the integration supports it. A DLQ stores certain undelivered events; it does not prove the target performed its business action or replay them automatically. Keep notification, delivery failures and application-level failures distinct.
 
+A staging model rollout emits a synthetic drift or endpoint-error signal to stop expansion and open a review, not to retrain or promote a new model. The lab exercises the related safe-write path: an AWS Config finding shows a sandbox inference resource no longer matches its approved baseline. Recheck it before applying the scoped configuration change. Treat the drift alert as an application-produced event, not as an AWS Config event or proof of the cause.
+
 ### Make the retry path explicit
 
 Imagine a finding for a sandbox resource that needs to be returned to its approved baseline. The rule matches a specific source and detail type for scoped accounts. The target checks the authorized tag and live state; a sandbox prefix in a synthetic fixture is not authorization in AWS. It records a claim, applies the smallest safe change, verifies state and records completion. If it crashes after applying the change, the next attempt should observe the corrected state and avoid a duplicate mutation. Define separate behavior for stale findings and partial changes.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Treat the scoped finding as a sandbox model-artifact bucket outside its approved Config baseline. Replay the event after recording verified completion, then compare it with an event targeting production.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [event-remediation contract](../outputs/decision-record.md) to `learning-artifacts/aws/230-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Inference alert route, scoped sandbox baseline, replay key and state check
 - Source, detail type and approved scope
 - Idempotency key and stored operation state
 - Pre-action validation and approval

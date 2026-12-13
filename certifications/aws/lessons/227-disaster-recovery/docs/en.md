@@ -25,6 +25,8 @@ Backup and restore usually has lower standing cost and higher restore time. Pilo
 
 Run a drill with test traffic only. Check the restore point, secrets and key access, route changes, and the ability to serve correct results. Plan failback as a separate exercise; reversing traffic without reconciling writes can lose newer data. In the local lab, objectives are inclusive and the restore must be verified before comparing numbers.
 
+For the RAG query service, recover the approved model and prompt, the document store, and a consistent vector-index revision. Define the usable recovery point as the latest document change that can actually be retrieved, not the last snapshot creation time. A replica can respond to a health check before it can serve grounded answers; start the traffic cutover clock at failure and end it only when a synthetic retrieval-and-inference probe succeeds.
+
 ### Test the failure path, not just the storage path
 
 Suppose service fails at 10:00, the latest recoverable data is from 09:54, and routing and service validation finish at 10:22. The observed data loss is up to six minutes, and the outage lasted 22 minutes. A 30-minute RTO passes; a 5-minute RPO fails even if the backup job itself reports success. Investigate lag in creation, replication or availability of a recovery key before choosing a more expensive recovery mode.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Treat the data age as the age of the latest recoverable document mutation. Try an index restore with a passing storage job but a failing known-document retrieval probe.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [recovery drill worksheet](../outputs/decision-record.md) to `learning-artifacts/aws/227-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Latest retrievable document change and time until grounded answers resume
 - Failure and restoration times
 - Recovery point age at failure
 - RTO and RPO limits

@@ -25,6 +25,8 @@ Review a CloudFormation change set before execution to identify adds, modifies, 
 
 Drift detection compares supported live resource properties with expected explicit template settings. It does not guarantee that every supported-looking property or nested stack was inspected. Investigate drift before changing a template to match live state; reconcile with approved code or restore the declared configuration, as appropriate.
 
+A RAG stack owns a query Lambda, document storage and an OpenSearch-backed retrieval layer. [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) can use an OpenSearch Serverless vector store in a customer-managed setup. In the simulator, mark the vector collection and source-document store as protected resources. A proposed replacement must come with a tested reindex or restore plan and a retrieval check against known documents; a deployment completing successfully does not prove the index is usable.
+
 ### Separate the three kinds of evidence
 
 The synthesized template tells you what you intend. The change set tells you what CloudFormation plans to do; it can be influenced by current parameters and resolved dependencies. A drift check compares supported current values with expected settings. These are different questions. For a durable volume with an out-of-band sizing change, do not automatically adopt the console value. Ask whether the owner approved it, whether the desired template is still correct, and what happens if the next change replaces rather than updates the volume.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Use the persistent replacement case for the vector collection. Replace a stateless query resource instead and explain why the recovery-plan decision changes.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [infrastructure change review](../outputs/decision-record.md) to `learning-artifacts/aws/224-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Index or document-store replacement, recovery plan and retrieval check
 - Stack and expected configuration
 - Planned changes and affected data
 - Drift status and supported properties

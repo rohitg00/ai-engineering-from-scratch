@@ -25,6 +25,8 @@ For a cross-account action, distinguish the pipeline role, the role assumed for 
 
 Place broad build or source permissions in the tooling account and narrow deployment permissions at the target. Use separate target roles for environments. Keep build credentials temporary, let stages emit evidence, and avoid granting production mutation to untrusted source changes. The simulator checks evidence and the three authorization prerequisites together; it is not an IAM policy evaluator.
 
+The tooling account builds the RAG query service image and uploads an immutable release manifest with the model ID, prompt revision, and index alias. The production action reads the same tested manifest, assumes a scoped role, and updates the query service without rebuilding the image. In the lab, the artifact digest identifies this manifest: even if the image is identical, a different model or prompt means a different tested release.
+
 ### Walk the boundary with a concrete manifest
 
 Suppose a tooling pipeline builds revision e31, tests digest sha:abc, and stores the artifact under one path in an artifact bucket. A promotion action in the production account assumes a local role to read that artifact and update one stack. An approval is not permission to assume the role, and role assumption is not permission to decrypt the artifact. Put the action names and principals in order on paper. If an event shows the wrong principal attempting decryption, fix that link rather than enabling broad key use.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Compare the approved manifest with the rebuild case as if only the prompt revision had changed. Then restore the manifest digest and remove the tooling role's authorization on the artifact key.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [promotion contract](../outputs/decision-record.md) to `learning-artifacts/aws/221-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Image, model, prompt and index revisions pinned by the tested manifest
 - Source revision and immutable artifact digest
 - Tooling and destination accounts
 - Artifact read, key use and target role evidence

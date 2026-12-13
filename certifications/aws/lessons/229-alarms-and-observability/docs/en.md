@@ -25,6 +25,8 @@ Page on symptoms tied to user impact, such as latency or error rate, and correla
 
 Validate a page's threshold, sample count and action using known good and bad cases. Use separate release and on-call signals when partial traffic statistics would hide a bad candidate. Treat a missing dependency signal as unknown rather than inventing healthy data.
 
+Page for a degraded RAG path even when its query container is healthy. Run a synthetic prompt with an expected citation, distinguish missing probe data from healthy results, and route a GPU-capacity page separately from failures in retrieval. In the simulator, samples can be candidate p95 latency measurements; an absent sample from a periodic probe is evidence to investigate, not an observed zero.
+
 ### Choose a page that someone can act on
 
 An alarm that fires on a single latency spike may wake an operator when there is nothing to mitigate. The opposite design, paging only when CPU is high, may miss a checkout path that is blocked on a remote dependency. Write an impact alarm with a defined time window; decide whether a capacity-specific page needs a second condition or a different route. Route evidence of a broken end-to-end path even if local CPU is normal. Confirm responders know whether to change the service, contact a downstream owner, or halt a release.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Use p95 model latency for the measured values. Compare a missing sample from periodic RAG probes with a missing sample from a metric emitted only on failures.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [alarm decision record](../outputs/decision-record.md) to `learning-artifacts/aws/229-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Grounded-answer probe, p95 latency window and missing-sample decision
 - Metric name, unit and dimensions
 - Threshold and evaluation windows
 - Missing-data policy with rationale

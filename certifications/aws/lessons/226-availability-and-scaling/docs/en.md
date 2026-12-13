@@ -25,6 +25,8 @@ Choose metrics that change in the right direction when you add capacity. For que
 
 The simulator subtracts loss of the strongest zone before measuring headroom and estimates a lower bound on workers from a tested throughput per worker. It ignores warmup and variable service time; include them separately in your availability worksheet.
 
+Treat each worker in the simulator as a ready GPU inference process, not a VM that has just booted. Benchmark completions per GPU under a representative model and prompt mix. For asynchronous embedding jobs, [EC2 Auto Scaling can target SQS backlog per instance](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html); validate the model-load delay before assuming new instances reduce request wait time. Report cost per useful completed request alongside capacity, not GPU utilization alone.
+
 ### Size for a real failure domain
 
 During an exam scenario, ask whether the failure is a single node, an AZ, a whole Region, or a shared dependency. For zone capacities of 30, 30 and 60 requests per second, total capacity of 120 looks sufficient for demand of 70, but losing the largest zone leaves only 60. Rebalancing to three zones of 40 leaves 80. That improvement assumes all surviving capacity is ready and traffic can be routed to it. Include the quota and health check assumptions in your evidence.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Interpret the workers as ready GPU model servers. Lose the busiest zone, then rebalance the same number of workers and compare the two outcomes before proposing more GPUs.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [availability budget](../outputs/decision-record.md) to `learning-artifacts/aws/226-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Ready GPU throughput, queue delay after AZ loss and accelerator cost
 - Per-zone healthy capacity at peak
 - Throughput per worker and load
 - Capacity after the largest zone fails

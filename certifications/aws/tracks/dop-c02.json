@@ -6,7 +6,7 @@
   "shortName": "DevOps Engineer - Professional",
   "level": "Professional",
   "accent": "orange",
-  "summary": "Build cross-account delivery pipelines, govern infrastructure, and recover an inference service with credential-free simulations.",
+  "summary": "Release and operate a RAG service: gate model changes, size GPU fleets, troubleshoot inference, and rehearse rollback with credential-free simulations.",
   "audience": "DevOps engineers and platform operators preparing to provision, operate and recover distributed systems on AWS.",
   "recommendedExperience": [
     "At least two years of experience provisioning, operating, and managing AWS environments",

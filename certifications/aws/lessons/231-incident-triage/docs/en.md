@@ -25,6 +25,8 @@ For a recent rollout correlated with cohort-specific errors, pause promotion and
 
 Keep a short incident record with observation, action, result and open questions. Assign owners for targeted mitigations; avoid several uncoordinated changes that make recovery harder to measure. In a post-incident review, choose a repair and a regression test, rather than concluding that every alert should be noisier.
 
+The new RAG model revision times out on long prompts after a 5% traffic shift. Compare matched synthetic requests for the candidate and old model: if both time out while fetching passages, investigate the shared retrieval dependency first. If only the candidate fails and the old version can still read inference state, pause the shift, roll back and re-run the same long-prompt probe.
+
 ### Rank evidence during a release incident
 
 At 10:15, customers see errors. At 10:12, the release system shifted 5% to a new revision. First identify the requests and which revision handled them. If failures concentrate in the candidate and the previous revision is healthy, pause traffic changes and test whether a compatible rollback removes the same symptoms. If both revisions fail, compare dependency failures and inspect relevant quota or configuration events; a recent pipeline event doesn't exclude a shared problem. State how your leading hypothesis could be disproved.
@@ -45,6 +47,8 @@ The figure shows local scenario inputs in the same order as the Python function;
 Identify one input change that would reverse the outcome. If two cases should have the same result, compare what each one actually establishes before assuming the policy is wrong.
 
 ## Practice Lab
+
+Map the candidate-only failures to timeouts on long prompts and the dependency failure to shared retrieval. Compare which evidence allows reverting rather than isolating retrieval.
 
 From the lesson directory, run the demo:
 
@@ -75,6 +79,7 @@ to change cloud state. It runs on Python's standard library without credentials,
 Copy the [incident timeline](../outputs/decision-record.md) to `learning-artifacts/aws/231-decision-record.md`.
 Fill it out with a synthetic example that differs from the shipped fixtures:
 
+- Matched prompts, model and index revisions, dependency evidence and mitigation
 - Signal, timestamp and affected cohort
 - Leading hypothesis and disconfirming check
 - Mitigation, owner and compatibility

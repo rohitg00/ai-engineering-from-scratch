@@ -1,6 +1,6 @@
 {
   "id": "aws-dop-c02-mock-01",
-  "version": 3,
+  "version": 4,
   "track": "aws-dop-c02",
   "kind": "mock",
   "title": "DevOps Engineer Professional Full Mock",
@@ -12,7 +12,7 @@
       "domain": "sdlc-automation",
       "objective": "Integrate automated testing into CI/CD pipelines.",
       "type": "single",
-      "prompt": "An image passes all tests, but the test job publishes results sometimes and times out other times. What should the release policy do on timeout?",
+      "prompt": "An inference image passes its unit tests, but the required evaluation job sometimes times out before publishing the grounded-answer score. What should the release policy do on timeout?",
       "options": [
         "Continue if the candidate was built recently",
         "Use the latest green result for any digest",
@@ -57,7 +57,7 @@
       "domain": "monitoring-logging",
       "objective": "Configure the collection, aggregation, and storage of logs and metrics.",
       "type": "multiple",
-      "prompt": "A release team standardizes telemetry across accounts. Which TWO choices support correlation without leaking sensitive content?",
+      "prompt": "A team wants to correlate an inference request across retrieval and model-serving accounts without storing the user prompt or retrieved passages. Which TWO telemetry choices support this?",
       "options": [
         "Use full customer prompts as metric dimensions",
         "Log decrypted API tokens only during failures",
@@ -139,7 +139,7 @@
       "domain": "incident-event-response",
       "objective": "Manage event sources to process, notify, and take action in response to events.",
       "type": "single",
-      "prompt": "Autoscaling event handling requires buffering bursts and draining them at a consumer's pace. Which component is the buffer?",
+      "prompt": "Inference-error events arrive in bursts. The validator needs to inspect them at its own pace without losing work. Which component is the buffer?",
       "options": [
         "An SNS topic with only an email subscription",
         "An SQS queue before the worker",
@@ -159,7 +159,7 @@
       "domain": "configuration-management-iac",
       "objective": "Deploy automation to create, onboard, and secure AWS accounts in a multi-account or multi-Region environment.",
       "type": "single",
-      "prompt": "A regulated OU receives new accounts monthly, and every enrolled account needs the same approved stack in two Regions. What minimizes manual work?",
+      "prompt": "A model-serving OU receives new accounts monthly. Every enrolled account needs an approved telemetry and cost-alert stack in two Regions. What minimizes manual work?",
       "options": [
         "A single stack with two Region-named outputs",
         "OU-targeted StackSets with automatic deployment",
@@ -201,7 +201,7 @@
       "domain": "sdlc-automation",
       "objective": "Implement deployment strategies for instance, container, and serverless environments.",
       "type": "single",
-      "prompt": "A roll-forward automation changes traffic weights at fixed intervals, even when the live canary is in alarm. What should be wired before the next run?",
+      "prompt": "An inference release controller increases traffic weights on a timer even after the candidate cohort's latency alarm changes state. What should be wired before the next run?",
       "options": [
         "A log export scheduled after promotion",
         "An alarm decision that stops further shifting",
@@ -245,7 +245,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
       "type": "single",
-      "prompt": "The secondary Region served new writes during an outage. What should happen before switching traffic back?",
+      "prompt": "The recovery Region ingested new documents and indexed them during an inference outage. What must happen before switching RAG traffic back?",
       "options": [
         "Reconcile data and verify the original Region",
         "Return traffic and later inspect replication status",
@@ -267,7 +267,7 @@
       "domain": "configuration-management-iac",
       "objective": "Design and build automated solutions for complex tasks and large-scale environments.",
       "type": "single",
-      "prompt": "A nightly patch applies to hundreds of test hosts but must limit simultaneous changes. Which pair of settings directly controls rollout size and when errors halt expansion?",
+      "prompt": "A nightly patch updates hundreds of test inference hosts. Restarting too many together would leave too few GPUs serving requests. Which pair of settings controls rollout size and when errors halt expansion?",
       "options": [
         "Rule priority and log retention",
         "Event age and archive duration",
@@ -307,7 +307,7 @@
       "domain": "sdlc-automation",
       "objective": "Implement deployment strategies for instance, container, and serverless environments.",
       "type": "single",
-      "prompt": "A 5% Lambda canary has an unacceptable candidate error rate while aggregate errors stay under the alert threshold. What is the best change?",
+      "prompt": "A 5% Lambda canary changes a RAG query frontend's retrieval filter. Candidate requests frequently fail when context is empty, but aggregate errors stay below the alert threshold. What is the best change?",
       "options": [
         "Raise the aggregate alert threshold for both cohorts",
         "Change the code package event to a metric alarm",
@@ -327,7 +327,7 @@
       "domain": "sdlc-automation",
       "objective": "Build and manage artifacts.",
       "type": "single",
-      "prompt": "Release engineers see that an image tag now resolves to different bytes than the tested manifest. What prevents accidental promotion of that replacement?",
+      "prompt": "The image tag for a GPU inference service now resolves to different bytes than the image that passed latency and accuracy gates. What prevents accidental promotion of the replacement?",
       "options": [
         "Approve the original tag string again",
         "Deploy the digest recorded by the gate",
@@ -369,7 +369,7 @@
       "domain": "configuration-management-iac",
       "objective": "Design and build automated solutions for complex tasks and large-scale environments.",
       "type": "single",
-      "prompt": "An application team wants a package present on tagged managed instances continuously, not only on the day it first deploys. Which SSM capability fits?",
+      "prompt": "GPU embedding workers managed by Systems Manager must keep a runtime package installed after provisioning and after later configuration changes. Which SSM capability fits?",
       "options": [
         "A single Automation execution",
         "One isolated Run Command",
@@ -409,7 +409,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
       "type": "single",
-      "prompt": "A restore starts eight minutes after detection and finishes thirty minutes later. Traffic cutover and validation add fourteen minutes. Which number represents recovery time from detection?",
+      "prompt": "A RAG restore starts eight minutes after detection and finishes thirty minutes later. Traffic cutover and a grounded-answer probe add fourteen minutes. What is the elapsed recovery time measured from detection?",
       "options": [
         "52 minutes",
         "30 minutes",
@@ -471,7 +471,7 @@
       "domain": "configuration-management-iac",
       "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
       "type": "single",
-      "prompt": "An IaC change will replace a stateful resource, but the old instance must remain available for recovery. Which setting controls that replacement disposition?",
+      "prompt": "An IaC change will replace the stateful OpenSearch domain storing RAG vectors. The domain holding the previous index must remain available for recovery. Which setting controls that replacement disposition?",
       "options": [
         "Stack output export",
         "DeletionPolicy alone",
@@ -491,7 +491,7 @@
       "domain": "configuration-management-iac",
       "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
       "type": "single",
-      "prompt": "A CDK pull request changes a high-level construct and a reviewer fears that a managed resource will be replaced. What should the reviewer do?",
+      "prompt": "A CDK change updates the network construct used by a RAG stack, and a reviewer fears it will replace the stack's OpenSearch domain. What should the reviewer do?",
       "options": [
         "Review only the construct's exposed method names",
         "Review only the environment's metric dashboard",
@@ -511,7 +511,7 @@
       "domain": "incident-event-response",
       "objective": "Troubleshoot system and application failures.",
       "type": "single",
-      "prompt": "A canary has clearly higher errors than the old cohort; the old revision is healthy, compatible and available. What should the on-call do first?",
+      "prompt": "An inference canary has clearly higher errors on comparable prompts. The old model is healthy, compatible and still serving. What should the on-call do first?",
       "options": [
         "Disable error alarms until the release is complete",
         "Rebuild the old release using the newest source",
@@ -551,7 +551,7 @@
       "domain": "incident-event-response",
       "objective": "Troubleshoot system and application failures.",
       "type": "single",
-      "prompt": "A service owner believes a quota change caused yesterday's outage because its timestamp lines up. What would most strengthen that hypothesis?",
+      "prompt": "The team believes an accelerator quota change caused yesterday's inference outage because its timestamp lines up. What would most strengthen that hypothesis?",
       "options": [
         "Evidence affected calls exhausted that quota during impact",
         "Evidence the email about the change had been opened",
@@ -571,7 +571,7 @@
       "domain": "monitoring-logging",
       "objective": "Audit, monitor, and analyze logs and metrics to detect issues.",
       "type": "single",
-      "prompt": "The main dashboard reports no errors for a new revision, but no requests appear for that revision either. Which conclusion is justified?",
+      "prompt": "The model dashboard shows no candidate errors, but the candidate request count is also zero since the routing change. What conclusion is justified?",
       "options": [
         "The revision error rate cannot yet be established",
         "The alert route should be removed in production",
@@ -591,7 +591,7 @@
       "domain": "security-compliance",
       "objective": "Implement techniques for identity and access management at scale.",
       "type": "multiple",
-      "prompt": "Production identifies long-lived deployment keys shared across teams. Which TWO steps improve the target state?",
+      "prompt": "Several teams use shared, long-lived production keys to deploy model-serving images. Which TWO steps improve the target state?",
       "options": [
         "Remove the superseded keys after cutover verification",
         "Record plaintext key values in audit events",
@@ -613,7 +613,7 @@
       "domain": "sdlc-automation",
       "objective": "Implement deployment strategies for instance, container, and serverless environments.",
       "type": "multiple",
-      "prompt": "Teams deploy API changes incrementally to a fleet that shares a database. Which TWO choices protect a rollback?",
+      "prompt": "Two versions of a RAG service share the table holding conversation state. The candidate writes new retrieval metadata during a canary. Which TWO choices protect rollback?",
       "options": [
         "Remove old columns before the first traffic step",
         "Retain a validated prior revision and its configuration",
@@ -634,7 +634,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
       "type": "single",
-      "prompt": "A business wants a smaller functional deployment waiting in another Region that can scale up after failover. Which strategy matches?",
+      "prompt": "A team wants a smaller but fully functional copy of its RAG query path waiting in another Region. It will add inference capacity after failover. Which strategy matches?",
       "options": [
         "Warm standby",
         "Full multi-site active/active",
@@ -656,7 +656,7 @@
       "domain": "monitoring-logging",
       "objective": "Configure the collection, aggregation, and storage of logs and metrics.",
       "type": "single",
-      "prompt": "A team emits a CloudWatch metric with the request UUID as a dimension. It only alarms by service. What should change?",
+      "prompt": "A RAG service includes each invocation UUID as a dimension on a CloudWatch token-count metric. It only alarms by service. What should change?",
       "options": [
         "Replace each service name with its request UUID",
         "Create a longer retention period for UUID metrics",
@@ -724,7 +724,7 @@
       "domain": "configuration-management-iac",
       "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
       "type": "multiple",
-      "prompt": "An auditor finds that a live property differs from a CloudFormation template. Which TWO steps belong in reconciliation?",
+      "prompt": "An auditor finds that a supported live setting on a RAG document bucket differs from the CloudFormation template. Which TWO steps belong in reconciliation?",
       "options": [
         "Choose approved code or restore declared state",
         "Accept every live difference as the new baseline",
@@ -745,7 +745,7 @@
       "domain": "monitoring-logging",
       "objective": "Audit, monitor, and analyze logs and metrics to detect issues.",
       "type": "single",
-      "prompt": "The new revision contributes 9 errors for 100 requests. The old revision contributes 1 error for 900 requests. What is the new revision's rate?",
+      "prompt": "The new inference model contributes 9 errors for 100 requests. The old model contributes 1 error for 900 requests. What is the new model's error rate?",
       "options": [
         "10 percent",
         "1 percent",
@@ -765,7 +765,7 @@
       "domain": "sdlc-automation",
       "objective": "Implement deployment strategies for instance, container, and serverless environments.",
       "type": "single",
-      "prompt": "A planned rollout should shift equal increments every ten minutes rather than one small batch followed by all remaining traffic. Which scheme fits?",
+      "prompt": "An inference rollout must send another equal increment of production traffic to the new GPU fleet every ten minutes, not jump from a single small step to full exposure. Which scheme fits?",
       "options": [
         "Pure shadow traffic mirroring",
         "Linear traffic shifting",
@@ -826,7 +826,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement solutions that are scalable to meet business requirements.",
       "type": "single",
-      "prompt": "New nodes need several minutes to warm caches and pass health checks. Which plan best avoids overestimating early capacity?",
+      "prompt": "New GPU workers need several minutes to load model weights and pass readiness checks. Which plan best avoids overestimating early capacity?",
       "options": [
         "Count requested capacity from the scaling event as served",
         "Disable warmup and test only cached requests",
@@ -906,7 +906,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement highly available solutions to meet resilience and business requirements.",
       "type": "single",
-      "prompt": "A load-balanced service removes every target when a global dependency has a transient timeout. What is a better first design review?",
+      "prompt": "An inference load balancer removes every healthy model server when its shared vector-store dependency briefly times out. What should the team examine first?",
       "options": [
         "Disable dependency monitoring for the entire service",
         "Mark every node unhealthy at a shorter timeout",
@@ -947,7 +947,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement highly available solutions to meet resilience and business requirements.",
       "type": "single",
-      "prompt": "A three-zone service has 3, 4 and 7 healthy nodes per zone and needs 8 after losing any zone. What should the team conclude?",
+      "prompt": "An inference service has 3, 4 and 7 ready GPU workers across three zones and needs 8 after losing any zone to meet its latency goal. What should the team conclude?",
       "options": [
         "The smallest-zone loss proves all failures are covered",
         "The total of fourteen proves all failures are covered",
@@ -967,7 +967,7 @@
       "domain": "incident-event-response",
       "objective": "Manage event sources to process, notify, and take action in response to events.",
       "type": "single",
-      "prompt": "An operations tool should act on approved configuration findings from one test account only. Where should it reject other accounts before target invocation?",
+      "prompt": "A remediation tool should act only on approved configuration findings about inference resources in one test account. Where should it reject other accounts before target invocation?",
       "options": [
         "In the DLQ's message visibility timeout",
         "In the EventBridge rule's event pattern",
@@ -987,7 +987,7 @@
       "domain": "configuration-management-iac",
       "objective": "Design and build automated solutions for complex tasks and large-scale environments.",
       "type": "single",
-      "prompt": "A fleet update needs to stop expanding after a failure. What else should the team assume about work in progress?",
+      "prompt": "A GPU driver rollout uses an error threshold to stop expanding after a pilot failure. What should the team assume about patches already in progress?",
       "options": [
         "All started work will always be cancelled instantly",
         "Every target will roll back before the stop returns",
@@ -1007,7 +1007,7 @@
       "domain": "incident-event-response",
       "objective": "Troubleshoot system and application failures.",
       "type": "single",
-      "prompt": "An outage follows a release, but the old revision uses a schema no longer present. Which next action is safest?",
+      "prompt": "A RAG outage follows a release, but the old query revision cannot read the new conversation-state format. Which next action is safest?",
       "options": [
         "Unconditionally replay the deployment automation",
         "Drop the new schema without reviewing writes",
@@ -1027,7 +1027,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement solutions that are scalable to meet business requirements.",
       "type": "single",
-      "prompt": "Load varies unpredictably, and the team wants scaling to maintain a measured throughput target per target. What policy style fits?",
+      "prompt": "Inference traffic varies unpredictably, and the team wants scaling to maintain a measured request rate per ready model target. What policy style fits?",
       "options": [
         "Target tracking around the per-target metric",
         "An alarm with no scaling action attached",
@@ -1047,7 +1047,7 @@
       "domain": "security-compliance",
       "objective": "Apply automation for security controls and data protection.",
       "type": "single",
-      "prompt": "A restore can see an encrypted backup but cannot decrypt it in the recovery account. Which control belongs in the drill?",
+      "prompt": "In a failover drill, the RAG recovery account can see the encrypted document backup but cannot decrypt it. Which control belongs in the drill?",
       "options": [
         "Change the stack namespace to the backup name",
         "Increase CloudWatch metric retention in both Regions",
@@ -1067,7 +1067,7 @@
       "domain": "security-compliance",
       "objective": "Apply automation for security controls and data protection.",
       "type": "single",
-      "prompt": "A new release has green latency and quality checks but targets an account omitted from the approved deployment scope. What should happen?",
+      "prompt": "A new model passes latency and grounded-answer quality checks but targets an inference account omitted from the approved rollout scope. What should happen?",
       "options": [
         "Promote because the functional checks passed",
         "Block promotion until scope is reviewed correctly",
@@ -1087,7 +1087,7 @@
       "domain": "monitoring-logging",
       "objective": "Automate monitoring and event management of complex environments.",
       "type": "single",
-      "prompt": "Production hosts report healthy but customers cannot finish checkout. How can operators monitor the complete path on a schedule?",
+      "prompt": "Every container in a RAG service reports healthy, but users cannot retrieve citations. How can operators monitor the complete retrieval-to-answer path on a schedule?",
       "options": [
         "Run a CloudWatch Synthetics canary for checkout",
         "Track the published build's compressed image size",
@@ -1128,7 +1128,7 @@
       "domain": "sdlc-automation",
       "objective": "Implement deployment strategies for instance, container, and serverless environments.",
       "type": "single",
-      "prompt": "A stateless service needs instant traffic reversal and can afford temporarily duplicate capacity. Which pattern best fits?",
+      "prompt": "A stateless inference API needs fast traffic reversal after a model regression and can pay for two GPU fleets during rollout. Which deployment pattern best fits?",
       "options": [
         "In-place with one common server environment",
         "Blue/green with both environments retained",
@@ -1148,7 +1148,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement highly available solutions to meet resilience and business requirements.",
       "type": "multiple",
-      "prompt": "The requirement is continued service during a single-AZ loss, with no Region failover requirement. Which TWO conditions should a test demonstrate?",
+      "prompt": "A GPU inference service must stay online during a single-AZ loss without failing over to another Region. Which TWO conditions should a test demonstrate?",
       "options": [
         "All services use the same target health check",
         "All instances are launched in the primary zone",
@@ -1169,7 +1169,7 @@
       "domain": "incident-event-response",
       "objective": "Troubleshoot system and application failures.",
       "type": "multiple",
-      "prompt": "After a release rollback returns a successful API response, which TWO observations verify the user impact has abated?",
+      "prompt": "After a model rollback returns a successful API response, which TWO observations verify that the previous inference failure has abated?",
       "options": [
         "The previously failing synthetic request succeeds",
         "The affected cohort's user-error metric recovers",
@@ -1190,7 +1190,7 @@
       "domain": "monitoring-logging",
       "objective": "Audit, monitor, and analyze logs and metrics to detect issues.",
       "type": "multiple",
-      "prompt": "A fleet's latency jumps after a permission change, and operators need the API actor and affected requests. Which TWO sources answer the separate questions?",
+      "prompt": "RAG retrieval latency jumps after a permission change. The on-call needs the API actor and the affected inference requests. Which TWO sources answer the separate questions?",
       "options": [
         "AWS Backup retention metadata for failed requests",
         "Structured application logs for affected requests",
@@ -1231,7 +1231,7 @@
       "domain": "monitoring-logging",
       "objective": "Automate monitoring and event management of complex environments.",
       "type": "single",
-      "prompt": "An on-call team wants a capacity page only when two independent child alarms indicate high latency and high saturation. Which feature fits?",
+      "prompt": "The inference team wants a GPU capacity page only when both p95 inference latency and GPU saturation are high. Which CloudWatch feature fits?",
       "options": [
         "A log subscription without an alarm target",
         "A composite alarm over the child states",
@@ -1292,7 +1292,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
       "type": "multiple",
-      "prompt": "A compliance team stores backups in a second Region and asks for evidence it can use them. Which TWO results belong in the drill report?",
+      "prompt": "A team copies backups for its RAG source data and vector store to a second Region and needs evidence it can serve grounded answers there. Which TWO results belong in the drill report?",
       "options": [
         "The existence of a backup policy name alone",
         "The count of labels on the production deployment",
@@ -1336,7 +1336,7 @@
       "domain": "security-compliance",
       "objective": "Apply automation for security controls and data protection.",
       "type": "single",
-      "prompt": "An encryption gate passes, but a runtime startup log includes the decrypted database credential. Which change addresses the exposed surface?",
+      "prompt": "The encryption gate passes, but the RAG app's startup log contains the decrypted vector-store credential. Which change addresses the exposed surface?",
       "options": [
         "Retain credential-bearing logs for more days",
         "Remove secret values from application logs",
@@ -1356,7 +1356,7 @@
       "domain": "resilient-cloud-solutions",
       "objective": "Implement solutions that are scalable to meet business requirements.",
       "type": "single",
-      "prompt": "Worker CPU stays low even when customers wait too long in a queue. What should influence replica count?",
+      "prompt": "CPU on GPU embedding workers stays low while customers wait too long for queued embedding jobs. What should influence replica count?",
       "options": [
         "A queue-load signal tied to worker capacity",
         "The count of image tags in the repository",
@@ -1376,7 +1376,7 @@
       "domain": "sdlc-automation",
       "objective": "Build and manage artifacts.",
       "type": "multiple",
-      "prompt": "A rollback attempt finds the previous image expired yesterday. Which TWO changes address the recovery path?",
+      "prompt": "A model rollback fails because the previous inference image was expired before the quality regression surfaced. Which TWO changes address the recovery path?",
       "options": [
         "Reuse the production tag for all older builds",
         "Rehearse deployment of the retained revisions",
@@ -1397,7 +1397,7 @@
       "domain": "configuration-management-iac",
       "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
       "type": "single",
-      "prompt": "A change set predicts no replacements, and an engineer says the update is therefore guaranteed to work. What is the best review response?",
+      "prompt": "A RAG change set adds GPU capacity in another Region without replacing anything. An engineer claims it is guaranteed to work. What is the best review response?",
       "options": [
         "Disable rollback to match the dry run",
         "Replace the template with the console state",
@@ -1479,7 +1479,7 @@
       "domain": "incident-event-response",
       "objective": "Implement configuration changes in response to events.",
       "type": "single",
-      "prompt": "A runbook receives a noncompliance event after a human already fixed the configuration. What should it do before attempting to write?",
+      "prompt": "An event says a sandbox model-artifact bucket is noncompliant. An operator may already have fixed its configuration. What should the runbook do before attempting to write?",
       "options": [
         "Change resources with matching names in all Regions",
         "Replay the original change without checking",
@@ -1543,7 +1543,7 @@
       "domain": "sdlc-automation",
       "objective": "Integrate automated testing into CI/CD pipelines.",
       "type": "single",
-      "prompt": "A tax engine misses a contract change despite passing unit tests against mocked responses. What should run before promotion?",
+      "prompt": "A prompt release for a RAG assistant passes unit tests against mocked documents but fails to retrieve the expected evidence once connected to the staging index. What should run before promotion?",
       "options": [
         "Additional lint checks against inline documentation",
         "A production traffic shift without a smoke test",
