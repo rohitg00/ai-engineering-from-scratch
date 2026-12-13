@@ -1,6 +1,6 @@
 {
   "name": "ai-engineering-from-scratch",
-  "description": "Eighteen agent skills that turn your coding agent into an AI engineering tutor: placement quiz, lesson tutor, phase quizzes, focused MCP, Agent Skills and reverse-engineering paths, certification prep and course authoring helpers.",
+  "description": "Agent skills that turn your coding agent into an AI engineering tutor: placement quiz, lesson tutor, phase quizzes, focused MCP, Agent Skills and reverse-engineering paths, certification prep and course authoring helpers.",
   "author": {
     "name": "rohitg00",
     "url": "https://aiengineeringfromscratch.com"
@@ -27,6 +27,7 @@
     "./course-guide",
     "./course-style",
     "./find-your-level",
+    "./google-certification",
     "./interview-prep",
     "./isometric-explainer",
     "./learn",
@@ -42,7 +43,7 @@
   "interface": {
     "displayName": "AI Engineering from Scratch",
     "shortDescription": "Learn AI engineering with your coding agent as the tutor",
-    "longDescription": "AI Engineering from Scratch is a free, open-source curriculum of 500+ lessons across 20 phases. This plugin packages the repository's agent skills so your coding agent becomes the tutor: take a placement quiz, get a personalized plan, learn one lesson per session with recall, code and quizzes, jump to the lesson that covers what you are stuck on, follow focused Model Context Protocol, Agent Skills and reverse-engineering paths, and prepare for the Claude and MCPA certifications.\n\nLessons stream from the repository, so no clone is needed. Runnable labs need python3.",
+    "longDescription": "AI Engineering from Scratch is a free, open-source curriculum of 500+ lessons across 20 phases. This plugin packages the repository's agent skills so your coding agent becomes the tutor: take a placement quiz, get a personalized plan, learn one lesson per session with recall, code and quizzes, jump to the lesson that covers what you are stuck on, follow focused Model Context Protocol, Agent Skills and reverse-engineering paths, and prepare for the Claude, Google and MCPA certifications.\n\nLessons stream from the repository, so no clone is needed. Runnable labs need python3.",
     "developerName": "rohitg00",
     "category": "Education",
     "capabilities": [
