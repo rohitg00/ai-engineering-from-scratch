@@ -322,5 +322,19 @@
       "timeLimitMinutes": 180,
       "path": "certifications/aws/assessments/sap-c03/mock-01.json"
     }
+  ],
+  "studyPlans": [
+    {
+      "id": "sap-c03-four-week",
+      "label": "Four-week review and build plan",
+      "durationDays": 28,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "Week 1: take the diagnostic, complete the shared AWS foundations (00–09), and record your weakest domains.",
+        "Week 2: review architecture, networking, data, identity, and governance (150–158); document the trade-offs you missed.",
+        "Week 3: evaluate costs, rehearse migration and recovery, and practice delivery and observability decisions (159–166).",
+        "Week 4: ship the solution architecture packet (167), sit the timed mock, and revisit the lessons linked from missed questions."
+      ]
+    }
   ]
 }
