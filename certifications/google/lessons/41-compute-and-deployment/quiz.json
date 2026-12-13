@@ -1,0 +1,78 @@
+{
+  "lesson": "41-compute-and-deployment",
+  "title": "Choose and Deploy Google Cloud Compute",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A stateless HTTP container requires no Kubernetes API. Which service fits directly?",
+      "options": [
+        "Compute Engine",
+        "Cloud Composer",
+        "Cloud Workstations",
+        "Cloud Run"
+      ],
+      "correct": 3,
+      "explanation": "Cloud Run serves HTTP containers without requiring a Kubernetes control plane."
+    },
+    {
+      "stage": "check",
+      "question": "What should a VM workload tolerate before you select Spot capacity?",
+      "options": [
+        "An interruption before completion",
+        "A change in billing account owner",
+        "A change in the instance template URL",
+        "A delay in the IAM audit export"
+      ],
+      "correct": 0,
+      "explanation": "Spot capacity can be reclaimed. Use workloads that can checkpoint, resume, or safely restart."
+    },
+    {
+      "stage": "check",
+      "question": "Which GKE mode manages nodes for supported workloads by default, without separately enabling node auto-provisioning?",
+      "options": [
+        "Standard GKE with node auto-provisioning",
+        "GKE Autopilot",
+        "GKE Standard",
+        "GKE Standard with a private control plane"
+      ],
+      "correct": 1,
+      "explanation": "Autopilot manages nodes and node capacity for eligible workloads while retaining the Kubernetes API."
+    },
+    {
+      "stage": "check",
+      "question": "What is the source configuration for identical replicas in a managed instance group?",
+      "options": [
+        "An IAM condition",
+        "A deployment log",
+        "An instance template",
+        "A budget threshold"
+      ],
+      "correct": 2,
+      "explanation": "The managed group uses its instance template to create and replace VM replicas."
+    },
+    {
+      "stage": "post",
+      "question": "An Eventarc consumer receives two deliveries for one business event. What should protect the write?",
+      "options": [
+        "A regional VM image",
+        "A synthetic alert rule",
+        "A new Pub/Sub topic",
+        "An idempotency key"
+      ],
+      "correct": 3,
+      "explanation": "A stable idempotency key lets the handler recognize retries and avoid duplicating the write."
+    },
+    {
+      "stage": "post",
+      "question": "Which target provides managed deployment and sessions for a compatible agent?",
+      "options": [
+        "Gemini Enterprise Agent Platform's Agent Runtime",
+        "Cloud Asset Inventory at the organization scope",
+        "Cloud DNS with a private managed zone",
+        "Artifact Registry with a regional repository"
+      ],
+      "correct": 0,
+      "explanation": "Agent Runtime provides managed execution and session features for compatible agents."
+    }
+  ]
+}
