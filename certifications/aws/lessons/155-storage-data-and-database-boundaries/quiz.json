@@ -1,0 +1,78 @@
+{
+  "lesson": "155-storage-data-and-database-boundaries",
+  "title": "Storage, Lakehouse, and Database Boundaries",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which component owns the online reservation decision?",
+      "options": [
+        "A conditional write or transaction",
+        "A daily warehouse export run",
+        "A historical data lake snapshot",
+        "The latest report query output"
+      ],
+      "correct": 0,
+      "explanation": "A conditional write or transaction fits the stated boundary. A nightly ETL job cannot enforce a synchronous inventory write constraint."
+    },
+    {
+      "stage": "check",
+      "question": "A customer needs inventory reservations and full-history scans without contention between them. Which design best fits?",
+      "options": [
+        "Query the latest analytics export as the writer",
+        "Keep transactions on Aurora and export to S3",
+        "Choose snapshots as the only inventory update API",
+        "Run history scans and reservations in one query"
+      ],
+      "correct": 1,
+      "explanation": "Aurora preserves the transaction boundary, and S3 enables downstream analytics independently. An export or snapshot is not authoritative for new reservations."
+    },
+    {
+      "stage": "check",
+      "question": "Two stores reserve the same last unit through DynamoDB. Which write enforces the rule at the data boundary?",
+      "options": [
+        "Write both requests then choose by log timestamp",
+        "Read stock twice from an eventually consistent view",
+        "Condition the reservation on stock remaining",
+        "Use the larger stock count from a client cache"
+      ],
+      "correct": 2,
+      "explanation": "A conditional write evaluates the condition with the write, rather than trusting a possibly stale stock observation made outside the operation."
+    },
+    {
+      "stage": "check",
+      "question": "Auditors must rerun a quarterly lakehouse report using exactly the prior published data. Which artifact should the report preserve?",
+      "options": [
+        "The count of all backing buckets",
+        "The most recently seen catalog tag",
+        "The latest Athena query runtime",
+        "The published Iceberg snapshot ID"
+      ],
+      "correct": 3,
+      "explanation": "A snapshot identity pins a table state if retained. Current performance or latest metadata does not identify which underlying records were included."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Kestrel Market lab gate (requests / slow writes / bad reservations)?",
+      "options": [
+        "100 / 1 / 0",
+        "-1 / 0 / 1",
+        "100 / 0 / 1",
+        "100 / 2 / 0"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. The fixture counts writes above 75 ms and rejects wrong reservations even when latency passes."
+    },
+    {
+      "stage": "post",
+      "question": "What should Kestrel Market do when the boundary-failure fixture returns?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Record the block and collect missing evidence",
+        "Remove the adverse scenario from the review",
+        "Promote using the alternate case as proof"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. A nightly ETL job cannot enforce a synchronous inventory write constraint."
+    }
+  ]
+}

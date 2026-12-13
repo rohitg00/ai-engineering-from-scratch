@@ -1,0 +1,78 @@
+{
+  "lesson": "154-hybrid-connectivity-and-transit",
+  "title": "Hybrid Connectivity and Transit Routing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which component answers the hybrid private-name question?",
+      "options": [
+        "An AWS Config resource recorder",
+        "Route 53 Resolver endpoints",
+        "A NAT gateway and public IP",
+        "A Web Application Firewall rule"
+      ],
+      "correct": 1,
+      "explanation": "Route 53 Resolver endpoints fits the stated boundary. A backup route is not a recovery route if it cannot carry measured failover demand."
+    },
+    {
+      "stage": "check",
+      "question": "Two isolated VPCs need access to the same internal catalog API without routing to one another. Which option exposes the service without providing general network adjacency?",
+      "options": [
+        "Attach both VPCs to one flat route table",
+        "Create an internet gateway for each VPC",
+        "Publish the service through AWS PrivateLink",
+        "Add bidirectional VPC routes for all subnets"
+      ],
+      "correct": 2,
+      "explanation": "PrivateLink can expose a specific service using interface endpoints. Broad routing violates the isolation requirement and an internet gateway is not private service exposure."
+    },
+    {
+      "stage": "check",
+      "question": "Clinics lose their dedicated circuit during a busy hour. What should be verified before counting a VPN as adequate backup?",
+      "options": [
+        "Its billed hours under normal conditions",
+        "Its throughput while the circuit is idle",
+        "Its status when there is no active route",
+        "Its tested capacity under failover demand"
+      ],
+      "correct": 3,
+      "explanation": "A backup must carry the permitted traffic under actual failure conditions. An idle test or status check does not establish usable capacity."
+    },
+    {
+      "stage": "check",
+      "question": "A hybrid workload resolves private names in both directions. What should the test include after route failover?",
+      "options": [
+        "DNS queries from each side and return traffic",
+        "The total number of private hosted zones",
+        "A traceroute only from the cloud workload",
+        "The expiration time of the service certificate"
+      ],
+      "correct": 0,
+      "explanation": "Replaying queries from both sides verifies the forwarding and return paths. Certificate metadata and zone counts do not show the required lookups work."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Cedar Clinics lab gate (demand mbps / headroom mbps / capacity mbps)?",
+      "options": [
+        "400 / 101 / 500",
+        "400 / 100 / 500",
+        "-1 / 100 / 320",
+        "400 / 100 / 320"
+      ],
+      "correct": 1,
+      "explanation": "The baseline meets all fixture requirements. Capacity here means measured usable throughput on the approved alternate path."
+    },
+    {
+      "stage": "post",
+      "question": "What should Cedar Clinics do when the boundary-failure fixture returns?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence",
+        "Promote using the alternate case as proof"
+      ],
+      "correct": 2,
+      "explanation": "A passing alternate does not override the failed requirement. A backup route is not a recovery route if it cannot carry measured failover demand."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "156-identity-and-key-separation",
+  "title": "Identity and Key Separation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which rule allows assumption of the target role?",
+      "options": [
+        "The current key rotation schedule",
+        "The S3 storage class policy",
+        "The source object's retention rule",
+        "The target role's trust policy"
+      ],
+      "correct": 3,
+      "explanation": "The target role's trust policy fits the stated boundary. Short-lived credentials still need correct trust, resource scope and decrypt permissions."
+    },
+    {
+      "stage": "check",
+      "question": "A data role permits decrypt and read. A different workload account cannot assume the role. Which policy layer should be checked first?",
+      "options": [
+        "The target role's trust policy",
+        "The role session's decrypt result",
+        "The local object retention policy",
+        "The archive's object version history"
+      ],
+      "correct": 0,
+      "explanation": "A caller must first be eligible to assume the role. Object read and decrypt matter only after the required session exists."
+    },
+    {
+      "stage": "check",
+      "question": "An authorized cross-account read reaches an SSE-KMS object but decryption is denied. What should the architect evaluate together?",
+      "options": [
+        "CloudTrail event selectors and retention",
+        "External identity permissions and key policy",
+        "Role session name and object metadata",
+        "Bucket caching rules and storage class"
+      ],
+      "correct": 1,
+      "explanation": "Cross-account KMS use depends on authorization in both accounts. Object access and logging do not independently grant the cryptographic operation."
+    },
+    {
+      "stage": "check",
+      "question": "A deployment role gets a permissions boundary. Its policy does not otherwise allow the new release action. Can it perform that action?",
+      "options": [
+        "No; roles with boundaries cannot deploy",
+        "Yes; role trust implies deployment access",
+        "No; the boundary does not grant it",
+        "Yes; a boundary grants listed actions"
+      ],
+      "correct": 2,
+      "explanation": "A permissions boundary establishes a maximum but does not add missing permissions. A separate grant is required, subject to other applicable policy constraints."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Aspen Claims lab gate (session age / session ttl / object allow / key allow / explicit deny)?",
+      "options": [
+        "20 / 20 / 1 / 1 / 0",
+        "1 / 20 / 1 / 0 / 0",
+        "-1 / 20 / 1 / 1 / 0",
+        "19 / 20 / 1 / 1 / 0"
+      ],
+      "correct": 3,
+      "explanation": "The baseline meets all fixture requirements. Each 0/1 authorization field represents a previously evaluated policy result; this does not interpret IAM JSON."
+    },
+    {
+      "stage": "post",
+      "question": "What should Aspen Claims do when the boundary-failure fixture returns?",
+      "options": [
+        "Record the block and collect missing evidence",
+        "Remove the adverse scenario from the review",
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof"
+      ],
+      "correct": 0,
+      "explanation": "A passing alternate does not override the failed requirement. Short-lived credentials still need correct trust, resource scope and decrypt permissions."
+    }
+  ]
+}

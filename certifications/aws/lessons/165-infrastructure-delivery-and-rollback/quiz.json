@@ -1,0 +1,78 @@
+{
+  "lesson": "165-infrastructure-delivery-and-rollback",
+  "title": "Infrastructure Delivery and Rollback",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What makes a release artifact safe to promote?",
+      "options": [
+        "The pipeline retries every failed step",
+        "The build tag is shared across branches",
+        "The tested digest is the deployed digest",
+        "The version name is a recent timestamp"
+      ],
+      "correct": 2,
+      "explanation": "The tested digest is the deployed digest fits the stated boundary. A syntactically valid stack and a successful deployment command do not prove healthy user behavior."
+    },
+    {
+      "stage": "check",
+      "question": "An IaC construct generates resources differently for two Regions. What should reviewers inspect before deployment?",
+      "options": [
+        "Only the commit diff between process runs",
+        "Only the exported deployment role name",
+        "The stack status from last month's release",
+        "The synthesized templates for both Regions"
+      ],
+      "correct": 3,
+      "explanation": "Synthesized output shows the actual proposed resources and settings per target. Historical status or abstract construct diffs can omit Region-specific consequences."
+    },
+    {
+      "stage": "check",
+      "question": "A standardized stack must roll out to 40 accounts with limited failure tolerance. Which choice fits?",
+      "options": [
+        "A staged CloudFormation StackSets operation",
+        "A broad cross-account administrator runbook",
+        "One independent changed template per account",
+        "Manual recreation of resources in each Region"
+      ],
+      "correct": 0,
+      "explanation": "StackSets supports multi-account deployment and bounded wave controls. Staging a standard stack makes failures observable without relying on divergent manual copies."
+    },
+    {
+      "stage": "check",
+      "question": "A pipeline scans image A in test but rebuilds image B for production. Which fix ensures the approved image is deployed?",
+      "options": [
+        "Rebuild from the branch on every deploy",
+        "Promote the verified artifact by digest",
+        "Increase scanning concurrency for later jobs",
+        "Scan any image under the same mutable tag"
+      ],
+      "correct": 1,
+      "explanation": "Promoting the same digest preserves artifact identity across stages. Matching mutable tags or sources do not establish equivalence of the deployed bytes."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Osprey Parks lab gate (errors / requests / max percent / same artifact / signed)?",
+      "options": [
+        "-1 / 100 / 2 / 1 / 1",
+        "1 / 100 / 2 / 0 / 1",
+        "2 / 100 / 2 / 1 / 1",
+        "5 / 100 / 2 / 1 / 1"
+      ],
+      "correct": 2,
+      "explanation": "The baseline meets all fixture requirements. The immutable identity and verification signal are computed outside the lab."
+    },
+    {
+      "stage": "post",
+      "question": "What should Osprey Parks do when the boundary-failure fixture returns?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review",
+        "Promote using the alternate case as proof",
+        "Record the block and collect missing evidence"
+      ],
+      "correct": 3,
+      "explanation": "A passing alternate does not override the failed requirement. A syntactically valid stack and a successful deployment command do not prove healthy user behavior."
+    }
+  ]
+}

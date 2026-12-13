@@ -1,0 +1,1556 @@
+{
+  "id": "aws-sap-c03-mock-01",
+  "version": 1,
+  "track": "aws-sap-c03",
+  "kind": "mock",
+  "title": "SAP-C03 Full Practice Exam",
+  "timeLimitMinutes": 180,
+  "questions": [
+    {
+      "id": "sap-c03-mock-001",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "An order is queued and the gateway has 300 ms left. The order is not yet paid. What state should the client receive?",
+      "options": [
+        "Rejected as duplicate by the queue",
+        "Paid and the new ticket issued",
+        "Refunded by the payment processor",
+        "Accepted for asynchronous processing"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Acceptance reflects the durable handoff. Reporting payment or failure before reconciliation makes promises that the queue cannot enforce, because settlement happens asynchronously.",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-002",
+      "domain": "operations-automation",
+      "objective": "5.1 Design infrastructure as code",
+      "type": "single",
+      "prompt": "A standardized stack must roll out to 40 accounts with limited failure tolerance. Which choice fits?",
+      "options": [
+        "A staged CloudFormation StackSets operation",
+        "Manual recreation of resources in each Region",
+        "One independent changed template per account",
+        "A broad cross-account administrator runbook"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "StackSets supports multi-account deployment and bounded wave controls. Staging a standard stack makes failures observable without relying on divergent manual copies.",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-003",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "A manifest service overwrites the image tag after security scanning. Which change makes a rollback dependable?",
+      "options": [
+        "Shorten the life of all older images",
+        "Deploy and retain an approved digest",
+        "Rebuild the earlier branch at rollback",
+        "Publish the latest tag twice per build"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Deploying an immutable digest references the tested bytes. A mutable tag or rebuild can point to different bytes even with the same source.",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-004",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "multiple",
+      "prompt": "Which two controls address different layers in a restricted partner workspace? (Choose two.)",
+      "options": [
+        "Application authorization for protected records",
+        "Configured analysis rules for partner outputs",
+        "Permanent exceptions for any partner query",
+        "Aggregate metrics as permission to export files"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Analysis rules constrain collaborative outputs and application authorization governs access to protected records. Metrics and unbounded exceptions are not authorization decisions.",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-005",
+      "domain": "resilience-migration",
+      "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
+      "type": "single",
+      "prompt": "The application displays healthy status during a failure, but customers cannot renew passes. What should the drill measure?",
+      "options": [
+        "The service's steady-state CPU limit",
+        "The number of deployed health endpoints",
+        "Synthetic user renewals under failure",
+        "The frequency of successful DNS lookups"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A synthetic renewal exercises the business path being protected. A green status endpoint and component metrics can remain healthy despite failed writes.",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-006",
+      "domain": "cloud-architecture",
+      "objective": "1.5 Design data, storage, and database architectures",
+      "type": "single",
+      "prompt": "Auditors must rerun a quarterly lakehouse report using exactly the prior published data. Which artifact should the report preserve?",
+      "options": [
+        "The count of all backing buckets",
+        "The most recently seen catalog tag",
+        "The latest Athena query runtime",
+        "The Iceberg snapshot identity"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A snapshot identity pins a table state if retained. Current performance or latest metadata does not identify which underlying records were included.",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-007",
+      "domain": "operations-automation",
+      "objective": "5.2 Design CI/CD and DevSecOps pipelines",
+      "type": "single",
+      "prompt": "A team switches models and must verify the new version follows policy as well as the previous one. Which release gate helps?",
+      "options": [
+        "Evaluate a fixed representative request set",
+        "Reuse the throughput gate for quality",
+        "Compare only the latency on one query",
+        "Require a change in the model name"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A fixed representative evaluation exposes output regressions and supports comparison. Latency and throughput constraints are useful but cannot establish policy compliance.",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-008",
+      "domain": "cloud-architecture",
+      "objective": "1.2 Integrate AI and ML services into architectures",
+      "type": "single",
+      "prompt": "An internal Bedrock assistant reads two revisions of the same operating guide. What should the release pipeline verify after a policy change?",
+      "options": [
+        "The replicas have matching total object bytes",
+        "Retired chunks no longer appear in retrieval",
+        "Each request uses the biggest embedding model",
+        "Chat output contains more supporting links"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The update is not safe until retired evidence stops appearing. Links, larger models and byte counts do not establish version validity.",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-009",
+      "domain": "cost-optimized-design",
+      "objective": "3.1 Design architectures based on AWS pricing models",
+      "type": "single",
+      "prompt": "Which workload is best suited to testing inference batching for savings?",
+      "options": [
+        "An interactive error recovery dialog",
+        "A voice menu that must answer now",
+        "A nightly offline classification job",
+        "A checkout policy check before payment"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A nightly job can typically tolerate batching latency. User-blocking and safety-related synchronous actions must first meet their strict response windows.",
+      "references": [
+        "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-010",
+      "domain": "cloud-architecture",
+      "objective": "1.5 Design data, storage, and database architectures",
+      "type": "single",
+      "prompt": "A customer needs inventory reservations and full-history scans without contention between them. Which design best fits?",
+      "options": [
+        "Query the latest analytics export as the writer",
+        "Run history scans and reservations in one query",
+        "Choose snapshots as the only inventory update API",
+        "Keep transactions on Aurora and export to S3"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Aurora preserves the transaction boundary, and S3 enables downstream analytics independently. An export or snapshot is not authoritative for new reservations.",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-011",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "single",
+      "prompt": "Developers want application-level authorization by user, action, and order. Which service is designed to help centralize those decisions?",
+      "options": [
+        "Amazon Verified Permissions",
+        "Amazon Inspector",
+        "AWS Verified Access",
+        "AWS Audit Manager"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Verified Permissions evaluates fine-grained application authorization policies for a principal, action, and resource. Network entry, vulnerability assessments, and evidence collection are separate responsibilities.",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-012",
+      "domain": "security-governance",
+      "objective": "2.1 Design identity security architectures",
+      "type": "single",
+      "prompt": "A deployment role gets a permissions boundary. Its policy does not otherwise allow the new release action. Can it perform that action?",
+      "options": [
+        "No; roles with boundaries cannot deploy",
+        "No; the boundary does not grant it",
+        "Yes; a boundary grants listed actions",
+        "Yes; role trust implies deployment access"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A permissions boundary establishes a maximum but does not add missing permissions. A separate grant is required, subject to other applicable policy constraints.",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-013",
+      "domain": "cloud-architecture",
+      "objective": "1.4 Design network architectures",
+      "type": "single",
+      "prompt": "Two isolated VPCs need access to the same internal catalog API without routing to one another. Which option exposes the service without providing general network adjacency?",
+      "options": [
+        "Create an internet gateway for each VPC",
+        "Attach both VPCs to one flat route table",
+        "Publish the service through AWS PrivateLink",
+        "Add bidirectional VPC routes for all subnets"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "PrivateLink can expose a specific service using interface endpoints. Broad routing violates the isolation requirement and an internet gateway is not private service exposure.",
+      "references": [
+        "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-014",
+      "domain": "resilience-migration",
+      "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
+      "type": "single",
+      "prompt": "A planned AWS FIS experiment can increase real-user failures. What should be in place before any approved run?",
+      "options": [
+        "A daily script with no recovery ownership",
+        "A single target list spanning all Regions",
+        "Automatic repetition until all targets fail",
+        "An alarm-backed stop and bounded targets"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Bounded experiments and stop signals cap the impact and preserve interpretability. Broad simultaneous changes or blind repetition increase blast radius and hide causes.",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-015",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "A restaurant system needs ordering per kitchen, replay and parallel processing across kitchens. What is the best partition key?",
+      "options": [
+        "Kitchen identifier",
+        "Restaurant fleet name",
+        "Fresh request UUID",
+        "Current epoch second"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The kitchen identifier groups events by the required ordering unit without forcing independent kitchens through the same logical partition key.",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-016",
+      "domain": "operations-automation",
+      "objective": "5.2 Design CI/CD and DevSecOps pipelines",
+      "type": "single",
+      "prompt": "A pipeline scans image A in test but rebuilds image B for production. Which fix ensures the approved image is deployed?",
+      "options": [
+        "Increase scanning concurrency for later jobs",
+        "Promote the verified artifact by digest",
+        "Rebuild from the branch on every deploy",
+        "Scan any image under the same mutable tag"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Promoting the same digest preserves artifact identity across stages. Matching mutable tags or sources do not establish equivalence of the deployed bytes.",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-017",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "single",
+      "prompt": "A data team suspects S3 objects contain sensitive information and wants discovery findings. Which service directly addresses that need?",
+      "options": [
+        "AWS Clean Rooms",
+        "AWS Verified Access",
+        "Amazon Macie",
+        "AWS Security Token Service"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Macie supports sensitive-data discovery in S3. The other services address collaboration, application access or credential issuance rather than scanning stored objects.",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-018",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "Refrigeration sensors produce status events that an auditor must reread by time after processing. Which core component fits?",
+      "options": [
+        "A public WebSocket endpoint without storage",
+        "An SNS topic with a single HTTP target",
+        "An SQS standard queue cleared on receipt",
+        "Kinesis Data Streams with set retention"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Kinesis retains records independently of consumer processing and can support replay. Live delivery channels without durable history cannot provide that review.",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-019",
+      "domain": "security-governance",
+      "objective": "2.1 Design identity security architectures",
+      "type": "single",
+      "prompt": "A data role permits decrypt and read. A different workload account cannot assume the role. Which policy layer should be checked first?",
+      "options": [
+        "The target role's trust policy",
+        "The archive's object version history",
+        "The local object retention policy",
+        "The role session's decrypt result"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A caller must first be eligible to assume the role. Object read and decrypt matter only after the required session exists.",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-020",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 Optimize storage and database costs",
+      "type": "single",
+      "prompt": "Rarely accessed datasets get a cheaper tier, but monthly recovery drills retrieve many objects. What must the forecast include?",
+      "options": [
+        "Peak compute charges without the retrieval portion",
+        "Retrieval volume plus storage and transition fees",
+        "The number of readers regardless of their traffic",
+        "Storage bytes only after dropping duplicate keys"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The total cost must account for the access pattern as well as storage. Repeated recovery reads may erase the savings or affect the deadline.",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-021",
+      "domain": "operations-automation",
+      "objective": "5.4 Design operational automation and resilient systems",
+      "type": "single",
+      "prompt": "A shared dependency becomes overloaded and five automated workers keep retrying. Which combination limits self-induced load?",
+      "options": [
+        "Switch all waiting work to immediate retries",
+        "Use periodic retries on the same second",
+        "Bound attempts and use jittered backoff",
+        "Increase concurrency whenever errors rise"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Bounded attempts prevent unending load and jitter avoids synchronized retries. Higher concurrency and aligned schedules make recovery harder for the dependency.",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-022",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "single",
+      "prompt": "During an investigation the auditor needs to distinguish an API call from a resource configuration state. Which source records the API activity?",
+      "options": [
+        "A CloudWatch dashboard for fleet capacity",
+        "A Budgets notification for the organization",
+        "A Config aggregator current resource view",
+        "A configured CloudTrail organization trail"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "CloudTrail records supported API activity, including caller information for applicable events. AWS Config provides supported configuration history and evaluations, useful for different evidence questions.",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-023",
+      "domain": "cloud-architecture",
+      "objective": "1.5 Design data, storage, and database architectures",
+      "type": "single",
+      "prompt": "Two stores reserve the same last unit through DynamoDB. Which write enforces the rule at the data boundary?",
+      "options": [
+        "Condition the reservation on stock remaining",
+        "Read stock twice from an eventually consistent view",
+        "Write both requests then choose by log timestamp",
+        "Use the larger stock count from a client cache"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A conditional write evaluates the condition with the write, rather than trusting a possibly stale stock observation made outside the operation.",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-024",
+      "domain": "cost-optimized-design",
+      "objective": "3.3 Design cost allocation and visibility solutions",
+      "type": "single",
+      "prompt": "Finance wants to group costs by division while preserving detailed line items. Which AWS mechanism fits the grouping?",
+      "options": [
+        "Create more CloudWatch metrics per account",
+        "Map billing line items with Cost Categories",
+        "Disable usage reports for untagged resources",
+        "Run GuardDuty with organization delegation"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cost Categories define business cost groupings in supported billing views. They do not replace detailed billing export or provide missing historical measurements.",
+      "references": [
+        "certifications/aws/lessons/161-cost-allocation-and-lifecycle"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-025",
+      "domain": "operations-automation",
+      "objective": "5.4 Design operational automation and resilient systems",
+      "type": "single",
+      "prompt": "An alarm restarts four workers repeatedly even when a downstream service is unavailable. How should remediation be designed?",
+      "options": [
+        "Restart every fleet instance at preset intervals",
+        "Increase parallelism whenever dependency errors rise",
+        "Limit remediation and gate on dependency health",
+        "Require the alarm to wait for monthly reporting"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A dependency-aware bounded remediation protects both the system and upstream dependencies. More simultaneous work can sustain the outage rather than resolve it.",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-026",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 Optimize storage and database costs",
+      "type": "single",
+      "prompt": "An archive must return a selected regulation notice within five minutes. What belongs in storage-class selection?",
+      "options": [
+        "Available storage classes in other Regions",
+        "Only the lowest monthly cost per GB",
+        "The volume's average write rate only",
+        "Restore-time distribution and retrieval pricing"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The minimum monthly rate can violate recall time or raise retrieval costs. Both actual access patterns and time-to-restore belong in the decision.",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-027",
+      "domain": "security-governance",
+      "objective": "2.2 Design solutions to implement encryption and key management strategies",
+      "type": "single",
+      "prompt": "An authorized cross-account read reaches an SSE-KMS object but decryption is denied. What should the architect evaluate together?",
+      "options": [
+        "External identity permissions and key policy",
+        "Bucket caching rules and storage class",
+        "CloudTrail event selectors and retention",
+        "Role session name and object metadata"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cross-account KMS use depends on authorization in both accounts. Object access and logging do not independently grant the cryptographic operation.",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-028",
+      "domain": "cost-optimized-design",
+      "objective": "3.1 Design architectures based on AWS pricing models",
+      "type": "single",
+      "prompt": "An inference team's lower-cost tier introduces more retries and misses the output quality floor. What should drive the choice?",
+      "options": [
+        "Cost per input token at the highest tier",
+        "Cost per valid outcome under its SLO",
+        "Cost per call before rejects or retries",
+        "Cost per allocated worker at launch"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Only valid completed outcomes count for the intended work. A cheaper attempt can raise total spend or violate quality when rework increases.",
+      "references": [
+        "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-029",
+      "domain": "cloud-architecture",
+      "objective": "1.2 Integrate AI and ML services into architectures",
+      "type": "single",
+      "prompt": "An engineer sees a current citation from another tenant in a generative assistant. Which change fixes the data boundary?",
+      "options": [
+        "Record a review flag after inference",
+        "Increase the response confidence threshold",
+        "Enforce tenant filters before retrieval",
+        "Remove source links from returned text"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Access must be applied before private evidence reaches generation. Hiding the link or reviewing the output later does not prevent the unauthorized retrieval.",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-030",
+      "domain": "operations-automation",
+      "objective": "5.1 Design infrastructure as code",
+      "type": "single",
+      "prompt": "An IaC construct generates resources differently for two Regions. What should reviewers inspect before deployment?",
+      "options": [
+        "Only the commit diff between process runs",
+        "Only the exported deployment role name",
+        "The stack status from last month's release",
+        "The synthesized templates for both Regions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Synthesized output shows the actual proposed resources and settings per target. Historical status or abstract construct diffs can omit Region-specific consequences.",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-031",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "single",
+      "prompt": "A retailer wants approved cross-company aggregates without giving each partner all source records. What fits?",
+      "options": [
+        "AWS Clean Rooms analysis rules",
+        "Cross-account roles with full S3 reads",
+        "Private subnets around unrestricted SQL",
+        "A shared table export for each partner"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Clean Rooms can constrain collaborative analysis through configured rules. Private connectivity alone does not prevent a permitted user from viewing raw data.",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-032",
+      "domain": "operations-automation",
+      "objective": "5.2 Design CI/CD and DevSecOps pipelines",
+      "type": "single",
+      "prompt": "A canary breaches its error threshold after writing new-format rows. Which prior design makes rollback safe?",
+      "options": [
+        "Use unique pipeline names for each version",
+        "Keep schemas compatible during coexistence",
+        "Let the canary write using its own account",
+        "Delete previous app artifacts after promotion"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "During the rollback window, the prior application must read data written by the newer version. Deployment rollback does not reverse those writes.",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-033",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "A ticket API hands off to a worker. A timeout does not tell the worker whether payment settled. What should happen before charging again?",
+      "options": [
+        "Route the request to a standby worker",
+        "Increase the SQS visibility timeout",
+        "Query with the original payment reference",
+        "Publish a new order with a fresh key"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The original payment reference lets the worker resolve ambiguity without creating a new charge. More time or new worker placement does not resolve settlement.",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-034",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "single",
+      "prompt": "A workload administrator can disable local evidence export. What design protects access to evidence already collected?",
+      "options": [
+        "Send a monthly summary to the workload role",
+        "Attach the export to the workload dashboard",
+        "Keep logs on the workload's attached disk",
+        "Store protected copies in another account"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A separately controlled archive preserves earlier evidence across workload-account actions. Keeping copies in the workload's own trust boundary defeats this goal.",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-035",
+      "domain": "cloud-architecture",
+      "objective": "1.3 Design hybrid cloud integration patterns",
+      "type": "single",
+      "prompt": "Clinics lose their dedicated circuit during a busy hour. What should be verified before counting a VPN as adequate backup?",
+      "options": [
+        "Its tested capacity under failover demand",
+        "Its billed hours under normal conditions",
+        "Its throughput while the circuit is idle",
+        "Its status when there is no active route"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A backup must carry the permitted traffic under actual failure conditions. An idle test or status check does not establish usable capacity.",
+      "references": [
+        "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-036",
+      "domain": "cloud-architecture",
+      "objective": "1.5 Design data, storage, and database architectures",
+      "type": "multiple",
+      "prompt": "Which two choices separate inventory correctness from reproducible analytics? (Choose two.)",
+      "options": [
+        "Use the latest table state for previous reports",
+        "Use nightly report totals to reserve new stock",
+        "Apply conditional writes at reservation time",
+        "Pin published reports to a retained dataset revision"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Conditional writes protect the business invariant under concurrency. A retained revision makes past analysis reproducible without pretending the export is an operational source.",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-037",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "A regional logistics UI needs route-by-path routing to HTTP container services. What should the ingress team configure?",
+      "options": [
+        "A Transit Gateway route association",
+        "Application Load Balancer listener rules",
+        "Network Load Balancer TCP listener groups",
+        "An S3 interface endpoint policy"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An Application Load Balancer can match HTTP paths and forward to different target groups. The other choices operate at different layers.",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-038",
+      "domain": "security-governance",
+      "objective": "2.5 Design security and responsible AI controls",
+      "type": "single",
+      "prompt": "A bank wants to block disallowed text generated by an assistant. Which control applies to model content rather than business transactions?",
+      "options": [
+        "Use a CloudFormation Hook on releases",
+        "Attach a blanket tool execution role",
+        "Apply a Bedrock Guardrails policy",
+        "Wait for a Step Functions task token"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Guardrails can screen model inputs or outputs. Tool roles, approval workflows and infrastructure hooks act on separate authorization or deployment decisions.",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-039",
+      "domain": "operations-automation",
+      "objective": "5.4 Design operational automation and resilient systems",
+      "type": "single",
+      "prompt": "Two isolated recovery exercises succeeded, but neither occurred while migration writes were frozen. What should acceptance include?",
+      "options": [
+        "Collect another basic monthly uptime report",
+        "Run the cheaper of the old drills again",
+        "Wait until the migration has finished fully",
+        "Replay recovery during the cutover window"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The combined scenario can reveal interactions that isolated exercises cannot. Replaying the actual decision boundary provides evidence that intake and recovery still work.",
+      "references": [
+        "certifications/aws/lessons/167-solution-architecture-packet",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-040",
+      "domain": "resilience-migration",
+      "objective": "4.2 Design disaster recovery architectures",
+      "type": "single",
+      "prompt": "A recovery Region runs a fully functioning reduced-capacity copy that scales after failover. Which pattern describes it?",
+      "options": [
+        "Warm standby",
+        "Multi-Region active-active",
+        "Backup and restore",
+        "Pilot light only"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Warm standby keeps a scaled-down but functional workload. Pilot light retains selected components and requires additional startup steps to provide service.",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-041",
+      "domain": "security-governance",
+      "objective": "2.3 Design multi-account governance and compliance solutions",
+      "type": "single",
+      "prompt": "An organization applies a Region SCP yet wants a controlled exception for an approved global-service dependency. What is the best rollout plan?",
+      "options": [
+        "Rely on support staff to name resources correctly",
+        "Test scoped exceptions in a pilot OU",
+        "Treat an alert as a preventive policy grant",
+        "Remove the Region control in every account"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A tightly scoped, tested exception addresses necessary dependencies without reopening the global control surface. Alerts and naming do not change authorization.",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-042",
+      "domain": "security-governance",
+      "objective": "2.2 Design solutions to implement encryption and key management strategies",
+      "type": "multiple",
+      "prompt": "A delegated reader from another account uses SSE-KMS evidence. Which two permissions need separate checks? (Choose two.)",
+      "options": [
+        "The reader can use the applicable KMS key",
+        "The reader can approve a new service role",
+        "The reader can read the requested S3 object",
+        "The reader can set the audit log retention"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "S3 object retrieval and KMS decryption are independent operations. Audit configuration and role approval are unrelated to that read path.",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-043",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "A ticket processor sees the same event twice after worker recovery. What design prevents a second ticket?",
+      "options": [
+        "Extend the merchant API request deadline",
+        "Increase the worker's queue polling interval",
+        "Apply a conditional write keyed by order",
+        "Choose a new message ID on each receipt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A conditional write guards the business record by testing whether the order was already issued. Changing polling or message identifiers does not make downstream side effects idempotent.",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-044",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "One ECS team wants native service discovery and connection features for ECS services only. Which option is the most direct?",
+      "options": [
+        "Deploy an internal NAT gateway",
+        "Subscribe every service to an SNS topic",
+        "Front every service with CloudFront",
+        "Configure ECS Service Connect"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Service Connect supports ECS service-to-service networking with endpoint names for each participating service. Egress, content delivery, and application messaging address different problems than discovery and transport.",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-045",
+      "domain": "cost-optimized-design",
+      "objective": "3.2 Optimize data transfer and network costs",
+      "type": "single",
+      "prompt": "A static document is fetched worldwide hundreds of times per hour. Which action reduces repeated origin requests without affecting the document version?",
+      "options": [
+        "Cache the versioned URL at CloudFront",
+        "Replicate every fetch request to the origin",
+        "Send every download through a NAT gateway",
+        "Disable edge caching for stable versioned URLs"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A stable versioned URL can be cached safely for a public artifact. Extra origin requests and unrelated NAT changes do not address repeat origin traffic.",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-046",
+      "domain": "operations-automation",
+      "objective": "5.3 Design observability and monitoring solutions",
+      "type": "single",
+      "prompt": "An application maintains flat p95 inference latency but agents stop completing transactions. What telemetry would discriminate tool failures?",
+      "options": [
+        "A weekly snapshot of data transfer costs",
+        "Per-tool outcomes correlated with workflow traces",
+        "An account-wide count of inference requests",
+        "The month-end CPU report across accounts"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Per-tool outcomes and correlated traces show the failing workflow stage. Model request volume and aggregate spend do not signal successful downstream actions.",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-047",
+      "domain": "security-governance",
+      "objective": "2.5 Design security and responsible AI controls",
+      "type": "multiple",
+      "prompt": "Which two controls must an executor verify before issuing a proposed claim refund? (Choose two.)",
+      "options": [
+        "The model used the highest inference tier",
+        "The caller may execute the action on that claim",
+        "The chat included a citation to the policy",
+        "The approval binds to the exact payment details"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Tool authorization defines who may act, and approval narrows the permitted operation to exact business details. Model tier and citations cannot authorize money movement.",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-048",
+      "domain": "resilience-migration",
+      "objective": "4.1 Design migration strategies by using AWS frameworks",
+      "type": "single",
+      "prompt": "A migration wave includes a database plus dependent batch clients. What should determine the wave boundary?",
+      "options": [
+        "The alphabetical order of DNS names",
+        "The newest servers by operating system date",
+        "Observed dependencies and rollback coupling",
+        "The order of teams in the org chart"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Observed dependencies and rollback coupling determine which components can safely move together. Organizational or naming patterns can miss actual usage.",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-049",
+      "domain": "security-governance",
+      "objective": "2.3 Design multi-account governance and compliance solutions",
+      "type": "single",
+      "prompt": "A company wants to restrict Regions for an OU while teams retain deployment autonomy. Which mechanism sets that ceiling?",
+      "options": [
+        "An IAM Identity Center permission grant",
+        "A CloudTrail account event selector",
+        "A CloudWatch billing metric alarm",
+        "An Organizations service control policy"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An SCP can set a permissions ceiling on affected principals in member accounts. Monitoring and permission grants do not impose that OU-wide boundary.",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-050",
+      "domain": "operations-automation",
+      "objective": "5.3 Design observability and monitoring solutions",
+      "type": "multiple",
+      "prompt": "Which two signals help distinguish fast but ineffective agent responses? (Choose two.)",
+      "options": [
+        "Per-tool failure rates with trace correlation",
+        "Average object age in backup buckets",
+        "Instance tags aggregated across all regions",
+        "Valid user outcomes per workflow start"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Outcome quality shows whether the user got useful work, and per-tool traces locate failure. Resource labels and backup ages do not explain workflow behavior.",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-051",
+      "domain": "resilience-migration",
+      "objective": "4.1 Design migration strategies by using AWS frameworks",
+      "type": "single",
+      "prompt": "A VM must move with minimal application changes ahead of a separate modernization project. What strategy fits?",
+      "options": [
+        "Rehost using a supported migration path",
+        "Retain it indefinitely in its current network",
+        "Replace it with a new SaaS application",
+        "Refactor into event-driven functions immediately"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rehosting meets the near-term relocation constraint with minimal application changes. Refactoring or replacement changes application behavior or operating assumptions and belongs in a separate decision.",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-052",
+      "domain": "resilience-migration",
+      "objective": "4.2 Design disaster recovery architectures",
+      "type": "single",
+      "prompt": "A drill recovers the app in 30 minutes, under a 40-minute RTO, but loses 11 minutes of updates against a 10-minute RPO. What is the result?",
+      "options": [
+        "Both recovery objectives fail",
+        "RTO passes; RPO fails",
+        "RTO fails; RPO passes",
+        "Both recovery objectives pass"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RTO measures interruption and RPO measures tolerable data loss. Meeting the first bound does not offset one extra minute of lost updates.",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-053",
+      "domain": "resilience-migration",
+      "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
+      "type": "single",
+      "prompt": "An operations group must prove a backup can recover after the workload account cannot help. What evidence is strongest?",
+      "options": [
+        "A list of copied snapshot names and sizes",
+        "A runbook note claiming regional capacity",
+        "A validated restore using recovery account access",
+        "A screenshot of successful source account backups"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A validated recovery-account restore tests usable backups, decryption and capacity. Copy job status alone does not prove restoration when the primary account is unavailable.",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-054",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "single",
+      "prompt": "A web API needs managed inspection of suspicious HTTP requests and also verifies order ownership inside its code. Which service fits the first requirement?",
+      "options": [
+        "Amazon Macie as the order authorizer",
+        "Amazon GuardDuty as the HTTP router",
+        "AWS Config on the order database",
+        "AWS WAF on a supported front door"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "WAF evaluates supported HTTP traffic against rules. It does not replace application ownership checks; Config, GuardDuty and Macie address different concerns.",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-055",
+      "domain": "resilience-migration",
+      "objective": "4.1 Design migration strategies by using AWS frameworks",
+      "type": "single",
+      "prompt": "One function of a legacy application can move behind an existing API without moving the whole estate. What fits incremental modernization?",
+      "options": [
+        "Route one bounded slice using a strangler pattern",
+        "Replace the database and all callers in one wave",
+        "Freeze every release until all code is rewritten",
+        "Rehost the entire estate with no interface changes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Strangler migration replaces a bounded route behind a stable interface. It enables incremental validation and reversal without forcing simultaneous replacement.",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-056",
+      "domain": "operations-automation",
+      "objective": "5.2 Design CI/CD and DevSecOps pipelines",
+      "type": "single",
+      "prompt": "A release pipeline's workload role can read every production secret even while testing. Which change best limits the blast radius?",
+      "options": [
+        "Move every secret into pipeline environment logs",
+        "Use scoped deployment roles per environment",
+        "Publish the deployment credentials with artifacts",
+        "Use one permanent credential per app team"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Scoped roles constrain each environment's delegated actions and resource access so a test deployment need not access production secrets. Permanent or shared credentials unnecessarily widen access between stages.",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-057",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 Optimize storage and database costs",
+      "type": "single",
+      "prompt": "A team pays to retain repetitive debug logs after its system is stable. Which policy preserves the useful monitoring signal while reducing cost?",
+      "options": [
+        "Publish every debug field as a new metric dimension",
+        "Keep the debug volume and log payloads for longer",
+        "Keep SLO metrics and shorten debug retention",
+        "Disable user outcome metrics and retain debug logs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Preserving outcome metrics sustains visibility while selective retention addresses log volume. High cardinality and more retained bytes can increase costs.",
+      "references": [
+        "certifications/aws/lessons/161-cost-allocation-and-lifecycle"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-058",
+      "domain": "security-governance",
+      "objective": "2.2 Design solutions to implement encryption and key management strategies",
+      "type": "single",
+      "prompt": "An audit role needs evidence metadata and API activity, but users must not read the document contents. Which separation directly protects the data?",
+      "options": [
+        "Allow unrestricted read for a shorter session",
+        "Permit decrypt and mask names in audit logs",
+        "Rotate the key after every audit report",
+        "Keep decrypt authorization off the audit role"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Removing decrypt permission protects content independently of metadata access. Short sessions and key rotation do not substitute for denying an unauthorized operation.",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-059",
+      "domain": "security-governance",
+      "objective": "2.5 Design security and responsible AI controls",
+      "type": "single",
+      "prompt": "A human approves an agent's proposed refund for 12 dollars. The agent changes the amount to 15 before invoking the tool. What now?",
+      "options": [
+        "Reject and require approval for the change",
+        "Block only when the text contains private data",
+        "Permit the request because the claim matches",
+        "Permit if the revised amount is under budget"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Approval covers the original proposal, not any request on the claim. Cost ceilings and content screens do not replace approval at execution.",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-060",
+      "domain": "resilience-migration",
+      "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
+      "type": "single",
+      "prompt": "A design is deployed in three AZs but depends on one regional state store. Which evidence is missing for Region-loss continuity?",
+      "options": [
+        "CPU remaining steady in each local zone",
+        "Recovery with the entire primary Region absent",
+        "Traffic surviving the loss of one instance",
+        "Load balancing across three local zones"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The regional dependency can fail across all local AZs. A regional exercise with replicated state and successful client operations tests the larger fault boundary.",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-061",
+      "domain": "operations-automation",
+      "objective": "5.4 Design operational automation and resilient systems",
+      "type": "single",
+      "prompt": "A packet lists every managed service but omits rejected alternatives. What should the architect add?",
+      "options": [
+        "An expanded list of services in each subnet",
+        "The code name of every launch milestone",
+        "Constraints, alternatives and reconsideration triggers",
+        "A screenshot of the account's billing page"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A decision record should explain why a choice satisfies the requirements and what evidence would change it. An inventory does not preserve that reasoning.",
+      "references": [
+        "certifications/aws/lessons/167-solution-architecture-packet",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-062",
+      "domain": "operations-automation",
+      "objective": "5.4 Design operational automation and resilient systems",
+      "type": "single",
+      "prompt": "The board sees passing cost, continuity and operations evidence, but tenant authorization was never validated. What is the release decision?",
+      "options": [
+        "Average the scores and accept at 80 percent",
+        "Downgrade the missing gate to informational",
+        "Release after spending below the cost target",
+        "Block release on the missing security gate"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Security, reliability and other mandatory checks are independent constraints. A favorable trade-off on cost cannot substitute for missing authorization evidence.",
+      "references": [
+        "certifications/aws/lessons/167-solution-architecture-packet",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-063",
+      "domain": "security-governance",
+      "objective": "2.3 Design multi-account governance and compliance solutions",
+      "type": "single",
+      "prompt": "A security team needs consistent account enrollment into its existing Organizations landing zone. Which mechanism is designed for it?",
+      "options": [
+        "AWS Control Tower account enrollment",
+        "Amazon CloudWatch cross-account metrics",
+        "Amazon EC2 Image Builder image recipes",
+        "AWS Backup cross-Region copy jobs"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Control Tower supports landing-zone governance and account enrollment. Telemetry, backups and image pipelines can operate afterward but do not enroll accounts.",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-064",
+      "domain": "cloud-architecture",
+      "objective": "1.2 Integrate AI and ML services into architectures",
+      "type": "single",
+      "prompt": "A trained pressure predictor receives only structured measurements and needs controlled endpoint capacity. Which service fits that workload?",
+      "options": [
+        "Use Amazon Athena to embed the measurements",
+        "Host inference on a SageMaker AI endpoint",
+        "Store model binaries in a vector index only",
+        "Translate every query into a chat prompt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A SageMaker AI endpoint can serve the existing trained model as an inference deployment. A generative prompt or vector index does not serve that model.",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-065",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 Optimize storage and database costs",
+      "type": "single",
+      "prompt": "A database worker's uniform I/O need increases while its capacity remains constant. Which change avoids paying for unneeded block capacity?",
+      "options": [
+        "Grow every volume until capacity doubles",
+        "Replace block storage with cold object storage",
+        "Evaluate gp3 with separately configured IOPS",
+        "Extend version retention on all database backups"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "gp3 allows provisioned performance to be evaluated separately from storage size. Capacity growth or backup retention does not meet this requirement directly.",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-066",
+      "domain": "resilience-migration",
+      "objective": "4.1 Design migration strategies by using AWS frameworks",
+      "type": "single",
+      "prompt": "A compatible database target is current enough to migrate, but the target has already accepted writes. What must happen before DNS reversion?",
+      "options": [
+        "Retry the initial copy of stale source data",
+        "Extend the original hostname's DNS TTL",
+        "Stop validating replication on both sides",
+        "Reconcile target writes with the original source"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Once target writes exist, moving traffic back alone can lose committed changes. Reconciliation or a tested reverse data path is needed before reversion.",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-067",
+      "domain": "cost-optimized-design",
+      "objective": "3.3 Design cost allocation and visibility solutions",
+      "type": "single",
+      "prompt": "Three teams share an inference bill. Total token use is measured by team, but unknown calls also occur. How should shared usage be allocated?",
+      "options": [
+        "Allocate measured usage and retain an unknown bucket",
+        "Drop unknown traffic from both sides of the report",
+        "Allocate all usage to the team with newest tags",
+        "Allocate the full shared bill to every team"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Measured usage provides a reproducible allocation driver, while an unknown bucket keeps the result reconcilable to the bill and exposes missing measurements.",
+      "references": [
+        "certifications/aws/lessons/161-cost-allocation-and-lifecycle"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-068",
+      "domain": "cost-optimized-design",
+      "objective": "3.1 Design architectures based on AWS pricing models",
+      "type": "single",
+      "prompt": "A telemetry fleet has predictable base compute and short bursts that can restart. Which purchase pattern minimizes risk of paying for unused capacity?",
+      "options": [
+        "Reserve peak capacity for all queues indefinitely",
+        "Commit to measured baseline and test Spot for bursts",
+        "Commit to last year's peak and stop unused tasks",
+        "Run the strictest workloads only on Spot capacity"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A predictable floor suits commitment; retry-tolerant bursts can use Spot. Purchasing for peaks or putting strict work solely on interrupted capacity ignores workload shape.",
+      "references": [
+        "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-069",
+      "domain": "cloud-architecture",
+      "objective": "1.4 Design network architectures",
+      "type": "single",
+      "prompt": "A hybrid workload resolves private names in both directions. What should the test include after route failover?",
+      "options": [
+        "The expiration time of the service certificate",
+        "The total number of private hosted zones",
+        "DNS queries from each side and return traffic",
+        "A traceroute only from the cloud workload"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Replaying queries from both sides verifies the forwarding and return paths. Certificate metadata and zone counts do not show the required lookups work.",
+      "references": [
+        "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-070",
+      "domain": "security-governance",
+      "objective": "2.4 Design architectures to meet compliance requirements",
+      "type": "single",
+      "prompt": "A workforce app must check device and identity context before employees reach it. Which service addresses application access at that boundary?",
+      "options": [
+        "Amazon S3 Object Lock",
+        "Amazon Inspector",
+        "AWS Backup Vault Lock",
+        "AWS Verified Access"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Verified Access can evaluate application access using configured trust context. Vulnerability scanning and retention enforcement do not authenticate employees or evaluate device posture.",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-071",
+      "domain": "operations-automation",
+      "objective": "5.3 Design observability and monitoring solutions",
+      "type": "single",
+      "prompt": "Which service-level indicator best matches a crew assistant whose user needs a correct finished task?",
+      "options": [
+        "Valid completions divided by starts",
+        "Median inference time on good answers",
+        "Completed tool invocations per minute",
+        "Logged API events divided by attempts"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Valid completions measure the user's outcome and count abandoned or invalid work against the indicator. Component timing and throughput alone can look healthy.",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-072",
+      "domain": "cloud-architecture",
+      "objective": "1.1 Design architectures built for the cloud",
+      "type": "single",
+      "prompt": "A county workflow must wait hours for validation and resume from its last business step. Which option fits?",
+      "options": [
+        "A function sleeping between checks",
+        "A durable Step Functions workflow",
+        "An HTTP request held by the client",
+        "A periodic job that restarts all steps"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Durable workflow state lets the application resume after a wait, without keeping execution resources alive or repeating all previous side effects.",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-073",
+      "domain": "resilience-migration",
+      "objective": "4.3 Design solutions to meet business continuity and resiliency requirements",
+      "type": "multiple",
+      "prompt": "Which two measurements belong in a regional recovery drill for a transaction system? (Choose two.)",
+      "options": [
+        "Number of pages created for the meeting",
+        "Last durable update available after restore",
+        "Time until a real user action works again",
+        "Total objects listed in a staging account"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "The timing measurement supports RTO, while the durable update lets the team estimate actual data loss against RPO. Artifact counts establish neither.",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-074",
+      "domain": "cost-optimized-design",
+      "objective": "3.2 Optimize data transfer and network costs",
+      "type": "single",
+      "prompt": "A VPC's AWS-bound NAT usage is mostly Amazon S3 data access. What should the cost review consider first?",
+      "options": [
+        "A second Transit Gateway for the VPC",
+        "A second NAT gateway for all S3 paths",
+        "An S3 gateway endpoint for eligible paths",
+        "An internet-facing load balancer for S3"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An S3 gateway endpoint can route eligible traffic without NAT processing. The comparison should use real traffic paths and verify routing and policy before rollout.",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-075",
+      "domain": "operations-automation",
+      "objective": "5.2 Design CI/CD and DevSecOps pipelines",
+      "type": "multiple",
+      "prompt": "Which two conditions support safe application rollback after a canary fails? (Choose two.)",
+      "options": [
+        "Retain the previous approved deployable digest",
+        "Keep new writes readable by the previous version",
+        "Automatically promote on any HTTP success",
+        "Delete all earlier images after each release"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Retaining deployed bytes and preserving data compatibility make reversal possible. A correct artifact alone is not enough if the previous version cannot read new writes.",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    }
+  ]
+}

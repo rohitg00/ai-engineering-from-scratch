@@ -1,0 +1,78 @@
+{
+  "lesson": "167-solution-architecture-packet",
+  "title": "Solution Architecture Packet",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What happens when one mandatory decision gate fails?",
+      "options": [
+        "Other gates can outweigh it",
+        "The deployment changes its Region",
+        "The release stays blocked",
+        "Finance automatically approves it"
+      ],
+      "correct": 2,
+      "explanation": "The release stays blocked fits the stated boundary. A single failed mandatory gate blocks the packet regardless of strengths in the other domains."
+    },
+    {
+      "stage": "check",
+      "question": "The board sees passing cost, continuity and operations evidence, but tenant authorization was never validated. What is the release decision?",
+      "options": [
+        "Release after spending below the cost target",
+        "Average the scores and accept at 80 percent",
+        "Downgrade the missing gate to informational",
+        "Block release on the missing security gate"
+      ],
+      "correct": 3,
+      "explanation": "Security, reliability and other mandatory checks are independent constraints. A favorable trade-off on cost cannot substitute for missing authorization evidence."
+    },
+    {
+      "stage": "check",
+      "question": "A packet lists every managed service but omits rejected alternatives. What should the architect add?",
+      "options": [
+        "Constraints, alternatives and reconsideration triggers",
+        "A screenshot of the account's billing page",
+        "The code name of every launch milestone",
+        "An expanded list of services in each subnet"
+      ],
+      "correct": 0,
+      "explanation": "A decision record should explain why a choice satisfies the requirements and what evidence would change it. An inventory does not preserve that reasoning."
+    },
+    {
+      "stage": "check",
+      "question": "Two isolated recovery exercises succeeded, but neither occurred while migration writes were frozen. What should acceptance include?",
+      "options": [
+        "Collect another basic monthly uptime report",
+        "Replay recovery during the cutover window",
+        "Wait until the migration has finished fully",
+        "Run the cheaper of the old drills again"
+      ],
+      "correct": 1,
+      "explanation": "The combined scenario can reveal interactions that isolated exercises cannot. Replaying the actual decision boundary provides evidence that intake and recovery still work."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Northbank Response lab gate (architecture / security / cost / continuity / operations)?",
+      "options": [
+        "1 / 0 / 0 / 1 / 0",
+        "-1 / 0 / 0 / 1 / 0",
+        "1 / 1 / 1 / 1 / 1",
+        "1 / 1 / 0 / 1 / 1"
+      ],
+      "correct": 2,
+      "explanation": "The baseline meets all fixture requirements. Each field represents independent evidence accepted by its owner; 1 means accepted and 0 means unresolved."
+    },
+    {
+      "stage": "post",
+      "question": "What should Northbank Response do when the boundary-failure fixture returns?",
+      "options": [
+        "Promote using the alternate case as proof",
+        "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence"
+      ],
+      "correct": 3,
+      "explanation": "A passing alternate does not override the failed requirement. A single failed mandatory gate blocks the packet regardless of strengths in the other domains."
+    }
+  ]
+}

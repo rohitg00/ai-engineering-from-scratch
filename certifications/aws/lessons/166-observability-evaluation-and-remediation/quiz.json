@@ -1,0 +1,78 @@
+{
+  "lesson": "166-observability-evaluation-and-remediation",
+  "title": "Observability, Evaluation, and Remediation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What counts as useful completion for the assistant?",
+      "options": [
+        "Every acknowledged starting request",
+        "A correct completed user task",
+        "Any successful tool call response",
+        "A fast but malformed model result"
+      ],
+      "correct": 1,
+      "explanation": "A correct completed user task fits the stated boundary. Fast invalid results are failures when the SLI measures useful completion."
+    },
+    {
+      "stage": "check",
+      "question": "An application maintains flat p95 inference latency but agents stop completing transactions. What telemetry would discriminate tool failures?",
+      "options": [
+        "A weekly snapshot of data transfer costs",
+        "The month-end CPU report across accounts",
+        "Per-tool outcomes linked to workflow traces",
+        "An account-wide count of inference requests"
+      ],
+      "correct": 2,
+      "explanation": "Per-tool outcomes and correlated traces show the failing workflow stage. Model request volume and aggregate spend do not signal successful downstream actions."
+    },
+    {
+      "stage": "check",
+      "question": "A team switches models and must verify the new version follows policy as well as the previous one. Which release gate helps?",
+      "options": [
+        "Reuse the throughput gate for quality",
+        "Compare only the latency on one query",
+        "Require a change in the model name",
+        "Evaluate a fixed representative request set"
+      ],
+      "correct": 3,
+      "explanation": "A fixed representative evaluation exposes output regressions and supports comparison. Latency and throughput constraints are useful but cannot establish policy compliance."
+    },
+    {
+      "stage": "check",
+      "question": "A shared dependency becomes overloaded and five automated workers keep retrying. Which combination limits self-induced load?",
+      "options": [
+        "Bound attempts and use jittered backoff",
+        "Switch all waiting work to immediate retries",
+        "Use periodic retries on the same second",
+        "Increase concurrency whenever errors rise"
+      ],
+      "correct": 0,
+      "explanation": "Bounded attempts prevent unending load and jitter avoids synchronized retries. Higher concurrency and aligned schedules make recovery harder for the dependency."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Linden Energy lab gate (completions / invalid / started / goal percent)?",
+      "options": [
+        "-1 / 5 / 100 / 99",
+        "100 / 1 / 100 / 99",
+        "100 / 5 / 100 / 99",
+        "100 / 0 / 0 / 99"
+      ],
+      "correct": 1,
+      "explanation": "The baseline meets all fixture requirements. Fast but wrong completions count as errors, as do workflows that never complete."
+    },
+    {
+      "stage": "post",
+      "question": "What should Linden Energy do when the boundary-failure fixture returns?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof",
+        "Record the block and collect missing evidence",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 2,
+      "explanation": "A passing alternate does not override the failed requirement. Fast invalid results are failures when the SLI measures useful completion."
+    }
+  ]
+}

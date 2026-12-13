@@ -1,0 +1,78 @@
+{
+  "lesson": "152-bedrock-rag-and-inference",
+  "title": "Bedrock, RAG, and ML Inference",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When must the query path enforce document access?",
+      "options": [
+        "Before restricted context is retrieved",
+        "After the user reads the final reply",
+        "Only when the citation is rendered",
+        "After the index sends all candidate rows"
+      ],
+      "correct": 0,
+      "explanation": "Before restricted context is retrieved fits the stated boundary. An apparently fluent answer does not count as cited without supporting retrieval evidence."
+    },
+    {
+      "stage": "check",
+      "question": "An engineer sees a current citation from another tenant in a generative assistant. Which change fixes the data boundary?",
+      "options": [
+        "Remove source links from returned text",
+        "Enforce tenant filters before retrieval",
+        "Record a review flag after inference",
+        "Increase the response confidence threshold"
+      ],
+      "correct": 1,
+      "explanation": "Access must be applied before private evidence reaches generation. Hiding the link or reviewing the output later does not prevent the unauthorized retrieval."
+    },
+    {
+      "stage": "check",
+      "question": "A trained pressure predictor receives only structured measurements and needs controlled endpoint capacity. Which service fits that workload?",
+      "options": [
+        "Use Amazon Athena to embed the measurements",
+        "Translate every query into a chat prompt",
+        "Host inference on a SageMaker AI endpoint",
+        "Store model binaries in a vector index only"
+      ],
+      "correct": 2,
+      "explanation": "A SageMaker AI endpoint can serve the existing trained model as an inference deployment. A generative prompt or vector index does not serve that model."
+    },
+    {
+      "stage": "check",
+      "question": "An internal Bedrock assistant reads two revisions of the same operating guide. What should the release pipeline verify after a policy change?",
+      "options": [
+        "The replicas have matching total object bytes",
+        "Each request uses the biggest embedding model",
+        "Chat output contains more supporting links",
+        "Retired chunks no longer appear in retrieval"
+      ],
+      "correct": 3,
+      "explanation": "The update is not safe until retired evidence stops appearing. Links, larger models and byte counts do not establish version validity."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Juniper Water lab gate (cited / answerable / coverage percent / forbidden hits)?",
+      "options": [
+        "94 / 100 / 94 / 0",
+        "-1 / 100 / 94 / 1",
+        "99 / 100 / 94 / 1",
+        "1 / 0 / 94 / 0"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. An unauthorized retrieval fails the release even if citations meet the target."
+    },
+    {
+      "stage": "post",
+      "question": "What should Juniper Water do when the boundary-failure fixture returns?",
+      "options": [
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence",
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. An apparently fluent answer does not count as cited without supporting retrieval evidence."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "151-event-driven-and-container-platforms",
+  "title": "Event-Driven and Container Platforms",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which identifier preserves scanner event order per cargo unit?",
+      "options": [
+        "Cargo unit identifier",
+        "Current UTC timestamp",
+        "New random identifier",
+        "Scanner firmware revision"
+      ],
+      "correct": 0,
+      "explanation": "Cargo unit identifier fits the stated boundary. A consumer offset is useful only while the original records remain available."
+    },
+    {
+      "stage": "check",
+      "question": "Refrigeration sensors produce status events that an auditor must reread by time after processing. Which core component fits?",
+      "options": [
+        "A public WebSocket endpoint without storage",
+        "Kinesis Data Streams with set retention",
+        "An SQS standard queue cleared on receipt",
+        "An SNS topic with a single HTTP target"
+      ],
+      "correct": 1,
+      "explanation": "Kinesis retains records independently of consumer processing and can support replay. Live delivery channels without durable history cannot provide that review."
+    },
+    {
+      "stage": "check",
+      "question": "A restaurant system needs ordering per kitchen, replay and parallel processing across kitchens. What is the best partition key?",
+      "options": [
+        "Restaurant fleet name",
+        "Current epoch second",
+        "Kitchen identifier",
+        "Fresh request UUID"
+      ],
+      "correct": 2,
+      "explanation": "The kitchen identifier groups events by the required ordering unit without forcing independent kitchens through the same logical partition key."
+    },
+    {
+      "stage": "check",
+      "question": "One ECS team wants native service discovery and connection features for ECS services only. Which option is the most direct?",
+      "options": [
+        "Deploy an internal NAT gateway",
+        "Front every service with CloudFront",
+        "Subscribe every service to an SNS topic",
+        "Configure ECS Service Connect"
+      ],
+      "correct": 3,
+      "explanation": "Service Connect supports ECS service-to-service networking. Egress, content delivery and application messaging address different problems than discovery and transport."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Hawthorn Docks lab gate (retention hours / lag hours / buffer hours)?",
+      "options": [
+        "36 / 24 / 12",
+        "-1 / 24 / 12",
+        "24 / 24 / 12",
+        "36 / 25 / 12"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. The lag is measured from the oldest record needed; the buffer covers time to recover before retention expires."
+    },
+    {
+      "stage": "post",
+      "question": "What should Hawthorn Docks do when the boundary-failure fixture returns?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Record the block and collect missing evidence",
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. A consumer offset is useful only while the original records remain available."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "161-cost-allocation-and-lifecycle",
+  "title": "Cost Allocation and Lifecycle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How should unknown usage appear in a chargeback model?",
+      "options": [
+        "As a visible unattributed category",
+        "As usage outside the bill totals",
+        "As a hidden part of reported savings",
+        "As a full charge to each workspace"
+      ],
+      "correct": 0,
+      "explanation": "As a visible unattributed category fits the stated boundary. Allocation must reconcile to the shared bill without hiding unknown ownership."
+    },
+    {
+      "stage": "check",
+      "question": "Three teams share an inference bill. Total token use is measured by team, but unknown calls also occur. How should shared usage be allocated?",
+      "options": [
+        "Allocate all usage to the team with newest tags",
+        "Allocate measured usage and retain an unknown bucket",
+        "Allocate the full shared bill to every team",
+        "Drop unknown traffic from both sides of the report"
+      ],
+      "correct": 1,
+      "explanation": "Measured usage provides a reproducible allocation driver, while an unknown bucket keeps the result reconcilable to the bill and exposes missing measurements."
+    },
+    {
+      "stage": "check",
+      "question": "Finance wants to group costs by division while preserving detailed line items. Which AWS mechanism fits the grouping?",
+      "options": [
+        "Create more CloudWatch metrics per account",
+        "Run GuardDuty with organization delegation",
+        "Map billing line items with Cost Categories",
+        "Disable usage reports for untagged resources"
+      ],
+      "correct": 2,
+      "explanation": "Cost Categories define business cost groupings in supported billing views. They do not replace detailed billing export or provide missing historical measurements."
+    },
+    {
+      "stage": "check",
+      "question": "A team pays to retain repetitive debug logs after its system is stable. Which policy preserves the useful monitoring signal while reducing cost?",
+      "options": [
+        "Disable user outcome metrics and retain debug logs",
+        "Keep the debug volume and log payloads for longer",
+        "Publish every debug field as a new metric dimension",
+        "Keep SLO metrics and shorten debug retention"
+      ],
+      "correct": 3,
+      "explanation": "Preserving outcome metrics sustains visibility while selective retention addresses log volume. High cardinality and more retained bytes can increase costs."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Alder Robotics lab gate (total units / attributed units / ceiling percent)?",
+      "options": [
+        "100 / 95 / 5",
+        "100 / 101 / 5",
+        "-1 / 89 / 5",
+        "100 / 89 / 5"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. A suspected overcount is an error, not a negative unallocated amount."
+    },
+    {
+      "stage": "post",
+      "question": "What should Alder Robotics do when the boundary-failure fixture returns?",
+      "options": [
+        "Promote using the alternate case as proof",
+        "Record the block and collect missing evidence",
+        "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. Allocation must reconcile to the shared bill without hiding unknown ownership."
+    }
+  ]
+}

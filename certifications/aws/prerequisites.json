@@ -226,6 +226,79 @@
       "certifications/aws/lessons/253-secrets-integrity-and-retention",
       "certifications/aws/lessons/254-multi-account-governance",
       "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/150-sap-c03-architecture-review": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/151-event-driven-and-container-platforms": [
+      "certifications/aws/lessons/150-sap-c03-architecture-review"
+    ],
+    "certifications/aws/lessons/152-bedrock-rag-and-inference": [
+      "certifications/aws/lessons/151-event-driven-and-container-platforms",
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/07-model-selection"
+    ],
+    "certifications/aws/lessons/153-agentcore-and-human-approval": [
+      "certifications/aws/lessons/152-bedrock-rag-and-inference",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/154-hybrid-connectivity-and-transit": [
+      "certifications/aws/lessons/150-sap-c03-architecture-review",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/155-storage-data-and-database-boundaries": [
+      "certifications/aws/lessons/151-event-driven-and-container-platforms"
+    ],
+    "certifications/aws/lessons/156-identity-and-key-separation": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/09-shared-responsibility"
+    ],
+    "certifications/aws/lessons/157-organization-governance-and-audit": [
+      "certifications/aws/lessons/156-identity-and-key-separation"
+    ],
+    "certifications/aws/lessons/158-compliance-and-protection-controls": [
+      "certifications/aws/lessons/157-organization-governance-and-audit"
+    ],
+    "certifications/aws/lessons/159-compute-and-inference-unit-economics": [
+      "certifications/aws/lessons/152-bedrock-rag-and-inference",
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/160-network-and-storage-economics": [
+      "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+      "certifications/aws/lessons/155-storage-data-and-database-boundaries",
+      "certifications/aws/lessons/159-compute-and-inference-unit-economics"
+    ],
+    "certifications/aws/lessons/161-cost-allocation-and-lifecycle": [
+      "certifications/aws/lessons/159-compute-and-inference-unit-economics"
+    ],
+    "certifications/aws/lessons/162-migration-waves-and-cutover": [
+      "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+      "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+    ],
+    "certifications/aws/lessons/163-disaster-recovery-and-backup": [
+      "certifications/aws/lessons/156-identity-and-key-separation",
+      "certifications/aws/lessons/162-migration-waves-and-cutover"
+    ],
+    "certifications/aws/lessons/164-continuity-and-failure-experiments": [
+      "certifications/aws/lessons/163-disaster-recovery-and-backup"
+    ],
+    "certifications/aws/lessons/165-infrastructure-delivery-and-rollback": [
+      "certifications/aws/lessons/157-organization-governance-and-audit",
+      "certifications/aws/lessons/164-continuity-and-failure-experiments"
+    ],
+    "certifications/aws/lessons/166-observability-evaluation-and-remediation": [
+      "certifications/aws/lessons/153-agentcore-and-human-approval",
+      "certifications/aws/lessons/165-infrastructure-delivery-and-rollback",
+      "certifications/aws/lessons/08-offline-simulator-harness"
+    ],
+    "certifications/aws/lessons/167-solution-architecture-packet": [
+      "certifications/aws/lessons/158-compliance-and-protection-controls",
+      "certifications/aws/lessons/160-network-and-storage-economics",
+      "certifications/aws/lessons/161-cost-allocation-and-lifecycle",
+      "certifications/aws/lessons/164-continuity-and-failure-experiments",
+      "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+      "certifications/aws/lessons/05-teardown-and-evidence"
     ]
   }
 }

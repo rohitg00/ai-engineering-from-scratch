@@ -5,6 +5,9 @@ booking details before publishing any track. USD fees below are listed US
 prices, not an estimate for other currencies or taxes. We do not use candidate
 recall, exam dumps, or private exam material.
 
+See the [SAP-C03 track verification](sap-c03-verification.md) for the source
+of each domain's tasks, exam logistics, and the added AI/ML skill mapping.
+
 | Verified | Source | Evidence used |
 |---|---|---|
 | 2026-12-13 | [AWS guide index](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html), [exam policies](https://aws.amazon.com/certification/policies/before-testing/) | Guide editions are identified by exam code; guides and booking details serve different purposes. |

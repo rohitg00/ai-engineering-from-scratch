@@ -1,0 +1,78 @@
+{
+  "lesson": "163-disaster-recovery-and-backup",
+  "title": "Disaster Recovery and Backup",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which recovery measurement measures interruption?",
+      "options": [
+        "Minutes of lost source data",
+        "End-to-end restore time",
+        "Duration of snapshot retention",
+        "Hours of archive storage usage"
+      ],
+      "correct": 1,
+      "explanation": "End-to-end restore time fits the stated boundary. A restore is not complete until the workload's users can perform the required action."
+    },
+    {
+      "stage": "check",
+      "question": "A drill recovers the app in 30 minutes, under a 40-minute RTO, but loses 11 minutes of updates against a 10-minute RPO. What is the result?",
+      "options": [
+        "RTO fails; RPO passes",
+        "Both recovery objectives fail",
+        "RTO passes; RPO fails",
+        "Both recovery objectives pass"
+      ],
+      "correct": 2,
+      "explanation": "RTO measures interruption and RPO measures tolerable data loss. Meeting the first bound does not offset one extra minute of lost updates."
+    },
+    {
+      "stage": "check",
+      "question": "A recovery Region runs a fully functioning reduced-capacity copy that scales after failover. Which pattern describes it?",
+      "options": [
+        "Pilot light only",
+        "Backup and restore",
+        "Multi-Region active-active",
+        "Warm standby"
+      ],
+      "correct": 3,
+      "explanation": "Warm standby keeps a scaled-down but functional workload. Pilot light retains selected components and requires additional startup steps to provide service."
+    },
+    {
+      "stage": "check",
+      "question": "An operations group must prove a backup can recover after the workload account cannot help. What evidence is strongest?",
+      "options": [
+        "A validated restore using recovery account access",
+        "A list of copied snapshot names and sizes",
+        "A screenshot of successful source account backups",
+        "A runbook note claiming regional capacity"
+      ],
+      "correct": 0,
+      "explanation": "A validated recovery-account restore tests usable backups, decryption and capacity. Copy job status alone does not prove restoration when the primary account is unavailable."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Slate Freight lab gate (detect minutes / restore minutes / validate minutes / lost minutes / rto / rpo)?",
+      "options": [
+        "8 / 46 / 8 / 4 / 40 / 10",
+        "6 / 28 / 6 / 10 / 40 / 10",
+        "6 / 20 / 6 / 11 / 40 / 10",
+        "-1 / 46 / 8 / 4 / 40 / 10"
+      ],
+      "correct": 1,
+      "explanation": "The baseline meets all fixture requirements. A fast restore with excessive loss fails; simply reaching a healthy endpoint does not end validation."
+    },
+    {
+      "stage": "post",
+      "question": "What should Slate Freight do when the boundary-failure fixture returns?",
+      "options": [
+        "Promote using the alternate case as proof",
+        "Treat the failure as an automatic exception",
+        "Record the block and collect missing evidence",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 2,
+      "explanation": "A passing alternate does not override the failed requirement. A restore is not complete until the workload's users can perform the required action."
+    }
+  ]
+}

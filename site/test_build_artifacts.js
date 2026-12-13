@@ -638,6 +638,11 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
     assert.ok(lesson.path.startsWith(`${programsById.get(lesson.programId).directory}/lessons/`));
   }
   assert.ok(certifications.tracks.some(track => track.id === 'mcpa-f'));
+  const sap = certifications.tracks.find(track => track.id === 'aws-sap-c03');
+  assert.ok(sap);
+  assert.deepEqual(sap.domains.map(domain => domain.weight), [25, 25, 15, 15, 20]);
+  assert.deepEqual(sap.assessments.map(assessment => assessment.questionCount), [15, 75]);
+  assert.match(sap.lessons.at(-1).path, /167-solution-architecture-packet$/);
   assert.ok(expectedCertificationPaths.some(lessonPath => lessonPath.startsWith('certifications/mcpa/lessons/')));
   assert.equal(Object.keys(certificationManifest.tracks).length, certifications.tracks.length);
 
@@ -2239,6 +2244,11 @@ test('figure manifest deterministically routes only providers needed by lesson f
     const matches = awsIds.filter(id => id.startsWith(prefix));
     assert.equal(matches.length, 1, prefix);
     assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
+  const sapIds = usedIds.filter(id => /^aws-1(?:5\d|6[0-7])-/.test(id));
+  assert.equal(sapIds.length, 18);
+  for (const id of sapIds) {
+    assert.deepEqual(first.providersByFigure[id], ['figures-aws.js']);
   }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));

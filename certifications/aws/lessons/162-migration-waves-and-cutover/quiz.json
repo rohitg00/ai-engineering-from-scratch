@@ -1,0 +1,78 @@
+{
+  "lesson": "162-migration-waves-and-cutover",
+  "title": "Migration Waves and Cutover",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When does simple traffic reversal cease to be enough?",
+      "options": [
+        "After the first inventory interview",
+        "As soon as source discovery starts",
+        "Before the target schema is built",
+        "After the target accepts new writes"
+      ],
+      "correct": 3,
+      "explanation": "After the target accepts new writes fits the stated boundary. A healthy target is not safe to promote while changes are still unaccounted for."
+    },
+    {
+      "stage": "check",
+      "question": "A migration wave includes a database plus dependent batch clients. What should determine the wave boundary?",
+      "options": [
+        "Observed dependencies and rollback coupling",
+        "The newest servers by operating system date",
+        "The alphabetical order of DNS names",
+        "The order of teams in the org chart"
+      ],
+      "correct": 0,
+      "explanation": "Observed dependencies and rollback coupling determine which components can safely move together. Organizational or naming patterns can miss actual usage."
+    },
+    {
+      "stage": "check",
+      "question": "A compatible database target is current enough to migrate, but the target has already accepted writes. What must happen before DNS reversion?",
+      "options": [
+        "Extend the original hostname's DNS TTL",
+        "Reconcile target writes with the original source",
+        "Retry the initial copy of stale source data",
+        "Stop validating replication on both sides"
+      ],
+      "correct": 1,
+      "explanation": "Once target writes exist, moving traffic back alone can lose committed changes. Reconciliation or a tested reverse data path is needed before reversion."
+    },
+    {
+      "stage": "check",
+      "question": "A VM must move with minimal application changes ahead of a separate modernization project. What strategy fits?",
+      "options": [
+        "Refactor into event-driven functions immediately",
+        "Replace it with a new SaaS application",
+        "Rehost using a supported migration path",
+        "Retain it indefinitely in its current network"
+      ],
+      "correct": 2,
+      "explanation": "Rehosting meets the near-term relocation constraint. Refactoring or replacement changes the application and belongs in a separate decision."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Morrow Library lab gate (lag seconds / max lag / mismatches / writes frozen)?",
+      "options": [
+        "-1 / 30 / 0 / 1",
+        "1 / 30 / 1 / 1",
+        "75 / 30 / 0 / 1",
+        "30 / 30 / 0 / 1"
+      ],
+      "correct": 3,
+      "explanation": "The baseline meets all fixture requirements. This models the final readiness checkpoint under a source write freeze; it is not a reverse-migration algorithm."
+    },
+    {
+      "stage": "post",
+      "question": "What should Morrow Library do when the boundary-failure fixture returns?",
+      "options": [
+        "Record the block and collect missing evidence",
+        "Promote using the alternate case as proof",
+        "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 0,
+      "explanation": "A passing alternate does not override the failed requirement. A healthy target is not safe to promote while changes are still unaccounted for."
+    }
+  ]
+}

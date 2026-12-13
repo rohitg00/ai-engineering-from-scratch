@@ -3,7 +3,7 @@
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
 an SDK, or paid usage. The AWS Certified Generative AI Developer - Professional
-(AIP-C01) and Security Specialty (SCS-C03) routes are published with diagnostics
+(AIP-C01), Security Specialty (SCS-C03), and Solutions Architect - Professional (SAP-C03) routes are published with diagnostics
 and full mocks; other exam routes are planned. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
@@ -14,6 +14,17 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 [AWS tutor skill](../../skills/aws-certification/SKILL.md). Exam and product
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
+
+## Published tracks
+
+| Exam | Track | Route |
+|---|---|---|
+| SAP-C03 | [Solutions Architect - Professional](https://aiengineeringfromscratch.com/certification?id=aws-sap-c03) | 28 lessons |
+
+The SAP-C03 route adds 18 architecture case studies (150–167), a 15-question
+[diagnostic](assessments/sap-c03/diagnostic.json), a 75-question
+[practice exam](assessments/sap-c03/mock-01.json), a [service-name glossary](research/sap-c03-service-glossary.md),
+and the [architecture packet capstone](lessons/167-solution-architecture-packet/docs/en.md).
 
 ## Shared core
 
