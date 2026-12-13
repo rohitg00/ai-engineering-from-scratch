@@ -25,7 +25,7 @@ Teams reach for multi-agent frameworks for problems that want a single function 
 - **Workflow.** LLMs and tools orchestrated through predefined code paths. Engineers own the graph.
 - **Agent.** LLMs dynamically direct their own tools and take their own steps. The model owns the graph.
 
-Both have their place. Workflows are cheaper, faster, and easier to debug. Agents unlock open-ended problems but make failure modes harder to reason about.
+The difference is who picks the next step: in a workflow the engineer defines the possible paths in advance; in an agent the model chooses what to do next based on the results it gets. Workflows are cheaper, faster, and easier to debug. Agents unlock open-ended problems but make failure modes harder to reason about.
 
 ### The augmented LLM
 
