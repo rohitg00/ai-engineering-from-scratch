@@ -33,8 +33,18 @@ class ReviewTests(unittest.TestCase):
         self.plan['build_secrets'].append('orders-db')
         self.assertIn("Keep application runtime secrets out of the build", evaluate(self.plan))
 
+    def test_rejects_scalar_secret_collections(self):
+        for key in ("build_secrets", "runtime_secrets"):
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, key):
+                    evaluate({**self.plan, key: "orders-db"})
+
     def test_requires_production_approval(self):
         self.plan['production_approval'] = False
+        self.assertIn("Obtain independent production approval", evaluate(self.plan))
+
+    def test_text_is_not_production_approval(self):
+        self.plan['production_approval'] = 'false'
         self.assertIn("Obtain independent production approval", evaluate(self.plan))
 
 

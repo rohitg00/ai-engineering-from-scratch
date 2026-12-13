@@ -27,6 +27,11 @@ class ReviewTests(unittest.TestCase):
         self.plan['requests'] = 999
         self.assertIn("Insufficient canary traffic", evaluate(self.plan))
 
+    def test_rejects_text_traffic_counts(self):
+        self.plan.update(requests="999", minimum_requests="1000")
+        with self.assertRaisesRegex(ValueError, "traffic counts"):
+            evaluate(self.plan)
+
     def test_requires_application_checks(self):
         self.plan['workload'] = 'application'
         self.assertIn("smoke_passed", evaluate(self.plan))

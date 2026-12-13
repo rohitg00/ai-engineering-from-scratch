@@ -31,6 +31,19 @@ class ReviewTests(unittest.TestCase):
         self.plan['candidate']['quality_bps'] = 9599
         self.assertIn("Candidate misses the quality floor", evaluate(self.plan))
 
+    def test_rejects_nonfinite_measurements_and_thresholds(self):
+        for scope, key, value in (
+            ("candidate", "p95_ms", float("nan")),
+            ("candidate", "quality_bps", float("nan")),
+            ("baseline", "cost_cents", float("inf")),
+            (None, "latency_limit_ms", float("inf")),
+        ):
+            with self.subTest(key=key):
+                plan = json.loads((LESSON / "outputs" / "review.json").read_text(encoding="utf-8"))
+                (plan[scope] if scope else plan)[key] = value
+                with self.assertRaisesRegex(ValueError, key):
+                    evaluate(plan)
+
     def test_guards_noninterruptible_work(self):
         self.plan['spot'] = True
         self.assertIn("Use non-Spot capacity for noninterruptible work", evaluate(self.plan))

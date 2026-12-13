@@ -19,6 +19,10 @@ class ReviewTests(unittest.TestCase):
         self.plan['logs'][0]['email'] = 'fixture@example.invalid'
         self.assertIn("Redact prohibited fields before export", evaluate(self.plan))
 
+    def test_detects_nested_sensitive_fields_inside_arrays(self):
+        self.plan['logs'][0]['attributes'] = [{'details': {'email': 'fixture@example.invalid'}}]
+        self.assertIn("Redact prohibited fields before export", evaluate(self.plan))
+
     def test_correlates_by_trace(self):
         self.plan['spans'][0]['trace_id'] = 'other-trace'
         self.assertIn("Collect matching logs and spans for the incident trace", evaluate(self.plan))

@@ -12,17 +12,21 @@ SHA256_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 
 def evaluate(plan):
     findings = []
-    if not plan["stage_approved"] or not plan["prod_approved"]:
-        findings.append("Record staging and production approvals")
+    stage_approved, prod_approved = plan["stage_approved"], plan["prod_approved"]
     staged = plan["staged_digest"]
     production = plan["production_digest"]
+    rollback_verified, rollback_release = plan["rollback_verified"], plan["rollback_release"]
+    slo_clear, telemetry_clear = plan["slo_clear"], plan["telemetry_clear"]
+    cost, ceiling = plan["cost_per_success_cents"], plan["cost_limit_cents"]
+    if not stage_approved or not prod_approved:
+        findings.append("Record staging and production approvals")
     if not isinstance(staged, str) or not SHA256_DIGEST.fullmatch(staged) or staged != production:
         findings.append("Production candidate does not match staging evidence")
-    if not plan["rollback_verified"] or not plan["rollback_release"]:
+    if not rollback_verified or not rollback_release:
         findings.append("Verify a named rollback release")
-    if not plan["slo_clear"] or not plan["telemetry_clear"]:
+    if not slo_clear or not telemetry_clear:
         findings.append("Pause promotion until reliability and telemetry clear")
-    if plan["cost_per_success_cents"] > plan["cost_limit_cents"]:
+    if cost > ceiling:
         findings.append("Pause promotion: unit cost exceeds the release ceiling")
     return findings
 

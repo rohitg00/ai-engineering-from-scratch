@@ -21,9 +21,15 @@ def evaluate(plan):
         findings.append("Require an attestation for the candidate digest")
     if plan["auth"] != "federated":
         findings.append("Replace persistent pipeline credentials")
-    if set(plan["build_secrets"]) & set(plan["runtime_secrets"]):
+    secret_sets = []
+    for key in ("build_secrets", "runtime_secrets"):
+        names = plan[key]
+        if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+            raise ValueError(f"{key} must be a list of secret names")
+        secret_sets.append(set(names))
+    if secret_sets[0] & secret_sets[1]:
         findings.append("Keep application runtime secrets out of the build")
-    if not plan["production_approval"]:
+    if plan["production_approval"] is not True:
         findings.append("Obtain independent production approval")
     return findings
 

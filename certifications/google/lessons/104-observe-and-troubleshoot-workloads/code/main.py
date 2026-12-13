@@ -7,12 +7,20 @@ import json
 from pathlib import Path
 
 
+def has_prohibited_field(value):
+    if isinstance(value, dict):
+        return bool({"email", "patient_id", "prompt"} & value.keys()) or any(
+            has_prohibited_field(item) for item in value.values()
+        )
+    if isinstance(value, list):
+        return any(has_prohibited_field(item) for item in value)
+    return False
+
+
 def evaluate(plan):
     findings = []
-    for log in plan["logs"]:
-        if {"email", "patient_id", "prompt"} & log.keys():
-            findings.append("Redact prohibited fields before export")
-            break
+    if has_prohibited_field(plan["logs"]):
+        findings.append("Redact prohibited fields before export")
     spans = [span for span in plan["spans"] if span["trace_id"] == plan["incident_trace"]]
     if not spans or not any(log.get("trace_id") == plan["incident_trace"] for log in plan["logs"]):
         findings.append("Collect matching logs and spans for the incident trace")

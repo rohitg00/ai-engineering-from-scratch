@@ -17,8 +17,12 @@ def evaluate(plan):
     if kind not in checks:
         return ["Unknown workload type"]
     findings = [key for key in checks[kind] if plan.get(key) is not True]
-    if kind != "infrastructure" and plan["requests"] < plan["minimum_requests"]:
-        findings.append("Insufficient canary traffic")
+    if kind != "infrastructure":
+        requests, minimum = plan["requests"], plan["minimum_requests"]
+        if type(requests) is not int or type(minimum) is not int:
+            raise ValueError("Canary traffic counts must be integers")
+        if requests < minimum:
+            findings.append("Insufficient canary traffic")
     if not plan["previous_release"]:
         findings.append("No identified rollback release")
     return findings

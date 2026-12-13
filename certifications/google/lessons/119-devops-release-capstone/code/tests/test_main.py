@@ -39,6 +39,18 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(KeyError, "production_digest"):
             evaluate(self.plan)
 
+    def test_missing_gate_fields_are_not_masked_by_failed_checks(self):
+        for failed, missing in (
+            ("stage_approved", "prod_approved"),
+            ("rollback_verified", "rollback_release"),
+            ("slo_clear", "telemetry_clear"),
+        ):
+            with self.subTest(missing=missing):
+                plan = {**self.plan, failed: False}
+                del plan[missing]
+                with self.assertRaisesRegex(KeyError, missing):
+                    evaluate(plan)
+
     def test_requires_verified_rollback(self):
         self.plan['rollback_verified'] = False
         self.assertIn("Verify a named rollback release", evaluate(self.plan))

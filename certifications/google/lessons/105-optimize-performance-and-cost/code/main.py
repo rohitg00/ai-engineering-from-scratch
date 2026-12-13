@@ -4,19 +4,35 @@
 # Offline policy rehearsal; does not call Google Cloud.
 import argparse
 import json
+import math
 from pathlib import Path
+
+
+def finite_number(data, key):
+    value = data[key]
+    if type(value) is int or (type(value) is float and math.isfinite(value)):
+        return value
+    raise ValueError(f"{key} must be a finite number")
 
 
 def evaluate(plan):
     findings = []
     baseline, candidate = plan["baseline"], plan["candidate"]
-    if min(baseline["successes"], candidate["successes"]) <= 0:
+    baseline_successes = finite_number(baseline, "successes")
+    candidate_successes = finite_number(candidate, "successes")
+    baseline_cost = finite_number(baseline, "cost_cents")
+    candidate_cost = finite_number(candidate, "cost_cents")
+    latency = finite_number(candidate, "p95_ms")
+    latency_limit = finite_number(plan, "latency_limit_ms")
+    quality = finite_number(candidate, "quality_bps")
+    quality_floor = finite_number(plan, "quality_floor_bps")
+    if min(baseline_successes, candidate_successes) <= 0:
         return ["Unit cost needs successful work in both windows"]
-    if candidate["cost_cents"] * baseline["successes"] >= baseline["cost_cents"] * candidate["successes"]:
+    if candidate_cost * baseline_successes >= baseline_cost * candidate_successes:
         findings.append("No improvement in cost per successful operation")
-    if candidate["p95_ms"] > plan["latency_limit_ms"]:
+    if latency > latency_limit:
         findings.append("Candidate exceeds the latency guardrail")
-    if candidate["quality_bps"] < plan["quality_floor_bps"]:
+    if quality < quality_floor:
         findings.append("Candidate misses the quality floor")
     if plan["spot"] and not plan["interruptible"]:
         findings.append("Use non-Spot capacity for noninterruptible work")
