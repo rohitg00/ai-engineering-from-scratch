@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which service is designed to alert about runtime error metrics?",
+      "question": "Which service is designed to alert on published inference error metrics?",
       "options": [
         "AWS CloudTrail",
-        "AWS Cost Explorer",
         "AWS Organizations",
+        "AWS Cost Explorer",
         "Amazon CloudWatch"
       ],
       "correct": 3,

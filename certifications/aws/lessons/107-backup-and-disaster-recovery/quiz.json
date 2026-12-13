@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which objective measures the age of lost data?",
+      "question": "Which objective measures the age of lost inference routing data?",
       "options": [
-        "Service latency objective",
         "Backup retention target",
         "Recovery time objective",
+        "Service latency objective",
         "Recovery point objective"
       ],
       "correct": 3,

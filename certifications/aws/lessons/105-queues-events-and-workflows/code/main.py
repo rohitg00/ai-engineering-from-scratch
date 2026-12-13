@@ -18,5 +18,6 @@ def accepts(visibility_s, processing_s, idempotent, delete_after_write):
 
 
 if __name__ == "__main__":
+    print("Embedding ingestion — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

@@ -4,7 +4,7 @@ Record a scale metric, worker ceiling, and a condition that invalidates the drai
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| GPU inference queue drain: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (backlog,seconds_per_item,deadline_s,max_workers) | |
 | Predicted and observed accept/reject | |

@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which service applies application request inspection rules at supported ingress points?",
+      "question": "Which service inspects requests for static model cards at supported ingress points?",
       "options": [
-        "AWS KMS",
-        "AWS WAF",
         "Amazon EBS",
-        "AWS Config"
+        "AWS WAF",
+        "AWS Config",
+        "AWS KMS"
       ],
       "correct": 1,
       "explanation": "WAF operates at the application request layer and can make decisions based on properties of requests."

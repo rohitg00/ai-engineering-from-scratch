@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What does a role trust policy describe?",
+      "question": "For a model-rollout role, what does its trust policy describe?",
       "options": [
         "Which tags a bucket contains",
-        "Which objects a session reads",
         "When a key will rotate next",
+        "Which objects a session reads",
         "Who can assume the role"
       ],
       "correct": 3,

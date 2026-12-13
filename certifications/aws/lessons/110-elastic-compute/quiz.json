@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What is provisioned concurrency in Lambda intended to reduce?",
+      "question": "What is provisioned concurrency intended to reduce for the Lambda metadata lookup in a RAG request?",
       "options": [
         "The need for IAM policy",
         "S3 lifecycle transitions",

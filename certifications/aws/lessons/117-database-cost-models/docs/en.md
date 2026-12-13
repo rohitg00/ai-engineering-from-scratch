@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A small publisher has unpredictable write bursts and long idle windows. DynamoDB on-demand pricing avoids planning provisioned throughput, while provisioned capacity with auto scaling can fit measurable patterns. Model requests using item sizes and consistency requirements instead of equating one business action to one billing unit.
+A prediction metadata store has unpredictable write bursts after model launches and long idle windows. DynamoDB on-demand pricing avoids planning provisioned throughput, while provisioned capacity with auto scaling can fit measurable patterns. Model requests using item sizes and consistency requirements instead of equating one business action to one billing unit.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Map logged prediction events to synthetic request and I/O billing units; include a zero-traffic month before committing to fixed serving metadata capacity.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-117-database-cost-models
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the inference metadata billing scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

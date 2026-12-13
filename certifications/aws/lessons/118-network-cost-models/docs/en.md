@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A private batch worker moves large S3 payloads through NAT even though it does not need general internet access. A same-Region gateway endpoint can remove that path from NAT processing when route and policy permit. Interface endpoints instead have endpoint and processing charges. Do not assume a change that helps a high-volume path is equally helpful for all low-volume traffic.
+A private training worker downloads large same-Region S3 datasets through NAT even though it does not need general internet access. A same-Region gateway endpoint can remove that path from NAT processing when route and policy permit. Interface endpoints instead have endpoint and processing charges. Do not assume a change that helps a high-volume path is equally helpful for all low-volume traffic.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Trace model weights and dataset bytes separately through each billed leg. Check whether NAT still serves any package-download traffic before removing it.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-118-network-cost-models
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the training dataset transfer scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

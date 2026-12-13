@@ -4,7 +4,7 @@ Choose the point to checkpoint a stream and record the replay and deduplication 
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Replayable model telemetry: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (retention_h,outage_h,catchup_h,can_replay) | |
 | Predicted and observed accept/reject | |

@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A small team wants to detect an error spike in minutes and avoid an unexpected month-end charge. CloudWatch metrics and alarms can watch errors, latency, and backlog; validate alarm periods, dimensions, and missing-data behavior. CloudTrail records AWS API activity, not a substitute for application latency. Emit bounded, useful logs without payload secrets.
+An inference team wants to detect a spike in model-serving errors within minutes and avoid an unexpected month-end compute charge. CloudWatch metrics and alarms can watch errors, latency, and backlog; validate alarm periods, dimensions, and missing-data behavior. CloudTrail records AWS API activity, not a substitute for application latency. Emit bounded, useful logs without payload secrets.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Use a synthetic burst of inference errors to prove alarm routing, then verify the separate budget notification and the deletion deadline for the trial stack.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-119-observability-and-budget-guardrails
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the inference error and spend alerts scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

@@ -1,6 +1,6 @@
 # MCP Service Capstone
 
-> Deploy a read-only MCP tool without giving the runtime blanket AWS access.
+> Deploy the retrieval step of a RAG service without giving it blanket AWS access.
 
 **Type:** Build
 **Languages:** Python
@@ -16,7 +16,9 @@
 
 ## Build the Decision
 
-A study group needs a synthetic inventory lookup, not an autonomous cloud operator. Keep protocol handling, request admission, and AWS permissions separate. The local process binds only to loopback. In the optional sandbox design IAM authorizes callers at the Lambda function URL; the Lambda execution role only needs bounded logging. The tool accepts a known record key and never executes commands or uses AWS credentials.
+A RAG client needs source passages about model evaluation and index rollback. The tool ranks two synthetic passages by token overlap and returns the best match with its source ID. No vector database or external model is required; a client would pass this evidence to generation in a complete RAG system. A query with no match returns no context instead of an invented answer.
+
+Keep protocol handling, request admission, and AWS permissions separate. The local process binds only to loopback. In the optional sandbox design IAM authorizes callers at the Lambda function URL; the Lambda execution role only needs bounded logging. The tool accepts a bounded query and never executes commands or uses AWS credentials.
 
 ### Compare alternatives
 
@@ -29,6 +31,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Capture retrieval accuracy for a known query, no-hit handling for an unknown query, and separate IAM, monitoring, budget, and teardown evidence.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +72,7 @@ in an approved live environment.
 aws-121-mcp-service-capstone
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the mcp retrieval capstone scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.
@@ -91,7 +95,7 @@ from the printed result. Add an evidence requirement for it instead.
 ### Deploy the local MCP service
 
 Run the self-terminating probe. It starts the HTTP handler on an ephemeral
-loopback port, discovers the tool, reads a known record, checks two negative
+loopback port, discovers the tool, retrieves a known passage, checks two negative
 paths, then shuts down and verifies that the port no longer accepts connections.
 The deployment, protocol exchange, and teardown are real; IAM, AWS budgets, and
 CloudWatch do not run in this local process.
@@ -103,7 +107,7 @@ python3 code/probe.py
 The tool uses the explicitly pinned [2025-11-25 MCP Streamable HTTP transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports).
 It implements a narrow, stateless learning subset, not a latest-version or
 general-purpose server. For the optional AWS path, see the
-[sandbox runbook](../outputs/aws-sandbox.md).
+sandbox runbook `outputs/aws-sandbox.md` under **What This Lesson Ships**.
 
 ## Shipped Artifact
 

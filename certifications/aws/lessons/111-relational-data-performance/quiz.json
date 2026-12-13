@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which tool pools supported RDS database connections?",
+      "question": "Which tool pools supported RDS connections for inference metadata writes?",
       "options": [
-        "Amazon Athena",
-        "AWS Backup",
         "AWS Transit Gateway",
+        "AWS Backup",
+        "Amazon Athena",
         "RDS Proxy"
       ],
       "correct": 3,

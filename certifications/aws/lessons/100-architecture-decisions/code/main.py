@@ -18,5 +18,6 @@ def accepts(zones, resident, managed):
 
 
 if __name__ == "__main__":
+    print("Inspection inference — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

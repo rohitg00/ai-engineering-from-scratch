@@ -4,7 +4,7 @@ Assign reads and writes to specific endpoints with a fallback for stale data.
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Prediction metadata database: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (write_connections,read_connections,pool_limit,replica,strict_reads) | |
 | Predicted and observed accept/reject | |

@@ -5,10 +5,10 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What should be evaluated before ranking acceptable designs?",
+      "question": "For the inspection inference API, what should be evaluated before ranking acceptable designs?",
       "options": [
-        "Team product preferences",
         "Vendor feature count",
+        "Team product preferences",
         "Service pricing discounts",
         "Hard workload constraints"
       ],

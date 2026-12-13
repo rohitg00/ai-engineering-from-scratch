@@ -18,5 +18,6 @@ def accepts(zone_a_replicas, zone_b_replicas, needed, writer_failover):
 
 
 if __name__ == "__main__":
+    print("Inference zone-loss drill — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

@@ -4,7 +4,7 @@ Make a cost comparison with common units and a separate retrieval availability o
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Model checkpoint retention: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (storage,retrieval,requests,early_delete,budget,restore_min,deadline_min) | |
 | Predicted and observed accept/reject | |

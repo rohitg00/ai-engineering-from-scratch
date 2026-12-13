@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A private workload reads S3 while an operator needs no direct inbound internet access. In the same Region, an S3 gateway endpoint can place S3 traffic on the route tables selected for the workload. A gateway endpoint does not create an interface endpoint network interface, and a route doesn't grant object access. Check route table associations, bucket policy, IAM, and DNS separately when diagnosing a path.
+An inference worker in a private subnet downloads versioned model weights from S3 without direct inbound internet access. In the same Region, an S3 gateway endpoint can place S3 traffic on the route tables selected for the workload. A gateway endpoint does not create an interface endpoint network interface, and a route doesn't grant object access. Check route table associations, bucket policy, IAM, and DNS separately when diagnosing a path.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Evaluate the path taken by a model artifact download, including the response direction of the subnet ACL. Record the exact bucket and route table under test.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-102-private-network-paths
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the private model downloads scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

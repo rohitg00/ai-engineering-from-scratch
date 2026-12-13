@@ -4,7 +4,7 @@ Compare a low-usage month against the proposed paid commitment and document the 
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| GPU capacity and training interruption: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (fixed_spend,variable_spend,ceiling,spot_fraction,interruptible) | |
 | Predicted and observed accept/reject | |

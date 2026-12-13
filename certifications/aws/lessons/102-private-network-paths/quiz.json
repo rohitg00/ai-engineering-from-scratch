@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What does a security group track for permitted connections?",
+      "question": "On the model download path, what does a security group track for permitted connections?",
       "options": [
         "Connection state for return traffic",
-        "Resource policy on each destination",
         "Subnet translation of source addresses",
+        "Resource policy on each destination",
         "Domain names used by each request"
       ],
       "correct": 0,

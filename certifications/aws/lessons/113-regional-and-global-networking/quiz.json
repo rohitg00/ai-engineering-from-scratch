@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which service can provide static entry IPs for global TCP routing?",
+      "question": "Which service can provide static entry IPs for global routing to a TCP inference endpoint?",
       "options": [
-        "Amazon API Gateway cache",
         "AWS Systems Manager",
+        "Amazon CloudFront cache",
         "AWS Global Accelerator",
-        "Amazon CloudFront cache"
+        "Amazon API Gateway cache"
       ],
       "correct": 2,
       "explanation": "Global Accelerator provides static entry IPs and routes connections toward eligible healthy endpoints."

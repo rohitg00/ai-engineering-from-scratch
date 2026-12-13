@@ -4,7 +4,7 @@ Draw trust, role permissions, resource policy, and organization limits on separa
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Model rollout identities: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (trusted,action_allowed,denied,remaining_minutes) | |
 | Predicted and observed accept/reject | |

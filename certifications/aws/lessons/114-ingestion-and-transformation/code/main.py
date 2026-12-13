@@ -18,5 +18,6 @@ def accepts(retention_h, outage_h, catchup_h, can_replay):
 
 
 if __name__ == "__main__":
+    print("Inference telemetry replay — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

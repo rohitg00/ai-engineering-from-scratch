@@ -18,5 +18,6 @@ def accepts(trusted, action_allowed, denied, remaining_minutes):
 
 
 if __name__ == "__main__":
+    print("Model rollout role — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What should workers expect from a standard SQS queue?",
+      "question": "What should embedding workers expect from a standard SQS queue?",
       "options": [
         "Possible repeated delivery",
-        "A permanent record after deletion",
+        "Ordered delivery across key groups",
         "One delivery for each consumer",
-        "Ordered delivery across key groups"
+        "A permanent record after deletion"
       ],
       "correct": 0,
       "explanation": "Standard queues allow repeated delivery; consumers must protect side effects from duplication."

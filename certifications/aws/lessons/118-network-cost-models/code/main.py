@@ -18,5 +18,6 @@ def accepts(fixed, regional_gb, regional_rate, nat_gb, nat_rate, ceiling):
 
 
 if __name__ == "__main__":
+    print("Training dataset transfer — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

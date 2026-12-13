@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A scoreboard fetches players by league and time. A DynamoDB partition key determines distribution, while a sort key supports ordered access within a partition key. Putting the entire busiest league on one key can concentrate traffic even if the table has spare aggregate capacity. A GSI can add a different access pattern; its reads are eventually consistent.
+A prediction metadata table fetches model runs by tenant and time. A DynamoDB partition key determines distribution, while a sort key supports ordered access within a partition key. Putting the entire busiest league on one key can concentrate traffic even if the table has spare aggregate capacity. A GSI can add a different access pattern; its reads are eventually consistent.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Use a synthetic wave of prediction metadata writes for one popular model revision. Compare partition concentration, not just total account traffic.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-112-key-value-and-cache
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the inference result cache keys scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

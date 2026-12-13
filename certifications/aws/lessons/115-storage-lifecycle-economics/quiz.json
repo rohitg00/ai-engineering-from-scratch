@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What should be included when modeling archived object access?",
+      "question": "What belongs in an access estimate for archived model checkpoints?",
       "options": [
         "Only the destination bucket age",
-        "Only the aggregate object count",
         "Only the lowest storage rate",
+        "Only the aggregate object count",
         "Retrieval price and restore time"
       ],
       "correct": 3,

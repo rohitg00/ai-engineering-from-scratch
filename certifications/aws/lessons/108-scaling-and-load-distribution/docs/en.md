@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A photo pipeline has a growing queue while worker CPU stays low because tasks block on a dependency. Backlog per in-service worker tells a different story from CPU. For web tiers, request rate per target or another workload metric can be a good input if proportional to demand. Scaling policy settings still need guardrails for cold starts, warmup, health checks, and quotas.
+An embedding queue grows while host CPU stays low because requests are waiting for GPU inference. Backlog per in-service worker tells a different story from CPU. For web tiers, request rate per target or another workload metric can be a good input if proportional to demand. Scaling policy settings still need guardrails for cold starts, warmup, health checks, and quotas.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Treat each item as one embedding batch. Estimate batches finished per warmed GPU worker before the freshness deadline; replay the calculation with slower batches if GPU contention appears.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -70,7 +72,7 @@ in an approved live environment.
 aws-108-scaling-and-load-distribution
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the gpu inference queue drain scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

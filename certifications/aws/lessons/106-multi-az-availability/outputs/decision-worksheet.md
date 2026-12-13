@@ -4,7 +4,7 @@ Attach per-zone capacity and a failover test that includes a successful write.
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Multi-AZ inference and feedback: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (zone_a_replicas,zone_b_replicas,needed,writer_failover) | |
 | Predicted and observed accept/reject | |

@@ -16,11 +16,11 @@
 
 ## Build the Decision
 
-A business has steady service traffic and interruptible image rendering. Savings Plans offer discounted eligible usage for an hourly spend commitment; they are not a capacity reservation. Spot can lower the cost of flexible work but can be interrupted. Checkpoint job progress and diversify capacity pools rather than relying on Spot alone for a strict baseline.
+An inference fleet has steady GPU usage while the training team runs restartable checkpointed jobs with variable demand. Savings Plans offer discounted eligible usage for an hourly spend commitment; they are not a capacity reservation. Spot can lower the cost of flexible work but can be interrupted. Checkpoint job progress and diversify capacity pools rather than relying on Spot alone for a strict baseline.
 
 ### Compare alternatives
 
-Rightsize first using actual utilization, performance targets, and memory evidence. Compare the cost of a commitment under normal, low, and changing usage scenarios. A commitment that looked economical before a migration may be underutilized after it. Capacity Reservations address capacity assurance; review eligibility and interaction with discounts before assuming they also lower unit price.
+Compare dollars per thousand successful predictions at the required tail latency, not accelerator hourly price alone. For training, compare cost per completed run, including checkpoints and restarts. A different accelerator can change throughput, runtime compatibility and memory fit; benchmark the same model and batch shape before assuming a saving. Compare the cost of a commitment under normal, low, and changing usage. Capacity Reservations address capacity assurance; review eligibility and interaction with discounts before assuming they also lower unit price.
 
 See the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html) and the [SAA-C03 domain guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html)
 for task 4.2, “Design cost-optimized compute solutions.” Look for the condition in the scenario
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Compare fixed serving spend and variable training spend in the same budget window. Include checkpoint replay cost before treating interrupted GPU hours as savings.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-116-compute-purchasing
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the gpu capacity and training interruption scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

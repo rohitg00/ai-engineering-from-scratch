@@ -18,5 +18,6 @@ def accepts(storage, retrieval, requests, early_delete, budget, restore_min, dea
 
 
 if __name__ == "__main__":
+    print("Checkpoint rollback storage — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

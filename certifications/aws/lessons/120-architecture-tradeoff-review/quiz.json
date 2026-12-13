@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "When is a cheap design still unacceptable?",
+      "question": "When is a cheap inference architecture still unacceptable?",
       "options": [
         "When it lists an alternative",
         "When a hard requirement fails",

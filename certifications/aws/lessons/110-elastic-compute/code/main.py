@@ -18,5 +18,6 @@ def accepts(burst, account_free, reserved, warm, max_cold):
 
 
 if __name__ == "__main__":
+    print("RAG metadata concurrency — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

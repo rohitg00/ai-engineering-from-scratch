@@ -18,5 +18,6 @@ def accepts(viewer_tls, origin_locked, waf_observed, healthy):
 
 
 if __name__ == "__main__":
+    print("Static model card delivery — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

@@ -19,5 +19,6 @@ def accepts(backlog, seconds_per_item, deadline_s, max_workers):
 
 
 if __name__ == "__main__":
+    print("GPU embedding backlog — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-An order pipeline allows fifteen minutes of data loss and sixty minutes to recover. RPO bounds data loss measured in time; RTO bounds elapsed restoration time. A daily backup cannot meet that RPO even if restore is fast. Cross-Region replication may reduce the gap but requires evidence on lag, independence, and the ability to recover from logical corruption.
+An inference API allows fifteen minutes of loss of versioned routing state and sixty minutes to restore a verified prediction with the correct model revision. RPO bounds data loss measured in time; RTO bounds elapsed restoration time. A daily backup cannot meet that RPO even if restore is fast. Cross-Region replication may reduce the gap but requires evidence on lag, independence, and the ability to recover from logical corruption.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Measure the gap to the last recovered routing update and time to the first verified prediction with the intended model revision, not just the time until an HTTP port opens.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-107-backup-and-disaster-recovery
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the inference service recovery scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

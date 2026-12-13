@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A field inspection portal must retain reports inside one Region and tolerate a single Availability Zone failure. Its operations charter requires a managed runtime because the team does not own host patching. The team also prefers the lowest bill, but price cannot override those gates. A design with one Availability Zone fails even when its backups are geographically close. Availability Zones isolate failures within a Region; they do not automatically replicate application state. A regional service can still expose zonal components, so inspect the deployment settings rather than relying on its label.
+A field-inspection inference API classifies images and must retain inputs and predictions inside one Region and tolerate a single Availability Zone failure. Its operations charter requires a managed runtime because the team does not own host patching. The team also prefers the lowest bill, but price cannot override those gates. A design with one Availability Zone fails even when its backups are geographically close. Availability Zones isolate failures within a Region; they do not automatically replicate application state. A regional service can still expose zonal components, so inspect the deployment settings rather than relying on its label.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Interpret the flags as a zonal-outage drill, an audit of both input and prediction residency, and evidence that the serving runtime is operated by the provider.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-100-architecture-decisions
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the private inference api scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

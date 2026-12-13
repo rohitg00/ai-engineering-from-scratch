@@ -4,7 +4,7 @@ Record the storage interface and calculate peak IOPS and MiB/s from a synthetic 
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Model weights and vector index I/O: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (horizon_s,bytes_per_io,operations,limit_iops,limit_mib_s) | |
 | Predicted and observed accept/reject | |

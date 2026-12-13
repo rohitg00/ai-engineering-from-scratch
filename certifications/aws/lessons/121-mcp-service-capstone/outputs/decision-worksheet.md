@@ -4,7 +4,7 @@ Collect the protocol, IAM, alarm, budget, and deletion evidence in one delivery 
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| MCP retrieval capstone: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (iam,errors_alarm,budget,tool_ok,deleted) | |
 | Predicted and observed accept/reject | |

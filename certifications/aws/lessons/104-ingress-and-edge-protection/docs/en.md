@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A media site needs HTTPS, caching, and application-layer request filtering. CloudFront can cache permitted responses close to viewers; AWS WAF can inspect requests on supported resources and apply rate-based rules. Use Origin Access Control for a supported private S3 origin, not a website endpoint. Without an origin restriction, requests might bypass controls attached only at the edge.
+A team publishes versioned model cards as static files and needs HTTPS, caching, and application-layer request filtering without making its S3 bucket public. CloudFront can cache permitted responses close to viewers; AWS WAF can inspect requests on supported resources and apply rate-based rules. Use Origin Access Control for a supported private S3 origin, not a website endpoint. Without an origin restriction, requests might bypass controls attached only at the edge.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Treat TLS, restricted origin access, and a blocked synthetic request as separate observations. Do not cache personalized inference responses in this static-file lab.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-104-ingress-and-edge-protection
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the model card distribution scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

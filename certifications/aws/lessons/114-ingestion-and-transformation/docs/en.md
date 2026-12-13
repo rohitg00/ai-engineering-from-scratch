@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A fleet streams synthetic sensor readings. One team needs independent consumers to replay recent events; another needs buffered delivery to an S3 analytics destination. Kinesis Data Streams and Amazon Data Firehose fit those distinct needs. A partition key influences record placement in Data Streams, so benchmark uneven producer traffic and plan for lag when consumers pause.
+An inference fleet streams synthetic latency and model-revision events. One team needs independent consumers to replay recent events; another needs buffered delivery to an S3 analytics destination. Kinesis Data Streams and Amazon Data Firehose fit those distinct needs. A partition key influences record placement in Data Streams, so benchmark uneven producer traffic and plan for lag when consumers pause.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Size the event replay window for an evaluator outage plus catch-up. Key replay evidence by model revision and confirm that a corrected consumer recovers the missing metrics.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-114-ingestion-and-transformation
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the replayable model telemetry scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

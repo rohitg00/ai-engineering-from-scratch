@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A contractor needs read-only access until a shift ends. An application on EC2 needs to list one S3 prefix every hour. Use federation and temporary sessions for workforce access, and an EC2 role delivered through an instance profile for the application. Do not copy the contractor's session into the application. A trust policy controls who can assume a role; the role's permissions control what its session can request.
+An evaluator needs read-only access to model evaluation reports until a shift ends. An EC2 inference worker needs to list one S3 model-artifact prefix every hour. Use federation and temporary sessions for workforce access, and an EC2 role delivered through an instance profile for the application. Do not copy the contractor's session into the application. A trust policy controls who can assume a role; the role's permissions control what its session can request.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Evaluate the inference worker's model-artifact role: inspect its trust, the scope of its list action, any effective deny, and the remaining session lifetime.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-101-federation-and-roles
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the model rollout identities scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which option supplies a shared file interface for Linux clients?",
+      "question": "Which option supplies a shared file interface for Linux model evaluation workers?",
       "options": [
         "Amazon EBS",
         "Amazon SQS",

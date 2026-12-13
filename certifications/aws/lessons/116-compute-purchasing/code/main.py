@@ -18,5 +18,6 @@ def accepts(fixed_spend, variable_spend, ceiling, spot_fraction, interruptible):
 
 
 if __name__ == "__main__":
+    print("Accelerator spend and interruption — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

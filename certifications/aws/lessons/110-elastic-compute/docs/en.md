@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A thumbnail job has short bursts; a nightly renderer runs for hours and needs controlled CPU and memory. Lambda can react to events with little server management, while ECS tasks on Fargate can run containers without a fleet of EC2 hosts. EC2 is appropriate when the workload requires host-level controls, specialized placement, or software not supported by the managed runtime.
+A RAG request's small metadata lookup has short bursts; a nightly corpus re-index runs for hours and needs controlled CPU and memory. Lambda can react to events with little server management, while ECS tasks on Fargate can run containers without a fleet of EC2 hosts. EC2 is appropriate when the workload requires host-level controls, specialized placement, or software not supported by the managed runtime.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Treat the warmed slots as RAG metadata-handler environments, not GPU slots. Measure model inference startup and concurrency separately.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-110-elastic-compute
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the rag request compute scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

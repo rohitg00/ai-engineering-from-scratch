@@ -7,7 +7,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from probe import exercise
-from service import MAX_BYTES, VERSION, lambda_handler, respond
+from service import MAX_BYTES, VERSION, lambda_handler, respond, retrieve
 
 
 HEADERS = {"content-type": "application/json", "mcp-protocol-version": VERSION}
@@ -19,9 +19,9 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(exercise(), {
             "protocol": VERSION,
             "notification_status": 202,
-            "tool": "inventory_status",
-            "lookup": "ready",
-            "unknown_key_rejected": True,
+            "tool": "retrieve_context",
+            "retrieval": "rollback: Restore the previous index snapshot and pin its embedding model revision.",
+            "no_hit": "No matching context",
             "browser_origin_status": 403,
             "socket_removed": True,
         })
@@ -37,7 +37,24 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(response["statusCode"], 200)
         body = json.loads(response["body"])
         self.assertEqual(body["id"], 3)
-        self.assertEqual(body["result"]["tools"][0]["name"], "inventory_status")
+        self.assertEqual(body["result"]["tools"][0]["name"], "retrieve_context")
+
+    def test_retrieval_selects_evaluation_passage(self):
+        self.assertTrue(retrieve("HELD-out questions!").startswith("evaluation:"))
+
+    def test_retrieval_returns_no_context_without_overlap(self):
+        self.assertIsNone(retrieve("volcano"))
+
+    def test_rejects_blank_or_oversized_retrieval_query(self):
+        for query in ("  ", "x" * 161):
+            with self.subTest(query=query):
+                request = json.dumps({
+                    "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                    "params": {"name": "retrieve_context", "arguments": {"query": query}},
+                }).encode()
+                status, reply = respond("POST", HEADERS, request)
+                self.assertEqual(status, 200)
+                self.assertTrue(reply["result"]["isError"])
 
     def test_rejects_body_above_limit(self):
         self.assertEqual(respond("POST", HEADERS, b" " * (MAX_BYTES + 1))[0], 413)

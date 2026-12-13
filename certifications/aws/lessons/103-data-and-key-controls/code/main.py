@@ -18,5 +18,6 @@ def accepts(https, object_read, key_decrypt, public_policy):
 
 
 if __name__ == "__main__":
+    print("Encrypted RAG corpus — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

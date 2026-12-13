@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What path can avoid NAT processing for private same-Region S3 traffic?",
+      "question": "What path can avoid NAT processing for private same-Region S3 training downloads?",
       "options": [
         "An S3 gateway endpoint",
+        "Cross-Region VPC peering",
         "A new shared NAT gateway",
-        "An inbound NLB listener",
-        "Cross-Region VPC peering"
+        "An inbound NLB listener"
       ],
       "correct": 0,
       "explanation": "The workload can send supported S3 requests through a gateway endpoint route."

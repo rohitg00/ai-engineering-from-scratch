@@ -4,7 +4,7 @@ Present two defensible designs, a rejected design, and measurements that could r
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Inference architecture review: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (zones,loss_min,restore_min,cost,managed) | |
 | Predicted and observed accept/reject | |

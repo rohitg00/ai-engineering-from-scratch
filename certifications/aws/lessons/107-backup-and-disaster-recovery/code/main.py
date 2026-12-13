@@ -18,5 +18,6 @@ def accepts(loss_min, restore_min, rpo, rto, restore_verified):
 
 
 if __name__ == "__main__":
+    print("Inference recovery drill — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

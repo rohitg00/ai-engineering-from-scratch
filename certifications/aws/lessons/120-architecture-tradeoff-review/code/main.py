@@ -18,5 +18,6 @@ def accepts(zones, loss_min, restore_min, cost, managed):
 
 
 if __name__ == "__main__":
+    print("Inference design review — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

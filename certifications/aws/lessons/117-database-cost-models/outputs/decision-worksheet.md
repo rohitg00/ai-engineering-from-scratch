@@ -4,7 +4,7 @@ Convert requests into billing units and document an idle, typical, and burst mon
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Inference metadata billing: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (base_cost,requests,unit_cost,io_cost,ceiling) | |
 | Predicted and observed accept/reject | |

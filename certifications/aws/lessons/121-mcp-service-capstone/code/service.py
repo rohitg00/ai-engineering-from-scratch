@@ -6,22 +6,35 @@ Transport: https://modelcontextprotocol.io/specification/2025-11-25/basic/transp
 
 import base64
 import json
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
 VERSION = "2025-11-25"
 MAX_BYTES = 4096
-RECORDS = {"demo-a": "ready", "demo-b": "retired"}
+CORPUS = {
+    "evaluation": "Evaluate each model revision on the same held-out questions.",
+    "rollback": "Restore the previous index snapshot and pin its embedding model revision.",
+}
 TOOL = {
-    "name": "inventory_status",
-    "description": "Return the status of a synthetic inventory record.",
+    "name": "retrieve_context",
+    "description": "Retrieve a synthetic source passage for a RAG prompt.",
     "inputSchema": {
         "type": "object",
-        "properties": {"key": {"type": "string", "enum": sorted(RECORDS)}},
-        "required": ["key"],
+        "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 160}},
+        "required": ["query"],
         "additionalProperties": False,
     },
 }
+
+
+def retrieve(query):
+    words = set(re.findall(r"[a-z]+", query.lower()))
+    score, source = max(
+        (len(words & set(re.findall(r"[a-z]+", passage.lower()))), source)
+        for source, passage in CORPUS.items()
+    )
+    return f"{source}: {CORPUS[source]}" if score else None
 
 
 def respond(method, headers, raw):
@@ -56,7 +69,7 @@ def respond(method, headers, raw):
         result = {
             "protocolVersion": VERSION,
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "saa-inventory", "version": "1.0.0"},
+            "serverInfo": {"name": "saa-rag-retriever", "version": "1.0.0"},
         }
     elif name == "ping":
         result = {}
@@ -64,13 +77,13 @@ def respond(method, headers, raw):
         result = {"tools": [TOOL]}
     elif name == "tools/call":
         arguments = params.get("arguments")
-        key = arguments.get("key") if isinstance(arguments, dict) else None
+        query = arguments.get("query") if isinstance(arguments, dict) else None
         if params.get("name") != TOOL["name"]:
             return 200, {**reply, "error": {"code": -32602, "message": "Unknown tool"}}
-        if not isinstance(key, str) or key not in RECORDS or set(arguments) != {"key"}:
-            result = {"isError": True, "content": [{"type": "text", "text": "Unknown inventory key"}]}
+        if not isinstance(query, str) or not query.strip() or len(query) > 160 or set(arguments) != {"query"}:
+            result = {"isError": True, "content": [{"type": "text", "text": "Expected one bounded query"}]}
         else:
-            result = {"content": [{"type": "text", "text": RECORDS[key]}]}
+            result = {"content": [{"type": "text", "text": retrieve(query) or "No matching context"}]}
     else:
         return 200, {**reply, "error": {"code": -32601, "message": "Method not found"}}
     return 200, {**reply, "result": result}

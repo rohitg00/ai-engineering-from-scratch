@@ -4,7 +4,7 @@ Record the client protocol, whether responses can be cached, and the routing fal
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Global model delivery and inference: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (requires_cache,requires_static_ip,tls,cache,static_ip) | |
 | Predicted and observed accept/reject | |

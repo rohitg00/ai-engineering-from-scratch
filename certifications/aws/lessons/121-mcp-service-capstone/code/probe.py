@@ -46,9 +46,9 @@ def exercise():
                 "name": "saa-probe", "version": "1.0.0",
             }})
             notification, _ = exchange(url, "notifications/initialized", notification=True)
-            _, inventory = exchange(url, "tools/list")
-            _, known = exchange(url, "tools/call", {"name": "inventory_status", "arguments": {"key": "demo-a"}})
-            _, unknown = exchange(url, "tools/call", {"name": "inventory_status", "arguments": {"key": "missing"}})
+            _, tools = exchange(url, "tools/list")
+            _, known = exchange(url, "tools/call", {"name": "retrieve_context", "arguments": {"query": "restore index snapshot"}})
+            _, unknown = exchange(url, "tools/call", {"name": "retrieve_context", "arguments": {"query": "volcano"}})
             origin, _ = exchange(url, "tools/list", headers={"Origin": "https://example.invalid"})
         finally:
             server.shutdown()
@@ -63,9 +63,9 @@ def exercise():
     return {
         "protocol": init["result"]["protocolVersion"],
         "notification_status": notification,
-        "tool": inventory["result"]["tools"][0]["name"],
-        "lookup": known["result"]["content"][0]["text"],
-        "unknown_key_rejected": unknown["result"]["isError"],
+        "tool": tools["result"]["tools"][0]["name"],
+        "retrieval": known["result"]["content"][0]["text"],
+        "no_hit": unknown["result"]["content"][0]["text"],
         "browser_origin_status": origin,
         "socket_removed": removed,
     }
@@ -74,5 +74,7 @@ def exercise():
 if __name__ == "__main__":
     evidence = exercise()
     print(json.dumps(evidence, indent=2))
-    if tuple(evidence.values()) != (VERSION, 202, "inventory_status", "ready", True, 403, True):
+    if tuple(evidence.values()) != (VERSION, 202, "retrieve_context",
+            "rollback: Restore the previous index snapshot and pin its embedding model revision.",
+            "No matching context", 403, True):
         raise SystemExit("MCP deployment evidence did not meet expectations")

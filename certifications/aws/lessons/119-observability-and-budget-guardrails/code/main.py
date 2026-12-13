@@ -18,5 +18,6 @@ def accepts(projected, ceiling, alarm_received, budget_received, ttl_hours):
 
 
 if __name__ == "__main__":
+    print("Inference alert and budget — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

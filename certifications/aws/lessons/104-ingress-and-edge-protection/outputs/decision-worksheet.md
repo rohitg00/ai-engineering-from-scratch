@@ -4,7 +4,7 @@ Sketch expected status codes for an ordinary request, a filtered request, and di
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Model card distribution: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (viewer_tls,origin_locked,waf_observed,healthy) | |
 | Predicted and observed accept/reject | |

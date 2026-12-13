@@ -18,5 +18,6 @@ def accepts(total_writes, hot_share_percent, partitions, per_partition_max):
 
 
 if __name__ == "__main__":
+    print("Prediction partition load — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

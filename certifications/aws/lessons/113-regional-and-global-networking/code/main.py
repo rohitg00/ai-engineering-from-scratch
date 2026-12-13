@@ -18,5 +18,6 @@ def accepts(requires_cache, requires_static_ip, tls, cache, static_ip):
 
 
 if __name__ == "__main__":
+    print("Model delivery or TCP inference — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

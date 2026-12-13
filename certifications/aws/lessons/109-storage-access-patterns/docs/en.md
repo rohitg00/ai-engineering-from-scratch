@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-Photo uploads need object keys and lifecycle rules. A shared Linux content tree needs concurrent POSIX-style access. A database on EC2 needs a low-latency block device. S3, EFS, and EBS solve those different interface requirements. Single-AZ EBS volumes are zonal; volume snapshots have different placement semantics. Some EBS types and instance combinations support specialized Multi-Attach, not a generic shared file service.
+Versioned model weights need object keys and lifecycle rules. Evaluation workers sharing a Linux dataset tree need concurrent POSIX-style access. A self-hosted vector index on EC2 needs a low-latency block device. S3, EFS, and EBS solve those different interface requirements. Single-AZ EBS volumes are zonal; volume snapshots have different placement semantics. Some EBS types and instance combinations support specialized Multi-Attach, not a generic shared file service.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Model the byte rate of checkpoint shards separately from the IOPS of smaller vector-index reads. The supplied traces are synthetic, not volume specifications.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-109-storage-access-patterns
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the model weights and vector index I/O scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

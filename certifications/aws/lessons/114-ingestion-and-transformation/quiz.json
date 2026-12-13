@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which service supports recent event replay for stream consumers?",
+      "question": "Which service supports recent inference-event replay for stream consumers?",
       "options": [
         "Kinesis Data Streams",
-        "CloudWatch alarm history",
         "Amazon S3 Glacier Deep Archive",
+        "CloudWatch alarm history",
         "Amazon Route 53 Resolver"
       ],
       "correct": 0,

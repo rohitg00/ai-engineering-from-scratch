@@ -4,7 +4,7 @@ Write a timed recovery exercise with a separately recorded expected and observed
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Inference service recovery: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (loss_min,restore_min,rpo,rto,restore_verified) | |
 | Predicted and observed accept/reject | |

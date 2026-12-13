@@ -18,5 +18,6 @@ def accepts(base_cost, requests, unit_cost, io_cost, ceiling):
 
 
 if __name__ == "__main__":
+    print("Prediction metadata cost — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

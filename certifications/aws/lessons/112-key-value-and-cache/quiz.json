@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What controls how DynamoDB distributes keys?",
+      "question": "What controls how DynamoDB distributes model-run records?",
       "options": [
         "The backup schedule",
         "The item TTL value",

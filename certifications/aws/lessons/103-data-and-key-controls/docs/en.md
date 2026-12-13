@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-An analytics account reads encrypted reports in a producer account. S3 object access and the authorization to decrypt with a customer managed KMS key are separate decisions. Align identity and resource policies with the key policy or grants. TLS protects the transfer, not who may read the plaintext after decryption. Test by removing permissions one layer at a time rather than giving an administrator role access to both.
+A RAG indexing account reads encrypted source documents from a producer account. S3 object access and the authorization to decrypt with a customer managed KMS key are separate decisions. Align identity and resource policies with the key policy or grants. TLS protects the transfer, not who may read the plaintext after decryption. Test by removing permissions one layer at a time rather than giving an administrator role access to both.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Hold object permission constant and change only the indexer's KMS authorization. A successful TLS connection does not prove the indexer can decrypt the corpus.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-103-data-and-key-controls
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the encrypted rag source corpus scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

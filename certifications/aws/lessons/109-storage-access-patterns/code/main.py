@@ -18,5 +18,6 @@ def accepts(horizon_s, bytes_per_io, operations, limit_iops, limit_mib_s):
 
 
 if __name__ == "__main__":
+    print("Model and vector-index I/O — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

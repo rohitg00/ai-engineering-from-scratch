@@ -18,5 +18,6 @@ def accepts(iam, errors_alarm, budget, tool_ok, deleted):
 
 
 if __name__ == "__main__":
+    print("RAG retrieval release — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

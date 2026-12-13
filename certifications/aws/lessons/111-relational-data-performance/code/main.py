@@ -18,5 +18,6 @@ def accepts(write_connections, read_connections, pool_limit, replica, strict_rea
 
 
 if __name__ == "__main__":
+    print("Prediction metadata connections — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

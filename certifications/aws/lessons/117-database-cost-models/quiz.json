@@ -5,7 +5,7 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which DynamoDB mode avoids choosing a throughput capacity target beforehand?",
+      "question": "Which DynamoDB mode avoids choosing a throughput target for a spiky inference metadata store?",
       "options": [
         "A read replica mode",
         "Provisioned capacity with scaling",

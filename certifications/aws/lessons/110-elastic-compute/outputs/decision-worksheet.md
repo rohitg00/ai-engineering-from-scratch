@@ -4,7 +4,7 @@ Name which metric would distinguish cold starts from throttles.
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| RAG request compute: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (burst,account_free,reserved,warm,max_cold) | |
 | Predicted and observed accept/reject | |

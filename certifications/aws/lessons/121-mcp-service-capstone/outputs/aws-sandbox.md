@@ -49,9 +49,10 @@ cleanup ownership, stop after the local probe.
 
 ## Observe and verify
 
-- Run the signed initialization, notification, tool discovery and known-key
-  call; record status codes and the synthetic reply. Check an unknown key and
-  confirm the application result has `isError`. Send an unsigned request and
+- Run signed initialization, notification, tool discovery and a `retrieve_context`
+  call with `{"query":"restore index snapshot"}`; record status codes and the
+  `rollback` source passage. Check that `{"query":"volcano"}` returns no matching
+  context. Send an unsigned request and
   verify IAM rejects it; confirm it never appears as a successful tool call.
 - In CloudWatch, observe `Invocations`, `Duration`, `Errors`, and
   `Throttles` for the scoped function. Create a scoped alarm on Lambda

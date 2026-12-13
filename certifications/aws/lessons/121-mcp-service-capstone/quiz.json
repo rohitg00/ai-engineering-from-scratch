@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "Which identity receives AWS logging permissions for a Lambda tool service?",
+      "question": "Which identity receives AWS logging permissions for the Lambda retrieval tool?",
       "options": [
+        "The unsigned HTTP client identity",
         "The MCP caller's local profile",
         "The public DNS resolver identity",
-        "The unsigned HTTP client identity",
         "The function's execution role"
       ],
       "correct": 3,
@@ -65,11 +65,11 @@
     },
     {
       "stage": "post",
-      "question": "What should the read-only tool do with an unknown inventory key?",
+      "question": "What should the read-only RAG tool do with a blank query?",
       "options": [
-        "Issue a privileged AWS API request",
         "Retry forever until a record appears",
-        "Run a shell command with the key",
+        "Run a shell command with the query",
+        "Issue a privileged AWS API request",
         "Return a bounded tool error"
       ],
       "correct": 3,

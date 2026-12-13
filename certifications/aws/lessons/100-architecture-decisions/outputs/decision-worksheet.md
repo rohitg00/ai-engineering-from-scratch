@@ -4,7 +4,7 @@ Write a decision record naming the rejected design and the constraint it violate
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Private inference API: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (zones,resident,managed) | |
 | Predicted and observed accept/reject | |

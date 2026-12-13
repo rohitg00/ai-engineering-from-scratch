@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What can an ALB do for existing replicas?",
+      "question": "What can an ALB do for existing inference replicas?",
       "options": [
-        "Add replicas without a scaling policy",
-        "Route traffic to healthy targets",
         "Reserve account capacity by itself",
+        "Route traffic to healthy targets",
+        "Add replicas without a scaling policy",
         "Avoid request latency under all loads"
       ],
       "correct": 1,

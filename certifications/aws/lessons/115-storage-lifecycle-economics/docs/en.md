@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A legal archive is rarely read but must be available within seconds if an investigator calls. A low per-GB archive tier that requires a restore cannot meet that deadline. S3 Glacier Instant Retrieval offers immediate access but has retrieval and storage-duration considerations. Compare its monthly total to Standard-IA with a realistic retrieval estimate, not storage price alone.
+A model checkpoint archive is rarely read but must be available within seconds during rollback. A low per-GB archive tier that requires a restore cannot meet that deadline. S3 Glacier Instant Retrieval offers immediate access but has retrieval and storage-duration considerations. Compare its monthly total to Standard-IA with a realistic retrieval estimate, not storage price alone.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Compare the full cost of retaining and reading rollback checkpoints. If restoration takes longer than the rollback deadline, the cheapest tier is not viable.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-115-storage-lifecycle-economics
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the model checkpoint retention scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

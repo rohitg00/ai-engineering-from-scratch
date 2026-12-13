@@ -5,12 +5,12 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What does a standard RDS Multi-AZ DB instance standby provide?",
+      "question": "What does a standard RDS Multi-AZ DB instance standby provide for inference feedback writes?",
       "options": [
         "Failover capacity",
-        "Cross-Region DNS routing",
+        "On-demand read scaling",
         "Client-side cache space",
-        "On-demand read scaling"
+        "Cross-Region DNS routing"
       ],
       "correct": 0,
       "explanation": "Its standby supports high availability; this is distinct from readable deployment types and read replicas."

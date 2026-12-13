@@ -18,5 +18,6 @@ def accepts(route, request_acl, reply_acl, security_group):
 
 
 if __name__ == "__main__":
+    print("Private model download — synthetic cases")
     for case in CASES:
         print(f"{case}: {'accept' if accepts(*case) else 'reject'}")

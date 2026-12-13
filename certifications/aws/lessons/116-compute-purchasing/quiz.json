@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What does an EC2 Capacity Reservation address?",
+      "question": "What does an EC2 Capacity Reservation address for a planned GPU evaluation run?",
       "options": [
+        "A commitment discount by itself",
         "Savings on every AWS service",
         "Guaranteed retention of Spot capacity",
-        "A commitment discount by itself",
         "Availability of specified capacity"
       ],
       "correct": 3,

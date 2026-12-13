@@ -4,7 +4,7 @@ Record the forward and return paths plus the resource authorization decision.
 
 | Evidence | Learner entry |
 |---|---|
-| Workload and hard requirement | |
+| Private model downloads: hard requirement and observation that verifies it | |
 | Proposed AWS controls and rejected alternative | |
 | Inputs (route,request_acl,reply_acl,security_group) | |
 | Predicted and observed accept/reject | |

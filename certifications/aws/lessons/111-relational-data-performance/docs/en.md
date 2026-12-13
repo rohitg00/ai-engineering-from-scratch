@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-An order service has a burst of short-lived connections and heavy reporting queries. RDS Proxy can pool connections for supported engines, while a readable replica can offload suitable reads. An asynchronous replica is not appropriate for a read that must observe a just-committed write without extra coordination. Query plans and indexes may make a bigger difference than larger instances.
+An inference service stores prediction metadata in RDS. Traffic bursts create short-lived connections, and offline evaluation jobs run heavy reporting queries. RDS Proxy can pool connections for supported engines, while a readable replica can offload suitable reads. An asynchronous replica is not appropriate for a read that must observe a just-committed write without extra coordination. Query plans and indexes may make a bigger difference than larger instances.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Treat writer connections as prediction metadata writes and replica reads as offline analysis. Keep a read-after-write serving decision on the writer in this exercise.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-111-relational-data-performance
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the prediction metadata database scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

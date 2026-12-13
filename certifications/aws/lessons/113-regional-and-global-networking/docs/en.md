@@ -16,7 +16,7 @@
 
 ## Build the Decision
 
-A global download service wants edge caching; a separate TCP application needs static entry addresses and routing to healthy Regional endpoints. CloudFront and Global Accelerator solve different problems. Route 53 can return DNS answers according to routing policy, but cached answers and connection lifetimes affect the pace of a cutover.
+A public model-weight download service wants edge caching; a separate inference client uses a TCP protocol and needs static entry addresses and routing to healthy Regional endpoints. CloudFront and Global Accelerator solve different problems. Route 53 can return DNS answers according to routing policy, but cached answers and connection lifetimes affect the pace of a cutover.
 
 ### Compare alternatives
 
@@ -29,6 +29,8 @@ and still be wrong if it places a control on the wrong flow, accepts a different
 failure scope, or optimizes a metric the stakeholder did not ask for.
 
 ### Specify the acceptance rule
+
+Evaluate cacheable model weights and a static-IP TCP inference endpoint as separate candidates; do not reuse a cache rule for live generation.
 
 The lab applies the following cases as a small decision table, not as requests to
 AWS. Values such as counts, latencies, costs and booleans describe one synthetic
@@ -68,7 +70,7 @@ in an approved live environment.
 aws-113-regional-and-global-networking
 ```
 
-Predict the first three decisions before opening the selector. Change the input
+Predict the first three decisions for the global model delivery and inference scenario before opening the selector. Change the input
 and explain which observed value drives the new decision. If more than one
 value changes, propose a fourth scenario that isolates exactly one input. This
 activity uses the same inputs as the Python example and never calls AWS.

@@ -5,11 +5,11 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What does TLS primarily protect for S3 requests?",
+      "question": "When the RAG indexer reads S3 objects, what does TLS primarily protect?",
       "options": [
-        "Object storage cost",
-        "KMS role trust",
         "Object version age",
+        "KMS role trust",
+        "Object storage cost",
         "Data in transit"
       ],
       "correct": 3,
