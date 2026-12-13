@@ -1,0 +1,1562 @@
+{
+  "id": "aws-dop-c02-mock-01",
+  "version": 5,
+  "track": "aws-dop-c02",
+  "kind": "mock",
+  "title": "DevOps Engineer Professional Full Mock",
+  "timeLimitMinutes": 180,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "dop-c02-mock-01-007",
+      "domain": "sdlc-automation",
+      "objective": "Integrate automated testing into CI/CD pipelines.",
+      "type": "single",
+      "prompt": "An inference image passes its unit tests, but the required evaluation job sometimes times out before publishing the grounded-answer score. What should the release policy do on timeout?",
+      "options": [
+        "Continue if the candidate was built recently",
+        "Use the latest green result for any digest",
+        "Cast the missing result to a passing status",
+        "Require a complete report before promotion"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Missing evidence is not a pass, and the archived result must apply to the same candidate. Build recency does not show tests completed for this release.",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-004",
+      "domain": "sdlc-automation",
+      "objective": "Implement CI/CD pipelines.",
+      "type": "multiple",
+      "prompt": "A team adds a deployment action in another account. Which TWO checks validate the role path?",
+      "options": [
+        "Confirm stage names match in both accounts",
+        "Confirm tool-side access can assume the role",
+        "Confirm the source branch can be renamed",
+        "Confirm target trust names the tool-side principal"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Both sides of role assumption matter: identity permission and the target role's trust policy. Names of stages and branches are not STS authorizations.",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-045",
+      "domain": "monitoring-logging",
+      "objective": "Configure the collection, aggregation, and storage of logs and metrics.",
+      "type": "multiple",
+      "prompt": "A team wants to correlate an inference request across retrieval and model-serving accounts without storing the user prompt or retrieved passages. Which TWO telemetry choices support this?",
+      "options": [
+        "Use full customer prompts as metric dimensions",
+        "Log decrypted API tokens only during failures",
+        "Record a synthetic request ID in structured logs",
+        "Standardize revision and service fields across teams"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Correlation IDs and stable fields support querying across services without recording private payloads. Logging tokens or using raw prompts as dimensions risks exposure and cardinality.",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-015",
+      "domain": "sdlc-automation",
+      "objective": "Implement deployment strategies for instance, container, and serverless environments.",
+      "type": "single",
+      "prompt": "The team must avoid running an entire second instance fleet and can tolerate mixed revisions briefly. Which design is a better starting point?",
+      "options": [
+        "A permanent second active Region",
+        "A blue/green traffic switch after full duplication",
+        "A rolling deployment with limited batch size",
+        "A separate full-size green fleet beside blue"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Rolling changes limited batches in the existing fleet and briefly mixes versions. The other designs add a second serving environment, contrary to the capacity constraint.",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-063",
+      "domain": "security-compliance",
+      "objective": "Implement techniques for identity and access management at scale.",
+      "type": "single",
+      "prompt": "Workforce access must be managed across member accounts without a static IAM user in each one. What fits?",
+      "options": [
+        "IAM Identity Center permission sets",
+        "A single common production code signing role",
+        "A separate permanent access key per account",
+        "A shared database password for administrators"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "IAM Identity Center assigns workforce access to accounts via permission sets. Shared static access and application credentials weaken accountability and do not supply federated workforce management.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-028",
+      "domain": "configuration-management-iac",
+      "objective": "Design and build automated solutions for complex tasks and large-scale environments.",
+      "type": "single",
+      "prompt": "An operator needs a multi-step approved runbook to check a system, make a change, and verify it. Which service capability fits?",
+      "options": [
+        "AWS Config resource inventory",
+        "IAM permissions boundaries",
+        "CloudWatch composite alarms",
+        "Systems Manager Automation"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Systems Manager Automation orchestrates operational runbook steps. Alarms signal conditions, permissions boundaries constrain policy, and inventory alone does not execute a change and verification.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-054",
+      "domain": "incident-event-response",
+      "objective": "Manage event sources to process, notify, and take action in response to events.",
+      "type": "single",
+      "prompt": "Inference-error events arrive in bursts. The validator needs to inspect them at its own pace without losing work. Which component is the buffer?",
+      "options": [
+        "An SNS topic with only an email subscription",
+        "An SQS queue before the worker",
+        "An alarm that keeps no event copies",
+        "A log query displayed on a dashboard"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "SQS buffers messages for a consumer. Email subscriptions notify operators, and querying or alarming over signals does not provide a consumer work queue.",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-022",
+      "domain": "configuration-management-iac",
+      "objective": "Deploy automation to create, onboard, and secure AWS accounts in a multi-account or multi-Region environment.",
+      "type": "single",
+      "prompt": "A model-serving OU receives new accounts monthly. Every enrolled account needs an approved telemetry and cost-alert stack in two Regions. What minimizes manual work?",
+      "options": [
+        "A single stack with two Region-named outputs",
+        "OU-targeted StackSets with automatic deployment",
+        "A Systems Manager association targeting accounts",
+        "Manual nested stack updates in every account"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Service-managed StackSets can deploy stacks to OU member accounts and selected Regions, including new members when enabled. Nested stacks and associations do not supply that baseline rollout.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-065",
+      "domain": "security-compliance",
+      "objective": "Implement techniques for identity and access management at scale.",
+      "type": "single",
+      "prompt": "A new operator may launch roles only up to a limited set of identity permissions. Which control bounds that grant while leaving each role with its own policy?",
+      "options": [
+        "Rename the production OU after each deployment",
+        "Put the maximum policy in the operator notes",
+        "Use one identical session name for every new role",
+        "Apply required IAM permissions boundaries to new roles"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A permissions boundary defines a maximum for identity-based grants; each role still needs its own policy. Names and notes do not constrain effective permissions.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-016",
+      "domain": "sdlc-automation",
+      "objective": "Implement deployment strategies for instance, container, and serverless environments.",
+      "type": "single",
+      "prompt": "An inference release controller increases traffic weights on a timer even after the candidate cohort's latency alarm changes state. What should be wired before the next run?",
+      "options": [
+        "A log export scheduled after promotion",
+        "An alarm decision that stops further shifting",
+        "An automatic threshold increase after each step",
+        "A build retry when the old version is healthy"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The rollout controller needs an evaluated health decision before exposing more traffic. Time intervals and offline report storage do not enforce a stop when evidence is bad.",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-002",
+      "domain": "sdlc-automation",
+      "objective": "Implement CI/CD pipelines.",
+      "type": "single",
+      "prompt": "An unattended pipeline should update a production stack while developers cannot assume production access from their workstations. Which design fits?",
+      "options": [
+        "Grant the development group production access during builds",
+        "Permit the source repository webhook to run stack updates directly",
+        "Use a scoped target deployment role trusted by the pipeline",
+        "Reuse a human login role for all deployment stages"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A scoped target role limits the trusted principal and update actions. Extending human or webhook permissions bypasses that managed trust and widens the production boundary.",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-039",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
+      "type": "single",
+      "prompt": "The recovery Region ingested new documents and indexed them during an inference outage. What must happen before switching RAG traffic back?",
+      "options": [
+        "Reconcile data and verify the original Region",
+        "Return traffic and later inspect replication status",
+        "Delete writes created in the secondary Region",
+        "Restore the original Region from an older snapshot directly"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Failback must protect newer writes and verify readiness. Moving clients before reconciliation or restoring older state may hide or lose writes made during the outage.",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-029",
+      "domain": "configuration-management-iac",
+      "objective": "Design and build automated solutions for complex tasks and large-scale environments.",
+      "type": "single",
+      "prompt": "A nightly patch updates hundreds of test inference hosts. Restarting too many together would leave too few GPUs serving requests. Which pair of settings controls rollout size and when errors halt expansion?",
+      "options": [
+        "Rule priority and log retention",
+        "Event age and archive duration",
+        "Concurrency and error thresholds",
+        "Stack timeout and creation policy"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Concurrency controls parallel work, and the error threshold limits expansion after failures. Timeouts, priority and event retention do not count concurrent fleet operations.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-057",
+      "domain": "incident-event-response",
+      "objective": "Implement configuration changes in response to events.",
+      "type": "single",
+      "prompt": "An automation saves a processed-event flag, then crashes before applying the change. On retry it skips the work. Which design change addresses this?",
+      "options": [
+        "Write the same processed flag earlier in the flow",
+        "Give a different ID to every retry attempt",
+        "Remove application verification after mutation",
+        "Distinguish in-progress from verified completion"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A durable completion state must reflect verified work, distinct from work merely claimed. Recording first, creating new IDs or dropping verification does not address the crash window.",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-012",
+      "domain": "sdlc-automation",
+      "objective": "Implement deployment strategies for instance, container, and serverless environments.",
+      "type": "single",
+      "prompt": "A 5% Lambda canary changes a RAG query frontend's retrieval filter. Candidate requests frequently fail when context is empty, but aggregate errors stay below the alert threshold. What is the best change?",
+      "options": [
+        "Raise the aggregate alert threshold for both cohorts",
+        "Change the code package event to a metric alarm",
+        "Evaluate errors and requests by candidate cohort",
+        "Disable alerts until the canary serves all traffic"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A small cohort can disappear inside a fleet-wide average. Candidate-specific sampling and error measurement make the gate sensitive to regressions without changing what was deployed.",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-009",
+      "domain": "sdlc-automation",
+      "objective": "Build and manage artifacts.",
+      "type": "single",
+      "prompt": "The image tag for a GPU inference service now resolves to different bytes than the image that passed latency and accuracy gates. What prevents accidental promotion of the replacement?",
+      "options": [
+        "Approve the original tag string again",
+        "Deploy the digest recorded by the gate",
+        "Add another mutable tag to the image",
+        "Compare only the two repository names"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A recorded digest pins the tested content regardless of tag changes. A second tag, approval of the old label and matching repository names do not verify bytes.",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-025",
+      "domain": "configuration-management-iac",
+      "objective": "Deploy automation to create, onboard, and secure AWS accounts in a multi-account or multi-Region environment.",
+      "type": "multiple",
+      "prompt": "A baseline must cover enrolled project accounts, not the security OU. Which TWO controls define and verify that boundary?",
+      "options": [
+        "Target only the intended OU in the StackSet",
+        "Compare deployed stack instances with the approved inventory",
+        "Target all OUs and rely on a shared stack name",
+        "Use each stack's display name as authorization"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Explicit targeting limits propagation and checking stack-instance inventory validates deployment. Display names are not boundaries, and all-OU targeting violates the stated scope.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-026",
+      "domain": "configuration-management-iac",
+      "objective": "Design and build automated solutions for complex tasks and large-scale environments.",
+      "type": "single",
+      "prompt": "GPU embedding workers managed by Systems Manager must keep a runtime package installed after provisioning and after later configuration changes. Which SSM capability fits?",
+      "options": [
+        "A single Automation execution",
+        "One isolated Run Command",
+        "State Manager association",
+        "A CloudFormation stack output"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A State Manager association is suited to periodically applying desired configuration. One-off commands and runbooks may do the initial work but do not create recurring enforcement on their own.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-010",
+      "domain": "sdlc-automation",
+      "objective": "Build and manage artifacts.",
+      "type": "single",
+      "prompt": "A model version changes without a container rebuild; the team needs reproducible incident evidence. What should it retain?",
+      "options": [
+        "The branch name, registry URL and stage display label",
+        "The alert severity, team alias and billing region",
+        "The EC2 hostname, task count and deployment window",
+        "The image digest, model revision and inference settings"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The behavior depends on deployed content, model and runtime parameters. Naming, capacity and organizational metadata can supplement but cannot reproduce the release on their own.",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-037",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
+      "type": "single",
+      "prompt": "A RAG restore starts eight minutes after detection and finishes thirty minutes later. Traffic cutover and a grounded-answer probe add fourteen minutes. What is the elapsed recovery time measured from detection?",
+      "options": [
+        "52 minutes",
+        "30 minutes",
+        "44 minutes",
+        "38 minutes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Recovery time from detection includes the wait, restore and cutover with validation: 8 + 30 + 14. Timing only data copying or skipping a phase understates interruption.",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-068",
+      "domain": "security-compliance",
+      "objective": "Apply automation for security controls and data protection.",
+      "type": "single",
+      "prompt": "A workload uses a supported rotation integration but must not create its own data-encryption keys. Which design separates the duties?",
+      "options": [
+        "Rotate credentials in Secrets Manager; authorize keys in KMS",
+        "Pass keys and passwords through manual approval titles",
+        "Rotate database passwords by changing a KMS alias",
+        "Use an unencrypted artifact as the key authority"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Secrets Manager manages secret values and supported rotation; KMS governs cryptographic keys and use permissions. The services do not replace each other's control plane.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-006",
+      "domain": "sdlc-automation",
+      "objective": "Integrate automated testing into CI/CD pipelines.",
+      "type": "single",
+      "prompt": "A candidate serves HTTP 200 but the deployed inference endpoint ignores a safety configuration. Which test best catches it immediately after deployment?",
+      "options": [
+        "A smoke test asserting a representative endpoint response",
+        "A unit test mocking the service response as successful",
+        "A synthesis test checking the count of stack resources",
+        "A container checksum comparison across build workers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A post-deployment smoke test verifies the deployed path and representative behavior. A synthesized resource count, a success mock and a checksum do not execute that path.",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-018",
+      "domain": "configuration-management-iac",
+      "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
+      "type": "single",
+      "prompt": "An IaC change will replace the stateful OpenSearch domain storing RAG vectors. The domain holding the previous index must remain available for recovery. Which setting controls that replacement disposition?",
+      "options": [
+        "Stack output export",
+        "DeletionPolicy alone",
+        "UpdateReplacePolicy",
+        "Change set description"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "UpdateReplacePolicy controls the old physical resource when a resource is replaced during an update. DeletionPolicy by itself does not cover that update replacement case.",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-019",
+      "domain": "configuration-management-iac",
+      "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
+      "type": "single",
+      "prompt": "A CDK change updates the network construct used by a RAG stack, and a reviewer fears it will replace the stack's OpenSearch domain. What should the reviewer do?",
+      "options": [
+        "Review only the construct's exposed method names",
+        "Review only the environment's metric dashboard",
+        "Apply the stack, then inspect change history",
+        "Synthesize and inspect the generated change set"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "CDK synthesizes CloudFormation templates, and a change set can preview infrastructure impact. Source method names and metrics don't show replacement; applying first is too late.",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-059",
+      "domain": "incident-event-response",
+      "objective": "Troubleshoot system and application failures.",
+      "type": "single",
+      "prompt": "An inference canary has clearly higher errors on comparable prompts. The old model is healthy, compatible and still serving. What should the on-call do first?",
+      "options": [
+        "Disable error alarms until the release is complete",
+        "Rebuild the old release using the newest source",
+        "Finish shifting to collect full-volume evidence",
+        "Halt shifting and return traffic to the old cohort"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A validated reversible mitigation reduces immediate impact. Expanding exposure or rebuilding an unvalidated version undermines containment, and silencing alarms does not repair the service.",
+      "references": [
+        "certifications/aws/lessons/231-incident-triage"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-055",
+      "domain": "incident-event-response",
+      "objective": "Manage event sources to process, notify, and take action in response to events.",
+      "type": "single",
+      "prompt": "A configured EventBridge target remains unreachable after its allowed retries, and the team needs the event for later inspection. What should it add?",
+      "options": [
+        "A dedicated CloudWatch log metric dimension",
+        "A production deployment approval step",
+        "A supported target dead-letter queue",
+        "A backup plan for the source repository"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A supported target DLQ stores certain undelivered events for inspection and deliberate replay. Dimensions, approvals and source backups do not capture failed target deliveries.",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-061",
+      "domain": "incident-event-response",
+      "objective": "Troubleshoot system and application failures.",
+      "type": "single",
+      "prompt": "The team believes an accelerator quota change caused yesterday's inference outage because its timestamp lines up. What would most strengthen that hypothesis?",
+      "options": [
+        "Evidence affected calls exhausted that quota during impact",
+        "Evidence the email about the change had been opened",
+        "Proof a different account used the same Region",
+        "Proof the deployment name included yesterday's date"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Showing quota exhaustion in the affected call path links the change to observed failures. Time correlation and incidental metadata do not establish a mechanism.",
+      "references": [
+        "certifications/aws/lessons/231-incident-triage"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-046",
+      "domain": "monitoring-logging",
+      "objective": "Audit, monitor, and analyze logs and metrics to detect issues.",
+      "type": "single",
+      "prompt": "The model dashboard shows no candidate errors, but the candidate request count is also zero since the routing change. What conclusion is justified?",
+      "options": [
+        "The revision error rate cannot yet be established",
+        "The alert route should be removed in production",
+        "The old revision error rate applies to the candidate",
+        "The revision meets a zero-percent error budget"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "With no observed requests there is no denominator for a measured error rate. Silence, previous-cohort data and alarm configuration cannot establish candidate health.",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-066",
+      "domain": "security-compliance",
+      "objective": "Implement techniques for identity and access management at scale.",
+      "type": "multiple",
+      "prompt": "Several teams use shared, long-lived production keys to deploy model-serving images. Which TWO steps improve the target state?",
+      "options": [
+        "Remove the superseded keys after cutover verification",
+        "Record plaintext key values in audit events",
+        "Add the old keys to all target accounts",
+        "Replace them with narrowly scoped assumed roles"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Short-lived sessions reduce standing access, and removing superseded keys eliminates the old path after migration. Copying or logging key material increases exposure.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-013",
+      "domain": "sdlc-automation",
+      "objective": "Implement deployment strategies for instance, container, and serverless environments.",
+      "type": "multiple",
+      "prompt": "Two versions of a RAG service share the table holding conversation state. The candidate writes new retrieval metadata during a canary. Which TWO choices protect rollback?",
+      "options": [
+        "Remove old columns before the first traffic step",
+        "Retain a validated prior revision and its configuration",
+        "Reconstruct the old revision after a breach occurs",
+        "Keep old and new schemas compatible during rollout"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Compatible shared state and a known-good revision retain a rollback path. Dropping old columns or relying on later reconstruction can make reversion fail.",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-038",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
+      "type": "single",
+      "prompt": "A team wants a smaller but fully functional copy of its RAG query path waiting in another Region. It will add inference capacity after failover. Which strategy matches?",
+      "options": [
+        "Warm standby",
+        "Full multi-site active/active",
+        "Pilot light only",
+        "Backup and restore only"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Warm standby keeps a working reduced-capacity copy. Pilot light keeps only core components ready, backup and restore creates capacity during recovery, and active/active serves from multiple sites.",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-043",
+      "domain": "monitoring-logging",
+      "objective": "Configure the collection, aggregation, and storage of logs and metrics.",
+      "type": "single",
+      "prompt": "A RAG service includes each invocation UUID as a dimension on a CloudWatch token-count metric. It only alarms by service. What should change?",
+      "options": [
+        "Replace each service name with its request UUID",
+        "Create a longer retention period for UUID metrics",
+        "Keep UUIDs in logs, not the metric dimensions",
+        "Add the response body as a second dimension"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Request identifiers create high-cardinality time series. Use bounded service dimensions for alarms and keep per-request IDs in structured logs or traces for investigation.",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-017",
+      "domain": "sdlc-automation",
+      "objective": "Implement CI/CD pipelines.",
+      "type": "single",
+      "prompt": "A tooling account deploys to three targets with different least-privilege requirements. How should it represent the access?",
+      "options": [
+        "Use a shared developer session in every target",
+        "Use a separate scoped deployment role per target",
+        "Reuse one administrator credential in all stages",
+        "Create an artifact bucket per target and omit roles"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Separate roles express different target permissions and trust. Bucket separation alone is not API authorization, and broad shared credentials erase the deployment trust boundary.",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-001",
+      "domain": "sdlc-automation",
+      "objective": "Implement CI/CD pipelines.",
+      "type": "single",
+      "prompt": "A pipeline in a tooling account starts a production deployment; the target action can read S3 but fails to decrypt the artifact. What should the team check first?",
+      "options": [
+        "KMS key and principal permissions",
+        "Deployment group traffic configuration",
+        "The CodeBuild report group threshold",
+        "CloudWatch alarm missing-data policy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cross-account SSE-KMS access needs key authorization and identity permission. Reading the object is insufficient, and deployment health settings apply after retrieving the artifact.",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-020",
+      "domain": "configuration-management-iac",
+      "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
+      "type": "multiple",
+      "prompt": "An auditor finds that a supported live setting on a RAG document bucket differs from the CloudFormation template. Which TWO steps belong in reconciliation?",
+      "options": [
+        "Choose approved code or restore declared state",
+        "Accept every live difference as the new baseline",
+        "Inspect and confirm supported property drift",
+        "Delete stack history to clear its drift result"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Confirm which supported configuration actually differs and reconcile through review. Blindly accepting differences or losing history cannot establish intended state or demonstrate correction.",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-047",
+      "domain": "monitoring-logging",
+      "objective": "Audit, monitor, and analyze logs and metrics to detect issues.",
+      "type": "single",
+      "prompt": "The new inference model contributes 9 errors for 100 requests. The old model contributes 1 error for 900 requests. What is the new model's error rate?",
+      "options": [
+        "10 percent",
+        "1 percent",
+        "0.9 percent",
+        "9 percent"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The selected cohort's numerator and denominator give 9 divided by 100. Combining cohort counts describes the aggregate rather than the candidate's release-specific outcome.",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-014",
+      "domain": "sdlc-automation",
+      "objective": "Implement deployment strategies for instance, container, and serverless environments.",
+      "type": "single",
+      "prompt": "An inference rollout must send another equal increment of production traffic to the new GPU fleet every ten minutes, not jump from a single small step to full exposure. Which scheme fits?",
+      "options": [
+        "Pure shadow traffic mirroring",
+        "Linear traffic shifting",
+        "Two-step canary shifting",
+        "All-at-once shifting"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A linear rollout moves traffic in repeated equal increments. A two-step canary uses an initial sample then the remainder; mirroring is not a serving traffic shift.",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-042",
+      "domain": "monitoring-logging",
+      "objective": "Configure the collection, aggregation, and storage of logs and metrics.",
+      "type": "single",
+      "prompt": "A compliance team needs a separately retained collection of new application logs rather than linked read access. What should it configure?",
+      "options": [
+        "Link the accounts and assume logs are copied",
+        "Forward matching logs to a retained destination",
+        "Share a dashboard with another account",
+        "Set a metric alarm in the monitoring account"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Linked observability grants visibility rather than automatically making a retained copy. A forwarding design and destination retention satisfy the stated storage requirement; dashboards and alarms are views or signals.",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-075",
+      "domain": "security-compliance",
+      "objective": "Implement security monitoring and auditing solutions.",
+      "type": "multiple",
+      "prompt": "An audit destination should remain protected if a deploy role is compromised or accidentally overused. Which TWO choices support that goal?",
+      "options": [
+        "Use a narrow policy limiting who can change audit settings",
+        "Let every app pipeline replace the audit destination",
+        "Keep audit storage administration separate from deployment",
+        "Grant the deploy role unrestricted audit deletion"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Separation of duties and scoped audit permissions limit who can tamper with evidence. Broad deletion and replacement authority bypass those protections.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-036",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement solutions that are scalable to meet business requirements.",
+      "type": "single",
+      "prompt": "New GPU workers need several minutes to load model weights and pass readiness checks. Which plan best avoids overestimating early capacity?",
+      "options": [
+        "Count requested capacity from the scaling event as served",
+        "Disable warmup and test only cached requests",
+        "Treat launched nodes as ready as soon as requested",
+        "Measure warmup and verify ready nodes under peak load"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Launch is not readiness, especially with cold caches. Measure warming and actual ready throughput instead of counting requested resources or testing only already warmed requests.",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-021",
+      "domain": "configuration-management-iac",
+      "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
+      "type": "single",
+      "prompt": "A team wants one parent stack to compose a repeated network component as part of a single application lifecycle. Which model fits?",
+      "options": [
+        "An SSM Run Command document",
+        "A nested stack referenced by the parent",
+        "An organization-wide StackSet",
+        "A CodePipeline manual approval action"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nested stacks model reusable composition under one parent lifecycle. StackSets distribute independently targeted stacks; the other choices do not compose CloudFormation resources.",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-073",
+      "domain": "security-compliance",
+      "objective": "Implement security monitoring and auditing solutions.",
+      "type": "single",
+      "prompt": "Which service assesses covered workloads for package vulnerabilities, rather than serving mainly as a central findings hub?",
+      "options": [
+        "Amazon Inspector",
+        "AWS CloudTrail",
+        "AWS Security Hub",
+        "AWS CloudFormation"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Inspector evaluates supported workloads for vulnerabilities. Security Hub can aggregate findings, CloudTrail covers recorded API calls, and CloudFormation manages declared infrastructure rather than packages.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-051",
+      "domain": "monitoring-logging",
+      "objective": "Automate monitoring and event management of complex environments.",
+      "type": "single",
+      "prompt": "A 2-of-3 alert has one breaching sample and two known healthy samples. Its newest sample caused the single breach. How should it behave for this window?",
+      "options": [
+        "No alarm because only one sample breaches",
+        "Alarm because two known samples are healthy",
+        "Insufficient data because a breach is present",
+        "Alarm because the latest sample breaches"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The M-of-N rule requires two breaching datapoints out of three, and all three were observed. Recency of the single breach does not satisfy the threshold.",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-032",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement highly available solutions to meet resilience and business requirements.",
+      "type": "single",
+      "prompt": "An inference load balancer removes every healthy model server when its shared vector-store dependency briefly times out. What should the team examine first?",
+      "options": [
+        "Disable dependency monitoring for the entire service",
+        "Mark every node unhealthy at a shorter timeout",
+        "Distinguish target health from shared dependency failure",
+        "Add a larger deregistration delay to all target groups"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "When a shared dependency fails, ejecting all instances can compound the outage. Use appropriate target-level checks while monitoring shared dependency symptoms separately and retaining diagnosis.",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-064",
+      "domain": "security-compliance",
+      "objective": "Implement techniques for identity and access management at scale.",
+      "type": "single",
+      "prompt": "A CI role's identity policy permits an action, but an applicable SCP explicitly denies it. What is the outcome?",
+      "options": [
+        "The resource ARN renames the denied action",
+        "The pipeline approval overrides both policies",
+        "The applicable SCP denial prevails",
+        "The role's allow always takes priority"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An applicable explicit deny prevents the action regardless of an identity allow. An approval can authorize workflow progress but cannot override the policy evaluation.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-031",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement highly available solutions to meet resilience and business requirements.",
+      "type": "single",
+      "prompt": "An inference service has 3, 4 and 7 ready GPU workers across three zones and needs 8 after losing any zone to meet its latency goal. What should the team conclude?",
+      "options": [
+        "The smallest-zone loss proves all failures are covered",
+        "The total of fourteen proves all failures are covered",
+        "The largest-zone loss leaves only seven nodes",
+        "A health-check update creates the missing capacity"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Worst case removes the largest zone's seven nodes, leaving seven. Planning on totals or the easiest failure does not prove capacity; health checks do not increase it.",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-053",
+      "domain": "incident-event-response",
+      "objective": "Manage event sources to process, notify, and take action in response to events.",
+      "type": "single",
+      "prompt": "A remediation tool should act only on approved configuration findings about inference resources in one test account. Where should it reject other accounts before target invocation?",
+      "options": [
+        "In the DLQ's message visibility timeout",
+        "In the EventBridge rule's event pattern",
+        "In the metrics dashboard's time range",
+        "In the log group's retention settings"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The rule filters by event attributes such as account and source before invoking targets. Retention, display range and queue visibility do not limit what the rule matches.",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-027",
+      "domain": "configuration-management-iac",
+      "objective": "Design and build automated solutions for complex tasks and large-scale environments.",
+      "type": "single",
+      "prompt": "A GPU driver rollout uses an error threshold to stop expanding after a pilot failure. What should the team assume about patches already in progress?",
+      "options": [
+        "All started work will always be cancelled instantly",
+        "Every target will roll back before the stop returns",
+        "Unreported operations can be counted as successful",
+        "Some already running operations may still finish"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Error thresholds can limit new launches, but stopping expansion need not cancel in-flight work or roll it back. Track results and partial changes explicitly.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-060",
+      "domain": "incident-event-response",
+      "objective": "Troubleshoot system and application failures.",
+      "type": "single",
+      "prompt": "A RAG outage follows a release, but the old query revision cannot read the new conversation-state format. Which next action is safest?",
+      "options": [
+        "Unconditionally replay the deployment automation",
+        "Drop the new schema without reviewing writes",
+        "Return all traffic to the old revision immediately",
+        "Stop expanding exposure and contain the fault"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An incompatible rollback could create another outage or lose data. Pause changes and choose a containment path that respects the surviving state before considering data recovery.",
+      "references": [
+        "certifications/aws/lessons/231-incident-triage"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-035",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement solutions that are scalable to meet business requirements.",
+      "type": "single",
+      "prompt": "Inference traffic varies unpredictably, and the team wants scaling to maintain a measured request rate per ready model target. What policy style fits?",
+      "options": [
+        "Target tracking around the per-target metric",
+        "An alarm with no scaling action attached",
+        "Scheduled scaling at a fixed daily time",
+        "Manual resizing after customers report delays"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Target tracking adjusts capacity around a meaningful target metric. Schedules address predictable demand; manual action and alarms alone do not continuously adjust the desired capacity.",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-069",
+      "domain": "security-compliance",
+      "objective": "Apply automation for security controls and data protection.",
+      "type": "single",
+      "prompt": "In a failover drill, the RAG recovery account can see the encrypted document backup but cannot decrypt it. Which control belongs in the drill?",
+      "options": [
+        "Change the stack namespace to the backup name",
+        "Increase CloudWatch metric retention in both Regions",
+        "Verify the restore identity has required key access",
+        "Move the source code to a public repository"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Discovery of an encrypted object does not permit decryption. Verify applicable key authorization and restore permissions before an emergency; unrelated metadata cannot repair a denial.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-071",
+      "domain": "security-compliance",
+      "objective": "Apply automation for security controls and data protection.",
+      "type": "single",
+      "prompt": "A new model passes latency and grounded-answer quality checks but targets an inference account omitted from the approved rollout scope. What should happen?",
+      "options": [
+        "Promote because the functional checks passed",
+        "Block promotion until scope is reviewed correctly",
+        "Open all member accounts to the tooling role",
+        "Make the exception implicit in the rollout timer"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Functional evidence cannot replace authorization. Block the unapproved target and review the boundary rather than widening access or creating an undocumented exception.",
+      "references": [
+        "certifications/aws/lessons/233-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-050",
+      "domain": "monitoring-logging",
+      "objective": "Automate monitoring and event management of complex environments.",
+      "type": "single",
+      "prompt": "Every container in a RAG service reports healthy, but users cannot retrieve citations. How can operators monitor the complete retrieval-to-answer path on a schedule?",
+      "options": [
+        "Run a CloudWatch Synthetics canary that verifies a citation",
+        "Track the published build's compressed image size",
+        "Extend the existing instance log group retention",
+        "Collect more frequent CPU metrics from the hosts"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A scheduled canary sends a known question through the RAG query API and verifies that the answer cites the expected source. Host metrics, image size and log retention do not test the retrieval-to-answer path.",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-058",
+      "domain": "incident-event-response",
+      "objective": "Implement configuration changes in response to events.",
+      "type": "multiple",
+      "prompt": "Maintenance automation could change resources beyond its approved tag scope. Which TWO defenses should be used?",
+      "options": [
+        "Constrain the role and target scope",
+        "Recheck resource eligibility just before writing",
+        "Skip scope validation for replayed events",
+        "Expand the role to simplify troubleshooting"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Runtime validation plus narrow permissions limits surprises when metadata changes. Expanding authority or exempting retries increases the risk of changes outside the approved fleet.",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-011",
+      "domain": "sdlc-automation",
+      "objective": "Implement deployment strategies for instance, container, and serverless environments.",
+      "type": "single",
+      "prompt": "A stateless inference API needs fast traffic reversal after a model regression and can pay for two GPU fleets during rollout. Which deployment pattern best fits?",
+      "options": [
+        "In-place with one common server environment",
+        "Blue/green with both environments retained",
+        "Rolling with no previous revision retained",
+        "All-at-once replacement of the original fleet"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Blue/green keeps the original healthy as traffic switches to the replacement. The alternatives overwrite or discard original serving capacity, making immediate reversal more difficult.",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-033",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement highly available solutions to meet resilience and business requirements.",
+      "type": "multiple",
+      "prompt": "A GPU inference service must stay online during a single-AZ loss without failing over to another Region. Which TWO conditions should a test demonstrate?",
+      "options": [
+        "All services use the same target health check",
+        "All instances are launched in the primary zone",
+        "Surviving serving capacity meets peak demand",
+        "Traffic routes only to healthy surviving targets"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Redundant routing and enough working capacity together establish service through the failure. Single-zone placement or uniform check design alone cannot satisfy a lost-zone scenario.",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-062",
+      "domain": "incident-event-response",
+      "objective": "Troubleshoot system and application failures.",
+      "type": "multiple",
+      "prompt": "After a model rollback returns a successful API response, which TWO observations verify that the previous inference failure has abated?",
+      "options": [
+        "The previously failing synthetic request succeeds",
+        "The affected cohort's user-error metric recovers",
+        "The rollout job has a new unique identifier",
+        "The previous build has a shorter image tag"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Restored user behavior and a recovered symptom metric verify mitigation. Deployment identifiers and artifact names show administrative details, not whether the system serves requests successfully.",
+      "references": [
+        "certifications/aws/lessons/233-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-048",
+      "domain": "monitoring-logging",
+      "objective": "Audit, monitor, and analyze logs and metrics to detect issues.",
+      "type": "multiple",
+      "prompt": "RAG retrieval latency jumps after a permission change. The on-call needs the API actor and the affected inference requests. Which TWO sources answer the separate questions?",
+      "options": [
+        "AWS Backup retention metadata for failed requests",
+        "Structured application logs for affected requests",
+        "ECR lifecycle policy for the API actor",
+        "CloudTrail for the recorded API change"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "CloudTrail can identify actor and action for the captured AWS API event, while application logs hold request context. Lifecycle and retention settings don't answer these questions.",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-041",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement highly available solutions to meet resilience and business requirements.",
+      "type": "single",
+      "prompt": "A release rehearsal can fail over the database but traffic still routes to unavailable inference targets. What must the packet show before declaring the drill successful?",
+      "options": [
+        "A second copy of the original image",
+        "Serving traffic through the recovery path",
+        "A new alert even without serving traffic",
+        "A successful database restore job alone"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A recovered storage layer does not demonstrate service restoration. Full recovery includes routing to functioning targets and proving that an application request succeeds through the designed path.",
+      "references": [
+        "certifications/aws/lessons/233-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-049",
+      "domain": "monitoring-logging",
+      "objective": "Automate monitoring and event management of complex environments.",
+      "type": "single",
+      "prompt": "The inference team wants a GPU capacity page only when both p95 inference latency and GPU saturation are high. Which CloudWatch feature fits?",
+      "options": [
+        "A log subscription without an alarm target",
+        "A composite alarm over the child states",
+        "An anomaly band on the release artifact count",
+        "A CloudTrail trail with multi-Region delivery"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A composite alarm evaluates rules over alarm states and can express the conjunction. Artifact anomaly bands, trail delivery and log forwarding do not combine those two alarm states.",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-072",
+      "domain": "security-compliance",
+      "objective": "Implement security monitoring and auditing solutions.",
+      "type": "single",
+      "prompt": "A team wants to detect current configuration noncompliance and identify who made an API change. Which pairing fits?",
+      "options": [
+        "CloudTrail for state; AWS Config for the actor",
+        "Amazon Inspector for state; CloudWatch for the actor",
+        "Security Hub for state; ECR for the actor",
+        "AWS Config for state; CloudTrail for the actor"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AWS Config can evaluate supported resource state against rules. CloudTrail provides recorded AWS API activity and identity evidence; the other services have different purposes.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-024",
+      "domain": "configuration-management-iac",
+      "objective": "Deploy automation to create, onboard, and secure AWS accounts in a multi-account or multi-Region environment.",
+      "type": "single",
+      "prompt": "A firm needs a repeatable account vending process before it distributes workload resources. Which service feature should it begin with?",
+      "options": [
+        "AWS Systems Manager Patch Manager",
+        "CloudWatch Logs cross-account sharing",
+        "Amazon ECR repository replication",
+        "AWS Control Tower Account Factory"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Account Factory provisions standardized accounts within a governed landing zone. Observability, image replication and fleet patching have downstream roles but do not vend accounts.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-040",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement automated recovery processes to meet RTO and RPO requirements.",
+      "type": "multiple",
+      "prompt": "A team copies backups for its RAG source data and vector store to a second Region and needs evidence it can serve grounded answers there. Which TWO results belong in the drill report?",
+      "options": [
+        "The existence of a backup policy name alone",
+        "The count of labels on the production deployment",
+        "An observed recovery point and elapsed recovery time",
+        "A verified application check after restore"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Recovery is proved by usable restored service and measured RTO/RPO evidence. The name of a policy and deployment metadata say little about restore correctness or timing.",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-070",
+      "domain": "security-compliance",
+      "objective": "Apply automation for security controls and data protection.",
+      "type": "multiple",
+      "prompt": "Which TWO safeguards keep a production release packet useful without exposing credential material?",
+      "options": [
+        "Attach the full decrypted credential to the review",
+        "Record redacted evidence that controls ran",
+        "Use synthetic fixtures for shared examples",
+        "Copy private user payloads into a public test log"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Redacted evidence and synthetic inputs preserve review value without confidential material. Credential values and private payloads turn practice or audit data into an exposure risk.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-067",
+      "domain": "security-compliance",
+      "objective": "Apply automation for security controls and data protection.",
+      "type": "single",
+      "prompt": "The encryption gate passes, but the RAG app's startup log contains the decrypted vector-store credential. Which change addresses the exposed surface?",
+      "options": [
+        "Retain credential-bearing logs for more days",
+        "Remove secret values from application logs",
+        "Encrypt the image registry a second time",
+        "Make the secret value an artifact checksum"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "At-rest encryption does not prevent exposure via a readable log. Remove the emit path and address any existing exposure; registry encryption and retention do not eliminate disclosure.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-034",
+      "domain": "resilient-cloud-solutions",
+      "objective": "Implement solutions that are scalable to meet business requirements.",
+      "type": "single",
+      "prompt": "CPU on GPU embedding workers stays low while customers wait too long for queued embedding jobs. What should influence replica count?",
+      "options": [
+        "A queue-load signal tied to worker capacity",
+        "The count of image tags in the repository",
+        "The number of accounts in the AWS organization",
+        "The retention days of the worker log group"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Queue pressure per worker or appropriate age indicators reflect work waiting despite low CPU. Account, tag and retention counts are unrelated to serving actual queued work.",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-008",
+      "domain": "sdlc-automation",
+      "objective": "Build and manage artifacts.",
+      "type": "multiple",
+      "prompt": "A model rollback fails because the previous inference image was expired before the quality regression surfaced. Which TWO changes address the recovery path?",
+      "options": [
+        "Reuse the production tag for all older builds",
+        "Rehearse deployment of the retained revisions",
+        "Retain known rollback digests for the required window",
+        "Use a build timestamp instead of a revision ID"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Keeping and rehearsing known revisions proves the rollback artifact can be retrieved and deployed. Time metadata and an overwritten shared tag don't preserve an image.",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-030",
+      "domain": "configuration-management-iac",
+      "objective": "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
+      "type": "single",
+      "prompt": "A RAG change set adds GPU capacity in another Region without replacing anything. An engineer claims it is guaranteed to work. What is the best review response?",
+      "options": [
+        "Disable rollback to match the dry run",
+        "Replace the template with the console state",
+        "Skip stack events because the preview is final",
+        "Still verify quotas and execution permissions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A change set previews planned resource changes. Actual updates can still fail on quotas, permissions or service constraints; none of the other actions addresses that distinction.",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-023",
+      "domain": "configuration-management-iac",
+      "objective": "Deploy automation to create, onboard, and secure AWS accounts in a multi-account or multi-Region environment.",
+      "type": "single",
+      "prompt": "An administrator says an SCP Allow statement gave a new member role access. What explains a remaining denial if no identity policy grants the action?",
+      "options": [
+        "SCPs only affect the management account",
+        "The SCP cannot grant role permissions",
+        "SCPs apply only after a resource alarm",
+        "The OU name must match the role ARN"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An SCP defines a maximum in member accounts, not a grant. An applicable authorization still needs to permit the action; naming and alarms are unrelated.",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-052",
+      "domain": "monitoring-logging",
+      "objective": "Automate monitoring and event management of complex environments.",
+      "type": "multiple",
+      "prompt": "A team migrated an alert but pages are never acknowledged. Which two operational details should it add?",
+      "options": [
+        "A linked runbook with the first validation step",
+        "A wider list of dimensions with no escalation path",
+        "A compressed log format with no alert recipient",
+        "An explicit alarm owner and routing destination"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Routing and ownership tell the team who responds; a linked runbook makes the page actionable. More dimensions or changed log encoding do not repair the response process.",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-074",
+      "domain": "security-compliance",
+      "objective": "Implement security monitoring and auditing solutions.",
+      "type": "single",
+      "prompt": "Security teams want to centralize findings produced by several services while preserving the original finding source. Which service fits?",
+      "options": [
+        "Amazon ECR",
+        "AWS CodeBuild",
+        "AWS Security Hub",
+        "AWS Backup"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Security Hub aggregates and manages findings from supported integrations. ECR stores images, Backup manages recovery data, and CodeBuild runs compute jobs rather than serving as the findings hub.",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-056",
+      "domain": "incident-event-response",
+      "objective": "Implement configuration changes in response to events.",
+      "type": "single",
+      "prompt": "An event says a sandbox model-artifact bucket is noncompliant. An operator may already have fixed its configuration. What should the runbook do before attempting to write?",
+      "options": [
+        "Change resources with matching names in all Regions",
+        "Replay the original change without checking",
+        "Confirm the resource is still noncompliant",
+        "Extend the rule's retry duration indefinitely"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A stale event can describe a state that no longer exists. Checking current state avoids unnecessary changes; retries and wider targeting don't establish a need to act.",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-044",
+      "domain": "monitoring-logging",
+      "objective": "Configure the collection, aggregation, and storage of logs and metrics.",
+      "type": "single",
+      "prompt": "An investigator needs to confirm historical logs before enabling subscriptions. Which assumption is safe?",
+      "options": [
+        "Subscriptions do not backfill earlier log events",
+        "Linked observability exports the group's history",
+        "Subscriptions replay every event in the group",
+        "Creating a subscription extends log retention"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Subscriptions forward new matching events, not events from before the subscription was attached. Retrieve historical logs through a separate supported path while they remain available.",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-003",
+      "domain": "sdlc-automation",
+      "objective": "Implement CI/CD pipelines.",
+      "type": "single",
+      "prompt": "A release manager must review a preproduction test report before the tested revision reaches production. Where should approval occur?",
+      "options": [
+        "After the production fleet finishes deployment",
+        "Inside the live application health-check handler",
+        "Before the source artifact enters the pipeline",
+        "After testing and before production promotion"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Approval belongs at the evidence boundary after tests and before exposure. Earlier approval has no test outcome; later approval and health-check code cannot guard promotion.",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-005",
+      "domain": "sdlc-automation",
+      "objective": "Integrate automated testing into CI/CD pipelines.",
+      "type": "single",
+      "prompt": "A prompt release for a RAG assistant passes unit tests against mocked documents but fails to retrieve the expected evidence once connected to the staging index. What should run before promotion?",
+      "options": [
+        "Additional lint checks against inline documentation",
+        "A production traffic shift without a smoke test",
+        "Integration tests using the actual test dependency",
+        "A dependency scan on the image registry alone"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Integration coverage against the real test dependency can catch the contract change. Lint and scans address other risks; shifting production traffic is not a prepromotion test.",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    }
+  ]
+}

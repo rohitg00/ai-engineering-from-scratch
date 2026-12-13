@@ -16,6 +16,8 @@
 
 ## Reason through the design
 
+Migrate Bramble's policy index by rebuilding from versioned source documents. Replay additions and withdrawals, compare old and new results with a fixed query set, and keep the old read path available until the cutoff. Agree who owns the source of truth, how to prevent a rollback from reviving withdrawn text, and when to route staff back to manual search.
+
 A migration implementation plan converts architecture into an ordered sequence with accountable owners, evidence, and stop conditions. Inventory application dependencies, identity calls, scheduled jobs, egress, and client versions. Workloads that appear independent may share an address allowlist or nightly export. Start with a slice small enough to roll back. Specify the authority for writes in each phase, the consumer contract, and what evidence is required to advance. Set review gates before the cutover window, not while the team is on a deadline.
 
 Data migration needs evidence beyond a green transfer job. Use counts by meaningful partitions, checksums or field-level reconciliation where appropriate, and comparisons of business invariants. Track replication lag before freezing writes; verify that the destination can handle representative load and errors. A rollback after new writes were accepted needs a reconciled replay, a reverse path, or explicit reconciliation ownership. Write down a rollback deadline because a plan that takes hours can be useless when the business has minutes.
@@ -27,6 +29,8 @@ Use Terraform plans for reviewable infrastructure changes, protect state, and ap
 Use different tests to establish different claims: unit tests for transformations, integration tests for service contracts, load tests for saturation behavior, and a rehearsal for timing, operator handoffs and rollback. Pin the release artifact so the staged and promoted versions are the same bits. Gemini Cloud Assist can help inspect a design or explain telemetry; validate suggestions against evidence before acting. Record who approved the release, which checks passed, and which limitation remains. Preserve the evidence next to the release, not only in a chat transcript.
 
 ## Work through the fixture
+
+Treat unreconciled records as mismatched document versions or missing withdrawals in the new index. List the synthetic queries you would replay before promotion and how to prevent withdrawn passages from reappearing on rollback.
 
 The team has a monthly ceiling of **$4,800** and accepts at most **0** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 

@@ -28,12 +28,12 @@
     },
     {
       "stage": "check",
-      "question": "The requested pair has no matching allow or deny. What is the result?",
+      "question": "In an unexpired session, the requested pair has no matching allow or deny. What is the result?",
       "options": [
         "Implicit deny",
+        "Request allowed",
         "Explicit deny",
-        "Expired session",
-        "Request allowed"
+        "Expired session"
       ],
       "correct": 0,
       "explanation": "A fresh request needs a grant; the absence of a grant is implicit denial."

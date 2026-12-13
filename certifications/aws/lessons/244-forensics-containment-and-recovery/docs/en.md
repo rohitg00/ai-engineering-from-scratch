@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A GuardDuty finding reports that an EC2 instance is communicating with a known command-and-control host. The engineer on call replaces the instance's security group with an empty one, then terminates the instance to be safe. The attacker's existing session kept working for minutes after the security group change, and terminating the instance destroyed its memory and the root volume. SCS-C03 Task 2.2 asks you to respond to security events: capture artifacts, contain, eradicate, recover, and find the root cause. The order matters as much as the actions.
+Practice containment for a compromised self-hosted inference worker without taking down every replica. Remove the worker from serving, retain evidence per your policy, rotate exposed credentials, and restore one clean replica from a known model and image digest. Verify synthetic requests rather than only observing healthy instances.
+
+A GuardDuty finding reports that an EC2 inference instance is communicating with a known command-and-control host. The engineer on call replaces the instance's security group with an empty one, then terminates the instance to be safe. The attacker's existing session kept working for minutes after the security group change, and terminating the instance destroyed its memory and the root volume. SCS-C03 Task 2.2 asks you to respond to security events: capture artifacts, contain, eradicate, recover, and find the root cause. The order matters as much as the actions.
 
 ### Preserve before you change state
 

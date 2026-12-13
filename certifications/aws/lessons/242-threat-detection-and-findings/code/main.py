@@ -4,6 +4,12 @@
 # Synthetic local fixtures only; this demo does not call AWS.
 
 SEVERITY_RANK = {"low": 1, "medium": 2, "high": 3, "critical": 4}
+PORT_PROBE = "Recon:EC2/PortProbeUnprotectedPort"
+SCANNER_RULES = [{"name": "scanner", "match": {
+    "type": PORT_PROBE, "resource": "i-embedding", "remote_ip": "10.0.5.20",
+}}]
+SCANNER_FINDING = {"type": PORT_PROBE, "resource": "i-embedding", "remote_ip": "10.0.5.20", "severity": "low"}
+INFERENCE_FINDING = {"type": PORT_PROBE, "resource": "i-inference", "remote_ip": "203.0.113.9", "severity": "high"}
 
 
 def is_suppressed(finding, rules):
@@ -39,8 +45,5 @@ def deduplicate(findings):
 
 
 if __name__ == "__main__":
-    rules = [{"name": "scanner", "match": {"type": "Recon:EC2/PortProbeUnprotectedPort", "remote_ip": "10.0.5.20"}}]
-    sample = {"type": "Recon:EC2/PortProbeUnprotectedPort", "resource": "i-web", "remote_ip": "203.0.113.9", "severity": "low"}
-    print(route(sample, rules))
-    print(route(dict(sample, remote_ip="10.0.5.20"), rules))
-    print(route({"type": "CredentialAccess", "resource": "role/app", "severity": "high"}, rules))
+    for finding in (SCANNER_FINDING, INFERENCE_FINDING):
+        print(f"{finding['resource']}: {route(finding, SCANNER_RULES)}")

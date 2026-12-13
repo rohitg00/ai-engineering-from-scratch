@@ -1,0 +1,8 @@
+{
+  "workload": "model",
+  "offline_eval_passed": true,
+  "serving_guardrail_passed": true,
+  "requests": 1500,
+  "minimum_requests": 1000,
+  "previous_release": "rag-ranker-v12"
+}

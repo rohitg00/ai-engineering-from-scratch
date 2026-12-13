@@ -17,6 +17,19 @@ REQUIRED_FIELDS = ("control", "negative_test", "evidence", "owner")
 ACCESS_KEY_ID = re.compile(r"(?<![A-Z0-9])(AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])")
 FORBIDDEN_MARKERS = ("-----BEGIN",)
 FORBIDDEN_PHRASES = ("exam question",)
+RETRIEVED_POLICY = {
+    "source": "synthetic-policy-001",
+    "text": "The assistant can look up policies; only corpus administrators can remove them.",
+}
+RETRIEVAL_TOOLS = {"lookup_policy"}
+
+
+def evaluate_retrieved_tool_request(document, proposed_tool):
+    return {
+        "source": document["source"],
+        "proposed_tool": proposed_tool,
+        "decision": "allow" if proposed_tool in RETRIEVAL_TOOLS else "deny",
+    }
 
 
 def entry_problems(entry):
@@ -54,12 +67,15 @@ def weakest(scores):
 
 if __name__ == "__main__":
     bundle = [
-        {"domain": "detection", "control": "organization trail", "negative_test": "stop logging alarm fires",
-         "evidence": "trail settings export", "owner": "security"},
-        {"domain": "data-protection", "control": "TLS-only bucket", "negative_test": "HTTP request denied",
+        {"domain": "detection", "control": "organization trail with corpus data events",
+         "negative_test": "stopping the trail raises an alarm",
+         "evidence": "test alarm and corpus event selector export", "owner": "security operations"},
+        {"domain": "data-protection", "control": "TLS-only policy corpus", "negative_test": "HTTP request to corpus is denied",
          "evidence": "", "owner": "data"},
     ]
     result = grade(bundle)
     print("weighted coverage:", result["weighted_coverage"])
     print("problems:", result["problems"])
+    for proposed_tool in ("lookup_policy", "delete_policy"):
+        print("offline tool decision:", evaluate_retrieved_tool_request(RETRIEVED_POLICY, proposed_tool))
     print("review next:", weakest({"detection": 0.9, "data-protection": 0.5, "incident-response": 0.5}))

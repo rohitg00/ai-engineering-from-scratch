@@ -1,0 +1,321 @@
+{
+  "id": "aws-dop-c02",
+  "slug": "dop-c02",
+  "examCode": "DOP-C02",
+  "credential": "AWS Certified DevOps Engineer - Professional",
+  "shortName": "DevOps Engineer - Professional",
+  "level": "Professional",
+  "accent": "orange",
+  "summary": "Release and operate a RAG service: gate model changes, size GPU fleets, troubleshoot inference, and rehearse rollback with credential-free simulations.",
+  "audience": "DevOps engineers and platform operators preparing to provision, operate and recover distributed systems on AWS.",
+  "recommendedExperience": [
+    "At least two years of experience provisioning, operating, and managing AWS environments",
+    "Experience with the software development lifecycle and programming or scripting"
+  ],
+  "exam": {
+    "items": 75,
+    "scoredItems": 65,
+    "unscoredItems": 10,
+    "timeLimitMinutes": 180,
+    "feeUsd": 300,
+    "passingScaledScore": 750,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "Multiple-choice and multiple-response",
+    "delivery": "Pearson VUE testing center or online proctored",
+    "guideVersion": "1.6",
+    "lastVerified": "2026-12-13",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html",
+    "officialExamUrl": "https://aws.amazon.com/certification/certified-devops-engineer-professional/"
+  },
+  "domains": [
+    {
+      "id": "sdlc-automation",
+      "name": "SDLC Automation",
+      "weight": 22,
+      "objectives": [
+        "Implement CI/CD pipelines.",
+        "Integrate automated testing into CI/CD pipelines.",
+        "Build and manage artifacts.",
+        "Implement deployment strategies for instance, container, and serverless environments."
+      ]
+    },
+    {
+      "id": "configuration-management-iac",
+      "name": "Configuration Management and IaC",
+      "weight": 17,
+      "objectives": [
+        "Define cloud infrastructure and reusable components to provision and manage systems throughout their lifecycle.",
+        "Deploy automation to create, onboard, and secure AWS accounts in a multi-account or multi-Region environment.",
+        "Design and build automated solutions for complex tasks and large-scale environments."
+      ]
+    },
+    {
+      "id": "resilient-cloud-solutions",
+      "name": "Resilient Cloud Solutions",
+      "weight": 15,
+      "objectives": [
+        "Implement highly available solutions to meet resilience and business requirements.",
+        "Implement solutions that are scalable to meet business requirements.",
+        "Implement automated recovery processes to meet RTO and RPO requirements."
+      ]
+    },
+    {
+      "id": "monitoring-logging",
+      "name": "Monitoring and Logging",
+      "weight": 15,
+      "objectives": [
+        "Configure the collection, aggregation, and storage of logs and metrics.",
+        "Audit, monitor, and analyze logs and metrics to detect issues.",
+        "Automate monitoring and event management of complex environments."
+      ]
+    },
+    {
+      "id": "incident-event-response",
+      "name": "Incident and Event Response",
+      "weight": 14,
+      "objectives": [
+        "Manage event sources to process, notify, and take action in response to events.",
+        "Implement configuration changes in response to events.",
+        "Troubleshoot system and application failures."
+      ]
+    },
+    {
+      "id": "security-compliance",
+      "name": "Security and Compliance",
+      "weight": 17,
+      "objectives": [
+        "Implement techniques for identity and access management at scale.",
+        "Apply automation for security controls and data protection.",
+        "Implement security monitoring and auditing solutions."
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "sdlc-automation",
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "configuration-management-iac",
+        "resilient-cloud-solutions"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "sdlc-automation",
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "resilient-cloud-solutions"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "resilient-cloud-solutions",
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/220-dop-orientation-and-glossary",
+      "domains": [
+        "sdlc-automation",
+        "configuration-management-iac",
+        "resilient-cloud-solutions",
+        "monitoring-logging",
+        "incident-event-response",
+        "security-compliance"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/221-delivery-pipelines",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/222-test-gates-and-artifacts",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/223-progressive-deployments",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/224-infrastructure-lifecycle",
+      "domains": [
+        "configuration-management-iac"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+      "domains": [
+        "configuration-management-iac"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/226-availability-and-scaling",
+      "domains": [
+        "resilient-cloud-solutions"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/227-disaster-recovery",
+      "domains": [
+        "resilient-cloud-solutions"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/228-telemetry-and-log-analysis",
+      "domains": [
+        "monitoring-logging"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/229-alarms-and-observability",
+      "domains": [
+        "monitoring-logging"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/230-event-driven-remediation",
+      "domains": [
+        "incident-event-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/231-incident-triage",
+      "domains": [
+        "incident-event-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/232-security-and-compliance-automation",
+      "domains": [
+        "security-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/233-devops-release-capstone",
+      "domains": [
+        "sdlc-automation",
+        "configuration-management-iac",
+        "resilient-cloud-solutions",
+        "monitoring-logging",
+        "incident-event-response",
+        "security-compliance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-dop-c02-diagnostic",
+      "path": "certifications/aws/assessments/dop-c02/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "DevOps Engineer Professional Diagnostic",
+      "timeLimitMinutes": 45
+    },
+    {
+      "id": "aws-dop-c02-mock-01",
+      "path": "certifications/aws/assessments/dop-c02/mock-01.json",
+      "kind": "mock",
+      "title": "DevOps Engineer Professional Full Mock",
+      "timeLimitMinutes": 180
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "dop-c02-14-day",
+      "label": "14-day focused plan",
+      "durationDays": 14,
+      "hoursPerWeek": 11,
+      "milestones": [
+        "Days 1-3: Take the diagnostic, review AWS foundations, and map misses to guide tasks",
+        "Days 4-6: Build the delivery, IaC, and fleet decision records",
+        "Days 7-9: Verify recovery, telemetry, alarms, and incident response",
+        "Days 10-11: Run the security review and both capstone rehearsals",
+        "Days 12-14: Take the timed mock and rebuild evidence for missed tasks"
+      ]
+    },
+    {
+      "id": "dop-c02-28-day",
+      "label": "28-day steady plan",
+      "durationDays": 28,
+      "hoursPerWeek": 6,
+      "milestones": [
+        "Week 1: Take the diagnostic; review AWS foundations and artifact promotion",
+        "Week 2: Plan IaC changes, account onboarding, and an RTO/RPO drill",
+        "Week 3: Measure a rollout, route incidents and review deployment security",
+        "Week 4: Complete the capstone, take the timed mock, and review missed tasks"
+      ]
+    }
+  ]
+}

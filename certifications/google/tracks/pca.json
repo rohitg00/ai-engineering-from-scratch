@@ -6,7 +6,7 @@
   "shortName": "Professional Cloud Architect",
   "level": "Professional",
   "accent": "blue",
-  "summary": "Design, provision, secure, deliver, and operate Google Cloud systems. Work two original cases and defend a decision packet with costs, SLOs, trust boundaries, and tested recovery.",
+  "summary": "Design and operate Google Cloud systems through two original cases: a cold-chain monitoring model and a retrieval-grounded drafting assistant. Defend a decision packet with costs, SLOs, trust boundaries, and tested recovery.",
   "audience": "Cloud engineers, senior developers, and technical leads who design Google Cloud and hybrid systems.",
   "recommendedExperience": [
     "Google recommends 3+ years of industry experience, including 1+ years designing and managing Google Cloud solutions",

@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A financial team must keep trade records for seven years so that nobody, including administrators, can delete them early. An engineer enables S3 Object Lock in governance mode. A year later, a script running under an administrator role with bypass permission deletes a batch during a cleanup. In a separate finding, the same application reads its database password from an environment variable that is visible in the console. SCS-C03 Tasks 5.2 and 5.3 cover integrity, retention, backups, secrets, and masking. This lesson addresses both findings.
+Define different lifetimes for model approval records, temporary evaluation data, and application secrets. Apply immutable retention only to the evidence that must be preserved, not to every application log; test both early-delete denial and secret access by the correct runtime identity.
+
+A financial team must keep model approval records for seven years so that nobody, including administrators, can delete them early. An engineer enables S3 Object Lock in governance mode. A year later, a script running under an administrator role with bypass permission deletes a batch during a cleanup. In a separate finding, the same application reads its database password from an environment variable that is visible in the console. SCS-C03 Tasks 5.2 and 5.3 cover integrity, retention, backups, secrets, and masking. This lesson addresses both findings.
 
 ### Object Lock modes
 
@@ -27,7 +29,7 @@ A financial team must keep trade records for seven years so that nobody, includi
 - **Compliance mode** prevents anyone, including the root user, from deleting the protected version or shortening its retention until the period expires.
 - **Legal hold** protects a version with no expiry until someone with `s3:PutObjectLegalHold` removes it.
 
-The trade records requirement says nobody may delete them early, so it needs compliance mode. Governance mode is right when you want protection with a controlled override for administrators. The lab's `can_delete_version` checks legal hold first, then active retention by mode, then the bypass permission and header together.
+The model approval records requirement says nobody may delete them early, so it needs compliance mode. Governance mode is right when you want protection with a controlled override for administrators. The lab's `can_delete_version` checks legal hold first, then active retention by mode, then the bypass permission and header together.
 
 Object Lock protects specific versions. New versions and delete markers can still be added on top, so readers of the "current" object can be affected even though the protected version remains.
 
@@ -59,7 +61,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo allows the governance bypass, refuses the compliance delete, reports an overdue rotation, and finds the plaintext database password. Remove `sends_bypass_header` from the principal and predict the governance result. Then set `today` past `retain_until` for the compliance version and confirm the delete succeeds. Write which mode you would choose for the trade records and why.
+The demo allows the governance bypass, refuses the compliance delete, reports an overdue rotation, and finds the plaintext database password. Remove `sends_bypass_header` from the principal and predict the governance result. Then set `today` past `retain_until` for the compliance version and confirm the delete succeeds. Write which mode you would choose for the model approval records and why.
 
 ## Shipped Artifact
 

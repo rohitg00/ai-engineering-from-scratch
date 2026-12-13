@@ -1,0 +1,19 @@
+{
+  "incident_trace": "test-trace-42",
+  "slow_span_ms": 300,
+  "spans": [
+    {
+      "trace_id": "test-trace-42",
+      "service": "vector-retrieval",
+      "duration_ms": 475
+    }
+  ],
+  "logs": [
+    {
+      "trace_id": "test-trace-42",
+      "service": "rag-inference",
+      "message": "vector-retrieval deadline"
+    }
+  ],
+  "alert_owner": "rag-inference-oncall"
+}

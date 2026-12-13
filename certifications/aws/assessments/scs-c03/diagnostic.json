@@ -12,7 +12,7 @@
       "domain": "detection",
       "objective": "Design and implement monitoring and alerting solutions for an AWS account or organization",
       "type": "single",
-      "prompt": "A vulnerability scanner generates many low-severity port probe findings. The team wants to stop the noise without hiding probes on other instances. What should they do?",
+      "prompt": "An approved scanner generates many low-severity GuardDuty port probe findings on inference EC2 instances. How can responders reduce noise without hiding probes from other sources?",
       "options": [
         "Create a suppression rule that matches the port probe finding type only",
         "Lower the EventBridge rule threshold so that only high severity findings are routed",
@@ -32,17 +32,17 @@
       "domain": "detection",
       "objective": "Design and implement logging solutions",
       "type": "single",
-      "prompt": "An auditor needs proof of who deleted objects from a payroll bucket. The organization trail records management events only. What must change for future deletions?",
+      "prompt": "Investigators need proof of who deleted policy corpus objects from S3. The organization trail records management events only. What must change for future deletions?",
       "options": [
-        "Select S3 data events for the payroll bucket on the trail",
+        "Select S3 data events for the corpus bucket",
         "Create an S3 lifecycle rule that keeps noncurrent versions",
-        "Turn on VPC Flow Logs for the subnet that hosts the bucket",
+        "Turn on VPC Flow Logs for the corpus clients' subnet",
         "Enable CloudTrail Insights events on the organization trail"
       ],
       "correct": [
         0
       ],
-      "explanation": "Object deletions are data events, which trails do not record unless they are selected, so the trail needs a data event selector for that bucket.",
+      "explanation": "S3 object deletions are data events. Add a data event selector for the policy corpus bucket to record future deletes and the calling principal; selecting events now cannot recover past events.",
       "references": [
         "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
       ]
@@ -52,7 +52,7 @@
       "domain": "detection",
       "objective": "Troubleshoot security monitoring, logging, and alerting solutions",
       "type": "single",
-      "prompt": "CloudTrail stopped delivering logs right after the trail was switched to a customer managed KMS key. The bucket policy is unchanged. What is the most likely cause?",
+      "prompt": "CloudTrail stopped delivering the assistant platform's audit logs after switching the trail to a customer managed KMS key. The log bucket policy is unchanged. What is the most likely cause?",
       "options": [
         "The trail no longer records events from other Regions",
         "The bucket lifecycle rule expired the newest log objects",
@@ -72,7 +72,7 @@
       "domain": "incident-response",
       "objective": "Design and test an incident response plan",
       "type": "single",
-      "prompt": "During a tabletop exercise, responders find that nobody on call can deactivate an IAM user's access key. What should the team change before the next exercise?",
+      "prompt": "During a rehearsal for a compromised model build, nobody on call can deactivate the affected IAM user's access key. What should change before the next rehearsal?",
       "options": [
         "Provision a responder role with that permission and test assuming it",
         "Add the on-call engineers as IAM users with administrator access",
@@ -132,7 +132,7 @@
       "domain": "infrastructure-security",
       "objective": "Design, implement, and troubleshoot security controls for network edge services",
       "type": "single",
-      "prompt": "A web ACL allows a partner IP set at priority 20 and blocks over-limit sources with a rate-based rule at priority 10. The partner exceeds the limit. What happens?",
+      "prompt": "The draft API web ACL allows a partner IP set at priority 20 and blocks over-limit sources at priority 10. The partner exceeds the rate limit. What happens?",
       "options": [
         "The partner allow rule wins because allows override blocks",
         "Both rules apply and WAF counts the request",
@@ -172,7 +172,7 @@
       "domain": "infrastructure-security",
       "objective": "Design and troubleshoot network security controls",
       "type": "single",
-      "prompt": "Inbound HTTPS is allowed by the network ACL and security group, but clients time out. The outbound network ACL allows only port 443. What fixes it?",
+      "prompt": "A private model endpoint allows inbound HTTPS in its security group and network ACL, but clients time out. The outbound network ACL allows only port 443. What fixes it?",
       "options": [
         "Replace the network ACL with the VPC default security group",
         "Add an outbound 443 rule to the instance security group",
@@ -192,7 +192,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authentication strategies",
       "type": "single",
-      "prompt": "A SaaS vendor assumes a role in your account. Its trust policy trusts only the vendor's account. What should you add to prevent the confused deputy problem?",
+      "prompt": "A SaaS monitoring vendor assumes a role in an inference account. The role trusts the vendor's account without a condition. What should be added to prevent confused deputy access?",
       "options": [
         "An SCP that denies sts:AssumeRole for all principals",
         "An aws:MultiFactorAuthPresent condition on the trust policy",
@@ -212,7 +212,7 @@
       "domain": "identity-and-access-management",
       "objective": "Design, implement, and troubleshoot authorization strategies",
       "type": "single",
-      "prompt": "A role's identity policy allows s3:PutObject, but uploads fail. The role has a permissions boundary that allows only s3:GetObject. Why?",
+      "prompt": "An embedding job's role allows s3:PutObject, but writing its manifest fails. Its permissions boundary allows only s3:GetObject. Why?",
       "options": [
         "The boundary caps the role's effective permissions",
         "The role must also have an SCP that grants s3:PutObject",
@@ -252,7 +252,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data in transit",
       "type": "single",
-      "prompt": "Regulated reports must be reachable only from one VPC and only over TLS. Which bucket policy statements meet both requirements?",
+      "prompt": "Approved RAG documents must be accessible only through a specific S3 VPC endpoint and only over TLS. Which bucket policy statements meet both requirements?",
       "options": [
         "Allow when aws:SecureTransport is true and allow the VPC endpoint as a principal type",
         "Allow when aws:PrincipalOrgID matches and deny when the Region differs",
@@ -292,7 +292,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls for data at rest",
       "type": "single",
-      "prompt": "Trade records must not be deletable by anyone, including administrators, for seven years. Which configuration fits?",
+      "prompt": "Model approval records must be protected from deletion for seven years, including by administrators. Which configuration fits?",
       "options": [
         "A bucket policy that denies s3:DeleteObject to all IAM users",
         "S3 Versioning with a lifecycle rule that expires versions in seven years",
@@ -312,7 +312,7 @@
       "domain": "data-protection",
       "objective": "Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
       "type": "single",
-      "prompt": "An application reads its database password from an environment variable visible in the console. What is the better design?",
+      "prompt": "The RAG API reads its vector database password from an environment variable visible in the console. What is a better design?",
       "options": [
         "Move the password into the CloudFormation template parameters as a default value",
         "Store the password in Secrets Manager and fetch it at run time",
@@ -352,7 +352,7 @@
       "domain": "security-foundations-and-governance",
       "objective": "Evaluate the compliance of AWS resources",
       "type": "single",
-      "prompt": "An auditor asks for evidence that every production bucket stays encrypted over time, not just today. What should the team provide?",
+      "prompt": "An auditor needs historical evidence that every production training-data bucket remains encrypted, not just a screenshot of today's state. What should the team provide?",
       "options": [
         "A screenshot of the S3 console taken on the audit date",
         "A CloudFormation Guard rule file in the repository",

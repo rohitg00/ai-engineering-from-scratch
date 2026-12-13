@@ -16,6 +16,8 @@
 
 ## Reason through the design
 
+Bramble measures cost per eligible approved draft, not cost per token alone. Put model input/output, embeddings, vector serving, retries, and human review in the same window. For a self-hosted alternative, estimate deployed accelerator-hours at baseline and surge (including idle replicas) and divide total cost by the same successful output count.
+
 Before redesigning a process, agree what constitutes a successful outcome and who owns it. For publishable records, count only records passing validation and any required review. Ask whether to include delayed jobs, retries, manual exceptions, and partial failures. Compare the same time window and workload mix, not peak week after the change against quiet week before it. A favorable cost trend with fewer delivered results can hide a regression; a rise in aggregate spend can be healthy if demand grows and marginal cost falls.
 
 Start with a cost allocation model. Apply consistent labels where available, allocate shared spend with documented assumptions, and reconcile to billing export data before attributing savings. Include operators, egress, backup storage, licenses, commitments, and idle capacity. Distinguish CapEx, such as purchased equipment, from OpEx, such as monthly usage and support. Build a sensitivity case for demand, labor, and rollback. Reservations or commitments can improve predictability for sustained demand, but they do not rescue unreliable architecture or remove all variable charges.
@@ -28,19 +30,21 @@ A product owner might prefer immediate savings, while support wants fewer escala
 
 ## Work through the fixture
 
-The team has a monthly ceiling of **$5,500** and accepts at most **38** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
+Treat a successful job as an eligible staff-approved draft. For each cost estimate choose one explicit assumption about inference demand or reviewer time. Test whether doubling that cost component moves the design above either limit.
+
+Compare all designs at **150,000 staff-approved drafts per month**: multiply each cost per 1,000 successful jobs by 150. The team has a monthly ceiling of **$5,500** and a unit-cost ceiling of **$38 per 1,000 successful jobs**. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 
 | Candidate | Cost per 1,000 successful jobs (USD) | Estimated monthly USD |
 |---|---:|---:|
-| Manual review for every job | 52 | $3,500 |
-| Risk-tiered review | 34 | $4,400 |
-| Replatform the entire workflow | 26 | $7,100 |
+| Manual review for every job | 52 | $7,800 |
+| Risk-tiered review | 34 | $5,100 |
+| Replatform the entire workflow | 26 | $3,900 |
 
 First eliminate an option that misses either ceiling. Then compare the monthly cost of the options left. The cheapest design overall is not a candidate if it misses the measured requirement. The best result on the measured axis cannot win if it exceeds the budget. If nothing qualifies, return the conflict to the people who own the requirements rather than silently treating one constraint as optional. If an estimate lands exactly on a limit, record that there is no headroom and ask for a sensitivity check before production approval.
 
 ## Interactive Lab
 
-Move the requirement threshold and monthly budget independently. Predict which candidate is selected when the budget drops or when the requirement is relaxed. Compare each rejection to the table: the same option can fail two gates, and budget cannot compensate for a failed technical requirement.
+Move the unit-cost ceiling and monthly budget independently. Predict what happens when the budget drops below $3,900 or when you move the unit-cost ceiling from $25 to $26. Does relaxing the unit-cost ceiling all the way to $52 make manual review eligible on the original budget? Compare each rejection to the table.
 
 ```figure
 google-63-process-optimization-and-cost
@@ -55,9 +59,9 @@ python3 certifications/google/lessons/63-process-optimization-and-cost/code/main
 python3 certifications/google/lessons/63-process-optimization-and-cost/code/main.py --budget 3500
 ```
 
-Choose and document a monthly successful-delivery count and a review-labor share of the fixture's monthly spend. Divide spend by deliveries to calculate a scenario unit cost, then add the review-labor cost once more to estimate what happens when that labor doubles while delivery volume and other costs stay fixed. Compare the resulting spend with the same ceiling. Name one quality floor that you would never trade for a lower unit cost and define a closed-loop rollback if the experiment misses it.
+Keep the reference volume of 150,000 successful drafts and choose a review-labor share for one candidate. Add the review-labor cost once more to estimate what happens when that labor cost doubles and other costs stay fixed. Recalculate both monthly spend and cost per 1,000 successful drafts, then compare them with the two ceilings. Name one quality floor that you would never trade for a lower unit cost and define a closed-loop rollback if the experiment misses it.
 
-Try a copy of the fixture with a different monthly estimate or a different observed value. Describe what caused your change: new requirements, a better measurement, or a different price assumption. Distinguish those possibilities in your decision record. Keep your working copy outside the reference output so another learner can reproduce the baseline unchanged. No cloud project is created, and no API calls, costs, or teardown are required.
+Try a copy of the fixture with a different unit cost and recompute its monthly estimate at the same volume. Describe what caused your change: a better measurement or a different price assumption. A change to a ceiling is instead a change to the requirements. Distinguish those possibilities in your decision record. Keep your working copy outside the reference output so another learner can reproduce the baseline unchanged. No cloud project is created, and no API calls, costs, or teardown are required.
 
 ## Shipped Artifact
 

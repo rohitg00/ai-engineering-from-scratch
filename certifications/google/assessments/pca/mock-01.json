@@ -12,7 +12,7 @@
       "domain": "operations-excellence",
       "objective": "Support deployed solutions",
       "type": "single",
-      "prompt": "An operator says the service is restored after a restart. What evidence should the runbook request before closure?",
+      "prompt": "After restarting a policy assistant, the operator says it is restored. What evidence should the runbook request before closure?",
       "options": [
         "A successful process exit code alone",
         "The newest chart's refreshed timestamp",
@@ -22,7 +22,7 @@
       "correct": [
         3
       ],
-      "explanation": "Recovery should be established by the user-visible behavior that was impaired, not solely by process startup or backend control-plane state.",
+      "explanation": "Confirm the impaired user journey, for example by running a synthetic policy lookup and checking that the assistant produces a draft with the expected source. Process startup alone cannot prove the recovery.",
       "references": [
         "certifications/google/lessons/65-reliability-and-operations"
       ]
@@ -52,7 +52,7 @@
       "domain": "security-compliance",
       "objective": "Design for security",
       "type": "single",
-      "prompt": "An approved source commit is not enough to prove the deployed image came from it. Which evidence fills the gap?",
+      "prompt": "An approved source commit does not prove a deployed inference image came from it. Which evidence fills the gap?",
       "options": [
         "The registry's project display name",
         "A screenshot of the merge message",
@@ -72,7 +72,7 @@
       "domain": "architecture-design",
       "objective": "Envision future solution improvements",
       "type": "single",
-      "prompt": "A service uses one region because policy restricts all data to it. Which trigger merits reopening the ADR?",
+      "prompt": "Policy limits an embedding corpus and all its copies to one region. Which trigger merits reopening that ADR?",
       "options": [
         "Review moves to another weekday",
         "Policy approves a second location",
@@ -92,7 +92,7 @@
       "domain": "architecture-design",
       "objective": "Design network, storage, and compute resources",
       "type": "single",
-      "prompt": "A Kubernetes-native platform requires specific custom controllers as well as pod networking and scheduling. Which compute option best fits?",
+      "prompt": "A training platform requires custom Kubernetes controllers as well as Pod networking and scheduling. Which compute option best fits?",
       "options": [
         "Google Kubernetes Engine",
         "Cloud SQL for PostgreSQL",
@@ -112,7 +112,7 @@
       "domain": "infrastructure-provisioning",
       "objective": "Configure network topologies",
       "type": "single",
-      "prompt": "Three teams need shared routing and centrally managed subnets while retaining separate application projects. Which setup fits?",
+      "prompt": "Three AI teams need centrally managed subnets and shared routing while retaining separate service projects. Which setup fits?",
       "options": [
         "Shared VPC host and service projects",
         "Individual VPCs with no routing links",
@@ -132,7 +132,7 @@
       "domain": "architecture-design",
       "objective": "Design for technical requirements",
       "type": "single",
-      "prompt": "A real-time application uses three synchronous downstream services. What must the design validate for a p95 goal?",
+      "prompt": "A live policy assistant synchronously calls retrieval, reranking, and a model endpoint. What must the design validate for a p95 goal?",
       "options": [
         "Total monthly instance count",
         "End-to-end latency at peak",
@@ -172,7 +172,7 @@
       "domain": "operations-excellence",
       "objective": "Ensure reliability in production",
       "type": "multiple",
-      "prompt": "Which two conditions should a planned failure drill specify before starting?",
+      "prompt": "A team plans to interrupt the inference dependency to test the assistant's fallback. Which two conditions should it specify before starting?",
       "options": [
         "Automatic escalation to all production",
         "An owner for verification and recovery",
@@ -193,7 +193,7 @@
       "domain": "architecture-design",
       "objective": "Design for business requirements",
       "type": "single",
-      "prompt": "A logistics team does not know if a new warehouse system improves operations. Which success measure best connects the design to the business problem?",
+      "prompt": "Alder uses a model to surface cold-chain shipment exceptions. Which success measure best connects the design to dispatch's workflow?",
       "options": [
         "Age of the newest container image",
         "Count of infrastructure pull requests",
@@ -213,7 +213,7 @@
       "domain": "process-optimization",
       "objective": "Analyze and define business processes",
       "type": "single",
-      "prompt": "A regional outage drill restores software, but nobody knows who informs customers or processes urgent work. What process needs revision?",
+      "prompt": "A regional outage drill restores the assistant, but nobody knows who informs staff or processes urgent tickets manually. What plan needs revision?",
       "options": [
         "The storage lifecycle configuration",
         "The application image build manifest",
@@ -223,7 +223,7 @@
       "correct": [
         2
       ],
-      "explanation": "Business continuity covers customer communication and essential business operations while recovery occurs; a working technical restore does not establish that teams can coordinate the response.",
+      "explanation": "The business continuity plan assigns staff communications and ownership of manual handling for urgent tickets. A successful technical restore cannot show that those duties are covered during an outage.",
       "references": [
         "certifications/google/lessons/63-process-optimization-and-cost"
       ]
@@ -233,7 +233,7 @@
       "domain": "security-compliance",
       "objective": "Design for security",
       "type": "single",
-      "prompt": "A project used IAM roles correctly, but the owner also wants a supported managed data service to block requests crossing its service perimeter. Which mechanism adds that control?",
+      "prompt": "A training data project already uses IAM. The owner also needs a service perimeter to restrict cross-boundary requests to its supported managed data services. Which mechanism adds that control?",
       "options": [
         "VPC Service Controls",
         "Cloud Build substitutions",
@@ -253,7 +253,7 @@
       "domain": "security-compliance",
       "objective": "Design for security",
       "type": "single",
-      "prompt": "A private web app needs identity-based employee access without making each operator a project administrator. What should be assessed?",
+      "prompt": "A review UI for an AI assistant needs identity-based employee access without making reviewers project administrators. What should be assessed?",
       "options": [
         "A larger perimeter around billing",
         "A broad public ingress allow rule",
@@ -273,7 +273,7 @@
       "domain": "security-compliance",
       "objective": "Design for security",
       "type": "single",
-      "prompt": "A development team holds deploy rights and can also disable the production encryption key. What is the cleanest redesign?",
+      "prompt": "The team that deploys the training pipeline can also disable the production key for its corpus. What is the cleanest redesign?",
       "options": [
         "Rotate the key after every deployment",
         "Allow deployments only after office hours",
@@ -293,11 +293,11 @@
       "domain": "architecture-design",
       "objective": "Design for business requirements",
       "type": "single",
-      "prompt": "Alder Cold Chain: Dispatch wants fewer status calls, and tracking data must stay in approved EU locations. What should the review treat as a hard filter?",
+      "prompt": "Alder Cold Chain: Dispatch wants model-based excursion alerts, but the sensor data and labels must stay in approved EU locations. What should the review treat as a hard filter?",
       "options": [
         "Approved locations for data and copies",
         "Length of the operations document",
-        "Estimated reduction in status calls alone",
+        "Estimated reduction in missed alerts alone",
         "Preference for one common runtime"
       ],
       "correct": [
@@ -335,7 +335,7 @@
       "domain": "architecture-design",
       "objective": "Design network, storage, and compute resources",
       "type": "single",
-      "prompt": "Alder Cold Chain: The scanner ingest service is a stateless container with uneven traffic; the warehouse database remains the source of truth during the pilot. Which runtime imposes the least cluster management?",
+      "prompt": "Alder Cold Chain: The telemetry ingest API for the training dataset is a stateless container with uneven traffic. The warehouse database stays the source of truth. Which runtime imposes the least cluster management?",
       "options": [
         "A dedicated VM per scanner fleet",
         "GKE Standard with self-managed pools",
@@ -345,7 +345,7 @@
       "correct": [
         2
       ],
-      "explanation": "Cloud Run runs the container without managing cluster nodes, and scaling bounds can protect the legacy database during the initial pilot.",
+      "explanation": "Cloud Run runs the telemetry container without managing cluster nodes. Combine scaling bounds with connection pooling to protect the legacy source database during the pilot.",
       "references": [
         "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
         "certifications/google/lessons/66-cloud-architecture-packet-capstone"
@@ -377,7 +377,7 @@
       "domain": "security-compliance",
       "objective": "Design for compliance",
       "type": "single",
-      "prompt": "Alder Cold Chain: Finance asks for a backup in a new country to save money. Who must validate the design before any export?",
+      "prompt": "Alder Cold Chain: Finance proposes backing up the labeled telemetry in a new country to cut model pipeline costs. Who must validate the design before any export?",
       "options": [
         "The author of the cost spreadsheet",
         "The team selling the backup tool",
@@ -398,7 +398,7 @@
       "domain": "implementation",
       "objective": "Advise teams on successful deployment",
       "type": "single",
-      "prompt": "Alder Cold Chain: Replication lag has reached zero before planned cutover, but scanner retries might have duplicated writes. What should dispatch check next?",
+      "prompt": "Alder Cold Chain: Replication lag is zero before planned cutover, but scanner retries might have duplicated records used as training inputs. What should dispatch check next?",
       "options": [
         "The total size of audit log files",
         "Data invariants and retry effects",
@@ -419,7 +419,7 @@
       "domain": "operations-excellence",
       "objective": "Ensure reliability in production",
       "type": "single",
-      "prompt": "Alder Cold Chain: The warm standby restored service in 44 minutes, but the latest recovered committed write preceded the disruption by 19 minutes. RTO is 60 minutes and RPO is 15 minutes. What is the decision?",
+      "prompt": "Alder Cold Chain: Warm standby restores tracking and the rule-based model fallback in 44 minutes, but the latest committed telemetry recovered is 19 minutes old at disruption. RTO is 60 minutes and RPO is 15 minutes. What is the decision?",
       "options": [
         "Treat both measurements as one target",
         "Pass both and promote the design now",
@@ -481,7 +481,7 @@
       "domain": "implementation",
       "objective": "Advise teams on successful deployment",
       "type": "single",
-      "prompt": "A team is deprecating a field used by several consumers. What should precede removal?",
+      "prompt": "A team will deprecate a document version field in a retrieval API used by several assistants. What should precede removal?",
       "options": [
         "Measure usage and migrate clients",
         "Change its type without a version plan",
@@ -501,7 +501,7 @@
       "domain": "architecture-design",
       "objective": "Create a migration plan",
       "type": "single",
-      "prompt": "A library network is sequencing migration waves around its catalog database. What should precede moving the search API?",
+      "prompt": "A library network is migrating its catalog, the source for its grounded assistant. What should precede moving the retrieval API?",
       "options": [
         "Resize every storage volume first",
         "Decommission legacy DNS entries",
@@ -521,7 +521,7 @@
       "domain": "process-optimization",
       "objective": "Analyze and define technical processes",
       "type": "single",
-      "prompt": "An engineering team suspects a change increased intermittent 503 responses. Which sequence offers a useful diagnosis?",
+      "prompt": "Model gateway 503s became intermittent after a deployment. Which sequence offers a useful diagnosis?",
       "options": [
         "Reduce sampling until the alert stops",
         "Replace the service mesh and compare later",
@@ -561,7 +561,7 @@
       "domain": "implementation",
       "objective": "Advise teams on successful deployment",
       "type": "multiple",
-      "prompt": "A write API must handle client retries after timeouts. Which two practices should the deployment checklist require?",
+      "prompt": "The ingestion API for embedding requests may receive retries after timeouts. Which two practices should the deployment checklist require?",
       "options": [
         "A stable key for each logical write",
         "An integration test for repeated delivery",
@@ -602,7 +602,7 @@
       "domain": "infrastructure-provisioning",
       "objective": "Configure storage systems",
       "type": "multiple",
-      "prompt": "Which two checks directly validate a retention policy for regulated files?",
+      "prompt": "Which two checks directly validate an archive retention policy for regulated model evaluation records?",
       "options": [
         "Deletion timing under retention rules",
         "Number of views in the console",
@@ -623,7 +623,7 @@
       "domain": "implementation",
       "objective": "Interact with Google Cloud programmatically",
       "type": "single",
-      "prompt": "A test suite uses local emulators. What should a targeted staging test add?",
+      "prompt": "The pipeline that promotes model releases uses local service emulators in tests. What should a targeted staging test add?",
       "options": [
         "Real service authorization and quota checks",
         "The same fixture strings tested locally",
@@ -663,7 +663,7 @@
       "domain": "process-optimization",
       "objective": "Analyze and define technical processes",
       "type": "single",
-      "prompt": "Teams repeatedly misconfigure new service projects. Which process reduces toil and preserves their autonomy?",
+      "prompt": "AI teams repeatedly misconfigure new service projects. Which process reduces toil and preserves their autonomy?",
       "options": [
         "Manual network setup in every project",
         "Templates with exception review",
@@ -683,7 +683,7 @@
       "domain": "operations-excellence",
       "objective": "Manage deployments and releases",
       "type": "single",
-      "prompt": "A new release receives 5% of traffic and shows high errors only on a low-volume path. What should the team do before ramping?",
+      "prompt": "A new retrieval revision gets 5% of traffic but shows elevated errors on a low-volume query path. What should the team do before ramping?",
       "options": [
         "Increase allocation to every user immediately",
         "Hold the ramp and compare path-level data",
@@ -703,7 +703,7 @@
       "domain": "infrastructure-provisioning",
       "objective": "Configure network topologies",
       "type": "single",
-      "prompt": "A producer wants to privately expose one application to a consumer with overlapping network addresses. Which option avoids joining their entire address spaces?",
+      "prompt": "A producer needs to expose a private embedding API to a consumer whose network addresses overlap. Which option avoids joining their entire address spaces?",
       "options": [
         "Use broad VPC Network Peering",
         "Add internet access to both backends",
@@ -871,7 +871,7 @@
       "domain": "security-compliance",
       "objective": "Design for security",
       "type": "single",
-      "prompt": "A CMEK-protected backup must be restored. Which dependency should be tested explicitly?",
+      "prompt": "A team must restore a CMEK-protected backup of its grounding corpus. Which dependency should it test explicitly?",
       "options": [
         "The primary application can create VMs",
         "Recovery identity can use the required key",
@@ -891,7 +891,7 @@
       "domain": "process-optimization",
       "objective": "Analyze and define business processes",
       "type": "multiple",
-      "prompt": "Which two costs belong in a migration TCO comparison even when compute spend is unchanged?",
+      "prompt": "Which two costs belong in a TCO comparison for moving an ML data pipeline, even when training compute spend is unchanged?",
       "options": [
         "Ongoing operator support time",
         "Count of slides in the planning deck",
@@ -912,7 +912,7 @@
       "domain": "infrastructure-provisioning",
       "objective": "Configure compute systems",
       "type": "single",
-      "prompt": "A finite batch must finish every morning, but parts can retry after preemption. Which capacity pattern limits deadline risk and cost?",
+      "prompt": "A batch embedding backfill must finish before staff sign in, but some partitions can retry after preemption. Which capacity pattern limits deadline risk and cost?",
       "options": [
         "Scale exclusively on average CPU",
         "Use only Spot without checkpointing",
@@ -932,7 +932,7 @@
       "domain": "infrastructure-provisioning",
       "objective": "Configure compute systems",
       "type": "single",
-      "prompt": "A Cloud Run deployment scales quickly, saturating a legacy database with connections. Which change addresses the binding constraint?",
+      "prompt": "Cloud Run scales a retrieval service quickly, saturating its legacy policy database with connections. Which change addresses the binding constraint?",
       "options": [
         "Bound instance count and connection pools",
         "Set higher maximum instances per service",
@@ -952,7 +952,7 @@
       "domain": "infrastructure-provisioning",
       "objective": "Configure storage systems",
       "type": "single",
-      "prompt": "An archive is read almost daily during month-end audits. What should drive the default storage class decision?",
+      "prompt": "Archived model evaluation outputs are read almost daily during month-end audits. What should drive the default storage class decision?",
       "options": [
         "The number of files per transfer",
         "Only the advertised storage rate",
@@ -992,7 +992,7 @@
       "domain": "operations-excellence",
       "objective": "Apply operational excellence principles",
       "type": "single",
-      "prompt": "A 30-day SLO is 99.9% and 18 of 10,000 eligible requests failed. What should the operations review note?",
+      "prompt": "A model gateway has a 30-day 99.9% SLO and 18 of 10,000 eligible requests failed. What should the operations review note?",
       "options": [
         "This sample proves annual availability",
         "Failures remain inside the budget by two",
@@ -1012,7 +1012,7 @@
       "domain": "implementation",
       "objective": "Interact with Google Cloud programmatically",
       "type": "single",
-      "prompt": "An infrastructure plan would replace a database unexpectedly. What should happen before applying it?",
+      "prompt": "The infrastructure plan for a new retrieval runtime would unexpectedly replace the source database. What should happen before applying it?",
       "options": [
         "Ignore the plan exit code and retry later",
         "Investigate and obtain an explicit review",
@@ -1072,7 +1072,7 @@
       "domain": "architecture-design",
       "objective": "Design network, storage, and compute resources",
       "type": "single",
-      "prompt": "A company needs shared POSIX-style file access for a compatible legacy workload. Which storage type should be evaluated first?",
+      "prompt": "An existing training framework requires a shared POSIX file system for checkpoints. Which storage type should be evaluated first?",
       "options": [
         "A managed file share",
         "An object event notification",
@@ -1092,7 +1092,7 @@
       "domain": "security-compliance",
       "objective": "Design for compliance",
       "type": "single",
-      "prompt": "An auditor requests proof that only authorized identities accessed regulated records. Which evidence is most relevant?",
+      "prompt": "An auditor needs evidence that only approved principals accessed regulated model training inputs. Which evidence is most relevant?",
       "options": [
         "Uptime reports for the dashboard",
         "A list of supported database versions",
@@ -1112,7 +1112,7 @@
       "domain": "operations-excellence",
       "objective": "Use observability solutions",
       "type": "single",
-      "prompt": "A service's error budget is burning rapidly for several minutes, then normalizes. Which alert design reduces noise without ignoring sustained loss?",
+      "prompt": "An inference gateway burns its error budget rapidly for several minutes before recovering. What alert design reduces noise without ignoring sustained loss?",
       "options": [
         "Page for every isolated unsuccessful event",
         "Require paired short and long burn windows",
@@ -1132,7 +1132,7 @@
       "domain": "process-optimization",
       "objective": "Analyze and define technical processes",
       "type": "single",
-      "prompt": "A build succeeds locally but deployment frequently produces different binaries in staging and production. Which technical process addresses this?",
+      "prompt": "The serving image passes tests in staging, but production deploys a rebuild with different dependencies. Which technical process addresses this?",
       "options": [
         "Rebuild with local tools in every stage",
         "Build once and promote a versioned artifact",

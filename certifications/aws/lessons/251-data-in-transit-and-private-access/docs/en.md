@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A data platform stores regulated reports in S3. The requirement says "encrypted in transit and reachable only from the analytics VPC." Today, a client can still use HTTP, and the bucket accepts requests from anywhere with valid credentials. An analyst with valid credentials on a home laptop can download reports. SCS-C03 Task 5.1 asks you to design and implement controls for data in transit. The controls are conditions that a request either meets or fails.
+Keep the policy corpus reachable only over approved paths. Test valid credentials from outside the required S3 endpoint and test non-TLS access separately. A private route to Bedrock or S3 does not replace permissions on model invocation or objects.
+
+A data platform stores approved policy documents in S3. The requirement says "encrypted in transit and reachable only from the analytics VPC." Today, a client can still use HTTP, and the bucket accepts requests from anywhere with valid credentials. An analyst with valid credentials on a home laptop can download reports. SCS-C03 Task 5.1 asks you to design and implement controls for data in transit. The controls are conditions that a request either meets or fails.
 
 ### Require TLS with a condition
 

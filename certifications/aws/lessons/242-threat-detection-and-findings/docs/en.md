@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A platform team enables Amazon GuardDuty in every account. Within a week the on-call channel receives hundreds of low-severity port probe findings from an approved vulnerability scanner. Someone writes a suppression rule that archives every port probe finding in the organization. Two weeks later, a real probe against a public instance is archived too. SCS-C03 Task 1.1 asks you to design and implement monitoring and alerting. The design problem here is not turning on detection; it is routing and suppressing findings without creating blind spots.
+Route high-severity findings for embedding workers and model-serving accounts to an accountable on-call team. In the fixture, distinguish known scanner noise from a finding on an unrelated inference worker. Suppress narrowly enough that the second finding still reaches responders.
+
+A platform team enables Amazon GuardDuty in every account. Within a week the on-call channel receives hundreds of low-severity port probe findings from an approved vulnerability scanner. Someone writes a suppression rule that archives every port probe finding in the organization. Two weeks later, a real probe against a model-serving EC2 instance is archived too. SCS-C03 Task 1.1 asks you to design and implement monitoring and alerting. The design problem here is not turning on detection; it is routing and suppressing findings without creating blind spots.
 
 ### Know what each service detects
 
@@ -55,7 +57,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo routes a low port probe to weekly review, archives the same type from the scanner's IP address, and pages for a high credential finding. Now add a rule that matches only the port probe type and run `unsafe_rules` on the rule list. Predict what happens to the probe from another source under that rule. Then raise that finding to high and confirm the broad rule still archives it.
+The demo archives the approved scanner's low-severity probe against the embedding worker and pages on-call for a synthetic high-severity probe against the unrelated inference worker. The scoped rule matches the finding type, target resource, and approved scanner IP. Now add a rule that matches only the port probe type and run `unsafe_rules` on the rule list. Confirm that the broad rule incorrectly archives the inference-worker finding.
 
 Record which rule you would reject in review and the reason. Write the rule you would approve in its place.
 

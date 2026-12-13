@@ -16,6 +16,8 @@
 
 ## The Concept
 
+After a model release, users report slow answers and missing citations. Compare p95 latency and error rate by revision to isolate the rollout, then trace one synthetic request through retrieval and inference. HTTP 200 is not proof that an answer is grounded; track citation checks separately from infrastructure health.
+
 On Compute Engine, inspect instances, snapshots, and images; use snapshots for disk recovery and images as reusable VM disk sources. Use Ops Agent for supported VM telemetry. On GKE, inspect nodes, Pods and Services, events, and Artifact Registry access. A Horizontal Pod Autoscaler changes replica counts, a Vertical Pod Autoscaler adjusts or recommends resource requests, and node autoscaling changes node capacity. For Cloud Run, compare error and latency rates by revision; if the canary regresses while the stable revision is healthy, route traffic back and preserve diagnostics. For a failing managed agent deployment, inspect the runtime job, service identity, and agent logs before retrying.
 
 For data incidents, inspect BigQuery or Dataflow job state; compare lifecycle rules, backups, restore tests, and CMEK permissions. For connectivity, distinguish missing routes, DNS resolution, depleted subnet IPs, blocked firewall paths, and Cloud NAT port use. A change to one layer does not fix the others.
@@ -48,7 +50,7 @@ Move the stage control from left to right. At each stop, identify what evidence 
 
 ## Practice Lab
 
-Replay a bad revision and then a provider incident. Compare the response decisions, and explain what evidence would make you reverse each decision. Include a log filter by revision and one restore check in your runbook.
+Replay a model-serving canary regression and then an outage of a shared dependency. Record which signal would distinguish between slow retrieval and slow generation. Compare the response decisions, and explain what evidence would make you reverse each decision. Include a log filter by revision and one restore check in your runbook.
 
 ## Shipped Artifact
 

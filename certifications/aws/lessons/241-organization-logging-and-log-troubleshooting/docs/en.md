@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A security team inherits a twelve-account organization. An auditor asks for proof of who deleted objects from a payroll bucket last quarter. The team finds a CloudTrail trail in one account, created in a single Region, with no digest files and no data events. The trail records management events, but S3 object deletes are data events. The answer to the auditor is "we cannot prove it." SCS-C03 Task 1.2 asks you to design and implement logging solutions, and Task 1.3 asks you to troubleshoot them. This lesson does both with a synthetic checker.
+The support assistant's index starts returning stale policy after a source file disappears. Investigators need evidence of which principal deleted the object and when. Include S3 object data events for the relevant corpus bucket; do not confuse CloudTrail evidence about object access with model invocation logs or assume that any event stream should retain raw prompts.
+
+A security team inherits a twelve-account organization. An auditor asks for proof of who deleted objects from a policy-corpus bucket last quarter. The team finds a CloudTrail trail in one account, created in a single Region, with no digest files and no data events. The trail records management events, but S3 object deletes are data events. The answer to the auditor is "we cannot prove it." SCS-C03 Task 1.2 asks you to design and implement logging solutions, and Task 1.3 asks you to troubleshoot them. This lesson does both with a synthetic checker.
 
 ### Design the trail once for the organization
 
@@ -61,9 +63,9 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo reports one trail gap, one sensitive bucket without data events, and a key policy failure. Make three changes and predict each result first: set `log_file_validation` to true, add `payroll` to the data event list, and set `key_policy_allows_service` to true. Then set `bucket_policy_allows_service` to false and confirm the diagnosis moves earlier in the order.
+The demo reports one trail gap, one sensitive bucket without data events, and a key policy failure. Make three changes and predict each result first: set `log_file_validation` to true, add `policy-corpus` to the data event list, and set `key_policy_allows_service` to true. Then set `bucket_policy_allows_service` to false and confirm the diagnosis moves earlier in the order.
 
-Write down why the order matters for the payroll question. If logging was stopped for a week, no later fix recovers those events.
+Write down why the order matters for the corpus deletion investigation. If logging was stopped for a week, no later fix recovers those events.
 
 ## Shipped Artifact
 

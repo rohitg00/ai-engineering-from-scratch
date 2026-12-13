@@ -1,0 +1,78 @@
+{
+  "lesson": "207-identity-and-compliance-evidence",
+  "title": "Identity and compliance evidence",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which source can show who made a supported API change to a training-data bucket policy?",
+      "options": [
+        "AWS Config rule status",
+        "AWS CloudTrail event history",
+        "Amazon Inspector coverage",
+        "Security Hub control score"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail records the API activity context for supported events."
+    },
+    {
+      "stage": "check",
+      "question": "What does a service control policy do?",
+      "options": [
+        "Issues credentials to workload roles",
+        "Replicates all IAM users across Regions",
+        "Limits permissions in member accounts",
+        "Grants application access by default"
+      ],
+      "correct": 2,
+      "explanation": "An SCP establishes a permissions boundary for applicable member account principals without granting access."
+    },
+    {
+      "stage": "check",
+      "question": "Which service evaluates a resource against a configuration rule?",
+      "options": [
+        "AWS Health Dashboard",
+        "AWS Step Functions",
+        "AWS Backup",
+        "AWS Config"
+      ],
+      "correct": 3,
+      "explanation": "Config rules compare recorded resource configuration to the expected control policy."
+    },
+    {
+      "stage": "check",
+      "question": "Which service can identify supported external access findings?",
+      "options": [
+        "IAM Access Analyzer",
+        "AWS Cost Explorer",
+        "Amazon CloudFront",
+        "EC2 Image Builder"
+      ],
+      "correct": 0,
+      "explanation": "The configured zone of trust determines whether supported external access generates a finding."
+    },
+    {
+      "stage": "post",
+      "question": "Which service looks for sensitive data in S3?",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon Macie",
+        "AWS Systems Manager",
+        "Amazon Inspector"
+      ],
+      "correct": 1,
+      "explanation": "Macie can classify data in S3; Inspector focuses on supported workload vulnerabilities."
+    },
+    {
+      "stage": "post",
+      "question": "A rule first reports noncompliance at 15:00. What is safe to infer?",
+      "options": [
+        "The principal was an outside attacker",
+        "The incident began exactly at 15:00",
+        "The control was reported as noncompliant",
+        "Every resource in the account is affected"
+      ],
+      "correct": 2,
+      "explanation": "The finding identifies evaluation state, not causality, principal or complete scope."
+    }
+  ]
+}

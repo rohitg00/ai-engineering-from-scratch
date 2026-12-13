@@ -3,12 +3,18 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import deduplicate, is_suppressed, route, unsafe_rules
+from main import INFERENCE_FINDING, SCANNER_FINDING, SCANNER_RULES, deduplicate, is_suppressed, route, unsafe_rules
 
 RULES = [{"name": "scanner", "match": {"type": "Recon", "resource": "i-scanner"}}]
 
 
 class LessonTests(unittest.TestCase):
+
+    def test_demo_suppresses_only_the_expected_scan(self):
+        self.assertIn("archived", route(SCANNER_FINDING, SCANNER_RULES))
+        self.assertIn("page", route(INFERENCE_FINDING, SCANNER_RULES))
+        self.assertFalse(is_suppressed(dict(INFERENCE_FINDING, remote_ip=SCANNER_FINDING["remote_ip"]), SCANNER_RULES))
+        self.assertFalse(is_suppressed(dict(SCANNER_FINDING, remote_ip=INFERENCE_FINDING["remote_ip"]), SCANNER_RULES))
 
     def test_scoped_suppression(self):
         self.assertTrue(is_suppressed({"type": "Recon", "resource": "i-scanner"}, RULES))

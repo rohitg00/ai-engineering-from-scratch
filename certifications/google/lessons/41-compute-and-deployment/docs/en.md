@@ -16,6 +16,8 @@
 
 ## The Concept
 
+An AI team must serve read-only policy search over HTTP, process document arrivals, and benchmark a model whose serving stack needs particular accelerator and driver settings. Choose the deployable unit and dependencies before you choose the runtime. A managed model endpoint is also an option when the team does not need to maintain the serving container.
+
 Start with the interface and operational constraints. Use Compute Engine when you need OS control or specialized VM agents; pair an instance template with a managed instance group for repeatable, autoscaled replicas. Use Spot VMs only when interruptions are acceptable. Choose zonal or replicated regional Persistent Disk and compare Hyperdisk performance options; use OS Login for IAM-controlled SSH, and VM Manager for supported fleet management.
 
 Use GKE for the Kubernetes API and controllers. Prefer Autopilot for managed node operations when workload constraints permit it, or Standard when you need node configuration that Autopilot does not support. A regional or private cluster is a separate availability or networking decision. Use `kubectl` with the intended cluster context, and verify Deployment rollouts.
@@ -48,7 +50,7 @@ Move the stage control from left to right. At each stop, identify what evidence 
 
 ## Practice Lab
 
-Choose a runtime for a catalog HTTP API and an existing Kubernetes controller. Then change the API fixture to a function receiving Pub/Sub events; validate the event trigger and retry handling.
+Choose runtimes for the policy-search HTTP API, a Kubernetes training controller, and a checkpointable batch worker. Explain what would disqualify Spot capacity for user-facing inference. Then change the API fixture to a function receiving Pub/Sub events; validate the event trigger and retry handling.
 
 ## Shipped Artifact
 

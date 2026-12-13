@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "80-aib-exam-and-decision-brief",
+  "title": "AIB-C01 and the AI Decision Brief",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which source should set pacing for the 85-question beta mock?",
+      "options": [
+        "The badge application instructions",
+        "The official beta certification listing",
+        "The general exam-guide duration",
+        "The raw score report from a practice set"
+      ],
+      "correct": 1,
+      "explanation": "The official certification page describes the live beta format. The general duration does not replace the stated beta time."
+    },
+    {
+      "stage": "check",
+      "question": "Which brief expresses a testable outcome for the returns desk?",
+      "options": [
+        "Set a token budget across the returns workflow",
+        "Replace the policy portal by a fixed date",
+        "Purchase licenses before building an evaluation set",
+        "Cut lookup time without increasing wrong decisions"
+      ],
+      "correct": 3,
+      "explanation": "Reducing lookup time without increasing wrong decisions states a measurable outcome and a quality constraint rather than prescribing a solution."
+    },
+    {
+      "stage": "check",
+      "question": "A demo used invented policy text. What evidence is missing?",
+      "options": [
+        "Total tokens used during unrelated AI demos",
+        "The budget requested for the following year",
+        "A list of alternatives to online proctoring",
+        "Performance on actual approved policy variants"
+      ],
+      "correct": 3,
+      "explanation": "A realistic policy sample can reveal ambiguous or conflicting rules that invented examples conceal."
+    },
+    {
+      "stage": "check",
+      "question": "Which exam domain most directly asks whether a retail team can adopt the assistant?",
+      "options": [
+        "AI Strategy and Business Value Creation: return on investment",
+        "AI Fundamentals and Literacy: training and inference",
+        "Business Readiness, Leadership, and AI Transformation",
+        "AI Governance and Responsible AI Leadership: oversight"
+      ],
+      "correct": 2,
+      "explanation": "Readiness covers adoption capability and change leadership. Governance still supplies approval and oversight conditions."
+    },
+    {
+      "stage": "post",
+      "question": "The diagnostic flags confusion between a target and a baseline. What should you do first?",
+      "options": [
+        "Work through a before-and-after measurement example",
+        "Study only the topics with the largest domain weights",
+        "Rebook the exam under a different language setting",
+        "Retake the diagnostic without reviewing the explanations"
+      ],
+      "correct": 0,
+      "explanation": "Practice the missed objective directly; domain weights alone do not identify what you misunderstand."
+    },
+    {
+      "stage": "post",
+      "question": "A practice result is 74%. What can you infer?",
+      "options": [
+        "You earned a scaled AWS score of 740",
+        "You answered 74% on that practice form",
+        "You met the official exam's badge deadline",
+        "You passed every official domain cut score"
+      ],
+      "correct": 1,
+      "explanation": "The practice percentage describes that practice set. It does not translate to AWS scaled scoring or an official result."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "230-event-driven-remediation",
+  "title": "Event Routing and Safe Remediation",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service routes events based on event fields?",
+      "options": [
+        "CodeBuild",
+        "AWS Backup",
+        "EventBridge",
+        "CloudFormation"
+      ],
+      "correct": 2,
+      "explanation": "EventBridge rules match attributes of events and send selected events to targets."
+    },
+    {
+      "stage": "check",
+      "question": "What does an SQS queue add before a worker?",
+      "options": [
+        "Buffered work and consumer pacing",
+        "Automatic rollback of cloud changes",
+        "A dedicated email list for alerts",
+        "Direct replacement of alert policies"
+      ],
+      "correct": 0,
+      "explanation": "A durable queue decouples event producers and the rate consumers handle work."
+    },
+    {
+      "stage": "check",
+      "question": "How should automated remediation handle a stale finding?",
+      "options": [
+        "Repeat the mutation with a larger scope",
+        "Recheck the resource before changing it",
+        "Replace monitoring with periodic restarts",
+        "Discard all future changes for the service"
+      ],
+      "correct": 1,
+      "explanation": "Live state determines whether the finding still requires action."
+    },
+    {
+      "stage": "check",
+      "question": "When has an event been handled successfully?",
+      "options": [
+        "The automation role was created",
+        "The alarm has existed for a full day",
+        "The event ID was seen once in a log",
+        "The intended change has been verified"
+      ],
+      "correct": 3,
+      "explanation": "Durable completion should represent success, not merely that an event was accepted."
+    },
+    {
+      "stage": "post",
+      "question": "What does a target dead-letter queue store?",
+      "options": [
+        "Every successful action's rollback plan",
+        "A list of the billing cost of retries",
+        "Qualifying undelivered events",
+        "All audit records regardless of retention"
+      ],
+      "correct": 2,
+      "explanation": "A target DLQ can collect applicable failed deliveries; review and any replay are separate."
+    },
+    {
+      "stage": "post",
+      "question": "What design keeps a correct operation safe on replay?",
+      "options": [
+        "A larger role for repeated deliveries",
+        "An operation ID and completion check",
+        "A one-minute deadline without tracking",
+        "A new identity on every attempt"
+      ],
+      "correct": 1,
+      "explanation": "Idempotent execution recognizes completed work and avoids duplicate side effects."
+    }
+  ]
+}

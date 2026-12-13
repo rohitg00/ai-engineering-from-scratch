@@ -1,0 +1,78 @@
+{
+  "lesson": "155-storage-data-and-database-boundaries",
+  "title": "Storage, Lakehouse, and Database Boundaries",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which component enforces one approved dataset assignment per training run?",
+      "options": [
+        "A conditional write",
+        "The latest report query output",
+        "A daily warehouse export run",
+        "A historical data lake snapshot"
+      ],
+      "correct": 0,
+      "explanation": "A conditional write or transaction fits the stated boundary. A nightly feature export cannot enforce the one-revision-per-run rule."
+    },
+    {
+      "stage": "check",
+      "question": "An AI platform must approve training dataset revisions transactionally while feature engineers run historical scans. Which data boundary fits?",
+      "options": [
+        "Mix scans and approvals in each query",
+        "Keep approvals in Aurora and export to S3",
+        "Use the feature snapshot as the writer",
+        "Use only snapshots for dataset approval"
+      ],
+      "correct": 1,
+      "explanation": "Aurora can enforce the approval transaction while S3 backs downstream feature scans. A snapshot is reproducible, but cannot authorize a new dataset assignment."
+    },
+    {
+      "stage": "check",
+      "question": "Two training orchestrators try to assign different approved dataset revisions to the same run. Which DynamoDB write protects the invariant?",
+      "options": [
+        "Select the newest revision on the client",
+        "Write both assignments and compare timestamps",
+        "Assign only if this run has no revision set",
+        "Read the previous revision from a local cache"
+      ],
+      "correct": 2,
+      "explanation": "The condition is evaluated with the write and prevents conflicting dataset assignments. Reads outside the write can both observe the same old state."
+    },
+    {
+      "stage": "check",
+      "question": "Auditors must rerun feature extraction on exactly the dataset that trained a prior model. Which artifact should they preserve?",
+      "options": [
+        "The most recently seen catalog tag",
+        "The count of all backing buckets",
+        "The latest Athena query runtime",
+        "The published Iceberg snapshot ID"
+      ],
+      "correct": 3,
+      "explanation": "A snapshot identity pins a table state if retained. Current performance or latest metadata does not identify which underlying records were included."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Kestrel Market training revision assignment gate (assignment writes / slow writes / incorrect assignments)?",
+      "options": [
+        "100 / 1 / 0",
+        "100 / 2 / 0",
+        "-1 / 0 / 1",
+        "100 / 0 / 1"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. The fixture counts writes above 75 ms and rejects wrong reservations even when latency passes."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the training revision assignment fixture blocks the change?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Record the block and collect missing evidence",
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. A nightly feature export cannot enforce the one-revision-per-run rule."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "199-rag-data-pipeline-capstone",
+  "title": "Capstone: Governed RAG Data Pipeline",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What establishes that a snapshot is complete?",
+      "options": [
+        "Delivery matches the declared inventory",
+        "An alarm fired after the planned deadline",
+        "Every reader can access at least one chunk",
+        "The newest file has a short object name"
+      ],
+      "correct": 0,
+      "explanation": "Reconciliation checks that every intended document and version arrived."
+    },
+    {
+      "stage": "check",
+      "question": "What should the RAG publisher do after an incomplete corpus delivery?",
+      "options": [
+        "Drop all existing private chunk grants",
+        "Keep serving the last good manifest",
+        "Publish an empty replacement manifest",
+        "Advance the public pointer to staging"
+      ],
+      "correct": 1,
+      "explanation": "A failed revision must not replace a previously usable release."
+    },
+    {
+      "stage": "check",
+      "question": "What determines which chunks a visitor sees?",
+      "options": [
+        "The number of archived revisions",
+        "The first chunk's document version",
+        "The access decision at retrieval",
+        "The input object's upload time"
+      ],
+      "correct": 2,
+      "explanation": "Preparation and reader authorization are distinct gates."
+    },
+    {
+      "stage": "check",
+      "question": "What should replaying the same inputs preserve?",
+      "options": [
+        "Only the earliest historical permission rule",
+        "A larger index with repeat chunks",
+        "A new revision for each delivery attempt",
+        "Stable IDs and equivalent manifest contents"
+      ],
+      "correct": 3,
+      "explanation": "Deterministic transforms and deduplication produce a stable release."
+    },
+    {
+      "stage": "post",
+      "question": "How do you remove a document in this snapshot model?",
+      "options": [
+        "Publish a replacement that omits it",
+        "Clear every record from the audit stream",
+        "Give the document a new reader role",
+        "Drop a listed delivery and publish anyway"
+      ],
+      "correct": 0,
+      "explanation": "A valid authoritative replacement differs from accidental omission."
+    },
+    {
+      "stage": "post",
+      "question": "What does a passing local test not verify?",
+      "options": [
+        "Filtering of the synthetic public view",
+        "How actual AWS permissions are configured",
+        "Rejection of the provided invalid class",
+        "Deterministic ordering of this fixture"
+      ],
+      "correct": 1,
+      "explanation": "Cloud integration and actual IAM need separate verification."
+    }
+  ]
+}

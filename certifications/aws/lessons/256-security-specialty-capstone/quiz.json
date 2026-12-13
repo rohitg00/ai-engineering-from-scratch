@@ -5,15 +5,15 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "What four fields does each evidence bundle entry need?",
+      "question": "What four fields are needed in the assistant's entry for securing access to the vector index?",
       "options": [
-        "Policy, boundary, session, and resource tag set",
+        "Service, Region, cost, and account ID",
         "Finding, severity, route, and channel",
         "Control, negative test, evidence, and owner",
-        "Service, Region, cost, and account ID"
+        "Policy, boundary, session, and resource tag set"
       ],
       "correct": 2,
-      "explanation": "Each entry must show what is in place, what must fail, proof, and who owns it."
+      "explanation": "Record the index access control, a forbidden request to test, evidence of the denial, and the owner responsible for the control."
     },
     {
       "stage": "check",
@@ -29,11 +29,11 @@
     },
     {
       "stage": "check",
-      "question": "Which entry should the grader reject?",
+      "question": "The Bedrock assistant's evidence bundle is ready for review. Which entry should the grader reject?",
       "options": [
+        "One that cites a lesson artifact",
         "One owned by the security team",
         "One with a synthetic account name",
-        "One that cites a lesson artifact",
         "One whose evidence contains an access key ID"
       ],
       "correct": 3,
@@ -41,11 +41,11 @@
     },
     {
       "stage": "check",
-      "question": "What does a complete grade from the bundle grader mean?",
+      "question": "The grader reports that the assistant's security bundle is complete. What does that mean?",
       "options": [
-        "The learner will pass the SCS-C03 exam on the first try",
-        "The bundle is ready for a human review",
         "The organization is proven secure",
+        "The bundle is ready for a human review",
+        "The learner will pass the SCS-C03 exam on the first try",
         "AWS has approved the controls"
       ],
       "correct": 1,

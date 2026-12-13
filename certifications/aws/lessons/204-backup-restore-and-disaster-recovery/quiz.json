@@ -1,0 +1,78 @@
+{
+  "lesson": "204-backup-restore-and-disaster-recovery",
+  "title": "Backup, restore, and disaster recovery",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which objective caps tolerable loss of ingestion progress in time?",
+      "options": [
+        "RPO",
+        "TTL",
+        "RTO",
+        "IOPS"
+      ],
+      "correct": 0,
+      "explanation": "RPO is the maximum acceptable gap between failure and a recoverable point."
+    },
+    {
+      "stage": "check",
+      "question": "What does a successful RDS point-in-time restore create?",
+      "options": [
+        "A new health check only",
+        "A separate restored DB instance",
+        "An overwritten source instance",
+        "A revised backup retention rule"
+      ],
+      "correct": 1,
+      "explanation": "The new instance needs its own validation and a planned endpoint cutover."
+    },
+    {
+      "stage": "check",
+      "question": "What proves a cross-account copy is usable?",
+      "options": [
+        "Count the scheduled backup jobs",
+        "Record the first snapshot ID",
+        "Restore using destination IAM",
+        "Compare source subnet names"
+      ],
+      "correct": 2,
+      "explanation": "A representative restore tests key access, vault permissions and data integrity in the recovery boundary."
+    },
+    {
+      "stage": "check",
+      "question": "At 12:00, the last valid point is 11:40; RPO is 15 minutes. What failed?",
+      "options": [
+        "Health check interval",
+        "Session lifetime",
+        "Recovery time objective",
+        "Recovery point objective"
+      ],
+      "correct": 3,
+      "explanation": "The valid recovery point is twenty minutes old, exceeding the fifteen-minute tolerance."
+    },
+    {
+      "stage": "post",
+      "question": "Which posture keeps a working reduced-capacity copy?",
+      "options": [
+        "Warm standby",
+        "Single-AZ scheduling",
+        "Backup and restore",
+        "On-demand snapshot only"
+      ],
+      "correct": 0,
+      "explanation": "Warm standby maintains a functional copy that can scale when needed."
+    },
+    {
+      "stage": "post",
+      "question": "What belongs in measured RTO?",
+      "options": [
+        "Only time to create a backup",
+        "Time the restore and client validation",
+        "Only time to receive the alarm",
+        "Only time to change the DNS TTL"
+      ],
+      "correct": 1,
+      "explanation": "Business recovery ends at usable service, not necessarily at infrastructure restore completion."
+    }
+  ]
+}

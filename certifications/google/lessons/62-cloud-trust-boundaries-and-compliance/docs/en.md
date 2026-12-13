@@ -16,6 +16,8 @@
 
 ## Reason through the design
 
+Bramble's policy index must never contain incident reports. Start at ingestion with an approved source list, then verify retrieval authorization before any text reaches the prompt. Include identities and owners for the indexing job, the serving runtime, and the staff approval UI. Evidence must include an excluded document that cannot be retrieved, not just a diagram.
+
 A trust boundary is where the principal, control owner, or data policy changes. Draw one between the public request and authenticated API, one between application and data tier, and one between the workload and external build system. Annotate every allowed flow with its caller, permission, protected data class, destination, and evidence. Choose the smallest practical scope in the organization, folder and project hierarchy. Grants inherited from parents must be counted when reviewing effective access; removing a child binding alone does not revoke a parent grant.
 
 Divide controls by job. IAM governs identity and permissions. Organization Policy constrains allowed resource configurations. Hierarchical firewall policy controls network traffic, and VPC Service Controls helps restrict data movement for supported services using service perimeters; it does not grant an IAM role. Private Service Connect can provide private connectivity without replacing either identity controls or a perimeter. Test a legitimate inside request and a denied outside request, and log outcomes subject to retention and data minimization policies.
@@ -27,6 +29,8 @@ Default encryption, CMEK through Cloud KMS, and policy evidence are three differ
 Treat model inputs, retrieval and outputs as data flows, not just UX. Sensitive Data Protection can discover or transform sensitive fields; Model Armor can inspect content for configured risks. Neither replaces authorization over source documents or the need for human review on high-impact outputs. Verify retrieval checks caller permissions; do not assume post-generation filtering can unexpose a document already sent to a model. Record the test population, exception owner, evidence location and review cadence so a new reviewer can reproduce the claim.
 
 ## Work through the fixture
+
+Use the measured access-path count as a release gate for Bramble. List a prohibited document, a stale cache entry, and a debug trace containing a policy passage. State what negative test would rule out each exposure.
 
 The team has a monthly ceiling of **$5,000** and accepts at most **0** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 
