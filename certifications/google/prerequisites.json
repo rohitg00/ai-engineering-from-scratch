@@ -93,6 +93,28 @@
     "certifications/google/lessons/45-iam-and-workload-identity": [
       "certifications/google/lessons/40-projects-billing-and-quotas"
     ],
+    "certifications/google/lessons/80-ml-lifecycle-and-exam-orientation": [],
+    "certifications/google/lessons/81-low-code-model-and-api-selection": [
+      "certifications/google/lessons/80-ml-lifecycle-and-exam-orientation"
+    ],
+    "certifications/google/lessons/82-data-features-and-experiments": [
+      "certifications/google/lessons/81-low-code-model-and-api-selection"
+    ],
+    "certifications/google/lessons/83-training-systems-and-tuning": [
+      "certifications/google/lessons/82-data-features-and-experiments"
+    ],
+    "certifications/google/lessons/84-inference-scaling-and-rollout": [
+      "certifications/google/lessons/83-training-systems-and-tuning"
+    ],
+    "certifications/google/lessons/85-ml-pipelines-and-retraining": [
+      "certifications/google/lessons/84-inference-scaling-and-rollout"
+    ],
+    "certifications/google/lessons/86-model-monitoring-and-responsible-ai": [
+      "certifications/google/lessons/85-ml-pipelines-and-retraining"
+    ],
+    "certifications/google/lessons/87-ml-release-capstone": [
+      "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+    ],
     "certifications/google/lessons/46-cloud-run-mcp-service-capstone": [
       "certifications/google/lessons/40-projects-billing-and-quotas",
       "certifications/google/lessons/41-compute-and-deployment",

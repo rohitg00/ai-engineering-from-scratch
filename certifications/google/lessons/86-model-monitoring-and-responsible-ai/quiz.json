@@ -1,0 +1,79 @@
+{
+  "lesson": "86-model-monitoring-and-responsible-ai",
+  "title": "Monitor and Protect AI Solutions",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What evidence supports concept drift?",
+      "options": [
+        "A rotation of serving credentials",
+        "A larger storage footprint alone",
+        "An increase in the number of unlabeled inputs",
+        "Changed outcomes for the same inputs"
+      ],
+      "correct": 3,
+      "explanation": "Concept drift is about the relationship between the inputs and the outcome."
+    },
+    {
+      "stage": "check",
+      "question": "What helps isolate transformation skew?",
+      "options": [
+        "Use aggregate label outcomes only",
+        "Select the most recent training score",
+        "Replay identical records on both paths",
+        "Compare model accuracy across different production dates"
+      ],
+      "correct": 2,
+      "explanation": "Fixing inputs across replays isolates differences in transformations."
+    },
+    {
+      "stage": "check",
+      "question": "What can a sparse slice hide?",
+      "options": [
+        "High error with too few labels",
+        "The model's registered name",
+        "The documented release date",
+        "Every supported code path"
+      ],
+      "correct": 0,
+      "explanation": "Small samples can miss severe errors in the population they represent."
+    },
+    {
+      "stage": "check",
+      "question": "What do feature attributions not prove?",
+      "options": [
+        "The real-world effect of changing an input",
+        "That a particular input was inspected",
+        "That the method assigned an influence score for that prediction",
+        "That the model returned a prediction"
+      ],
+      "correct": 0,
+      "explanation": "An explanation assigns model influence, not a causal effect in the real world."
+    },
+    {
+      "stage": "post",
+      "question": "Which signal evaluates factual summaries?",
+      "options": [
+        "Size of the deployment image",
+        "Characters generated per second",
+        "Number of service accounts",
+        "Groundedness against evidence"
+      ],
+      "correct": 3,
+      "explanation": "Factual grounding compares claims against source material rather than prose fluency."
+    },
+    {
+      "stage": "post",
+      "question": "What comes first after a data exposure?",
+      "options": [
+        "Tune the model on current labels",
+        "Contain the disclosure and escalate",
+        "Add workers to the endpoint pool",
+        "Raise the input-drift threshold"
+      ],
+      "correct": 1,
+      "explanation": "Containment and incident response precede optimization after a possible disclosure."
+    }
+  ]
+}

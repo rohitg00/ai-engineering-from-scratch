@@ -1,0 +1,79 @@
+{
+  "lesson": "81-low-code-model-and-api-selection",
+  "title": "Choose Low-Code Models and AI APIs",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which task naturally matches forecasting?",
+      "options": [
+        "Categorize a product photo",
+        "Group similar merchant profiles",
+        "Estimate next week's orders",
+        "Extract an invoice number"
+      ],
+      "correct": 2,
+      "explanation": "Forecasting estimates a time-indexed future quantity."
+    },
+    {
+      "stage": "check",
+      "question": "Where can SQL-native features be computed?",
+      "options": [
+        "Model Registry",
+        "BigQuery ML",
+        "Model Monitoring",
+        "Agent Platform Inference"
+      ],
+      "correct": 1,
+      "explanation": "BigQuery ML supports SQL-native model work near the source data."
+    },
+    {
+      "stage": "check",
+      "question": "Which data enables supervised training?",
+      "options": [
+        "Request logs without outcomes",
+        "Examples with target values",
+        "Container hashes by date",
+        "Unlabeled rows with IDs"
+      ],
+      "correct": 1,
+      "explanation": "Supervised objectives learn from targets attached to example inputs."
+    },
+    {
+      "stage": "check",
+      "question": "Which product targets language translation?",
+      "options": [
+        "BigQuery Model Registry",
+        "Cloud Storage",
+        "Agent Platform Experiments",
+        "Cloud Translation"
+      ],
+      "correct": 3,
+      "explanation": "Cloud Translation serves the specialized task without custom model training."
+    },
+    {
+      "stage": "post",
+      "question": "How should you compare base model costs?",
+      "options": [
+        "Spend per accepted response",
+        "Cheapest listed input rate",
+        "Median token count alone",
+        "Maximum output length alone"
+      ],
+      "correct": 0,
+      "explanation": "Include retries and fallback cost when counting accepted results."
+    },
+    {
+      "stage": "post",
+      "question": "When is a deterministic report preferable?",
+      "options": [
+        "The task needs speech synthesis",
+        "Creative variants are the goal",
+        "The task needs image generation",
+        "Figures must reconcile exactly"
+      ],
+      "correct": 3,
+      "explanation": "Exact reconciliation is a better fit for deterministic rules than generated values."
+    }
+  ]
+}
