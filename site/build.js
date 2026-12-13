@@ -1161,9 +1161,10 @@ function renderCertificationProgramLinks(program) {
 
 function renderCertificationDiscovery(certifications, certificationManifest) {
   return (certifications.programs || []).map(program => {
+    const sharedLessons = Array.isArray(program.sharedLessons) ? program.sharedLessons : [];
     const cards = (certifications.tracks || [])
       .filter(track => track.programId === program.id)
-      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, !!program.sharedLessons?.length))
+      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons.length > 0))
       .filter(Boolean)
       .join('\n');
     if (!cards && program.status !== 'planned') return '';
