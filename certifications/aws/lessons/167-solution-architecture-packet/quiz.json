@@ -1,0 +1,78 @@
+{
+  "lesson": "167-solution-architecture-packet",
+  "title": "Solution Architecture Packet",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What happens when one mandatory gate in the RAG architecture packet fails?",
+      "options": [
+        "Other gates can outweigh it",
+        "The deployment changes its Region",
+        "The release stays blocked",
+        "Finance automatically approves it"
+      ],
+      "correct": 2,
+      "explanation": "The release stays blocked fits the stated boundary. A single failed mandatory gate blocks the packet regardless of strengths in the other domains."
+    },
+    {
+      "stage": "check",
+      "question": "An agent release packet passes cost, recovery and operations gates, but tenant retrieval authorization was never validated. What is the release decision?",
+      "options": [
+        "Downgrade the missing gate to informational",
+        "Release after spending below the cost target",
+        "Average the scores and accept at 80 percent",
+        "Block release on the missing security gate"
+      ],
+      "correct": 3,
+      "explanation": "Security, reliability and other mandatory checks are independent constraints. A favorable trade-off on cost cannot substitute for missing authorization evidence."
+    },
+    {
+      "stage": "check",
+      "question": "A RAG architecture packet lists the managed services but omits the rejected self-hosted serving alternative. What should it add?",
+      "options": [
+        "Constraints, alternatives and reconsideration triggers",
+        "The code name of every launch milestone",
+        "A screenshot of the account's billing page",
+        "An expanded list of services in each subnet"
+      ],
+      "correct": 0,
+      "explanation": "A decision record should explain why a choice satisfies the requirements and what evidence would change it. An inventory does not preserve that reasoning."
+    },
+    {
+      "stage": "check",
+      "question": "Vector-store recovery and model-serving migration passed separate drills, but never at the same time with ingestion writes frozen. What should acceptance include?",
+      "options": [
+        "Wait until the migration has finished fully",
+        "Replay recovery during the cutover window",
+        "Collect another basic monthly uptime report",
+        "Run the cheaper of the old drills again"
+      ],
+      "correct": 1,
+      "explanation": "A combined exercise tests whether retrieval and model recovery still work with ingestion frozen. Separate drills do not expose dependencies that appear only during cutover."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Northbank Response RAG architecture packet gate (RAG design / agent security / inference cost / retrieval recovery / release operations)?",
+      "options": [
+        "-1 / 0 / 0 / 1 / 0",
+        "1 / 0 / 0 / 1 / 0",
+        "1 / 1 / 1 / 1 / 1",
+        "1 / 1 / 0 / 1 / 1"
+      ],
+      "correct": 2,
+      "explanation": "The baseline meets all fixture requirements. Each field represents independent evidence accepted by its owner; 1 means accepted and 0 means unresolved."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the RAG architecture packet fixture blocks the change?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence"
+      ],
+      "correct": 3,
+      "explanation": "A passing alternate does not override the failed requirement. The architecture packet stays blocked if even one mandatory gate is unresolved."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "183-schema-evolution-and-lineage",
+  "title": "Schema Evolution and Data Lineage",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What defines compatibility between an inference log and an older evaluation job?",
+      "options": [
+        "Reader and writer compatibility contracts",
+        "The name of the newest dataset",
+        "The number of objects in staging",
+        "The date the crawler last ran"
+      ],
+      "correct": 0,
+      "explanation": "A successful write is not proof that readers can still work."
+    },
+    {
+      "stage": "check",
+      "question": "What may fit name-based tolerant readers?",
+      "options": [
+        "Making a field mandatory for all readers",
+        "Adding an optional note field",
+        "Changing a number into text",
+        "Dropping a field still queried"
+      ],
+      "correct": 1,
+      "explanation": "An optional field can be ignored by old readers under the stated model."
+    },
+    {
+      "stage": "check",
+      "question": "Why keep a lineage manifest?",
+      "options": [
+        "Grant cross-account table access",
+        "Replace the need for row validation",
+        "Tie outputs to inputs and versions",
+        "Avoid all schema migration work"
+      ],
+      "correct": 2,
+      "explanation": "The manifest makes a particular derived release reproducible."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen before removing an old field?",
+      "options": [
+        "Allow the next crawler to decide",
+        "Use a larger source batch size",
+        "Immediately delete every older version",
+        "Migrate and verify affected readers"
+      ],
+      "correct": 3,
+      "explanation": "The transition needs compatibility evidence from real consumer patterns."
+    },
+    {
+      "stage": "post",
+      "question": "What checks a mixed historical layout?",
+      "options": [
+        "Read old and new partitions together",
+        "Open the latest schema in isolation",
+        "Count recently started writer tasks",
+        "Inspect only the newest event payload"
+      ],
+      "correct": 0,
+      "explanation": "Mixed reads reveal issues isolated schema checks miss."
+    },
+    {
+      "stage": "post",
+      "question": "What does a schema conversion tool not prove?",
+      "options": [
+        "That an operator started a migration",
+        "That application queries stay equivalent",
+        "That a valid type mapping can be proposed",
+        "Ability to represent a renamed column"
+      ],
+      "correct": 1,
+      "explanation": "Transformation coverage still needs application verification."
+    }
+  ]
+}

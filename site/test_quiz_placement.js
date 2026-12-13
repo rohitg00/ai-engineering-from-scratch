@@ -48,6 +48,14 @@ test('every lesson quiz reaches a placement before the footer panels', () => {
   }
 });
 
+test('the workflow and agent definitions follow the pre-lesson check', () => {
+  const lesson = LESSONS.find(({ name }) => name === '14-agent-engineering/12-anthropic-workflow-patterns');
+  const concept = lesson.ids.indexOf('the-concept');
+  assert.ok(concept >= 0);
+  assert.equal(quizPlacement(lesson.ids).pre, concept);
+  assert.match(lesson.markdown, /^## The Concept\r?\n\r?\n### Workflows vs agents\r?\n/m);
+});
+
 test('translated headings keep the English placement', () => {
   for (const lesson of LESSONS) {
     const english = quizPlacement(lesson.ids);

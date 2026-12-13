@@ -1,0 +1,79 @@
+{
+  "lesson": "135-lambda-configuration-and-vpc",
+  "title": "Configure Lambda Functions and Reach Private Resources",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A VPC-attached RAG function in a public subnet cannot reach a third-party model API on the internet. What is the usual cause?",
+      "options": [
+        "The function memory is below the minimum value",
+        "The function has no route through a NAT gateway",
+        "The function uses more than two Lambda layers",
+        "The handler string is missing its module part"
+      ],
+      "correct": 1,
+      "explanation": "VPC-attached functions get no public IP, so internet calls need a NAT gateway route."
+    },
+    {
+      "stage": "check",
+      "question": "An embedding worker in a private subnet must call Amazon Bedrock Runtime without internet access. What should you add?",
+      "options": [
+        "A larger function memory setting",
+        "A NAT gateway in the private subnet",
+        "An interface VPC endpoint for Bedrock Runtime",
+        "An environment variable for the model"
+      ],
+      "correct": 2,
+      "explanation": "An interface endpoint gives private access to Bedrock Runtime; a NAT gateway needs a public subnet and an internet route."
+    },
+    {
+      "stage": "check",
+      "question": "An embedding worker has a 60-second timeout and reads chunks from SQS with no batch window. What minimum visibility timeout does Lambda recommend?",
+      "options": [
+        "360 seconds",
+        "60 seconds",
+        "120 seconds",
+        "900 seconds"
+      ],
+      "correct": 0,
+      "explanation": "Lambda recommends at least six times the function timeout, so 6 x 60 = 360 seconds."
+    },
+    {
+      "stage": "check",
+      "question": "Where should the vector store password for an embedding worker be stored?",
+      "options": [
+        "In a plaintext Lambda environment variable",
+        "In a comment inside the handler source file",
+        "In AWS Secrets Manager, fetched at runtime",
+        "In the function's deployment package files"
+      ],
+      "correct": 2,
+      "explanation": "Secrets Manager stores the password encrypted with scoped access and rotation; environment variables are for configuration."
+    },
+    {
+      "stage": "post",
+      "question": "What happens if the chunk queue's visibility timeout is shorter than the embedding worker's processing time?",
+      "options": [
+        "The function receives smaller batches",
+        "The queue rejects new chunks",
+        "The function memory is raised",
+        "The chunk can be embedded twice"
+      ],
+      "correct": 3,
+      "explanation": "The message becomes visible again while the first invocation still works on it, so another invocation embeds it again and pays for the model call twice."
+    },
+    {
+      "stage": "post",
+      "question": "According to the Lambda quotas checked in December 2026, what is the maximum function timeout for standard functions?",
+      "options": [
+        "3,600 seconds",
+        "1,800 seconds",
+        "300 seconds",
+        "900 seconds"
+      ],
+      "correct": 1,
+      "explanation": "The quotas page lists 1,800 seconds for standard functions; 900 seconds is an older value."
+    }
+  ]
+}

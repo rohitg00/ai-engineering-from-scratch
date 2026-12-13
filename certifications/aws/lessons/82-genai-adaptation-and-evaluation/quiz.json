@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "82-genai-adaptation-and-evaluation",
+  "title": "GenAI Adaptation and Evaluation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which remedy fits facts changing every week?",
+      "options": [
+        "Retrieve current approved records",
+        "Fine-tune on last quarter's records",
+        "Remove version information",
+        "Increase sampling diversity"
+      ],
+      "correct": 0,
+      "explanation": "Retrieval can use the latest approved material without baking a time-sensitive claim into model weights."
+    },
+    {
+      "stage": "check",
+      "question": "The model saw no applicable policy. What should it do?",
+      "options": [
+        "Choose the most common policy wording",
+        "Abstain and direct the user to review",
+        "Cite the most recent unrelated document",
+        "Raise its confidence threshold internally"
+      ],
+      "correct": 1,
+      "explanation": "No relevant evidence means the output should not present a definitive policy claim."
+    },
+    {
+      "stage": "check",
+      "question": "What should share a finite context budget?",
+      "options": [
+        "Only the final generated characters",
+        "Only past training examples",
+        "Instructions, evidence, and reserved output",
+        "Only the current user message"
+      ],
+      "correct": 2,
+      "explanation": "All supplied context and generated tokens consume capacity in a shared-window design."
+    },
+    {
+      "stage": "check",
+      "question": "A sourced answer contradicts the source. Which measure detects it?",
+      "options": [
+        "Claim-to-source support",
+        "Index count by document",
+        "Volume of retrieved passages",
+        "Median prompt length"
+      ],
+      "correct": 0,
+      "explanation": "Citation support checks whether the cited passage entails the claim, not just whether a citation appears."
+    },
+    {
+      "stage": "post",
+      "question": "When is fine-tuning a plausible next test?",
+      "options": [
+        "A missing budget for reviewer time",
+        "A need to deny access to certain records",
+        "A need to read today's live handbook",
+        "Repeated style errors after tested prompts"
+      ],
+      "correct": 3,
+      "explanation": "Tuning can adapt a stable behavior, whereas fresh facts and access checks need other controls."
+    },
+    {
+      "stage": "post",
+      "question": "What makes a meaningful comparison between adaptations?",
+      "options": [
+        "Compare a high-risk pilot with a demo",
+        "Use the same blind holdout and rubric",
+        "Choose examples separately after each change",
+        "Judge only the cases that have answers"
+      ],
+      "correct": 1,
+      "explanation": "Using the same held-out cases and criteria limits selection bias and makes differences interpretable."
+    }
+  ]
+}

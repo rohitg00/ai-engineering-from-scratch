@@ -48,6 +48,10 @@ class LessonTests(unittest.TestCase):
         self.plan.update({"events":["deployed","teardown-verified"]})
         self.assertIn("release evidence is incomplete or out of order", validate(self.plan))
 
+    def test_release_checks_document_access_after_invocation(self):
+        self.plan["events"].remove("restricted-source-withheld")
+        self.assertIn("release evidence is incomplete or out of order", validate(self.plan))
+
     def test_teardown_inventory_is_incomplete(self):
         self.plan.update({"deleted":["service","alert","budget","caller-account","runtime-account"]})
         self.assertIn("teardown inventory is incomplete", validate(self.plan))

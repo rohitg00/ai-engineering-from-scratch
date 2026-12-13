@@ -1,0 +1,78 @@
+{
+  "lesson": "206-systems-manager-and-staged-rollouts",
+  "title": "Systems Manager and staged rollouts",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which Systems Manager feature executes a patch command across managed inference nodes?",
+      "options": [
+        "Resource Explorer",
+        "Route 53 Resolver",
+        "Cost Explorer",
+        "SSM Run Command"
+      ],
+      "correct": 3,
+      "explanation": "Run Command targets registered managed nodes and reports command execution status."
+    },
+    {
+      "stage": "check",
+      "question": "What distinguishes a useful canary from a command exit code?",
+      "options": [
+        "Verify workload readiness under traffic",
+        "Measure only package bytes downloaded",
+        "Verify only the SSH key name",
+        "Count how many policies are attached"
+      ],
+      "correct": 0,
+      "explanation": "Workload checks can reveal a regression after the management action itself succeeded."
+    },
+    {
+      "stage": "check",
+      "question": "What can happen after a fan-out error threshold is exceeded?",
+      "options": [
+        "Every in-flight command is undone",
+        "Already-running commands can finish",
+        "The maintenance window moves forward",
+        "All management events are deleted"
+      ],
+      "correct": 1,
+      "explanation": "Rate controls restrict additional starts; they do not necessarily terminate already-running commands."
+    },
+    {
+      "stage": "check",
+      "question": "A pod cannot pull its image. Which first check fits?",
+      "options": [
+        "Change the public DNS TTL",
+        "Increase service replica count first",
+        "Check image and registry access",
+        "Reduce retention of node logs"
+      ],
+      "correct": 2,
+      "explanation": "More replicas repeat the image pull failure unless the image location or access is fixed."
+    },
+    {
+      "stage": "post",
+      "question": "What stops duplicate event delivery from starting a second rollout?",
+      "options": [
+        "A different display label each time",
+        "A larger per-node logging buffer",
+        "A shortened canary observation period",
+        "A stable key and active-run check"
+      ],
+      "correct": 3,
+      "explanation": "An idempotency key scopes repeat events to one operation."
+    },
+    {
+      "stage": "post",
+      "question": "What does managed node registration establish?",
+      "options": [
+        "The node is a managed command target",
+        "All restore plans meet their targets",
+        "The network ACL is definitely correct",
+        "Every application is ready for traffic"
+      ],
+      "correct": 0,
+      "explanation": "Registration is a precondition for targeting, not evidence of workload health."
+    }
+  ]
+}

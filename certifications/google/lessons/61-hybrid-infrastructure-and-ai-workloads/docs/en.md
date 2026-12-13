@@ -16,6 +16,8 @@
 
 ## Reason through the design
 
+Alder needs a reliable path from intermittent scanner uploads to a regional training dataset, while Bramble needs a private serving path from its draft app to retrieval and inference. Draw ingest, serving, and control paths separately; forecast accelerator capacity for the workload that needs it rather than sizing every service as if it were inference.
+
 Draw both the request path and the management path before provisioning. A Shared VPC can centralize network ownership in a host project while application teams provision in service projects. Peering does not make a network automatically transitive, and Private Service Connect publishes or consumes a particular service without joining two whole address spaces. A private service endpoint is not an authorization decision. Assign IP ranges, routes, firewall intent, DNS zones and delegation, and the load balancer scope; then test the actual source and destination path.
 
 For hybrid connectivity, estimate bandwidth, latency, routing convergence and redundancy. HA VPN and Cloud Interconnect serve different throughput, operational, and connectivity needs. Inspect the failure domains of physical links, gateways, sessions, and peer equipment before calling the topology redundant. Cloud Router exchanges dynamic routes; its presence does not validate a failover design. Exercise loss of a path using approved test traffic and compare actual application behavior against the objective. Validate change blast radius with a second connectivity path and retain a known-good routing configuration.
@@ -27,6 +29,8 @@ Match capacity to interruption tolerance. Spot VMs suit checkpointable retryable
 In the current guide, Agent Platform Pipelines orchestrate reproducible ML steps such as preparation, training, validation, and registration. Record data versions and parameter inputs, promote only models that clear acceptance tests, and distinguish pipeline orchestration from serving. Choose the narrowest fit among prebuilt AI APIs, Gemini Enterprise features, a model from Model Garden, and custom serving. Benchmark GPUs and TPUs against the actual model and runtime; scale-out affects checkpointing and interconnect traffic as well as raw throughput. The guide names AI Hypercomputer for accelerator-backed workloads; that is not a requirement to train a foundation model for a bounded extraction task.
 
 ## Work through the fixture
+
+The fixture's backlog is unprocessed telemetry after a warehouse outage. The table reports aggregate drain times, not job counts. For a separate Spot estimate, choose a backlog size in jobs, a per-worker processing rate, and the number of reliable and Spot workers. State how much time a Spot interruption costs, including restart and lost work since the last checkpoint. Then estimate how many jobs can run on Spot while all jobs still finish by the 50-minute replication deadline. Check which jobs could still finish if no Spot capacity returns.
 
 The team has a monthly ceiling of **$5,100** and accepts at most **50** on the measured axis below. Treat both ceilings as inclusive. These are synthetic observations, not product limits, pricing quotes, or reliability guarantees.
 

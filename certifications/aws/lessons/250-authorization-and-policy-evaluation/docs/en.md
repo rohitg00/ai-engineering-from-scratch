@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A developer's role has an identity policy that allows `s3:PutObject` on a bucket, but uploads fail with AccessDenied. A teammate suggests attaching AdministratorAccess to test. That would not help: the role also has a permissions boundary that allows only `s3:GetObject`, and the boundary caps what any identity policy can grant. SCS-C03 Task 4.2 asks you to design, implement, and troubleshoot authorization strategies, and Skill 4.2.4 asks you to analyze authorization failures. The discipline is to find the deciding layer first.
+When a RAG indexing role cannot write an embedding manifest, identify the deciding policy layer before widening any permission. Check the boundary and the resource scope separately; test that the same role still cannot modify source documents.
+
+An embedding job's role has an identity policy that allows `s3:PutObject` on a bucket, but writing its embedding manifest fails with AccessDenied. A teammate suggests attaching AdministratorAccess to test. That would not help: the role also has a permissions boundary that allows only `s3:GetObject`, and the boundary caps what any identity policy can grant. SCS-C03 Task 4.2 asks you to design, implement, and troubleshoot authorization strategies, and Skill 4.2.4 asks you to analyze authorization failures. The discipline is to find the deciding layer first.
 
 ### The evaluation order in brief
 
@@ -61,7 +63,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo shows the boundary blocking `PutObject`, a cross-account read missing the resource allow, a matching ABAC tag, and an external wildcard principal. Add `s3:PutObject` to the boundary and predict the result. Then add an SCP that allows only `s3:GetObject` and rerun. Write which change you would actually approve and why.
+The demo shows the boundary blocking `PutObject`, a cross-account read missing the resource allow, a matching ABAC tag, and an external wildcard principal. Add `s3:PutObject` to the boundary and predict the result. Then add an SCP that allows only `s3:GetObject` and rerun. Write which change you would approve if ingestion owns a separate manifest prefix but must not be able to modify source documents.
 
 ## Shipped Artifact
 

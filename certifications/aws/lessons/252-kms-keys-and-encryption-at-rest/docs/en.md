@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-A team encrypts an S3 bucket with a KMS key and grants an administrator role `kms:*` in an IAM policy. The administrator still cannot decrypt. Meanwhile, a compliance officer asks for keys whose material the company generates itself and can make unavailable quickly. SCS-C03 Task 5.2 asks you to design controls for data at rest, and Task 5.3 includes managing imported key material and external key stores. Both requests turn on how AWS KMS keys work.
+Separate the KMS administrator from the assistant's ingestion role. Trace which role needs to decrypt the source corpus and which only manages key settings; test the read path using a synthetic document, not a broad KMS grant to the entire account.
+
+A team encrypts a model-artifact S3 bucket with a KMS key and grants an administrator role `kms:*` in an IAM policy. The administrator still cannot decrypt. Meanwhile, a compliance officer asks for keys whose material the company generates itself and can make unavailable quickly. SCS-C03 Task 5.2 asks you to design controls for data at rest, and Task 5.3 includes managing imported key material and external key stores. Both requests turn on how AWS KMS keys work.
 
 ### The key policy is the gate
 
@@ -65,7 +67,7 @@ From this lesson directory, run the demo:
 python3 code/main.py
 ```
 
-The demo chooses a customer managed key for a cross-account share, imported material for the compliance officer, shows the administrator blocked by the key policy, and rejects a five-day deletion window. The lab keys `iam_allowed` by operation, so an IAM grant for `Decrypt` does not grant other key operations. Set `delegate_to_iam` to true and predict the administrator's result. Then call `can_decrypt_after` for expired imported material and explain how you would restore access.
+The demo chooses a customer managed key for a cross-account share, imported material for the compliance officer, shows the administrator blocked by the key policy, and rejects a five-day deletion window. The lab keys `iam_allowed` by operation, so an IAM grant for `Decrypt` does not grant other key operations. Set `delegate_to_iam` to true and predict the administrator's result. Explain why sharing a model artifact also needs the reader's data permission in addition to permission to use the key. Then call `can_decrypt_after` for expired imported material and explain how you would restore access.
 
 ## Shipped Artifact
 

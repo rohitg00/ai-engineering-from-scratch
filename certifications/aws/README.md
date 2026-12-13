@@ -1,11 +1,11 @@
 # AWS Certification Curriculum
 
-Build AWS foundations before studying an exam blueprint. These ten shared core
+Build AWS foundations or choose a published exam route. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
-an SDK, or paid usage. The [AI Practitioner (AIF-C01)](#ai-practitioner),
-[Generative AI Developer - Professional (AIP-C01)](#published-routes), and
-[Security Specialty (SCS-C03)](#published-routes) routes
-each include a diagnostic and full mock exams. Use the
+an SDK, or paid usage. The [AI Practitioner route](#ai-practitioner),
+[Solutions Architect Associate route](#solutions-architect-associate), and
+other [published routes](#published-routes) each include a diagnostic
+and at least one full mock. Use the
 [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html)
 for current scope.
 
@@ -66,6 +66,13 @@ are in [prerequisites.json](prerequisites.json).
 |---|---|---|---|---|
 | AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
 | SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
+| AIB-C01 | AWS Certified AI Business Strategist | Diagnostic (13) + Beta Mock (85, 170 min) | [AIB-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 lessons |
+| SAA-C03 | [Solutions Architect - Associate](https://aiengineeringfromscratch.com/certification?id=aws-saa-c03) | Diagnostic (17) + Full Mock (65, 130 min) | [SAA-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 lessons |
+| DVA-C03 | [Developer - Associate](https://aiengineeringfromscratch.com/certification?id=aws-dva-c03) | Diagnostic (12) + Full Mock (65, 130 min) | [DVA-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html) | 26 lessons |
+| SAP-C03 | [Solutions Architect - Professional](https://aiengineeringfromscratch.com/certification?id=aws-sap-c03) | Diagnostic (15) + Full Mock (75, 180 min) | [SAP-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html) | 28 lessons |
+| DEA-C01 | [Data Engineer - Associate](https://aiengineeringfromscratch.com/certification?id=aws-dea-c01) | [Diagnostic](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-diagnostic) + [Full Mock (65, 130 min)](https://aiengineeringfromscratch.com/assessment?id=aws-dea-c01-mock-01) | [DEA-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html) | 16 lessons |
+| SOA-C03 | [CloudOps Engineer - Associate](https://aiengineeringfromscratch.com/certification?id=aws-soa-c03) | Diagnostic (15) + Full Mock (65, 130 min) | [SOA-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 lessons |
+| DOP-C02 | [DevOps Engineer - Professional](https://aiengineeringfromscratch.com/certification?id=aws-dop-c02) | [Diagnostic (20)](assessments/dop-c02/diagnostic.json) + [Full Mock (75, 180 min)](assessments/dop-c02/mock-01.json) | [DOP-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html) | 21 lessons |
 
 The AIP-C01 route is the shared core (00-09) followed by lessons 10-39. All labs
 run offline against local fixtures. Optional live AWS exercises need your own
@@ -119,3 +126,71 @@ questions, a whole-question approximation of the official weights. All mock
 items count toward your raw practice score; the official exam includes 15
 unscored items. The official exam also uses ordering and matching items, which
 this mock does not reproduce.
+
+The AIB-C01 route ([tracks/aib-c01.json](tracks/aib-c01.json), [interactive route](https://aiengineeringfromscratch.com/certification?id=aws-aib-c01)) starts with [lesson 80](lessons/80-aib-exam-and-decision-brief/docs/en.md) and includes a 13-question diagnostic, an original 85-question beta mock, and a strategy memo capstone. No AWS core lessons or service setup are required for this business-focused route. See the [AIB-C01 source ledger](research/aib-c01-source-verification.md) for the distinction between beta and general exam facts.
+
+### Solutions Architect Associate
+
+The [SAA-C03 route](tracks/saa-c03.json) contains seven shared foundations and
+22 architecture lessons (100–121) on model serving, RAG ingestion and retrieval,
+and accelerator cost decisions. Take the [diagnostic](assessments/saa-c03/diagnostic.json),
+consult the [service glossary](saa-c03-glossary.md), deploy and remove the local
+[MCP retrieval service](lessons/121-mcp-service-capstone/docs/en.md), and take the
+[full mock](assessments/saa-c03/mock-01.json). The mock uses 20 secure, 16 resilient,
+16 high-performing, and 13 cost-optimized questions to approximate the official
+weights. All mock items count toward the raw practice score; the official exam
+includes 15 unscored items.
+
+### Solutions Architect Professional
+
+The [SAP-C03 route](tracks/sap-c03.json) adds 18 AI workload case studies
+(150–167) to the shared core. Take the [diagnostic](assessments/sap-c03/diagnostic.json),
+build the [RAG and agent architecture packet](lessons/167-solution-architecture-packet/docs/en.md),
+and take the [full mock](assessments/sap-c03/mock-01.json). Use the
+[service glossary](research/sap-c03-service-glossary.md) alongside the route.
+
+### Data Engineer Associate
+
+The [DEA-C01 route](tracks/dea-c01.json) teaches exam objectives through AI
+data pipelines: capture corpus changes, prepare model features and evaluation
+logs, reconcile accelerator-serving costs, and publish a governed RAG corpus.
+Start with [lesson 175](lessons/175-dea-exam-blueprint/docs/en.md) and finish with
+the [offline RAG capstone](lessons/199-rag-data-pipeline-capstone/docs/en.md).
+
+### CloudOps Engineer Associate
+
+For SOA-C03, [start CloudOps here](lessons/200-cloudops-operator-workflow/docs/en.md)
+and use the [blueprint](tracks/soa-c03.json) and [service glossary](tracks/soa-c03-service-glossary.md).
+
+### DevOps Engineer Professional
+
+The [DOP-C02 route](tracks/dop-c02.json) includes seven shared foundations
+and 14 lessons (220–233) that follow a RAG workload through release and operations.
+Start with the [service glossary](lessons/220-dop-orientation-and-glossary/docs/en.md#dop-c02-service-name-glossary)
+and finish by rehearsing an inference rollout and recovery.
+
+### Developer Associate (DVA-C03)
+
+The route starts with shared core lessons 00-03, 06, and 08, then follows the
+exam-specific lessons below in order. Each lab simulates AWS behavior locally.
+
+- [130 — Map the DVA-C03 Developer Blueprint](lessons/130-dva-c03-exam-map/)
+- [131 — Decouple Components with Queues, Topics, and Events](lessons/131-decoupling-and-event-patterns/)
+- [132 — Retry SDK Calls Safely with Backoff and Idempotency](lessons/132-sdk-retries-and-idempotency/)
+- [133 — Validate, Transform, and Stage APIs with API Gateway](lessons/133-api-gateway-validation-and-stages/)
+- [134 — Process Ordered Streams with Kinesis Data Streams](lessons/134-streaming-data-with-kinesis/)
+- [135 — Configure Lambda Functions and Reach Private Resources](lessons/135-lambda-configuration-and-vpc/)
+- [136 — Handle Lambda Invocation Failures by Event Source](lessons/136-lambda-event-sources-and-failures/)
+- [137 — Choose Data Stores and Query DynamoDB by Its Keys](lessons/137-dynamodb-keys-and-access-patterns/)
+- [138 — Cache Reads and Expire Data on Purpose](lessons/138-caching-and-data-lifecycle/)
+- [139 — Authenticate Users and Authorize Calls to AWS](lessons/139-application-auth-and-federation/)
+- [140 — Encrypt Data and Keep Secrets and PII Out of Reach](lessons/140-encryption-and-sensitive-data/)
+- [141 — Secure Applications That Call Managed AI Services](lessons/141-securing-ai-service-integrations/)
+- [142 — Package Functions and Keep Configuration per Environment](lessons/142-packaging-and-environment-config/)
+- [143 — Test with Events, Mocks, and AI-Assisted Tools](lessons/143-tests-events-and-ai-assisted-development/)
+- [144 — Build Container Images and Deploy Them to ECS and EKS](lessons/144-container-images-and-orchestration/)
+- [145 — Release Through Infrastructure as Code and CodePipeline](lessons/145-iac-and-pipelines/)
+- [146 — Shift Traffic Safely and Roll Back Automatically](lessons/146-deployment-strategies-and-rollback/)
+- [147 — Find Root Causes in Logs, Traces, and Deployment Output](lessons/147-root-cause-analysis/)
+- [148 — Instrument Logs, Metrics, Traces, and Health Checks](lessons/148-observability-and-alerts/)
+- [149 — Tune Concurrency and Performance, Then Prove Readiness](lessons/149-performance-and-readiness-capstone/)

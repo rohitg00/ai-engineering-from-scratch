@@ -1,0 +1,78 @@
+{
+  "lesson": "200-cloudops-operator-workflow",
+  "title": "CloudOps operator workflow",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A model release delays retrieval of new documents. What should anchor the incident timeline?",
+      "options": [
+        "Last service quota review",
+        "First user impact",
+        "Newest available AMI",
+        "Most recent budget reset"
+      ],
+      "correct": 1,
+      "explanation": "Impact establishes the interval and scope for comparing telemetry and changes."
+    },
+    {
+      "stage": "check",
+      "question": "Which edition should a CloudOps candidate use?",
+      "options": [
+        "SOA-C02",
+        "SAA-C03",
+        "SOA-C03",
+        "DOP-C02"
+      ],
+      "correct": 2,
+      "explanation": "The renamed CloudOps credential uses SOA-C03, not the earlier SysOps guide."
+    },
+    {
+      "stage": "check",
+      "question": "What documents a supported API change?",
+      "options": [
+        "CloudWatch metric statistics",
+        "An EC2 instance status check",
+        "A CloudFront access log",
+        "CloudTrail event history"
+      ],
+      "correct": 3,
+      "explanation": "An event can locate the time, principal and resource associated with a supported API action."
+    },
+    {
+      "stage": "check",
+      "question": "An alarm follows a deploy. What is the next step?",
+      "options": [
+        "Compare healthy and failing paths",
+        "Disable the alarming metric stream",
+        "Roll back every deploy this week",
+        "Raise all alarm thresholds"
+      ],
+      "correct": 0,
+      "explanation": "Comparison tests whether deployment and degradation share the same scope."
+    },
+    {
+      "stage": "post",
+      "question": "Which exam result is a scaled value?",
+      "options": [
+        "65 questions presented",
+        "720 scaled pass mark",
+        "130 minutes of exam time",
+        "150 USD base exam fee"
+      ],
+      "correct": 1,
+      "explanation": "The scaled passing score is not a raw percentage or count of correct answers."
+    },
+    {
+      "stage": "post",
+      "question": "What closes an incident after rollback?",
+      "options": [
+        "Record the responder as the cause",
+        "Store only the rollback command",
+        "Show recovery against the baseline",
+        "Delete the original alarms"
+      ],
+      "correct": 2,
+      "explanation": "The action is not enough; evidence must show that impact returned to an acceptable level."
+    }
+  ]
+}

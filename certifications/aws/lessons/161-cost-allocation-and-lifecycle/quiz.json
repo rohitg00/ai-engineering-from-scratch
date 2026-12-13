@@ -1,0 +1,78 @@
+{
+  "lesson": "161-cost-allocation-and-lifecycle",
+  "title": "Cost Allocation and Lifecycle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How should inference calls with unknown ownership appear in the chargeback model?",
+      "options": [
+        "As a visible unattributed category",
+        "As a hidden part of reported savings",
+        "As a full charge to each workspace",
+        "As usage outside the bill totals"
+      ],
+      "correct": 0,
+      "explanation": "As a visible unattributed category fits the stated boundary. Allocation must reconcile to the shared bill without hiding unknown ownership."
+    },
+    {
+      "stage": "check",
+      "question": "Three teams share an inference bill. Total token use is measured by team, but unknown calls also occur. How should shared usage be allocated?",
+      "options": [
+        "Allocate all usage to the team with newest tags",
+        "Allocate measured usage and retain an unknown bucket",
+        "Allocate the full shared bill to every team",
+        "Drop unknown traffic from both sides of the report"
+      ],
+      "correct": 1,
+      "explanation": "Measured usage provides a reproducible allocation driver, while an unknown bucket keeps the result reconcilable to the bill and exposes missing measurements."
+    },
+    {
+      "stage": "check",
+      "question": "Finance needs to group accelerator, embedding and inference costs by business division without losing detailed billing line items. Which AWS mechanism fits?",
+      "options": [
+        "Disable usage reports for untagged resources",
+        "Create more CloudWatch metrics per account",
+        "Map billing line items with Cost Categories",
+        "Run GuardDuty with organization delegation"
+      ],
+      "correct": 2,
+      "explanation": "Cost Categories define business cost groupings in supported billing views. They do not replace detailed billing export or provide missing historical measurements."
+    },
+    {
+      "stage": "check",
+      "question": "After an embedding pipeline stabilizes, repetitive debug logs dominate retention spend. Which policy preserves useful monitoring signals while reducing cost?",
+      "options": [
+        "Keep the debug volume and log payloads for longer",
+        "Disable user outcome metrics and retain debug logs",
+        "Publish every debug field as a new metric dimension",
+        "Keep SLO metrics and shorten debug retention"
+      ],
+      "correct": 3,
+      "explanation": "Preserving outcome metrics sustains visibility while selective retention addresses log volume. High cardinality and more retained bytes can increase costs."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Alder Robotics inference cost reconciliation gate (total units / attributed units / ceiling percent)?",
+      "options": [
+        "100 / 95 / 5",
+        "100 / 101 / 5",
+        "100 / 89 / 5",
+        "-1 / 89 / 5"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. A suspected overcount is an error, not a negative unallocated amount."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the inference cost reconciliation fixture blocks the change?",
+      "options": [
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence",
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. Keep unknown inference spend visible and reconcile to the independent bill."
+    }
+  ]
+}

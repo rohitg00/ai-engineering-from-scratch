@@ -17,6 +17,13 @@ and a rollback strategy that accounts for new writes. The approval board
 must see evidence before authorizing a new system of record. Keep source
 telemetry, transaction records, and their backups in approved locations.
 
+Alder also pilots an excursion-risk model trained on scanner telemetry. The model
+routes high-risk shipments to a dispatcher for review; it cannot update shipment
+status. Keep labeled telemetry and model artifacts in approved locations, measure
+missed excursions on held-out shipments, and switch to existing temperature
+threshold alerts when inference is unavailable. Customer tracking must not wait
+on the model.
+
 - **Business outcome:** More shipments traceable without calling dispatch.
 - **Service constraints:** p95 tracking latency under 200 ms and 99.9% successful
   eligible tracking requests over 30 days. Regional disruption allows 60

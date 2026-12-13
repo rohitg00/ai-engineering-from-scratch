@@ -28,7 +28,7 @@ class LessonTests(unittest.TestCase):
         self.assertIn("keys must be short-lived", validate(self.plan))
 
     def test_public_or_basic_role_grant(self):
-        self.plan.update({"bindings":[{"principal":"allUsers","role":"roles/run.invoker","resource":"service/catalog-mcp"}]})
+        self.plan.update({"bindings":[{"principal":"allUsers","role":"roles/run.invoker","resource":"service/policy-retrieval"}]})
         self.assertIn("public or basic role grant", validate(self.plan))
 
     def test_inherited_basic_role(self):
@@ -37,6 +37,11 @@ class LessonTests(unittest.TestCase):
 
     def test_required_least_privilege_grants_are_missing_or_extra(self):
         self.plan.update({"bindings":[]})
+        self.assertIn("required least-privilege grants are missing or extra", validate(self.plan))
+
+    def test_correct_role_on_unrelated_service_does_not_satisfy_plan(self):
+        invocation = next(binding for binding in self.plan["bindings"] if binding["role"] == "roles/run.invoker")
+        invocation["resource"] = "service/other"
         self.assertIn("required least-privilege grants are missing or extra", validate(self.plan))
 
 

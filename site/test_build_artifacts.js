@@ -35,6 +35,22 @@ const {
 const { layout, renderCard, renderPixels } = require('../lib/og-render');
 const { PAGES, lessonCard, pageCard, trackCard } = require('../lib/og-cards');
 
+test('CloudOps practice records and capstone render as clickable links', () => {
+  const { parseMd } = require('./lesson-markdown');
+  const root = path.join(__dirname, '..');
+  const track = require('../certifications/aws/tracks/soa-c03.json');
+  const capstone = track.lessons.find(lesson => lesson.role === 'capstone').path;
+  const capstoneLink = 'https://aiengineeringfromscratch.com/lesson?path=' + capstone;
+  for (const lesson of track.lessons) {
+    const artifact = lesson.path + '/outputs/decision-record.md';
+    const artifactLink = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + artifact;
+    const html = parseMd(fs.readFileSync(path.join(root, lesson.path, 'docs/en.md'), 'utf8'));
+    assert.ok(fs.existsSync(path.join(root, artifact)), artifact);
+    assert.ok(html.includes('<a href="' + artifactLink + '"'), lesson.path);
+    if (lesson.path !== capstone) assert.ok(html.includes('<a href="' + capstoneLink + '"'), lesson.path);
+  }
+});
+
 function loadContentSource(options = {}) {
   const context = {
     URL,
@@ -251,15 +267,21 @@ test('PCA figures select the cheapest eligible option and react to independent l
   for (const lesson of pca.lessons) {
     const slug = path.basename(lesson.path);
     const fixture = require(path.join(__dirname, '..', lesson.path, 'outputs/decision.json'));
-    const [cheap, middle, expensive] = fixture.options;
+    const byCost = fixture.options.slice().sort((a, b) => a.monthly_usd - b.monthly_usd);
+    const cheap = byCost[0];
+    const expensive = byCost[byCost.length - 1];
+    const eligible = byCost.find(option =>
+      option.observation <= fixture.limit && option.monthly_usd <= fixture.monthly_budget_usd);
     const host = dom.el('div');
     figures['google-' + slug](host);
     const selected = () => dom.findAll(host, node => node.className === 'cf-status')[0].innerHTML.split('<small>')[0];
     const svg = dom.findAll(host, node => node.tagName === 'SVG')[0];
     const children = svg.childNodes.length;
-    assert.equal(selected(), middle.name, slug);
-    controls.budget(cheap.monthly_usd);
+    assert.equal(selected(), eligible ? eligible.name : 'No eligible design', slug);
+    controls.budget(cheap.monthly_usd - 100);
     assert.equal(selected(), 'No eligible design', slug);
+    controls.budget(cheap.monthly_usd);
+    assert.equal(selected(), cheap.observation <= fixture.limit ? cheap.name : 'No eligible design', slug);
     controls.limit(cheap.observation);
     assert.equal(selected(), cheap.name, slug);
     controls.budget(expensive.monthly_usd);
@@ -579,6 +601,57 @@ test('shared site asset families use the expected cache keys on every page', () 
   );
 });
 
+test('AWS shared-core lessons keep their own order without an explicit track', () => {
+  const certs = parseCertifications();
+  const aws = certs.programs.find(program => program.id === 'aws-certifications');
+  const devops = certs.tracks.find(track => track.id === 'aws-dop-c02');
+  const lessonPath = 'certifications/aws/lessons/05-teardown-and-evidence';
+  const lessonHtml = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const initialize = lessonHtml.match(/^      function initializeLessonData\(\) \{[\s\S]*?^      \}/m);
+  assert.ok(initialize);
+
+  function neighbors(requestedTrackId) {
+    const context = {
+      lessonPath,
+      requestedTrackId,
+      originatingTrackId: '',
+      flatLessons: [],
+      document: { documentElement: {}, getElementById: () => null },
+      certificationData: () => certs,
+      findCertificationTrack: id => certs.tracks.find(track => track.id === id),
+      certificationTrackContains: (track, lesson) => track.lessons.some(ref => ref.path === lesson),
+      certificationRefPath: ref => typeof ref === 'string' ? ref : ref.path,
+      syncCertificationQuizProgressVersion: () => {},
+    };
+    vm.runInNewContext(initialize[0] + '\ninitializeLessonData();', context);
+    return context.flatLessons.slice(context.currentLessonIndex - 1, context.currentLessonIndex + 2).map(lesson => lesson.path);
+  }
+
+  const coreIndex = aws.sharedLessons.indexOf(lessonPath);
+  assert.deepEqual(neighbors(''), aws.sharedLessons.slice(coreIndex - 1, coreIndex + 2));
+  const devopsIndex = devops.lessons.findIndex(ref => ref.path === lessonPath);
+  assert.deepEqual(neighbors(devops.id), devops.lessons.slice(devopsIndex - 1, devopsIndex + 2).map(ref => ref.path));
+});
+
+test('AWS DevOps answer positions do not repeat a fixed cycle', () => {
+  const root = path.resolve(__dirname, '..');
+  const track = parseCertifications().tracks.find(entry => entry.id === 'aws-dop-c02');
+  const banks = [
+    ...track.assessments.map(entry => entry.path),
+    ...track.lessons.filter(entry => /\/2[23]\d-/.test(entry.path)).map(entry => entry.path + '/quiz.json'),
+  ];
+  assert.equal(banks.length, 16);
+  for (const bank of banks) {
+    const { questions } = JSON.parse(fs.readFileSync(path.join(root, bank), 'utf8'));
+    for (const size of [1, 2]) {
+      const keys = questions.map(question => [question.correct].flat()).filter(key => key.length === size).map(String);
+      if (!keys.length) continue;
+      const period = size === 1 ? 4 : 6;
+      assert.ok(keys.slice(period).some((key, i) => key !== keys[i]), `${bank} repeats its first ${period} answer positions`);
+    }
+  }
+});
+
 test('build-time SEO manifests cover every readable lesson and expose canonical no-JavaScript discovery links', () => {
   const root = path.resolve(__dirname, '..');
   const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
@@ -628,7 +701,41 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
   assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
-  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 52);
+  const saa = certifications.tracks.find(track => track.id === 'aws-saa-c03');
+  assert.equal(saa.programId, 'aws-certifications');
+  assert.deepEqual(saa.domains.map(domain => domain.weight), [30, 26, 24, 20]);
+  assert.equal(saa.lessons.length, 29);
+  assert.match(saa.lessons.at(-1).path, /121-mcp-service-capstone$/);
+  const saaMock = certifications.assessmentsById['aws-saa-c03-mock-01'];
+  assert.equal(saaMock.timeLimitMinutes, 130);
+  for (const question of saaMock.questions.filter(question => question.type === 'multiple')) {
+    assert.ok(question.options.length >= 5, question.id);
+  }
+  assert.deepEqual(
+    saa.domains.map(domain => saaMock.questions.filter(question => question.domain === domain.id).length),
+    [20, 16, 16, 13]
+  );
+  const saaBanks = [
+    saaMock.questions,
+    certifications.assessmentsById['aws-saa-c03-diagnostic'].questions,
+    ...saa.lessons.filter(lesson => /\/1\d\d-/.test(lesson.path))
+      .map(lesson => certifications.lessonsByPath[lesson.path].quiz.questions),
+  ];
+  for (const questions of saaBanks) {
+    const singles = questions.map(question => [question.correct].flat())
+      .filter(indices => indices.length === 1).map(indices => indices[0]);
+    const counts = [0, 1, 2, 3].map(index => singles.filter(answer => answer === index).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1);
+    assert.ok(singles.slice(4).some((answer, index) => answer !== singles[index]), 'answer positions repeat every four questions');
+  }
+  const devops = certifications.tracks.find(track => track.id === 'aws-dop-c02');
+  assert.ok(devops);
+  assert.equal(devops.programId, 'aws-certifications');
+  assert.deepEqual(devops.domains.map(domain => domain.weight), [22, 17, 15, 15, 14, 17]);
+  assert.equal(devops.exam.guideVersion, '1.6');
+  assert.equal(devops.lessons.filter(lesson => lesson.required).length, 21);
+  assert.match(devops.lessons.at(-1).path, /233-devops-release-capstone$/);
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 59);
   const pca = certifications.tracks.find(track => track.id === 'google-pca');
   assert.equal(pca.exam.questionCount, '50–60');
   assert.deepEqual(pca.lessons.map(ref => ref.path.split('/').at(-1).slice(0, 2)), ['60', '61', '62', '63', '64', '65', '66']);
@@ -639,17 +746,40 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   for (const caseName of ['Alder Cold Chain', 'Bramble Transit']) {
     assert.equal(pcaMock.questions.filter(question => question.prompt.startsWith(caseName + ':')).length, 7);
   }
+  const cloudOps = certifications.tracks.find(track => track.id === 'aws-soa-c03');
+  assert.ok(cloudOps);
+  assert.deepEqual(cloudOps.domains.map(domain => domain.weight), [22, 22, 22, 16, 18]);
+  assert.equal(cloudOps.lessons.filter(lesson => lesson.required).length, 12);
+  assert.match(cloudOps.lessons.at(-1).path, /219-cloudops-incident-capstone$/);
+  assert.equal(certifications.assessmentsById['aws-soa-c03-mock-01'].questions.length, 65);
   const pmle = certifications.tracks.find(track => track.id === 'google-pmle');
   assert.ok(pmle);
   assert.deepEqual(pmle.domains.map(domain => domain.weight), [13, 16, 21, 20, 18, 13]);
   assert.equal(pmle.lessons.filter(lesson => lesson.required).length, 8);
   assert.match(pmle.lessons.at(-1).path, /87-ml-release-capstone$/);
+  const googleDevOps = certifications.tracks.find(track => track.id === 'google-devops');
+  assert.ok(googleDevOps);
+  assert.deepEqual(googleDevOps.domains.map(domain => domain.weight), [18, 30, 18, 22, 12]);
+  assert.equal(googleDevOps.lessons.filter(lesson => lesson.required).length, 7);
+  assert.match(googleDevOps.lessons.at(-1).path, /119-devops-release-capstone$/);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
     assert.ok(lesson.path.startsWith(`${programsById.get(lesson.programId).directory}/lessons/`));
   }
   assert.ok(certifications.tracks.some(track => track.id === 'mcpa-f'));
+  const sap = certifications.tracks.find(track => track.id === 'aws-sap-c03');
+  assert.ok(sap);
+  assert.deepEqual(sap.domains.map(domain => domain.weight), [25, 25, 15, 15, 20]);
+  assert.deepEqual(sap.assessments.map(assessment => assessment.questionCount), [15, 75]);
+  for (const assessment of sap.assessments) {
+    const positions = certifications.assessmentsById[assessment.id].questions
+      .filter(question => question.type === 'single')
+      .map(question => question.correct[0]);
+    assert.ok(positions.some((position, index) => index >= 4 && position !== positions[index - 4]),
+      `${assessment.id} repeats a four-position answer cycle`);
+  }
+  assert.match(sap.lessons.at(-1).path, /167-solution-architecture-packet$/);
   assert.ok(expectedCertificationPaths.some(lessonPath => lessonPath.startsWith('certifications/mcpa/lessons/')));
   assert.equal(Object.keys(certificationManifest.tracks).length, certifications.tracks.length);
 
@@ -769,6 +899,30 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   for (const program of certifications.programs) {
     assert.ok(certificationDiscovery.includes(program.learnerGuidePath), `${program.id} discovery lacks its learner guide`);
   }
+  const awsDiscovery = certificationDiscovery.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
+  const awsFoundations = programsById.get('aws-certifications').sharedLessons;
+  const bareFoundations = awsDiscovery.split('<h3>Shared foundations</h3>')[1].split('</ol>')[0];
+  for (const lessonPath of awsFoundations) {
+    assert.ok(bareFoundations.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '"'), lessonPath);
+  }
+  const lastSaaFoundation = lessonManifest.lessons[awsFoundations[5]];
+  assert.equal(lastSaaFoundation.next.path, awsFoundations[6]);
+  assert.equal(lastSaaFoundation.navigationByTrack['aws-saa-c03'].next.path, awsFoundations[9]);
+  const saaRoute = certifications.tracks.find(track => track.id === 'aws-saa-c03').lessons;
+  for (const { path: lessonPath } of saaRoute) {
+    assert.ok(awsDiscovery.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '&amp;track=aws-saa-c03"'), lessonPath);
+  }
+  const firstSaaLesson = lessonManifest.lessons[saaRoute[7].path];
+  const priorSaaLesson = firstSaaLesson.navigationByTrack['aws-saa-c03'].previous;
+  assert.equal(priorSaaLesson.path, awsFoundations[9]);
+  assert.equal(lessonManifest.lessons[priorSaaLesson.path].navigationByTrack['aws-saa-c03'].next.path, firstSaaLesson.path);
+  const aipTrack = certifications.tracks.find(track => track.id === 'aws-aip');
+  assert.equal(aipTrack.lessons.length, 40);
+  assert.equal(lastSaaFoundation.navigationByTrack[aipTrack.id].next.path, awsFoundations[6]);
+  assert.match(awsDiscovery, /href="certification\?id=aws-aip"/);
+  for (const { path: lessonPath } of aipTrack.lessons) {
+    assert.ok(awsDiscovery.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '&amp;track=aws-aip"'), lessonPath);
+  }
   const googleDiscovery = certificationDiscovery.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
   assert.match(googleDiscovery, /Generative AI Leader/);
   assert.match(googleDiscovery, /skills\/google-certification\/SKILL\.md/);
@@ -776,6 +930,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(googleDiscovery, /href="certification\?id=google-ace"/);
   assert.match(googleDiscovery, /href="certification\?id=google-pca"/);
   assert.match(googleDiscovery, /href="certification\?id=google-pmle"/);
+  assert.match(googleDiscovery, /href="certification\?id=google-devops"/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 
@@ -2252,10 +2407,33 @@ test('figure manifest deterministically routes only providers needed by lesson f
     assert.equal(matches.length, 1, prefix);
     assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
   }
+  const cloudOps = parseCertifications().tracks.find(track => track.id === 'aws-soa-c03');
+  for (const { path: lessonPath } of cloudOps.lessons) {
+    const id = 'aws-' + path.basename(lessonPath);
+    assert.ok(usedIds.includes(id), id);
+    assert.deepEqual(first.providersByFigure[id], ['figures-aws.js']);
+  }
+  const sapIds = usedIds.filter(id => /^aws-1(?:5\d|6[0-7])-/.test(id));
+  assert.equal(sapIds.length, 18);
+  for (const id of sapIds) {
+    assert.deepEqual(first.providersByFigure[id], ['figures-aws.js']);
+  }
   const practitionerIds = awsIds.filter(id => /^aws-(4[0-9]|5[0-4])-/.test(id));
   assert.equal(practitionerIds.length, 15);
   for (const id of practitionerIds) {
     assert.deepEqual(first.providersByFigure[id], ['figures-aws-ai-practitioner.js']);
+  }
+
+  for (let number = 100; number <= 121; number++) {
+    const prefix = `aws-${number}-`;
+    const matches = usedIds.filter(id => id.startsWith(prefix));
+    assert.equal(matches.length, 1, prefix);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
+  for (let number = 130; number < 150; number++) {
+    const matches = usedIds.filter(id => id.startsWith(`aws-${number}-`));
+    assert.equal(matches.length, 1, `aws-${number}-`);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
   }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));
@@ -2263,6 +2441,12 @@ test('figure manifest deterministically routes only providers needed by lesson f
   }
 
   const manifestSource = serializeFigureProviderManifest(first);
+  for (let number = 220; number <= 233; number++) {
+    const prefix = `aws-${number}-`;
+    const matches = usedIds.filter(id => id.startsWith(prefix));
+    assert.equal(matches.length, 1, prefix);
+    assert.deepEqual(first.providersByFigure[matches[0]], ['figures-aws.js']);
+  }
   const manifestVersion = crypto.createHash('sha256').update(manifestSource).digest('hex').slice(0, 12);
   const runtimeSource = fs.readFileSync(path.join(__dirname, 'lesson-figures.js'), 'utf8');
   const runtimeVersion = crypto.createHash('sha256').update(runtimeSource).digest('hex').slice(0, 12);

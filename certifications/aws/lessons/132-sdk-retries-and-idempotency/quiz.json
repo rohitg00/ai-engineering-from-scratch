@@ -1,0 +1,79 @@
+{
+  "lesson": "132-sdk-retries-and-idempotency",
+  "title": "Retry SDK Calls Safely with Backoff and Idempotency",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A Bedrock InvokeModel call returns AccessDeniedException because the role lacks model access. What should the code do?",
+      "options": [
+        "Resend the same request at once with a new client",
+        "Retry with exponential backoff and full jitter",
+        "Surface the error so the permission is fixed",
+        "Switch the SDK to the adaptive retry mode"
+      ],
+      "correct": 2,
+      "explanation": "An access error repeats on every attempt; the fix is a policy change, so retrying only delays it."
+    },
+    {
+      "stage": "check",
+      "question": "Hundreds of chat functions are throttled by the same model quota at once. Why add jitter to their backoff?",
+      "options": [
+        "It removes the need to cap the maximum retry delay",
+        "It lets the service skip throttling for new clients",
+        "It makes each retry send a shorter prompt to the model",
+        "Clients that failed together retry at different times"
+      ],
+      "correct": 3,
+      "explanation": "Full jitter spreads retries across the window, so callers that failed together do not collide again on the same quota."
+    },
+    {
+      "stage": "check",
+      "question": "With base 100 ms, cap 800 ms, and full jitter fraction 1.0, what is the ceiling for the fifth attempt (attempt index 4)?",
+      "options": [
+        "1,600 ms",
+        "100 ms",
+        "800 ms",
+        "400 ms"
+      ],
+      "correct": 2,
+      "explanation": "The ceiling doubles to 1,600 ms but the cap limits it to 800 ms."
+    },
+    {
+      "stage": "check",
+      "question": "A model call timed out after the answer may already have been stored, and the request has no idempotency key. Why is a blind retry risky?",
+      "options": [
+        "The first answer may be stored already",
+        "The idempotency key expires on a timeout",
+        "Model throttling always clears on retry",
+        "The SDK forbids retrying a timed-out request"
+      ],
+      "correct": 0,
+      "explanation": "The outcome of the first attempt is unknown, so a retry can store a second answer and bill a second set of tokens; a request ID key makes the repeat harmless."
+    },
+    {
+      "stage": "post",
+      "question": "A prompt exceeds the model's context window and the call returns ValidationException. What is the right handling?",
+      "options": [
+        "Retry once with the adaptive retry mode on",
+        "Do not retry; shorten or chunk the input",
+        "Retry three times with exponential backoff",
+        "Switch the retry mode to legacy and resend"
+      ],
+      "correct": 1,
+      "explanation": "The same oversized input fails every time, so the code must change the request, such as trimming retrieved context, before calling again."
+    },
+    {
+      "stage": "post",
+      "question": "Why does json.dumps fail on token counts read from DynamoDB with the Python SDK resource layer?",
+      "options": [
+        "Numbers arrive as Decimal objects",
+        "Booleans arrive as integers 0 and 1",
+        "Strings arrive as raw bytes",
+        "Maps arrive as frozen tuples"
+      ],
+      "correct": 0,
+      "explanation": "The resource layer returns DynamoDB numbers as Decimal, which json.dumps does not serialize without a custom encoder."
+    }
+  ]
+}

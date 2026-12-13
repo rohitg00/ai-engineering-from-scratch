@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "81-ai-literacy-and-solution-fit",
+  "title": "AI Literacy and Solution Fit",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which approach fits a documented quantity cap with no exceptions?",
+      "options": [
+        "A classifier trained on old invoices",
+        "A generative model with low temperature",
+        "A deterministic validation rule",
+        "An autonomous purchasing assistant"
+      ],
+      "correct": 2,
+      "explanation": "An exact cap is a known rule. A learned approximation adds uncertainty without solving another requirement."
+    },
+    {
+      "stage": "check",
+      "question": "What is inference in a demand forecast?",
+      "options": [
+        "Applying the model to current inputs",
+        "Surveying demand after amounts are known",
+        "Labeling damaged items in the training set",
+        "Fitting the model on past deliveries"
+      ],
+      "correct": 0,
+      "explanation": "Inference uses the trained model on new cases. Training fits that model using relevant examples."
+    },
+    {
+      "stage": "check",
+      "question": "Which case most requires explicit tool permission boundaries?",
+      "options": [
+        "Selecting and calling order tools at runtime",
+        "Summarizing emails with no connected actions",
+        "Predicting next month's totals from monthly history",
+        "Checking a purchase against a known threshold"
+      ],
+      "correct": 0,
+      "explanation": "Runtime tool selection can change external state. Bound autonomy and validate sensitive actions independently."
+    },
+    {
+      "stage": "check",
+      "question": "Why retain late deliveries in representative data?",
+      "options": [
+        "They replace the need to agree on product units",
+        "They expose exceptions missing from successful orders",
+        "They ensure each supplier has identical shipment volume",
+        "They prove the forecast will generalize after rollout"
+      ],
+      "correct": 1,
+      "explanation": "Rare failures matter when the business objective concerns delivery risk. The historical sample needs those outcomes."
+    },
+    {
+      "stage": "post",
+      "question": "Overall error is steady but new suppliers show worse errors. What next?",
+      "options": [
+        "Delete supplier labels before the next audit",
+        "Report the global result and expand immediately",
+        "Turn off exceptions so inputs are uniform",
+        "Investigate affected suppliers and review routing"
+      ],
+      "correct": 3,
+      "explanation": "A stable average can hide segment drift. Diagnose the affected group and preserve the ability to route it safely."
+    },
+    {
+      "stage": "post",
+      "question": "Which measure best discourages shadow AI at a busy desk?",
+      "options": [
+        "A broad allow-list covering all online assistants",
+        "A usable approved tool with data rules",
+        "A voluntary policy check after each quarter",
+        "A generic prohibition without approved alternatives"
+      ],
+      "correct": 1,
+      "explanation": "A usable approved path and explicit handling rules address both operational pressure and unauthorized use."
+    }
+  ]
+}

@@ -170,6 +170,30 @@
     ],
     "certifications/google/lessons/66-cloud-architecture-packet-capstone": [
       "certifications/google/lessons/65-reliability-and-operations"
+    ],
+    "certifications/google/lessons/100-govern-devops-environments": [],
+    "certifications/google/lessons/101-build-and-secure-delivery": [
+      "certifications/google/lessons/100-govern-devops-environments"
+    ],
+    "certifications/google/lessons/102-release-apps-infrastructure-and-models": [
+      "certifications/google/lessons/101-build-and-secure-delivery"
+    ],
+    "certifications/google/lessons/103-manage-service-reliability": [
+      "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+    ],
+    "certifications/google/lessons/104-observe-and-troubleshoot-workloads": [
+      "certifications/google/lessons/103-manage-service-reliability"
+    ],
+    "certifications/google/lessons/105-optimize-performance-and-cost": [
+      "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+    ],
+    "certifications/google/lessons/119-devops-release-capstone": [
+      "certifications/google/lessons/100-govern-devops-environments",
+      "certifications/google/lessons/101-build-and-secure-delivery",
+      "certifications/google/lessons/102-release-apps-infrastructure-and-models",
+      "certifications/google/lessons/103-manage-service-reliability",
+      "certifications/google/lessons/104-observe-and-troubleshoot-workloads",
+      "certifications/google/lessons/105-optimize-performance-and-cost"
     ]
   }
 }

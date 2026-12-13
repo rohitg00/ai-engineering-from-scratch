@@ -221,6 +221,31 @@ test('the ACE card and hero show the exam range rather than the mock length', ()
   assert.equal(published.assessmentsById['google-ace-mock-01'].questions.length, 50);
 });
 
+test('published AWS catalog keeps all shared foundations alongside DevOps', () => {
+  const { parseCertifications, renderCertificationDiscovery, buildSeoManifests, parseReadme, parseRoadmap } = require('./build');
+  const root = path.resolve(__dirname, '..');
+  const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
+  const phases = parseReadme(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), roadmap);
+  const certifications = parseCertifications();
+  const aws = certifications.programs.find(program => program.id === 'aws-certifications');
+  const { certificationManifest } = buildSeoManifests(phases, certifications);
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  for (const html of [
+    renderCertificationDiscovery(certifications, certificationManifest),
+    fs.readFileSync(path.join(__dirname, 'certifications.html'), 'utf8'),
+    catalog.el('certProgramSections').innerHTML,
+  ]) {
+    const section = html.split('id="certProgram-aws-certifications"')[1].split('</section>')[0];
+    assert.match(section, /href="certification\?id=aws-dop-c02"/);
+    const list = section.match(/<h3>Shared foundations<\/h3><ol>(.*?)<\/ol>/);
+    assert.ok(list);
+    assert.equal(aws.sharedLessons.length, 10);
+    assert.deepEqual(Array.from(list[1].matchAll(/href="lesson\?path=([^"]+)"/g), match => decodeURIComponent(match[1])), aws.sharedLessons);
+    const google = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
+    assert.doesNotMatch(google, /<h3>Shared foundations<\/h3>/);
+  }
+});
+
 test('the Google catalog section renders both published tracks', () => {
   const certifications = certificationData(5);
   const google = require('../certifications/google/program.json');
@@ -299,6 +324,21 @@ test('the AWS scaffold exposes the shared foundation and planned-program onboard
   assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
 });
 
+test('the published AWS catalog keeps all shared foundations separate from SAA', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const aws = certifications.programs.find(program => program.id === 'aws-certifications');
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = catalog.el('certProgramSections').innerHTML;
+  const foundations = html.split('<h3>Shared foundations</h3>')[1].split('</ol>')[0];
+  assert.equal(aws.status, 'published');
+  assert.equal(aws.sharedLessons.length, 10);
+  for (const lessonPath of aws.sharedLessons) {
+    assert.ok(foundations.includes('href="lesson?path=' + encodeURIComponent(lessonPath) + '"'), lessonPath);
+  }
+  assert.match(html, /href="certification\?id=aws-saa-c03"/);
+});
+
 test('the published AWS catalog keeps all shared foundations separate from SCS', () => {
   const { parseCertifications } = require('./build');
   const certifications = parseCertifications();
@@ -318,11 +358,11 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const { parseCertifications } = require('./build');
   const published = parseCertifications();
   const program = published.programs.find(entry => entry.id === 'aws-certifications');
-  const offRoute = program.sharedLessons[5];
+  const [lastSaaFoundation, firstSkipped] = program.sharedLessons.slice(5);
   const source = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
   const context = vm.createContext({
     CERTIFICATIONS: published,
-    lessonPath: offRoute,
+    lessonPath: lastSaaFoundation,
     flatLessons: [],
     currentLessonIndex: -1,
     originatingTrackId: '',
@@ -346,7 +386,14 @@ test('the lesson reader follows the shared foundation order without an exam trac
   assert.deepEqual(Array.from(context.flatLessons, lesson => lesson.path), program.sharedLessons);
   const nav = context.addBottomNav('');
   assert.ok(nav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(program.sharedLessons[4]) + '"'));
-  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(program.sharedLessons[6]) + '"'));
+  assert.ok(nav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(firstSkipped) + '"'));
+
+  context.flatLessons = [];
+  context.requestedTrackId = 'aws-saa-c03';
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, true);
+  assert.equal(context.certificationFoundation, null);
+  assert.ok(context.addBottomNav('').includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(program.sharedLessons[9]) + '&track=aws-saa-c03"'));
 
   context.flatLessons = [];
   context.lessonPath = program.sharedLessons[6];
@@ -380,6 +427,18 @@ test('the lesson reader follows the shared foundation order without an exam trac
   const plannedNav = context.addBottomNav('');
   assert.ok(plannedNav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
   assert.ok(plannedNav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
+  const finalFoundation = program.sharedLessons.at(-1);
+  const track = published.tracks.find(track => track.id === 'aws-sap-c03');
+  Object.assign(context, { CERTIFICATIONS: published, lessonPath: finalFoundation, flatLessons: [], currentLessonIndex: -1 });
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, false);
+  assert.equal(context.certificationFoundation.id, program.id);
+  assert.doesNotMatch(context.addBottomNav(''), /lesson-nav-btn next/);
+
+  Object.assign(context, { requestedTrackId: track.id, flatLessons: [], currentLessonIndex: -1 });
+  context.initializeLessonData();
+  assert.equal(context.certificationMode, true);
+  assert.ok(context.addBottomNav('').includes(encodeURIComponent(track.lessons[program.sharedLessons.length].path) + '&track=' + track.id));
 });
 
 test('the AWS shared foundation artifact templates render as clickable links', () => {
@@ -419,6 +478,154 @@ test('publishing the AWS track keeps its shared foundations visible', () => {
     }
     const googleSection = html.split('id="certProgram-google-certifications"')[1].split('</section>')[0];
     assert.doesNotMatch(googleSection, /Shared foundations/);
+  }
+});
+
+test('the AWS AI Business Strategist route publishes beta preparation alongside shared foundations', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const track = published.tracks.find(item => item.id === 'aws-aib-c01');
+  assert.ok(track);
+  const programs = published.programs.filter(program => program.id === track.programId);
+  const certifications = { ...published, tracks: [track], programs };
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const html = catalog.el('certProgramSections').innerHTML;
+  assert.match(html, /AI Business Strategist/);
+  assert.match(html, /certification\?id=aws-aib-c01/);
+  assert.match(html, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
+  assert.deepEqual(track.lessons.map(lesson => lesson.path.split('/').pop().slice(0, 2)),
+    ['80', '81', '82', '83', '84', '85', '86', '87', '88', '89']);
+  const mock = published.assessmentsById['aws-aib-c01-mock-01'];
+  assert.equal(mock.timeLimitMinutes, 170);
+  assert.equal(mock.questions.length, 85);
+  const multipleResponse = mock.questions.filter(question => question.type === 'multiple');
+  assert.equal(multipleResponse.length, 5);
+  assert.ok(multipleResponse.every(question => question.options.length >= 5));
+  assert.equal(published.assessmentsById['aws-aib-c01-diagnostic'].questions.length, 13);
+});
+
+test('AIB-C01 answer keys are balanced without repeating a position cycle', () => {
+  const { parseCertifications } = require('./build');
+  const { assessmentsById, lessonsByPath, tracks } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-aib-c01');
+  const banks = [
+    ...track.assessments.map(({ id }) => assessmentsById[id]),
+    ...track.lessons.map(({ path }) => lessonsByPath[path].quiz),
+  ];
+  for (const bank of banks) {
+    const positions = bank.questions
+      .map(({ correct }) => Array.isArray(correct) ? (correct.length === 1 ? correct[0] : null) : correct)
+      .filter(position => position !== null);
+    const counts = [0, 1, 2, 3].map(position => positions.filter(answer => answer === position).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, bank.id || bank.lesson);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), bank.id || bank.lesson);
+  }
+});
+
+test('AIB-C01 practice inputs and capstone template are clickable in the lesson reader', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { lessonsByPath, tracks } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-aib-c01');
+  const baseUrl = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/';
+  for (const { path: lessonPath } of track.lessons) {
+    const html = parseMd(lessonsByPath[lessonPath].markdown);
+    assert.ok(html.includes('<a href="' + baseUrl + lessonPath + '/outputs/scenario.json"'), lessonPath);
+    if (lessonPath.endsWith('89-ai-strategy-capstone')) {
+      assert.ok(html.includes('<a href="' + baseUrl + lessonPath + '/outputs/decision-memo.md"'));
+    }
+  }
+});
+
+test('the AWS DEA-C01 decision records render as clickable links with unique destinations', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const track = tracks.find(item => item.id === 'aws-dea-c01');
+  for (const { path: lessonPath } of track.lessons) {
+    const artifact = lessonPath + '/outputs/decision-record.md';
+    const destination = 'learning-artifacts/aws/' + path.basename(lessonPath) + '-decision-record.md';
+    const html = parseMd(lessonsByPath[lessonPath].markdown);
+    assert.ok(html.includes('href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + artifact + '"'), lessonPath);
+    assert.ok(html.includes(destination), lessonPath);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', artifact)), artifact);
+  }
+});
+
+test('the published AWS DEA-C01 route links the three-digit lessons and timed practice', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const track = certifications.tracks.find(item => item.id === 'aws-dea-c01');
+  const first = track.lessons[0].path;
+  const last = track.lessons.at(-1);
+  assert.match(first, /\/175-/);
+  assert.match(last.path, /\/199-/);
+  assert.equal(last.role, 'capstone');
+  assert.equal(track.lessons.length, 16);
+  assert.deepEqual(track.domains.map(domain => domain.weight), [34, 26, 22, 18]);
+  const catalog = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  assert.match(catalog.el('certProgramSections').innerHTML, /certification\?id=aws-dea-c01/);
+  assert.match(catalog.el('certProgramSections').innerHTML, /lesson\?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions/);
+  const page = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track',
+    search: '?id=aws-dea-c01', certifications });
+  assert.ok(page.el('trackHero').innerHTML.includes(encodeURIComponent(first)));
+  const mock = certifications.assessmentsById['aws-dea-c01-mock-01'];
+  assert.equal(mock.timeLimitMinutes, 130);
+  assert.equal(mock.questions.length, 65);
+  assert.ok(mock.questions.some(question => question.type === 'multiple'));
+});
+
+test('AWS DevOps templates render as clickable links', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const devops = tracks.find(track => track.id === 'aws-dop-c02');
+  for (const { path: lessonPath } of devops.lessons.filter(lesson => /^2[23]\d-/.test(path.basename(lesson.path)))) {
+    const template = lessonPath + '/outputs/decision-record.md';
+    const href = 'https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + template;
+    assert.ok(parseMd(lessonsByPath[lessonPath].markdown).includes('<a href="' + href + '"'), lessonPath);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', template)), template);
+  }
+});
+
+test('DevOps publishes both practice assessments and the weighted English exam blueprint', () => {
+  const published = require('./build').parseCertifications();
+  const devops = published.tracks.find(track => track.id === 'google-devops');
+  const hero = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track', search: '?id=google-devops', certifications: published });
+  assert.match(hero.el('trackHero').innerHTML, /Questions: 50–60/);
+  assert.equal(published.assessmentsById['google-devops-diagnostic'].questions.length, 12);
+  const mock = published.assessmentsById['google-devops-mock-01'];
+  assert.equal(mock.timeLimitMinutes, 120);
+  assert.deepEqual(devops.domains.map(domain => mock.questions.filter(question => question.domain === domain.id).length), [9, 15, 9, 11, 6]);
+});
+
+test('DevOps assessment answer keys are balanced and not periodic', () => {
+  const { assessmentsById } = require('./build').parseCertifications();
+  for (const id of ['google-devops-diagnostic', 'google-devops-mock-01']) {
+    const key = assessmentsById[id].questions.map(question => question.correct[0]);
+    const counts = [0, 1, 2, 3].map(position => key.filter(answer => answer === position).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, id);
+    for (const period of [1, 2, 3, 4]) {
+      assert.ok(key.some((answer, index) => answer !== key[index % period]), id + ': period ' + period);
+    }
+  }
+});
+
+test('DevOps lessons render the review packet and route links as clickable anchors', () => {
+  const { parseCertifications } = require('./build');
+  const { parseMd } = require('./lesson-markdown');
+  const { tracks, lessonsByPath } = parseCertifications();
+  const route = tracks.find(track => track.id === 'google-devops').lessons.filter(lesson => lesson.required);
+  const capstone = route.at(-1).path;
+  const readerHref = lessonPath => 'https://aiengineeringfromscratch.com/lesson?path=' +
+    encodeURIComponent(lessonPath) + '&amp;track=google-devops';
+  for (const [index, lesson] of route.entries()) {
+    const html = parseMd(lessonsByPath[lesson.path].markdown);
+    const packet = lesson.path + '/outputs/review.json';
+    assert.ok(html.includes('href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/' + packet + '"'), packet);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', packet)), packet);
+    if (index > 0) assert.ok(html.includes('href="' + readerHref(route[index - 1].path) + '"'), lesson.path);
+    if (lesson.path !== capstone) assert.ok(html.includes('href="' + readerHref(capstone) + '"'), lesson.path);
   }
 });
 
@@ -465,6 +672,31 @@ test('returning after the limit without answering records no attempt', () => {
   back.tick();
   assert.equal(storedAttempts(storage).length, 0);
   assert.match(back.el('assessmentMount').innerHTML, /assessmentForm/);
+});
+
+test('reordered assessment versions do not reuse a previous attempt or draft', () => {
+  const storage = sharedStorage();
+  const clock = makeClock(START);
+  const previous = certificationData(30);
+  const old = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications: previous });
+  old.answer('q1', 0);
+  old.submit();
+  const second = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications: previous });
+  clock.time += MINUTE;
+  second.answer('q1', 0);
+  assert.equal(storedAttempts(storage).length, 1);
+  assert.deepEqual(storedMeta(storage).draft.answers, { q1: [0] });
+
+  const updated = certificationData(30);
+  const assessment = updated.assessmentsById['mock-a'];
+  assessment.version = 2;
+  assessment.questions[0].options.reverse();
+  assessment.questions[0].correct = 1;
+  const current = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a&result=latest', certifications: updated });
+  assert.match(current.el('assessmentMount').innerHTML, /assessmentForm/);
+  assert.doesNotMatch(current.el('assessmentMount').innerHTML, /is-selected|\schecked/);
+  assert.equal(current.api.getDraft('mock-a', 2), null);
+  assert.equal(current.api.getAttempts('mock-a', 2).length, 0);
 });
 
 test('an expired legacy draft with no answers is discarded instead of submitted', () => {

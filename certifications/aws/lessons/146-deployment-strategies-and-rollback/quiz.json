@@ -1,0 +1,79 @@
+{
+  "lesson": "146-deployment-strategies-and-rollback",
+  "title": "Shift Traffic Safely and Roll Back Automatically",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which predefined configuration sends 10% of traffic to a new model version first and the rest five minutes later?",
+      "options": [
+        "LambdaAllAtOnce",
+        "LambdaLinear10PercentEvery1Minute",
+        "ECSLinear10PercentEvery3Minutes",
+        "LambdaCanary10Percent5Minutes"
+      ],
+      "correct": 3,
+      "explanation": "The canary configuration shifts 10% first and the remaining 90% after five minutes."
+    },
+    {
+      "stage": "check",
+      "question": "A malformed-answer alarm fires at minute 3 of a LambdaLinear10PercentEvery1Minute model upgrade. Roughly how much traffic reached the new version?",
+      "options": [
+        "All of the traffic",
+        "About 90 percent",
+        "About 40 percent",
+        "About 10 percent"
+      ],
+      "correct": 2,
+      "explanation": "Linear adds 10% at minutes 0, 1, 2, and 3, so about 40% was shifted when the alarm fired."
+    },
+    {
+      "stage": "check",
+      "question": "What makes CodeDeploy move traffic back from a bad prompt version without a person acting?",
+      "options": [
+        "A CloudWatch alarm with automatic rollback enabled",
+        "A Parameter Store value naming the old version",
+        "A larger function memory size set on the new version",
+        "An ECR lifecycle rule on the previous image"
+      ],
+      "correct": 0,
+      "explanation": "Alarms attached to the deployment group trigger automatic rollback when enabled."
+    },
+    {
+      "stage": "check",
+      "question": "A GPU reranker fleet must keep the old task set fully running so it can switch back instantly. Which strategy fits?",
+      "options": [
+        "Canary",
+        "Linear",
+        "Blue/green",
+        "Rolling"
+      ],
+      "correct": 2,
+      "explanation": "Blue/green keeps the original environment intact until traffic has moved and can switch back immediately."
+    },
+    {
+      "stage": "post",
+      "question": "Which Lambda AppSpec hook can send known questions to the new model version before production traffic shifts?",
+      "options": [
+        "AfterAllowTestTraffic",
+        "ApplicationStop",
+        "ValidateService",
+        "BeforeAllowTraffic"
+      ],
+      "correct": 3,
+      "explanation": "BeforeAllowTraffic runs before traffic shifts to the new Lambda version; a failure stops the deployment."
+    },
+    {
+      "stage": "post",
+      "question": "A stack update succeeds but an inference latency alarm fires ten minutes later. Which CloudFormation feature can roll it back?",
+      "options": [
+        "A drift detection run on the stack",
+        "A rollback trigger with a monitoring period",
+        "A change set created after the update",
+        "A stack policy that denies all future updates"
+      ],
+      "correct": 1,
+      "explanation": "Rollback triggers watch named alarms during a monitoring period after the update."
+    }
+  ]
+}

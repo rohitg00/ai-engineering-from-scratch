@@ -1,0 +1,79 @@
+{
+  "lesson": "227-disaster-recovery",
+  "title": "Disaster Recovery and Restore Drills",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does RPO bound?",
+      "options": [
+        "Maximum interruption before recovery",
+        "Acceptable amount of data-loss time",
+        "Allowed duration of log retention",
+        "Time needed to rotate a credential"
+      ],
+      "correct": 1,
+      "explanation": "RPO describes allowable data loss as time, while RTO describes service interruption."
+    },
+    {
+      "stage": "check",
+      "question": "What does a warm standby keep ready?",
+      "options": [
+        "Two fully active primary environments",
+        "Only backups in cold storage",
+        "No running recovery dependencies",
+        "A smaller working environment"
+      ],
+      "correct": 3,
+      "explanation": "Warm standby keeps a working reduced-capacity deployment that can scale during recovery."
+    },
+    {
+      "stage": "check",
+      "question": "What must a restore drill measure besides data copy time?",
+      "options": [
+        "Time to open a development pull request",
+        "Time to validate service after cutover",
+        "An image's size after compression",
+        "Log retention in a different test team"
+      ],
+      "correct": 1,
+      "explanation": "Usable recovery includes obtaining a response through dependency startup and traffic routing, not only copying data."
+    },
+    {
+      "stage": "check",
+      "question": "What should be validated before failback?",
+      "options": [
+        "New writes are reconciled safely",
+        "The source branch has been renamed",
+        "The old DNS name is shorter",
+        "The alarm has fewer dimensions"
+      ],
+      "correct": 0,
+      "explanation": "Failback can lose new writes unless the original location is reconciled and tested."
+    },
+    {
+      "stage": "post",
+      "question": "Which case meets a 25-minute RTO and 3-minute RPO after verification?",
+      "options": [
+        "26 minutes down and 3 minutes lost",
+        "24 minutes down and 4 minutes lost",
+        "24 minutes down and 2 minutes lost",
+        "26 minutes down and 4 minutes lost"
+      ],
+      "correct": 2,
+      "explanation": "Both the outage duration and observed age of restored data must fit within their objectives."
+    },
+    {
+      "stage": "post",
+      "question": "Which choice usually trades the least standing capacity for slower recovery?",
+      "options": [
+        "Full-capacity secondary site",
+        "Multi-site active/active",
+        "Reduced warm standby",
+        "Backup and restore"
+      ],
+      "correct": 3,
+      "explanation": "Backup and restore generally provisions more of the recovery environment after a failure."
+    }
+  ]
+}

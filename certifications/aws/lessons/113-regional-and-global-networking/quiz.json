@@ -1,0 +1,79 @@
+{
+  "lesson": "113-regional-and-global-networking",
+  "answerOrder": "balanced-shuffle",
+  "title": "Regional and Global Networking",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service can provide static entry IPs for global routing to a TCP inference endpoint?",
+      "options": [
+        "AWS Systems Manager",
+        "Amazon CloudFront cache",
+        "AWS Global Accelerator",
+        "Amazon API Gateway cache"
+      ],
+      "correct": 2,
+      "explanation": "Global Accelerator provides static entry IPs and routes connections toward eligible healthy endpoints."
+    },
+    {
+      "stage": "check",
+      "question": "Peering connects VPC A to B and B to C. What about A to C?",
+      "options": [
+        "It works under a single account",
+        "It needs another explicit network path",
+        "It depends only on the DNS TTL",
+        "It routes through B by default"
+      ],
+      "correct": 1,
+      "explanation": "VPC peering does not route transitively through a peer."
+    },
+    {
+      "stage": "check",
+      "question": "What can delay a DNS cutover after Route 53 changes the answer?",
+      "options": [
+        "The instance profile creation date",
+        "Cached DNS answers and open sessions",
+        "The amount of storage in a NAT zone",
+        "The lifecycle expiry of cached S3 keys"
+      ],
+      "correct": 1,
+      "explanation": "Resolvers and clients can retain prior DNS results or connections even after authoritative data changes."
+    },
+    {
+      "stage": "check",
+      "question": "Which service caches HTTP assets near viewers?",
+      "options": [
+        "Amazon Transit Gateway",
+        "AWS Direct Connect",
+        "Amazon CloudFront",
+        "AWS Global Accelerator"
+      ],
+      "correct": 2,
+      "explanation": "CloudFront is a CDN; Global Accelerator improves routing without serving a content cache."
+    },
+    {
+      "stage": "post",
+      "question": "Which option is designed as a private routing hub for several VPCs?",
+      "options": [
+        "A single VPC peering connection",
+        "An internet gateway route",
+        "A CloudFront distribution",
+        "An AWS Transit Gateway hub"
+      ],
+      "correct": 3,
+      "explanation": "Transit Gateway supports a hub-style networking topology; peering is point-to-point."
+    },
+    {
+      "stage": "post",
+      "question": "Why shouldn't a private circuit automatically count as encrypted?",
+      "options": [
+        "Privacy and cryptography are separate",
+        "Nonpublic routes disable every firewall",
+        "A private circuit forbids IP packets",
+        "Private circuits always rewrite DNS"
+      ],
+      "correct": 0,
+      "explanation": "Verify the transport security explicitly; private connectivity alone does not establish encryption."
+    }
+  ]
+}

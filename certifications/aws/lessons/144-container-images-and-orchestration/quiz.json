@@ -1,0 +1,79 @@
+{
+  "lesson": "144-container-images-and-orchestration",
+  "title": "Build Container Images and Deploy Them to ECS and EKS",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Production restarted with a reranker model nobody evaluated, although the task definition still says rag-reranker:latest. Why?",
+      "options": [
+        "The lifecycle policy renamed the tag",
+        "The execution role pulled the wrong Region",
+        "The latest tag moved to a newer image",
+        "ECS rebuilt the image from the Dockerfile"
+      ],
+      "correct": 2,
+      "explanation": "A mutable tag can point at a new image after testing; deploy by digest or an immutable tag."
+    },
+    {
+      "stage": "check",
+      "question": "A model-serving task requests one GPU and its task definition uses the Fargate launch type. What must change?",
+      "options": [
+        "Switch the network mode to bridge mode",
+        "Add a second task execution role to it",
+        "Raise the task-level memory to 30 GB",
+        "Run it on EC2 GPU container instances instead"
+      ],
+      "correct": 3,
+      "explanation": "Fargate does not support the gpu parameter, so GPU tasks run on EC2 container instances with GPU instance types."
+    },
+    {
+      "stage": "check",
+      "question": "With 4 desired GPU tasks, minimumHealthyPercent 50 and maximumPercent 200, how many tasks can run during a rolling update?",
+      "options": [
+        "Between 4 and 8",
+        "Between 2 and 4",
+        "Between 2 and 8",
+        "Exactly 4 tasks"
+      ],
+      "correct": 2,
+      "explanation": "The minimum gives ceil(4 x 0.5) = 2 and the maximum gives floor(4 x 2) = 8, so the cluster may need GPUs for 8 tasks at the peak."
+    },
+    {
+      "stage": "check",
+      "question": "Old multi-gigabyte model-serving images accumulate in ECR and storage costs rise. What fixes it without touching current releases?",
+      "options": [
+        "A lifecycle rule that expires untagged images",
+        "Deleting the repository and pushing again",
+        "Switching the service to the bridge mode",
+        "Turning off image scanning on every push"
+      ],
+      "correct": 0,
+      "explanation": "Lifecycle rules expire images by age, count, or tag status while keeping the releases you name."
+    },
+    {
+      "stage": "post",
+      "question": "A model server must read weights from S3 from application code. Which role grants that?",
+      "options": [
+        "The ECS service-linked role",
+        "The task role",
+        "The task execution role",
+        "The CodeBuild service role"
+      ],
+      "correct": 1,
+      "explanation": "The task role supplies credentials to application code; the execution role serves the ECS agent."
+    },
+    {
+      "stage": "post",
+      "question": "On EKS, which manifest setting limits how many model-serving pods may be unavailable during a rollout?",
+      "options": [
+        "serviceAccountName",
+        "spec.replicas",
+        "imagePullPolicy",
+        "maxUnavailable"
+      ],
+      "correct": 3,
+      "explanation": "strategy.rollingUpdate.maxUnavailable bounds the pods that can be down during the rollout."
+    }
+  ]
+}

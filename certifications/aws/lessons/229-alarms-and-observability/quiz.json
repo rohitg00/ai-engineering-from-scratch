@@ -1,0 +1,79 @@
+{
+  "lesson": "229-alarms-and-observability",
+  "title": "Actionable Alarms and Observability",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a 2-of-3 alarm require?",
+      "options": [
+        "Three breaches in two intervals",
+        "All samples to be missing",
+        "Two breaching samples in three",
+        "Every sample to individually clear"
+      ],
+      "correct": 2,
+      "explanation": "The first number is the number of breaching datapoints required in the evaluation period."
+    },
+    {
+      "stage": "check",
+      "question": "What failure can an application canary discover?",
+      "options": [
+        "A broken end-to-end customer path",
+        "A drift change in every stack property",
+        "A missing account fee",
+        "An overwritten ECR tag history entry"
+      ],
+      "correct": 0,
+      "explanation": "A Synthetics canary exercises a representative user path under scheduled monitoring."
+    },
+    {
+      "stage": "check",
+      "question": "What inputs does a composite alarm combine?",
+      "options": [
+        "Deployment source package digests",
+        "IAM role policies",
+        "States of underlying alarms",
+        "In-progress backup task outputs"
+      ],
+      "correct": 2,
+      "explanation": "A composite alarm combines the states of referenced alarms without emitting their metrics."
+    },
+    {
+      "stage": "check",
+      "question": "When is treating missing data as breaching a sensible choice?",
+      "options": [
+        "When absent heartbeats indicate failure",
+        "When it hides an actionable symptom",
+        "Whenever an error metric is sparse",
+        "Whenever retention is beyond a week"
+      ],
+      "correct": 0,
+      "explanation": "For a reliable heartbeat, missing samples are themselves evidence of an issue."
+    },
+    {
+      "stage": "post",
+      "question": "What makes an alarm actionable to the responder?",
+      "options": [
+        "A screenshot saved without context",
+        "An unspecified destination account",
+        "A long metric identifier without units",
+        "A named owner and linked runbook"
+      ],
+      "correct": 3,
+      "explanation": "Ownership and steps tell the on-call how to verify and respond to the alarm."
+    },
+    {
+      "stage": "post",
+      "question": "A 2-of-3 window has one breach and two healthy values. What does it establish?",
+      "options": [
+        "A mandatory automatic fleet replacement",
+        "Not enough breaches to enter alarm",
+        "Enough breaches based on recency",
+        "Unknown because all samples exist"
+      ],
+      "correct": 1,
+      "explanation": "The observed window contains fewer than the configured number of breaches."
+    }
+  ]
+}

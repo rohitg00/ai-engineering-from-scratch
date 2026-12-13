@@ -5,9 +5,10 @@ AEFS provides independent study paths for Google Cloud credentials:
 | If your goal is… | AEFS route | Official Google Cloud page |
 |---|---|---|
 | Choose generative AI products, govern risk, and lead adoption | **Live:** [Generative AI Leader (`gai-l`)](tracks/gai-l.json) — 11 lessons, diagnostic, 50-question mock, and [Cloud Digital Leader bridge](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
-| Set up, deploy, operate, and secure cloud workloads | **Live:** [Associate Cloud Engineer (`ace`)](tracks/ace.json) — seven lessons, diagnostic, 50-question mock, and a Cloud Run MCP capstone | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
+| Set up, deploy, operate, and secure cloud workloads | **Live:** [Associate Cloud Engineer (`ace`)](tracks/ace.json) — seven lessons, diagnostic, 50-question mock, and a Cloud Run retrieval capstone for an AI agent | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
 | Design and operate cloud solutions against business, security, and reliability requirements | **Live:** [Professional Cloud Architect (`pca`)](tracks/pca.json) — 7 lessons, diagnostic, 56-question standard-exam mock, [practice casebook](PCA_CASEBOOK.md), and architecture packet | [Professional Cloud Architect](https://cloud.google.com/learn/certification/cloud-architect) |
 | Train, serve, and operate predictive and generative models | **Live:** [Professional Machine Learning Engineer (`pmle`)](tracks/pmle.json) — eight offline lessons, diagnostic, 55-question mock, and a monitored release capstone | [Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) |
+| Govern delivery pipelines and operate reliable production systems | **Live:** [Professional Cloud DevOps Engineer (`devops`)](tracks/devops.json) — seven lessons, diagnostic, 50-question mock, and a release rehearsal | [Professional Cloud DevOps Engineer](https://cloud.google.com/learn/certification/cloud-devops-engineer) |
 | Design, build, evaluate, deploy, and govern agents on Google Cloud | **Live:** [Professional Agentic Architect (`google-paa`)](tracks/google-paa.json) — 25 lessons, capstone, diagnostic, and two 55-question mocks | [Professional Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
 Use [the Google certification tutor](../../skills/google-certification/SKILL.md)
@@ -35,6 +36,11 @@ For PMLE, take the [diagnostic](assessments/pmle/diagnostic.json) from the
 follow the 14-day or 28-day plan through lessons 80–87, then take the 120-minute
 [full mock](assessments/pmle/mock-01.json). The capstone rehearses promotion,
 rollback, and incident escalation without deploying resources.
+
+For DevOps, start with the [diagnostic](assessments/devops/diagnostic.json) on
+the [web track](https://aiengineeringfromscratch.com/certification?id=google-devops)
+or choose a 14-day or 28-day plan. Work through lessons 100–105 and rehearse
+the release in lesson 119 before taking the [timed mock](assessments/devops/mock-01.json).
 
 AEFS is not affiliated with Google. Check Google's official pages for current
 exam details.

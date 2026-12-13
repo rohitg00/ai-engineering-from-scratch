@@ -5,12 +5,17 @@ Independent community preparation for Google Cloud certifications.
 diagnostic, a 50-question full mock, and a [Cloud Digital Leader bridge guide](CLOUD_DIGITAL_LEADER_BRIDGE.md).
 **Associate Cloud Engineer (`ACE`)** is published with seven lessons, a
 12-question diagnostic, a 50-question full mock, and a credential-free Cloud
-Run MCP release capstone.
+Run MCP policy retrieval capstone for an AI agent.
 **Professional Cloud Architect (`PCA`)** is published with seven lessons, a
 12-question diagnostic, a 56-question full mock, and two [original cases](PCA_CASEBOOK.md).
 **Professional Machine Learning Engineer (`PMLE`)** is published with eight
 lessons, a 12-question diagnostic, a 55-question full mock, and a credential-free
 ML release capstone. The route follows the English guide dated June 1, 2026.
+
+**Professional Cloud DevOps Engineer (`DEVOPS`)** is published with seven
+lessons, a 12-question diagnostic, a 50-question full mock, and an offline
+production release rehearsal.
+
 **Professional Agentic Architect (`PAA`)** is published with 25 lessons, a
 deployed ADK + MCP capstone, a 15-question diagnostic, and two 55-question full
 mocks.
@@ -27,6 +32,7 @@ guarantee a passing result.
 | ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | Diagnostic (12) + Full Mock (50, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 lessons |
 | PCA | [Google Cloud Professional Cloud Architect](tracks/pca.json) | Diagnostic (12) + Full Mock (56, 120 min) | [Standard exam guide PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 lessons |
 | PMLE | [Google Cloud Professional Machine Learning Engineer](tracks/pmle.json) | Diagnostic (12) + Full Mock (55, 120 min) | [June 1, 2026 exam guide PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 lessons |
+| DEVOPS | [Google Cloud Professional Cloud DevOps Engineer](tracks/devops.json) | Diagnostic (12) + Full Mock (50, 120 min) | [November 23, 2026 English guide PDF](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf) | 7 lessons |
 | PAA | [Professional Agentic Architect](tracks/google-paa.json) | Diagnostic (15) + 2 Full Mocks (55 each, 120 min) | [Exam guide PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 lessons |
 
 ## Lesson index
@@ -99,6 +105,15 @@ deep dives. The required route does not assume prior agent engineering experienc
 - [64 — Ship a Cloud Migration with Evidence Gates](lessons/64-migration-and-implementation-gates/)
 - [65 — Operate Cloud Services with SLOs and Recovery Drills](lessons/65-reliability-and-operations/)
 - [66 — Defend a Cloud Architecture Packet](lessons/66-cloud-architecture-packet-capstone/)
+
+### Professional Cloud DevOps Engineer (`100`–`105`, `119`)
+- [100 — Govern DevOps Environments](lessons/100-govern-devops-environments/)
+- [101 — Build and Secure Delivery Pipelines](lessons/101-build-and-secure-delivery/)
+- [102 — Release Applications, Infrastructure, and Models](lessons/102-release-apps-infrastructure-and-models/)
+- [103 — Manage Service Reliability and Incidents](lessons/103-manage-service-reliability/)
+- [104 — Observe and Troubleshoot Workloads](lessons/104-observe-and-troubleshoot-workloads/)
+- [105 — Optimize Performance and Cost](lessons/105-optimize-performance-and-cost/)
+- [119 — Rehearse a Production DevOps Release](lessons/119-devops-release-capstone/)
 
 ## Onboarding and authoring
 

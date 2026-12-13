@@ -17,7 +17,9 @@
 
 ## Build the Decision
 
-At 02:00 a high-severity finding reports API calls from an access key that should exist only on a build server. The on-call engineer opens the runbook. Step two says "deactivate the key." Nobody on call has a role that can do it, and the identity team's contact is a former employee. SCS-C03 Task 2.1 asks you to design and test an incident response plan. The test is what would have caught this.
+Rehearse a leaked build credential for the assistant's ingestion image. Assign separate owners for disabling the credential, preserving audit evidence, and checking whether the corpus or image digest changed. Verify the responder can act before calling the tabletop successful.
+
+At 02:00 a high-severity finding reports API calls from an access key that should exist only on a model image build server. The on-call engineer opens the runbook. Step two says "deactivate the key." Nobody on call has a role that can do it, and the identity team's contact is a former employee. SCS-C03 Task 2.1 asks you to design and test an incident response plan. The test is what would have caught this.
 
 ### What a runbook contains
 

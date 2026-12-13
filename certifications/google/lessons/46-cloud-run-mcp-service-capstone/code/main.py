@@ -13,7 +13,8 @@ DEFAULT_PLAN = Path(__file__).resolve().parents[1] / "outputs" / "mcp-release.js
 
 RELEASE_EVENTS = [
     "deployed", "anonymous-denied", "authorized-tool-listed",
-    "authorized-tool-succeeded", "alert-verified", "rollback-rehearsed",
+    "approved-source-returned", "restricted-source-withheld",
+    "alert-verified", "rollback-rehearsed",
     "teardown-verified",
 ]
 REQUIRED_RESOURCES = {

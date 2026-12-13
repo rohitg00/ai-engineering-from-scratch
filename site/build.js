@@ -1131,13 +1131,13 @@ function renderCatalogDiscovery(phases, lessonManifest) {
   return rows.join('\n');
 }
 
-function renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons) {
+function renderCertificationTrackDiscovery(track, certificationManifest, hasSharedRoute) {
   const seo = certificationManifest.tracks[track.id];
   if (!seo) return '';
-  const links = seo.lessons.map(lesson => {
-    const context = sharedLessons.includes(lesson.path) ? '&track=' + encodeURIComponent(track.id) : '';
-    return `                <li><a href="${htmlEscape(lessonHref(lesson.path) + context)}">${htmlEscape(lesson.title)}</a></li>`;
-  }).join('\n');
+  const trackQuery = hasSharedRoute ? '&track=' + encodeURIComponent(track.id) : '';
+  const links = seo.lessons.map(lesson =>
+    `                <li><a href="${htmlEscape(lessonHref(lesson.path) + trackQuery)}">${htmlEscape(lesson.title)}</a></li>`
+  ).join('\n');
   return `            <article class="cert-track-card" data-generated-discovery="certification">\n` +
     `              <h3><a href="${htmlEscape(certificationHref(track.id))}">${htmlEscape(seo.title)}</a></h3>\n` +
     `              <p>${htmlEscape(seo.description)}</p>\n` +
@@ -1164,12 +1164,12 @@ function renderCertificationDiscovery(certifications, certificationManifest) {
     const sharedLessons = Array.isArray(program.sharedLessons) ? program.sharedLessons : [];
     const cards = (certifications.tracks || [])
       .filter(track => track.programId === program.id)
-      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons))
+      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons.length > 0))
       .filter(Boolean)
       .join('\n');
     if (!cards && program.status !== 'planned') return '';
     const headingId = `certProgram-${program.id}`;
-    const sourceLinks = program.status === 'planned' && Array.isArray(program.officialLinks)
+    const sourceLinks = (program.status === 'planned' || Array.isArray(program.sharedLessons)) && Array.isArray(program.officialLinks)
       ? program.officialLinks.filter(link => link && link.url).map(link =>
         `<a href="${htmlEscape(link.url)}" target="_blank" rel="noopener">${htmlEscape(link.label || 'Official source')} ↗</a>`
       ).join('')

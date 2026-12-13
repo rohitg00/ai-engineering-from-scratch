@@ -1,0 +1,79 @@
+{
+  "lesson": "148-observability-and-alerts",
+  "title": "Instrument Logs, Metrics, Traces, and Health Checks",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why emit token-count metrics from a Lambda answer function with the embedded metric format instead of PutMetricData on each request?",
+      "options": [
+        "EMF metrics are free and never count toward any CloudWatch charges",
+        "PutMetricData is not available to Lambda execution roles at all",
+        "EMF metrics are stored in X-Ray rather than in CloudWatch metrics",
+        "EMF metrics are extracted from logs without a call on the request path"
+      ],
+      "correct": 3,
+      "explanation": "CloudWatch extracts EMF metrics from log events asynchronously, so the request path makes no metric API call."
+    },
+    {
+      "stage": "check",
+      "question": "You need to filter /ask traces by tenant ID. Where should the tenant ID go?",
+      "options": [
+        "In an EMF metric dimension field",
+        "In an X-Ray annotation",
+        "In the log group name",
+        "In X-Ray metadata"
+      ],
+      "correct": 1,
+      "explanation": "Annotations are indexed and filterable; metadata is not."
+    },
+    {
+      "stage": "check",
+      "question": "A token-spend alarm uses 3 of 5 datapoints. The last five values are 0, 0, 9, 0, 0 against a threshold of 5. What is its state?",
+      "options": [
+        "OK",
+        "ALARM",
+        "INSUFFICIENT_DATA",
+        "PENDING"
+      ],
+      "correct": 0,
+      "explanation": "Only one of five datapoints breaches, below the three required."
+    },
+    {
+      "stage": "check",
+      "question": "A model-serving container is still loading weights onto its GPU and cannot serve requests yet. Which check should fail?",
+      "options": [
+        "The liveness check",
+        "Both of the checks",
+        "Neither of the checks",
+        "The readiness check"
+      ],
+      "correct": 3,
+      "explanation": "It is alive but not ready; failing liveness would restart it before loading finishes."
+    },
+    {
+      "stage": "post",
+      "question": "The team wants a notification whenever a CodeDeploy deployment of the answer function fails. What fits?",
+      "options": [
+        "An EventBridge rule on deployment state changes to an SNS topic",
+        "An EMF dimension named after the deployment ID",
+        "A lifecycle rule on the deployment artifact bucket",
+        "An X-Ray annotation added to every trace of the deployment group"
+      ],
+      "correct": 0,
+      "explanation": "EventBridge receives CodeDeploy state change events and can route them to SNS."
+    },
+    {
+      "stage": "post",
+      "question": "Which field is the worst choice for a token-count metric dimension?",
+      "options": [
+        "Deployment stage",
+        "AWS Region code",
+        "Conversation ID",
+        "Model ID"
+      ],
+      "correct": 2,
+      "explanation": "A conversation ID has unbounded cardinality and creates a separate metric per conversation."
+    }
+  ]
+}

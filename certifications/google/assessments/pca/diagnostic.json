@@ -12,7 +12,7 @@
       "domain": "architecture-design",
       "objective": "Design for business requirements",
       "type": "single",
-      "prompt": "A scheduler's primary business requirement is that operators see every confirmed pickup. What should the architecture review establish first?",
+      "prompt": "A dispatch team wants a model to surface every confirmed temperature excursion for review. What should the architecture review establish first?",
       "options": [
         "A database size for next year",
         "A standard frontend framework",
@@ -22,7 +22,7 @@
       "correct": [
         2
       ],
-      "explanation": "The customer journey and a measurable target determine how storage durability and retry behavior will be evaluated before selecting a platform.",
+      "explanation": "A dispatch owner and a measurable excursion recall target establish how to evaluate the model before picking a training or serving platform. Track false alerts separately so high recall cannot hide excessive review work.",
       "references": [
         "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
       ]
@@ -32,7 +32,7 @@
       "domain": "architecture-design",
       "objective": "Design network, storage, and compute resources",
       "type": "single",
-      "prompt": "Hourly inventory aggregates must not compete with writes in an existing OLTP database. Which change best separates them?",
+      "prompt": "Hourly scans of labeled training records must not contend with live writes in the existing OLTP system. Which change best separates them?",
       "options": [
         "Raise the transaction isolation level",
         "Apply a larger connection pool",
@@ -42,7 +42,7 @@
       "correct": [
         3
       ],
-      "explanation": "An analytic copy isolates the monitoring and reporting workload from request-time writes while preserving the source as the sole write authority.",
+      "explanation": "An analytical copy isolates training-data scans from request-time writes. The transactional source remains the sole write authority, and a refresh schedule defines how current the training copy must be.",
       "references": [
         "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
       ]
@@ -52,7 +52,7 @@
       "domain": "infrastructure-provisioning",
       "objective": "Configure network topologies",
       "type": "single",
-      "prompt": "Which Google Cloud service exchanges routes over BGP for dynamic hybrid connectivity?",
+      "prompt": "A warehouse sends training data to Google Cloud over dynamically routed hybrid connectivity. Which Google Cloud service exchanges routes over BGP?",
       "options": [
         "Cloud CDN",
         "Cloud Armor",
@@ -92,7 +92,7 @@
       "domain": "security-compliance",
       "objective": "Design for security",
       "type": "single",
-      "prompt": "Production deployment is triggered by an external CI platform. How should the federated principal be scoped?",
+      "prompt": "External CI deploys the production release of a model-serving container. How should the federated principal be scoped?",
       "options": [
         "Trust all users from the CI provider",
         "Share one role with every branch",
@@ -112,7 +112,7 @@
       "domain": "security-compliance",
       "objective": "Design for compliance",
       "type": "single",
-      "prompt": "A medical application copies object data to another region for recovery. What should an architect verify before enabling the copy?",
+      "prompt": "A medical model's approved training inputs are copied to another region for recovery. What should an architect verify before enabling the copy?",
       "options": [
         "The export archive is compressed",
         "The compute dashboard is healthy",
@@ -132,7 +132,7 @@
       "domain": "process-optimization",
       "objective": "Analyze and define technical processes",
       "type": "single",
-      "prompt": "A batch job fails after deployments, but engineers keep increasing memory without tracking versions. What is the best process change?",
+      "prompt": "An embedding batch fails after deployments, but the team keeps increasing memory without tracking model and image versions. What is the best process change?",
       "options": [
         "Migrate all jobs to another runtime",
         "Correlate error traces with versions",
@@ -152,7 +152,7 @@
       "domain": "process-optimization",
       "objective": "Analyze and define business processes",
       "type": "single",
-      "prompt": "Two proposals report different savings because one excludes manual review. What is the first correction?",
+      "prompt": "Two proposals for a RAG assistant report different savings because one excludes manual review. What is the first correction?",
       "options": [
         "Discard all non-compute charges",
         "Agree on shared cost boundaries",
@@ -192,7 +192,7 @@
       "domain": "implementation",
       "objective": "Interact with Google Cloud programmatically",
       "type": "single",
-      "prompt": "An engineer wants a reviewable change to production routing. Which artifact fits their change review?",
+      "prompt": "A change to production routing for a new inference backend needs peer review. Which artifact fits?",
       "options": [
         "A Terraform plan against the target",
         "An unreviewed command history",
@@ -212,7 +212,7 @@
       "domain": "operations-excellence",
       "objective": "Use observability solutions",
       "type": "single",
-      "prompt": "Clients report slow downloads only in one geography. Which measurement is most useful first?",
+      "prompt": "A labeling team reports slow training dataset downloads in one geography only. Which measurement is most useful first?",
       "options": [
         "User-facing latency by region",
         "Global mean database CPU",
@@ -232,7 +232,7 @@
       "domain": "operations-excellence",
       "objective": "Ensure reliability in production",
       "type": "single",
-      "prompt": "The application can boot from backup, but the latest recoverable committed write precedes the disruption by two hours. RPO is 15 minutes. What conclusion follows?",
+      "prompt": "The retrieval service starts after a restore, but the newest recovered policy write preceded disruption by two hours. RPO is 15 minutes. What conclusion follows?",
       "options": [
         "The restoration time missed its target",
         "The recovery point missed its target",

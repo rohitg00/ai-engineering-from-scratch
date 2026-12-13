@@ -20,8 +20,8 @@ def validate(plan):
                 for b in plan.get("bindings", [])}
     expected = {
         (deployer, "roles/iam.serviceAccountUser", f"serviceAccount/{runtime}"),
-        (caller, "roles/run.invoker", "service/catalog-mcp"),
-        (runtime, "roles/storage.objectViewer", "bucket/catalog-data"),
+        (caller, "roles/run.invoker", "service/policy-retrieval"),
+        (runtime, "roles/storage.objectViewer", "bucket/policy-corpus"),
     }
     if not all(identities) or len(set(identities)) != 3:
         issues.append("deployment, caller and runtime identities must be distinct")

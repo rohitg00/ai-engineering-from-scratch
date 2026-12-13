@@ -1,0 +1,79 @@
+{
+  "lesson": "120-architecture-tradeoff-review",
+  "answerOrder": "balanced-shuffle",
+  "title": "Architecture Trade-off Review",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When is a cheap inference architecture still unacceptable?",
+      "options": [
+        "When it lists an alternative",
+        "When a hard requirement fails",
+        "When it documents its owner",
+        "When it uses a managed service"
+      ],
+      "correct": 1,
+      "explanation": "Preferences only rank feasible designs; they cannot compensate for a violated stakeholder gate."
+    },
+    {
+      "stage": "check",
+      "question": "What result should accompany a zone-outage claim?",
+      "options": [
+        "A screenshot of a new instance type",
+        "A default subnet count from a diagram",
+        "A write tested during simulated loss",
+        "An aggregate cost after deployment"
+      ],
+      "correct": 2,
+      "explanation": "Degraded-mode evidence demonstrates the actual workload behavior, not only that resources exist."
+    },
+    {
+      "stage": "check",
+      "question": "Which fact should reopen the chosen design?",
+      "options": [
+        "Observed data loss beyond the approved RPO",
+        "The ordering of equal-cost alternatives",
+        "A routine update to a readme heading",
+        "A renaming of an unreferenced fixture"
+      ],
+      "correct": 0,
+      "explanation": "Exceeding a recovery objective disproves an assumption on which the original decision depended."
+    },
+    {
+      "stage": "check",
+      "question": "How can a reviewer compare two feasible architectures fairly?",
+      "options": [
+        "Use shared workload assumptions",
+        "Ignore degraded-mode performance",
+        "Assume every service has equal cost",
+        "Choose the newest named service"
+      ],
+      "correct": 0,
+      "explanation": "Consistent metrics and assumptions expose which trade-offs actually distinguish feasible candidates."
+    },
+    {
+      "stage": "post",
+      "question": "What is evidence that a cheaper single-zone design fails?",
+      "options": [
+        "It uses the same application image",
+        "It has a shorter deployment time",
+        "The diagram lists fewer objects",
+        "A failed write during zone loss"
+      ],
+      "correct": 3,
+      "explanation": "A representative degraded-mode write tests the hard availability requirement directly."
+    },
+    {
+      "stage": "post",
+      "question": "What should accompany accepting a known limitation?",
+      "options": [
+        "An undated list of trial runs",
+        "Only a product feature table",
+        "Named owner and review trigger",
+        "A second tool with the same limit"
+      ],
+      "correct": 2,
+      "explanation": "The owner and trigger make the limitation actionable when the underlying conditions change."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "106-multi-az-availability",
+  "answerOrder": "balanced-shuffle",
+  "title": "Multi-AZ Availability",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a standard RDS Multi-AZ DB instance standby provide for inference feedback writes?",
+      "options": [
+        "Failover capacity",
+        "On-demand read scaling",
+        "Client-side cache space",
+        "Cross-Region DNS routing"
+      ],
+      "correct": 0,
+      "explanation": "Its standby supports high availability; this is distinct from readable deployment types and read replicas."
+    },
+    {
+      "stage": "check",
+      "question": "A service needs two replicas during an outage. Which two-zone layout meets the count gate?",
+      "options": [
+        "Three targets in one AZ",
+        "One target in each AZ",
+        "Two targets plus one standby target",
+        "Two targets in each AZ"
+      ],
+      "correct": 3,
+      "explanation": "Even if either zone disappears, the other must still contain at least two targets."
+    },
+    {
+      "stage": "check",
+      "question": "What best verifies application recovery after database failover?",
+      "options": [
+        "A write from a reconnected client",
+        "A smaller snapshot storage bill",
+        "A green load balancer DNS lookup",
+        "An unchanged number of backups"
+      ],
+      "correct": 0,
+      "explanation": "The evidence must show the application reconnects and can actually write to the current writer."
+    },
+    {
+      "stage": "check",
+      "question": "What weakness remains with four replicas in the same AZ?",
+      "options": [
+        "A distinct IAM trust domain",
+        "Insufficient Region-level DNS records",
+        "A shared zone failure boundary",
+        "Read traffic crossing a different Region"
+      ],
+      "correct": 2,
+      "explanation": "All four replicas can disappear together even when total healthy capacity is high."
+    },
+    {
+      "stage": "post",
+      "question": "Where should availability testing place client retries?",
+      "options": [
+        "Only on a static file endpoint",
+        "After terminating all access permanently",
+        "Across the failover and reconnect window",
+        "Only before the initial deployment"
+      ],
+      "correct": 2,
+      "explanation": "The test needs to prove that clients recover while the address or active writer changes."
+    },
+    {
+      "stage": "post",
+      "question": "Why might two healthy targets be necessary after failover?",
+      "options": [
+        "To delete old backups automatically",
+        "To meet the surviving service capacity",
+        "To satisfy public DNS authority",
+        "To renew credentials across Regions"
+      ],
+      "correct": 1,
+      "explanation": "An available target is not evidence that surviving throughput satisfies demand."
+    }
+  ]
+}

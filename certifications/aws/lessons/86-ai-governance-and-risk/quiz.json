@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "86-ai-governance-and-risk",
+  "title": "Enterprise AI Governance and Risk",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Who should accept documented residual risk?",
+      "options": [
+        "The person who drafted the model prompt",
+        "The provider's account representative",
+        "The designated risk authority",
+        "The first analyst to test the assistant"
+      ],
+      "correct": 2,
+      "explanation": "Acceptance belongs to someone with defined accountability and decision power."
+    },
+    {
+      "stage": "check",
+      "question": "What should a supplier review verify?",
+      "options": [
+        "Only claims about the largest available model",
+        "Only the provider's public pricing page",
+        "Only the vendor's estimated time to install",
+        "Retention and training use for client records"
+      ],
+      "correct": 3,
+      "explanation": "Contract terms determine how the vendor may retain, transfer, or reuse sensitive records."
+    },
+    {
+      "stage": "check",
+      "question": "What does the AI registry help answer?",
+      "options": [
+        "What prompt works for every department?",
+        "Who owns a deployed workflow and its next review?",
+        "Which jurisdiction has the easiest exam booking?",
+        "Which model always has the lowest error?"
+      ],
+      "correct": 1,
+      "explanation": "A registry records deployment facts and accountability, not universal model performance."
+    },
+    {
+      "stage": "check",
+      "question": "What happens when high-impact risk sign-off is absent?",
+      "options": [
+        "Remove the workflow from the risk registry",
+        "Hold and escalate to the defined authority",
+        "Proceed because projected return is high",
+        "Use the output without telling business owners"
+      ],
+      "correct": 1,
+      "explanation": "Benefits do not substitute for required risk acceptance."
+    },
+    {
+      "stage": "post",
+      "question": "Which signal can reveal source degradation?",
+      "options": [
+        "The color of the generated dashboard chart",
+        "The total count of employee training sessions",
+        "The number of remaining exam questions",
+        "A freshness breach for one carrier segment"
+      ],
+      "correct": 3,
+      "explanation": "Monitoring freshness by source or segment can reveal changes concealed by portfolio-wide aggregates."
+    },
+    {
+      "stage": "post",
+      "question": "A leak is suspected. What is a sound first response?",
+      "options": [
+        "Contain the affected path and invoke incident ownership",
+        "Delete the registry entry to prevent reuse",
+        "Permit retries until error volume goes back to normal",
+        "Wait for periodic governance review to convene"
+      ],
+      "correct": 0,
+      "explanation": "Containment and assigned incident response protect affected processes and preserve evidence."
+    }
+  ]
+}
