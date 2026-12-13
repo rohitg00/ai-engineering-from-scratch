@@ -26,6 +26,40 @@
     "certifications/aws/lessons/09-shared-responsibility": [
       "certifications/aws/lessons/02-accounts-and-regions",
       "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/200-cloudops-operator-workflow": [],
+    "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms": [
+      "certifications/aws/lessons/200-cloudops-operator-workflow"
+    ],
+    "certifications/aws/lessons/202-incident-remediation-and-performance": [
+      "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+    ],
+    "certifications/aws/lessons/203-elasticity-and-high-availability": [
+      "certifications/aws/lessons/202-incident-remediation-and-performance"
+    ],
+    "certifications/aws/lessons/204-backup-restore-and-disaster-recovery": [
+      "certifications/aws/lessons/203-elasticity-and-high-availability"
+    ],
+    "certifications/aws/lessons/205-cloudformation-and-safe-provisioning": [
+      "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+    ],
+    "certifications/aws/lessons/206-systems-manager-and-staged-rollouts": [
+      "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+    ],
+    "certifications/aws/lessons/207-identity-and-compliance-evidence": [
+      "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+    ],
+    "certifications/aws/lessons/208-data-protection-and-key-operations": [
+      "certifications/aws/lessons/207-identity-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting": [
+      "certifications/aws/lessons/208-data-protection-and-key-operations"
+    ],
+    "certifications/aws/lessons/210-dns-and-content-delivery": [
+      "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+    ],
+    "certifications/aws/lessons/219-cloudops-incident-capstone": [
+      "certifications/aws/lessons/210-dns-and-content-delivery"
     ]
   }
 }

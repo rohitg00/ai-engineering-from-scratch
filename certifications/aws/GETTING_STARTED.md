@@ -4,7 +4,13 @@
    Check the code, delivery language, and edition before scheduling. The
    [source ledger](research/source-verification-ledger.md) records the editions
    referenced here; use the current AWS page to confirm before booking.
-2. Follow the [shared core](README.md#shared-core) with Python 3. The website
+2. For CloudOps Engineer - Associate (SOA-C03), open the
+   [CloudOps route](https://aiengineeringfromscratch.com/certification?id=aws-soa-c03).
+   Take the diagnostic, work through lessons 200–210 and the 219 incident
+   capstone, then take the timed mock. Keep the
+   [service glossary](tracks/soa-c03-service-glossary.md) handy.
+   If you are new to AWS or preparing for a different exam, follow the
+   [shared core](README.md#shared-core) with Python 3. The website
    [opens the first interactive lesson](https://aiengineeringfromscratch.com/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions).
    Run its local demo and tests, then answer its six original quiz questions.
    The exercises are local simulations, not instructions to provision AWS.
@@ -14,7 +20,6 @@
    `skills/aws-certification/SKILL.md` and start the AWS core. My target exam
    is [name and code].” Claude Code discovers the mirrored skill automatically.
 
-No exam-specific route or mock is published yet. For now, map your next study
-topics to the official guide and work through the shared foundations at your
-own pace. This independent curriculum is not affiliated with, endorsed by,
-sponsored by, or authorized by AWS; it does not issue AWS credentials.
+For an exam without a published route, use its official guide to map your next
+study topics. This independent curriculum is not affiliated with, endorsed
+by, sponsored by, or authorized by AWS; it does not issue AWS credentials.

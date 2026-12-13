@@ -2,8 +2,8 @@
 
 Build AWS foundations before studying an exam blueprint. These ten shared core
 lessons run locally with Python 3 and do not require an AWS account, credentials,
-an SDK, or paid usage. Exam-specific routes, diagnostics, and mocks are not yet
-published. Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
+an SDK, or paid usage. The CloudOps route uses the same offline approach.
+Use the [official exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html) for current scope.
 
 This is an independent community curriculum. It is not affiliated with,
 endorsed by, sponsored by, or authorized by AWS. It does not issue credentials
@@ -13,6 +13,12 @@ Start with [the learner guide](GETTING_STARTED.md) or use the
 [AWS tutor skill](../../skills/aws-certification/SKILL.md). Exam and product
 sources are recorded in the [verification ledger](research/source-verification-ledger.md).
 This English-language program stays outside the EPUB/PDF and translation workflows.
+
+## Published exam routes
+
+| Exam | Route | Length |
+|---|---|---|
+| SOA-C03 | [CloudOps Engineer - Associate](https://aiengineeringfromscratch.com/certification?id=aws-soa-c03) ([blueprint](tracks/soa-c03.json), [start here](lessons/200-cloudops-operator-workflow/docs/en.md), [service glossary](tracks/soa-c03-service-glossary.md)) | 12 lessons |
 
 ## Shared core
 
