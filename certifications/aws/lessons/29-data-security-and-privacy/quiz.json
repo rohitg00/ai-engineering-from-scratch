@@ -1,0 +1,78 @@
+{
+  "lesson": "29-data-security-and-privacy",
+  "title": "Protect Data and Privacy in GenAI Workloads",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why classify a vector index like its source documents?",
+      "options": [
+        "Classification labels make vector search faster for each of the queries",
+        "Embeddings are derived from the text and can leak it",
+        "Indexes cannot be encrypted",
+        "Indexes are always public"
+      ],
+      "correct": 1,
+      "explanation": "Embeddings carry information from their sources, so they need the same protection."
+    },
+    {
+      "stage": "check",
+      "question": "Which service scans S3 buckets for sensitive data such as PII?",
+      "options": [
+        "AWS Glue DataBrew",
+        "Amazon Inspector",
+        "Amazon Macie",
+        "Amazon Kendra"
+      ],
+      "correct": 2,
+      "explanation": "Macie discovers and reports sensitive data in S3."
+    },
+    {
+      "stage": "check",
+      "question": "Bedrock invocation logging is enabled. What must you also set?",
+      "options": [
+        "A larger model",
+        "Public read access for debugging the index",
+        "A denied topic",
+        "Encryption, narrow readers, and retention"
+      ],
+      "correct": 3,
+      "explanation": "Invocation logs hold prompts and responses, so they need strong access control and retention."
+    },
+    {
+      "stage": "check",
+      "question": "When do you need a customer managed KMS key rather than an AWS owned key?",
+      "options": [
+        "When you must control key policy and audit key use",
+        "Only when the data is public and the key is never audited",
+        "Only for Lambda",
+        "Never"
+      ],
+      "correct": 0,
+      "explanation": "Customer managed keys let you set key policies, rotation, and audit decryption."
+    },
+    {
+      "stage": "post",
+      "question": "Answers are PII-masked, but users typed PII that persists in agent memory. What is missing?",
+      "options": [
+        "A larger index",
+        "PII handling and expiry for memory",
+        "Prompt caching for each memory record",
+        "Streaming"
+      ],
+      "correct": 1,
+      "explanation": "Every store that can hold PII needs its own handling and retention."
+    },
+    {
+      "stage": "post",
+      "question": "Which tool detects and redacts PII in text inside a Lambda pipeline step?",
+      "options": [
+        "Amazon Route 53",
+        "AWS Budgets",
+        "Amazon Comprehend",
+        "AWS Backup vaults"
+      ],
+      "correct": 2,
+      "explanation": "Comprehend provides PII detection and redaction APIs for text."
+    }
+  ]
+}

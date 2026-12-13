@@ -1,0 +1,54 @@
+{
+  "source": "appconfig",
+  "allowed_regions": [
+    "us-east-1",
+    "us-west-2"
+  ],
+  "tiers": {
+    "simple": 0.7,
+    "standard": 0.8,
+    "complex": 0.88
+  },
+  "models": [
+    {
+      "model_id": "small-text-model",
+      "region": "us-east-1",
+      "cost_per_1k_tokens": 0.0004,
+      "quality": {
+        "simple": 0.82,
+        "standard": 0.74,
+        "complex": 0.6
+      },
+      "eval_run": "eval-2026-12-01-small",
+      "fallback": "medium-text-model"
+    },
+    {
+      "model_id": "medium-text-model",
+      "region": "us-east-1",
+      "cost_per_1k_tokens": 0.003,
+      "quality": {
+        "simple": 0.88,
+        "standard": 0.85,
+        "complex": 0.8
+      },
+      "eval_run": "eval-2026-12-01-medium",
+      "fallback": "large-text-model"
+    },
+    {
+      "model_id": "large-text-model",
+      "region": "us-west-2",
+      "cost_per_1k_tokens": 0.015,
+      "quality": {
+        "simple": 0.9,
+        "standard": 0.9,
+        "complex": 0.91
+      },
+      "eval_run": "eval-2026-12-01-large",
+      "fallback": "medium-text-model"
+    }
+  ],
+  "rollout": {
+    "strategy": "linear-20-percent-every-6-minutes",
+    "rollback_alarm": "router-quality-drop"
+  }
+}

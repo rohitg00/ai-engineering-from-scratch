@@ -1,0 +1,79 @@
+{
+  "rules": {
+    "required_fields": [
+      "id",
+      "source",
+      "owner"
+    ],
+    "max_size_mb": {
+      "text": 5,
+      "image": 3.75,
+      "audio": 200,
+      "table": 10
+    },
+    "table_columns": [
+      "claim_id",
+      "amount",
+      "currency"
+    ]
+  },
+  "routes": {
+    "text": "normalize",
+    "image": "multimodal",
+    "audio": "transcribe",
+    "table": "tabular"
+  },
+  "quarantine_prefix": "s3://example-intake/quarantine/",
+  "metrics": [
+    "pass_rate",
+    "failure_reason",
+    "records_processed"
+  ],
+  "alarm_below_pass_rate": 0.95,
+  "records": [
+    {
+      "id": "doc-1",
+      "type": "text",
+      "source": "claims",
+      "owner": "ops",
+      "size_mb": 0.4,
+      "expected": "pass: normalize"
+    },
+    {
+      "id": "img-1",
+      "type": "image",
+      "source": "claims",
+      "owner": "ops",
+      "size_mb": 6,
+      "expected": "quarantine: too large"
+    },
+    {
+      "id": "call-1",
+      "type": "audio",
+      "source": "contact-center",
+      "owner": "cx",
+      "size_mb": 12,
+      "expected": "pass: transcribe"
+    },
+    {
+      "id": "tab-1",
+      "type": "table",
+      "source": "ledger",
+      "owner": "finance",
+      "size_mb": 1,
+      "columns": [
+        "claim_id",
+        "amount"
+      ],
+      "expected": "quarantine: schema mismatch"
+    },
+    {
+      "id": "doc-2",
+      "type": "text",
+      "source": "claims",
+      "owner": "",
+      "size_mb": 0.1,
+      "expected": "quarantine: missing required field"
+    }
+  ]
+}

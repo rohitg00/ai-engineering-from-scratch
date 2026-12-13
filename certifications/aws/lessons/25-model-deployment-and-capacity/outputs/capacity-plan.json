@@ -1,0 +1,41 @@
+{
+  "workloads": [
+    {
+      "id": "support-chat",
+      "interactive": true,
+      "busy_hours_per_day": 20,
+      "steady": true,
+      "option": "provisioned",
+      "peak_tpm": 70000,
+      "provisioned_tpm": 100000,
+      "term": "1-month"
+    },
+    {
+      "id": "agent-steps",
+      "interactive": true,
+      "latency_critical": true,
+      "busy_hours_per_day": 6,
+      "option": "priority"
+    },
+    {
+      "id": "pilot",
+      "interactive": true,
+      "busy_hours_per_day": 3,
+      "option": "standard",
+      "smaller_model": "small-instruct",
+      "smaller_model_eval": "eval-2026-12-01"
+    },
+    {
+      "id": "eval-runs",
+      "interactive": false,
+      "turnaround_hours": 0,
+      "option": "flex"
+    },
+    {
+      "id": "archive",
+      "interactive": false,
+      "turnaround_hours": 12,
+      "option": "batch"
+    }
+  ]
+}

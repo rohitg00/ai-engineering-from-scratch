@@ -1,0 +1,78 @@
+{
+  "lesson": "10-aip-exam-blueprint-and-route",
+  "title": "Read the AIP-C01 Blueprint and Plan the Route",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How many questions does the AIP-C01 exam contain, including unscored items?",
+      "options": [
+        "65",
+        "60",
+        "75",
+        "85"
+      ],
+      "correct": 2,
+      "explanation": "The exam has 75 questions: 65 scored and 10 unscored items that do not affect the result."
+    },
+    {
+      "stage": "check",
+      "question": "Which domain carries the largest weight on AIP-C01?",
+      "options": [
+        "Domain 2, Implementation and Integration",
+        "Domain 3, AI Safety, Security, and Governance",
+        "Domain 5, Testing, Validation, and Troubleshooting",
+        "Domain 1, FM Integration, Data, and Compliance"
+      ],
+      "correct": 3,
+      "explanation": "Domain 1, Foundation Model Integration, Data Management, and Compliance, is 31% of the scored content."
+    },
+    {
+      "stage": "check",
+      "question": "A practice item asks you to derive a custom loss function for pretraining. How should you treat it?",
+      "options": [
+        "As out of scope for this exam",
+        "As a Domain 2 model deployment item",
+        "As a Domain 5 evaluation design item",
+        "As a Domain 4 cost item"
+      ],
+      "correct": 0,
+      "explanation": "The guide lists model development and training and advanced ML techniques as out of scope."
+    },
+    {
+      "stage": "check",
+      "question": "What does a compensatory scoring model mean for study planning?",
+      "options": [
+        "Only the largest domain counts toward the result",
+        "The overall scaled score decides the result",
+        "Each domain must pass on its own cutoff score",
+        "Unscored items count double in the final score"
+      ],
+      "correct": 1,
+      "explanation": "AWS reports a pass or fail on the overall scaled score, so you need points across domains rather than a per-domain pass."
+    },
+    {
+      "stage": "post",
+      "question": "Your diagnostic shows 0.45 in Domain 3. What should your plan do?",
+      "options": [
+        "Move all of its hours to Domain 1 instead",
+        "Skip it entirely until after the second mock",
+        "Keep at least its weight share of hours",
+        "Drop Domain 3 to save time for stronger areas"
+      ],
+      "correct": 2,
+      "explanation": "A weak domain should receive at least its weight share; the checker blocks plans that starve it."
+    },
+    {
+      "stage": "post",
+      "question": "Which service did AWS add to the content when the standard AIP-C01 exam replaced the beta?",
+      "options": [
+        "AWS Data Pipeline service",
+        "Amazon Machine Learning",
+        "Amazon Lex V1 bot builder",
+        "Amazon Bedrock AgentCore"
+      ],
+      "correct": 3,
+      "explanation": "AWS stated that the standard version was refreshed to include Amazon Bedrock AgentCore."
+    }
+  ]
+}

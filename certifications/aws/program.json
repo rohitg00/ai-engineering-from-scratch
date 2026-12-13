@@ -9,9 +9,9 @@
   "lastVerified": "2026-12-13",
   "guideVersion": "Exam-code editions in the official AWS Certification Exam Guides",
   "guideEffective": "Verified December 2026",
-  "summary": "Study for AWS Solutions Architect Associate with credential-free labs, a diagnostic, a full mock, and an MCP service capstone.",
+  "summary": "Start with ten credential-free AWS foundations lessons, then study for Generative AI Developer - Professional (AIP-C01) or Solutions Architect Associate (SAA-C03) with labs, diagnostics, and timed mocks.",
   "accessNoticeTitle": "Official AWS exam guides",
-  "accessNotice": "Use the AWS guide for your exam code. Start with the published Solutions Architect Associate route or the shared AWS foundations.",
+  "accessNotice": "Use the AWS guide matching your exam code and language. Start with the shared AWS foundations or choose a published exam route.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by AWS. It does not issue credentials or reproduce confidential exam questions.",
   "scoringNotice": "Practice scores are raw curriculum percentages, not AWS scaled scores or predictions of a pass.",
   "sourcePolicy": "Verify exam facts against the current official AWS guide and booking page; use official AWS documentation for product behavior. All lessons and questions are original.",
@@ -39,6 +39,7 @@
     }
   ],
   "tracks": [
+    "aws-aip",
     "aws-saa-c03"
   ],
   "sharedLessons": [

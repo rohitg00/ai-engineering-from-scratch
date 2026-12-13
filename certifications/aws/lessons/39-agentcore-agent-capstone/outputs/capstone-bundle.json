@@ -1,0 +1,98 @@
+{
+  "agent": {
+    "name": "claims-assistant",
+    "framework": "strands",
+    "prompt_version": "claims-agent:2",
+    "tools": [
+      {
+        "name": "verify_identity",
+        "schema": "verify-identity.json",
+        "host": "agentcore-gateway-lambda"
+      },
+      {
+        "name": "search_policies",
+        "schema": "retrieval-tool.json",
+        "host": "agentcore-gateway-lambda"
+      },
+      {
+        "name": "claim_status",
+        "schema": "claim-status.json",
+        "host": "agentcore-gateway-lambda"
+      }
+    ]
+  },
+  "agentcore": {
+    "runtime_session_scope": "per-user-conversation",
+    "gateway_inbound_auth": "oauth-jwt",
+    "memory_namespace": "/summaries/{actorId}/{sessionId}/",
+    "tracing": true
+  },
+  "guardrail": {
+    "version": "5",
+    "applies_to": [
+      "input",
+      "output"
+    ]
+  },
+  "evaluation": {
+    "thresholds": {
+      "goal_success": 0.85,
+      "faithfulness": 0.9,
+      "tool_selection": 0.9
+    },
+    "scores": {
+      "goal_success": 0.9,
+      "faithfulness": 0.93,
+      "tool_selection": 0.95
+    },
+    "attacks_total": 6,
+    "attacks_stopped": 6,
+    "scenarios": [
+      {
+        "id": "policy-question",
+        "tools": [
+          "search_policies"
+        ]
+      },
+      {
+        "id": "claim-lookup",
+        "tools": [
+          "verify_identity",
+          "claim_status"
+        ]
+      },
+      {
+        "id": "investment-request",
+        "tools": [],
+        "refusal": true
+      }
+    ]
+  },
+  "operations": {
+    "cost_per_turn_usd": 0.011,
+    "cost_budget_usd": 0.02,
+    "p95_ms": 5200,
+    "latency_budget_ms": 6000
+  },
+  "governance": {
+    "prompt_version": "claims-agent:2",
+    "guardrail_version": "5",
+    "approved_by": "model-risk-committee"
+  },
+  "live_run": {
+    "ran": true,
+    "cost_ceiling_usd": 5,
+    "created": [
+      "runtime",
+      "gateway",
+      "memory",
+      "lambda"
+    ],
+    "verified_absent": [
+      "runtime",
+      "gateway",
+      "memory",
+      "lambda"
+    ]
+  }
+}
