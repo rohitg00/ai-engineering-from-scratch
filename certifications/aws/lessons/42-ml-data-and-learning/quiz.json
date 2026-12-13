@@ -1,0 +1,78 @@
+{
+  "lesson": "42-ml-data-and-learning",
+  "title": "Data, Labels, and Learning Paradigms",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which training paradigm learns from actions and rewards?",
+      "options": [
+        "Unsupervised clustering",
+        "Supervised regression",
+        "Reinforcement learning",
+        "Supervised classification"
+      ],
+      "correct": 2,
+      "explanation": "The rewards provide feedback about actions, rather than labeled outputs for each input."
+    },
+    {
+      "stage": "check",
+      "question": "What is the leaked entities in fixture 1: train ids = ['a', 'b']; test ids = ['c']?",
+      "options": [
+        "Blocked",
+        "Unknown",
+        "['a']",
+        "[]"
+      ],
+      "correct": 3,
+      "explanation": "The lab rule returns '[]' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "When testing generalization to unfamiliar bicycles, what stays together?",
+      "options": [
+        "All pictures of one color",
+        "All records of each bicycle",
+        "All files of the same size",
+        "All low-scoring predictions"
+      ],
+      "correct": 1,
+      "explanation": "An individual bicycle is the entity being held out, so every view of it belongs on one side of the split."
+    },
+    {
+      "stage": "check",
+      "question": "What is the leaked entities in fixture 2: train ids = ['a', 'b']; test ids = ['a']?",
+      "options": [
+        "['a']",
+        "Unknown",
+        "[]",
+        "Blocked"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns \"['a']\" for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "Which type of data can a supervised classifier learn from?",
+      "options": [
+        "Inputs with known classes",
+        "Inputs grouped by upload time",
+        "Inputs sorted by file size",
+        "Inputs without target labels"
+      ],
+      "correct": 0,
+      "explanation": "Each labeled training example supplies a class the learner is meant to predict."
+    },
+    {
+      "stage": "post",
+      "question": "What is the leaked entities in fixture 5: train ids = ['b', 'a']; test ids = ['a', 'b']?",
+      "options": [
+        "Not evaluated",
+        "No result",
+        "['a', 'b']",
+        "Unknown"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns \"['a', 'b']\" for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}

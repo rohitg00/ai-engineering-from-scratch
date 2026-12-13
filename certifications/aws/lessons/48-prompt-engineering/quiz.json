@@ -1,0 +1,78 @@
+{
+  "lesson": "48-prompt-engineering",
+  "title": "Prompt Design and Versioning",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What distinguishes few-shot from zero-shot prompting?",
+      "options": [
+        "Training updates",
+        "External token billing",
+        "Examples in the prompt",
+        "An altered service role"
+      ],
+      "correct": 2,
+      "explanation": "Few-shot prompting includes demonstrations; zero-shot provides the task without examples."
+    },
+    {
+      "stage": "check",
+      "question": "Which response passes the fixture's contract for one nonblank status field?",
+      "options": [
+        "{'status': 2}",
+        "{'status': ''}",
+        "{'status': 'open'}",
+        "{'status': None}"
+      ],
+      "correct": 2,
+      "explanation": "The selected object has exactly the required key, and its value is a nonblank string."
+    },
+    {
+      "stage": "check",
+      "question": "Which step confirms the output matches a strict field contract?",
+      "options": [
+        "Version selection",
+        "Schema validation",
+        "Reducing temperature",
+        "Adding input delimiters"
+      ],
+      "correct": 1,
+      "explanation": "Validation inspects actual output, while prompting and settings only influence what the model produces."
+    },
+    {
+      "stage": "check",
+      "question": "Why does the fixture reject an empty object when status is required?",
+      "options": [
+        "A required key is missing",
+        "A key is repeated",
+        "The string is blank",
+        "A numeric value was used"
+      ],
+      "correct": 0,
+      "explanation": "An empty object fails the key check before there are any strings to validate."
+    },
+    {
+      "stage": "post",
+      "question": "What supports rollback after a prompt regression?",
+      "options": [
+        "A longer output allowance",
+        "An unrecorded console change",
+        "A larger model catalog",
+        "A retained prior version"
+      ],
+      "correct": 3,
+      "explanation": "A retained version gives a stable target for rollback and comparison."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the fixture reject a status whose only character is a space?",
+      "options": [
+        "It is blank",
+        "It has an extra key",
+        "Its type is numeric",
+        "Its key is absent"
+      ],
+      "correct": 0,
+      "explanation": "The object has the right key and value type, but whitespace does not meet the nonblank requirement."
+    }
+  ]
+}

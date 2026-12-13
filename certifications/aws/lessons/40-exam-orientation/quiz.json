@@ -1,0 +1,78 @@
+{
+  "lesson": "40-exam-orientation",
+  "title": "AI Practitioner Exam Orientation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does an AIF-C01 practice percentage represent?",
+      "options": [
+        "An AWS eligibility decision",
+        "An issued credential",
+        "Raw curriculum performance",
+        "An AWS scaled score"
+      ],
+      "correct": 2,
+      "explanation": "Practice percentages are raw scores on original curriculum items, not an official result or estimated pass."
+    },
+    {
+      "stage": "check",
+      "question": "What is the weighted gap in fixture 1: weight = 28; correct = 4; attempts = 7?",
+      "options": [
+        "4.0",
+        "14.0",
+        "12.0",
+        "None"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns '12.0' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "How should an unattempted domain be reported?",
+      "options": [
+        "Unknown",
+        "Failed",
+        "Perfect",
+        "Exempt"
+      ],
+      "correct": 0,
+      "explanation": "A zero sample has no observed miss rate; it needs a baseline before comparison."
+    },
+    {
+      "stage": "check",
+      "question": "What is the weighted gap in fixture 2: weight = 20; correct = 4; attempts = 5?",
+      "options": [
+        "12.0",
+        "0.0",
+        "14.0",
+        "4.0"
+      ],
+      "correct": 3,
+      "explanation": "The lab rule returns '4.0' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "What else should travel with a weighted review gap?",
+      "options": [
+        "Number of questions attempted",
+        "The exam vendor logo",
+        "The price of the training course",
+        "A generated pass certificate"
+      ],
+      "correct": 0,
+      "explanation": "Two estimates can have the same gap but different sample sizes, which affects how much confidence to place in them."
+    },
+    {
+      "stage": "post",
+      "question": "What is the weighted gap in fixture 5: weight = 14; correct = 0; attempts = 0?",
+      "options": [
+        "14.0",
+        "None",
+        "4.0",
+        "12.0"
+      ],
+      "correct": 1,
+      "explanation": "The lab rule returns 'None' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}

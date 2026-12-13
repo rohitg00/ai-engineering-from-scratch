@@ -1,0 +1,78 @@
+{
+  "lesson": "50-foundation-model-evaluation",
+  "title": "Evaluate Foundation Model Applications",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What can 99 percent average accuracy conceal?",
+      "options": [
+        "A severe critical miss",
+        "The AWS service invoice",
+        "A faster model release",
+        "A larger context window"
+      ],
+      "correct": 0,
+      "explanation": "Critical failures must be tracked independently so routine successes cannot cancel them out."
+    },
+    {
+      "stage": "check",
+      "question": "A test scores exactly 95% with no critical misses. What happens at a 95% inclusive floor?",
+      "options": [
+        "Fail on score",
+        "Fail on criticals",
+        "Skip review",
+        "Pass the gate"
+      ],
+      "correct": 3,
+      "explanation": "The inclusive score floor allows equality, and zero critical misses meets the second condition."
+    },
+    {
+      "stage": "check",
+      "question": "Which measure helps when multiple phrasings are valid?",
+      "options": [
+        "A rubric for meaning and fidelity",
+        "Length equality with reference text",
+        "Matching the first reference token",
+        "Byte equality with reference text"
+      ],
+      "correct": 0,
+      "explanation": "A rubric can reward a valid paraphrase that fails exact match."
+    },
+    {
+      "stage": "check",
+      "question": "An evaluation scores 94% with no critical misses. Why does it fail a 95% floor?",
+      "options": [
+        "Too many critical misses",
+        "Score below the agreed floor",
+        "The test set was empty",
+        "The rubric is unavailable"
+      ],
+      "correct": 1,
+      "explanation": "The critical condition is necessary but not sufficient; the score must also meet the minimum."
+    },
+    {
+      "stage": "post",
+      "question": "What keeps scores comparable across model versions?",
+      "options": [
+        "Change each rubric afterward",
+        "Select each model's best examples",
+        "Use a stable test and rubric",
+        "Measure only the shortest result"
+      ],
+      "correct": 2,
+      "explanation": "A consistent benchmark makes scores comparable rather than confounding model and evaluator changes."
+    },
+    {
+      "stage": "post",
+      "question": "How should a gate handle an empty evaluation set?",
+      "options": [
+        "Assume a perfect score",
+        "Treat it as a normal pass",
+        "Block until there is evidence",
+        "Treat every case as critical"
+      ],
+      "correct": 2,
+      "explanation": "There is no representative score without at least one evaluated case; missing evidence cannot satisfy a release gate."
+    }
+  ]
+}
