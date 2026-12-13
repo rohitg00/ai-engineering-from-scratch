@@ -1,29 +1,30 @@
 {
   "lesson": "139-data-platform-capstone",
   "title": "Verify a Data Platform Release",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "When is a rerun proof of idempotence?",
       "options": [
-        "Logical published output stays identical",
         "The second task starts at a later time",
         "Logs contain the same number of lines",
+        "Logical published output stays identical",
         "An engineer manually removes duplicates"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "An idempotent publication yields the same logical result from the same input without manual repair."
     },
     {
       "stage": "check",
       "question": "Which release test addresses unauthorized raw access?",
       "options": [
-        "Verify that the editor can read raw data",
         "Attempt a raw read as the consumer",
+        "Verify that the editor can read raw data",
         "Check only the curated dashboard load time",
         "List all columns under an admin identity"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "The denied raw read tests the boundary using the consumer's actual scope."
     },
     {
@@ -31,35 +32,35 @@
       "question": "A recovery is fast but loses too much data. What action fits?",
       "options": [
         "Approve because the RTO passed",
-        "Replace the recovery objective with latency",
         "Withhold approval; the RPO failed",
+        "Replace the recovery objective with latency",
         "Remove recovery loss from the packet"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Loss and recovery time are independently evaluated; passing one cannot override the other."
     },
     {
       "stage": "check",
       "question": "Four late events were observed but only three corrected. Which gate fails?",
       "options": [
+        "Stream reconciliation",
         "Warehouse access scope",
         "Isolated restoration",
-        "Batch idempotence",
-        "Stream reconciliation"
+        "Batch idempotence"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "The reported correction count does not account for all known very late events."
     },
     {
       "stage": "post",
       "question": "What makes a rollback decision reproducible?",
       "options": [
-        "A named owner, trigger, and prior version",
         "A green volume chart from the previous week",
+        "A named owner, trigger, and prior version",
         "A copied screenshot without timestamps",
         "A note saying to restore if necessary"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Concrete ownership, thresholds, and rollback targets allow another operator to make the same decision."
     },
     {
@@ -67,11 +68,11 @@
       "question": "What evidence goes beyond the release validator's five gates?",
       "options": [
         "The expected warehouse revenue total",
-        "Feature time and document provenance",
         "The digest of the rerun batch partition",
-        "The measured restoration time"
+        "The measured restoration time",
+        "Feature time and document provenance"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "The packet can record AI-serving evidence separately because the release fixture does not gate it."
     }
   ]

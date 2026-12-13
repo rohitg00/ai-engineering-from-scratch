@@ -1,17 +1,18 @@
 {
   "lesson": "127-data-for-ml-and-rag",
   "title": "Prepare Point-in-Time Features and RAG Documents",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "Which value can a point-in-time feature use?",
       "options": [
-        "One known by the prediction time",
         "One backfilled even if not yet available",
+        "One known by the prediction time",
         "One stored by a different entity",
         "One with the largest future value"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Both observation and availability cutoffs must hold for the same entity."
     },
     {
@@ -32,22 +33,22 @@
       "options": [
         "Shuffle related observations individually",
         "Use later data to train and earlier to test",
-        "Train on earlier dates and test later",
-        "Pool the splits"
+        "Pool the splits",
+        "Train on earlier dates and test later"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "A chronological split mimics learning from information that precedes the future evaluation period."
     },
     {
       "stage": "check",
       "question": "What lets users trace an answer passage?",
       "options": [
+        "A source version and page reference",
         "A chunk's position in a score array",
         "The model's maximum context length",
-        "The destination index billing account",
-        "A source version and page reference"
+        "The destination index billing account"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Document identifiers, versions, and passage locations connect retrieved text to the original evidence."
     },
     {
@@ -67,11 +68,11 @@
       "question": "Why avoid mixing embeddings from incompatible models?",
       "options": [
         "The warehouse drops numeric columns",
-        "Their similarity scores are not comparable",
         "Their document URLs become invalid",
+        "Their similarity scores are not comparable",
         "The storage classes lose lifecycle rules"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Equal dimensionality does not imply vectors share the same semantic space or distance behavior."
     }
   ]

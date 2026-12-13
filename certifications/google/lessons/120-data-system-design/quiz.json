@@ -1,6 +1,7 @@
 {
   "lesson": "120-data-system-design",
   "title": "Design a Governed Data Platform",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -18,12 +19,12 @@
       "stage": "check",
       "question": "Which principal normally queries only the curated dataset?",
       "options": [
-        "The curated-data reporting consumer",
         "The backup restoration worker",
         "The raw transformation worker",
-        "The landing-data writer"
+        "The landing-data writer",
+        "The curated-data reporting consumer"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "A reporting principal should receive the narrow interface required by its job, not general raw-table access."
     },
     {
@@ -31,11 +32,11 @@
       "question": "A replica mirrored a bad delete. What capability should be exercised next?",
       "options": [
         "Repeat the bad write against staging",
-        "Restore a known clean backup",
         "Raise the warehouse's query capacity",
+        "Restore a known clean backup",
         "Add a replica"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "An independent clean version can restore history that synchronized copies have already lost."
     },
     {
@@ -43,23 +44,23 @@
       "question": "Where should temporary staging be checked for residency?",
       "options": [
         "Only for data encrypted with Google keys",
-        "Only if the final dataset is multi-regional",
         "Along with results, backups, and source data",
+        "Only if the final dataset is multi-regional",
         "Only after the final report has been published"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Temporary data is still within the obligation when it contains protected records."
     },
     {
       "stage": "post",
       "question": "A read-only report user can query raw tables. What changes first?",
       "options": [
+        "Remove the inherited raw grant",
         "Add a report filter",
         "Increase the catalog scan frequency",
-        "Change the encryption key schedule",
-        "Remove the inherited raw grant"
+        "Change the encryption key schedule"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "A view cannot constrain a principal who already has direct access to its underlying source."
     },
     {

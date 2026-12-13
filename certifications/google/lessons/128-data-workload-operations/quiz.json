@@ -1,6 +1,7 @@
 {
   "lesson": "128-data-workload-operations",
   "title": "Operate and Recover Data Workloads",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -42,24 +43,24 @@
       "stage": "check",
       "question": "What can protect urgent queries from heavy backfills?",
       "options": [
-        "Dedicated capacity for critical jobs",
         "More worker retries on the backfill DAG",
         "A longer object retention setting",
+        "Dedicated capacity for critical jobs",
         "Splitting cost reports by billing month"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Capacity assignments isolate workloads in supported reservation configurations."
     },
     {
       "stage": "post",
       "question": "What check follows an apparently successful restore?",
       "options": [
-        "Rely on the scheduler's default success status and dashboard",
         "Reconcile restored data and verify freshness",
+        "Rely on the scheduler's default success status and dashboard",
         "Rewrite the entire source without a check",
         "Pause metrics collection"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "A green restore task is insufficient; the recovered data and intended read path must be verified."
     },
     {
@@ -67,11 +68,11 @@
       "question": "Why might a replica not solve logical corruption?",
       "options": [
         "It forces all SQL queries into batch mode",
-        "It disables metadata replication",
         "A copy can faithfully replicate corruption",
+        "It disables metadata replication",
         "It always drops rows during normal operation"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Replica behavior can preserve the corrupted write, so recovery may require a clean historical version."
     }
   ]

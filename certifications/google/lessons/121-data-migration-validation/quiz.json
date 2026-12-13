@@ -1,6 +1,7 @@
 {
   "lesson": "121-data-migration-validation",
   "title": "Validate a Data Migration and Cutover",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -18,12 +19,12 @@
       "stage": "check",
       "question": "A team needs database changes in an analytics sink. Which service fits supported CDC sources?",
       "options": [
-        "BigQuery BI Engine",
         "Datastream for CDC",
+        "BigQuery BI Engine",
         "Storage Transfer Service",
         "Transfer Appliance shipment"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Datastream captures supported database changes; an appliance or object transfer does not provide continuous CDC."
     },
     {
@@ -31,11 +32,11 @@
       "question": "Two tables have equal counts but one account is wrong. Which check helps?",
       "options": [
         "Compare duration of both jobs",
-        "Compare number of sink partitions",
         "Compare values by stable key",
+        "Compare number of sink partitions",
         "Compare export sizes"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Keyed comparisons catch different values that do not change the overall row count."
     },
     {
@@ -54,12 +55,12 @@
       "stage": "post",
       "question": "Rollback must preserve new-side commits. Which plan addresses that?",
       "options": [
-        "Reconcile new writes before reversing traffic",
         "Revert DNS after the first failed report",
         "Restore only the baseline source snapshot",
+        "Reconcile new writes before reversing traffic",
         "Discard new target rows by ingest time"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Rollback needs a path to preserve acknowledged changes that did not occur on the old source."
     },
     {

@@ -1,6 +1,7 @@
 {
   "lesson": "124-data-storage-selection",
   "title": "Choose Storage from Access Patterns",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -19,11 +20,11 @@
       "question": "Which pattern fits Bigtable with a suitable key?",
       "options": [
         "Unstructured archival object reads",
-        "High-volume low-latency keyed lookups",
         "Cross-row relational transactions",
+        "High-volume low-latency keyed lookups",
         "Complex warehouse scans and joins"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Bigtable is designed for low-latency keyed access at scale when the key matches the workload."
     },
     {
@@ -31,11 +32,11 @@
       "question": "Which risk comes with a sequential leading Bigtable key?",
       "options": [
         "Every write becomes a SQL transaction",
-        "Object retention immediately expires",
         "Writes concentrate in a narrow range",
+        "Object retention immediately expires",
         "Warehouse partitions lose their dates"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Concentrated key ranges can become hot; a key design must account for access distribution."
     },
     {
@@ -43,35 +44,35 @@
       "question": "Why can a colder storage class cost more for busy data?",
       "options": [
         "Archive keeps two mandatory hot replicas",
+        "Reads and early deletion can add charges",
         "Busy data cannot use object lifecycle rules",
-        "Colder objects require a paid VM always",
-        "Reads and early deletion can add charges"
+        "Colder objects require a paid VM always"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Retrieval behavior and minimum duration can outweigh the nominal per-byte storage difference."
     },
     {
       "stage": "post",
       "question": "Which evidence best tests a p95 target?",
       "options": [
-        "Peak mix with realistic key skew",
         "Average latency from one quiet hour",
         "One cold request",
-        "Published storage capacity per region"
+        "Published storage capacity per region",
+        "Peak mix with realistic key skew"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Tail performance depends on concurrency, skew, and operation mix, not average latency from a quiet test."
     },
     {
       "stage": "post",
       "question": "A cheap cache loses entries on restart. What should be designed?",
       "options": [
-        "A location for discarded payloads",
         "An authoritative backing store",
+        "A location for discarded payloads",
         "A new analytics data partition",
         "A bigger log export destination"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "A cache cannot substitute for the authoritative state when its contents can be evicted or lost."
     }
   ]

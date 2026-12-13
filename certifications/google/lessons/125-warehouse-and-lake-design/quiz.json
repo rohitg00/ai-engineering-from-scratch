@@ -1,6 +1,7 @@
 {
   "lesson": "125-warehouse-and-lake-design",
   "title": "Design a Warehouse and Governed Data Lake",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -8,10 +9,10 @@
       "options": [
         "Which service stores backups",
         "How long rows stay cached",
-        "What each row represents",
-        "Which query job ran first"
+        "Which query job ran first",
+        "What each row represents"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Grain identifies the real-world event or entity represented by exactly one fact row."
     },
     {
@@ -20,10 +21,10 @@
       "options": [
         "The warehouse drops both copies",
         "The order's ID changes automatically",
-        "The join becomes an atomic write",
-        "The joined result counts it twice"
+        "The joined result counts it twice",
+        "The join becomes an atomic write"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Each matching dimension row produces a join result, so sums can be inflated."
     },
     {
@@ -43,11 +44,11 @@
       "question": "Why preserve raw object generations?",
       "options": [
         "Reduce query capacity on every join",
-        "Replay the original snapshot",
         "Make the product catalog editable",
-        "Grant consumers access to more fields"
+        "Grant consumers access to more fields",
+        "Replay the original snapshot"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Immutable input versions let a corrected transformation reproduce the exact ingest boundary."
     },
     {
@@ -55,11 +56,11 @@
       "question": "Which metadata helps trace a published metric?",
       "options": [
         "Password rotation time for backups",
-        "Connection pool size at the source",
         "Lineage to the exact input generation",
+        "Connection pool size at the source",
         "Default project color, display label, and icon"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Lineage links the output back to its inputs so operators can audit or replay the processing."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "A single mutable copy of every table",
         "Universal raw access for all analysts",
-        "Every domain's production writer role",
-        "Common rules for ownership and classification"
+        "Common rules for ownership and classification",
+        "Every domain's production writer role"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Standards can be common while individual domains own and operate their data products."
     }
   ]

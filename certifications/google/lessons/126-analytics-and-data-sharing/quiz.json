@@ -1,41 +1,42 @@
 {
   "lesson": "126-analytics-and-data-sharing",
   "title": "Serve and Share Analytics Safely",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What can a supported BigQuery dry run estimate?",
       "options": [
-        "Bytes a query should process",
         "Final account spend after discounts",
         "The source network's cache hit rate",
+        "Bytes a query should process",
         "Exact end-user response time"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "A dry run can estimate scan bytes, but it does not execute the query or guarantee user latency."
     },
     {
       "stage": "check",
       "question": "What change can help a date-partitioned dashboard?",
       "options": [
-        "Select every column",
         "Filter on the partition column",
+        "Select every column",
         "Retain duplicate dimension matches",
         "Remove the dashboard's date window"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "An eligible filter can prune partitions that do not contain the required data."
     },
     {
       "stage": "check",
       "question": "A partner needs aggregate results but not raw reads. What fits?",
       "options": [
+        "An authorized view over the source",
         "Source project Editor",
         "A private name for the unfiltered table",
-        "An authorized view over the source",
         "A BI Engine reservation for the partner"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "An authorized view lets consumers query approved results without granting source table permissions."
     },
     {
@@ -54,12 +55,12 @@
       "stage": "post",
       "question": "What must be planned separately for a downloaded export?",
       "options": [
-        "Access and retention of the copied data",
         "Slot assignment of the publisher's jobs",
+        "Access and retention of the copied data",
         "Update frequency of the live view query",
         "Clustering used in the original source"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "A copied file does not inherit the query authorization changes made to its original view."
     },
     {

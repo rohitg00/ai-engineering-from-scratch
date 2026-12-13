@@ -556,6 +556,11 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(pde.domains.map(domain => domain.weight), [22, 25, 20, 15, 18]);
   assert.equal(pde.lessons.filter(lesson => lesson.required).length, 10);
   assert.match(pde.lessons.at(-1).path, /139-data-platform-capstone$/);
+  for (const lesson of pde.lessons.filter(lesson => lesson.required)) {
+    const quiz = JSON.parse(fs.readFileSync(path.join(root, lesson.path, 'quiz.json'), 'utf8'));
+    const positions = quiz.questions.map(question => question.correct);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), lesson.path);
+  }
   assert.equal(certifications.assessmentsById['google-pde-diagnostic'].questions.length, 12);
   assert.equal(certifications.assessmentsById['google-pde-mock-01'].questions.length, 50);
   for (const id of ['google-pde-diagnostic', 'google-pde-mock-01']) {

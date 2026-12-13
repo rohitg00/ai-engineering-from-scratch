@@ -1,17 +1,18 @@
 {
   "lesson": "122-batch-data-pipelines",
   "title": "Build a Replayable Batch Pipeline",
+  "answerPositionOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What does a replay manifest pin?",
       "options": [
         "The last worker start time",
+        "The input object generations",
         "The current warehouse bill",
-        "The dashboard export directory",
-        "The input object generations"
+        "The dashboard export directory"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Pinning object generations ensures a retry can read the same source rather than a newer file."
     },
     {
@@ -31,11 +32,11 @@
       "question": "What should happen to an invalid input row?",
       "options": [
         "Replace it with zero",
-        "Quarantine it with source lineage",
         "Replace it with the previous row",
+        "Quarantine it with source lineage",
         "Publish it and drop the run log"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Quarantine preserves evidence while keeping an invalid observation out of published data."
     },
     {
@@ -44,10 +45,10 @@
       "options": [
         "Use an unrelated target date on retry",
         "Increase the batch processing slots",
-        "Replace only that target partition",
-        "Append results with fresh run IDs"
+        "Append results with fresh run IDs",
+        "Replace only that target partition"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Replacement is idempotent when the full intended output is computed before the target partition changes."
     },
     {
