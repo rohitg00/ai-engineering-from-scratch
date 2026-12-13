@@ -6,24 +6,24 @@
       "stage": "pre",
       "question": "Which value can a point-in-time feature use?",
       "options": [
+        "One known by the prediction time",
         "One backfilled even if not yet available",
-        "One with the largest future value",
         "One stored by a different entity",
-        "One known by the prediction time"
+        "One with the largest future value"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Both observation and availability cutoffs must hold for the same entity."
     },
     {
       "stage": "check",
       "question": "A ticket arrives after prediction with an older event time. What should training do?",
       "options": [
+        "Add it if the training label is known",
         "Exclude it from that prediction",
-        "Move its arrival time to the event time",
         "Average its value with current features",
-        "Add it if the training label is known"
+        "Move its arrival time to the event time"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "The record was not available to the deployed system at that time, regardless of its event timestamp."
     },
     {
@@ -31,11 +31,11 @@
       "question": "Which split fits evaluation on a later production period?",
       "options": [
         "Shuffle related observations individually",
-        "Train on earlier dates and test later",
         "Use later data to train and earlier to test",
+        "Train on earlier dates and test later",
         "Pool the splits"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "A chronological split mimics learning from information that precedes the future evaluation period."
     },
     {
@@ -43,11 +43,11 @@
       "question": "What lets users trace an answer passage?",
       "options": [
         "A chunk's position in a score array",
+        "The model's maximum context length",
         "The destination index billing account",
-        "A source version and page reference",
-        "The model's maximum context length"
+        "A source version and page reference"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Document identifiers, versions, and passage locations connect retrieved text to the original evidence."
     },
     {
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Why avoid mixing embeddings from incompatible models?",
       "options": [
-        "Their document URLs become invalid",
+        "The warehouse drops numeric columns",
         "Their similarity scores are not comparable",
-        "The storage classes lose lifecycle rules",
-        "The warehouse drops numeric columns"
+        "Their document URLs become invalid",
+        "The storage classes lose lifecycle rules"
       ],
       "correct": 1,
       "explanation": "Equal dimensionality does not imply vectors share the same semantic space or distance behavior."

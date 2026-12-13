@@ -558,6 +558,12 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(pde.lessons.at(-1).path, /139-data-platform-capstone$/);
   assert.equal(certifications.assessmentsById['google-pde-diagnostic'].questions.length, 12);
   assert.equal(certifications.assessmentsById['google-pde-mock-01'].questions.length, 50);
+  for (const id of ['google-pde-diagnostic', 'google-pde-mock-01']) {
+    const positions = certifications.assessmentsById[id].questions
+      .filter(question => question.correct.length === 1)
+      .map(question => question.correct[0]);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), id);
+  }
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);

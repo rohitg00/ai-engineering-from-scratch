@@ -8,46 +8,46 @@
       "options": [
         "The last worker start time",
         "The current warehouse bill",
-        "The input object generations",
-        "The dashboard export directory"
+        "The dashboard export directory",
+        "The input object generations"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Pinning object generations ensures a retry can read the same source rather than a newer file."
     },
     {
       "stage": "check",
       "question": "Which tool manages dependent warehouse-native SQL models and assertions?",
       "options": [
-        "Cloud Storage",
+        "Dataform SQL workflows",
         "Cloud Logging",
         "Transfer Appliance",
-        "Dataform SQL workflows"
+        "Cloud Storage"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Dataform provides a dependency workflow and assertions for SQL transformations in BigQuery."
     },
     {
       "stage": "check",
       "question": "What should happen to an invalid input row?",
       "options": [
-        "Quarantine it with source lineage",
         "Replace it with zero",
+        "Quarantine it with source lineage",
         "Replace it with the previous row",
         "Publish it and drop the run log"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Quarantine preserves evidence while keeping an invalid observation out of published data."
     },
     {
       "stage": "check",
       "question": "How can a complete daily partition be replayed without duplicates?",
       "options": [
-        "Append results with fresh run IDs",
-        "Replace only that target partition",
         "Use an unrelated target date on retry",
-        "Increase the batch processing slots"
+        "Increase the batch processing slots",
+        "Replace only that target partition",
+        "Append results with fresh run IDs"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Replacement is idempotent when the full intended output is computed before the target partition changes."
     },
     {
@@ -55,23 +55,23 @@
       "question": "When does Composer's retry make a sink safe?",
       "options": [
         "Whenever the pipeline is scheduled",
+        "When the input filename is shortened",
         "When its retries are set to infinity",
-        "Only if publication handles repeats",
-        "When the input filename is shortened"
+        "Only if publication handles repeats"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "A repeated task is expected behavior; the write strategy must still prevent duplicate or partial publication."
     },
     {
       "stage": "post",
       "question": "Record counts match but sales differ. What must be reconciled?",
       "options": [
-        "The number of deployed worker nodes",
+        "Accepted amounts and business totals",
         "Log sizes and retries",
-        "Write permissions on the staging bucket",
-        "Accepted amounts and business totals"
+        "The number of deployed worker nodes",
+        "Write permissions on the staging bucket"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "When amounts matter, row counts alone cannot prove that the transformed result is correct."
     }
   ]

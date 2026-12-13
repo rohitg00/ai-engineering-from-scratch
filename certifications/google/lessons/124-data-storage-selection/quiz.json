@@ -8,8 +8,8 @@
       "options": [
         "Hard workload requirements",
         "Product names",
-        "The default dashboard filters",
-        "The service owner's team size"
+        "The service owner's team size",
+        "The default dashboard filters"
       ],
       "correct": 0,
       "explanation": "Location and needed behavior determine which comparisons are valid before prices are ranked."
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "Which pattern fits Bigtable with a suitable key?",
       "options": [
-        "Complex warehouse scans and joins",
+        "Unstructured archival object reads",
         "High-volume low-latency keyed lookups",
         "Cross-row relational transactions",
-        "Unstructured archival object reads"
+        "Complex warehouse scans and joins"
       ],
       "correct": 1,
       "explanation": "Bigtable is designed for low-latency keyed access at scale when the key matches the workload."
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "Why can a colder storage class cost more for busy data?",
       "options": [
-        "Colder objects require a paid VM always",
-        "Busy data cannot use object lifecycle rules",
         "Archive keeps two mandatory hot replicas",
+        "Busy data cannot use object lifecycle rules",
+        "Colder objects require a paid VM always",
         "Reads and early deletion can add charges"
       ],
       "correct": 3,
@@ -55,8 +55,8 @@
       "question": "Which evidence best tests a p95 target?",
       "options": [
         "Peak mix with realistic key skew",
-        "One cold request",
         "Average latency from one quiet hour",
+        "One cold request",
         "Published storage capacity per region"
       ],
       "correct": 0,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "A cheap cache loses entries on restart. What should be designed?",
       "options": [
-        "A new analytics data partition",
+        "A location for discarded payloads",
         "An authoritative backing store",
-        "A bigger log export destination",
-        "A location for discarded payloads"
+        "A new analytics data partition",
+        "A bigger log export destination"
       ],
       "correct": 1,
       "explanation": "A cache cannot substitute for the authoritative state when its contents can be evicted or lost."
