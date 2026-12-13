@@ -1,17 +1,18 @@
 {
   "lesson": "241-organization-logging-and-log-troubleshooting",
   "title": "Organization Logging and Log Troubleshooting",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which CloudTrail event type records S3 object deletions?",
       "options": [
-        "Data events",
         "Network activity events",
         "Insights events",
-        "Management events"
+        "Management events",
+        "Data events"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Object-level operations such as DeleteObject are data events, which are not recorded unless you select them."
     },
     {
@@ -30,12 +31,12 @@
       "stage": "check",
       "question": "Logs stopped after a trail began using a KMS key. What should you check first after the bucket policy?",
       "options": [
+        "The key policy allows CloudTrail to use the key",
         "The VPC has a gateway endpoint for S3",
         "The bucket has S3 versioning turned on",
-        "The key policy allows CloudTrail to use the key",
         "The trail selects data events for the bucket"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "With encryption enabled, CloudTrail must be allowed to use the key; a missing key permission stops delivery."
     },
     {
@@ -54,12 +55,12 @@
       "stage": "post",
       "question": "Why does Security Lake normalize data to OCSF?",
       "options": [
-        "Queries can correlate sources by shared fields",
         "It stops services from writing raw logs",
         "It encrypts every source with one KMS key",
+        "Queries can correlate sources by shared fields",
         "It replaces CloudTrail as the API log"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "OCSF gives sources a common schema, so analytics tools can join and filter them consistently."
     },
     {
@@ -67,11 +68,11 @@
       "question": "An audit needs one year of flow logs, but the log group keeps 90 days. What is the fix?",
       "options": [
         "Make the trail cover all Regions",
-        "Raise retention on that log group",
         "Turn on log file integrity validation",
+        "Raise retention on that log group",
         "Enable data events on the trail"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Retention is set per log group; the other settings do not change how long flow logs are kept."
     }
   ]

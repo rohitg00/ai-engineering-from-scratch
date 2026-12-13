@@ -5,6 +5,7 @@
   "kind": "diagnostic",
   "title": "Security Specialty Diagnostic",
   "timeLimitMinutes": 45,
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "id": "scs-c03-diag-001",
@@ -33,13 +34,13 @@
       "type": "single",
       "prompt": "An auditor needs proof of who deleted objects from a payroll bucket. The organization trail records management events only. What must change for future deletions?",
       "options": [
+        "Select S3 data events for the payroll bucket on the trail",
         "Create an S3 lifecycle rule that keeps noncurrent versions",
         "Turn on VPC Flow Logs for the subnet that hosts the bucket",
-        "Enable CloudTrail Insights events on the organization trail",
-        "Select S3 data events for the payroll bucket on the trail"
+        "Enable CloudTrail Insights events on the organization trail"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Object deletions are data events, which trails do not record unless they are selected, so the trail needs a data event selector for that bucket.",
       "references": [
@@ -53,13 +54,13 @@
       "type": "single",
       "prompt": "CloudTrail stopped delivering logs right after the trail was switched to a customer managed KMS key. The bucket policy is unchanged. What is the most likely cause?",
       "options": [
-        "The key policy does not allow CloudTrail to use the key",
         "The trail no longer records events from other Regions",
         "The bucket lifecycle rule expired the newest log objects",
-        "Log file integrity validation was turned off by the change"
+        "Log file integrity validation was turned off by the change",
+        "The key policy does not allow CloudTrail to use the key"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "When a trail encrypts with a customer managed key, the key policy must allow the CloudTrail service to use it, or delivery fails.",
       "references": [
@@ -73,13 +74,13 @@
       "type": "single",
       "prompt": "During a tabletop exercise, responders find that nobody on call can deactivate an IAM user's access key. What should the team change before the next exercise?",
       "options": [
-        "Add the on-call engineers as IAM users with administrator access",
         "Provision a responder role with that permission and test assuming it",
+        "Add the on-call engineers as IAM users with administrator access",
         "Remove the key deactivation step from the incident runbook",
         "Ask the identity team to share its passwords with the on-call group"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Responders need pre-approved, tested access for each runbook step; broad standing admin access or shared passwords create new risks. Lesson 243 (Incident Response Readiness) practices this decision with synthetic fixtures.",
       "references": [
@@ -95,11 +96,11 @@
       "options": [
         "Delete the instance role and its policies",
         "Terminate the instance and launch a replacement",
-        "Tag the instance and snapshot its EBS volumes",
-        "Rebuild the instance from the hardened image"
+        "Rebuild the instance from the hardened image",
+        "Tag the instance and snapshot its EBS volumes"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Preserving evidence comes before actions that change or destroy state, so tagging and snapshots happen before containment and recovery. Lesson 244 (Forensics, Containment, and Recovery) practices this decision with synthetic fixtures.",
       "references": [
@@ -114,12 +115,12 @@
       "prompt": "A responder replaced an instance's security groups with an empty isolation group, but an existing attacker connection continued. Why?",
       "options": [
         "Isolation groups only take effect after the instance reboots",
+        "Tracked connections are not interrupted by security group rule changes",
         "Empty security groups allow all traffic until a rule is added",
-        "Security groups apply only to traffic that enters through a NAT gateway",
-        "Tracked connections are not interrupted by security group rule changes"
+        "Security groups apply only to traffic that enters through a NAT gateway"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Security groups track connections, and changing rules does not immediately interrupt tracked flows; a network ACL deny breaks them. Lesson 244 (Forensics, Containment, and Recovery) practices this decision with synthetic fixtures.",
       "references": [
@@ -133,13 +134,13 @@
       "type": "single",
       "prompt": "A web ACL allows a partner IP set at priority 20 and blocks over-limit sources with a rate-based rule at priority 10. The partner exceeds the limit. What happens?",
       "options": [
-        "The rate-based rule blocks the partner's requests",
         "The partner allow rule wins because allows override blocks",
         "Both rules apply and WAF counts the request",
+        "The rate-based rule blocks the partner's requests",
         "The web ACL default action decides the request"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "WAF evaluates rules from the lowest priority number, and the first terminating match decides, so the rate rule blocks first.",
       "references": [
@@ -273,13 +274,13 @@
       "type": "single",
       "prompt": "An administrator has kms:* in an IAM policy but cannot decrypt with a customer managed key. What is the likely cause?",
       "options": [
+        "The key policy does not let IAM policies grant access",
         "The key was created in a different Availability Zone",
         "The administrator has no permissions boundary",
-        "The key has automatic rotation turned on",
-        "The key policy does not let IAM policies grant access"
+        "The key has automatic rotation turned on"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "IAM policies can grant access to a KMS key only if the key policy allows the account's IAM policies to do so.",
       "references": [
@@ -293,13 +294,13 @@
       "type": "single",
       "prompt": "Trade records must not be deletable by anyone, including administrators, for seven years. Which configuration fits?",
       "options": [
-        "S3 Object Lock in compliance mode with a seven-year retention period",
         "A bucket policy that denies s3:DeleteObject to all IAM users",
         "S3 Versioning with a lifecycle rule that expires versions in seven years",
+        "S3 Object Lock in compliance mode with a seven-year retention period",
         "S3 Object Lock in governance mode with a seven-year retention period"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Compliance mode prevents any user, including the root user, from deleting or shortening retention until it expires; governance mode allows bypass.",
       "references": [
@@ -333,13 +334,13 @@
       "type": "single",
       "prompt": "A security team wants to stop member accounts from leaving the organization. Where should the deny be attached, and which accounts will it not affect?",
       "options": [
+        "Attach an SCP to the OUs; it does not affect the management account",
         "Attach a tag policy to each account; it does not affect sandbox OUs",
         "Attach a declarative policy; it does not affect the log archive account",
-        "Attach an SCP to the OUs; it does not affect the management account",
         "Attach an RCP to the root; it does not affect delegated administrators"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "SCPs limit principals in member accounts, including delegated administrators, but they never apply to the management account. Lesson 254 (Multi-Account Governance) practices this decision with synthetic fixtures.",
       "references": [

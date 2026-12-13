@@ -1,6 +1,7 @@
 {
   "lesson": "248-network-security-controls",
   "title": "Network Security Controls",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -31,11 +32,11 @@
       "question": "Entry 90 denies port 22 and entry 200 allows it. What happens to SSH?",
       "options": [
         "It is allowed by entry 200",
-        "It is denied by entry 90",
         "It depends on the security group",
+        "It is denied by entry 90",
         "It is allowed for tracked flows"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Network ACLs evaluate the lowest number first, and the first match decides."
     },
     {
@@ -43,11 +44,11 @@
       "question": "How should the database tier accept traffic only from the app tier?",
       "options": [
         "Open the port to the VPC CIDR block",
-        "Add an allow entry to the default ACL",
         "Reference the app security group as the source",
+        "Add an allow entry to the default ACL",
         "Place both tiers in one public subnet"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A security group source reference limits access to members of that group without listing addresses."
     },
     {

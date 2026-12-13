@@ -1,6 +1,7 @@
 {
   "lesson": "247-generative-ai-application-guardrails",
   "title": "Generative AI Application Guardrails",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -19,23 +20,23 @@
       "question": "Malicious instructions arrive inside a retrieved ticket. What is this called?",
       "options": [
         "Model poisoning during training",
-        "Indirect prompt injection",
         "System prompt leakage by logging",
-        "Unbounded consumption of tokens"
+        "Unbounded consumption of tokens",
+        "Indirect prompt injection"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Injected text from data the model reads, rather than from the user, is indirect injection."
     },
     {
       "stage": "check",
       "question": "Which Bedrock Guardrails policy can mask email addresses in a response?",
       "options": [
+        "Sensitive information filters",
         "Contextual grounding checks",
         "Denied topics",
-        "Sensitive information filters",
         "Word filters"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Sensitive information filters detect information such as email addresses and can block or mask it."
     },
     {
@@ -54,12 +55,12 @@
       "stage": "post",
       "question": "What does a contextual grounding check evaluate?",
       "options": [
-        "Whether the answer is supported by sources",
         "Whether the model is on the newest version",
         "Whether the user has MFA turned on",
+        "Whether the answer is supported by sources",
         "Whether the prompt has a denied topic"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Grounding checks score how well a response is supported by the provided source material."
     },
     {

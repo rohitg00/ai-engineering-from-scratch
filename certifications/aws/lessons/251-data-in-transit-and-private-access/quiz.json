@@ -1,6 +1,7 @@
 {
   "lesson": "251-data-in-transit-and-private-access",
   "title": "Data in Transit and Private Access",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -19,35 +20,35 @@
       "question": "A bucket must accept requests only through one VPC endpoint. What enforces it?",
       "options": [
         "A security group on the gateway endpoint",
-        "A route table entry for the S3 prefix list",
         "A bucket policy deny unless aws:SourceVpce matches",
+        "A route table entry for the S3 prefix list",
         "An endpoint policy that allows the bucket"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Only the bucket policy can refuse requests from other paths; the endpoint alone does not."
     },
     {
       "stage": "check",
       "question": "What risk does an endpoint policy that allows only your buckets reduce?",
       "options": [
+        "Copying data to an outside bucket",
         "Loss of objects during deletion",
         "Users without MFA signing in",
-        "Requests that skip TLS encryption",
-        "Copying data to an outside bucket"
+        "Requests that skip TLS encryption"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Without it, the endpoint can reach any bucket, including one an attacker controls."
     },
     {
       "stage": "check",
       "question": "Where do you set the minimum TLS version for an Application Load Balancer listener?",
       "options": [
-        "The listener's security policy",
         "The bucket policy of the logs",
         "The target group health check",
-        "The VPC network ACL"
+        "The VPC network ACL",
+        "The listener's security policy"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "ELB security policies define allowed protocol versions and ciphers for the listener."
     },
     {
@@ -55,23 +56,23 @@
       "question": "A requirement says traffic must stay encrypted all the way to the targets. What must change?",
       "options": [
         "The targets must be in a public subnet",
-        "The target group must use HTTPS",
         "The ALB must be internet-facing",
+        "The target group must use HTTPS",
         "The listener must use port 80"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "TLS ends at the listener unless the target group also uses an encrypted protocol."
     },
     {
       "stage": "post",
       "question": "Which service gives users application access without a VPN, checking device posture per request?",
       "options": [
+        "AWS Verified Access",
         "AWS Site-to-Site VPN tunnels",
         "AWS PrivateLink",
-        "AWS Verified Access",
         "AWS Client VPN"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Verified Access evaluates identity and device posture for each request to an application."
     }
   ]

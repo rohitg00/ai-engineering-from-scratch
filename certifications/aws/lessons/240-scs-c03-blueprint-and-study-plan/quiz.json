@@ -1,17 +1,18 @@
 {
   "lesson": "240-scs-c03-blueprint-and-study-plan",
   "title": "SCS-C03 Blueprint and Study Plan",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which exam code is the current AWS Certified Security - Specialty edition?",
       "options": [
-        "SCS-C03",
         "SCS-C02",
+        "SCS-C03",
         "SCS-C01",
         "SAP-C03"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "SCS-C03 replaced SCS-C02 on December 2, 2025, according to the guide's comparison appendix."
     },
     {
@@ -19,11 +20,11 @@
       "question": "Which SCS-C03 domain carries the largest weight?",
       "options": [
         "Incident Response response plans",
-        "Identity and Access Management",
         "Detection and log monitoring",
+        "Identity and Access Management",
         "Security Foundations and Governance"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Identity and Access Management is 20% of scored content, the highest of the six domains."
     },
     {
@@ -32,10 +33,10 @@
       "options": [
         "65",
         "15",
-        "50",
-        "75"
+        "75",
+        "50"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "The exam has 65 questions; 50 are scored and 15 are unscored and not identified."
     },
     {

@@ -1,17 +1,18 @@
 {
   "lesson": "244-forensics-containment-and-recovery",
   "title": "Forensics, Containment, and Recovery",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "Which evidence is lost when a compromised instance is stopped?",
       "options": [
         "EBS snapshots already taken",
-        "Memory and running process state",
         "CloudTrail events already delivered",
+        "Memory and running process state",
         "VPC Flow Logs in CloudWatch Logs"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Volatile state exists only while the instance runs; snapshots and delivered logs survive."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "Detach its role and reuse the host",
         "Clean it in place and keep it running",
-        "Replace it from a known-good image",
-        "Restart it to clear the attacker"
+        "Restart it to clear the attacker",
+        "Replace it from a known-good image"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Rebuilding from a hardened image avoids leaving unknown persistence on the old instance."
     }
   ]

@@ -1,6 +1,7 @@
 {
   "lesson": "255-secure-deployment-and-compliance-evidence",
   "title": "Secure Deployment and Compliance Evidence",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
@@ -8,10 +9,10 @@
       "options": [
         "Amazon Detective",
         "AWS Artifact",
-        "AWS CloudFormation Guard",
-        "AWS Resource Access Manager"
+        "AWS Resource Access Manager",
+        "AWS CloudFormation Guard"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "CloudFormation Guard checks templates against rules you write, so violations can fail a pipeline."
     },
     {
@@ -20,10 +21,10 @@
       "options": [
         "IAM Access Analyzer",
         "AWS Artifact agreements",
-        "Amazon Macie discovery jobs across accounts",
-        "CloudFormation StackSets"
+        "CloudFormation StackSets",
+        "Amazon Macie discovery jobs across accounts"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "StackSets deploy a stack to many accounts and Regions, including new accounts in target OUs."
     },
     {
@@ -43,11 +44,11 @@
       "question": "A Config rule finds an open SSH rule. What can fix it automatically?",
       "options": [
         "A new tag policy on the account",
-        "A remediation action with an Automation runbook",
         "A CloudFormation Guard rule file in the repository",
-        "An AWS Artifact compliance report"
+        "An AWS Artifact compliance report",
+        "A remediation action with an Automation runbook"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Config remediation can run Systems Manager Automation runbooks to correct noncompliant resources."
     },
     {
@@ -67,11 +68,11 @@
       "question": "Why is a three-month-old screenshot weak compliance evidence?",
       "options": [
         "It cannot be stored in Amazon S3",
+        "It does not show the current state",
         "It exceeds the Config rule limits",
-        "It is not signed by AWS Artifact",
-        "It does not show the current state"
+        "It is not signed by AWS Artifact"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Evidence must reflect the current configuration; continuous collection keeps it fresh."
     }
   ]

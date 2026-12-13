@@ -1,17 +1,18 @@
 {
   "lesson": "243-incident-response-readiness",
   "title": "Incident Response Readiness",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "What should every runbook step name besides the action?",
       "options": [
         "The cost center, budget alarm, and account tags",
-        "The Region and the default VPC ID",
         "An owner, a role, and the evidence produced",
+        "The Region and the default VPC ID",
         "The finding severity and its color code"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A step is executable only if someone owns it, has a role that can do it, and produces evidence."
     },
     {
@@ -20,22 +21,22 @@
       "options": [
         "Roles cannot be created during an incident",
         "It removes the need for any approvals",
-        "GuardDuty needs the role to emit findings",
-        "Responders can act without waiting for new access"
+        "Responders can act without waiting for new access",
+        "GuardDuty needs the role to emit findings"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Pre-approved roles let responders act at once; creating access under pressure is slow and error-prone."
     },
     {
       "stage": "check",
       "question": "Which service runs repeatable response steps as Automation runbooks?",
       "options": [
-        "AWS Systems Manager",
         "Amazon Macie",
         "AWS Artifact",
-        "AWS Shield Standard"
+        "AWS Shield Standard",
+        "AWS Systems Manager"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Systems Manager Automation runbooks perform steps such as isolation or snapshots the same way each time."
     },
     {
@@ -43,23 +44,23 @@
       "question": "A runbook has never been exercised. How should a readiness check treat it?",
       "options": [
         "As ready if every step has an owner",
-        "As stale and needing a rehearsal",
         "As ready because no step has failed",
-        "As exempt until its first real incident"
+        "As exempt until its first real incident",
+        "As stale and needing a rehearsal"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "A plan that was never rehearsed has unknown gaps, so it is stale until exercised."
     },
     {
       "stage": "post",
       "question": "A finding type pages on-call but has no runbook. What is the gap?",
       "options": [
+        "Coverage: responders must improvise",
         "Retention: the finding expires too soon",
         "Severity: the finding should be low",
-        "Coverage: responders must improvise",
         "Routing: EventBridge cannot match it"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Every paged finding type should map to a runbook trigger; otherwise the response is improvised."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "Deleting logs after an incident closes",
         "Skipping MFA for routine admin work",
-        "Granting developers permanent admin rights",
-        "Access when normal federation is unavailable"
+        "Access when normal federation is unavailable",
+        "Granting developers permanent admin rights"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Break-glass access is a tested emergency path used when the usual identity provider or roles cannot be used."
     }
   ]

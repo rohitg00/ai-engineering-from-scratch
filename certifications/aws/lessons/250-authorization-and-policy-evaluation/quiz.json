@@ -1,17 +1,18 @@
 {
   "lesson": "250-authorization-and-policy-evaluation",
   "title": "Authorization and Policy Evaluation",
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "stage": "pre",
       "question": "An identity policy allows an action and a bucket policy explicitly denies it. What is the result?",
       "options": [
         "Decided by the newest policy",
-        "Allowed only for the bucket owner",
         "Denied by the explicit deny",
+        "Allowed only for the bucket owner",
         "Allowed by the identity policy"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "An explicit deny in any applicable policy overrides every allow."
     },
     {
@@ -19,11 +20,11 @@
       "question": "A role's boundary allows only GetObject. Its identity policy allows PutObject. Can it upload?",
       "options": [
         "Yes, if the bucket has versioning",
+        "No, the boundary caps the permissions",
         "No, until the SCP grants PutObject",
-        "Yes, identity policies grant access",
-        "No, the boundary caps the permissions"
+        "Yes, identity policies grant access"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Effective permissions are the intersection of the identity policy and the boundary."
     },
     {
@@ -43,23 +44,23 @@
       "question": "Which policy type limits what external principals can do to your resources?",
       "options": [
         "Service-linked role policies",
-        "Resource control policies",
         "Service control policies",
-        "Permissions boundaries"
+        "Permissions boundaries",
+        "Resource control policies"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "RCPs set the maximum permissions on resources in member accounts, including for outside principals."
     },
     {
       "stage": "post",
       "question": "An ABAC policy compares project tags. A resource has no project tag. What happens?",
       "options": [
+        "The equality condition fails and denies",
         "The principal tag is copied to it",
         "The policy allows every principal",
-        "The equality condition fails and denies",
         "The SCP decides the request instead"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A missing tag on either side fails a simple equality comparison, so the allow does not apply."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "Amazon Inspector",
         "Network Access Analyzer",
-        "AWS Trusted Advisor",
-        "IAM Access Analyzer"
+        "IAM Access Analyzer",
+        "AWS Trusted Advisor"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Access Analyzer evaluates resource policies against a zone of trust such as your organization."
     }
   ]
