@@ -1,6 +1,7 @@
 {
   "lesson": "83-training-systems-and-tuning",
   "title": "Scale Training and Tune Models",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -19,23 +20,23 @@
       "question": "What does data parallelism replicate?",
       "options": [
         "Every labeling annotation",
-        "The model across workers",
         "The endpoint route table",
-        "Each registry access grant"
+        "Each registry access grant",
+        "The model across workers"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Each worker processes different data while keeping its own model replica."
     },
     {
       "stage": "check",
       "question": "Which metric reveals an input bottleneck?",
       "options": [
+        "Reader throughput and device idle time",
         "Mean user latency after deployment",
         "Number of output labels and classes",
-        "Reader throughput and device idle time",
         "Daily feature count and dataset age"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A saturated reader and idle devices point to feeding the training job."
     },
     {
@@ -43,23 +44,23 @@
       "question": "Why reserve a final test split?",
       "options": [
         "Tuning automatically labels the data",
+        "Tuning uses the validation split",
         "Validation cannot measure any metric",
-        "Test sets select the best trial",
-        "Tuning uses the validation split"
+        "Test sets select the best trial"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Validation is used for selection; preserve independent evidence for the final estimate."
     },
     {
       "stage": "post",
       "question": "Which dataset detail supports exact replay?",
       "options": [
-        "Versioned object manifest",
         "Total files at training time",
+        "Versioned object manifest",
         "Latest bucket display name",
         "Notebook thumbnail image"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "A versioned manifest can identify the exact objects in a training split."
     },
     {
@@ -67,11 +68,11 @@
       "question": "When is a CPU a good choice?",
       "options": [
         "It always beats available accelerators",
-        "It meets measured cost and time goals",
         "The accelerator runtime is already pinned",
+        "It meets measured cost and time goals",
         "The data is always larger on disk"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Measured cost and runtime matter more than whether an accelerator is available."
     }
   ]

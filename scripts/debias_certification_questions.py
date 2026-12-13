@@ -3,8 +3,9 @@
 
 The lesson quizzes and assessment files are hand-authored, but option order is
 mechanical. This script assigns balanced correct-position cycles per file while
-preserving each option's correctness. It is idempotent because it canonicalizes
-correct and incorrect option text before applying a content-seeded order.
+preserving each option's correctness. Banks can set answerOrder to shuffled to
+permute those assignments without changing their counts. It is idempotent
+because it canonicalizes option text before applying a content-seeded order.
 
 Usage:
     python3 scripts/debias_certification_questions.py
@@ -123,6 +124,25 @@ def questions_in(data: Any) -> list[dict[str, Any]]:
     return questions if isinstance(questions, list) else []
 
 
+def shuffled_group_indices(
+    questions: list[dict[str, Any]], relative_path: str,
+) -> dict[tuple[int, int], list[int]]:
+    counts: collections.Counter[tuple[int, int]] = collections.Counter()
+    for question in questions:
+        if isinstance(question, dict):
+            options = question.get("options")
+            parsed = correct_indices(question)
+            if isinstance(options, list) and parsed is not None:
+                counts[(len(options), len(parsed[0]))] += 1
+
+    orders = {}
+    for (options, correct), size in counts.items():
+        indices = list(range(size))
+        random.Random(seed_for(relative_path, f"answer-order:{options}:{correct}")).shuffle(indices)
+        orders[(options, correct)] = indices
+    return orders
+
+
 def process(path: Path) -> tuple[
     int,
     list[str],
@@ -132,6 +152,11 @@ def process(path: Path) -> tuple[
     data = json.loads(path.read_text(encoding="utf-8"))
     questions = questions_in(data)
     relative = path.relative_to(ROOT).as_posix()
+    orders = (
+        shuffled_group_indices(questions, relative)
+        if isinstance(data, dict) and data.get("answerOrder") == "shuffled"
+        else {}
+    )
     group_seen: collections.Counter[tuple[int, int]] = collections.Counter()
     distributions: dict[int, collections.Counter[tuple[int, ...]]] = collections.defaultdict(collections.Counter)
     errors: list[str] = []
@@ -147,7 +172,10 @@ def process(path: Path) -> tuple[
             continue
         indices, _ = parsed
         group = (len(options), len(indices))
-        did_change, error = rewrite_question(relative, question, group_seen[group])
+        group_index = group_seen[group]
+        if group in orders:
+            group_index = orders[group][group_index]
+        did_change, error = rewrite_question(relative, question, group_index)
         group_seen[group] += 1
         if error:
             errors.append(f"question[{index}] {error}")

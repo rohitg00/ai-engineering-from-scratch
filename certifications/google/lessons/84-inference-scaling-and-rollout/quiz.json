@@ -1,6 +1,7 @@
 {
   "lesson": "84-inference-scaling-and-rollout",
   "title": "Serve, Scale, and Roll Back Models",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -8,34 +9,34 @@
       "options": [
         "An overnight backfill",
         "A quarter-end archive job",
-        "A checkout decision in flight",
-        "A weekly enrichment report"
+        "A weekly enrichment report",
+        "A checkout decision in flight"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "The caller needs a response before completing the checkout."
     },
     {
       "stage": "check",
       "question": "What pins serving dependencies?",
       "options": [
+        "A versioned container digest",
         "A broad API allow policy",
         "A mutable latest image tag",
-        "The original notebook name",
-        "A versioned container digest"
+        "The original notebook name"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "A digest identifies the exact serving image rather than a moveable name."
     },
     {
       "stage": "check",
       "question": "What does a private route not replace?",
       "options": [
-        "Invocation authorization",
         "Approved private service routes",
+        "Invocation authorization",
         "Network access restrictions",
         "Private endpoint connectivity"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Network reachability and permission to invoke are independent properties."
     },
     {
@@ -43,11 +44,11 @@
       "question": "What is a canary's principal purpose?",
       "options": [
         "Train the next version on live traffic",
-        "Limit exposure while observing health",
         "Estimate lift without comparison groups",
-        "Replace input validation entirely"
+        "Replace input validation entirely",
+        "Limit exposure while observing health"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "A canary contains the blast radius while service guardrails are checked."
     },
     {
@@ -68,10 +69,10 @@
       "options": [
         "An overwritten feature transform",
         "A disabled monitoring policy",
-        "Only the latest model artifact",
-        "A runnable known-good version"
+        "A runnable known-good version",
+        "Only the latest model artifact"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Reversion must restore a tested and compatible version, not just a label."
     }
   ]

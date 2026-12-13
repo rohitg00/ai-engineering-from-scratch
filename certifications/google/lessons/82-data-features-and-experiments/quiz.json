@@ -1,17 +1,18 @@
 {
   "lesson": "82-data-features-and-experiments",
   "title": "Prepare ML Data and Track Experiments",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What timestamp constrains a feature join?",
       "options": [
         "The model approval date",
-        "The prediction cutoff",
         "The file export deadline",
+        "The prediction cutoff",
         "The billing period end"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Only include values observable at the actual time of prediction."
     },
     {
@@ -19,11 +20,11 @@
       "question": "Which reader operation leaks information?",
       "options": [
         "Filtering by event time",
-        "Sorting by availability",
         "Using a later correction",
+        "Sorting by availability",
         "Pinning a feature snapshot"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "A correction received later was not available to the deployed model."
     },
     {
@@ -31,11 +32,11 @@
       "question": "What belongs in experiment metadata?",
       "options": [
         "Only the notebook title",
+        "The exact evaluation split",
         "Only the final model score",
-        "A reusable personal token",
-        "The exact evaluation split"
+        "A reusable personal token"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "A comparison must reproduce the examples used for evaluation."
     },
     {
@@ -55,11 +56,11 @@
       "question": "Which processing option fits small exploration?",
       "options": [
         "A custom inference service",
-        "In-memory Python",
         "A public model deployment",
-        "A distributed streaming fleet"
+        "A distributed streaming fleet",
+        "In-memory Python"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Small data can fit comfortably in memory without distributed execution."
     },
     {

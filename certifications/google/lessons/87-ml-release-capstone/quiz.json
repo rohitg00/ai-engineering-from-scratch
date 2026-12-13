@@ -1,6 +1,7 @@
 {
   "lesson": "87-ml-release-capstone",
   "title": "Capstone: Release a Monitored ML Model",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
@@ -42,12 +43,12 @@
       "stage": "check",
       "question": "What should an offline rehearsal not claim?",
       "options": [
+        "It measured live recovery time",
         "It tested the decision branches",
         "It caught missing traceability",
-        "It measured live recovery time",
         "It used synthetic input records"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A local decision exercise cannot establish actual production recovery time."
     },
     {
@@ -66,12 +67,12 @@
       "stage": "post",
       "question": "What is the next step if a canary fails and no rollback is ready?",
       "options": [
-        "Escalate to the incident owner",
         "Make the candidate its own fallback",
         "Ignore the failing telemetry",
+        "Escalate to the incident owner",
         "Expand traffic immediately"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "An unavailable rollback requires incident escalation, not expansion or a false recovery claim."
     }
   ]

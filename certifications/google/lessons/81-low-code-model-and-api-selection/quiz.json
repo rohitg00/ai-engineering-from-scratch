@@ -1,17 +1,18 @@
 {
   "lesson": "81-low-code-model-and-api-selection",
   "title": "Choose Low-Code Models and AI APIs",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "Which task naturally matches forecasting?",
       "options": [
-        "Estimate next week's orders",
         "Categorize a product photo",
+        "Estimate next week's orders",
         "Group similar merchant profiles",
         "Extract an invoice number"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Forecasting estimates a time-indexed future quantity."
     },
     {
@@ -19,11 +20,11 @@
       "question": "Where can SQL-native features be computed?",
       "options": [
         "Model Registry",
-        "BigQuery ML",
         "Model Monitoring",
+        "BigQuery ML",
         "Agent Platform Inference"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "BigQuery ML supports SQL-native model work near the source data."
     },
     {
@@ -31,23 +32,23 @@
       "question": "Which data enables supervised training?",
       "options": [
         "Request logs without outcomes",
-        "Container hashes by date",
         "Examples with target values",
+        "Container hashes by date",
         "Unlabeled rows with IDs"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Supervised objectives learn from targets attached to example inputs."
     },
     {
       "stage": "check",
       "question": "Which product targets language translation?",
       "options": [
+        "Cloud Translation",
         "BigQuery Model Registry",
         "Cloud Storage",
-        "Agent Platform Experiments",
-        "Cloud Translation"
+        "Agent Platform Experiments"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Cloud Translation serves the specialized task without custom model training."
     },
     {
@@ -67,11 +68,11 @@
       "question": "When is a deterministic report preferable?",
       "options": [
         "The task needs speech synthesis",
-        "Figures must reconcile exactly",
         "Creative variants are the goal",
-        "The task needs image generation"
+        "The task needs image generation",
+        "Figures must reconcile exactly"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Exact reconciliation is a better fit for deterministic rules than generated values."
     }
   ]

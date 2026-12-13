@@ -1,29 +1,30 @@
 {
   "lesson": "86-model-monitoring-and-responsible-ai",
   "title": "Monitor and Protect AI Solutions",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What evidence supports concept drift?",
       "options": [
-        "Changed outcomes for the same inputs",
         "A rotation of serving credentials",
+        "Changed outcomes for the same inputs",
         "A larger storage footprint alone",
         "An increase in the number of unlabeled inputs"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Concept drift is about the relationship between the inputs and the outcome."
     },
     {
       "stage": "check",
       "question": "What helps isolate transformation skew?",
       "options": [
-        "Use aggregate label outcomes only",
         "Replay identical records on both paths",
+        "Use aggregate label outcomes only",
         "Select the most recent training score",
         "Compare model accuracy across different production dates"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Fixing inputs across replays isolates differences in transformations."
     },
     {
@@ -43,11 +44,11 @@
       "question": "What do feature attributions not prove?",
       "options": [
         "That a particular input was inspected",
+        "The real-world effect of changing an input",
         "That the method assigned an influence score for that prediction",
-        "That the model returned a prediction",
-        "The real-world effect of changing an input"
+        "That the model returned a prediction"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "An explanation assigns model influence, not a causal effect in the real world."
     },
     {
@@ -67,11 +68,11 @@
       "question": "What comes first after a data exposure?",
       "options": [
         "Tune the model on current labels",
-        "Contain the disclosure and escalate",
         "Add workers to the endpoint pool",
-        "Raise the input-drift threshold"
+        "Raise the input-drift threshold",
+        "Contain the disclosure and escalate"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Containment and incident response precede optimization after a possible disclosure."
     }
   ]

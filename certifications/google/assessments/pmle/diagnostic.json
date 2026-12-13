@@ -5,6 +5,7 @@
   "kind": "diagnostic",
   "title": "Professional Machine Learning Engineer Diagnostic",
   "timeLimitMinutes": 25,
+  "answerOrder": "shuffled",
   "questions": [
     {
       "id": "pmle-diagnostic-1-01",
@@ -36,11 +37,11 @@
       "options": [
         "Drop timestamps before joining account rows",
         "Join to the latest values in the warehouse",
-        "Use feature values visible at authorization",
-        "Use chargebacks as both features and labels"
+        "Use chargebacks as both features and labels",
+        "Use feature values visible at authorization"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The outcome can serve as a label, but cannot be an input that was unknown at decision time. Using it as a feature inflates evaluation.",
       "references": [
@@ -55,12 +56,12 @@
       "prompt": "A training profile shows accelerators waiting between steps while the reader saturates. What is the best first intervention?",
       "options": [
         "Raise the gradient synchronization frequency",
+        "Improve input pipeline throughput",
         "Increase model depth and parameter count",
-        "Add more identical accelerators immediately",
-        "Improve input pipeline throughput"
+        "Add more identical accelerators immediately"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Device idle time and reader saturation point to an input bottleneck. Increase reader or transform efficiency and profile again before spending on extra compute.",
       "references": [
@@ -74,13 +75,13 @@
       "type": "single",
       "prompt": "An insurance team scores 9 million policies every Saturday; no caller waits for a response. Which serving mode fits?",
       "options": [
-        "Managed batch prediction with versioned outputs",
         "A permanently warm public online endpoint",
         "A column per customer in a notebook widget",
-        "A canary split among synchronous callers"
+        "A canary split among synchronous callers",
+        "Managed batch prediction with versioned outputs"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The job is asynchronous and throughput-oriented. Batch prediction avoids maintaining an always-on low-latency endpoint and can persist results and failures for downstream processing.",
       "references": [
@@ -95,12 +96,12 @@
       "prompt": "A pipeline retries after registering its model but before recording completion. What prevents duplicate artifacts?",
       "options": [
         "Give each retry a random production alias",
-        "Use a stable version key and idempotent registration",
         "Allow only manual retries after integration tests",
+        "Use a stable version key and idempotent registration",
         "Delete previous artifacts at the first retry"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "The retry should reconcile the desired version with existing state and return the existing artifact. A random identifier creates an additional side effect rather than recovering.",
       "references": [
@@ -137,11 +138,11 @@
       "options": [
         "Deploy a general image classifier endpoint",
         "Prompt a model to predict monthly spend",
-        "Evaluate a Document AI invoice processor",
-        "Train a BigQuery ML regression model"
+        "Train a BigQuery ML regression model",
+        "Evaluate a Document AI invoice processor"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The primary task is structured extraction from documents, not image recognition or prediction. Check field coverage and review low-confidence values before import.",
       "references": [
@@ -157,11 +158,11 @@
       "options": [
         "Store the shared key in a team directory",
         "Give notebook users project-wide owner rights",
-        "Publish the notebook with embedded outputs",
-        "Use scoped notebook execution identities"
+        "Use scoped notebook execution identities",
+        "Publish the notebook with embedded outputs"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Scoped identities retain attribution and reduce blast radius. Interactive access does not justify production-wide credentials or retaining sensitive output in a shared notebook.",
       "references": [
@@ -175,13 +176,13 @@
       "type": "single",
       "prompt": "A foundation model knows the facts but ignores a stable output format after clear prompts and examples. A curated set exists. What experiment is justified?",
       "options": [
-        "Compare a fine-tuned candidate on held-out tasks",
         "Add unrelated worker replicas to the notebook",
         "Evaluate the tuned candidate on training examples",
+        "Compare a fine-tuned candidate on held-out tasks",
         "Replace schema validation with natural language"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Fine-tuning can improve repeated task behavior when prompt controls are insufficient. Test on independent examples and retain deterministic schema checks to catch remaining invalid outputs.",
       "references": [
@@ -215,13 +216,13 @@
       "type": "single",
       "prompt": "Model Monitoring alerts on an input shift but the prediction labels are not mature. What should the retraining policy do?",
       "options": [
+        "Open a candidate evaluation without auto-promotion",
         "Disable future monitors for that feature",
         "Assume concept drift and move all traffic",
-        "Open a candidate evaluation without auto-promotion",
         "Promote the newest model from the registry"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "An input alert is not evidence of a target relationship change. Investigate the cause, generate a candidate if appropriate, and gate promotion with independent evidence.",
       "references": [
@@ -235,13 +236,13 @@
       "type": "single",
       "prompt": "Production numeric features differ sharply from training. Replaying identical records reproduces the mismatch because one path rounds cents. What should be investigated first?",
       "options": [
+        "Training-serving transformation skew",
         "A shift only in the downstream label",
         "An unrelated change in GPU scheduling",
-        "Concept drift inferred without labels",
-        "Training-serving transformation skew"
+        "Concept drift inferred without labels"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "The same inputs are transformed differently, directly demonstrating a train versus serve mismatch. Repair and replay the transformations before using population or label changes to explain it.",
       "references": [

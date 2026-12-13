@@ -1,17 +1,18 @@
 {
   "lesson": "85-ml-pipelines-and-retraining",
   "title": "Orchestrate ML Pipelines and Retraining",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What is an ML component artifact?",
       "options": [
+        "A versioned model or dataset",
         "A renamed cloud display label",
         "An unrecorded manual step",
-        "A versioned model or dataset",
         "An operator's browser history"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "An artifact is an independently identifiable input or output of a task."
     },
     {
@@ -30,12 +31,12 @@
       "stage": "check",
       "question": "What should CI verify early?",
       "options": [
-        "Code, contracts, and image builds",
         "Final certification scaled scores",
         "Unlabeled production accuracy",
+        "Code, contracts, and image builds",
         "All real-world model outcomes"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Continuous integration verifies components and packaging, not all eventual model outcomes."
     },
     {

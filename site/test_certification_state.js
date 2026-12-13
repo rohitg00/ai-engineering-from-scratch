@@ -233,6 +233,24 @@ test('PMLE shows the official question range separately from the weighted mock',
   assert.equal(certifications.assessmentsById['google-pmle-diagnostic'].questions.length, 12);
 });
 
+test('PMLE banks balance single-select positions without repeating a fixed cycle', () => {
+  const { parseCertifications } = require('./build');
+  const published = parseCertifications();
+  const track = published.tracks.find(entry => entry.id === 'google-pmle');
+  const banks = [
+    ...track.assessments.map(entry => published.assessmentsById[entry.id]),
+    ...track.lessons.map(entry => published.lessonsByPath[entry.path].quiz),
+  ];
+  for (const bank of banks) {
+    const positions = bank.questions
+      .flatMap(question => Array.isArray(question.correct) ? (question.correct.length === 1 ? question.correct : []) : [question.correct]);
+    const counts = [0, 0, 0, 0];
+    positions.forEach(position => counts[position]++);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1);
+    assert.ok(positions.slice(4).some((position, index) => position !== positions[index]), bank.id || bank.lesson);
+  }
+});
+
 function storedAttempts(storage) {
   return Array.from(storage.data.keys()).filter(key => key.includes(':attempt:')).map(key => JSON.parse(storage.data.get(key)));
 }

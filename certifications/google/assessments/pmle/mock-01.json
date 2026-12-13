@@ -5,6 +5,7 @@
   "kind": "mock",
   "title": "Professional Machine Learning Engineer Full Mock",
   "timeLimitMinutes": 120,
+  "answerOrder": "shuffled",
   "questions": [
     {
       "id": "pmle-mock-1-01",
@@ -15,11 +16,11 @@
       "options": [
         "Hold out every tenth row at random",
         "Hold out the newest rows only from training features",
-        "Use all months for both fit and score",
-        "Hold out the last complete month"
+        "Hold out the last complete month",
+        "Use all months for both fit and score"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A chronological holdout preserves the information available when the prediction would actually be made. Random splits or reused test rows can leak future patterns.",
       "references": [
@@ -53,13 +54,13 @@
       "type": "single",
       "prompt": "A regulated lender needs a reviewable first model for a numeric risk score and has a compact tabular dataset. Which baseline is defensible?",
       "options": [
-        "A large model with no explanation record",
         "An interpretable model with slice validation",
+        "A large model with no explanation record",
         "A generative service trained on pasted histories",
         "A random sampler with a dashboard ranking"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Start with an interpretable predictor that matches the inputs and review requirements. Compare quality and fairness evidence before accepting additional operational or explanation complexity.",
       "references": [
@@ -93,13 +94,13 @@
       "type": "single",
       "prompt": "The warehouse changes kilometers to meters without renaming the field. The trainer sees plausible integers. What catches the break earliest?",
       "options": [
+        "Validate units and expected ranges before training",
         "Rely on the unchanged column type alone",
         "Increase training epochs and plot loss later",
-        "Cache previous test scores across snapshots",
-        "Validate units and expected ranges before training"
+        "Cache previous test scores across snapshots"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Schema checks need semantic validations such as units and range, not just types. Train-time acceptance of unexpected values can silently corrupt a downstream model.",
       "references": [
@@ -113,13 +114,13 @@
       "type": "single",
       "prompt": "Overall false-positive rates are flat, but a new cohort is seldom reviewed. Which evidence makes a subgroup safety review meaningful?",
       "options": [
-        "Labeled slice rates and sample sizes",
         "Attributions only for the largest cohort",
         "The median size of all model requests",
+        "Labeled slice rates and sample sizes",
         "One global error percentage per week"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Aggregate rates can hide subgroup harm. A slice estimate needs representative labels, sufficient samples and severity context; absence of an alert is not enough.",
       "references": [
@@ -134,12 +135,12 @@
       "prompt": "A team wants groups of similar customers but has no target column. Which supervised alternative should it avoid using as its first experiment?",
       "options": [
         "Clustering on standardized behavioral features",
-        "Binary classification with fabricated targets",
         "An unlabeled segmentation baseline in SQL",
+        "Binary classification with fabricated targets",
         "Exploratory dimensionality reduction on the data"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Invented targets turn the assignment into a different problem and can disguise arbitrary groups. Clustering attempts to find structure without needing class labels.",
       "references": [
@@ -154,12 +155,12 @@
       "prompt": "A hospital's training task needs age bands, not full dates of birth. Which feature design minimizes exposure?",
       "options": [
         "Paste birth dates into shared experiment logs",
-        "Copy exact birth dates into model metadata",
         "Derive age bands in a governed boundary",
+        "Copy exact birth dates into model metadata",
         "Export identifiers before testing feature utility"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Only expose the information the model needs and enforce permissions at the data boundary. Limited derived attributes still require appropriate governance and access controls.",
       "references": [
@@ -173,13 +174,13 @@
       "type": "single",
       "prompt": "A retailer predicts a weekly value with a strong seasonal pattern. Which baseline gives a credible comparison before a deep model?",
       "options": [
+        "A seasonal time-series baseline",
         "A classifier on randomized future weeks",
         "An image model trained on chart screenshots",
-        "A text generator with no time index",
-        "A seasonal time-series baseline"
+        "A text generator with no time index"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A seasonal baseline covers an obvious predictive signal with low complexity. Compare both approaches over the same future-period split and relevant error measures.",
       "references": [
@@ -193,13 +194,13 @@
       "type": "single",
       "prompt": "An organization runs GKE for a prediction service that needs custom resource scheduling and network policies. What most directly supports the constraints?",
       "options": [
-        "Deploy a controlled serving workload on GKE",
         "Switch to a managed API with fixed scheduling",
+        "Deploy a controlled serving workload on GKE",
         "Move the model to nightly batch prediction",
         "Run the inference service inside a notebook"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "GKE gives the team orchestration control, in exchange for operational responsibilities. Batch or notebook solutions change the service contract rather than satisfying the requirements.",
       "references": [
@@ -213,13 +214,13 @@
       "type": "single",
       "prompt": "An org wants a managed DAG for artifact-based training, evaluation, and registration. It has no existing general-purpose scheduler dependency. What fits?",
       "options": [
-        "A dashboard that only compares model scores",
         "Agent Platform Pipelines for the ML DAG",
+        "A dashboard that only compares model scores",
         "An untracked loop in a shared notebook",
         "Separate endpoint requests for each pipeline stage"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "An ML-aware managed DAG provides repeatable artifact flow and task execution. Loose scripts and dashboards do not establish dependency order or reproducible run state.",
       "references": [
@@ -234,12 +235,12 @@
       "prompt": "A local explanation assigns a high value to one feature for a single score. What is safe to conclude?",
       "options": [
         "The explanation proves there is no bias",
-        "The feature explains all model decisions equally",
         "The method attributed influence in this case",
+        "The feature explains all model decisions equally",
         "Altering that input will cause the real outcome"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Attribution describes how a method assigns model influence under its background assumptions. It is not causal, global, or independent evidence that the overall system is fair.",
       "references": [
@@ -273,13 +274,13 @@
       "type": "single",
       "prompt": "An analyst iterates on simple joins and grouped counts over a warehouse table. Which approach avoids a needless data copy?",
       "options": [
-        "Transform the data in BigQuery SQL",
         "Run a bespoke streaming cluster for each join",
         "Dump the entire table into a notebook",
-        "Preprocess data with image classification calls"
+        "Preprocess data with image classification calls",
+        "Transform the data in BigQuery SQL"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Relational operations can execute where the data already resides. A notebook export increases handling and presents more places to govern without adding a needed capability.",
       "references": [
@@ -294,12 +295,12 @@
       "prompt": "A ranking model improves offline quality but takes five times as long and misses the request deadline. How should the decision be revised?",
       "options": [
         "Remove the deadline from evaluation reports",
-        "Compare faster candidates under the same SLO",
         "Pick the model with highest offline score",
+        "Compare faster candidates under the same SLO",
         "Switch to a larger model to improve recall"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A model that cannot deliver on time may be unusable even at superior quality. Evaluate actual operating constraints and compare on one representative benchmark.",
       "references": [
@@ -335,11 +336,11 @@
       "options": [
         "Start training from a shared engineer notebook",
         "Replace warehouse loads with prediction calls",
-        "Run every DAG component in one serving container",
-        "Coordinate the dependencies in an Airflow DAG"
+        "Coordinate the dependencies in an Airflow DAG",
+        "Run every DAG component in one serving container"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Existing general-purpose orchestration fits upstream scheduling and cross-system dependencies. Dedicated execution services can still run the individual ML training or evaluation jobs.",
       "references": [
@@ -374,12 +375,12 @@
       "prompt": "A managed tabular classification objective is supported for a labeled export. The team has no framework code, does not need SQL-native serving, and wants managed model search. What is most direct?",
       "options": [
         "A Document AI extractor over CSV renders",
-        "Agent Platform AutoML for tabular data",
         "A foundation model prompt with few examples",
-        "A hand-authored distributed GKE training job"
+        "A hand-authored distributed GKE training job",
+        "Agent Platform AutoML for tabular data"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The labeled tabular objective matches managed AutoML. A custom training stack adds operational work and document extraction is not the intended prediction task.",
       "references": [
@@ -394,12 +395,12 @@
       "prompt": "A notebook run depends on a hidden cell that updates the working dataframe. How do you preserve a repeatable prototype?",
       "options": [
         "Save only the notebook's final screenshot",
-        "Ask collaborators to rerun cells in any order",
         "Move the transform into versioned code",
+        "Ask collaborators to rerun cells in any order",
         "Record the package name but not the version"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Explicit execution order, pinned inputs, and versioned code make the run repeatable. A screenshot or an implicit notebook state cannot reconstruct a model reliably.",
       "references": [
@@ -433,13 +434,13 @@
       "type": "single",
       "prompt": "A team wants to detect a new version's latency regression before exposing most callers. Which method is most direct?",
       "options": [
-        "Canary with a small traffic share and stop rules",
         "Random offline splitting of historical labels",
+        "Canary with a small traffic share and stop rules",
         "Retune the champion during the deployment",
         "Full traffic migration on the first hour"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A limited canary measures live health at bounded exposure. Set enough observation time and samples, and revert instead of expanding if an operational guardrail fails.",
       "references": [
@@ -475,12 +476,12 @@
       "prompt": "Warehouse logs show new inputs became more common after a regional launch, while label quality is still unknown. What is established?",
       "options": [
         "Guaranteed business impact regression",
-        "Evidence that no drift occurred",
         "Input distribution drift",
+        "Evidence that no drift occurred",
         "Change in the target relationship"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "An observed change in input frequencies demonstrates distribution change. Testing concept drift or quality regression requires labels or another suitable estimate of outcomes.",
       "references": [
@@ -496,11 +497,11 @@
       "options": [
         "Fine-tune on last month's complete price list",
         "Use a larger model with unchanged context",
-        "Lower temperature without changing inputs",
-        "Ground answers in current authorized price data"
+        "Ground answers in current authorized price data",
+        "Lower temperature without changing inputs"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Missing current facts are a context problem. Retrieve evidence at request time and evaluate citations; model tuning is not a reliable mechanism for data freshness.",
       "references": [
@@ -514,13 +515,13 @@
       "type": "single",
       "prompt": "Two analysts need hosted notebooks with controlled permissions for prototyping. Their environment must not embed a static application key. Which setup fits?",
       "options": [
-        "Use managed notebooks with scoped identity",
         "Run unpinned copies against production data",
         "Use personal notebooks with a shared key",
-        "Publish an unauthenticated shared notebook"
+        "Publish an unauthenticated shared notebook",
+        "Use managed notebooks with scoped identity"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Workbench or Colab Enterprise can support governed interactive work. A scoped runtime identity and controlled datasets are preferable to granting trust based on a notebook URL.",
       "references": [
@@ -534,13 +535,13 @@
       "type": "single",
       "prompt": "A training job exits before the first batch with a permission error opening its versioned bucket. What should be checked first?",
       "options": [
-        "Change the loss and validation schedule",
         "Verify the job identity's scoped read access",
+        "Change the loss and validation schedule",
         "Increase accelerator memory on every worker",
         "Retry under a shared long-lived user key"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "The first failure occurs on data access and should be diagnosed at that boundary. Hardware and optimization settings cannot grant storage permissions to the job.",
       "references": [
@@ -555,12 +556,12 @@
       "prompt": "Product needs to know if a recommendation change improves conversions, not only whether serving remains healthy. What protocol fits?",
       "options": [
         "A deployment canary checking only error rate",
-        "A replay that replaces all holdout labels",
         "A randomized A/B test with an outcome metric",
+        "A replay that replaces all holdout labels",
         "A weekly report of overall endpoint volume"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Randomized treatment assignment and a predefined outcome support a business-impact comparison. Operational health alone cannot estimate a lift attributable to the model change.",
       "references": [
@@ -575,12 +576,12 @@
       "prompt": "A cache returns old training results after hyperparameters change. Which key is missing a required dimension?",
       "options": [
         "Logged release time plus every immutable input",
+        "Snapshot and code key missing parameters",
         "Full snapshot, parameters, and code key",
-        "Complete version key with explicit transform digest",
-        "Snapshot and code key missing parameters"
+        "Complete version key with explicit transform digest"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A deterministic step can reuse outputs only when all relevant inputs are the same. Hyperparameters change training behavior and belong in its content identity.",
       "references": [
@@ -594,13 +595,13 @@
       "type": "single",
       "prompt": "Input distribution appears stable but delayed labels now show lower accuracy using unchanged preprocessing. What hypothesis merits investigation?",
       "options": [
-        "The input-to-target relationship changed",
         "The model's baseline was never measured",
         "The input distribution necessarily shifted",
+        "The input-to-target relationship changed",
         "The cached artifact turned into a dataset"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A degradation with stable measured inputs can indicate concept drift. Confirm evaluation integrity, label arrival, and behavioral change before selecting a retraining or rollback policy.",
       "references": [
@@ -695,12 +696,12 @@
       "prompt": "A team runs many independent distributed preprocessing tasks in Python inside a managed pipeline. Which distinction supports using Ray?",
       "options": [
         "Use the deployment API as a preprocessing schema",
-        "Use Ray for computation inside orchestrated steps",
         "Use the model endpoint to schedule Python workers",
+        "Use Ray for computation inside orchestrated steps",
         "Use Ray as an immutable dataset catalog only"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Distributed execution and lifecycle orchestration solve different problems. Keep artifact dependencies and release gates explicit while using a suitable parallel runtime for the step.",
       "references": [
@@ -716,11 +717,11 @@
       "options": [
         "Treat the shift as proof of harmful outcomes",
         "Remove the feature across production at once",
-        "Compare attributions on a fixed replay set",
-        "Compare endpoint CPU instead of model versions"
+        "Compare endpoint CPU instead of model versions",
+        "Compare attributions on a fixed replay set"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "A fixed replay set helps separate effects of a new version from changed population or explanation configuration. Attribution drift alone is not a quality verdict.",
       "references": [
@@ -735,12 +736,12 @@
       "prompt": "A support assistant answers correctly using two Gemini models, but the smaller one sometimes triggers another request. Which cost measure decides the business trade-off?",
       "options": [
         "Candidate response size in characters",
+        "Total spend divided by accepted answers",
         "Maximum context length per model",
-        "Listed price per input token only",
-        "Total spend divided by accepted answers"
+        "Listed price per input token only"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Measure successful outcomes and include retries and fallback traffic. A cheaper request can be more expensive per useful answer if it needs repetitions.",
       "references": [
@@ -754,13 +755,13 @@
       "type": "single",
       "prompt": "A later run score improves, but its author cannot identify the test snapshot. Which evidence makes the improvement reproducible?",
       "options": [
-        "Record lineage and compare identical splits",
         "Save the runtime name without input versions",
         "Record only the final accuracy number",
-        "Repeat the winner on its training data"
+        "Repeat the winner on its training data",
+        "Record lineage and compare identical splits"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "An apparent gain can come from easier data rather than better modeling. Track the snapshot, split, code and artifact and compare the same evaluation set.",
       "references": [
@@ -775,12 +776,12 @@
       "prompt": "A tuning sweep needs to select settings without overfitting the final score report. Which design is sound?",
       "options": [
         "Use training loss as the final release SLO",
-        "Tune on validation and reserve a test set",
         "Rank trials using the final test set",
-        "Fit preprocessing on validation and test rows"
+        "Fit preprocessing on validation and test rows",
+        "Tune on validation and reserve a test set"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Validation is part of model selection and is not independent evidence after many comparisons. A held-out test remains untouched until the final comparison.",
       "references": [
@@ -796,11 +797,11 @@
       "options": [
         "Change the best model's registry alias",
         "Double replica count without further testing",
-        "Measure and relieve feature lookup throttling",
-        "Raise model precision to use more memory"
+        "Raise model precision to use more memory",
+        "Measure and relieve feature lookup throttling"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "More inference replicas do not increase the shared upstream quota and can add concurrent pressure. Test lookup efficiency, cached freshness and capacity under burst conditions.",
       "references": [
@@ -816,11 +817,11 @@
       "options": [
         "Rerun the same unit tests against more locales",
         "Use image success as proof of quality",
-        "Assume the new model is safe after registration",
-        "Assess a versioned candidate against model gates"
+        "Assess a versioned candidate against model gates",
+        "Assume the new model is safe after registration"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "CI proves properties of code and packaging, not candidate behavior. Release needs a validated dataset, relevant model metrics, and successful deployment checks.",
       "references": [
@@ -876,12 +877,12 @@
       "prompt": "A network no longer fits on one accelerator even with one sample per batch. What does not solve the memory bottleneck?",
       "options": [
         "Recomputing activations to reduce peak memory",
-        "Adding data-parallel replicas of the full model",
         "Sharding parameters across compatible devices",
-        "Testing lower precision with convergence checks"
+        "Testing lower precision with convergence checks",
+        "Adding data-parallel replicas of the full model"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Data parallelism retains a full replica per device, so the per-device memory problem remains. Sharding or targeted memory reductions address the constraint directly.",
       "references": [
@@ -895,13 +896,13 @@
       "type": "single",
       "prompt": "An online feature is six hours older than the training contract permits. What should the service do?",
       "options": [
+        "Enforce its tested stale-feature fallback",
         "Silently substitute the last available value",
         "Retrain immediately on stale feature values",
-        "Enforce its tested stale-feature fallback",
         "Increase prediction concurrency only"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "The service must apply a predefined and evaluated response to stale inputs. Silently treating them as current changes model behavior outside the tested contract.",
       "references": [
@@ -917,11 +918,11 @@
       "options": [
         "Rename the most recent job's model to champion",
         "Delete the champion whenever a backfill completes",
-        "Let registration time decide all releases",
-        "Gate promotion on approved versions and freshness"
+        "Gate promotion on approved versions and freshness",
+        "Let registration time decide all releases"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Completion time does not imply data recency or model suitability. An explicit promotion policy preserves approval, snapshot identity, and rollback history across backfills.",
       "references": [
@@ -935,13 +936,13 @@
       "type": "single",
       "prompt": "A team reports 99 percent accuracy on a rare issue that affects one in a thousand rows. What should a comparison against the baseline add?",
       "options": [
-        "Precision and recall at actionable thresholds",
         "Average feature age and example row length",
+        "Precision and recall at actionable thresholds",
         "Training duration and data volume only",
         "One aggregate accuracy from each notebook"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Accuracy can remain high while missing almost every positive. Use threshold metrics and inspect the costs and capacity for interventions on the intended population.",
       "references": [
@@ -955,13 +956,13 @@
       "type": "single",
       "prompt": "A small tabular pipeline fits in memory and is mostly serial preprocessing. Which evidence supports keeping CPU training?",
       "options": [
-        "A TPU supports a different example in a blog",
         "A profiled CPU run meets the deadline and budget",
+        "A TPU supports a different example in a blog",
         "A second accelerator was unused on another task",
         "A GPU has a larger advertised memory figure"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Choose hardware based on measured performance and compatibility for this workload. More expensive compute does not help if the critical work is not accelerated.",
       "references": [
@@ -977,11 +978,11 @@
       "options": [
         "Benchmark only one long-running warm replica",
         "Skip profiling if CPU utilization appears low",
-        "Measure cold and warm latency under burst arrivals",
-        "Use average daily request rate as the sole input"
+        "Use average daily request rate as the sole input",
+        "Measure cold and warm latency under burst arrivals"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Sporadic traffic can suffer cold starts and burst queuing even with low average utilization. Realistic arrival profiles support minimum replica and autoscaling choices.",
       "references": [
@@ -1015,13 +1016,13 @@
       "type": "single",
       "prompt": "A team moves a GPU training job to TPU. What must be tested before comparing prices?",
       "options": [
-        "Verify runtime, operations, and input compatibility",
         "Compare advertised device clocks without workload data",
         "Assume GPU kernels are portable unchanged",
-        "Measure the invoice before running the code"
+        "Measure the invoice before running the code",
+        "Verify runtime, operations, and input compatibility"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Runtime and operation support differ across accelerator stacks. Verify correctness, compilation and data throughput before drawing cost or scaling conclusions from the new platform.",
       "references": [
@@ -1035,13 +1036,13 @@
       "type": "single",
       "prompt": "A high-throughput service considers dynamic batching. What simultaneous effect must be tested?",
       "options": [
-        "Notebook package version and sample count",
         "Throughput gain and queuing delay",
+        "Notebook package version and sample count",
         "Registry size and number of model owners",
         "Accuracy of the old batch-only baseline"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Batching may amortize compute but increases time that a request waits for other requests. Test end-to-end percentiles, not just model execution speed.",
       "references": [
@@ -1055,13 +1056,13 @@
       "type": "single",
       "prompt": "A training policy checks for new examples nightly, but reliable labels arrive a week later. When should training run?",
       "options": [
+        "After enough eligible mature labels arrive",
         "Whenever the latest unlabeled rows arrive",
         "After any increase in cloud billing",
-        "After enough eligible mature labels arrive",
         "Only when endpoint replicas are doubled"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Triggering on raw arrivals ignores label delay and may train against incomplete outcomes. Mature and versioned labels are needed for a valid retraining evaluation.",
       "references": [
@@ -1076,12 +1077,12 @@
       "prompt": "A distributed run doubles devices but latency per step barely improves. The profiler shows synchronization time increased. What is most useful next?",
       "options": [
         "Increase replicas without profiling again",
+        "Measure communication and effective batch size",
         "Disable gradient updates on half the workers",
-        "Declare that the validation score must improve",
-        "Measure communication and effective batch size"
+        "Declare that the validation score must improve"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Synchronization can consume the gain from adding devices. Evaluate topology, batch sizing, and communication overhead together while checking convergence and cost per completed run.",
       "references": [

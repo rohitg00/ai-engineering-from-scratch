@@ -1,41 +1,42 @@
 {
   "lesson": "80-ml-lifecycle-and-exam-orientation",
   "title": "Plan a Production ML Project",
+  "answerOrder": "shuffled",
   "questions": [
     {
       "stage": "pre",
       "question": "What should the release charter define first?",
       "options": [
-        "The operational decision",
         "The accelerator count",
+        "The operational decision",
         "The registry region",
         "The preferred container"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Define the decision before choosing model or infrastructure."
     },
     {
       "stage": "check",
       "question": "When must a dispatch score arrive?",
       "options": [
-        "At the next training run",
         "Before the action cutoff",
+        "At the next training run",
         "At the next billing review",
         "After the route is complete"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "A late score cannot influence dispatch, regardless of its accuracy."
     },
     {
       "stage": "check",
       "question": "What anchors a useful quality gain?",
       "options": [
+        "The current rule's score",
         "The newest model's name",
         "The largest dataset size",
-        "The current rule's score",
         "The highest trial budget"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A credible baseline shows whether the existing workflow would improve."
     },
     {
@@ -54,12 +55,12 @@
       "stage": "post",
       "question": "When can a missing required slice pass?",
       "options": [
-        "Only after coverage is established",
         "Whenever aggregate quality rises",
+        "Only after coverage is established",
         "Whenever latency meets budget",
         "After another model is trained"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "An unobserved required group is missing evidence, not a pass."
     },
     {
@@ -67,11 +68,11 @@
       "question": "How should practice scores be interpreted?",
       "options": [
         "As official prerequisite credit",
-        "As local study feedback",
         "As scaled Google scores",
+        "As local study feedback",
         "As a pass guarantee"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "The mock reports practice accuracy, not an official scaled result."
     }
   ]
