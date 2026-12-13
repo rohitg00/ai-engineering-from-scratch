@@ -1,9 +1,9 @@
 {
-  "image": "catalog@sha256:4444444444444444444444444444444444444444444444444444444444444444",
-  "caller": "catalog-agent",
+  "image": "policy-retrieval@sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "caller": "policy-agent",
   "runtime": "mcp-runtime",
   "invokers": [
-    "catalog-agent"
+    "policy-agent"
   ],
   "iam_check": true,
   "max_instances": 2,
@@ -19,7 +19,8 @@
     "deployed",
     "anonymous-denied",
     "authorized-tool-listed",
-    "authorized-tool-succeeded",
+    "approved-source-returned",
+    "restricted-source-withheld",
     "alert-verified",
     "rollback-rehearsed",
     "teardown-verified"

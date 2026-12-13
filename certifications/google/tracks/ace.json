@@ -6,7 +6,7 @@
   "shortName": "Associate Cloud Engineer",
   "level": "Associate",
   "accent": "blue",
-  "summary": "Set up projects, deploy and operate cloud workloads, and secure identities before shipping an authenticated MCP service on Cloud Run.",
+  "summary": "Set up, deploy, and operate AI workloads on Google Cloud, then ship an authenticated policy retrieval tool for an AI agent on Cloud Run.",
   "audience": "Cloud operators, platform engineers, and developers who deploy and maintain workloads on Google Cloud.",
   "recommendedExperience": [
     "Google recommends at least six months of hands-on experience with Google Cloud",
@@ -175,7 +175,7 @@
         "Days 1-2: diagnostic, projects, quotas, and billing (40)",
         "Days 3-6: compute, storage, and networking deployments (41-43)",
         "Days 7-10: operations and workload identity (44-45)",
-        "Days 11-12: verify the MCP service release and cleanup (46)",
+        "Days 11-12: verify the policy retrieval service release and cleanup (46)",
         "Days 13-14: take the 50-question mock and revisit missed decisions"
       ]
     },
