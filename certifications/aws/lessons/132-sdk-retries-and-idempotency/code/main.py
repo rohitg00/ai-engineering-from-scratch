@@ -15,6 +15,7 @@ RETRYABLE = {
     "ServiceUnavailableException",
     "ServiceUnavailable",
     "InternalServerError",
+    "InternalServerException",
     "RequestTimeout",
 }
 

@@ -22,6 +22,7 @@ class LessonTests(unittest.TestCase):
     def test_retry_rules(self):
         self.assertTrue(should_retry("ThrottlingException", 1, 3, True))
         self.assertFalse(should_retry("AccessDeniedException", 1, 3, True))
+        self.assertTrue(should_retry("InternalServerException", 1, 3, True))
         self.assertFalse(should_retry("ThrottlingException", 3, 3, True))
         self.assertFalse(should_retry("RequestTimeout", 1, 3, False))
 
