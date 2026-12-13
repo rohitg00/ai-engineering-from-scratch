@@ -61,10 +61,19 @@ class CostRolloutPolicyTests(unittest.TestCase):
         reworded["rollout"]["rollback_triggers"] = [
             "HTTP 5xx rate above 1%",
             "response time exceeds 2500ms",
-            "hourly spend exceeds budget",
+            "hourly spend exceeds cap",
         ]
         result = main.validate_policy(reworded)
         self.assertEqual(result["status"], "approved")
+
+    def test_error_budget_burn_does_not_satisfy_cost_trigger(self):
+        broken = copy.deepcopy(self.policy)
+        broken["rollout"]["rollback_triggers"] = [
+            "error budget burn rate > 2x",
+            "p95 latency > 2500ms",
+        ]
+        result = main.validate_policy(broken)
+        self.assertEqual(result["status"], "blocked")
 
 
 if __name__ == "__main__":

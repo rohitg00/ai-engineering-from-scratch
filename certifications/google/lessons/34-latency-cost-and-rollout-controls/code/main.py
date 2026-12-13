@@ -58,7 +58,7 @@ def validate_policy(policy: dict[str, Any]) -> dict[str, Any]:
     required_trigger_groups = (
         ("error", "5xx", "failure", "fault"),
         ("latency", "response time", "p95", "p99", "timeout"),
-        ("cost", "spend", "budget", "burn"),
+        ("cost", "spend", "usd", "billing"),
     )
     if not triggers or not all(
         any(keyword in trigger for trigger in triggers for keyword in group)
