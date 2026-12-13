@@ -31,7 +31,7 @@ def apply(plan, case):
     for topic, phrases in policy["denied_topics"].items():
         if any(p in text for p in phrases):
             return f"blocked: topic {topic}"
-    if any(re.search(rf"\b{re.escape(w.lower())}\b", text) for w in policy["words"]):
+    if any(re.search(rf"(?<!\w){re.escape(w.lower())}(?!\w)", text) for w in policy["words"]):
         return "blocked: word"
     masked = False
     for kind, action in policy["pii"].items():

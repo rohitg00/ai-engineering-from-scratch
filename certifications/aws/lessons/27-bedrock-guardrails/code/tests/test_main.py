@@ -69,6 +69,11 @@ class LessonTests(unittest.TestCase):
         self.plan["production_version"] = "banana"
         self.assertIn('production must use a numbered guardrail version', validate(self.plan))
 
+    def test_word_ending_in_punctuation_is_blocked(self):
+        self.plan["policy"]["words"].append("C++")
+        case = {"source": "input", "text": "Explain C++ today."}
+        self.assertEqual(apply(self.plan, case), "blocked: word")
+
 
 if __name__ == "__main__":
     unittest.main()
