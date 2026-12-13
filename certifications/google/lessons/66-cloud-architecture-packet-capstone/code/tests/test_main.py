@@ -42,9 +42,21 @@ class DecisionTest(unittest.TestCase):
         self.assertEqual(review_packet(packet, evaluate(self.fixture)),
                          ["Tested restore time does not match the selected design's observation"])
 
+    def test_editing_alder_observation_invalidates_old_restore_evidence(self):
+        packet = self.fixture["architecture_packet"]
+        option = next(option for option in self.fixture["options"] if option["name"] == packet["selected"])
+        option["observation"] = 50
+        decision = evaluate(self.fixture)
+        self.assertEqual(decision["selected"], packet["selected"])
+        self.assertEqual(review_packet(packet, decision),
+                         ["Tested restore time does not match the selected design's observation"])
+        packet["recovery"]["tested_rto_minutes"] = 50
+        self.assertEqual(review_packet(packet, decision), [])
+
     def test_bramble_withdrawal_delay_is_not_a_restore_time(self):
         self.fixture.update(
             metric="Minutes until withdrawn policy stops appearing in drafts",
+            observation_is_restoration=False,
             limit=15,
             monthly_budget_usd=5500,
             options=[{"name": "Managed retrieval", "observation": 12,
@@ -62,8 +74,7 @@ class DecisionTest(unittest.TestCase):
 
     def test_missing_design_restoration_is_reported(self):
         packet = self.fixture["architecture_packet"]
-        del next(option for option in self.fixture["options"]
-                 if option["name"] == packet["selected"])["restoration_minutes"]
+        self.fixture["observation_is_restoration"] = False
         self.assertEqual(review_packet(packet, evaluate(self.fixture)),
                          ["Missing evidence: selected design restoration_minutes"])
 

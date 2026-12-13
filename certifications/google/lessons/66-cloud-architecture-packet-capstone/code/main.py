@@ -19,7 +19,10 @@ def evaluate(fixture, *, limit=None, budget=None):
             misses.append(f'{fixture["metric"]} exceeds {limit}')
         if option["monthly_usd"] > budget:
             misses.append(f'Monthly cost exceeds ${budget}')
-        candidates.append({**option, "misses": misses})
+        candidate = {**option, "misses": misses}
+        if fixture.get("observation_is_restoration"):
+            candidate["restoration_minutes"] = option["observation"]
+        candidates.append(candidate)
     qualifying = [option for option in candidates if not option["misses"]]
     selection = min(qualifying, key=lambda option: (option["monthly_usd"], option["name"]), default=None)
     return {"selected": selection["name"] if selection else None, "candidates": candidates}
