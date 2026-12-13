@@ -25,12 +25,12 @@ Task 5.2 covers troubleshooting GenAI applications. Scenarios describe a symptom
 |---|---|---|
 | `ThrottlingException` (429) | Account quota exceeded | Backoff with jitter, cross-Region inference, quota increase, or provisioned capacity |
 | `ServiceUnavailableException` (503) | Temporary service capacity | Backoff with jitter; cross-Region inference |
-| `ModelTimeoutException` | The model took too long | Shorten input or output, or use streaming |
+| `ModelTimeoutException` | The model took too long | Shorten input or output |
 | `ValidationException` (400) | Request breaks a constraint | Fix the request; do not retry unchanged |
 | `AccessDeniedException` (403) | Missing IAM permission or model access | Fix the policy or enable model access |
 | `ResourceNotFoundException` | Wrong model ID, ARN, or Region | Check the identifier and Region |
 
-Check CloudWatch `InvocationThrottles` and `InvocationServerErrors` to see whether failures are partial or total. The `Invocations` metric counts successful calls, so a total outage shows missing data rather than a spike.
+Check CloudWatch `InvocationThrottles` and `InvocationServerErrors` to see whether failures are partial or total. The `Invocations` metric counts requests that Bedrock accepted for processing, including requests that later fail with a server-side or client-side error. Throttled requests are not counted. A total server-error outage can raise both `InvocationServerErrors` and `Invocations`. A total throttling outage shows missing `Invocations` data.
 
 ## Context and output problems
 

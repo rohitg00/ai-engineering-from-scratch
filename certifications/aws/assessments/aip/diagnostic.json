@@ -3,6 +3,7 @@
   "version": 1,
   "track": "aws-aip",
   "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
   "title": "Generative AI Developer - Professional Diagnostic",
   "timeLimitMinutes": 40,
   "questions": [
@@ -36,12 +37,12 @@
       "prompt": "A product team wants to switch the Bedrock model behind an API without redeploying code, and roll back fast if quality drops. Which approach fits best?",
       "options": [
         "Hardcode the model ID and redeploy with a pipeline",
-        "Store the model ID in AWS AppConfig with validators and staged rollout",
         "Put the model ID in the system prompt text",
-        "Let each client choose a model ID per request and cache it for later calls"
+        "Let each client choose a model ID per request and cache it for later calls",
+        "Store the model ID in AWS AppConfig with validators and staged rollout"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "AppConfig holds runtime configuration with validators, gradual deployment, and rollback, so the model changes without a code release. Prompt text and client-chosen IDs are not controlled configuration.",
       "references": [
@@ -56,13 +57,13 @@
       "type": "single",
       "prompt": "An application in eu-west-1 must keep EU personal data inside the EU while absorbing traffic bursts beyond one Region's capacity. Which configuration fits?",
       "options": [
+        "An EU geographic cross-Region inference profile",
         "A global cross-Region inference profile",
         "A single-Region on-demand call with retries",
-        "An EU geographic cross-Region inference profile",
         "A US cross-Region inference profile with encryption"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Geographic inference profiles route among Regions inside one geography, so EU data stays in the EU while capacity spreads. A global profile can leave the EU, and retries alone do not add capacity.",
       "references": [
@@ -79,11 +80,11 @@
       "options": [
         "Create one embedding model per business unit",
         "Increase the number of results and trim the extra ones in the browser UI later",
-        "Ask the model to ignore documents from other units",
-        "Attach a business-unit attribute in metadata and filter at query time"
+        "Attach a business-unit attribute in metadata and filter at query time",
+        "Ask the model to ignore documents from other units"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Metadata attributes stored with each document let retrieval apply a filter before ranking, so other units' passages never reach the model. Prompt instructions and UI trimming do not enforce access.",
       "references": [
@@ -97,13 +98,13 @@
       "type": "single",
       "prompt": "Users search a support corpus with exact error codes such as E-4471, and pure semantic search often misses them. Which change helps most?",
       "options": [
-        "Use hybrid search that combines keyword and vector scores",
         "Lower the temperature of the generation model for exact answers",
         "Remove chunk overlap to shrink the index",
+        "Use hybrid search that combines keyword and vector scores",
         "Raise the embedding dimension of the index"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Keyword scoring matches exact tokens like error codes, and hybrid search combines that with semantic similarity. Embedding size, temperature, and overlap do not fix exact-token recall.",
       "references": [
@@ -117,14 +118,14 @@
       "type": "multiple",
       "prompt": "Which TWO controls make a production prompt change traceable and reversible in Amazon Bedrock Prompt Management?",
       "options": [
-        "Point production at a numbered prompt version",
-        "Record an approval with the regression results",
         "Store the prompt inside each Lambda function",
-        "Edit the working draft directly in production"
+        "Point production at a numbered prompt version",
+        "Edit the working draft directly in production",
+        "Record an approval with the regression results"
       ],
       "correct": [
-        0,
-        1
+        1,
+        3
       ],
       "explanation": "Versions are immutable snapshots, so production can point at one and roll back to another, and an approval tied to regression results shows why it changed. Editing drafts or copying prompts into code loses that trail.",
       "references": [
@@ -139,12 +140,12 @@
       "prompt": "A support assistant has one role, three tools, and no need for separate context per role. A teammate proposes five cooperating agents. What should you recommend?",
       "options": [
         "Five agents in a swarm for flexibility",
-        "A single Strands agent with the three tools",
         "An Agent Squad classifier routing to five agents",
-        "One agent per tool to isolate failures"
+        "One agent per tool to isolate failures",
+        "A single Strands agent with the three tools"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Strands guidance is to start with one agent and add more only when roles need their own prompts, context, or iteration. Extra agents add cost, latency, and routing errors without a requirement.",
       "references": [
@@ -179,13 +180,13 @@
       "type": "single",
       "prompt": "A team must expose an existing Lambda-based order lookup to agents as an MCP tool with OAuth on inbound calls and the least custom code. What should they use?",
       "options": [
+        "Amazon Bedrock AgentCore Gateway with a Lambda target",
         "A public API Gateway endpoint with no authorizer",
         "A new MCP server on EC2 that calls the Lambda function",
-        "An S3 bucket that stores the lookup results",
-        "Amazon Bedrock AgentCore Gateway with a Lambda target"
+        "An S3 bucket that stores the lookup results"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "AgentCore Gateway turns Lambda functions into MCP tools and handles inbound authorization, so no new server is needed. A self-hosted server adds work, and an open endpoint fails the auth requirement.",
       "references": [
@@ -200,13 +201,13 @@
       "type": "single",
       "prompt": "A chat interface shows a spinner for eight seconds before any text appears. Total generation time is acceptable. What should change?",
       "options": [
-        "Use ConverseStream to stream tokens",
         "Raise maxTokens for every request",
         "Switch to batch inference",
+        "Use ConverseStream to stream tokens",
         "Add a dead-letter queue to the API backend"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Streaming returns tokens as they are generated, so users see text quickly even when total time is unchanged. Batch is for offline work, and the other options do not affect time to first text.",
       "references": [
@@ -242,12 +243,12 @@
       "prompt": "An assistant must block questions about investment advice and mask customer email addresses in answers. Which Bedrock Guardrails policies fit?",
       "options": [
         "Contextual grounding for advice and a prompt attack filter for email",
-        "A word filter for the word invest and a content filter set to block email",
         "A denied topic for investment advice and a PII filter set to mask email",
+        "A word filter for the word invest and a content filter set to block email",
         "A larger model plus a system prompt rule for both"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Denied topics block subjects such as investment advice, and sensitive information filters can mask PII types such as email. Word filters and grounding checks do not target these needs.",
       "references": [
@@ -344,12 +345,12 @@
       "prompt": "Traces show input guardrail 250 ms, query rewrite 300 ms, retrieval 350 ms, and generation 4 seconds, all in sequence. The guardrail does not depend on the rewrite. What is a quick latency win?",
       "options": [
         "Switch the vector store to S3 Glacier",
-        "Remove the output guardrail entirely to save time on each request",
         "Run the input guardrail in parallel with the rewrite",
+        "Remove the output guardrail entirely to save time on each request",
         "Move retrieval after generation"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Independent stages can run in parallel, so the guardrail no longer adds to the critical path. Removing safety controls or reordering dependent stages is not acceptable.",
       "references": [
@@ -363,13 +364,13 @@
       "type": "multiple",
       "prompt": "Every request returns HTTP 200, but user complaints about wrong answers are rising. Which TWO signals should the dashboard add?",
       "options": [
-        "Sampled grounding or faithfulness scores",
         "The number of IAM roles in the account",
+        "Sampled grounding or faithfulness scores",
         "User feedback rates per prompt version",
         "A count of HTTP 5xx errors only"
       ],
       "correct": [
-        0,
+        1,
         2
       ],
       "explanation": "GenAI quality can fall while every call succeeds, so quality signals such as sampled grounding and feedback by version are needed. Error counts and IAM inventory do not show answer quality.",
@@ -383,15 +384,15 @@
       "domain": "testing-validation-troubleshooting",
       "objective": "Task 5.1: Implement evaluation systems for GenAI",
       "type": "single",
-      "prompt": "A new prompt raises correctness by 4 points but harmfulness gets slightly worse. The release gate uses one blended score that still improves. What is the right decision?",
+      "prompt": "A new prompt raises correctness by 4 points, but its harmfulness score now breaches the mandatory harmfulness threshold. The release gate uses one blended score that still improves. What is the right decision?",
       "options": [
         "Ship it with a note to fix the harmfulness score in a later release",
         "Ship it, because the blended score improved",
-        "Lower the harmfulness threshold to match",
-        "Block it, because each metric must meet its own threshold"
+        "Block it, because each metric must meet its own threshold",
+        "Lower the harmfulness threshold to match"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Per-metric thresholds stop a gain in one metric from hiding a regression in another, especially for safety. A blended score masks the drop, and lowering the bar defeats the gate.",
       "references": [
@@ -405,13 +406,13 @@
       "type": "single",
       "prompt": "Long conversations start failing with a ValidationException about input length. What is the right fix?",
       "options": [
-        "Trim or summarize history and retrieve fewer chunks",
         "Retry the same request with exponential backoff and jitter",
         "Switch the Region to us-east-1",
-        "Raise the guardrail strength to high"
+        "Raise the guardrail strength to high",
+        "Trim or summarize history and retrieve fewer chunks"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The prompt exceeds the context window, so the request must get smaller. Validation errors do not succeed on retry, and Region or guardrail changes do not shrink input.",
       "references": [

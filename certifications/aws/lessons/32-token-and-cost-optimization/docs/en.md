@@ -25,7 +25,7 @@ Compute cost per request from the `usage` fields that the Converse API returns: 
 
 ## Prompt caching
 
-Bedrock prompt caching stores a stable prompt prefix, such as a long system prompt, tool definitions, or a reference document, so later requests that start with the same prefix read it from the cache. Cached reads are billed at a reduced rate and also cut latency. With explicit caching you add cache checkpoints (`cachePoint` in Converse) after the static part of the prompt. Each model has a minimum number of tokens per checkpoint, and the cache has a time to live, commonly five minutes, that resets on each hit; some models offer a longer TTL. Put stable content first and variable content last; any change to the prefix causes a miss.
+Bedrock prompt caching stores a stable prompt prefix, such as a long system prompt, tool definitions, or a reference document, so later requests that start with the same prefix read it from the cache. Cached reads are billed at a reduced rate and also cut latency. With explicit caching you add cache checkpoints (`cachePoint` in Converse) after the static part of the prompt. Each model has a minimum number of tokens per checkpoint, and the cache has a time to live, commonly five minutes, that resets on each hit; some models offer a longer TTL. Put stable content first and variable content last; any change to the prefix causes a miss. The first request that stores a prefix pays a cache-write rate above the normal input rate, and only the tokens before the checkpoint are discounted. The checker prices both effects.
 
 ## Trim the context
 

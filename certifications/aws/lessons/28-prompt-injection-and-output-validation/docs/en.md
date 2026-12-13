@@ -64,7 +64,7 @@ The Injection defense figure is a scenario selector. Pick each input source opti
 
 ## Practice Lab
 
-Turn off the output schema check in the reference plan and run the checker against the attack suite. Find the attack that now succeeds. Then write one indirect injection of your own, hidden in a tool result, and name the layer that should stop it.
+Turn off the output escape layer (`output_escape`) in the reference plan and run the checker against the attack suite. Find the attack that now succeeds. Then turn off `human_approval` and confirm that schema validation alone does not stop the unauthorized refund. Finally, write one indirect injection of your own, hidden in a tool result, and name the layer that should stop it.
 
 ## Shipped Artifact
 

@@ -65,7 +65,7 @@ The Agent routing figure is a scenario selector. Pick each incoming message opti
 
 ## Practice Lab
 
-Add a fourth agent, `fraud`, to the reference squad with a description that overlaps `claims`. Run the checker and read the routing failures. Rewrite both descriptions until the routing cases pass again.
+Add a fourth agent, `fraud`, to the reference squad with `keywords` that overlap those of `claims`, and run the checker. A claims message that now ties both agents falls back to the default agent, so read the routing failures. Change the keywords and add routing cases until every case passes again. Then copy the `claims` description into `fraud` and confirm that the checker rejects descriptions that are not distinct.
 
 ## Shipped Artifact
 

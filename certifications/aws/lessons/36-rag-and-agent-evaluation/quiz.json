@@ -42,13 +42,13 @@
       "stage": "check",
       "question": "Identity must be verified before any claim lookup. Which trajectory match fits?",
       "options": [
-        "Exact or in-order match",
+        "Exact-order match",
         "Random sampling of tool calls",
         "Any-order match",
         "No trajectory check"
       ],
       "correct": 0,
-      "explanation": "Order matters here, so the match must enforce sequence."
+      "explanation": "Order matters, and in-order matching would accept a lookup before verification, so the check must use exact order."
     },
     {
       "stage": "post",

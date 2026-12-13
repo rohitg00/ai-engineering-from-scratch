@@ -59,7 +59,7 @@ The Chunking and hybrid search figure is a scenario selector. Pick each corpus o
 
 ## Practice Lab
 
-Set `keyword_weight` to 0 in the reference config and run the checker; note which query fails and why. Then add a query of your own that only keyword search can answer, label its chunk, and tune the weight until both kinds of query pass.
+Set `keyword_weight` to 0 in the reference config and run the checker. The weight guard blocks the plan, and query `q4` misses its chunk: without the keyword signal, the word "refund" pulls the vector ranking to the policy chunk instead of the chunk that explains error code `CLM-4471`. Then add a query of your own that only keyword search can answer, label its chunk, and tune the weight until every query passes.
 
 ## Shipped Artifact
 

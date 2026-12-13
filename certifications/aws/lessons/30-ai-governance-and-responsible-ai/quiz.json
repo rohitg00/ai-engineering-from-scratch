@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "Which record answers 'what produced this answer' for a past request?",
       "options": [
-        "Lineage with model, prompt, and guardrail versions",
-        "A cost report",
-        "A VPC flow log",
-        "An S3 inventory"
+        "Versioned lineage record",
+        "A monthly cost report",
+        "A VPC flow log export",
+        "An S3 inventory report"
       ],
       "correct": 0,
       "explanation": "Lineage ties each answer to the versions and data that produced it."

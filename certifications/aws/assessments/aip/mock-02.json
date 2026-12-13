@@ -3,6 +3,7 @@
   "version": 1,
   "track": "aws-aip",
   "kind": "mock",
+  "answerOrder": "balanced-shuffle",
   "title": "Generative AI Developer - Professional Full Mock 2",
   "timeLimitMinutes": 180,
   "questions": [
@@ -13,13 +14,13 @@
       "type": "single",
       "prompt": "A retailer wants product Q&A from its catalog, with answers updated within an hour of catalog changes and a monthly budget cap. Which requirement most directly rules out fine-tuning as the main approach?",
       "options": [
-        "The app must run in one AWS Region",
         "Answers must reflect changes within an hour",
+        "The app must run in one AWS Region",
         "Answers must be available in both English and Spanish",
         "The app must stream its responses"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Hourly freshness favors retrieval, because retraining on every change is slow and costly. Language, Region, and streaming do not rule out fine-tuning.",
       "references": [
@@ -55,13 +56,13 @@
       "type": "single",
       "prompt": "Several teams build GenAI apps and keep repeating the same guardrail, logging, and retry code. What does Task 1.1 suggest?",
       "options": [
+        "Standardized reusable components across deployments",
         "Letting every team choose its own patterns and libraries",
         "Using one prompt for every application",
-        "Moving all teams into one AWS account",
-        "Standardized reusable components across deployments"
+        "Moving all teams into one AWS account"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Standardized components, guided by the Well-Architected Framework, give consistent implementations. Freedom per team or one prompt for all does not.",
       "references": [
@@ -97,13 +98,13 @@
       "type": "single",
       "prompt": "A model is only available in one Region with limited capacity. Traffic must survive capacity spikes. Which option fits?",
       "options": [
-        "Disable retries during peaks",
         "Use a cross-Region inference profile for that model",
+        "Disable retries during peaks",
         "Raise client timeouts to five minutes",
         "Deploy copies of the model in every Region yourself by hand"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Cross-Region inference routes requests to other Regions in the profile when capacity is limited. Longer timeouts or no retries do not add capacity.",
       "references": [
@@ -119,11 +120,11 @@
       "options": [
         "Retrying the same call until the client finally times out",
         "A stale cached answer shown as current",
-        "An honest degraded response that explains the limit",
-        "An empty response with HTTP 200"
+        "An empty response with HTTP 200",
+        "An honest degraded response that explains the limit"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Graceful degradation tells users what is unavailable. Stale answers presented as current mislead them, and silent failures hide the problem.",
       "references": [
@@ -137,13 +138,13 @@
       "type": "single",
       "prompt": "Why use exponential backoff with jitter on throttled requests?",
       "options": [
+        "To spread retries and avoid synchronized bursts",
         "To skip the guardrail on retries",
         "To encrypt the retried request body with a fresh key",
-        "To raise the account token quota",
-        "To spread retries and avoid synchronized bursts"
+        "To raise the account token quota"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Jitter randomizes retry timing so clients do not retry in lockstep. It does not change quotas, encryption, or guardrails. Review Build Resilient FM Calls Across Regions to practice this decision.",
       "references": [
@@ -158,13 +159,13 @@
       "type": "single",
       "prompt": "Why does serving several domain variants with LoRA adapters cost less than full fine-tuned copies?",
       "options": [
-        "Small adapters share one base model",
         "Adapters shrink the tokenizer vocabulary",
         "Adapters remove the need for GPUs",
-        "Adapters cache every response"
+        "Adapters cache every response",
+        "Small adapters share one base model"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "LoRA trains small low-rank weights on top of a shared base model, so variants reuse the same base. The other statements are false.",
       "references": [
@@ -178,14 +179,14 @@
       "type": "multiple",
       "prompt": "Which TWO steps belong in a pipeline before promoting a new custom model version?",
       "options": [
-        "Turn off alarms during the rollout",
         "Evaluate it against the production baseline",
-        "Delete the previous version from the registry",
-        "Register it with lineage and approval status"
+        "Turn off alarms during the rollout",
+        "Register it with lineage and approval status",
+        "Delete the previous version from the registry"
       ],
       "correct": [
-        1,
-        3
+        0,
+        2
       ],
       "explanation": "Baseline comparison and a registered, approved version make promotion safe and reversible. Deleting the last version or muting alarms removes the safety net.",
       "references": [
@@ -200,12 +201,12 @@
       "prompt": "Which service runs DQDL data quality rules against catalog tables in batch pipelines?",
       "options": [
         "Amazon Translate",
-        "AWS Glue Data Quality",
         "Amazon Polly",
-        "AWS Shield Advanced rules"
+        "AWS Shield Advanced rules",
+        "AWS Glue Data Quality"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Glue Data Quality evaluates rules written in Data Quality Definition Language. The others do not validate datasets. Review Validate and Prepare Data for FM Consumption to practice this decision.",
       "references": [
@@ -220,12 +221,12 @@
       "prompt": "Customer notes contain inconsistent product names. Which step improves answer quality before the notes reach the model?",
       "options": [
         "Send notes as images instead of text",
-        "Raise the model temperature",
         "Extract and normalize entities with Amazon Comprehend or Lambda",
+        "Raise the model temperature",
         "Remove all metadata from the notes so the model sees only raw text"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Normalizing entities makes inputs consistent, which improves retrieval and answers. Temperature and image conversion do not clean data. Review Validate and Prepare Data for FM Consumption to practice this decision.",
       "references": [
@@ -239,13 +240,13 @@
       "type": "single",
       "prompt": "Images and scanned forms must be processed together with text for a claims assistant. Which approach fits?",
       "options": [
+        "A multimodal Bedrock model or a pipeline that extracts content first",
         "A text-only model given file paths",
         "Storing the raw images in a vector index without any processing step",
-        "A word filter applied to image files",
-        "A multimodal Bedrock model or a pipeline that extracts content first"
+        "A word filter applied to image files"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Multimodal models or extraction steps make image content usable. A text model cannot read file paths, and filters do not process images.",
       "references": [
@@ -259,13 +260,13 @@
       "type": "single",
       "prompt": "A Knowledge Base needs the lowest operational overhead for parsing, chunking, embedding, and syncing S3 documents. What should the team use?",
       "options": [
-        "Bedrock Knowledge Bases with a managed vector store",
         "A custom Lambda pipeline writing chunks to OpenSearch",
         "A nightly EMR job that builds embeddings",
-        "Hand-built scripts on an EC2 instance"
+        "Hand-built scripts on an EC2 instance",
+        "Bedrock Knowledge Bases with a managed vector store"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Knowledge Bases manage ingestion and retrieval end to end. Custom pipelines add code and operations work. Review Design and Maintain a Vector Store for Retrieval to practice this decision.",
       "references": [
@@ -296,19 +297,18 @@
       "id": "aip-mock-02-015",
       "domain": "fm-integration-data-compliance",
       "objective": "Task 1.4: Design and implement vector store solutions",
-      "type": "multiple",
-      "prompt": "A company wants agents to retrieve from an internal wiki without copying it into a separate store. Which TWO approaches fit?",
+      "type": "single",
+      "prompt": "A company wants agents to answer from an internal wiki without copying its content into any other store. Which approach fits?",
       "options": [
-        "A supported Knowledge Base data source connector",
-        "Fine-tuning a model on a full export of the whole wiki",
         "A public S3 bucket export of the wiki",
-        "A retrieval tool that queries the wiki API in place"
+        "A Knowledge Base connector that syncs the wiki",
+        "A retrieval tool that queries the wiki API in place",
+        "Fine-tuning a model on a full export of the whole wiki"
       ],
       "correct": [
-        0,
-        3
+        2
       ],
-      "explanation": "Connectors and in-place query tools connect to the source system. Public exports expose data, and fine-tuning bakes in stale content.",
+      "explanation": "Only a retrieval tool that queries the wiki API in place avoids a copy. A Knowledge Base connector syncs content into a vector store, a public export exposes data, and fine-tuning bakes in stale content.",
       "references": [
         "certifications/aws/lessons/16-vector-store-design",
         "certifications/aws/lessons/18-query-handling-and-retrieval-access"
@@ -323,11 +323,11 @@
       "options": [
         "One shared index with no metadata at all for any domain",
         "Bigger chunks for every domain",
-        "Separate indexes or strict metadata filters per domain",
-        "Random sharding across domains"
+        "Random sharding across domains",
+        "Separate indexes or strict metadata filters per domain"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Multi-index designs or strict filters keep domains apart for relevance and access. One unfiltered index mixes them. Review Design and Maintain a Vector Store for Retrieval to practice this decision.",
       "references": [
@@ -342,12 +342,12 @@
       "prompt": "Which Amazon Titan Text Embeddings V2 output dimensions can be configured?",
       "options": [
         "64, 128, or 256",
+        "256, 512, or 1,024",
         "2,048 only",
-        "128, 384, 768, or 1,536",
-        "256, 512, or 1,024"
+        "128, 384, 768, or 1,536"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Titan Text Embeddings V2 supports 256, 512, and 1,024 dimensions. Smaller dimensions reduce storage and latency at some cost to accuracy.",
       "references": [
@@ -361,13 +361,13 @@
       "type": "single",
       "prompt": "Which metric should decide between two chunking strategies?",
       "options": [
-        "Hit rate or recall on labeled queries",
         "The number of chunks produced per document",
+        "Hit rate or recall on labeled queries",
         "Index size alone",
         "Ingestion speed alone"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Retrieval quality on labeled queries shows which strategy finds the right passages. Counts and speed do not measure relevance. Review Tune Chunking, Embeddings, and Hybrid Search to practice this decision.",
       "references": [
@@ -404,11 +404,11 @@
       "options": [
         "Use a larger output limit so the model can explain its answer",
         "Raise top_k to 100",
-        "Rewrite the query with conversation context before retrieval",
-        "Ignore the history"
+        "Ignore the history",
+        "Rewrite the query with conversation context before retrieval"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Query rewriting adds missing context from earlier turns so retrieval sees a complete question. More results or ignoring history does not help.",
       "references": [
@@ -442,13 +442,13 @@
       "type": "single",
       "prompt": "A prompt must keep responses in a strict JSON format and a defined role. Where should those instructions live?",
       "options": [
-        "In a managed prompt template with an output schema",
         "In the model ID string",
         "In the CloudWatch log group name for the application",
+        "In a managed prompt template with an output schema",
         "In the UI CSS that renders answers"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Templates with role definitions and output format specifications control behavior consistently. CSS, IDs, and log names do not instruct the model.",
       "references": [
@@ -463,12 +463,12 @@
       "prompt": "A clarification step must pause when a user's request is ambiguous and resume after they reply. Which service suits this workflow?",
       "options": [
         "Amazon S3 Glacier vaults",
-        "AWS Step Functions",
         "Amazon Lightsail",
+        "AWS Step Functions",
         "AWS Artifact"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Step Functions models multi-step workflows with waits and branches, including clarification loops. The others are not workflow engines. Review Govern Prompts as Versioned, Tested Assets to practice this decision.",
       "references": [
@@ -505,11 +505,11 @@
       "options": [
         "Agents as tools",
         "Single agent loop",
-        "Swarm",
-        "Workflow"
+        "Workflow",
+        "Swarm"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "A workflow defines the order of steps explicitly. A swarm lets agents hand off to one another, and agents as tools are called by an orchestrator.",
       "references": [
@@ -564,13 +564,13 @@
       "type": "single",
       "prompt": "Why should an MCP tool derive the customer ID from the caller's identity instead of a model argument?",
       "options": [
+        "The model can be steered to send any argument",
         "Identity lookups are always faster than reading the arguments",
         "Arguments make the schema too long",
-        "The model can be steered to send any argument",
         "MCP does not support string arguments"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Model-supplied arguments can be manipulated by injected content, so identity must come from authentication. The other reasons are false. Review Host MCP Tools on Lambda and Amazon ECS to practice this decision.",
       "references": [
@@ -584,14 +584,14 @@
       "type": "multiple",
       "prompt": "Which TWO workloads fit MCP servers on ECS better than on Lambda?",
       "options": [
-        "A stateless 1-second database lookup by customer ID",
         "A server that streams results for several minutes",
-        "A server that keeps a warm in-memory cache",
-        "A single-use webhook that returns at once"
+        "A stateless 1-second database lookup by customer ID",
+        "A single-use webhook that returns at once",
+        "A server that keeps a warm in-memory cache"
       ],
       "correct": [
-        1,
-        2
+        0,
+        3
       ],
       "explanation": "Long-running streams and warm caches need persistent containers. Short stateless calls fit Lambda. Review Host MCP Tools on Lambda and Amazon ECS to practice this decision.",
       "references": [
@@ -606,12 +606,12 @@
       "prompt": "How does AgentCore Gateway authenticate outbound calls to a Lambda target?",
       "options": [
         "With the end user's password",
+        "With the gateway's IAM service role",
         "With no authorization at all",
-        "With a static API key in the prompt",
-        "With the gateway's IAM service role"
+        "With a static API key in the prompt"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Gateway calls Lambda targets using its service role. Keys in prompts and user passwords are unsafe, and unauthenticated calls are not allowed.",
       "references": [
@@ -625,13 +625,13 @@
       "type": "single",
       "prompt": "Which AgentCore Memory strategy extracts user preferences from conversations into long-term memory?",
       "options": [
-        "USER_PREFERENCE",
         "SEMANTIC",
         "EPISODIC",
+        "USER_PREFERENCE",
         "SUMMARIZATION"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "The user preference strategy captures preferences. Semantic extracts facts, summarization writes session summaries, and episodic records experiences. Review Run Agents on AgentCore Runtime, Gateway, and Memory to practice this decision.",
       "references": [
@@ -665,14 +665,14 @@
       "type": "multiple",
       "prompt": "Which TWO capabilities does Amazon Bedrock AgentCore provide as managed services?",
       "options": [
-        "Runtime for hosting agents in isolated sessions",
-        "Gateway for turning APIs into agent tools",
         "A relational database engine built for agent state",
-        "A content delivery network for agents"
+        "Runtime for hosting agents in isolated sessions",
+        "A content delivery network for agents",
+        "Gateway for turning APIs into agent tools"
       ],
       "correct": [
-        0,
-        1
+        1,
+        3
       ],
       "explanation": "AgentCore includes Runtime, Gateway, Memory, Identity, Observability, and built-in tools. It does not provide a database engine or CDN. Review Run Agents on AgentCore Runtime, Gateway, and Memory to practice this decision.",
       "references": [
@@ -688,12 +688,12 @@
       "prompt": "Traffic is steady at night and spiky by day for a non-urgent tagging workload. Which tier suits the non-urgent part at lower cost?",
       "options": [
         "Provisioned Throughput",
-        "Reserved with a long term",
         "Flex",
+        "Reserved with a long term",
         "Priority"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Flex is designed for non-time-critical work at a lower price. Priority and reserved capacity cost more. Review Choose Model Deployment and Capacity Options to practice this decision.",
       "references": [
@@ -726,15 +726,15 @@
       "domain": "implementation-integration",
       "objective": "Task 2.2: Implement model deployment strategies",
       "type": "single",
-      "prompt": "Which option needs model units purchased for a committed term and gives dedicated throughput?",
+      "prompt": "Which option reserves model units, with or without a commitment term, to give dedicated throughput?",
       "options": [
-        "Provisioned Throughput",
         "Batch inference",
+        "Provisioned Throughput",
         "Flex tier",
         "On-demand Standard tier"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Provisioned Throughput reserves model units for consistent throughput. On-demand, Batch, and Flex are pay per use. Review Choose Model Deployment and Capacity Options to practice this decision.",
       "references": [
@@ -748,13 +748,13 @@
       "type": "single",
       "prompt": "A GenAI service in a private subnet must call Bedrock without a NAT gateway. What is required?",
       "options": [
-        "A CloudFront distribution",
         "An interface VPC endpoint for the Bedrock runtime",
+        "A CloudFront distribution",
         "An internet gateway route",
         "A public IP address on each instance in the subnet"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "An interface endpoint gives private access to the Bedrock runtime API. The other options use the internet path. Review Connect GenAI Services to Enterprise Systems to practice this decision.",
       "references": [
@@ -791,11 +791,11 @@
       "options": [
         "Direct Bedrock calls with long-term access keys embedded in the app",
         "SSH from the app to a worker",
-        "A public S3 bucket used as a queue",
-        "An authenticated API Gateway endpoint in front of the backend"
+        "An authenticated API Gateway endpoint in front of the backend",
+        "A public S3 bucket used as a queue"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "API Gateway with authentication keeps credentials on the server and controls access. Embedded keys leak and other paths are unsafe.",
       "references": [
@@ -810,13 +810,13 @@
       "type": "single",
       "prompt": "A user-facing job takes 90 seconds, longer than the API client timeout. What pattern fits?",
       "options": [
-        "Asynchronous processing with a queue and status callback",
         "Lower maxTokens to 10",
         "A much longer synchronous timeout configured on the client",
+        "Asynchronous processing with a queue and status callback",
         "Batch inference with daily results"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Async processing returns quickly and delivers the result later. Long sync timeouts are fragile, batch is too slow, and tiny outputs break the task.",
       "references": [
@@ -831,12 +831,12 @@
       "prompt": "Which API offers one request format across many Bedrock models, so switching models needs minimal code changes?",
       "options": [
         "The CloudWatch PutMetricData API",
-        "The Converse API",
         "The S3 PutObject API",
+        "The Converse API",
         "InvokeModel with model-specific bodies"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Converse uses one message format across supported models. InvokeModel bodies differ by provider. Review Integrate Foundation Model APIs: Sync, Streaming, and Async to practice this decision.",
       "references": [
@@ -852,12 +852,12 @@
       "prompt": "Which AWS tool helps developers write and review GenAI integration code in the IDE?",
       "options": [
         "AWS Budgets",
-        "AWS Artifact",
         "Amazon Q Developer",
+        "AWS Artifact",
         "Amazon Route 53 Resolver"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Amazon Q Developer assists with code generation and review. The others manage documents, cost, or DNS. Review Connect GenAI Services to Enterprise Systems to practice this decision.",
       "references": [
@@ -872,12 +872,12 @@
       "prompt": "A front-end team wants to host a web UI for a GenAI app with minimal infrastructure work. Which service fits?",
       "options": [
         "AWS Snowball",
+        "AWS Amplify Hosting",
         "Amazon EMR",
-        "Amazon Redshift Serverless",
-        "AWS Amplify Hosting"
+        "Amazon Redshift Serverless"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Amplify Hosting deploys web front ends with CI/CD built in. EMR, Snowball, and Redshift are for data processing and transfer.",
       "references": [
@@ -891,14 +891,14 @@
       "type": "multiple",
       "prompt": "Which TWO Guardrails policies help with harmful or abusive content?",
       "options": [
-        "Prompt caching for repeated prompts",
-        "Contextual grounding checks for the citations",
         "Word filters for specific banned terms",
-        "Content filters for categories such as hate and violence"
+        "Prompt caching for repeated prompts",
+        "Content filters for categories such as hate and violence",
+        "Contextual grounding checks for the citations"
       ],
       "correct": [
-        2,
-        3
+        0,
+        2
       ],
       "explanation": "Content filters score harmful categories and word filters block specific terms. Grounding checks support, and caching is unrelated. Review Configure Amazon Bedrock Guardrails to practice this decision.",
       "references": [
@@ -912,13 +912,13 @@
       "type": "single",
       "prompt": "Why are guardrails useful even with a well-written system prompt?",
       "options": [
-        "They run outside the model on inputs and outputs",
         "They lower the model temperature for each and every request",
         "They encrypt the prompt",
-        "They make the model larger"
+        "They make the model larger",
+        "They run outside the model on inputs and outputs"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Guardrails are independent checks the model cannot ignore. Prompts are instructions the model may not follow. Review Configure Amazon Bedrock Guardrails to practice this decision.",
       "references": [
@@ -953,12 +953,12 @@
       "prompt": "Which attack hides instructions inside a document that the model later retrieves?",
       "options": [
         "Request throttling",
-        "Model drift over time",
         "Indirect prompt injection",
+        "Model drift over time",
         "Cross-Region data residency"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Indirect injection arrives through content rather than the user's message. Drift, throttling, and residency are other issues. Review Defend Against Prompt Injection and Validate Outputs to practice this decision.",
       "references": [
@@ -973,12 +973,12 @@
       "prompt": "An agent acting for one user can call an account tool. Which control best limits damage from injection?",
       "options": [
         "A higher temperature",
+        "Least-privilege tools scoped to the caller",
         "More chunk overlap",
-        "A longer system prompt with stronger warnings",
-        "Least-privilege tools scoped to the caller"
+        "A longer system prompt with stronger warnings"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Least-privilege tools bound what a manipulated agent can do. Prompt warnings can be bypassed. Review Defend Against Prompt Injection and Validate Outputs to practice this decision.",
       "references": [
@@ -992,13 +992,13 @@
       "type": "multiple",
       "prompt": "Which TWO controls protect a vector store built from sensitive documents?",
       "options": [
-        "Narrow IAM access for readers",
         "Public access for easier debugging",
+        "Narrow IAM access for readers",
         "Encryption with an appropriate KMS key",
         "A denied topic in the guardrail"
       ],
       "correct": [
-        0,
+        1,
         2
       ],
       "explanation": "Encryption and narrow access protect stored vectors. Public access exposes them, and denied topics do not control storage. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
@@ -1013,13 +1013,13 @@
       "type": "single",
       "prompt": "Bedrock model invocation logs could contain customer data. What should the team configure?",
       "options": [
-        "Encrypted log destinations with restricted access and retention",
         "Logs stored in the system prompt",
         "Disabled logging in every account so no customer data is ever kept",
+        "Encrypted log destinations with restricted access and retention",
         "Public log buckets for transparency"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Logs are data stores that need encryption, access control, and retention. Disabling all logs removes audit evidence. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
       "references": [
@@ -1035,12 +1035,12 @@
       "prompt": "A workload must process data only in approved Regions. Which control enforces this across accounts?",
       "options": [
         "A note in the README asking teams to stay in Region",
-        "Service control policies that deny other Regions",
         "A larger model",
-        "A word filter"
+        "A word filter",
+        "Service control policies that deny other Regions"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "SCPs in AWS Organizations can deny actions outside approved Regions. Documentation and model settings do not enforce location. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
       "references": [
@@ -1055,13 +1055,13 @@
       "type": "single",
       "prompt": "Does Amazon Bedrock use customer prompts and completions to train the base models?",
       "options": [
+        "No, Bedrock does not use them to train base models",
         "Yes, but only for the custom fine-tuned models that you create",
         "Only when logging is enabled",
-        "No, Bedrock does not use them to train base models",
         "Yes, unless the customer opts out"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Bedrock does not use prompts and completions to train AWS or third-party base models. Logging is separate and customer-controlled. Review Protect Data and Privacy in GenAI Workloads to practice this decision.",
       "references": [
@@ -1076,13 +1076,13 @@
       "type": "single",
       "prompt": "Which service continuously checks that resources such as log buckets stay encrypted and compliant?",
       "options": [
+        "AWS Config",
         "Amazon Polly",
         "AWS Amplify",
-        "Amazon Translate",
-        "AWS Config"
+        "Amazon Translate"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "AWS Config rules evaluate resource configurations against desired settings. The other services do not check compliance. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
       "references": [
@@ -1096,13 +1096,13 @@
       "type": "single",
       "prompt": "Which document describes intended uses, limitations, and responsible AI design choices for an AWS AI service?",
       "options": [
-        "An AWS AI Service Card",
         "An S3 inventory",
         "A Cost Explorer monthly report",
-        "A VPC flow log"
+        "A VPC flow log",
+        "An AWS AI Service Card"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "AI Service Cards document intended use, limitations, and responsible AI practices for AWS services. The others are operational records. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
       "references": [
@@ -1116,14 +1116,14 @@
       "type": "multiple",
       "prompt": "Which TWO items belong in a GenAI release record for governance?",
       "options": [
-        "A screenshot of the console theme",
         "An accountable approver and date",
-        "The team's favorite model rankings",
-        "Model, prompt, and guardrail versions"
+        "Model, prompt, and guardrail versions",
+        "A screenshot of the console theme",
+        "The team's favorite model rankings"
       ],
       "correct": [
-        1,
-        3
+        0,
+        1
       ],
       "explanation": "Versions and an accountable approval make a release traceable. Preferences and screenshots are not governance evidence. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
       "references": [
@@ -1157,13 +1157,13 @@
       "type": "single",
       "prompt": "How should a team check an assistant for unequal treatment across customer groups?",
       "options": [
+        "Measure outcomes by group on a labeled evaluation set",
         "Count tokens per answer",
         "Check the average latency for each AWS Region over a week",
-        "Measure outcomes by group on a labeled evaluation set",
         "Ask the model whether it is fair"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Fairness needs measured outcomes by group. Self-report and operational metrics do not show bias. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
       "references": [
@@ -1179,12 +1179,12 @@
       "prompt": "Which practice supports transparency when users read AI-generated summaries?",
       "options": [
         "Remove source links to save space in each summary card",
+        "Label AI output and link to the sources used",
         "Turn off user feedback",
-        "Hide the fact that AI wrote it",
-        "Label AI output and link to the sources used"
+        "Hide the fact that AI wrote it"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Labeling AI output and showing sources lets users judge and verify it. Hiding information reduces trust. Review Govern GenAI Systems and Apply Responsible AI to practice this decision.",
       "references": [
@@ -1198,13 +1198,13 @@
       "type": "single",
       "prompt": "How long does a Bedrock prompt cache entry typically last between hits?",
       "options": [
-        "About five minutes, reset on each hit",
         "Until you delete it or the model changes",
         "Thirty days",
-        "One full day"
+        "One full day",
+        "About five minutes, reset on each hit"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Cached prefixes commonly expire after about five minutes without a hit, and each hit resets the timer. Check model-specific limits.",
       "references": [
@@ -1218,13 +1218,13 @@
       "type": "multiple",
       "prompt": "Many users ask the same questions about unchanged policies. Which TWO changes cut cost?",
       "options": [
-        "An answer cache invalidated when sources change",
         "Moving all traffic to the Priority tier for speed",
         "Sending full history on every turn",
+        "An answer cache invalidated when sources change",
         "Routing simple questions to a cheaper model"
       ],
       "correct": [
-        0,
+        2,
         3
       ],
       "explanation": "Caching repeated answers and routing simple work to cheaper models cut tokens and price. Full history and Priority tier raise cost.",
@@ -1241,12 +1241,12 @@
       "prompt": "Long chats resend 30 turns of history on every request. What lowers cost while keeping context?",
       "options": [
         "Switch all traffic to Provisioned Throughput units",
-        "Summarize older turns and keep recent ones",
         "Send all turns plus every tool",
+        "Summarize older turns and keep recent ones",
         "Raise maxTokens on each call"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Summarizing older history shrinks input tokens while preserving key context. The other options do not reduce input. Review Optimize Token Use and Cost to practice this decision.",
       "references": [
@@ -1262,11 +1262,11 @@
       "options": [
         "Minimum latency",
         "Total tokens per day",
-        "p95 or p99 latency",
-        "Mean latency only"
+        "Mean latency only",
+        "p95 or p99 latency"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Tail latency shows the slow experiences that drive complaints. Averages hide them. Review Reduce Latency and Raise Throughput to practice this decision.",
       "references": [
@@ -1301,13 +1301,13 @@
       "type": "single",
       "prompt": "A vector index uses too much memory at scale. Which change reduces memory with some accuracy cost?",
       "options": [
-        "Quantization or lower embedding dimensions",
         "A larger ef_construction value at index build time",
         "A longer cache TTL",
-        "More replicas per shard"
+        "More replicas per shard",
+        "Quantization or lower embedding dimensions"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Quantization and smaller dimensions shrink each vector. Replicas and build parameters increase memory or do not help. Review Tune Retrieval and Pipeline Performance to practice this decision.",
       "references": [
@@ -1323,12 +1323,12 @@
       "prompt": "Popular queries repeat many times per hour against an index that syncs nightly. What lowers retrieval latency?",
       "options": [
         "A larger generation model",
-        "A retrieval cache invalidated on each sync",
         "Batch inference",
+        "A retrieval cache invalidated on each sync",
         "Removing all filters so each query returns more results"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Caching retrieval results until the next sync avoids repeated searches. The others do not target retrieval latency. Review Tune Retrieval and Pipeline Performance to practice this decision.",
       "references": [
@@ -1342,13 +1342,13 @@
       "type": "single",
       "prompt": "Input tokens per request doubled after a release while traffic stayed flat. What is the likely cause?",
       "options": [
+        "Retrieval returns more context or history is untrimmed",
         "The guardrail was deleted and replaced with a stricter one",
         "The KMS key rotated",
-        "Retrieval returns more context or history is untrimmed",
         "Streaming was enabled"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Token growth with flat traffic points at larger prompts. Guardrails, keys, and streaming do not add input tokens. Review Monitor and Trace GenAI Applications to practice this decision.",
       "references": [
@@ -1362,13 +1362,13 @@
       "type": "single",
       "prompt": "Which approach flags an unusual rise in token usage without a fixed threshold?",
       "options": [
+        "CloudWatch anomaly detection on the metric",
         "Disabling the alarm during the busiest hours",
         "Batch inference",
-        "A larger model",
-        "CloudWatch anomaly detection on the metric"
+        "A larger model"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Anomaly detection learns the normal band and alerts on deviation. The other options do not detect anomalies. Review Monitor and Trace GenAI Applications to practice this decision.",
       "references": [
@@ -1382,13 +1382,13 @@
       "type": "single",
       "prompt": "Can Amazon Bedrock Evaluations score responses from a model hosted outside Bedrock?",
       "options": [
-        "Yes, by bringing your own inference responses",
         "No, never",
         "Only for embedding models hosted in Amazon Bedrock",
+        "Yes, by bringing your own inference responses",
         "Only with Provisioned Throughput"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Bedrock evaluation jobs can use your own pre-generated responses. The other limits do not apply. Review Build Evaluation Systems for Foundation Model Outputs to practice this decision.",
       "references": [
@@ -1404,12 +1404,12 @@
       "options": [
         "Model latency",
         "Context coverage",
-        "Context relevance",
-        "Output token count"
+        "Output token count",
+        "Context relevance"
       ],
       "correct": [
         1,
-        2
+        3
       ],
       "explanation": "Context relevance and coverage judge whether retrieved passages fit and cover the question. Tokens and latency are operational. Review Build Evaluation Systems for Foundation Model Outputs to practice this decision.",
       "references": [
@@ -1424,13 +1424,13 @@
       "type": "single",
       "prompt": "Tool selection accuracy is low for an agent. What should be fixed before tool parameter accuracy?",
       "options": [
-        "The vector shard count and the replica count for the index",
         "Tool selection, including tool names and descriptions",
+        "The vector shard count and the replica count for the index",
         "The output token limit",
         "The cache TTL"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Parameter accuracy only matters once the right tool is chosen. Improve tool selection first. Review Evaluate RAG Pipelines and Agent Trajectories to practice this decision.",
       "references": [
@@ -1444,15 +1444,15 @@
       "type": "single",
       "prompt": "Identity must always be verified before any claim lookup. Which trajectory check fits?",
       "options": [
+        "An exact-order trajectory match",
         "No trajectory check",
         "An any-order trajectory match",
-        "An exact or in-order trajectory match",
         "Random sampling of production runs each week"
       ],
       "correct": [
-        2
+        0
       ],
-      "explanation": "Order matters here, so the check must enforce sequence. Any-order matching would accept the wrong order. Review Evaluate RAG Pipelines and Agent Trajectories to practice this decision.",
+      "explanation": "Order matters here, and in-order matching would accept a lookup before verification when a later verify-then-lookup pair appears. Exact-order matching enforces the sequence, and any-order matching ignores it. Review Evaluate RAG Pipelines and Agent Trajectories to practice this decision.",
       "references": [
         "certifications/aws/lessons/36-rag-and-agent-evaluation"
       ]
@@ -1464,13 +1464,13 @@
       "type": "single",
       "prompt": "When should an agent regression suite run?",
       "options": [
+        "On every prompt, tool, model, or retrieval change",
         "Only after a customer complaint reaches the support team",
         "Once per year",
-        "Only at the first launch",
-        "On every prompt, tool, model, or retrieval change"
+        "Only at the first launch"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Running on each change catches regressions before release. Rare runs let problems reach users. Review Evaluate RAG Pipelines and Agent Trajectories to practice this decision.",
       "references": [
@@ -1485,13 +1485,13 @@
       "type": "single",
       "prompt": "Bedrock returns HTTP 429 ThrottlingException at peak. What does it mean?",
       "options": [
-        "Account quotas were exceeded",
         "The model ID is wrong",
         "The prompt is malformed or too long",
+        "Account quotas were exceeded",
         "The IAM policy is missing"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "429 throttling means requests exceeded quotas for that model and Region. Use backoff, more capacity, or a quota increase. Review Troubleshoot GenAI Applications to practice this decision.",
       "references": [
@@ -1506,12 +1506,12 @@
       "prompt": "An agent calls the same lookup tool repeatedly without finishing. What is the best first fix?",
       "options": [
         "Switch to Priority tier",
-        "Clarify the tool contract and its error messages",
         "Disable tracing",
-        "Raise the iteration cap so the agent can finish its work"
+        "Raise the iteration cap so the agent can finish its work",
+        "Clarify the tool contract and its error messages"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Loops usually come from ambiguous tools or unclear errors. A higher cap only lets the loop run longer. Review Troubleshoot GenAI Applications to practice this decision.",
       "references": [
@@ -1526,14 +1526,14 @@
       "type": "multiple",
       "prompt": "A call fails with AccessDeniedException for a newly chosen model. Which TWO checks apply?",
       "options": [
-        "The IAM policy allows the action on that model",
-        "Model access is enabled in that Region",
         "The request is retried with exponential backoff and jitter",
-        "The temperature is within range"
+        "The temperature is within range",
+        "The IAM policy allows the action on that model",
+        "Model access is enabled in that Region"
       ],
       "correct": [
-        0,
-        1
+        2,
+        3
       ],
       "explanation": "Access errors come from IAM permissions or model access settings. Retries and temperature do not fix permissions. Review Troubleshoot GenAI Applications to practice this decision.",
       "references": [

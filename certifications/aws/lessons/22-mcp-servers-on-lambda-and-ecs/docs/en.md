@@ -28,7 +28,8 @@ Match the tool to the runtime.
 | Short, stateless lookup or calculation | Good fit | Works, but idle cost |
 | Runs longer than 15 minutes | Not possible (15-minute maximum) | Good fit |
 | Holds sessions, caches, or open connections | Awkward | Good fit |
-| Large dependencies, GPUs, or custom binaries | Limited (10 GB image, no GPU) | Good fit |
+| Large dependencies or custom binaries | Limited (10 GB image) | Good fit |
+| Needs a GPU | Not possible | Not supported on Fargate; use Amazon ECS on GPU-capable EC2 instances |
 | Spiky, low average traffic | Scales to zero | Needs minimum tasks |
 
 A Lambda-hosted MCP server usually sits behind API Gateway or a Lambda function URL and runs stateless: each request carries everything it needs. That works well for tools such as "get claim status" or "convert currency". A server that keeps per-session state, streams long results, or runs a headless browser belongs on ECS, often behind an Application Load Balancer, with service auto scaling. [AgentCore Runtime](../../23-agentcore-runtime-gateway-memory/docs/en.md) can also host MCP servers with session isolation, and AgentCore Gateway can turn existing Lambda functions and APIs into MCP tools without writing a server.

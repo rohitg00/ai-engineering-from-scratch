@@ -60,7 +60,7 @@ The Governance record figure is a scenario selector. Pick each release option in
 
 ## Practice Lab
 
-Lower one fairness slice in the reference record below the threshold and run the checker. Then remove the AI disclosure and read the result. Finally, add a Config rule of your own that enforces a control from lesson 29.
+Lower one fairness slice in the reference record below the allowed floor, which is the threshold minus the maximum gap (0.85 - 0.05 = 0.80), for example to 0.79, and run the checker. Then remove the AI disclosure and read the result. Finally, add a Config rule of your own that enforces a control from lesson 29.
 
 ## Shipped Artifact
 

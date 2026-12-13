@@ -64,15 +64,15 @@
     },
     {
       "stage": "post",
-      "question": "All requests fail and the Invocations metric shows no data. Why no spike?",
+      "question": "All requests are throttled and the Invocations metric shows no data. Why no spike?",
       "options": [
-        "Logs replace metrics during a full outage",
-        "Invocations counts only successful calls",
-        "Throttles hide it",
-        "Metrics are disabled by default"
+        "Logs replace metrics during an outage",
+        "Throttled requests are not counted",
+        "Invocations counts only successes",
+        "Metrics are off by default"
       ],
       "correct": 1,
-      "explanation": "With every call failing, successful invocations are missing rather than elevated."
+      "explanation": "Invocations counts accepted requests, including ones that later fail, but never throttled requests, so a full throttling outage shows up in InvocationThrottles instead."
     }
   ]
 }
