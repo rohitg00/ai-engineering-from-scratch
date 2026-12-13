@@ -615,7 +615,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.deepEqual(ace.domains.map(domain => domain.weight), [20, 30, 30, 20]);
   assert.equal(ace.lessons.filter(lesson => lesson.required).length, 7);
   assert.match(ace.lessons.at(-1).path, /46-cloud-run-mcp-service-capstone$/);
-  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 37);
+  assert.equal(expectedCertificationPaths.filter(lessonPath => lessonPath.startsWith('certifications/google/lessons/')).length, 45);
   const pca = certifications.tracks.find(track => track.id === 'google-pca');
   assert.equal(pca.exam.questionCount, '50–60');
   assert.deepEqual(pca.lessons.map(ref => ref.path.split('/').at(-1).slice(0, 2)), ['60', '61', '62', '63', '64', '65', '66']);
@@ -626,6 +626,11 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   for (const caseName of ['Alder Cold Chain', 'Bramble Transit']) {
     assert.equal(pcaMock.questions.filter(question => question.prompt.startsWith(caseName + ':')).length, 7);
   }
+  const pmle = certifications.tracks.find(track => track.id === 'google-pmle');
+  assert.ok(pmle);
+  assert.deepEqual(pmle.domains.map(domain => domain.weight), [13, 16, 21, 20, 18, 13]);
+  assert.equal(pmle.lessons.filter(lesson => lesson.required).length, 8);
+  assert.match(pmle.lessons.at(-1).path, /87-ml-release-capstone$/);
   for (const track of certifications.tracks) assert.ok(programsById.has(track.programId), `${track.id} has no program`);
   for (const lesson of Object.values(certifications.lessonsByPath)) {
     assert.ok(programsById.has(lesson.programId), `${lesson.path} has no program`);
@@ -757,6 +762,7 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   assert.match(googleDiscovery, /href="certification\?id=google-gai-l"/);
   assert.match(googleDiscovery, /href="certification\?id=google-ace"/);
   assert.match(googleDiscovery, /href="certification\?id=google-pca"/);
+  assert.match(googleDiscovery, /href="certification\?id=google-pmle"/);
   assert.ok((certificationDiscovery.match(/href="lesson\?path=/g) || []).length >= expectedCertificationPaths.length);
   assert.doesNotMatch(catalogDiscovery + certificationDiscovery, /(?:lesson|certification)\.html\?/);
 

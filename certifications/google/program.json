@@ -8,9 +8,9 @@
   "lastVerified": "2026-12-13",
   "guideVersion": "English PDFs linked from the official exam pages",
   "guideEffective": "Verified December 2026",
-  "summary": "Independent preparation for Generative AI Leader, Associate Cloud Engineer, and Professional Cloud Architect, with original practice exams and credential-free labs.",
+  "summary": "Independent preparation for Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, and Professional Machine Learning Engineer, with original practice exams and credential-free labs.",
   "accessNoticeTitle": "Official Google Cloud exam guides",
-  "accessNotice": "Generative AI Leader, Associate Cloud Engineer, and Professional Cloud Architect each have an ordered lesson route, a diagnostic, and a full mock. The architecture route includes two original practice cases and a decision packet capstone. Professional Agentic Architect is in development using the shared foundation lessons.",
+  "accessNotice": "Published tracks each have an ordered lesson route, a diagnostic, and a full mock. The architecture route includes two original practice cases and a decision packet capstone. Professional Agentic Architect is in development using the shared foundation lessons.",
   "disclaimer": "This is an independent community curriculum. It is not affiliated with, endorsed by, sponsored by, or authorized by Google. It does not contain live exam questions or issue Google credentials.",
   "scoringNotice": "Practice scores are raw curriculum percentages, not official Google Cloud exam results or a prediction of a pass.",
   "sourcePolicy": "Use the current official Google Cloud exam guides for exam facts and official Google documentation for product behavior. All lessons and practice questions are original.",
@@ -49,6 +49,14 @@
       "url": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
     },
     {
+      "label": "Professional Machine Learning Engineer",
+      "url": "https://cloud.google.com/learn/certification/machine-learning-engineer"
+    },
+    {
+      "label": "Professional Machine Learning Engineer exam guide",
+      "url": "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+    },
+    {
       "label": "Vertex AI name changes",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
     }
@@ -56,7 +64,8 @@
   "tracks": [
     "google-gai-l",
     "google-ace",
-    "google-pca"
+    "google-pca",
+    "google-pmle"
   ],
   "plannedLessons": [
     "certifications/google/lessons/20-agent-patterns-and-orchestration",
