@@ -74,8 +74,7 @@ function fakeElement(id) {
   };
 }
 
-function loadTab({ storage, clock, page, search, certifications }) {
-  const elements = new Map();
+function loadTab({ storage, clock, page, search, certifications, elements = new Map() }) {
   const windowListeners = {};
   const intervals = new Map();
   let intervalId = 0;
@@ -169,6 +168,89 @@ function certificationData(timeLimitMinutes) {
     assessmentsById: { 'mock-a': assessment },
   };
 }
+
+test('the directory keeps lesson search and shared foundations without loading practice content', () => {
+  const { certificationCatalog, parseCertifications } = require('./build');
+  const source = parseCertifications();
+  const catalog = certificationCatalog(source);
+  assert.equal(catalog.assessmentsById, undefined);
+  assert.deepEqual(Object.keys(catalog.lessonsByPath), Object.keys(source.lessonsByPath));
+  for (const [path, lesson] of Object.entries(catalog.lessonsByPath)) {
+    assert.equal(lesson.path, path);
+    for (const key of ['name', 'programId', 'summary', 'keywords', 'type', 'languages']) {
+      assert.deepEqual(lesson[key], source.lessonsByPath[path][key]);
+    }
+    assert.equal(lesson.markdown, undefined);
+    assert.equal(lesson.quiz, undefined);
+    assert.equal(lesson.files, undefined);
+  }
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications: catalog });
+  const home = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const keys = Array.from(home.matchAll(/certifications(?:\.html)?\?program=(\w+)/g), match => match[1]);
+  assert.deepEqual(keys.sort(), ['aws', 'claude', 'google', 'mcpa']);
+  for (const key of keys) {
+    assert.ok(tab.el('certTrackIndex').innerHTML.includes('data-program="' + key + '"'), key);
+    assert.ok(fs.existsSync(path.join(__dirname, 'logos', 'certifications', key + '.png')), key);
+  }
+  for (const track of source.tracks) {
+    assert.ok(tab.el('certProgramSections').innerHTML.includes('href="certification?id=' + track.id + '"'));
+  }
+  assert.match(tab.el('certProgramSections').innerHTML, /<h3>Shared foundations<\/h3><ol><li><a href="lesson\?path=/);
+});
+
+test('visible tutor labels start each accessible name in the directory, fallback and track', () => {
+  const certifications = certificationData(5);
+  certifications.programs[0].learnerGuidePath = 'certifications/demo/GETTING_STARTED.md';
+  certifications.programs[0].tutorSkillPath = 'skills/demo/SKILL.md';
+  const options = { storage: sharedStorage(), clock: makeClock(START), certifications };
+  const catalog = loadTab({ ...options, page: 'catalog' });
+  const track = loadTab({ ...options, page: 'track', search: '?id=t1' });
+  for (const html of [
+    fs.readFileSync(path.join(__dirname, 'certifications.html'), 'utf8'),
+    catalog.el('certProgramSections').innerHTML,
+    track.el('trackHero').innerHTML,
+  ]) {
+    const links = Array.from(html.matchAll(/aria-label="([^"]+)">([^<]*tutor[^<]*)<\/a>/gi));
+    assert.ok(links.length);
+    for (const [, name, text] of links) {
+      assert.ok(name.startsWith(text.replace(/ ↗$/, '')), name);
+      assert.match(name, /opens in a new tab/);
+    }
+  }
+});
+
+test('directory filters restore from the URL, combine, and clear without losing other parameters', () => {
+  const certifications = certificationData(5);
+  const index = fakeElement('certTrackIndex');
+  const mount = fakeElement('certProgramSections');
+  const button = fakeElement('program');
+  button.dataset = { program: 'p' };
+  const row = { dataset: { search: 'ai practitioner aif c01' } };
+  const section = { dataset: button.dataset, querySelectorAll: () => [row] };
+  index.querySelectorAll = () => [button];
+  mount.querySelectorAll = () => [section];
+  const tab = loadTab({
+    storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications,
+    elements: new Map([[index.id, index], [mount.id, mount]]),
+    search: '?src=home&program=p&q=AIF-C01',
+  });
+  const input = tab.el('certTrackSearch');
+  assert.equal(input.value, 'AIF-C01');
+  assert.equal(row.hidden, false);
+  input.value = 'architect';
+  input.dispatch('input');
+  assert.equal(section.hidden, true);
+  assert.equal(tab.el('certNoResults').hidden, false);
+  assert.match(tab.historyUrls.at(-1), /src=home&program=p&q=architect/);
+  button.dispatch('click');
+  assert.match(tab.historyUrls.at(-1), /src=home&q=architect/);
+  tab.el('certReset').dispatch('click');
+  assert.equal(input.value, '');
+  assert.equal(section.hidden, false);
+  assert.equal(tab.el('certNoResults').hidden, true);
+  assert.equal(tab.el('certReset').hidden, true);
+  assert.match(tab.historyUrls.at(-1), /\?src=home$/);
+});
 
 test('the catalog shows planned programs without counting them as available tracks', () => {
   const certifications = certificationData(5);

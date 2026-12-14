@@ -103,6 +103,7 @@ site/llms.txt
 site/llms-full.txt
 site/build-meta.js
 site/certification-data.js
+site/certification-catalog.js
 site/figure-manifest.js
 site/lesson-seo.json
 site/certification-seo.json

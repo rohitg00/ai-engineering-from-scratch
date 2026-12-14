@@ -934,222 +934,77 @@
       color: var(--blueprint);
     }
 
-    .certification-spotlight {
-      padding: 40px 0 48px;
-    }
+    .certification-spotlight { padding-block: var(--space); }
 
     .certification-spotlight-grid {
       display: grid;
-      grid-template-columns: 184px minmax(0, 1fr) minmax(182px, 210px);
+      grid-template-columns: minmax(0, 1.25fr) minmax(390px, 1fr);
+      gap: 24px clamp(24px, 4vw, 56px);
       align-items: center;
-      gap: clamp(24px, 3.4vw, 48px);
-      padding: clamp(22px, 3vw, 32px);
+      padding: clamp(22px, 2.8vw, 36px);
       border: 1px solid var(--rule-soft);
-      box-shadow: inset 3px 0 0 var(--blueprint);
-      background: var(--code-bg);
-    }
-
-    .certification-badge-stage {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      width: 184px;
-      margin: 0;
-    }
-
-    .certification-badge-stage img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1;
-      object-fit: contain;
-    }
-
-    .certification-badge-stage .certification-badge-claude {
-      clip-path: polygon(31% 0, 67% 0, 86% 6%, 97% 20%, 100% 36%, 99% 71%, 88% 84%, 61% 99%, 25% 97%, 6% 82%, 0 66%, 0 36%, 5% 20%);
-    }
-
-    .certification-eyebrow {
-      display: block;
-      margin-bottom: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--blueprint);
+      border-inline-start: 3px solid var(--blueprint);
+      background: var(--bg-surface);
     }
 
     .certification-copy h2 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(min(1.9rem, 9.5vw), 3vw, 2.8rem);
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      margin: 9px 0 12px;
+      font-size: clamp(2rem, 2.6vw, 2.25rem);
+      text-wrap: balance;
       color: var(--ink);
     }
 
     .certification-intro {
-      max-width: 64ch;
-      margin: 10px 0 0;
-      font-family: var(--font-body);
-      font-size: 0.96rem;
-      line-height: 1.58;
+      max-width: 62ch;
       color: var(--ink-soft);
+      text-wrap: pretty;
+    }
+
+    .certification-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .certification-actions .masthead-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: .81rem;
     }
 
     .certification-proof {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px 20px;
+      gap: 6px 20px;
       margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--rule-soft);
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font: .78rem/1.5 var(--font-mono);
       color: var(--ink-soft);
     }
 
-    .certification-proof strong {
-      color: var(--blueprint);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
+    .certification-proof strong { color: var(--ink); }
 
     .certification-disclaimer {
-      max-width: 72ch;
-      margin: 12px 0 0;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      line-height: 1.5;
-      letter-spacing: 0.03em;
+      grid-column: 1 / -1;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-soft);
       color: var(--ink-mute);
+      font-size: .83rem;
+      line-height: 1.5;
     }
 
-    .certification-actions {
-      display: grid;
-      gap: 10px;
+    @media (max-width: 1024px) {
+      .certification-spotlight-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .certification-intro { max-width: none; }
     }
 
-    .certification-actions .masthead-btn,
-    .certification-github-link {
-      width: 100%;
-      justify-content: center;
-      text-align: center;
-      transition: opacity var(--motion-feedback) ease, transform var(--motion-press) var(--ease-out);
-    }
-
-    .certification-actions .masthead-btn:active,
-    .certification-github-link:active {
-      transform: scale(0.97);
-    }
-
-    .certification-github-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 39px;
-      padding: 8px 12px;
-      border: 1px solid var(--rule-soft);
-      color: var(--ink-soft);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .certification-actions .masthead-btn:hover,
-      .certification-github-link:hover {
-        opacity: 0.82;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .certification-spotlight-grid {
-        grid-template-columns: 156px minmax(0, 1fr);
-      }
-
-      .certification-badge-stage {
-        width: 156px;
-        gap: 10px;
-      }
-
-      .certification-actions {
-        grid-column: 2;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .certification-spotlight.container {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-
-      .certification-spotlight-grid {
-        grid-template-columns: 124px minmax(0, 1fr);
-        gap: 20px;
-        padding: 22px;
-      }
-
-      .certification-copy {
-        grid-column: 1 / -1;
-        grid-row: 1;
-      }
-
-      .certification-badge-stage {
-        grid-column: 1;
-        grid-row: 2;
-        width: 124px;
-        gap: 8px;
-      }
-
-      .certification-actions {
-        grid-column: 2;
-        grid-row: 2;
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .certification-spotlight {
-        padding-top: 30px;
-        padding-bottom: 36px;
-      }
-
-      .certification-spotlight.container {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-
-      .certification-spotlight-grid {
-        grid-template-columns: 108px minmax(0, 1fr);
-        gap: 16px;
-        padding: 18px;
-      }
-
-      .certification-badge-stage {
-        width: 108px;
-        gap: 8px;
-      }
-
-      .certification-copy h2 {
-        font-size: min(9vw, 2.35rem);
-      }
-
-      .certification-intro {
-        font-size: 0.91rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .certification-actions .masthead-btn,
-      .certification-github-link {
-        transition: none;
-      }
+    @media (max-width: 540px) {
+      .certification-spotlight-grid { padding: 20px 14px; }
+      .certification-copy h2 { font-size: clamp(1.8rem, 8.3vw, 2.2rem); }
+      .certification-actions { display: grid; }
+      .certification-copy .preface-eyebrow { font-size: .66rem; letter-spacing: .08em; }
+      .certification-proof { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 8px; font-size: .72rem; }
+      .certification-proof strong { display: block; font-size: 1rem; }
     }
 
     .stat-block {
@@ -1333,6 +1188,7 @@
       .colophon-cmd code { white-space: normal; overflow-wrap: anywhere; }
     }
   </style>
+  <link rel="stylesheet" href="certification-badges.css">
   <link rel="stylesheet" href="course-home.css?v=20261212a">
   <noscript>
     <style>
@@ -1906,41 +1762,27 @@
 
     <section class="certification-spotlight container" id="certifications" aria-labelledby="certification-spotlight-title">
       <div class="certification-spotlight-grid">
-        <figure class="certification-badge-stage" aria-hidden="true">
-          <img class="certification-badge-claude"
-            src="https://images.credly.com/images/f101c6ac-8a2d-4220-b381-70e3e6c364e3/blob"
-            width="601" height="601" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-            alt="">
-          <img class="certification-badge-mcpa"
-            src="https://training.linuxfoundation.org/wp-content/uploads/2026/06/MCPA_Badge-1.png"
-            width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-            alt="">
-          <img class="certification-badge-google-paa"
-            src="https://images.credly.com/images/aa463b72-a112-4858-8677-7cae3e00ec2e/blob"
-            width="1041" height="1041" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-            alt="">
-          <img class="certification-badge-google-gail"
-            src="https://images.credly.com/images/ec23e41a-0f32-4a98-9c00-28925621b281/blob"
-            width="600" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-            alt="">
-        </figure>
-
         <div class="certification-copy">
-          <span class="certification-eyebrow">Independent certification preparation</span>
+          <p class="preface-eyebrow">Independent certification preparation</p>
           <h2 id="certification-spotlight-title">Prepare by building the real systems</h2>
-          <p class="certification-intro">Study for Claude, Model Context Protocol Associate (MCPA), Google Cloud, or AWS with interactive labs, practical artifacts, and GitHub tutors. AWS routes cover AI, architecture, operations, data engineering, and security.</p>
+          <p class="certification-intro">Deploy a model or build an MCP server. Take a timed mock exam and revisit the lessons behind your mistakes.</p>
           <div class="certification-proof" aria-label="Certification curriculum coverage">
             <span><strong data-cert-stat="tracks">23</strong> tracks</span>
-            <span><strong data-cert-stat="lessons">345</strong> certification lessons</span>
-            <span><strong data-cert-stat="questions">2143</strong> original practice questions</span>
+            <span><strong data-cert-stat="lessons">345</strong> lessons</span>
+            <span><strong data-cert-stat="questions">2143</strong> practice questions</span>
           </div>
-          <p class="certification-disclaimer">Not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, Google, AWS, the Agentic AI Foundation, or the Linux Foundation. This curriculum does not issue credentials or guarantee a passing result.</p>
+          <div class="certification-actions">
+            <a class="masthead-btn masthead-btn--primary" href="certifications.html"><span>Explore certifications</span><span aria-hidden="true">→</span></a>
+            <a class="masthead-btn" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/README.md" target="_blank" rel="noopener"><span>Learn with the GitHub tutor</span><span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-
-        <div class="certification-actions">
-          <a class="masthead-btn masthead-btn--primary" href="certifications.html">Explore certifications</a>
-          <a class="certification-github-link" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/README.md" target="_blank" rel="noopener" aria-label="Use the certification tutors on GitHub (opens in a new tab)">Learn with the GitHub tutor</a>
-        </div>
+        <nav class="cert-badges" aria-label="Certification tracks by program">
+          <a class="cert-badge" href="certifications.html?program=aws"><img src="logos/certifications/aws.png" width="88" height="88" loading="lazy" decoding="async" alt="">AWS</a>
+          <a class="cert-badge" href="certifications.html?program=claude"><img src="logos/certifications/claude.png" width="88" height="88" loading="lazy" decoding="async" alt="">Claude</a>
+          <a class="cert-badge" href="certifications.html?program=google"><img src="logos/certifications/google.png" width="88" height="88" loading="lazy" decoding="async" alt=""><span>Google<span class="cert-cloud"> Cloud</span></span></a>
+          <a class="cert-badge" href="certifications.html?program=mcpa"><img src="logos/certifications/mcpa.png" width="88" height="88" loading="lazy" decoding="async" alt="">MCPA</a>
+        </nav>
+        <p class="certification-disclaimer">Not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, Google, AWS, the Agentic AI Foundation, or the Linux Foundation. This curriculum does not issue credentials or guarantee a passing result.</p>
       </div>
     </section>
 
