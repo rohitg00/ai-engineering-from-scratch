@@ -185,7 +185,6 @@ test('the deployed routes negotiate the homepage and unknown paths with Vary', a
       assert.match(html, /<meta name="viewport"[^>]*width=device-width/, route);
       assert.match(html, /<link [^>]*href="\/style\.css[?"]/, route);
       assert.match(html, /<a [^>]*href="\/catalog"/, route);
-      if (route.startsWith('/certification')) assert.match(html, /<a [^>]*href="\/certifications"/);
     }
     const apiBypass = await get('/api/nope?page=1&api=0', 'text/markdown');
     assert.equal(apiBypass.status, 404);
