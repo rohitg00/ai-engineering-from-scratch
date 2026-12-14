@@ -5,6 +5,7 @@
   "timeLimitMinutes": 48,
   "track": "aws-mla-c02",
   "version": 1,
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "domain": "data-preparation",
@@ -13,12 +14,12 @@
       "prompt": "A team has curated conversations with approved target actions. What is the best initial supervised format?",
       "options": [
         "A vector record without its source ID",
-        "Approved prompt-answer pairs",
         "A timestamp paired with CPU load",
-        "A raw document with no example target"
+        "A raw document with no example target",
+        "Approved prompt-answer pairs"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A supervised adaptation job needs task demonstrations in the selected model's format; approved prompt and target pairs supply that behavior.",
       "references": [
@@ -53,13 +54,13 @@
       "type": "single",
       "prompt": "A model is used to queue costly manual inspection. Which metric reports how many flagged items are actual defects?",
       "options": [
+        "Precision at the deployed cutoff",
         "Total training job run time",
         "Accuracy before feature extraction",
-        "Recall over all defects",
-        "Precision at the deployed cutoff"
+        "Recall over all defects"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Precision conditions on flagged items. That makes it useful for estimating the burden of false alarms within a fixed reviewer queue.",
       "references": [
@@ -73,13 +74,13 @@
       "type": "single",
       "prompt": "A job can read one protected S3 artifact. Which identity pattern limits exposure?",
       "options": [
-        "Use a scoped role with temporary credentials",
         "Use the endpoint URL as proof of identity",
+        "Use a scoped role with temporary credentials",
         "Reuse a developer's permanent administrator key",
         "Embed an unrestricted credential in code"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "A workload role can scope resource actions and rely on temporary access. Shared long-lived administrator credentials expose unrelated resources and are harder to revoke.",
       "references": [
@@ -95,12 +96,12 @@
       "prompt": "A classifier normalizes a numeric feature using a fitted standard deviation. What should serving load?",
       "options": [
         "The held-out set's transform values",
-        "The versioned training transform state",
         "The newest unlabeled production median",
-        "A fresh estimate for each API request"
+        "A fresh estimate for each API request",
+        "The versioned training transform state"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The endpoint must transform features in the coordinate system learned at training, not estimate a different scale from arriving individual records.",
       "references": [
@@ -134,13 +135,13 @@
       "type": "single",
       "prompt": "A scan report covers digest A but the deployment uses digest B under the same tag. What should be done?",
       "options": [
+        "Require a scan result for digest B",
         "Attach the old report to the newer digest by hand",
         "Remove digest fields from release evidence",
-        "Trust the tag regardless of artifact identity",
-        "Require a scan result for digest B"
+        "Trust the tag regardless of artifact identity"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A mutable tag can name different content over time. The gated result must apply to the exact immutable artifact being deployed.",
       "references": [
@@ -156,13 +157,13 @@
       "type": "single",
       "prompt": "An exact model-number query fails under pure dense retrieval despite good paraphrase results. Which experiment fits?",
       "options": [
-        "Test lexical plus semantic candidates",
         "Increase output length instead of retrieval",
         "Remove exact model numbers from queries",
+        "Test lexical plus semantic candidates",
         "Choose top results by ingestion date"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A hybrid candidate stage can preserve exact lexical identifiers while maintaining semantic matches. Evaluate both workloads on the same source revision.",
       "references": [
@@ -177,12 +178,12 @@
       "prompt": "Quality reporting shows 1% nulls in aggregate and 35% in a small import route. What report is most useful?",
       "options": [
         "Only the count of running workers",
-        "Missing rates and counts by route",
         "Only the overall fraction missing",
-        "The midpoint of all feature values"
+        "The midpoint of all feature values",
+        "Missing rates and counts by route"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A slice view with counts exposes concentrated failures and makes it possible to interpret whether the measurement reflects a small or large affected population.",
       "references": [
@@ -196,13 +197,13 @@
       "type": "single",
       "prompt": "An answer matches the reference but cites a paragraph from a different procedure. Which quality measure should flag it?",
       "options": [
+        "Grounding in the cited evidence",
         "Maximum embeddings per second",
         "Total response token throughput",
-        "Grounding in the cited evidence",
         "Only semantic answer similarity"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "The cited material must support the claim. A response can match the reference through memorization or guessing without being grounded in its evidence.",
       "references": [
@@ -218,11 +219,11 @@
       "options": [
         "Glue crawler output in one table",
         "Data Firehose buffering to one destination",
-        "S3 Glacier with a restore job",
-        "Kinesis Data Streams"
+        "Kinesis Data Streams",
+        "S3 Glacier with a restore job"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Independent stream readers can resume separately within retention; a single managed delivery destination does not act as two independent readers.",
       "references": [
@@ -236,13 +237,13 @@
       "type": "single",
       "prompt": "An S3 policy upload succeeded but retrieval still returns the obsolete text. What's the likely first boundary to check?",
       "options": [
-        "Index sync and source version",
         "Number of prompt demonstrations",
         "SageMaker optimizer batch size",
-        "Training artifacts in another Region"
+        "Training artifacts in another Region",
+        "Index sync and source version"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Object state and queryable index state differ. Confirm ingestion finished for the relevant source and verify the retrieved authoritative revision.",
       "references": [
@@ -277,12 +278,12 @@
       "prompt": "A training step must consume the output of versioned preprocessing. What defines ordering?",
       "options": [
         "The time the code was authored",
-        "The alphabetical order of job labels",
         "A declared artifact dependency",
+        "The alphabetical order of job labels",
         "The most recent open notebook tab"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The dependency makes data flow and run order explicit, and versioned artifacts show exactly what the training step consumed during replay.",
       "references": [
@@ -381,12 +382,12 @@
       "prompt": "Which initial directions fit a catalog with current manual citations and a separate labeled category scorer? Select two.",
       "options": [
         "Cluster known labels without using them",
-        "Rely on memorized manuals without retrieval",
         "Retrieve current manuals for the assistant",
+        "Rely on memorized manuals without retrieval",
         "Build a supervised classifier for categories"
       ],
       "correct": [
-        2,
+        1,
         3
       ],
       "explanation": "The two constraints call for different approaches: versioned evidence for citations and a labeled prediction objective for categorization, not a single model for both.",
@@ -402,12 +403,12 @@
       "prompt": "A supplied architecture requires a managed execution environment for its agent. Which resource should the engineer provision?",
       "options": [
         "CodeArtifact package storage",
-        "Bedrock AgentCore Runtime",
         "Glue DataBrew sessions",
+        "Bedrock AgentCore Runtime",
         "SageMaker Model Monitor"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "AgentCore Runtime provides the hosting layer for supported agents. It is not the external write authorization system or the authoritative business record.",
       "references": [
@@ -421,14 +422,14 @@
       "type": "multiple",
       "prompt": "Which two fields are needed to interpret a per-region drift alarm? Select two.",
       "options": [
-        "The affected slice's counts and values",
         "Only the deployment job's exit code",
-        "The reference distribution and window",
-        "The oldest training script file name"
+        "The oldest training script file name",
+        "The affected slice's counts and values",
+        "The reference distribution and window"
       ],
       "correct": [
-        0,
-        2
+        2,
+        3
       ],
       "explanation": "A machine-readable baseline and comparable slice counts provide context for a change. Deployment success and file names do not establish whether drift is meaningful.",
       "references": [
@@ -443,12 +444,12 @@
       "prompt": "Which data layout would reduce scanning for a reporting query that usually filters on month and selects two columns?",
       "options": [
         "Yearly compressed images of receipts",
-        "One opaque archive for all records",
         "Month-partitioned Parquet tables",
+        "One opaque archive for all records",
         "One small text object per row"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A useful partition key prunes files and a columnar format can avoid unrelated columns; many tiny objects can add avoidable overhead.",
       "references": [
@@ -464,12 +465,12 @@
       "prompt": "An agent trace has model spans but cannot connect retrieval or tools to the same request. What is missing?",
       "options": [
         "Training code in the tool deployment bundle",
+        "Propagation of a stable trace or correlation ID",
         "A partition key on the billing dashboard",
-        "A longer maximum prompt token budget",
-        "Propagation of a stable trace or correlation ID"
+        "A longer maximum prompt token budget"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "A common identifier ties stage observations to one request, letting the engineer distinguish retrieval faults and tool errors from model execution problems.",
       "references": [

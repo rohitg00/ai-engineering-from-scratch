@@ -40,10 +40,10 @@
     },
     {
       "stage": "check",
-      "question": "What does a VPC endpoint not replace?",
+      "question": "What authorization requirement does a VPC endpoint not replace?",
       "options": [
-        "Private DNS configuration decisions",
         "Private routing",
+        "Private DNS configuration decisions",
         "Service compatibility verification",
         "Permissions in IAM and on the resource"
       ],

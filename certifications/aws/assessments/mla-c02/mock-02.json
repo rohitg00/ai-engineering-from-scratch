@@ -5,6 +5,7 @@
   "timeLimitMinutes": 170,
   "track": "aws-mla-c02",
   "version": 1,
+  "answerOrder": "balanced-shuffle",
   "questions": [
     {
       "domain": "data-preparation",
@@ -12,13 +13,13 @@
       "type": "single",
       "prompt": "A supplier cannot establish rights for a small fraction of training documents. What is the appropriate gate?",
       "options": [
-        "Convert them to vectors and assume permission",
         "Quarantine pending rights review",
+        "Convert them to vectors and assume permission",
         "Assign the documents to the test set only",
         "Keep them if average quality improves"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "A low percentage does not grant rights. Isolate uncertain records and collect the required provenance before allowing them into any used split.",
       "references": [
@@ -34,11 +35,11 @@
       "options": [
         "Only post-transform aggregates and charts",
         "Only the workflow's successful status",
-        "Raw messages and replay metadata",
-        "Only current endpoint predictions and alarms"
+        "Only current endpoint predictions and alarms",
+        "Raw messages and replay metadata"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Retaining original payloads and identifiers lets the team run corrected transformations against the same source and compare lineage across replays.",
       "references": [
@@ -53,12 +54,12 @@
       "prompt": "Which deployment choice separates durable preferences from in-flight conversation context?",
       "options": [
         "Keep everything forever in one shared prompt",
+        "Scope access and retention separately",
         "Store session messages in the user identifier",
-        "Treat all tool receipts as public artifacts",
-        "Scope access and retention separately"
+        "Treat all tool receipts as public artifacts"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Different classes of state have different retention and security needs. Separate them so ephemeral data and durable preferences are managed intentionally.",
       "references": [
@@ -92,13 +93,13 @@
       "type": "single",
       "prompt": "A team changes an embedding model but its output width stays the same. What should it do?",
       "options": [
-        "Reuse all existing vectors without evaluation",
         "Validate compatibility or regenerate vectors",
+        "Reuse all existing vectors without evaluation",
         "Remove metadata filters from every query",
         "Increase the table partition count"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Equal vector width does not establish compatible numeric meanings, so evaluation and possibly reindexing are needed before combining query and stored vectors.",
       "references": [
@@ -133,12 +134,12 @@
       "prompt": "A connection notices failure after four seconds, then waits six seconds before retry. What is total elapsed?",
       "options": [
         "6 seconds",
+        "10 seconds",
         "12 seconds",
-        "4 seconds",
-        "10 seconds"
+        "4 seconds"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "The fixture adds the time before detection to the subsequent retry delay. That total is independent of whether a retry is safe.",
       "references": [
@@ -173,12 +174,12 @@
       "prompt": "After transient worker failure, what is the preferred retry boundary?",
       "options": [
         "Retry the whole publish operation until it succeeds",
-        "Retry the bounded, idempotent stage",
         "Remove artifact identity to simplify retries",
+        "Retry the bounded, idempotent stage",
         "Delete every previous dataset on any failure"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Scoped retry reduces duplicate work and side effects. Track stable output identifiers and limit attempts so a persistent failure can be investigated.",
       "references": [
@@ -232,13 +233,13 @@
       "type": "single",
       "prompt": "An agent takes 1.6 seconds for model output and 0.9 seconds for a serial tool call. What is measured?",
       "options": [
-        "2.5 seconds",
         "3.4 seconds",
         "0.7 seconds",
-        "1.6 seconds"
+        "1.6 seconds",
+        "2.5 seconds"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "The elapsed times of these explicitly serial stages add to two and a half seconds; other stages and independently sampled percentiles are excluded.",
       "references": [
@@ -253,12 +254,12 @@
       "prompt": "Which tool helps correlate spend with an activated allocation tag?",
       "options": [
         "Amazon OpenSearch Service",
-        "AWS Cost Explorer",
         "Amazon Bedrock Guardrails",
+        "AWS Cost Explorer",
         "SageMaker Model Monitor"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Cost Explorer can group available billing data by activated allocation tags, helping connect line items with workloads without replacing direct performance measurements.",
       "references": [
@@ -273,12 +274,12 @@
       "prompt": "An alert reports higher time to first token but unchanged time per output token. What should be examined?",
       "options": [
         "Expand the retention period for billing records",
-        "Only the output token throughput totals",
         "Queue and pre-generation spans before decoding",
+        "Only the output token throughput totals",
         "Retire older texts from the source corpus"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A delayed first token can be caused by queuing, retrieval, or prefill before decoding. Separate spans help establish which stage changed.",
       "references": [
@@ -293,12 +294,12 @@
       "prompt": "A live feature service times out and the model falls back to a default. What evidence should be recorded?",
       "options": [
         "Only the count of S3 input objects",
+        "Fallback values and resulting skew",
         "Only the training worker image size",
-        "The maximum allowed matrix dimension",
-        "Fallback values and resulting skew"
+        "The maximum allowed matrix dimension"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Fallback values can shift inference behavior even when the endpoint responds, so measure the actual value distributions and document the chosen policy.",
       "references": [
@@ -312,13 +313,13 @@
       "type": "single",
       "prompt": "A model card says fine-tuning is enabled. What must still be checked before rollout?",
       "options": [
-        "Supported inference for the artifact",
         "Training can intentionally see every test input",
         "The service emits a familiar dashboard color",
-        "The old artifact name contains the same letters"
+        "The old artifact name contains the same letters",
+        "Supported inference for the artifact"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Training support alone does not determine deployment. Check the resulting artifact, its Region, availability, invocation and throughput choices before scheduling promotion.",
       "references": [
@@ -333,12 +334,12 @@
       "prompt": "A quality rule rejects rows with a required identifier absent. Which action preserves debugging information?",
       "options": [
         "Write invalid rows into the published table",
-        "Quarantine with failure and source IDs",
         "Replace every identifier with a random value",
-        "Discard the source without issue counts"
+        "Discard the source without issue counts",
+        "Quarantine with failure and source IDs"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Quarantine prevents accidental publication while giving authorized owners retained provenance and a reason to inspect and correct the affected data.",
       "references": [
@@ -353,12 +354,12 @@
       "prompt": "A tool outage drives repeated calls on otherwise failed tasks. What controls spend and aids diagnosis?",
       "options": [
         "Remove correlation IDs during exceptions",
-        "Allow unlimited retries while a budget exists",
         "Bound retries and record categorized outcomes",
+        "Allow unlimited retries while a budget exists",
         "Ignore failed tasks in the cost report"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Bounded retries prevent runaway loops; categorized failures and per-task attribution tell operators whether authorization, timeouts or tool availability caused the expense.",
       "references": [
@@ -372,13 +373,13 @@
       "type": "single",
       "prompt": "A metadata tag accidentally preserves a removed phone number. What test was missing?",
       "options": [
+        "Inspect derived metadata after redaction",
         "Report only stripped visible body text",
         "Run the model with a larger context",
-        "Compare endpoint training and test accuracy",
-        "Inspect derived metadata after redaction"
+        "Compare endpoint training and test accuracy"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Sanitizing document bodies is insufficient if metadata still contains sensitive values that retrieval, logs, or indexes can later expose to callers.",
       "references": [
@@ -392,13 +393,13 @@
       "type": "single",
       "prompt": "An inspection model costs six units per miss and two per false flag. There are three misses and four false flags. What is cost?",
       "options": [
-        "26 units",
         "14 units",
         "32 units",
-        "20 units"
+        "20 units",
+        "26 units"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Three misses contribute eighteen units and four false flags contribute eight. The combined fixture loss totals twenty-six units under the specified weights.",
       "references": [
@@ -412,13 +413,13 @@
       "type": "single",
       "prompt": "What gives blue/green a reproducible recovery target?",
       "options": [
-        "Relabel the newest image as the old version",
         "Keep the last approved configuration deployable",
+        "Relabel the newest image as the old version",
         "Use only time since deploy as an identifier",
         "Delete the previous deployable artifact after startup"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Blue/green relies on a known-good deployable environment. Preserve its exact configuration and recovery conditions instead of assuming a label can recreate it.",
       "references": [
@@ -432,14 +433,14 @@
       "type": "multiple",
       "prompt": "Which two measures distinguish candidate coverage from rank order? Select two.",
       "options": [
-        "GPU memory during generation",
-        "Number of cache hits by hour",
         "Reciprocal rank of first relevant item",
-        "Recall at candidate cutoff"
+        "Recall at candidate cutoff",
+        "GPU memory during generation",
+        "Number of cache hits by hour"
       ],
       "correct": [
-        2,
-        3
+        0,
+        1
       ],
       "explanation": "Recall checks whether relevant items entered the candidate set, while reciprocal rank rewards finding the first relevant item near the top.",
       "references": [
@@ -474,12 +475,12 @@
       "prompt": "Trace search requires only case IDs and tool status, but logs include raw private prompts. What should change?",
       "options": [
         "Expand logs with secret headers for consistency",
+        "Minimize data; scope access and retention",
         "Retain full payloads forever for future review",
-        "Give all internal users the same log access",
-        "Minimize data; scope access and retention"
+        "Give all internal users the same log access"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Collect only what authorized incident work needs and add retention and access limits; full sensitive payloads create a separate exposure risk.",
       "references": [
@@ -493,13 +494,13 @@
       "type": "single",
       "prompt": "A scaling rule is based on peak traffic but new workers take time to start. What should testing include?",
       "options": [
-        "Warmup, queue behavior, and backpressure",
         "Training optimizer configuration changes",
         "Only average peak calendar date",
-        "Only the endpoint naming pattern"
+        "Only the endpoint naming pattern",
+        "Warmup, queue behavior, and backpressure"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Autoscaling does not immediately serve every request. Testing startup and queue behavior establishes whether warm capacity or admission controls are needed.",
       "references": [
@@ -514,12 +515,12 @@
       "prompt": "An accelerator is cheap per hour but longer retries inflate the total bill. What metric should guide choice?",
       "options": [
         "Published hourly rates without workload context",
-        "Cost per successful completed job",
         "Total number of failed polls each minute",
+        "Cost per successful completed job",
         "Display size of approved model artifacts"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Per-success cost includes the actual resource use needed to achieve an outcome, unlike a rate that omits duration and failed attempts.",
       "references": [
@@ -533,13 +534,13 @@
       "type": "single",
       "prompt": "The application must quote the latest policies after weekly edits. Which design avoids recurring retraining for factual refresh?",
       "options": [
+        "Retrieve current approved policies",
         "Use a larger context with no policy source",
         "Continue training on only old examples",
-        "Retrieve current approved policies",
         "Distill last month's policy text every year"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Versioned retrieval can refresh the available evidence and return citations without baking facts into a model whose parameters do not update with documents.",
       "references": [
@@ -555,11 +556,11 @@
       "options": [
         "72 MB",
         "19 MB",
-        "96 MB",
-        "84 MB"
+        "84 MB",
+        "96 MB"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Multiplying seven matching partitions by twelve megabytes gives the fixture total; it is not a claim about request charges or latency.",
       "references": [
@@ -573,13 +574,13 @@
       "type": "single",
       "prompt": "A reranker is added after the correct passage was filtered out upstream. What can it improve for that passage?",
       "options": [
-        "Nothing until the passage becomes a candidate",
         "It can reconstruct the filtered source automatically",
         "It can import documents without a sync",
-        "It replaces the tenant's access policy"
+        "It replaces the tenant's access policy",
+        "Nothing until the passage becomes a candidate"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Reranking changes candidate order only. It cannot recover absent evidence or bypass an upstream filter without a deliberate configuration change.",
       "references": [
@@ -593,13 +594,13 @@
       "type": "single",
       "prompt": "A shadow candidate's tool updates customer records. What must change before replay?",
       "options": [
-        "Double the sample share to improve confidence",
         "Disable or isolate write side effects",
+        "Double the sample share to improve confidence",
         "Count shadow writes as healthy production work",
         "Suppress operation logs to keep a clean metric"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Shadow execution can still change external state if not controlled. Use isolated dependencies or read-only behavior before mirroring requests to a candidate.",
       "references": [
@@ -615,11 +616,11 @@
       "options": [
         "Use the old display label with current inputs",
         "Export all endpoint logs without artifact IDs",
-        "Pin inputs and configuration to immutable versions",
-        "Store only the pipeline's success duration"
+        "Store only the pipeline's success duration",
+        "Pin inputs and configuration to immutable versions"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Immutable input references and run settings tell the reviewer exactly what to replay. A mutable latest pointer may now mean something else.",
       "references": [
@@ -653,13 +654,13 @@
       "type": "single",
       "prompt": "A role grants seven actions when only three are required. How many are excess in the lab's simple contract model?",
       "options": [
-        "4 actions",
         "3 actions",
+        "4 actions",
         "7 actions",
         "10 actions"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Subtract the three required actions from seven grants to identify four extra actions. Real IAM review also checks resource scopes and policy conditions.",
       "references": [
@@ -713,13 +714,13 @@
       "type": "single",
       "prompt": "A threshold rejects the candidate, yet the job reports success. What should deployment do?",
       "options": [
+        "Treat evaluation as an independent promotion gate",
         "Change the gate retroactively for this artifact",
         "Approve because every process exited normally",
-        "Replace withheld metrics with training scores",
-        "Treat evaluation as an independent promotion gate"
+        "Replace withheld metrics with training scores"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Successful execution and satisfying a quality condition are different. Preserve the metric and block promotion according to the predeclared evidence requirements.",
       "references": [
@@ -733,13 +734,13 @@
       "type": "single",
       "prompt": "What content should not be retained as ordinary conversation state?",
       "options": [
-        "Reusable credentials for a write tool",
         "A reference to an approved prior message",
         "A permitted current conversation summary",
-        "A non-sensitive localization preference"
+        "A non-sensitive localization preference",
+        "Reusable credentials for a write tool"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Credentials belong in a scoped secure mechanism, not arbitrary model memory that could be disclosed or incorrectly treated as authorization for another session.",
       "references": [
@@ -754,12 +755,12 @@
       "prompt": "A safety review found one highly consequential unsupported instruction, but overall rate is low. How should it be reported?",
       "options": [
         "Exclude it because it is statistically uncommon",
-        "Flag it independently as a potentially blocking case",
         "Recommend increasing output tokens to compensate",
+        "Flag it independently as a potentially blocking case",
         "Hide it inside the global averages"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "An average is not a severity measure. Record the case and follow a defined escalation or blocking policy for high-consequence failures.",
       "references": [
@@ -773,14 +774,14 @@
       "type": "multiple",
       "prompt": "How can a team separate index coverage from answer generation? Select two.",
       "options": [
-        "Run a standalone retrieval query",
         "Only compare response prose style",
-        "Inspect returned source IDs and versions",
-        "Only count model tokens per question"
+        "Only count model tokens per question",
+        "Run a standalone retrieval query",
+        "Inspect returned source IDs and versions"
       ],
       "correct": [
-        0,
-        2
+        2,
+        3
       ],
       "explanation": "Standalone retrieval exposes the actual candidates and their versions without losing the evidence behind generator formatting, citations or response behavior.",
       "references": [
@@ -795,12 +796,12 @@
       "prompt": "Events land in S3 in 8 seconds on average but queries still exceed a 40-second freshness objective. What should be measured?",
       "options": [
         "Only number of workers in the account",
-        "Average size of each retained model",
         "Source event to queryable data latency",
+        "Average size of each retained model",
         "Only S3 write success by bucket name"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The objective spans arrival, delivery and transformation, so include source event times and publication times instead of using only write acknowledgment.",
       "references": [
@@ -814,13 +815,13 @@
       "type": "single",
       "prompt": "An assistant has Guardrails, but its tool role can write in production without approval. What is still missing?",
       "options": [
+        "Independent tool permissions and approval controls",
         "A publicly accessible copy of all tool arguments",
         "An increase to the model's maximum output tokens",
-        "Longer retention for unsafe model outputs",
-        "Independent tool permissions and approval controls"
+        "Longer retention for unsafe model outputs"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Content safeguards do not authorize tools, and a model's output must not substitute for a verified permission boundary or a required approval.",
       "references": [
@@ -834,13 +835,13 @@
       "type": "single",
       "prompt": "A compliance officer asks whether a small slice failing a bias threshold proves a causal mechanism. What should be reported?",
       "options": [
-        "Flag the disparity and investigate the evidence",
         "Claim causation without checking slice counts",
         "Discard the slice as a known false alarm",
+        "Flag the disparity and investigate the evidence",
         "Replace its rates with global statistics"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A disparity is a screening signal, not automatic evidence of cause. Report uncertainty and investigate sample size, collection and model behavior.",
       "references": [
@@ -855,12 +856,12 @@
       "prompt": "What information belongs in approval evidence without disclosing restricted content?",
       "options": [
         "Unfiltered logs from all tenant sessions",
-        "Artifact digest, policy version and decision",
         "An administrator's current credential values",
+        "Artifact digest, policy version and decision",
         "A full dump of raw prompts and secrets"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Audit evidence should connect the exact artifact and control decision to approval without recording private data that may be unnecessary or dangerous to retain.",
       "references": [
@@ -875,12 +876,12 @@
       "prompt": "Preparing records takes 9 seconds and the buffer waits 17 seconds. What is remaining margin against 32 seconds?",
       "options": [
         "8 seconds",
-        "26 seconds",
         "6 seconds",
+        "26 seconds",
         "15 seconds"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The serial path uses twenty-six seconds, leaving six before the stated deadline; the arithmetic omits backlog and retries outside the stem.",
       "references": [
@@ -935,12 +936,12 @@
       "prompt": "An execution process restarts halfway through an operation. What supports safe resumption?",
       "options": [
         "Assign unrelated new roles on each restart",
-        "Recover durable workflow and operation state",
         "Automatically replay every stored model proposal",
-        "Judge outcome from the last generated sentence"
+        "Judge outcome from the last generated sentence",
+        "Recover durable workflow and operation state"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A durable record provides a reliable operation checkpoint and supports recovery without blindly repeating actions whose side effects may already have happened.",
       "references": [
@@ -954,14 +955,14 @@
       "type": "multiple",
       "prompt": "Which two decisions must be documented before an FM customization job? Select two.",
       "options": [
-        "Use production results as all targets automatically",
         "Model and Region support the method",
-        "Assume the previous model endpoint can host any artifact",
-        "Training pairs match the model's format"
+        "Use production results as all targets automatically",
+        "Training pairs match the model's format",
+        "Assume the previous model endpoint can host any artifact"
       ],
       "correct": [
-        1,
-        3
+        0,
+        2
       ],
       "explanation": "Compatibility and data shape can block real execution or inference. Verify documented support instead of assuming every model accepts the same customization path.",
       "references": [
@@ -975,13 +976,13 @@
       "type": "multiple",
       "prompt": "Which two inputs matter when provisioning a GPU endpoint? Select two.",
       "options": [
-        "Weight and runtime memory footprint",
         "Only the number of developer notebooks",
+        "Weight and runtime memory footprint",
         "Only the index partition field name",
         "Memory from concurrent representative sequences"
       ],
       "correct": [
-        0,
+        1,
         3
       ],
       "explanation": "Memory sizing must include resident model state and additional allocation under realistic concurrency, prompt and output lengths, and batching behavior.",
@@ -998,11 +999,11 @@
       "options": [
         "The current training loss from another task",
         "The total embedding file names only",
-        "The number of distinct usable procedures",
-        "The absolute number of matching chunks"
+        "The absolute number of matching chunks",
+        "The number of distinct usable procedures"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Counting distinct procedures indicates whether overlap improves evidence coverage or simply repeats one instruction at additional retrieval and context cost.",
       "references": [
@@ -1017,12 +1018,12 @@
       "prompt": "A reference fraction is 6% and a current fraction is 15%. What is the absolute change?",
       "options": [
         "15 percentage points",
+        "9 percentage points",
         "6 percentage points",
-        "21 percentage points",
-        "9 percentage points"
+        "21 percentage points"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "Subtract the two fractions expressed as percentages to obtain nine percentage points. This measurement does not by itself establish cause or significance.",
       "references": [
@@ -1057,12 +1058,12 @@
       "prompt": "Five workers finish one trial each in four minutes per wave. How long do 16 trials take?",
       "options": [
         "20 minutes",
-        "16 minutes",
         "64 minutes",
-        "12 minutes"
+        "12 minutes",
+        "16 minutes"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Fifteen trials fill three waves and the remaining trial requires a fourth. Under the fixture assumptions that is four waves of four minutes.",
       "references": [
@@ -1077,12 +1078,12 @@
       "prompt": "Reranking appears to have no effect because the app discards its ordering. Which logging helps?",
       "options": [
         "Count only the bytes in the query payload",
-        "Record only the model generation temperature",
         "Record candidate IDs before and after reranking",
+        "Record only the model generation temperature",
         "Store only successful web server codes"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "Stage-specific ordered IDs reveal whether the reranker acted and whether consumers actually used its result in the final model context.",
       "references": [
@@ -1116,13 +1117,13 @@
       "type": "single",
       "prompt": "A new templating bug creates blank responses in training pairs while leaving the prompts intact. What gate belongs upstream?",
       "options": [
-        "Validate response content before publishing",
         "Run a larger deployed model instance",
         "Store pairs in a faster object tier",
+        "Validate response content before publishing",
         "Only count the total prompt rows"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "An integrity rule should inspect both sides of a training pair, not simply count available prompts or rely on downstream infrastructure.",
       "references": [
@@ -1137,12 +1138,12 @@
       "prompt": "Training substitutes 21 and live substitutes 17. What is the absolute skew?",
       "options": [
         "3 units",
-        "4 units",
         "17 units",
+        "4 units",
         "38 units"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "The absolute difference between twenty-one and seventeen is four units; the fixture measures that difference, not the change in predictions.",
       "references": [
@@ -1156,13 +1157,13 @@
       "type": "single",
       "prompt": "The available embeddings use the old tokenizer and model. What makes a new index test interpretable?",
       "options": [
+        "Version query embeddings and index configuration together",
         "Change both without recording their versions",
         "Pick only sources retrieved by the old model",
-        "Version query embeddings and index configuration together",
         "Replace variant measurements with a single aggregate"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Pinned configurations let reviewers reproduce the effect of a representation change and avoid comparing a new query vector against an incompatible old space.",
       "references": [
@@ -1177,12 +1178,12 @@
       "prompt": "Static checks take four minutes; each serial review shard takes three. How many fit in 22 minutes?",
       "options": [
         "4 shards",
+        "6 shards",
         "7 shards",
-        "8 shards",
-        "6 shards"
+        "8 shards"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "There are eighteen minutes left after static checks. At three minutes per review shard, six fit within the specified total.",
       "references": [
@@ -1196,13 +1197,13 @@
       "type": "single",
       "prompt": "A seasonal distribution shift raises an alarm. What is the safest next workflow?",
       "options": [
-        "Investigate, evaluate candidates, then approve separately",
         "Delete last season's reference observations",
         "Disable the endpoint during every seasonal change",
+        "Investigate, evaluate candidates, then approve separately",
         "Publish whichever retraining job completes first"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "A drift alert is a triage signal. Model evaluation and approval are separate decisions and must still use representative evidence for deployment.",
       "references": [
@@ -1237,12 +1238,12 @@
       "prompt": "Held-out evaluation excludes high-latency overnight cases that the model serves. What should be fixed?",
       "options": [
         "Treat all omitted cases as automatic passes",
-        "Remove their traffic from the monitoring count",
         "Add representative overnight examples and report a slice",
+        "Remove their traffic from the monitoring count",
         "Recompute precision only on the training examples"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A production-representative holdout and a visible slice prevent a favorable aggregate from hiding missing evidence for a real subgroup of users.",
       "references": [
@@ -1256,14 +1257,14 @@
       "type": "multiple",
       "prompt": "Which two checks matter when reading an object encrypted with a customer-managed KMS key? Select two.",
       "options": [
-        "Whether the object title includes the word private",
         "Authorization for KMS decrypt with that key",
         "Permission to read the specific S3 object",
+        "Whether the object title includes the word private",
         "Whether the model's training score rounds to 90%"
       ],
       "correct": [
-        1,
-        2
+        0,
+        1
       ],
       "explanation": "Access to storage and access to the encryption key are separate decisions. Both must allow the actual request for a successful read.",
       "references": [
@@ -1277,13 +1278,13 @@
       "type": "single",
       "prompt": "Tool outputs fail to parse after switching a contract version. Which grouping is most useful?",
       "options": [
+        "Failure class by tool and contract version",
         "Alphabetical list of all policy source files",
         "A single aggregate deployment duration",
-        "Whole-fleet total tokens per day only",
-        "Failure class by tool and contract version"
+        "Whole-fleet total tokens per day only"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "Versioned, per-tool error groups help isolate schema incompatibility rather than treating all operation failures as an issue with the foundation model.",
       "references": [
@@ -1297,13 +1298,13 @@
       "type": "single",
       "prompt": "An audit requires the underlying text after each policy answer. Which single change best supports the requirement?",
       "options": [
-        "Supply current sources through retrieval and retain citations",
         "Increase the number of model training iterations",
         "Bundle past policy prose into a longer static prompt",
+        "Supply current sources through retrieval and retain citations",
         "Ask the model to write its own source identifiers"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "Retrieved, versioned evidence gives the application a passage to identify and review. A guessed citation cannot demonstrate which source supports a claim.",
       "references": [
@@ -1317,14 +1318,14 @@
       "type": "multiple",
       "prompt": "An investigator needs the exact source paragraph that produced a vector. What fields should be stored? Select two.",
       "options": [
+        "Query duration",
         "Paragraph locator",
         "Source version",
-        "Query duration",
         "Endpoint CPU"
       ],
       "correct": [
-        0,
-        1
+        1,
+        2
       ],
       "explanation": "Source identity with a position or paragraph locator lets an operator recover the exact evidence even when identical-looking passages exist across revisions.",
       "references": [
@@ -1338,13 +1339,13 @@
       "type": "single",
       "prompt": "Eight of 64 inspected answers lack adequate citations. What unsupported rate should be reported?",
       "options": [
-        "10%",
         "12.5%",
+        "10%",
         "8%",
         "16%"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Eight divided by sixty-four is one eighth, or 12.5 percent. Report the denominator and retain separate fields for impact and severity.",
       "references": [
@@ -1360,11 +1361,11 @@
       "options": [
         "Replace the remaining result with a success label",
         "Treat the approval threshold as automatically updated",
-        "Stop with one remaining blocker",
-        "Proceed because the finding count declined"
+        "Proceed because the finding count declined",
+        "Stop with one remaining blocker"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The release has one unresolved blocking finding, which exceeds zero. Reassess against the existing rule rather than interpreting partial progress as authorization.",
       "references": [
@@ -1380,11 +1381,11 @@
       "options": [
         "Choose names with longer suffixes every week",
         "Rebuild separately from the current main branch",
-        "Approve the latest artifact whenever a test finishes",
-        "Build once and promote immutable artifact identifiers"
+        "Build once and promote immutable artifact identifiers",
+        "Approve the latest artifact whenever a test finishes"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Using the same immutable artifacts across stages ensures the tested code and versions are the ones promoted, rather than newly resolved replacements.",
       "references": [
@@ -1398,13 +1399,13 @@
       "type": "single",
       "prompt": "Using four workers instead of one improves deadline performance. What cost conclusion is justified?",
       "options": [
-        "Elapsed time can fall without compute-hours falling",
         "Elapsed time and compute cost always fall equally",
+        "Elapsed time can fall without compute-hours falling",
         "One worker necessarily costs less per whole study",
         "More workers always erase training failures"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "Concurrency can overlap approximately the same amount of work. Actual cost depends on worker usage, pricing, queue and failure behavior.",
       "references": [
@@ -1419,12 +1420,12 @@
       "prompt": "Which feature supports periodic monitoring of a captured and supported SageMaker workload?",
       "options": [
         "A Bedrock prompt's output token limit",
-        "SageMaker Model Monitor schedules and baselines",
         "A Glue crawler that names inference objects",
+        "SageMaker Model Monitor schedules and baselines",
         "SageMaker Batch Transform as the only alert"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Model Monitor can support baseline and scheduled monitoring for compatible workloads; verify the configured capture, constraints, and monitored data path.",
       "references": [
@@ -1439,12 +1440,12 @@
       "prompt": "What is a useful refresh success signal beyond a completed job status?",
       "options": [
         "Observe that an older generic query succeeds",
-        "Note that the job has a unique identifier",
         "Retrieve a known new passage with its approved revision",
+        "Note that the job has a unique identifier",
         "Record the total number of Lambda functions"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "A successful ingestion status does not establish that a specific passage is available. Query the expected version and verify the returned content.",
       "references": [
@@ -1460,11 +1461,11 @@
       "options": [
         "Count of registry package descriptions",
         "Storage utilization of the raw data lake",
-        "All requests collapsed into one average",
-        "Errors partitioned by deployed variant"
+        "Errors partitioned by deployed variant",
+        "All requests collapsed into one average"
       ],
       "correct": [
-        3
+        2
       ],
       "explanation": "Version-tagged metrics reveal regressions concentrated in a small canary and let a rollback policy identify the candidate responsible for the increase.",
       "references": [
@@ -1478,13 +1479,13 @@
       "type": "single",
       "prompt": "An assistant should know when no approved evidence exists. What belongs in the evaluation set?",
       "options": [
-        "Representative no-answer and abstention cases",
         "Only queries that lead to long responses",
         "Only messages from one evaluation author",
+        "Representative no-answer and abstention cases",
         "Only examples guaranteed to have one source"
       ],
       "correct": [
-        0
+        2
       ],
       "explanation": "No-answer cases test whether the assistant resists invention and follows the expected fallback when retrieval cannot supply permitted support for a claim.",
       "references": [
@@ -1498,13 +1499,13 @@
       "type": "single",
       "prompt": "Nine window transitions repeat 16 tokens each. How many duplicated tokens are expected?",
       "options": [
-        "160",
         "144",
+        "160",
         "96",
         "120"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Multiply the overlap by the adjacent transitions, treating the number of transitions as fixed; this estimates duplication, not full embedding cost.",
       "references": [
@@ -1520,11 +1521,11 @@
       "options": [
         "6 active requests",
         "10 active requests",
-        "8 active requests",
-        "16 active requests"
+        "16 active requests",
+        "8 active requests"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "Twelve gigabytes remain after the weight reservation; dividing by one and a half gives eight requests under this simplified memory model.",
       "references": [
@@ -1538,13 +1539,13 @@
       "type": "multiple",
       "prompt": "A low-latency call needs the latest order aggregate, while training needs six months of changes. What fits? Select two.",
       "options": [
+        "An offline store for historical reads",
         "Only a model package label",
         "Only an inference traffic mirror",
-        "An offline store for historical reads",
         "An online store for serving lookups"
       ],
       "correct": [
-        2,
+        0,
         3
       ],
       "explanation": "The stores serve different access patterns: entity reads need current low-latency values, while training needs historical snapshots for point-in-time feature joins.",
@@ -1560,12 +1561,12 @@
       "prompt": "A retrieval pass takes 42 ms and reranking adds 3 ms per candidate. What is the maximum count within 75 ms?",
       "options": [
         "9",
+        "11",
         "15",
-        "12",
-        "11"
+        "12"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "The reranker has thirty-three milliseconds left. At three milliseconds per candidate, eleven fit under the stated serial assumptions, leaving no remaining time.",
       "references": [
@@ -1579,13 +1580,13 @@
       "type": "single",
       "prompt": "What suits a scheduled event that asks a workflow to refresh a model?",
       "options": [
-        "Amazon EventBridge targeting the orchestrator",
         "An archived S3 object's access tier",
+        "Amazon EventBridge targeting the orchestrator",
         "An embedding model's output vector",
         "SageMaker endpoint data capture alone"
       ],
       "correct": [
-        0
+        1
       ],
       "explanation": "EventBridge can deliver the scheduled trigger, but the target workflow must check current inputs and decide what actions are safe to perform.",
       "references": [
@@ -1599,13 +1600,13 @@
       "type": "single",
       "prompt": "An existing managed classification API meets the team's task data contract. Why compare it to a custom approach?",
       "options": [
-        "It eliminates authorization and retention requirements",
         "It can avoid operating a custom training lifecycle",
+        "It eliminates authorization and retention requirements",
         "It converts every score into a calibrated probability",
         "It guarantees good predictions without evaluation"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Managed APIs can remove training and hosting work, but the team still owns measuring suitability, access and data handling for its workload.",
       "references": [
@@ -1619,13 +1620,13 @@
       "type": "multiple",
       "prompt": "Which two measurements help tune an endpoint for demand spikes? Select two.",
       "options": [
-        "Time required for new capacity to serve",
         "Annual average number of jobs written",
+        "Time required for new capacity to serve",
         "Request queue or concurrency growth",
         "The number of named data columns"
       ],
       "correct": [
-        0,
+        1,
         2
       ],
       "explanation": "Growth shows that current capacity is falling behind, while startup time shows how far ahead of a burst it must increase.",
@@ -1640,13 +1641,13 @@
       "type": "single",
       "prompt": "Search returns relevant passages from the wrong tenant. Which protection is essential?",
       "options": [
+        "Enforce authorization at application and service boundaries",
         "Choose a larger language model for every query",
         "Increase reranking scores for all matching text",
-        "Enforce authorization at application and service boundaries",
         "Partition only by the document revision date"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Metadata filters can help select relevant documents, but tenancy protection must restrict access independently where users can request or discover data.",
       "references": [
@@ -1660,13 +1661,13 @@
       "type": "single",
       "prompt": "A blue/green promotion starts before required tests complete. What's the control issue?",
       "options": [
+        "Promotion did not depend on the quality gate",
         "The image contains too many source files",
         "CloudWatch can only log successful calls",
-        "The result would need more context tokens",
-        "Promotion did not depend on the quality gate"
+        "The result would need more context tokens"
       ],
       "correct": [
-        3
+        0
       ],
       "explanation": "A release pipeline should explicitly require its acceptance evidence. An independently started deployment can bypass a test rather than enforce it.",
       "references": [
@@ -1680,13 +1681,13 @@
       "type": "single",
       "prompt": "Base retrieval costs five units and each extra model turn costs two. Six extra turns are used. What is total?",
       "options": [
-        "17 units",
         "22 units",
         "12 units",
-        "11 units"
+        "11 units",
+        "17 units"
       ],
       "correct": [
-        0
+        3
       ],
       "explanation": "Multiply six by two and add the five-unit base. This exercise reports synthetic units and does not represent any AWS price.",
       "references": [
@@ -1701,12 +1702,12 @@
       "prompt": "The whole model's measured quality is steady but complaints concentrate in one depot. What should the on-call engineer inspect?",
       "options": [
         "Only the count of live inference variants",
-        "Prediction and outcome slices by depot",
         "Only blended performance across all depots",
+        "Prediction and outcome slices by depot",
         "Only the total number of new runbooks"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "A sliced analysis can identify a localized contract or model defect hidden by a healthy aggregate, particularly when the depot sends little traffic.",
       "references": [

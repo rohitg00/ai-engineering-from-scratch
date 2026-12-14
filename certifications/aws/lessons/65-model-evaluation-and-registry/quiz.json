@@ -32,7 +32,7 @@
       "options": [
         "Only the notebook file names",
         "Only the latest endpoint address",
-        "Versioned training and evaluation evidence",
+        "Versioned train/eval evidence",
         "A manually edited package label"
       ],
       "correct": 2,

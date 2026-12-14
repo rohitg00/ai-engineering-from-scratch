@@ -13,24 +13,25 @@ VERSION_KEYS = ("model", "transform", "prompt", "tool_contract", "index")
 
 
 def evaluate(packet):
-    candidate = packet["candidate"]
+    candidate = packet.get("candidate", {})
     rollback = packet.get("rollback")
     rollback_versions = rollback.get("versions") if isinstance(rollback, dict) else None
-    data = packet["data"]
-    quality = packet["quality"]
-    rollout = packet["rollout"]
-    security = packet["security"]
+    data = packet.get("data", {})
+    quality = packet.get("quality", {})
+    rollout = packet.get("rollout", {})
+    security = packet.get("security", {})
     gates = {
-        "verified_dataset": bool(data["snapshot"]) and data["split_leaks"] == 0,
-        "feature_parity": data["feature_skew"] == 0,
+        "verified_dataset": bool(data.get("snapshot")) and data.get("split_leaks") == 0,
+        "feature_parity": data.get("feature_skew") == 0,
         "artifact_lineage": all(candidate.get(key) for key in VERSION_KEYS),
-        "retrieval_freshness": bool(data["approved_runbook"]) and
-        data["indexed_runbook"] == data["approved_runbook"],
-        "quality_floor": quality["recall"] >= 0.90 and quality["grounded_rate"] >= 0.95,
-        "canary_health": 0 < rollout["percent"] <= 10 and
+        "retrieval_freshness": bool(data.get("approved_runbook")) and
+        data.get("indexed_runbook") == data["approved_runbook"],
+        "quality_floor": quality.get("recall", 0) >= 0.90 and quality.get("grounded_rate", 0) >= 0.95,
+        "canary_health": 0 < rollout.get("percent", 0) <= 10 and
+        "candidate_error_rate" in rollout and "baseline_error_rate" in rollout and
         rollout["candidate_error_rate"] <= rollout["baseline_error_rate"],
-        "read_only_tool": security["tool_actions"] == ["LookupWorkOrder"] and
-        security["write_denied"] is True,
+        "read_only_tool": security.get("tool_actions") == ["LookupWorkOrder"] and
+        security.get("write_denied") is True,
         "rollback_ready": isinstance(rollback_versions, dict) and rollback.get("restore_tested") is True and
         all(rollback_versions.get(key) for key in VERSION_KEYS),
     }

@@ -21,6 +21,31 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(result["disposition"], "ready for review")
         self.assertEqual(result["pending"], [])
 
+    def test_empty_packet_has_all_gates_pending(self):
+        result = evaluate({})
+        self.assertEqual(result["disposition"], "review required")
+        self.assertEqual(result["pending"], [
+            "verified_dataset", "feature_parity", "artifact_lineage", "retrieval_freshness",
+            "quality_floor", "canary_health", "read_only_tool", "rollback_ready",
+        ])
+
+    def test_missing_required_fields_leave_their_gate_pending(self):
+        fields = {
+            "data": {"snapshot": "verified_dataset", "split_leaks": "verified_dataset",
+                     "feature_skew": "feature_parity", "approved_runbook": "retrieval_freshness",
+                     "indexed_runbook": "retrieval_freshness"},
+            "quality": {"recall": "quality_floor", "grounded_rate": "quality_floor"},
+            "rollout": {"percent": "canary_health", "candidate_error_rate": "canary_health",
+                        "baseline_error_rate": "canary_health"},
+            "security": {"tool_actions": "read_only_tool", "write_denied": "read_only_tool"},
+        }
+        for section, expected in fields.items():
+            for field, gate in expected.items():
+                with self.subTest(section=section, field=field):
+                    self.packet = json.loads(DEFAULT_PACKET.read_text())
+                    del self.packet[section][field]
+                    self.assert_pending(gate)
+
     def test_data_split_leak_blocks_the_release(self):
         self.packet["data"]["split_leaks"] = 1
         self.assert_pending("verified_dataset")
