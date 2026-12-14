@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const recoveryPage = require('../lib/recovery-page');
 const { parseMd, prerenderedCode } = require('../site/lesson-markdown');
 const { representation, prefersJson, quality, problem, pageError } = require('../lib/agent-http');
 const { lessonDocumentSeo, seoTitleFor } = require('../lib/lesson-document');
@@ -515,10 +516,6 @@ function lessonHubLinks(entry, page, lessonTerms, sheets, practice, interviews, 
   ].filter(Boolean).join('\n');
 }
 
-function errorPage(title, message) {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${escapeHtml(title)} - AI Engineering from Scratch</title></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><nav aria-label="Recovery links"><ul><li><a href="/catalog.html">Course catalog</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/llms.txt">Agent curriculum index</a></li></ul></nav></main></body></html>`;
-}
-
 function send(res, method, status, body, cacheControl, type = 'text/html') {
   const payload = String(body || '');
   res.statusCode = status;
@@ -634,7 +631,7 @@ function localizedTemplate(template, lang) {
 }
 
 function sendError(req, res, status, code, title, detail) {
-  pageError(req, res, { status, code, title, detail, html: errorPage(title, detail), type: markdownSuffix(req) ? 'text/markdown' : undefined });
+  pageError(req, res, { status, code, title, detail, html: recoveryPage(title, detail), type: markdownSuffix(req) ? 'text/markdown' : undefined });
 }
 
 function sendUnavailable(req, res) {
