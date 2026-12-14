@@ -178,6 +178,14 @@ test('the deployed routes negotiate the homepage and unknown paths with Vary', a
       assert.equal(unknownHtml.status, 404, route);
       assert.equal(await unknownHtml.text(), fs.readFileSync(path.join(__dirname, '../site/404.html'), 'utf8'), route);
     }
+    for (const route of ['/resources/old-bookmark', '/learn/setup-and-tooling/missing-lesson', '/certification?id=missing-path']) {
+      const response = await get(route, 'text/html');
+      assert.equal(response.status, 404, route);
+      const html = await response.text();
+      assert.match(html, /<meta name="viewport"[^>]*width=device-width/, route);
+      assert.match(html, /<link [^>]*href="\/style\.css[?"]/, route);
+      assert.match(html, /<a [^>]*href="\/catalog"/, route);
+    }
     const apiBypass = await get('/api/nope?page=1&api=0', 'text/markdown');
     assert.equal(apiBypass.status, 404);
     assert.equal(apiBypass.headers.get('content-type'), 'application/problem+json; charset=utf-8');

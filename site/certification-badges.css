@@ -1,0 +1,70 @@
+.cert-badges {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--bg);
+  border: 1px solid var(--rule-soft);
+}
+
+.cert-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 4px 15px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 .93rem/1.25 var(--font-body);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease;
+}
+
+.cert-badge + .cert-badge { border-inline-start: 1px solid var(--rule-soft); }
+
+.cert-badge img {
+  display: block;
+  width: min(76%, 88px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.cert-badge small {
+  font: .72rem/1.3 var(--font-mono);
+  color: var(--ink-mute);
+}
+
+.cert-badge[aria-pressed="true"] {
+  color: var(--blueprint);
+  background: var(--blueprint-tint);
+  box-shadow: inset 0 -3px var(--blueprint);
+}
+
+.cert-badge:focus-visible {
+  outline: 2px solid var(--blueprint);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cert-badge:hover { background: var(--blueprint-tint); color: var(--blueprint); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cert-badge img { transition: transform var(--motion-press) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .cert-badge:hover img { transform: translateY(-3px); }
+  }
+  .cert-badge:active:not(:focus-visible) img { transform: scale(.96); }
+}
+
+@container (max-width: 430px) {
+  .cert-cloud { display: none; }
+  .cert-badge { font-size: .84rem; padding-block: 12px; gap: 4px; }
+  .cert-badge img { width: 80%; margin-bottom: 4px; }
+  .cert-badge small { font-size: .66rem; }
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "55-batch-and-stream-ingestion",
+  "title": "Choose a Batch or Streaming Ingestion Path",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which evidence pushes an ingestion design toward streaming?",
+      "options": [
+        "A strict freshness window",
+        "An annual archive period",
+        "A monthly export contract",
+        "A fixed historical snapshot"
+      ],
+      "correct": 0,
+      "explanation": "Streaming is justified by the freshness requirement when records arrive continuously. Long retention and periodic file delivery alone do not require a stream."
+    },
+    {
+      "stage": "check",
+      "question": "One producer retries the same completed delivery. What should the consumer use?",
+      "options": [
+        "The current wall clock",
+        "A stable event ID",
+        "A random request label",
+        "The latest file size"
+      ],
+      "correct": 1,
+      "explanation": "A stable event ID lets repeated copies collapse to one logical delivery during processing. A clock value or a fresh label makes a repeat indistinguishable from a new event."
+    },
+    {
+      "stage": "check",
+      "question": "Finance provides a closed daily extract. What is the simplest durable landing path?",
+      "options": [
+        "Call a prediction endpoint",
+        "Send rows through Flink",
+        "Upload the file to S3",
+        "Convert the file to embeddings"
+      ],
+      "correct": 2,
+      "explanation": "Direct S3 landing keeps the original file and does not add a stream when the producer works in complete batches. A manifest and checksum can verify that the complete file arrived."
+    },
+    {
+      "stage": "check",
+      "question": "The latest parcel message arrives after its event-time window. What must raw storage retain?",
+      "options": [
+        "Only the destination timestamp",
+        "The most recent aggregate",
+        "Only the latest checkpoint",
+        "Original timestamp and payload"
+      ],
+      "correct": 3,
+      "explanation": "The original timestamp and payload let you rebuild a corrected event-time window. A checkpoint or delivery timestamp is useful operationally but cannot reconstruct late event semantics."
+    },
+    {
+      "stage": "post",
+      "question": "Transformation uses 12 seconds of a 30-second target. How many seconds remain for buffering?",
+      "options": [
+        "18",
+        "30",
+        "42",
+        "12"
+      ],
+      "correct": 0,
+      "explanation": "The total is buffering plus the fixed twelve seconds, so eighteen seconds meets the exercise limit exactly. Real incidents also need backlog and retry measurements."
+    },
+    {
+      "stage": "post",
+      "question": "Two consumers need separate replay points. Which service better fits the input?",
+      "options": [
+        "AWS Glue DataBrew",
+        "Kinesis Data Streams",
+        "Amazon Data Firehose",
+        "Amazon S3 Glacier"
+      ],
+      "correct": 1,
+      "explanation": "Kinesis Data Streams supports separate consumers with their own read progress through retained records. Firehose is designed to deliver to a configured destination, not maintain independent consumer offsets."
+    }
+  ]
+}

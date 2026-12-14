@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const test = require('node:test');
 const vm = require('node:vm');
 
@@ -126,6 +128,44 @@ test('overlays close each other and the header steps aside for open popups', () 
   assert.match(header, /event\.detail\.source === 'palette'\) setOpen\(false, false\)/);
   assert.match(header, /\.lang-panel:not\(\[hidden\]\), #aifsThemeMenu:not\(\[hidden\]\)/);
   assert.match(header, /function syncLayout\(\) \{\s*if \(window\.AIFSThemeMenu && typeof window\.AIFSThemeMenu\.close === 'function'\) window\.AIFSThemeMenu\.close\(\);/);
+});
+
+test('a short menu can scroll to and select the last language', async (t) => {
+  const { findChrome, takeShot } = await import('../skills/lesson-screen/scripts/lesson-screen.mjs');
+  try {
+    findChrome();
+  } catch {
+    return t.skip('no Chrome, Chromium, or Edge on this machine');
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'language-picker-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const page = path.join(dir, 'menu.html');
+  fs.writeFileSync(page, `<!doctype html><meta charset="utf-8">
+    <style>${read('style.css')}</style>
+    <div class="header-inner header-nav-open" style="--site-banner-offset:41px">
+      <nav class="header-nav" style="height:600px">
+        <div class="header-mobile-tools"><div id="langPicker"></div></div>
+      </nav>
+    </div>
+    <script>
+      window.AIFS_LANGS = [{code:'en', native:'English'}, {code:'es', native:'Español'}, {code:'fr', native:'Français'}];
+      ${read('lang-picker.js')}
+      document.addEventListener('DOMContentLoaded', () => {
+        const button = document.querySelector('.lang-picker-btn');
+        button.click();
+        const last = document.querySelector('.lang-item:last-child');
+        last.scrollIntoView({block: 'center', behavior: 'instant'});
+        const rect = last.getBoundingClientRect();
+        const target = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        if (!last.contains(target)) throw new Error('Last language is clipped');
+        target.click();
+        if (document.documentElement.lang !== 'fr' || document.activeElement !== button) {
+          throw new Error('Language selection did not return focus to the menu');
+        }
+      });
+    </script>`);
+  const shot = await takeShot({ url: pathToFileURL(page).href, width: 640, height: 230, out: path.join(dir, 'menu.png'), wait: 0 });
+  assert.deepEqual(shot.errors, []);
 });
 
 test('the palette retries Pagefind after a failed load and refreshes page results', () => {

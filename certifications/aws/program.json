@@ -34,6 +34,10 @@
       "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"
     },
     {
+      "label": "Machine Learning Engineer - Associate (MLA-C02) guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html"
+    },
+    {
       "label": "Solutions Architect Associate (SAA-C03) guide",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
     },
@@ -69,6 +73,7 @@
   "tracks": [
     "aws-aif-c01",
     "aws-aip",
+    "aws-mla-c02",
     "aws-scs-c03",
     "aws-aib-c01",
     "aws-saa-c03",

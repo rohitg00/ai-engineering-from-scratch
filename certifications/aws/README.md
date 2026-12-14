@@ -42,6 +42,28 @@ alerts. Alerts do not automatically cap spend. Use only non-sensitive fixtures,
 name a teardown owner, and confirm that created resources, indexes, log storage,
 and temporary access grants are removed when the work is done.
 
+## Machine Learning Engineer - Associate (MLA-C02)
+
+After ten shared foundations, the 25 dedicated lessons (55-79) cover data
+preparation, model development, deployment and orchestration, and operations
+and security. Finish by validating the release and rollback evidence for an
+existing SageMaker AI and Bedrock workflow. Keep the [service-name glossary](mla-c02-service-glossary.md)
+alongside the [official guide](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html).
+
+The English beta is **85 questions, 170 minutes, US$75**. The public guide
+uses **MLA-C02**; the AWS beta booking table displays **ME1-C02**. The
+[AWS September update](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)
+announces **January 14, 2027** for general availability; the
+[booking page](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/)
+still listed GA as TBD when checked. Confirm your language, date and format
+before booking. AWS lists **US$150** as standard Associate pricing.
+
+Take the **24-question diagnostic** before studying and the **two 85-question,
+170-minute mocks** after the capstone. The mocks match the beta length, not a
+promise about the GA exam. AEFS multiple-response items have **four options**;
+AWS uses **five or more**. Scores are raw practice percentages, not AWS scaled
+scores. [See verified sources and scope](research/source-verification-ledger.md#machine-learning-engineer--associate-mla-c02).
+
 ## Shared core
 
 | Lesson | Focus |
@@ -64,6 +86,7 @@ are in [prerequisites.json](prerequisites.json).
 
 | Exam | Credential | Assessments | Official guide | Route |
 |---|---|---|---|---|
+| MLA-C02 | [Machine Learning Engineer - Associate](tracks/mla-c02.json) · [Study on the site](https://aiengineeringfromscratch.com/certification?id=aws-mla-c02) | [Diagnostic (24)](assessments/mla-c02/diagnostic.json) + Full Mocks ([1](assessments/mla-c02/mock-01.json), [2](assessments/mla-c02/mock-02.json); 85 questions, 170 min each) | [MLA-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html) | 35 lessons |
 | AIP-C01 | AWS Certified Generative AI Developer - Professional | Diagnostic (20) + Full Mocks (2 x 75, 180 min) | [AIP-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 lessons |
 | SCS-C03 | AWS Certified Security - Specialty | Diagnostic (18) + Full Mock (65, 170 min) | [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 lessons |
 | AIB-C01 | AWS Certified AI Business Strategist | Diagnostic (13) + Beta Mock (85, 170 min) | [AIB-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 lessons |
