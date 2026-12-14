@@ -70,6 +70,16 @@ function call(handler, url, headers = {}, method = 'GET') {
   });
 }
 
+test('MLA-C02 exposes booking details in the server HTML and Markdown', { skip: !fs.existsSync(path.join(SITE, 'certification-seo.json')) }, async () => {
+  for (const url of ['/certification?id=aws-mla-c02', '/certification.md?id=aws-mla-c02']) {
+    const page = await call(certification, url);
+    assert.equal(page.status, 200);
+    const body = url.includes('.md?') ? page.body : searchableBody(page.body);
+    assert.match(body, /beta booking code is ME1-C02/);
+    assert.match(body, /September 2026 Training and Certification blog announced January 14, 2027 for general availability/);
+  }
+});
+
 test('the HTML directive is one hidden sentence directly after the body tag', () => {
   const html = '<!DOCTYPE html><html><head><title>T</title></head><body class="x" style="margin:0"><a class="skip-link" href="#main">Skip</a><main><h1>T</h1></main></body></html>';
   const tagged = withAgentDirective(html);

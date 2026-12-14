@@ -1,0 +1,78 @@
+{
+  "lesson": "72-release-gates-for-ml-and-ai",
+  "title": "Release Models, Prompts, Agents, and Retrieval Changes Safely",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should join model, prompt, tool, and index versions used in testing?",
+      "options": [
+        "A manifest that pins each tested version",
+        "Only the model training loss",
+        "Only a deployment timestamp string",
+        "A single endpoint health reading"
+      ],
+      "correct": 0,
+      "explanation": "A manifest records the tested combination and gives operators a compatible rollback target. Independent component versions alone do not show what reached production."
+    },
+    {
+      "stage": "check",
+      "question": "Which AWS feature stores and versions prompt configuration?",
+      "options": [
+        "Amazon SageMaker Batch Transform",
+        "Bedrock Prompt Management",
+        "Amazon Data Firehose buffering",
+        "Glue crawling"
+      ],
+      "correct": 1,
+      "explanation": "Prompt Management provides prompt versions and variants. It is still necessary to test prompts with the actual model and document the version consumers invoke."
+    },
+    {
+      "stage": "check",
+      "question": "A knowledge refresh is partially complete. Which deployment test matters?",
+      "options": [
+        "Check only that object upload succeeded",
+        "Rebuild the UI with no knowledge changes",
+        "Check retrieval for revised sources",
+        "Increase token count and ignore sources"
+      ],
+      "correct": 2,
+      "explanation": "A source can arrive but fail parsing or indexing. Verify that critical revised documents are retrievable before promoting a release that depends on them."
+    },
+    {
+      "stage": "check",
+      "question": "What should a rollback restore after incompatible tool and prompt changes?",
+      "options": [
+        "The last observed billing report",
+        "Only the newest tool schema",
+        "Only the old model's display name",
+        "The previous compatible set of versions"
+      ],
+      "correct": 3,
+      "explanation": "Rollback must restore the known-compatible set. Reverting one component can leave runtime contracts broken if another dependency remains on the newer version."
+    },
+    {
+      "stage": "post",
+      "question": "How many shards fit under the 17-minute gate?",
+      "options": [
+        "6",
+        "8",
+        "5",
+        "7"
+      ],
+      "correct": 0,
+      "explanation": "After five fixed minutes, twelve remain. Each shard uses two minutes in the serial exercise, so six fit exactly."
+    },
+    {
+      "stage": "post",
+      "question": "Which signal is strongest for a structured-output CI gate?",
+      "options": [
+        "The size of the prompt file",
+        "Test schema on sampled requests",
+        "The existence of a deployment log",
+        "The age of a registry object"
+      ],
+      "correct": 1,
+      "explanation": "Structured-output tests check the contract consumers rely on. A log or file size cannot show whether the model response parses and contains the expected fields."
+    }
+  ]
+}

@@ -910,6 +910,15 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
   const phaseHubs = new Set(expectedCoursePaths.map(lessonPath => '/phase/' + lessonPath.split('/')[1].replace(/^\d+-/, '')));
   assert.deepEqual(new Set(Array.from(catalogDiscovery.matchAll(/data-generated-discovery="phase"><th[^>]*><a href="([^"]+)"/g), match => match[1])), phaseHubs);
   assert.equal((certificationDiscovery.match(/href="certification\?id=/g) || []).length, certifications.tracks.length);
+  for (const track of certifications.tracks) {
+    const card = certificationDiscovery.split(`href="certification?id=${encodeURIComponent(track.id)}"`)[1].split('</article>')[0];
+    const links = Array.from(card.matchAll(/href="(lesson\?path=[^"]+)"/g), match => match[1]);
+    const trackQuery = programsById.get(track.programId).sharedLessons?.length
+      ? `&amp;track=${encodeURIComponent(track.id)}` : '';
+    assert.deepEqual(links, certificationManifest.tracks[track.id].lessons.map(
+      lesson => `lesson?path=${encodeURIComponent(lesson.path)}${trackQuery}`
+    ), track.id);
+  }
   assert.equal(
     (certificationDiscovery.match(/data-generated-discovery="certification-program"/g) || []).length,
     certifications.programs.length

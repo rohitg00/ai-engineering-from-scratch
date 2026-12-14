@@ -1,0 +1,78 @@
+{
+  "lesson": "68-foundation-model-hosting-and-capacity",
+  "title": "Choose Foundation Model Hosting and Capacity",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What must be checked before a Bedrock Custom Model Import?",
+      "options": [
+        "The ordering of an application menu",
+        "The previous endpoint's traffic percentage",
+        "Supported model architecture and artifacts",
+        "Only the parameter count printed on the model label"
+      ],
+      "correct": 2,
+      "explanation": "The managed import path applies documented compatibility constraints. Model ownership or size alone does not establish that the artifacts can be hosted."
+    },
+    {
+      "stage": "check",
+      "question": "What choice gives control of an inference container for compatible externally trained weights?",
+      "options": [
+        "Publish training logs to CloudWatch",
+        "Store the weights as a prompt",
+        "Read the weights through Athena",
+        "Deploy using SageMaker AI hosting"
+      ],
+      "correct": 3,
+      "explanation": "SageMaker AI hosting supports serving compatible artifacts with a managed inference configuration and container. Object storage and logs alone do not serve predictions."
+    },
+    {
+      "stage": "check",
+      "question": "What best establishes whether to pay for provisioned throughput?",
+      "options": [
+        "Measure demand sustained under quota",
+        "Select based on the longest possible input",
+        "Ignore historical utilization and bursts",
+        "Compare only the model's context window"
+      ],
+      "correct": 0,
+      "explanation": "Steady demand, throttling impact and actual capacity support drive the choice. Context size alone cannot justify a fixed throughput commitment."
+    },
+    {
+      "stage": "check",
+      "question": "When testing GPU memory, what beyond request count matters?",
+      "options": [
+        "Only the public endpoint URL spelling",
+        "Token lengths and the effective batch size",
+        "The number of labels in a glossary",
+        "Only the optimizer used in training"
+      ],
+      "correct": 1,
+      "explanation": "Active sequences and batch shape affect memory used at inference. Measure representative prompts and generations rather than treating concurrency as a complete estimate."
+    },
+    {
+      "stage": "post",
+      "question": "How many active requests fit in the 16 GB exercise?",
+      "options": [
+        "8",
+        "11",
+        "10",
+        "16"
+      ],
+      "correct": 2,
+      "explanation": "After reserving eight gigabytes for weights, ten requests consume 7.5 GB. An eleventh would take that fixture to 16.25 GB."
+    },
+    {
+      "stage": "post",
+      "question": "What is needed before allowing cross-Region inference routing?",
+      "options": [
+        "Disable monitoring of all routed calls",
+        "Assume every request stays in one Region",
+        "Increase the prompt budget to a fixed size",
+        "Check allowed destinations and data residency"
+      ],
+      "correct": 3,
+      "explanation": "Routing can involve other Regions depending on the selected profile. Confirm data-residency requirements and the supported routing policy before enabling it."
+    }
+  ]
+}

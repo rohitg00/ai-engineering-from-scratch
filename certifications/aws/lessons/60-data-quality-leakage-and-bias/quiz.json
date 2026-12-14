@@ -1,0 +1,78 @@
+{
+  "lesson": "60-data-quality-leakage-and-bias",
+  "title": "Gate Training Data for Quality, Leakage, and Bias",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the strongest way to avoid repeated case IDs spanning training and test?",
+      "options": [
+        "Split by underlying case ID",
+        "Split at random by row",
+        "Fill duplicate IDs with nulls",
+        "Replace IDs with row numbers"
+      ],
+      "correct": 0,
+      "explanation": "Group all occurrences of one case together at split time. Relabeling duplicates on each row does not change the shared information that can leak across partitions."
+    },
+    {
+      "stage": "check",
+      "question": "A duration column unexpectedly changes from minutes to seconds. Which check helps?",
+      "options": [
+        "Validate only the storage extension",
+        "Validate units and expected range",
+        "Validate only the column name",
+        "Validate only row-level completeness"
+      ],
+      "correct": 1,
+      "explanation": "Type and name can remain unchanged after a unit error. A unit contract and range checks capture the semantic mismatch before the values reach a model."
+    },
+    {
+      "stage": "check",
+      "question": "Average missingness passes but a small route's missingness rises. What is the next step?",
+      "options": [
+        "Compare only total missing rows",
+        "Hide the lowest-volume route",
+        "Report missingness and counts by route",
+        "Increase the data cache lifetime"
+      ],
+      "correct": 2,
+      "explanation": "Slice metrics expose concentrated quality failures and counts support interpretation. The aggregate alone can mask a serious problem in a small intake population."
+    },
+    {
+      "stage": "check",
+      "question": "Which records may determine fitted imputation values?",
+      "options": [
+        "The union of all labeled records",
+        "Any records scored by the endpoint",
+        "Only the held-out evaluation records",
+        "Only records in the training split"
+      ],
+      "correct": 3,
+      "explanation": "Fitting on held-out data makes the transform incorporate information not available during actual model training. Apply the fitted training transform unchanged to evaluation."
+    },
+    {
+      "stage": "post",
+      "question": "Overall missingness is 3% and a route is 8%. What is the gap?",
+      "options": [
+        "5 percentage points",
+        "3 percentage points",
+        "8 percentage points",
+        "11 percentage points"
+      ],
+      "correct": 0,
+      "explanation": "Subtract the rates to obtain the absolute five-percentage-point gap. The example gate requests review because the gap exceeds four points."
+    },
+    {
+      "stage": "post",
+      "question": "A required identifier fails on a batch. What action preserves evidence without publishing it?",
+      "options": [
+        "Retry indefinitely without inspecting input",
+        "Quarantine failures with a diagnostic record",
+        "Drop unknown rows and mark the job healthy",
+        "Patch the model's probability cutoff"
+      ],
+      "correct": 1,
+      "explanation": "Quarantine preserves the failed records and the quality decision for authorized review while preventing unintended publication. A silent drop can bias the training feed."
+    }
+  ]
+}

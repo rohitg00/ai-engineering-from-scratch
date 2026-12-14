@@ -1,0 +1,78 @@
+{
+  "lesson": "78-guardrails-scans-and-audit-evidence",
+  "title": "Apply Guardrails and Collect Security Release Evidence",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What proves a container scan applies to a release candidate?",
+      "options": [
+        "The same test runner printed a timestamp",
+        "The report shows a similar repository name",
+        "The report names the released image digest",
+        "The build succeeded on a previous revision"
+      ],
+      "correct": 2,
+      "explanation": "Bind evidence to an immutable artifact digest. Names and nearby timestamps do not guarantee that the report represents the artifact being deployed."
+    },
+    {
+      "stage": "check",
+      "question": "What should an application do after a required response safeguard blocks output?",
+      "options": [
+        "Treat the request as a completed answer",
+        "Skip the same guardrail on retry",
+        "Return the blocked output in another field",
+        "Use an approved fallback or abstain"
+      ],
+      "correct": 3,
+      "explanation": "A truthful fallback protects the intended boundary and informs the caller. Repackaging or bypassing the blocked response defeats the safeguard."
+    },
+    {
+      "stage": "check",
+      "question": "What still enforces who may invoke an external write tool?",
+      "options": [
+        "Application and IAM authorization where applicable",
+        "An explanation written in the prompt",
+        "Only the model's sensitive-information filtering",
+        "Only passing the container's image scan"
+      ],
+      "correct": 0,
+      "explanation": "Content controls and vulnerability scans do not grant authority. Enforce the write permission independently at the relevant application and service boundaries."
+    },
+    {
+      "stage": "check",
+      "question": "What should an exception record include?",
+      "options": [
+        "Only the author's display name",
+        "An owner, scope, rationale, and expiry",
+        "An old unrelated passing artifact report",
+        "A note to ignore all future findings"
+      ],
+      "correct": 1,
+      "explanation": "A bounded and expiring exception makes the tradeoff auditable and reviewable. It must not waive controls for unrelated releases."
+    },
+    {
+      "stage": "post",
+      "question": "The lab detects one unresolved blocker. What is the result?",
+      "options": [
+        "The model proves its output correct",
+        "The artifact's identity is rotated",
+        "The release requires review",
+        "The release is automatically accepted"
+      ],
+      "correct": 2,
+      "explanation": "One unresolved blocker is above the limit of zero in this fixture. Inspect and resolve the cause or follow a documented exception process."
+    },
+    {
+      "stage": "post",
+      "question": "Which data is unnecessary in a typical release audit record?",
+      "options": [
+        "The policy version used by the gate",
+        "The identity approving the promotion",
+        "The approved immutable artifact digest",
+        "Raw secret material and private prompts"
+      ],
+      "correct": 3,
+      "explanation": "Audit needs decision provenance and controlled evidence, not unrestricted copies of sensitive inputs. Retaining secrets in logs creates a separate risk."
+    }
+  ]
+}

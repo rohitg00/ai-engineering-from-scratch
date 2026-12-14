@@ -1,0 +1,78 @@
+{
+  "lesson": "58-prepare-documents-and-embeddings",
+  "title": "Prepare Documents for Retrieval and Embedding",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When should unnecessary personal data be removed?",
+      "options": [
+        "Before indexing and embedding",
+        "After nearest-neighbor search",
+        "Only during user feedback",
+        "After rendering the answer"
+      ],
+      "correct": 0,
+      "explanation": "Redact before creating derived artifacts so sensitive values do not reach embeddings, metadata, or model context. Filtering an already produced answer cannot remove copies from your index."
+    },
+    {
+      "stage": "check",
+      "question": "Which chunking strategy initially fits a manual whose individual sections must stay intact?",
+      "options": [
+        "Split at every visual page border",
+        "Keep complete titled sections",
+        "Place each character in one chunk",
+        "Split at a fixed character count"
+      ],
+      "correct": 1,
+      "explanation": "Structure-aware chunking follows semantic section boundaries. This preserves procedure steps together and avoids making page layout or character length the sole decision criterion."
+    },
+    {
+      "stage": "check",
+      "question": "What should a retrieval citation retain after chunking?",
+      "options": [
+        "The latest ingestion time",
+        "Only its approximate distance",
+        "Source version and location",
+        "Only the vector length"
+      ],
+      "correct": 2,
+      "explanation": "Revision and location point to the exact evidence represented by a chunk. An ingestion timestamp or distance is not enough to recover the relevant passage."
+    },
+    {
+      "stage": "check",
+      "question": "What is a downside of increasing overlap?",
+      "options": [
+        "Fewer tokens stored per document",
+        "No way to preserve citations",
+        "Guaranteed loss of source text",
+        "Duplicate retrieval candidates"
+      ],
+      "correct": 3,
+      "explanation": "Overlap repeats some text across neighboring chunks. More overlap can raise index work or retrieve redundant context without improving document-level coverage."
+    },
+    {
+      "stage": "post",
+      "question": "Eight transitions repeat 20 tokens each. How many duplicate tokens are represented?",
+      "options": [
+        "160",
+        "20",
+        "80",
+        "240"
+      ],
+      "correct": 0,
+      "explanation": "Multiply overlap per transition by the number of transitions. The result describes duplication in the fixture, not a universal token bill."
+    },
+    {
+      "stage": "post",
+      "question": "What is needed before querying older vectors with a newly selected embedding model?",
+      "options": [
+        "Add overlap without changing the index",
+        "Verify compatibility or rebuild the index",
+        "Compare embedding dimensions and proceed",
+        "Search only the newest source revision"
+      ],
+      "correct": 1,
+      "explanation": "A shared dimension does not imply a shared vector space. Validate a compatible model or regenerate stored vectors and evaluate the new index against a fixed retrieval set."
+    }
+  ]
+}

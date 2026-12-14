@@ -438,17 +438,19 @@ test('the lesson reader follows the shared foundation order without an exam trac
   assert.ok(plannedNav.includes('class="lesson-nav-btn prev" href="lesson?path=' + encodeURIComponent(first) + '"'));
   assert.ok(plannedNav.includes('class="lesson-nav-btn next" href="lesson?path=' + encodeURIComponent(third) + '"'));
   const finalFoundation = program.sharedLessons.at(-1);
-  const track = published.tracks.find(track => track.id === 'aws-sap-c03');
   Object.assign(context, { CERTIFICATIONS: published, lessonPath: finalFoundation, flatLessons: [], currentLessonIndex: -1 });
   context.initializeLessonData();
   assert.equal(context.certificationMode, false);
   assert.equal(context.certificationFoundation.id, program.id);
   assert.doesNotMatch(context.addBottomNav(''), /lesson-nav-btn next/);
 
-  Object.assign(context, { requestedTrackId: track.id, flatLessons: [], currentLessonIndex: -1 });
-  context.initializeLessonData();
-  assert.equal(context.certificationMode, true);
-  assert.ok(context.addBottomNav('').includes(encodeURIComponent(track.lessons[program.sharedLessons.length].path) + '&track=' + track.id));
+  for (const trackId of ['aws-sap-c03', 'aws-mla-c02']) {
+    const track = published.tracks.find(track => track.id === trackId);
+    Object.assign(context, { requestedTrackId: track.id, flatLessons: [], currentLessonIndex: -1 });
+    context.initializeLessonData();
+    assert.equal(context.certificationMode, true);
+    assert.ok(context.addBottomNav('').includes(encodeURIComponent(track.lessons[program.sharedLessons.length].path) + '&track=' + track.id));
+  }
 });
 
 test('the AWS shared foundation artifact templates render as clickable links', () => {
@@ -637,6 +639,36 @@ test('DevOps lessons render the review packet and route links as clickable ancho
     if (index > 0) assert.ok(html.includes('href="' + readerHref(route[index - 1].path) + '"'), lesson.path);
     if (lesson.path !== capstone) assert.ok(html.includes('href="' + readerHref(capstone) + '"'), lesson.path);
   }
+});
+
+test('MLA-C02 publishes the beta study route, credential-free labs, and practice format notice', () => {
+  const { parseCertifications } = require('./build');
+  const certifications = parseCertifications();
+  const track = certifications.tracks.find(entry => entry.id === 'aws-mla-c02');
+  assert.ok(track);
+  assert.equal(track.examCode, 'MLA-C02');
+  assert.equal(track.exam.bookingCode, 'ME1-C02');
+  assert.deepEqual(track.domains.map(domain => domain.weight), [28, 24, 24, 24]);
+  const lessons = track.lessons.map(ref => certifications.lessonsByPath[ref.path]);
+  assert.equal(lessons.length, 35);
+  assert.deepEqual(lessons.slice(10).map(lesson => Number(lesson.slug.slice(0, 2))),
+    Array.from({ length: 25 }, (_, index) => index + 55));
+  assert.ok(lessons.slice(10).every(lesson => lesson.quiz.questions.length === 6 && lesson.files.outputs.length));
+  assert.deepEqual(track.assessments.map(({ questionCount, timeLimitMinutes }) => [questionCount, timeLimitMinutes]),
+    [[24, 48], [85, 170], [85, 170]]);
+  for (const assessment of track.assessments) {
+    const questions = certifications.assessmentsById[assessment.id].questions;
+    assert.ok(questions.some(question => question.type === 'multiple' && question.options.length === 4));
+    for (const domain of track.domains) {
+      assert.deepEqual(new Set(questions.filter(question => question.domain === domain.id).map(question => question.objective)),
+        new Set(domain.objectives));
+    }
+  }
+  const { el } = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'track',
+    search: '?id=aws-mla-c02', certifications });
+  assert.match(el('trackHero').innerHTML, /AEFS multiple-response items have four options/);
+  assert.match(el('trackHero').innerHTML, /beta booking code is ME1-C02/);
+  assert.match(el('trackHero').innerHTML, /September 2026 Training and Certification blog announced January 14, 2027 for general availability/);
 });
 
 function storedAttempts(storage) {
