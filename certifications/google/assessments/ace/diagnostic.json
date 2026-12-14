@@ -1,0 +1,253 @@
+{
+  "id": "google-ace-diagnostic",
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
+  "track": "google-ace",
+  "kind": "diagnostic",
+  "title": "Associate Cloud Engineer Diagnostic",
+  "timeLimitMinutes": 25,
+  "questions": [
+    {
+      "id": "ace-diagnostic-001",
+      "domain": "access-and-security",
+      "objective": "Manage resource-level IAM, inheritance, and role selection",
+      "type": "single",
+      "prompt": "A contractor still has Editor in the model-serving project after you remove the project binding. Where should you inspect for a grant that still applies?",
+      "options": [
+        "The project's billing export configuration",
+        "The metadata labels on the contractor's account",
+        "A firewall rule on the subnet gateway",
+        "An inherited policy on the folder or organization"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A role can come from an ancestor's allow policy, so a project edit alone may not remove it. Check memberships and bindings on the applicable ancestors.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-002",
+      "domain": "cloud-operations",
+      "objective": "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
+      "type": "single",
+      "prompt": "A new Cloud Run revision of a policy assistant times out on inference requests while the stable revision is healthy. What should the operator change first?",
+      "options": [
+        "Raise the timeout on the failing revision",
+        "Route traffic back to the stable revision",
+        "Change the region of the registry image",
+        "Set the old revision to zero traffic"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Routing back uses the known healthy revision without changing the failing container. A timeout adjustment, registry move, or full cutover does not address the immediate outage.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-003",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy storage, databases, and data pipelines; load data and maintain redundancy",
+      "type": "single",
+      "prompt": "An evaluation team wants hourly SQL aggregation over a large history of model scores, not low-latency row updates. Which service fits?",
+      "options": [
+        "Cloud Bigtable",
+        "Firestore",
+        "Cloud SQL",
+        "BigQuery"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "BigQuery is designed for analytical scans and aggregation. Cloud SQL, Firestore, and Bigtable serve different workloads such as transactional updates, document reads, or keyed access.",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-004",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "single",
+      "prompt": "A team needs AI experiment sandboxes subject to an existing policy restricting external IP addresses. Where should it create the projects?",
+      "options": [
+        "In a sandbox folder with the policy",
+        "In a separate Cloud Billing account",
+        "In a project set with the same label",
+        "In the same region as production"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The folder establishes a real inheritance boundary for organization policy. Labels, geography, and payer selection can group resources for other purposes but do not apply that policy.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-005",
+      "domain": "cloud-environment",
+      "objective": "Configure billing accounts, project links, budgets, alerts, and exports",
+      "type": "multiple",
+      "prompt": "Finance wants a warning when the GPU sandbox approaches its budget and a dataset for analyzing historical spend. Which two settings address those goals?",
+      "options": [
+        "An audit log sink for VM changes",
+        "A budget filtered to the sandbox project",
+        "A CPU quota for the sandbox project",
+        "A Cloud Billing export to BigQuery"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "A filtered budget delivers threshold notifications for the sandbox, and a billing export makes usage available for analysis. CPU quotas and VM audit entries address unrelated controls.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-006",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "single",
+      "prompt": "An agent calls a private Cloud Run retrieval tool using an ID token minted for the model gateway. Authentication fails. What should change?",
+      "options": [
+        "Use the runtime service account's private key",
+        "Add the caller to the Cloud Billing account",
+        "Move the Cloud Run container to a new region",
+        "Mint an ID token with this service as audience"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An authenticated Cloud Run call needs a supported token with the intended audience, and the caller also needs authorization. Changing region or billing does not fix audience mismatch.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-007",
+      "domain": "planning-and-implementation",
+      "objective": "Configure VPCs, connectivity, firewalls, load balancers, and Network Service Tiers",
+      "type": "single",
+      "prompt": "Two teams need workloads in different projects to share centrally managed subnets. Which design supports that split?",
+      "options": [
+        "Two isolated networks using the same CIDRs",
+        "Shared VPC with host and service projects",
+        "A Cloud NAT gateway in each project",
+        "One public load balancer with two backends"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Shared VPC lets a host project own network infrastructure while service projects attach approved workloads. Duplicate CIDRs, load balancing, or outbound NAT do not share subnets.",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-008",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+      "type": "single",
+      "prompt": "A model evaluation job can resume from checkpoints but live inference must not be interrupted. Which deployment suits discounted interruptible capacity?",
+      "options": [
+        "Only the evaluation job",
+        "Both services in the same Spot pool",
+        "Only the live inference replicas",
+        "Neither service because Spot is zonal"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spot capacity can be reclaimed. The evaluation workers can resume from checkpoints after interruption, while the live inference service in this scenario cannot tolerate that interruption.",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-009",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "single",
+      "prompt": "An embedding worker pool needs eight additional regional vCPUs; five are available and the machine type is supported. What should the engineer do before retrying the same plan?",
+      "options": [
+        "Enable Compute Engine in another project",
+        "Increase the size of its billing budget",
+        "Request additional regional CPU quota",
+        "Move the project to a different folder"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Regional support does not imply available project quota. The unchanged request exceeds headroom, and neither a budget nor a folder placement creates additional quota.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-010",
+      "domain": "cloud-operations",
+      "objective": "Manage data lifecycle, jobs, backups, restore, and encryption",
+      "type": "single",
+      "prompt": "A team has nightly database backups but has promised a short recovery time. What evidence is missing?",
+      "options": [
+        "The count of backup snapshots available",
+        "The storage class for the audit logs",
+        "Elapsed time from a representative restore",
+        "A screenshot of the backup schedule"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only a timed representative restore measures how quickly the team can recover. Backup metadata gives useful inventory but does not establish how long recovery will take.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-011",
+      "domain": "cloud-operations",
+      "objective": "Investigate incidents with metrics, logging, diagnostics, and service health",
+      "type": "multiple",
+      "prompt": "An operations team wants alerts from an application counter and a durable warehouse copy of matched log entries. Which two options fit?",
+      "options": [
+        "A Log Router sink to BigQuery",
+        "A Cloud DNS decision log",
+        "A higher Cloud Run max instance setting",
+        "A Cloud Monitoring metric alert"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "A Cloud Monitoring metric alert evaluates the application counter against the configured condition. A Log Router sink routes matching log entries to BigQuery for durable analysis. Neither DNS logs nor Cloud Run scaling provides those two controls.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-012",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "single",
+      "prompt": "An external CI pipeline builds model-serving containers and needs temporary Google credentials without storing a key. What should it use?",
+      "options": [
+        "A public binding for its deployment service",
+        "A workload identity pool with a trusted provider",
+        "A user password synced from Cloud Identity",
+        "A shared default VM service account JSON key"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A workload identity pool can trust an external identity provider and exchange its credentials for short-lived access. A shared static key or public role widens access.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    }
+  ]
+}

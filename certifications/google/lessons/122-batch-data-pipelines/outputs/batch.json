@@ -1,0 +1,21 @@
+{
+  "partition": "2026-12-12",
+  "generation": 91,
+  "rows": [
+    {
+      "id": "AA",
+      "token_count": 180
+    },
+    {
+      "id": "BB",
+      "token_count": -1
+    },
+    {
+      "id": "CC",
+      "token_count": 50
+    }
+  ],
+  "expected_accepted": 2,
+  "expected_tokens": 230,
+  "expected_rejects": 1
+}

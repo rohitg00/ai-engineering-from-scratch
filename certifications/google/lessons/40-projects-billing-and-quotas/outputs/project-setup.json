@@ -1,0 +1,21 @@
+{
+  "folder": "training",
+  "billing_account": "sandbox-payer",
+  "budget_usd": 25,
+  "alerts_percent": [
+    50,
+    90,
+    100
+  ],
+  "billing_export": true,
+  "apis": [
+    "run.googleapis.com",
+    "artifactregistry.googleapis.com"
+  ],
+  "observability": true,
+  "inventory": true,
+  "regional_support": true,
+  "quota": 12,
+  "used": 4,
+  "requested": 5
+}

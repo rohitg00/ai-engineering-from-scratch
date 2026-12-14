@@ -1,0 +1,79 @@
+{
+  "lesson": "240-scs-c03-blueprint-and-study-plan",
+  "title": "SCS-C03 Blueprint and Study Plan",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which exam code is the current AWS Certified Security - Specialty edition?",
+      "options": [
+        "SCS-C02",
+        "SCS-C03",
+        "SCS-C01",
+        "SAP-C03"
+      ],
+      "correct": 1,
+      "explanation": "SCS-C03 replaced SCS-C02 on December 2, 2025, according to the guide's comparison appendix."
+    },
+    {
+      "stage": "check",
+      "question": "Which SCS-C03 domain carries the largest weight?",
+      "options": [
+        "Incident Response response plans",
+        "Detection and log monitoring",
+        "Identity and Access Management",
+        "Security Foundations and Governance"
+      ],
+      "correct": 2,
+      "explanation": "Identity and Access Management is 20% of scored content, the highest of the six domains."
+    },
+    {
+      "stage": "check",
+      "question": "How many SCS-C03 questions affect the score?",
+      "options": [
+        "65",
+        "15",
+        "75",
+        "50"
+      ],
+      "correct": 3,
+      "explanation": "The exam has 65 questions; 50 are scored and 15 are unscored and not identified."
+    },
+    {
+      "stage": "check",
+      "question": "What does compensatory scoring mean for a study plan?",
+      "options": [
+        "Unscored items are marked so you can skip them",
+        "Each domain needs its own passing score to pass",
+        "Only the two heaviest domains count toward the pass",
+        "The overall score decides the pass, so cover all domains"
+      ],
+      "correct": 3,
+      "explanation": "You only need to pass the overall exam, so a broad plan that limits weak domains is the safer strategy."
+    },
+    {
+      "stage": "post",
+      "question": "A prep bank uses the domain 'Security Logging and Monitoring.' What does that suggest?",
+      "options": [
+        "It follows the SCS-C02 structure",
+        "It covers only the Incident Response domain",
+        "It follows the newest SCS-C03 guide",
+        "It is the official sample question set"
+      ],
+      "correct": 0,
+      "explanation": "That name is an SCS-C02 domain; SCS-C03 reorganized it into Detection and Incident Response."
+    },
+    {
+      "stage": "post",
+      "question": "Task 5.3 in the guide belongs to which domain?",
+      "options": [
+        "Infrastructure Security",
+        "Data Protection",
+        "Detection",
+        "Identity and Access Management"
+      ],
+      "correct": 1,
+      "explanation": "The task number's first digit names the domain, and Domain 5 is Data Protection."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "134-streaming-data-with-kinesis",
+  "title": "Process Ordered Streams with Kinesis Data Streams",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Two teams must read the same inference events independently and one must replay yesterday's events to recompute grounding scores. What fits?",
+      "options": [
+        "A Firehose stream with no destination set",
+        "One SQS queue shared by both teams",
+        "An SNS topic with an email subscription",
+        "A Kinesis data stream with two consumers"
+      ],
+      "correct": 3,
+      "explanation": "A stream keeps records for its retention period, so several consumers can read independently and replay; a queue deletes processed messages."
+    },
+    {
+      "stage": "check",
+      "question": "How does Kinesis decide which shard receives an inference event?",
+      "options": [
+        "It picks the shard with the lowest current load",
+        "It hashes the partition key with MD5 into shard ranges",
+        "It uses the sequence number of the prior record",
+        "It assigns records round robin in arrival order"
+      ],
+      "correct": 1,
+      "explanation": "Kinesis hashes the partition key with MD5 and routes the record to the shard that owns that hash range."
+    },
+    {
+      "stage": "check",
+      "question": "A provisioned stream must accept 4,500 small inference events per second. How many shards does the record rate require?",
+      "options": [
+        "Five shards",
+        "Nine shards",
+        "Four shards",
+        "Three shards"
+      ],
+      "correct": 0,
+      "explanation": "Each shard accepts up to 1,000 records per second, so 4,500 records need five shards."
+    },
+    {
+      "stage": "check",
+      "question": "Writes throttle on one shard while others are idle. Events are keyed by model name, and one model serves most chats. What fixes it?",
+      "options": [
+        "Switch consumers to enhanced fan-out reads",
+        "Lower the batch size on the Lambda mapping",
+        "Use a higher-cardinality key such as conversation ID",
+        "Add shards so the model name spreads across them"
+      ],
+      "correct": 2,
+      "explanation": "One key always maps to one shard, so only a higher-cardinality key spreads the load while keeping per-conversation order."
+    },
+    {
+      "stage": "post",
+      "question": "Raw inference events must land in S3 for offline evaluation with no custom consumer code. Which service fits best?",
+      "options": [
+        "Amazon Data Firehose",
+        "Amazon SNS topic",
+        "Amazon SQS FIFO",
+        "Kinesis Data Streams"
+      ],
+      "correct": 0,
+      "explanation": "Firehose delivers records to destinations such as Amazon S3 without consumer code."
+    },
+    {
+      "stage": "post",
+      "question": "What ordering guarantee does Kinesis Data Streams give for a conversation's events?",
+      "options": [
+        "Order across every shard in the whole stream",
+        "Order within a shard, so per partition key",
+        "No order guarantee for any of the records",
+        "Order only for records under one kilobyte"
+      ],
+      "correct": 1,
+      "explanation": "Records keep sequence order within a shard, and one partition key always maps to one shard."
+    }
+  ]
+}

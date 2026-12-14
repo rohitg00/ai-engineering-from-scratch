@@ -1,0 +1,78 @@
+{
+  "lesson": "16-vector-store-design",
+  "title": "Design and Maintain a Vector Store for Retrieval",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a Knowledge Base manage for you during ingestion?",
+      "options": [
+        "Parsing, chunking, embedding, and writing",
+        "IAM user creation",
+        "VPC peering",
+        "Model fine-tuning on the ingested documents"
+      ],
+      "correct": 0,
+      "explanation": "Knowledge Bases runs the ingestion pipeline into the vector store."
+    },
+    {
+      "stage": "check",
+      "question": "How do you attach filterable metadata to an S3 document in a Knowledge Base?",
+      "options": [
+        "A Route 53 TXT record",
+        "A sidecar .metadata.json file",
+        "A CloudFront request header on upload",
+        "An IAM role tag"
+      ],
+      "correct": 1,
+      "explanation": "Each S3 object can have a matching .metadata.json file with attributes used in filters."
+    },
+    {
+      "stage": "check",
+      "question": "Vectors must sit next to transactional relational data. Which store fits?",
+      "options": [
+        "AWS Snowball",
+        "Amazon S3 Glacier",
+        "Aurora PostgreSQL with pgvector",
+        "Amazon Timestream with magnetic storage"
+      ],
+      "correct": 2,
+      "explanation": "pgvector adds vector search to PostgreSQL, keeping vectors with relational data."
+    },
+    {
+      "stage": "check",
+      "question": "A source document changes. What keeps the Knowledge Base current at the lowest cost?",
+      "options": [
+        "Re-embed the whole corpus every night",
+        "A new vector index",
+        "A larger embedding model",
+        "An incremental ingestion job"
+      ],
+      "correct": 3,
+      "explanation": "Ingestion jobs sync only added, modified, and deleted files."
+    },
+    {
+      "stage": "post",
+      "question": "Why filter on an access label at query time?",
+      "options": [
+        "To enforce permissions before ranking",
+        "To speed up embedding during each query",
+        "To lower shard count",
+        "To raise token limits"
+      ],
+      "correct": 0,
+      "explanation": "Access filters remove documents the caller may not see before results reach the prompt."
+    },
+    {
+      "stage": "post",
+      "question": "Which guidance applies to OpenSearch search-workload shard size?",
+      "options": [
+        "Exactly 1 MiB per shard",
+        "About 10-30 GiB per shard",
+        "Over 500 GiB per shard for fewer nodes",
+        "One shard per document"
+      ],
+      "correct": 1,
+      "explanation": "AWS sizing guidance keeps search-workload shards roughly 10-30 GiB."
+    }
+  ]
+}

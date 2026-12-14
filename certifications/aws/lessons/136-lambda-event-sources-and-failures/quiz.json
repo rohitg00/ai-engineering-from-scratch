@@ -1,0 +1,79 @@
+{
+  "lesson": "136-lambda-event-sources-and-failures",
+  "title": "Handle Lambda Invocation Failures by Event Source",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A chat answer function invoked by API Gateway throws an error. Who decides whether to retry?",
+      "options": [
+        "The on-failure destination target",
+        "The SQS redrive policy on the queue",
+        "The caller that received the error",
+        "Lambda retries twice before answering"
+      ],
+      "correct": 2,
+      "explanation": "Synchronous invocations return the error to the caller, which owns any retry."
+    },
+    {
+      "stage": "check",
+      "question": "A function triggered by a manual upload to S3 fails every attempt and has no destination or DLQ. What happens to the event?",
+      "options": [
+        "It blocks other S3 notifications",
+        "It waits in the bucket until the next upload",
+        "It moves to the SQS redrive DLQ",
+        "It is retried, then discarded"
+      ],
+      "correct": 3,
+      "explanation": "Asynchronous events are retried and then discarded unless a destination or DLQ is configured, so the manual is never indexed."
+    },
+    {
+      "stage": "check",
+      "question": "An SQS batch of ten document chunks has one chunk the embedding model rejects. How do you avoid re-embedding the nine good ones?",
+      "options": [
+        "Raise the function timeout above the visibility timeout",
+        "Set the queue's maxReceiveCount to exactly one",
+        "Return the failed ID with ReportBatchItemFailures enabled",
+        "Switch the trigger to an asynchronous SNS topic"
+      ],
+      "correct": 2,
+      "explanation": "A partial batch response returns only the failed message to the queue, so the good chunks are not embedded and billed again."
+    },
+    {
+      "stage": "check",
+      "question": "Where is the dead-letter queue configured for chunks that repeatedly fail an SQS event source mapping?",
+      "options": [
+        "On the API Gateway stage settings",
+        "On the source queue's redrive policy",
+        "On the function's asynchronous config",
+        "On the event source mapping filter"
+      ],
+      "correct": 1,
+      "explanation": "For poll-based SQS sources, the DLQ belongs to the source queue's redrive policy."
+    },
+    {
+      "stage": "post",
+      "question": "Why can a single malformed inference event stop a Kinesis consumer that feeds a token spend dashboard?",
+      "options": [
+        "The stream switches into on-demand mode",
+        "Shards are read in order, so later records wait",
+        "Kinesis deletes the shard after one failure",
+        "Lambda lowers the function memory setting"
+      ],
+      "correct": 1,
+      "explanation": "The mapping retries the failing batch and later records on that shard wait until it succeeds, expires, or hits a retry limit."
+    },
+    {
+      "stage": "post",
+      "question": "Which on-failure destination type does Lambda not support for asynchronous invocation records?",
+      "options": [
+        "An SQS FIFO queue",
+        "An EventBridge bus",
+        "A standard SNS topic",
+        "An S3 bucket target"
+      ],
+      "correct": 0,
+      "explanation": "FIFO queues and FIFO topics are not supported destinations for asynchronous invocation records."
+    }
+  ]
+}

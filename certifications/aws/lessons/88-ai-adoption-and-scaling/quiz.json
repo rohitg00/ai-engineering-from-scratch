@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "88-ai-adoption-and-scaling",
+  "title": "AI Adoption, Workforce Change, and Scaling",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Who should remove funding and capacity barriers for a pilot?",
+      "options": [
+        "An accountable executive sponsor",
+        "The newest participant in a training cohort",
+        "A frontline champion acting without authority",
+        "The model's documentation author"
+      ],
+      "correct": 0,
+      "explanation": "The sponsor aligns leadership and allocates resources, rather than leaving those duties to a local champion."
+    },
+    {
+      "stage": "check",
+      "question": "Low use follows a permissions failure. What next?",
+      "options": [
+        "Treat low usage as proof the model lacks accuracy",
+        "Fix access and measure adoption again",
+        "Classify it as workplace resistance",
+        "Require use before the access problem is examined"
+      ],
+      "correct": 1,
+      "explanation": "Resolve barriers before inferring willingness or usefulness from adoption metrics."
+    },
+    {
+      "stage": "check",
+      "question": "Which activity belongs before expanding a launch cohort?",
+      "options": [
+        "Rehearse manual fallback under peak load",
+        "Replace evidence gates with sponsor approval",
+        "Reallocate reviewers before measuring queues",
+        "Remove the existing manual capacity first"
+      ],
+      "correct": 0,
+      "explanation": "A live continuity drill checks that the service can revert without disrupting work."
+    },
+    {
+      "stage": "check",
+      "question": "What should a center of excellence supply?",
+      "options": [
+        "One rollout timetable regardless of evidence",
+        "Only a software license and no training",
+        "Central approval of every routine draft",
+        "Reusable standards while local owners operate"
+      ],
+      "correct": 3,
+      "explanation": "Reusable controls support scale; local owners retain workflow decisions and response duties."
+    },
+    {
+      "stage": "post",
+      "question": "High adoption and slower resolution appear together. What now?",
+      "options": [
+        "Assume staff can resolve delays",
+        "Scale once sign-ups increase",
+        "Change the KPI from resolution to usage only",
+        "Locate the delay before adding users"
+      ],
+      "correct": 3,
+      "explanation": "Adoption is not a business outcome; review capacity and workflow conditions may have degraded the result."
+    },
+    {
+      "stage": "post",
+      "question": "Why revalidate on each new cohort?",
+      "options": [
+        "Every cohort must buy another product",
+        "Benchmark results are never transferable at all",
+        "Data and operating conditions may differ",
+        "Enterprise pilots cannot use internal data"
+      ],
+      "correct": 2,
+      "explanation": "Conditions vary by team and site. Validate materially different risks rather than assuming uniform fit."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "31-genai-monitoring-and-observability",
+  "title": "Monitor and Trace GenAI Applications",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which Bedrock CloudWatch metric shows requests rejected for exceeding quotas?",
+      "options": [
+        "InvocationThrottles",
+        "InvocationLatency",
+        "OutputTokenCount",
+        "Invocations"
+      ],
+      "correct": 0,
+      "explanation": "InvocationThrottles counts throttled requests."
+    },
+    {
+      "stage": "check",
+      "question": "Input tokens per request doubled overnight. What is a likely cause?",
+      "options": [
+        "Streaming was enabled",
+        "Retrieval returns more context or history is untrimmed",
+        "The KMS key rotated",
+        "The guardrail was deleted and replaced with a stricter version"
+      ],
+      "correct": 1,
+      "explanation": "Rising input tokens usually mean larger prompts from retrieval or conversation history."
+    },
+    {
+      "stage": "check",
+      "question": "Which tool shows whether a slow answer came from retrieval, a tool, or generation?",
+      "options": [
+        "IAM Access Analyzer findings for the agent roles",
+        "S3 inventory",
+        "Per-step tracing with X-Ray or OpenTelemetry",
+        "AWS Budgets"
+      ],
+      "correct": 2,
+      "explanation": "Traces break one request into timed steps."
+    },
+    {
+      "stage": "check",
+      "question": "Every request returns 200, yet users report wrong answers. What monitoring is missing?",
+      "options": [
+        "A NAT gateway",
+        "More error alarms",
+        "Longer log retention plus more detailed error alarms per model",
+        "Quality signals such as sampled grounding and feedback"
+      ],
+      "correct": 3,
+      "explanation": "GenAI quality can degrade without errors, so quality metrics must be monitored."
+    },
+    {
+      "stage": "post",
+      "question": "Tokens per hour follow a daily cycle and fixed alarms fire every morning. What helps?",
+      "options": [
+        "CloudWatch anomaly detection",
+        "Disabling the alarm during busy hours",
+        "A larger model",
+        "Batch inference"
+      ],
+      "correct": 0,
+      "explanation": "Anomaly detection learns the expected pattern and alarms on deviations."
+    },
+    {
+      "stage": "post",
+      "question": "Why log prompt and guardrail versions on every request?",
+      "options": [
+        "To shorten traces so dashboards load faster for every reviewer",
+        "To attribute a regression to the change that caused it",
+        "To reduce tokens",
+        "To bypass IAM"
+      ],
+      "correct": 1,
+      "explanation": "Versions in logs link quality or safety shifts to specific releases."
+    }
+  ]
+}

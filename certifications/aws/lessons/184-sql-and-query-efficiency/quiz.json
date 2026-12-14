@@ -1,0 +1,78 @@
+{
+  "lesson": "184-sql-and-query-efficiency",
+  "title": "SQL Grain and Query Efficiency",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which term names what one row represents?",
+      "options": [
+        "Latency",
+        "Archive",
+        "Grain",
+        "Lineage"
+      ],
+      "correct": 2,
+      "explanation": "Grain defines the unit counted by each relation."
+    },
+    {
+      "stage": "check",
+      "question": "What can inflate a sum after a join?",
+      "options": [
+        "A partition key matches one date",
+        "A key column appears in projection",
+        "A view has a clear column alias",
+        "One hire matches many adjustments"
+      ],
+      "correct": 3,
+      "explanation": "One-to-many joins repeat rows from the one side."
+    },
+    {
+      "stage": "check",
+      "question": "Why not sum distinct charges?",
+      "options": [
+        "Different inference_runs may share a charge",
+        "Each charge stores an event version",
+        "Distinct output always doubles sums",
+        "Every charge is a distinct partition"
+      ],
+      "correct": 0,
+      "explanation": "A value is not an identity for the row that earned it."
+    },
+    {
+      "stage": "check",
+      "question": "Which technique preserves an inference run without credits?",
+      "options": [
+        "An inner join to adjustments",
+        "A left join from inference_runs",
+        "An aggregation of adjustments alone",
+        "A filter requiring adjustment ID"
+      ],
+      "correct": 1,
+      "explanation": "A left join preserves rows from inference_runs even when no credit matches."
+    },
+    {
+      "stage": "post",
+      "question": "What should accompany a faster query?",
+      "options": [
+        "A record of a renamed SQL alias",
+        "A screenshot of the editor theme",
+        "Evidence of equivalent correct results",
+        "A new database connection name"
+      ],
+      "correct": 2,
+      "explanation": "Efficiency is useful only after validating the intended result."
+    },
+    {
+      "stage": "post",
+      "question": "What reduces unnecessary data reads in Parquet?",
+      "options": [
+        "Disable partition predicates first",
+        "Duplicate each row into staging",
+        "Read every column and filter later",
+        "Project only the needed columns"
+      ],
+      "correct": 3,
+      "explanation": "Column projection avoids reading unneeded columns."
+    }
+  ]
+}

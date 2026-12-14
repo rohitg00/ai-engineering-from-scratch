@@ -1,0 +1,79 @@
+{
+  "lesson": "149-performance-and-readiness-capstone",
+  "title": "Tune Concurrency and Performance, Then Prove Readiness",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "The answer function receives 200 questions per second with an average duration of 0.3 seconds. About how much concurrency does it need?",
+      "options": [
+        "About 60",
+        "About 200",
+        "About 6",
+        "About 600"
+      ],
+      "correct": 0,
+      "explanation": "Concurrency is roughly rate times duration: 200 x 0.3 = 60."
+    },
+    {
+      "stage": "check",
+      "question": "A bulk upload of manuals must not let the embedding function consume the model quota live questions need. What fits?",
+      "options": [
+        "Provisioned concurrency of 50",
+        "A 50-second function timeout",
+        "A batch size of 50 messages",
+        "Reserved concurrency of 50"
+      ],
+      "correct": 3,
+      "explanation": "Reserved concurrency also caps the function, which limits how fast it can call the model."
+    },
+    {
+      "stage": "check",
+      "question": "The /ask API has cold starts at a steady baseline load. Which setting removes them for that baseline?",
+      "options": [
+        "Reserved concurrency",
+        "A smaller memory size",
+        "Provisioned concurrency",
+        "A longer timeout value"
+      ],
+      "correct": 2,
+      "explanation": "Provisioned concurrency keeps environments initialized for the configured amount."
+    },
+    {
+      "stage": "check",
+      "question": "At 512 MB the answer function takes 820 ms; at 1024 MB it takes 380 ms. Which uses fewer GB-seconds per call?",
+      "options": [
+        "1024 MB uses fewer",
+        "Both use the same",
+        "It cannot be known",
+        "512 MB uses fewer"
+      ],
+      "correct": 0,
+      "explanation": "0.5 GB x 0.82 s = 0.41 GB-s versus 1 GB x 0.38 s = 0.38 GB-s."
+    },
+    {
+      "stage": "post",
+      "question": "2,000 questions a day cost about $72 a month in on-demand tokens; one GPU instance costs $720 a month. Which fits?",
+      "options": [
+        "Neither, since cost cannot be compared",
+        "On-demand tokens, since idle hours cost nothing",
+        "Dedicated GPU, since it is always faster",
+        "Both, split evenly between them"
+      ],
+      "correct": 1,
+      "explanation": "At low traffic the dedicated instance is paid for mostly idle hours; per-token pricing is cheaper."
+    },
+    {
+      "stage": "post",
+      "question": "Where should the answer function create its Bedrock Runtime client and database connection?",
+      "options": [
+        "In a separate function per call",
+        "Outside the handler for reuse",
+        "In an environment variable value",
+        "Inside the handler on every call"
+      ],
+      "correct": 1,
+      "explanation": "Clients created during initialization are reused by warm invocations."
+    }
+  ]
+}

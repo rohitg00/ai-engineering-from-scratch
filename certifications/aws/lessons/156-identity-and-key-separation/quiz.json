@@ -1,0 +1,78 @@
+{
+  "lesson": "156-identity-and-key-separation",
+  "title": "Identity and Key Separation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which policy lets the training job assume the target dataset role?",
+      "options": [
+        "The source object's retention rule",
+        "The S3 storage class policy",
+        "The current key rotation schedule",
+        "The target role's trust policy"
+      ],
+      "correct": 3,
+      "explanation": "The target role's trust policy fits the stated boundary. Short-lived credentials still need correct trust, resource scope and decrypt permissions."
+    },
+    {
+      "stage": "check",
+      "question": "A training data role permits read and decrypt, but its cross-account inference worker cannot assume it. Which policy layer should be checked first?",
+      "options": [
+        "The target role's trust policy",
+        "The role session's decrypt result",
+        "The local object retention policy",
+        "The archive's object version history"
+      ],
+      "correct": 0,
+      "explanation": "A caller must first be eligible to assume the role. Object read and decrypt matter only after the required session exists."
+    },
+    {
+      "stage": "check",
+      "question": "A cross-account training job can reach an SSE-KMS object but cannot decrypt it. What should the architect evaluate together?",
+      "options": [
+        "CloudTrail event selectors and retention",
+        "External identity permissions and key policy",
+        "Bucket caching rules and storage class",
+        "Role session name and object metadata"
+      ],
+      "correct": 1,
+      "explanation": "Cross-account KMS use depends on authorization in both accounts. Object access and logging do not independently grant the cryptographic operation."
+    },
+    {
+      "stage": "check",
+      "question": "A model-deployment role lacks an identity-policy allow for a release action, but its permissions boundary lists that action. Does the boundary itself grant it?",
+      "options": [
+        "Yes; role trust implies deployment access",
+        "No; roles with boundaries cannot deploy",
+        "No; the boundary does not grant it",
+        "Yes; a boundary grants listed actions"
+      ],
+      "correct": 2,
+      "explanation": "A permissions boundary establishes a maximum but does not add missing permissions. A separate grant is required, subject to other applicable policy constraints."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Aspen Claims training data decrypt gate (session age / session ttl / object allow / key allow / explicit deny)?",
+      "options": [
+        "20 / 20 / 1 / 1 / 0",
+        "-1 / 20 / 1 / 1 / 0",
+        "1 / 20 / 1 / 0 / 0",
+        "19 / 20 / 1 / 1 / 0"
+      ],
+      "correct": 3,
+      "explanation": "The baseline meets all fixture requirements. Each 0/1 authorization field represents a previously evaluated policy result; this does not interpret IAM JSON."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the training data decrypt fixture blocks the change?",
+      "options": [
+        "Record the block and collect missing evidence",
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 0,
+      "explanation": "A passing alternate does not override the failed requirement. A valid training role session still needs object and KMS authorization."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "223-progressive-deployments",
+  "title": "Progressive Deployments and Rollback",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a canary rollout do first?",
+      "options": [
+        "Expose a small fraction to the candidate",
+        "Rewrite the schema after the last step",
+        "Replace all traffic in the first step",
+        "Run the old release in only one zone"
+      ],
+      "correct": 0,
+      "explanation": "A canary samples candidate behavior with limited exposure before further promotion."
+    },
+    {
+      "stage": "check",
+      "question": "What is a common blue/green cost tradeoff?",
+      "options": [
+        "Giving up traffic routing control",
+        "Keeping only one revision available",
+        "Temporarily operating two environments",
+        "Removing the candidate deployment group"
+      ],
+      "correct": 2,
+      "explanation": "Keeping both environments live for testing and reversal usually costs temporary overlap capacity."
+    },
+    {
+      "stage": "check",
+      "question": "What should a Lambda traffic split refer to?",
+      "options": [
+        "The unqualified function identifier",
+        "An immutable tag in the image registry",
+        "An alias pointing at published versions",
+        "A CloudFormation StackSet instance"
+      ],
+      "correct": 2,
+      "explanation": "A weighted alias routes traffic between two published Lambda versions."
+    },
+    {
+      "stage": "check",
+      "question": "Why can fleet-wide errors miss a bad candidate?",
+      "options": [
+        "High volumes disable error rate metrics",
+        "All retries necessarily go to standby",
+        "Aliases prevent old traffic from counting",
+        "Healthy old traffic dilutes the signal"
+      ],
+      "correct": 3,
+      "explanation": "A small failing exposure can make little difference to an aggregate dominated by old traffic."
+    },
+    {
+      "stage": "post",
+      "question": "Why retain old columns during an expand-and-contract rollout?",
+      "options": [
+        "They let the load balancer decrypt logs",
+        "The prior revision may still need them",
+        "They guarantee the image tag stays fixed",
+        "They enforce candidate error thresholds"
+      ],
+      "correct": 1,
+      "explanation": "Preserving old interfaces allows both revisions to read shared state until rollback is retired."
+    },
+    {
+      "stage": "post",
+      "question": "A rollout has only a fraction of its minimum required samples. What should a healthy measured rate trigger?",
+      "options": [
+        "Keep observing without advancement",
+        "Delete the previous serving cohort",
+        "Roll back because any traffic is unsafe",
+        "Approve the next step immediately"
+      ],
+      "correct": 0,
+      "explanation": "A healthy observation below the agreed floor is not enough evidence to advance."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "159-compute-and-inference-unit-economics",
+  "title": "Compute and Inference Unit Economics",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should the forecast team measure before committing to accelerator spend?",
+      "options": [
+        "The stable eligible usage floor",
+        "The momentary top autoscaling value",
+        "The number of unprocessed retries",
+        "The potential annual maximum burst"
+      ],
+      "correct": 0,
+      "explanation": "The stable eligible usage floor fits the stated boundary. The cheapest attempt is not the cheapest useful result if retries dominate."
+    },
+    {
+      "stage": "check",
+      "question": "GPU forecast workers have predictable base usage and checkpointable storm backfills. Which pattern limits idle accelerator spend?",
+      "options": [
+        "Commit to last year's peak and stop unused tasks",
+        "Commit to measured baseline and test Spot for bursts",
+        "Reserve peak capacity for all queues indefinitely",
+        "Run the strictest workloads only on Spot capacity"
+      ],
+      "correct": 1,
+      "explanation": "A predictable floor suits commitment; retry-tolerant bursts can use Spot. Purchasing for peaks or putting strict work solely on interrupted capacity ignores workload shape."
+    },
+    {
+      "stage": "check",
+      "question": "An inference team's lower-cost tier introduces more retries and misses the output quality floor. What should drive the choice?",
+      "options": [
+        "Cost per input token at the highest tier",
+        "Cost per allocated worker at launch",
+        "Cost per valid outcome under its SLO",
+        "Cost per call before rejects or retries"
+      ],
+      "correct": 2,
+      "explanation": "Only valid completed outcomes count for the intended work. A cheaper attempt can raise total spend or violate quality when rework increases."
+    },
+    {
+      "stage": "check",
+      "question": "Which workload is best suited to testing inference batching for savings?",
+      "options": [
+        "An interactive error recovery dialog",
+        "A voice menu that must answer now",
+        "A checkout policy check before payment",
+        "A nightly offline classification job"
+      ],
+      "correct": 3,
+      "explanation": "A nightly job can typically tolerate batching latency. User-blocking and safety-related synchronous actions must first meet their strict response windows."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Grove Weather accelerator unit cost gate (attempt spend / retry spend / completions / unit ceiling)?",
+      "options": [
+        "3200 / 800 / 100 / 40",
+        "3200 / 2000 / 100 / 40",
+        "-1 / 2000 / 100 / 40",
+        "100 / 0 / 0 / 40"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. The budget denominator excludes unsuccessful forecasts but their costs still count."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the accelerator unit cost fixture blocks the change?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Record the block and collect missing evidence",
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. Measure total accelerator spend per valid forecast, including retries."
+    }
+  ]
+}

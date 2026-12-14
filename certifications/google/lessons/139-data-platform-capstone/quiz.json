@@ -1,0 +1,79 @@
+{
+  "lesson": "139-data-platform-capstone",
+  "title": "Verify a Data Platform Release",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When does a replay prove the training partition is idempotent?",
+      "options": [
+        "Logical published output stays identical",
+        "An engineer manually removes duplicates",
+        "Logs contain the same number of lines",
+        "The second task starts at a later time"
+      ],
+      "correct": 0,
+      "explanation": "An idempotent publication yields the same logical result from the same input without manual repair."
+    },
+    {
+      "stage": "check",
+      "question": "Which test checks a model evaluator cannot read raw inputs?",
+      "options": [
+        "Verify that the editor can read raw data",
+        "Check only the curated dashboard load time",
+        "Attempt a raw read as the consumer",
+        "List all columns under an admin identity"
+      ],
+      "correct": 2,
+      "explanation": "The denied raw read tests the boundary using the consumer's actual scope."
+    },
+    {
+      "stage": "check",
+      "question": "A recovery is fast but loses too much data. What action fits?",
+      "options": [
+        "Approve because the RTO passed",
+        "Replace the recovery objective with latency",
+        "Withhold approval; the RPO failed",
+        "Remove recovery loss from the packet"
+      ],
+      "correct": 2,
+      "explanation": "Loss and recovery time are independently evaluated; passing one cannot override the other."
+    },
+    {
+      "stage": "check",
+      "question": "Four late events were observed but only three corrected. Which gate fails?",
+      "options": [
+        "Warehouse access scope",
+        "Isolated restoration",
+        "Batch idempotence",
+        "Stream reconciliation"
+      ],
+      "correct": 3,
+      "explanation": "The reported correction count does not account for all known very late events."
+    },
+    {
+      "stage": "post",
+      "question": "What makes a rollback decision reproducible?",
+      "options": [
+        "A green volume chart from the previous week",
+        "A copied screenshot without timestamps",
+        "A note saying to restore if necessary",
+        "A named owner, trigger, and prior version"
+      ],
+      "correct": 3,
+      "explanation": "Concrete ownership, thresholds, and rollback targets allow another operator to make the same decision."
+    },
+    {
+      "stage": "post",
+      "question": "Which evidence still belongs in the notes outside the six modeled gates?",
+      "options": [
+        "The measured restoration time",
+        "Feature time and document provenance",
+        "The expected warehouse evaluation total",
+        "The digest of the rerun batch partition"
+      ],
+      "correct": 1,
+      "explanation": "The retrieval canary gates access to selected chunks. Feature times and citation provenance are additional release evidence."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "metric": "Minutes to tested service restoration",
+  "observation_is_restoration": true,
+  "limit": 60,
+  "monthly_budget_usd": 7500,
+  "options": [
+    {
+      "name": "Backup-only recovery",
+      "observation": 110,
+      "monthly_usd": 3500
+    },
+    {
+      "name": "Warm regional recovery",
+      "observation": 44,
+      "monthly_usd": 5700
+    },
+    {
+      "name": "Active-active topology",
+      "observation": 20,
+      "monthly_usd": 9900
+    }
+  ],
+  "architecture_packet": {
+    "selected": "Warm regional recovery",
+    "adrs": [
+      {
+        "decision": "Reuse the relational tracking engine and feed approved telemetry into the excursion model asynchronously",
+        "alternative": "Rewrite the tracking API to synchronously call the excursion model",
+        "reason": "Preserve the tracking API contract and keep inference latency and outages off the tracking request path."
+      },
+      {
+        "decision": "Keep warm recovery capacity in the second approved region",
+        "alternative": "Restore from backup without standby compute",
+        "reason": "The backup-only rehearsal missed the 60-minute target."
+      }
+    ],
+    "boundaries": [
+      {
+        "flow": "Excursion model training job to approved telemetry snapshots",
+        "principal": "Separate training runtime service account",
+        "control": "Regional storage and read-only access scoped to approved telemetry",
+        "evidence": "Role review, denied write test, and denied read of restricted telemetry",
+        "owner": "Privacy engineering"
+      },
+      {
+        "flow": "Scanner batch to ingestion API",
+        "principal": "Federated warehouse identity",
+        "control": "Scoped ingest permission and idempotency key",
+        "evidence": "Rejected read and replay tests",
+        "owner": "Dispatch"
+      }
+    ],
+    "slo": {
+      "target_percent": 99.9,
+      "window_days": 30,
+      "good": 9993,
+      "eligible": 10000,
+      "measurement_point": "Public tracking load balancer"
+    },
+    "recovery": {
+      "rto_minutes": 60,
+      "rpo_minutes": 15,
+      "tested_rto_minutes": 44,
+      "tested_rpo_minutes": 8,
+      "owner": "SRE incident commander",
+      "restore_evidence": "Isolated drill: the latest recovered committed write preceded the disruption by eight minutes, and tracking probes and rule-based excursion alerts succeeded 44 minutes after disruption",
+      "cutover_rollback": "Pause writes, reconcile acknowledged updates in reverse to the legacy author, then restore routing"
+    },
+    "cost": {
+      "baseline_components_usd": {
+        "compute": 1300,
+        "training_and_inference": 600,
+        "database_and_backups": 2100,
+        "network_and_egress": 700,
+        "observability_and_operations": 1000
+      },
+      "surge_usd": 7800,
+      "owner": "FinOps",
+      "surge_action": "Escalate projected overspend and defer model retraining while keeping the temperature-threshold fallback"
+    }
+  }
+}

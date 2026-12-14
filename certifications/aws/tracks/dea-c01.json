@@ -1,0 +1,256 @@
+{
+  "id": "aws-dea-c01",
+  "slug": "dea-c01",
+  "examCode": "DEA-C01",
+  "credential": "AWS Certified Data Engineer - Associate",
+  "shortName": "Data Engineer Associate",
+  "level": "Associate",
+  "accent": "orange",
+  "summary": "Practice DEA-C01 through AI data pipelines: ingest training features and inference events, govern evaluation data, and ship an offline RAG corpus from source snapshot to access-filtered retrieval.",
+  "audience": "Data engineers and data architects who implement and maintain pipelines on AWS.",
+  "recommendedExperience": [
+    "AWS recommends the equivalent of 2–3 years of data engineering experience and at least 1–2 years of hands-on AWS experience."
+  ],
+  "exam": {
+    "items": 65,
+    "questionCount": "65",
+    "timeLimitMinutes": 130,
+    "feeUsd": 150,
+    "passingScaledScore": 720,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "Multiple choice and multiple response; 50 scored and 15 unscored",
+    "delivery": "Pearson VUE test center or online proctored",
+    "guideVersion": "DEA-C01 English guide, revision 1.2 (published November 26, 2026)",
+    "effective": "Public guide verified December 13, 2026; consult AWS for delivery updates",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
+  },
+  "domains": [
+    {
+      "id": "ingestion-and-transformation",
+      "name": "Data Ingestion and Transformation",
+      "weight": 34,
+      "objectives": [
+        "1.1 Perform data ingestion",
+        "1.2 Transform and process data",
+        "1.3 Orchestrate data pipelines",
+        "1.4 Apply programming concepts"
+      ]
+    },
+    {
+      "id": "data-store-management",
+      "name": "Data Store Management",
+      "weight": 26,
+      "objectives": [
+        "2.1 Choose a data store",
+        "2.2 Understand data cataloging systems",
+        "2.3 Manage the lifecycle of data",
+        "2.4 Design data models and schema evolution"
+      ]
+    },
+    {
+      "id": "operations-and-support",
+      "name": "Data Operations and Support",
+      "weight": 22,
+      "objectives": [
+        "3.1 Automate data processing by using AWS services",
+        "3.2 Analyze data by using AWS services",
+        "3.3 Maintain and monitor data pipelines",
+        "3.4 Ensure data quality"
+      ]
+    },
+    {
+      "id": "security-and-governance",
+      "name": "Data Security and Governance",
+      "weight": 18,
+      "objectives": [
+        "4.1 Apply authentication mechanisms",
+        "4.2 Apply authorization mechanisms",
+        "4.3 Ensure data encryption and masking",
+        "4.4 Prepare logs for audit",
+        "4.5 Understand data privacy and governance"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/175-dea-exam-blueprint",
+      "domains": [
+        "ingestion-and-transformation",
+        "data-store-management",
+        "operations-and-support",
+        "security-and-governance"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/176-batch-ingestion-and-cdc",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/177-streaming-and-checkpoints",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/178-transform-and-publish",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/179-orchestration-and-recovery",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/180-data-store-selection",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/181-catalog-and-partitions",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/183-schema-evolution-and-lineage",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/184-sql-and-query-efficiency",
+      "domains": [
+        "operations-and-support"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/185-pipeline-observability",
+      "domains": [
+        "operations-and-support"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/186-data-quality-gates",
+      "domains": [
+        "operations-and-support"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/187-data-access-and-encryption",
+      "domains": [
+        "security-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/188-audit-and-privacy",
+      "domains": [
+        "security-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/189-retrieval-ready-documents",
+      "domains": [
+        "ingestion-and-transformation",
+        "data-store-management",
+        "security-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/199-rag-data-pipeline-capstone",
+      "domains": [
+        "ingestion-and-transformation",
+        "data-store-management",
+        "operations-and-support",
+        "security-and-governance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-dea-c01-diagnostic",
+      "path": "certifications/aws/assessments/dea-c01/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Data Engineer Associate Diagnostic",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "aws-dea-c01-mock-01",
+      "path": "certifications/aws/assessments/dea-c01/mock-01.json",
+      "kind": "mock",
+      "title": "Data Engineer Associate Full Mock",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "dea-14-day",
+      "label": "14-day review plan",
+      "durationDays": 14,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "Days 1–4: take the diagnostic and practice ingestion, transformations, and recovery (175–179).",
+        "Days 5–7: compare stores, catalogs, lifecycle, and schema design (180–183).",
+        "Days 8–10: practice SQL, observability, quality, access, and audit (184–188).",
+        "Days 11–12: prepare retrieval-ready documents and verify the capstone (189, 199).",
+        "Days 13–14: take the 130-minute mock and use missed items to pick labs to repeat."
+      ]
+    },
+    {
+      "id": "dea-28-day",
+      "label": "28-day build plan",
+      "durationDays": 28,
+      "hoursPerWeek": 6,
+      "milestones": [
+        "Week 1: take the diagnostic, then simulate ingestion and retry scenarios (175–179).",
+        "Week 2: build store, partition, schema, and SQL artifacts (180–184).",
+        "Week 3: exercise monitoring, data quality, authorization, and privacy cases (185–188).",
+        "Week 4: ship the offline capstone, take the mock, and retest the weakest domain (189, 199)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "model_gib": 12,
+  "device_gib": 16,
+  "input_rows_s": 450,
+  "compute_rows_s": 600,
+  "trial_hours": 2,
+  "workers": 2,
+  "cost_per_worker_hour": 3,
+  "budget": 12
+}

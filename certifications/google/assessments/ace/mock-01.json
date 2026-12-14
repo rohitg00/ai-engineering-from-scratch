@@ -1,0 +1,1021 @@
+{
+  "id": "google-ace-mock-01",
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
+  "track": "google-ace",
+  "kind": "mock",
+  "title": "Associate Cloud Engineer Full Mock",
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "id": "ace-mock-01-001",
+      "domain": "cloud-operations",
+      "objective": "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
+      "type": "single",
+      "prompt": "A self-hosted inference VM needs an automatic nightly boot-disk recovery point without rebuilding the image each time. What should be configured?",
+      "options": [
+        "A GKE horizontal autoscaling rule",
+        "An Artifact Registry cleanup rule",
+        "A disk snapshot schedule",
+        "A Cloud Router learned route export"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Snapshot schedules automatically capture disk recovery points that can be restored to disks. GKE scaling, route export, and registry cleanup do not preserve VM disk contents.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-002",
+      "domain": "planning-and-implementation",
+      "objective": "Configure VPCs, connectivity, firewalls, load balancers, and Network Service Tiers",
+      "type": "single",
+      "prompt": "An on-premises labeling team needs an encrypted path to a cloud VPC over the public internet and will not order a private circuit. Which option fits?",
+      "options": [
+        "A public Cloud NAT gateway with tags",
+        "Dedicated Interconnect with private circuits",
+        "HA VPN with appropriate peer tunnels",
+        "VPC Network Peering between cloud networks"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "HA VPN uses encrypted IPsec tunnels over the internet and can be designed with redundancy. Interconnect needs separate circuit arrangements, peering connects VPCs, and NAT is not a tunnel.",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-003",
+      "domain": "cloud-operations",
+      "objective": "Investigate incidents with metrics, logging, diagnostics, and service health",
+      "type": "single",
+      "prompt": "A model-risk team needs access to a retained subset of inference gateway logs without access to all project logs. Which design fits?",
+      "options": [
+        "Add analysts as project Owners and have them agree to use a shared filter",
+        "Route matching entries into a dedicated log bucket and scope access to an appropriate view",
+        "Disable the default log retention and send mixed unfiltered events in email messages",
+        "Share the writer service account's long-lived key with every analyst in the group"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A filtered sink, bucket, and view can support storage and narrower review access. A filter used by a project Owner is not an access control, and sharing keys undermines accountability.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-004",
+      "domain": "cloud-operations",
+      "objective": "Investigate incidents with metrics, logging, diagnostics, and service health",
+      "type": "multiple",
+      "prompt": "An agent's retrieval RPC is slow, and the team wants to find historical inference errors by revision. Which two tools fit?",
+      "options": [
+        "Cloud Trace for request spans",
+        "Cloud DNS for private zone delegation",
+        "Cloud Logging with a revision filter",
+        "Cloud Billing export for model SKU spend"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Trace spans show where request time accumulates, while filtered logs associate error details with revisions. Billing and DNS do not provide those application diagnostic views.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-005",
+      "domain": "cloud-operations",
+      "objective": "Manage data lifecycle, jobs, backups, restore, and encryption",
+      "type": "single",
+      "prompt": "After a CMEK policy change, the policy-index database can no longer read its backups. What should the operator verify?",
+      "options": [
+        "The service identity's required access to the key",
+        "The budget alert notification channel membership",
+        "The pod's DNS search suffix for its namespace",
+        "The percentage of requests sent to a new revision"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The service identity needs supported KMS access to use the customer-managed encryption key. Traffic percentages, billing alerts, and DNS search configuration do not restore key authorization.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-006",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "single",
+      "prompt": "An embedding worker on GKE must read source documents from a Cloud Storage bucket without static secrets in the Pod spec. What should the team configure?",
+      "options": [
+        "Workload Identity Federation for GKE with a bucket-scoped grant",
+        "A workforce pool that maps every Pod to a human console user",
+        "A basic Editor role for all Kubernetes nodes in the cluster",
+        "A user-managed service account key mounted into each Pod"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Workload Identity Federation for GKE supports keyless access for Kubernetes workloads. The storage grant should target the required bucket, avoiding shared node privileges or static keys.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-007",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "single",
+      "prompt": "A model release job already uses federation and needs to perform a brief operator task as a narrowly scoped service account. Which credential pattern fits?",
+      "options": [
+        "Use authorized impersonation to mint short-lived credentials",
+        "Reuse the runtime identity from a different production service",
+        "Grant the build job Owner on the target organization",
+        "Store a reusable JSON key as an ordinary build output"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Impersonation provides temporary service account credentials to an authorized identity. A downloadable key, unrelated runtime identity, or broad grant creates unnecessary exposure or weakens attribution.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-008",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+      "type": "single",
+      "prompt": "A short handler receives new Cloud Storage objects and records an entry for downstream embedding. How should it be deployed?",
+      "options": [
+        "Route bucket logs into a VM startup script",
+        "Host the handler in a Cloud DNS forwarding zone",
+        "Trigger a Cloud Run function through Eventarc",
+        "Schedule a GKE node pool resize per upload"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Eventarc can deliver supported bucket events to a function. The handler still needs idempotent writes, since event delivery can repeat even when infrastructure is correctly configured.",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-009",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "single",
+      "prompt": "A model-evaluation deployer has the right permissions but the required service API is disabled in the target project. What is the direct prerequisite?",
+      "options": [
+        "Configure an alert for the API error messages",
+        "Add a public subnet to the deployment VPC",
+        "Enable the relevant API in that project",
+        "Enroll the resource in a larger billing budget"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Using a service ordinarily requires enabling its API in the target project. More IAM grants, network configuration, or alerting would not enable the missing service.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-010",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+      "type": "single",
+      "prompt": "A compatible drafting agent needs managed sessions rather than a team-operated HTTP session store. Which destination meets that condition?",
+      "options": [
+        "Agent Runtime on Gemini Enterprise Agent Platform",
+        "Cloud Run with a team-maintained session database",
+        "Cloud Run functions with one instance per session",
+        "Compute Engine with a manually patched GPU image"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Agent Runtime offers managed execution and session facilities for compatible agents. The other options leave session management with the team or couple state to disposable instances.",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-011",
+      "domain": "cloud-operations",
+      "objective": "Manage data lifecycle, jobs, backups, restore, and encryption",
+      "type": "single",
+      "prompt": "An evaluation team wants new result objects in Standard storage and older ones transitioned automatically. What should it configure?",
+      "options": [
+        "A Cloud DNS expiration rule for public hostnames",
+        "A Cloud Run revision traffic condition by object age",
+        "A Cloud Storage Object Lifecycle Management rule",
+        "A BigQuery table expiration on each bucket object"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Object Lifecycle Management applies actions to objects whose properties meet configured conditions. DNS expiry, table expiration, and application traffic settings cannot transition a bucket object's storage class.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-012",
+      "domain": "cloud-environment",
+      "objective": "Configure billing accounts, project links, budgets, alerts, and exports",
+      "type": "single",
+      "prompt": "A budget for a GPU experiment issued a 100% alert, but the accelerator VM is still running. What is the correct interpretation?",
+      "options": [
+        "The alert must wait for the invoice to finalize",
+        "The budget notifies; it does not cap consumption",
+        "Cloud Billing has already stopped recording charges",
+        "The budget needs a larger currency threshold"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Budgets are notification controls by default, not spending limits. Pair them with workload limits and a cleanup plan, and inspect charges separately from the notification.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-013",
+      "domain": "cloud-operations",
+      "objective": "Operate Cloud DNS, Cloud NAT, routes, addresses, and firewalls",
+      "type": "single",
+      "prompt": "A new batch embedding pool cannot allocate internal IPs. The team has verified exhaustion in the worker subnet. What addresses it?",
+      "options": [
+        "Expand the subnet's IPv4 range without overlap",
+        "Move the budget to a payer with higher limits",
+        "Add a second private DNS zone to the project",
+        "Increase the VM boot disk's maximum IOPS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Expanding the subnet's non-overlapping primary IPv4 range creates new internal address capacity. DNS, disk throughput, and billing approval address other failure modes.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-014",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "single",
+      "prompt": "A model-serving deployer needs to attach one existing runtime service account. Which role should be considered in addition to deployment permissions?",
+      "options": [
+        "Project Owner on every deployment target",
+        "Service Account User on that specific account",
+        "Cloud Run Invoker for all runtime accounts",
+        "Service Account Token Creator at organization scope"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Service Account User includes the ability to act as the attached service account. Token Creator allows different delegation, and organization-wide or project-owner grants add needless scope.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-015",
+      "domain": "cloud-operations",
+      "objective": "Operate Cloud DNS, Cloud NAT, routes, addresses, and firewalls",
+      "type": "single",
+      "prompt": "A private name for a vector search API must resolve to a new internal load balancer address for clients in an authorized VPC. What should the operator change?",
+      "options": [
+        "The relevant record in the private Cloud DNS zone",
+        "The load balancer's backing container image tag",
+        "The IAM policy on the Cloud Run service account",
+        "The project's Cloud Billing account export region"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A private Cloud DNS record determines the address returned to authorized VPC clients. The billing account, image version, and runtime policy do not redirect name resolution.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-016",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "multiple",
+      "prompt": "Only one internal AI agent should invoke a policy retrieval MCP service. Which two choices separate invocation from execution?",
+      "options": [
+        "Grant all authenticated users access across the project",
+        "Use the same broad deployer identity for tool execution",
+        "Attach a dedicated runtime service account with narrow downstream rights",
+        "Grant the agent Run Invoker on just this service"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Service-level invocation authorizes the intended caller, while a dedicated runtime identity authorizes only the downstream operations the service performs. Broad associations defeat that separation.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity",
+        "certifications/google/lessons/46-cloud-run-mcp-service-capstone"
+      ]
+    },
+    {
+      "id": "ace-mock-01-017",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "single",
+      "prompt": "During a policy retrieval smoke test, the agent must record proof of invocation without retaining reusable credentials. What should it retain?",
+      "options": [
+        "A copy of the runtime's complete environment variables",
+        "The full Authorization header and its bearer token",
+        "The status code, tool name, and sanitized result",
+        "The deployment service account's private key file"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A status code and sanitized tool result demonstrate behavior without exposing a reusable token or other sensitive material. Keys, headers, and full environments should remain out of release evidence.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity",
+        "certifications/google/lessons/46-cloud-run-mcp-service-capstone"
+      ]
+    },
+    {
+      "id": "ace-mock-01-018",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "single",
+      "prompt": "An audit team wants a cross-project snapshot of services and policies before migrating. What is the appropriate starting point?",
+      "options": [
+        "Inspect just the active GKE nodes in each project",
+        "Query the error budget chart for each Cloud Run service",
+        "Export the monthly invoice by service category",
+        "Query Cloud Asset Inventory at the organization scope"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud Asset Inventory can enumerate resources and supported policy information at a hierarchy scope. GKE nodes, invoices, and SLO dashboards each provide a much narrower view.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-019",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "multiple",
+      "prompt": "A team is setting up a disposable Cloud Run project for a CPU-only retrieval service. Which two checks address product availability and usage capacity?",
+      "options": [
+        "Verify the target region supports the chosen product",
+        "Set matching labels on the billing export table",
+        "Check enough remaining quota in the relevant scope",
+        "Use a custom DNS zone for internal hostnames"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Product availability and remaining quota are separate checks; meeting only one does not ensure deployability. A label or DNS zone does not answer either question.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-020",
+      "domain": "cloud-environment",
+      "objective": "Configure billing accounts, project links, budgets, alerts, and exports",
+      "type": "single",
+      "prompt": "An ML project owner wants to confirm whether a forecast alert will fire before expected charges cross the monthly limit. Which configuration should they inspect?",
+      "options": [
+        "The Log Router's default exclusion filters",
+        "The API usage quota increase request",
+        "The project budget's alert threshold rules",
+        "The Cloud Run revision traffic allocation"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Budget threshold rules can use forecasted rather than only actual spend. Quotas, log filtering, and revision traffic settings do not configure cost forecast notifications.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-021",
+      "domain": "access-and-security",
+      "objective": "Separate service identities and use keyless impersonation or workload federation",
+      "type": "single",
+      "prompt": "An operator sees the private Cloud Run model gateway in the console but an otherwise valid invocation is denied. Which permission is relevant?",
+      "options": [
+        "Artifact Registry Writer on the image repository",
+        "Service Account User on its runtime identity",
+        "Billing Viewer on the project payer account",
+        "Run Invoker on the target service"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Viewing service metadata does not grant invocation. The caller needs the invocation permission on the service, while the runtime identity and image publisher serve different purposes.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-022",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+      "type": "single",
+      "prompt": "A project must accelerate inference using a runtime compiled only for a supported NVIDIA CUDA GPU. What should the engineer provision?",
+      "options": [
+        "A TPU configuration with the same memory value",
+        "An instance group with more boot-disk IOPS",
+        "A GPU configuration compatible with the runtime",
+        "A CPU custom shape with the same core count"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CUDA is a GPU software requirement, not merely a memory or throughput target. Equivalent TPU memory, more CPUs, or disk I/O cannot substitute for a compatible GPU.",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-023",
+      "domain": "cloud-environment",
+      "objective": "Configure billing accounts, project links, budgets, alerts, and exports",
+      "type": "single",
+      "prompt": "FinOps needs detailed AI sandbox charges by GPU and storage SKU over time using SQL. What should be configured?",
+      "options": [
+        "Cloud Monitoring alert on monthly CPU use",
+        "Cloud Logging sink for Admin Activity events",
+        "Cloud Billing export to a BigQuery dataset",
+        "Cloud Asset Inventory feed for project metadata"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Billing export provides queryable detailed cost and usage. CPU alerts and project or audit metadata are useful operational inputs but cannot replace a billable SKU history.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-024",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy storage, databases, and data pipelines; load data and maintain redundancy",
+      "type": "single",
+      "prompt": "A global inventory service needs horizontally scalable relational transactions with strong consistency. Which service matches those requirements?",
+      "options": [
+        "Memorystore",
+        "Cloud Storage",
+        "Bigtable",
+        "Spanner"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Spanner supports horizontal scaling with strongly consistent relational transactions. Bigtable offers wide-column access, Cloud Storage holds objects, and Memorystore is typically used as a cache.",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-025",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+      "type": "multiple",
+      "prompt": "A training operator requires Kubernetes custom resources, but the team wants to delegate node administration. Which two implementation decisions fit?",
+      "options": [
+        "Point kubectl at the intended cluster context",
+        "Choose GKE Autopilot for the cluster",
+        "Use Cloud Run jobs as Kubernetes controllers",
+        "Install the custom resources in a Cloud Storage bucket"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Autopilot provides the Kubernetes API without routine node administration, and the kubeconfig context determines the deployment target. Cloud Run jobs and object storage do not expose that cluster API.",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-026",
+      "domain": "cloud-environment",
+      "objective": "Configure billing accounts, project links, budgets, alerts, and exports",
+      "type": "single",
+      "prompt": "A department has several projects and wants an existing billing account to pay for a new one. What change is necessary?",
+      "options": [
+        "Move the account into the new project's VPC",
+        "Export costs out of the new project's API logs",
+        "Link the new project to the approved account",
+        "Create a new Cloud Identity tenant for the project"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The project must be linked to an active payer with the necessary authorization. Networking, identity tenant creation, and log exports do not establish the billing relationship.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-027",
+      "domain": "cloud-operations",
+      "objective": "Investigate incidents with metrics, logging, diagnostics, and service health",
+      "type": "single",
+      "prompt": "Several independent inference deployments show errors at the same time. Where can operators check for provider incidents relevant to their projects?",
+      "options": [
+        "Cloud Billing Cost Breakdown",
+        "Cloud Storage Inventory Reports",
+        "Cloud SQL automated backup settings",
+        "Personalized Service Health"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Personalized Service Health surfaces product incidents relevant to configured projects. Storage inventory, costs, and database backup settings do not determine shared provider incident status.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-028",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "single",
+      "prompt": "An organization blocks service account key creation in its production folder. A new inference project is created under it. What should the operator expect?",
+      "options": [
+        "The inherited constraint applies in the new project",
+        "The project owner can bypass the constraint automatically",
+        "The constraint follows only the Cloud Billing account",
+        "The constraint must be recreated manually on the project"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Organization policy inherits through the resource hierarchy, so a new descendant can be covered without a duplicate policy. Project Owner access does not itself bypass the ancestor constraint.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-029",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "single",
+      "prompt": "A department needs centralized onboarding and offboarding of internal staff with identical project read access. What practice reduces redundant policy edits?",
+      "options": [
+        "Generate service account keys for each new employee",
+        "Grant a predefined role to a Cloud Identity group",
+        "Set a separate billing administrator for every reader",
+        "Create a firewall source tag with each reader's name"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A group centralizes membership changes while the resource policy grants the role once. Keys, billing administrators, and firewall tags do not manage ordinary staff access.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-030",
+      "domain": "cloud-operations",
+      "objective": "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
+      "type": "multiple",
+      "prompt": "A GKE model-serving Deployment stays in ImagePullBackOff after moving its image to a private repository. Which two checks are most direct?",
+      "options": [
+        "Disable the horizontal scaler for unrelated workloads",
+        "Verify the image-pulling identity has repository read access",
+        "Inspect the affected Pod events and image reference",
+        "Raise max Cloud Run instances in the same region"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Pod events expose the pull error, and valid repository access is necessary for private images. Scaling changes do not fix an invalid reference or missing authorization.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-031",
+      "domain": "access-and-security",
+      "objective": "Manage resource-level IAM, inheritance, and role selection",
+      "type": "single",
+      "prompt": "An audit finds a predefined role almost matches a narrow job but includes modification privileges the job must not have. No narrower predefined role fits. What should the engineer evaluate?",
+      "options": [
+        "A custom role containing only the supported required permissions",
+        "A shared service account that uses an unrelated existing role",
+        "A wildcard grant applied at the entire organization scope",
+        "The basic Editor role with a promise not to make updates"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A custom role can express a least-privilege permission set when supported predefined roles cannot. Broad grants or shared identities would preserve or add inappropriate privileges.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-032",
+      "domain": "planning-and-implementation",
+      "objective": "Configure VPCs, connectivity, firewalls, load balancers, and Network Service Tiers",
+      "type": "single",
+      "prompt": "A service must expose an HTTP endpoint to employees using private network paths only. What should the team choose first?",
+      "options": [
+        "A general-purpose Cloud NAT gateway",
+        "An external Application Load Balancer",
+        "A public Terraform state storage bucket",
+        "An internal Application Load Balancer"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An internal Application Load Balancer provides private HTTP application entry for supported clients. The external counterpart exposes a public frontend, while NAT and state storage are unrelated.",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-033",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+      "type": "single",
+      "prompt": "A training system requires a specialized kernel module and direct OS package management. Which compute service meets the requirement with the fewest incompatible abstractions?",
+      "options": [
+        "Compute Engine",
+        "Cloud Run functions",
+        "BigQuery",
+        "Agent Runtime"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A VM provides operating-system administration needed for the kernel module. A serverless function, a managed agent environment, or an analytical warehouse does not offer that interface.",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-034",
+      "domain": "planning-and-implementation",
+      "objective": "Configure VPCs, connectivity, firewalls, load balancers, and Network Service Tiers",
+      "type": "single",
+      "prompt": "An embedding endpoint's firewall rule permits HTTPS from every source, but only the retrieval subnet should connect. What is the narrowest relevant change?",
+      "options": [
+        "Restrict the ingress source to the approved subnet range",
+        "Add an unrestricted egress allow rule to the VPC",
+        "Move the rule to a separate Cloud Billing account",
+        "Change the TCP port from HTTPS to an arbitrary port"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An ingress source restriction directly scopes who can reach the target. Merely changing the port, payer, or egress rule does not enforce the intended trust boundary.",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-035",
+      "domain": "cloud-operations",
+      "objective": "Manage data lifecycle, jobs, backups, restore, and encryption",
+      "type": "single",
+      "prompt": "A Dataflow evaluation pipeline finished, but the BigQuery table it should populate is empty. What should the operator check first?",
+      "options": [
+        "Replace the folder's audit log retention policy",
+        "Add capacity to the unrelated GKE node pool",
+        "Increase the billing account's notification threshold",
+        "Review Dataflow job state and output or error metrics"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Dataflow job state, output counters, and sink errors show whether the evaluation records made it to BigQuery. Scaling unrelated resources or changing alert thresholds provides no diagnosis.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-036",
+      "domain": "planning-and-implementation",
+      "objective": "Configure VPCs, connectivity, firewalls, load balancers, and Network Service Tiers",
+      "type": "single",
+      "prompt": "A supported regional external load balancer need not use Google's global backbone as extensively, and the team prioritizes lower networking cost. What should it compare?",
+      "options": [
+        "A GKE Standard versus Autopilot node pool",
+        "Standard Tier versus Premium Tier pricing and reach",
+        "An OAuth token versus service account ID token",
+        "A Coldline versus Archive bucket lifecycle rule"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Network Service Tiers determine routing characteristics and product reach for supported resources. The team should confirm support and costs before selecting Standard for the regional design.",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-037",
+      "domain": "cloud-operations",
+      "objective": "Investigate incidents with metrics, logging, diagnostics, and service health",
+      "type": "single",
+      "prompt": "An inference VM needs guest logs and guest memory metrics that are absent from the basic dashboard. What should be configured?",
+      "options": [
+        "Cloud NAT with additional reserved external addresses",
+        "Ops Agent with the required VM telemetry inputs",
+        "An IAM condition on the Cloud Billing resource",
+        "An external load balancer with a new health path"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ops Agent collects supported guest and application signals and sends them to Google Cloud Observability. Networking and billing policy changes do not add guest telemetry.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-038",
+      "domain": "access-and-security",
+      "objective": "Manage resource-level IAM, inheritance, and role selection",
+      "type": "multiple",
+      "prompt": "A folder-wide IAM review finds that a contractor inherited access and has no ongoing operational need. Which two actions determine the source and remove access safely?",
+      "options": [
+        "Remove the inappropriate grant or membership at its source",
+        "Delete the project's monitoring and logging configuration",
+        "Move the billing account to a new payment profile",
+        "Identify the inherited binding and relevant group membership"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Inherited access must be traced to the role grant or group that confers it. Correcting the policy or membership at its source avoids unrelated operational changes.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-039",
+      "domain": "planning-and-implementation",
+      "objective": "Review and implement infrastructure as code and AI-assisted plans",
+      "type": "single",
+      "prompt": "A Kubernetes platform team wants to manage supported Google Cloud resources through declarative Kubernetes objects and reconciliation. Which tool fits?",
+      "options": [
+        "Cloud Profiler",
+        "Config Connector",
+        "Managed Service for Prometheus",
+        "Storage Transfer Service"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Config Connector exposes supported Google Cloud resources through Kubernetes custom resources and reconciles their desired state. Monitoring, profiling, and data transfer tools do not offer that control plane.",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-040",
+      "domain": "cloud-operations",
+      "objective": "Operate Cloud DNS, Cloud NAT, routes, addresses, and firewalls",
+      "type": "single",
+      "prompt": "A private embedding worker depends on outbound access. DNS works, but connection failures coincide with high concurrent Cloud NAT usage. What should the operator inspect?",
+      "options": [
+        "Cloud DNS zone transfer rules and SOA serial numbers",
+        "A lifecycle rule on the Cloud Storage output bucket",
+        "VM image snapshots from the last backup rotation",
+        "Cloud NAT port allocation and dropped connection metrics"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Port exhaustion can affect high-concurrency outbound connections even when DNS works. NAT telemetry can test that hypothesis before changing unrelated DNS or data management settings.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-041",
+      "domain": "cloud-operations",
+      "objective": "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
+      "type": "single",
+      "prompt": "A managed assistant deployment fails before serving. The test client reports only a generic deadline error. Where should the operator look next?",
+      "options": [
+        "The Cloud Storage class for static documentation",
+        "The DNS metadata of an unrelated application",
+        "The invoice tax settings and budget percentages",
+        "The managed agent deployment logs and service identity"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The deployment operation and runtime logs can distinguish provisioning, dependency, identity, or application failures. Client timeouts alone cannot identify where the deployment process stopped.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-042",
+      "domain": "cloud-operations",
+      "objective": "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
+      "type": "single",
+      "prompt": "A new model gateway revision should receive a small share of Cloud Run requests while the team measures baseline performance. What should be configured?",
+      "options": [
+        "A startup probe that chooses a user traffic percentage",
+        "A traffic split between existing and new revisions",
+        "Two unrelated billing accounts for the same service",
+        "An IAM condition based on the container's tag name"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cloud Run revision traffic splitting creates controlled baseline and canary cohorts. Billing, IAM conditions, and startup probes do not distribute request percentages between healthy revisions.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-043",
+      "domain": "cloud-environment",
+      "objective": "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+      "type": "single",
+      "prompt": "External staff from a partner identity provider need Google Cloud console access. The company does not want to issue Google accounts. Which service should the engineer configure?",
+      "options": [
+        "Service Account User for each employee project",
+        "Workload Identity Federation for a container cluster",
+        "OS Login on a centrally managed VM fleet",
+        "Workforce Identity Federation for the partner staff"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Workforce federation represents human users from a trusted external identity provider. Workload federation and service account roles address application identities or delegation, not that employee onboarding workflow.",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-044",
+      "domain": "access-and-security",
+      "objective": "Manage resource-level IAM, inheritance, and role selection",
+      "type": "single",
+      "prompt": "A developer needs to view Cloud Run service settings but must not deploy or modify services. What should an administrator grant?",
+      "options": [
+        "Project Editor with short-lived credentials",
+        "Cloud Run Developer in all service projects",
+        "Cloud Run Admin at the organization level",
+        "Cloud Run Viewer at the narrowest supported scope"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A predefined Viewer role fits read access without deploying. Short credential lifetime does not remove excess permissions, and Admin, Editor, and Developer all exceed this requirement.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-045",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy storage, databases, and data pipelines; load data and maintain redundancy",
+      "type": "single",
+      "prompt": "An evaluation team retains frequently read model build artifacts for only two weeks. Which Cloud Storage class is the best baseline?",
+      "options": [
+        "Archive",
+        "Standard",
+        "Nearline",
+        "Coldline"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Standard is intended for frequent access and has no minimum storage duration charge. Short retention and frequent reads undermine the price assumptions behind colder classes.",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-046",
+      "domain": "access-and-security",
+      "objective": "Manage resource-level IAM, inheritance, and role selection",
+      "type": "single",
+      "prompt": "A project role change would affect a production group and a testing group through the same binding. What should the engineer verify before editing?",
+      "options": [
+        "The timezone of the project billing export dashboard",
+        "The number of CPU cores in the largest node pool",
+        "The frequency of Cloud Storage lifecycle scans",
+        "Effective access and the resource scope of the binding"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Verify principals, inherited policies, and resource scope before changing a shared binding. These determine which workloads or teams may lose access, unlike unrelated infrastructure or billing details.",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-047",
+      "domain": "planning-and-implementation",
+      "objective": "Review and implement infrastructure as code and AI-assisted plans",
+      "type": "multiple",
+      "prompt": "An AI-assisted infrastructure proposal changes a production VPC. Which two checks belong before applying it?",
+      "options": [
+        "Grant the assistant organization-wide administration",
+        "Verify project, configuration, and policy against the request",
+        "Apply first and use audit logs to review the effect",
+        "Inspect the infrastructure plan for destructive changes"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "A generated proposal is still an infrastructure change. Review planned effects and target scope before approval; after-the-fact audits and oversized privileges are not substitutes for review.",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-048",
+      "domain": "cloud-operations",
+      "objective": "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
+      "type": "single",
+      "prompt": "A GKE retrieval deployment wants replica count to follow CPU demand. Nodes already have free capacity. Which control fits?",
+      "options": [
+        "GKE node pool autoscaling",
+        "Compute Engine instance schedule",
+        "Horizontal Pod Autoscaler",
+        "Vertical Pod Autoscaler"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Horizontal Pod Autoscaler adjusts replicas using a signal such as CPU utilization. Vertical scaling changes resource requests, and node scaling is a separate capacity decision.",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-049",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy storage, databases, and data pipelines; load data and maintain redundancy",
+      "type": "multiple",
+      "prompt": "A team is moving a large collection of model evaluation results from another supported provider into BigQuery via staging. Which two planning steps fit?",
+      "options": [
+        "Use Cloud NAT as the managed object-copy scheduler",
+        "Enable VM Manager on the destination BigQuery dataset",
+        "Check that the bucket and dataset locations are compatible",
+        "Stage objects in Cloud Storage with Storage Transfer Service"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Storage Transfer Service can move supported objects to a staging bucket, and compatible locations matter when loading into BigQuery. NAT and VM fleet tooling do not perform the load.",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-050",
+      "domain": "planning-and-implementation",
+      "objective": "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+      "type": "single",
+      "prompt": "An HTTP retrieval backend runs on Compute Engine. A single zone failure cannot remove every replica. Which design suits this?",
+      "options": [
+        "One larger instance with a balanced boot disk",
+        "A regional managed instance group from one template",
+        "Two machines in one zone behind Cloud NAT",
+        "A zonal unmanaged group with multiple VM labels"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A regional managed instance group distributes replicas across zones and manages them from a template. More capacity in one zone does not meet the failure requirement.",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    }
+  ]
+}

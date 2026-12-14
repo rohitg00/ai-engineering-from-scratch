@@ -1,0 +1,79 @@
+{
+  "lesson": "110-elastic-compute",
+  "answerOrder": "balanced-shuffle",
+  "title": "Elastic Compute",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is provisioned concurrency intended to reduce for the Lambda metadata lookup in a RAG request?",
+      "options": [
+        "The need for IAM policy",
+        "S3 lifecycle transitions",
+        "Cross-Region replication lag",
+        "Latency when starting an environment"
+      ],
+      "correct": 3,
+      "explanation": "It pre-initializes environments; it does not replace caller or execution authorization."
+    },
+    {
+      "stage": "check",
+      "question": "A container needs to render for hours without host management. Which option fits?",
+      "options": [
+        "A CloudFront edge cache behavior",
+        "An S3 Object Lambda access point",
+        "An ECS container task on Fargate",
+        "A Lambda function per render"
+      ],
+      "correct": 2,
+      "explanation": "Fargate runs container tasks without managing hosts and can suit workloads beyond Lambda's duration limit."
+    },
+    {
+      "stage": "check",
+      "question": "What is the effect of a Lambda function's reserved concurrency setting?",
+      "options": [
+        "It allocates provisioned environments",
+        "It expands the account concurrency quota",
+        "It eliminates all cold starts",
+        "It reserves and caps concurrency"
+      ],
+      "correct": 3,
+      "explanation": "Reserved concurrency dedicates capacity and imposes a maximum; provisioned concurrency addresses pre-initialization."
+    },
+    {
+      "stage": "check",
+      "question": "Which runtime fits a workload requiring a custom kernel module?",
+      "options": [
+        "Fargate with service discovery",
+        "EC2 with OS control",
+        "CloudFront with origin failover",
+        "Lambda with reserved capacity"
+      ],
+      "correct": 1,
+      "explanation": "EC2 exposes guest OS control that managed function and Fargate platforms do not provide."
+    },
+    {
+      "stage": "post",
+      "question": "A function repeatedly hits its configured concurrency cap. Which measure addresses that cause?",
+      "options": [
+        "Review concurrency and downstream quotas",
+        "Add another HTTP cache header",
+        "Rotate the function execution role",
+        "Move logs to a longer retention period"
+      ],
+      "correct": 0,
+      "explanation": "Raising safe available concurrency or buffering excess demand addresses throttles, not warmup alone."
+    },
+    {
+      "stage": "post",
+      "question": "Why watch a connection limit while scaling compute?",
+      "options": [
+        "Extra capacity makes DNS errors permanent",
+        "Connection limits keep backups in sync",
+        "More workers can overwhelm the database",
+        "Connection count grants write permission"
+      ],
+      "correct": 2,
+      "explanation": "End-to-end throughput is constrained by the dependency, even when the compute tier can create more workers."
+    }
+  ]
+}
