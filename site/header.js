@@ -12,7 +12,7 @@
   var NARRATION_VERSION = '20260829a';
   var UI_I18N_VERSION = '20261212a';
   var STAR_NUDGE_VERSION = '20261013a';
-  var THEME_MENU_VERSION = '20261029a';
+  var THEME_MENU_VERSION = '20261214a';
   var COMPACT_HEADER_QUERY = '(max-width: 1180px)';
   var PRIORITY_LABELS = ['catalog', 'learning paths', 'projects', 'practice', 'interviews'];
   var COMPACT_PRIORITY_COUNT = 3;
@@ -399,23 +399,28 @@
     if (key === 'free-credits.html') link.insertAdjacentHTML('beforeend', ' <span class="header-nav-pill">' + FREE_CREDITS_TOTAL + '</span>');
   }
 
-  function labelGroups(nav) {
-    Array.prototype.slice.call(nav.querySelectorAll('.header-nav-group')).forEach(function (label) {
-      label.parentNode.removeChild(label);
+  function groupNavigationLinks(nav) {
+    var sections = NAV_GROUPS.map(function (group) {
+      var section = document.createElement('div');
+      section.className = 'header-nav-' + (group.label.toLowerCase() || 'more');
+      if (group.label) {
+        var label = document.createElement('span');
+        label.className = 'header-nav-group';
+        label.id = nav.id + '-' + group.label;
+        label.textContent = group.label;
+        section.setAttribute('role', 'group');
+        section.setAttribute('aria-labelledby', label.id);
+        section.appendChild(label);
+      }
+      nav.appendChild(section);
+      return section;
     });
-    var previous = -1;
-    Array.prototype.slice.call(nav.children).forEach(function (child) {
-      if (child.tagName !== 'A' || child.classList.contains('header-github')) return;
-      decorateLink(child);
-      var index = groupIndex(linkKey(child));
-      if (index === previous) return;
-      previous = index;
-      var label = document.createElement('span');
-      label.className = NAV_GROUPS[index].label ? 'header-nav-group' : 'header-nav-group header-nav-group--rule';
-      label.setAttribute('aria-hidden', 'true');
-      label.textContent = NAV_GROUPS[index].label;
-      nav.insertBefore(label, child);
-    });
+    function addLink(link) {
+      decorateLink(link);
+      sections[groupIndex(linkKey(link))].appendChild(link);
+    }
+    Array.prototype.forEach.call(nav.querySelectorAll('a:not(.header-github)'), addLink);
+    return addLink;
   }
 
   function navigationKey(href) {
@@ -456,11 +461,11 @@
     addNavigationLinks(nav);
     orderNavigationLinks(nav);
     syncCurrentPage(header);
-    Array.prototype.forEach.call(nav.querySelectorAll('a'), decorateLink);
 
     navId += 1;
     if (!nav.id) nav.id = 'siteNavigation' + navId;
     if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', 'Primary');
+    var addGroupedLink = groupNavigationLinks(nav);
 
     var toggle = document.createElement('button');
     toggle.type = 'button';
@@ -476,17 +481,13 @@
     priorityNav.setAttribute('aria-label', 'Quick links');
     priorityNav.hidden = true;
     inner.insertBefore(priorityNav, nav);
-    inner.insertBefore(toggle, nav);
 
     var priorityEntries = [];
-    var routeLinks = Array.prototype.filter.call(nav.children, function (child) {
-      return child.tagName === 'A';
-    });
-    routeLinks.forEach(function (link) {
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (link) {
       var label = link.textContent.trim().toLowerCase();
       if (PRIORITY_LABELS.indexOf(label) < 0) return;
       var marker = document.createComment('header-priority-' + label);
-      nav.insertBefore(marker, link);
+      link.parentNode.insertBefore(marker, link);
       priorityEntries.push({ link: link, marker: marker });
     });
 
@@ -495,6 +496,8 @@
       github.setAttribute('data-header-persistent', 'true');
       inner.insertBefore(github, nav.nextSibling);
     }
+    inner.appendChild(toggle);
+    inner.appendChild(nav);
 
     var tools = document.createElement('div');
     tools.className = 'header-mobile-tools';
@@ -556,7 +559,7 @@
       for (var i = 0; i < priorityEntries.length; i++) {
         var entry = priorityEntries[i];
         if (i < limit) priorityNav.appendChild(entry.link);
-        else nav.insertBefore(entry.link, entry.marker.nextSibling);
+        else entry.marker.parentNode.insertBefore(entry.link, entry.marker.nextSibling);
       }
       priorityNav.hidden = priorityEntries.length === 0;
     }
@@ -564,7 +567,7 @@
     function restorePriorityLinks() {
       for (var i = 0; i < priorityEntries.length; i++) {
         var entry = priorityEntries[i];
-        nav.insertBefore(entry.link, entry.marker.nextSibling);
+        entry.marker.parentNode.insertBefore(entry.link, entry.marker.nextSibling);
       }
       priorityNav.hidden = true;
     }
@@ -576,6 +579,7 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       nav.hidden = !open;
+      if (open) nav.scrollTop = 0;
       if (restoreFocus && !open) toggle.focus();
     }
 
@@ -587,7 +591,6 @@
       if (isNarrow) restorePriorityLinks();
       else movePriorityLinksOut();
       moveToolsIntoMenu();
-      labelGroups(nav);
       setOpen(false, menuHadFocus || (isNarrow && priorityHadFocus));
     }
 
@@ -640,7 +643,7 @@
         for (var i = 0; i < mutations.length; i++) {
           var added = mutations[i].addedNodes;
           for (var j = 0; j < added.length; j++) {
-            if (added[j].tagName === 'A') return labelGroups(nav);
+            if (added[j].tagName === 'A') addGroupedLink(added[j]);
           }
         }
       }).observe(nav, { childList: true });
