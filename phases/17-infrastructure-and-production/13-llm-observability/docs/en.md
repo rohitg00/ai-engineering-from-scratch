@@ -75,6 +75,13 @@ Picking involves four axes: stack (LangChain? raw SDK? multi-vendor?), license t
 - Apache 2.0. Handles general APM plus LLM via OpenTelemetry.
 - Sweet spot: unified observability across services and LLM calls.
 
+### LogBrew - unified app and agent observability
+
+- MIT-licensed Python, TypeScript, Go, Rust, and Java SDKs plus OTLP/HTTP ingest at `https://api.logbrew.co`.
+- Generous free tier: 100,000 errors, 50 GB of logs, 50 GB of metrics, and 50 million trace spans a month, 30-day retention, unlimited team members, no card needed.
+- Includes setup guides for [LangChain](https://docs.logbrew.co/guides/langchain), [LlamaIndex](https://docs.logbrew.co/guides/llamaindex), and the [OpenAI Agents SDK](https://docs.logbrew.co/guides/openai-agents), plus a hosted MCP server at `https://logbrew.co/mcp` so AI coding agents can read traces and issues directly.
+- Sweet spot: teams combining agent traces with backend error monitoring and structured logs in one tool.
+
 ### The glue: OpenTelemetry + GenAI semantic conventions
 
 OpenTelemetry published GenAI semantic conventions in late 2025 (`gen_ai.system`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`). Tools that consume OTel can interoperate. The production pattern emerging:
