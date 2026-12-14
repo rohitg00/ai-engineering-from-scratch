@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const recoveryPage = require('../lib/recovery-page');
 const { cardTags, cardUrl, trackCard } = require('../lib/og-cards');
 const { representation, pageError } = require('../lib/agent-http');
 const { withMarkdownDirective } = require('../lib/agent-directive');
@@ -256,10 +257,6 @@ function certificationFallback(entry, trackId) {
   ].filter(Boolean).join('\n');
 }
 
-function errorPage(title, message) {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${escapeHtml(title)} - AI Engineering from Scratch</title></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><nav aria-label="Recovery links"><ul><li><a href="/certifications.html">Certification paths</a></li><li><a href="/catalog.html">Course catalog</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/llms.txt">Agent curriculum index</a></li></ul></nav></main></body></html>`;
-}
-
 function send(res, method, status, body, cacheControl, type = 'text/html') {
   const payload = String(body || '');
   res.statusCode = status;
@@ -271,7 +268,7 @@ function send(res, method, status, body, cacheControl, type = 'text/html') {
 }
 
 function sendError(req, res, status, code, title, detail) {
-  pageError(req, res, { status, code, title, detail, html: errorPage(title, detail), type: markdownSuffix(req) ? 'text/markdown' : undefined });
+  pageError(req, res, { status, code, title, detail, html: recoveryPage(title, detail, { certification: true }), type: markdownSuffix(req) ? 'text/markdown' : undefined });
 }
 
 function sendRedirect(res, method, trackId, suffix) {

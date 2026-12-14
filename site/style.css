@@ -2965,6 +2965,18 @@ body .lesson-layout .lesson-sidebar:not(.open) { box-shadow: none; }
 
 .manual .m-part-list a { min-width: 0; overflow-wrap: anywhere; }
 
+.recovery-page {
+  max-width: 760px;
+  padding-block: clamp(24px, 12vh, 120px);
+}
+.recovery-page .logo { align-items: center; width: fit-content; min-height: 44px; color: var(--ink); }
+.recovery-page h1 { margin-block: 24px 14px; font-size: clamp(1.65rem, 8vw, 3.75rem); text-wrap: balance; }
+.recovery-page p { max-width: 55ch; font-size: 1.125rem; color: var(--ink-soft); }
+.recovery-page .course-routes a { min-height: 44px; justify-content: center; }
+@media (max-width: 600px) {
+  .recovery-page .course-routes { display: grid; }
+}
+
 @media (forced-colors: none) {
   [dir="rtl"] { --select-arrow-position: left 11px center, left 16px center; }
   body :is(.catalog-filter, .roadmap-jump-select, .ls-select, .ls-field select,
