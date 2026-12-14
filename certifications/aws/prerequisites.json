@@ -27,6 +27,106 @@
       "certifications/aws/lessons/02-accounts-and-regions",
       "certifications/aws/lessons/03-iam-and-temporary-credentials"
     ],
+    "certifications/aws/lessons/55-batch-and-stream-ingestion": [
+      "certifications/aws/lessons/08-offline-simulator-harness"
+    ],
+    "certifications/aws/lessons/56-data-layout-and-vector-stores": [
+      "certifications/aws/lessons/55-batch-and-stream-ingestion"
+    ],
+    "certifications/aws/lessons/57-feature-transforms-and-parity": [
+      "certifications/aws/lessons/55-batch-and-stream-ingestion"
+    ],
+    "certifications/aws/lessons/58-prepare-documents-and-embeddings": [
+      "certifications/aws/lessons/56-data-layout-and-vector-stores"
+    ],
+    "certifications/aws/lessons/59-foundation-model-training-data": [
+      "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+    ],
+    "certifications/aws/lessons/60-data-quality-leakage-and-bias": [
+      "certifications/aws/lessons/57-feature-transforms-and-parity",
+      "certifications/aws/lessons/59-foundation-model-training-data"
+    ],
+    "certifications/aws/lessons/61-choose-modeling-approaches": [
+      "certifications/aws/lessons/07-model-selection"
+    ],
+    "certifications/aws/lessons/62-training-and-hyperparameter-tuning": [
+      "certifications/aws/lessons/57-feature-transforms-and-parity",
+      "certifications/aws/lessons/61-choose-modeling-approaches"
+    ],
+    "certifications/aws/lessons/63-prompting-and-model-customization": [
+      "certifications/aws/lessons/59-foundation-model-training-data",
+      "certifications/aws/lessons/61-choose-modeling-approaches"
+    ],
+    "certifications/aws/lessons/64-retrieval-and-embedding-optimization": [
+      "certifications/aws/lessons/58-prepare-documents-and-embeddings",
+      "certifications/aws/lessons/63-prompting-and-model-customization"
+    ],
+    "certifications/aws/lessons/65-model-evaluation-and-registry": [
+      "certifications/aws/lessons/60-data-quality-leakage-and-bias",
+      "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+    ],
+    "certifications/aws/lessons/66-human-and-rag-evaluation": [
+      "certifications/aws/lessons/64-retrieval-and-embedding-optimization",
+      "certifications/aws/lessons/65-model-evaluation-and-registry"
+    ],
+    "certifications/aws/lessons/67-inference-modes-and-rollouts": [
+      "certifications/aws/lessons/65-model-evaluation-and-registry"
+    ],
+    "certifications/aws/lessons/68-foundation-model-hosting-and-capacity": [
+      "certifications/aws/lessons/63-prompting-and-model-customization",
+      "certifications/aws/lessons/67-inference-modes-and-rollouts"
+    ],
+    "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh": [
+      "certifications/aws/lessons/64-retrieval-and-embedding-optimization",
+      "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+    ],
+    "certifications/aws/lessons/70-agent-deployment-and-state": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+    ],
+    "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration": [
+      "certifications/aws/lessons/62-training-and-hyperparameter-tuning",
+      "certifications/aws/lessons/67-inference-modes-and-rollouts"
+    ],
+    "certifications/aws/lessons/72-release-gates-for-ml-and-ai": [
+      "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh",
+      "certifications/aws/lessons/70-agent-deployment-and-state",
+      "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+    ],
+    "certifications/aws/lessons/73-drift-alerts-and-response": [
+      "certifications/aws/lessons/65-model-evaluation-and-registry",
+      "certifications/aws/lessons/67-inference-modes-and-rollouts"
+    ],
+    "certifications/aws/lessons/74-agent-and-foundation-model-observability": [
+      "certifications/aws/lessons/66-human-and-rag-evaluation",
+      "certifications/aws/lessons/70-agent-deployment-and-state"
+    ],
+    "certifications/aws/lessons/75-endpoint-scaling-and-training-cost": [
+      "certifications/aws/lessons/04-cost-guardrails",
+      "certifications/aws/lessons/67-inference-modes-and-rollouts"
+    ],
+    "certifications/aws/lessons/76-agent-token-and-vector-cost": [
+      "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh",
+      "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+    ],
+    "certifications/aws/lessons/77-workload-identity-and-networking": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/09-shared-responsibility",
+      "certifications/aws/lessons/70-agent-deployment-and-state"
+    ],
+    "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence": [
+      "certifications/aws/lessons/72-release-gates-for-ml-and-ai",
+      "certifications/aws/lessons/77-workload-identity-and-networking"
+    ],
+    "certifications/aws/lessons/79-operate-an-existing-ml-workflow": [
+      "certifications/aws/lessons/60-data-quality-leakage-and-bias",
+      "certifications/aws/lessons/66-human-and-rag-evaluation",
+      "certifications/aws/lessons/72-release-gates-for-ml-and-ai",
+      "certifications/aws/lessons/73-drift-alerts-and-response",
+      "certifications/aws/lessons/75-endpoint-scaling-and-training-cost",
+      "certifications/aws/lessons/76-agent-token-and-vector-cost",
+      "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence"
+    ],
     "certifications/aws/lessons/10-aip-exam-blueprint-and-route": [
       "certifications/aws/lessons/00-exam-guides-and-versions",
       "certifications/aws/lessons/01-aws-service-glossary"

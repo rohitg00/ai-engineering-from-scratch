@@ -1,0 +1,503 @@
+{
+  "id": "aws-mla-c02-diagnostic",
+  "kind": "diagnostic",
+  "title": "MLA-C02 Route Diagnostic",
+  "timeLimitMinutes": 48,
+  "track": "aws-mla-c02",
+  "version": 1,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "A team has curated conversations with approved target actions. What is the best initial supervised format?",
+      "options": [
+        "A vector record without its source ID",
+        "A timestamp paired with CPU load",
+        "A raw document with no example target",
+        "Approved prompt-answer pairs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A supervised adaptation job needs task demonstrations in the selected model's format; approved prompt and target pairs supply that behavior.",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-diagnostic-001"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Optimize and manage ML and AI infrastructure costs and performance.",
+      "type": "single",
+      "prompt": "A checkpointed long-running training job can tolerate interruptions. What option should be compared on cost?",
+      "options": [
+        "A second duplicate serving fleet",
+        "Reserved seats for the source repository",
+        "SageMaker Managed Spot Training",
+        "A larger always-on real-time endpoint"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Managed Spot is worth evaluating for interruption-tolerant training, with checkpoint recovery and validated total cost rather than assumed savings from hourly price.",
+      "references": [
+        "certifications/aws/lessons/75-endpoint-scaling-and-training-cost",
+        "certifications/aws/lessons/04-cost-guardrails"
+      ],
+      "id": "mla-c02-diagnostic-002"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "A model is used to queue costly manual inspection. Which metric reports how many flagged items are actual defects?",
+      "options": [
+        "Precision at the deployed cutoff",
+        "Total training job run time",
+        "Accuracy before feature extraction",
+        "Recall over all defects"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Precision conditions on flagged items. That makes it useful for estimating the burden of false alarms within a fixed reviewer queue.",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-diagnostic-003"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "single",
+      "prompt": "A job can read one protected S3 artifact. Which identity pattern limits exposure?",
+      "options": [
+        "Use the endpoint URL as proof of identity",
+        "Use a scoped role with temporary credentials",
+        "Reuse a developer's permanent administrator key",
+        "Embed an unrestricted credential in code"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A workload role can scope resource actions and rely on temporary access. Shared long-lived administrator credentials expose unrelated resources and are harder to revoke.",
+      "references": [
+        "certifications/aws/lessons/77-workload-identity-and-networking",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ],
+      "id": "mla-c02-diagnostic-004"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "A classifier normalizes a numeric feature using a fitted standard deviation. What should serving load?",
+      "options": [
+        "The held-out set's transform values",
+        "The newest unlabeled production median",
+        "A fresh estimate for each API request",
+        "The versioned training transform state"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The endpoint must transform features in the coordinate system learned at training, not estimate a different scale from arriving individual records.",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-diagnostic-005"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "A nightly process scores all S3 rows before morning; no caller waits for an individual answer. What fits?",
+      "options": [
+        "A permanently warm online variant",
+        "A shadow-only inference fleet",
+        "SageMaker Batch Transform",
+        "A synchronous browser call per row"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Batch Transform handles offline collection scoring without a constantly running endpoint. The output contract is a processed dataset, not synchronous replies.",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-diagnostic-006"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "single",
+      "prompt": "A scan report covers digest A but the deployment uses digest B under the same tag. What should be done?",
+      "options": [
+        "Require a scan result for digest B",
+        "Attach the old report to the newer digest by hand",
+        "Remove digest fields from release evidence",
+        "Trust the tag regardless of artifact identity"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A mutable tag can name different content over time. The gated result must apply to the exact immutable artifact being deployed.",
+      "references": [
+        "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence",
+        "certifications/aws/lessons/05-teardown-and-evidence",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ],
+      "id": "mla-c02-diagnostic-007"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "An exact model-number query fails under pure dense retrieval despite good paraphrase results. Which experiment fits?",
+      "options": [
+        "Increase output length instead of retrieval",
+        "Remove exact model numbers from queries",
+        "Test lexical plus semantic candidates",
+        "Choose top results by ingestion date"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A hybrid candidate stage can preserve exact lexical identifiers while maintaining semantic matches. Evaluate both workloads on the same source revision.",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-diagnostic-008"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Validate data quality and manage bias.",
+      "type": "single",
+      "prompt": "Quality reporting shows 1% nulls in aggregate and 35% in a small import route. What report is most useful?",
+      "options": [
+        "Only the count of running workers",
+        "Only the overall fraction missing",
+        "The midpoint of all feature values",
+        "Missing rates and counts by route"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A slice view with counts exposes concentrated failures and makes it possible to interpret whether the measurement reflects a small or large affected population.",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-diagnostic-009"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "An answer matches the reference but cites a paragraph from a different procedure. Which quality measure should flag it?",
+      "options": [
+        "Grounding in the cited evidence",
+        "Maximum embeddings per second",
+        "Total response token throughput",
+        "Only semantic answer similarity"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The cited material must support the claim. A response can match the reference through memorization or guessing without being grounded in its evidence.",
+      "references": [
+        "certifications/aws/lessons/66-human-and-rag-evaluation"
+      ],
+      "id": "mla-c02-diagnostic-010"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "Two analytics consumers must retain distinct positions after outages. Which incoming service fits?",
+      "options": [
+        "Glue crawler output in one table",
+        "Data Firehose buffering to one destination",
+        "Kinesis Data Streams",
+        "S3 Glacier with a restore job"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Independent stream readers can resume separately within retention; a single managed delivery destination does not act as two independent readers.",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-diagnostic-011"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "An S3 policy upload succeeded but retrieval still returns the obsolete text. What's the likely first boundary to check?",
+      "options": [
+        "Number of prompt demonstrations",
+        "SageMaker optimizer batch size",
+        "Training artifacts in another Region",
+        "Index sync and source version"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Object state and queryable index state differ. Confirm ingestion finished for the relevant source and verify the retrieved authoritative revision.",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-diagnostic-012"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "Without redaction, personal identifiers enter a vector pipeline. Where should the correction occur?",
+      "options": [
+        "After adding a new vector dimension",
+        "Before any indexed derivative is generated",
+        "After only the final response is displayed",
+        "Only when the source is manually retained"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Prevent the identifiers from reaching indexed text, metadata and embeddings; display-time masking alone does not remove existing stored derivatives from the index.",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-diagnostic-013"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "A training step must consume the output of versioned preprocessing. What defines ordering?",
+      "options": [
+        "The time the code was authored",
+        "A declared artifact dependency",
+        "The alphabetical order of job labels",
+        "The most recent open notebook tab"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The dependency makes data flow and run order explicit, and versioned artifacts show exactly what the training step consumed during replay.",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ],
+      "id": "mla-c02-diagnostic-014"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "multiple",
+      "prompt": "Which AI checks complement passing ordinary code tests? Select two.",
+      "options": [
+        "Only scan documentation for typos",
+        "Verify updated source can be retrieved",
+        "Run representative prompt output tests",
+        "Only count new lines in deployment files"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "A working build does not prove behavior or grounding. Prompt evaluation and known-revision retrieval can detect release-specific product regressions before promotion.",
+      "references": [
+        "certifications/aws/lessons/72-release-gates-for-ml-and-ai"
+      ],
+      "id": "mla-c02-diagnostic-015"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "A team's log uses validation_loss but its tuner optimizes metric val_auc. No trial can be ranked. What change repairs the study?",
+      "options": [
+        "Switch to training duration for the same objective",
+        "Allow the newest successful job to win",
+        "Rank each run by the model artifact size",
+        "Expose the declared objective under the expected name"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The tuner needs the metric it was told to optimize. Completion without an observable validation objective does not provide comparable evidence.",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-diagnostic-016"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "multiple",
+      "prompt": "A transformer routes delayed vehicle events. Which fields let it rebuild last Tuesday accurately? Select two.",
+      "options": [
+        "Original source timestamp",
+        "Stable scanner event ID",
+        "Current checkpoint offset",
+        "Current wall clock"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Source time places the event in the right window and stable identity lets the replay avoid counting the same scan twice.",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-diagnostic-017"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "A triage assistant omits a required JSON field. What's the first reversible intervention to test?",
+      "options": [
+        "Clarify the schema in a versioned prompt and validate output",
+        "Launch a new training job without saving a baseline",
+        "Increase context window while keeping the same instructions",
+        "Remove the downstream dependency on the field silently"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Versioned prompt examples are a cheap experiment and a validator enforces the contract; evaluate them against realistic requests before expensive customization.",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ],
+      "id": "mla-c02-diagnostic-018"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Choose appropriate modeling approaches for ML and AI solutions.",
+      "type": "multiple",
+      "prompt": "Which initial directions fit a catalog with current manual citations and a separate labeled category scorer? Select two.",
+      "options": [
+        "Cluster known labels without using them",
+        "Retrieve current manuals for the assistant",
+        "Rely on memorized manuals without retrieval",
+        "Build a supervised classifier for categories"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "The two constraints call for different approaches: versioned evidence for citations and a labeled prediction objective for categorization, not a single model for both.",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches"
+      ],
+      "id": "mla-c02-diagnostic-019"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+      "type": "single",
+      "prompt": "A supplied architecture requires a managed execution environment for its agent. Which resource should the engineer provision?",
+      "options": [
+        "CodeArtifact package storage",
+        "Glue DataBrew sessions",
+        "Bedrock AgentCore Runtime",
+        "SageMaker Model Monitor"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "AgentCore Runtime provides the hosting layer for supported agents. It is not the external write authorization system or the authoritative business record.",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-diagnostic-020"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "multiple",
+      "prompt": "Which two fields are needed to interpret a per-region drift alarm? Select two.",
+      "options": [
+        "Only the deployment job's exit code",
+        "The oldest training script file name",
+        "The affected slice's counts and values",
+        "The reference distribution and window"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "A machine-readable baseline and comparable slice counts provide context for a change. Deployment success and file names do not establish whether drift is meaningful.",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-diagnostic-021"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "Which data layout would reduce scanning for a reporting query that usually filters on month and selects two columns?",
+      "options": [
+        "Yearly compressed images of receipts",
+        "Month-partitioned Parquet tables",
+        "One opaque archive for all records",
+        "One small text object per row"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A useful partition key prunes files and a columnar format can avoid unrelated columns; many tiny objects can add avoidable overhead.",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ],
+      "id": "mla-c02-diagnostic-022"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "An agent trace has model spans but cannot connect retrieval or tools to the same request. What is missing?",
+      "options": [
+        "Training code in the tool deployment bundle",
+        "Propagation of a stable trace or correlation ID",
+        "A partition key on the billing dashboard",
+        "A longer maximum prompt token budget"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A common identifier ties stage observations to one request, letting the engineer distinguish retrieval faults and tool errors from model execution problems.",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-diagnostic-023"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "An engineer wants to bring external model weights into Bedrock without a new training run. What should they check?",
+      "options": [
+        "Custom Model Import architecture and artifact support",
+        "The number of AWS Glue crawlers running",
+        "Availability of SageMaker feature ingestion",
+        "Whether the model registry has a nice label"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Custom Model Import is a hosting path for compatible artifacts. Exact architecture, files and regional availability must be verified before assuming it works.",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ],
+      "id": "mla-c02-diagnostic-024"
+    }
+  ]
+}

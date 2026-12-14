@@ -1,0 +1,78 @@
+{
+  "lesson": "59-foundation-model-training-data",
+  "title": "Prepare Data for Adaptation, Pretraining, and Distillation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which dataset best suits supervised task customization?",
+      "options": [
+        "A bucket of embeddings",
+        "Unrelated raw site logs",
+        "Approved prompt-response pairs",
+        "Live endpoint error codes"
+      ],
+      "correct": 2,
+      "explanation": "Supervised training needs examples of the behavior to reproduce. The approved targets let the job learn the expected task format and decisions, unlike unlabeled infrastructure telemetry."
+    },
+    {
+      "stage": "check",
+      "question": "Which source best fits continued pretraining for domain terminology?",
+      "options": [
+        "Only manually scored response pairs",
+        "Only rejected model outputs",
+        "A list of endpoint instances",
+        "A representative unlabeled domain corpus"
+      ],
+      "correct": 3,
+      "explanation": "Continued pretraining can use a curated corpus to adapt language patterns. Labeled task demonstrations are a different signal for supervised behavior training."
+    },
+    {
+      "stage": "check",
+      "question": "What distinguishes model distillation data?",
+      "options": [
+        "Outputs from a teacher model",
+        "Only hand-authored class names",
+        "Raw service delivery receipts",
+        "Only vector storage metadata"
+      ],
+      "correct": 0,
+      "explanation": "Distillation uses a teacher signal to improve a student model. Teacher outputs must be checked for mistaken, low-quality, or disallowed content before they become targets."
+    },
+    {
+      "stage": "check",
+      "question": "Near-identical issue tickets appear in training and evaluation. What should change?",
+      "options": [
+        "Shuffle each response word separately",
+        "Deduplicate or split by issue family",
+        "Merge the metrics across splits",
+        "Increase the evaluation temperature"
+      ],
+      "correct": 1,
+      "explanation": "Group similar records before splitting or remove repeated examples. Otherwise the evaluation can reward recall of training content rather than the desired behavior on new inputs."
+    },
+    {
+      "stage": "post",
+      "question": "What intervention better supports constantly changing facts with citations?",
+      "options": [
+        "Raise the supervised learning rate",
+        "Continue pretraining on last year's corpus",
+        "Versioned retrieval at inference time",
+        "Distill a static teacher checkpoint"
+      ],
+      "correct": 2,
+      "explanation": "Retrieval can refresh evidence independently of model parameters and attach source citations. A static model intervention will not reliably keep changing facts synchronized."
+    },
+    {
+      "stage": "post",
+      "question": "Four percent of 400 examples are defective. How many defects does the fixture expect?",
+      "options": [
+        "4",
+        "100",
+        "40",
+        "16"
+      ],
+      "correct": 3,
+      "explanation": "One percent corresponds to four records in this fixture, so four percentage points imply sixteen. The arithmetic does not waive any zero-tolerance content policy."
+    }
+  ]
+}

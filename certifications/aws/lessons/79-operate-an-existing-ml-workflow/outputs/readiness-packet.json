@@ -1,0 +1,39 @@
+{
+  "data": {
+    "snapshot": "scans-2026-12-01",
+    "split_leaks": 0,
+    "feature_skew": 0,
+    "approved_runbook": "manual-v2",
+    "indexed_runbook": "manual-v2"
+  },
+  "candidate": {
+    "model": "inspection-v2",
+    "transform": "features-v3",
+    "prompt": "runbook-assistant-v4",
+    "tool_contract": "lookup-v2",
+    "index": "manuals-index-v2"
+  },
+  "quality": {
+    "recall": 0.93,
+    "grounded_rate": 0.95
+  },
+  "rollout": {
+    "percent": 5,
+    "baseline_error_rate": 0.03,
+    "candidate_error_rate": 0.02
+  },
+  "security": {
+    "tool_actions": ["LookupWorkOrder"],
+    "write_denied": true
+  },
+  "rollback": {
+    "restore_tested": true,
+    "versions": {
+      "model": "inspection-v1",
+      "transform": "features-v2",
+      "prompt": "runbook-assistant-v3",
+      "tool_contract": "lookup-v1",
+      "index": "manuals-index-v1"
+    }
+  }
+}

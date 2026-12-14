@@ -1,0 +1,78 @@
+{
+  "lesson": "75-endpoint-scaling-and-training-cost",
+  "title": "Manage Endpoint Capacity, Scaling, and Training Costs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What makes Managed Spot Training a candidate for a workload?",
+      "options": [
+        "The model must never persist intermediate work",
+        "The workload has no replayable training inputs",
+        "The job tolerates interruption and resumes",
+        "Every live request must finish without interruptions"
+      ],
+      "correct": 2,
+      "explanation": "Spot pricing can benefit interruption-tolerant training. Compatible checkpointing reduces repeated work, while interactive inference has a different availability requirement."
+    },
+    {
+      "stage": "check",
+      "question": "A scaling policy starts instances after a steep burst. How can startup impact be reduced?",
+      "options": [
+        "Count startup time as successful request latency",
+        "Scale only on monthly storage spend",
+        "Delete every running instance before the burst",
+        "Retain enough warm capacity or pre-scale"
+      ],
+      "correct": 3,
+      "explanation": "Warm or predictively prepared capacity helps absorb delays before reactive scaling finishes. Validate the setting with realistic traffic and observed start times."
+    },
+    {
+      "stage": "check",
+      "question": "How should two training instance types be compared?",
+      "options": [
+        "Compare runtime and completed-job cost",
+        "Pick the one with most accelerator memory",
+        "Ignore retry time and resource utilization",
+        "Compare just the published hourly rate"
+      ],
+      "correct": 0,
+      "explanation": "Elapsed resource use and interruptions affect total cost. A cheaper hourly instance can cost more per completed job if it runs longer."
+    },
+    {
+      "stage": "check",
+      "question": "Which service helps investigate the costs of a tagged workload?",
+      "options": [
+        "Amazon Kinesis Video Streams",
+        "AWS Cost Explorer",
+        "Bedrock Prompt Management",
+        "SageMaker Model Registry"
+      ],
+      "correct": 1,
+      "explanation": "Cost Explorer helps analyze and group spend, subject to availability of the cost allocation tags and data. It does not replace runtime metrics."
+    },
+    {
+      "stage": "post",
+      "question": "How many instance-hours fit in the exercise's 22 units?",
+      "options": [
+        "11",
+        "8",
+        "10",
+        "22"
+      ],
+      "correct": 2,
+      "explanation": "After four fixed units, eighteen units remain. Dividing by 1.8 yields ten instance-hours, exactly at the example limit."
+    },
+    {
+      "stage": "post",
+      "question": "What should be compared before moving quiet traffic to serverless inference?",
+      "options": [
+        "Only the number of notebook users",
+        "The cost of an unrelated vector index",
+        "Only the size of the training dataset",
+        "Supported features, startup latency, and demand"
+      ],
+      "correct": 3,
+      "explanation": "Serverless can suit intermittent work if capacity and cold-start tradeoffs fit. Hardware, payload, and latency constraints must be validated."
+    }
+  ]
+}

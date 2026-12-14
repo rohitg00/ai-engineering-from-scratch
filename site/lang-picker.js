@@ -73,16 +73,22 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-labelledby', id + 'Title');
     panel.hidden = true;
-    panel.innerHTML = '<div class="lang-panel-head" id="' + id + 'Title">LANGUAGE</div>'
-      + '<input class="lang-filter" type="text" placeholder="filter…" aria-label="Filter languages"'
+    panel.innerHTML = '<div class="lang-panel-head"><span id="' + id + 'Title">LANGUAGE</span>'
+      + '<button class="lang-back" type="button"><span aria-hidden="true">←</span> Menu</button></div>'
+      + '<label class="lang-search">'
+      + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>'
+      + '<input class="lang-filter" type="search" placeholder="filter…" aria-label="Filter languages"'
       + ' role="combobox" aria-autocomplete="list" aria-expanded="false"'
-      + ' aria-controls="' + id + 'List">'
-      + '<div class="lang-list" id="' + id + 'List" role="listbox" aria-label="Languages"></div>';
+      + ' aria-controls="' + id + 'List"></label>'
+      + '<div class="lang-list" id="' + id + 'List" role="listbox" aria-label="Languages"></div>'
+      + '<div class="lang-empty" role="status" hidden>No matching languages.</div>';
     host.appendChild(panel);
 
     var currentLabel = btn.querySelector('.lang-current');
+    var back = panel.querySelector('.lang-back');
     var filter = panel.querySelector('.lang-filter');
     var list = panel.querySelector('.lang-list');
+    var empty = panel.querySelector('.lang-empty');
     var hrefs = alternateHrefs();
 
     function updateButton() {
@@ -92,7 +98,7 @@
     }
 
     function renderList(q) {
-      q = (q || '').toLowerCase();
+      q = q.trim().toLowerCase();
       var cur = current();
       list.innerHTML = '';
       LANGS.forEach(function (l) {
@@ -112,11 +118,12 @@
         item.tabIndex = -1;
         item.dataset.code = l.code;
         item.innerHTML = '<span class="lang-tick" aria-hidden="true">'
-          + (l.code === cur ? '•' : '') + '</span>'
+          + (l.code === cur ? '✓' : '') + '</span>'
           + '<span class="lang-native">' + l.native + '</span>'
           + '<span class="lang-code">' + l.code + '</span>';
         list.appendChild(item);
       });
+      empty.hidden = list.childElementCount > 0;
     }
 
     function options() {
@@ -129,14 +136,16 @@
       items[Math.max(0, Math.min(index, items.length - 1))].focus();
     }
 
-    function open(optionIndex) {
+    function open(optionIndex, touch) {
       renderList('');
       filter.value = '';
       panel.hidden = false;
+      list.scrollTop = 0;
       btn.setAttribute('aria-expanded', 'true');
       try { document.dispatchEvent(new CustomEvent('aifs:overlayopen', { detail: { source: id } })); } catch (_) {}
       filter.setAttribute('aria-expanded', 'true');
       if (typeof optionIndex === 'number') focusOption(optionIndex < 0 ? options().length - 1 : optionIndex);
+      else if (touch) back.focus();
       else filter.focus();
     }
 
@@ -146,7 +155,6 @@
       filter.setAttribute('aria-expanded', 'false');
       if (returnFocus) btn.focus();
     }
-    function toggle() { panel.hidden ? open() : close(false); }
 
     function choose(code) {
       var lang = supported(code) ? code : 'en';
@@ -166,7 +174,12 @@
       try { document.dispatchEvent(new CustomEvent('aifs:lang', { detail: { lang: lang } })); } catch (_) {}
     }
 
-    btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var touch = e.pointerType === 'touch' || (e.detail > 0 && window.matchMedia('(pointer: coarse)').matches);
+      open(null, touch);
+    });
+    back.addEventListener('click', function () { close(true); });
     btn.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       e.preventDefault();
@@ -213,7 +226,11 @@
       e.preventDefault();
       choose(item.dataset.code);
     });
-    document.addEventListener('click', function (e) { if (!host.contains(e.target)) close(false); });
+    function dismissOutside(e) {
+      if (!panel.hidden && !host.contains(e.target)) close(false);
+    }
+    document.addEventListener('click', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
     document.addEventListener('aifs:overlayopen', function (e) {
       if (!panel.hidden && !(e.detail && e.detail.source === id)) close(false);
     });
