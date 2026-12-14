@@ -1,0 +1,78 @@
+{
+  "lesson": "65-model-evaluation-and-registry",
+  "title": "Evaluate a Model and Record Its Release Evidence",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which metric answers what proportion of flagged cases are actually defects?",
+      "options": [
+        "Precision on flagged cases",
+        "Total held-out sample count",
+        "Specificity on actual negatives",
+        "Recall on all actual positives"
+      ],
+      "correct": 0,
+      "explanation": "Precision divides true positives by all predicted positives. Recall instead divides by all actual positives, which answers a separate missed-case question."
+    },
+    {
+      "stage": "check",
+      "question": "Which metric answers what proportion of actual defects were caught?",
+      "options": [
+        "Accuracy across all cases",
+        "Recall on actual defects",
+        "Latency of the batch job",
+        "Precision on flagged examples"
+      ],
+      "correct": 1,
+      "explanation": "Recall measures the fraction of actual positives identified. Report counts as well so readers can see when a slice has too few examples."
+    },
+    {
+      "stage": "check",
+      "question": "What should a registry approval link to?",
+      "options": [
+        "Only the notebook file names",
+        "Only the latest endpoint address",
+        "Versioned train/eval evidence",
+        "A manually edited package label"
+      ],
+      "correct": 2,
+      "explanation": "Reproducible data, code, settings, and metrics let reviewers understand exactly what they approved and which artifact they may need to roll back."
+    },
+    {
+      "stage": "check",
+      "question": "What is the right comparison when a new threshold and model arrive together?",
+      "options": [
+        "Compare training metrics across different datasets",
+        "Compare only the total number of alerts",
+        "Approve the model with the newer timestamp",
+        "Use matched data and separate their effects"
+      ],
+      "correct": 3,
+      "explanation": "Evaluate the candidate and incumbent on shared data and isolate the threshold change. Otherwise an apparent improvement may come from a changed action rule."
+    },
+    {
+      "stage": "post",
+      "question": "What is the largest missed-defect count within the fixture limit of 38?",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "8"
+      ],
+      "correct": 0,
+      "explanation": "After eight fixed units, thirty units remain. At five units per missed defect, six reaches the exercise limit and seven exceeds it."
+    },
+    {
+      "stage": "post",
+      "question": "Which property is tested by comparing 70% reported confidence to observed frequency?",
+      "options": [
+        "Model package lineage",
+        "Probability calibration",
+        "Total storage efficiency",
+        "Feature-store availability"
+      ],
+      "correct": 1,
+      "explanation": "Calibration compares reported probabilities to realized frequencies on an appropriate population. It is not guaranteed by good ranking or a strong aggregate accuracy."
+    }
+  ]
+}

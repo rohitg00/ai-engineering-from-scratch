@@ -1,0 +1,78 @@
+{
+  "lesson": "73-drift-alerts-and-response",
+  "title": "Detect Data and Model Drift and Respond with Evidence",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Inputs shift but verified labels have not arrived. What can the engineer conclude?",
+      "options": [
+        "Inputs shifted; performance impact is unknown",
+        "A new model should be directly deployed",
+        "Accuracy definitely decreased in production",
+        "Ground-truth accuracy already proves improvement"
+      ],
+      "correct": 0,
+      "explanation": "Input drift is directly observed, but performance degradation requires evidence about outcomes. Investigate upstream contracts and wait for suitable label data."
+    },
+    {
+      "stage": "check",
+      "question": "How should delayed ground truth be linked to predictions?",
+      "options": [
+        "Match labels by current worker count",
+        "Join labels to stable prediction IDs",
+        "Join on the newest file name only",
+        "Discard the prediction source timestamp"
+      ],
+      "correct": 1,
+      "explanation": "Stable identifiers connect the observed outcome to the specific prediction. Timing and completeness checks prevent misleading measurements on an accidental subset."
+    },
+    {
+      "stage": "check",
+      "question": "An endpoint returns 200 but predictions become useless. What was missing?",
+      "options": [
+        "A second endpoint address with the same data",
+        "A longer HTTP success log retention alone",
+        "A decision-quality signal separate from uptime",
+        "An alarm on deployment object names"
+      ],
+      "correct": 2,
+      "explanation": "Availability measures service responses, not whether the predictions meet the business objective. Evaluate prediction quality on suitable labels and representative slices."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen after a seasonal input-shift alert?",
+      "options": [
+        "Erase the baseline and mark the alert fixed",
+        "Approve every automatically retrained artifact",
+        "Assume the model was never trained correctly",
+        "Review slices, source health, and seasonality"
+      ],
+      "correct": 3,
+      "explanation": "A distribution change needs triage. Seasonality can explain some shifts, whereas broken source contracts or real performance decline require different action."
+    },
+    {
+      "stage": "post",
+      "question": "The reference is 8% and the current window is 14%. What is measured?",
+      "options": [
+        "6 percentage points",
+        "14 percentage points",
+        "8 percentage points",
+        "5 percentage points"
+      ],
+      "correct": 0,
+      "explanation": "The difference is six points, which exceeds the five-point example gate. Sample uncertainty and the affected population still need investigation."
+    },
+    {
+      "stage": "post",
+      "question": "Which evidence supports monitoring important small groups?",
+      "options": [
+        "Only the number of running instances",
+        "Per-slice counts and quality measures",
+        "Only the whole-fleet weighted average",
+        "An unversioned baseline snapshot"
+      ],
+      "correct": 1,
+      "explanation": "Slice counts give context for the metric and reveal localized failures hidden by an overall average. A global average can look healthy even with concentrated degradation."
+    }
+  ]
+}
