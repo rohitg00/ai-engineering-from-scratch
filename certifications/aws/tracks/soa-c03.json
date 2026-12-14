@@ -1,0 +1,228 @@
+{
+  "id": "aws-soa-c03",
+  "slug": "soa-c03",
+  "examCode": "SOA-C03",
+  "credential": "AWS Certified CloudOps Engineer - Associate",
+  "shortName": "CloudOps Engineer",
+  "level": "Associate",
+  "accent": "orange",
+  "summary": "Practice SOA-C03 operations with offline GPU inference, RAG recovery, and training-data security labs, then work a model-serving incident capstone.",
+  "audience": "Cloud operators, systems administrators, and platform engineers who deploy and maintain AWS workloads.",
+  "recommendedExperience": [
+    "The AWS guide targets candidates with one year of experience in deploying, managing, networking, and securing AWS workloads, and one year of related operations experience."
+  ],
+  "exam": {
+    "items": 65,
+    "scoredItems": 50,
+    "unscoredItems": 15,
+    "timeLimitMinutes": 130,
+    "passingScaledScore": 720,
+    "feeUsd": 150,
+    "validityMonths": 36,
+    "format": "Multiple choice and multiple response",
+    "delivery": "Pearson VUE testing center or online proctored exam",
+    "guideVersion": "SOA-C03",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html",
+    "officialExamUrl": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+    "officialServiceScopeUrl": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-in-scope-services.html"
+  },
+  "domains": [
+    {
+      "id": "monitoring-and-performance",
+      "name": "Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+      "weight": 22,
+      "objectives": [
+        "Implement metrics, alarms, and filters by using AWS monitoring and logging services",
+        "Identify and remediate issues by using monitoring and availability metrics",
+        "Implement performance optimization strategies for compute, storage, and database resources"
+      ]
+    },
+    {
+      "id": "reliability-and-continuity",
+      "name": "Reliability and Business Continuity",
+      "weight": 22,
+      "objectives": [
+        "Implement scalability and elasticity",
+        "Implement highly available and resilient environments",
+        "Implement backup and restore strategies"
+      ]
+    },
+    {
+      "id": "deployment-and-automation",
+      "name": "Deployment, Provisioning, and Automation",
+      "weight": 22,
+      "objectives": [
+        "Provision and maintain cloud resources",
+        "Automate the management of existing resources"
+      ]
+    },
+    {
+      "id": "security-and-compliance",
+      "name": "Security and Compliance",
+      "weight": 16,
+      "objectives": [
+        "Implement and manage security and compliance tools and policies",
+        "Implement strategies to protect data and infrastructure"
+      ]
+    },
+    {
+      "id": "networking-and-delivery",
+      "name": "Networking and Content Delivery",
+      "weight": 18,
+      "objectives": [
+        "Implement and optimize networking features and connectivity",
+        "Configure domains, DNS services, and content delivery",
+        "Troubleshoot network connectivity issues"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/200-cloudops-operator-workflow",
+      "domains": [
+        "monitoring-and-performance",
+        "reliability-and-continuity",
+        "deployment-and-automation",
+        "security-and-compliance",
+        "networking-and-delivery"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms",
+      "domains": [
+        "monitoring-and-performance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/202-incident-remediation-and-performance",
+      "domains": [
+        "monitoring-and-performance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/203-elasticity-and-high-availability",
+      "domains": [
+        "reliability-and-continuity"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/204-backup-restore-and-disaster-recovery",
+      "domains": [
+        "reliability-and-continuity"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/205-cloudformation-and-safe-provisioning",
+      "domains": [
+        "deployment-and-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/206-systems-manager-and-staged-rollouts",
+      "domains": [
+        "deployment-and-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/207-identity-and-compliance-evidence",
+      "domains": [
+        "security-and-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/208-data-protection-and-key-operations",
+      "domains": [
+        "security-and-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting",
+      "domains": [
+        "networking-and-delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/210-dns-and-content-delivery",
+      "domains": [
+        "networking-and-delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/219-cloudops-incident-capstone",
+      "domains": [
+        "monitoring-and-performance",
+        "reliability-and-continuity",
+        "deployment-and-automation",
+        "security-and-compliance",
+        "networking-and-delivery"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-soa-c03-diagnostic",
+      "path": "certifications/aws/assessments/soa-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "CloudOps Engineer Diagnostic",
+      "timeLimitMinutes": 30
+    },
+    {
+      "id": "aws-soa-c03-mock-01",
+      "path": "certifications/aws/assessments/soa-c03/mock-01.json",
+      "kind": "mock",
+      "title": "CloudOps Engineer Full Mock",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "soa-c03-14-day",
+      "label": "14-day focused plan",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "Days 1-3: diagnostic, exam guide, telemetry and remediation (200-202)",
+        "Days 4-6: scale, restore, provision, and stage deployments (203-206)",
+        "Days 7-10: investigate identity and network failures (207-210)",
+        "Days 11-14: complete the incident capstone (219), take the timed mock, and review gaps"
+      ]
+    },
+    {
+      "id": "soa-c03-28-day",
+      "label": "28-day steady plan",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "Week 1: take the diagnostic and practice monitoring, remediation, and resilience (200-203)",
+        "Week 2: practice restore, provisioning, and rollout (204-206)",
+        "Week 3: practice security and network troubleshooting (207-210)",
+        "Week 4: produce the incident handoff (219) and complete and review the timed mock"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "66-cloud-architecture-packet-capstone",
+  "title": "Defend a Cloud Architecture Packet",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What makes a decision record for the excursion model's serving design reviewable?",
+      "options": [
+        "Only the monthly forecast total",
+        "Alternatives and decision rationale",
+        "Only the selected region code",
+        "Only the name of the service"
+      ],
+      "correct": 1,
+      "explanation": "A reviewer needs the constraints and reason for rejecting plausible alternatives."
+    },
+    {
+      "stage": "check",
+      "question": "A restored telemetry database is eight minutes behind and its RPO is fifteen minutes. What passes?",
+      "options": [
+        "The end-to-end SLO for a month",
+        "The automated failover time target",
+        "The observed recovery point",
+        "The explicit deployment rollback"
+      ],
+      "correct": 2,
+      "explanation": "Data age validates this measured RPO only; recovery time and SLO require other observations."
+    },
+    {
+      "stage": "check",
+      "question": "What evidence should accompany a claim that a training job can read approved telemetry but not restricted sources?",
+      "options": [
+        "A project naming convention",
+        "A permission test and owner",
+        "A service color key and icon",
+        "A venue for the review meeting"
+      ],
+      "correct": 1,
+      "explanation": "Record successful access to approved telemetry and denied access to restricted sources, along with the owner responsible for rerunning both tests."
+    },
+    {
+      "stage": "check",
+      "question": "Which figure is needed alongside the baseline estimate for model training and serving?",
+      "options": [
+        "Length of the fallback memo",
+        "Developers in the meeting",
+        "Cost under surge demand",
+        "Count of diagram arrows"
+      ],
+      "correct": 2,
+      "explanation": "A surge estimate tests whether a design remains affordable when baseline assumptions no longer hold."
+    },
+    {
+      "stage": "post",
+      "question": "When should a grounded draft route to manual handling?",
+      "options": [
+        "When approved source evidence is absent",
+        "When latency remains within target",
+        "When source citations are current",
+        "When a reviewer approves a draft"
+      ],
+      "correct": 0,
+      "explanation": "The source and citation evidence must support the answer; manual handling avoids ungrounded guesses."
+    },
+    {
+      "stage": "post",
+      "question": "Who can decide a recovery rehearsal missed its gate?",
+      "options": [
+        "Anyone reading the status page",
+        "The vendor of the log storage",
+        "The creator of the diagram template",
+        "The named migration cutover lead"
+      ],
+      "correct": 3,
+      "explanation": "A named authority can stop the rollout against objective RTO, RPO, and integrity criteria."
+    }
+  ]
+}

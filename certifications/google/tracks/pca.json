@@ -1,0 +1,199 @@
+{
+  "id": "google-pca",
+  "slug": "pca",
+  "examCode": "PCA",
+  "credential": "Google Cloud Professional Cloud Architect",
+  "shortName": "Professional Cloud Architect",
+  "level": "Professional",
+  "accent": "blue",
+  "summary": "Design and operate Google Cloud systems through two original cases: a cold-chain monitoring model and a retrieval-grounded drafting assistant. Defend a decision packet with costs, SLOs, trust boundaries, and tested recovery.",
+  "audience": "Cloud engineers, senior developers, and technical leads who design Google Cloud and hybrid systems.",
+  "recommendedExperience": [
+    "Google recommends 3+ years of industry experience, including 1+ years designing and managing Google Cloud solutions",
+    "No formal exam prerequisite"
+  ],
+  "exam": {
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 24,
+    "format": "50–60 multiple-choice and multiple-select questions, including two case studies (20–30% of questions)",
+    "delivery": "Online-proctored or onsite-proctored at a testing center",
+    "guideVersion": "English Standard Exam Guide PDF linked by Google (no published version number)",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "architecture-design",
+      "name": "Designing and planning a cloud solution architecture",
+      "weight": 25,
+      "objectives": [
+        "Design for business requirements",
+        "Design for technical requirements",
+        "Design network, storage, and compute resources",
+        "Create a migration plan",
+        "Envision future solution improvements"
+      ]
+    },
+    {
+      "id": "infrastructure-provisioning",
+      "name": "Managing and provisioning a cloud solution infrastructure",
+      "weight": 17.5,
+      "objectives": [
+        "Configure network topologies",
+        "Configure storage systems",
+        "Configure compute systems",
+        "Orchestrate end-to-end ML workflows",
+        "Configure prebuilt AI solutions or APIs"
+      ]
+    },
+    {
+      "id": "security-compliance",
+      "name": "Designing for security and compliance",
+      "weight": 17.5,
+      "objectives": [
+        "Design for security",
+        "Design for compliance"
+      ]
+    },
+    {
+      "id": "process-optimization",
+      "name": "Analyzing and optimizing technical and business processes",
+      "weight": 15,
+      "objectives": [
+        "Analyze and define technical processes",
+        "Analyze and define business processes"
+      ]
+    },
+    {
+      "id": "implementation",
+      "name": "Managing implementation",
+      "weight": 12.5,
+      "objectives": [
+        "Advise teams on successful deployment",
+        "Interact with Google Cloud programmatically"
+      ]
+    },
+    {
+      "id": "operations-excellence",
+      "name": "Ensuring solution and operations excellence",
+      "weight": 12.5,
+      "objectives": [
+        "Apply operational excellence principles",
+        "Use observability solutions",
+        "Manage deployments and releases",
+        "Support deployed solutions",
+        "Evaluate quality controls",
+        "Ensure reliability in production"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+      "domains": [
+        "architecture-design"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads",
+      "domains": [
+        "infrastructure-provisioning"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+      "domains": [
+        "security-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/63-process-optimization-and-cost",
+      "domains": [
+        "process-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/64-migration-and-implementation-gates",
+      "domains": [
+        "implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/65-reliability-and-operations",
+      "domains": [
+        "operations-excellence"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/66-cloud-architecture-packet-capstone",
+      "domains": [
+        "architecture-design",
+        "infrastructure-provisioning",
+        "security-compliance",
+        "process-optimization",
+        "implementation",
+        "operations-excellence"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-pca-diagnostic",
+      "path": "certifications/google/assessments/pca/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Cloud Architect Diagnostic",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-pca-mock-01",
+      "path": "certifications/google/assessments/pca/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Cloud Architect Full Mock",
+      "questionCount": 56,
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "pca-14-day",
+      "label": "14-day focused plan",
+      "durationDays": 14,
+      "hoursPerWeek": 7,
+      "milestones": [
+        "Days 1–2: diagnostic and guide, then design lesson 60",
+        "Days 3–6: provision and secure designs (61–62)",
+        "Days 7–10: optimize, migrate, and operate (63–65)",
+        "Days 11–12: practice cases and architecture packet (66)",
+        "Days 13–14: full timed mock and targeted review"
+      ]
+    },
+    {
+      "id": "pca-28-day",
+      "label": "4-week build-first plan",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "Week 1: diagnostic, requirements, and infrastructure (60–61)",
+        "Week 2: security and process trade-offs (62–63)",
+        "Week 3: implementation and reliability rehearsals (64–65)",
+        "Week 4: cases, capstone, timed mock, and remediation (66)"
+      ]
+    }
+  ]
+}

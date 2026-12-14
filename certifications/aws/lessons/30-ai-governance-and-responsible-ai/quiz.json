@@ -1,0 +1,78 @@
+{
+  "lesson": "30-ai-governance-and-responsible-ai",
+  "title": "Govern GenAI Systems and Apply Responsible AI",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Where does AWS describe intended uses and limitations of its own AI services?",
+      "options": [
+        "AWS Pricing Calculator",
+        "Trusted Advisor",
+        "Service Quotas",
+        "AI Service Cards"
+      ],
+      "correct": 3,
+      "explanation": "AI Service Cards document intended use, limitations, and responsible AI design choices."
+    },
+    {
+      "stage": "check",
+      "question": "Which service records resource configuration over time and evaluates compliance rules?",
+      "options": [
+        "AWS Config",
+        "Amazon Bedrock Flows",
+        "AWS Amplify",
+        "Amazon SQS"
+      ],
+      "correct": 0,
+      "explanation": "AWS Config tracks configuration history and evaluates rules against it."
+    },
+    {
+      "stage": "check",
+      "question": "An aggregate score passes but one customer group scores far lower. What does this reveal?",
+      "options": [
+        "A KMS key error",
+        "A fairness gap",
+        "A caching bug",
+        "A throttling issue"
+      ],
+      "correct": 1,
+      "explanation": "Slice-level evaluation reveals fairness gaps that aggregate scores hide."
+    },
+    {
+      "stage": "check",
+      "question": "Which SageMaker feature records intended use, risk rating, and evaluation results for a model?",
+      "options": [
+        "Data Wrangler",
+        "Ground Truth",
+        "Model Cards",
+        "Feature Store"
+      ],
+      "correct": 2,
+      "explanation": "SageMaker Model Cards document a model's purpose, risk, and evaluation."
+    },
+    {
+      "stage": "post",
+      "question": "Which practice supports transparency for a grounded assistant?",
+      "options": [
+        "Disabling logs",
+        "Hiding the model name",
+        "Removing citations to save tokens",
+        "Showing sources and disclosing AI use"
+      ],
+      "correct": 3,
+      "explanation": "Citations and disclosure let users judge and trust answers."
+    },
+    {
+      "stage": "post",
+      "question": "Which record answers 'what produced this answer' for a past request?",
+      "options": [
+        "Versioned lineage record",
+        "A monthly cost report",
+        "A VPC flow log export",
+        "An S3 inventory report"
+      ],
+      "correct": 0,
+      "explanation": "Lineage ties each answer to the versions and data that produced it."
+    }
+  ]
+}

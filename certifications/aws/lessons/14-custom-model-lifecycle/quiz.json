@@ -1,0 +1,78 @@
+{
+  "lesson": "14-custom-model-lifecycle",
+  "title": "Manage the Lifecycle of a Customized Model",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which need is retrieval better at than fine-tuning?",
+      "options": [
+        "A fixed report format",
+        "Facts that change every week",
+        "Domain-specific vocabulary and terms",
+        "A consistent output style"
+      ],
+      "correct": 1,
+      "explanation": "Retrieval supplies current facts at request time; fine-tuning bakes knowledge in at training time."
+    },
+    {
+      "stage": "check",
+      "question": "Why does LoRA reduce the cost of serving many domain variants?",
+      "options": [
+        "It removes the need for a base model",
+        "It shrinks the tokenizer",
+        "Small adapters share one base model",
+        "It disables the GPU"
+      ],
+      "correct": 2,
+      "explanation": "LoRA trains small low-rank adapters, so one base model can serve many adapters."
+    },
+    {
+      "stage": "check",
+      "question": "Where should a candidate adapter's lineage and approval status be tracked?",
+      "options": [
+        "In Route 53 records",
+        "In a CloudFront edge cache policy",
+        "In an IAM user tag",
+        "In SageMaker Model Registry"
+      ],
+      "correct": 3,
+      "explanation": "Model Registry stores model package versions, metadata, and approval status."
+    },
+    {
+      "stage": "check",
+      "question": "What must a deployment pipeline do before promoting a new adapter version?",
+      "options": [
+        "Compare it with the production baseline",
+        "Raise the endpoint instance count to double",
+        "Delete the previous version",
+        "Disable alarms during rollout"
+      ],
+      "correct": 0,
+      "explanation": "An evaluation gate compares the candidate against the current version on a fixed regression set."
+    },
+    {
+      "stage": "post",
+      "question": "A canary alarm fires on online quality. What should happen?",
+      "options": [
+        "Logging stops",
+        "Traffic shifts back to the previous version",
+        "The canary moves to 100% of production traffic",
+        "The dataset is deleted"
+      ],
+      "correct": 1,
+      "explanation": "Gradual rollout with alarms returns traffic to the previous version automatically."
+    },
+    {
+      "stage": "post",
+      "question": "The base model under your adapter is marked legacy. What do you plan?",
+      "options": [
+        "Delete the registry entries",
+        "Move the adapter artifacts to S3 Glacier storage",
+        "Retrain and evaluate on the successor",
+        "Ignore it until it fails"
+      ],
+      "correct": 2,
+      "explanation": "Adapters depend on their base model, so retrain on the successor and migrate before end of life."
+    }
+  ]
+}

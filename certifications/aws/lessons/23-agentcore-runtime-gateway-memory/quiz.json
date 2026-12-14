@@ -1,0 +1,78 @@
+{
+  "lesson": "23-agentcore-runtime-gateway-memory",
+  "title": "Run Agents on AgentCore Runtime, Gateway, and Memory",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What isolation does AgentCore Runtime give each session?",
+      "options": [
+        "A separate Region",
+        "A shared container per account",
+        "A dedicated microVM",
+        "A separate AWS account"
+      ],
+      "correct": 2,
+      "explanation": "Each Runtime session gets its own microVM with isolated compute, memory, and filesystem."
+    },
+    {
+      "stage": "check",
+      "question": "What is the default idle timeout for an AgentCore Runtime session?",
+      "options": [
+        "14 days",
+        "8 hours",
+        "30 minutes",
+        "15 minutes"
+      ],
+      "correct": 3,
+      "explanation": "Sessions stop after 15 minutes of inactivity by default; the setting is adjustable."
+    },
+    {
+      "stage": "check",
+      "question": "Which AgentCore service turns Lambda functions and APIs into MCP tools?",
+      "options": [
+        "Gateway",
+        "Code Interpreter",
+        "Memory",
+        "Browser"
+      ],
+      "correct": 0,
+      "explanation": "Gateway converts APIs, Lambda functions, and services into MCP-compatible tools."
+    },
+    {
+      "stage": "check",
+      "question": "How does Gateway authenticate to a Lambda target?",
+      "options": [
+        "With no authorization",
+        "With the gateway service role",
+        "With the end user's login password",
+        "With a static API key"
+      ],
+      "correct": 1,
+      "explanation": "Lambda targets are invoked with the gateway's IAM service role."
+    },
+    {
+      "stage": "post",
+      "question": "Why include {actorId} in a long-term memory namespace?",
+      "options": [
+        "To enable streaming",
+        "To shorten event expiry for every actor",
+        "To keep each user's records separate",
+        "To speed up extraction"
+      ],
+      "correct": 2,
+      "explanation": "Actor-scoped namespaces prevent one user's memories from surfacing for another."
+    },
+    {
+      "stage": "post",
+      "question": "Which long-term memory strategy captures settings a user states during conversations?",
+      "options": [
+        "SEMANTIC",
+        "SUMMARIZATION",
+        "EPISODIC",
+        "USER_PREFERENCE"
+      ],
+      "correct": 3,
+      "explanation": "The user preference strategy extracts preferences and settings from conversations."
+    }
+  ]
+}

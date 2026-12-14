@@ -1,0 +1,78 @@
+{
+  "lesson": "188-audit-and-privacy",
+  "title": "Audit Evidence, Privacy, and Retention",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which resource evidence can record selected S3 object reads?",
+      "options": [
+        "The account's budget and cost forecast",
+        "A CloudWatch memory utilization average",
+        "The Glue table's partition count",
+        "S3 data events in CloudTrail"
+      ],
+      "correct": 3,
+      "explanation": "Some object-level data operations require data event selection."
+    },
+    {
+      "stage": "check",
+      "question": "What usually distinguishes masking from anonymization?",
+      "options": [
+        "Masked records can remain linked across releases",
+        "Anonymization preserves every source value",
+        "Both always imply identical disclosure risk",
+        "Masking always destroys every identifier"
+      ],
+      "correct": 0,
+      "explanation": "Removing display values alone need not remove reidentification risk."
+    },
+    {
+      "stage": "check",
+      "question": "Which service helps discover sensitive values in supported S3 training inputs?",
+      "options": [
+        "Amazon Redshift Spectrum",
+        "Amazon Macie discovery jobs",
+        "AWS Transfer Family",
+        "Amazon EventBridge event bus rules"
+      ],
+      "correct": 1,
+      "explanation": "Macie supports sensitive data discovery but does not itself remediate every finding."
+    },
+    {
+      "stage": "check",
+      "question": "Which should not be written to routine audit logs?",
+      "options": [
+        "A decision timestamp field",
+        "A scoped role identifier",
+        "A raw access token value",
+        "An approved policy revision"
+      ],
+      "correct": 2,
+      "explanation": "Audit should preserve evidence without leaking credentials."
+    },
+    {
+      "stage": "post",
+      "question": "What follows a valid data deletion request?",
+      "options": [
+        "Change the dataset's visible display name",
+        "Rebuild using the oldest restored backup",
+        "Report only the source table row count",
+        "Inventory all derived and retained copies"
+      ],
+      "correct": 3,
+      "explanation": "Indexes and copies can keep data available after removal at the source."
+    },
+    {
+      "stage": "post",
+      "question": "What can help review resource configuration changes?",
+      "options": [
+        "AWS Config resource history",
+        "Kinesis consumer checkpoint data",
+        "A table partition in the Glue Data Catalog",
+        "The load manifest's row-count total"
+      ],
+      "correct": 0,
+      "explanation": "AWS Config records supported resource configurations over time."
+    }
+  ]
+}

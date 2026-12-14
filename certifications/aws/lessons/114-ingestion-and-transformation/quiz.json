@@ -1,0 +1,79 @@
+{
+  "lesson": "114-ingestion-and-transformation",
+  "answerOrder": "balanced-shuffle",
+  "title": "Ingestion and Transformation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which service supports recent inference-event replay for stream consumers?",
+      "options": [
+        "Kinesis Data Streams",
+        "Amazon S3 Glacier Deep Archive",
+        "CloudWatch alarm history",
+        "Amazon Route 53 Resolver"
+      ],
+      "correct": 0,
+      "explanation": "Consumers can read retained stream records again, subject to the stream's configured retention."
+    },
+    {
+      "stage": "check",
+      "question": "Which format helps Athena read relevant columns rather than whole rows?",
+      "options": [
+        "Uncompressed JSON lines",
+        "Uncompressed text logs",
+        "Apache Parquet",
+        "Single-column CSV strings"
+      ],
+      "correct": 2,
+      "explanation": "Parquet stores columns independently so supported engines can avoid scanning unneeded column data."
+    },
+    {
+      "stage": "check",
+      "question": "What controls an individual record's placement in Kinesis Data Streams?",
+      "options": [
+        "The consumer group name",
+        "The S3 destination suffix",
+        "The producer account age",
+        "The partition key value"
+      ],
+      "correct": 3,
+      "explanation": "The key influences shard placement; uneven keys can concentrate traffic."
+    },
+    {
+      "stage": "check",
+      "question": "Which service can buffer records for delivery into S3?",
+      "options": [
+        "Amazon Route 53",
+        "AWS Direct Connect",
+        "AWS Network Firewall",
+        "Amazon Data Firehose"
+      ],
+      "correct": 3,
+      "explanation": "Firehose is a managed delivery service with configurable buffering and supported destinations such as S3."
+    },
+    {
+      "stage": "post",
+      "question": "How do meaningful partitions reduce Athena work?",
+      "options": [
+        "Avoid scanning irrelevant partitions",
+        "Extend retention for every query",
+        "Read every unneeded field in parallel",
+        "Remove authorization for storage"
+      ],
+      "correct": 0,
+      "explanation": "Predicate filters can prune partitions so the engine reads less data."
+    },
+    {
+      "stage": "post",
+      "question": "What protects a retryable transform from writing duplicates?",
+      "options": [
+        "A longer IAM role trust policy",
+        "A deliberate overwrite or dedupe rule",
+        "A larger DNS resolver cache",
+        "An unrelated budget threshold"
+      ],
+      "correct": 1,
+      "explanation": "Reprocessing must preserve the intended output semantics on repeated inputs."
+    }
+  ]
+}

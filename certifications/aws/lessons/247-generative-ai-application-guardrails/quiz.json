@@ -1,0 +1,79 @@
+{
+  "lesson": "247-generative-ai-application-guardrails",
+  "title": "Generative AI Application Guardrails",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which public list does the SCS-C03 guide name for generative AI protections?",
+      "options": [
+        "OWASP Top 10 for LLM Applications",
+        "NIST Cybersecurity Framework tiers",
+        "CIS Controls for container hosts",
+        "MITRE ATT&CK for cloud matrix"
+      ],
+      "correct": 0,
+      "explanation": "Skill 3.2.7 cites the GenAI OWASP Top 10 for LLM Applications."
+    },
+    {
+      "stage": "check",
+      "question": "Malicious instructions arrive inside a retrieved ticket. What is this called?",
+      "options": [
+        "Model poisoning during training",
+        "System prompt leakage by logging",
+        "Unbounded consumption of tokens",
+        "Indirect prompt injection"
+      ],
+      "correct": 3,
+      "explanation": "Injected text from data the model reads, rather than from the user, is indirect injection."
+    },
+    {
+      "stage": "check",
+      "question": "Which Bedrock Guardrails policy can mask email addresses in a response?",
+      "options": [
+        "Sensitive information filters",
+        "Contextual grounding checks",
+        "Denied topics",
+        "Word filters"
+      ],
+      "correct": 0,
+      "explanation": "Sensitive information filters detect information such as email addresses and can block or mask it."
+    },
+    {
+      "stage": "check",
+      "question": "An injection gets past the input filter. What limits the damage?",
+      "options": [
+        "A larger model context window for the agent",
+        "A higher grounding threshold",
+        "A longer response time limit",
+        "Narrow tool permissions and approvals"
+      ],
+      "correct": 3,
+      "explanation": "The agent can only do what its tools and role allow, so narrow scope and approval gates bound the impact."
+    },
+    {
+      "stage": "post",
+      "question": "What does a contextual grounding check evaluate?",
+      "options": [
+        "Whether the model is on the newest version",
+        "Whether the user has MFA turned on",
+        "Whether the answer is supported by sources",
+        "Whether the prompt has a denied topic"
+      ],
+      "correct": 2,
+      "explanation": "Grounding checks score how well a response is supported by the provided source material."
+    },
+    {
+      "stage": "post",
+      "question": "Where should guardrails apply in a retrieval assistant?",
+      "options": [
+        "Only on the user's typed message",
+        "User input, retrieved content, and output",
+        "Only on the final model response",
+        "Only on the tool call parameters"
+      ],
+      "correct": 1,
+      "explanation": "Each point can carry risk: input and retrieved content for injection, output for disclosure."
+    }
+  ]
+}

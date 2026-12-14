@@ -1,0 +1,78 @@
+{
+  "lesson": "219-cloudops-incident-capstone",
+  "title": "CloudOps incident capstone",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A RAG rollback command succeeds. Which evidence still matters?",
+      "options": [
+        "The number of engineers in the incident",
+        "The original deployment script's checksum",
+        "Recovered workload indicators and client probes",
+        "The name of the alarm dashboard owner"
+      ],
+      "correct": 2,
+      "explanation": "Control-plane success does not establish that clients recovered or backlog returned to target."
+    },
+    {
+      "stage": "check",
+      "question": "What belongs before reverting a stateful change?",
+      "options": [
+        "A single unconditional retry per resource",
+        "Removal of every failed health check",
+        "An immediate global DNS TTL increase",
+        "Proof the required data can be restored"
+      ],
+      "correct": 3,
+      "explanation": "A restore rehearsal tests whether the fallback preserves data and fits recovery objectives."
+    },
+    {
+      "stage": "check",
+      "question": "Which evidence links a timing clue to a specific change?",
+      "options": [
+        "A scoped CloudTrail event and timeline",
+        "A general service availability promise",
+        "A list of unused Availability Zones",
+        "An aggregate quarterly billing export"
+      ],
+      "correct": 0,
+      "explanation": "The API action, actor, scope and time are useful when compared to the incident data."
+    },
+    {
+      "stage": "check",
+      "question": "A direct probe passes but external users fail. What next?",
+      "options": [
+        "Remove permissions from every service",
+        "Check representative client paths",
+        "Write only the instance's private IP",
+        "Declare recovery based on the local probe"
+      ],
+      "correct": 1,
+      "explanation": "A check inside the system may skip DNS, cache, routing or other gates seen by real clients."
+    },
+    {
+      "stage": "post",
+      "question": "What is a reasonable release stop condition?",
+      "options": [
+        "A second engineer joins the call",
+        "The operator runs out of ticket labels",
+        "Canary readiness drops below its target",
+        "Backup objects enter their retention window"
+      ],
+      "correct": 2,
+      "explanation": "A predetermined health threshold gives the responder a measurable reason to pause the rollout."
+    },
+    {
+      "stage": "post",
+      "question": "Which artifact supports a reliable handoff?",
+      "options": [
+        "Only the final issue tracker title",
+        "Only the name of the changed stack",
+        "A screenshot with all resource names hidden",
+        "Timeline, scoped actions, and recovery evidence"
+      ],
+      "correct": 3,
+      "explanation": "An actionable handoff ties decisions to observations, captures verification and records residual risk."
+    }
+  ]
+}

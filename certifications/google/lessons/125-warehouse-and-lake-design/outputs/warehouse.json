@@ -1,0 +1,30 @@
+{
+  "facts": [
+    {
+      "request_id": "01",
+      "model_version": "support-v1",
+      "tokens": 7
+    },
+    {
+      "request_id": "02",
+      "model_version": "summary-v2",
+      "tokens": 3
+    }
+  ],
+  "dimension": [
+    {
+      "model_version": "support-v1",
+      "model_family": "retrieval"
+    },
+    {
+      "model_version": "summary-v2",
+      "model_family": "summarization"
+    }
+  ],
+  "catalog": {
+    "owner": "model-evaluation",
+    "classification": "internal",
+    "lineage": "inference-logs/2026-12-12"
+  },
+  "expected_total": 10
+}

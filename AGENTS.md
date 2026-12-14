@@ -201,9 +201,12 @@ It remains English-only and is intentionally outside the machine-translation
 pipeline as well.
 
 For Google Cloud certification preparation, follow
-`skills/google-certification/SKILL.md`. The preview helps learners choose a
-credential and find the official sources; it does not offer AEFS exam routes
-or assessments yet.
+`skills/google-certification/SKILL.md`. Teach published tracks from their
+route manifests, and point learners to official sources for planned tracks.
+
+For AWS certification preparation, follow `skills/aws-certification/SKILL.md`.
+Use the offline shared core and published routes only; refer to official AWS
+guides for planned tracks.
 
 ### Interview practice learner mode
 

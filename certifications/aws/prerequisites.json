@@ -1,0 +1,693 @@
+{
+  "version": 1,
+  "lessons": {
+    "certifications/aws/lessons/00-exam-guides-and-versions": [],
+    "certifications/aws/lessons/01-aws-service-glossary": [],
+    "certifications/aws/lessons/02-accounts-and-regions": [],
+    "certifications/aws/lessons/03-iam-and-temporary-credentials": [
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/04-cost-guardrails": [
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/05-teardown-and-evidence": [
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/06-bedrock-fundamentals": [
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/07-model-selection": [
+      "certifications/aws/lessons/06-bedrock-fundamentals"
+    ],
+    "certifications/aws/lessons/08-offline-simulator-harness": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/06-bedrock-fundamentals"
+    ],
+    "certifications/aws/lessons/09-shared-responsibility": [
+      "certifications/aws/lessons/02-accounts-and-regions",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/10-aip-exam-blueprint-and-route": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/11-genai-solution-design": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/10-aip-exam-blueprint-and-route"
+    ],
+    "certifications/aws/lessons/12-dynamic-model-routing-and-switching": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/11-genai-solution-design"
+    ],
+    "certifications/aws/lessons/13-cross-region-resilience": [
+      "certifications/aws/lessons/02-accounts-and-regions",
+      "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+    ],
+    "certifications/aws/lessons/14-custom-model-lifecycle": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+    ],
+    "certifications/aws/lessons/15-data-validation-and-multimodal-inputs": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/11-genai-solution-design"
+    ],
+    "certifications/aws/lessons/16-vector-store-design": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+    ],
+    "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search": [
+      "certifications/aws/lessons/16-vector-store-design"
+    ],
+    "certifications/aws/lessons/18-query-handling-and-retrieval-access": [
+      "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+    ],
+    "certifications/aws/lessons/19-prompt-management-and-governance": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/11-genai-solution-design"
+    ],
+    "certifications/aws/lessons/20-strands-agents-and-agent-squad": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/18-query-handling-and-retrieval-access"
+    ],
+    "certifications/aws/lessons/21-safeguarded-agent-workflows": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+    ],
+    "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs": [
+      "certifications/aws/lessons/18-query-handling-and-retrieval-access",
+      "certifications/aws/lessons/21-safeguarded-agent-workflows"
+    ],
+    "certifications/aws/lessons/23-agentcore-runtime-gateway-memory": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/20-strands-agents-and-agent-squad",
+      "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+    ],
+    "certifications/aws/lessons/24-fm-api-integration-patterns": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/13-cross-region-resilience"
+    ],
+    "certifications/aws/lessons/25-model-deployment-and-capacity": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/14-custom-model-lifecycle",
+      "certifications/aws/lessons/24-fm-api-integration-patterns"
+    ],
+    "certifications/aws/lessons/26-enterprise-integration-architecture": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/24-fm-api-integration-patterns"
+    ],
+    "certifications/aws/lessons/27-bedrock-guardrails": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/19-prompt-management-and-governance"
+    ],
+    "certifications/aws/lessons/28-prompt-injection-and-output-validation": [
+      "certifications/aws/lessons/21-safeguarded-agent-workflows",
+      "certifications/aws/lessons/27-bedrock-guardrails"
+    ],
+    "certifications/aws/lessons/29-data-security-and-privacy": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/16-vector-store-design",
+      "certifications/aws/lessons/26-enterprise-integration-architecture"
+    ],
+    "certifications/aws/lessons/30-ai-governance-and-responsible-ai": [
+      "certifications/aws/lessons/14-custom-model-lifecycle",
+      "certifications/aws/lessons/19-prompt-management-and-governance",
+      "certifications/aws/lessons/27-bedrock-guardrails"
+    ],
+    "certifications/aws/lessons/31-genai-monitoring-and-observability": [
+      "certifications/aws/lessons/24-fm-api-integration-patterns",
+      "certifications/aws/lessons/29-data-security-and-privacy"
+    ],
+    "certifications/aws/lessons/32-token-and-cost-optimization": [
+      "certifications/aws/lessons/12-dynamic-model-routing-and-switching",
+      "certifications/aws/lessons/25-model-deployment-and-capacity",
+      "certifications/aws/lessons/31-genai-monitoring-and-observability"
+    ],
+    "certifications/aws/lessons/33-latency-and-throughput-optimization": [
+      "certifications/aws/lessons/24-fm-api-integration-patterns",
+      "certifications/aws/lessons/25-model-deployment-and-capacity",
+      "certifications/aws/lessons/32-token-and-cost-optimization"
+    ],
+    "certifications/aws/lessons/34-retrieval-and-pipeline-performance": [
+      "certifications/aws/lessons/16-vector-store-design",
+      "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search",
+      "certifications/aws/lessons/33-latency-and-throughput-optimization"
+    ],
+    "certifications/aws/lessons/35-genai-evaluation-systems": [
+      "certifications/aws/lessons/07-model-selection",
+      "certifications/aws/lessons/19-prompt-management-and-governance",
+      "certifications/aws/lessons/27-bedrock-guardrails"
+    ],
+    "certifications/aws/lessons/36-rag-and-agent-evaluation": [
+      "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search",
+      "certifications/aws/lessons/20-strands-agents-and-agent-squad",
+      "certifications/aws/lessons/35-genai-evaluation-systems"
+    ],
+    "certifications/aws/lessons/37-troubleshooting-genai-applications": [
+      "certifications/aws/lessons/24-fm-api-integration-patterns",
+      "certifications/aws/lessons/31-genai-monitoring-and-observability",
+      "certifications/aws/lessons/36-rag-and-agent-evaluation"
+    ],
+    "certifications/aws/lessons/38-aip-scenario-strategy-and-review": [
+      "certifications/aws/lessons/10-aip-exam-blueprint-and-route",
+      "certifications/aws/lessons/37-troubleshooting-genai-applications"
+    ],
+    "certifications/aws/lessons/39-agentcore-agent-capstone": [
+      "certifications/aws/lessons/05-teardown-and-evidence",
+      "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
+      "certifications/aws/lessons/27-bedrock-guardrails",
+      "certifications/aws/lessons/36-rag-and-agent-evaluation"
+    ],
+    "certifications/aws/lessons/40-exam-orientation": [],
+    "certifications/aws/lessons/41-ai-ml-use-cases": [
+      "certifications/aws/lessons/40-exam-orientation"
+    ],
+    "certifications/aws/lessons/42-ml-data-and-learning": [
+      "certifications/aws/lessons/41-ai-ml-use-cases"
+    ],
+    "certifications/aws/lessons/43-ml-lifecycle": [
+      "certifications/aws/lessons/42-ml-data-and-learning"
+    ],
+    "certifications/aws/lessons/44-generative-ai-fundamentals": [
+      "certifications/aws/lessons/40-exam-orientation"
+    ],
+    "certifications/aws/lessons/45-genai-value-and-limits": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
+    ],
+    "certifications/aws/lessons/46-aws-ai-service-selection": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
+    ],
+    "certifications/aws/lessons/47-foundation-model-design-and-rag": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals",
+      "certifications/aws/lessons/46-aws-ai-service-selection"
+    ],
+    "certifications/aws/lessons/48-prompt-engineering": [
+      "certifications/aws/lessons/44-generative-ai-fundamentals"
+    ],
+    "certifications/aws/lessons/49-foundation-model-adaptation": [
+      "certifications/aws/lessons/47-foundation-model-design-and-rag",
+      "certifications/aws/lessons/48-prompt-engineering"
+    ],
+    "certifications/aws/lessons/50-foundation-model-evaluation": [
+      "certifications/aws/lessons/45-genai-value-and-limits",
+      "certifications/aws/lessons/48-prompt-engineering"
+    ],
+    "certifications/aws/lessons/51-responsible-ai-and-explainability": [
+      "certifications/aws/lessons/50-foundation-model-evaluation"
+    ],
+    "certifications/aws/lessons/52-ai-security-and-data-protection": [
+      "certifications/aws/lessons/47-foundation-model-design-and-rag"
+    ],
+    "certifications/aws/lessons/53-ai-governance-and-compliance": [
+      "certifications/aws/lessons/52-ai-security-and-data-protection"
+    ],
+    "certifications/aws/lessons/54-ai-practitioner-capstone": [
+      "certifications/aws/lessons/43-ml-lifecycle",
+      "certifications/aws/lessons/49-foundation-model-adaptation",
+      "certifications/aws/lessons/50-foundation-model-evaluation",
+      "certifications/aws/lessons/51-responsible-ai-and-explainability",
+      "certifications/aws/lessons/53-ai-governance-and-compliance"
+    ],
+    "certifications/aws/lessons/100-architecture-decisions": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/09-shared-responsibility"
+    ],
+    "certifications/aws/lessons/101-federation-and-roles": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/100-architecture-decisions"
+    ],
+    "certifications/aws/lessons/102-private-network-paths": [
+      "certifications/aws/lessons/100-architecture-decisions",
+      "certifications/aws/lessons/101-federation-and-roles"
+    ],
+    "certifications/aws/lessons/103-data-and-key-controls": [
+      "certifications/aws/lessons/101-federation-and-roles",
+      "certifications/aws/lessons/102-private-network-paths"
+    ],
+    "certifications/aws/lessons/104-ingress-and-edge-protection": [
+      "certifications/aws/lessons/102-private-network-paths",
+      "certifications/aws/lessons/103-data-and-key-controls"
+    ],
+    "certifications/aws/lessons/105-queues-events-and-workflows": [
+      "certifications/aws/lessons/100-architecture-decisions"
+    ],
+    "certifications/aws/lessons/106-multi-az-availability": [
+      "certifications/aws/lessons/102-private-network-paths",
+      "certifications/aws/lessons/105-queues-events-and-workflows"
+    ],
+    "certifications/aws/lessons/107-backup-and-disaster-recovery": [
+      "certifications/aws/lessons/106-multi-az-availability"
+    ],
+    "certifications/aws/lessons/108-scaling-and-load-distribution": [
+      "certifications/aws/lessons/105-queues-events-and-workflows",
+      "certifications/aws/lessons/106-multi-az-availability"
+    ],
+    "certifications/aws/lessons/109-storage-access-patterns": [
+      "certifications/aws/lessons/100-architecture-decisions"
+    ],
+    "certifications/aws/lessons/110-elastic-compute": [
+      "certifications/aws/lessons/108-scaling-and-load-distribution"
+    ],
+    "certifications/aws/lessons/111-relational-data-performance": [
+      "certifications/aws/lessons/106-multi-az-availability",
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/112-key-value-and-cache": [
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/113-regional-and-global-networking": [
+      "certifications/aws/lessons/102-private-network-paths",
+      "certifications/aws/lessons/104-ingress-and-edge-protection"
+    ],
+    "certifications/aws/lessons/114-ingestion-and-transformation": [
+      "certifications/aws/lessons/105-queues-events-and-workflows",
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/115-storage-lifecycle-economics": [
+      "certifications/aws/lessons/04-cost-guardrails",
+      "certifications/aws/lessons/109-storage-access-patterns"
+    ],
+    "certifications/aws/lessons/116-compute-purchasing": [
+      "certifications/aws/lessons/04-cost-guardrails",
+      "certifications/aws/lessons/110-elastic-compute"
+    ],
+    "certifications/aws/lessons/117-database-cost-models": [
+      "certifications/aws/lessons/111-relational-data-performance",
+      "certifications/aws/lessons/112-key-value-and-cache",
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/118-network-cost-models": [
+      "certifications/aws/lessons/113-regional-and-global-networking",
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/119-observability-and-budget-guardrails": [
+      "certifications/aws/lessons/04-cost-guardrails",
+      "certifications/aws/lessons/05-teardown-and-evidence",
+      "certifications/aws/lessons/110-elastic-compute"
+    ],
+    "certifications/aws/lessons/120-architecture-tradeoff-review": [
+      "certifications/aws/lessons/107-backup-and-disaster-recovery",
+      "certifications/aws/lessons/114-ingestion-and-transformation",
+      "certifications/aws/lessons/115-storage-lifecycle-economics",
+      "certifications/aws/lessons/116-compute-purchasing",
+      "certifications/aws/lessons/117-database-cost-models",
+      "certifications/aws/lessons/118-network-cost-models",
+      "certifications/aws/lessons/119-observability-and-budget-guardrails"
+    ],
+    "certifications/aws/lessons/121-mcp-service-capstone": [
+      "certifications/aws/lessons/101-federation-and-roles",
+      "certifications/aws/lessons/104-ingress-and-edge-protection",
+      "certifications/aws/lessons/119-observability-and-budget-guardrails",
+      "certifications/aws/lessons/120-architecture-tradeoff-review"
+    ],
+    "certifications/aws/lessons/200-cloudops-operator-workflow": [],
+    "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms": [
+      "certifications/aws/lessons/200-cloudops-operator-workflow"
+    ],
+    "certifications/aws/lessons/202-incident-remediation-and-performance": [
+      "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+    ],
+    "certifications/aws/lessons/203-elasticity-and-high-availability": [
+      "certifications/aws/lessons/202-incident-remediation-and-performance"
+    ],
+    "certifications/aws/lessons/204-backup-restore-and-disaster-recovery": [
+      "certifications/aws/lessons/203-elasticity-and-high-availability"
+    ],
+    "certifications/aws/lessons/205-cloudformation-and-safe-provisioning": [
+      "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+    ],
+    "certifications/aws/lessons/206-systems-manager-and-staged-rollouts": [
+      "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+    ],
+    "certifications/aws/lessons/207-identity-and-compliance-evidence": [
+      "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+    ],
+    "certifications/aws/lessons/208-data-protection-and-key-operations": [
+      "certifications/aws/lessons/207-identity-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting": [
+      "certifications/aws/lessons/208-data-protection-and-key-operations"
+    ],
+    "certifications/aws/lessons/210-dns-and-content-delivery": [
+      "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+    ],
+    "certifications/aws/lessons/219-cloudops-incident-capstone": [
+      "certifications/aws/lessons/210-dns-and-content-delivery"
+    ],
+    "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan": [],
+    "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting": [
+      "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/242-threat-detection-and-findings": [
+      "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+    ],
+    "certifications/aws/lessons/243-incident-response-readiness": [
+      "certifications/aws/lessons/242-threat-detection-and-findings",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/244-forensics-containment-and-recovery": [
+      "certifications/aws/lessons/243-incident-response-readiness"
+    ],
+    "certifications/aws/lessons/245-edge-protection-and-waf": [
+      "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan"
+    ],
+    "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management": [
+      "certifications/aws/lessons/244-forensics-containment-and-recovery",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/247-generative-ai-application-guardrails": [
+      "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management",
+      "certifications/aws/lessons/06-bedrock-fundamentals"
+    ],
+    "certifications/aws/lessons/248-network-security-controls": [
+      "certifications/aws/lessons/245-edge-protection-and-waf"
+    ],
+    "certifications/aws/lessons/249-authentication-and-temporary-credentials": [
+      "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/250-authorization-and-policy-evaluation": [
+      "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/251-data-in-transit-and-private-access": [
+      "certifications/aws/lessons/248-network-security-controls",
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+    ],
+    "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest": [
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+    ],
+    "certifications/aws/lessons/253-secrets-integrity-and-retention": [
+      "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+    ],
+    "certifications/aws/lessons/254-multi-account-governance": [
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence": [
+      "certifications/aws/lessons/254-multi-account-governance"
+    ],
+    "certifications/aws/lessons/256-security-specialty-capstone": [
+      "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting",
+      "certifications/aws/lessons/242-threat-detection-and-findings",
+      "certifications/aws/lessons/243-incident-response-readiness",
+      "certifications/aws/lessons/244-forensics-containment-and-recovery",
+      "certifications/aws/lessons/245-edge-protection-and-waf",
+      "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management",
+      "certifications/aws/lessons/247-generative-ai-application-guardrails",
+      "certifications/aws/lessons/248-network-security-controls",
+      "certifications/aws/lessons/249-authentication-and-temporary-credentials",
+      "certifications/aws/lessons/250-authorization-and-policy-evaluation",
+      "certifications/aws/lessons/251-data-in-transit-and-private-access",
+      "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest",
+      "certifications/aws/lessons/253-secrets-integrity-and-retention",
+      "certifications/aws/lessons/254-multi-account-governance",
+      "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+    ],
+    "certifications/aws/lessons/80-aib-exam-and-decision-brief": [],
+    "certifications/aws/lessons/81-ai-literacy-and-solution-fit": [
+      "certifications/aws/lessons/80-aib-exam-and-decision-brief"
+    ],
+    "certifications/aws/lessons/82-genai-adaptation-and-evaluation": [
+      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    ],
+    "certifications/aws/lessons/83-ai-portfolio-and-sourcing": [
+      "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+    ],
+    "certifications/aws/lessons/84-ai-business-value-and-roi": [
+      "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+    ],
+    "certifications/aws/lessons/85-responsible-ai-and-human-oversight": [
+      "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+    ],
+    "certifications/aws/lessons/86-ai-governance-and-risk": [
+      "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+    ],
+    "certifications/aws/lessons/87-ai-readiness-and-data-foundations": [
+      "certifications/aws/lessons/86-ai-governance-and-risk"
+    ],
+    "certifications/aws/lessons/88-ai-adoption-and-scaling": [
+      "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+    ],
+    "certifications/aws/lessons/89-ai-strategy-capstone": [
+      "certifications/aws/lessons/84-ai-business-value-and-roi",
+      "certifications/aws/lessons/86-ai-governance-and-risk",
+      "certifications/aws/lessons/88-ai-adoption-and-scaling"
+    ],
+    "certifications/aws/lessons/150-sap-c03-architecture-review": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/151-event-driven-and-container-platforms": [
+      "certifications/aws/lessons/150-sap-c03-architecture-review"
+    ],
+    "certifications/aws/lessons/152-bedrock-rag-and-inference": [
+      "certifications/aws/lessons/151-event-driven-and-container-platforms",
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/07-model-selection"
+    ],
+    "certifications/aws/lessons/153-agentcore-and-human-approval": [
+      "certifications/aws/lessons/152-bedrock-rag-and-inference",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/154-hybrid-connectivity-and-transit": [
+      "certifications/aws/lessons/150-sap-c03-architecture-review",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/155-storage-data-and-database-boundaries": [
+      "certifications/aws/lessons/151-event-driven-and-container-platforms"
+    ],
+    "certifications/aws/lessons/156-identity-and-key-separation": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/09-shared-responsibility"
+    ],
+    "certifications/aws/lessons/157-organization-governance-and-audit": [
+      "certifications/aws/lessons/156-identity-and-key-separation"
+    ],
+    "certifications/aws/lessons/158-compliance-and-protection-controls": [
+      "certifications/aws/lessons/157-organization-governance-and-audit"
+    ],
+    "certifications/aws/lessons/159-compute-and-inference-unit-economics": [
+      "certifications/aws/lessons/152-bedrock-rag-and-inference",
+      "certifications/aws/lessons/04-cost-guardrails"
+    ],
+    "certifications/aws/lessons/160-network-and-storage-economics": [
+      "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+      "certifications/aws/lessons/155-storage-data-and-database-boundaries",
+      "certifications/aws/lessons/159-compute-and-inference-unit-economics"
+    ],
+    "certifications/aws/lessons/161-cost-allocation-and-lifecycle": [
+      "certifications/aws/lessons/159-compute-and-inference-unit-economics"
+    ],
+    "certifications/aws/lessons/162-migration-waves-and-cutover": [
+      "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+      "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+    ],
+    "certifications/aws/lessons/163-disaster-recovery-and-backup": [
+      "certifications/aws/lessons/156-identity-and-key-separation",
+      "certifications/aws/lessons/162-migration-waves-and-cutover"
+    ],
+    "certifications/aws/lessons/164-continuity-and-failure-experiments": [
+      "certifications/aws/lessons/163-disaster-recovery-and-backup"
+    ],
+    "certifications/aws/lessons/165-infrastructure-delivery-and-rollback": [
+      "certifications/aws/lessons/157-organization-governance-and-audit",
+      "certifications/aws/lessons/164-continuity-and-failure-experiments"
+    ],
+    "certifications/aws/lessons/166-observability-evaluation-and-remediation": [
+      "certifications/aws/lessons/153-agentcore-and-human-approval",
+      "certifications/aws/lessons/165-infrastructure-delivery-and-rollback",
+      "certifications/aws/lessons/08-offline-simulator-harness"
+    ],
+    "certifications/aws/lessons/167-solution-architecture-packet": [
+      "certifications/aws/lessons/158-compliance-and-protection-controls",
+      "certifications/aws/lessons/160-network-and-storage-economics",
+      "certifications/aws/lessons/161-cost-allocation-and-lifecycle",
+      "certifications/aws/lessons/164-continuity-and-failure-experiments",
+      "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+      "certifications/aws/lessons/05-teardown-and-evidence"
+    ],
+    "certifications/aws/lessons/175-dea-exam-blueprint": [],
+    "certifications/aws/lessons/176-batch-ingestion-and-cdc": [
+      "certifications/aws/lessons/175-dea-exam-blueprint"
+    ],
+    "certifications/aws/lessons/177-streaming-and-checkpoints": [
+      "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+    ],
+    "certifications/aws/lessons/178-transform-and-publish": [
+      "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+    ],
+    "certifications/aws/lessons/179-orchestration-and-recovery": [
+      "certifications/aws/lessons/177-streaming-and-checkpoints",
+      "certifications/aws/lessons/178-transform-and-publish"
+    ],
+    "certifications/aws/lessons/180-data-store-selection": [
+      "certifications/aws/lessons/175-dea-exam-blueprint"
+    ],
+    "certifications/aws/lessons/181-catalog-and-partitions": [
+      "certifications/aws/lessons/180-data-store-selection"
+    ],
+    "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading": [
+      "certifications/aws/lessons/180-data-store-selection"
+    ],
+    "certifications/aws/lessons/183-schema-evolution-and-lineage": [
+      "certifications/aws/lessons/181-catalog-and-partitions"
+    ],
+    "certifications/aws/lessons/184-sql-and-query-efficiency": [
+      "certifications/aws/lessons/181-catalog-and-partitions"
+    ],
+    "certifications/aws/lessons/185-pipeline-observability": [
+      "certifications/aws/lessons/179-orchestration-and-recovery"
+    ],
+    "certifications/aws/lessons/186-data-quality-gates": [
+      "certifications/aws/lessons/178-transform-and-publish",
+      "certifications/aws/lessons/184-sql-and-query-efficiency"
+    ],
+    "certifications/aws/lessons/187-data-access-and-encryption": [
+      "certifications/aws/lessons/181-catalog-and-partitions"
+    ],
+    "certifications/aws/lessons/188-audit-and-privacy": [
+      "certifications/aws/lessons/185-pipeline-observability",
+      "certifications/aws/lessons/187-data-access-and-encryption"
+    ],
+    "certifications/aws/lessons/189-retrieval-ready-documents": [
+      "certifications/aws/lessons/183-schema-evolution-and-lineage",
+      "certifications/aws/lessons/186-data-quality-gates",
+      "certifications/aws/lessons/188-audit-and-privacy"
+    ],
+    "certifications/aws/lessons/199-rag-data-pipeline-capstone": [
+      "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading",
+      "certifications/aws/lessons/189-retrieval-ready-documents"
+    ],
+    "certifications/aws/lessons/220-dop-orientation-and-glossary": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/221-delivery-pipelines": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary",
+      "certifications/aws/lessons/02-accounts-and-regions",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/222-test-gates-and-artifacts": [
+      "certifications/aws/lessons/221-delivery-pipelines"
+    ],
+    "certifications/aws/lessons/223-progressive-deployments": [
+      "certifications/aws/lessons/222-test-gates-and-artifacts"
+    ],
+    "certifications/aws/lessons/224-infrastructure-lifecycle": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary"
+    ],
+    "certifications/aws/lessons/225-multi-account-and-fleet-automation": [
+      "certifications/aws/lessons/224-infrastructure-lifecycle"
+    ],
+    "certifications/aws/lessons/226-availability-and-scaling": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary",
+      "certifications/aws/lessons/02-accounts-and-regions"
+    ],
+    "certifications/aws/lessons/227-disaster-recovery": [
+      "certifications/aws/lessons/226-availability-and-scaling"
+    ],
+    "certifications/aws/lessons/228-telemetry-and-log-analysis": [
+      "certifications/aws/lessons/220-dop-orientation-and-glossary"
+    ],
+    "certifications/aws/lessons/229-alarms-and-observability": [
+      "certifications/aws/lessons/228-telemetry-and-log-analysis"
+    ],
+    "certifications/aws/lessons/230-event-driven-remediation": [
+      "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+      "certifications/aws/lessons/229-alarms-and-observability"
+    ],
+    "certifications/aws/lessons/231-incident-triage": [
+      "certifications/aws/lessons/223-progressive-deployments",
+      "certifications/aws/lessons/230-event-driven-remediation"
+    ],
+    "certifications/aws/lessons/232-security-and-compliance-automation": [
+      "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+      "certifications/aws/lessons/228-telemetry-and-log-analysis",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/09-shared-responsibility"
+    ],
+    "certifications/aws/lessons/233-devops-release-capstone": [
+      "certifications/aws/lessons/223-progressive-deployments",
+      "certifications/aws/lessons/227-disaster-recovery",
+      "certifications/aws/lessons/231-incident-triage",
+      "certifications/aws/lessons/232-security-and-compliance-automation",
+      "certifications/aws/lessons/05-teardown-and-evidence"
+    ],
+    "certifications/aws/lessons/130-dva-c03-exam-map": [
+      "certifications/aws/lessons/00-exam-guides-and-versions",
+      "certifications/aws/lessons/01-aws-service-glossary"
+    ],
+    "certifications/aws/lessons/131-decoupling-and-event-patterns": [
+      "certifications/aws/lessons/130-dva-c03-exam-map"
+    ],
+    "certifications/aws/lessons/132-sdk-retries-and-idempotency": [
+      "certifications/aws/lessons/131-decoupling-and-event-patterns",
+      "certifications/aws/lessons/08-offline-simulator-harness"
+    ],
+    "certifications/aws/lessons/133-api-gateway-validation-and-stages": [
+      "certifications/aws/lessons/132-sdk-retries-and-idempotency",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/134-streaming-data-with-kinesis": [
+      "certifications/aws/lessons/131-decoupling-and-event-patterns"
+    ],
+    "certifications/aws/lessons/135-lambda-configuration-and-vpc": [
+      "certifications/aws/lessons/130-dva-c03-exam-map",
+      "certifications/aws/lessons/03-iam-and-temporary-credentials"
+    ],
+    "certifications/aws/lessons/136-lambda-event-sources-and-failures": [
+      "certifications/aws/lessons/135-lambda-configuration-and-vpc",
+      "certifications/aws/lessons/131-decoupling-and-event-patterns"
+    ],
+    "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns": [
+      "certifications/aws/lessons/130-dva-c03-exam-map"
+    ],
+    "certifications/aws/lessons/138-caching-and-data-lifecycle": [
+      "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns"
+    ],
+    "certifications/aws/lessons/139-application-auth-and-federation": [
+      "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "certifications/aws/lessons/133-api-gateway-validation-and-stages"
+    ],
+    "certifications/aws/lessons/140-encryption-and-sensitive-data": [
+      "certifications/aws/lessons/139-application-auth-and-federation"
+    ],
+    "certifications/aws/lessons/141-securing-ai-service-integrations": [
+      "certifications/aws/lessons/06-bedrock-fundamentals",
+      "certifications/aws/lessons/139-application-auth-and-federation",
+      "certifications/aws/lessons/140-encryption-and-sensitive-data"
+    ],
+    "certifications/aws/lessons/142-packaging-and-environment-config": [
+      "certifications/aws/lessons/135-lambda-configuration-and-vpc",
+      "certifications/aws/lessons/140-encryption-and-sensitive-data"
+    ],
+    "certifications/aws/lessons/143-tests-events-and-ai-assisted-development": [
+      "certifications/aws/lessons/142-packaging-and-environment-config",
+      "certifications/aws/lessons/133-api-gateway-validation-and-stages"
+    ],
+    "certifications/aws/lessons/144-container-images-and-orchestration": [
+      "certifications/aws/lessons/142-packaging-and-environment-config"
+    ],
+    "certifications/aws/lessons/145-iac-and-pipelines": [
+      "certifications/aws/lessons/142-packaging-and-environment-config",
+      "certifications/aws/lessons/143-tests-events-and-ai-assisted-development"
+    ],
+    "certifications/aws/lessons/146-deployment-strategies-and-rollback": [
+      "certifications/aws/lessons/145-iac-and-pipelines",
+      "certifications/aws/lessons/144-container-images-and-orchestration"
+    ],
+    "certifications/aws/lessons/147-root-cause-analysis": [
+      "certifications/aws/lessons/136-lambda-event-sources-and-failures",
+      "certifications/aws/lessons/146-deployment-strategies-and-rollback"
+    ],
+    "certifications/aws/lessons/148-observability-and-alerts": [
+      "certifications/aws/lessons/147-root-cause-analysis"
+    ],
+    "certifications/aws/lessons/149-performance-and-readiness-capstone": [
+      "certifications/aws/lessons/148-observability-and-alerts",
+      "certifications/aws/lessons/138-caching-and-data-lifecycle",
+      "certifications/aws/lessons/141-securing-ai-service-integrations",
+      "certifications/aws/lessons/146-deployment-strategies-and-rollback"
+    ]
+  }
+}

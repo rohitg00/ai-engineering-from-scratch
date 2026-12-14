@@ -1,0 +1,78 @@
+{
+  "lesson": "175-dea-exam-blueprint",
+  "title": "DEA-C01 Exam Blueprint and Service Glossary",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should anchor a study plan for a governed RAG data pipeline?",
+      "options": [
+        "The exam booking receipt",
+        "A services pricing page",
+        "The official exam guide",
+        "A salary survey summary"
+      ],
+      "correct": 2,
+      "explanation": "The public guide defines domains and task scope."
+    },
+    {
+      "stage": "check",
+      "question": "How many total questions are delivered?",
+      "options": [
+        "75 total",
+        "55 total",
+        "50 total",
+        "65 total"
+      ],
+      "correct": 3,
+      "explanation": "The 65 slots include 50 scored and 15 unscored."
+    },
+    {
+      "stage": "check",
+      "question": "Which domain carries 34% of scored content?",
+      "options": [
+        "Ingestion and transformation",
+        "Data store management",
+        "Operations and support",
+        "Security and governance"
+      ],
+      "correct": 0,
+      "explanation": "Ingestion and transformation is the largest domain."
+    },
+    {
+      "stage": "check",
+      "question": "What records API activity for audit?",
+      "options": [
+        "Athena query results",
+        "CloudTrail events",
+        "CloudWatch alarms",
+        "Glue job bookmarks"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail tracks account API activity in the relevant configured categories."
+    },
+    {
+      "stage": "post",
+      "question": "What identifies the official English guide edition?",
+      "options": [
+        "The local mock identifier",
+        "The selected testing center",
+        "DEA-C01 and guide revision",
+        "The regional booking currency"
+      ],
+      "correct": 2,
+      "explanation": "The exam code and public revision identify the source."
+    },
+    {
+      "stage": "post",
+      "question": "How should you interpret 72% on the AEFS mock?",
+      "options": [
+        "Scaled passing result",
+        "Confirmed exam readiness",
+        "Published score floor",
+        "Raw practice result"
+      ],
+      "correct": 3,
+      "explanation": "The local raw result cannot be converted into an AWS scaled score."
+    }
+  ]
+}

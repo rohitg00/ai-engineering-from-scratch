@@ -1,0 +1,79 @@
+{
+  "lesson": "51-responsible-ai-and-explainability",
+  "title": "Responsible AI, Fairness, and Explainability",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What records intended uses and known limitations?",
+      "options": [
+        "Budget alarm",
+        "Network ACL",
+        "Model card",
+        "API event"
+      ],
+      "correct": 2,
+      "explanation": "A model card explains where a model is intended to be used and what risks or limitations remain."
+    },
+    {
+      "stage": "check",
+      "question": "What is the absolute rate gap in fixture 1: a success = 90; a total = 100; b success = 6; b total = 10?",
+      "options": [
+        "0.0",
+        "1.0",
+        "0.3",
+        "0.2"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns '0.3' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "Why report denominators with group performance?",
+      "options": [
+        "Rates cannot represent outcomes",
+        "Counts automatically prove fairness",
+        "Denominators reveal model weights",
+        "Small samples can be noisy"
+      ],
+      "correct": 3,
+      "explanation": "A rate based on few observations is uncertain; counts make that limitation visible."
+    },
+    {
+      "stage": "check",
+      "question": "What is the absolute rate gap in fixture 2: a success = 8; a total = 10; b success = 80; b total = 100?",
+      "options": [
+        "0.2",
+        "0.0",
+        "1.0",
+        "0.3"
+      ],
+      "correct": 1,
+      "explanation": "The lab rule returns '0.0' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "What does feature attribution describe?",
+      "options": [
+        "Proof a feature causes an outcome",
+        "Influence assigned by the method",
+        "Authority to automate decisions",
+        "Proof the prediction is fair"
+      ],
+      "correct": 1,
+      "explanation": "Attribution is evidence about model behavior, not about causal effects in the world or the fairness of decisions."
+    },
+    {
+      "stage": "post",
+      "question": "What is the absolute rate gap in fixture 5: a success = 3; a total = 5; b success = 2; b total = 5?",
+      "options": [
+        "0.2",
+        "1.0",
+        "0.3",
+        "0.0"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns '0.2' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}

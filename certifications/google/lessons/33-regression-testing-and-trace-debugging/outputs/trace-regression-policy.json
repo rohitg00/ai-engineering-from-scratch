@@ -1,0 +1,22 @@
+{
+  "service_id": "support-adk-observability",
+  "tracing": {
+    "standard": "OpenTelemetry",
+    "backend": "Cloud Trace",
+    "propagate_traceparent_across": ["ADK", "Agent Search", "MCP", "A2A"],
+    "required_span_attributes": ["token_count", "latency_ms", "tool_name", "error_code"]
+  },
+  "telemetry_privacy": {
+    "redact_pii_before_export": true,
+    "strip_auth_headers": true
+  },
+  "incident_loop": {
+    "anonymize_before_saving_case": true,
+    "fault_layers": ["retrieval", "model", "tool", "infrastructure"]
+  },
+  "ci_gate": {
+    "runner": "Cloud Build",
+    "block_merge_on_regression": true,
+    "run_unit_and_trajectory_evals": true
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "83-ai-portfolio-and-sourcing",
+  "title": "AI Portfolio Prioritization and Sourcing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should disqualify a proposal regardless of impact?",
+      "options": [
+        "An estimated training cost below the current plan",
+        "An unresolved legal constraint on required data",
+        "A small mismatch with the preferred user interface",
+        "A functionality overlap with another pilot team"
+      ],
+      "correct": 1,
+      "explanation": "A mandatory legal constraint cannot be traded against a benefit score."
+    },
+    {
+      "stage": "check",
+      "question": "When is buy most defensible?",
+      "options": [
+        "Unique process with incompatible packaged tools",
+        "No suitable vendor and an experienced delivery team",
+        "A fixed rule that the current service already enforces",
+        "Standard workflow with validated fit and exit terms"
+      ],
+      "correct": 3,
+      "explanation": "Buy can reduce delivery time when packaged capability fits and contract risks are manageable."
+    },
+    {
+      "stage": "check",
+      "question": "What can form a durable advantage?",
+      "options": [
+        "A proprietary feedback loop improving planning",
+        "An attractive demo using open example data",
+        "A launch discount under the initial contract",
+        "An assistant sold to every competing firm"
+      ],
+      "correct": 0,
+      "explanation": "A unique data and correction loop can improve performance competitors cannot easily reproduce."
+    },
+    {
+      "stage": "check",
+      "question": "Which comparator belongs in a portfolio review?",
+      "options": [
+        "A vendor comparison without workflow measures",
+        "An improved version of today's process without AI",
+        "A second demo using the same synthetic cases",
+        "A pricier AI model tested without a baseline dataset"
+      ],
+      "correct": 1,
+      "explanation": "A simpler approach can meet the outcome at lower cost and risk."
+    },
+    {
+      "stage": "post",
+      "question": "What protects continuity during a platform migration?",
+      "options": [
+        "Immediate cutover after signing the contract",
+        "Retiring the old process before export testing",
+        "Vendor promises about feature compatibility",
+        "Parallel validation and a rehearsed rollback"
+      ],
+      "correct": 3,
+      "explanation": "Parallel operation exposes differences while rollback preserves the operating workflow."
+    },
+    {
+      "stage": "post",
+      "question": "The forecast pilot cannot audit input coverage. What next?",
+      "options": [
+        "Move the same records into a larger model",
+        "Change the strategic target to adoption only",
+        "Hold expansion and check which records exist",
+        "Roll out on the strength of potential savings"
+      ],
+      "correct": 2,
+      "explanation": "Evidence confidence matters. Diagnose the input gap before committing wider operational use."
+    }
+  ]
+}

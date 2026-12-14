@@ -1,0 +1,78 @@
+{
+  "lesson": "42-storage-and-data-solutions",
+  "title": "Plan and Deploy Storage and Data Services",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which product is the usual fit for shared NFS mounts?",
+      "options": [
+        "Cloud Storage",
+        "Firestore",
+        "Filestore",
+        "Cloud SQL"
+      ],
+      "correct": 2,
+      "explanation": "Filestore is a managed filesystem that clients can mount through NFS."
+    },
+    {
+      "stage": "check",
+      "question": "Which database fits document-shaped reads without relational joins?",
+      "options": [
+        "Cloud SQL",
+        "AlloyDB",
+        "Spanner",
+        "Firestore"
+      ],
+      "correct": 3,
+      "explanation": "Firestore stores and queries documents. The other options here are relational services."
+    },
+    {
+      "stage": "check",
+      "question": "Which service processes streaming events with an Apache Beam pipeline?",
+      "options": [
+        "Dataflow",
+        "Memorystore",
+        "Bigtable",
+        "Cloud DNS"
+      ],
+      "correct": 0,
+      "explanation": "Dataflow executes Apache Beam pipelines; event transport alone does not process the events."
+    },
+    {
+      "stage": "check",
+      "question": "Which BigQuery workload is the strongest fit?",
+      "options": [
+        "Apply low-latency bank ledger updates",
+        "Scan a warehouse for weekly aggregates",
+        "Serve session lookups for each HTTP request",
+        "Mount an NFS volume on worker VMs"
+      ],
+      "correct": 1,
+      "explanation": "BigQuery is an analytical warehouse. A large aggregate scan fits better than a low-latency operational request."
+    },
+    {
+      "stage": "post",
+      "question": "What else should you estimate before placing data in Archive?",
+      "options": [
+        "IAM policy and audit query costs",
+        "Cloud DNS and static route costs",
+        "Retrieval and early deletion costs",
+        "Managed node pool and Pod costs"
+      ],
+      "correct": 2,
+      "explanation": "Archive has minimum duration and retrieval charges. Storage price alone understates frequent or early access costs."
+    },
+    {
+      "stage": "post",
+      "question": "What proves a retained copy can meet a recovery objective?",
+      "options": [
+        "Put a budget above projected spend",
+        "Set a longer retention in a design doc",
+        "Increase the primary instance size",
+        "Time a representative restore test"
+      ],
+      "correct": 3,
+      "explanation": "A representative restore measures elapsed recovery time and exposes missing backup or access dependencies."
+    }
+  ]
+}

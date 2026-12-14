@@ -1,0 +1,195 @@
+{
+  "id": "google-ace",
+  "slug": "ace",
+  "examCode": "ACE",
+  "credential": "Google Cloud Associate Cloud Engineer",
+  "shortName": "Associate Cloud Engineer",
+  "level": "Associate",
+  "accent": "blue",
+  "summary": "Set up, deploy, and operate AI workloads on Google Cloud, then ship an authenticated policy retrieval tool for an AI agent on Cloud Run.",
+  "audience": "Cloud operators, platform engineers, and developers who deploy and maintain workloads on Google Cloud.",
+  "recommendedExperience": [
+    "Google recommends at least six months of hands-on experience with Google Cloud",
+    "There are no formal prerequisites"
+  ],
+  "exam": {
+    "items": 50,
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 125,
+    "validityMonths": 36,
+    "format": "Multiple-choice and multiple-select (50-60 questions)",
+    "delivery": "Online-proctored or onsite-proctored at a testing center",
+    "guideVersion": "Undated English standard exam guide PDF",
+    "effective": "Verified December 13, 2026",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "cloud-environment",
+      "name": "Setting up a cloud solution environment",
+      "weight": 20,
+      "objectives": [
+        "Set up cloud projects, resource hierarchy, identity, APIs, regional availability, inventory, and quotas",
+        "Configure billing accounts, project links, budgets, alerts, and exports"
+      ]
+    },
+    {
+      "id": "planning-and-implementation",
+      "name": "Planning and implementing a cloud solution",
+      "weight": 30,
+      "objectives": [
+        "Choose and deploy compute including VMs, GKE, Cloud Run, functions, and agent runtimes",
+        "Choose and deploy storage, databases, and data pipelines; load data and maintain redundancy",
+        "Configure VPCs, connectivity, firewalls, load balancers, and Network Service Tiers",
+        "Review and implement infrastructure as code and AI-assisted plans"
+      ]
+    },
+    {
+      "id": "cloud-operations",
+      "name": "Ensuring the successful operation of a cloud solution",
+      "weight": 30,
+      "objectives": [
+        "Operate VM, GKE, Cloud Run, and Agent Runtime workloads",
+        "Manage data lifecycle, jobs, backups, restore, and encryption",
+        "Operate Cloud DNS, Cloud NAT, routes, addresses, and firewalls",
+        "Investigate incidents with metrics, logging, diagnostics, and service health"
+      ]
+    },
+    {
+      "id": "access-and-security",
+      "name": "Configuring access and security",
+      "weight": 20,
+      "objectives": [
+        "Manage resource-level IAM, inheritance, and role selection",
+        "Separate service identities and use keyless impersonation or workload federation"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/40-projects-billing-and-quotas",
+      "domains": [
+        "cloud-environment"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/41-compute-and-deployment",
+      "domains": [
+        "planning-and-implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/42-storage-and-data-solutions",
+      "domains": [
+        "planning-and-implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/43-networking-and-infrastructure-as-code",
+      "domains": [
+        "planning-and-implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/44-operating-cloud-solutions",
+      "domains": [
+        "cloud-operations"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/45-iam-and-workload-identity",
+      "domains": [
+        "access-and-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/46-cloud-run-mcp-service-capstone",
+      "domains": [
+        "cloud-environment",
+        "planning-and-implementation",
+        "cloud-operations",
+        "access-and-security"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/google/lessons/30-agent-runtime-deployment",
+      "label": "Agent Runtime deployment",
+      "reason": "Compare managed agent sessions with container deployment"
+    },
+    {
+      "path": "certifications/google/lessons/31-cloud-run-deployment",
+      "label": "Cloud Run deployment",
+      "reason": "Practice scaling and revision rollout for agents and MCP tools"
+    },
+    {
+      "path": "certifications/google/lessons/25-mcp-tool-contracts",
+      "label": "MCP tool contracts",
+      "reason": "Review tool discovery and input validation before connecting a live client"
+    },
+    {
+      "path": "certifications/google/lessons/05-responsible-ai-and-data-governance",
+      "label": "Responsible AI and data governance",
+      "reason": "Extend workload controls to AI data governance"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-ace-diagnostic",
+      "path": "certifications/google/assessments/ace/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Associate Cloud Engineer Diagnostic",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-ace-mock-01",
+      "path": "certifications/google/assessments/ace/mock-01.json",
+      "kind": "mock",
+      "title": "Associate Cloud Engineer Full Mock",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "ace-14-day",
+      "label": "14-day focused plan",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "Days 1-2: diagnostic, projects, quotas, and billing (40)",
+        "Days 3-6: compute, storage, and networking deployments (41-43)",
+        "Days 7-10: operations and workload identity (44-45)",
+        "Days 11-12: verify the policy retrieval service release and cleanup (46)",
+        "Days 13-14: take the 50-question mock and revisit missed decisions"
+      ]
+    },
+    {
+      "id": "ace-28-day",
+      "label": "28-day steady plan",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "Week 1: diagnostic, setup, billing, and compute (40-41)",
+        "Week 2: storage, networking, and infrastructure as code (42-43)",
+        "Week 3: operations and access (44-45)",
+        "Week 4: capstone, timed full mock, and domain review (46)"
+      ]
+    }
+  ]
+}

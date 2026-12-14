@@ -1,0 +1,78 @@
+{
+  "lesson": "158-compliance-and-protection-controls",
+  "title": "Compliance and Protection Controls",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the role of a Clean Rooms rule for partner model evaluation?",
+      "options": [
+        "Filter all internet traffic",
+        "Record cloud account API calls",
+        "Constrain the permitted analysis",
+        "Issue credentials to investigators"
+      ],
+      "correct": 2,
+      "explanation": "Constrain the permitted analysis fits the stated boundary. Exceptions need an actual expiry and a repeatable check, not just an approval ticket."
+    },
+    {
+      "stage": "check",
+      "question": "Two partners need approved aggregate evaluation metrics without exchanging raw labeled examples. What fits?",
+      "options": [
+        "A shared table export for each partner",
+        "Cross-account roles with full S3 reads",
+        "Private subnets around unrestricted SQL",
+        "AWS Clean Rooms analysis rules"
+      ],
+      "correct": 3,
+      "explanation": "Clean Rooms can constrain collaborative analysis through configured rules. Private connectivity alone does not prevent a permitted user from viewing raw data."
+    },
+    {
+      "stage": "check",
+      "question": "A public inference API needs managed inspection of suspicious HTTP requests and also verifies corpus access inside its code. Which service fits the first requirement?",
+      "options": [
+        "AWS WAF on a supported front door",
+        "Amazon GuardDuty as the HTTP router",
+        "Amazon Macie as the order authorizer",
+        "AWS Config on the order database"
+      ],
+      "correct": 0,
+      "explanation": "WAF evaluates supported HTTP traffic against rules. It does not replace application ownership checks; Config, GuardDuty and Macie address different concerns."
+    },
+    {
+      "stage": "check",
+      "question": "A team suspects an S3 training corpus contains sensitive data and needs discovery findings. Which service directly addresses that need?",
+      "options": [
+        "AWS Verified Access",
+        "Amazon Macie",
+        "AWS Clean Rooms",
+        "AWS Security Token Service"
+      ],
+      "correct": 1,
+      "explanation": "Macie supports sensitive-data discovery in S3. The other services address collaboration, application access or credential issuance rather than scanning stored objects."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Tern Research partner evaluation policy gate (exception age / max age / raw rows / matched region)?",
+      "options": [
+        "21 / 14 / 0 / 1",
+        "-1 / 14 / 0 / 1",
+        "14 / 14 / 0 / 1",
+        "7 / 14 / 1 / 1"
+      ],
+      "correct": 2,
+      "explanation": "The baseline meets all fixture requirements. The exception remains valid through the stated final day in this fixture; review output limits separately."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the partner evaluation policy fixture blocks the change?",
+      "options": [
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof",
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence"
+      ],
+      "correct": 3,
+      "explanation": "A passing alternate does not override the failed requirement. An exception must expire even when the evaluation aggregate would otherwise be permitted."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "40-projects-billing-and-quotas",
+  "title": "Set Up Projects, Billing, and Quotas",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which resource is normally linked to the project to pay for usage?",
+      "options": [
+        "A Cloud Identity group",
+        "An organization policy",
+        "A Cloud Billing account",
+        "An Asset Inventory feed"
+      ],
+      "correct": 2,
+      "explanation": "Billing accounts pay for linked project usage; they are not the hierarchy ancestor of a project."
+    },
+    {
+      "stage": "check",
+      "question": "A budget reaches its configured threshold. What does billing do by default?",
+      "options": [
+        "Terminate running services",
+        "Disable project API use",
+        "Suspend project billing",
+        "Send a budget alert"
+      ],
+      "correct": 3,
+      "explanation": "A budget evaluates cost and sends notifications. Billing and workload controls are separate."
+    },
+    {
+      "stage": "check",
+      "question": "Where should the lab project sit to inherit training-folder constraints?",
+      "options": [
+        "Under the training folder",
+        "Under the monitoring policy",
+        "Under the inventory export",
+        "Under the billing account"
+      ],
+      "correct": 0,
+      "explanation": "The folder is a resource hierarchy ancestor. It passes down policies that a billing account cannot apply."
+    },
+    {
+      "stage": "check",
+      "question": "Which service gives an organization an inventory of cloud resources?",
+      "options": [
+        "Cloud Storage Transfer",
+        "Cloud Asset Inventory",
+        "Cloud Billing Budgets",
+        "Cloud Network Service Tiers"
+      ],
+      "correct": 1,
+      "explanation": "Cloud Asset Inventory enumerates supported resources and policies at a specified hierarchy scope."
+    },
+    {
+      "stage": "post",
+      "question": "A region supports the product but has no project quota headroom. What should you evaluate?",
+      "options": [
+        "A new folder or Cloud Identity group",
+        "A budget change or new alert channel",
+        "A quota increase or smaller request",
+        "A billing export or a new dashboard"
+      ],
+      "correct": 2,
+      "explanation": "Supported locations and quota headroom are separate. Ask for more quota or deploy a smaller request."
+    },
+    {
+      "stage": "post",
+      "question": "Which option brings external employees into Google Cloud without Cloud Identity user accounts?",
+      "options": [
+        "Cloud Storage uniform access",
+        "Workload Identity Federation",
+        "Service account impersonation",
+        "Workforce Identity Federation"
+      ],
+      "correct": 3,
+      "explanation": "Workforce Identity Federation represents human users; Workload Identity Federation represents software."
+    }
+  ]
+}

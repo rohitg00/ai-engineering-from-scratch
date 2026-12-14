@@ -1,0 +1,78 @@
+{
+  "lesson": "176-batch-ingestion-and-cdc",
+  "title": "Batch Ingestion and Change Data Capture",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which input enables ongoing database CDC?",
+      "options": [
+        "Periodic target table snapshot",
+        "Unordered export file listing",
+        "Static source schema registry",
+        "Supported source transaction log"
+      ],
+      "correct": 3,
+      "explanation": "Log-based CDC consumes supported changes from the source log."
+    },
+    {
+      "stage": "check",
+      "question": "What should deduplicate redelivery at the sink?",
+      "options": [
+        "Business key and change version",
+        "Object extension and storage class",
+        "Delivery time and worker name",
+        "Batch creation date and timezone"
+      ],
+      "correct": 0,
+      "explanation": "Stable key and version survive producer or transport redelivery."
+    },
+    {
+      "stage": "check",
+      "question": "What blocks an old edit from reintroducing a withdrawn RAG document?",
+      "options": [
+        "A fresh partition prefix",
+        "The latest versioned tombstone",
+        "A new retry counter value",
+        "The original worker identifier"
+      ],
+      "correct": 1,
+      "explanation": "A tombstone preserves the delete version for comparison."
+    },
+    {
+      "stage": "check",
+      "question": "When should source progress advance?",
+      "options": [
+        "After staging an unverified row",
+        "After the delivery lease starts",
+        "After the sink commit succeeds",
+        "After reading the source record"
+      ],
+      "correct": 2,
+      "explanation": "Record progress only after the destination change is durable."
+    },
+    {
+      "stage": "post",
+      "question": "Which source fits scheduled snapshots?",
+      "options": [
+        "A consumer needing instant revokes",
+        "A workflow needing continuous updates",
+        "A dashboard requiring second latency",
+        "A roster needed once each morning"
+      ],
+      "correct": 3,
+      "explanation": "Nightly freshness makes a complete scheduled export viable."
+    },
+    {
+      "stage": "post",
+      "question": "What must happen for equal-version conflicting operations?",
+      "options": [
+        "Reject inconsistent source history",
+        "Pick the shortest operation name",
+        "Accept the first sink worker reply",
+        "Prefer the latest arrival timestamp"
+      ],
+      "correct": 0,
+      "explanation": "Equal-version conflicts are a contract error, not an ordering signal."
+    }
+  ]
+}

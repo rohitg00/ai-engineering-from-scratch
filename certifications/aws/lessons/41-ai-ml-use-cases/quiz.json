@@ -1,0 +1,79 @@
+{
+  "lesson": "41-ai-ml-use-cases",
+  "title": "Choose AI and ML for a Business Task",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A business wants to assign labeled tickets to set queues. Which task is this?",
+      "options": [
+        "Classification",
+        "Summarization",
+        "Regression",
+        "Clustering"
+      ],
+      "correct": 0,
+      "explanation": "Classification predicts one of the known categories from labeled examples."
+    },
+    {
+      "stage": "check",
+      "question": "What is the approach in fixture 1: rule sufficient = True; output = category; labels = True?",
+      "options": [
+        "No result",
+        "Unknown",
+        "rules",
+        "Blocked"
+      ],
+      "correct": 2,
+      "explanation": "The lab rule returns 'rules' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "check",
+      "question": "When does a simple lookup beat a learned classifier?",
+      "options": [
+        "The answer varies unpredictably",
+        "A current rule gives the answer",
+        "The labels conflict with policy",
+        "No one can define the output"
+      ],
+      "correct": 1,
+      "explanation": "A current deterministic rule produces a reproducible answer with no training or model uncertainty."
+    },
+    {
+      "stage": "check",
+      "question": "What is the approach in fixture 2: rule sufficient = False; output = category; labels = True?",
+      "options": [
+        "classification",
+        "collect labels",
+        "Not evaluated",
+        "regression"
+      ],
+      "correct": 0,
+      "explanation": "The lab rule returns 'classification' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    },
+    {
+      "stage": "post",
+      "question": "What does a regression model estimate?",
+      "options": [
+        "A text passage",
+        "A numeric target",
+        "A document citation",
+        "A cluster assignment"
+      ],
+      "correct": 1,
+      "explanation": "Regression estimates a numeric target, such as next week's expected shipment volume."
+    },
+    {
+      "stage": "post",
+      "question": "What is the approach in fixture 6: rule sufficient = False; output = category; labels = False?",
+      "options": [
+        "Not evaluated",
+        "regression",
+        "classification",
+        "collect labels"
+      ],
+      "correct": 3,
+      "explanation": "The lab rule returns 'collect labels' for these inputs. Compare this fixture with the other rows to see which input changes the decision."
+    }
+  ]
+}

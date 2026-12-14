@@ -1,0 +1,78 @@
+{
+  "lesson": "150-sap-c03-architecture-review",
+  "title": "SAP-C03 Architecture Review",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What can a GPU inference API safely report after a durable queue handoff?",
+      "options": [
+        "Accepted for processing",
+        "Prediction validated and scored",
+        "Model inference completed",
+        "GPU capacity fully allocated"
+      ],
+      "correct": 0,
+      "explanation": "Accepted for processing fits the stated boundary. The API acknowledgement includes gateway work and durable enqueue, not the model runtime."
+    },
+    {
+      "stage": "check",
+      "question": "A GPU worker times out without knowing if the inference result was committed. What should it do before requesting another inference?",
+      "options": [
+        "Republish the job with a fresh key",
+        "Read the result by the original job key",
+        "Send a fresh request to a standby worker",
+        "Increase the SQS visibility timeout"
+      ],
+      "correct": 1,
+      "explanation": "The durable record can resolve whether the worker committed its prediction. A longer timeout does not resolve uncertainty, and a new key may bypass deduplication."
+    },
+    {
+      "stage": "check",
+      "question": "An image-inference job is durable in the queue, but GPU warm-up exceeds the 300 ms left in the gateway budget. What should the client receive?",
+      "options": [
+        "Rejected as duplicate by the queue",
+        "Completed with the GPU result",
+        "Accepted for asynchronous processing",
+        "Failed because inference is pending"
+      ],
+      "correct": 2,
+      "explanation": "A durable handoff justifies reporting acceptance. GPU scheduling and model completion happen later; the client needs a status route rather than a fabricated result."
+    },
+    {
+      "stage": "check",
+      "question": "A model validation workflow waits hours for a human decision and then resumes at its last durable step. Which option fits?",
+      "options": [
+        "A function sleeping between checks",
+        "A periodic job that restarts all steps",
+        "An HTTP request held by the client",
+        "A durable Step Functions workflow"
+      ],
+      "correct": 3,
+      "explanation": "Durable workflow state lets the application resume after a wait, without keeping execution resources alive or repeating all previous side effects."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Brindle Rail GPU inference handoff gate (gateway ms / queue handoff ms / acknowledgement limit ms)?",
+      "options": [
+        "500 / 300 / 800",
+        "1100 / 300 / 800",
+        "501 / 300 / 800",
+        "-1 / 300 / 800"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. Reconcile ambiguous inference results against the durable job; this lab only computes the synchronous response budget."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the GPU inference handoff fixture blocks the change?",
+      "options": [
+        "Promote using the alternate case as proof",
+        "Record the block and collect missing evidence",
+        "Treat the failure as an automatic exception",
+        "Remove the adverse scenario from the review"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. The API acknowledgement includes gateway work and durable enqueue, not the model runtime."
+    }
+  ]
+}

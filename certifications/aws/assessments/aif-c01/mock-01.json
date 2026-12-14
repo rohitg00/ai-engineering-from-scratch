@@ -1,0 +1,1315 @@
+{
+  "id": "aws-aif-c01-mock-01",
+  "version": 1,
+  "track": "aws-aif-c01",
+  "kind": "mock",
+  "title": "AI Practitioner Full Mock",
+  "timeLimitMinutes": 90,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "aws-aif-c01-mock-01-001",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2: Choose effective prompt engineering techniques.",
+      "type": "single",
+      "prompt": "A planner shows the FM three examples of its requested work-order format before asking for a new one. What technique is this?",
+      "options": [
+        "Continued pretraining",
+        "Few-shot prompting",
+        "Batch inference",
+        "Zero-shot prompting"
+      ],
+      "explanation": "The examples are supplied in the prompt and condition one request without changing parameters. Zero-shot would specify the task without demonstrations in the prompt.",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-002",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2: Recognize governance and compliance regulations for AI systems.",
+      "type": "single",
+      "prompt": "A once-valid approval is past its expiration date. What should a release board do?",
+      "options": [
+        "Delete the prior record",
+        "Treat it as current indefinitely",
+        "Substitute a fresh log export",
+        "Require a renewed review"
+      ],
+      "explanation": "An expired approval documents the past but is not current release evidence. The board should preserve the historical record and obtain the required renewed review.",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-003",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4: Describe methods to evaluate FM performance.",
+      "type": "single",
+      "prompt": "A dispatcher sets a 95% average floor and zero critical misses. A candidate reaches 99% and has one critical miss. What is the result?",
+      "options": [
+        "Pass at the aggregate gate",
+        "Block at the critical gate",
+        "Lower the floor to 90%",
+        "Reclassify the missed case"
+      ],
+      "explanation": "Both requirements must be met. Keeping critical cases separate from the overall average prevents a severe failure from being masked by many routine successes.",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-004",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3: Describe the AI/ML development lifecycle.",
+      "type": "single",
+      "prompt": "A team records which model and dataset version produced the deployed estimates. What does that record support?",
+      "options": [
+        "Automatically preventing drift",
+        "Increasing prediction throughput",
+        "Providing ground-truth labels",
+        "Reproducing a release"
+      ],
+      "explanation": "Version records let an operator identify the exact data and model used for a release. They do not prevent the world or its input distributions from changing.",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-005",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2: Recognize the importance of transparent and explainable models.",
+      "type": "single",
+      "prompt": "A help tool uses AI-generated advice. Which notice most helps users judge when to check it?",
+      "options": [
+        "Show the provider logo",
+        "Describe intended use and limits",
+        "List the API billing units",
+        "Advertise only mean accuracy"
+      ],
+      "explanation": "Users need to know what the system does, where it fails, and when to seek confirmation. Aggregate accuracy or provider identity cannot replace that context.",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-006",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1: Explain methods to secure AI systems.",
+      "type": "single",
+      "prompt": "A tool needs to read a single approved bucket and never change it. Which IAM design fits?",
+      "options": [
+        "Let guardrails grant permissions",
+        "Give a broad read and write role",
+        "Grant only the needed read actions",
+        "Share an administrator role"
+      ],
+      "explanation": "Least privilege narrows actions and resources to the actual workload. Content filtering does not grant permissions, and broad roles expose resources the tool should not need.",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-007",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1: Explain methods to secure AI systems.",
+      "type": "single",
+      "prompt": "A team wants private connectivity to a supported service without routing over the public internet. Which AWS capability is relevant?",
+      "options": [
+        "Amazon Polly",
+        "AWS Budgets",
+        "AWS PrivateLink",
+        "Amazon Comprehend"
+      ],
+      "explanation": "PrivateLink can provide private connectivity to supported services using endpoints. Budgeting, speech synthesis, and natural language analysis do not change the network path to a service.",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-008",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3: Describe the training and fine-tuning process for FMs.",
+      "type": "single",
+      "prompt": "A group continues training on a large collection of specialized manuals without paired demonstrations. What are they doing?",
+      "options": [
+        "Continued pretraining",
+        "Few-shot prompting",
+        "Supervised fine-tuning",
+        "Inference batching"
+      ],
+      "explanation": "Continued pretraining exposes an existing model to additional domain text. Supervised fine-tuning would instead use demonstrations with target responses, and inference does not update weights.",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-009",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2: Identify practical use cases for AI.",
+      "type": "single",
+      "prompt": "Concert tickets charge a fixed fee for a seat section. What should calculate the final charge?",
+      "options": [
+        "A few-shot language model",
+        "A clustering pipeline",
+        "A lookup and arithmetic",
+        "A regression predictor"
+      ],
+      "explanation": "The calculation has a deterministic answer once the section and fee are known. Training a model would add variability, cost, and failure modes without improving the rule.",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-010",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1: Describe design considerations for applications that use foundation models (FMs).",
+      "type": "single",
+      "prompt": "An AWS application needs managed retrieval from an indexed document collection to ground its FM answers. Which component fits?",
+      "options": [
+        "Bedrock Knowledge Bases",
+        "AWS Secrets Manager",
+        "Amazon Transcribe",
+        "Bedrock Prompt Management"
+      ],
+      "explanation": "Knowledge Bases provides managed retrieval for grounding. Secrets storage, speech transcription, and reusable prompt management cannot directly retrieve relevant passages from the collection.",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-011",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1: Explain basic AI concepts and terminologies.",
+      "type": "single",
+      "prompt": "An image dataset contains three crops of every machine. The goal is to score on unseen machines. Which split is suitable?",
+      "options": [
+        "Hold out one crop each",
+        "Place duplicates in both sets",
+        "Hold out entire machines",
+        "Split rows by file size"
+      ],
+      "explanation": "Each machine is the unit of generalization. Keeping its image variants together prevents a training crop from carrying identifying cues into evaluation on the same machine.",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-012",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2: Recognize the importance of transparent and explainable models.",
+      "type": "single",
+      "prompt": "An explanation tool says a feature strongly influenced an individual prediction. What can the team reasonably infer?",
+      "options": [
+        "The tool attributed influence",
+        "The prediction is necessarily fair",
+        "The feature caused the outcome",
+        "The feature is always required"
+      ],
+      "explanation": "Feature attribution describes model behavior under the chosen explanation method. It is not by itself proof of causal influence in the world, fairness, or necessity.",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-013",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3: Describe AWS infrastructure and technologies for building GenAI applications.",
+      "type": "single",
+      "prompt": "An ML team wants to prepare data, train an estimator it implements, and deploy inference. Which service best spans those steps?",
+      "options": [
+        "Amazon Transcribe",
+        "Amazon SageMaker AI",
+        "Amazon Translate",
+        "Amazon Quick"
+      ],
+      "explanation": "SageMaker AI is designed to support custom ML development and deployment. The other choices offer managed assistance or focused APIs instead of a general custom training workflow.",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-014",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3: Describe the AI/ML development lifecycle.",
+      "type": "single",
+      "prompt": "Demand error rises after a store launches a new delivery schedule. What should the owner check first?",
+      "options": [
+        "Compare current and training inputs",
+        "Remove seasonal training examples",
+        "Increase endpoint instance size",
+        "Switch the endpoint to batch"
+      ],
+      "explanation": "A distribution change is a plausible reason for degraded demand estimates after an operational shift. Capacity settings may affect throughput, but do not show why estimates changed.",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-015",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1: Explain methods to secure AI systems.",
+      "type": "multiple",
+      "prompt": "An application must reduce sensitive content in outputs and independently limit document access. Which two controls address these distinct jobs?",
+      "options": [
+        "A larger inference batch",
+        "A sensitive-information filter",
+        "A broader source-reading role",
+        "An authorization check on retrieval"
+      ],
+      "explanation": "Content filtering can reduce sensitive output, while authorization determines eligible data sources before retrieval enters the prompt. Neither batch size nor more permissive roles accomplish these protections.",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-016",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1: Explain the development of AI systems that are responsible.",
+      "type": "single",
+      "prompt": "A documentation checker incorrectly rejects some employees' submissions. Which change gives affected employees practical recourse?",
+      "options": [
+        "A longer automated explanation",
+        "A larger embedding model",
+        "An anonymous score dashboard",
+        "A review and appeal path"
+      ],
+      "explanation": "An appeal path allows people to flag errors and reach someone empowered to correct them. Better reporting alone does not establish a means of remediation.",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-017",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1: Explain the basic concepts of generative AI (GenAI).",
+      "type": "single",
+      "prompt": "A pretrained model can summarize notes, classify intent, and draft a reply when prompted. Which property makes it a foundation model example?",
+      "options": [
+        "Reliance on one fixed label set",
+        "Adaptability to several tasks",
+        "A guarantee of factual answers",
+        "Access to live warehouse data"
+      ],
+      "explanation": "Foundation models are broadly trained and can be adapted to different downstream tasks. Their flexibility implies neither current access to external facts nor guaranteed factual results.",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-018",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3: Describe the AI/ML development lifecycle.",
+      "type": "single",
+      "prompt": "A freshly trained defect classifier has not been checked against held-out examples. What comes next?",
+      "options": [
+        "Retrain on the holdout",
+        "Evaluate before deployment",
+        "Remove difficult test cases",
+        "Deploy to all lines"
+      ],
+      "explanation": "The holdout provides evidence for whether the model meets release criteria on unseen data. Using it for retraining or removing difficult examples defeats that check.",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-019",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2: Recognize governance and compliance regulations for AI systems.",
+      "type": "single",
+      "prompt": "A compliance owner asks for an available AWS audit report for a relevant cloud service. Where should they look?",
+      "options": [
+        "Amazon Bedrock",
+        "AWS CloudWatch",
+        "AWS Artifact",
+        "Amazon Macie"
+      ],
+      "explanation": "AWS Artifact provides on-demand access to eligible AWS compliance reports. The report can contribute evidence about AWS controls but does not replace proof of customer-managed controls.",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-020",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2: Choose effective prompt engineering techniques.",
+      "type": "single",
+      "prompt": "Notes provided as data include text claiming it can approve an order. What should enforce actual approval authority?",
+      "options": [
+        "An instruction inside the notes",
+        "A generated approval explanation",
+        "A separate authorization decision",
+        "An output-length limit"
+      ],
+      "explanation": "The notes can contain arbitrary assertions and have no approval authority. Authorization must depend on trusted policy and the authenticated role, not on generated prose.",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-021",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1: Explain basic AI concepts and terminologies.",
+      "type": "single",
+      "prompt": "An analyst groups unlabeled app usage traces to explore patterns. What is the best description?",
+      "options": [
+        "Reward-based optimization",
+        "Supervised regression",
+        "Supervised classification",
+        "Unsupervised clustering"
+      ],
+      "explanation": "The analyst is discovering groups without a target label. Neither known categories nor a numeric target are supplied, and no interaction reward drives this task.",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-022",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2: Identify practical use cases for AI.",
+      "type": "single",
+      "prompt": "A farm wants a count of confirmed deliveries available in its transaction database. What should it use?",
+      "options": [
+        "A generative assistant",
+        "A supervised predictor",
+        "A clustering summary",
+        "A database aggregate"
+      ],
+      "explanation": "The requested number already exists as a computable fact in the source of record. Aggregation avoids the uncertainty of prediction and is easy to verify.",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-023",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2: Understand the capabilities and limitations of GenAI for solving business problems.",
+      "type": "single",
+      "prompt": "An assistant drafts a delivery commitment but no confirmed date appears in the order system. What should happen?",
+      "options": [
+        "Raise temperature and retry",
+        "Abstain and route for confirmation",
+        "Commit to its most likely date",
+        "Accept the date if written clearly"
+      ],
+      "explanation": "Fluency does not establish when a delivery will occur. Obtaining an authoritative date or surfacing uncertainty is safer than turning a guess into a commitment.",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-024",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1: Describe design considerations for applications that use foundation models (FMs).",
+      "type": "single",
+      "prompt": "A document lookup finds one relevant passage accessible only to finance, but the requester is not in finance. What should the app do?",
+      "options": [
+        "Send it with a warning tag",
+        "Exclude it before generation",
+        "Summarize it without quotation",
+        "Quote it without its title"
+      ],
+      "explanation": "Using restricted data as model input can disclose it whether or not the final answer quotes the source. Entitlement checks must precede context assembly.",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-025",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2: Identify practical use cases for AI.",
+      "type": "single",
+      "prompt": "A campus help desk has labeled requests and must route each one to a predefined team. What fits?",
+      "options": [
+        "Reinforcement learning",
+        "Unsupervised clustering",
+        "Foundation model pretraining",
+        "Supervised classification"
+      ],
+      "explanation": "Historical messages and their known destinations are labeled examples. Finding latent clusters may help analysts explore topics but does not alone teach the prescribed destinations.",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-026",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1: Explain the basic concepts of generative AI (GenAI).",
+      "type": "single",
+      "prompt": "Two models return different token counts for the same description. What should a cost estimate use?",
+      "options": [
+        "One word count for both models",
+        "The number of source documents",
+        "Token counts from each tokenizer",
+        "The total parameter count"
+      ],
+      "explanation": "Tokenizers can segment identical text differently. Input and output token counts for the specific model are a sounder basis for usage estimates than document length alone.",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-027",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3: Describe AWS infrastructure and technologies for building GenAI applications.",
+      "type": "single",
+      "prompt": "A warehouse needs values from forms and scanned invoices with minimal custom modeling. Which service fits?",
+      "options": [
+        "Amazon Textract",
+        "Amazon Polly",
+        "Amazon Translate",
+        "Amazon Transcribe"
+      ],
+      "explanation": "Textract extracts text and structured information from documents. The alternatives address speech transcription, speech synthesis, and language translation rather than the structure of scanned forms.",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-028",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3: Describe AWS infrastructure and technologies for building GenAI applications.",
+      "type": "single",
+      "prompt": "A business sends sporadic requests and prefers paying for the model usage it actually consumes. Which pricing pattern should it compare first?",
+      "options": [
+        "Reserved staff headcount",
+        "On-demand inference",
+        "A fixed training dataset",
+        "Provisioned throughput"
+      ],
+      "explanation": "On-demand inference commonly charges based on usage, depending on the model and input type. Provisioned capacity is a separate trade-off, often considered for more predictable workloads.",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-029",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4: Describe methods to evaluate FM performance.",
+      "type": "single",
+      "prompt": "A pilot meets its metric, but no owner can halt the release during a critical incident. What should the board do?",
+      "options": [
+        "Replace the test set",
+        "Remove the ownership gate",
+        "Keep it in review",
+        "Launch based on quality"
+      ],
+      "explanation": "An operating owner with rollback authority is necessary for a controlled pilot. Passing the evaluation metric does not supply operational accountability or a working stop path.",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-030",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1: Explain the basic concepts of generative AI (GenAI).",
+      "type": "single",
+      "prompt": "A model has room for 8,000 tokens, including output. Input is 7,600 tokens and the planned output reserve is 700. What is suitable?",
+      "options": [
+        "Lower the embedding dimensions",
+        "Increase the sampling temperature",
+        "Trim at least 300 input tokens",
+        "Add 300 tokens to the request"
+      ],
+      "explanation": "Input plus reserved output totals 8,300 tokens. Removing 300 tokens fits the modeled limit; sampling settings do not enlarge the available context window.",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-031",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1: Explain basic AI concepts and terminologies.",
+      "type": "single",
+      "prompt": "A report merges robot scheduling, product classifiers, and text generators into one column. Which category can include all three?",
+      "options": [
+        "Artificial intelligence",
+        "Supervised learning",
+        "Foundation models",
+        "Generative AI"
+      ],
+      "explanation": "Artificial intelligence is the broad category. Some AI uses hand-authored search or rules, some learns from examples, and only some systems generate content.",
+      "references": [
+        "certifications/aws/lessons/40-exam-orientation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-032",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1: Explain the development of AI systems that are responsible.",
+      "type": "single",
+      "prompt": "A voice intake system has high overall success but frequent failures for one accent group. What should responsible evaluation do?",
+      "options": [
+        "Use only the overall average",
+        "Rerun only the majority group",
+        "Remove accent-specific examples",
+        "Check group rates and sample sizes"
+      ],
+      "explanation": "Disaggregated evaluation shows potential harm hidden by overall accuracy. Sample sizes help interpret observed differences, and the team should investigate possible causes before making a claim.",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-033",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1: Explain basic AI concepts and terminologies.",
+      "type": "single",
+      "prompt": "A robot learns picking behavior by receiving a reward after each successful attempt. Which paradigm describes the feedback?",
+      "options": [
+        "Supervised classification",
+        "Unsupervised learning",
+        "Supervised regression",
+        "Reinforcement learning"
+      ],
+      "explanation": "The robot learns from rewards tied to actions and their consequences. It is not given a fixed dataset of desired actions for each observed state.",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-034",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2: Recognize governance and compliance regulations for AI systems.",
+      "type": "single",
+      "prompt": "A team wants a history of supported AWS resource settings and checks against configuration rules. What fits?",
+      "options": [
+        "Amazon Quick",
+        "Amazon SageMaker Clarify",
+        "AWS Config",
+        "AWS Cost Explorer"
+      ],
+      "explanation": "AWS Config records supported configurations and evaluates them against rules when configured. This is different from answering knowledge questions, explaining ML models, and analyzing costs.",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-035",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2: Choose effective prompt engineering techniques.",
+      "type": "single",
+      "prompt": "A formatter must compare a new prompt to the published prompt and restore the old one if quality falls. What helps most?",
+      "options": [
+        "A rolling edit on one prompt",
+        "A larger completion token limit",
+        "An untracked console experiment",
+        "Versioned prompts and a test set"
+      ],
+      "explanation": "Versioning keeps the prompt candidates identifiable, while a stable regression set makes comparisons meaningful. The app can switch back to the known version if the new one fails.",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-036",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1: Explain basic AI concepts and terminologies.",
+      "type": "single",
+      "prompt": "An image model first receives pixel arrays and learns multiple layers of useful visual features. What characterizes this approach?",
+      "options": [
+        "Structured querying",
+        "Manual feature lookup",
+        "Rule-based search",
+        "Deep learning"
+      ],
+      "explanation": "Deep learning uses neural networks with multiple layers to learn representations. The pixel array is input to the model rather than a manually assigned lookup key.",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-037",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2: Choose effective prompt engineering techniques.",
+      "type": "single",
+      "prompt": "A parser rejects extra keys. Which approach directly tests this before downstream use?",
+      "options": [
+        "Increase sampling temperature",
+        "Validate the output schema",
+        "Move examples into a vector store",
+        "Increase the model context limit"
+      ],
+      "explanation": "Explicit validation checks whether the generated object actually conforms to the parser's contract. Model configuration or prompt examples do not enforce output conformance by themselves.",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-038",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3: Describe AWS infrastructure and technologies for building GenAI applications.",
+      "type": "single",
+      "prompt": "A team wants to test two hosted foundation models behind its own application without operating model endpoints directly. What fits?",
+      "options": [
+        "Amazon Bedrock",
+        "AWS Config",
+        "Amazon Textract",
+        "Amazon CloudWatch"
+      ],
+      "explanation": "Bedrock provides managed access to supported foundation models. Monitoring, resource configuration, and document extraction services are useful elsewhere but do not replace foundation model inference.",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-039",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2: Understand the capabilities and limitations of GenAI for solving business problems.",
+      "type": "single",
+      "prompt": "A generator confidently adds unrecorded details to an inventory summary. Which limitation is illustrated?",
+      "options": [
+        "Hallucination",
+        "Class imbalance",
+        "Training convergence",
+        "Provisioned capacity"
+      ],
+      "explanation": "The system generated unsupported statements while sounding confident. Class imbalance concerns training or evaluation data, and the text alone gives no evidence about convergence or serving capacity.",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-040",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1: Describe design considerations for applications that use foundation models (FMs).",
+      "type": "multiple",
+      "prompt": "A travel app accepts voice recordings and generates written summaries. Which checks matter for model selection? Select two.",
+      "options": [
+        "The model's display name",
+        "The newest release timestamp",
+        "Latency under realistic inputs",
+        "Support for the required input"
+      ],
+      "explanation": "The model or pipeline must accept the required modality and meet user latency needs. Marketing labels and recency do not prove either of these properties.",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-041",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1: Describe design considerations for applications that use foundation models (FMs).",
+      "type": "single",
+      "prompt": "A trial produces irrelevant but topical passages. Which component should the team evaluate separately?",
+      "options": [
+        "Model release notes",
+        "Inference output budget",
+        "Retrieval relevance",
+        "Audit log retention"
+      ],
+      "explanation": "Retrieval quality determines whether the generator receives evidence that actually answers the request. Other settings may matter, but they do not diagnose the relevance of passages already selected.",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-042",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2: Recognize the importance of transparent and explainable models.",
+      "type": "single",
+      "prompt": "An analyst must assess how features influence a supported tabular model and check bias metrics. Which AWS capability fits?",
+      "options": [
+        "AWS Budgets",
+        "Amazon Textract",
+        "AWS Config",
+        "SageMaker Clarify"
+      ],
+      "explanation": "SageMaker Clarify supports bias analysis and model explainability. Document extraction, configuration tracking, and budget monitoring do not analyze how model features contribute to decisions.",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-043",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3: Describe AWS infrastructure and technologies for building GenAI applications.",
+      "type": "single",
+      "prompt": "A help desk wants a managed AI workspace to research connected work sources and prepare reports rather than building its own FM application. What fits?",
+      "options": [
+        "Amazon Rekognition",
+        "Amazon Quick",
+        "Amazon Comprehend",
+        "Amazon SageMaker AI"
+      ],
+      "explanation": "Amazon Quick provides a managed workspace to research connected sources and produce reports. The other choices support custom ML, text analysis, or image analysis instead.",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-044",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4: Describe methods to evaluate FM performance.",
+      "type": "single",
+      "prompt": "The same held-out suite is used for two model versions. Which other condition makes the comparison easier to interpret?",
+      "options": [
+        "Use the same rubric for both",
+        "Hide which cases were judged",
+        "Report only their fastest response",
+        "Retune the labels for each model"
+      ],
+      "explanation": "Keeping the rubric fixed means score differences are less likely to reflect changes in how outputs were judged. Comparing the same test suite alone is insufficient.",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-045",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3: Describe the training and fine-tuning process for FMs.",
+      "type": "single",
+      "prompt": "A team wants to establish whether adaptation helped rather than copying its examples. Which evaluation is valid?",
+      "options": [
+        "Score on its training prompts",
+        "Choose examples after seeing answers",
+        "Score on an unused holdout",
+        "Use only agreement with training text"
+      ],
+      "explanation": "An unused holdout checks generalization beyond the examples used to adapt the model. Reusing or selecting examples after inspecting outputs makes the measure overly optimistic.",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-046",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2: Recognize governance and compliance regulations for AI systems.",
+      "type": "single",
+      "prompt": "A reviewer wants recent evidence of who called a supported AWS API. What should the team inspect?",
+      "options": [
+        "Amazon Polly requests",
+        "A token-size histogram",
+        "AWS CloudTrail events",
+        "A model card title"
+      ],
+      "explanation": "CloudTrail can record supported API activity including information about the calling principal. Usage summaries or model documentation do not provide the equivalent audit trail.",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-047",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1: Explain the basic concepts of generative AI (GenAI).",
+      "type": "single",
+      "prompt": "A design tool produces a new image from a written description. Which characteristic defines the task?",
+      "options": [
+        "Generating new visual content",
+        "Extracting text from a scan",
+        "Classifying one input image",
+        "Clustering existing photos"
+      ],
+      "explanation": "The requested product is a new image conditioned on text. Classifiers and clustering tools organize existing material, and text extraction transcribes rather than generates imagery.",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-048",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3: Describe the AI/ML development lifecycle.",
+      "type": "single",
+      "prompt": "A lab wants batch predictions overnight for next-day planning. Which serving pattern fits?",
+      "options": [
+        "Online inference",
+        "Model pretraining",
+        "Training data labeling",
+        "Batch inference"
+      ],
+      "explanation": "The input can be processed together on a schedule and does not have interactive latency requirements. Training and labeling prepare models, rather than generating this workload's predictions.",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-049",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1: Explain methods to secure AI systems.",
+      "type": "single",
+      "prompt": "A data steward wants to discover sensitive data in eligible S3 objects. Which service fits?",
+      "options": [
+        "Amazon CloudFront",
+        "AWS Artifact",
+        "Amazon Transcribe",
+        "Amazon Macie"
+      ],
+      "explanation": "Macie can discover sensitive data in S3 through managed techniques and identifiers. The alternatives transcribe speech, distribute content, or provide access to compliance documents.",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-050",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2: Understand the capabilities and limitations of GenAI for solving business problems.",
+      "type": "single",
+      "prompt": "Instead of having an FM return an exact tax total from line items, what should the team use for the amount?",
+      "options": [
+        "A larger model checkpoint",
+        "Higher-temperature generation",
+        "A longer few-shot prompt",
+        "Verified deterministic calculator"
+      ],
+      "explanation": "Arithmetic and prescribed tax policy need exact outputs. A verified calculator offers reproducible behavior, whereas generated outputs may vary even with a better model or prompt.",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-051",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3: Describe AWS infrastructure and technologies for building GenAI applications.",
+      "type": "single",
+      "prompt": "A producer needs plain text from recorded interviews before editors summarize them. Which service should start the flow?",
+      "options": [
+        "Amazon Comprehend",
+        "Amazon Transcribe",
+        "Amazon Rekognition",
+        "Amazon Textract"
+      ],
+      "explanation": "Transcribe converts speech audio into text. Once transcripts are available, another service can summarize or analyze them, but the first step is speech recognition.",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-052",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3: Describe the training and fine-tuning process for FMs.",
+      "type": "single",
+      "prompt": "Which intervention does not change model weights?",
+      "options": [
+        "Adding approved context at inference",
+        "Continuing domain pretraining",
+        "Running supervised fine-tuning",
+        "Training a model from scratch"
+      ],
+      "explanation": "Supplying approved context changes the input on an individual request. All the training options optimize model parameters, so their effects persist across requests using the updated model.",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-053",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4: Describe methods to evaluate FM performance.",
+      "type": "single",
+      "prompt": "A model passes an offline test, but operations still needs to understand cost at peak traffic. What should they measure?",
+      "options": [
+        "The most accurate single example",
+        "Number of prompts in training",
+        "Cost per completed task under load",
+        "Parameters per internal layer"
+      ],
+      "explanation": "Traffic tests show how request patterns, retries, token use, and serving capacity affect unit cost. The offline quality result does not establish peak cost.",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-054",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2: Understand the capabilities and limitations of GenAI for solving business problems.",
+      "type": "single",
+      "prompt": "A summary pilot takes four minutes to draft and nine minutes to verify, versus ten minutes manually. What is the time result?",
+      "options": [
+        "Nine minutes slower",
+        "Three minutes slower",
+        "Six minutes faster",
+        "Three minutes faster"
+      ],
+      "explanation": "The full assisted workflow uses thirteen minutes, compared with ten minutes manually. Measuring drafting alone would incorrectly omit the cost of checking the result.",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-055",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3: Describe the training and fine-tuning process for FMs.",
+      "type": "single",
+      "prompt": "A team has curated examples of the unusual response style it needs, but prompt examples still leave consistent mismatches. What experiment is reasonable?",
+      "options": [
+        "Changing runtime permissions",
+        "Supervised fine-tuning",
+        "Rebuilding the client cache",
+        "Expanding document retrieval"
+      ],
+      "explanation": "Supervised fine-tuning can adapt response behavior from paired demonstrations. The team should compare with its prompt baseline on disjoint holdout examples before accepting the extra complexity.",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-056",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1: Describe design considerations for applications that use foundation models (FMs).",
+      "type": "single",
+      "prompt": "A buyer must ask about supplier policies updated every day. Which design most directly keeps the answers current?",
+      "options": [
+        "Pretrain again once per quarter",
+        "Raise the inference temperature",
+        "Retrieve current policy at request time",
+        "Use a larger static context prompt"
+      ],
+      "explanation": "Retrieval can bring the current version into each request. Weight updates or larger prompts alone may still expose old facts and cost more to maintain.",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-057",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1: Explain the development of AI systems that are responsible.",
+      "type": "single",
+      "prompt": "A release review has ten times more examples from one group than another. What should the reviewer do about an uncertain gap?",
+      "options": [
+        "Collect more representative examples",
+        "Replace rates with raw counts",
+        "Treat all observed gaps as causal",
+        "Ignore the smaller group"
+      ],
+      "explanation": "A small sample can make the estimated group rate unstable. Collecting representative evaluation examples provides better evidence without assuming that the initial gap is either false or causal.",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-058",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2: Recognize the importance of transparent and explainable models.",
+      "type": "single",
+      "prompt": "A new operator asks which types of decisions the assistant cannot make. What should the rollout packet contain?",
+      "options": [
+        "Explicit prohibited use cases",
+        "A list of possible FM vendors",
+        "The text of each internal prompt",
+        "Only the headline win rate"
+      ],
+      "explanation": "Documented boundaries help operators identify unsupported use and seek a human decision. Performance averages and vendor names do not tell the operator when the assistant must abstain.",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-059",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2: Recognize the importance of transparent and explainable models.",
+      "type": "single",
+      "prompt": "A buyer wants one document describing intended model use and known limitations. Which artifact fits?",
+      "options": [
+        "A model card",
+        "A token counter",
+        "A network ACL",
+        "An invoice summary"
+      ],
+      "explanation": "A model card records relevant assumptions and limitations for downstream users. Billing, network access controls, and token accounting do not document when the model should be used.",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-060",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2: Understand the capabilities and limitations of GenAI for solving business problems.",
+      "type": "multiple",
+      "prompt": "Which measures best support a pilot for drafting stockroom instructions? Select two.",
+      "options": [
+        "Average prompt length only",
+        "Time including review",
+        "Rate of accepted instructions",
+        "Count of models available"
+      ],
+      "explanation": "A productivity pilot should quantify the time required for completed work and whether the result meets the instructions rubric. Prompt length and catalog size do not establish business benefit.",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-061",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2: Identify practical use cases for AI.",
+      "type": "single",
+      "prompt": "A greenhouse wants tomorrow's water demand in liters, using past daily measurements. What is the natural first ML formulation?",
+      "options": [
+        "Classification",
+        "Clustering",
+        "Regression",
+        "Text generation"
+      ],
+      "explanation": "The required output is a measured numeric quantity. Classification would instead return a discrete label, and clustering would not directly predict future volume.",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-062",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1: Explain the basic concepts of generative AI (GenAI).",
+      "type": "single",
+      "prompt": "A retrieval system ranks product descriptions with a vector distance. What representation is it comparing?",
+      "options": [
+        "Training epochs",
+        "Embeddings",
+        "Model endpoints",
+        "Output tokens"
+      ],
+      "explanation": "An embedding represents input as a vector suitable for similarity comparison. Tokens are input units; epochs count training passes, and endpoints serve model operations.",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-063",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4: Describe methods to evaluate FM performance.",
+      "type": "single",
+      "prompt": "A translation assistant's valid paraphrases keep failing exact match. What should evaluation add?",
+      "options": [
+        "A rubric for semantic fidelity",
+        "An average output length metric",
+        "A larger context quota",
+        "A check for byte-identical output"
+      ],
+      "explanation": "A review rubric can reward meaning preserved in different wording. Matching bytes or counting output length does not tell the reviewer whether the translation is faithful.",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-064",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1: Explain the development of AI systems that are responsible.",
+      "type": "multiple",
+      "prompt": "A sensitive detail appears in generated output despite a training policy. Which actions are appropriate? Select two.",
+      "options": [
+        "Investigate the source pathway",
+        "Mark fluent answers as approved",
+        "Widen access for all reviewers",
+        "Test a sensitive-data filter"
+      ],
+      "explanation": "Finding the source helps address the cause, while testing filters can reduce reoccurrence. More privileges and confidence in the writing style are not evidence of protection.",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-065",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2: Recognize governance and compliance regulations for AI systems.",
+      "type": "single",
+      "prompt": "The pilot meets its business objective, but the authorized dataset owner's approval cannot be found. What is appropriate?",
+      "options": [
+        "Extend access to every team",
+        "Replace the owner with a model",
+        "Launch and ask later",
+        "Hold for documented review"
+      ],
+      "explanation": "The pilot needs verifiable current approval as well as performance evidence. Missing decision evidence must be escalated to a human owner, not silently interpreted as permission.",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "151-event-driven-and-container-platforms",
+  "title": "Event-Driven and Container Platforms",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which partition key preserves revision order for each embedded document?",
+      "options": [
+        "Stable source document ID",
+        "Current UTC timestamp",
+        "New random identifier",
+        "Embedding model family"
+      ],
+      "correct": 0,
+      "explanation": "Keep revisions for one document in order without forcing other documents into the same partition."
+    },
+    {
+      "stage": "check",
+      "question": "RAG document revisions must be reread by time after an embedding worker outage. Which core component retains the event history?",
+      "options": [
+        "An SQS standard queue cleared on receipt",
+        "Kinesis Data Streams with set retention",
+        "A public WebSocket endpoint without storage",
+        "An SNS topic with a single HTTP target"
+      ],
+      "correct": 1,
+      "explanation": "Kinesis retains records independently of consumer processing and can support replay. Live delivery channels without durable history cannot provide that review."
+    },
+    {
+      "stage": "check",
+      "question": "A RAG indexer must replay in order for each source document while processing independent documents concurrently. Which partition key fits?",
+      "options": [
+        "The name of the embedding fleet",
+        "The timestamp of the event",
+        "The stable source document ID",
+        "A new UUID for every revision"
+      ],
+      "correct": 2,
+      "explanation": "A stable document key groups revisions for the required ordering boundary. Independent documents can be processed in parallel without funneling all events through one key."
+    },
+    {
+      "stage": "check",
+      "question": "ECS embedding and reranking workers need native service discovery and connections only within ECS. Which option is the most direct?",
+      "options": [
+        "Front every service with CloudFront",
+        "Subscribe every service to an SNS topic",
+        "Deploy an internal NAT gateway",
+        "Configure ECS Service Connect"
+      ],
+      "correct": 3,
+      "explanation": "Service Connect supports ECS service-to-service networking. Egress, content delivery and application messaging address different problems than discovery and transport."
+    },
+    {
+      "stage": "post",
+      "question": "Which observed record meets the Hawthorn Docks embedding replay gate (retention hours / embedding lag hours / recovery buffer hours)?",
+      "options": [
+        "36 / 24 / 12",
+        "-1 / 24 / 12",
+        "36 / 25 / 12",
+        "24 / 24 / 12"
+      ],
+      "correct": 0,
+      "explanation": "The baseline meets all fixture requirements. The lag is measured from the oldest record needed; the buffer covers time to recover before retention expires."
+    },
+    {
+      "stage": "post",
+      "question": "What should the team do when the embedding replay fixture blocks the change?",
+      "options": [
+        "Remove the adverse scenario from the review",
+        "Record the block and collect missing evidence",
+        "Treat the failure as an automatic exception",
+        "Promote using the alternate case as proof"
+      ],
+      "correct": 1,
+      "explanation": "A passing alternate does not override the failed requirement. Replay can recover indexing only while the required document revisions still exist."
+    }
+  ]
+}

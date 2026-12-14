@@ -1,0 +1,78 @@
+{
+  "lesson": "210-dns-and-content-delivery",
+  "title": "DNS and content delivery",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Authoritative DNS points to the replacement inference endpoint, but a recursive resolver returns the old target. Why?",
+      "options": [
+        "The previous answer can remain cached",
+        "A route table changed the record format",
+        "Origin TLS disabled resolver updates",
+        "CloudFront reset the DNS delegation"
+      ],
+      "correct": 0,
+      "explanation": "Cached answers remain valid to the resolver for their applicable TTL."
+    },
+    {
+      "stage": "check",
+      "question": "What decides whether two CloudFront requests share an entry?",
+      "options": [
+        "KMS key rotation period",
+        "Cache-key composition",
+        "Target group's desired capacity",
+        "DNS zone transfer interval"
+      ],
+      "correct": 1,
+      "explanation": "The cache key partitions responses by selected request components."
+    },
+    {
+      "stage": "check",
+      "question": "A new release needs clients to fetch an updated static file. What helps?",
+      "options": [
+        "Expand the VPC route destination",
+        "Reuse the URI and remove all headers",
+        "Publish with a versioned object name",
+        "Increase TTL before replacing content"
+      ],
+      "correct": 2,
+      "explanation": "Versioned names change the cache lookup while allowing previous assets to support rollback."
+    },
+    {
+      "stage": "check",
+      "question": "What might survive a CloudFront invalidation?",
+      "options": [
+        "The same CloudFront cache entry indefinitely",
+        "A removed distribution configuration",
+        "A stale object blocked from all origins",
+        "A copy cached by a browser"
+      ],
+      "correct": 3,
+      "explanation": "CloudFront invalidation does not directly evict browser caches."
+    },
+    {
+      "stage": "post",
+      "question": "Which DNS setup must private clients be able to query?",
+      "options": [
+        "A private hosted zone associated to the VPC",
+        "A service role with access to object storage",
+        "A VPC log record for every response",
+        "An origin request policy for the CDN"
+      ],
+      "correct": 0,
+      "explanation": "Private answers depend on the resolver's access to the right private hosted zone."
+    },
+    {
+      "stage": "post",
+      "question": "How can you distinguish edge staleness from stale origin content?",
+      "options": [
+        "Count the resolver's route table entries",
+        "Compare edge and direct origin responses",
+        "Increase the global failover TTL first",
+        "Delete the backup after the rollout"
+      ],
+      "correct": 1,
+      "explanation": "An up-to-date origin paired with an old edge response isolates a likely caching difference."
+    }
+  ]
+}

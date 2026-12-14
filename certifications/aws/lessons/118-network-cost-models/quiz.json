@@ -1,0 +1,79 @@
+{
+  "lesson": "118-network-cost-models",
+  "answerOrder": "balanced-shuffle",
+  "title": "Network Cost Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What path can avoid NAT processing for private same-Region S3 training downloads?",
+      "options": [
+        "An S3 gateway endpoint",
+        "Cross-Region VPC peering",
+        "A new shared NAT gateway",
+        "An inbound NLB listener"
+      ],
+      "correct": 0,
+      "explanation": "The workload can send supported S3 requests through a gateway endpoint route."
+    },
+    {
+      "stage": "check",
+      "question": "When can CDN caching reduce origin data transfer?",
+      "options": [
+        "When every viewer requests unique content",
+        "When clients only upload unique objects",
+        "When the origin always disables caching",
+        "When repeated accesses hit cached content"
+      ],
+      "correct": 3,
+      "explanation": "Origin requests are avoided on cache hits, not merely because a distribution exists."
+    },
+    {
+      "stage": "check",
+      "question": "Which entry belongs in a network cost model?",
+      "options": [
+        "Only total requests per instance",
+        "Each cross-zone and processing leg",
+        "Only the Region that owns the bill",
+        "Only the logical payload size"
+      ],
+      "correct": 1,
+      "explanation": "Each applicable leg can have a separate charge even when one logical transfer generated it."
+    },
+    {
+      "stage": "check",
+      "question": "Which cost can a centralized NAT design add for workers in another AZ?",
+      "options": [
+        "Cross-zone data transfer",
+        "Log metric retention for each request",
+        "Object archive retrieval duration",
+        "Lambda provisioned concurrency"
+      ],
+      "correct": 0,
+      "explanation": "Traffic may cross zone boundaries to reach centralized egress, affecting both cost and resilience."
+    },
+    {
+      "stage": "post",
+      "question": "Which item belongs in an interface endpoint break-even review?",
+      "options": [
+        "The retention policy of a DB snapshot",
+        "The TTL on a backup object",
+        "Hourly and processing charges",
+        "The default size of an ACL"
+      ],
+      "correct": 2,
+      "explanation": "Interface endpoints can introduce fixed and per-data processing costs."
+    },
+    {
+      "stage": "post",
+      "question": "What is the first step in pricing a cross-Region pipeline?",
+      "options": [
+        "Create the cheapest archive first",
+        "Multiply inbound bytes only once",
+        "Map source, destination, and each hop",
+        "Count private keys in each Region"
+      ],
+      "correct": 2,
+      "explanation": "Placement and the actual network path establish which pricing rules apply."
+    }
+  ]
+}

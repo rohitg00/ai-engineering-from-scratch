@@ -1,0 +1,340 @@
+{
+  "id": "aws-sap-c03",
+  "slug": "sap-c03",
+  "examCode": "SAP-C03",
+  "credential": "AWS Certified Solutions Architect - Professional",
+  "shortName": "Solutions Architect - Professional",
+  "level": "Professional",
+  "accent": "orange",
+  "summary": "Practice multi-account AWS architecture through model serving, RAG, agent tools, and accelerator economics, then ship an evidence-backed AI architecture packet.",
+  "audience": "Architects and senior engineers who already design and implement solutions on AWS.",
+  "recommendedExperience": [
+    "AWS targets candidates with at least two years of experience designing and implementing AWS cloud solutions."
+  ],
+  "exam": {
+    "items": 75,
+    "timeLimitMinutes": 180,
+    "feeUsd": 300,
+    "validityMonths": 36,
+    "format": "Multiple choice and multiple response; 65 scored and 10 unscored questions",
+    "delivery": "Pearson VUE testing center or online proctored",
+    "guideVersion": "SAP-C03",
+    "effective": "November 17, 2026; verified December 13, 2026",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+  },
+  "domains": [
+    {
+      "id": "cloud-architecture",
+      "name": "Architecture Design and Implementation Built for the Cloud",
+      "weight": 25,
+      "objectives": [
+        "1.1 Design architectures built for the cloud",
+        "1.2 Integrate AI and ML services into architectures",
+        "1.3 Design hybrid cloud integration patterns",
+        "1.4 Design network architectures",
+        "1.5 Design data, storage, and database architectures"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security, Compliance, and Governance",
+      "weight": 25,
+      "objectives": [
+        "2.1 Design identity security architectures",
+        "2.2 Design solutions to implement encryption and key management strategies",
+        "2.3 Design multi-account governance and compliance solutions",
+        "2.4 Design architectures to meet compliance requirements",
+        "2.5 Design security and responsible AI controls"
+      ]
+    },
+    {
+      "id": "cost-optimized-design",
+      "name": "Cost-Optimized Architecture Design",
+      "weight": 15,
+      "objectives": [
+        "3.1 Design architectures based on AWS pricing models",
+        "3.2 Optimize data transfer and network costs",
+        "3.3 Design cost allocation and visibility solutions",
+        "3.4 Optimize storage and database costs"
+      ]
+    },
+    {
+      "id": "resilience-migration",
+      "name": "Resilience, Migration, and Business Continuity",
+      "weight": 15,
+      "objectives": [
+        "4.1 Design migration strategies by using AWS frameworks",
+        "4.2 Design disaster recovery architectures",
+        "4.3 Design solutions to meet business continuity and resiliency requirements"
+      ]
+    },
+    {
+      "id": "operations-automation",
+      "name": "Operational Excellence and Automation",
+      "weight": 20,
+      "objectives": [
+        "5.1 Design infrastructure as code",
+        "5.2 Design CI/CD and DevSecOps pipelines",
+        "5.3 Design observability and monitoring solutions",
+        "5.4 Design operational automation and resilient systems"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/07-model-selection",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/08-offline-simulator-harness",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/150-sap-c03-architecture-review",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/151-event-driven-and-container-platforms",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/152-bedrock-rag-and-inference",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/153-agentcore-and-human-approval",
+      "domains": [
+        "security-governance",
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/155-storage-data-and-database-boundaries",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/156-identity-and-key-separation",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/157-organization-governance-and-audit",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/158-compliance-and-protection-controls",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/160-network-and-storage-economics",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/161-cost-allocation-and-lifecycle",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/162-migration-waves-and-cutover",
+      "domains": [
+        "resilience-migration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/163-disaster-recovery-and-backup",
+      "domains": [
+        "resilience-migration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/164-continuity-and-failure-experiments",
+      "domains": [
+        "resilience-migration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/165-infrastructure-delivery-and-rollback",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/167-solution-architecture-packet",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-sap-c03-diagnostic",
+      "kind": "diagnostic",
+      "title": "SAP-C03 Diagnostic",
+      "timeLimitMinutes": 35,
+      "path": "certifications/aws/assessments/sap-c03/diagnostic.json"
+    },
+    {
+      "id": "aws-sap-c03-mock-01",
+      "kind": "mock",
+      "title": "SAP-C03 Full Practice Exam",
+      "timeLimitMinutes": 180,
+      "path": "certifications/aws/assessments/sap-c03/mock-01.json"
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "sap-c03-four-week",
+      "label": "Four-week review and build plan",
+      "durationDays": 28,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "Week 1: take the diagnostic, complete the shared AWS foundations (00–09), and record your weakest domains.",
+        "Week 2: review architecture, networking, data, identity, and governance (150–158); document the trade-offs you missed.",
+        "Week 3: evaluate costs, rehearse migration and recovery, and practice delivery and observability decisions (159–166).",
+        "Week 4: ship the solution architecture packet (167), sit the timed mock, and revisit the lessons linked from missed questions."
+      ]
+    }
+  ]
+}
