@@ -3,7 +3,7 @@
   "mcp": {
     "rea": {
       "type": "local",
-      "command": ["cmd.exe", "/d", "/c", "npx", "-y", "rea-agents@6.8.0", "mcp"],
+      "command": ["npx", "-y", "rea-agents@6.8.0", "mcp"],
       "enabled": true,
       "timeout": 60000
     }
