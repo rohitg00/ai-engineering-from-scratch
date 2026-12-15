@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "full-stack-agentic-developer",
+  "title": "Full-Stack Agentic Developer",
+  "summary": "Build agent systems end to end: typed tools, the agent loop, MCP servers and clients, orchestration, safety, evaluation, tracing, and release.",
+  "estimatedMinutes": 1570,
+  "lessons": [
+    {"order": 1, "path": "phases/13-tools-and-protocols/01-the-tool-interface", "minutes": 45, "required": true},
+    {"order": 2, "path": "phases/13-tools-and-protocols/04-structured-output", "minutes": 75, "required": true},
+    {"order": 3, "path": "phases/13-tools-and-protocols/05-tool-schema-design", "minutes": 45, "required": true},
+    {"order": 4, "path": "phases/14-agent-engineering/01-the-agent-loop", "minutes": 60, "required": true},
+    {"order": 5, "path": "phases/14-agent-engineering/06-tool-use-and-function-calling", "minutes": 60, "required": true},
+    {"order": 6, "path": "phases/11-llm-engineering/05-context-engineering", "minutes": 90, "required": true},
+    {"order": 7, "path": "phases/14-agent-engineering/07-memory-virtual-context-memgpt", "minutes": 75, "required": true},
+    {"order": 8, "path": "phases/14-agent-engineering/12-anthropic-workflow-patterns", "minutes": 60, "required": true},
+    {"order": 9, "path": "phases/13-tools-and-protocols/06-mcp-fundamentals", "minutes": 55, "required": true},
+    {"order": 10, "path": "phases/13-tools-and-protocols/07-building-an-mcp-server", "minutes": 85, "required": true},
+    {"order": 11, "path": "phases/13-tools-and-protocols/08-building-an-mcp-client", "minutes": 85, "required": true},
+    {"order": 12, "path": "phases/14-agent-engineering/17-claude-agent-sdk", "minutes": 75, "required": true},
+    {"order": 13, "path": "phases/14-agent-engineering/28-orchestration-patterns", "minutes": 60, "required": true},
+    {"order": 14, "path": "phases/16-multi-agent-and-swarms/05-supervisor-orchestrator-pattern", "minutes": 75, "required": true},
+    {"order": 15, "path": "phases/14-agent-engineering/26-failure-modes-agentic", "minutes": 60, "required": true},
+    {"order": 16, "path": "phases/14-agent-engineering/27-prompt-injection-defense", "minutes": 75, "required": true},
+    {"order": 17, "path": "phases/14-agent-engineering/30-eval-driven-agent-development", "minutes": 60, "required": true},
+    {"order": 18, "path": "phases/14-agent-engineering/38-verification-gates", "minutes": 55, "required": true},
+    {"order": 19, "path": "phases/13-tools-and-protocols/20-opentelemetry-genai", "minutes": 75, "required": true},
+    {"order": 20, "path": "phases/14-agent-engineering/29-production-runtimes", "minutes": 60, "required": true},
+    {"order": 21, "path": "phases/11-llm-engineering/13-production-app", "minutes": 120, "required": true},
+    {"order": 22, "path": "phases/17-infrastructure-and-production/20-shadow-canary-progressive", "minutes": 60, "required": true},
+    {"order": 23, "path": "phases/17-infrastructure-and-production/25-security-secrets-audit", "minutes": 60, "required": true}
+  ]
+}
