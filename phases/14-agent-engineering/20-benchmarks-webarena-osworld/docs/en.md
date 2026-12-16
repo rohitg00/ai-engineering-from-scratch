@@ -39,7 +39,9 @@ The self-hosted framing matters — the benchmark is not flaky because the targe
 
 Suppose an agent reaches the checkout page and tries to order three items when the user asked for two. Did it pass?
 
-ClawBench runs on live websites. The interceptor captures the matching final request and blocks it before it reaches the service. A separate evaluator checks the captured payload against the user's instruction. The agent reached the right endpoint, but the quantity is wrong.
+ClawBench runs on live websites. In the [default scoring flow](https://github.com/TIGER-AI-Lab/ClawBench/blob/4b202abbcc055f6d72fe70daf45a5297c295245b/docs/faq.md#what-exactly-does-the-interceptor-block), the interceptor records and blocks a request only if it matches the task’s rule. A separate judge checks the captured payload against the instruction. In this example, the quantity is wrong.
+
+Unmatched requests can reach the live website. A task with a placeholder rule never matches, so it offers no protection against a real submission. Use the local shopping app below to try the checkout example.
 
 Record the corpus version with each score. The [project's run archive](https://claw-bench.com/) covers 283 tasks across 163 websites. After [two ASPCA tasks were removed](https://github.com/TIGER-AI-Lab/ClawBench/commit/a5302bf9af6169540a90bbdc1a179701df37d3f6), the [repository checked on December 16, 2026](https://github.com/TIGER-AI-Lab/ClawBench/blob/4b202abbcc055f6d72fe70daf45a5297c295245b/README.md) lists 281 tasks (152 in V1 and 129 in V2) across the same 163 websites.
 
@@ -119,7 +121,7 @@ Output: per-task success rate and trajectory efficiency, mirroring OSWorld-Human
 | WebArena | "Web agent benchmark" | 812 tasks across 4 self-hosted apps; gym-style evaluation |
 | VisualWebArena | "Visual WebArena" | Visually grounded WebArena; screenshots are observations |
 | OSWorld | "Desktop agent benchmark" | 369 tasks on real Ubuntu/Windows/macOS |
-| ClawBench | "Live web benchmark" | The interceptor captures the final request. A separate evaluator checks its contents. |
+| ClawBench | "Live web benchmark" | Only matching requests are captured and blocked. A separate judge checks the contents. Placeholder rules never match. |
 | GUI grounding | "Pixel-to-element mapping" | Model localizing UI elements in 1920x1080 |
 | Operational knowledge | "OS know-how" | Which menu, which shortcut, which preference pane |
 | OSWorld-G | "Grounding suite" | 564 grounding-only samples + training set |
