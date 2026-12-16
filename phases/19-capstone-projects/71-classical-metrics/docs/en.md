@@ -15,6 +15,10 @@
 - Dispatch on the metric_name field from lesson 70 so the runner stays metric-agnostic.
 - Pin the behaviour with reference vectors drawn from worked examples, not from a third-party library.
 
+```figure
+cd-bleu-overlap
+```
+
 ## Why reimplement
 
 You will read papers that report BLEU 28.3 and another that reports BLEU 0.283. You will find ROUGE-L scores that differ by ten points across two libraries because one truncates to lowercase and the other does not. The fastest way to stop being confused is to write the metrics yourself, then point at the line where the tokenizer is decided and the line where the smoothing is applied. After that, comparing numbers across papers becomes a matter of reading the metric setup, not arguing about libraries.
@@ -23,7 +27,7 @@ Stdlib plus numpy is enough. BLEU is counting and a clamp. ROUGE-L is dynamic pr
 
 ## Tokenisation
 
-The tokenizer is `re.findall(r"\w+", text.lower())`. Lowercase, alphanumeric runs, drop punctuation. Every metric in this lesson uses this exact tokenizer. The runner does not get to choose. If you swap tokenizers, you are running a different benchmark.
+The tokenizer is `re.findall(r"\w+", text.lower())`. Lowercase, runs of word characters (letters, digits, and underscore), drop everything else. Every metric in this lesson uses this exact tokenizer. The runner does not get to choose. If you swap tokenizers, you are running a different benchmark.
 
 ```python
 TOKEN_RE = re.compile(r"\w+", re.UNICODE)
@@ -62,7 +66,7 @@ For multi-target tasks, we take the best F1 over the target list. That matches t
 
 ## BLEU-4
 
-BLEU is the canonical machine-translation metric and it still shows up in summarisation work. The formulation we use is corpus-level BLEU-4 with the standard brevity penalty and additive-one smoothing on modified n-gram counts so a single missing 4-gram does not push the score to zero.
+BLEU is the canonical machine-translation metric and it still shows up in summarisation work. The formulation we use is sentence-level BLEU-4, scored per prediction and reference pair, with the standard brevity penalty and additive-one smoothing on modified n-gram counts so a single missing 4-gram does not push the score to zero.
 
 For each candidate-reference pair, we count modified n-gram precision for n equals 1, 2, 3, 4. Modified precision clips the candidate n-gram count by the maximum count of that n-gram in any reference, so a candidate cannot inflate by repeating one phrase. The geometric mean across the four precisions is wrapped by the brevity penalty.
 
@@ -101,11 +105,11 @@ def lcs_length(a, b):
     return int(dp[n, m])
 ```
 
-The numpy table makes the implementation legible; pure Python lists would work too. Tasks that opt into ROUGE-L pay the O(n m) cost per task. For typical summary lengths that stays under a millisecond.
+The numpy table makes the implementation legible; pure Python lists would work too. Tasks that opt into ROUGE-L pay the $O(n m)$ cost per task. For typical summary lengths that stays under a millisecond.
 
 ## Accuracy
 
-For multi-target classification tasks, accuracy reduces to exact-match against a single normalised target. We expose it as a separate function so the dispatcher can dispatch on `metric_name` without going through string comparisons inside the runner.
+For classification tasks, accuracy reduces to exact-match: the prediction scores 1 if it matches any normalised target in the list. We expose it as a separate function so the dispatcher can dispatch on `metric_name` without going through string comparisons inside the runner.
 
 ## Dispatch contract
 

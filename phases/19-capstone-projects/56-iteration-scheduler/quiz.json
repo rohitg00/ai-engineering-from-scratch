@@ -6,72 +6,72 @@
       "stage": "pre",
       "question": "Why does the scheduler use UCB scoring instead of always picking the current best branch?",
       "options": [
-        "Because UCB is faster to compute",
-        "Because greedy picks never explore; UCB balances exploitation with exploration",
-        "Because asyncio requires UCB",
-        "Because the queue cannot be sorted otherwise"
+        "Because the queue cannot be sorted otherwise once branches have unequal run counts",
+        "Because asyncio requires UCB scores to decide which task is awaited next",
+        "Because UCB is faster to compute than a mean when many branches are in flight",
+        "Because greedy picks never explore; UCB balances exploitation with exploration"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Greedy locks onto the first lead. Uniform never exploits. UCB picks the leader while reserving capacity for less-explored branches via the sqrt(ln N / n) term."
     },
     {
       "stage": "pre",
       "question": "What score does a branch with zero completed runs receive under UCB1?",
       "options": [
-        "Zero",
-        "The exploration constant c",
         "Positive infinity, so untried branches are always picked first",
-        "The mean reward of all other branches"
+        "The mean reward of all other branches, so it ties with the field",
+        "Zero, so untried branches wait until every other branch is pruned",
+        "The exploration constant c, so untried branches tie at the same score"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "The lesson assigns +inf for runs=0. This guarantees every branch is tried at least once before any branch is revisited."
     },
     {
       "stage": "check",
       "question": "How does the scheduler keep multiple slots busy?",
       "options": [
-        "It runs the runner in a thread pool",
-        "It uses asyncio.create_task per dispatched hypothesis and awaits FIRST_COMPLETED on the in-flight set",
-        "It uses multiprocessing",
-        "It blocks the event loop on a sleep"
+        "It uses asyncio.create_task per hypothesis and awaits FIRST_COMPLETED on the in-flight set",
+        "It runs each runner call in a thread pool executor and joins the threads after every batch",
+        "It blocks the event loop on a sleep call and polls each experiment once per second",
+        "It uses multiprocessing with one worker process per slot and a shared hypothesis queue"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Each dispatched hypothesis becomes a task. The main loop waits on FIRST_COMPLETED so a finished slot is freed immediately and another hypothesis is dispatched."
     },
     {
       "stage": "check",
       "question": "When does the scheduler emit a paper.trigger for a branch?",
       "options": [
-        "Every time a result lands on that branch",
-        "On the first result whose branch mean meets or exceeds the paper threshold, and only once per branch",
-        "Only at the end of the run",
-        "When the prune floor is hit"
+        "Every time a result lands on that branch whose mean is above the paper threshold",
+        "When the prune floor is hit and the branch has completed its minimum number of runs",
+        "Only at the end of the run, once for the branch with the best mean reward",
+        "On the first result whose branch mean meets the paper threshold, and only once per branch"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "The trigger fires once per branch, the first time the branch's mean crosses the threshold. The paper_triggered flag on BranchStats prevents repeats."
     },
     {
       "stage": "post",
       "question": "What happens to a branch whose mean reward stays below the prune floor after the minimum-runs threshold?",
       "options": [
-        "Nothing; UCB will eventually pick another branch",
-        "The branch is marked pruned and remaining hypotheses on that branch are removed from the queue",
-        "The scheduler raises an exception",
-        "The reward floor is lowered automatically"
+        "Nothing; UCB eventually picks another branch once its score drops below the others",
+        "The reward floor is lowered automatically until the branch's mean clears it again",
+        "The branch is marked pruned and its remaining hypotheses leave the queue",
+        "The scheduler raises an exception and stops the run before the next dispatch"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Pruning removes the branch from future scheduling. Pruning is separate from the picker: UCB ranks, pruning culls."
     },
     {
       "stage": "post",
       "question": "Which two budgets does the scheduler enforce as hard limits?",
       "options": [
-        "Memory and CPU",
-        "max_experiments (total runs) and max_seconds (wall clock)",
-        "slots and queue depth",
-        "paper triggers and prune count"
+        "Memory and CPU caps enforced on every experiment subprocess",
+        "paper triggers and prune count, as totals across all branches",
+        "slots and queue depth, checked before each dispatch loop",
+        "max_experiments (total runs) and max_seconds (wall clock)"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Both fire as stop reasons. max_experiments caps total work. max_seconds caps wall time. The trace records which one stopped the run."
     }
   ]

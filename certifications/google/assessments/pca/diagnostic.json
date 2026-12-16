@@ -1,0 +1,251 @@
+{
+  "id": "google-pca-diagnostic",
+  "version": 1,
+  "track": "google-pca",
+  "kind": "diagnostic",
+  "title": "Professional Cloud Architect Diagnostic",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pca-diagnostic-001",
+      "domain": "architecture-design",
+      "objective": "Design for business requirements",
+      "type": "single",
+      "prompt": "A dispatch team wants a model to surface every confirmed temperature excursion for review. What should the architecture review establish first?",
+      "options": [
+        "A database size for next year",
+        "A standard frontend framework",
+        "An owner and completeness target",
+        "The name of the managed runtime"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A dispatch owner and a measurable excursion recall target establish how to evaluate the model before picking a training or serving platform. Track false alerts separately so high recall cannot hide excessive review work.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-002",
+      "domain": "architecture-design",
+      "objective": "Design network, storage, and compute resources",
+      "type": "single",
+      "prompt": "Hourly scans of labeled training records must not contend with live writes in the existing OLTP system. Which change best separates them?",
+      "options": [
+        "Raise the transaction isolation level",
+        "Apply a larger connection pool",
+        "Run aggregates inside each write",
+        "Replicate data to analytic storage"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An analytical copy isolates training-data scans from request-time writes. The transactional source remains the sole write authority, and a refresh schedule defines how current the training copy must be.",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-003",
+      "domain": "infrastructure-provisioning",
+      "objective": "Configure network topologies",
+      "type": "single",
+      "prompt": "A warehouse sends training data to Google Cloud over dynamically routed hybrid connectivity. Which Google Cloud service exchanges routes over BGP?",
+      "options": [
+        "Cloud CDN",
+        "Cloud Armor",
+        "Cloud Router",
+        "Cloud Scheduler"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cloud Router provides dynamic route exchange in supported hybrid designs; the data path and failure tolerance still need independent review.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-004",
+      "domain": "infrastructure-provisioning",
+      "objective": "Orchestrate end-to-end ML workflows",
+      "type": "single",
+      "prompt": "An ML team needs auditable preparation, training, evaluation and registration with the same steps on reruns. What should they provision?",
+      "options": [
+        "Versioned Agent Platform Pipelines",
+        "One manual deployment script per operator",
+        "Permanent interactive training notebooks",
+        "A shared artifact version named latest"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Versioned pipeline steps and recorded inputs make experiments reproducible and preserve evidence about which model cleared the acceptance gate before registration.",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-005",
+      "domain": "security-compliance",
+      "objective": "Design for security",
+      "type": "single",
+      "prompt": "External CI deploys the production release of a model-serving container. How should the federated principal be scoped?",
+      "options": [
+        "Trust all users from the CI provider",
+        "Share one role with every branch",
+        "Grant every project a broad runtime role",
+        "Restrict by repository and environment"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A narrowly scoped identity and claim conditions prevent another repository or unapproved workflow from inheriting authority to change the production environment.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-006",
+      "domain": "security-compliance",
+      "objective": "Design for compliance",
+      "type": "single",
+      "prompt": "A medical model's approved training inputs are copied to another region for recovery. What should an architect verify before enabling the copy?",
+      "options": [
+        "The export archive is compressed",
+        "The compute dashboard is healthy",
+        "The backup location is permitted",
+        "The primary bucket has a label"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Recovery is part of the data lifecycle; an allowed primary location does not automatically authorize a copy elsewhere or change retention requirements.",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-007",
+      "domain": "process-optimization",
+      "objective": "Analyze and define technical processes",
+      "type": "single",
+      "prompt": "An embedding batch fails after deployments, but the team keeps increasing memory without tracking model and image versions. What is the best process change?",
+      "options": [
+        "Migrate all jobs to another runtime",
+        "Correlate error traces with versions",
+        "Disable alert grouping across teams",
+        "Increase every worker limit weekly"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Correlated telemetry can distinguish a release regression from demand or capacity problems and avoids treating a recurring symptom as a cause.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-008",
+      "domain": "process-optimization",
+      "objective": "Analyze and define business processes",
+      "type": "single",
+      "prompt": "Two proposals for a RAG assistant report different savings because one excludes manual review. What is the first correction?",
+      "options": [
+        "Discard all non-compute charges",
+        "Agree on shared cost boundaries",
+        "Choose the cheapest API alone",
+        "Require identical hardware in both"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Total cost must reflect comparable work, including manual labor and shared services, so the decision does not externalize recurring costs.",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-009",
+      "domain": "implementation",
+      "objective": "Advise teams on successful deployment",
+      "type": "single",
+      "prompt": "After a migration rehearsal, counts agree but several account balances differ. What should the owner do?",
+      "options": [
+        "Lower the record sampling rate",
+        "Promote because the counts match",
+        "Switch traffic while retrying reports",
+        "Block promotion and reconcile values"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Matching counts do not establish correctness; the team needs reconciliation of business invariants and evidence to approve the write cutover.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-010",
+      "domain": "implementation",
+      "objective": "Interact with Google Cloud programmatically",
+      "type": "single",
+      "prompt": "A change to production routing for a new inference backend needs peer review. Which artifact fits?",
+      "options": [
+        "A Terraform plan against the target",
+        "An unreviewed command history",
+        "A local emulator success message",
+        "A console screenshot after rollout"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A targeted plan describes the proposed configuration and can be reviewed before approval; production behavior still needs a controlled verification.",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-011",
+      "domain": "operations-excellence",
+      "objective": "Use observability solutions",
+      "type": "single",
+      "prompt": "A labeling team reports slow training dataset downloads in one geography only. Which measurement is most useful first?",
+      "options": [
+        "User-facing latency by region",
+        "Global mean database CPU",
+        "Aggregate object counts by day",
+        "Total monthly export volume"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Segmenting the end-user latency by geography helps establish the scope and whether global averages are concealing a local network or application failure.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-012",
+      "domain": "operations-excellence",
+      "objective": "Ensure reliability in production",
+      "type": "single",
+      "prompt": "The retrieval service starts after a restore, but the newest recovered policy write preceded disruption by two hours. RPO is 15 minutes. What conclusion follows?",
+      "options": [
+        "The restoration time missed its target",
+        "The recovery point missed its target",
+        "The availability objective was achieved",
+        "The latest deployment failed its health check"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The gap from the latest recoverable committed write to the disruption exceeds the tolerated data loss. The gap does not measure how long service restoration took.",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    }
+  ]
+}

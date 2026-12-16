@@ -1,0 +1,22 @@
+{
+  "metric": "Backlog drain time (min)",
+  "limit": 50,
+  "monthly_budget_usd": 5100,
+  "options": [
+    {
+      "name": "Spot-only workers",
+      "observation": 95,
+      "monthly_usd": 2300
+    },
+    {
+      "name": "Baseline plus elastic pool",
+      "observation": 42,
+      "monthly_usd": 3900
+    },
+    {
+      "name": "All reserved capacity",
+      "observation": 23,
+      "monthly_usd": 6800
+    }
+  ]
+}

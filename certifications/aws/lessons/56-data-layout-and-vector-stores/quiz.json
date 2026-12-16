@@ -1,0 +1,78 @@
+{
+  "lesson": "56-data-layout-and-vector-stores",
+  "title": "Lay Out a Data Lake and Choose a Vector Store",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should preserve the original repair photographs?",
+      "options": [
+        "A model registry entry",
+        "An embedding in OpenSearch",
+        "An Athena query plan",
+        "A versioned S3 object"
+      ],
+      "correct": 3,
+      "explanation": "Keep the actual image in durable object storage. An embedding is a derived representation for retrieval and cannot restore the original asset or its metadata."
+    },
+    {
+      "stage": "check",
+      "question": "Analysts mainly filter by invoice month. What reduces bytes scanned?",
+      "options": [
+        "Partition by invoice month",
+        "Sort by uploader name",
+        "Store rows as pictures",
+        "Partition by invoice UUID"
+      ],
+      "correct": 0,
+      "explanation": "Matching the partition key to a common bounded predicate lets the engine prune files before scanning. A unique invoice ID would create many tiny partitions and does not match month-range queries."
+    },
+    {
+      "stage": "check",
+      "question": "A filtered result must link to approved policy text. What should each embedding record retain?",
+      "options": [
+        "Only the vector dimension",
+        "Source version and object ID",
+        "Only a similarity score",
+        "Random reload timestamp and ID"
+      ],
+      "correct": 1,
+      "explanation": "A durable source ID and version tie each vector to the exact evidence used by a response. A score or vector shape cannot validate provenance after reindexing."
+    },
+    {
+      "stage": "check",
+      "question": "Existing relational product tables must join with vector matches. Which candidate fits?",
+      "options": [
+        "SageMaker Model Monitor",
+        "Glue DataBrew",
+        "RDS with pgvector",
+        "Kinesis Data Streams"
+      ],
+      "correct": 2,
+      "explanation": "RDS with a compatible PostgreSQL pgvector setup can keep vectors alongside relational product data, where predicates and joins are already required. A stream and a monitor do not answer this query."
+    },
+    {
+      "stage": "post",
+      "question": "How many four-megabyte partitions fit in a 32 MB scan limit?",
+      "options": [
+        "12",
+        "16",
+        "4",
+        "8"
+      ],
+      "correct": 3,
+      "explanation": "Eight partitions at four megabytes each consume the entire budget, before compression or projection changes the measured bytes in a real table."
+    },
+    {
+      "stage": "post",
+      "question": "What must remain separate from retrieval metadata filters?",
+      "options": [
+        "Authorization to underlying objects",
+        "The label on the query",
+        "The exact table partition count",
+        "The average raw file size"
+      ],
+      "correct": 0,
+      "explanation": "Metadata filters narrow the search result. They are not a substitute for enforcing access to the index, authoritative objects, or service endpoints at the identity boundary."
+    }
+  ]
+}

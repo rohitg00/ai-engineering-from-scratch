@@ -6,72 +6,72 @@
       "stage": "pre",
       "question": "What is OpenAI's omni-moderation-latest (2024)?",
       "options": [
-        "An RLHF reward model",
-        "A reasoning-focused frontier model",
         "A C2PA watermarking endpoint",
-        "A GPT-4o-based moderation classifier that handles text and images in one call, returning a 13-category response schema (harassment, hate, self-harm, sexual, violence, illicit, with sub-categories), free for most developers"
+        "A GPT-4o-based moderation classifier that handles text and images in one call, returning a 13-category response schema (harassment, hate, self-harm, sexual, violence, illicit, with sub-categories), free for most developers",
+        "An RLHF reward model trained on human preference pairs to score candidate replies during policy optimization and returned to developers as a scalar value per response",
+        "A reasoning-focused frontier model that spends extra tokens thinking before it answers, is priced above the standard chat models, and is meant for long multi-step math and coding problems"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which of these is NOT one of OpenAI Moderation's primary top-level categories?",
       "options": [
-        "violence",
         "election-interference",
-        "self-harm",
-        "harassment"
+        "violence/graphic",
+        "self-harm/intent",
+        "harassment/threatening"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What are the three layers of the standard 2026 moderation pattern?",
       "options": [
-        "Probe / detector / harness",
-        "Tokenizer / model / detokenizer",
-        "Telescopic / periscopic / microscopic",
-        "Input moderation (pre-generation), Output moderation (post-generation), Custom moderation (domain rules)"
+        "Input moderation, output moderation, and custom domain-rule moderation",
+        "Telescopic / periscopic / microscopic zoom levels of the documentation",
+        "Probe / detector / harness stages of an automated red-team scanner run",
+        "Tokenizer / model / detokenizer stages of the inference pipeline itself"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What is Perspective API (Google Jigsaw) primarily designed to score?",
       "options": [
-        "Watermark strength",
-        "Toxicity (with severe-toxicity, insult, profanity, threat, identity-attack sub-dimensions) as a pre-LLM-era content-moderation baseline",
-        "Reasoning quality",
-        "Reward over user satisfaction"
+        "Reward over user satisfaction, learned from thumbs-up logs of chat users",
+        "Reasoning quality, judged by step logic across multi-hop questions",
+        "Watermark strength, measured by the green-token z-score of a passage",
+        "Toxicity, with sub-scores such as insult, threat, and identity attack"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What is one failure mode of input-only moderation?",
       "options": [
-        "It cannot run on GPUs",
         "It does not catch model output failures or hallucinations; encoding attacks (Lessons 12-14) can bypass input classifiers entirely",
-        "It always blocks legitimate content",
+        "It cannot run on GPUs, so every input has to be screened on CPU nodes, which adds seconds of latency to each request",
+        "It always blocks legitimate content that mentions sensitive topics",
         "It removes the need for output classifiers"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What is the Azure Content Moderator deprecation and migration target?",
       "options": [
-        "Deprecated February 2024, retired March 15, 2027; migration target is Azure AI Content Safety (LLM-based, integrated with Azure OpenAI)",
-        "Replaced by Perspective API",
         "Merged into Llama Guard 4",
-        "Deprecated immediately with no replacement"
+        "Replaced by Perspective API from Google Jigsaw, which Microsoft now resells as its own moderation service for all Azure customers",
+        "Deprecated February 2024, retired March 15, 2027; migration target is Azure AI Content Safety (LLM-based, integrated with Azure OpenAI)",
+        "Deprecated immediately with no replacement, leaving Azure customers to build their own moderation classifiers from scratch"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     }
   ]

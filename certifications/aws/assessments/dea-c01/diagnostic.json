@@ -1,0 +1,340 @@
+{
+  "id": "aws-dea-c01-diagnostic",
+  "version": 1,
+  "track": "aws-dea-c01",
+  "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
+  "title": "Data Engineer Associate Diagnostic",
+  "summary": "Identify which guide domains to practice first. These original scenarios produce a raw practice result, not a scaled AWS score.",
+  "timeLimitMinutes": 25,
+  "questions": [
+    {
+      "id": "dea-diagnostic-001",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 Perform data ingestion",
+      "type": "single",
+      "prompt": "A RAG corpus must be rebuilt every Sunday from a complete versioned file snapshot, not a change log. Which option meets that need without a stream consumer?",
+      "options": [
+        "Use an API audit trail for the source rows",
+        "Schedule a batch load from the snapshot",
+        "Use a crawler to replace the table records",
+        "Read changes continuously from an empty stream"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The required cadence and complete files support batch ingestion. Crawler metadata, API activity and an unavailable log stream cannot substitute for the source snapshot.",
+      "references": [
+        "certifications/aws/lessons/175-dea-exam-blueprint",
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-002",
+      "domain": "data-store-management",
+      "objective": "2.1 Choose a data store",
+      "type": "single",
+      "prompt": "A model evaluation team needs occasional SQL over monthly inference files in S3 but does not need fast transactions. Which starting approach fits?",
+      "options": [
+        "Use IAM role names as index values",
+        "Run a key-value request for each column",
+        "Query curated S3 files with Athena",
+        "Store all raw records as CloudTrail events"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Athena can query object-backed tables without staging every record in a transactional system. The alternatives target access control, audit, or inconsistent query patterns.",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-003",
+      "domain": "operations-and-support",
+      "objective": "3.3 Maintain and monitor data pipelines",
+      "type": "single",
+      "prompt": "The embedding workflow reports success, but the independently measured index served by the RAG assistant is a day late. Which investigation should follow?",
+      "options": [
+        "Compare the published revision with staged outputs",
+        "Inspect only the count of worker processes",
+        "Assume permissions are valid for every reader",
+        "Increase the monitor window and close the incident"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The public revision is behind even though computation completed. Inspect the release boundary and consumer access rather than equating worker success with availability.",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-004",
+      "domain": "security-and-governance",
+      "objective": "4.1 Apply authentication mechanisms",
+      "type": "single",
+      "prompt": "A scheduled feature job currently uses a developer's static key to fetch approved objects. What is the better default?",
+      "options": [
+        "Run it with its own scoped temporary role",
+        "Give every developer the same encryption key",
+        "Embed the key in a job parameter visible to readers",
+        "Create a shared operator identity with a static key"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A dedicated role avoids employee credentials and supports scoped temporary credentials. Shared or embedded static credentials add exposure and make ownership harder to verify.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-005",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 Transform and process data",
+      "type": "single",
+      "prompt": "One inference event producer sends latency in milliseconds and another in seconds. Evaluators need exact millisecond totals. What should the curated layer do?",
+      "options": [
+        "Discard the unit and keep both values unchanged",
+        "Convert all missing values into measured zeros",
+        "Infer the unit from the displayed magnitude",
+        "Normalize units explicitly before publishing"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An explicit contract makes the representation comparable and repeatable. Numeric magnitude cannot reliably identify the unit, and substituting zero changes measured totals.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish",
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-006",
+      "domain": "data-store-management",
+      "objective": "2.2 Understand data cataloging systems",
+      "type": "single",
+      "prompt": "An ML analyst asks whether cataloging yesterday's inference files creates a second data copy for SQL. Which answer is accurate?",
+      "options": [
+        "The table automatically creates a warehouse replica",
+        "The catalog publishes a separate object backup",
+        "The catalog stores metadata pointing at the data",
+        "The crawler copies every record into the catalog"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A technical catalog records schema and locations. Processing or loading may separately create a copy, but registration by itself does not copy the underlying objects.",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-007",
+      "domain": "operations-and-support",
+      "objective": "3.4 Ensure data quality",
+      "type": "single",
+      "prompt": "An embedding-input gate accepts any batch with zero rejects. It just received an empty batch that should contain 20 documents. What is missing?",
+      "options": [
+        "An expected-input completeness assertion",
+        "A broader source role session permission",
+        "An extra check that all staged columns have names",
+        "A count of currently open database sessions"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Zero rejects only describes arrived rows. A completeness assertion checks that the stated input was actually delivered and would block this release.",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-008",
+      "domain": "security-and-governance",
+      "objective": "4.2 Apply authorization mechanisms",
+      "type": "single",
+      "prompt": "A model evaluator queries encrypted telemetry. The object and table grants passed review, but the query was denied decryption. What should be inspected?",
+      "options": [
+        "The query result's storage retention window",
+        "Key permissions for the actual decrypting principal",
+        "The table's partition registration interval",
+        "The public title of the reporting dashboard"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Decryption is a separate authorization layer. Verify the principal that actually accesses the key rather than assuming catalog or object permissions extend to it.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-009",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 Orchestrate data pipelines",
+      "type": "multiple",
+      "prompt": "A nightly job sees a documented retryable timeout while publishing. Which two measures preserve the release contract?",
+      "options": [
+        "Publish despite missing prior validation",
+        "Promote every attempt as a new dataset",
+        "Use the same logical write identity",
+        "Use bounded retry attempts and time"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "A retry budget constrains transient handling, and the stable identity makes ambiguous writes reconcilable. Skipping validation or publishing every attempt can corrupt the serving lifecycle.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-010",
+      "domain": "data-store-management",
+      "objective": "2.3 Manage the lifecycle of data",
+      "type": "single",
+      "prompt": "An embedding snapshot archive saves money but increases restore time beyond the RAG incident recovery deadline. Which measure resolves the trade-off?",
+      "options": [
+        "Make the archive names easier to scan",
+        "Move the ingestion job into a wider schedule",
+        "Choose and test a faster retrieval path",
+        "Extend retention and leave recovery unchanged"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Retaining bytes longer does not make them available faster. A restore test under the selected retrieval class checks the actual time requirement.",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-011",
+      "domain": "operations-and-support",
+      "objective": "3.2 Analyze data by using AWS services",
+      "type": "single",
+      "prompt": "A daily report counts distinct device events but sums a device fee after joining to many event rows. Which technique fixes fee inflation?",
+      "options": [
+        "Replace all joins with a larger partition filter",
+        "Aggregate events to one row per device first",
+        "Use distinct fee values rather than device IDs",
+        "Drop devices whose fee matches any other fee"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A per-device event aggregation restores the intended join grain. Identical fees can belong to multiple legitimate devices and must not be deduplicated by amount.",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-012",
+      "domain": "security-and-governance",
+      "objective": "4.4 Prepare logs for audit",
+      "type": "multiple",
+      "prompt": "An investigation needs the captured caller of a bucket configuration API and the worker's reject decision. Which two sources fit?",
+      "options": [
+        "Structured application logs for the reject rule",
+        "Storage pricing records for the API caller",
+        "Catalog documentation for the actual reject",
+        "CloudTrail for the captured API action"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "CloudTrail measures captured API activity, while the application log describes the worker's own decision. Pricing and schema records do not supply those two facts.",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-013",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 Apply programming concepts",
+      "type": "multiple",
+      "prompt": "A model feature consumer replays inference-event positions after a restart. Which two properties should the fixture test?",
+      "options": [
+        "A duplicate does not advance progress again",
+        "An unseen gap does not advance the checkpoint",
+        "A failed write always authorizes a later one",
+        "All shards use one common last record number"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Previously committed deliveries should be safe to replay, and missing work must not be skipped. Stream ordering and progress belong to a declared partition.",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-014",
+      "domain": "data-store-management",
+      "objective": "2.4 Design data models and schema evolution",
+      "type": "multiple",
+      "prompt": "An inference log revision drops a field required by two model evaluators. Which two actions reduce compatibility risk?",
+      "options": [
+        "Keep a temporary compatible representation",
+        "Use a newer scheduler to hide the change",
+        "Validate old queries against the release",
+        "Change the dataset name but retain the break"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "A compatible representation provides migration time and representative reads verify it. Renaming and scheduling do not correct a broken reader contract.",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-015",
+      "domain": "operations-and-support",
+      "objective": "3.1 Automate data processing by using AWS services",
+      "type": "single",
+      "prompt": "A scheduled job must wait for a file check before making a warehouse table visible. What should manage that sequence?",
+      "options": [
+        "A separate timer set later than the check",
+        "A new lifecycle class for written files",
+        "An API audit lookup on the source role",
+        "An orchestrated dependency with an explicit success gate"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A dependency gate proceeds only after the check actually succeeds. A timer estimates completion but cannot distinguish blocked validation from successful validation.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-016",
+      "domain": "security-and-governance",
+      "objective": "4.5 Understand data privacy and governance",
+      "type": "single",
+      "prompt": "A source document was withdrawn, but a shared RAG index still answers queries for it. What should be included in the withdrawal?",
+      "options": [
+        "Leave the index until the next unrelated import",
+        "Delete only the program's public index documentation",
+        "Change the query tool's label for the old record",
+        "Remove the serving entry and reconcile rebuild copies"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Derived indexes and rebuild inputs can retain withdrawn material. Cover both the visible artifact and any copies that could reconstruct the removed content.",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    }
+  ]
+}

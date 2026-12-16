@@ -1,0 +1,78 @@
+{
+  "lesson": "62-training-and-hyperparameter-tuning",
+  "title": "Train and Tune a Model with Measurable Objectives",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What determines which training job wins the tuning study?",
+      "options": [
+        "The best training-set accuracy",
+        "The declared validation objective",
+        "The largest artifact file size",
+        "The latest job completion time"
+      ],
+      "correct": 1,
+      "explanation": "Rank by the metric and direction chosen before the study. A timestamp or training-only score cannot answer whether the trial generalizes to the validation examples."
+    },
+    {
+      "stage": "check",
+      "question": "What stays unused until hyperparameters are frozen?",
+      "options": [
+        "The training job event log",
+        "The worker instance quota",
+        "The final held-out test set",
+        "The declared validation examples"
+      ],
+      "correct": 2,
+      "explanation": "Repeated decisions based on the test set adapt the workflow to it. Reserve it for independent measurement after the tuning and selection process."
+    },
+    {
+      "stage": "check",
+      "question": "A positive class is rare. Which objective better tests positive-ranking quality than accuracy alone?",
+      "options": [
+        "Total number of negative examples",
+        "Size of the saved model file",
+        "Overall training rows per second",
+        "Precision-recall area under curve"
+      ],
+      "correct": 3,
+      "explanation": "Precision-recall behavior is informative about positive retrieval when negatives dominate. Accuracy alone can reward always predicting the majority class."
+    },
+    {
+      "stage": "check",
+      "question": "A job exits successfully but exposes no parseable validation metric. What should happen?",
+      "options": [
+        "Fix metric reporting before ranking",
+        "Call the highest runtime the winner",
+        "Substitute observed CPU utilization",
+        "Compare only the newest artifacts"
+      ],
+      "correct": 0,
+      "explanation": "A healthy process is not evidence of a valid score. Fix or exclude malformed measurements so the study ranking actually reflects the predefined objective."
+    },
+    {
+      "stage": "post",
+      "question": "Four workers take three minutes per wave. How long does a 17-trial fixture take?",
+      "options": [
+        "17",
+        "15",
+        "51",
+        "12"
+      ],
+      "correct": 1,
+      "explanation": "Four waves cover sixteen trials. The remaining trial requires a fifth wave, so the simple duration model returns fifteen minutes."
+    },
+    {
+      "stage": "post",
+      "question": "What is the correct relationship between parallelism and study cost?",
+      "options": [
+        "It has no effect on wall-clock completion time",
+        "It guarantees a lower bill for every worker type",
+        "It can reduce elapsed time without reducing worker-hours",
+        "It reduces worker-hours in direct proportion to trials"
+      ],
+      "correct": 2,
+      "explanation": "Concurrency overlaps resource use in time; it does not remove the resources work requires. Quotas, overhead, interruptions, and utilization also affect the actual bill."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 > A research agent that asks the same question twice is wasting tokens. The trick is forcing each draft to land somewhere new.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 19 Track A lessons 20-29
 **Time:** ~90 minutes
 
@@ -40,6 +40,10 @@ Hypothesis
 `variables` and `metric` are not free text. The parser pulls them from a tagged response. The runner in lesson fifty-two reads these fields directly when it builds the experiment config.
 
 `baseline_ref` is optional but recommended. The evaluator in lesson fifty-three needs a baseline to compare against. If the hypothesis omits one, the evaluator falls back to the previous run on the same metric.
+
+```figure
+cg-novelty-ramp
+```
 
 ## Architecture
 

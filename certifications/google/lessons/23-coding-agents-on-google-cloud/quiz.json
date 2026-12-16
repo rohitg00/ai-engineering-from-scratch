@@ -1,0 +1,78 @@
+{
+  "lesson": "23-coding-agents-on-google-cloud",
+  "title": "Coding Agents on Google Cloud: Antigravity, Claude Code, and Sandboxes",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should headless CI coding-agent jobs run in ephemeral GKE sandboxes instead of a shared VM?",
+      "options": [
+        "GKE sandboxes automatically approve and merge pull requests without human review",
+        "Ephemeral sandboxes isolate untrusted builds and reset state per job",
+        "Shared VMs disable MCP server discovery for Claude Code",
+        "Shared VMs cannot install Python compilers for Antigravity"
+      ],
+      "correct": 1,
+      "explanation": "Ephemeral GKE sandboxes contain untrusted package scripts and generated code while preventing credential or state leakage across jobs."
+    },
+    {
+      "stage": "check",
+      "question": "Which Google Cloud service fits interactive coding-agent sessions that require VPC perimeter controls and no local source checkout?",
+      "options": [
+        "Cloud Storage archive buckets",
+        "Memorystore for Redis",
+        "Cloud Workstations",
+        "BigQuery BI Engine"
+      ],
+      "correct": 2,
+      "explanation": "Cloud Workstations provides managed, VPC-isolated interactive environments with IAM governance and centralized source control."
+    },
+    {
+      "stage": "check",
+      "question": "A coding agent is tasked with patching a SQL injection bug in a Cloud Run service. What verification proves the fix works?",
+      "options": [
+        "Allowing the agent to suppress the static-analysis rule with an inline comment",
+        "Checking that the pull request description summarizes the vulnerability clearly",
+        "Confirming the agent reduced total lines of code in the request handler file",
+        "A regression test reproducing the bug before the patch and passing after"
+      ],
+      "correct": 3,
+      "explanation": "A failing reproduction test turned green by the patch proves the vulnerability was actually closed rather than hidden."
+    },
+    {
+      "stage": "check",
+      "question": "What is the biggest security risk of leaving unrestricted internet egress enabled in a coding-agent sandbox?",
+      "options": [
+        "Prompt injection or malicious install scripts can exfiltrate proprietary code",
+        "Cloud Trace will fail to record span durations for local shell commands",
+        "The agent will run out of local disk space during unit test execution",
+        "The agent cannot read repository rules stored in local Markdown files"
+      ],
+      "correct": 0,
+      "explanation": "Unrestricted outbound network access allows compromised dependencies or prompt-injected commands to send source code or secrets externally."
+    },
+    {
+      "stage": "post",
+      "question": "When using a coding agent to optimize a service runtime on Google Cloud, what evidence should gate the merge?",
+      "options": [
+        "Deployment directly to 100 percent of production traffic without canary checks",
+        "Repeatable before-and-after benchmarks alongside passing functional unit tests",
+        "Removing logging and tracing spans from handler paths",
+        "A model self-assessment claiming the refactored loop is faster"
+      ],
+      "correct": 1,
+      "explanation": "Optimization requires measured before-and-after latency or memory evidence paired with passing correctness tests."
+    },
+    {
+      "stage": "post",
+      "question": "How should MCP servers be attached to Antigravity or Claude Code on Google Cloud for a refactoring task?",
+      "options": [
+        "Disable MCP servers completely whenever a coding agent modifies Python files",
+        "Replace all MCP servers with raw production database passwords in environment variables",
+        "Expose only task-relevant, least-privilege MCP servers such as docs and issue read",
+        "Attach every organization MCP server with write permissions for convenience"
+      ],
+      "correct": 2,
+      "explanation": "Scoping MCP servers to the minimum capabilities required limits blast radius and improves tool-selection accuracy."
+    }
+  ]
+}

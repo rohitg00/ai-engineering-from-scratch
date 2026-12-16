@@ -1,0 +1,78 @@
+{
+  "lesson": "63-prompting-and-model-customization",
+  "title": "Select Prompting or Foundation Model Customization",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the least invasive first intervention for inconsistent response structure?",
+      "options": [
+        "Version and test structured prompt examples",
+        "Remove evaluation cases with long input",
+        "Immediately train a new base model",
+        "Raise context length without measuring outputs"
+      ],
+      "correct": 0,
+      "explanation": "Prompt changes are reversible and require no training job. Representative demonstrations plus output validation provide a measurable first intervention."
+    },
+    {
+      "stage": "check",
+      "question": "The current runbook changes daily. What should supply its facts?",
+      "options": [
+        "Reuse last quarter's demonstrations",
+        "Retrieve the current version",
+        "Increase output sampling temperature",
+        "Tune on a static manual"
+      ],
+      "correct": 1,
+      "explanation": "Retrieval supplies current versioned evidence without updating weights. A static prompt or tuned model cannot guarantee that rapidly changing facts stay current."
+    },
+    {
+      "stage": "check",
+      "question": "Before choosing a customization method, what should the engineer verify?",
+      "options": [
+        "Only that the notebook imports",
+        "Only that the model has a name",
+        "Model and Region support",
+        "Only that its context is large"
+      ],
+      "correct": 2,
+      "explanation": "Customization and usable inference options depend on the selected model and region. Check those constraints before spending engineering time on data or infrastructure."
+    },
+    {
+      "stage": "check",
+      "question": "What still validates response shape after customization?",
+      "options": [
+        "A larger prompt context length",
+        "Only the original training metric",
+        "A fixed manual source version",
+        "A downstream schema validator"
+      ],
+      "correct": 3,
+      "explanation": "Training can improve adherence but does not provide deterministic validation. Enforce the expected response schema outside the model and handle invalid output explicitly."
+    },
+    {
+      "stage": "post",
+      "question": "How many 140-token examples fit alongside 600 tokens in the fixture?",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "5"
+      ],
+      "correct": 0,
+      "explanation": "Four examples total 1,160 tokens with the base input. The fifth raises the total to 1,300, above the 1,200-token exercise limit."
+    },
+    {
+      "stage": "post",
+      "question": "A tuned model improves on training examples only. What comparison matters next?",
+      "options": [
+        "Only the last training loss value",
+        "Matched evaluation on held-out tasks",
+        "A second run on training examples",
+        "Only the tallest latency chart"
+      ],
+      "correct": 1,
+      "explanation": "Use a common held-out task set and shared metrics to diagnose whether the improvement generalizes. Training success does not establish production task behavior."
+    }
+  ]
+}

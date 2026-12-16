@@ -1,0 +1,79 @@
+{
+  "lesson": "256-security-specialty-capstone",
+  "title": "Security Specialty Capstone",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What four fields are needed in the assistant's entry for securing access to the vector index?",
+      "options": [
+        "Service, Region, cost, and account ID",
+        "Finding, severity, route, and channel",
+        "Control, negative test, evidence, and owner",
+        "Policy, boundary, session, and resource tag set"
+      ],
+      "correct": 2,
+      "explanation": "Record the index access control, a forbidden request to test, evidence of the denial, and the owner responsible for the control."
+    },
+    {
+      "stage": "check",
+      "question": "Why does a missing Identity and Access Management entry cost more than a missing Incident Response entry?",
+      "options": [
+        "Coverage is weighted by domain share",
+        "IAM entries need two negative tests",
+        "Incident Response has no exam weight",
+        "The grader counts entries by length"
+      ],
+      "correct": 0,
+      "explanation": "The grader uses SCS-C03 weights: 20% for IAM and 14% for Incident Response."
+    },
+    {
+      "stage": "check",
+      "question": "The Bedrock assistant's evidence bundle is ready for review. Which entry should the grader reject?",
+      "options": [
+        "One that cites a lesson artifact",
+        "One owned by the security team",
+        "One with a synthetic account name",
+        "One whose evidence contains an access key ID"
+      ],
+      "correct": 3,
+      "explanation": "Bundles must never carry real credentials or key material, so such entries are rejected."
+    },
+    {
+      "stage": "check",
+      "question": "The grader reports that the assistant's security bundle is complete. What does that mean?",
+      "options": [
+        "The organization is proven secure",
+        "The bundle is ready for a human review",
+        "The learner will pass the SCS-C03 exam on the first try",
+        "AWS has approved the controls"
+      ],
+      "correct": 1,
+      "explanation": "The grader checks structure; a reviewer must still verify that the evidence shows what it claims."
+    },
+    {
+      "stage": "post",
+      "question": "Two domains tie for the lowest mock score. Which should you review first?",
+      "options": [
+        "The one with more blueprint weight",
+        "The one you studied most recently",
+        "The one listed first alphabetically",
+        "The one with fewer lessons"
+      ],
+      "correct": 0,
+      "explanation": "With equal scores, the heavier domain has more effect on the overall result."
+    },
+    {
+      "stage": "post",
+      "question": "What should you recheck on AWS pages before booking the exam?",
+      "options": [
+        "Only your learning artifact folder",
+        "Exam code, guide revisions, and booking details",
+        "Only the passing score of the mock",
+        "Only the number of lessons in the track"
+      ],
+      "correct": 1,
+      "explanation": "AWS can change guide details, languages, and price, so confirm them on official pages."
+    }
+  ]
+}

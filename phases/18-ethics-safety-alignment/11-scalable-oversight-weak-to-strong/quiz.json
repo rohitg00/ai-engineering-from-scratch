@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the core question the Superalignment agenda asks?",
       "options": [
-        "Can RLHF scale beyond 1B parameters?",
-        "Can adversarial training remove all backdoors?",
+        "Are human raters more accurate than reward models on hard tasks?",
+        "Can RLHF still scale beyond 1B parameters on a fixed compute budget?",
         "Can a weaker overseer reliably supervise a stronger, aligned model?",
-        "Are humans more accurate than reward models?"
+        "Can adversarial training remove all backdoors from a large model?"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,33 +18,33 @@
       "stage": "check",
       "question": "In Burns et al. (2023) weak-to-strong generalization, what is the setup?",
       "options": [
-        "A reward model is trained on synthetic data only",
-        "Two strong models debate; a human judges",
-        "GPT-2 is fine-tuned on GPT-4 labels",
-        "A strong model (GPT-4 class) is fine-tuned on labels produced by a weak model (GPT-2 class) and its capability is measured against the strong supervised ceiling"
+        "A reward model is trained on synthetic data only, then used to score GPT-4 outputs",
+        "Two strong models debate each other while a human judge picks the winning answer",
+        "A strong model is fine-tuned on labels from a weak model, then compared with its ceiling",
+        "GPT-2 is fine-tuned on GPT-4 labels"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "How is Performance Gap Recovered (PGR) defined?",
       "options": [
-        "(ceiling - fine-tuned) / weak",
         "(fine-tuned - weak) / (ceiling - weak)",
+        "(weak - ceiling) / ceiling",
         "fine-tuned / ceiling",
-        "(weak - ceiling) / ceiling"
+        "(ceiling - fine-tuned) / weak"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which of the following is NOT a scalable-oversight mechanism listed in the lesson?",
       "options": [
-        "Task Decomposition",
-        "Tokenizer Distillation",
         "Recursive Reward Modeling",
+        "Tokenizer Distillation",
+        "Task Decomposition",
         "Debate"
       ],
       "correct": 1,
@@ -54,24 +54,24 @@
       "stage": "post",
       "question": "How are scalable oversight and W2SG complementary?",
       "options": [
-        "Scalable oversight improves the overseer's effective signal quality; W2SG closes the gap from whatever imperfect signal the overseer provides",
-        "They both target the same metric",
-        "They are mutually exclusive",
-        "They both require white-box access"
+        "They both require white-box access to the supervised model's weights and activations",
+        "They both target the same metric, which is the accuracy of the human labeler pool",
+        "Oversight improves the overseer's signal; W2SG closes the gap left by an imperfect one",
+        "They are mutually exclusive, since each one assumes a different kind of overseer"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What is the central assumption of the AI-safety-via-debate mechanism?",
       "options": [
-        "Debate transcripts are always shorter than direct answers",
         "Finding a convincing true answer is easier than finding a convincing false answer",
-        "The judge is more capable than the debaters",
-        "Both debaters always tell the truth"
+        "Debate transcripts are always shorter than direct answers and so cheaper to judge",
+        "The judge is more capable than the debaters and can verify each claim directly",
+        "Both debaters tell the truth because training has made them fully honest"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     }
   ]

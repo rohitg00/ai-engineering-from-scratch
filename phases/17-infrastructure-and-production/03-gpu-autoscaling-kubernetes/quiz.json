@@ -6,72 +6,72 @@
       "stage": "pre",
       "question": "Which signal does HPA typically scale on by default that the lesson calls broken for vLLM-style serving?",
       "options": [
-        "Queue depth",
         "P99 TTFT",
-        "KV cache utilization",
-        "DCGM_FI_DEV_GPU_UTIL duty cycle"
+        "DCGM_FI_DEV_GPU_UTIL duty cycle",
+        "Scheduler queue depth per replica",
+        "KV cache utilization per replica"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which problem does gang scheduling in KAI Scheduler primarily prevent?",
       "options": [
-        "GPU memory fragmentation",
-        "Tokenizer GIL contention",
-        "The partial-allocation trap where 7 of 8 GPUs sit idle waiting on the eighth",
-        "Cold-start latency"
+        "Tokenizer GIL contention between co-located worker processes on one node",
+        "Partial allocation, where 7 of 8 GPUs sit idle waiting for the eighth",
+        "Cold-start latency from pulling large model weights onto a fresh node",
+        "GPU memory fragmentation from variable-length KV cache blocks per request"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Why is Karpenter's default consolidationPolicy WhenEmptyOrUnderutilized dangerous for inference GPU pools?",
       "options": [
-        "It refuses to scale up under burst",
-        "It only consolidates spot instances",
-        "It terminates running GPU nodes to migrate pods, which evicts running requests and reloads weights",
-        "It prevents Karpenter from provisioning new nodes"
+        "It blocks Karpenter from provisioning new nodes until the NodePool budget resets",
+        "It evicts running pods to consolidate nodes, dropping requests, reloading weights",
+        "It refuses to scale up under burst traffic until every existing node is packed",
+        "It reclaims spot capacity and leaves on-demand GPU pools oversized and costly"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Roughly how much faster is Karpenter at provisioning a GPU node compared to Cluster Autoscaler?",
       "options": [
+        "About 5% faster",
+        "The same (~90-120s on both autoscalers)",
         "Roughly 40% faster (~45-60s vs ~90-120s)",
-        "About 10x slower",
-        "The same",
-        "About 5% faster"
-      ],
-      "correct": 0,
-      "explanation": ""
-    },
-    {
-      "stage": "post",
-      "question": "For disaggregated prefill / decode pods (Phase 17 · 17), which scaling signals does the lesson recommend?",
-      "options": [
-        "Manual scaling only",
-        "A single HPA on duty cycle covering both pod classes",
-        "Queue depth for prefill pods and KV cache pressure for decode pods, as separate per-role HPAs",
-        "Cluster Autoscaler for both"
+        "About 10x slower"
       ],
       "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
+      "question": "For disaggregated prefill / decode pods (Phase 17 · 17), which scaling signals does the lesson recommend?",
+      "options": [
+        "Cluster Autoscaler for both pod classes, driven by average node CPU utilization",
+        "A single HPA on GPU duty cycle covering both pod classes with one replica count",
+        "Manual scaling by an on-call engineer who adds replicas whenever latency alerts fire",
+        "Queue depth for prefill pods, KV cache pressure for decode pods, as separate per-role HPAs"
+      ],
+      "correct": 3,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
       "question": "Which Karpenter disruption setting does the lesson recommend for an inference GPU pool to avoid evicting running jobs?",
       "options": [
-        "consolidationPolicy: WhenEmptyOrUnderutilized with consolidateAfter: 0s",
-        "consolidationPolicy: WhenEmpty with consolidateAfter: 1h",
         "Always run with spot instances and no consolidation",
-        "Disable Karpenter entirely"
+        "Disable Karpenter on the inference GPU pool",
+        "consolidationPolicy: WhenEmptyOrUnderutilized with consolidateAfter: 0s",
+        "consolidationPolicy: WhenEmpty with consolidateAfter: 1h"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     }
   ]

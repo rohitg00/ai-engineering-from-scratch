@@ -1,0 +1,36 @@
+.mi-dialog { width: min(640px, calc(100vw - 24px)); max-height: min(90dvh, 760px); padding: 0; border: 1px solid var(--ink); background: var(--modal-bg); color: var(--ink); }
+.mi-dialog[open] { display: flex; flex-direction: column; }
+.mi-dialog::backdrop { background: var(--overlay-bg); }
+.mi-head, .mi-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--bg-surface); }
+.mi-head { border-bottom: 1px solid var(--rule-soft); }
+.mi-foot { justify-content: flex-end; border-top: 1px solid var(--rule-soft); }
+.mi-head h2 { margin: 0; font-size: 1.15rem; }
+.mi-body { display: grid; gap: 10px; padding: 14px 16px; overflow-y: auto; }
+.mi-intro, .mi-note { margin: 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
+.mi-formats { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.5; }
+.mi-label { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.mi-drop { display: grid; gap: 6px; padding: 12px; border: 1px dashed var(--blueprint); background: var(--bg-surface); }
+.mi-drop.is-over { border-style: solid; }
+.mi-body textarea { width: 100%; min-height: 110px; padding: 8px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; resize: vertical; }
+.mi-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.mi-sample { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.mi-sample strong { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; }
+.mi-sample span { font-size: 0.8rem; color: var(--ink-soft); }
+.mi-sample:hover, .mi-sample:focus-visible { border-color: var(--blueprint); }
+.mi-status { margin: 0; min-height: 1.2em; font-family: var(--font-mono); font-size: 0.76rem; }
+.mi-error { margin: 0; padding: 8px 10px; border: 1px solid var(--warn); color: var(--warn); font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
+.mi-error[hidden] { display: none; }
+.mi-btn { min-height: 36px; padding: 6px 14px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
+.mi-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
+.mi-btn--small { min-height: 28px; padding: 3px 9px; font-size: 0.7rem; }
+.mi-btn:disabled, .mi-sample:disabled { opacity: 0.5; cursor: progress; }
+.mi-close { width: 36px; height: 36px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+.mi-banner { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--blueprint); background: var(--bg-surface); }
+.mi-banner-head strong { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; overflow-wrap: anywhere; }
+.mi-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mi-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 0; font-family: var(--font-mono); font-size: 0.74rem; }
+.mi-facts dt { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.mi-facts dd { margin: 0; overflow-wrap: anywhere; }
+.mi-warnings { margin: 8px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--warn); }
+.mi-banner-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+:root[data-poster] .mi-dialog, :root[data-poster] .mi-banner { display: none !important; }

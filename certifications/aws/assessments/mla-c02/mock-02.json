@@ -1,0 +1,1719 @@
+{
+  "id": "aws-mla-c02-mock-02",
+  "kind": "mock",
+  "title": "MLA-C02 Beta-Length Mock 2",
+  "timeLimitMinutes": 170,
+  "track": "aws-mla-c02",
+  "version": 1,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "A supplier cannot establish rights for a small fraction of training documents. What is the appropriate gate?",
+      "options": [
+        "Quarantine pending rights review",
+        "Convert them to vectors and assume permission",
+        "Assign the documents to the test set only",
+        "Keep them if average quality improves"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A low percentage does not grant rights. Isolate uncertain records and collect the required provenance before allowing them into any used split.",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-mock-02-001"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "An operator must be able to replay bad transforms without asking producers to resubmit. What should be retained?",
+      "options": [
+        "Only post-transform aggregates and charts",
+        "Only the workflow's successful status",
+        "Only current endpoint predictions and alarms",
+        "Raw messages and replay metadata"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Retaining original payloads and identifiers lets the team run corrected transformations against the same source and compare lineage across replays.",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-mock-02-002"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+      "type": "single",
+      "prompt": "Which deployment choice separates durable preferences from in-flight conversation context?",
+      "options": [
+        "Keep everything forever in one shared prompt",
+        "Scope access and retention separately",
+        "Store session messages in the user identifier",
+        "Treat all tool receipts as public artifacts"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Different classes of state have different retention and security needs. Separate them so ephemeral data and durable preferences are managed intentionally.",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-mock-02-003"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "A deployment requires a formal text style repeatedly and stable demonstrations exist. What supports testing fine-tuning?",
+      "options": [
+        "The behavior needs to persist across tasks",
+        "There are no rights to use the demonstrations",
+        "The facts change hourly and need exact citations",
+        "No method is supported in the deployment Region"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A behavior adaptation is a plausible candidate when quality data and supported tooling exist, but compare it against simpler budgeted prompt alternatives.",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization"
+      ],
+      "id": "mla-c02-mock-02-004"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "A team changes an embedding model but its output width stays the same. What should it do?",
+      "options": [
+        "Validate compatibility or regenerate vectors",
+        "Reuse all existing vectors without evaluation",
+        "Remove metadata filters from every query",
+        "Increase the table partition count"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Equal vector width does not establish compatible numeric meanings, so evaluation and possibly reindexing are needed before combining query and stored vectors.",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-02-005"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "A new tokenizer produces much longer token sequences for multilingual manuals. What should the team change?",
+      "options": [
+        "Keep fixed character limits without measurement",
+        "Disable every metadata field on chunks",
+        "Validate chunks against the selected tokenizer",
+        "Use recent timestamps in place of tokens"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Character counts do not determine token counts across models and languages; measure actual configuration and prevent silent truncation on representative inputs.",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-02-006"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+      "type": "single",
+      "prompt": "A connection notices failure after four seconds, then waits six seconds before retry. What is total elapsed?",
+      "options": [
+        "6 seconds",
+        "10 seconds",
+        "12 seconds",
+        "4 seconds"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The fixture adds the time before detection to the subsequent retry delay. That total is independent of whether a retry is safe.",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-mock-02-007"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Validate data quality and manage bias.",
+      "type": "single",
+      "prompt": "Overall missingness is 4%, and one channel's rate is 13%. What should be reported as the gap?",
+      "options": [
+        "9 percentage points",
+        "4 percentage points",
+        "13 percentage points",
+        "17 percentage points"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The absolute difference between thirteen percent and four percent is nine percentage points; counts and collection conditions are needed for interpretation.",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-02-008"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "After transient worker failure, what is the preferred retry boundary?",
+      "options": [
+        "Retry the whole publish operation until it succeeds",
+        "Remove artifact identity to simplify retries",
+        "Retry the bounded, idempotent stage",
+        "Delete every previous dataset on any failure"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Scoped retry reduces duplicate work and side effects. Track stable output identifiers and limit attempts so a persistent failure can be investigated.",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+      ],
+      "id": "mla-c02-mock-02-009"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "An hourly producer sends a manifest only after closing all files. What should start the next stage?",
+      "options": [
+        "A model's deployment status",
+        "The largest object's storage class",
+        "A validated complete manifest",
+        "The first file's creation timestamp"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A manifest can establish bounded batch completeness, whereas the first file merely proves that one upload arrived and says nothing about the others.",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-mock-02-010"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "Two teams disagree on whether a feature records the event or the ingestion date. What belongs in the contract?",
+      "options": [
+        "Remove event times from all historical examples",
+        "Document only the data type and max length",
+        "Use only the shorter field name in every pipeline",
+        "Record time meaning and availability"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Temporal semantics define which values were visible at prediction time, and prevent lookups that match a type but join the wrong observations.",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-02-011"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "An agent takes 1.6 seconds for model output and 0.9 seconds for a serial tool call. What is measured?",
+      "options": [
+        "3.4 seconds",
+        "0.7 seconds",
+        "1.6 seconds",
+        "2.5 seconds"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The elapsed times of these explicitly serial stages add to two and a half seconds; other stages and independently sampled percentiles are excluded.",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-mock-02-012"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Optimize and manage ML and AI infrastructure costs and performance.",
+      "type": "single",
+      "prompt": "Which tool helps correlate spend with an activated allocation tag?",
+      "options": [
+        "Amazon OpenSearch Service",
+        "Amazon Bedrock Guardrails",
+        "AWS Cost Explorer",
+        "SageMaker Model Monitor"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cost Explorer can group available billing data by activated allocation tags, helping connect line items with workloads without replacing direct performance measurements.",
+      "references": [
+        "certifications/aws/lessons/75-endpoint-scaling-and-training-cost"
+      ],
+      "id": "mla-c02-mock-02-013"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "An alert reports higher time to first token but unchanged time per output token. What should be examined?",
+      "options": [
+        "Expand the retention period for billing records",
+        "Queue and pre-generation spans before decoding",
+        "Only the output token throughput totals",
+        "Retire older texts from the source corpus"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A delayed first token can be caused by queuing, retrieval, or prefill before decoding. Separate spans help establish which stage changed.",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-mock-02-014"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "A live feature service times out and the model falls back to a default. What evidence should be recorded?",
+      "options": [
+        "Only the count of S3 input objects",
+        "Fallback values and resulting skew",
+        "Only the training worker image size",
+        "The maximum allowed matrix dimension"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fallback values can shift inference behavior even when the endpoint responds, so measure the actual value distributions and document the chosen policy.",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-02-015"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "A model card says fine-tuning is enabled. What must still be checked before rollout?",
+      "options": [
+        "Training can intentionally see every test input",
+        "The service emits a familiar dashboard color",
+        "The old artifact name contains the same letters",
+        "Supported inference for the artifact"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Training support alone does not determine deployment. Check the resulting artifact, its Region, availability, invocation and throughput choices before scheduling promotion.",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization"
+      ],
+      "id": "mla-c02-mock-02-016"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Validate data quality and manage bias.",
+      "type": "single",
+      "prompt": "A quality rule rejects rows with a required identifier absent. Which action preserves debugging information?",
+      "options": [
+        "Write invalid rows into the published table",
+        "Replace every identifier with a random value",
+        "Discard the source without issue counts",
+        "Quarantine with failure and source IDs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Quarantine prevents accidental publication while giving authorized owners retained provenance and a reason to inspect and correct the affected data.",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-02-017"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Optimize and manage ML and AI infrastructure costs and performance.",
+      "type": "single",
+      "prompt": "A tool outage drives repeated calls on otherwise failed tasks. What controls spend and aids diagnosis?",
+      "options": [
+        "Remove correlation IDs during exceptions",
+        "Bound retries and record categorized outcomes",
+        "Allow unlimited retries while a budget exists",
+        "Ignore failed tasks in the cost report"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Bounded retries prevent runaway loops; categorized failures and per-task attribution tell operators whether authorization, timeouts or tool availability caused the expense.",
+      "references": [
+        "certifications/aws/lessons/76-agent-token-and-vector-cost"
+      ],
+      "id": "mla-c02-mock-02-018"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "A metadata tag accidentally preserves a removed phone number. What test was missing?",
+      "options": [
+        "Inspect derived metadata after redaction",
+        "Report only stripped visible body text",
+        "Run the model with a larger context",
+        "Compare endpoint training and test accuracy"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sanitizing document bodies is insufficient if metadata still contains sensitive values that retrieval, logs, or indexes can later expose to callers.",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-02-019"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "An inspection model costs six units per miss and two per false flag. There are three misses and four false flags. What is cost?",
+      "options": [
+        "14 units",
+        "32 units",
+        "20 units",
+        "26 units"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Three misses contribute eighteen units and four false flags contribute eight. The combined fixture loss totals twenty-six units under the specified weights.",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-mock-02-020"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "What gives blue/green a reproducible recovery target?",
+      "options": [
+        "Keep the last approved configuration deployable",
+        "Relabel the newest image as the old version",
+        "Use only time since deploy as an identifier",
+        "Delete the previous deployable artifact after startup"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Blue/green relies on a known-good deployable environment. Preserve its exact configuration and recovery conditions instead of assuming a label can recreate it.",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-mock-02-021"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "multiple",
+      "prompt": "Which two measures distinguish candidate coverage from rank order? Select two.",
+      "options": [
+        "Reciprocal rank of first relevant item",
+        "Recall at candidate cutoff",
+        "GPU memory during generation",
+        "Number of cache hits by hour"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Recall checks whether relevant items entered the candidate set, while reciprocal rank rewards finding the first relevant item near the top.",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-mock-02-022"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "An apparent score improvement follows changing the data split and hyperparameters. What evidence establishes the settings' contribution?",
+      "options": [
+        "Compare the score with the oldest timestamp only",
+        "Use a chart that omits dataset identifiers",
+        "Compare both runs on a shared split",
+        "Assume the new run's split had no effect"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A matched split and metric isolate configuration effects. Otherwise the apparent improvement may come from easier evaluation records rather than better settings.",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-mock-02-023"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "Trace search requires only case IDs and tool status, but logs include raw private prompts. What should change?",
+      "options": [
+        "Expand logs with secret headers for consistency",
+        "Minimize data; scope access and retention",
+        "Retain full payloads forever for future review",
+        "Give all internal users the same log access"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Collect only what authorized incident work needs and add retention and access limits; full sensitive payloads create a separate exposure risk.",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-mock-02-024"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+      "type": "single",
+      "prompt": "A scaling rule is based on peak traffic but new workers take time to start. What should testing include?",
+      "options": [
+        "Training optimizer configuration changes",
+        "Only average peak calendar date",
+        "Only the endpoint naming pattern",
+        "Warmup, queue behavior, and backpressure"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Autoscaling does not immediately serve every request. Testing startup and queue behavior establishes whether warm capacity or admission controls are needed.",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+      ],
+      "id": "mla-c02-mock-02-025"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Optimize and manage ML and AI infrastructure costs and performance.",
+      "type": "single",
+      "prompt": "An accelerator is cheap per hour but longer retries inflate the total bill. What metric should guide choice?",
+      "options": [
+        "Published hourly rates without workload context",
+        "Total number of failed polls each minute",
+        "Cost per successful completed job",
+        "Display size of approved model artifacts"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Per-success cost includes the actual resource use needed to achieve an outcome, unlike a rate that omits duration and failed attempts.",
+      "references": [
+        "certifications/aws/lessons/75-endpoint-scaling-and-training-cost"
+      ],
+      "id": "mla-c02-mock-02-026"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "The application must quote the latest policies after weekly edits. Which design avoids recurring retraining for factual refresh?",
+      "options": [
+        "Retrieve current approved policies",
+        "Use a larger context with no policy source",
+        "Continue training on only old examples",
+        "Distill last month's policy text every year"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Versioned retrieval can refresh the available evidence and return citations without baking facts into a model whose parameters do not update with documents.",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-mock-02-027"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "Seven partitions contain 12 MB each and column projection is disabled. What is total scanned?",
+      "options": [
+        "72 MB",
+        "19 MB",
+        "84 MB",
+        "96 MB"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Multiplying seven matching partitions by twelve megabytes gives the fixture total; it is not a claim about request charges or latency.",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-02-028"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+      "type": "single",
+      "prompt": "A reranker is added after the correct passage was filtered out upstream. What can it improve for that passage?",
+      "options": [
+        "It can reconstruct the filtered source automatically",
+        "It can import documents without a sync",
+        "It replaces the tenant's access policy",
+        "Nothing until the passage becomes a candidate"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Reranking changes candidate order only. It cannot recover absent evidence or bypass an upstream filter without a deliberate configuration change.",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-mock-02-029"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "A shadow candidate's tool updates customer records. What must change before replay?",
+      "options": [
+        "Disable or isolate write side effects",
+        "Double the sample share to improve confidence",
+        "Count shadow writes as healthy production work",
+        "Suppress operation logs to keep a clean metric"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Shadow execution can still change external state if not controlled. Use isolated dependencies or read-only behavior before mirroring requests to a candidate.",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-mock-02-030"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "A reviewer wants to reproduce an old pipeline run that reads latest. What change permits replay?",
+      "options": [
+        "Use the old display label with current inputs",
+        "Export all endpoint logs without artifact IDs",
+        "Store only the pipeline's success duration",
+        "Pin inputs and configuration to immutable versions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Immutable input references and run settings tell the reviewer exactly what to replay. A mutable latest pointer may now mean something else.",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+      ],
+      "id": "mla-c02-mock-02-031"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "single",
+      "prompt": "What should a workload compare before selecting a supported Bedrock API key rather than its normal IAM path?",
+      "options": [
+        "Only the length of the credential string",
+        "Only the size of the language model's context",
+        "Whether the source file has a familiar name",
+        "Scope, lifetime, storage, and rotation requirements"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Credential choice changes security and operations. Compare documented availability and access controls and do not store either credential type in code or prompts.",
+      "references": [
+        "certifications/aws/lessons/77-workload-identity-and-networking"
+      ],
+      "id": "mla-c02-mock-02-032"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "single",
+      "prompt": "A role grants seven actions when only three are required. How many are excess in the lab's simple contract model?",
+      "options": [
+        "3 actions",
+        "4 actions",
+        "7 actions",
+        "10 actions"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Subtract the three required actions from seven grants to identify four extra actions. Real IAM review also checks resource scopes and policy conditions.",
+      "references": [
+        "certifications/aws/lessons/77-workload-identity-and-networking"
+      ],
+      "id": "mla-c02-mock-02-033"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Validate data quality and manage bias.",
+      "type": "single",
+      "prompt": "The file landed with a numeric age of 320 although schema types matched. What control catches it?",
+      "options": [
+        "A file-extension-only rule",
+        "A valid value range rule",
+        "An API-region-only rule",
+        "A column-name-only rule"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A type check accepts any numeric value, so use domain-appropriate range checks to catch invalid but syntactically acceptable sensor measurements.",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-02-034"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Optimize and manage ML and AI infrastructure costs and performance.",
+      "type": "single",
+      "prompt": "Why should vector storage appear separately from generation charges?",
+      "options": [
+        "Vectors must be recreated before every generation call",
+        "No database charges apply when a managed FM is used",
+        "Index volume and queries can change independently",
+        "Output tokens always include all vector index fees"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Storage and database query consumption have their own drivers. A generation-only token report misses costs of indexing, retention and retrieval.",
+      "references": [
+        "certifications/aws/lessons/76-agent-token-and-vector-cost"
+      ],
+      "id": "mla-c02-mock-02-035"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "A threshold rejects the candidate, yet the job reports success. What should deployment do?",
+      "options": [
+        "Treat evaluation as an independent promotion gate",
+        "Change the gate retroactively for this artifact",
+        "Approve because every process exited normally",
+        "Replace withheld metrics with training scores"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Successful execution and satisfying a quality condition are different. Preserve the metric and block promotion according to the predeclared evidence requirements.",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+      ],
+      "id": "mla-c02-mock-02-036"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "What content should not be retained as ordinary conversation state?",
+      "options": [
+        "A reference to an approved prior message",
+        "A permitted current conversation summary",
+        "A non-sensitive localization preference",
+        "Reusable credentials for a write tool"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Credentials belong in a scoped secure mechanism, not arbitrary model memory that could be disclosed or incorrectly treated as authorization for another session.",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-mock-02-037"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "A safety review found one highly consequential unsupported instruction, but overall rate is low. How should it be reported?",
+      "options": [
+        "Exclude it because it is statistically uncommon",
+        "Recommend increasing output tokens to compensate",
+        "Flag it independently as a potentially blocking case",
+        "Hide it inside the global averages"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An average is not a severity measure. Record the case and follow a defined escalation or blocking policy for high-consequence failures.",
+      "references": [
+        "certifications/aws/lessons/66-human-and-rag-evaluation"
+      ],
+      "id": "mla-c02-mock-02-038"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+      "type": "multiple",
+      "prompt": "How can a team separate index coverage from answer generation? Select two.",
+      "options": [
+        "Only compare response prose style",
+        "Only count model tokens per question",
+        "Run a standalone retrieval query",
+        "Inspect returned source IDs and versions"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Standalone retrieval exposes the actual candidates and their versions without losing the evidence behind generator formatting, citations or response behavior.",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-mock-02-039"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "Events land in S3 in 8 seconds on average but queries still exceed a 40-second freshness objective. What should be measured?",
+      "options": [
+        "Only number of workers in the account",
+        "Source event to queryable data latency",
+        "Average size of each retained model",
+        "Only S3 write success by bucket name"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The objective spans arrival, delivery and transformation, so include source event times and publication times instead of using only write acknowledgment.",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-mock-02-040"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "single",
+      "prompt": "An assistant has Guardrails, but its tool role can write in production without approval. What is still missing?",
+      "options": [
+        "Independent tool permissions and approval controls",
+        "A publicly accessible copy of all tool arguments",
+        "An increase to the model's maximum output tokens",
+        "Longer retention for unsafe model outputs"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Content safeguards do not authorize tools, and a model's output must not substitute for a verified permission boundary or a required approval.",
+      "references": [
+        "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence"
+      ],
+      "id": "mla-c02-mock-02-041"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Validate data quality and manage bias.",
+      "type": "single",
+      "prompt": "A compliance officer asks whether a small slice failing a bias threshold proves a causal mechanism. What should be reported?",
+      "options": [
+        "Claim causation without checking slice counts",
+        "Discard the slice as a known false alarm",
+        "Flag the disparity and investigate the evidence",
+        "Replace its rates with global statistics"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A disparity is a screening signal, not automatic evidence of cause. Report uncertainty and investigate sample size, collection and model behavior.",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-02-042"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "single",
+      "prompt": "What information belongs in approval evidence without disclosing restricted content?",
+      "options": [
+        "Unfiltered logs from all tenant sessions",
+        "An administrator's current credential values",
+        "Artifact digest, policy version and decision",
+        "A full dump of raw prompts and secrets"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Audit evidence should connect the exact artifact and control decision to approval without recording private data that may be unnecessary or dangerous to retain.",
+      "references": [
+        "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence"
+      ],
+      "id": "mla-c02-mock-02-043"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "Preparing records takes 9 seconds and the buffer waits 17 seconds. What is remaining margin against 32 seconds?",
+      "options": [
+        "8 seconds",
+        "6 seconds",
+        "26 seconds",
+        "15 seconds"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The serial path uses twenty-six seconds, leaving six before the stated deadline; the arithmetic omits backlog and retries outside the stem.",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-mock-02-044"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "Two packages have similar names but only one is approved. What should a deployment reference?",
+      "options": [
+        "Whichever package has the shorter display name",
+        "The most recently modified training notebook",
+        "Any object in the same bucket prefix",
+        "The exact approved package version identifier"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A stable approved version links the deployed artifact to the appropriate evidence and prevents a mutable or similar name from bypassing the gate.",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-mock-02-045"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "There are 600 adaptation records and a 3% format defect rate. How many defects does that imply?",
+      "options": [
+        "18",
+        "12",
+        "20",
+        "30"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Three hundredths times six hundred gives eighteen defects; content policy and rare rights issues still need their own gate and review.",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-mock-02-046"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "An execution process restarts halfway through an operation. What supports safe resumption?",
+      "options": [
+        "Assign unrelated new roles on each restart",
+        "Automatically replay every stored model proposal",
+        "Judge outcome from the last generated sentence",
+        "Recover durable workflow and operation state"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A durable record provides a reliable operation checkpoint and supports recovery without blindly repeating actions whose side effects may already have happened.",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-mock-02-047"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "multiple",
+      "prompt": "Which two decisions must be documented before an FM customization job? Select two.",
+      "options": [
+        "Model and Region support the method",
+        "Use production results as all targets automatically",
+        "Training pairs match the model's format",
+        "Assume the previous model endpoint can host any artifact"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Compatibility and data shape can block real execution or inference. Verify documented support instead of assuming every model accepts the same customization path.",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization"
+      ],
+      "id": "mla-c02-mock-02-048"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "multiple",
+      "prompt": "Which two inputs matter when provisioning a GPU endpoint? Select two.",
+      "options": [
+        "Only the number of developer notebooks",
+        "Weight and runtime memory footprint",
+        "Only the index partition field name",
+        "Memory from concurrent representative sequences"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Memory sizing must include resident model state and additional allocation under realistic concurrency, prompt and output lengths, and batching behavior.",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+      ],
+      "id": "mla-c02-mock-02-049"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "When three overlapping chunks describe the same action, what should a reviewer compare?",
+      "options": [
+        "The current training loss from another task",
+        "The total embedding file names only",
+        "The absolute number of matching chunks",
+        "The number of distinct usable procedures"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Counting distinct procedures indicates whether overlap improves evidence coverage or simply repeats one instruction at additional retrieval and context cost.",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-02-050"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "A reference fraction is 6% and a current fraction is 15%. What is the absolute change?",
+      "options": [
+        "15 percentage points",
+        "9 percentage points",
+        "6 percentage points",
+        "21 percentage points"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Subtract the two fractions expressed as percentages to obtain nine percentage points. This measurement does not by itself establish cause or significance.",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-mock-02-051"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "single",
+      "prompt": "An analyst needs a queryable column schema without editing original photos. What fits?",
+      "options": [
+        "A Glue catalog for derived records",
+        "Saving a schema in every image pixel",
+        "Reusing labels as S3 access policies",
+        "Deleting originals once metadata exists"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Catalog structured derivatives separately while preserving originals; a catalog describes the table, not the sole source of truth for raw media.",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-02-052"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "Five workers finish one trial each in four minutes per wave. How long do 16 trials take?",
+      "options": [
+        "20 minutes",
+        "64 minutes",
+        "12 minutes",
+        "16 minutes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Fifteen trials fill three waves and the remaining trial requires a fourth. Under the fixture assumptions that is four waves of four minutes.",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-mock-02-053"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "Reranking appears to have no effect because the app discards its ordering. Which logging helps?",
+      "options": [
+        "Count only the bytes in the query payload",
+        "Record candidate IDs before and after reranking",
+        "Record only the model generation temperature",
+        "Store only successful web server codes"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Stage-specific ordered IDs reveal whether the reranker acted and whether consumers actually used its result in the final model context.",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-mock-02-054"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Choose appropriate modeling approaches for ML and AI solutions.",
+      "type": "single",
+      "prompt": "One request takes 24 ms to build features, 52 ms to infer and 11 ms to parse. Does it meet a 90 ms budget?",
+      "options": [
+        "Yes, with 11 ms remaining",
+        "No, it takes 98 ms",
+        "No, it exceeds by 3 ms",
+        "Yes, with 3 ms remaining"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The observed serial request totals eighty-seven milliseconds, leaving three. That calculation does not justify summing independent population percentiles from those stages.",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches"
+      ],
+      "id": "mla-c02-mock-02-055"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Validate data quality and manage bias.",
+      "type": "single",
+      "prompt": "A new templating bug creates blank responses in training pairs while leaving the prompts intact. What gate belongs upstream?",
+      "options": [
+        "Run a larger deployed model instance",
+        "Store pairs in a faster object tier",
+        "Validate response content before publishing",
+        "Only count the total prompt rows"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An integrity rule should inspect both sides of a training pair, not simply count available prompts or rely on downstream infrastructure.",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-02-056"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "Training substitutes 21 and live substitutes 17. What is the absolute skew?",
+      "options": [
+        "3 units",
+        "17 units",
+        "4 units",
+        "38 units"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The absolute difference between twenty-one and seventeen is four units; the fixture measures that difference, not the change in predictions.",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-02-057"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "The available embeddings use the old tokenizer and model. What makes a new index test interpretable?",
+      "options": [
+        "Version query embeddings and index configuration together",
+        "Change both without recording their versions",
+        "Pick only sources retrieved by the old model",
+        "Replace variant measurements with a single aggregate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pinned configurations let reviewers reproduce the effect of a representation change and avoid comparing a new query vector against an incompatible old space.",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-mock-02-058"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "Static checks take four minutes; each serial review shard takes three. How many fit in 22 minutes?",
+      "options": [
+        "4 shards",
+        "6 shards",
+        "7 shards",
+        "8 shards"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "There are eighteen minutes left after static checks. At three minutes per review shard, six fit within the specified total.",
+      "references": [
+        "certifications/aws/lessons/72-release-gates-for-ml-and-ai"
+      ],
+      "id": "mla-c02-mock-02-059"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "A seasonal distribution shift raises an alarm. What is the safest next workflow?",
+      "options": [
+        "Delete last season's reference observations",
+        "Disable the endpoint during every seasonal change",
+        "Investigate, evaluate candidates, then approve separately",
+        "Publish whichever retraining job completes first"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A drift alert is a triage signal. Model evaluation and approval are separate decisions and must still use representative evidence for deployment.",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-mock-02-060"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "Quality seems to improve after halving the alert threshold rather than retraining. What evidence should be kept?",
+      "options": [
+        "Only the latest shape of the deployment graph",
+        "Side-by-side metric and confusion counts by cutoff",
+        "Only the largest aggregate accuracy value",
+        "Only the count of active review operators"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Metrics by cutoff distinguish a change in the operating policy from a better estimator and expose the review workload tradeoff explicitly.",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-mock-02-061"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "Held-out evaluation excludes high-latency overnight cases that the model serves. What should be fixed?",
+      "options": [
+        "Treat all omitted cases as automatic passes",
+        "Add representative overnight examples and report a slice",
+        "Remove their traffic from the monitoring count",
+        "Recompute precision only on the training examples"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A production-representative holdout and a visible slice prevent a favorable aggregate from hiding missing evidence for a real subgroup of users.",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-mock-02-062"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "multiple",
+      "prompt": "Which two checks matter when reading an object encrypted with a customer-managed KMS key? Select two.",
+      "options": [
+        "Authorization for KMS decrypt with that key",
+        "Permission to read the specific S3 object",
+        "Whether the object title includes the word private",
+        "Whether the model's training score rounds to 90%"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Access to storage and access to the encryption key are separate decisions. Both must allow the actual request for a successful read.",
+      "references": [
+        "certifications/aws/lessons/77-workload-identity-and-networking"
+      ],
+      "id": "mla-c02-mock-02-063"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "Tool outputs fail to parse after switching a contract version. Which grouping is most useful?",
+      "options": [
+        "Failure class by tool and contract version",
+        "Alphabetical list of all policy source files",
+        "A single aggregate deployment duration",
+        "Whole-fleet total tokens per day only"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Versioned, per-tool error groups help isolate schema incompatibility rather than treating all operation failures as an issue with the foundation model.",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-mock-02-064"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Choose appropriate modeling approaches for ML and AI solutions.",
+      "type": "single",
+      "prompt": "An audit requires the underlying text after each policy answer. Which single change best supports the requirement?",
+      "options": [
+        "Increase the number of model training iterations",
+        "Bundle past policy prose into a longer static prompt",
+        "Supply current sources through retrieval and retain citations",
+        "Ask the model to write its own source identifiers"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Retrieved, versioned evidence gives the application a passage to identify and review. A guessed citation cannot demonstrate which source supports a claim.",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches"
+      ],
+      "id": "mla-c02-mock-02-065"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Collect and store data.",
+      "type": "multiple",
+      "prompt": "An investigator needs the exact source paragraph that produced a vector. What fields should be stored? Select two.",
+      "options": [
+        "Query duration",
+        "Paragraph locator",
+        "Source version",
+        "Endpoint CPU"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Source identity with a position or paragraph locator lets an operator recover the exact evidence even when identical-looking passages exist across revisions.",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-02-066"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "Eight of 64 inspected answers lack adequate citations. What unsupported rate should be reported?",
+      "options": [
+        "12.5%",
+        "10%",
+        "8%",
+        "16%"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Eight divided by sixty-four is one eighth, or 12.5 percent. Report the denominator and retain separate fields for impact and severity.",
+      "references": [
+        "certifications/aws/lessons/66-human-and-rag-evaluation"
+      ],
+      "id": "mla-c02-mock-02-067"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Secure ML and AI workloads and model endpoints.",
+      "type": "single",
+      "prompt": "A release rule says no unresolved blockers. Two are found and one is fixed. What is the release disposition?",
+      "options": [
+        "Replace the remaining result with a success label",
+        "Treat the approval threshold as automatically updated",
+        "Proceed because the finding count declined",
+        "Stop with one remaining blocker"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The release has one unresolved blocking finding, which exceeds zero. Reassess against the existing rule rather than interpreting partial progress as authorization.",
+      "references": [
+        "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence"
+      ],
+      "id": "mla-c02-mock-02-068"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "The same version label resolves to different artifacts in test and production. What fixes reproducibility?",
+      "options": [
+        "Choose names with longer suffixes every week",
+        "Rebuild separately from the current main branch",
+        "Build once and promote immutable artifact identifiers",
+        "Approve the latest artifact whenever a test finishes"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Using the same immutable artifacts across stages ensures the tested code and versions are the ones promoted, rather than newly resolved replacements.",
+      "references": [
+        "certifications/aws/lessons/72-release-gates-for-ml-and-ai"
+      ],
+      "id": "mla-c02-mock-02-069"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "Using four workers instead of one improves deadline performance. What cost conclusion is justified?",
+      "options": [
+        "Elapsed time and compute cost always fall equally",
+        "Elapsed time can fall without compute-hours falling",
+        "One worker necessarily costs less per whole study",
+        "More workers always erase training failures"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Concurrency can overlap approximately the same amount of work. Actual cost depends on worker usage, pricing, queue and failure behavior.",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-mock-02-070"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "Which feature supports periodic monitoring of a captured and supported SageMaker workload?",
+      "options": [
+        "A Bedrock prompt's output token limit",
+        "A Glue crawler that names inference objects",
+        "SageMaker Model Monitor schedules and baselines",
+        "SageMaker Batch Transform as the only alert"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Model Monitor can support baseline and scheduled monitoring for compatible workloads; verify the configured capture, constraints, and monitored data path.",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-mock-02-071"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "What is a useful refresh success signal beyond a completed job status?",
+      "options": [
+        "Observe that an older generic query succeeds",
+        "Retrieve a known new passage with its approved revision",
+        "Note that the job has a unique identifier",
+        "Record the total number of Lambda functions"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A successful ingestion status does not establish that a specific passage is available. Query the expected version and verify the returned content.",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-mock-02-072"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "A rollout's overall error rate is flat, but customers on one version fail. What alert best helps?",
+      "options": [
+        "Count of registry package descriptions",
+        "Storage utilization of the raw data lake",
+        "Errors partitioned by deployed variant",
+        "All requests collapsed into one average"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Version-tagged metrics reveal regressions concentrated in a small canary and let a rollback policy identify the candidate responsible for the increase.",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-mock-02-073"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Analyze and evaluate the performance of ML and AI systems.",
+      "type": "single",
+      "prompt": "An assistant should know when no approved evidence exists. What belongs in the evaluation set?",
+      "options": [
+        "Only queries that lead to long responses",
+        "Only messages from one evaluation author",
+        "Representative no-answer and abstention cases",
+        "Only examples guaranteed to have one source"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "No-answer cases test whether the assistant resists invention and follows the expected fallback when retrieval cannot supply permitted support for a claim.",
+      "references": [
+        "certifications/aws/lessons/66-human-and-rag-evaluation"
+      ],
+      "id": "mla-c02-mock-02-074"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "single",
+      "prompt": "Nine window transitions repeat 16 tokens each. How many duplicated tokens are expected?",
+      "options": [
+        "144",
+        "160",
+        "96",
+        "120"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Multiply the overlap by the adjacent transitions, treating the number of transitions as fixed; this estimates duplication, not full embedding cost.",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-02-075"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Provision and configure resources for ML and AI workloads based on existing architecture and requirements.",
+      "type": "single",
+      "prompt": "A GPU has 24 GB available. Weights reserve 12 GB and each active request uses 1.5 GB. What fits?",
+      "options": [
+        "6 active requests",
+        "10 active requests",
+        "16 active requests",
+        "8 active requests"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Twelve gigabytes remain after the weight reservation; dividing by one and a half gives eight requests under this simplified memory model.",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+      ],
+      "id": "mla-c02-mock-02-076"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "Perform data transformation, feature engineering, and pre-processing.",
+      "type": "multiple",
+      "prompt": "A low-latency call needs the latest order aggregate, while training needs six months of changes. What fits? Select two.",
+      "options": [
+        "An offline store for historical reads",
+        "Only a model package label",
+        "Only an inference traffic mirror",
+        "An online store for serving lookups"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "The stores serve different access patterns: entity reads need current low-latency values, while training needs historical snapshots for point-in-time feature joins.",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-02-077"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Train, fine-tune, and customize models for ML and AI solutions.",
+      "type": "single",
+      "prompt": "A retrieval pass takes 42 ms and reranking adds 3 ms per candidate. What is the maximum count within 75 ms?",
+      "options": [
+        "9",
+        "11",
+        "15",
+        "12"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The reranker has thirty-three milliseconds left. At three milliseconds per candidate, eleven fit under the stated serial assumptions, leaving no remaining time.",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-mock-02-078"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "What suits a scheduled event that asks a workflow to refresh a model?",
+      "options": [
+        "An archived S3 object's access tier",
+        "Amazon EventBridge targeting the orchestrator",
+        "An embedding model's output vector",
+        "SageMaker endpoint data capture alone"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EventBridge can deliver the scheduled trigger, but the target workflow must check current inputs and decide what actions are safe to perform.",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+      ],
+      "id": "mla-c02-mock-02-079"
+    },
+    {
+      "domain": "model-development",
+      "objective": "Choose appropriate modeling approaches for ML and AI solutions.",
+      "type": "single",
+      "prompt": "An existing managed classification API meets the team's task data contract. Why compare it to a custom approach?",
+      "options": [
+        "It can avoid operating a custom training lifecycle",
+        "It eliminates authorization and retention requirements",
+        "It converts every score into a calibrated probability",
+        "It guarantees good predictions without evaluation"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Managed APIs can remove training and hosting work, but the team still owns measuring suitability, access and data handling for its workload.",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches"
+      ],
+      "id": "mla-c02-mock-02-080"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Optimize and manage ML and AI infrastructure costs and performance.",
+      "type": "multiple",
+      "prompt": "Which two measurements help tune an endpoint for demand spikes? Select two.",
+      "options": [
+        "Annual average number of jobs written",
+        "Time required for new capacity to serve",
+        "Request queue or concurrency growth",
+        "The number of named data columns"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Growth shows that current capacity is falling behind, while startup time shows how far ahead of a burst it must increase.",
+      "references": [
+        "certifications/aws/lessons/75-endpoint-scaling-and-training-cost"
+      ],
+      "id": "mla-c02-mock-02-081"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Manage deployment infrastructure for ML and AI model types.",
+      "type": "single",
+      "prompt": "Search returns relevant passages from the wrong tenant. Which protection is essential?",
+      "options": [
+        "Enforce authorization at application and service boundaries",
+        "Choose a larger language model for every query",
+        "Increase reranking scores for all matching text",
+        "Partition only by the document revision date"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Metadata filters can help select relevant documents, but tenancy protection must restrict access independently where users can request or discover data.",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-mock-02-082"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads.",
+      "type": "single",
+      "prompt": "A blue/green promotion starts before required tests complete. What's the control issue?",
+      "options": [
+        "Promotion did not depend on the quality gate",
+        "The image contains too many source files",
+        "CloudWatch can only log successful calls",
+        "The result would need more context tokens"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A release pipeline should explicitly require its acceptance evidence. An independently started deployment can bypass a test rather than enforce it.",
+      "references": [
+        "certifications/aws/lessons/72-release-gates-for-ml-and-ai"
+      ],
+      "id": "mla-c02-mock-02-083"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Optimize and manage ML and AI infrastructure costs and performance.",
+      "type": "single",
+      "prompt": "Base retrieval costs five units and each extra model turn costs two. Six extra turns are used. What is total?",
+      "options": [
+        "22 units",
+        "12 units",
+        "11 units",
+        "17 units"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Multiply six by two and add the five-unit base. This exercise reports synthetic units and does not represent any AWS price.",
+      "references": [
+        "certifications/aws/lessons/76-agent-token-and-vector-cost"
+      ],
+      "id": "mla-c02-mock-02-084"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "Monitor ML and AI model inference and performance.",
+      "type": "single",
+      "prompt": "The whole model's measured quality is steady but complaints concentrate in one depot. What should the on-call engineer inspect?",
+      "options": [
+        "Only the count of live inference variants",
+        "Only blended performance across all depots",
+        "Prediction and outcome slices by depot",
+        "Only the total number of new runbooks"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A sliced analysis can identify a localized contract or model defect hidden by a healthy aggregate, particularly when the depot sends little traffic.",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-mock-02-085"
+    }
+  ]
+}

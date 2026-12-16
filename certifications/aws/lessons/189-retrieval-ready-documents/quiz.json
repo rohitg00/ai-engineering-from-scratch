@@ -1,0 +1,78 @@
+{
+  "lesson": "189-retrieval-ready-documents",
+  "title": "Retrieval-Ready Document Processing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What makes a chunk a derived representation?",
+      "options": [
+        "It cannot be reproduced from the original text",
+        "It depends on source and preprocessing versions",
+        "It always stores the only valid source copy",
+        "It inherits every future authorization automatically"
+      ],
+      "correct": 1,
+      "explanation": "Changes to inputs or transformation rules may change the chunk."
+    },
+    {
+      "stage": "check",
+      "question": "What can too much overlap do?",
+      "options": [
+        "Remove the need to record source anchors",
+        "Guarantee that all queries return correct answers",
+        "Duplicate work and crowd retrieval results",
+        "Make all embedding engines interchangeable"
+      ],
+      "correct": 2,
+      "explanation": "Overlap repeats content and can increase index size."
+    },
+    {
+      "stage": "check",
+      "question": "Why preserve access classification on chunks offered to a RAG retriever?",
+      "options": [
+        "Remove all need for a source identifier",
+        "Calculate the exact model token count",
+        "Generate a new role session per word",
+        "Enforce policies at the retrieval boundary"
+      ],
+      "correct": 3,
+      "explanation": "Serving paths need enough information to apply authorization."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen to a superseded serving revision?",
+      "options": [
+        "Replace or remove its chunk references",
+        "Delete all audit records for the prior revision",
+        "Treat both versions as identical without review",
+        "Retain access forever through stale search results"
+      ],
+      "correct": 0,
+      "explanation": "The serving artifact should reflect the current authorized revision."
+    },
+    {
+      "stage": "post",
+      "question": "What metric does the local chunker use?",
+      "options": [
+        "A cryptographic content byte count",
+        "Whitespace-delimited word count",
+        "A cloud provider's request quota",
+        "A model's exact token count"
+      ],
+      "correct": 1,
+      "explanation": "Words are not interchangeable with model tokens."
+    },
+    {
+      "stage": "post",
+      "question": "What is outside this lesson's offline goal?",
+      "options": [
+        "Preparing deterministic chunk boundaries",
+        "Checking overlap against the requested size",
+        "Running a model to create embeddings",
+        "Recording metadata for source lineage"
+      ],
+      "correct": 2,
+      "explanation": "The lab prepares inputs without performing inference."
+    }
+  ]
+}

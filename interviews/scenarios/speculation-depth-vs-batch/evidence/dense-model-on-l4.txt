@@ -1,0 +1,12 @@
+title: the same draft on the other engine, time per token against output on the L4
+source: manuals/sglang-101/sections/4-4-speculative-decoding.md
+lines: 151-156
+lang: text
+note: Compare the two time per token columns with the two output columns at 32 and 64.
+---
+| Concurrency | Default median TPOT | EAGLE-3 median TPOT | Default output tok/s | EAGLE-3 output tok/s |
+|---|---|---|---|---|
+| 1 | 60.16 ms | 26.53 ms | 13.62 | 31.97 |
+| 8 | 66.01 ms | 35.68 ms | 112.48 | 181.50 |
+| 32 | 96.04 ms | 44.17 ms | 271.17 | 271.43 |
+| 64 | 106.98 ms | 53.84 ms | 255.40 | 235.49 |

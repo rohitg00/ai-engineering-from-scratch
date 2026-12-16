@@ -3,69 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Glossary - AI Engineering from Scratch</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23fafaf5'/><rect x='2' y='2' width='28' height='28' fill='none' stroke='%233553ff' stroke-width='1.2'/><text x='6' y='22' font-size='14' font-family='monospace' fill='%233553ff'>AI</text></svg>">
-  <meta name="description" content="AI glossary: what people say vs what things actually mean. Every term explained without hand-waving.">
+  <title>AI Engineering Glossary | ML and LLM Terms with Examples</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Look up machine learning and LLM terms with worked examples. See how tokens, embeddings, RAG and agents fit together, then open the lessons that use them.">
   <link rel="canonical" href="https://aiengineeringfromscratch.com/glossary.html">
-  <meta property="og:title" content="Glossary · AI Engineering from Scratch">
-  <meta property="og:description" content="What people say vs what things actually mean. Every AI term, defined without hand-waving.">
-  <meta property="og:image" content="https://aiengineeringfromscratch.com/og-image.png?v=3">
+  <meta property="og:title" content="AI Engineering Glossary | ML and LLM Terms with Examples">
+  <meta property="og:description" content="Look up machine learning and LLM terms. Follow one question through retrieval and generation, then open the lessons behind each step.">
+  <meta property="og:image" content="https://aiengineeringfromscratch.com/og/page/glossary.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Engineering Glossary - AI Engineering from Scratch">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aiengineeringfromscratch.com/og/page/glossary.png">
+  <meta name="twitter:image:alt" content="AI Engineering Glossary - AI Engineering from Scratch">
   <meta property="og:url" content="https://aiengineeringfromscratch.com/glossary.html">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Glossary · AI Engineering from Scratch">
-  <meta name="twitter:description" content="What people say vs what things actually mean.">
-  <meta name="twitter:image" content="https://aiengineeringfromscratch.com/og-image.png?v=3">
+  <meta name="twitter:title" content="AI Engineering Glossary | ML and LLM Terms with Examples">
+  <meta name="twitter:description" content="Look up machine learning and LLM terms. Follow one question through retrieval and generation, then open the lessons behind each step.">
+  <!-- GENERATED:GLOSSARY-JSONLD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","@id":"https://aiengineeringfromscratch.com/glossary#terms","name":"AI Engineering Glossary","url":"https://aiengineeringfromscratch.com/glossary","inLanguage":"en","hasDefinedTerm":[{"@type":"DefinedTerm","name":"Activation Checkpointing","url":"https://aiengineeringfromscratch.com/glossary/activation-checkpointing"},{"@type":"DefinedTerm","name":"Activation Function","url":"https://aiengineeringfromscratch.com/glossary/activation-function"},{"@type":"DefinedTerm","name":"Adam (Optimizer)","url":"https://aiengineeringfromscratch.com/glossary/adam-optimizer"},{"@type":"DefinedTerm","name":"AdamW","url":"https://aiengineeringfromscratch.com/glossary/adamw"},{"@type":"DefinedTerm","name":"Admission Control","url":"https://aiengineeringfromscratch.com/glossary/admission-control"},{"@type":"DefinedTerm","name":"Agent","url":"https://aiengineeringfromscratch.com/glossary/agent"},{"@type":"DefinedTerm","name":"Agent Harness","url":"https://aiengineeringfromscratch.com/glossary/agent-harness"},{"@type":"DefinedTerm","name":"Agent Memory","url":"https://aiengineeringfromscratch.com/glossary/agent-memory"},{"@type":"DefinedTerm","name":"Agent State","url":"https://aiengineeringfromscratch.com/glossary/agent-state"},{"@type":"DefinedTerm","name":"Agent Skill","url":"https://aiengineeringfromscratch.com/glossary/agent-skill"},{"@type":"DefinedTerm","name":"AI Risk Assessment","url":"https://aiengineeringfromscratch.com/glossary/ai-risk-assessment"},{"@type":"DefinedTerm","name":"Alignment","url":"https://aiengineeringfromscratch.com/glossary/alignment"},{"@type":"DefinedTerm","name":"Approval Gate","url":"https://aiengineeringfromscratch.com/glossary/approval-gate"},{"@type":"DefinedTerm","name":"Approximate Nearest Neighbor (ANN)","url":"https://aiengineeringfromscratch.com/glossary/approximate-nearest-neighbor-ann"},{"@type":"DefinedTerm","name":"Attention","url":"https://aiengineeringfromscratch.com/glossary/attention"},{"@type":"DefinedTerm","name":"Audio Token","url":"https://aiengineeringfromscratch.com/glossary/audio-token"},{"@type":"DefinedTerm","name":"Audit Log","url":"https://aiengineeringfromscratch.com/glossary/audit-log"},{"@type":"DefinedTerm","name":"Autoencoder","url":"https://aiengineeringfromscratch.com/glossary/autoencoder"},{"@type":"DefinedTerm","name":"Autograd","url":"https://aiengineeringfromscratch.com/glossary/autograd"},{"@type":"DefinedTerm","name":"Automatic Speech Recognition (ASR)","url":"https://aiengineeringfromscratch.com/glossary/automatic-speech-recognition-asr"},{"@type":"DefinedTerm","name":"Autoregressive","url":"https://aiengineeringfromscratch.com/glossary/autoregressive"},{"@type":"DefinedTerm","name":"Autoscaling","url":"https://aiengineeringfromscratch.com/glossary/autoscaling"},{"@type":"DefinedTerm","name":"Availability","url":"https://aiengineeringfromscratch.com/glossary/availability"},{"@type":"DefinedTerm","name":"Backpressure","url":"https://aiengineeringfromscratch.com/glossary/backpressure"},{"@type":"DefinedTerm","name":"Backpropagation","url":"https://aiengineeringfromscratch.com/glossary/backpropagation"},{"@type":"DefinedTerm","name":"Batch Size","url":"https://aiengineeringfromscratch.com/glossary/batch-size"},{"@type":"DefinedTerm","name":"Bayes' Theorem","url":"https://aiengineeringfromscratch.com/glossary/bayes-theorem"},{"@type":"DefinedTerm","name":"Benchmark Contamination","url":"https://aiengineeringfromscratch.com/glossary/benchmark-contamination"},{"@type":"DefinedTerm","name":"Bias-Variance Tradeoff","url":"https://aiengineeringfromscratch.com/glossary/bias-variance-tradeoff"},{"@type":"DefinedTerm","name":"BM25","url":"https://aiengineeringfromscratch.com/glossary/bm25"},{"@type":"DefinedTerm","name":"Byte Pair Encoding (BPE)","url":"https://aiengineeringfromscratch.com/glossary/byte-pair-encoding-bpe"},{"@type":"DefinedTerm","name":"Calibration","url":"https://aiengineeringfromscratch.com/glossary/calibration"},{"@type":"DefinedTerm","name":"Canary Release","url":"https://aiengineeringfromscratch.com/glossary/canary-release"},{"@type":"DefinedTerm","name":"Chain of Thought (CoT)","url":"https://aiengineeringfromscratch.com/glossary/chain-of-thought-cot"},{"@type":"DefinedTerm","name":"Checkpoint","url":"https://aiengineeringfromscratch.com/glossary/checkpoint"},{"@type":"DefinedTerm","name":"Chunked Prefill","url":"https://aiengineeringfromscratch.com/glossary/chunked-prefill"},{"@type":"DefinedTerm","name":"Chunking","url":"https://aiengineeringfromscratch.com/glossary/chunking"},{"@type":"DefinedTerm","name":"Circuit Breaker","url":"https://aiengineeringfromscratch.com/glossary/circuit-breaker"},{"@type":"DefinedTerm","name":"CLIP Score","url":"https://aiengineeringfromscratch.com/glossary/clip-score"},{"@type":"DefinedTerm","name":"CNN (Convolutional Neural Network)","url":"https://aiengineeringfromscratch.com/glossary/cnn-convolutional-neural-network"},{"@type":"DefinedTerm","name":"Coding Agent","url":"https://aiengineeringfromscratch.com/glossary/coding-agent"},{"@type":"DefinedTerm","name":"Compensating Action","url":"https://aiengineeringfromscratch.com/glossary/compensating-action"},{"@type":"DefinedTerm","name":"Content Provenance","url":"https://aiengineeringfromscratch.com/glossary/content-provenance"},{"@type":"DefinedTerm","name":"Context Compression","url":"https://aiengineeringfromscratch.com/glossary/context-compression"},{"@type":"DefinedTerm","name":"Context Engineering","url":"https://aiengineeringfromscratch.com/glossary/context-engineering"},{"@type":"DefinedTerm","name":"Context Window","url":"https://aiengineeringfromscratch.com/glossary/context-window"},{"@type":"DefinedTerm","name":"Continuous Batching","url":"https://aiengineeringfromscratch.com/glossary/continuous-batching"},{"@type":"DefinedTerm","name":"Contrastive Learning","url":"https://aiengineeringfromscratch.com/glossary/contrastive-learning"},{"@type":"DefinedTerm","name":"Cosine Similarity","url":"https://aiengineeringfromscratch.com/glossary/cosine-similarity"},{"@type":"DefinedTerm","name":"Cost per Successful Task","url":"https://aiengineeringfromscratch.com/glossary/cost-per-successful-task"},{"@type":"DefinedTerm","name":"Cross-Attention","url":"https://aiengineeringfromscratch.com/glossary/cross-attention"},{"@type":"DefinedTerm","name":"Cross-Entropy","url":"https://aiengineeringfromscratch.com/glossary/cross-entropy"},{"@type":"DefinedTerm","name":"CUDA","url":"https://aiengineeringfromscratch.com/glossary/cuda"},{"@type":"DefinedTerm","name":"Data Augmentation","url":"https://aiengineeringfromscratch.com/glossary/data-augmentation"},{"@type":"DefinedTerm","name":"Data Classification","url":"https://aiengineeringfromscratch.com/glossary/data-classification"},{"@type":"DefinedTerm","name":"Data Deduplication","url":"https://aiengineeringfromscratch.com/glossary/data-deduplication"},{"@type":"DefinedTerm","name":"Data Exfiltration","url":"https://aiengineeringfromscratch.com/glossary/data-exfiltration"},{"@type":"DefinedTerm","name":"Data Leakage","url":"https://aiengineeringfromscratch.com/glossary/data-leakage"},{"@type":"DefinedTerm","name":"Data Lineage","url":"https://aiengineeringfromscratch.com/glossary/data-lineage"},{"@type":"DefinedTerm","name":"Data Minimization","url":"https://aiengineeringfromscratch.com/glossary/data-minimization"},{"@type":"DefinedTerm","name":"Data Provenance","url":"https://aiengineeringfromscratch.com/glossary/data-provenance"},{"@type":"DefinedTerm","name":"Dataset Split","url":"https://aiengineeringfromscratch.com/glossary/dataset-split"},{"@type":"DefinedTerm","name":"Datasheet for Datasets","url":"https://aiengineeringfromscratch.com/glossary/datasheet-for-datasets"},{"@type":"DefinedTerm","name":"Deadline Propagation","url":"https://aiengineeringfromscratch.com/glossary/deadline-propagation"},{"@type":"DefinedTerm","name":"Decision Tree","url":"https://aiengineeringfromscratch.com/glossary/decision-tree"},{"@type":"DefinedTerm","name":"Decode Phase","url":"https://aiengineeringfromscratch.com/glossary/decode-phase"},{"@type":"DefinedTerm","name":"Decoder","url":"https://aiengineeringfromscratch.com/glossary/decoder"},{"@type":"DefinedTerm","name":"Decoding Strategy","url":"https://aiengineeringfromscratch.com/glossary/decoding-strategy"},{"@type":"DefinedTerm","name":"Defense in Depth","url":"https://aiengineeringfromscratch.com/glossary/defense-in-depth"},{"@type":"DefinedTerm","name":"Delegation","url":"https://aiengineeringfromscratch.com/glossary/delegation"},{"@type":"DefinedTerm","name":"Dense Retrieval","url":"https://aiengineeringfromscratch.com/glossary/dense-retrieval"},{"@type":"DefinedTerm","name":"Diffusion Model","url":"https://aiengineeringfromscratch.com/glossary/diffusion-model"},{"@type":"DefinedTerm","name":"Disaggregated Serving","url":"https://aiengineeringfromscratch.com/glossary/disaggregated-serving"},{"@type":"DefinedTerm","name":"Distribution Shift","url":"https://aiengineeringfromscratch.com/glossary/distribution-shift"},{"@type":"DefinedTerm","name":"DPO (Direct Preference Optimization)","url":"https://aiengineeringfromscratch.com/glossary/dpo-direct-preference-optimization"},{"@type":"DefinedTerm","name":"DQN (Deep Q-Network)","url":"https://aiengineeringfromscratch.com/glossary/dqn-deep-q-network"},{"@type":"DefinedTerm","name":"Dropout","url":"https://aiengineeringfromscratch.com/glossary/dropout"},{"@type":"DefinedTerm","name":"Durable Execution","url":"https://aiengineeringfromscratch.com/glossary/durable-execution"},{"@type":"DefinedTerm","name":"Dynamic Batching","url":"https://aiengineeringfromscratch.com/glossary/dynamic-batching"},{"@type":"DefinedTerm","name":"EAGLE-3","url":"https://aiengineeringfromscratch.com/glossary/eagle-3"},{"@type":"DefinedTerm","name":"Early Fusion","url":"https://aiengineeringfromscratch.com/glossary/early-fusion"},{"@type":"DefinedTerm","name":"Eigenvalue","url":"https://aiengineeringfromscratch.com/glossary/eigenvalue"},{"@type":"DefinedTerm","name":"Embedding","url":"https://aiengineeringfromscratch.com/glossary/embedding"},{"@type":"DefinedTerm","name":"Embedding Model","url":"https://aiengineeringfromscratch.com/glossary/embedding-model"},{"@type":"DefinedTerm","name":"Encoder","url":"https://aiengineeringfromscratch.com/glossary/encoder"},{"@type":"DefinedTerm","name":"Epoch","url":"https://aiengineeringfromscratch.com/glossary/epoch"},{"@type":"DefinedTerm","name":"Error Budget","url":"https://aiengineeringfromscratch.com/glossary/error-budget"},{"@type":"DefinedTerm","name":"Eval Set","url":"https://aiengineeringfromscratch.com/glossary/eval-set"},{"@type":"DefinedTerm","name":"Evaluation (Eval)","url":"https://aiengineeringfromscratch.com/glossary/evaluation-eval"},{"@type":"DefinedTerm","name":"Exact Match (EM)","url":"https://aiengineeringfromscratch.com/glossary/exact-match-em"},{"@type":"DefinedTerm","name":"Expert Parallelism","url":"https://aiengineeringfromscratch.com/glossary/expert-parallelism"},{"@type":"DefinedTerm","name":"Feature","url":"https://aiengineeringfromscratch.com/glossary/feature"},{"@type":"DefinedTerm","name":"Few-Shot","url":"https://aiengineeringfromscratch.com/glossary/few-shot"},{"@type":"DefinedTerm","name":"Fine-tuning","url":"https://aiengineeringfromscratch.com/glossary/fine-tuning"},{"@type":"DefinedTerm","name":"Flaky Test","url":"https://aiengineeringfromscratch.com/glossary/flaky-test"},{"@type":"DefinedTerm","name":"FlashAttention","url":"https://aiengineeringfromscratch.com/glossary/flashattention"},{"@type":"DefinedTerm","name":"Function Calling","url":"https://aiengineeringfromscratch.com/glossary/function-calling"},{"@type":"DefinedTerm","name":"GAN (Generative Adversarial Network)","url":"https://aiengineeringfromscratch.com/glossary/gan-generative-adversarial-network"},{"@type":"DefinedTerm","name":"Goodhart's Law","url":"https://aiengineeringfromscratch.com/glossary/goodhart-s-law"},{"@type":"DefinedTerm","name":"Goodput","url":"https://aiengineeringfromscratch.com/glossary/goodput"},{"@type":"DefinedTerm","name":"GPT","url":"https://aiengineeringfromscratch.com/glossary/gpt"},{"@type":"DefinedTerm","name":"Graceful Degradation","url":"https://aiengineeringfromscratch.com/glossary/graceful-degradation"},{"@type":"DefinedTerm","name":"Gradient","url":"https://aiengineeringfromscratch.com/glossary/gradient"},{"@type":"DefinedTerm","name":"Gradient Accumulation","url":"https://aiengineeringfromscratch.com/glossary/gradient-accumulation"},{"@type":"DefinedTerm","name":"Gradient Clipping","url":"https://aiengineeringfromscratch.com/glossary/gradient-clipping"},{"@type":"DefinedTerm","name":"Gradient Descent","url":"https://aiengineeringfromscratch.com/glossary/gradient-descent"},{"@type":"DefinedTerm","name":"Grounding","url":"https://aiengineeringfromscratch.com/glossary/grounding"},{"@type":"DefinedTerm","name":"Guardrails","url":"https://aiengineeringfromscratch.com/glossary/guardrails"},{"@type":"DefinedTerm","name":"Hallucination","url":"https://aiengineeringfromscratch.com/glossary/hallucination"},{"@type":"DefinedTerm","name":"Handoff","url":"https://aiengineeringfromscratch.com/glossary/handoff"},{"@type":"DefinedTerm","name":"HNSW","url":"https://aiengineeringfromscratch.com/glossary/hnsw"},{"@type":"DefinedTerm","name":"Human-in-the-Loop (HITL)","url":"https://aiengineeringfromscratch.com/glossary/human-in-the-loop-hitl"},{"@type":"DefinedTerm","name":"Hybrid Retrieval","url":"https://aiengineeringfromscratch.com/glossary/hybrid-retrieval"},{"@type":"DefinedTerm","name":"Hyperparameter","url":"https://aiengineeringfromscratch.com/glossary/hyperparameter"},{"@type":"DefinedTerm","name":"Idempotency","url":"https://aiengineeringfromscratch.com/glossary/idempotency"},{"@type":"DefinedTerm","name":"Image Token","url":"https://aiengineeringfromscratch.com/glossary/image-token"},{"@type":"DefinedTerm","name":"In-Context Learning","url":"https://aiengineeringfromscratch.com/glossary/in-context-learning"},{"@type":"DefinedTerm","name":"Incident Response","url":"https://aiengineeringfromscratch.com/glossary/incident-response"},{"@type":"DefinedTerm","name":"Indirect Prompt Injection","url":"https://aiengineeringfromscratch.com/glossary/indirect-prompt-injection"},{"@type":"DefinedTerm","name":"Inductive Bias","url":"https://aiengineeringfromscratch.com/glossary/inductive-bias"},{"@type":"DefinedTerm","name":"Inference","url":"https://aiengineeringfromscratch.com/glossary/inference"},{"@type":"DefinedTerm","name":"Information Theory","url":"https://aiengineeringfromscratch.com/glossary/information-theory"},{"@type":"DefinedTerm","name":"Instruction Following","url":"https://aiengineeringfromscratch.com/glossary/instruction-following"},{"@type":"DefinedTerm","name":"Instruction Hierarchy","url":"https://aiengineeringfromscratch.com/glossary/instruction-hierarchy"},{"@type":"DefinedTerm","name":"Inter-Token Latency (ITL)","url":"https://aiengineeringfromscratch.com/glossary/inter-token-latency-itl"},{"@type":"DefinedTerm","name":"Jailbreak","url":"https://aiengineeringfromscratch.com/glossary/jailbreak"},{"@type":"DefinedTerm","name":"JAX","url":"https://aiengineeringfromscratch.com/glossary/jax"},{"@type":"DefinedTerm","name":"JSON-RPC","url":"https://aiengineeringfromscratch.com/glossary/json-rpc"},{"@type":"DefinedTerm","name":"k-Nearest Neighbors (k-NN)","url":"https://aiengineeringfromscratch.com/glossary/k-nearest-neighbors-k-nn"},{"@type":"DefinedTerm","name":"Knowledge Distillation","url":"https://aiengineeringfromscratch.com/glossary/knowledge-distillation"},{"@type":"DefinedTerm","name":"KV Cache","url":"https://aiengineeringfromscratch.com/glossary/kv-cache"},{"@type":"DefinedTerm","name":"Late Fusion","url":"https://aiengineeringfromscratch.com/glossary/late-fusion"},{"@type":"DefinedTerm","name":"Latent Space","url":"https://aiengineeringfromscratch.com/glossary/latent-space"},{"@type":"DefinedTerm","name":"Learning Rate","url":"https://aiengineeringfromscratch.com/glossary/learning-rate"},{"@type":"DefinedTerm","name":"Learning Rate Schedule","url":"https://aiengineeringfromscratch.com/glossary/learning-rate-schedule"},{"@type":"DefinedTerm","name":"Least Privilege","url":"https://aiengineeringfromscratch.com/glossary/least-privilege"},{"@type":"DefinedTerm","name":"Lemmatization","url":"https://aiengineeringfromscratch.com/glossary/lemmatization"},{"@type":"DefinedTerm","name":"Linear Regression","url":"https://aiengineeringfromscratch.com/glossary/linear-regression"},{"@type":"DefinedTerm","name":"LLM (Large Language Model)","url":"https://aiengineeringfromscratch.com/glossary/llm-large-language-model"},{"@type":"DefinedTerm","name":"LLM-as-a-Judge","url":"https://aiengineeringfromscratch.com/glossary/llm-as-a-judge"},{"@type":"DefinedTerm","name":"Load Shedding","url":"https://aiengineeringfromscratch.com/glossary/load-shedding"},{"@type":"DefinedTerm","name":"Logistic Regression","url":"https://aiengineeringfromscratch.com/glossary/logistic-regression"},{"@type":"DefinedTerm","name":"Logits","url":"https://aiengineeringfromscratch.com/glossary/logits"},{"@type":"DefinedTerm","name":"LoRA (Low-Rank Adaptation)","url":"https://aiengineeringfromscratch.com/glossary/lora-low-rank-adaptation"},{"@type":"DefinedTerm","name":"Loss Function","url":"https://aiengineeringfromscratch.com/glossary/loss-function"},{"@type":"DefinedTerm","name":"Lost in the Middle","url":"https://aiengineeringfromscratch.com/glossary/lost-in-the-middle"},{"@type":"DefinedTerm","name":"Matrix Transformation","url":"https://aiengineeringfromscratch.com/glossary/matrix-transformation"},{"@type":"DefinedTerm","name":"Maximum Marginal Relevance (MMR)","url":"https://aiengineeringfromscratch.com/glossary/maximum-marginal-relevance-mmr"},{"@type":"DefinedTerm","name":"MCP (Model Context Protocol)","url":"https://aiengineeringfromscratch.com/glossary/mcp-model-context-protocol"},{"@type":"DefinedTerm","name":"Membership Inference","url":"https://aiengineeringfromscratch.com/glossary/membership-inference"},{"@type":"DefinedTerm","name":"Mixed Precision","url":"https://aiengineeringfromscratch.com/glossary/mixed-precision"},{"@type":"DefinedTerm","name":"Modality","url":"https://aiengineeringfromscratch.com/glossary/modality"},{"@type":"DefinedTerm","name":"Modality Alignment","url":"https://aiengineeringfromscratch.com/glossary/modality-alignment"},{"@type":"DefinedTerm","name":"Model Card","url":"https://aiengineeringfromscratch.com/glossary/model-card"},{"@type":"DefinedTerm","name":"Model Router","url":"https://aiengineeringfromscratch.com/glossary/model-router"},{"@type":"DefinedTerm","name":"Model Serving","url":"https://aiengineeringfromscratch.com/glossary/model-serving"},{"@type":"DefinedTerm","name":"MoE (Mixture of Experts)","url":"https://aiengineeringfromscratch.com/glossary/moe-mixture-of-experts"},{"@type":"DefinedTerm","name":"Multimodal Fusion","url":"https://aiengineeringfromscratch.com/glossary/multimodal-fusion"},{"@type":"DefinedTerm","name":"Multimodal Model","url":"https://aiengineeringfromscratch.com/glossary/multimodal-model"},{"@type":"DefinedTerm","name":"Multi Round-Trip Request (MRTR)","url":"https://aiengineeringfromscratch.com/glossary/multi-round-trip-request-mrtr"},{"@type":"DefinedTerm","name":"Naive Bayes","url":"https://aiengineeringfromscratch.com/glossary/naive-bayes"},{"@type":"DefinedTerm","name":"Named Entity Recognition (NER)","url":"https://aiengineeringfromscratch.com/glossary/named-entity-recognition-ner"},{"@type":"DefinedTerm","name":"NaN (Not a Number)","url":"https://aiengineeringfromscratch.com/glossary/nan-not-a-number"},{"@type":"DefinedTerm","name":"Normalization","url":"https://aiengineeringfromscratch.com/glossary/normalization"},{"@type":"DefinedTerm","name":"Nucleus Sampling (Top-p)","url":"https://aiengineeringfromscratch.com/glossary/nucleus-sampling-top-p"},{"@type":"DefinedTerm","name":"Observability","url":"https://aiengineeringfromscratch.com/glossary/observability"},{"@type":"DefinedTerm","name":"Optimizer","url":"https://aiengineeringfromscratch.com/glossary/optimizer"},{"@type":"DefinedTerm","name":"Orchestration","url":"https://aiengineeringfromscratch.com/glossary/orchestration"},{"@type":"DefinedTerm","name":"Outpainting","url":"https://aiengineeringfromscratch.com/glossary/outpainting"},{"@type":"DefinedTerm","name":"Overfitting","url":"https://aiengineeringfromscratch.com/glossary/overfitting"},{"@type":"DefinedTerm","name":"Paged KV Cache","url":"https://aiengineeringfromscratch.com/glossary/paged-kv-cache"},{"@type":"DefinedTerm","name":"Parameter","url":"https://aiengineeringfromscratch.com/glossary/parameter"},{"@type":"DefinedTerm","name":"Pass@k","url":"https://aiengineeringfromscratch.com/glossary/pass-k"},{"@type":"DefinedTerm","name":"Patch","url":"https://aiengineeringfromscratch.com/glossary/patch"},{"@type":"DefinedTerm","name":"Patch Embedding","url":"https://aiengineeringfromscratch.com/glossary/patch-embedding"},{"@type":"DefinedTerm","name":"Perplexity","url":"https://aiengineeringfromscratch.com/glossary/perplexity"},{"@type":"DefinedTerm","name":"Pipeline Parallelism","url":"https://aiengineeringfromscratch.com/glossary/pipeline-parallelism"},{"@type":"DefinedTerm","name":"Planning","url":"https://aiengineeringfromscratch.com/glossary/planning"},{"@type":"DefinedTerm","name":"Postmortem","url":"https://aiengineeringfromscratch.com/glossary/postmortem"},{"@type":"DefinedTerm","name":"Precision \u0026 Recall","url":"https://aiengineeringfromscratch.com/glossary/precision-recall"},{"@type":"DefinedTerm","name":"Prefill","url":"https://aiengineeringfromscratch.com/glossary/prefill"},{"@type":"DefinedTerm","name":"Prefix Caching","url":"https://aiengineeringfromscratch.com/glossary/prefix-caching"},{"@type":"DefinedTerm","name":"Progressive Disclosure","url":"https://aiengineeringfromscratch.com/glossary/progressive-disclosure"},{"@type":"DefinedTerm","name":"Prompt Cache","url":"https://aiengineeringfromscratch.com/glossary/prompt-cache"},{"@type":"DefinedTerm","name":"Prompt Engineering","url":"https://aiengineeringfromscratch.com/glossary/prompt-engineering"},{"@type":"DefinedTerm","name":"Prompt Injection","url":"https://aiengineeringfromscratch.com/glossary/prompt-injection"},{"@type":"DefinedTerm","name":"Prompt Sensitivity","url":"https://aiengineeringfromscratch.com/glossary/prompt-sensitivity"},{"@type":"DefinedTerm","name":"Provenance Attestation","url":"https://aiengineeringfromscratch.com/glossary/provenance-attestation"},{"@type":"DefinedTerm","name":"Purpose Limitation","url":"https://aiengineeringfromscratch.com/glossary/purpose-limitation"},{"@type":"DefinedTerm","name":"QLoRA","url":"https://aiengineeringfromscratch.com/glossary/qlora"},{"@type":"DefinedTerm","name":"Quantization","url":"https://aiengineeringfromscratch.com/glossary/quantization"},{"@type":"DefinedTerm","name":"RAG (Retrieval-Augmented Generation)","url":"https://aiengineeringfromscratch.com/glossary/rag-retrieval-augmented-generation"},{"@type":"DefinedTerm","name":"Random Forest","url":"https://aiengineeringfromscratch.com/glossary/random-forest"},{"@type":"DefinedTerm","name":"Rate Limit","url":"https://aiengineeringfromscratch.com/glossary/rate-limit"},{"@type":"DefinedTerm","name":"ReAct","url":"https://aiengineeringfromscratch.com/glossary/react"},{"@type":"DefinedTerm","name":"Readiness Probe","url":"https://aiengineeringfromscratch.com/glossary/readiness-probe"},{"@type":"DefinedTerm","name":"Recall@K","url":"https://aiengineeringfromscratch.com/glossary/recall-k"},{"@type":"DefinedTerm","name":"Reciprocal Rank Fusion (RRF)","url":"https://aiengineeringfromscratch.com/glossary/reciprocal-rank-fusion-rrf"},{"@type":"DefinedTerm","name":"Red Teaming","url":"https://aiengineeringfromscratch.com/glossary/red-teaming"},{"@type":"DefinedTerm","name":"Regression Test","url":"https://aiengineeringfromscratch.com/glossary/regression-test"},{"@type":"DefinedTerm","name":"Regularization","url":"https://aiengineeringfromscratch.com/glossary/regularization"},{"@type":"DefinedTerm","name":"ReLU","url":"https://aiengineeringfromscratch.com/glossary/relu"},{"@type":"DefinedTerm","name":"Repository Instructions","url":"https://aiengineeringfromscratch.com/glossary/repository-instructions"},{"@type":"DefinedTerm","name":"Repository Map","url":"https://aiengineeringfromscratch.com/glossary/repository-map"},{"@type":"DefinedTerm","name":"Reproducible Build","url":"https://aiengineeringfromscratch.com/glossary/reproducible-build"},{"@type":"DefinedTerm","name":"Reranker","url":"https://aiengineeringfromscratch.com/glossary/reranker"},{"@type":"DefinedTerm","name":"ResNet","url":"https://aiengineeringfromscratch.com/glossary/resnet"},{"@type":"DefinedTerm","name":"Retry Budget","url":"https://aiengineeringfromscratch.com/glossary/retry-budget"},{"@type":"DefinedTerm","name":"Retry with Backoff","url":"https://aiengineeringfromscratch.com/glossary/retry-with-backoff"},{"@type":"DefinedTerm","name":"Reviewer Agent","url":"https://aiengineeringfromscratch.com/glossary/reviewer-agent"},{"@type":"DefinedTerm","name":"RLHF (Reinforcement Learning from Human Feedback)","url":"https://aiengineeringfromscratch.com/glossary/rlhf-reinforcement-learning-from-human-feedback"},{"@type":"DefinedTerm","name":"Rollback","url":"https://aiengineeringfromscratch.com/glossary/rollback"},{"@type":"DefinedTerm","name":"ROUGE","url":"https://aiengineeringfromscratch.com/glossary/rouge"},{"@type":"DefinedTerm","name":"Sandbox","url":"https://aiengineeringfromscratch.com/glossary/sandbox"},{"@type":"DefinedTerm","name":"Saturation","url":"https://aiengineeringfromscratch.com/glossary/saturation"},{"@type":"DefinedTerm","name":"Scope Contract","url":"https://aiengineeringfromscratch.com/glossary/scope-contract"},{"@type":"DefinedTerm","name":"Self-Attention","url":"https://aiengineeringfromscratch.com/glossary/self-attention"},{"@type":"DefinedTerm","name":"Semantic Cache","url":"https://aiengineeringfromscratch.com/glossary/semantic-cache"},{"@type":"DefinedTerm","name":"Semantic Search","url":"https://aiengineeringfromscratch.com/glossary/semantic-search"},{"@type":"DefinedTerm","name":"Semantic Segmentation","url":"https://aiengineeringfromscratch.com/glossary/semantic-segmentation"},{"@type":"DefinedTerm","name":"Sentiment Analysis","url":"https://aiengineeringfromscratch.com/glossary/sentiment-analysis"},{"@type":"DefinedTerm","name":"Separation of Duties","url":"https://aiengineeringfromscratch.com/glossary/separation-of-duties"},{"@type":"DefinedTerm","name":"Service Level Indicator (SLI)","url":"https://aiengineeringfromscratch.com/glossary/service-level-indicator-sli"},{"@type":"DefinedTerm","name":"Service Level Objective (SLO)","url":"https://aiengineeringfromscratch.com/glossary/service-level-objective-slo"},{"@type":"DefinedTerm","name":"SFT (Supervised Fine-Tuning)","url":"https://aiengineeringfromscratch.com/glossary/sft-supervised-fine-tuning"},{"@type":"DefinedTerm","name":"Shadow Traffic","url":"https://aiengineeringfromscratch.com/glossary/shadow-traffic"},{"@type":"DefinedTerm","name":"Shared Embedding Space","url":"https://aiengineeringfromscratch.com/glossary/shared-embedding-space"},{"@type":"DefinedTerm","name":"Singular Value Decomposition (SVD)","url":"https://aiengineeringfromscratch.com/glossary/singular-value-decomposition-svd"},{"@type":"DefinedTerm","name":"Skill Bundle","url":"https://aiengineeringfromscratch.com/glossary/skill-bundle"},{"@type":"DefinedTerm","name":"Skill Catalog","url":"https://aiengineeringfromscratch.com/glossary/skill-catalog"},{"@type":"DefinedTerm","name":"Skill Discovery","url":"https://aiengineeringfromscratch.com/glossary/skill-discovery"},{"@type":"DefinedTerm","name":"Skill Invocation","url":"https://aiengineeringfromscratch.com/glossary/skill-invocation"},{"@type":"DefinedTerm","name":"Softmax","url":"https://aiengineeringfromscratch.com/glossary/softmax"},{"@type":"DefinedTerm","name":"Software Bill of Materials (SBOM)","url":"https://aiengineeringfromscratch.com/glossary/software-bill-of-materials-sbom"},{"@type":"DefinedTerm","name":"Speculative Decoding","url":"https://aiengineeringfromscratch.com/glossary/speculative-decoding"},{"@type":"DefinedTerm","name":"Stateless MCP","url":"https://aiengineeringfromscratch.com/glossary/stateless-mcp"},{"@type":"DefinedTerm","name":"Stemming","url":"https://aiengineeringfromscratch.com/glossary/stemming"},{"@type":"DefinedTerm","name":"Stochastic Gradient Descent (SGD)","url":"https://aiengineeringfromscratch.com/glossary/stochastic-gradient-descent-sgd"},{"@type":"DefinedTerm","name":"Stochastic Process","url":"https://aiengineeringfromscratch.com/glossary/stochastic-process"},{"@type":"DefinedTerm","name":"Stop Sequence","url":"https://aiengineeringfromscratch.com/glossary/stop-sequence"},{"@type":"DefinedTerm","name":"Streaming","url":"https://aiengineeringfromscratch.com/glossary/streaming"},{"@type":"DefinedTerm","name":"Structured Output","url":"https://aiengineeringfromscratch.com/glossary/structured-output"},{"@type":"DefinedTerm","name":"Support Vector Machine (SVM)","url":"https://aiengineeringfromscratch.com/glossary/support-vector-machine-svm"},{"@type":"DefinedTerm","name":"Swarm","url":"https://aiengineeringfromscratch.com/glossary/swarm"},{"@type":"DefinedTerm","name":"System Prompt","url":"https://aiengineeringfromscratch.com/glossary/system-prompt"},{"@type":"DefinedTerm","name":"Tail Latency","url":"https://aiengineeringfromscratch.com/glossary/tail-latency"},{"@type":"DefinedTerm","name":"Temperature","url":"https://aiengineeringfromscratch.com/glossary/temperature"},{"@type":"DefinedTerm","name":"Tensor","url":"https://aiengineeringfromscratch.com/glossary/tensor"},{"@type":"DefinedTerm","name":"Tensor Parallelism","url":"https://aiengineeringfromscratch.com/glossary/tensor-parallelism"},{"@type":"DefinedTerm","name":"Termination Condition","url":"https://aiengineeringfromscratch.com/glossary/termination-condition"},{"@type":"DefinedTerm","name":"Test Oracle","url":"https://aiengineeringfromscratch.com/glossary/test-oracle"},{"@type":"DefinedTerm","name":"Text Summarization","url":"https://aiengineeringfromscratch.com/glossary/text-summarization"},{"@type":"DefinedTerm","name":"TF-IDF","url":"https://aiengineeringfromscratch.com/glossary/tf-idf"},{"@type":"DefinedTerm","name":"Threat Model","url":"https://aiengineeringfromscratch.com/glossary/threat-model"},{"@type":"DefinedTerm","name":"Time per Output Token (TPOT)","url":"https://aiengineeringfromscratch.com/glossary/time-per-output-token-tpot"},{"@type":"DefinedTerm","name":"Time to First Token (TTFT)","url":"https://aiengineeringfromscratch.com/glossary/time-to-first-token-ttft"},{"@type":"DefinedTerm","name":"Token","url":"https://aiengineeringfromscratch.com/glossary/token"},{"@type":"DefinedTerm","name":"Token Budget","url":"https://aiengineeringfromscratch.com/glossary/token-budget"},{"@type":"DefinedTerm","name":"Tokenization","url":"https://aiengineeringfromscratch.com/glossary/tokenization"},{"@type":"DefinedTerm","name":"Tokens per Second (TPS)","url":"https://aiengineeringfromscratch.com/glossary/tokens-per-second-tps"},{"@type":"DefinedTerm","name":"Tool Contract","url":"https://aiengineeringfromscratch.com/glossary/tool-contract"},{"@type":"DefinedTerm","name":"Top-k Sampling","url":"https://aiengineeringfromscratch.com/glossary/top-k-sampling"},{"@type":"DefinedTerm","name":"Trace","url":"https://aiengineeringfromscratch.com/glossary/trace"},{"@type":"DefinedTerm","name":"Transfer Learning","url":"https://aiengineeringfromscratch.com/glossary/transfer-learning"},{"@type":"DefinedTerm","name":"Transformer","url":"https://aiengineeringfromscratch.com/glossary/transformer"},{"@type":"DefinedTerm","name":"Trust Boundary","url":"https://aiengineeringfromscratch.com/glossary/trust-boundary"},{"@type":"DefinedTerm","name":"U-Net","url":"https://aiengineeringfromscratch.com/glossary/u-net"},{"@type":"DefinedTerm","name":"Underfitting","url":"https://aiengineeringfromscratch.com/glossary/underfitting"},{"@type":"DefinedTerm","name":"Unsupervised Learning","url":"https://aiengineeringfromscratch.com/glossary/unsupervised-learning"},{"@type":"DefinedTerm","name":"VAE (Variational Autoencoder)","url":"https://aiengineeringfromscratch.com/glossary/vae-variational-autoencoder"},{"@type":"DefinedTerm","name":"Vector Database","url":"https://aiengineeringfromscratch.com/glossary/vector-database"},{"@type":"DefinedTerm","name":"Verification Gate","url":"https://aiengineeringfromscratch.com/glossary/verification-gate"},{"@type":"DefinedTerm","name":"Vision-Language Model (VLM)","url":"https://aiengineeringfromscratch.com/glossary/vision-language-model-vlm"},{"@type":"DefinedTerm","name":"Vision Transformer (ViT)","url":"https://aiengineeringfromscratch.com/glossary/vision-transformer-vit"},{"@type":"DefinedTerm","name":"Visual Grounding","url":"https://aiengineeringfromscratch.com/glossary/visual-grounding"},{"@type":"DefinedTerm","name":"Vocabulary","url":"https://aiengineeringfromscratch.com/glossary/vocabulary"},{"@type":"DefinedTerm","name":"Voice Activity Detection (VAD)","url":"https://aiengineeringfromscratch.com/glossary/voice-activity-detection-vad"},{"@type":"DefinedTerm","name":"Warmup","url":"https://aiengineeringfromscratch.com/glossary/warmup"},{"@type":"DefinedTerm","name":"Weight","url":"https://aiengineeringfromscratch.com/glossary/weight"},{"@type":"DefinedTerm","name":"Weight Decay","url":"https://aiengineeringfromscratch.com/glossary/weight-decay"},{"@type":"DefinedTerm","name":"Worktree","url":"https://aiengineeringfromscratch.com/glossary/worktree"},{"@type":"DefinedTerm","name":"Zero-Shot","url":"https://aiengineeringfromscratch.com/glossary/zero-shot"},{"@type":"DefinedTerm","name":"Zero Trust","url":"https://aiengineeringfromscratch.com/glossary/zero-trust"}]}</script>
+          <!-- GENERATED:GLOSSARY-JSONLD:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260525a">
+  <link rel="stylesheet" href="style.css?v=20261208a">
+  <link rel="stylesheet" href="reference.css">
   <style>
     .glossary-page {
-      padding: 100px 0 80px;
+      padding-block: 104px 80px;
       min-height: 100vh;
     }
 
-    .glossary-header {
-      text-align: center;
-      margin-bottom: 40px;
+    .glossary-masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 40px;
+      align-items: end;
+      padding-block-end: 8px;
     }
 
-    .glossary-header h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: 8px;
+    .glossary-kicker,
+    .glossary-field-label,
+    .glossary-stat-label,
+    .glossary-section-label,
+    .glossary-entry-label,
+    .glossary-entry-category,
+    .glossary-entry-index,
+    .glossary-filter-count,
+    .glossary-result-count,
+    .glossary-aliases,
+    .glossary-details summary,
+    .glossary-resource-label {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
     }
 
-    .glossary-header p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
+    .glossary-kicker {
+      margin-block-end: 10px;
+      color: var(--blueprint);
+      font-size: 0.7rem;
+      font-weight: 700;
     }
 
-    .glossary-search-wrap {
-      max-width: 500px;
-      margin: 0 auto 40px;
-      position: relative;
+    .glossary-masthead h1 {
+      max-width: 780px;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      line-height: 0.88;
+      text-wrap: balance;
+    }
+
+    .glossary-deck {
+      max-width: 680px;
+      margin-block-start: 20px;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.55;
+    }
+
+    .glossary-examples {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 14px;
+      font: 0.83rem var(--font-mono);
+      color: var(--ink-mute);
+    }
+    .glossary-examples a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+
+    .glossary-stats {
+      display: grid;
+      min-width: 250px;
+      border: 1px solid var(--rule-soft);
+      background: var(--bg-surface);
+    }
+
+    .glossary-stat {
+      display: grid;
+      grid-template-columns: 3.625rem minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding: 10px 14px;
+    }
+
+    .glossary-stat + .glossary-stat {
+      border-block-start: 1px solid var(--rule-soft);
+    }
+
+    .glossary-stat strong {
+      color: var(--blueprint);
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .glossary-stat-label {
+      color: var(--ink-mute);
+      font-size: 0.61rem;
+    }
+
+    .glossary-explorer {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 0;
+      margin-block-start: 8px;
+    }
+
+    .glossary-rail {
+      align-self: start;
+      position: sticky;
+      inset-block-start: 84px;
+      max-height: calc(100vh - 104px);
+      padding-block: 24px;
+      padding-inline-end: 28px;
+      overflow-y: auto;
+      border-inline-end: 1px solid var(--rule-soft);
+      scrollbar-width: thin;
+    }
+
+    .glossary-search-control {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      padding-block-end: 12px;
+      border-block-end: 1px solid var(--rule-soft);
+      background: var(--bg);
+    }
+
+    .glossary-field-label,
+    .glossary-section-label {
+      display: block;
+      margin-block-end: 8px;
+      color: var(--ink-soft);
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+
+    .glossary-search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
     }
 
     .glossary-search {
       width: 100%;
-      font-family: var(--font-body);
-      font-size: 1.1rem;
-      padding: 14px 20px;
-      background: var(--bg-surface);
-      border: 2px solid var(--border);
+      min-height: 44px;
+      padding: 9px 10px;
+      background: var(--bg);
+      border: 1px solid var(--rule-soft);
       border-radius: 0;
-      color: var(--text);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color var(--motion-feedback) var(--ease-out);
     }
 
     .glossary-search::placeholder {
-      color: var(--text-muted);
+      color: var(--ink-mute);
     }
 
     .glossary-search:focus {
-      border-color: var(--accent);
+      border-color: var(--blueprint);
     }
 
     .glossary-search:focus-visible {
@@ -73,96 +195,673 @@
       outline-offset: 2px;
     }
 
-    .glossary-count {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .glossary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .glossary-card {
-      background: var(--bg-surface);
-      border: 2px solid var(--border);
+    .glossary-clear,
+    .glossary-filter,
+    .glossary-letter,
+    .glossary-copy-link,
+    .glossary-read-aloud,
+    .glossary-show-button {
       border-radius: 0;
-      padding: 24px;
-      box-shadow: var(--shadow-hard);
-      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition:
+        transform var(--motion-press) var(--ease-out),
+        border-color var(--motion-feedback) var(--ease-out),
+        color var(--motion-feedback) var(--ease-out),
+        background-color var(--motion-feedback) var(--ease-out);
     }
 
-    .glossary-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: var(--shadow-hard-lg);
+    .glossary-clear:active,
+    .glossary-filter:active,
+    .glossary-letter:active,
+    .glossary-copy-link:active,
+    .glossary-read-aloud:active,
+    .glossary-show-button:active {
+      transform: scale(0.97);
     }
 
-    .glossary-term {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 1.3rem;
-      color: var(--accent);
-      margin-bottom: 12px;
+    .glossary-clear:focus-visible,
+    .glossary-filter:focus-visible,
+    .glossary-letter:focus-visible,
+    .glossary-copy-link:focus-visible,
+    .glossary-read-aloud:focus-visible,
+    .glossary-show-button:focus-visible,
+    .glossary-related-link:focus-visible,
+    .glossary-resource-link:focus-visible,
+    .glossary-details summary:focus-visible {
+      outline: 2px solid var(--blueprint);
+      outline-offset: 2px;
     }
 
-    .glossary-row {
+    .glossary-clear {
+      min-width: 58px;
+      min-height: 44px;
+      padding-inline: 10px;
+      border: 1px solid var(--rule-soft);
+      background: var(--bg-surface);
+      color: var(--ink-soft);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .glossary-clear:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    .glossary-filter-block {
+      margin-block-start: 24px;
+    }
+
+    .glossary-filter-list {
+      display: grid;
+      gap: 4px;
+    }
+
+    .glossary-filter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.68rem;
+      line-height: 1.35;
+      text-align: start;
+    }
+
+    .glossary-filter[aria-pressed="true"] {
+      border-color: var(--blueprint);
+      background: var(--blueprint-tint);
+      color: var(--blueprint);
+    }
+
+    .glossary-filter-count {
+      color: var(--ink-mute);
+      font-size: 0.58rem;
+    }
+
+    .glossary-filter[aria-pressed="true"] .glossary-filter-count {
+      color: currentColor;
+    }
+
+    .glossary-letter-list {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .glossary-letter {
+      aspect-ratio: 1;
+      min-width: 0;
+      border: 1px solid var(--rule-soft);
+      background: var(--bg);
+      color: var(--ink-soft);
+      font-size: 0.62rem;
+    }
+
+    .glossary-letter:disabled {
+      cursor: default;
+      opacity: 0.22;
+    }
+
+    .glossary-ledger {
+      min-width: 0;
+      padding-block: 24px;
+      padding-inline-start: 40px;
+    }
+
+    .glossary-ledger-header {
       display: flex;
+      align-items: end;
+      justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
+      padding-block-end: 18px;
+      border-block-end: 1px solid var(--rule);
     }
 
-    .glossary-col {
-      flex: 1;
-      min-width: 200px;
+    .glossary-ledger-header h2 {
+      font-size: clamp(min(1.7rem, 8.5vw), 4vw, 2.5rem);
     }
 
-    .glossary-col-label {
+    .glossary-result-count {
+      color: var(--ink-mute);
+      font-size: 0.66rem;
+    }
+
+    .glossary-letter-group {
+      scroll-margin-block-start: 84px;
+    }
+
+    .glossary-letter-heading {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding-block: 20px 8px;
+      border-block-end: 1px solid var(--rule-soft);
+    }
+
+    .glossary-letter-heading h3 {
+      color: var(--blueprint);
+      font-size: 2.2rem;
+    }
+
+    .glossary-letter-line {
+      height: 1px;
+      background: var(--rule-soft);
+    }
+
+    .glossary-letter-total {
+      color: var(--ink-mute);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
     }
 
-    .glossary-col-says {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .glossary-entry {
+      position: relative;
+      padding-block: 28px 30px;
+      scroll-margin-block-start: 84px;
+      border-block-end: 1px solid var(--rule-soft);
+    }
+
+    .glossary-entry:target,
+    .glossary-entry.is-focused {
+      background: var(--blueprint-tint);
+    }
+
+    .glossary-entry-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-block-end: 10px;
+    }
+
+    .glossary-entry-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .glossary-entry-actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .glossary-entry-index,
+    .glossary-entry-category {
+      color: var(--ink-mute);
+      font-size: 0.6rem;
+    }
+
+    .glossary-entry-index {
+      color: var(--blueprint);
+    }
+
+    .glossary-copy-link,
+    .glossary-read-aloud {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 6px 9px;
+      border: 1px solid var(--rule-soft);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.61rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .glossary-term-heading {
+      color: var(--blueprint);
+      font-family: var(--font-display);
+      font-size: clamp(min(2rem, 10vw), 4vw, 3rem);
+      font-weight: 400;
+      line-height: 0.95;
+      text-transform: uppercase;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .glossary-aliases {
+      margin-block-start: 8px;
+      color: var(--ink-mute);
+      font-size: 0.6rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .glossary-meaning {
+      max-width: 860px;
+      margin-block-start: 20px;
+      padding-inline-start: 18px;
+      border-inline-start: 3px solid var(--blueprint);
+    }
+
+    .glossary-entry-label {
+      display: block;
+      margin-block-end: 5px;
+      color: var(--ink-mute);
+      font-size: 0.6rem;
+      font-weight: 700;
+    }
+
+    .glossary-meaning p {
+      font-size: clamp(1.08rem, 2vw, 1.3rem);
+      line-height: 1.52;
+    }
+
+    .glossary-teaching-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 32px;
+      margin-block-start: 24px;
+    }
+
+    .glossary-teaching-block {
+      min-width: 0;
+    }
+
+    .glossary-teaching-block p {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .glossary-shortcut p {
       font-style: italic;
     }
 
-    .glossary-col-means {
-      color: var(--text);
-      font-size: 0.95rem;
-      line-height: 1.5;
+    .glossary-details {
+      margin-block-start: 20px;
+      padding-block: 12px;
+      border-block: 1px solid var(--rule-soft);
+    }
+
+    .glossary-details summary {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blueprint);
+      cursor: pointer;
+      font-size: 0.63rem;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .glossary-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .glossary-details summary::before {
+      content: "+";
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid currentColor;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
+    .glossary-details[open] summary::before {
+      content: "−";
+    }
+
+    .glossary-details-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 32px;
+      padding-block-start: 14px;
+      padding-inline-start: 26px;
+    }
+
+    .glossary-details-body p {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .glossary-resource-block {
+      min-width: 0;
+    }
+
+    .glossary-resource-label {
+      display: block;
+      margin-block-end: 7px;
+      color: var(--ink-mute);
+      font-size: 0.58rem;
+      font-weight: 700;
+    }
+
+    .glossary-resource-list,
+    .glossary-related-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      list-style: none;
+    }
+
+    .glossary-resource-link,
+    .glossary-related-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      color: var(--blueprint);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      line-height: 1.35;
+      border-block-end: 1px solid var(--blueprint-tint-strong);
+    }
+
+    .glossary-related {
+      margin-block-start: 18px;
     }
 
     .glossary-empty {
+      padding-block: 64px;
       text-align: center;
-      padding: 48px 24px;
-      color: var(--text-muted);
-      font-size: 1.1rem;
     }
 
-    @media (max-width: 768px) {
+    .glossary-empty h3 {
+      color: var(--ink);
+      font-size: 1.8rem;
+    }
+
+    .glossary-empty p {
+      max-width: 480px;
+      margin: 8px auto 20px;
+      color: var(--ink-soft);
+    }
+
+    .glossary-empty .glossary-clear {
+      color: var(--blueprint);
+      border-color: var(--blueprint);
+    }
+
+    .glossary-progressive-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-block-start: 20px;
+      padding-block-start: 18px;
+      border-block-start: 1px solid var(--rule-soft);
+    }
+
+    .glossary-progressive-actions[hidden] {
+      display: none;
+    }
+
+    .glossary-progressive-note {
+      color: var(--ink-mute);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+
+    .glossary-progressive-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .glossary-show-button {
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--blueprint);
+      background: var(--bg);
+      color: var(--blueprint);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+
+    .glossary-noscript {
+      margin-block: 20px;
+      padding: 16px;
+      border: 1px solid var(--blueprint);
+      background: var(--blueprint-tint);
+      color: var(--ink);
+    }
+
+    .glossary-term-heading a {
+      color: inherit;
+      border-block-end: 1px solid var(--rule-soft);
+    }
+
+    .glossary-term-heading a:hover {
+      color: var(--accent-hover);
+      border-block-end-color: currentColor;
+    }
+
+    .glossary-index {
+      margin-block-start: 56px;
+      padding-block-start: 32px;
+      border-block-start: 1px solid var(--rule);
+    }
+
+    .glossary-index h2 {
+      font-size: clamp(min(1.8rem, 9vw), 4vw, 2.4rem);
+    }
+
+    .glossary-index > p {
+      max-width: 680px;
+      margin-block: 12px 24px;
+      color: var(--ink-soft);
+    }
+
+    .glossary-index-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+      gap: 28px 32px;
+    }
+
+    .glossary-index h3 {
+      margin-block-end: 10px;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .glossary-index ul {
+      list-style: none;
+    }
+
+    .glossary-index li {
+      padding-block: 3px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .glossary-visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .glossary-clear:not(:disabled):hover,
+      .glossary-filter:hover,
+      .glossary-letter:not(:disabled):hover,
+      .glossary-copy-link:hover,
+      .glossary-read-aloud:hover {
+        border-color: var(--blueprint);
+        color: var(--blueprint);
+      }
+
+      .glossary-show-button:hover {
+        background: var(--blueprint);
+        color: var(--bg);
+      }
+
+      .glossary-related-link:hover,
+      .glossary-resource-link:hover {
+        color: var(--accent-hover);
+        border-block-end-color: currentColor;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .glossary-masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .glossary-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        min-width: 0;
+      }
+
+      .glossary-stat {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+
+      .glossary-stat + .glossary-stat {
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--rule-soft);
+      }
+
+      .glossary-explorer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .glossary-rail {
+        position: static;
+        max-height: none;
+        padding-block: 20px 24px;
+        padding-inline-end: 0;
+        overflow: visible;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--rule-soft);
+      }
+
+      .glossary-search-control {
+        position: static;
+        padding-block-end: 0;
+        border-block-end: 0;
+      }
+
+      .glossary-filter-list,
+      .glossary-letter-list {
+        display: flex;
+        flex-wrap: nowrap;
+        margin-inline: -16px;
+        padding-inline: 16px;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-padding-inline: 16px;
+        scroll-snap-type: inline proximity;
+        scrollbar-width: thin;
+      }
+
+      .glossary-filter {
+        display: inline-flex;
+        flex: 0 0 auto;
+        min-height: 38px;
+        scroll-snap-align: start;
+      }
+
+      .glossary-letter-list {
+        scroll-snap-type: inline mandatory;
+      }
+
+      .glossary-letter {
+        flex: 0 0 auto;
+        width: 34px;
+        height: 34px;
+        aspect-ratio: auto;
+        scroll-snap-align: start;
+      }
+
+      .glossary-ledger {
+        padding-inline-start: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
       .glossary-page {
-        padding: 80px 0 48px;
+        padding-block: 84px 48px;
       }
 
-      .glossary-row {
+      .glossary-masthead { gap: 12px; }
+      .glossary-search { font-size: 1rem; }
+      .glossary-masthead h1 { font-size: min(11vw, 3rem); }
+      .glossary-deck { margin-block-start: 10px; }
+      .glossary-examples { gap: 0 9px; font-size: 0.75rem; }
+      .glossary-stat { padding: 8px; }
+      .glossary-stat-label { font-size: 0.61rem; letter-spacing: 0.03em; }
+      .glossary-ledger-header {
+        align-items: start;
         flex-direction: column;
-        gap: 12px;
+        gap: 6px;
       }
 
-      .glossary-card {
-        padding: 18px 16px;
+      .glossary-letter-heading {
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+      }
+
+      .glossary-entry {
+        padding-block: 24px 26px;
+      }
+
+      .glossary-entry-topline {
+        align-items: start;
+      }
+
+      .glossary-entry-meta {
+        align-items: start;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .glossary-teaching-grid,
+      .glossary-details-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .glossary-details-body {
+        padding-inline-start: 0;
+      }
+
+      .glossary-progressive-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .glossary-progressive-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glossary-search,
+      .glossary-clear,
+      .glossary-filter,
+      .glossary-letter,
+      .glossary-copy-link,
+      .glossary-read-aloud,
+      .glossary-show-button {
+        transition: none;
       }
     }
   </style>
@@ -179,7 +878,7 @@
       <nav class="header-nav">
         <a href="index.html#contents">Contents</a>
         <a href="catalog.html">Catalog</a>
-        <a href="prereqs.html">Roadmap</a>
+        <a href="roadmap.html">Roadmap</a>
         <a href="glossary.html">Glossary</a>
         <a href="about.html">About</a>
         <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener" class="header-github">
@@ -205,15 +904,115 @@
 
   <main class="glossary-page" id="main">
     <div class="container">
-      <div class="glossary-header">
-        <h1>AI Glossary</h1>
-        <p>What people <em>say</em> vs what things actually <em>mean</em></p>
+      <header class="glossary-masthead">
+        <div>
+          <p class="glossary-kicker">Course reference</p>
+          <h1>AI Engineering Glossary</h1>
+          <p class="glossary-deck">A <a href="/glossary/token">token</a> can be a word, part of a word or punctuation. An <a href="/glossary/embedding">embedding</a> represents an input as a vector of numbers. You can turn a paragraph of 100 tokens into one embedding for search.</p>
+          <nav class="glossary-examples" aria-label="Example searches">
+            <span>Try</span>
+            <a href="?q=attention">attention</a>
+            <a href="?q=embeddings">embeddings</a>
+            <a href="?q=KV%20cache">KV cache</a>
+          </nav>
+        </div>
+        <div class="glossary-stats" aria-label="Glossary statistics">
+          <div class="glossary-stat">
+            <strong id="glossaryStatTerms" data-fact="glossary-terms">283</strong>
+            <span class="glossary-stat-label">Terms indexed</span>
+          </div>
+          <div class="glossary-stat">
+            <strong id="glossaryStatCategories" data-fact="glossary-categories">12</strong>
+            <span class="glossary-stat-label">Learning areas</span>
+          </div>
+          <div class="glossary-stat">
+            <strong>A-Z</strong>
+            <span class="glossary-stat-label">Direct links</span>
+          </div>
+        </div>
+      </header>
+
+      <details class="reference-walkthrough">
+        <summary>How does RAG answer a question about a refund?</summary>
+        <div class="reference-steps">
+          <section>
+            <h2>1. Split the policy</h2>
+            <p><a href="/glossary/chunking">Chunking</a> divides a document into passages you can retrieve separately. Keep the monthly plan heading beside its 14-day deadline. Without the heading, a reader cannot tell which plan the rule covers.</p>
+          </section>
+          <section>
+            <h2>2. Find the right passage</h2>
+            <p>A customer asks for their money back. <a href="/glossary/bm25">BM25</a> scores matching words. <a href="/glossary/dense-retrieval">Dense retrieval</a> compares embeddings and can match the word refund even when the customer never typed it. <a href="/compare/bm25-vs-vector-search">Compare both searches</a>.</p>
+          </section>
+          <section>
+            <h2>3. Check the answer</h2>
+            <p><a href="/glossary/rag-retrieval-augmented-generation">Retrieval-augmented generation</a> gives the model those passages to answer from. If it says 30 days, check which plan it saw. <a href="/how-to/evaluate-rag">Test retrieval and generation separately</a> to find the mistake.</p>
+          </section>
+        </div>
+      </details>
+
+      <div class="glossary-explorer" data-markdown-ignore>
+        <aside class="glossary-rail" aria-label="Glossary filters">
+          <div class="glossary-search-control">
+            <label class="glossary-field-label" for="glossarySearch">Find a term</label>
+            <div class="glossary-search-row">
+              <input type="search" class="glossary-search" id="glossarySearch" placeholder="Term or idea" autocomplete="off" aria-describedby="glossaryCount">
+              <button class="glossary-clear" id="glossaryClear" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="glossary-filter-block">
+            <span class="glossary-section-label" id="glossaryCategoryLabel">Learning area</span>
+            <div class="glossary-filter-list" id="glossaryCategories" role="group" aria-labelledby="glossaryCategoryLabel"></div>
+          </div>
+
+          <div class="glossary-filter-block">
+            <span class="glossary-section-label" id="glossaryAlphabetLabel">Jump to letter</span>
+            <div class="glossary-letter-list" id="glossaryAlphabet" role="group" aria-labelledby="glossaryAlphabetLabel" dir="ltr"></div>
+          </div>
+        </aside>
+
+        <section class="glossary-ledger" aria-labelledby="glossaryResultsHeading">
+          <header class="glossary-ledger-header">
+            <div>
+              <span class="glossary-section-label">Live reference</span>
+              <h2 id="glossaryResultsHeading">Reference entries</h2>
+            </div>
+            <p class="glossary-result-count" id="glossaryCount" tabindex="-1">All terms by learning area below</p>
+            <p class="glossary-visually-hidden" id="glossaryAnnounce" aria-live="polite" aria-atomic="true"></p>
+          </header>
+          <noscript>
+            <div class="glossary-noscript">Choose a term from the index below to read its definition and examples. Enable JavaScript to filter the list.</div>
+          </noscript>
+          <div id="glossaryList"></div>
+          <div class="glossary-progressive-actions" id="glossaryProgressiveActions" hidden>
+            <span class="glossary-progressive-note" id="glossaryProgressiveNote"></span>
+            <div class="glossary-progressive-buttons">
+              <button class="glossary-show-button" id="glossaryShowMore" type="button">Show more</button>
+              <button class="glossary-show-button" id="glossaryShowAll" type="button">Show all</button>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="glossary-search-wrap">
-        <input type="text" class="glossary-search" id="glossarySearch" placeholder="Search terms...">
-      </div>
-      <div class="glossary-count" id="glossaryCount"></div>
-      <div class="glossary-list" id="glossaryList"></div>
+          <!-- GENERATED:GLOSSARY-INDEX:START -->
+          <section class="glossary-index" aria-labelledby="glossaryIndexTitle" data-generated-discovery="glossary">
+            <h2 id="glossaryIndexTitle">All 283 terms by learning area</h2>
+            <p>283 terms have their own page with the definition, why it matters, common confusion and course links.</p>
+            <div class="glossary-index-groups">
+            <section aria-label="Math &amp; training"><h3>Math &amp; training</h3><ul><li><a href="glossary/activation-checkpointing" data-term-page="activation-checkpointing">Activation Checkpointing</a></li><li><a href="glossary/activation-function" data-term-page="activation-function">Activation Function</a></li><li><a href="glossary/adam-optimizer" data-term-page="adam-optimizer">Adam (Optimizer)</a></li><li><a href="glossary/adamw" data-term-page="adamw">AdamW</a></li><li><a href="glossary/autograd" data-term-page="autograd">Autograd</a></li><li><a href="glossary/backpropagation" data-term-page="backpropagation">Backpropagation</a></li><li><a href="glossary/batch-size" data-term-page="batch-size">Batch Size</a></li><li><a href="glossary/bayes-theorem" data-term-page="bayes-theorem">Bayes&#39; Theorem</a></li><li><a href="glossary/bias-variance-tradeoff" data-term-page="bias-variance-tradeoff">Bias-Variance Tradeoff</a></li><li><a href="glossary/contrastive-learning" data-term-page="contrastive-learning">Contrastive Learning</a></li><li><a href="glossary/cross-entropy" data-term-page="cross-entropy">Cross-Entropy</a></li><li><a href="glossary/data-augmentation" data-term-page="data-augmentation">Data Augmentation</a></li><li><a href="glossary/dpo-direct-preference-optimization" data-term-page="dpo-direct-preference-optimization">DPO (Direct Preference Optimization)</a></li><li><a href="glossary/dropout" data-term-page="dropout">Dropout</a></li><li><a href="glossary/eigenvalue" data-term-page="eigenvalue">Eigenvalue</a></li><li><a href="glossary/epoch" data-term-page="epoch">Epoch</a></li><li><a href="glossary/fine-tuning" data-term-page="fine-tuning">Fine-tuning</a></li><li><a href="glossary/gradient" data-term-page="gradient">Gradient</a></li><li><a href="glossary/gradient-accumulation" data-term-page="gradient-accumulation">Gradient Accumulation</a></li><li><a href="glossary/gradient-clipping" data-term-page="gradient-clipping">Gradient Clipping</a></li><li><a href="glossary/gradient-descent" data-term-page="gradient-descent">Gradient Descent</a></li><li><a href="glossary/hyperparameter" data-term-page="hyperparameter">Hyperparameter</a></li><li><a href="glossary/information-theory" data-term-page="information-theory">Information Theory</a></li><li><a href="glossary/jax" data-term-page="jax">JAX</a></li><li><a href="glossary/knowledge-distillation" data-term-page="knowledge-distillation">Knowledge Distillation</a></li><li><a href="glossary/learning-rate" data-term-page="learning-rate">Learning Rate</a></li><li><a href="glossary/learning-rate-schedule" data-term-page="learning-rate-schedule">Learning Rate Schedule</a></li><li><a href="glossary/lora-low-rank-adaptation" data-term-page="lora-low-rank-adaptation">LoRA (Low-Rank Adaptation)</a></li><li><a href="glossary/loss-function" data-term-page="loss-function">Loss Function</a></li><li><a href="glossary/matrix-transformation" data-term-page="matrix-transformation">Matrix Transformation</a></li><li><a href="glossary/mixed-precision" data-term-page="mixed-precision">Mixed Precision</a></li><li><a href="glossary/nan-not-a-number" data-term-page="nan-not-a-number">NaN (Not a Number)</a></li><li><a href="glossary/normalization" data-term-page="normalization">Normalization</a></li><li><a href="glossary/optimizer" data-term-page="optimizer">Optimizer</a></li><li><a href="glossary/overfitting" data-term-page="overfitting">Overfitting</a></li><li><a href="glossary/qlora" data-term-page="qlora">QLoRA</a></li><li><a href="glossary/regularization" data-term-page="regularization">Regularization</a></li><li><a href="glossary/relu" data-term-page="relu">ReLU</a></li><li><a href="glossary/rlhf-reinforcement-learning-from-human-feedback" data-term-page="rlhf-reinforcement-learning-from-human-feedback">RLHF (Reinforcement Learning from Human Feedback)</a></li><li><a href="glossary/sft-supervised-fine-tuning" data-term-page="sft-supervised-fine-tuning">SFT (Supervised Fine-Tuning)</a></li><li><a href="glossary/singular-value-decomposition-svd" data-term-page="singular-value-decomposition-svd">Singular Value Decomposition (SVD)</a></li><li><a href="glossary/softmax" data-term-page="softmax">Softmax</a></li><li><a href="glossary/stochastic-gradient-descent-sgd" data-term-page="stochastic-gradient-descent-sgd">Stochastic Gradient Descent (SGD)</a></li><li><a href="glossary/stochastic-process" data-term-page="stochastic-process">Stochastic Process</a></li><li><a href="glossary/transfer-learning" data-term-page="transfer-learning">Transfer Learning</a></li><li><a href="glossary/underfitting" data-term-page="underfitting">Underfitting</a></li><li><a href="glossary/unsupervised-learning" data-term-page="unsupervised-learning">Unsupervised Learning</a></li><li><a href="glossary/warmup" data-term-page="warmup">Warmup</a></li><li><a href="glossary/weight" data-term-page="weight">Weight</a></li><li><a href="glossary/weight-decay" data-term-page="weight-decay">Weight Decay</a></li></ul></section>
+            <section aria-label="Models &amp; inference"><h3>Models &amp; inference</h3><ul><li><a href="glossary/attention" data-term-page="attention">Attention</a></li><li><a href="glossary/autoencoder" data-term-page="autoencoder">Autoencoder</a></li><li><a href="glossary/autoregressive" data-term-page="autoregressive">Autoregressive</a></li><li><a href="glossary/cnn-convolutional-neural-network" data-term-page="cnn-convolutional-neural-network">CNN (Convolutional Neural Network)</a></li><li><a href="glossary/cuda" data-term-page="cuda">CUDA</a></li><li><a href="glossary/decision-tree" data-term-page="decision-tree">Decision Tree</a></li><li><a href="glossary/decoder" data-term-page="decoder">Decoder</a></li><li><a href="glossary/decoding-strategy" data-term-page="decoding-strategy">Decoding Strategy</a></li><li><a href="glossary/diffusion-model" data-term-page="diffusion-model">Diffusion Model</a></li><li><a href="glossary/dqn-deep-q-network" data-term-page="dqn-deep-q-network">DQN (Deep Q-Network)</a></li><li><a href="glossary/encoder" data-term-page="encoder">Encoder</a></li><li><a href="glossary/gan-generative-adversarial-network" data-term-page="gan-generative-adversarial-network">GAN (Generative Adversarial Network)</a></li><li><a href="glossary/gpt" data-term-page="gpt">GPT</a></li><li><a href="glossary/inductive-bias" data-term-page="inductive-bias">Inductive Bias</a></li><li><a href="glossary/inference" data-term-page="inference">Inference</a></li><li><a href="glossary/k-nearest-neighbors-k-nn" data-term-page="k-nearest-neighbors-k-nn">k-Nearest Neighbors (k-NN)</a></li><li><a href="glossary/kv-cache" data-term-page="kv-cache">KV Cache</a></li><li><a href="glossary/linear-regression" data-term-page="linear-regression">Linear Regression</a></li><li><a href="glossary/llm-large-language-model" data-term-page="llm-large-language-model">LLM (Large Language Model)</a></li><li><a href="glossary/logistic-regression" data-term-page="logistic-regression">Logistic Regression</a></li><li><a href="glossary/logits" data-term-page="logits">Logits</a></li><li><a href="glossary/moe-mixture-of-experts" data-term-page="moe-mixture-of-experts">MoE (Mixture of Experts)</a></li><li><a href="glossary/naive-bayes" data-term-page="naive-bayes">Naive Bayes</a></li><li><a href="glossary/named-entity-recognition-ner" data-term-page="named-entity-recognition-ner">Named Entity Recognition (NER)</a></li><li><a href="glossary/nucleus-sampling-top-p" data-term-page="nucleus-sampling-top-p">Nucleus Sampling (Top-p)</a></li><li><a href="glossary/parameter" data-term-page="parameter">Parameter</a></li><li><a href="glossary/perplexity" data-term-page="perplexity">Perplexity</a></li><li><a href="glossary/quantization" data-term-page="quantization">Quantization</a></li><li><a href="glossary/random-forest" data-term-page="random-forest">Random Forest</a></li><li><a href="glossary/resnet" data-term-page="resnet">ResNet</a></li><li><a href="glossary/self-attention" data-term-page="self-attention">Self-Attention</a></li><li><a href="glossary/semantic-segmentation" data-term-page="semantic-segmentation">Semantic Segmentation</a></li><li><a href="glossary/sentiment-analysis" data-term-page="sentiment-analysis">Sentiment Analysis</a></li><li><a href="glossary/speculative-decoding" data-term-page="speculative-decoding">Speculative Decoding</a></li><li><a href="glossary/stop-sequence" data-term-page="stop-sequence">Stop Sequence</a></li><li><a href="glossary/streaming" data-term-page="streaming">Streaming</a></li><li><a href="glossary/support-vector-machine-svm" data-term-page="support-vector-machine-svm">Support Vector Machine (SVM)</a></li><li><a href="glossary/temperature" data-term-page="temperature">Temperature</a></li><li><a href="glossary/text-summarization" data-term-page="text-summarization">Text Summarization</a></li><li><a href="glossary/time-to-first-token-ttft" data-term-page="time-to-first-token-ttft">Time to First Token (TTFT)</a></li><li><a href="glossary/top-k-sampling" data-term-page="top-k-sampling">Top-k Sampling</a></li><li><a href="glossary/transformer" data-term-page="transformer">Transformer</a></li><li><a href="glossary/u-net" data-term-page="u-net">U-Net</a></li><li><a href="glossary/vae-variational-autoencoder" data-term-page="vae-variational-autoencoder">VAE (Variational Autoencoder)</a></li></ul></section>
+            <section aria-label="Data &amp; representations"><h3>Data &amp; representations</h3><ul><li><a href="glossary/byte-pair-encoding-bpe" data-term-page="byte-pair-encoding-bpe">Byte Pair Encoding (BPE)</a></li><li><a href="glossary/cosine-similarity" data-term-page="cosine-similarity">Cosine Similarity</a></li><li><a href="glossary/data-deduplication" data-term-page="data-deduplication">Data Deduplication</a></li><li><a href="glossary/data-leakage" data-term-page="data-leakage">Data Leakage</a></li><li><a href="glossary/data-provenance" data-term-page="data-provenance">Data Provenance</a></li><li><a href="glossary/dataset-split" data-term-page="dataset-split">Dataset Split</a></li><li><a href="glossary/embedding" data-term-page="embedding">Embedding</a></li><li><a href="glossary/feature" data-term-page="feature">Feature</a></li><li><a href="glossary/latent-space" data-term-page="latent-space">Latent Space</a></li><li><a href="glossary/lemmatization" data-term-page="lemmatization">Lemmatization</a></li><li><a href="glossary/stemming" data-term-page="stemming">Stemming</a></li><li><a href="glossary/tensor" data-term-page="tensor">Tensor</a></li><li><a href="glossary/token" data-term-page="token">Token</a></li><li><a href="glossary/tokenization" data-term-page="tokenization">Tokenization</a></li><li><a href="glossary/vocabulary" data-term-page="vocabulary">Vocabulary</a></li></ul></section>
+            <section aria-label="Retrieval &amp; generation"><h3>Retrieval &amp; generation</h3><ul><li><a href="glossary/approximate-nearest-neighbor-ann" data-term-page="approximate-nearest-neighbor-ann">Approximate Nearest Neighbor (ANN)</a></li><li><a href="glossary/bm25" data-term-page="bm25">BM25</a></li><li><a href="glossary/chunking" data-term-page="chunking">Chunking</a></li><li><a href="glossary/dense-retrieval" data-term-page="dense-retrieval">Dense Retrieval</a></li><li><a href="glossary/embedding-model" data-term-page="embedding-model">Embedding Model</a></li><li><a href="glossary/grounding" data-term-page="grounding">Grounding</a></li><li><a href="glossary/hnsw" data-term-page="hnsw">HNSW</a></li><li><a href="glossary/hybrid-retrieval" data-term-page="hybrid-retrieval">Hybrid Retrieval</a></li><li><a href="glossary/maximum-marginal-relevance-mmr" data-term-page="maximum-marginal-relevance-mmr">Maximum Marginal Relevance (MMR)</a></li><li><a href="glossary/rag-retrieval-augmented-generation" data-term-page="rag-retrieval-augmented-generation">RAG (Retrieval-Augmented Generation)</a></li><li><a href="glossary/recall-k" data-term-page="recall-k">Recall@K</a></li><li><a href="glossary/reciprocal-rank-fusion-rrf" data-term-page="reciprocal-rank-fusion-rrf">Reciprocal Rank Fusion (RRF)</a></li><li><a href="glossary/reranker" data-term-page="reranker">Reranker</a></li><li><a href="glossary/semantic-search" data-term-page="semantic-search">Semantic Search</a></li><li><a href="glossary/tf-idf" data-term-page="tf-idf">TF-IDF</a></li><li><a href="glossary/vector-database" data-term-page="vector-database">Vector Database</a></li></ul></section>
+            <section aria-label="Prompting &amp; context"><h3>Prompting &amp; context</h3><ul><li><a href="glossary/chain-of-thought-cot" data-term-page="chain-of-thought-cot">Chain of Thought (CoT)</a></li><li><a href="glossary/context-compression" data-term-page="context-compression">Context Compression</a></li><li><a href="glossary/context-engineering" data-term-page="context-engineering">Context Engineering</a></li><li><a href="glossary/context-window" data-term-page="context-window">Context Window</a></li><li><a href="glossary/few-shot" data-term-page="few-shot">Few-Shot</a></li><li><a href="glossary/in-context-learning" data-term-page="in-context-learning">In-Context Learning</a></li><li><a href="glossary/instruction-following" data-term-page="instruction-following">Instruction Following</a></li><li><a href="glossary/instruction-hierarchy" data-term-page="instruction-hierarchy">Instruction Hierarchy</a></li><li><a href="glossary/lost-in-the-middle" data-term-page="lost-in-the-middle">Lost in the Middle</a></li><li><a href="glossary/prompt-cache" data-term-page="prompt-cache">Prompt Cache</a></li><li><a href="glossary/prompt-engineering" data-term-page="prompt-engineering">Prompt Engineering</a></li><li><a href="glossary/prompt-sensitivity" data-term-page="prompt-sensitivity">Prompt Sensitivity</a></li><li><a href="glossary/system-prompt" data-term-page="system-prompt">System Prompt</a></li><li><a href="glossary/token-budget" data-term-page="token-budget">Token Budget</a></li><li><a href="glossary/zero-shot" data-term-page="zero-shot">Zero-Shot</a></li></ul></section>
+            <section aria-label="Agents &amp; tools"><h3>Agents &amp; tools</h3><ul><li><a href="glossary/agent" data-term-page="agent">Agent</a></li><li><a href="glossary/agent-harness" data-term-page="agent-harness">Agent Harness</a></li><li><a href="glossary/agent-memory" data-term-page="agent-memory">Agent Memory</a></li><li><a href="glossary/agent-skill" data-term-page="agent-skill">Agent Skill</a></li><li><a href="glossary/agent-state" data-term-page="agent-state">Agent State</a></li><li><a href="glossary/approval-gate" data-term-page="approval-gate">Approval Gate</a></li><li><a href="glossary/checkpoint" data-term-page="checkpoint">Checkpoint</a></li><li><a href="glossary/compensating-action" data-term-page="compensating-action">Compensating Action</a></li><li><a href="glossary/delegation" data-term-page="delegation">Delegation</a></li><li><a href="glossary/durable-execution" data-term-page="durable-execution">Durable Execution</a></li><li><a href="glossary/function-calling" data-term-page="function-calling">Function Calling</a></li><li><a href="glossary/human-in-the-loop-hitl" data-term-page="human-in-the-loop-hitl">Human-in-the-Loop (HITL)</a></li><li><a href="glossary/json-rpc" data-term-page="json-rpc">JSON-RPC</a></li><li><a href="glossary/mcp-model-context-protocol" data-term-page="mcp-model-context-protocol">MCP (Model Context Protocol)</a></li><li><a href="glossary/multi-round-trip-request-mrtr" data-term-page="multi-round-trip-request-mrtr">Multi Round-Trip Request (MRTR)</a></li><li><a href="glossary/orchestration" data-term-page="orchestration">Orchestration</a></li><li><a href="glossary/planning" data-term-page="planning">Planning</a></li><li><a href="glossary/react" data-term-page="react">ReAct</a></li><li><a href="glossary/sandbox" data-term-page="sandbox">Sandbox</a></li><li><a href="glossary/skill-bundle" data-term-page="skill-bundle">Skill Bundle</a></li><li><a href="glossary/skill-catalog" data-term-page="skill-catalog">Skill Catalog</a></li><li><a href="glossary/skill-discovery" data-term-page="skill-discovery">Skill Discovery</a></li><li><a href="glossary/skill-invocation" data-term-page="skill-invocation">Skill Invocation</a></li><li><a href="glossary/stateless-mcp" data-term-page="stateless-mcp">Stateless MCP</a></li><li><a href="glossary/structured-output" data-term-page="structured-output">Structured Output</a></li><li><a href="glossary/swarm" data-term-page="swarm">Swarm</a></li><li><a href="glossary/termination-condition" data-term-page="termination-condition">Termination Condition</a></li><li><a href="glossary/tool-contract" data-term-page="tool-contract">Tool Contract</a></li></ul></section>
+            <section aria-label="Evaluation &amp; safety"><h3>Evaluation &amp; safety</h3><ul><li><a href="glossary/alignment" data-term-page="alignment">Alignment</a></li><li><a href="glossary/benchmark-contamination" data-term-page="benchmark-contamination">Benchmark Contamination</a></li><li><a href="glossary/calibration" data-term-page="calibration">Calibration</a></li><li><a href="glossary/clip-score" data-term-page="clip-score">CLIP Score</a></li><li><a href="glossary/distribution-shift" data-term-page="distribution-shift">Distribution Shift</a></li><li><a href="glossary/eval-set" data-term-page="eval-set">Eval Set</a></li><li><a href="glossary/evaluation-eval" data-term-page="evaluation-eval">Evaluation (Eval)</a></li><li><a href="glossary/exact-match-em" data-term-page="exact-match-em">Exact Match (EM)</a></li><li><a href="glossary/goodhart-s-law" data-term-page="goodhart-s-law">Goodhart&#39;s Law</a></li><li><a href="glossary/guardrails" data-term-page="guardrails">Guardrails</a></li><li><a href="glossary/hallucination" data-term-page="hallucination">Hallucination</a></li><li><a href="glossary/least-privilege" data-term-page="least-privilege">Least Privilege</a></li><li><a href="glossary/llm-as-a-judge" data-term-page="llm-as-a-judge">LLM-as-a-Judge</a></li><li><a href="glossary/model-card" data-term-page="model-card">Model Card</a></li><li><a href="glossary/pass-k" data-term-page="pass-k">Pass@k</a></li><li><a href="glossary/precision-recall" data-term-page="precision-recall">Precision &amp; Recall</a></li><li><a href="glossary/prompt-injection" data-term-page="prompt-injection">Prompt Injection</a></li><li><a href="glossary/rouge" data-term-page="rouge">ROUGE</a></li><li><a href="glossary/verification-gate" data-term-page="verification-gate">Verification Gate</a></li></ul></section>
+            <section aria-label="AI-native development"><h3>AI-native development</h3><ul><li><a href="glossary/backpressure" data-term-page="backpressure">Backpressure</a></li><li><a href="glossary/circuit-breaker" data-term-page="circuit-breaker">Circuit Breaker</a></li><li><a href="glossary/coding-agent" data-term-page="coding-agent">Coding Agent</a></li><li><a href="glossary/cost-per-successful-task" data-term-page="cost-per-successful-task">Cost per Successful Task</a></li><li><a href="glossary/flaky-test" data-term-page="flaky-test">Flaky Test</a></li><li><a href="glossary/handoff" data-term-page="handoff">Handoff</a></li><li><a href="glossary/idempotency" data-term-page="idempotency">Idempotency</a></li><li><a href="glossary/model-router" data-term-page="model-router">Model Router</a></li><li><a href="glossary/observability" data-term-page="observability">Observability</a></li><li><a href="glossary/patch" data-term-page="patch">Patch</a></li><li><a href="glossary/progressive-disclosure" data-term-page="progressive-disclosure">Progressive Disclosure</a></li><li><a href="glossary/rate-limit" data-term-page="rate-limit">Rate Limit</a></li><li><a href="glossary/regression-test" data-term-page="regression-test">Regression Test</a></li><li><a href="glossary/repository-instructions" data-term-page="repository-instructions">Repository Instructions</a></li><li><a href="glossary/repository-map" data-term-page="repository-map">Repository Map</a></li><li><a href="glossary/reproducible-build" data-term-page="reproducible-build">Reproducible Build</a></li><li><a href="glossary/retry-with-backoff" data-term-page="retry-with-backoff">Retry with Backoff</a></li><li><a href="glossary/reviewer-agent" data-term-page="reviewer-agent">Reviewer Agent</a></li><li><a href="glossary/scope-contract" data-term-page="scope-contract">Scope Contract</a></li><li><a href="glossary/semantic-cache" data-term-page="semantic-cache">Semantic Cache</a></li><li><a href="glossary/test-oracle" data-term-page="test-oracle">Test Oracle</a></li><li><a href="glossary/trace" data-term-page="trace">Trace</a></li><li><a href="glossary/worktree" data-term-page="worktree">Worktree</a></li></ul></section>
+            <section aria-label="Infrastructure &amp; serving"><h3>Infrastructure &amp; serving</h3><ul><li><a href="glossary/autoscaling" data-term-page="autoscaling">Autoscaling</a></li><li><a href="glossary/chunked-prefill" data-term-page="chunked-prefill">Chunked Prefill</a></li><li><a href="glossary/continuous-batching" data-term-page="continuous-batching">Continuous Batching</a></li><li><a href="glossary/decode-phase" data-term-page="decode-phase">Decode Phase</a></li><li><a href="glossary/disaggregated-serving" data-term-page="disaggregated-serving">Disaggregated Serving</a></li><li><a href="glossary/dynamic-batching" data-term-page="dynamic-batching">Dynamic Batching</a></li><li><a href="glossary/eagle-3" data-term-page="eagle-3">EAGLE-3</a></li><li><a href="glossary/expert-parallelism" data-term-page="expert-parallelism">Expert Parallelism</a></li><li><a href="glossary/flashattention" data-term-page="flashattention">FlashAttention</a></li><li><a href="glossary/goodput" data-term-page="goodput">Goodput</a></li><li><a href="glossary/inter-token-latency-itl" data-term-page="inter-token-latency-itl">Inter-Token Latency (ITL)</a></li><li><a href="glossary/model-serving" data-term-page="model-serving">Model Serving</a></li><li><a href="glossary/paged-kv-cache" data-term-page="paged-kv-cache">Paged KV Cache</a></li><li><a href="glossary/pipeline-parallelism" data-term-page="pipeline-parallelism">Pipeline Parallelism</a></li><li><a href="glossary/prefill" data-term-page="prefill">Prefill</a></li><li><a href="glossary/prefix-caching" data-term-page="prefix-caching">Prefix Caching</a></li><li><a href="glossary/tensor-parallelism" data-term-page="tensor-parallelism">Tensor Parallelism</a></li><li><a href="glossary/time-per-output-token-tpot" data-term-page="time-per-output-token-tpot">Time per Output Token (TPOT)</a></li><li><a href="glossary/tokens-per-second-tps" data-term-page="tokens-per-second-tps">Tokens per Second (TPS)</a></li></ul></section>
+            <section aria-label="Reliability &amp; operations"><h3>Reliability &amp; operations</h3><ul><li><a href="glossary/admission-control" data-term-page="admission-control">Admission Control</a></li><li><a href="glossary/availability" data-term-page="availability">Availability</a></li><li><a href="glossary/canary-release" data-term-page="canary-release">Canary Release</a></li><li><a href="glossary/deadline-propagation" data-term-page="deadline-propagation">Deadline Propagation</a></li><li><a href="glossary/error-budget" data-term-page="error-budget">Error Budget</a></li><li><a href="glossary/graceful-degradation" data-term-page="graceful-degradation">Graceful Degradation</a></li><li><a href="glossary/incident-response" data-term-page="incident-response">Incident Response</a></li><li><a href="glossary/load-shedding" data-term-page="load-shedding">Load Shedding</a></li><li><a href="glossary/postmortem" data-term-page="postmortem">Postmortem</a></li><li><a href="glossary/readiness-probe" data-term-page="readiness-probe">Readiness Probe</a></li><li><a href="glossary/retry-budget" data-term-page="retry-budget">Retry Budget</a></li><li><a href="glossary/rollback" data-term-page="rollback">Rollback</a></li><li><a href="glossary/saturation" data-term-page="saturation">Saturation</a></li><li><a href="glossary/service-level-indicator-sli" data-term-page="service-level-indicator-sli">Service Level Indicator (SLI)</a></li><li><a href="glossary/service-level-objective-slo" data-term-page="service-level-objective-slo">Service Level Objective (SLO)</a></li><li><a href="glossary/shadow-traffic" data-term-page="shadow-traffic">Shadow Traffic</a></li><li><a href="glossary/tail-latency" data-term-page="tail-latency">Tail Latency</a></li></ul></section>
+            <section aria-label="Security &amp; governance"><h3>Security &amp; governance</h3><ul><li><a href="glossary/ai-risk-assessment" data-term-page="ai-risk-assessment">AI Risk Assessment</a></li><li><a href="glossary/audit-log" data-term-page="audit-log">Audit Log</a></li><li><a href="glossary/content-provenance" data-term-page="content-provenance">Content Provenance</a></li><li><a href="glossary/data-classification" data-term-page="data-classification">Data Classification</a></li><li><a href="glossary/data-exfiltration" data-term-page="data-exfiltration">Data Exfiltration</a></li><li><a href="glossary/data-lineage" data-term-page="data-lineage">Data Lineage</a></li><li><a href="glossary/data-minimization" data-term-page="data-minimization">Data Minimization</a></li><li><a href="glossary/datasheet-for-datasets" data-term-page="datasheet-for-datasets">Datasheet for Datasets</a></li><li><a href="glossary/defense-in-depth" data-term-page="defense-in-depth">Defense in Depth</a></li><li><a href="glossary/indirect-prompt-injection" data-term-page="indirect-prompt-injection">Indirect Prompt Injection</a></li><li><a href="glossary/jailbreak" data-term-page="jailbreak">Jailbreak</a></li><li><a href="glossary/membership-inference" data-term-page="membership-inference">Membership Inference</a></li><li><a href="glossary/provenance-attestation" data-term-page="provenance-attestation">Provenance Attestation</a></li><li><a href="glossary/purpose-limitation" data-term-page="purpose-limitation">Purpose Limitation</a></li><li><a href="glossary/red-teaming" data-term-page="red-teaming">Red Teaming</a></li><li><a href="glossary/separation-of-duties" data-term-page="separation-of-duties">Separation of Duties</a></li><li><a href="glossary/software-bill-of-materials-sbom" data-term-page="software-bill-of-materials-sbom">Software Bill of Materials (SBOM)</a></li><li><a href="glossary/threat-model" data-term-page="threat-model">Threat Model</a></li><li><a href="glossary/trust-boundary" data-term-page="trust-boundary">Trust Boundary</a></li><li><a href="glossary/zero-trust" data-term-page="zero-trust">Zero Trust</a></li></ul></section>
+            <section aria-label="Multimodal systems"><h3>Multimodal systems</h3><ul><li><a href="glossary/audio-token" data-term-page="audio-token">Audio Token</a></li><li><a href="glossary/automatic-speech-recognition-asr" data-term-page="automatic-speech-recognition-asr">Automatic Speech Recognition (ASR)</a></li><li><a href="glossary/cross-attention" data-term-page="cross-attention">Cross-Attention</a></li><li><a href="glossary/early-fusion" data-term-page="early-fusion">Early Fusion</a></li><li><a href="glossary/image-token" data-term-page="image-token">Image Token</a></li><li><a href="glossary/late-fusion" data-term-page="late-fusion">Late Fusion</a></li><li><a href="glossary/modality" data-term-page="modality">Modality</a></li><li><a href="glossary/modality-alignment" data-term-page="modality-alignment">Modality Alignment</a></li><li><a href="glossary/multimodal-fusion" data-term-page="multimodal-fusion">Multimodal Fusion</a></li><li><a href="glossary/multimodal-model" data-term-page="multimodal-model">Multimodal Model</a></li><li><a href="glossary/outpainting" data-term-page="outpainting">Outpainting</a></li><li><a href="glossary/patch-embedding" data-term-page="patch-embedding">Patch Embedding</a></li><li><a href="glossary/shared-embedding-space" data-term-page="shared-embedding-space">Shared Embedding Space</a></li><li><a href="glossary/vision-transformer-vit" data-term-page="vision-transformer-vit">Vision Transformer (ViT)</a></li><li><a href="glossary/vision-language-model-vlm" data-term-page="vision-language-model-vlm">Vision-Language Model (VLM)</a></li><li><a href="glossary/visual-grounding" data-term-page="visual-grounding">Visual Grounding</a></li><li><a href="glossary/voice-activity-detection-vad" data-term-page="voice-activity-detection-vad">Voice Activity Detection (VAD)</a></li></ul></section>
+            </div>
+          </section>
+          <!-- GENERATED:GLOSSARY-INDEX:END -->
     </div>
   </main>
 
@@ -224,19 +1023,21 @@
         <a href="index.html">Home</a>
         <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">GitHub</a>
         <a href="catalog.html">Catalog</a>
-              <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new/choose" target="_blank" rel="noopener">Report / Suggest</a>
+              <a href="https://github.com/rohitg00/ai-engineering-from-scratch/issues/new?template=glossary_term.yml&amp;title=%5Bglossary%5D%20" target="_blank" rel="noopener">Report / Suggest</a>
+        <a href="sponsors.html">Sponsor us</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js?v=20260525a"></script>
-  <script src="progress.js?v=20260525a"></script>
-  <script src="header.js?v=20260525a" defer></script>
-  <script src="cmdpalette.js?v=20260525a" defer></script>
+  <script src="data.js?v=20260821c"></script>
+  <script src="progress.js?v=20260822a"></script>
+  <script src="header.js?v=20261207a" defer></script>
+  <script src="cmdpalette.js?v=20261103a" defer></script>
   <script>
     (function () {
       var root = document.documentElement;
-      var stored = localStorage.getItem('theme');
+      var stored = '';
+      try { stored = window.localStorage.getItem('theme') || ''; } catch (_) {}
       if (stored) {
         root.setAttribute('data-theme', stored);
       } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -261,75 +1062,706 @@
           btn.addEventListener('click', function () {
             var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
             root.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
+            try { window.localStorage.setItem('theme', next); } catch (_) {}
             updateIcon();
           });
         }
 
         var searchInput = document.getElementById('glossarySearch');
+        var clearButton = document.getElementById('glossaryClear');
+        var categoriesEl = document.getElementById('glossaryCategories');
+        var alphabetEl = document.getElementById('glossaryAlphabet');
         var listEl = document.getElementById('glossaryList');
         var countEl = document.getElementById('glossaryCount');
+        var announceEl = document.getElementById('glossaryAnnounce');
+        var statTermsEl = document.getElementById('glossaryStatTerms');
+        var statCategoriesEl = document.getElementById('glossaryStatCategories');
+        var progressiveActionsEl = document.getElementById('glossaryProgressiveActions');
+        var progressiveNoteEl = document.getElementById('glossaryProgressiveNote');
+        var showMoreButton = document.getElementById('glossaryShowMore');
+        var showAllButton = document.getElementById('glossaryShowAll');
+        var announceTimer = 0;
+        var BATCH_SIZE = 32;
+        var visibleLimit = BATCH_SIZE;
+        var collator = typeof Intl !== 'undefined' && Intl.Collator
+          ? new Intl.Collator(undefined, { sensitivity: 'base', numeric: true })
+          : null;
+
+        function text(value) {
+          return value == null ? '' : String(value).trim();
+        }
+
+        function normalize(value) {
+          var result = text(value).toLowerCase();
+          try {
+            result = result.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+          } catch (_) {}
+          return result.replace(/\s+/g, ' ');
+        }
+
+        function slugify(value) {
+          return normalize(value)
+            .replace(/&/g, ' and ')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        }
+
+        function textList(value) {
+          if (Array.isArray(value)) {
+            return value.map(text).filter(Boolean);
+          }
+          if (!text(value)) return [];
+          return text(value).split(',').map(text).filter(Boolean);
+        }
+
+        function objectList(value) {
+          return Array.isArray(value) ? value.filter(Boolean) : [];
+        }
+
+        function formatCount(value) {
+          return (Number(value) || 0).toLocaleString('en');
+        }
+
+        function countLabel(value, singular, plural) {
+          return formatCount(value) + ' ' + (Number(value) === 1 ? singular : plural);
+        }
 
         function escapeHtml(str) {
           var div = document.createElement('div');
-          div.textContent = str;
-          return div.innerHTML;
+          div.textContent = text(str);
+          return div.innerHTML.replace(/"/g, '&quot;');
         }
 
-        function renderGlossary(filter) {
-          var terms = GLOSSARY;
-          if (filter) {
-            var q = filter.toLowerCase();
-            terms = terms.filter(function (t) {
-              return t.term.toLowerCase().indexOf(q) !== -1 ||
-                t.says.toLowerCase().indexOf(q) !== -1 ||
-                t.means.toLowerCase().indexOf(q) !== -1;
-            });
+        function safeUrl(value) {
+          var raw = text(value);
+          if (!raw) return '';
+          try {
+            var parsed = new URL(raw, window.location.href);
+            if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+            return raw;
+          } catch (_) {
+            return '';
+          }
+        }
+
+        function compareText(a, b) {
+          return collator ? collator.compare(a, b) : a.localeCompare(b);
+        }
+
+        var termPages = Object.create(null);
+        Array.prototype.forEach.call(document.querySelectorAll('.glossary-index [data-term-page]'), function (link) {
+          termPages[link.getAttribute('data-term-page')] = true;
+        });
+        var glossaryAvailable = typeof GLOSSARY !== 'undefined' && Array.isArray(GLOSSARY);
+        var rawGlossary = glossaryAvailable ? GLOSSARY : [];
+        var slugUses = Object.create(null);
+        var entries = rawGlossary.map(function (item, index) {
+          var term = text(item.term) || ('Untitled term ' + (index + 1));
+          var baseSlug = slugify(item.slug || term) || ('term-' + (index + 1));
+          slugUses[baseSlug] = (slugUses[baseSlug] || 0) + 1;
+          var stableSlug = slugUses[baseSlug] > 1 ? baseSlug + '-' + slugUses[baseSlug] : baseSlug;
+          var letter = text(item.letter || term.charAt(0)).charAt(0).toUpperCase();
+          if (!/^[A-Z]$/.test(letter)) letter = '#';
+          return {
+            term: term,
+            slug: stableSlug,
+            letter: letter,
+            category: text(item.category) || 'Foundations',
+            says: text(item.says),
+            means: text(item.means),
+            whyItMatters: text(item.whyItMatters),
+            example: text(item.example),
+            confusion: text(item.confusion),
+            whyCalled: text(item.whyCalled),
+            aliases: textList(item.aliases),
+            related: Array.isArray(item.related) ? item.related : textList(item.related),
+            lessons: objectList(item.lessons),
+            sources: objectList(item.sources),
+            sourceIndex: index
+          };
+        });
+
+        var entryByKey = Object.create(null);
+        entries.forEach(function (entry) {
+          entryByKey[normalize(entry.term)] = entry;
+          entryByKey[normalize(entry.slug)] = entry;
+          entry.aliases.forEach(function (alias) {
+            if (!entryByKey[normalize(alias)]) entryByKey[normalize(alias)] = entry;
+          });
+        });
+
+        var categoryCounts = Object.create(null);
+        entries.forEach(function (entry) {
+          categoryCounts[entry.category] = (categoryCounts[entry.category] || 0) + 1;
+        });
+        var preferredCategories = typeof GLOSSARY_CATEGORY_ORDER !== 'undefined' && Array.isArray(GLOSSARY_CATEGORY_ORDER)
+          ? GLOSSARY_CATEGORY_ORDER.map(text).filter(Boolean)
+          : Object.keys(categoryCounts).sort(compareText);
+        var preferredCategoryIndex = Object.create(null);
+        preferredCategories.forEach(function (category, index) {
+          preferredCategoryIndex[normalize(category)] = index;
+        });
+        var categories = Object.keys(categoryCounts).sort(function (a, b) {
+          var ai = preferredCategoryIndex[normalize(a)];
+          var bi = preferredCategoryIndex[normalize(b)];
+          if (ai == null) ai = 100;
+          if (bi == null) bi = 100;
+          return ai === bi ? compareText(a, b) : ai - bi;
+        });
+
+        var currentQuery = '';
+        var currentCategory = 'all';
+        var currentLetterFocus = '';
+        var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        if (entries.some(function (entry) { return entry.letter === '#'; })) alphabet.push('#');
+
+        function letterSectionId(letter) {
+          return 'letter-' + (letter === '#' ? 'other' : letter);
+        }
+
+        function termSearchText(entry) {
+          var relatedText = entry.related.map(function (related) {
+            return typeof related === 'object' ? text(related.label || related.term || related.slug) : text(related);
+          }).join(' ');
+          var lessonText = entry.lessons.map(function (lesson) { return text(lesson.label); }).join(' ');
+          var sourceText = entry.sources.map(function (source) { return text(source.label); }).join(' ');
+          return normalize([
+            entry.category,
+            entry.says,
+            entry.means,
+            entry.whyItMatters,
+            entry.example,
+            entry.confusion,
+            entry.whyCalled,
+            entry.aliases.join(' '),
+            relatedText,
+            lessonText,
+            sourceText
+          ].join(' '));
+        }
+
+        function scoreEntry(entry, query) {
+          if (!query) return 0;
+          var term = normalize(entry.term);
+          if (term === query) return 0;
+          if (term.indexOf(query) === 0) return 1;
+          if (term.indexOf(query) !== -1) return 2;
+          var aliasMatch = entry.aliases.some(function (alias) {
+            return normalize(alias).indexOf(query) !== -1;
+          });
+          if (aliasMatch) return 3;
+          var teachingText = termSearchText(entry);
+          if (teachingText.indexOf(query) !== -1) return 4;
+          var words = query.split(/\s+/).filter(Boolean);
+          var completeText = term + ' ' + entry.aliases.map(normalize).join(' ') + ' ' + teachingText;
+          return words.length > 1 && words.every(function (word) {
+            return completeText.indexOf(word) !== -1;
+          }) ? 5 : -1;
+        }
+
+        function filteredEntries() {
+          var query = normalize(currentQuery);
+          return entries.map(function (entry) {
+            return { entry: entry, score: scoreEntry(entry, query) };
+          }).filter(function (result) {
+            var categoryMatches = currentCategory === 'all' || result.entry.category === currentCategory;
+            return categoryMatches && result.score !== -1;
+          }).sort(function (a, b) {
+            if (a.score !== b.score) return a.score - b.score;
+            return compareText(a.entry.term, b.entry.term);
+          });
+        }
+
+        function renderCategoryFilters() {
+          var html = '<button class="glossary-filter" type="button" data-category="all" aria-pressed="' + (currentCategory === 'all') + '" tabindex="' + (currentCategory === 'all' ? '0' : '-1') + '">';
+          html += '<span>All terms</span><span class="glossary-filter-count">' + formatCount(entries.length) + '</span></button>';
+          categories.forEach(function (category) {
+            html += '<button class="glossary-filter" type="button" data-category="' + escapeHtml(category) + '" aria-pressed="' + (currentCategory === category) + '" tabindex="' + (currentCategory === category ? '0' : '-1') + '">';
+            html += '<span>' + escapeHtml(category) + '</span><span class="glossary-filter-count">' + formatCount(categoryCounts[category]) + '</span></button>';
+          });
+          categoriesEl.innerHTML = html;
+        }
+
+        function renderAlphabet(activeLetters) {
+          if (!activeLetters[currentLetterFocus]) {
+            currentLetterFocus = alphabet.find(function (letter) { return activeLetters[letter]; }) || '';
+          }
+          var html = '';
+          alphabet.forEach(function (letter) {
+            var enabled = !!activeLetters[letter];
+            var tabIndex = enabled && letter === currentLetterFocus ? '0' : '-1';
+            var label = letter === '#' ? 'Jump to other terms' : 'Jump to letter ' + letter;
+            html += '<button class="glossary-letter" type="button" data-letter="' + letter + '" aria-label="' + label + '" tabindex="' + tabIndex + '"' + (enabled ? '' : ' disabled') + '>' + letter + '</button>';
+          });
+          alphabetEl.innerHTML = html;
+        }
+
+        function enabledButtons(container, selector) {
+          return Array.prototype.filter.call(container.querySelectorAll(selector), function (button) {
+            return !button.disabled;
+          });
+        }
+
+        function setRovingTabStop(buttons, target, focus) {
+          buttons.forEach(function (button) {
+            button.tabIndex = button === target ? 0 : -1;
+          });
+          if (!focus || !target) return;
+          target.focus();
+          target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
+        }
+
+        function handleRovingKey(event, container, selector) {
+          if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+          var buttons = enabledButtons(container, selector);
+          var current = event.target.closest(selector);
+          var index = buttons.indexOf(current);
+          if (index === -1 || !buttons.length) return;
+
+          var nextIndex = index;
+          if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = buttons.length - 1;
+          else {
+            var direction = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
+            if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
+                window.getComputedStyle(container).direction === 'rtl') {
+              direction *= -1;
+            }
+            nextIndex = (index + direction + buttons.length) % buttons.length;
           }
 
-          countEl.textContent = terms.length + ' of ' + GLOSSARY.length + ' terms';
+          event.preventDefault();
+          setRovingTabStop(buttons, buttons[nextIndex], true);
+        }
 
-          if (terms.length === 0) {
-            listEl.innerHTML = '<div class="glossary-empty">No terms match your search.</div>';
+        function resourceHtml(label, resources, sourceKind) {
+          if (!resources.length) return '';
+          var items = '';
+          resources.forEach(function (resource) {
+            var resourceLabel = text(resource.label || resource.title);
+            var rawUrl = text(resource.url || resource.href);
+            var lessonMatch = !sourceKind && rawUrl.match(/(?:^|\.\.\/|\/)(phases\/[^/?#]+\/[^/?#]+)/);
+            var url = lessonMatch
+              ? window.AIFSLessonUrl(lessonMatch[1])
+              : safeUrl(rawUrl);
+            if (!resourceLabel || !url) return;
+            var external = false;
+            try { external = new URL(url, window.location.href).origin !== window.location.origin; } catch (_) {}
+            items += '<li><a class="glossary-resource-link" href="' + escapeHtml(url) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHtml(resourceLabel) + (sourceKind && external ? ' ↗' : '') + '</a></li>';
+          });
+          if (!items) return '';
+          return '<div class="glossary-resource-block"><span class="glossary-resource-label">' + escapeHtml(label) + '</span><ul class="glossary-resource-list">' + items + '</ul></div>';
+        }
+
+        function relatedDescriptor(related) {
+          var label = typeof related === 'object'
+            ? text(related.label || related.term || related.slug)
+            : text(related);
+          var explicitSlug = typeof related === 'object' ? text(related.slug) : '';
+          var match = entryByKey[normalize(explicitSlug)] || entryByKey[normalize(label)];
+          return {
+            label: label,
+            slug: match ? match.slug : (slugify(explicitSlug || label) || '')
+          };
+        }
+
+        function entryHtml(entry) {
+          var referenceNumber = String(entry.sourceIndex + 1).padStart(3, '0');
+          var details = '';
+          if (entry.confusion) {
+            details += '<div><span class="glossary-entry-label">Do not confuse it with</span><p>' + escapeHtml(entry.confusion) + '</p></div>';
+          }
+          if (entry.whyCalled) {
+            details += '<div><span class="glossary-entry-label">Why it is called this</span><p>' + escapeHtml(entry.whyCalled) + '</p></div>';
+          }
+          details += resourceHtml('Learn it in the course', entry.lessons, false);
+          details += resourceHtml('Primary sources', entry.sources, true);
+
+          var relatedItems = '';
+          entry.related.forEach(function (related) {
+            var descriptor = relatedDescriptor(related);
+            if (!descriptor.label || !descriptor.slug || descriptor.slug === entry.slug) return;
+            relatedItems += '<li><a class="glossary-related-link" href="#' + escapeHtml(descriptor.slug) + '" data-related-slug="' + escapeHtml(descriptor.slug) + '" data-related-label="' + escapeHtml(descriptor.label) + '">' + escapeHtml(descriptor.label) + '</a></li>';
+          });
+
+          var html = '<article class="glossary-entry" id="' + escapeHtml(entry.slug) + '" tabindex="-1" aria-labelledby="' + escapeHtml(entry.slug) + '-title" data-tts-section>';
+          html += '<div class="glossary-entry-topline"><div class="glossary-entry-meta">';
+          html += '<span class="glossary-entry-index">REF ' + referenceNumber + '</span>';
+          html += '<span class="glossary-entry-category">' + escapeHtml(entry.category) + '</span></div>';
+          html += '<div class="glossary-entry-actions"><button class="glossary-read-aloud" type="button" data-tts-start aria-label="Read ' + escapeHtml(entry.term) + ' aloud">Read term</button>';
+          html += '<button class="glossary-copy-link" type="button" data-copy-slug="' + escapeHtml(entry.slug) + '" aria-label="Copy link to ' + escapeHtml(entry.term) + '">Copy link</button></div></div>';
+          var termName = termPages[entry.slug] ? '<a href="glossary/' + escapeHtml(entry.slug) + '">' + escapeHtml(entry.term) + '</a>' : escapeHtml(entry.term);
+          html += '<h4 class="glossary-term-heading" id="' + escapeHtml(entry.slug) + '-title" dir="auto">' + termName + '</h4>';
+          if (entry.aliases.length) {
+            html += '<p class="glossary-aliases">Also called · ' + escapeHtml(entry.aliases.join(' · ')) + '</p>';
+          }
+          html += '<div class="glossary-meaning"><span class="glossary-entry-label">Working definition</span><p>' + escapeHtml(entry.means || 'Definition in progress.') + '</p></div>';
+
+          var teaching = '';
+          if (entry.whyItMatters) {
+            teaching += '<div class="glossary-teaching-block"><span class="glossary-entry-label">Why it matters</span><p>' + escapeHtml(entry.whyItMatters) + '</p></div>';
+          }
+          if (entry.example) {
+            teaching += '<div class="glossary-teaching-block"><span class="glossary-entry-label">In practice</span><p>' + escapeHtml(entry.example) + '</p></div>';
+          }
+          if (entry.says) {
+            teaching += '<div class="glossary-teaching-block glossary-shortcut"><span class="glossary-entry-label">Common shortcut</span><p>“' + escapeHtml(entry.says) + '”</p></div>';
+          }
+          if (teaching) html += '<div class="glossary-teaching-grid">' + teaching + '</div>';
+
+          if (details) {
+            html += '<details class="glossary-details"><summary>Distinctions and evidence</summary><div class="glossary-details-body">' + details + '</div></details>';
+          }
+          if (relatedItems) {
+            html += '<nav class="glossary-related" aria-label="Terms related to ' + escapeHtml(entry.term) + '"><span class="glossary-resource-label">Related terms</span><ul class="glossary-related-list">' + relatedItems + '</ul></nav>';
+          }
+          html += '</article>';
+          return html;
+        }
+
+        function announce(message) {
+          window.clearTimeout(announceTimer);
+          announceTimer = window.setTimeout(function () {
+            announceEl.textContent = message;
+          }, 180);
+        }
+
+        function renderGlossary() {
+          if (!glossaryAvailable) {
+            countEl.textContent = 'The glossary index could not be loaded.';
+            listEl.innerHTML = '<div class="glossary-empty"><h3>Reference unavailable</h3><p>Reload the page or open the glossary source on GitHub.</p></div>';
+            listEl.setAttribute('aria-busy', 'false');
+            progressiveActionsEl.hidden = true;
             return;
           }
 
-          var html = '';
-          for (var i = 0; i < terms.length; i++) {
-            var t = terms[i];
-            html += '<div class="glossary-card">';
-            html += '<div class="glossary-term">' + escapeHtml(t.term) + '</div>';
-            html += '<div class="glossary-row">';
-            html += '<div class="glossary-col">';
-            html += '<div class="glossary-col-label">What people say</div>';
-            html += '<div class="glossary-col-says">"' + escapeHtml(t.says) + '"</div>';
-            html += '</div>';
-            html += '<div class="glossary-col">';
-            html += '<div class="glossary-col-label">What it actually means</div>';
-            html += '<div class="glossary-col-means">' + escapeHtml(t.means) + '</div>';
-            html += '</div>';
-            html += '</div>';
-            html += '</div>';
+          var results = filteredEntries();
+          var shownResults = results.slice(0, visibleLimit);
+          var activeLetters = Object.create(null);
+          var groups = Object.create(null);
+          results.forEach(function (result) {
+            activeLetters[result.entry.letter] = true;
+          });
+          shownResults.forEach(function (result) {
+            var letter = result.entry.letter;
+            if (!groups[letter]) groups[letter] = { letter: letter, score: result.score, entries: [] };
+            groups[letter].score = Math.min(groups[letter].score, result.score);
+            groups[letter].entries.push(result.entry);
+          });
+
+          var countMessage = 'Showing ' + formatCount(shownResults.length) + ' of ' + countLabel(results.length, 'matching term', 'matching terms') + '. ' + formatCount(entries.length) + ' total';
+          if (currentCategory !== 'all') countMessage += ' · ' + currentCategory;
+          countEl.textContent = countMessage;
+          announce(countMessage + ' shown.');
+          listEl.setAttribute('aria-busy', 'false');
+          clearButton.disabled = !currentQuery && currentCategory === 'all';
+          renderCategoryFilters();
+          renderAlphabet(activeLetters);
+
+          if (!results.length) {
+            listEl.innerHTML = '<div class="glossary-empty"><h3>No matching reference</h3><p>Try a broader idea, another learning area, or reset the ledger to see every term.</p><button class="glossary-clear" id="glossaryEmptyClear" type="button">Clear filters</button></div>';
+            progressiveActionsEl.hidden = true;
+            return;
           }
+
+          var groupList = Object.keys(groups).map(function (letter) { return groups[letter]; });
+          groupList.sort(function (a, b) {
+            if (currentQuery && a.score !== b.score) return a.score - b.score;
+            return alphabet.indexOf(a.letter) - alphabet.indexOf(b.letter);
+          });
+
+          var html = '';
+          groupList.forEach(function (group) {
+            var headingId = letterSectionId(group.letter);
+            html += '<section class="glossary-letter-group" id="' + headingId + '" tabindex="-1" aria-labelledby="' + headingId + '-title">';
+            html += '<header class="glossary-letter-heading"><h3 id="' + headingId + '-title">' + escapeHtml(group.letter) + '</h3><span class="glossary-letter-line" aria-hidden="true"></span><span class="glossary-letter-total">' + countLabel(group.entries.length, 'entry', 'entries') + '</span></header>';
+            group.entries.forEach(function (entry) { html += entryHtml(entry); });
+            html += '</section>';
+          });
           listEl.innerHTML = html;
+
+          var remaining = results.length - shownResults.length;
+          progressiveActionsEl.hidden = remaining <= 0;
+          progressiveNoteEl.textContent = remaining > 0 ? countLabel(remaining, 'matching term remains.', 'matching terms remain.') : '';
+          showMoreButton.textContent = 'Show next ' + formatCount(Math.min(BATCH_SIZE, remaining));
+          showMoreButton.hidden = remaining <= 0;
+          showAllButton.hidden = remaining <= 0;
         }
 
-        // Support ?q= deep-links from the command palette and external sources.
-        // Pre-populate the search box and filter to the matching term so the
-        // user lands directly on the definition rather than the full list.
-        var urlQ = '';
-        try { urlQ = new URLSearchParams(window.location.search).get('q') || ''; } catch (_) {}
-        if (urlQ && searchInput) {
-          searchInput.value = urlQ;
+        function updateUrl(hash, mode) {
+          try {
+            var url = new URL(window.location.href);
+            if (currentQuery) url.searchParams.set('q', currentQuery);
+            else url.searchParams.delete('q');
+            if (currentCategory !== 'all') url.searchParams.set('category', currentCategory);
+            else url.searchParams.delete('category');
+            if (hash === null) url.hash = '';
+            else if (typeof hash === 'string') url.hash = hash ? '#' + hash : '';
+            var nextUrl = url.pathname + url.search + url.hash;
+            if (mode === 'push') history.pushState(null, '', nextUrl);
+            else history.replaceState(null, '', nextUrl);
+          } catch (_) {}
         }
 
-        renderGlossary(urlQ);
+        function clearFilters(keepFocus) {
+          currentQuery = '';
+          currentCategory = 'all';
+          visibleLimit = BATCH_SIZE;
+          searchInput.value = '';
+          updateUrl(null, 'push');
+          renderGlossary();
+          if (keepFocus) searchInput.focus();
+        }
 
-        if (searchInput) {
-          searchInput.addEventListener('input', function () {
-            renderGlossary(searchInput.value.trim());
+        function focusTerm(slug, scroll) {
+          var target = document.getElementById(slug);
+          if (!target || !target.classList.contains('glossary-entry')) return false;
+          document.querySelectorAll('.glossary-entry.is-focused').forEach(function (entry) {
+            entry.classList.remove('is-focused');
+          });
+          target.classList.add('is-focused');
+          target.focus({ preventScroll: true });
+          if (scroll) target.scrollIntoView({ block: 'start', behavior: 'auto' });
+          return true;
+        }
+
+        function navigateToTerm(slug, fallbackLabel, historyMode) {
+          currentQuery = '';
+          currentCategory = 'all';
+          visibleLimit = BATCH_SIZE;
+          searchInput.value = '';
+          var results = filteredEntries();
+          var targetIndex = results.findIndex(function (result) { return result.entry.slug === slug; });
+          if (targetIndex >= 0) visibleLimit = Math.max(visibleLimit, targetIndex + 1);
+          updateUrl(slug, historyMode || 'push');
+          renderGlossary();
+          window.requestAnimationFrame(function () {
+            if (!focusTerm(slug, true) && fallbackLabel) {
+              currentQuery = fallbackLabel;
+              searchInput.value = fallbackLabel;
+              visibleLimit = BATCH_SIZE;
+              updateUrl(null, 'replace');
+              renderGlossary();
+            }
           });
         }
+
+        function copyText(value) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(value);
+          }
+          return new Promise(function (resolve, reject) {
+            var area = document.createElement('textarea');
+            area.value = value;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try {
+              document.execCommand('copy') ? resolve() : reject(new Error('Copy failed'));
+            } catch (error) {
+              reject(error);
+            }
+            document.body.removeChild(area);
+          });
+        }
+
+        function copyStableLink(button, slug) {
+          var url;
+          try {
+            url = new URL(window.location.href);
+            url.search = '';
+            url.hash = slug;
+          } catch (_) {
+            return;
+          }
+          copyText(url.toString()).then(function () {
+            var original = button.textContent;
+            var originalLabel = button.getAttribute('aria-label') || '';
+            button.textContent = 'Copied';
+            button.setAttribute('aria-label', 'Link copied');
+            window.setTimeout(function () {
+              button.textContent = original;
+              button.setAttribute('aria-label', originalLabel);
+            }, 1200);
+          }).catch(function () {
+            button.textContent = 'Copy failed';
+            window.setTimeout(function () { button.textContent = 'Copy link'; }, 1200);
+          });
+        }
+
+        try {
+          var params = new URLSearchParams(window.location.search);
+          currentQuery = text(params.get('q'));
+          var requestedCategory = text(params.get('category'));
+          if (requestedCategory) {
+            currentCategory = categories.find(function (category) {
+              return normalize(category) === normalize(requestedCategory) || slugify(category) === slugify(requestedCategory);
+            }) || 'all';
+          }
+        } catch (_) {}
+
+        var initialSlug = '';
+        try { initialSlug = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch (_) {}
+        if (initialSlug && entryByKey[normalize(initialSlug)]) {
+          var canonicalInitial = entryByKey[normalize(initialSlug)].slug;
+          currentQuery = '';
+          currentCategory = 'all';
+          var initialResults = filteredEntries();
+          var initialIndex = initialResults.findIndex(function (result) { return result.entry.slug === canonicalInitial; });
+          if (initialIndex >= 0) visibleLimit = Math.max(visibleLimit, initialIndex + 1);
+          initialSlug = canonicalInitial;
+        }
+
+        searchInput.value = currentQuery;
+        if (glossaryAvailable) {
+          statTermsEl.textContent = formatCount(entries.length);
+          statCategoriesEl.textContent = categories.length;
+        }
+        renderGlossary();
+
+        searchInput.addEventListener('input', function () {
+          currentQuery = searchInput.value.trim();
+          visibleLimit = BATCH_SIZE;
+          updateUrl(null, 'replace');
+          renderGlossary();
+        });
+
+        clearButton.addEventListener('click', function () {
+          clearFilters(true);
+        });
+
+        categoriesEl.addEventListener('click', function (event) {
+          var button = event.target.closest('[data-category]');
+          if (!button) return;
+          currentCategory = button.getAttribute('data-category') || 'all';
+          visibleLimit = BATCH_SIZE;
+          updateUrl(null, 'push');
+          renderGlossary();
+          Array.prototype.some.call(categoriesEl.querySelectorAll('[data-category]'), function (candidate) {
+            if (candidate.getAttribute('data-category') !== currentCategory) return false;
+            candidate.focus();
+            return true;
+          });
+        });
+
+        categoriesEl.addEventListener('keydown', function (event) {
+          handleRovingKey(event, categoriesEl, '[data-category]');
+        });
+
+        alphabetEl.addEventListener('click', function (event) {
+          var button = event.target.closest('[data-letter]');
+          if (!button || button.disabled) return;
+          currentLetterFocus = button.getAttribute('data-letter') || '';
+          var targetLetter = currentLetterFocus;
+          var letterResults = filteredEntries();
+          var letterIndex = letterResults.findIndex(function (result) { return result.entry.letter === targetLetter; });
+          if (letterIndex >= 0) visibleLimit = Math.max(visibleLimit, letterIndex + 1);
+          renderGlossary();
+          window.requestAnimationFrame(function () {
+            var section = document.getElementById(letterSectionId(targetLetter));
+            if (!section) return;
+            section.focus({ preventScroll: true });
+            section.scrollIntoView({ block: 'start', behavior: 'auto' });
+          });
+        });
+
+        alphabetEl.addEventListener('keydown', function (event) {
+          handleRovingKey(event, alphabetEl, '[data-letter]');
+          var focused = document.activeElement;
+          if (focused && focused.matches('[data-letter]')) {
+            currentLetterFocus = focused.getAttribute('data-letter') || '';
+          }
+        });
+
+        listEl.addEventListener('click', function (event) {
+          var emptyClear = event.target.closest('#glossaryEmptyClear');
+          if (emptyClear) {
+            clearFilters(true);
+            return;
+          }
+
+          var related = event.target.closest('[data-related-slug]');
+          if (related) {
+            event.preventDefault();
+            navigateToTerm(related.getAttribute('data-related-slug'), related.getAttribute('data-related-label'));
+            return;
+          }
+
+          var copyButton = event.target.closest('[data-copy-slug]');
+          if (copyButton) copyStableLink(copyButton, copyButton.getAttribute('data-copy-slug'));
+        });
+
+        document.addEventListener('keydown', function (event) {
+          var target = event.target;
+          var editable = target && (target.matches('input, textarea, select') || target.isContentEditable);
+          if (event.key === '/' && !editable && !event.metaKey && !event.ctrlKey && !event.altKey) {
+            event.preventDefault();
+            searchInput.focus();
+            searchInput.select();
+          }
+          if (event.key === 'Escape' && (currentQuery || currentCategory !== 'all')) {
+            event.preventDefault();
+            clearFilters(true);
+          }
+        });
+
+        window.addEventListener('hashchange', function () {
+          var slug = '';
+          try { slug = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch (_) { return; }
+          if (!slug) return;
+          if (!focusTerm(slug, true) && entryByKey[normalize(slug)]) {
+            navigateToTerm(entryByKey[normalize(slug)].slug, '', 'replace');
+          }
+        });
+
+        if (initialSlug) {
+          window.requestAnimationFrame(function () {
+            if (!focusTerm(initialSlug, true) && entryByKey[normalize(initialSlug)]) {
+              navigateToTerm(entryByKey[normalize(initialSlug)].slug, '', 'replace');
+            }
+          });
+        }
+
+        showMoreButton.addEventListener('click', function () {
+          visibleLimit += BATCH_SIZE;
+          renderGlossary();
+          if (progressiveActionsEl.hidden) countEl.focus();
+          else showMoreButton.focus();
+        });
+
+        showAllButton.addEventListener('click', function () {
+          visibleLimit = Number.POSITIVE_INFINITY;
+          renderGlossary();
+          countEl.focus();
+        });
+
+        window.addEventListener('popstate', function () {
+          var params = new URLSearchParams(window.location.search);
+          currentQuery = text(params.get('q'));
+          var requestedCategory = text(params.get('category'));
+          currentCategory = categories.find(function (category) {
+            return normalize(category) === normalize(requestedCategory) || slugify(category) === slugify(requestedCategory);
+          }) || 'all';
+          visibleLimit = BATCH_SIZE;
+          searchInput.value = currentQuery;
+          var slug = '';
+          try { slug = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch (_) {}
+          if (slug && entryByKey[normalize(slug)]) {
+            var canonical = entryByKey[normalize(slug)].slug;
+            currentQuery = '';
+            currentCategory = 'all';
+            searchInput.value = '';
+            var results = filteredEntries();
+            var index = results.findIndex(function (result) { return result.entry.slug === canonical; });
+            if (index >= 0) visibleLimit = Math.max(visibleLimit, index + 1);
+            renderGlossary();
+            window.requestAnimationFrame(function () { focusTerm(canonical, true); });
+            return;
+          }
+          renderGlossary();
+        });
       });
     })();
   </script>

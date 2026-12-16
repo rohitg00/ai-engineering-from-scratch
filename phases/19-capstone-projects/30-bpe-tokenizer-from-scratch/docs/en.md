@@ -3,7 +3,7 @@
 > Bytes in, ids out, ids back to the same bytes. Build the tokenizer that every modern text model still starts from.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 04 lessons, Phase 07 transformer lessons
 **Time:** ~90 minutes
 
@@ -13,6 +13,10 @@
 - Round-trip arbitrary UTF-8 input to ids and back without information loss.
 - Reserve and protect special tokens (`<|endoftext|>`, `<|pad|>`) so they survive training and decoding.
 - Reason about why a byte-level alphabet is the right floor for a general-purpose tokenizer.
+
+```figure
+cap-bpe-merge
+```
 
 ## The frame
 

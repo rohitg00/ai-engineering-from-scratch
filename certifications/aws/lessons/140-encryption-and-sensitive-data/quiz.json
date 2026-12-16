@@ -1,0 +1,79 @@
+{
+  "lesson": "140-encryption-and-sensitive-data",
+  "title": "Encrypt Data and Keep Secrets and PII Out of Reach",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why does an indexing function call GenerateDataKey instead of Encrypt for a 2 MB policy document?",
+      "options": [
+        "Encrypt accepts at most 4 KB of plaintext",
+        "GenerateDataKey avoids the key policy check",
+        "GenerateDataKey never needs a Decrypt call",
+        "Encrypt cannot use customer managed keys"
+      ],
+      "correct": 0,
+      "explanation": "KMS Encrypt takes up to 4 KB, so larger data is encrypted locally with a data key."
+    },
+    {
+      "stage": "check",
+      "question": "What should an envelope-encrypted chunk record store next to the ciphertext?",
+      "options": [
+        "The KMS key material",
+        "The IAM user password",
+        "The plaintext data key",
+        "The encrypted data key"
+      ],
+      "correct": 3,
+      "explanation": "The encrypted data key is stored with the ciphertext and decrypted by KMS when needed."
+    },
+    {
+      "stage": "check",
+      "question": "A requirement says the vector store host must never hold plaintext chunks. Which approach fits?",
+      "options": [
+        "A bucket policy requiring TLS",
+        "Client-side encryption first",
+        "SSE-KMS with a customer key",
+        "SSE-S3 with S3-managed keys"
+      ],
+      "correct": 1,
+      "explanation": "Only client-side encryption keeps plaintext from reaching the storage layer."
+    },
+    {
+      "stage": "check",
+      "question": "A third-party model provider API key must rotate automatically. Which service fits best?",
+      "options": [
+        "AWS Certificate Manager",
+        "AWS Secrets Manager",
+        "A Lambda environment value",
+        "Parameter Store String"
+      ],
+      "correct": 1,
+      "explanation": "Secrets Manager stores secrets encrypted and supports managed rotation."
+    },
+    {
+      "stage": "post",
+      "question": "An internal embedding service needs private TLS certificates that browsers do not trust publicly. What issues them?",
+      "options": [
+        "A public ACM certificate",
+        "A KMS asymmetric key",
+        "AWS Private CA via ACM",
+        "An SSH key pair on disk"
+      ],
+      "correct": 2,
+      "explanation": "AWS Private CA issues private certificates, managed through ACM."
+    },
+    {
+      "stage": "post",
+      "question": "Users paste email addresses into questions, and they appear in prompt log events. What reduces exposure without removing the logs?",
+      "options": [
+        "A bucket policy that requires TLS for log export",
+        "A longer log retention period on the log group",
+        "A larger Lambda memory setting for the logger",
+        "A CloudWatch Logs data protection policy that masks them"
+      ],
+      "correct": 3,
+      "explanation": "Data protection policies detect and mask sensitive data in log events, with unmasking limited to permitted principals."
+    }
+  ]
+}

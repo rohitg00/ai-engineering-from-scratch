@@ -31,7 +31,7 @@ You compile the graph. Compile binds the topology, attaches a checkpointer (opti
 
 **Checkpointing.** Every node transition writes the new state to a store (in-memory for tests, Postgres/Redis/SQLite for prod). Resume by calling the graph again with the same `thread_id`. The graph picks up where it paused.
 
-**Interrupts.** Mark a node with `interrupt_before=["human_review"]` and execution stops before that node runs. The state persists. Your API responds to the user with "awaiting approval." A later request to the same `thread_id` with `Command(resume=...)` resumes execution.
+**Interrupts.** Mark a node with `interrupt_before=["human_review"]` and execution stops before that node runs. The state persists. Your API responds to the user with "awaiting approval." A later request to the same `thread_id` with `Command(resume=...)` resumes execution. Current LangGraph docs also describe a dynamic `interrupt()` call placed inside a node, and write the in-memory saver as `InMemorySaver`; `MemorySaver`, used below, is the same class under its older name.
 
 **Streaming.** `graph.stream(state, mode="updates")` yields state deltas as they happen. `mode="messages"` streams the LLM tokens inside model nodes. `mode="values"` yields full snapshots. You pick what to surface in your UI.
 
@@ -59,6 +59,10 @@ That is it. You get the full ReAct loop (Thought → Action → Observation → 
 ### Subgraphs
 
 A compiled graph can be a node in another graph. The outer graph sees a single node; the inner graph has its own state and its own checkpoints. This is how teams build supervisor-worker agents: the supervisor graph routes user intent to a per-domain worker subgraph.
+
+```figure
+l5-state-graph-ledger
+```
 
 ## Build It
 

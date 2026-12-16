@@ -1,0 +1,318 @@
+{
+  "_comment": "Canonical language registry. English is the source. code = BCP-47-ish tag used in filenames and URLs; name = English name for the translation prompt; native = label shown in the switcher; ci = true enables automatic lesson and UI translation plus the site switcher; site = true enables the switcher and UI translation without automatically translating contributor-managed lessons. dir = rtl marks right-to-left scripts; locale is the Open Graph locale for languages whose lessons the site serves. index = false keeps a translated language out of hreflang and the lesson sitemaps and marks its lesson pages noindex; readers and agents can still open them. workflow_dispatch can explicitly request any non-source language.",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "native": "English",
+      "source": true,
+      "nllb": "eng_Latn",
+      "locale": "en_US"
+    },
+    {
+      "code": "zh",
+      "index": false,
+      "name": "Simplified Chinese",
+      "native": "简体中文",
+      "nllb": "zho_Hans",
+      "locale": "zh_CN",
+      "ci": true
+    },
+    {
+      "code": "zh-TW",
+      "index": false,
+      "name": "Traditional Chinese",
+      "native": "繁體中文",
+      "nllb": "zho_Hant",
+      "site": true
+    },
+    {
+      "code": "hi",
+      "index": false,
+      "name": "Hindi",
+      "native": "हिन्दी",
+      "nllb": "hin_Deva",
+      "locale": "hi_IN",
+      "ci": true
+    },
+    {
+      "code": "es",
+      "index": false,
+      "name": "Spanish",
+      "native": "Español",
+      "nllb": "spa_Latn",
+      "locale": "es_ES",
+      "ci": true
+    },
+    {
+      "code": "ar",
+      "index": false,
+      "name": "Arabic",
+      "native": "العربية",
+      "nllb": "arb_Arab",
+      "dir": "rtl",
+      "locale": "ar_AR",
+      "ci": true
+    },
+    {
+      "code": "fr",
+      "index": false,
+      "name": "French",
+      "native": "Français",
+      "nllb": "fra_Latn",
+      "locale": "fr_FR",
+      "ci": true
+    },
+    {
+      "code": "pt",
+      "index": false,
+      "name": "Portuguese",
+      "native": "Português",
+      "nllb": "por_Latn",
+      "locale": "pt_PT",
+      "ci": true
+    },
+    {
+      "code": "pt-BR",
+      "index": false,
+      "name": "Brazilian Portuguese",
+      "native": "Português (Brasil)",
+      "nllb": "por_Latn",
+      "locale": "pt_BR",
+      "ci": true
+    },
+    {
+      "code": "bn",
+      "index": false,
+      "name": "Bengali",
+      "native": "বাংলা",
+      "nllb": "ben_Beng"
+    },
+    {
+      "code": "ru",
+      "index": false,
+      "name": "Russian",
+      "native": "Русский",
+      "nllb": "rus_Cyrl"
+    },
+    {
+      "code": "ja",
+      "index": false,
+      "name": "Japanese",
+      "native": "日本語",
+      "nllb": "jpn_Jpan"
+    },
+    {
+      "code": "de",
+      "index": false,
+      "name": "German",
+      "native": "Deutsch",
+      "nllb": "deu_Latn"
+    },
+    {
+      "code": "tr",
+      "index": false,
+      "name": "Turkish",
+      "native": "Türkçe",
+      "nllb": "tur_Latn",
+      "locale": "tr_TR",
+      "ci": true
+    },
+    {
+      "code": "ko",
+      "index": false,
+      "name": "Korean",
+      "native": "한국어",
+      "nllb": "kor_Hang"
+    },
+    {
+      "code": "it",
+      "index": false,
+      "name": "Italian",
+      "native": "Italiano",
+      "nllb": "ita_Latn"
+    },
+    {
+      "code": "vi",
+      "index": false,
+      "name": "Vietnamese",
+      "native": "Tiếng Việt",
+      "nllb": "vie_Latn",
+      "locale": "vi_VN",
+      "ci": true
+    },
+    {
+      "code": "id",
+      "index": false,
+      "name": "Indonesian",
+      "native": "Bahasa Indonesia",
+      "nllb": "ind_Latn"
+    },
+    {
+      "code": "th",
+      "index": false,
+      "name": "Thai",
+      "native": "ไทย",
+      "nllb": "tha_Thai"
+    },
+    {
+      "code": "pl",
+      "index": false,
+      "name": "Polish",
+      "native": "Polski",
+      "nllb": "pol_Latn"
+    },
+    {
+      "code": "uk",
+      "index": false,
+      "name": "Ukrainian",
+      "native": "Українська",
+      "nllb": "ukr_Cyrl"
+    },
+    {
+      "code": "nl",
+      "index": false,
+      "name": "Dutch",
+      "native": "Nederlands",
+      "nllb": "nld_Latn"
+    },
+    {
+      "code": "fa",
+      "index": false,
+      "name": "Persian",
+      "native": "فارسی",
+      "nllb": "pes_Arab",
+      "dir": "rtl",
+      "locale": "fa_IR",
+      "ci": true
+    },
+    {
+      "code": "ms",
+      "index": false,
+      "name": "Malay",
+      "native": "Bahasa Melayu",
+      "nllb": "zsm_Latn"
+    },
+    {
+      "code": "ta",
+      "index": false,
+      "name": "Tamil",
+      "native": "தமிழ்",
+      "nllb": "tam_Taml"
+    },
+    {
+      "code": "te",
+      "index": false,
+      "name": "Telugu",
+      "native": "తెలుగు",
+      "nllb": "tel_Telu"
+    },
+    {
+      "code": "mr",
+      "index": false,
+      "name": "Marathi",
+      "native": "मराठी",
+      "nllb": "mar_Deva"
+    },
+    {
+      "code": "ur",
+      "index": false,
+      "name": "Urdu",
+      "native": "اردو",
+      "nllb": "urd_Arab",
+      "dir": "rtl"
+    },
+    {
+      "code": "gu",
+      "index": false,
+      "name": "Gujarati",
+      "native": "ગુજરાતી",
+      "nllb": "guj_Gujr"
+    },
+    {
+      "code": "kn",
+      "index": false,
+      "name": "Kannada",
+      "native": "ಕನ್ನಡ",
+      "nllb": "kan_Knda"
+    },
+    {
+      "code": "he",
+      "index": false,
+      "name": "Hebrew",
+      "native": "עברית",
+      "nllb": "heb_Hebr",
+      "dir": "rtl"
+    },
+    {
+      "code": "el",
+      "index": false,
+      "name": "Greek",
+      "native": "Ελληνικά",
+      "nllb": "ell_Grek"
+    },
+    {
+      "code": "cs",
+      "index": false,
+      "name": "Czech",
+      "native": "Čeština",
+      "nllb": "ces_Latn"
+    },
+    {
+      "code": "ro",
+      "index": false,
+      "name": "Romanian",
+      "native": "Română",
+      "nllb": "ron_Latn"
+    },
+    {
+      "code": "hu",
+      "index": false,
+      "name": "Hungarian",
+      "native": "Magyar",
+      "nllb": "hun_Latn"
+    },
+    {
+      "code": "sv",
+      "index": false,
+      "name": "Swedish",
+      "native": "Svenska",
+      "nllb": "swe_Latn"
+    },
+    {
+      "code": "fi",
+      "index": false,
+      "name": "Finnish",
+      "native": "Suomi",
+      "nllb": "fin_Latn"
+    },
+    {
+      "code": "da",
+      "index": false,
+      "name": "Danish",
+      "native": "Dansk",
+      "nllb": "dan_Latn"
+    },
+    {
+      "code": "no",
+      "index": false,
+      "name": "Norwegian",
+      "native": "Norsk",
+      "nllb": "nob_Latn"
+    },
+    {
+      "code": "sw",
+      "index": false,
+      "name": "Swahili",
+      "native": "Kiswahili",
+      "nllb": "swh_Latn"
+    },
+    {
+      "code": "tl",
+      "index": false,
+      "name": "Filipino",
+      "native": "Filipino",
+      "nllb": "tgl_Latn"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "lesson": "43-frame-the-task-before-code",
+  "title": "Frame the Task Before Code",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should be the first unit of reliable coding-agent work?",
+      "options": ["A task frame backed by repository evidence", "A model call made with a long prompt", "An edit to the first file the agent opens", "A pull request opened as early as possible"],
+      "correct": 0,
+      "explanation": "The task frame establishes facts, boundaries, unknowns, and proof before implementation."
+    },
+    {
+      "stage": "check",
+      "question": "Which of these statements is a repository fact?",
+      "options": ["The test expects 409 at tests/test_accounts.py:44", "The API probably uses 409 for duplicate responses", "409 feels conventional", "The API should use 409 for duplicate responses"],
+      "correct": 0,
+      "explanation": "A fact carries a concrete receipt that can be inspected."
+    },
+    {
+      "stage": "check",
+      "question": "Why name forbidden paths?",
+      "options": ["To select a cheaper model for the task", "To define the negative space of the change", "To make the prompt longer for the model", "To avoid running tests on unrelated code"],
+      "correct": 1,
+      "explanation": "Allowed paths alone do not state what tempting adjacent work must remain untouched."
+    },
+    {
+      "stage": "check",
+      "question": "When should a human unknown pause the agent?",
+      "options": ["Whenever any file in the repo is unfamiliar to the agent", "Before every command, so a human can approve each one", "Only after deployment, once users report a problem in production", "When it changes behavior, risk, authority, or irreversible cost"],
+      "correct": 3,
+      "explanation": "High-consequence choices require an explicit checkpoint before they are buried in code."
+    },
+    {
+      "stage": "post",
+      "question": "What makes acceptance evidence strong?",
+      "options": ["It is written after coding is done, from memory", "It uses many tools to check the same claim twice", "It names the exact command and the claim it proves", "It says tests pass, without naming a command"],
+      "correct": 2,
+      "explanation": "Specific proof lets another session reproduce task closure."
+    },
+    {
+      "stage": "post",
+      "question": "When is reconnaissance sufficient?",
+      "options": ["When the context window is full of file contents and search results", "When each decision has evidence, delegated authority, or a named unknown", "After one search returns a result that looks relevant to the task at hand", "After reading every file in the repository, including generated code"],
+      "correct": 1,
+      "explanation": "Reconnaissance stops when decisions are grounded or visibly unresolved."
+    }
+  ]
+}

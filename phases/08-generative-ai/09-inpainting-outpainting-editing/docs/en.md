@@ -3,7 +3,7 @@
 > Text-to-image makes new things. Inpainting fixes old ones. In production, 70% of billable image work is editing — swap a background, remove a logo, extend the canvas, regenerate a hand. Inpainting is where diffusion earns its keep.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 8 · 07 (Latent Diffusion), Phase 8 · 08 (ControlNet & LoRA)
 **Time:** ~75 minutes
 
@@ -54,6 +54,10 @@ Fine-tune a diffusion model on `(input_image, instruction, output_image)` triple
 ### RePaint (Lugmayr et al., 2022)
 
 Keep a standard unconditional diffusion model. At each reverse step, resample — jump back to a noisier state occasionally and regenerate. Avoids boundary artifacts. Used when you don't have a trained inpainting model.
+
+```figure
+inpaint-mask-reinject
+```
 
 ## Build It
 

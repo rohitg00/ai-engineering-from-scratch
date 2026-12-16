@@ -1,0 +1,79 @@
+{
+  "lesson": "142-packaging-and-environment-config",
+  "title": "Package Functions and Keep Configuration per Environment",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why should one RAG function artifact move through dev, staging, and prod instead of a rebuild per environment?",
+      "options": [
+        "Each environment then runs the code that was tested",
+        "Lambda rejects artifacts built more than once",
+        "CodePipeline allows only a single build action",
+        "Rebuilds always cost more than image storage"
+      ],
+      "correct": 0,
+      "explanation": "Promoting one artifact by digest means production runs exactly the tokenizer, dependencies, and code that passed the earlier stages."
+    },
+    {
+      "stage": "check",
+      "question": "A function bundles a small local reranker model whose runtime and weights unzip to 600 MB. Which packaging option fits?",
+      "options": [
+        "A .zip archive uploaded via S3",
+        "A .zip archive uploaded directly",
+        "A container image stored in ECR",
+        "A .zip archive with five layers"
+      ],
+      "correct": 2,
+      "explanation": "A .zip archive plus layers is limited to 250 MB unzipped; a container image allows up to 10 GB."
+    },
+    {
+      "stage": "check",
+      "question": "A team updates a shared tokenizer layer, but running functions still use the old library. Why?",
+      "options": [
+        "Layers apply only to container images",
+        "Layers update only after a cold start",
+        "The layer exceeded the 50 MB upload",
+        "Each function pins a layer version ARN"
+      ],
+      "correct": 3,
+      "explanation": "A function references a specific layer version, so it keeps the old one until it is redeployed with the new ARN."
+    },
+    {
+      "stage": "check",
+      "question": "A new prompt version must roll out gradually and roll back if an answer quality alarm fires. Which service fits?",
+      "options": [
+        "Parameter Store String",
+        "Lambda environment variables",
+        "API Gateway stage variables",
+        "AWS AppConfig"
+      ],
+      "correct": 3,
+      "explanation": "AppConfig deploys configuration gradually with validators and rolls back on a CloudWatch alarm."
+    },
+    {
+      "stage": "post",
+      "question": "Builds must pull private and proxied public packages, such as an embedding client, from a repository the team controls. What fits?",
+      "options": [
+        "Amazon SQS FIFO",
+        "AWS CodeArtifact",
+        "Amazon S3 Glacier",
+        "AWS AppConfig"
+      ],
+      "correct": 1,
+      "explanation": "CodeArtifact hosts private packages and proxies public registries."
+    },
+    {
+      "stage": "post",
+      "question": "A dev function cannot find its model ID and the resolver could fall back to the prod model. What should it do?",
+      "options": [
+        "Use the prod value so the call succeeds",
+        "Retry until a value appears in dev",
+        "Fail loudly with a missing-key error",
+        "Guess a model from the function name"
+      ],
+      "correct": 2,
+      "explanation": "Failing loudly prevents dev traffic from silently calling the production model and paying production prices."
+    }
+  ]
+}

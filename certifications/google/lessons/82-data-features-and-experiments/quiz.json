@@ -1,0 +1,79 @@
+{
+  "lesson": "82-data-features-and-experiments",
+  "title": "Prepare ML Data and Track Experiments",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What timestamp constrains a feature join?",
+      "options": [
+        "The model approval date",
+        "The prediction cutoff",
+        "The file export deadline",
+        "The billing period end"
+      ],
+      "correct": 1,
+      "explanation": "Only include values observable at the actual time of prediction."
+    },
+    {
+      "stage": "check",
+      "question": "Which reader operation leaks information?",
+      "options": [
+        "Filtering by event time",
+        "Sorting by availability",
+        "Pinning a feature snapshot",
+        "Using a later correction"
+      ],
+      "correct": 3,
+      "explanation": "A correction received later was not available to the deployed model."
+    },
+    {
+      "stage": "check",
+      "question": "What belongs in experiment metadata?",
+      "options": [
+        "The exact evaluation split",
+        "Only the notebook title",
+        "Only the final model score",
+        "A reusable personal token"
+      ],
+      "correct": 0,
+      "explanation": "A comparison must reproduce the examples used for evaluation."
+    },
+    {
+      "stage": "check",
+      "question": "Which environment fits governed prototypes?",
+      "options": [
+        "An anonymous shared notebook",
+        "An open service endpoint",
+        "A public CI log artifact",
+        "Workbench or Colab Enterprise"
+      ],
+      "correct": 3,
+      "explanation": "Both provide managed notebook environments that can use scoped access."
+    },
+    {
+      "stage": "post",
+      "question": "Which processing option fits small exploration?",
+      "options": [
+        "In-memory Python",
+        "A custom inference service",
+        "A public model deployment",
+        "A distributed streaming fleet"
+      ],
+      "correct": 0,
+      "explanation": "Small data can fit comfortably in memory without distributed execution."
+    },
+    {
+      "stage": "post",
+      "question": "How should a judge rubric be checked?",
+      "options": [
+        "Compare the token budget alone",
+        "Compare model hosting regions",
+        "Compare with human-reviewed examples",
+        "Compare the model names only"
+      ],
+      "correct": 2,
+      "explanation": "Use human review to find disagreements and calibrate the judge."
+    }
+  ]
+}

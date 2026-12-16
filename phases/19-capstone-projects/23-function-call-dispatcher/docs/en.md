@@ -3,7 +3,7 @@
 > The dispatcher is where the harness pays for every promise the schema made. Timeouts, retries, dedupe, error mapping. All on one seam.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 13 lessons 01-07, Phase 14 lesson 01
 **Time:** ~90 minutes
 
@@ -13,6 +13,10 @@
 - Deduplicate retries on an idempotency key so a retry that races with a slow original does not run twice.
 - Map handler exceptions and transport faults onto a single error envelope the harness loop already understands.
 - Bound parallel dispatch with a concurrency limit so a fan-out of forty tool calls does not exhaust the event loop.
+
+```figure
+cf-dispatch-retry
+```
 
 ## Where the dispatcher sits
 

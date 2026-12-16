@@ -1,0 +1,90 @@
+{
+  "lesson": "44-binary-diffing-and-symbolic-execution",
+  "title": "Binary Diffing and Symbolic Execution: Matching Functions and Solving for Inputs",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Two builds of the same source are compared function by function. In BinDiff's strategy, when is a signature allowed to create a match?",
+      "options": [
+        "When the two functions share at least half of their instructions",
+        "When the two functions have the same address",
+        "When the signature value appears exactly once in each binary",
+        "When the two functions have the same size"
+      ],
+      "correct": 2,
+      "explanation": "The BinDiff concepts page describes one attribute at a time: a value that is unique on both sides is a match, an ambiguous value is drilled down with the next attribute, and a value with no counterpart stays unmatched."
+    },
+    {
+      "stage": "check",
+      "question": "grade is byte for byte identical in ledger-x86_64-O1.o and ledger-x86_64-O2.o, yet Ghidra's Exact Function Bytes Match correlator did not match it. Why?",
+      "options": [
+        "Ghidra compares mnemonics, not bytes, so the correlator ignores identical raw bytes entirely",
+        "The function has a different size in the two programs, because the O2 build padded it with nops",
+        "The two objects were compiled with different compilers, so the instruction encodings differ slightly",
+        "Ghidra applies relocations at import, and .rodata sits 0x70 bytes further on in O2, so the leaq differs"
+      ],
+      "correct": 3,
+      "explanation": "The loaded images differ in four bytes of the leaq displacement (122 versus 234). The instruction correlator masks operands and matches, and the lesson's masked-bytes stage does the same."
+    },
+    {
+      "stage": "check",
+      "question": "radiff2 -AC reports grade at -O0 versus -O1 as UNMATCH with ratio 0.426829, and the lesson reproduces that number only by comparing 82 bytes instead of the function's 118. What explains the 82?",
+      "options": [
+        "radare2 strips the prologue and epilogue before fingerprinting, leaving just the middle of the function",
+        "The listing of grade at -O0 has 82 instructions, so the ratio compares against its length",
+        "radare2 measures instruction counts, not bytes, so 82 is the number of instructions it scored",
+        "Without relocations radare2 cannot resolve the jump table, so its fingerprint stops at the indirect jump"
+      ],
+      "correct": 3,
+      "explanation": "The fingerprint is the concatenation of the basic blocks the analysis found. With -e bin.relocs.apply=true radare2 finds all 118 bytes and the ratio becomes 0.288136, which the lesson also reproduces."
+    },
+    {
+      "stage": "check",
+      "question": "The matcher runs the flow-graph shape stage before the name stage and pairs percent_change at -O0 with grade_label at -O1. What went wrong?",
+      "options": [
+        "The symbol table was corrupted, so the name stage after the shape stage had nothing to match",
+        "A four-block diamond shape fits every if-else that joins before the return, so it was unique but not specific",
+        "The two functions compute the same value, so pairing them by shape found a true equivalence",
+        "The matcher compared the wrong objects, loading the O0 and O1 files from different projects"
+      ],
+      "correct": 1,
+      "explanation": "The stage has medium quality for this reason. BinDiff runs name matching early when names exist, and in that order all four functions match by name."
+    },
+    {
+      "stage": "post",
+      "question": "A symbolic executor runs total with count constrained to 0 <= count <= N and reports 3, 5, and 9 paths for N = 2, 4, 8. What does an unconstrained count do?",
+      "options": [
+        "It merges all paths into one, because the solver treats the loop as a single constraint",
+        "It produces exactly one more path than the bounded case, then the search stops cleanly",
+        "It makes the solver return unsat, since an unbounded variable has no satisfying value",
+        "It produces one path per possible iteration count, so it never finishes without a bound or cap"
+      ],
+      "correct": 3,
+      "explanation": "Each iteration forks an exit path and a continue path. The survey of Baldoni et al. names loops over symbolic input as the main source of path explosion, and the lesson's cap of 24 blocks per path shows the cut."
+    },
+    {
+      "stage": "post",
+      "question": "For percent_change the bounded search returns before = -10, after = -15, angr returns before = 21055744, after = 332315210, and z3 returns before = -25092599, after = 305712160 for the query result == 50. Which statement is right?",
+      "options": [
+        "All three are models of the constraint; a solver returns some witness, not a specific one",
+        "angr and z3 disagree about the inputs, so the constraint must be unsatisfiable for both",
+        "Only one of the three answers can be correct, and the others fail a check you have not run",
+        "The bounded search is wrong because its numbers are small and negative rather than large"
+      ],
+      "correct": 0,
+      "explanation": "The lesson evaluates every model with the IR evaluator and all give 50. A model proves satisfiability; a specific input needs an extra constraint."
+    },
+    {
+      "stage": "post",
+      "question": "Ghidra Version Tracking matched grade at -O1 and -O2 only by Exact Symbol Name. The matched grade_case10_wrong.o has the same 46 code bytes as grade. What check tells the two cases apart?",
+      "options": [
+        "Reading the bytes the lea relocation points at: 1, 2, 3, 4, 4 versus 1, 2, 3, 4, 3",
+        "A mnemonic hash of the whole function body, computed after relocations are applied",
+        "Comparing the function sizes in bytes, which the symbol table records for each object",
+        "A flow-graph shape signature built from the block counts and edges of each function body"
+      ],
+      "correct": 0,
+      "explanation": "Byte, mnemonic, and shape signatures all pass. Only the referenced-data check, which reads the table through the relocation and the bounds check, reports the changed constant."
+    }
+  ]
+}

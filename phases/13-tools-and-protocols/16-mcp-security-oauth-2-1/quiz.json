@@ -1,0 +1,78 @@
+{
+  "lesson": "16-mcp-security-oauth-2-1",
+  "title": "MCP Authorization: CIMD, Issuer Binding, PKCE, and Step-Up",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which mechanism is preferred for new MCP OAuth client enrollment in 2026-07-28?",
+      "options": [
+        "An access token in the URL",
+        "Mcp-Session-Id",
+        "Client ID Metadata Documents",
+        "Dynamic Client Registration"
+      ],
+      "correct": 2,
+      "explanation": "CIMD is preferred; DCR is deprecated and retained as a compatibility path."
+    },
+    {
+      "stage": "check",
+      "question": "What application_type should a desktop client with a loopback redirect declare during DCR fallback?",
+      "options": [
+        "web",
+        "stateless",
+        "native",
+        "confidential"
+      ],
+      "correct": 2,
+      "explanation": "Desktop, mobile, command-line, and loopback clients are native applications."
+    },
+    {
+      "stage": "check",
+      "question": "What must a client do with an authorization response iss value?",
+      "options": [
+        "Normalize it and compare hostnames before using the response",
+        "Store it as clientInfo and use it to label the registered client",
+        "Ignore it after PKCE succeeds, since the code verifier binds the response",
+        "Compare it exactly with the recorded issuer before using the response"
+      ],
+      "correct": 3,
+      "explanation": "RFC 9207 issuer checking prevents authorization response mix-up between issuers."
+    },
+    {
+      "stage": "check",
+      "question": "How should a client key issuer-minted OAuth credentials and access tokens?",
+      "options": [
+        "Issuer-minted credentials by issuer and tokens by issuer plus resource",
+        "All registrations and tokens under one global client name and issuer",
+        "By the server display name only, reused across all of its issuers",
+        "By protocol session identifier, refreshed whenever the client reconnects"
+      ],
+      "correct": 0,
+      "explanation": "Issuer and resource keys prevent minted credentials from crossing security authorities or audiences. A self-hosted CIMD URL remains portable."
+    },
+    {
+      "stage": "post",
+      "question": "A resource returns 403 with scope notes:delete. What is the correct next step?",
+      "options": [
+        "Add notes:delete to the local token scope list without authorization from the user",
+        "Explain the scope, get consent, authorize for it, then retry with a new request id",
+        "Send the MCP token on to the downstream API and retry the delete there",
+        "Reuse the current token and ignore the challenge, retrying with the same request id"
+      ],
+      "correct": 1,
+      "explanation": "Step-up obtains a newly authorized token before retrying the operation."
+    },
+    {
+      "stage": "post",
+      "question": "What is the RFC 9728 metadata URL for the MCP resource https://notes.example.com/mcp?",
+      "options": [
+        "https://notes.example.com/.well-known/oauth-protected-resource/mcp",
+        "https://auth.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/.well-known/oauth-protected-resource",
+        "https://notes.example.com/mcp/.well-known/oauth-protected-resource"
+      ],
+      "correct": 0,
+      "explanation": "RFC 9728 preserves the protected resource path after the well-known segment, so the /mcp suffix is required."
+    }
+  ]
+}

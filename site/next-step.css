@@ -1,0 +1,170 @@
+.next-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 12px;
+  margin: 0;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.next-step[hidden] { display: none; }
+
+.next-step .next-step-label {
+  grid-column: 1;
+  margin: 0;
+  padding: 12px 16px 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+
+.next-step .next-step-change {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  padding: 12px 16px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-soft);
+  text-underline-offset: 3px;
+  transition: color var(--motion-feedback, 180ms) var(--ease-out);
+}
+
+.next-step .next-step-main {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  padding: 8px 16px 14px;
+  border: 0;
+  color: var(--ink);
+  text-decoration: none;
+  transform-origin: center;
+  transition:
+    transform var(--motion-press, 160ms) var(--ease-out),
+    background-color var(--motion-feedback, 180ms) var(--ease-out);
+}
+
+.next-step .next-step-main:active { transform: scale(0.97); }
+
+.next-step .next-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.next-step .next-step-title {
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color var(--motion-feedback, 180ms) var(--ease-out);
+}
+
+.next-step .next-step-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blueprint);
+  white-space: nowrap;
+}
+
+.next-step .next-step-reason {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.next-step .next-step-go {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+
+.next-step .next-step-main:focus-visible,
+.next-step .next-step-change:focus-visible,
+.next-step .next-step-new:focus-visible {
+  outline: 2px solid var(--blueprint);
+  outline-offset: -2px;
+}
+
+.next-step.next-step--new {
+  display: block;
+  border-style: dashed;
+  border-color: var(--rule-soft);
+}
+
+.next-step .next-step-new {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+  text-decoration: none;
+  transition:
+    transform var(--motion-press, 160ms) var(--ease-out),
+    background-color var(--motion-feedback, 180ms) var(--ease-out);
+}
+
+.next-step .next-step-new:active { transform: scale(0.97); }
+
+.next-step.next-step--inset {
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: var(--blueprint-tint);
+}
+
+.next-step.next-step--inset.next-step--new {
+  border-bottom: 1px solid var(--rule-soft);
+  background: transparent;
+}
+
+.next-step.next-step--compact .next-step-title { font-size: 1.02rem; }
+.next-step.next-step--compact .next-step-reason { font-size: 0.9rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .next-step .next-step-main:hover { background: var(--blueprint-tint); }
+  .next-step.next-step--inset .next-step-main:hover { background: transparent; }
+  .next-step .next-step-main:hover .next-step-title { color: var(--blueprint); }
+  .next-step .next-step-change:hover { color: var(--blueprint); background: none; }
+  .next-step .next-step-new:hover { background: var(--blueprint-tint); }
+}
+
+@media (max-width: 480px) {
+  .next-step .next-step-label { padding: 10px 14px 0; }
+  .next-step .next-step-change { padding: 10px 14px 0; }
+  .next-step .next-step-main { padding: 6px 14px 12px; }
+  .next-step .next-step-title { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-step .next-step-main,
+  .next-step .next-step-new,
+  .next-step .next-step-title,
+  .next-step .next-step-change { transition: none; }
+  .next-step .next-step-main:active,
+  .next-step .next-step-new:active { transform: none; }
+}

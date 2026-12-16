@@ -1,0 +1,78 @@
+{
+  "lesson": "79-operate-an-existing-ml-workflow",
+  "title": "Capstone: Release and Operate an Existing ML and AI Workflow",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which item establishes that a deployed transform matches the tested model?",
+      "options": [
+        "A notebook timestamp from last week",
+        "A manifest pinning both versions",
+        "A model name without release metadata",
+        "A log of the most recent training duration"
+      ],
+      "correct": 1,
+      "explanation": "The tested combination must be reproducible. Record versioned transform and model artifacts together with their evidence and promotion decision."
+    },
+    {
+      "stage": "check",
+      "question": "The assistant answers correctly from a retired runbook revision. What should the gate do?",
+      "options": [
+        "Ignore citations and judge formatting alone",
+        "Promote because the text sounded accurate",
+        "Block until the approved revision is verified",
+        "Replace retrieval with a larger model"
+      ],
+      "correct": 2,
+      "explanation": "The design requires approved current evidence. Correct-looking prose from an obsolete source does not satisfy that constraint."
+    },
+    {
+      "stage": "check",
+      "question": "What enforces the capstone's read-only tool boundary?",
+      "options": [
+        "A model instruction saying to be careful",
+        "A post-release survey about tool behavior",
+        "Dropping write events from observability",
+        "An explicit deny or absence of write rights"
+      ],
+      "correct": 3,
+      "explanation": "Apply a production permission boundary and a test for prohibited operations. Prompting and incomplete telemetry do not constrain effective authorization."
+    },
+    {
+      "stage": "check",
+      "question": "Canary quality worsens after a compatible revision ships. What is the recovery target?",
+      "options": [
+        "The previous approved compatible manifest",
+        "Only a different agent display name",
+        "An older application with current mismatched tools",
+        "The newest untested training checkpoint"
+      ],
+      "correct": 0,
+      "explanation": "Restore the known-compatible versions of dependent parts, not an isolated artifact that may conflict with current resources."
+    },
+    {
+      "stage": "post",
+      "question": "One required gate is still open. What does the readiness fixture say?",
+      "options": [
+        "Promote because most gates passed",
+        "Stop or review before promotion",
+        "Recompute a public passing scaled score",
+        "Remove that gate from the record"
+      ],
+      "correct": 1,
+      "explanation": "Required gates use a hard stop. A missing result is not proof of readiness and must be addressed by its owner."
+    },
+    {
+      "stage": "post",
+      "question": "Which artifact should distinguish local simulation from live validation?",
+      "options": [
+        "A chart without source or timing details",
+        "A printout of just the final score",
+        "A readiness packet with evidence status",
+        "An unversioned chat summary of approvals"
+      ],
+      "correct": 2,
+      "explanation": "Evidence status lets an operator identify assumptions, local results, live observations and approval ownership. Treating them as interchangeable misstates readiness."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 > A tool the agent cannot validate is a tool the agent cannot call. Build the registry and the schema checker before you build the tools.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 13 lessons 01-07, Phase 14 lesson 01
 **Time:** ~90 minutes
 
@@ -13,6 +13,10 @@
 - Return precise, json-pointer-shaped error paths so the model can self-correct in one round trip.
 - Reject re-registration without explicit override, since silent overwrites are how production tool catalogs drift.
 - Keep the validator pure (no I/O, no time, no globals) so it can be re-run on a replay log.
+
+```figure
+cf-registry-validate
+```
 
 ## Why the registry comes before the tool
 

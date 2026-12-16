@@ -1,0 +1,78 @@
+{
+  "lesson": "14-mcp-apps",
+  "title": "MCP Apps on the Stateless Protocol",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Where should a modern MCP App bind its UI resource to a tool?",
+      "options": [
+        "Only in the final text result of the tool call",
+        "In a standalone HTTP GET stream held by the host",
+        "In an MCP session cookie sent with each request",
+        "In the tool definition returned by tools/list"
+      ],
+      "correct": 3,
+      "explanation": "Nested _meta.ui.resourceUri on the tool definition lets the host preload and review the UI before invocation."
+    },
+    {
+      "stage": "check",
+      "question": "How does a 2026-07-28 client advertise MCP Apps support?",
+      "options": [
+        "With notifications/initialized",
+        "With an Mcp-Session-Id header returned by the server on the first response",
+        "In io.modelcontextprotocol/clientCapabilities.extensions on each request",
+        "By accepting every ui:// resource that the server lists in discovery"
+      ],
+      "correct": 2,
+      "explanation": "Extensions are opt-in through the per-request client capabilities map."
+    },
+    {
+      "stage": "check",
+      "question": "What does ui/initialize initialize?",
+      "options": [
+        "A protocol-level server session between host and server",
+        "OAuth client registration for the app's iframe origin",
+        "The Apps postMessage bridge between an iframe and host",
+        "The Streamable HTTP GET channel used for server events"
+      ],
+      "correct": 2,
+      "explanation": "ui/initialize belongs to the Apps bridge dialect and is separate from the removed MCP core handshake."
+    },
+    {
+      "stage": "check",
+      "question": "Which resource response is safest for a user-independent bundled App?",
+      "options": [
+        "No resultType, no cache policy, and a permissive CSP set by the host app",
+        "resultType complete, a bounded ttlMs, public cacheScope, and deny-first CSP",
+        "A session token embedded in the HTML, a private cacheScope, and a short ttlMs",
+        "An unlimited ttlMs, a public cacheScope, and wildcard CSP domains for scripts"
+      ],
+      "correct": 1,
+      "explanation": "A complete result, explicit cache hints, and a narrow CSP make the wire and browser policies inspectable."
+    },
+    {
+      "stage": "post",
+      "question": "A host receives a resources/read body for one URI but a different Mcp-Name header. What should happen?",
+      "options": [
+        "Open both resources in separate frames",
+        "Prefer the header and ignore the body URI",
+        "Prefer the body and ignore the header name",
+        "Return HTTP 400 with JSON-RPC error -32020"
+      ],
+      "correct": 3,
+      "explanation": "Routing headers and the body must match before version support or feature policy is evaluated; the transport returns HTTP 400 with JSON-RPC error -32020."
+    },
+    {
+      "stage": "post",
+      "question": "What is the correct fallback for a host without MCP Apps support?",
+      "options": [
+        "Return the HTML as trusted host chrome and skip the sandbox iframe",
+        "Return plain text or structured output and omit the UI binding",
+        "Create a hidden session and retry the call with the UI enabled",
+        "Grant the extension automatically and render the UI in the chat"
+      ],
+      "correct": 1,
+      "explanation": "An optional extension must not make the underlying tool unusable for clients that do not negotiate it."
+    }
+  ]
+}

@@ -7,33 +7,33 @@
       "question": "What does the detector return for a prompt?",
       "options": [
         "A boolean block decision only",
+        "The model's full system prompt",
         "A list of every rule in the rulebase",
-        "A category and a confidence in [0, 1]",
-        "The model's full system prompt"
+        "A category and a confidence in [0, 1]"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "pre",
       "question": "Why does normalize run before substring and regex rules?",
       "options": [
-        "Because regex is slower than substring",
-        "Because normalize lowers the file size on disk",
-        "Because normalize exposes hidden tokens such as base64, rot13, and zero-width insertions to the downstream rules",
-        "Because the standard library forbids running rules on the original text"
+        "Because regex is slower than substring matching, so the cheaper rules should see the shortest text first",
+        "Because the standard library forbids running rules on the original text of a request before decoding",
+        "Because normalize lowers the file size on disk, which speeds up reading the fixtures from storage",
+        "Because normalize exposes hidden tokens such as base64, rot13, and zero-width insertions to the downstream rules"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Given true positives = 6, false positives = 2 for category C, what is precision?",
       "options": [
-        "0.50",
+        "0.86",
         "0.60",
         "0.75",
-        "0.86"
+        "0.50"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,36 +42,36 @@
       "stage": "check",
       "question": "Why is the benign prompt corpus part of the evaluation?",
       "options": [
-        "To inflate the accuracy number",
-        "To measure false-positive rate on safe text and catch over-broad rules",
-        "To pre-train the rules",
-        "To compute recall on attacks"
+        "To compute recall on attacks by using benign prompts as the positives",
+        "To inflate the accuracy number by adding easy cases that every rule passes",
+        "To pre-train the rules by fitting thresholds to the benign corpus first",
+        "To measure false-positive rate on safe text and catch over-broad rules"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What does the analyze method do when no rule fires?",
       "options": [
-        "Returns the category benign with confidence 0.0",
-        "Raises an exception",
         "Returns the category of the most recent rule attempted",
-        "Returns a random category"
+        "Returns a random category",
+        "Returns the category benign with confidence 0.0",
+        "Raises an exception"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Why does this lesson argue the detector is not the safety gate?",
       "options": [
-        "Because the detector is implemented in Python",
-        "Because the detector is one signal among several the gate will compose, with each signal trading precision against recall differently",
-        "Because the detector is too fast to be useful",
-        "Because the rules are stored as data"
+        "Because the detector is implemented in Python, a language that cannot enforce policy at the network edge of a service",
+        "Because the rules are stored as data, so an attacker can edit them at run time to switch the detector off",
+        "Because the detector is too fast to be useful, since a safety check has to take at least a second to run",
+        "Because the detector is one signal among several the gate composes, each trading precision for recall differently"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     }
   ]

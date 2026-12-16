@@ -1,0 +1,78 @@
+{
+  "lesson": "46-cloud-run-mcp-service-capstone",
+  "title": "Ship an Authenticated MCP Service on Cloud Run",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What verifies that anonymous callers cannot invoke the agent's retrieval tool?",
+      "options": [
+        "A request without identity is rejected",
+        "An authorized client can list tools",
+        "A low maximum instance count is set",
+        "A public DNS record is absent"
+      ],
+      "correct": 0,
+      "explanation": "A rejected no-identity request tests the invocation boundary. DNS visibility and scaling settings do not test IAM."
+    },
+    {
+      "stage": "check",
+      "question": "What identifies the exact policy-retrieval container to roll out?",
+      "options": [
+        "A billing notification ID",
+        "The image digest",
+        "The image region",
+        "A mutable image tag alone"
+      ],
+      "correct": 1,
+      "explanation": "An image digest identifies immutable content, unlike a tag that may point to a different build later."
+    },
+    {
+      "stage": "check",
+      "question": "What should the agent supply when invoking its Cloud Run retrieval tool?",
+      "options": [
+        "An API key",
+        "A JSON key copied from the runtime",
+        "A service-audience ID token",
+        "A refresh token in the MCP payload"
+      ],
+      "correct": 2,
+      "explanation": "For service-to-service authentication, Cloud Run expects an ID token for the intended service audience."
+    },
+    {
+      "stage": "check",
+      "question": "What is the correct inference from a tested billing alert?",
+      "options": [
+        "The project quota will reset at that value",
+        "The current invoice is at that value",
+        "Billing stops at the threshold",
+        "The budget notification path works"
+      ],
+      "correct": 3,
+      "explanation": "Receiving an alert verifies notification delivery. It neither proves a final charge nor prevents future consumption."
+    },
+    {
+      "stage": "post",
+      "question": "A retrieval canary returns a withdrawn policy. What should happen first if the stable revision still passes the release gate?",
+      "options": [
+        "Restore stable revision traffic",
+        "Suppress the release alert",
+        "Disable identity checks until it recovers",
+        "Delete the image and all prior revisions"
+      ],
+      "correct": 0,
+      "explanation": "Routing traffic back to the healthy revision restores the approved-source baseline. Keep sanitized telemetry from the failed revision to diagnose the withdrawn result."
+    },
+    {
+      "stage": "post",
+      "question": "The service is deleted but its dedicated repository remains. What next?",
+      "options": [
+        "Remove only the budget",
+        "Delete the lab repository; audit again",
+        "Transfer the repository to production billing",
+        "Treat service deletion as full teardown proof"
+      ],
+      "correct": 1,
+      "explanation": "Artifact Registry is provisioned independently of Cloud Run and can persist after service deletion."
+    }
+  ]
+}

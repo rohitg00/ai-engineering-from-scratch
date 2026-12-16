@@ -1,0 +1,6 @@
+[2026-12-06 10:29:01 DP0 PID3005403] Load weight end. elapsed=3.61 s, type=Qwen3ForCausalLM, avail mem=6.59 GB, mem usage=15.28 GB.
+[2026-12-06 10:29:01 DP1 PID3005468] Load weight end. elapsed=3.80 s, type=Qwen3ForCausalLM, avail mem=6.59 GB, mem usage=15.28 GB.
+[2026-12-06 10:29:03 DP1 PID3005468] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-06 10:29:03 DP0 PID3005403] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-06 12:16:05 DP1 PID3005468] Decode batch, #running-req: 32, #token: 18387, token usage: 0.76, cuda graph: True, gen throughput (token/s): 395.37, #queue-req: 0
+[2026-12-06 12:16:07 DP0 PID3005403] Decode batch, #running-req: 32, #token: 18914, token usage: 0.79, cuda graph: True, gen throughput (token/s): 393.43, #queue-req: 0

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "How does the lesson split the 2026 LLM observability market?",
       "options": [
-        "Development platforms (bundled with evals/prompts/sessions) versus gateway/telemetry tools",
-        "On-prem versus cloud",
-        "Vendor versus open source",
-        "Python versus TypeScript"
+        "Dev platforms bundling evals, prompts and sessions versus gateway/telemetry tools",
+        "Python-first tools with deep notebook support versus TypeScript-first web tooling",
+        "Vendor-hosted SaaS tools versus self-hosted open source tools with community support",
+        "On-prem deployments inside your VPC versus fully managed multi-tenant cloud SaaS"
       ],
       "correct": 0,
       "explanation": ""
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "Which tool does the lesson position as MIT-licensed core with strong self-host story and 50K events/month free cloud tier?",
       "options": [
-        "LangSmith",
         "Phoenix",
         "Arize AX",
+        "LangSmith",
         "Langfuse"
       ],
       "correct": 3,
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "What is Arize AX's main scale claim relative to monolithic observability stacks like Datadog?",
       "options": [
-        "Always more expensive",
-        "Roughly 100x cheaper at scale via zero-copy Iceberg/Parquet integration",
         "Free under 1M events/day",
+        "Roughly 100x cheaper at scale via zero-copy Iceberg/Parquet integration",
+        "More expensive at every volume because it stores each trace in two formats",
         "10% cheaper"
       ],
       "correct": 1,
@@ -42,36 +42,36 @@
       "stage": "check",
       "question": "What does the lesson call the wrong instrumentation layer for portability?",
       "options": [
-        "Instrumenting inside your agent framework, since it couples you to that framework",
+        "Instrumenting at the HTTP/OpenAI-SDK layer, which hides the token counts",
         "Sampling at 5% on successes",
-        "Using OpenTelemetry GenAI semantic conventions",
-        "Instrumenting at the HTTP/OpenAI-SDK layer"
+        "Using OpenTelemetry GenAI semantic conventions, which tie traces to one vendor",
+        "Instrumenting inside your agent framework, which couples you to it"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Which OpenTelemetry conventions does the lesson identify as the 2026 interop layer between observability tools?",
       "options": [
-        "OTel messaging semantic conventions",
-        "OTel database semantic conventions",
         "GenAI semantic conventions (gen_ai.system, gen_ai.request.model, gen_ai.usage.input_tokens)",
-        "OTel HTTP semantic conventions"
+        "OTel HTTP semantic conventions (http.request.method, http.route, http.response.status_code)",
+        "OTel messaging semantic conventions (messaging.system, messaging.operation.name, messaging.destination.name)",
+        "OTel database semantic conventions (db.system.name, db.operation.name, db.collection.name)"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Why does the lesson argue full-trace retention does not scale past 1M requests/day?",
       "options": [
-        "Retention storage costs more than the LLM calls themselves; teams must sample (e.g. 100% errors, 100% high-cost, 5% successes)",
-        "OpenTelemetry caps trace volume",
-        "Vendors block it",
-        "Phoenix only supports 1M traces"
+        "Vendors block full-trace retention once an account passes 1M requests per day",
+        "Phoenix only supports 1M traces per project and then rejects every new span",
+        "Retention storage costs more than the LLM calls, so teams must sample successes",
+        "OpenTelemetry caps trace volume at 1M spans per day in its default exporter"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     }
   ]

@@ -1,0 +1,1338 @@
+{
+  "id": "aws-dea-c01-mock-01",
+  "version": 1,
+  "track": "aws-dea-c01",
+  "kind": "mock",
+  "answerOrder": "balanced-shuffle",
+  "title": "Data Engineer Associate Full Mock",
+  "summary": "Work through 65 original scenarios in 130 minutes. All questions count toward the local raw score. Multiple-response items use the AEFS four-option format and exact-set grading.",
+  "timeLimitMinutes": 130,
+  "questions": [
+    {
+      "id": "dea-mock-01-001",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 Perform data ingestion",
+      "type": "single",
+      "prompt": "A support assistant needs a one-time baseline of its database-backed corpus and minute-by-minute edits thereafter. The source retains change logs for one day. Which ingest strategy fits?",
+      "options": [
+        "Daily full exports through Transfer Family",
+        "DMS full load followed by CDC",
+        "Athena CTAS against yesterday's extract",
+        "Glue crawler after each table update"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "DMS can seed the destination and consume supported source logs. Batch-only alternatives do not carry the changes at the required cadence.",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-mock-01-002",
+      "domain": "data-store-management",
+      "objective": "2.1 Choose a data store",
+      "type": "single",
+      "prompt": "A personalization endpoint reads or updates one precomputed feature record by tenant and entity ID thousands of times per second. Which store fits this primary pattern?",
+      "options": [
+        "Amazon Redshift with a full table scan",
+        "Amazon DynamoDB by composite business key",
+        "AWS Glue Data Catalog with per-item partitions",
+        "Amazon Athena over a daily CSV export"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "DynamoDB fits targeted key reads and writes with planned key distribution. The alternatives do not expose the desired low-latency per-item update path.",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-mock-01-003",
+      "domain": "operations-and-support",
+      "objective": "3.1 Automate data processing by using AWS services",
+      "type": "single",
+      "prompt": "An overnight RAG corpus conversion must start at 01:00, then wait for verified intermediate output before loading. Which design separates both responsibilities?",
+      "options": [
+        "A Glue crawler makes the load depend on elapsed time",
+        "An Athena table schedules its own file arrival",
+        "EventBridge Scheduler starts a Step Functions workflow",
+        "A CloudTrail trail retries each conversion run"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A schedule supplies the trigger, and the state machine can express dependencies and checks. Observing a task start or a fixed delay does not prove completion.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-004",
+      "domain": "security-and-governance",
+      "objective": "4.1 Apply authentication mechanisms",
+      "type": "single",
+      "prompt": "A Glue job stages training data from S3 on repeated runs without embedding employee credentials. Which design establishes the workload identity?",
+      "options": [
+        "An IAM role assumed by the workload",
+        "An IAM user key in the raw bucket",
+        "A shared static access key per team",
+        "A database password in a Glue script"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A scoped IAM role provides temporary credentials for the workload identity. Shared static keys and embedded passwords do not provide the intended session controls.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-005",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 Perform data ingestion",
+      "type": "single",
+      "prompt": "A model-serving platform needs independent consumers for inference features, drift monitoring and evaluation; each must replay the past day. Which source should they share?",
+      "options": [
+        "A retained Kinesis data stream",
+        "A daily Redshift unload manifest",
+        "A Glue crawler run history",
+        "A Firehose delivery error bucket"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A retained stream supplies records within its configured retention. Each consumer tracks its own progress instead of using the status of a delivery destination.",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-006",
+      "domain": "data-store-management",
+      "objective": "2.1 Choose a data store",
+      "type": "single",
+      "prompt": "A model registry must insert a candidate version and update its deployment approval under one transaction with constraints and joins. Which option fits?",
+      "options": [
+        "An Athena external table definition",
+        "An S3 Standard object prefix",
+        "An Amazon MSK topic partition",
+        "An Aurora relational database"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A relational engine fits transactions and integrity constraints across these entities. Object and streaming systems do not provide these relational semantics by themselves.",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-mock-01-007",
+      "domain": "operations-and-support",
+      "objective": "3.1 Automate data processing by using AWS services",
+      "type": "single",
+      "prompt": "A small serverless task must launch a job on S3 arrival but must not process the entire 200 GB file itself. How should it be used?",
+      "options": [
+        "As a scheduler that grants readers permissions",
+        "As a long-running single-process file converter",
+        "As a replacement for all workflow state",
+        "As a trigger that submits the larger job"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A Lambda handler can launch downstream processing without doing the heavy work itself. Choose compute for the data volume, timeout, and recovery requirements.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish",
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-008",
+      "domain": "security-and-governance",
+      "objective": "4.1 Apply authentication mechanisms",
+      "type": "single",
+      "prompt": "A legacy database still requires a password for ingestion. The team needs secret storage and scheduled rotation without including the value in Git. Which service fits?",
+      "options": [
+        "AWS Secrets Manager with rotation configured",
+        "Amazon S3 with a public event notification",
+        "AWS Glue Data Catalog with secret columns",
+        "AWS CloudTrail with a management event selector"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Secrets Manager can store and rotate supported credentials without committing them to source. Catalog metadata and audit events are not credential management systems.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-009",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 Perform data ingestion",
+      "type": "single",
+      "prompt": "An ingestion sink applied version 7 of a support document before crashing without saving source progress. It receives version 7 again. What should it do before the next embedding batch?",
+      "options": [
+        "Insert a second row with a new identifier",
+        "Change the new delivery to version 8",
+        "Treat the committed version as already applied",
+        "Reset the source to its oldest watermark"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Versioned writes make a replay safe after a missing checkpoint update. The source may redeliver a write that was already made durable.",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-mock-01-010",
+      "domain": "data-store-management",
+      "objective": "2.1 Choose a data store",
+      "type": "multiple",
+      "prompt": "An ML team keeps immutable inference events in an object lake and runs quarterly SQL over selected years and fields. Which two choices keep storage independent and limit scan work?",
+      "options": [
+        "Store columnar files under date partitions",
+        "Query with Athena over the object lake",
+        "Read each object through a key-value scan",
+        "Move receipt status into stream offsets"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Athena can query the independent object store, while column selection and partition pruning can reduce bytes scanned. Neither stream offsets nor key scans fit this access path.",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-mock-01-011",
+      "domain": "operations-and-support",
+      "objective": "3.1 Automate data processing by using AWS services",
+      "type": "single",
+      "prompt": "A nightly RAG refresh is green in Airflow, but the assistant has had no readable new corpus release since yesterday. Which automation catches the harm directly?",
+      "options": [
+        "Alert on age of the consumer-visible valid revision",
+        "Page for every completed worker attempt",
+        "Count workflow definitions rather than runs",
+        "Notify only after the next user report"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A freshness signal measures whether the destination has usable current output. Success inside an orchestrator does not necessarily prove data is published and readable.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery",
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-012",
+      "domain": "security-and-governance",
+      "objective": "4.2 Apply authorization mechanisms",
+      "type": "single",
+      "prompt": "Model evaluators querying a registered telemetry table may see approved metadata but not prompt columns. Which action meets that requirement for a supported engine?",
+      "options": [
+        "Create an archive lifecycle rule on the table prefix",
+        "Grant full raw read and mask dashboards visually",
+        "Set a CloudWatch alarm on broad S3 access",
+        "Grant only approved columns through Lake Formation"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Lake Formation can govern supported query access at column scope. Broad direct raw access would also need to be prevented so the control is meaningful.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-013",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 Perform data ingestion",
+      "type": "single",
+      "prompt": "One inference tenant produces half the telemetry and dominates a partition. Ordering is only required within each endpoint for that tenant. What key improves load distribution?",
+      "options": [
+        "The stable endpoint ID",
+        "A constant for all tenants",
+        "The tenant's stable identifier",
+        "A random value per event"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stable endpoint identifiers keep each endpoint's records together while distributing the busy tenant's endpoints across shards. Random keys would scatter records that must stay ordered.",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-014",
+      "domain": "data-store-management",
+      "objective": "2.1 Choose a data store",
+      "type": "single",
+      "prompt": "An engineering team wants SQL transactions on source metadata and an index for similarity search within the same PostgreSQL system. Which option is appropriate to evaluate?",
+      "options": [
+        "S3 Glacier Deep Archive with an inventory report",
+        "Data Firehose with a buffered staging destination",
+        "DynamoDB with a table-wide filtered scan",
+        "Aurora PostgreSQL with a supported vector extension"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A supported vector extension for Aurora PostgreSQL can provide a SQL-backed vector access pattern. Storage lifecycle, buffered delivery, and scanning do not implement the required index.",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection",
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-015",
+      "domain": "operations-and-support",
+      "objective": "3.2 Analyze data by using AWS services",
+      "type": "single",
+      "prompt": "A SQL report sums accelerator charges after joining one inference run to many credit events. Scans are efficient but cost totals are too high. How should the SQL change?",
+      "options": [
+        "Aggregate credits by run before joining",
+        "Sum distinct amounts after the raw join",
+        "Add a wider date range to the same join",
+        "Select more credit columns for each inference run"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Preaggregation restores one row per inference run. Distinct charges can discard valid runs with identical charges and do not repair the join grain.",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-mock-01-016",
+      "domain": "security-and-governance",
+      "objective": "4.2 Apply authorization mechanisms",
+      "type": "single",
+      "prompt": "An analyst can read the approved SQL view but also downloads unrestricted raw data directly. What must the policy change address?",
+      "options": [
+        "Rotate the unrelated warehouse sort key",
+        "Add an additional approved SQL column",
+        "Increase monitoring on the successful view only",
+        "Remove the unintended direct access path"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Least privilege applies to alternate access paths, not just the approved engine. Monitoring does not prevent direct reads that bypass the intended governed view.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-017",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 Perform data ingestion",
+      "type": "multiple",
+      "prompt": "A consumer must recover after an outage longer than stream retention. Which two provisions should the design make?",
+      "options": [
+        "Save an independent durable raw copy",
+        "Track a reconstructable sink watermark",
+        "Reuse the current stream tip as history",
+        "Rotate consumer keys after every retry"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "An independent copy preserves otherwise expired records, while a watermark identifies the affected replay boundary. Retrying or moving the cursor cannot restore expired history.",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc",
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-018",
+      "domain": "data-store-management",
+      "objective": "2.2 Understand data cataloging systems",
+      "type": "single",
+      "prompt": "Inference logs arrive under a previously unregistered date prefix. An Athena query on the classic Glue partitioned table returns zero rows for that date. What should the operator verify first?",
+      "options": [
+        "The Athena result bucket has been archived",
+        "The crawler IAM role has a familiar display name",
+        "The input objects use the cheapest storage class",
+        "The catalog partition points at the new prefix"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The table can miss objects when its partition metadata does not name the location. Zero rows alone cannot establish that an expected arrival was empty.",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-mock-01-019",
+      "domain": "operations-and-support",
+      "objective": "3.2 Analyze data by using AWS services",
+      "type": "single",
+      "prompt": "Athena reads daily inference snapshots from partitioned Parquet. A model regression report needs two columns and a single day. Which rewrite reduces avoidable read work?",
+      "options": [
+        "Select every column and sort by the date",
+        "Project those columns and filter the partition key",
+        "Remove the date filter and sample output rows",
+        "Query all data and filter after exporting"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Columnar projection and partition pruning avoid reading unrelated columns and dates. Sorting or filtering after the lake scan cannot remove that underlying work.",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-mock-01-020",
+      "domain": "security-and-governance",
+      "objective": "4.2 Apply authorization mechanisms",
+      "type": "multiple",
+      "prompt": "An external account must read an explicitly shared SSE-KMS object. Which two authorization layers matter?",
+      "options": [
+        "Authorization to use the customer-managed key",
+        "A scheduled CloudWatch retention task",
+        "Permission for the scoped object read",
+        "A table alias with the external account name"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "The cross-account path needs appropriate object access and KMS authorization, including relevant policies in each account. Aliases and log schedules supply neither.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-021",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 Perform data ingestion",
+      "type": "single",
+      "prompt": "An embedding job needs eight corpus parts. The delivery service announces S3 objects individually. Which signal best establishes the batch is ready to load?",
+      "options": [
+        "A target query over the previous batch",
+        "A manifest reconciled to all eight objects",
+        "A successful notification for one object",
+        "A catalog crawler started by a timer"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A batch is ready when every declared part is present. A single arrival or crawler start does not provide that completeness evidence.",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-mock-01-022",
+      "domain": "data-store-management",
+      "objective": "2.2 Understand data cataloging systems",
+      "type": "single",
+      "prompt": "A crawler changes an integer latency column to text after one malformed inference log. A model evaluator must enforce a reviewed schema. What's the right change?",
+      "options": [
+        "Control schema updates through a versioned contract",
+        "Copy the crawler's log into the dashboard",
+        "Use the malformed dataset as the reference schema",
+        "Schedule the crawler to run more frequently"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Treat discovery as input to review, not approval. Keep an explicit schema contract and reject or quarantine inputs that violate it before exposing a release.",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions",
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-023",
+      "domain": "operations-and-support",
+      "objective": "3.2 Analyze data by using AWS services",
+      "type": "multiple",
+      "prompt": "An analyst changes a Redshift inference-evaluation query to run faster. Which two checks should precede calling the change an improvement?",
+      "options": [
+        "Require both queries to use identical joins",
+        "Measure resource use on representative workloads",
+        "Match the final SQL string length exactly",
+        "Reconcile results at the intended business grain"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Validate result semantics independently of resource behavior, then compare performance under comparable workloads. Neither string length nor identical physical plans establishes a useful improvement.",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-mock-01-024",
+      "domain": "security-and-governance",
+      "objective": "4.3 Ensure data encryption and masking",
+      "type": "single",
+      "prompt": "A bucket enforces at-rest encryption, but an application requirement also forbids cleartext client connections. What should the design enforce separately?",
+      "options": [
+        "An image scan on the data crawler",
+        "A second archive transition policy",
+        "An additional partition in the object key",
+        "TLS for requests to the endpoint"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "At-rest encryption protects stored bytes. TLS is a separate transport control and does not grant or replace permissions for encrypted stored objects.",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-025",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 Transform and process data",
+      "type": "single",
+      "prompt": "An ML team joins a large archive of JSON inference events to endpoint metadata and writes partitioned Parquet for evaluation. Which choice fits?",
+      "options": [
+        "An AWS Glue Spark ETL job",
+        "A Glue Data Catalog crawler",
+        "A Redshift SQL permissions grant",
+        "An S3 archive transition rule"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Glue Spark can perform the distributed join and produce curated files before loading. Metadata discovery and lifecycle changes do not execute the transformation.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-026",
+      "domain": "data-store-management",
+      "objective": "2.2 Understand data cataloging systems",
+      "type": "single",
+      "prompt": "A regional forecast query reads every month despite filtering a day value from a nonpartition column. What should be changed to allow metadata pruning?",
+      "options": [
+        "Select every column for better inspection",
+        "Increase the file retention before querying",
+        "Create more small files within each partition",
+        "Filter on the table's actual date partition key"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The engine can exclude whole locations when the predicate addresses the partition key. Selecting fewer rows after all locations are read is not equivalent.",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-mock-01-027",
+      "domain": "operations-and-support",
+      "objective": "3.3 Maintain and monitor data pipelines",
+      "type": "single",
+      "prompt": "The corpus source heartbeat is fresh, queue age for the embedding pipeline is climbing, and target writes are slow. Which investigation best matches the evidence?",
+      "options": [
+        "Increase the catalog crawler schedule frequency",
+        "Check consumer throughput and sink capacity",
+        "Archive all of the rejected data immediately",
+        "Redesign the schema because heartbeat is old"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The current source and rising backlog point to consumers or downstream writes. Catalog discovery and retention adjustments are unrelated until evidence indicates a failure there.",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-028",
+      "domain": "security-and-governance",
+      "objective": "4.3 Ensure data encryption and masking",
+      "type": "single",
+      "prompt": "A research export replaces customer names with reversible tokens. Which conclusion is valid?",
+      "options": [
+        "The source can now be shared without separate review",
+        "The representation is protected but may still be linkable",
+        "The export is irreversibly anonymous in every context",
+        "The data no longer requires any access policy"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A reversible mapping is pseudonymization, not proof of anonymization. Consider linkage or access to the mapping before changing classification and sharing rules.",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-029",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 Transform and process data",
+      "type": "single",
+      "prompt": "A model-evaluation team loads raw inference records into Redshift staging tables and is instructed to transform them using warehouse compute. Which implementation aligns?",
+      "options": [
+        "Lambda conversion on upload events",
+        "Redshift SQL after bulk loading",
+        "Glue conversion before every load",
+        "DMS filtering before target delivery"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "This is an ELT workflow: load first, then transform in the warehouse. Running an upstream transform before load changes the team's desired execution boundary.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-030",
+      "domain": "data-store-management",
+      "objective": "2.2 Understand data cataloging systems",
+      "type": "single",
+      "prompt": "A researcher needs to discover which columns a governed lake table has. Another process must convert its ORC data to Parquet. Which component serves the first need?",
+      "options": [
+        "A Step Functions task retry configuration",
+        "The Glue Data Catalog table definition",
+        "An S3 object lifecycle expiration rule",
+        "A Kinesis Data Streams consumer checkpoint"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The catalog describes the table metadata. An actual processing job or query that writes files is responsible for changing the object format.",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-mock-01-031",
+      "domain": "operations-and-support",
+      "objective": "3.3 Maintain and monitor data pipelines",
+      "type": "single",
+      "prompt": "A RAG refresh job last ran successfully, but its index release-age metric stopped emitting after a deployment. What should an alarm treat this as?",
+      "options": [
+        "A guaranteed zero age for the new release",
+        "Proof that upstream throughput increased",
+        "A separately configured missing-data state",
+        "A successful cutover to the newest manifest"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An absent sample is not a measured zero. Treat missing data explicitly and inspect the telemetry path before making a claim about freshness.",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-032",
+      "domain": "security-and-governance",
+      "objective": "4.4 Prepare logs for audit",
+      "type": "single",
+      "prompt": "An audit requires evidence of selected S3 object-level read API calls. Which configuration directly supplies it?",
+      "options": [
+        "Set an alarm on total bytes stored",
+        "Enable only CloudTrail management events",
+        "Select relevant S3 data events in CloudTrail",
+        "Open the catalog table's schema history"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Object-level reads are data events, so a management-event-only trail does not meet that audit need. Scope the data event selectors to the intended resources.",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-033",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 Transform and process data",
+      "type": "single",
+      "prompt": "An embedding reader lists a public prefix and sometimes reads only three of four newly published corpus parts. What enables a coherent read without changing the file format?",
+      "options": [
+        "Filter by producer process identifier",
+        "Start a crawler before writing parts",
+        "Increase the number of uploader tasks",
+        "Read a committed version manifest"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A manifest can name the full approved version after validation. Faster upload or different listing metadata still exposes part of a multi-object write.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-034",
+      "domain": "data-store-management",
+      "objective": "2.3 Manage the lifecycle of data",
+      "type": "single",
+      "prompt": "Redshift must ingest a set of model-evaluation CSVs already staged in S3. It should bulk load in parallel and verify declared parts. Which job fits?",
+      "options": [
+        "Use Redshift COPY with a file manifest",
+        "Register each file as an IAM resource policy",
+        "Send each row through an API Gateway method",
+        "Run Redshift UNLOAD for the staged table"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "COPY is the bulk import operation, and a manifest can identify the intended file set. UNLOAD writes query results outward instead of importing files.",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-mock-01-035",
+      "domain": "operations-and-support",
+      "objective": "3.3 Maintain and monitor data pipelines",
+      "type": "single",
+      "prompt": "The pipeline output changed after a runtime policy was edited. An operator needs the API actor and time of that edit. Which data source should they inspect?",
+      "options": [
+        "Relevant AWS CloudTrail management events",
+        "Only Kinesis producer partition key values",
+        "Athena workgroup result-file row counts",
+        "The output table's current scanned bytes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CloudTrail management events can identify a captured policy change and actor. Workload volume and output statistics do not reveal who made that API call.",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability",
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-036",
+      "domain": "security-and-governance",
+      "objective": "4.4 Prepare logs for audit",
+      "type": "multiple",
+      "prompt": "An audit must identify who called a configuration API and which internal validation rule the next worker applied. Which two sources address these questions?",
+      "options": [
+        "CloudTrail records for the configuration API",
+        "Public bucket inventory for the API actor",
+        "A billing forecast for the validation rule",
+        "Structured application logs for the gate decision"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "CloudTrail provides the captured API actor and time. Application logs tie a rule and result to the run; billing and inventories do not supply that evidence.",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability",
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-037",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 Transform and process data",
+      "type": "multiple",
+      "prompt": "A team prepares source files for a governed RAG index used by a support assistant. Which two checks belong before publication?",
+      "options": [
+        "Count a scheduled run as a passed check",
+        "Grant broad raw access to all readers",
+        "Verify required metadata and nonblank content",
+        "Confirm chunk offsets match staged source text"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Validate record content and source anchors on the exact staged revision to be released. Broad permissions and schedules do not establish transformation correctness.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish",
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-038",
+      "domain": "data-store-management",
+      "objective": "2.3 Manage the lifecycle of data",
+      "type": "single",
+      "prompt": "Archive investigators need old results within minutes. The proposed storage class requires an asynchronous restore that can exceed that window. What should change?",
+      "options": [
+        "Increase the retention age threshold only",
+        "Reduce the version identifier length",
+        "Select a class that meets retrieval time",
+        "Wait for the next warehouse crawler"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A retention duration and a retrieval delay answer different questions. Choose and test an access method capable of recovering data in the required window.",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-mock-01-039",
+      "domain": "operations-and-support",
+      "objective": "3.3 Maintain and monitor data pipelines",
+      "type": "single",
+      "prompt": "A RAG team made each source document ID a dimension on its index health metric, creating thousands of time series. What should it change?",
+      "options": [
+        "Use a new stream for each document identifier",
+        "Add one more metric dimension for every chunk",
+        "Keep bounded metric dimensions and trace IDs in logs",
+        "Remove both the health metric and all correlation IDs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Use a bounded grouping for metrics while preserving specific trace identifiers in structured logs. Operators can correlate incidents without a separate time series per document.",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-040",
+      "domain": "security-and-governance",
+      "objective": "4.5 Understand data privacy and governance",
+      "type": "single",
+      "prompt": "A training-data steward needs to discover potentially sensitive material in supported S3 objects before approving them for training. Which service is relevant?",
+      "options": [
+        "Amazon Macie for sensitive data discovery",
+        "Amazon Redshift for warehouse query plans",
+        "AWS Step Functions for transition timing",
+        "AWS Transfer Family for remote uploads"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Macie can report sensitive data findings for supported S3 content. Findings still need an explicit remediation and governance decision rather than implying automatic protection.",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-041",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 Transform and process data",
+      "type": "single",
+      "prompt": "A lab converts exact whole watt-hours to kilowatt-hours for reconciliation. Which representation preserves a reading of 1005 Wh without binary floating-point effects?",
+      "options": [
+        "1 as a whole kilowatt-hour integer",
+        "1.01 as a scale-two rounded total",
+        "1.005 as a binary float equality target",
+        "1.005 as an exact scale-three decimal"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The source unit requires three decimal places in kWh, and fixed-scale decimal arithmetic can represent that value exactly for comparisons and reconciliations.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-042",
+      "domain": "data-store-management",
+      "objective": "2.3 Manage the lifecycle of data",
+      "type": "multiple",
+      "prompt": "An object deletion in a versioned source collection must be verified across the data lake and a downstream export. Which two details should be checked?",
+      "options": [
+        "Whether the query engine's logo changed",
+        "Whether the export still contains copies",
+        "Whether noncurrent source versions remain",
+        "Whether the hottest shard gained capacity"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "An S3 delete marker can leave historical bytes intact, and a separate export can retain data independently. Both need to be reconciled to the deletion policy.",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading",
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-043",
+      "domain": "operations-and-support",
+      "objective": "3.4 Ensure data quality",
+      "type": "single",
+      "prompt": "A RAG index intake receives 700 of 1,000 expected document records and all 700 are valid. What should its pre-embedding gate report if exact coverage is required?",
+      "options": [
+        "Fail the completeness check despite valid rows",
+        "Pass the batch because no row was malformed",
+        "Treat the missing 300 as accepted with defaults",
+        "Use yesterday's expected count instead of today's"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Validity evaluates the rows that arrived; completeness evaluates the expected population. The unseen 300 records cannot be treated as accepted evidence of source coverage.",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates"
+      ]
+    },
+    {
+      "id": "dea-mock-01-044",
+      "domain": "security-and-governance",
+      "objective": "4.5 Understand data privacy and governance",
+      "type": "single",
+      "prompt": "An otherwise approved backup job proposes a Region outside the permitted boundary. What should the release process do?",
+      "options": [
+        "Mask names and proceed in every Region",
+        "Allow the replica until the next audit",
+        "Allow it if the same role performs the upload",
+        "Block the replica under the location policy"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Approval of the role or representation does not override a Region restriction. Verify destination and purpose independently before creating copies of governed data.",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-045",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 Orchestrate data pipelines",
+      "type": "single",
+      "prompt": "Six Glue jobs coordinated by different timers often publish before two predecessors finish. The team wants a Glue-centric managed dependency graph. Which option fits?",
+      "options": [
+        "AWS Glue Data Catalog",
+        "AWS CloudTrail Lake",
+        "AWS Glue workflows",
+        "Amazon S3 Lifecycle"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A Glue workflow can coordinate dependent Glue jobs and crawlers. Independent timers and metadata services do not demonstrate that all predecessors finished.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-046",
+      "domain": "data-store-management",
+      "objective": "2.3 Manage the lifecycle of data",
+      "type": "single",
+      "prompt": "A Redshift team needs a durable copy of selected model evaluation query results in S3 for reconstruction. Which first action fits?",
+      "options": [
+        "Run Redshift COPY from the approved bucket",
+        "Run Redshift UNLOAD to the approved bucket",
+        "Apply a Glue crawler to the query history",
+        "Replay the report from the oldest stream shard"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "UNLOAD writes query results to S3. Verify schema, coverage, and access by restoring them; a successful export command alone does not prove recovery.",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-mock-01-047",
+      "domain": "operations-and-support",
+      "objective": "3.4 Ensure data quality",
+      "type": "multiple",
+      "prompt": "A provider sends duplicate business IDs and occasionally omits an entire partition. Which two checks distinguish these failures?",
+      "options": [
+        "Compare schema names without reading the manifest",
+        "Count just records that passed field validation",
+        "Assert uniqueness at the documented data grain",
+        "Reconcile arrival against the expected partition inventory"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "A key-uniqueness check reveals duplicates and partition reconciliation reveals missing coverage. One aggregate valid-row count can hide both of the provider's reported problems.",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates"
+      ]
+    },
+    {
+      "id": "dea-mock-01-048",
+      "domain": "security-and-governance",
+      "objective": "4.5 Understand data privacy and governance",
+      "type": "single",
+      "prompt": "A private manual is withdrawn from a RAG corpus, but an older serving export can still repopulate the vector index. What plan addresses this?",
+      "options": [
+        "Hide the manual on one dashboard and stop",
+        "Delete the catalog description of the manual only",
+        "Remove serving references and govern every rebuild input",
+        "Retain the prior serving export without restrictions"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Withdrawal must include derived serving artifacts and retained copies that can become rebuild inputs. Removing only metadata can permit the withdrawn content to reappear.",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy",
+        "certifications/aws/lessons/189-retrieval-ready-documents",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-049",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 Orchestrate data pipelines",
+      "type": "single",
+      "prompt": "An ML platform already uses Airflow to schedule evaluation DAGs and wants less infrastructure management without translating those operators. Which choice fits?",
+      "options": [
+        "Amazon EventBridge Scheduler",
+        "Amazon Data Firehose",
+        "Amazon MWAA",
+        "AWS Step Functions"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "MWAA runs managed Apache Airflow. A state machine or scheduler may solve some orchestration needs but requires changing how the existing DAGs execute.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-050",
+      "domain": "data-store-management",
+      "objective": "2.4 Design data models and schema evolution",
+      "type": "single",
+      "prompt": "Older consumers ignore unknown columns, and new consumers tolerate an absent note. Which producer change can use the same contract under those assumptions?",
+      "options": [
+        "Rename the original document identifier",
+        "Change the fee amount to arbitrary text",
+        "Drop a field used by older queries",
+        "Add an optional inspection note"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An optional addition under both stated reader assumptions does not remove or alter existing fields. The other proposals can break readers or change semantics.",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-051",
+      "domain": "operations-and-support",
+      "objective": "3.4 Ensure data quality",
+      "type": "single",
+      "prompt": "A schema gate quarantines invalid records. Routine logs are readable by an operations group that may not access raw records. What should the gate write there?",
+      "options": [
+        "The full original row with all metadata",
+        "Unredacted copies of every related source row",
+        "The secrets used to access the quarantined files",
+        "A stable reject reason and restricted reference"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Use minimum diagnostic evidence and keep original data in a restricted store. Routine logs should not become an alternative public location for quarantined data.",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates"
+      ]
+    },
+    {
+      "id": "dea-mock-01-052",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 Orchestrate data pipelines",
+      "type": "multiple",
+      "prompt": "A publish task receives transient throttling from a downstream service. Which two retry safeguards address both cost and duplicate side effects?",
+      "options": [
+        "Bound retries by attempts and elapsed time",
+        "Skip validation for all replay attempts",
+        "Switch to administrator privileges on retry",
+        "Use a stable run key for the write"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "A cap protects capacity and deadlines, and a stable idempotency key protects the sink when the original result is ambiguous. Permissions and validation are separate concerns.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-053",
+      "domain": "data-store-management",
+      "objective": "2.4 Design data models and schema evolution",
+      "type": "single",
+      "prompt": "During schema migration, a physical column can be renamed instantly but two partner dashboards still query the old name. What should the release plan include?",
+      "options": [
+        "A crawler re-run instead of reader testing",
+        "Removal of the old name without notice",
+        "A compatible view until those readers migrate",
+        "An immediate delete of all older partitions"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Backward compatibility depends on actual consumers. A view can preserve the old contract during migration, while testing confirms the dashboards can still operate.",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-054",
+      "domain": "operations-and-support",
+      "objective": "3.4 Ensure data quality",
+      "type": "single",
+      "prompt": "A second pipeline run uses the same data but publishes after the first run failed its quality policy. Which evidence best explains the difference?",
+      "options": [
+        "An operator's currently assigned job title",
+        "The current count of every provisioned resource",
+        "A timestamp from the second worker only",
+        "Input and gate-policy versions with observed counts"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Versioned inputs and policy plus observed counts make the publication decision reproducible. A later timestamp does not identify a changed threshold or assertion.",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-055",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 Orchestrate data pipelines",
+      "type": "single",
+      "prompt": "An annual backfill and today's ingest can finish in either order. Readers must never move back to an older release. Which publish guard meets that requirement?",
+      "options": [
+        "Retry backfills until the latest daily work finishes",
+        "Use the completion time as the only business key",
+        "Condition a pointer update on the intended revision",
+        "Extend the timeout for every live worker"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A conditional update can prevent an older logical release from replacing a newer one. Finishing last does not imply a run contains the newest dataset.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-056",
+      "domain": "data-store-management",
+      "objective": "2.4 Design data models and schema evolution",
+      "type": "single",
+      "prompt": "An auditor asks how one curated training dataset revision was rebuilt after a source-label correction. Which evidence answers reliably?",
+      "options": [
+        "A screenshot of the final dashboard total",
+        "Only the worker's current process identifier",
+        "Source object versions and transformation revision",
+        "Only the latest human-readable report title"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Lineage ties a concrete release to source and transformation versions. A mutable name or final aggregate alone does not identify reproducible inputs.",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-057",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 Orchestrate data pipelines",
+      "type": "single",
+      "prompt": "A state-machine step gets an access-denied result and downstream validation requires its output. What should happen next?",
+      "options": [
+        "Block dependents and inspect the failed grant",
+        "Restart ingestion using today's current snapshot",
+        "Advance release and record missing validation",
+        "Retry the same request for the full budget"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A persistent authorization error should surface to the operator, and dependent steps lack the artifact they need. Unchanged retries do not supply a missing grant.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-058",
+      "domain": "data-store-management",
+      "objective": "2.4 Design data models and schema evolution",
+      "type": "single",
+      "prompt": "A RAG team changes the preprocessing and chunking used by its embedding pipeline but retains the original document revisions. What should be versioned separately?",
+      "options": [
+        "The transformation that creates the chunks",
+        "The console's default sort preference",
+        "Only the archive policy's display name",
+        "Only the most recent role session label"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Source versions identify input content; a transformation revision identifies how that input was split. The same source can produce different chunk boundaries.",
+      "references": [
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-059",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 Apply programming concepts",
+      "type": "single",
+      "prompt": "A packaging change makes two synthetically different input versions use the same idempotency key. Which test most directly catches it?",
+      "options": [
+        "Run the same version twice and compare both logs",
+        "Publish both versions and assert distinct write identities",
+        "Check that the implementation starts without a network",
+        "Measure the number of files in the package"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Running distinct versions checks that the key separates intentionally different work. A duplicate replay test only verifies the opposite property: identical input stays identical.",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc",
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-060",
+      "domain": "data-store-management",
+      "objective": "2.4 Design data models and schema evolution",
+      "type": "single",
+      "prompt": "One source file now requires a previously optional field, but historical partitions cannot provide it. What test should block a silent semantic break?",
+      "options": [
+        "Read only new partitions with the old scheduler",
+        "Count current job definitions before deployment",
+        "Run representative mixed old and new partition reads",
+        "Compare the object listing size to yesterday's"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Mixed historical reads directly exercise the new requirement against old data. A new-partition-only test can pass while backfills and older reports fail.",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-061",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 Apply programming concepts",
+      "type": "single",
+      "prompt": "A worker assumes the next Kinesis sequence number is the current number plus one. Which revision is appropriate?",
+      "options": [
+        "Use one counter across every active shard",
+        "Use the documented stream iterator or checkpoint",
+        "Treat the largest observed sequence as delivered",
+        "Replace the position with local processing time"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Kinesis sequence numbers are provider positions, not contiguous integers. A documented iterator or checkpoint mechanism preserves the consumer's correct shard-scoped resume semantics.",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-062",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 Apply programming concepts",
+      "type": "single",
+      "prompt": "A conversion routine counts Python booleans as acceptable integer measurements. Which regression best checks the contract?",
+      "options": [
+        "Reject both True and the integer 1",
+        "Reject True while accepting integer 1",
+        "Convert all boolean values to strings",
+        "Accept all nonempty values as readings"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The test distinguishes a Boolean flag from a real numeric reading, even though a broad Python integer-type test could otherwise accept both.",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-063",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 Apply programming concepts",
+      "type": "single",
+      "prompt": "A team has separate sandbox and production stacks and must review configuration drift before deployment. Which technique helps reproducibility?",
+      "options": [
+        "Keep the only deployment notes in a job log",
+        "Version CloudFormation templates and environment inputs",
+        "Store resource differences only in output file names",
+        "Copy the active console configuration manually"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Infrastructure as code makes intended resources and parameters reviewable and reproducible. Manual console steps or output names do not define a repeatable deployment contract.",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-064",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 Apply programming concepts",
+      "type": "single",
+      "prompt": "A new overlap rule changes where RAG document chunks begin. Which identifier change prevents old and new embedding inputs from being confused?",
+      "options": [
+        "Use the same IDs for every chunk from a page",
+        "Replace document identity with worker start time",
+        "Include the chunking revision in chunk identity",
+        "Hash only the number of chunks produced"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Including the transformation revision lets the serving layer distinguish artifacts made with different rules, while stable document identity still links the chunks to their source.",
+      "references": [
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-065",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 Apply programming concepts",
+      "type": "single",
+      "prompt": "An event-triggered worker writes a file and exits. After a timeout its orchestrator cannot tell whether the write happened. Which handler design best supports retries?",
+      "options": [
+        "Choose a new random destination for each attempt",
+        "Probe or overwrite one deterministic output identity",
+        "Mark progress before attempting the destination write",
+        "Swallow the timeout and publish immediately"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ambiguous outcomes require commit evidence or idempotent writes. Random output identities can duplicate results, and early progress may obscure work that never committed.",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints",
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    }
+  ]
+}

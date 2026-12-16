@@ -1,0 +1,44 @@
+{
+  "image": "policy-retrieval@sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "caller": "policy-agent",
+  "runtime": "mcp-runtime",
+  "invokers": [
+    "policy-agent"
+  ],
+  "iam_check": true,
+  "max_instances": 2,
+  "min_instances": 0,
+  "budget_usd": 25,
+  "budget_alerts": [
+    50,
+    90,
+    100
+  ],
+  "timebox_minutes": 60,
+  "events": [
+    "deployed",
+    "anonymous-denied",
+    "authorized-tool-listed",
+    "approved-source-returned",
+    "restricted-source-withheld",
+    "alert-verified",
+    "rollback-rehearsed",
+    "teardown-verified"
+  ],
+  "created": [
+    "service",
+    "repository",
+    "alert",
+    "budget",
+    "caller-account",
+    "runtime-account"
+  ],
+  "deleted": [
+    "service",
+    "repository",
+    "alert",
+    "budget",
+    "caller-account",
+    "runtime-account"
+  ]
+}

@@ -3,7 +3,7 @@
 > A critic that returns "looks good" the first time is broken. A critic that always returns "needs work" is broken. The interesting critic is the one that converges, and you have to engineer convergence.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 19 lessons 50-53
 **Time:** ~90 minutes
 
@@ -14,6 +14,10 @@
 - Detect convergence by comparing scores across rounds; stop on plateau, target met, or budget exhausted.
 - Cap rounds with a max-iteration budget so a non-converging critic does not run forever.
 - Emit a per-round trace so the dashboard or the next stage can render the score trajectory.
+
+```figure
+ch-critic-converge
+```
 
 ## Why five fixed dimensions
 

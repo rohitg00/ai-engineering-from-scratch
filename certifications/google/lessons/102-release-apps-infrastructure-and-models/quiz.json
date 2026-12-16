@@ -1,0 +1,78 @@
+{
+  "lesson": "102-release-apps-infrastructure-and-models",
+  "title": "Release Applications, Infrastructure, and Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which rollout sends a limited share of inference traffic to a candidate model while the stable model serves the remainder?",
+      "options": [
+        "Unattended rebuild",
+        "Canary rollout",
+        "All-at-once cutover",
+        "Database restoration"
+      ],
+      "correct": 1,
+      "explanation": "A canary limits exposure while operators gather evidence."
+    },
+    {
+      "stage": "check",
+      "question": "A model-serving team is switching traffic between two environments. What does blue/green need for a quick rollback?",
+      "options": [
+        "A deployment that disables old routing",
+        "A requirement to rebuild the old artifact",
+        "A compatible and still healthy old environment",
+        "A destructive migration completed first"
+      ],
+      "correct": 2,
+      "explanation": "Keeping the old environment ready enables redirection if data and interfaces are compatible."
+    },
+    {
+      "stage": "check",
+      "question": "What is especially important to record for a model release?",
+      "options": [
+        "Only the build reviewer's contact details",
+        "Only the endpoint's current CPU allocation",
+        "Only the container service's current version",
+        "Model, feature, and evaluation data versions"
+      ],
+      "correct": 3,
+      "explanation": "Model outputs depend on the model, inputs, transformations and evaluation baseline."
+    },
+    {
+      "stage": "check",
+      "question": "Which change can feature flags undo without reverting the binary?",
+      "options": [
+        "Enabling a new interface for selected users",
+        "Breaking the process before any flags load",
+        "Losing the artifact in the image registry",
+        "Deleting a column the old interface needs"
+      ],
+      "correct": 0,
+      "explanation": "A flag can control a specific behavior after the process starts."
+    },
+    {
+      "stage": "post",
+      "question": "An infrastructure approval references an obsolete state snapshot. What should happen?",
+      "options": [
+        "Promote the plan as a registry image",
+        "Regenerate the plan and obtain fresh review",
+        "Replace reviewed state with the release tag",
+        "Apply the old plan quicker to avoid delay"
+      ],
+      "correct": 1,
+      "explanation": "The current environment can diverge from reviewed state; check the new plan before applying."
+    },
+    {
+      "stage": "post",
+      "question": "The model scores well offline but the live canary quality misses its minimum. What next?",
+      "options": [
+        "Hide the serving metric until traffic grows",
+        "Advance because offline evaluation was green",
+        "Stop the ramp and preserve serving evidence",
+        "Raise candidate exposure without an approval"
+      ],
+      "correct": 2,
+      "explanation": "The two evaluations answer different questions and the live quality gate still applies."
+    }
+  ]
+}

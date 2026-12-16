@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "Why does the critic score across five fixed dimensions instead of returning a freeform paragraph?",
       "options": [
-        "Because models cannot generate paragraphs reliably",
-        "Because a fixed vector lets the harness detect per-dimension regressions across rounds",
-        "Because LaTeX requires a score field",
-        "Because the reviser only accepts JSON"
+        "Because models cannot generate paragraphs reliably enough for the reviser to read them",
+        "Because the reviser only accepts JSON input and rejects any text outside five numeric keys",
+        "Because LaTeX requires a score field in the document preamble before the paper compiles",
+        "Because a fixed vector lets the harness detect per-dimension regressions across rounds"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "A fixed dimension vector turns critique into structured data the harness can compare across rounds. Freeform criticism is unverifiable; vectors make regressions visible."
     },
     {
       "stage": "pre",
       "question": "In what order does the loop check stop conditions at the end of a round?",
       "options": [
-        "Budget, then plateau, then target",
-        "Target, then plateau, then budget",
         "Plateau, then target, then budget",
-        "Whichever fires first by random tie-break"
+        "Budget, then plateau, then target",
+        "Whichever fires first by random tie-break",
+        "Target, then plateau, then budget"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Target met wins (the work is done). Then plateau (no more progress is achievable). Then budget (hard cap). The order makes the result deterministic when more than one condition could fire."
     },
     {
       "stage": "check",
       "question": "Why does plateau detection require two consecutive flat rounds rather than one?",
       "options": [
-        "Because the dataclass requires a list",
-        "Because deterministic scoring still has noise per round; one flat round is not enough signal",
-        "Because the model returns nondeterministic scores",
-        "Because the dashboard expects two points"
+        "Because the model returns nondeterministic scores that must be cached for two rounds",
+        "Because scores carry noise per round, so one flat round is not enough signal",
+        "Because the dataclass requires a list of at least two scores in each trace entry",
+        "Because the dashboard expects two points per series before it will draw a line"
       ],
       "correct": 1,
       "explanation": "Even a deterministic scorer's output changes round to round depending on which suggestions were applied. Requiring two flat rounds filters that noise."
@@ -42,36 +42,36 @@
       "stage": "check",
       "question": "What does the reviser receive as input each round?",
       "options": [
-        "The full Critique object including scores",
-        "The paper and the list of Suggestion records",
+        "The raw LaTeX source",
         "A model-generated paragraph",
-        "The raw LaTeX source"
+        "The full Critique object including scores",
+        "The paper and the list of Suggestion records"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Reviser.__call__ takes (paper, suggestions). Each Suggestion carries a dimension, target section, and an edit instruction. The reviser does not see scores. That separation lets either side be swapped without touching the other."
     },
     {
       "stage": "post",
       "question": "What does the trace contain for each round?",
       "options": [
-        "Just the final paper draft",
-        "Round number, score vector, mean, suggestions applied, verdict",
-        "The model prompt and completion",
-        "Only the convergence verdict"
+        "Just the final paper draft plus the manifest from the last round",
+        "Only the convergence verdict and the round count at which it fired",
+        "The model prompt and completion text for every critic call",
+        "Round number, score vector, mean, suggestions applied, verdict"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "The trace is the per-round event log. Dashboards render it as a score-over-time chart; the next stage reads it to decide whether the branch is worth keeping."
     },
     {
       "stage": "post",
       "question": "A critic that keeps emitting suggestions that never improve any score will produce which terminal verdict?",
       "options": [
-        "target, because the budget hides the bug",
+        "converged, because suggestions were applied and the loop ran out of new ones",
+        "target, because the budget hides the bug and the score target is reached anyway",
         "plateau or budget, because the harness will catch the lack of progress",
-        "converged, because suggestions were applied",
-        "An exception, because the loop crashes"
+        "An exception, because the loop crashes when no suggestion changes any score"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Either plateau (two flat rounds) or budget (hard cap) fires. Both verdicts surface the bug. The loop never silently succeeds."
     }
   ]

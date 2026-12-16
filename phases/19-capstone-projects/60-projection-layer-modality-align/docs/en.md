@@ -59,6 +59,10 @@ Align does not mean `image_emb == text_emb`. Align means `image_emb` points in t
 
 The vision encoder has 86M parameters. The text table has another few million. Training all of them from a mock corpus is a non-starter. Freezing both means the projection's 1.3M parameters are the only thing changing, and a few hundred steps on synthetic pairs is enough to drive the loss down. This is exactly the operational shape of every adapter-based VLM: the heavy parts stay frozen, the light bridge trains.
 
+```figure
+ch-projection-bridge
+```
+
 ## Build It
 
 `code/main.py` implements:
@@ -114,7 +118,7 @@ python3 -m unittest code/test_main.py
 
 4. Add a small L2 penalty on the projector weights and watch how it interacts with cosine alignment (cosine is scale-invariant, so the penalty mostly shrinks unused directions).
 
-5. Persist projector weights, then reload and run inference without the vision encoder backward pass to verify that only the projector is needed at deploy time.
+5. Persist projector weights, then reload them next to the frozen vision encoder and run inference with no backward pass. Verify that the projector is the only new artifact you ship; the encoder still runs its forward pass at deploy time.
 
 ## Key Terms
 

@@ -1,0 +1,15 @@
+title: the SGLang table on the L4 by shared length, with the clock caveat
+source: manuals/sglang-101/sections/3-3-radixcache.md
+lines: 88-96
+lang: text
+note: The two paragraphs under the table bound the factor.
+---
+| Shared prompt | Median TTFT, cache on | Median TTFT, cache off | Output tok/s, cache on | Output tok/s, cache off |
+|---|---|---|---|---|
+| 0 | 361 ms | 444 ms | 113.16 | 112.88 |
+| 1,024 | 473 ms | 2,092 ms | 105.39 | 69.82 |
+| 4,096 | 486 ms | 14,537 ms | 88.13 | 23.59 |
+
+The median SM clock was 1,410 MHz with the cache and 975 MHz without it at 4,096 shared tokens. Every seed of the run without the cache stayed under our floor of 1,000 MHz.
+
+**We measured** a 29.9 times shorter median wait and 3.7 times the throughput at 4,096 shared tokens. Treat both factors as upper bounds. The run without the cache had a thermal throttle flag in 37 percent of its samples and a 31 percent lower clock. A cool card would shrink the factor, but a 31 percent clock gap cannot explain a factor of 30. With no shared prompt, the median TTFT differed by 23 percent, inside the seed spread, and the throughput was the same. On SGLang 0.5.22 the same sweep gave 14,706 and 479 ms, a factor of 30.7.

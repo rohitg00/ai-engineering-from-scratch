@@ -1,0 +1,7 @@
+title: two prefill lines on the L4 without the cache, 4,096 shared tokens
+source: manuals/sglang-101/capture/gpu/out-l4/server-prefix-no-radix-cache.log
+lang: text
+note: Every token is new, and the pending tokens wait for the next chunk.
+---
+[2026-12-05 17:26:48 PID2615071] Prefill batch, #new-seq: 2, #new-token: 4096, #cached-token: 0, token usage: 0.44, #running-req: 1, #queue-req: 3, #pending-token: 11987, cuda graph: True, input throughput (token/s): 3278.65
+[2026-12-05 17:26:58 PID2615071] Prefill batch, #new-seq: 2, #new-token: 4096, #cached-token: 0, token usage: 0.44, #running-req: 1, #queue-req: 3, #pending-token: 11967, cuda graph: True, input throughput (token/s): 3247.53

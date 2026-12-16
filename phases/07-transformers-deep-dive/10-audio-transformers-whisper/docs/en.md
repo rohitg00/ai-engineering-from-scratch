@@ -3,7 +3,7 @@
 > Audio is an image of frequency over time. Whisper is a ViT that eats mel spectrograms and speaks back.
 
 **Type:** Learn
-**Languages:** Python
+**Languages:** Python, Rust
 **Prerequisites:** Phase 7 · 05 (Full Transformer), Phase 7 · 08 (Encoder-Decoder), Phase 7 · 09 (ViT)
 **Time:** ~45 minutes
 
@@ -88,6 +88,10 @@ Large-v3-turbo (2024) cut the decoder from 32 layers to 4. 8× faster decoding w
 | Streaming ASR | faster-whisper + VAD | 150 ms latency targets achievable |
 | TTS | Piper, XTTS-v2, Kokoro | Encoder-decoder pattern, but Whisper-shaped |
 | Audio + language | AudioLM, SeamlessM4T | Text tokens + audio tokens in one transformer |
+
+```figure
+n5-mel-decode
+```
 
 ## Build It
 

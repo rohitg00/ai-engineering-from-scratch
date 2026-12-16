@@ -3,7 +3,7 @@
 > The transport between a model client and a tool server is JSON-RPC over stdio. Hand-rolling it once teaches you what every framing layer is paying for.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 13 lessons 01-07, Phase 14 lesson 01
 **Time:** ~90 minutes
 
@@ -13,6 +13,10 @@
 - Distinguish requests, responses, notifications, and batches without inventing new envelope keys.
 - Handle one parse error per line without poisoning the rest of the stream.
 - Build a self-terminating demo using io.BytesIO so the lesson runs without spawning a child process.
+
+```figure
+cf-jsonrpc-frames
+```
 
 ## Why JSON-RPC stays the lingua franca
 

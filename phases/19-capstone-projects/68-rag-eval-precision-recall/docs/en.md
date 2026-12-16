@@ -3,7 +3,7 @@
 > If you cannot grade your retrieval and your answer at the same time, you cannot ship the system. The two are not the same metric and the same prompt fails on different axes.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 11 lessons 06 (RAG), 10 (evaluation); Phase 19 Track B foundations (lessons 20-29); Phase 19 lessons 64, 65, 66, 67
 **Time:** ~90 minutes
 
@@ -98,6 +98,10 @@ Each query carries:
 
 In production you label these. This lesson ships a hand-built fixture so the eval runs out of the box.
 
+```figure
+ci-rag-metric-ladder
+```
+
 ## Build It
 
 `code/main.py` implements:
@@ -117,6 +121,7 @@ Run it:
 
 ```bash
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 The output shows precision@k, recall@k, MRR, nDCG@k, faithfulness, and answer relevance for each variant in a single metrics table. The hybrid retrieval row beats the chunker baseline on recall; the rerank row beats hybrid on MRR.
@@ -178,7 +183,7 @@ Lesson 69 wires the entire pipeline (chunker, retriever, reranker, generator) an
 - Buckley, Voorhees, "Evaluating Evaluation Measure Stability", SIGIR 2000 - the canonical paper on ranking metrics
 - Jarvelin, Kekalainen, "Cumulated Gain-based Evaluation of IR Techniques" - the nDCG paper
 - [Ragas: Automated Evaluation of RAG Pipelines](https://docs.ragas.io)
-- [Anthropic, Evaluating RAG](https://www.anthropic.com/news/evaluating-rag)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) - scores retrieval with 1 minus recall@20
 - Phase 11 lesson 10 - evaluation framework foundations
 - Phase 19 lessons 64-67 - components evaluated here
 - Phase 19 lesson 69 - the end-to-end pipeline this eval grades

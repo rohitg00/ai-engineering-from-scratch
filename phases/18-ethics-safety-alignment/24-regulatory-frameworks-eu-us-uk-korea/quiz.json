@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "When did the EU AI Act enter into force, and what category applied first?",
       "options": [
-        "August 2024; prohibited practices and AI literacy applied 2 February 2025",
-        "August 2026; only GPAI applied at force-date",
         "August 2025; all categories applied at once",
-        "January 2024; high-risk systems applied that day"
+        "January 2024; high-risk systems applied that day",
+        "August 2024; prohibited practices and AI literacy applied 2 February 2025",
+        "August 2026; only GPAI applied at force-date"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What is the maximum monetary penalty under the EU AI Act applicable from 2 August 2026?",
       "options": [
-        "Unlimited",
+        "Up to 5M EUR or 1% of global turnover",
         "Up to 1M EUR or 0.1% of global turnover",
         "Up to 15M EUR or 3% of global turnover",
-        "Up to 5M EUR or 1% of global turnover"
+        "Unlimited"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "Which three chapters make up the GPAI Code of Practice (10 July 2025)?",
       "options": [
-        "Training, Inference, Deployment",
-        "Capability, Control, Compliance",
-        "Privacy, Bias, Watermarking",
-        "Transparency, Copyright, Safety and Security"
+        "Capability, Control, Compliance reporting",
+        "Transparency, Copyright, Safety and Security",
+        "Privacy, Bias, Watermarking and Provenance",
+        "Training data, Inference, Deployment stages"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What does the February 2025 UK AISI rebrand to 'AI Security Institute' signal?",
       "options": [
-        "A narrower scope focused on frontier-capability security, dropping algorithmic bias and free-speech framings",
-        "Merger with the EU AI Office",
-        "Closure of UK frontier evaluation",
-        "Expansion into algorithmic bias"
+        "A narrower security focus on frontier capabilities, dropping bias and free-speech framings",
+        "Closure of UK frontier evaluation work, with its staff moved into the civil service",
+        "Merger with the EU AI Office to run shared frontier evaluations for both regions",
+        "Expansion into algorithmic bias and free-speech work across all public services"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "What does the US CAISI rebrand (June 2025) signal in policy direction?",
       "options": [
-        "Merger with FDA",
-        "Stricter pre-deployment safety evaluation",
-        "A shift toward 'pro-growth AI policies,' with emphasis on standards and innovation support and reduced emphasis on pre-deployment evaluation",
-        "Mandatory open-source release of frontier models"
+        "Mandatory open-source release of frontier models above a set compute threshold",
+        "Merger with the FDA so that all AI systems are regulated as medical products",
+        "A shift toward 'pro-growth AI policies' and less emphasis on pre-deployment evaluation",
+        "Stricter pre-deployment safety evaluation, with mandatory government sign-off first"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "What is the headline obligation in Korea's AI Framework Act (effective January 2026)?",
       "options": [
-        "Identical adoption of the EU AI Act",
-        "Mandatory open-weights for all generative models",
-        "Total prohibition of foreign AI providers",
+        "Identical adoption of the EU AI Act, with the same four risk tiers, the same fines, and an EU enforcement office opened in Seoul to run audits",
+        "Total prohibition of foreign AI providers operating in Korea, enforced by blocking overseas model APIs, app stores, and cloud regions",
+        "Mandatory open-weights release for all generative models above a size threshold, with public audits of the full training data",
         "Article 12 establishes an AISI under MSIT and mandates local representatives, risk assessment, and safety measures for high-impact and generative AI"
       ],
       "correct": 3,

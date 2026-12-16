@@ -1,0 +1,220 @@
+{
+  "id": "aws-aib-c01",
+  "slug": "aib-c01",
+  "examCode": "AIB-C01",
+  "credential": "AWS Certified AI Business Strategist",
+  "shortName": "AI Business Strategist",
+  "level": "Business",
+  "accent": "amber",
+  "summary": "Evaluate AI investments, govern responsible adoption, and scale what works. This business-level route uses local scenarios and does not require AWS access.",
+  "audience": "Product and program managers, line-of-business leaders, consultants, analysts, and other business professionals working alongside AI teams.",
+  "recommendedExperience": [
+    "AWS recommends six months working with or alongside teams adopting AI.",
+    "Basic AI literacy and awareness of common AI solution categories; no coding or hands-on AWS implementation experience is required."
+  ],
+  "exam": {
+    "items": 85,
+    "timeLimitMinutes": 170,
+    "feeUsd": 50,
+    "format": "Beta: multiple choice and multiple response",
+    "delivery": "Pearson testing center or online proctored; English or Japanese",
+    "guideVersion": "AIB-C01 public exam guide",
+    "effective": "Beta delivery began September 29, 2026; verified December 13, 2026",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html"
+  },
+  "domains": [
+    {
+      "id": "ai-literacy",
+      "name": "AI Fundamentals and Literacy",
+      "weight": 24,
+      "objectives": [
+        "Describe core AI concepts and define terminology.",
+        "Identify and select appropriate AI solution types.",
+        "Apply GenAI concepts and techniques."
+      ]
+    },
+    {
+      "id": "strategy-value",
+      "name": "AI Strategy and Business Value Creation",
+      "weight": 28,
+      "objectives": [
+        "Develop AI strategies that align with business objectives.",
+        "Measure and demonstrate AI business value.",
+        "Position AI for competitive advantage."
+      ]
+    },
+    {
+      "id": "governance-responsible-ai",
+      "name": "AI Governance and Responsible AI Leadership",
+      "weight": 24,
+      "objectives": [
+        "Apply responsible AI principles to business decisions.",
+        "Establish AI governance structures and ensure regulatory compliance.",
+        "Identify enterprise AI risks and direct mitigation strategies."
+      ]
+    },
+    {
+      "id": "readiness-transformation",
+      "name": "Business Readiness, Leadership, and AI Transformation",
+      "weight": 24,
+      "objectives": [
+        "Assess AI business readiness and maturity.",
+        "Establish data and infrastructure foundations for AI.",
+        "Lead enterprise-wide change and build AI-ready workforce capabilities.",
+        "Scale AI from pilots to enterprise-wide deployments."
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/80-aib-exam-and-decision-brief",
+      "domains": [
+        "ai-literacy",
+        "strategy-value",
+        "governance-responsible-ai",
+        "readiness-transformation"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/81-ai-literacy-and-solution-fit",
+      "domains": [
+        "ai-literacy"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/82-genai-adaptation-and-evaluation",
+      "domains": [
+        "ai-literacy"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/83-ai-portfolio-and-sourcing",
+      "domains": [
+        "strategy-value"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/84-ai-business-value-and-roi",
+      "domains": [
+        "strategy-value"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/85-responsible-ai-and-human-oversight",
+      "domains": [
+        "governance-responsible-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/86-ai-governance-and-risk",
+      "domains": [
+        "governance-responsible-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/87-ai-readiness-and-data-foundations",
+      "domains": [
+        "readiness-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/88-ai-adoption-and-scaling",
+      "domains": [
+        "readiness-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/89-ai-strategy-capstone",
+      "domains": [
+        "ai-literacy",
+        "strategy-value",
+        "governance-responsible-ai",
+        "readiness-transformation"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/claude/lessons/03-prompting-and-task-decomposition",
+      "label": "Prompting and task decomposition",
+      "reason": "Practice drafting prompt contracts; disregard provider-specific model advice for AIB-C01."
+    },
+    {
+      "path": "certifications/claude/lessons/07-workflow-design-and-human-handoffs",
+      "label": "Workflow design and human handoffs",
+      "reason": "Build on the existing assistant-versus-reviewer design patterns."
+    },
+    {
+      "path": "certifications/google/lessons/31-use-case-and-workflow-prioritization",
+      "label": "Use-case and workflow prioritization",
+      "reason": "Try another prioritization model; Google product selection is outside this AWS exam."
+    },
+    {
+      "path": "certifications/google/lessons/33-business-value-and-success-metrics",
+      "label": "Business value and success metrics",
+      "reason": "Rehearse baselines and operating cost trade-offs with a different scenario."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-aib-c01-diagnostic",
+      "path": "certifications/aws/assessments/aib-c01/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "AI Business Strategist Diagnostic",
+      "timeLimitMinutes": 24
+    },
+    {
+      "id": "aws-aib-c01-mock-01",
+      "path": "certifications/aws/assessments/aib-c01/mock-01.json",
+      "kind": "mock",
+      "title": "AI Business Strategist Full Beta Mock",
+      "timeLimitMinutes": 170
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "aib-c01-7-day",
+      "label": "7-day focused plan",
+      "steps": [
+        "Take the diagnostic; read lesson 80 and record weak objectives.",
+        "Work through lessons 81-82 and explain solution fit aloud.",
+        "Work through lessons 83-84 and rebuild the baseline and ROI.",
+        "Work through lessons 85-86 and own the residual risk decision.",
+        "Work through lessons 87-88 and plan a reversible expansion.",
+        "Complete lesson 89 and defend the capstone recommendation.",
+        "Take the timed mock and review every missed objective."
+      ]
+    },
+    {
+      "id": "aib-c01-14-day",
+      "label": "14-day practice plan",
+      "steps": [
+        "Days 1-2: Take the diagnostic; complete orientation and solution fit.",
+        "Days 3-5: Complete GenAI adaptation, prioritization, and ROI; compare scenarios.",
+        "Days 6-8: Complete responsible AI, governance, and readiness labs.",
+        "Days 9-11: Work through adoption and draft the capstone decision memo.",
+        "Days 12-14: Complete the timed mock and use the rationale and lesson references to study misses."
+      ]
+    }
+  ]
+}

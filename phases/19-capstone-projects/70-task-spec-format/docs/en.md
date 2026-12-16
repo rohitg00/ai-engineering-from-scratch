@@ -3,7 +3,7 @@
 > An eval harness is only as good as the contract its tasks honour. Freeze the JSONL shape and the metric vocabulary before you write a single scoring function.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 19 Track B foundations
 **Time:** ~90 min
 
@@ -14,6 +14,10 @@
 - Specify few-shot examples and post-processing rules as part of the task, not the runner, so the same prompt produces the same target across models.
 - Implement a strict validator that rejects malformed records before they reach the runner.
 - Ship a 10-task fixture set that exercises every branch of the spec so the validator has something real to chew on.
+
+```figure
+ci-task-spec-gate
+```
 
 ## Why a frozen spec
 

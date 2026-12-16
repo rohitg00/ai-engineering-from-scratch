@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "What are the six runtime shapes the lesson lists?",
       "options": [
-        "Request-response, streaming, durable execution, queue-based, event-driven, scheduled",
-        "Read, write, exec, fork, exit, wait",
-        "REST, gRPC, GraphQL, WebSocket, SSE, MQTT",
-        "Map, filter, reduce, fold, scan, group"
+        "Map, filter, reduce, fold, scan, and group, as in a functional pipeline",
+        "Request-response, streaming, durable, queue-based, event-driven, scheduled",
+        "REST, gRPC, GraphQL, WebSocket, SSE, and MQTT, as API transport protocols",
+        "Read, write, exec, fork, exit, and wait, as OS-level process primitives"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "These are the six runtime shapes; pick a shape before picking a framework."
     },
     {
       "stage": "pre",
       "question": "When is request-response a poor fit?",
       "options": [
-        "On a 1-second classification",
-        "When the task takes longer than about 30 seconds and users hang up while workers pile up",
-        "On REST APIs",
-        "On internal services"
+        "On internal services that other teams call over a private network link",
+        "When tasks run over about 30 seconds, users hang up while workers pile up",
+        "On REST APIs, because HTTP cannot carry a response body from an agent",
+        "On a 1-second classification"
       ],
       "correct": 1,
       "explanation": "Synchronous HTTP is only viable for short tasks; long tasks need queue/durable/event shapes."
@@ -30,60 +30,60 @@
       "stage": "check",
       "question": "What is durable execution's core property?",
       "options": [
-        "Faster inference",
-        "State is checkpointed after every step so the runtime can resume from the last successful step on failure",
-        "Lower token cost",
-        "Native voice support"
+        "Lower token cost, since checkpointed runs skip each repeated model call in a retry",
+        "Faster inference, since checkpointed runs reuse the attention cache across steps",
+        "Native voice support, since checkpoints store the audio stream for each turn",
+        "State is checkpointed after each step, so a failure resumes from the last good step"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Checkpoint-and-resume is the differentiator; LangGraph is the lesson's reference."
     },
     {
       "stage": "check",
       "question": "Which Anthropic observation justifies queue-based runtimes for long-horizon agents?",
       "options": [
-        "Tasks always complete in 5 seconds",
-        "Computer use announcement: dozens-to-hundreds of steps per task is normal",
-        "Tasks must run synchronously",
-        "Cron solves everything"
+        "Tasks must run synchronously inside one web request handler",
+        "Tasks always complete in 5 seconds, so no queue is needed",
+        "Computer use announcement: dozens to hundreds of steps per task",
+        "Cron solves everything, so a worker queue adds nothing"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Anthropic flagged dozens-to-hundreds of steps per task as normal; that workload needs queues or durable runtimes."
     },
     {
       "stage": "check",
       "question": "What does the lesson mean by 'observability is load-bearing'?",
       "options": [
-        "Logs are pretty",
-        "Without OTel GenAI spans and a Langfuse/Phoenix/Opik backend you cannot debug a multi-step agent that failed at step 40",
-        "Disk gets full",
-        "Providers require it for billing"
+        "Providers require it for billing, since token usage is metered from the span stream you send",
+        "Logs are pretty to read, and a polished trace view is what makes an agent reliable",
+        "Disk gets full, because trace data from long agent runs fills the log volume within a day",
+        "Without OTel GenAI spans and a Langfuse/Phoenix/Opik backend you cannot debug a failure at step 40"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Observability is not optional for multi-step agents; it is the difference between debugging and replaying from scratch."
     },
     {
       "stage": "post",
       "question": "Why must queue workers have a dead-letter queue (DLQ)?",
       "options": [
+        "DLQ makes retried jobs run much faster",
         "Without DLQ, failed jobs vanish silently",
-        "DLQ is required by AWS",
-        "DLQ makes jobs faster",
-        "DLQ is encrypted"
+        "DLQ is encrypted at rest by default",
+        "DLQ is required by AWS for every queue"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Failed jobs without DLQ disappear; DLQ is the parking lot for failed jobs."
     },
     {
       "stage": "post",
       "question": "What does the lesson recommend pairing cron-shaped agents with?",
       "options": [
-        "GPU autoscalers",
-        "Durable execution so a failing nightly run resumes next tick",
-        "Streaming SSE",
-        "WebRTC"
+        "Durable execution so a failed nightly run resumes next tick",
+        "WebRTC so a failing nightly run streams audio to a user",
+        "GPU autoscalers so a failing nightly run gets more compute",
+        "Streaming SSE so a nightly run reports each token live"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Cron + durable execution recovers cleanly from failed scheduled runs."
     }
   ]

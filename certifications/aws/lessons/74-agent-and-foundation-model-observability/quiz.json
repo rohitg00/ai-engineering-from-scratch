@@ -1,0 +1,78 @@
+{
+  "lesson": "74-agent-and-foundation-model-observability",
+  "title": "Trace Foundation Model and Agent Failures",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What connects a tool span to the request that triggered it?",
+      "options": [
+        "An averaged context window size",
+        "A daily resource cost total",
+        "A propagated trace identifier",
+        "The current model display name"
+      ],
+      "correct": 2,
+      "explanation": "A common trace identifier connects observations across service boundaries. Model names and time aggregates are useful tags but cannot reconstruct one call."
+    },
+    {
+      "stage": "check",
+      "question": "The stream opens successfully then disconnects before the final token. Which metric would expose this?",
+      "options": [
+        "Only the target number of input tokens",
+        "Only the model's provisioned capacity",
+        "Only the HTTP status at stream start",
+        "Completed responses versus started streams"
+      ],
+      "correct": 3,
+      "explanation": "Track stream completion separately from initiation. A valid initial status does not prove the application delivered all response content."
+    },
+    {
+      "stage": "check",
+      "question": "A tool call is denied by policy. Which incident category is most useful?",
+      "options": [
+        "Authorization denial with safe context",
+        "An unknown model quota refusal",
+        "Generic model degradation with no details",
+        "An automatic vector storage fault"
+      ],
+      "correct": 0,
+      "explanation": "Classify a denial as a policy decision to avoid retrying it as if it were a transient dependency failure. Record enough safe context to investigate."
+    },
+    {
+      "stage": "check",
+      "question": "How should production traces handle private prompts and secrets?",
+      "options": [
+        "Disable redaction for all agent requests",
+        "Minimize sensitive fields and restrict access",
+        "Send raw payloads to a shared dashboard",
+        "Record every field with unlimited retention"
+      ],
+      "correct": 1,
+      "explanation": "Privacy boundaries apply to telemetry as to application data. Collect the minimum useful fields, enforce retention, and limit access to approved operators."
+    },
+    {
+      "stage": "post",
+      "question": "What tool latency is allowed by the 4,500 ms exercise budget?",
+      "options": [
+        "3,000 ms",
+        "4,500 ms",
+        "1,500 ms",
+        "7,500 ms"
+      ],
+      "correct": 2,
+      "explanation": "The serial fixed stage consumes 3,000 milliseconds. The remaining 1,500 milliseconds is the available tool budget in the example."
+    },
+    {
+      "stage": "post",
+      "question": "All spans look healthy, but the agent returns wrong answers. What else is needed?",
+      "options": [
+        "Only another latency histogram adjustment",
+        "Provisioned throughput without an investigation",
+        "A longer trace identifier format",
+        "Task-specific output and evidence evaluation"
+      ],
+      "correct": 3,
+      "explanation": "Operational health is not answer correctness. Evaluate realistic tasks and evidence to detect semantically incorrect results on successful calls."
+    }
+  ]
+}

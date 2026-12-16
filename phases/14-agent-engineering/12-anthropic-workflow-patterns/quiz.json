@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "How does Anthropic distinguish a workflow from an agent?",
       "options": [
-        "Workflows use embeddings; agents use tools",
-        "Workflows are engineer-owned predefined graphs; agents are model-owned dynamic tool direction",
-        "Workflows run on CPUs; agents need GPUs",
-        "Workflows are stateless; agents are stateful"
+        "Workflows are stateless; agents are stateful and keep memory between all calls",
+        "Workflows follow engineer-written graphs; agents let the model direct its own tool use",
+        "Workflows run on CPU servers; agents need dedicated GPUs to run their reasoning loop",
+        "Workflows use embeddings for retrieval; agents use tools for every action they take"
       ],
       "correct": 1,
       "explanation": "Workflow = predefined code path the engineer owns; agent = the model owns the graph."
@@ -19,9 +19,9 @@
       "question": "What are the three capabilities of the augmented LLM that underpins all five patterns?",
       "options": [
         "Search (retrieval), tools (actions), memory (persistence)",
-        "Embeddings, fine-tuning, RAG",
-        "Vector, KV, graph",
-        "Plan, execute, reflect"
+        "Vector store, key-value cache, and graph database",
+        "Plan, execute, and reflect, repeated as an inner loop",
+        "Embeddings, fine-tuning, and RAG over private documents"
       ],
       "correct": 0,
       "explanation": "The atomic unit is one LLM with retrieval, tools, and memory wired in."
@@ -30,46 +30,46 @@
       "stage": "check",
       "question": "Which is NOT one of the five Anthropic workflow patterns?",
       "options": [
-        "Prompt chaining",
-        "Routing",
         "Evaluator-optimizer",
-        "Gradient distillation"
+        "Gradient distillation",
+        "Prompt chaining",
+        "Routing"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "The five are prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer. Gradient distillation is a training concept."
     },
     {
       "stage": "check",
       "question": "Which two shapes does parallelization come in?",
       "options": [
-        "Sync and async",
-        "Sectioning (different chunks) and voting (same prompt N times, aggregate)",
-        "Hot and cold",
-        "Stateful and stateless"
+        "Sync and async, depending on whether calls block the caller",
+        "Stateful and stateless, depending on whether history is kept",
+        "Hot and cold, depending on whether the model is already loaded",
+        "Sectioning (different chunks) and voting (same prompt N times)"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Parallelization is sectioning or voting; both fan out N calls and aggregate."
     },
     {
       "stage": "check",
       "question": "Which workflow pattern is Self-Refine generalized?",
       "options": [
-        "Prompt chaining",
-        "Routing",
         "Orchestrator-workers",
-        "Evaluator-optimizer"
+        "Evaluator-optimizer",
+        "Prompt chaining",
+        "Routing"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Evaluator-optimizer is the Anthropic name for the Self-Refine / CRITIC iterative pattern."
     },
     {
       "stage": "post",
       "question": "When do workflows beat agents according to the lesson?",
       "options": [
-        "Always",
-        "On predictable, cost-bounded, or compliance-bounded tasks where the graph can be enumerated and audited",
-        "Only for chat",
-        "Only on GPUs"
+        "Always, because a fixed graph beats a model-directed loop on every task and budget",
+        "On predictable, cost-bounded tasks where the graph can be enumerated and audited",
+        "For chat products, where short fixed replies beat any model-directed loop",
+        "On GPU hosts, where batching makes fixed graph steps cheaper than agent steps"
       ],
       "correct": 1,
       "explanation": "Workflows are cheaper, easier to debug, and auditable; pick them when steps are knowable."
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "What is the lesson's recommended default starting point?",
       "options": [
-        "A multi-agent framework",
-        "Direct API calls; add frameworks only when durable state, actor concurrency, or role templating earns its cost",
-        "Fine-tune the model",
-        "Build a custom MCTS"
+        "A multi-agent framework with a planner, workers, and a reviewer agent from day one",
+        "Fine-tune the model on your own task data before writing any orchestration code",
+        "Build a custom MCTS search over candidate plans and tool calls before shipping",
+        "Direct API calls; add a framework only when durable state, actors, or roles earn its cost"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Schluntz and Zhang: start simple; add framework complexity only when justified."
     }
   ]

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "What is the core role of an AI gateway in the lesson?",
       "options": [
-        "A model fine-tuning service",
-        "A vector database for retrieval",
-        "A logging-only sidecar",
-        "A process sitting between apps and model providers that consolidates routing, fallback, retries, rate limits, secret references, observability, and guardrails behind one API"
+        "A vector database that stores embeddings so apps can retrieve documents for each prompt",
+        "A logging-only sidecar that records each request and response without changing traffic",
+        "A model fine-tuning service that retrains provider models on each application's traffic",
+        "A layer between apps and providers that centralizes routing, fallback, rate limits, guardrails"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,58 +18,58 @@
       "stage": "check",
       "question": "What scale ceiling does Kong's benchmark report for LiteLLM?",
       "options": [
-        "It tops out at 50 RPS",
-        "It breaks down around ~2000 RPS with 8 GB memory and cascading failures under sustained load",
+        "LiteLLM cannot be benchmarked because its proxy rejects synthetic load",
         "It scales linearly past 10k RPS",
-        "LiteLLM cannot be benchmarked"
+        "It breaks down near ~2000 RPS with 8 GB memory and cascading failures",
+        "It tops out at 50 RPS"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Per the Kong benchmark on equivalent CPU, how much faster is Kong AI Gateway than Portkey and LiteLLM?",
       "options": [
-        "228% faster than Portkey and 859% faster than LiteLLM",
+        "Identical latency and throughput on the same CPU class",
         "About 10% and 20% faster",
-        "Identical",
-        "Slower than both"
+        "228% faster than Portkey and 859% faster than LiteLLM",
+        "Slower than both Portkey and LiteLLM at equal CPU"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Which gateway does the lesson position with 20-40 ms latency overhead and guardrails / PII redaction / jailbreak detection focus?",
       "options": [
-        "Kong AI Gateway",
-        "LiteLLM",
         "Cloudflare AI Gateway",
-        "Portkey"
+        "Portkey",
+        "Kong AI Gateway",
+        "LiteLLM"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What does the lesson say is the forcing function for self-hosted vs managed gateway decisions?",
       "options": [
-        "Whether the gateway is open source",
         "Number of supported providers",
         "Cost per request",
-        "Data residency requirements"
+        "Data residency requirements",
+        "Whether the gateway is open source"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Which gateways stay within budget when the SLA is TTFT P99 < 100 ms?",
       "options": [
-        "Any gateway",
-        "Only Portkey",
-        "Only LiteLLM",
-        "Kong (~3-8 ms) or Cloudflare/Vercel edge gateways (~1-3 ms); Portkey at 20-40 ms is too heavy"
+        "Portkey, whose managed edge keeps the added latency under the budget at every load",
+        "Any gateway, since the added latency is negligible next to model TTFT",
+        "LiteLLM, since its Python proxy adds the least latency per request",
+        "Kong (~3-8 ms) or Cloudflare/Vercel edge gateways (~1-3 ms), not Portkey at 20-40 ms"
       ],
       "correct": 3,
       "explanation": ""

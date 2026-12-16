@@ -1,0 +1,78 @@
+{
+  "lesson": "100-govern-devops-environments",
+  "title": "Govern DevOps Environments",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A RAG platform needs a policy grouping above its serving projects. Which component is a resource hierarchy group, not a deployable workload boundary?",
+      "options": [
+        "A managed instance group",
+        "A Cloud Run revision",
+        "A regional subnet route",
+        "A folder grouping projects"
+      ],
+      "correct": 3,
+      "explanation": "Folders group projects and let teams apply policy at an ancestor."
+    },
+    {
+      "stage": "check",
+      "question": "Central IT retains control of subnets shared by vector retrieval and inference. Where should workload instances live?",
+      "options": [
+        "In associated service projects",
+        "In the billing export project",
+        "In the central host project only",
+        "In new unconnected networks"
+      ],
+      "correct": 0,
+      "explanation": "Service projects let applications use centrally managed subnets without moving workload ownership into the host."
+    },
+    {
+      "stage": "check",
+      "question": "A Terraform plan would replace the production vector index backing a RAG endpoint. Which evidence should accompany it?",
+      "options": [
+        "A screenshot of the branch name",
+        "A tested restoration procedure",
+        "A chart of runner queue time",
+        "A list of workstation owners"
+      ],
+      "correct": 1,
+      "explanation": "A tested restore addresses possible data loss during replacement."
+    },
+    {
+      "stage": "check",
+      "question": "An authorized deployer tries to create a retrieval resource outside the approved region. Which policy type constrains the location?",
+      "options": [
+        "An application feature flag setting",
+        "A deployment wait timer",
+        "An Organization Policy constraint",
+        "A registry tagging convention"
+      ],
+      "correct": 2,
+      "explanation": "Organization Policy can reject configurations regardless of IAM create permissions."
+    },
+    {
+      "stage": "post",
+      "question": "How can a fleet reduce blast radius when applying a patch?",
+      "options": [
+        "Patch every cluster in the same minute",
+        "Use a single identity for all upgrades",
+        "Remove monitoring during patch hours",
+        "Upgrade in waves with health checks"
+      ],
+      "correct": 3,
+      "explanation": "Waves and health checks prevent a problem in one group from spreading automatically."
+    },
+    {
+      "stage": "post",
+      "question": "An MCP integration drafts changes but never applies them. What should it receive?",
+      "options": [
+        "Only read access to necessary inventory",
+        "The same identity as an emergency operator",
+        "The default production administrator role",
+        "The ability to bypass review at low traffic"
+      ],
+      "correct": 0,
+      "explanation": "Grant only the inventory access needed to draft the change."
+    }
+  ]
+}

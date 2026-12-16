@@ -9,7 +9,7 @@
 
 ## Learning Objectives
 
-- Derive the effective batch identity: `effective_batch = micro_batch * accum_steps`.
+- Derive the effective batch identity: `effective_batch = micro_batch * accum_steps * world_size`, which is `micro_batch * accum_steps` on the single device this lesson uses.
 - Implement loss-per-micro-batch scaling so the accumulated gradient matches a single full-batch backward.
 - Skip optimizer synchronization until the last micro-batch (sync-on-last-step).
 - Read a throughput against effective batch curve and explain the diminishing return.
@@ -74,6 +74,10 @@ flowchart TD
 ```
 
 There is no free lunch. Doubling `accum_steps` doubles the wall time per optimizer step. What changes is the variance of the gradient estimate: at the same wall budget you have made fewer optimizer steps but each one was averaged over more samples. The literature treats large batch and small batch as different optimization problems; the lesson here is mechanical, not statistical.
+
+```figure
+cc-grad-accumulation
+```
 
 ## Build It
 

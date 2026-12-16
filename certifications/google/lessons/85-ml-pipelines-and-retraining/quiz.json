@@ -1,0 +1,79 @@
+{
+  "lesson": "85-ml-pipelines-and-retraining",
+  "title": "Orchestrate ML Pipelines and Retraining",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is an ML component artifact?",
+      "options": [
+        "A renamed cloud display label",
+        "An unrecorded manual step",
+        "A versioned model or dataset",
+        "An operator's browser history"
+      ],
+      "correct": 2,
+      "explanation": "An artifact is an independently identifiable input or output of a task."
+    },
+    {
+      "stage": "check",
+      "question": "What should an idempotent retry do?",
+      "options": [
+        "Create a new random alias",
+        "Always register another model",
+        "Trigger a second traffic shift",
+        "Reach the same intended state"
+      ],
+      "correct": 3,
+      "explanation": "Multiple attempts must not multiply externally visible side effects."
+    },
+    {
+      "stage": "check",
+      "question": "What should CI verify early?",
+      "options": [
+        "Final certification scaled scores",
+        "Unlabeled production accuracy",
+        "Code, contracts, and image builds",
+        "All real-world model outcomes"
+      ],
+      "correct": 2,
+      "explanation": "Continuous integration verifies components and packaging, not all eventual model outcomes."
+    },
+    {
+      "stage": "check",
+      "question": "What does continuous training produce?",
+      "options": [
+        "A permanent rollback exception",
+        "A model candidate for evaluation",
+        "An unreviewed traffic migration",
+        "A guarantee of production lift"
+      ],
+      "correct": 1,
+      "explanation": "A training trigger should produce a candidate, not bypass release controls."
+    },
+    {
+      "stage": "post",
+      "question": "When can a cached step be reused?",
+      "options": [
+        "All relevant inputs match",
+        "The previous run was faster",
+        "Only the component name matches",
+        "The owner has not changed"
+      ],
+      "correct": 0,
+      "explanation": "Reuse is safe only if every input that affects the output is unchanged."
+    },
+    {
+      "stage": "post",
+      "question": "What can separate train from serving parity?",
+      "options": [
+        "Identical category mappings",
+        "Matched replayed examples",
+        "A shared pinned transform",
+        "Different missing-value handling"
+      ],
+      "correct": 3,
+      "explanation": "Different defaults can produce different feature values from the same record."
+    }
+  ]
+}

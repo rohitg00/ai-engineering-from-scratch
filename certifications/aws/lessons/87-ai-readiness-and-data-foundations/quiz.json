@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "87-ai-readiness-and-data-foundations",
+  "title": "AI Readiness and Data Foundations",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What should precede a forecast trained on no-show events?",
+      "options": [
+        "Agree on shared outcome definitions and ownership",
+        "Pick a larger model to reconcile event meanings",
+        "Train only on the biggest site's unreviewed data",
+        "Combine all site records without checking labels"
+      ],
+      "correct": 0,
+      "explanation": "A valid label and accountable source are prerequisites for interpreting model results."
+    },
+    {
+      "stage": "check",
+      "question": "What is evidence of readiness beyond a demo?",
+      "options": [
+        "Repeatable data controls and staffed fallback",
+        "A prototype shown in an isolated meeting",
+        "A purchased license with no support process",
+        "A broad promise of future executive sponsorship"
+      ],
+      "correct": 0,
+      "explanation": "A deployment needs operating capability, not just a successful demonstration."
+    },
+    {
+      "stage": "check",
+      "question": "An approved dataset has an unowned daily extract. What next?",
+      "options": [
+        "Remove ownership fields from the project plan",
+        "Rely on the other sources to flag every gap",
+        "Treat one successful refresh as a confidence target",
+        "Name an owner before depending on the extract"
+      ],
+      "correct": 3,
+      "explanation": "Someone must be responsible for quality, access and remediation of failures."
+    },
+    {
+      "stage": "check",
+      "question": "Which check best detects a source join error?",
+      "options": [
+        "Inspect last quarter's total license expenditure",
+        "Compare filenames across similar storage folders",
+        "Trace sample events from booking to outcome",
+        "Ask the sponsor for projected user growth"
+      ],
+      "correct": 2,
+      "explanation": "Tracing identifiers and events reveals data loss or mismatch across the workflow."
+    },
+    {
+      "stage": "post",
+      "question": "What should a maturity model help prioritize?",
+      "options": [
+        "The retirement of parallel operating procedures",
+        "The next evidence-backed capability investment",
+        "An organizational ranking with no follow-up",
+        "The purchase of the most sophisticated platform"
+      ],
+      "correct": 1,
+      "explanation": "Readiness evaluation should drive an actionable progression from current gaps."
+    },
+    {
+      "stage": "post",
+      "question": "Can 90% aggregate coverage establish readiness at every site?",
+      "options": [
+        "No; every dataset needs 100% aggregate coverage",
+        "Yes; aggregate coverage guarantees fairness",
+        "Yes; volume makes subgroup errors irrelevant",
+        "No; one site's coverage may still be poor"
+      ],
+      "correct": 3,
+      "explanation": "Aggregate coverage can hide concentrated gaps; inspect segments and decision impact."
+    }
+  ]
+}

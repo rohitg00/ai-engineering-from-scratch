@@ -4,34 +4,34 @@
       "stage": "pre",
       "question": "What does cosine similarity measure between two vectors?",
       "options": [
-        "The Euclidean distance between them",
         "The angle between them, ignoring their magnitudes",
-        "The sum of their element-wise products",
-        "The maximum difference in any single dimension"
+        "The Euclidean distance between them",
+        "The maximum difference in any single dimension",
+        "The sum of their element-wise products"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Cosine similarity measures the cosine of the angle between two vectors, normalized by their magnitudes. It ranges from -1 (opposite) to +1 (same direction) and ignores vector length, which is why it dominates in NLP where document length is noise."
     },
     {
       "stage": "pre",
       "question": "Why is L1 distance called 'Manhattan distance'?",
       "options": [
-        "It was invented in Manhattan",
-        "It measures distance along a grid, as if walking on city blocks",
         "It only works in exactly two dimensions",
-        "It computes the maximum difference across all dimensions"
+        "It computes the maximum difference across all dimensions",
+        "It was invented in Manhattan",
+        "It measures distance along a grid, as if walking on city blocks"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "L1 distance sums the absolute differences along each axis, which corresponds to the shortest path on a grid where you can only move along axes (no diagonals) — like walking on a city street grid."
     },
     {
       "stage": "post",
       "question": "Why does L1 regularization (Lasso) produce sparse weights while L2 regularization (Ridge) does not?",
       "options": [
-        "L1 uses a larger penalty constant than L2",
-        "The L1 diamond constraint has corners on the axes where weights are zero; loss contours are likely to touch at corners",
-        "L2 regularization only applies to the bias terms",
-        "L1 regularization clips weights below a threshold to zero"
+        "L1 uses a larger penalty constant than L2, so small weights get shrunk to zero",
+        "The L1 diamond has corners on the axes, and loss contours tend to touch those corners",
+        "L2 regularization only applies to the bias terms of each layer, not the weights",
+        "L1 regularization clips weights below a fixed threshold to zero after each epoch"
       ],
       "correct": 1,
       "explanation": "The L1 constraint region is a diamond shape with corners aligned with the axes. The loss function's contour ellipses are most likely to first touch the diamond at a corner, where one or more weights are exactly zero. The L2 constraint is a circle with no corners, so the touch point has all weights nonzero."
@@ -52,12 +52,12 @@
       "stage": "post",
       "question": "When would you use Mahalanobis distance instead of Euclidean distance?",
       "options": [
-        "When features are all binary (0 or 1)",
-        "When features have different scales and are correlated with each other",
-        "When you are comparing strings instead of vectors",
-        "When you need a faster computation than L2"
+        "When features are correlated and have different scales",
+        "When you need a faster computation than L2 on large datasets",
+        "When all the features are binary indicators taking values of 0 or 1",
+        "When you are comparing strings instead of numeric vectors"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Mahalanobis distance accounts for the covariance structure of the data, decorrelating and normalizing features before computing L2 distance. It correctly handles features at different scales and with correlations, whereas Euclidean distance treats all dimensions equally."
     }
   ]

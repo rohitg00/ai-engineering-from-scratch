@@ -3,7 +3,7 @@
 > A LaTeX skeleton is a contract between the researcher and the typesetter. If the contract is broken the document does not compile, and the failure is loud. Build the skeleton first, then fill it.
 
 **Type:** Build
-**Languages:** Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 19 lessons 50-53
 **Time:** ~90 minutes
 
@@ -14,6 +14,10 @@
 - Inject figures from experiment outputs (paths and captions) into the skeleton through a deterministic slot mechanism.
 - Wire a mocked prose generator that fills each section from a structured outline so the harness is testable without a model.
 - Emit a single `paper.tex` plus a `references.bib` plus a manifest that lists every figure referenced and every citation used.
+
+```figure
+ch-paper-skeleton
+```
 
 ## Why a skeleton first
 

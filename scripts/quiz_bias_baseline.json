@@ -1,0 +1,38 @@
+{
+  "rule": "flag when the correct option is strictly the longest by visible length and beats the next-longest option by at least max(10 characters, 20%); questions whose options are all code, numbers, or formulas are exempt",
+  "note": "Length-biased questions that predate the per-question gate. Entries are only removed, never added: fix a question, then run python3 scripts/check_quiz_bias.py --update-baseline.",
+  "questions": [
+    {
+      "key": "phases/14-agent-engineering/08-memory-blocks-sleep-time-compute/quiz.json#9cd5cc799fd2df3e",
+      "question": "Which property is NOT a memory block field in Letta?"
+    },
+    {
+      "key": "phases/18-ethics-safety-alignment/15-indirect-prompt-injection/quiz.json#2ff79f22e28ef808",
+      "question": "Where does prompt injection rank in the 2025 OWASP LLM Top 10?"
+    },
+    {
+      "key": "phases/18-ethics-safety-alignment/17-wmdp-dual-use-evaluation/quiz.json#28b996134ac5ab8b",
+      "question": "What number did Anthropic's 2025 bioweapon-acquisition trial report as 'uplift,'"
+    },
+    {
+      "key": "phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea/quiz.json#bfaf2be3c65986c8",
+      "question": "When did the EU AI Act enter into force, and what category applied first?"
+    },
+    {
+      "key": "phases/19-capstone-projects/08-production-rag-chatbot/quiz.json#fca9b18970534714",
+      "question": "How big is the golden set used to gate the deliverable's correctness rubric?"
+    },
+    {
+      "key": "phases/19-capstone-projects/31-tokenized-dataset-sliding-window/quiz.json#bb4a0e095e2a7439",
+      "question": "How many windows of length T+1 fit in an id stream of length N with stride S?"
+    },
+    {
+      "key": "phases/19-capstone-projects/33-multihead-self-attention/quiz.json#b122fe20b9f517e1",
+      "question": "What is the relationship between d_model, n_heads, and d_head?"
+    },
+    {
+      "key": "phases/19-capstone-projects/45-gradient-clipping-amp/quiz.json#a164fbc942a6d62b",
+      "question": "What is the correct order of GradScaler operations in a step?"
+    }
+  ]
+}

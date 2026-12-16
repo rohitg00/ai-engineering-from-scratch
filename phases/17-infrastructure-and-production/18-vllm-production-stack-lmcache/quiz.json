@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "What problem does LMCache primarily address in a vLLM deployment?",
       "options": [
-        "KV cache pressure in HBM causing preemption and re-prefill of the same prefixes",
-        "Tokenizer GIL contention",
-        "Network egress filtering",
-        "Cold-start image pull"
+        "Tokenizer GIL contention that stalls request admission under high concurrency",
+        "Network egress filtering rules that block outbound calls from the engine pods",
+        "Cold-start image pull delays when new engine pods land on fresh GPU nodes",
+        "KV cache pressure in HBM causing preemption and re-prefill of the same prefixes"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
@@ -19,59 +19,59 @@
       "question": "What vLLM API introduced pluggable KV cache backends?",
       "options": [
         "Prefix-caching flag",
-        "PagedAttention v2",
         "Connector API in vLLM v0.9.0",
+        "PagedAttention v2",
         "ChunkedPrefill API"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What does the vLLM 0.11.0 (January 2026) release add to the KV offload path?",
       "options": [
-        "An asynchronous offload path so the engine does not block on offload in the common case",
-        "Synchronous-only offload",
+        "Removal of LMCache support in favor of a native offload connector",
         "Mandatory FP8 KV cache",
-        "Removal of LMCache support"
+        "An asynchronous offload path so the engine does not block on offload",
+        "Synchronous-only offload that blocks the engine loop on every transfer"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "When should you pick LMCache over native CPU offload?",
       "options": [
-        "When multiple engines share prefixes across tenants, LoRA variants, or repeated RAG context, so cross-engine reuse pays",
-        "When you want to disable KV caching entirely",
-        "When a single engine has HBM pressure and no prefix sharing",
-        "When you are running on CPU only"
-      ],
-      "correct": 0,
-      "explanation": ""
-    },
-    {
-      "stage": "post",
-      "question": "What happens to LMCache benefit when KV footprint stays well below HBM?",
-      "options": [
-        "LMCache automatically disables",
-        "It still doubles throughput",
-        "Configs match baseline with roughly 3-5% overhead and no real benefit",
-        "Engine crashes"
+        "When you are running on CPU, with no accelerator memory left to offload from",
+        "When one engine has HBM pressure and no prefix sharing across tenants or LoRA variants",
+        "When many engines share prefixes across tenants, LoRA variants, or RAG context",
+        "When you want to disable KV caching entirely to lower the HBM footprint"
       ],
       "correct": 2,
       "explanation": ""
     },
     {
       "stage": "post",
-      "question": "Why does LMCache compose with disaggregated serving (Phase 17 · 17)?",
+      "question": "What happens to LMCache benefit when KV footprint stays well below HBM?",
       "options": [
-        "Because LMCache replaces NIXL",
-        "KV transferred from prefill to decode lands in LMCache; later queries can pull from LMCache and skip prefill, so the cache-aware router can pick an engine whose local or LMCache-shared cache matches",
-        "Because LMCache runs on the same GPU as the engine",
-        "It does not — they are mutually exclusive"
+        "The engine crashes when the KV footprint stays under the HBM budget",
+        "Configs match baseline with roughly 3-5% overhead and no real benefit",
+        "It still doubles throughput by reusing prefixes held in CPU memory",
+        "LMCache automatically disables itself and frees its CPU buffer on startup"
       ],
       "correct": 1,
+      "explanation": ""
+    },
+    {
+      "stage": "post",
+      "question": "Why does LMCache compose with disaggregated serving (Phase 17 · 17)?",
+      "options": [
+        "Transferred KV lands in LMCache, so later queries skip prefill and the router can match shared cache",
+        "It does not compose, since LMCache and disaggregated serving are mutually exclusive in vLLM",
+        "Because LMCache replaces NIXL as the transport that moves KV between prefill and decode pools",
+        "Because LMCache runs on the same GPU as the engine and shares its HBM allocation directly"
+      ],
+      "correct": 0,
       "explanation": ""
     }
   ]

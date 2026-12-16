@@ -1,0 +1,11 @@
+title: the forced exit, the variable name trap and the grace period rule
+source: manuals/sglang-101/sections/7-1-operating-sglang.md
+lines: 165-169
+lang: text
+note: Read which variable name the watchdog reads at 0.5.22, then the rule for the grace period.
+---
+The code has two exits that skip the drain. If the server is already `UnHealthy`, the watchdog exits at once. It also exits at once if the environment variable `SGLANG_FORCE_SHUTDOWN` is true {{code}}. If you need a forced stop, set `SGLANG_FORCE_SHUTDOWN=1`.
+
+Do not set `SGL_FORCE_SHUTDOWN`. At 1.0.0 any `SGL_` variable that has an `SGLANG_` twin stops the server at startup, and the error names the new spelling {{code}}. On our L4 with 1.0.0, `SGL_FORCE_SHUTDOWN=1` stopped the start with `Environment variable SGL_FORCE_SHUTDOWN was removed in SGLang 1.0; use SGLANG_FORCE_SHUTDOWN.`, and `SGLANG_FORCE_SHUTDOWN=1` started normally. Version 0.5.22 was the other way round: its watchdog read only `SGL_FORCE_SHUTDOWN` {{code}}.
+
+**Our position:** set the termination grace period longer than your longest request at your output cap. A 32K-token answer at 30 tokens per second needs more than 18 minutes. Cap `max_tokens` before you set the grace period, or a drain can never finish in time.

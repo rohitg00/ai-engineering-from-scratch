@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "Why does speculative decoding exploit a gap that exists in plain decode?",
       "options": [
-        "Decode is compute-bound, so adding more compute is free",
-        "Decode does not benefit from batching",
-        "Decode requires more network bandwidth than prefill",
-        "Decode is memory-bound, so the GPU is mostly idle waiting on HBM reads of weights"
+        "Decode does not benefit from batching, so each step handles one sequence",
+        "Decode is memory-bound, so compute sits idle while weights stream from HBM",
+        "Decode is compute-bound, so extra verification work costs nothing extra",
+        "Decode requires more network bandwidth than prefill, leaving NICs saturated"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "What does the acceptance rate alpha measure?",
       "options": [
-        "Fraction of GPU memory used during decode",
+        "Latency overhead added by the draft model per verification step",
         "Fraction of draft-proposed tokens accepted by the target model",
-        "Latency overhead of the draft model",
-        "Cache hit rate of the KV cache"
+        "Cache hit rate of the KV cache across repeated prompt prefixes",
+        "Fraction of GPU memory used by the draft model during decode"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,48 +30,48 @@
       "stage": "check",
       "question": "What changes in EAGLE-3 compared to EAGLE-2 that pushes alpha to roughly 0.6-0.8 on general chat?",
       "options": [
-        "It uses a full-sized draft model of the same family",
-        "It runs on CPU instead of GPU",
-        "It removes the verify step entirely",
-        "The draft head is trained on multiple target layers rather than just the last layer"
+        "The draft head is trained on several target layers, not just the last",
+        "It uses a full-sized draft model from the same model family as the target",
+        "It runs the draft head on CPU while the target model stays on the GPU",
+        "It removes the verify step so drafted tokens are accepted without checks"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Below roughly what alpha does the lesson say speculative decoding becomes net negative at high concurrency on most 2026 hardware?",
       "options": [
+        "0.85",
         "0.95",
         "0.05",
-        "0.55",
-        "0.85"
+        "0.55"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Which metric should you watch most closely after flipping EAGLE-3 on, even if mean ITL drops?",
       "options": [
-        "Cold-start time",
-        "GPU memory utilization",
-        "P99 ITL, because rejected-draft two-passes can serialize under full batch",
-        "Mean E2E latency"
+        "GPU memory utilization, because the draft head adds a large weight footprint",
+        "Cold-start time, because the draft head must load before the first request",
+        "Mean E2E latency",
+        "P99 ITL, because rejected-draft two-passes can serialize under full batch"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "Why is speculative decoding opt-in (not default) in vLLM 2026 per the lesson?",
       "options": [
-        "Acceptance rate depends on workload, and turning it on without measuring alpha is a production anti-pattern",
-        "It only works on Blackwell GPUs",
-        "It is incompatible with PagedAttention",
-        "It requires a separate license"
+        "It is incompatible with PagedAttention because draft tokens need contiguous KV memory",
+        "It requires a separate commercial license from the vLLM maintainers per deployment",
+        "It works on Blackwell GPUs and fails on Hopper because the FP4 kernels are missing",
+        "Acceptance rate varies by workload, so enabling it without measuring alpha is risky"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     }
   ]

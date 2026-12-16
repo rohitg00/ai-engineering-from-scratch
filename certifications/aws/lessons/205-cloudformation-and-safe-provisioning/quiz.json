@@ -1,0 +1,78 @@
+{
+  "lesson": "205-cloudformation-and-safe-provisioning",
+  "title": "CloudFormation and safe provisioning",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What previews supported stack changes before deploying a model-serving update?",
+      "options": [
+        "A CloudFormation change set",
+        "A CloudTrail configuration event",
+        "A Systems Manager patch group",
+        "An EC2 launch template version"
+      ],
+      "correct": 0,
+      "explanation": "The change set previews resource actions and can expose replacement before approval."
+    },
+    {
+      "stage": "check",
+      "question": "What does drift detection compare?",
+      "options": [
+        "Objects and buckets with identical names",
+        "Supported actual and expected properties",
+        "Target and healthy load balancer counts",
+        "Present and previous CloudTrail charges"
+      ],
+      "correct": 1,
+      "explanation": "Explicitly declared supported properties can be compared with the deployed resource."
+    },
+    {
+      "stage": "check",
+      "question": "Which policy governs the old physical resource on replacement?",
+      "options": [
+        "DeletionPolicy",
+        "Stack notification ARN",
+        "UpdateReplacePolicy",
+        "Stack execution role"
+      ],
+      "correct": 2,
+      "explanation": "UpdateReplacePolicy applies when an update replaces the resource, not ordinary stack deletion."
+    },
+    {
+      "stage": "check",
+      "question": "What does a clean change-set preview not prove?",
+      "options": [
+        "The proposed template was accepted",
+        "The planned actions are reviewable",
+        "A change set exists for the target",
+        "The update will execute successfully"
+      ],
+      "correct": 3,
+      "explanation": "Quotas, service validation and authorization can still make execution fail."
+    },
+    {
+      "stage": "post",
+      "question": "A stateful replacement lacks a proven recovery path. What now?",
+      "options": [
+        "Pause and rehearse recovery",
+        "Rename the stack to hide impact",
+        "Execute and delete the old copy",
+        "Mark all drift as acceptable"
+      ],
+      "correct": 0,
+      "explanation": "Recoverability must be demonstrated before exposing state to a replacement."
+    },
+    {
+      "stage": "post",
+      "question": "How should an approved console hotfix survive the next deployment?",
+      "options": [
+        "Suppress all drift checks permanently",
+        "Reconcile the intended state in code",
+        "Move its incident record to cold storage",
+        "Create a new billing alarm"
+      ],
+      "correct": 1,
+      "explanation": "Updating managed intent prevents a future stack deployment from treating the fix as an unexplained difference."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "lesson": "89-ai-strategy-capstone",
+  "title": "Capstone: Defend an AI Strategy",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which recommendation fits the proposed automatic refunds?",
+      "options": [
+        "Let the tool infer approval privileges from text",
+        "Separate drafting from payment approval",
+        "Replace policy review with model self-ratings",
+        "Permit low confidence refunds during the pilot"
+      ],
+      "correct": 1,
+      "explanation": "Refunds change financial state. Drafting can be tested without authorizing autonomous execution."
+    },
+    {
+      "stage": "check",
+      "question": "What is the capacity value of saving 50 hours at USD 40 per hour?",
+      "options": [
+        "USD 2,400",
+        "USD 1,200",
+        "USD 2,000",
+        "USD 2,800"
+      ],
+      "correct": 2,
+      "explanation": "Multiply 50 hours by the hourly value. Apply a realizability discount separately when turning it into the business case."
+    },
+    {
+      "stage": "check",
+      "question": "Which assumption should be tested before citing the three-minute result?",
+      "options": [
+        "The pilot's cases represent the eligible workload",
+        "The interface uses the final production colors",
+        "The provider can supply a newer model later",
+        "All reimbursement rules share the same label"
+      ],
+      "correct": 0,
+      "explanation": "An unrepresentative sample cannot support a broadly applicable estimated time saving."
+    },
+    {
+      "stage": "check",
+      "question": "Policy is missing in the second region. What should the committee do?",
+      "options": [
+        "Remove reviewers so cases are handled equally",
+        "Exclude that region pending evidence and approval",
+        "Apply first-region terms as an interim default",
+        "Count second-region savings in the proven value"
+      ],
+      "correct": 1,
+      "explanation": "A new region brings different terms and constraints; the first region's clearance does not transfer."
+    },
+    {
+      "stage": "post",
+      "question": "Which condition can stop an otherwise profitable rollout?",
+      "options": [
+        "A breached reviewer capacity or safety gate",
+        "An extra optional, approved training session",
+        "A shorter draft for straightforward claims",
+        "A revised logo for the steering committee"
+      ],
+      "correct": 0,
+      "explanation": "Profitability does not override safety or the capacity needed for oversight."
+    },
+    {
+      "stage": "post",
+      "question": "What belongs in an actionable decision memo?",
+      "options": [
+        "A model response accepted as the sole data source",
+        "An unlabeled slide of average usage counts",
+        "A purchase request and an unmeasured time goal",
+        "An owner, evidence, review date, and stop trigger"
+      ],
+      "correct": 3,
+      "explanation": "The memo must make assumptions testable and direct a concrete decision when evidence changes."
+    }
+  ]
+}

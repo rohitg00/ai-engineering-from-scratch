@@ -6,72 +6,72 @@
       "stage": "pre",
       "question": "Why does the evaluator use a paired t test instead of comparing two single numbers?",
       "options": [
-        "Because numpy requires paired arrays",
-        "Because pairing the same seed across candidate and baseline isolates the configuration change from random initialisation noise",
-        "Because the runner cannot emit a single number",
-        "Because t tests are always required by IRB"
+        "Because numpy requires paired arrays of equal length before it will compute a mean difference",
+        "Because the runner cannot emit a single number, so every metric arrives as a pair of arrays",
+        "Because pairing the same seed across candidate and baseline isolates the config change from init noise",
+        "Because t tests are always required by an IRB for any comparison involving random seeds"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Pairing by seed cancels out random initialisation effects. The remaining difference is attributable to the configuration change, which is what the test measures."
     },
     {
       "stage": "pre",
       "question": "Why does the evaluator carry a direction field on every metric?",
       "options": [
-        "Because accuracy and loss point in opposite ways; the sign of the improvement depends on which direction is better for the metric being compared",
-        "Because the runner requires it",
-        "Because numpy needs the direction for variance",
-        "Because the parser expects it"
+        "Because numpy needs the direction flag to compute the variance with the correct sign convention",
+        "Because accuracy and loss point in opposite ways, so the sign of improvement depends on the direction",
+        "Because the runner requires it to order the experiments in the queue by their best metric",
+        "Because the parser expects it in the JSON line, otherwise the metric blob is not accepted"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Higher is better metrics improve when they go up; lower is better metrics improve when they go down. The direction field tells the improvement function which sign convention to apply."
     },
     {
       "stage": "check",
       "question": "What does the verdict path return when |improvement| is below the threshold even if the p value is significant?",
       "options": [
-        "improved",
-        "regressed",
         "noise",
-        "failed"
+        "regressed",
+        "failed",
+        "improved"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "A statistically significant change that is too small to act on is still noise from the loop's point of view. The threshold gate runs before the significance gate."
     },
     {
       "stage": "check",
       "question": "Why does the evaluator transform log scaled metrics before computing improvement?",
       "options": [
-        "Because numpy logs are faster",
-        "Because perplexity and similar metrics grow exponentially with loss; transforming to log space makes a threshold like two percent meaningful across linear and log metrics",
-        "Because the p value depends on it",
-        "Because the runner only emits log scaled metrics"
+        "Because the p value is defined for log scaled samples, so every linear metric must be converted",
+        "Because numpy logs are faster than the subtraction used for linear improvement on large arrays",
+        "Because the runner only emits log scaled metrics, so they must be converted back to linear first",
+        "Because perplexity grows exponentially with loss, so log space makes a two percent threshold comparable"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Perplexity is exp(loss). A small loss change is a large perplexity change. Taking the log keeps relative improvements comparable to linear metrics under one threshold."
     },
     {
       "stage": "check",
       "question": "When does the paired t test helper return p_value = None?",
       "options": [
-        "When the means are equal",
-        "When fewer than two paired samples are available",
-        "When the variance is zero",
-        "When the metric scale is log"
+        "When the variance of the paired differences is zero",
+        "When the means of the two arms are equal to each other",
+        "When the metric scale is log rather than linear in the config",
+        "When fewer than two paired samples are available"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "The t distribution needs at least one degree of freedom. With n less than two there is no variance estimate and the helper returns None so the verdict path can mark the run as noise."
     },
     {
       "stage": "check",
       "question": "What happens if even one candidate result has a terminal label other than ok?",
       "options": [
-        "The evaluator drops that seed and proceeds",
         "The evaluator returns a failed verdict and records the bad terminals in the rationale",
-        "The evaluator retries the run",
-        "The evaluator falls back to a one sided test"
+        "The evaluator drops that seed, pairs the rest, and proceeds with a note in the rationale",
+        "The evaluator retries the run once with a fresh seed and swaps in the new result",
+        "The evaluator falls back to a one sided test on whichever paired seeds still completed"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "A failed run invalidates the candidate set. The evaluator short circuits the verdict path and returns failed with the offending terminals listed, so the orchestrator does not draw a conclusion from a crashed run."
     }
   ]

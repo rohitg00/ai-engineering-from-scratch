@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "What is the durability test that decides whether a piece of information belongs in repo memory?",
       "options": [
-        "Whether it is JSON",
-        "Whether it would be useful three months from now in a CI rerun; if yes, repo; if no, telemetry",
-        "Whether the user marked it as important",
+        "Whether the user marked it as important in the chat before the session ended",
+        "Whether it is valid JSON that parses without errors on the next load",
+        "Whether it helps a CI rerun three months from now; if yes, repo; if no, telemetry",
         "Whether it fits in 4 kB"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Repo memory is for durable, three-months-from-now-useful state; transient data is telemetry."
     },
     {
@@ -19,9 +19,9 @@
       "question": "What schema field carries the agent's contract version?",
       "options": [
         "schema_version",
-        "build_hash",
         "model_id",
-        "session_uuid"
+        "session_uuid",
+        "build_hash"
       ],
       "correct": 0,
       "explanation": "schema_version is the integer contract; the manager refuses to load from an unknown version."
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "How does atomic write work?",
       "options": [
-        "tempfile.mkstemp in the same directory, write, fsync, os.replace (atomic rename) over the target",
-        "Truncate-then-write to the target",
-        "Append-only with a CRC",
-        "Encrypt and overwrite"
+        "tempfile.mkstemp in the same directory, write, fsync, os.replace over the target",
+        "Append-only writes with a CRC check on every record when the file is loaded",
+        "Encrypt the new state and overwrite the target file in a single write call",
+        "Truncate the target file, then write the new state directly into it and close"
       ],
       "correct": 0,
       "explanation": "Atomic rename on POSIX and Windows is what prevents partial-write corruption."
@@ -42,48 +42,48 @@
       "stage": "check",
       "question": "Why are idempotency keys required for non-idempotent tool calls?",
       "options": [
-        "For billing",
-        "If the agent crashes after a tool call but before checkpointing the result, retry safely; log call ID before execution and skip the call on retry",
-        "To deduplicate logs",
-        "To shorten output"
+        "For billing, since providers meter each tool call by its idempotency key and charge per key",
+        "To shorten output by letting the model skip repeating the arguments of earlier calls in the run",
+        "A crash after a call but before the checkpoint must retry safely; log the call ID first and skip on retry",
+        "To deduplicate logs, so the same tool call is not written twice into the audit trail of a long agent run"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "pending_calls.jsonl carries the call IDs; recovery checks and skips already-executed work."
     },
     {
       "stage": "check",
       "question": "Where should large artifacts (CSVs, long transcripts, generated files) live relative to state?",
       "options": [
+        "Concatenated into one giant log file that every checkpoint appends to and then rewrites",
+        "In environment variables set at the start of each session so every tool can read them",
         "Inline in agent_state.json",
-        "As separate files (or object storage) with only the path kept in state, so checkpoints stay small and fast",
-        "In environment variables",
-        "Concatenated into one giant log"
+        "As separate files (or object storage) with the path kept in state, so checkpoints stay small"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Separate artifacts grow independently of state; checkpoints stay cheap to read and write."
     },
     {
       "stage": "post",
       "question": "What does event sourcing for audit + snapshots for resume buy you?",
       "options": [
-        "Lower disk usage",
-        "Replay agent decisions verbatim by reading the snapshot then replaying events after it; same shape as Postgres WAL",
-        "Faster inference",
-        "Native voice support"
+        "Replaying decisions verbatim: read the snapshot, then replay later events (like a Postgres WAL)",
+        "Faster inference, as the model reads a compact event log",
+        "Lower disk usage: snapshots replace the event log, which is then deleted",
+        "Native voice support, since each event stores the raw audio of a single conversation turn"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Append to state.events.jsonl on every mutation; periodically snapshot to state.json; replay events after the snapshot timestamp."
     },
     {
       "stage": "post",
       "question": "What does the lesson say happens when schema_version mismatches?",
       "options": [
-        "The manager silently upgrades",
-        "The manager refuses to load until a migration script in tools/migrate_state.py runs",
-        "The state is deleted",
-        "The agent retries"
+        "The manager silently upgrades the file and keeps loading the old fields",
+        "The state is deleted and the agent starts again from an empty file",
+        "The agent retries the load three times, then starts from default values",
+        "The manager refuses to load until tools/migrate_state.py migrates the file"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Schema migrations or refuse-to-load; never silent upgrade."
     }
   ]

@@ -1,0 +1,48 @@
+{
+  "lesson": "45-delegate-with-isolation",
+  "title": "Delegate with Isolation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When is parallel delegation justified?",
+      "options": ["When work has real independence in decisions, paths, or waiting time", "For every task that runs over ten minutes of wall-clock time per agent", "Whenever more agents are available in the team's shared agent pool", "Only for documentation tasks, since those cannot conflict with code"],
+      "correct": 0,
+      "explanation": "Parallelism helps only when units can progress without shared mutable decisions or ownership."
+    },
+    {
+      "stage": "check",
+      "question": "Which guarantee does filesystem isolation not provide?",
+      "options": ["Exclusive design and path ownership", "Independent command execution", "Recoverable branches", "Separate directories"],
+      "correct": 0,
+      "explanation": "Two isolated worktrees can still implement conflicting designs."
+    },
+    {
+      "stage": "check",
+      "question": "Why must each work unit name proof?",
+      "options": ["To avoid a handoff between worker and integrator", "To increase concurrency across the agent pool", "So the integrator receives reproducible evidence", "So the worker can claim success without review"],
+      "correct": 2,
+      "explanation": "The integrator must verify results, not trust summaries."
+    },
+    {
+      "stage": "check",
+      "question": "What should happen when two units own overlapping paths?",
+      "options": ["Let the last worker win", "Merge without review", "Run them faster", "Block and redesign the split"],
+      "correct": 3,
+      "explanation": "Overlapping write ownership creates avoidable conflict and ambiguity."
+    },
+    {
+      "stage": "post",
+      "question": "What is calibrated autonomy?",
+      "options": ["Manual work only, with a human approving every single edit the agent proposes", "Freedom where evidence and rollback are strong; checkpoints where stakes are high", "Full automation, with no human checkpoints before any irreversible action", "Random approvals, where a die decides which actions a human must review"],
+      "correct": 1,
+      "explanation": "Authority should follow consequence and reversibility."
+    },
+    {
+      "stage": "post",
+      "question": "What is the integrator's final responsibility?",
+      "options": ["Delete handoffs once each worker's unit has been merged", "Choose a larger model for any unit that failed its proof", "Rewrite every unit so the style matches the integrator's own", "Run the full cross-unit verification gate and enforce scope"],
+      "correct": 3,
+      "explanation": "Unit proof does not replace end-to-end integration evidence."
+    }
+  ]
+}

@@ -3,64 +3,76 @@
   "title": "Model Context Protocol",
   "questions": [
     {
-      "stage": "post",
-      "question": "What three primitives does an MCP server expose?",
+      "stage": "pre",
+      "question": "In MCP 2026-07-28, where does a client send its protocol version and capabilities?",
       "options": [
-        "Functions, types, classes",
-        "Tools, resources, prompts",
-        "Endpoints, webhooks, queues",
-        "Agents, skills, workflows"
-      ],
-      "correct": 1,
-      "explanation": ""
-    },
-    {
-      "stage": "post",
-      "question": "What wire format does MCP use?",
-      "options": [
-        "GraphQL over HTTP",
-        "gRPC with protobuf",
-        "JSON-RPC 2.0",
-        "REST with OpenAPI"
+        "Only in an initialize request",
+        "In the HTTP cookie",
+        "In params._meta on every request",
+        "In a server-side session record"
       ],
       "correct": 2,
-      "explanation": ""
+      "explanation": "Modern MCP is stateless. Each request carries the protocol version and client capabilities in params._meta."
     },
     {
-      "stage": "post",
-      "question": "Which metadata field signals a tool mutates state and should require human approval?",
+      "stage": "check",
+      "question": "What must every modern MCP server implement for up-front version and capability discovery?",
       "options": [
-        "readonly: false",
-        "mutating: true",
-        "destructiveHint: true",
-        "requiresAuth: true"
+        "server/discover",
+        "sessions/create",
+        "logging/setLevel",
+        "initialize"
+      ],
+      "correct": 0,
+      "explanation": "server/discover advertises supported versions, server capabilities, and server identity."
+    },
+    {
+      "stage": "check",
+      "question": "Which Streamable HTTP shape is current in MCP 2026-07-28?",
+      "options": [
+        "A DELETE request after every tool call to release the server's resources",
+        "A long-lived GET stream plus a separate POST endpoint that accepts client messages",
+        "One POST per JSON-RPC message; request POSTs receive JSON or request-scoped SSE",
+        "A WebSocket session identified by Mcp-Session-Id held open for each client"
       ],
       "correct": 2,
-      "explanation": ""
+      "explanation": "The current transport has one POST endpoint. Request POSTs receive JSON or request-scoped SSE; an accepted notification POST receives HTTP 202 with no body."
+    },
+    {
+      "stage": "check",
+      "question": "How should a server distinguish missing protocol-version metadata from a well-formed but unsupported version?",
+      "options": [
+        "Accept a missing version as the default, and return -32601 for an unsupported version",
+        "Return HTTP 301 for a missing version and mint Mcp-Session-Id for an unsupported version",
+        "Return -32022 for both cases and include the list of supported versions in the error data",
+        "-32602 for missing or non-string metadata; -32022 with supported/requested for an unsupported string"
+      ],
+      "correct": 3,
+      "explanation": "A missing or ill-typed required field is malformed JSON-RPC params. UnsupportedProtocolVersionError applies only when a supplied version string is not implemented."
     },
     {
       "stage": "post",
-      "question": "What is the 2025-06-18 transport that replaced the earlier SSE-only remote transport?",
+      "question": "A multi-step tool needs continuity across calls. What is the modern MCP design?",
       "options": [
-        "WebTransport",
-        "Streamable HTTP",
-        "WebSocket-only",
-        "gRPC bidi"
+        "Put mutable state in clientInfo for the server to read later",
+        "Restore Mcp-Session-Id for this one tool and key its state on it",
+        "Mint an opaque handle and require it as a later tool argument",
+        "Store the state behind the TCP connection that the client opened"
       ],
-      "correct": 1,
-      "explanation": ""
+      "correct": 2,
+      "explanation": "Cross-call state is explicit application state. A server-minted handle travels as an ordinary, authorized argument."
     },
     {
       "stage": "post",
-      "question": "When should a tool be split into its own MCP server instead of staying inline?",
+      "question": "How does a modern server ask for user, model, or root input during a tool operation?",
       "options": [
-        "When it is called fewer than 10 times per day",
-        "When it is called from two or more hosts and is read-only/cacheable",
-        "When it returns more than 1KB of data",
-        "Never; MCP is only for local dev"
+        "It writes the question to stderr",
+        "It opens a second SSE connection",
+        "It returns input_required and the client retries with inputResponses",
+        "It sends an independent server-to-client JSON-RPC request"
       ],
-      "correct": 1,
-      "explanation": ""
+      "correct": 2,
+      "explanation": "The Multi Round-Trip Requests pattern embeds inputRequests in an input_required result and retries the original operation."
     }
   ]
 }

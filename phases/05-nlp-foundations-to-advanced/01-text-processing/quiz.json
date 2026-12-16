@@ -6,46 +6,46 @@
       "stage": "pre",
       "question": "Why does a language model need preprocessing before training?",
       "options": [
+        "Models read strings directly",
         "Preprocessing improves GPU utilization",
         "Models consume discrete integer tokens, not raw text",
-        "Models read strings directly",
         "Preprocessing is required only for languages without whitespace"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Models operate on integer token IDs; preprocessing bridges continuous language to discrete inputs."
     },
     {
       "stage": "pre",
       "question": "Which preprocessing operation is rule-based suffix stripping?",
       "options": [
-        "Stemming",
         "POS tagging",
+        "Stemming",
         "Lemmatization",
         "Tokenization"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Stemming chops suffixes with rules; it is fast but can be wrong."
     },
     {
       "stage": "check",
       "question": "What does the Porter stemmer step 1a return for the word 'ponies'?",
       "options": [
+        "poni",
         "ponies",
-        "ponie",
         "pony",
-        "poni"
+        "ponie"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "The 'ies' rule replaces the suffix with 'i', producing 'poni'; step 1b in real Porter cleans it up."
     },
     {
       "stage": "check",
       "question": "Why does lemmatization usually need a POS tag?",
       "options": [
-        "Unicode handling",
-        "Speed",
-        "Grammatical context disambiguates forms like 'better' (ADJ) versus 'better' (VERB)",
-        "To reduce memory usage"
+        "Unicode normalization differs between nouns and verbs",
+        "Speed, since tagged words skip the dictionary lookup",
+        "The tag disambiguates 'better' as an adjective or a verb",
+        "Tags let the lemmatizer cache results and run faster"
       ],
       "correct": 2,
       "explanation": "Lemmas depend on grammatical role; without the tag the lookup is ambiguous."
@@ -54,24 +54,24 @@
       "stage": "check",
       "question": "When translating NLTK Penn Treebank POS tags to WordNet tags, what does a tag starting with 'V' map to?",
       "options": [
-        "'n' (noun)",
-        "'v' (verb)",
         "'r' (adverb)",
-        "'a' (adjective)"
+        "'a' (adjective)",
+        "'v' (verb)",
+        "'n' (noun)"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Verb-prefixed Penn Treebank tags map to WordNet 'v'."
     },
     {
       "stage": "post",
       "question": "What is 'training/inference mismatch' in NLP preprocessing?",
       "options": [
-        "Different batch sizes between train and test",
-        "Training and serving apply different preprocessing, so the model sees an unfamiliar distribution at inference",
-        "A GPU memory issue",
-        "Mixing tokenizer libraries within a notebook"
+        "Mixing tokenizer libraries inside one notebook corrupts the saved checkpoint",
+        "Using different batch sizes in training and test shifts the learned weights",
+        "Training and serving preprocess text differently, so inputs shift at inference",
+        "The GPU runs out of memory when training sequences are longer than serving ones"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Different preprocessing at training vs inference is the most common production NLP failure."
     },
     {
@@ -79,9 +79,9 @@
       "question": "Which tool would you reach for in a transformer pipeline instead of classical preprocessing?",
       "options": [
         "NLTK word_tokenize",
-        "The model's own tokenizer (e.g. via tokenizers / transformers)",
-        "A regex tokenizer",
-        "spaCy en_core_web_sm"
+        "The model's own tokenizer",
+        "spaCy en_core_web_sm",
+        "A hand-written regex tokenizer"
       ],
       "correct": 1,
       "explanation": "Transformer models ship a paired tokenizer; classical preprocessing is bypassed."
@@ -90,12 +90,12 @@
       "stage": "post",
       "question": "Why pin NLTK and spaCy versions in requirements?",
       "options": [
-        "License compatibility",
-        "Tokenizer and lemmatizer behavior shifts between minor releases, silently changing training distribution",
-        "Older versions support more languages",
-        "Newer versions are slower"
+        "Newer releases switch to a license that blocks commercial redistribution",
+        "Older versions ship language models that newer releases have dropped entirely",
+        "Tokenizer output changes between minor releases, silently altering features",
+        "Newer releases add extra pipeline stages that slow inference noticeably"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Library upgrades can change tokenization output, drifting from the training distribution."
     }
   ]

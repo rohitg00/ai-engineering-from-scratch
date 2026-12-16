@@ -1,26 +1,86 @@
 (function () {
   var root = document.documentElement;
-  var stored = localStorage.getItem('theme');
-  if (stored) {
-    root.setAttribute('data-theme', stored);
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    root.setAttribute('data-theme', 'dark');
-  } else {
-    root.setAttribute('data-theme', 'light');
-  }
-  updateThemeIcon();
-
+  initCopyButton();
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
-    populateStats();
-    renderPhases();
-    initStaggerIndex();
+    initStartLink();
+    populateCurriculumSummary();
+    initCurriculum();
     initModal();
-    initCopyButton();
-    initSmoothScroll();
-    initFadeObserver();
-    initScrollExplode();
   });
+
+  function initStartLink() {
+    var link = document.getElementById('mastheadStart');
+    var label = document.getElementById('mastheadStartLabel');
+    if (!link || !label) return;
+    var startHref = link.getAttribute('href');
+    var startLabel = label.textContent;
+
+    var published = publishedLessons();
+
+    function publishedLessons() {
+      if (typeof PHASES === 'undefined' || !Array.isArray(PHASES) || !window.AIFSProgress) return null;
+      var paths = new Set();
+      for (var i = 0; i < PHASES.length; i++) {
+        var lessons = PHASES[i].lessons || [];
+        for (var j = 0; j < lessons.length; j++) {
+          var path = lessons[j].url ? window.AIFSProgress.extractPath(lessons[j].url) : '';
+          if (path) paths.add(path);
+        }
+      }
+      return paths;
+    }
+
+    function isPublished(path) {
+      return /^phases\/[a-z0-9-]+\/[a-z0-9-]+$/.test(path) && (!published || published.has(path));
+    }
+
+    function syncStartLink() {
+      var step = window.AIFSNextStep && window.AIFSNextStep.step();
+      if (step && step.path) {
+        link.setAttribute('href', step.href);
+        label.textContent = 'Next lesson';
+        return;
+      }
+      var last = window.AIFSProgress && window.AIFSProgress.lastVisited('phases/', isPublished);
+      var href = startHref;
+      if (last) href = window.AIFSLessonUrl ? window.AIFSLessonUrl(last) : 'lesson?path=' + encodeURIComponent(last);
+      link.setAttribute('href', href);
+      label.textContent = last ? 'Resume lesson' : startLabel;
+    }
+
+    function refreshStart() {
+      syncStartLink();
+      if (window.AIFSNextStep) {
+        window.AIFSNextStep.render(document.getElementById('homeNextStep'), { onRender: syncStartLink });
+      }
+    }
+    refreshStart();
+    if (!window.AIFSNextStep && window.AIFSProgress) window.AIFSProgress.onChange(syncStartLink);
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) refreshStart();
+    });
+  }
+
+  function populateCurriculumSummary() {
+    if (typeof PHASES === 'undefined' || !Array.isArray(PHASES)) return;
+    var lessonTotal = PHASES.reduce(function (total, phase) {
+      return total + (Array.isArray(phase.lessons) ? phase.lessons.length : 0);
+    }, 0);
+    var lessonLabel = countLabel(lessonTotal, 'lesson', 'lessons');
+    var phaseLabel = countLabel(PHASES.length, 'phase', 'phases');
+    var values = {
+      mastheadLessonCount: lessonLabel,
+      mastheadPhaseCount: phaseLabel,
+      prefacePhaseCount: phaseLabel,
+      tocLessonCount: lessonLabel,
+      tocPhaseCount: phaseLabel
+    };
+    Object.keys(values).forEach(function (id) {
+      var target = document.getElementById(id);
+      if (target) target.textContent = values[id];
+    });
+  }
 
   function updateThemeIcon() {
     var icon = document.getElementById('themeIcon');
@@ -36,159 +96,128 @@
       var current = root.getAttribute('data-theme');
       var next = current === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch (_) {}
       updateThemeIcon();
     });
     updateThemeIcon();
   }
 
-  function computeStats() {
-    var totalLessons = 0;
-    var completeLessons = 0;
-    var hasProgress = !!window.AIFSProgress;
-    for (var i = 0; i < PHASES.length; i++) {
-      var lessons = PHASES[i].lessons;
-      totalLessons += lessons.length;
-      for (var j = 0; j < lessons.length; j++) {
-        var staticDone = lessons[j].status === 'complete';
-        var userDone = false;
-        if (hasProgress && lessons[j].url) {
-          var lp = window.AIFSProgress.extractPath(lessons[j].url);
-          if (lp) userDone = window.AIFSProgress.isLessonComplete(lp);
-        }
-        if (staticDone || userDone) completeLessons++;
-      }
-    }
-    var completePhases = 0;
-    for (var p = 0; p < PHASES.length; p++) {
-      if (PHASES[p].status === 'complete') completePhases++;
-    }
-    return {
-      lessons: totalLessons,
-      phases: PHASES.length,
-      complete: completeLessons,
-      completePhases: completePhases
-    };
-  }
+  var completed = new Set(window.AIFSProgress ? window.AIFSProgress.completedLessonPaths() : []);
 
-  function setBar(selector, pct) {
-    var el = document.querySelector(selector);
-    if (!el) return;
-    var clamped = Math.max(0, Math.min(100, pct));
-    el.setAttribute('data-target-pct', clamped.toFixed(1));
-    if (el.classList.contains('in-view') || !window.IntersectionObserver) {
-      el.style.setProperty('--bar-pct', clamped.toFixed(1) + '%');
-    } else {
-      el.style.setProperty('--bar-pct', '0%');
-    }
-  }
-
-  function populateStats() {
-    var stats = computeStats();
-    var pct = stats.lessons > 0 ? (stats.complete / stats.lessons) * 100 : 0;
-    var phasePct = stats.phases > 0 ? (stats.completePhases / stats.phases) * 100 : 0;
-    var glossaryCount = (typeof GLOSSARY !== 'undefined') ? GLOSSARY.length : 0;
-
-    setText('[data-stat="complete-frac"]', stats.complete + ' / ' + stats.lessons);
-    setText('[data-stat="phases-frac"]', stats.completePhases + ' / ' + stats.phases);
-    setText('[data-stat="glossary-count"]', String(glossaryCount));
-    setBar('[data-bar="complete"]', pct);
-    setBar('[data-bar="phases"]', phasePct);
-    setBar('[data-bar="languages"]', 100);
-    setBar('[data-bar="glossary"]', glossaryCount > 0 ? 100 : 0);
-  }
-
-  function setText(selector, value) {
-    var el = document.querySelector(selector);
-    if (el) el.textContent = value;
-  }
-
-  function renderPhases() {
+  function initCurriculum() {
     var grid = document.getElementById('phasesGrid');
     if (!grid) return;
-    var hasProgress = !!window.AIFSProgress;
-    var html = '';
-    for (var i = 0; i < PHASES.length; i++) {
-      var p = PHASES[i];
-      var total = p.lessons.length;
-      var done = 0;
-      for (var j = 0; j < p.lessons.length; j++) {
-        var staticDone = p.lessons[j].status === 'complete';
-        var userDone = false;
-        if (hasProgress && p.lessons[j].url) {
-          var lp = window.AIFSProgress.extractPath(p.lessons[j].url);
-          if (lp) userDone = window.AIFSProgress.isLessonComplete(lp);
-        }
-        if (staticDone || userDone) done++;
-      }
-      var statusClass = p.status.replace(/ /g, '-');
-      var roman = toRoman(p.id);
-      var num = String(p.id).padStart(2, '0');
-      html += '<div class="toc-row" data-phase="' + i + '">';
-      html += '<span class="toc-num">' + roman + '.</span>';
-      html += '<div><span class="toc-status ' + statusClass + '"></span><span class="toc-name">' + escapeHtml(p.name) + '</span></div>';
-      html += '<span class="toc-meta">' + done + ' / ' + total + '</span>';
-      html += '<span class="toc-meta">' + num + '</span>';
-      html += '</div>';
+    if (typeof PHASES === 'undefined' || !PHASES.length) {
+      grid.innerHTML = '<p>Unable to load the curriculum. <a href="catalog.html">Open the catalog</a></p>';
+      return;
     }
-    grid.innerHTML = html;
+    grid.innerHTML = PHASES.map(function (phase, index) {
+      return '<button type="button" class="phase-card" data-phase="' + index + '" aria-haspopup="dialog">' +
+        '<span class="phase-card-num" dir="ltr">Phase ' + String(phase.id).padStart(2, '0') + '</span>' +
+        '<span class="phase-card-name">' + escapeHtml(phase.name) + '</span>' +
+        '<span class="phase-card-desc">' + escapeHtml(phase.desc) + '</span>' +
+        '<span class="phase-card-foot"></span></button>';
+    }).join('');
+    updateProgress();
 
-    // Re-apply per-row stagger delays for the freshly created rows.
-    initStaggerIndex();
-
-    // If the reveal observer has already initialised (body.js-anim is set),
-    // the IntersectionObserver is only watching the *original* rows it was
-    // given at startup. Re-rendering via innerHTML replaces those nodes with
-    // brand-new elements that are NOT being observed, so they would otherwise
-    // stay hidden forever under `body.js-anim .toc-row { opacity: 0 }`.
-    //
-    // Since the user has already seen the initial reveal animation, just mark
-    // the rebuilt rows as visible immediately (no second fade-in).
-    if (document.body.classList.contains('js-anim')) {
-      var newRows = grid.querySelectorAll('.toc-row');
-      for (var r = 0; r < newRows.length; r++) {
-        newRows[r].classList.add('in-view', 'visible');
-      }
-    }
+    var filters = document.querySelector('.phase-filters');
+    filters.hidden = false;
+    filters.addEventListener('click', function (event) {
+      var active = event.target.closest('button');
+      if (!active) return;
+      filters.querySelectorAll('button').forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button === active));
+      });
+      var ids = active.dataset.phases.split(' ');
+      grid.querySelectorAll('.phase-card').forEach(function (card) {
+        var id = PHASES[card.dataset.phase].id;
+        card.hidden = ids[0] !== 'all' && !ids.includes(String(id));
+      });
+    });
   }
 
-  function toRoman(num) {
-    var lookup = [
-      ['M', 1000], ['CM', 900], ['D', 500], ['CD', 400],
-      ['C', 100], ['XC', 90], ['L', 50], ['XL', 40],
-      ['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]
-    ];
-    var n = parseInt(num, 10);
-    if (isNaN(n) || n <= 0) return String(num);
-    var out = '';
-    for (var k = 0; k < lookup.length; k++) {
-      while (n >= lookup[k][1]) {
-        out += lookup[k][0];
-        n -= lookup[k][1];
+  function updateProgress() {
+    var nextMarked = false;
+    document.querySelectorAll('#phasesGrid .phase-card').forEach(function (card) {
+      var lessons = PHASES[card.dataset.phase].lessons;
+      var total = lessons.length;
+      var done = 0;
+      if (completed.size) {
+        lessons.forEach(function (lesson) {
+          if (completed.has(window.AIFSProgress.extractPath(lesson.url))) done++;
+        });
       }
-    }
-    return out;
+      var count = done ? done + ' / ' + total : countLabel(total, 'lesson', 'lessons');
+      var action = '';
+      if (done && done === total) action = 'Done';
+      else if (done) action = 'Continue';
+      else if (!nextMarked && total) action = 'Start here';
+      if (done < total) nextMarked = true;
+      card.querySelector('.phase-card-foot').innerHTML =
+        '<span class="phase-card-count">' + count + '</span>' +
+        (action ? '<span class="phase-card-action">' + action + '</span>' : '') +
+        (done ? '<span class="phase-card-bar" aria-hidden="true"><span style="transform:scaleX(' + done / total + ')"></span></span>' : '');
+    });
   }
 
   function initModal() {
     var overlay = document.getElementById('modalOverlay');
+    var modal = document.getElementById('modal');
     var closeBtn = document.getElementById('modalClose');
-    if (!overlay || !closeBtn) return;
+    if (!overlay || !modal || !closeBtn) return;
 
-    document.addEventListener('click', function (e) {
-      var row = e.target.closest('.toc-row, .phase-card');
-      if (row) {
-        var idx = parseInt(row.getAttribute('data-phase'), 10);
-        if (!isNaN(idx)) openModal(idx);
-      }
+    overlay.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'modalTitle');
+    modal.setAttribute('aria-describedby', 'modalDesc');
+    closeBtn.setAttribute('aria-label', 'Close phase details');
+
+    document.getElementById('phasesGrid').addEventListener('click', function (e) {
+      var row = e.target.closest('.phase-card');
+      if (row) openModal(Number(row.dataset.phase), e.detail === 0);
+    });
+    document.getElementById('modalLessons').addEventListener('click', function (e) {
+      var button = e.target.closest('.modal-lesson-toggle');
+      if (!button || !window.AIFSProgress) return;
+      var path = button.dataset.path;
+      var saved = completed.has(path)
+        ? window.AIFSProgress.unmarkLessonComplete(path)
+        : window.AIFSProgress.markLessonComplete(path);
+      document.getElementById('modalSaveStatus').textContent = saved
+        ? 'Progress saved in browser only'
+        : 'Progress not saved. Check browser storage and try again.';
     });
 
-    closeBtn.addEventListener('click', closeModal);
+    closeBtn.addEventListener('click', function () { closeModal(false); });
     overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) closeModal();
+      if (e.target === overlay) closeModal(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        var activeSearch = document.getElementById('modalSearch');
+        if (activeSearch && document.activeElement === activeSearch && activeSearch.value) {
+          activeSearch.value = '';
+          if (currentPhaseIdx >= 0 && PHASES[currentPhaseIdx]) {
+            renderModalLessons(PHASES[currentPhaseIdx]);
+          }
+          return;
+        }
+        closeModal(true);
+        return;
+      }
+      if (e.key !== 'Tab' || !overlay.classList.contains('open')) return;
+      var focusable = modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
     var resetBtn = document.getElementById('modalReset');
@@ -200,81 +229,113 @@
         window.AIFSProgress.reset();
       });
     }
+
+    var searchInput = document.getElementById('modalSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        if (currentPhaseIdx >= 0 && PHASES[currentPhaseIdx]) {
+          renderModalLessons(PHASES[currentPhaseIdx]);
+        }
+      });
+    }
   }
 
   var currentPhaseIdx = -1;
+  var modalReturnFocus = null;
+  var modalReturnPhase = null;
 
-  function openModal(idx) {
+  function phaseRow(idx) {
+    return document.querySelector('.phase-card[data-phase="' + idx + '"]');
+  }
+
+  function openModal(idx, fromKeyboard) {
     var p = PHASES[idx];
     if (!p) return;
     currentPhaseIdx = idx;
+    modalReturnFocus = phaseRow(idx);
+    modalReturnPhase = idx;
 
     document.getElementById('modalPhaseNum').textContent = 'PHASE ' + String(p.id).padStart(2, '0');
     document.getElementById('modalTitle').textContent = p.name;
+    document.getElementById('modalSaveStatus').textContent = 'Progress saved in browser only';
     document.getElementById('modalDesc').textContent = p.desc;
+    var searchInput = document.getElementById('modalSearch');
+    if (searchInput) searchInput.value = '';
+    var hubLink = document.getElementById('modalPhaseLink');
+    if (hubLink) {
+      hubLink.hidden = !p.hub;
+      if (p.hub) {
+        hubLink.setAttribute('href', p.hub);
+        hubLink.textContent = 'Open the ' + p.name + ' overview';
+      }
+    }
 
     renderModalLessons(p);
 
-    document.getElementById('modalOverlay').classList.add('open');
+    var overlay = document.getElementById('modalOverlay');
+    overlay.classList.toggle('no-motion', !!fromKeyboard);
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () {
+      var close = document.getElementById('modalClose');
+      if (close) close.focus();
+      overlay.classList.remove('no-motion');
+    });
   }
 
   function renderModalLessons(p) {
     var container = document.getElementById('modalLessons');
     if (!container) return;
+    var searchWrap = document.getElementById('modalSearchWrap');
+    if (searchWrap) searchWrap.hidden = !p.lessons || p.lessons.length === 0;
 
     var hasProgress = !!window.AIFSProgress;
     var userDone = 0;
     var html = '';
+    var searchInput = document.getElementById('modalSearch');
+    var query = searchInput ? (searchInput.value || '').toLowerCase().trim() : '';
 
     for (var i = 0; i < p.lessons.length; i++) {
       var l = p.lessons[i];
       var pathMatch = l.url ? l.url.match(/(phases\/[^/]+\/[^/]+)\/?$/) : null;
       var lessonPath = pathMatch ? pathMatch[1] : '';
-      var userComplete = hasProgress && lessonPath && window.AIFSProgress.isLessonComplete(lessonPath);
+      var userComplete = hasProgress && lessonPath && completed.has(lessonPath);
       if (userComplete) userDone++;
+      if (query && (l.name || '').toLowerCase().indexOf(query) === -1) continue;
 
-      var statusClass = l.status.replace(/ /g, '-');
-      if (userComplete) statusClass = 'complete';
+      var canOpen = (l.status === 'complete' || userComplete) && lessonPath;
+      var lessonUrl = canOpen ? window.AIFSLessonUrl(lessonPath) : '';
+      var lessonLabel = escapeHtml(l.name);
+      var lessonMeta = '<span class="modal-lesson-meta"><span class="modal-lesson-type" data-type="' + escapeHtml(l.type) + '"' + (l.combines ? ' title="Combines: ' + escapeHtml(l.combines) + '"' : '') + '>' + escapeHtml(l.type) + '</span><span aria-hidden="true">·</span><span class="modal-lesson-lang">' + escapeHtml(l.lang) + '</span></span>';
+
+      var lessonCopy = '<span class="modal-lesson-copy"><span class="modal-lesson-name" dir="auto" title="' + lessonLabel + '">' + lessonLabel + '</span>' + lessonMeta + '</span>';
 
       html += '<div class="modal-lesson' + (userComplete ? ' user-done' : '') + '">';
-      html += '<span class="modal-lesson-status ' + statusClass + '"' + (userComplete ? ' title="You completed this lesson"' : '') + '></span>';
-      if (l.url) {
-        html += '<a href="' + l.url + '" target="_blank" rel="noopener">' + escapeHtml(l.name) + '</a>';
+      if (canOpen) {
+        html += '<a href="' + lessonUrl + '" class="modal-lesson-open" aria-label="Open lesson: ' + lessonLabel + '">';
+        html += lessonCopy;
+        html += '<span class="modal-lesson-cta">' + (userComplete ? 'Review' : 'Open lesson') + '<span aria-hidden="true">→</span></span></a>';
       } else {
-        html += '<a>' + escapeHtml(l.name) + '</a>';
+        html += '<span class="modal-lesson-open is-unavailable" aria-disabled="true">';
+        html += lessonCopy;
+        html += '<span class="modal-lesson-cta">Coming soon</span></span>';
       }
-      html += '<span class="modal-lesson-type" data-type="' + escapeHtml(l.type) + '"' + (l.combines ? ' title="Combines: ' + escapeHtml(l.combines) + '"' : '') + '>' + escapeHtml(l.type) + '</span>';
-      html += '<span class="modal-lesson-lang">' + escapeHtml(l.lang) + '</span>';
 
-      var actionHtml = '';
-      if ((l.status === 'complete' || userComplete) && lessonPath) {
-        actionHtml = '<a href="lesson.html?path=' + lessonPath + '" class="modal-lesson-read">' + (userComplete ? 'Review' : 'Read') + '</a>';
-      }
       var toggleHtml = '';
-      if (hasProgress && lessonPath) {
-        toggleHtml = '<button type="button" class="modal-lesson-toggle' + (userComplete ? ' done' : '') + '" data-path="' + lessonPath + '" title="' + (userComplete ? 'Mark as not done' : 'Mark complete') + '" aria-label="' + (userComplete ? 'Mark as not done' : 'Mark complete') + '">' + (userComplete ? '✓' : '+') + '</button>';
+      if (hasProgress && canOpen) {
+        toggleHtml = '<button type="button" class="modal-lesson-toggle' + (userComplete ? ' done' : '') + '" data-path="' + lessonPath + '" title="' + (userComplete ? 'Mark as not done' : 'Mark complete') + '" aria-label="' + (userComplete ? 'Mark as not done' : 'Mark complete') + '"><span class="modal-lesson-check" aria-hidden="true">' + (userComplete ? '✓' : '') + '</span><span class="modal-lesson-toggle-label">' + (userComplete ? 'Done' : 'Mark done') + '</span></button>';
       }
-      html += (actionHtml || '<span class="modal-lesson-read-placeholder" aria-hidden="true"></span>') + toggleHtml;
+      html += toggleHtml;
       html += '</div>';
     }
 
-    container.innerHTML = html;
-
-    var toggles = container.querySelectorAll('.modal-lesson-toggle');
-    for (var t = 0; t < toggles.length; t++) {
-      toggles[t].addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var path = this.getAttribute('data-path');
-        if (!path || !window.AIFSProgress) return;
-        if (window.AIFSProgress.isLessonComplete(path)) {
-          window.AIFSProgress.unmarkLessonComplete(path);
-        } else {
-          window.AIFSProgress.markLessonComplete(path);
-        }
-      });
+    if (!html) {
+      html = query
+        ? '<p class="modal-lessons-empty" role="status">No lessons match “' + escapeHtml(query) + '”.</p>'
+        : '<p class="modal-lessons-empty">No lessons are published in this phase yet.</p>';
     }
+    container.innerHTML = html;
 
     var progEl = document.getElementById('modalProgress');
     var barEl = document.getElementById('modalProgressBar');
@@ -283,11 +344,16 @@
       var pct = Math.round((userDone / p.lessons.length) * 100);
       if (progEl) {
         progEl.style.display = '';
-        progEl.innerHTML = '<span class="modal-progress-count">' + userDone + ' / ' + p.lessons.length + '</span> <span class="modal-progress-label">completed</span> <span class="modal-progress-pct">' + pct + '%</span>';
+        progEl.innerHTML = '<span><strong class="modal-progress-count">' + formatCount(userDone) + '</strong> of ' + countLabel(p.lessons.length, 'lesson', 'lessons') + ' complete</span><span class="modal-progress-pct">' + pct + '%</span>';
       }
       if (barEl && barFill) {
         barEl.style.display = '';
-        barFill.style.width = pct + '%';
+        barEl.setAttribute('role', 'progressbar');
+        barEl.setAttribute('aria-label', p.name + ' progress');
+        barEl.setAttribute('aria-valuemin', '0');
+        barEl.setAttribute('aria-valuemax', '100');
+        barEl.setAttribute('aria-valuenow', String(pct));
+        barFill.style.transform = 'scaleX(' + (pct / 100) + ')';
       }
     } else {
       if (progEl) progEl.style.display = 'none';
@@ -296,157 +362,133 @@
   }
 
   if (window.AIFSProgress) {
-    window.AIFSProgress.onChange(function () {
+    function refreshProgress(state) {
+      completed = new Set(window.AIFSProgress.completedLessonPaths(state));
       if (currentPhaseIdx >= 0 && PHASES[currentPhaseIdx]) {
+        var focused = document.activeElement;
+        var focusedPath = focused && focused.classList && focused.classList.contains('modal-lesson-toggle') ? focused.getAttribute('data-path') : '';
         renderModalLessons(PHASES[currentPhaseIdx]);
+        var again = focusedPath ? document.querySelector('#modalLessons .modal-lesson-toggle[data-path="' + focusedPath + '"]') : null;
+        if (again) again.focus();
       }
-      populateStats();
-      renderPhases();
+      updateProgress();
+    }
+    window.AIFSProgress.onChange(refreshProgress);
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) refreshProgress();
     });
   }
 
-  function closeModal() {
-    document.getElementById('modalOverlay').classList.remove('open');
+  function closeModal(fromKeyboard) {
+    var overlay = document.getElementById('modalOverlay');
+    if (!overlay || !overlay.classList.contains('open')) return;
+    overlay.classList.toggle('no-motion', !!fromKeyboard);
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    var returnTo = modalReturnFocus && modalReturnFocus.isConnected ? modalReturnFocus : null;
+    if (!returnTo && modalReturnPhase !== null) returnTo = phaseRow(modalReturnPhase);
+    if (returnTo && typeof returnTo.focus === 'function') returnTo.focus();
+    modalReturnFocus = null;
+    modalReturnPhase = null;
+    currentPhaseIdx = -1;
+    requestAnimationFrame(function () {
+      overlay.classList.remove('no-motion');
+    });
+  }
+
+  // One clipboard implementation for every copy chip on the site: debounced
+  // copied-state revert, execCommand fallback when the async API is denied.
+  function wireCopyButton(btn, label, getText) {
+    if (!btn || !label) return;
+    var revertTimer = null;
+    var defaultLabel = label.textContent || 'copy';
+    var defaultAriaLabel = btn.getAttribute('aria-label') || 'Copy command';
+    function resetCopyState() {
+      label.textContent = defaultLabel;
+      btn.classList.remove('copied');
+      btn.setAttribute('aria-label', defaultAriaLabel);
+    }
+    function scheduleReset() {
+      if (revertTimer) clearTimeout(revertTimer);
+      revertTimer = setTimeout(resetCopyState, 1500);
+    }
+    function confirmCopied() {
+      label.textContent = 'copied';
+      btn.classList.add('copied');
+      btn.setAttribute('aria-label', 'Command copied');
+      scheduleReset();
+    }
+    function reportCopyFailure() {
+      label.textContent = 'retry';
+      btn.classList.remove('copied');
+      btn.setAttribute('aria-label', 'Copy failed. Try again');
+      scheduleReset();
+    }
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      if (copied) confirmCopied();
+      else reportCopyFailure();
+    }
+    btn.addEventListener('click', function () {
+      var text = getText();
+      if (!text) {
+        reportCopyFailure();
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(confirmCopied).catch(function () { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    });
   }
 
   function initCopyButton() {
-    var btn = document.getElementById('copyBtn');
     var code = document.getElementById('cloneCmd');
-    if (!btn || !code) return;
-    var originalLabel = btn.textContent;
-    var revertTimer = null;
-    btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(code.textContent).then(function () {
-        btn.textContent = '✓';
-        if (revertTimer) clearTimeout(revertTimer);
-        revertTimer = setTimeout(function () { btn.textContent = originalLabel; }, 1500);
-      });
-    });
-  }
-
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        var target = document.querySelector(link.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-  }
-
-  function initFadeObserver() {
-    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!window.IntersectionObserver || prefersReduced) {
-      document.querySelectorAll('.reveal, .fade-in, .stat-row-bar').forEach(function (el) {
-        el.classList.add('in-view', 'visible');
-        var target = el.getAttribute('data-target-pct');
-        if (target !== null) el.style.setProperty('--bar-pct', target + '%');
-      });
-      return;
+    if (code) {
+      wireCopyButton(
+        document.getElementById('copyBtn'),
+        document.getElementById('copyBtnLabel'),
+        function () { return code.textContent; }
+      );
     }
-
-    document.body.classList.add('js-anim');
-
-    var els = document.querySelectorAll('.reveal, .fade-in, .stat-row-bar, .ascii-rule, .toc-row');
-    if (!els.length) return;
-    var observer = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) {
-          var el = entries[i].target;
-          el.classList.add('in-view', 'visible');
-          var target = el.getAttribute('data-target-pct');
-          if (target !== null) {
-            el.style.setProperty('--bar-pct', target + '%');
-          }
-          observer.unobserve(el);
-        }
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    for (var i = 0; i < els.length; i++) {
-      observer.observe(els[i]);
+    var installBtn = document.getElementById('installCopy');
+    if (installBtn) {
+      wireCopyButton(
+        installBtn,
+        document.getElementById('installCopyLabel'),
+        function () { return installBtn.getAttribute('data-cmd'); }
+      );
     }
   }
 
-  function initStaggerIndex() {
-    var rows = document.querySelectorAll('.toc-list .toc-row');
-    for (var i = 0; i < rows.length; i++) {
-      rows[i].style.setProperty('--stagger-delay', (i * 30) + 'ms');
-    }
+  function formatCount(value) {
+    return (Number(value) || 0).toLocaleString('en');
   }
 
-  function initScrollExplode() {
-    var containers = document.querySelectorAll('[data-svg-explode]');
-    if (!containers.length) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (var c = 0; c < containers.length; c++) applyExplode(containers[c], 1);
-      return;
-    }
-
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      for (var i = 0; i < containers.length; i++) {
-        var rect = containers[i].getBoundingClientRect();
-        var startEdge = vh;
-        var endEdge = vh * 0.35;
-        var raw = (startEdge - rect.top) / (startEdge - endEdge);
-        var progress = Math.max(0, Math.min(1, raw));
-        progress = 1 - Math.pow(1 - progress, 3);
-        applyExplode(containers[i], progress);
-      }
-    }
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  }
-
-  function applyExplode(container, progress) {
-    // Each layer / label animates over its own window in [stagger_start, stagger_start + window].
-    // Sequential reveal: layer N waits for layer N-1 to mostly settle before starting.
-    var STAGGER_DENOM = 720; // higher → wider gaps between layer entrances
-    var WINDOW = 0.55;       // each layer's local animation duration as fraction of global progress
-
-    function localProgress(staggerAttr) {
-      var stagger = parseFloat(staggerAttr) || 0;
-      var start = stagger / STAGGER_DENOM;
-      var local = (progress - start) / WINDOW;
-      if (local < 0) local = 0;
-      if (local > 1) local = 1;
-      // ease-out cubic on the local segment
-      return 1 - Math.pow(1 - local, 3);
-    }
-
-    var layers = container.querySelectorAll('.explode-layer');
-    for (var i = 0; i < layers.length; i++) {
-      var final = parseFloat(layers[i].getAttribute('data-final')) || 0;
-      var lp = localProgress(layers[i].getAttribute('data-stagger'));
-      var dy = -final * lp;
-      layers[i].setAttribute('transform', 'translate(0, ' + dy.toFixed(2) + ')');
-      layers[i].setAttribute('opacity', lp.toFixed(3));
-    }
-    var labels = container.querySelectorAll('.explode-label');
-    for (var j = 0; j < labels.length; j++) {
-      var final2 = parseFloat(labels[j].getAttribute('data-final')) || 0;
-      var lp2 = localProgress(labels[j].getAttribute('data-stagger'));
-      var dy2 = -final2 * lp2;
-      labels[j].setAttribute('transform', 'translate(0, ' + dy2.toFixed(2) + ')');
-      labels[j].setAttribute('opacity', lp2.toFixed(3));
-    }
+  function countLabel(value, singular, plural) {
+    return formatCount(value) + ' ' + (Number(value) === 1 ? singular : plural);
   }
 
   function escapeHtml(str) {
     var div = document.createElement('div');
     div.textContent = str == null ? '' : str;
-    return div.innerHTML;
+    return div.innerHTML.replace(/"/g, '&quot;');
   }
 })();

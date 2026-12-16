@@ -1,0 +1,79 @@
+{
+  "lesson": "108-scaling-and-load-distribution",
+  "answerOrder": "balanced-shuffle",
+  "title": "Scaling and Load Distribution",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What can an ALB do for existing inference replicas?",
+      "options": [
+        "Reserve account capacity by itself",
+        "Route traffic to healthy targets",
+        "Add replicas without a scaling policy",
+        "Avoid request latency under all loads"
+      ],
+      "correct": 1,
+      "explanation": "Load balancing distributes traffic across targets; scaling requires its own capacity control."
+    },
+    {
+      "stage": "check",
+      "question": "Which metric better reflects workers blocked on an external service than idle CPU alone?",
+      "options": [
+        "Average EC2 disk volume size",
+        "Queue backlog per active worker",
+        "Number of database backup jobs",
+        "Unused IPs in public subnets"
+      ],
+      "correct": 1,
+      "explanation": "A growing backlog can show incoming work exceeds completed work, even when CPU is low."
+    },
+    {
+      "stage": "check",
+      "question": "What should limit worker scale-out when a database is overwhelmed?",
+      "options": [
+        "Safe database connection limits",
+        "Count of registered DNS records",
+        "Size of the newest worker image",
+        "Number of CloudWatch log groups"
+      ],
+      "correct": 0,
+      "explanation": "Workers can amplify connection saturation, so align producer capacity with the downstream constraint."
+    },
+    {
+      "stage": "check",
+      "question": "What strategy prepares capacity for a known nightly burst?",
+      "options": [
+        "NAT translation rules",
+        "Changing role trust",
+        "Scheduled scaling",
+        "Object expiration"
+      ],
+      "correct": 2,
+      "explanation": "Scheduled scaling can adjust capacity ahead of known traffic rather than waiting for a reactive metric."
+    },
+    {
+      "stage": "post",
+      "question": "What can invalidate the modeled queue drain calculation?",
+      "options": [
+        "Changing the file's display name",
+        "Converting seconds to milliseconds",
+        "New arrivals during the interval",
+        "Different dashboard marker colors"
+      ],
+      "correct": 2,
+      "explanation": "The simple bound assumes a fixed backlog and must change when producers keep sending work."
+    },
+    {
+      "stage": "post",
+      "question": "Why account for warmup in scaling?",
+      "options": [
+        "It disables subnet route checks",
+        "It creates reserved capacity plans",
+        "It ensures client clocks use UTC",
+        "New targets may not serve demand yet"
+      ],
+      "correct": 3,
+      "explanation": "Capacity is not useful until new resources are ready; metrics should account for that delay."
+    }
+  ]
+}

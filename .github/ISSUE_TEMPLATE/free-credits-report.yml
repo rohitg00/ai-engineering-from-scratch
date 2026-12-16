@@ -1,0 +1,50 @@
+name: "Free credits: report a listing problem"
+description: Tell us a listing on /free-credits is wrong, out of date, or has ended.
+title: "Free credits fix: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. Point to the listing on [/free-credits](https://aiengineeringfromscratch.com/free-credits) and to the page that shows what changed.
+  - type: input
+    id: listing
+    attributes:
+      label: Which listing
+      description: The program and provider name, or the link to its row on /free-credits.
+      placeholder: Acme for Startups (Acme)
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - The offer or amount changed
+        - The program has ended
+        - Who qualifies or how to apply changed
+        - The link is broken
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+      description: What the listing says now and what it should say.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: The provider's page or announcement that shows the change, starting with https://.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: checked_on
+    attributes:
+      label: Date you checked
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false

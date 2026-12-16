@@ -3,7 +3,7 @@
 > The model does not know where the work ends. A scope contract is a per-task file that says where the work begins, where it ends, and how to roll back if it spills. The contract turns "stay in scope" from a wish into a check.
 
 **Type:** Build
-**Languages:** Python (stdlib)
+**Languages:** Python (stdlib), TypeScript
 **Prerequisites:** Phase 14 · 32 (Minimal Workbench), Phase 14 · 33 (Rules as Constraints)
 **Time:** ~50 minutes
 
@@ -90,6 +90,10 @@ Two rules make the list load-bearing instead of decorative. First, the invariant
 
 The contract and the list compose by least privilege, the same merge described below: the task contract's `allowed_files` must sit inside whatever the active feature touches, never outside it.
 
+```figure
+wb-scope-bounce
+```
+
 ## Build It
 
 `code/main.py` implements:
@@ -103,6 +107,7 @@ Run it:
 
 ```
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 Output: the contract, the two runs, the per-run verdicts, and a saved `scope_report.json`.

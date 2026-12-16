@@ -1,0 +1,78 @@
+{
+  "lesson": "182-data-lifecycle-and-warehouse-loading",
+  "title": "Data Lifecycle and Warehouse Loading",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which Redshift command bulk loads inference evaluation files from S3?",
+      "options": [
+        "COPY",
+        "UNLOAD",
+        "GRANT",
+        "EXPLAIN"
+      ],
+      "correct": 0,
+      "explanation": "COPY loads records; UNLOAD exports query results."
+    },
+    {
+      "stage": "check",
+      "question": "Which proves an exported dataset is usable?",
+      "options": [
+        "A newly created storage lifecycle rule",
+        "A successful restore and validation",
+        "A snapshot with no reader test",
+        "A review of old billing records"
+      ],
+      "correct": 1,
+      "explanation": "Test restoration under the intended schema and access policy."
+    },
+    {
+      "stage": "check",
+      "question": "What can persist after an S3 delete marker?",
+      "options": [
+        "Unsaved Redshift session variables",
+        "Newly assigned CloudWatch alarms",
+        "Underlying noncurrent object versions",
+        "Unscheduled Glue crawler tasks"
+      ],
+      "correct": 2,
+      "explanation": "A marker suppresses the current view but does not itself erase prior versions."
+    },
+    {
+      "stage": "check",
+      "question": "How do you check a multi-file release is complete?",
+      "options": [
+        "Assume every visible file is intended",
+        "Trust the oldest source timestamp",
+        "Only count staged table identifiers",
+        "Reconcile against the load manifest"
+      ],
+      "correct": 3,
+      "explanation": "The manifest is the declared file set for that revision."
+    },
+    {
+      "stage": "post",
+      "question": "What drives the archive class choice?",
+      "options": [
+        "Retrieval requirements and costs",
+        "The warehouse's display name",
+        "The publishing account alias",
+        "The selected Glue crawler schedule"
+      ],
+      "correct": 0,
+      "explanation": "Archive retrieval time and cost vary by class."
+    },
+    {
+      "stage": "post",
+      "question": "Why track derived exports separately?",
+      "options": [
+        "They override the producer schema contract",
+        "They have their own retention obligations",
+        "They are automatically protected by CDC",
+        "Their existence always destroys originals"
+      ],
+      "correct": 1,
+      "explanation": "Exported copies can outlive source records unless handled."
+    }
+  ]
+}

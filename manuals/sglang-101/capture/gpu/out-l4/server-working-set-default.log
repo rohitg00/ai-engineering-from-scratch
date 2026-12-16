@@ -1,0 +1,2 @@
+[2026-12-05 22:17:55 PID2727549] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.60, #running-req: 2, #queue-req: 1, #pending-token: 7368, cuda graph: True, input throughput (token/s): 3391.07
+[2026-12-05 22:17:57 PID2727549] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.74, #running-req: 4, #queue-req: 0, #pending-token: 3272, cuda graph: True, input throughput (token/s): 3376.02

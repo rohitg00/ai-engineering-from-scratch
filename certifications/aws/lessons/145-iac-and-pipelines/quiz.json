@@ -1,0 +1,79 @@
+{
+  "lesson": "145-iac-and-pipelines",
+  "title": "Release Through Infrastructure as Code and CodePipeline",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A console edit to the answer function's prompt disappears after the next pipeline deployment. What is the root cause?",
+      "options": [
+        "The pipeline deployed a template without the fix",
+        "CloudFormation rolled back the function's memory",
+        "CodeBuild cached an older copy of the buildspec",
+        "The Lambda alias pointed at the $LATEST version"
+      ],
+      "correct": 0,
+      "explanation": "The template is the source of truth; a console change that never reached it is overwritten by the next deployment."
+    },
+    {
+      "stage": "check",
+      "question": "Before updating the RAG stack, how do you see whether CloudFormation will replace the vector index domain?",
+      "options": [
+        "Open the X-Ray map",
+        "Create a change set",
+        "Tag the release in Git",
+        "Run sam local invoke"
+      ],
+      "correct": 1,
+      "explanation": "A change set previews additions, modifications, and replacements before the update runs."
+    },
+    {
+      "stage": "check",
+      "question": "Which line marks a template as an AWS SAM template?",
+      "options": [
+        "Resources: with an AWS::Lambda::Function",
+        "Transform: AWS::Serverless-2016-10-31",
+        "Parameters: with a Stage default value",
+        "Runtime: python3 in the Globals section"
+      ],
+      "correct": 1,
+      "explanation": "The SAM transform line tells CloudFormation to expand the serverless resource types."
+    },
+    {
+      "stage": "check",
+      "question": "Production should deploy only from release tags such as v1.4.0. What enforces that?",
+      "options": [
+        "A Lambda layer pinned to the release tag",
+        "A DynamoDB TTL on old release records",
+        "A pipeline trigger filtered on tag patterns",
+        "An ECR lifecycle rule on untagged images"
+      ],
+      "correct": 2,
+      "explanation": "CodePipeline triggers can filter on branch and tag patterns."
+    },
+    {
+      "stage": "post",
+      "question": "An AI assistant summarizes a change set that replaces the OpenSearch domain holding the vector index. What should happen next?",
+      "options": [
+        "The pipeline skips the test stage to save time",
+        "The template is edited directly in production",
+        "A person reviews and approves the replacement",
+        "The AI summary approves it on its own"
+      ],
+      "correct": 2,
+      "explanation": "AI can help the approver read the change, but replacing a stateful store needs a recorded human decision."
+    },
+    {
+      "stage": "post",
+      "question": "Why should the production stage deploy the build stage's artifact and prompt version instead of rebuilding?",
+      "options": [
+        "Rebuilds cannot read the buildspec",
+        "Artifacts expire after one stage",
+        "Rebuilding is blocked by CodePipeline",
+        "Production then runs what was evaluated"
+      ],
+      "correct": 3,
+      "explanation": "Promoting the same artifact keeps the evaluated code, prompt, and dependencies identical in production."
+    }
+  ]
+}

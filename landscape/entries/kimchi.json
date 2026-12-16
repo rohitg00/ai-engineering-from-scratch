@@ -1,0 +1,10 @@
+{
+  "name": "Kimchi",
+  "url": "https://kimchi.dev",
+  "category": "coding",
+  "description": "Kimchi turns plan, code, review, test, deploy, and monitor into one continuous loop. Agents do the work. Your rules, models, and budgets stay in charge.",
+  "open_source": true,
+  "repo": "https://github.com/getkimchi/kimchi",
+  "x": "getkimchi",
+  "logo_url": "https://brand.kimchi.dev/__l5e/assets-v1/0985171a-2336-4810-921d-4a8b43f4d52e/kimchi-logo-dark.svg"
+}

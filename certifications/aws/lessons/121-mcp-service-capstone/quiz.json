@@ -1,0 +1,79 @@
+{
+  "lesson": "121-mcp-service-capstone",
+  "answerOrder": "balanced-shuffle",
+  "title": "MCP Service Capstone",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which identity receives AWS logging permissions for the Lambda retrieval tool?",
+      "options": [
+        "The unsigned HTTP client identity",
+        "The MCP caller's local profile",
+        "The public DNS resolver identity",
+        "The function's execution role"
+      ],
+      "correct": 3,
+      "explanation": "Lambda uses the execution role to call AWS services; authorization to invoke the function is a separate concern."
+    },
+    {
+      "stage": "check",
+      "question": "What should be verified for an IAM-protected function URL?",
+      "options": [
+        "The endpoint is hidden from DNS",
+        "Every successful caller can alter IAM",
+        "The intended caller works and others fail",
+        "Every request is accepted without signing"
+      ],
+      "correct": 2,
+      "explanation": "The proof must include a positive access test and a denied request, not just endpoint reachability."
+    },
+    {
+      "stage": "check",
+      "question": "What evidence is sufficient to call a lab resource removed?",
+      "options": [
+        "A deletion request was submitted",
+        "A scoped follow-up confirms absence",
+        "An alarm notification was dismissed",
+        "A local plan marks it for deletion"
+      ],
+      "correct": 1,
+      "explanation": "Asynchronous deletion can fail or leave dependencies behind, so verify actual absence in the intended scope."
+    },
+    {
+      "stage": "check",
+      "question": "Which MCP method advertises available tools after initialization?",
+      "options": [
+        "tools/list",
+        "tools/exec",
+        "client/deploy",
+        "server/run"
+      ],
+      "correct": 0,
+      "explanation": "The client calls tools/list to discover names and input schemas."
+    },
+    {
+      "stage": "post",
+      "question": "Which protocol step establishes compatible capabilities before a tool call?",
+      "options": [
+        "Initialization and its completion notification",
+        "Adding a second Lambda execution role",
+        "An unauthenticated resource deletion",
+        "Starting a new console root session"
+      ],
+      "correct": 0,
+      "explanation": "Initialization establishes the agreed protocol version and advertised capability set."
+    },
+    {
+      "stage": "post",
+      "question": "What should the read-only RAG tool do with a blank query?",
+      "options": [
+        "Retry forever until a record appears",
+        "Run a shell command with the query",
+        "Issue a privileged AWS API request",
+        "Return a bounded tool error"
+      ],
+      "correct": 3,
+      "explanation": "Unknown inputs stay within a fixed error response without unrelated effects or retries."
+    }
+  ]
+}

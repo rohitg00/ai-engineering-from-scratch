@@ -1,0 +1,24 @@
+title: the scheduler log while the three forms went through
+source: manuals/sglang-101/capture/gpu/out-l4/server-default.log
+lines: 56-73
+lang: text
+note: Follow the cached-token field through the stable prompt, the id at the start, and the id at the end.
+---
+[2026-12-05 15:31:25 PID2560356] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 2998, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 1.00
+[2026-12-05 15:31:25] INFO:     127.0.0.1:42602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-05 15:31:25 PID2560356] Decode batch, #running-req: 1, #token: 3010, token usage: 0.13, cuda graph: True, gen throughput (token/s): 14.82, #queue-req: 0
+[2026-12-05 15:31:26 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3028, #cached-token: 3, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1662.05
+[2026-12-05 15:31:26] INFO:     127.0.0.1:42610 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-05 15:31:28 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3026, #cached-token: 5, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1654.30
+[2026-12-05 15:31:28] INFO:     127.0.0.1:42624 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-05 15:31:30 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3028, #cached-token: 5, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1654.06
+[2026-12-05 15:31:30] INFO:     127.0.0.1:42626 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-05 15:31:30 PID2560356] Decode batch, #running-req: 1, #token: 3039, token usage: 0.13, cuda graph: True, gen throughput (token/s): 7.73, #queue-req: 0
+[2026-12-05 15:31:32 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3027, #cached-token: 6, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1651.76
+[2026-12-05 15:31:32] INFO:     127.0.0.1:42630 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-05 15:31:34 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3025, #cached-token: 5, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1644.94
+[2026-12-05 15:31:34] INFO:     127.0.0.1:42636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-05 15:31:35 PID2560356] Decode batch, #running-req: 1, #token: 0, token usage: 0.00, cuda graph: True, gen throughput (token/s): 9.33, #queue-req: 0
+[2026-12-05 15:31:35 PID2560356] Prefill batch, #new-seq: 1, #new-token: 48, #cached-token: 2983, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 43.45
+[2026-12-05 15:31:35] INFO:     127.0.0.1:32872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-05 15:31:36 PID2560356] Prefill batch, #new-seq: 1, #new-token: 40, #cached-token: 2986, token usage: 0.13, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 39.44

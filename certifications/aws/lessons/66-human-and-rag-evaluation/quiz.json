@@ -1,0 +1,78 @@
+{
+  "lesson": "66-human-and-rag-evaluation",
+  "title": "Evaluate Foundation Models and Retrieval with Separate Evidence",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A correct answer cites an unrelated passage. What issue remains?",
+      "options": [
+        "The answer is automatically false",
+        "The source query timed out",
+        "The model lacked output capacity",
+        "The answer is not grounded"
+      ],
+      "correct": 3,
+      "explanation": "Grounding compares claims with cited or retrieved evidence, not merely with the reference answer. A lucky correct response may still lack adequate support."
+    },
+    {
+      "stage": "check",
+      "question": "What should you measure separately before judging a RAG answer?",
+      "options": [
+        "Check retrieval of relevant passages",
+        "Only how many response tokens appeared",
+        "Whether the text contained headings",
+        "Only how many clicks the interface got"
+      ],
+      "correct": 0,
+      "explanation": "Separate retrieval success from generation success to locate the failure. A generator cannot rely on a relevant passage that the retriever never supplied."
+    },
+    {
+      "stage": "check",
+      "question": "Which metric uses contextual similarities rather than only surface overlap?",
+      "options": [
+        "BLEU as exact recall only",
+        "BERTScore on paired responses",
+        "Accuracy on endpoint health checks",
+        "ROUGE as token billing proxy"
+      ],
+      "correct": 1,
+      "explanation": "BERTScore compares contextual token embeddings and can handle paraphrases better than exact overlap. It still cannot validate provenance or guarantee truth."
+    },
+    {
+      "stage": "check",
+      "question": "What is good practice before relying on a model judge?",
+      "options": [
+        "Use the judge's own outputs as truth",
+        "Remove examples where it disagrees",
+        "Score against human judgments",
+        "Score style alone and infer correctness"
+      ],
+      "correct": 2,
+      "explanation": "Agreement with independently labeled cases helps detect bias and rubric ambiguity. Inspect disagreement by risk slice before treating the judge as production evidence."
+    },
+    {
+      "stage": "post",
+      "question": "Five of forty answers are unsupported. What is the fixture's rate?",
+      "options": [
+        "20%",
+        "10%",
+        "5%",
+        "12.5%"
+      ],
+      "correct": 3,
+      "explanation": "Divide five by forty and express the result as a percentage. Twelve and a half percent exceeds the ten-percent example gate."
+    },
+    {
+      "stage": "post",
+      "question": "Which event may merit a block even when the unsupported rate passes?",
+      "options": [
+        "A harmful unsupported maintenance instruction",
+        "A harmless but unusually short response with correct facts",
+        "One response ending without punctuation",
+        "A response using an approved synonym"
+      ],
+      "correct": 0,
+      "explanation": "Risk severity is not represented by a simple average. A single dangerous unsupported instruction may require human review and release-blocking action."
+    }
+  ]
+}

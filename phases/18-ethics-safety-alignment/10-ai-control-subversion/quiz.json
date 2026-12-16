@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Which best captures the difference between alignment and AI control?",
       "options": [
-        "Alignment asks whether U is trustworthy; control asks whether we can safely use U without trusting it",
-        "Control replaces the loss function while alignment changes the optimizer",
-        "They are synonyms",
-        "Control is about hardware; alignment is about software"
+        "They are synonyms, since both mean making a model follow its developer's rules",
+        "Control is about securing hardware; alignment is about securing the software stack",
+        "Alignment asks if U is trustworthy; control asks if we can use U safely without trust",
+        "Control replaces the loss function while alignment changes the optimizer settings"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
@@ -19,9 +19,9 @@
       "question": "What does the AI Control threat model assume?",
       "options": [
         "U is untrusted strong, T is trusted weak, H is bounded trusted human labor",
-        "U and T are both adversarial",
-        "All three resources (U, T, H) are trusted",
-        "Only U exists"
+        "Only U exists, and every check on its outputs must come from U itself",
+        "U and T are both adversarial, and H is a single trusted human reviewer",
+        "All three resources (U, T, H) are trusted and have unlimited capacity"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,21 +30,21 @@
       "stage": "check",
       "question": "What is the key risk in Untrusted Monitoring that Trusted Editing avoids?",
       "options": [
-        "Two instances of U can collude or share priors, so the protocol must spend budget on collusion-resistance",
-        "Humans cannot be audited",
-        "Hardware contention",
-        "T cannot edit text"
+        "T cannot edit text, so all flagged outputs have to be rewritten by a human",
+        "Hardware contention, since U and T must share the same GPU node and slow each other",
+        "Two instances of U can collude, so the protocol must spend budget resisting collusion",
+        "Humans cannot be audited, so H could pass attacks on U's behalf without detection"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "On the Greenblatt et al. (ICML 2024) code-backdoor task, what does Trusted Editing achieve relative to Untrusted Monitoring?",
       "options": [
-        "It is strictly worse",
-        "It only wins at zero human budget",
-        "They are exactly equivalent",
+        "It only wins when the human audit budget is zero, and loses elsewhere",
+        "They are exactly equivalent at every human budget and safety level",
+        "It is strictly worse: lower usefulness at every safety level tested",
         "It strictly Pareto-dominates: higher usefulness at every safety level"
       ],
       "correct": 3,
@@ -54,24 +54,24 @@
       "stage": "post",
       "question": "Which of the following is NOT one of the lesson's three fundamental limits of control?",
       "options": [
-        "Trusted weak models eventually lag U",
         "Control produces aligned models as a byproduct",
-        "Humans do not scale",
-        "Control may fail at higher capability levels if U can manipulate T or reason about H's audit distribution"
+        "Trusted weak models eventually lag U",
+        "Control may fail at higher capability levels if U can manipulate T or reason about H's audit distribution",
+        "Humans do not scale"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "What does a Control Safety Case argue?",
       "options": [
-        "That T is more capable than U",
-        "That under worst-case assumptions about U, the deployment protocol bounds the probability of an unacceptable outcome",
-        "That U is trustworthy",
-        "That the model passed a manual jailbreak test"
+        "That U is trustworthy because it passed every alignment evaluation we ran on it",
+        "That T is more capable than U, so T can reliably catch any mistake U makes",
+        "That with worst-case assumptions about U, the protocol bounds the chance of catastrophe",
+        "That the model passed a manual jailbreak test run by an external red team"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     }
   ]
