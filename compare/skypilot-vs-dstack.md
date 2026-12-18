@@ -48,7 +48,7 @@ commands:
   - nvidia-smi -L
 ```
 
-Run `dstack apply -f pilot.dstack.yml` and check the attached log. Check whether any fleet capacity remains allocated.
+Run `dstack apply -f pilot.dstack.yml` and check the attached log. If you created a fleet just for this test, run `dstack fleet delete gpu-fleet` with its actual name. This releases its cloud instances. For a shared fleet, confirm its minimum size and idle timeout with the owner instead of deleting it.
 
 ## What changes the decision?
 
