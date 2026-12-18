@@ -11,6 +11,8 @@ lessons:
 sources:
   - https://inspect.aisi.org.uk/tutorial.html
   - https://inspect.aisi.org.uk/models.html
+  - https://inspect.aisi.org.uk/reference/inspect_eval.html
+  - https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/src/inspect_ai/model/_providers/hf.py
   - https://inspect.aisi.org.uk/reference/inspect_ai.scorer.html
   - https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/task_guide.md
   - https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md
@@ -28,7 +30,7 @@ Choose Inspect AI if your evaluation needs programmable solvers, scorers, and a 
 
 Use the same checkpoint `Qwen/Qwen2.5-1.5B-Instruct`, one input (`Reply with one word: blue.`), the target `blue`, and up to eight generated tokens. Check that both tools record one evaluated sample and show an exact-match aggregate. A result of 1 is expected only when the generated text matches the configured scorer. These are generation smoke tests, not evidence that the tools serialize or normalize a prompt identically.
 
-**Inspect AI:** Install `inspect-ai transformers torch accelerate` in a virtual environment, save as `pilot.py`, and run `inspect eval pilot.py --model hf/Qwen/Qwen2.5-1.5B-Instruct --temperature 0 --max-tokens 8`. The [Hugging Face model provider](https://inspect.aisi.org.uk/models.html) downloads the checkpoint.
+**Inspect AI:** Install `inspect-ai transformers torch accelerate` in a virtual environment, save as `pilot.py`, and run `inspect eval pilot.py --model hf/Qwen/Qwen2.5-1.5B-Instruct -M do_sample=false --max-tokens 8`. The [Hugging Face model provider](https://inspect.aisi.org.uk/models.html) downloads the checkpoint. The [native model argument](https://inspect.aisi.org.uk/reference/inspect_eval.html) `do_sample=false` selects greedy decoding, matching the Harness setting below.
 
 ```python
 from inspect_ai import Task, task
@@ -95,6 +97,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Dataset, solver and scorer | [Official source](https://inspect.aisi.org.uk/tutorial.html) | Inspect AI local | 2026-12-18 | Documented only |
+| Hugging Face sampling toggle | [Provider source](https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/src/inspect_ai/model/_providers/hf.py) | Inspect AI local | 2026-12-18 | Documented only |
 | Task schema and metrics | [Official source](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/task_guide.md) | LM Evaluation Harness local | 2026-12-18 | Documented only |
 | External task discovery and logs | [Official source](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md) | LM Evaluation Harness CLI | 2026-12-18 | Documented only |
 
