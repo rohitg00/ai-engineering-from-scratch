@@ -274,10 +274,14 @@ jobs:
         run: node --test site/test_clean_urls.js
       - name: comparison and how-to pages follow their contract and link to real pages
         run: node --test site/test_compare.js && node site/build-compare.js --check
+      - name: LLM comparison pages follow their contract
+        run: node --test site/test_compare_llm.js
       - name: the free credits page lists only checked programs with clean links
         run: node site/build-credits.js --check && node --test site/test_credits.js
       - name: every sitemap lists only canonical clean URLs
         run: node --test site/test_sitemap_urls.js
+      - name: second LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_2.js
       - name: synced writing keeps full articles and canonical metadata
         run: node --test site/test_portfolio_sync.js site/test_writing_mirror.js site/test_portfolio_cache.js site/test_writing_seo.js
       - name: learning paths links and routes stay valid
