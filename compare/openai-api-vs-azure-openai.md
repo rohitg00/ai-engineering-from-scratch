@@ -11,6 +11,7 @@ lessons:
   - phases/11-llm-engineering/11-caching-cost
 sources:
   - https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
+  - https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/chatgpt
   - https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits
   - https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/
   - https://prices.azure.com/api/retail/prices?%24filter=productName%20eq%20%27Azure%20OpenAI%20GPT5%27%20and%20armRegionName%20eq%20%27eastus2%27
@@ -53,7 +54,7 @@ from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import OpenAI
 
 token = get_bearer_token_provider(
-    DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default"
+    DefaultAzureCredential(), "https://ai.azure.com/.default"
 )
 client = OpenAI(base_url=os.environ["AZURE_OPENAI_V1_URL"], api_key=token)
 r = client.chat.completions.create(
@@ -87,7 +88,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| SDK endpoint and Entra authentication | [Azure v1](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle), [Azure quotas](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits), [Direct Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/) | Azure v1 / direct v1 | 2026-12-18 | Documented only |
+| SDK endpoint and Entra token scope (`https://ai.azure.com/.default`) | [Azure v1 Chat Completions](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/chatgpt), [Azure v1 lifecycle](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle), [Direct Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/) | Azure v1 / direct v1 | 2026-12-18 | Documented only |
 | Global Standard compared with direct rates | [Azure retail meters](https://prices.azure.com/api/retail/prices?%24filter=productName%20eq%20%27Azure%20OpenAI%20GPT5%27%20and%20armRegionName%20eq%20%27eastus2%27), [OpenAI GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini) | East US 2 retail / OpenAI standard | 2026-12-18 | Documented only |
 | Model lifecycle and funding | [Azure retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule), [OpenAI prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) | GPT-5 mini / direct prepaid | 2026-12-18 | Documented only |
 
