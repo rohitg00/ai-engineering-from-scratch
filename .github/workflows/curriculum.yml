@@ -276,6 +276,8 @@ jobs:
         run: node --test site/test_clean_urls.js
       - name: comparison and how-to pages follow their contract and link to real pages
         run: node --test site/test_compare.js && node site/build-compare.js --check
+      - name: third LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_3.js
       - name: LLM comparison pages follow their contract
         run: node --test site/test_compare_llm.js
       - name: the free credits page lists only checked programs with clean links
