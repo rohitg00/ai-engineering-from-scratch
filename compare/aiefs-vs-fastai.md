@@ -15,7 +15,7 @@ sources:
   - https://course.fast.ai/Lessons/lesson2.html
   - https://docs.fast.ai/vision/vision.data.html
   - https://docs.fast.ai/quick_start.html
-  - https://docs.fast.ai/test_model_export.html.md
+  - https://docs.fast.ai/training/learner.html#learner.export
   - https://github.com/fastai/fastai/releases
 faq:
   - q: "Can I switch from fast.ai without giving up PyTorch?"
@@ -39,7 +39,7 @@ Choose AI Engineering from Scratch if you already have a training loop and need 
 | --- | --- | --- |
 | How much of training can I control? | The [lesson](/learn/computer-vision/transfer-learning) exposes parameter groups, layer freezing and BatchNorm behavior in the loop. | [The fastai API](https://docs.fast.ai/quick_start.html) sets up the learner and fine-tuning defaults; you can start there without writing the loop. |
 | Where can I run the pilot? | Local CPU or compatible accelerator in the [lesson code](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/04-computer-vision/05-transfer-learning/code); the default pretrained model downloads weights. | The [course](https://course.fast.ai/) demonstrates notebooks; this small documented adaptation can use a local Python environment and downloads pretrained weights. |
-| How do I hand off inference? | The [lesson](/learn/computer-vision/transfer-learning) reports validation metrics; packaging the model and its preprocessing is your job. | The [export example](https://docs.fast.ai/test_model_export.html.md) shows `Learner.export` and reload; the [course](https://course.fast.ai/Lessons/lesson2.html) then covers app deployment. |
+| How do I hand off inference? | The [lesson](/learn/computer-vision/transfer-learning) reports validation metrics; packaging the model and its preprocessing is your job. | The [Learner docs](https://docs.fast.ai/training/learner.html#learner.export) explain `Learner.export` and `load_learner`; the [course](https://course.fast.ai/Lessons/lesson2.html) then covers app deployment. |
 | What help can I get? | Public [repo issues and discussions](https://github.com/rohitg00/ai-engineering-from-scratch); no paid tutoring included in this comparison. | The [course lesson](https://course.fast.ai/Lessons/lesson1.html) points learners to community help; no paid tutoring included in this comparison. |
 
 ## Price for the same four-week study block
@@ -57,6 +57,6 @@ Prepared by the AI Engineering from Scratch site team, which publishes one of th
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Course access, videos, notebook and deployment coverage | [fast.ai course](https://course.fast.ai/), [lesson 1](https://course.fast.ai/Lessons/lesson1.html), [lesson 2](https://course.fast.ai/Lessons/lesson2.html), [curriculum](/about) | fast.ai Part 1 (2022); public curriculum | 2026-12-18 | Documented only |
-| Parameter groups, folder loader and learner export | [Curriculum code](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/04-computer-vision/05-transfer-learning/code), [fastai docs](https://docs.fast.ai/vision/vision.data.html), [export example](https://docs.fast.ai/test_model_export.html.md), [release history](https://github.com/fastai/fastai/releases) | Curriculum snapshot `ef9a9968a`; fastai v2 API | 2026-12-18 | Source reviewed; no training or deployment run |
+| Parameter groups, folder loader and learner export | [Curriculum code](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/04-computer-vision/05-transfer-learning/code), [fastai docs](https://docs.fast.ai/vision/vision.data.html), [Learner docs](https://docs.fast.ai/training/learner.html#learner.export), [release history](https://github.com/fastai/fastai/releases) | Curriculum snapshot `ef9a9968a`; fastai v2 API | 2026-12-18 | Source reviewed; no training or deployment run |
 
 {{faq}}
