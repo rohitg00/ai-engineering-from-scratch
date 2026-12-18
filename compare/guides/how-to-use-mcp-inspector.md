@@ -54,6 +54,7 @@ npx @modelcontextprotocol/inspector --cli node path/to/server/index.js \
 Point `--cli` at a remote HTTP server with `--transport http`, call a specific tool with `--tool-name` and `--tool-arg`, and pipe `--format json` into `jq`.
 
 ```bash
+set -o pipefail
 npx @modelcontextprotocol/inspector --cli https://api.example.com/mcp \
   --transport http \
   --method tools/call \
@@ -62,7 +63,7 @@ npx @modelcontextprotocol/inspector --cli https://api.example.com/mcp \
   --format json | jq .result
 ```
 
-For headless OAuth servers in CI, add `--stored-auth-only` so missing credentials fail immediately with `auth_required` instead of waiting on a localhost browser callback.
+Setting `set -o pipefail` ensures a failing Inspector exit code is never hidden by `jq` in CI. For headless OAuth servers in CI, add `--stored-auth-only` so missing credentials fail immediately with `auth_required` instead of waiting on a localhost browser callback.
 
 ## 4. Pick the right Inspector mode for each job
 
