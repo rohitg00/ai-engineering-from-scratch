@@ -28,13 +28,13 @@ Use OpenLLMetry when you want open-source OpenTelemetry auto-instrumentation for
 
 ## 1. Install traceloop-sdk and point OTLP at your collector
 
-Install `traceloop-sdk` in Python. Configure `TRACELOOP_BASE_URL` (or standard `OTEL_EXPORTER_OTLP_ENDPOINT`) to send spans to your local OpenTelemetry Collector or APM vendor.
+Install `traceloop-sdk` in Python. Set `TRACELOOP_BASE_URL` (or pass `api_endpoint=...` to `Traceloop.init()`) so spans export to your OpenTelemetry Collector instead of the hosted Traceloop backend.
 
 ```bash
 pip install traceloop-sdk
 ```
 
-For a local OpenTelemetry Collector running on `http://127.0.0.1:4318`, export `TRACELOOP_BASE_URL="http://127.0.0.1:4318"` (or set your vendor's OTLP endpoint and auth headers) before starting your app.
+For a local OpenTelemetry Collector running on `http://127.0.0.1:4318`, export `TRACELOOP_BASE_URL="http://127.0.0.1:4318"` before starting your app. Setting only `OTEL_EXPORTER_OTLP_ENDPOINT` leaves `Traceloop.init()` pointed at the hosted endpoint, which returns early without `TRACELOOP_API_KEY`.
 
 ## 2. Initialize OpenLLMetry and trace workflows
 
