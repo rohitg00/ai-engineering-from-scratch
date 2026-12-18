@@ -3,7 +3,7 @@ slug: perplexity-agent-api-vs-exa
 type: comparison
 group: concepts
 title: "Perplexity Agent API vs Exa Answer"
-description: "Choose an API for answering a public web question with citations after Sonar retirement."
+description: "Compare two APIs for answering public web questions with citations, including what changes when migrating from Sonar."
 updated: 2026-12-18
 lessons:
   - phases/17-infrastructure-and-production/01-managed-llm-platforms
@@ -16,7 +16,7 @@ sources:
   - https://exa.ai/docs/admin/pricing
 faq:
   - q: "Can I run the old Sonar examples instead?"
-    a: "No. Use the Agent API for new Perplexity integrations; the migration guide explains the change."
+    a: "Synchronous and streaming Sonar Chat Completions requests still work and are gradually reformulated as Agent API requests. Asynchronous Sonar requests no longer work; use Agent API background mode instead. Use the Agent API for new integrations."
 ---
 
 Choose Perplexity Agent API if you need to choose the model and search tool configuration independently. Choose Exa Answer if a single request and a separate citations array fit your product. Switching probably isn't worth it if your current source set and citation quality pass your review and you need neither pricing change nor a migration.
@@ -76,7 +76,7 @@ Review the answer against a primary source rather than accepting the presence of
 | --- | --- | --- |
 | Citations | [Search results](https://docs.perplexity.ai/docs/agent-api/tools/web-search) can appear as an output item with IDs used in inline citations. | [Answer](https://exa.ai/docs/reference/answer) returns answer text and a citations array. |
 | Choice of execution | Select an Agent API model and standard or Fast Search; tool invocations are billed separately. | Use a single Answer endpoint priced per request. |
-| Sonar migration | [Sonar is retired](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview); this recipe uses its successor. | Exa Answer is a separate service, not a compatible Sonar endpoint. |
+| Sonar migration | [Sonar Chat Completions support ended September 27, 2026](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview). Synchronous and streaming requests still work through a gradual Agent API rollout; migrate asynchronous requests to [Agent API background mode](https://docs.perplexity.ai/docs/agent-api/background-mode). | Exa Answer is a separate service, not a compatible Sonar endpoint. |
 
 ## Price for the same monthly workload
 
