@@ -68,7 +68,22 @@ modal run gpu_check.py
 
 ## 3. Persist model weights and deploy an endpoint
 
-Attach a `modal.Volume` for model checkpoints so new containers mount weights instead of pulling gigabytes over the network on each cold start. Use `modal deploy` when publishing a persistent `@modal.fastapi_endpoint()` or web server.
+Attach a `modal.Volume` for model checkpoints so new containers mount weights instead of pulling gigabytes over the network on each cold start. Save a persistent endpoint as `serve_app.py` with `@modal.fastapi_endpoint()`.
+
+```python
+import modal
+
+image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")
+volume = modal.Volume.from_name("model-cache", create_if_missing=True)
+app = modal.App("example-endpoint")
+
+@app.function(image=image, volumes={"/cache": volume})
+@modal.fastapi_endpoint(method="GET")
+def health() -> dict:
+    return {"status": "ok", "cache": "/cache"}
+```
+
+Create the volume and publish the persistent endpoint with `modal deploy`.
 
 ```bash
 modal volume create model-cache
