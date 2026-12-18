@@ -15,7 +15,8 @@ sources:
   - https://github.com/sgl-project/sglang/releases
   - https://github.com/NVIDIA/TensorRT-LLM/releases
   - https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
-  - https://nvidia.github.io/TensorRT-LLM/features/models.html
+  - https://nvidia.github.io/TensorRT-LLM/latest/models/supported-models.html
+  - https://docs.sglang.io/docs/advanced_features/server_arguments
 faq:
   - q: "Does the shared chat API make a cutover risk-free?"
     a: "No. Compare model IDs, streaming chunks, token counts and error responses on your own requests."
@@ -55,7 +56,7 @@ Check `choices[0].message.content` for a short answer. The target content is `bl
 | Decision | SGLang | TensorRT-LLM |
 | --- | --- | --- |
 | Client | [Chat completions](https://docs.sglang.ai/basic_usage/send_request.html) handles the sample. | [Chat completions](https://nvidia.github.io/TensorRT-LLM/commands/trtllm-serve.html) handles the same sample. |
-| Launch and tuning | Use `launch_server` and validate its model and device arguments. | Use `trtllm-serve` and validate model support, backend and the tensor or pipeline parallel settings. |
+| Launch and tuning | Check the [server arguments](https://docs.sglang.io/docs/advanced_features/server_arguments) for model, device and prefix caching settings. | Use `trtllm-serve` and check [model support](https://nvidia.github.io/TensorRT-LLM/latest/models/supported-models.html), backend and parallel settings. |
 | Upgrade unit | Pin the [runtime release](https://github.com/sgl-project/sglang/releases), drivers and weights. | Pin the [runtime release](https://github.com/NVIDIA/TensorRT-LLM/releases), driver and supported container/runtime stack. |
 
 ## Price for the same workload
