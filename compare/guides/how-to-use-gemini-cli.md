@@ -34,7 +34,7 @@ The [Python for AI Engineering lesson](/learn/setup-and-tooling/python-for-ai-en
 
 ## 2. Approve a plan for one test
 
-Install Gemini CLI with npm. Open it in Plan Mode from the lab directory. Sign in with Google if you want to use an eligible personal account.
+Install Node.js 20 or later with npm. Install Gemini CLI, then open it in Plan Mode from the lab directory. Sign in with Google to use an eligible personal account.
 
 ```bash
 npm install -g @google/gemini-cli

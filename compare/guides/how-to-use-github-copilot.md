@@ -10,6 +10,7 @@ lessons:
   - phases/00-setup-and-tooling/08-editor-setup
 sources:
   - https://code.visualstudio.com/docs/agents/run/move-to-copilot
+  - https://code.visualstudio.com/docs/agents/run/agent-harnesses
   - https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent
   - https://github.com/features/copilot/plans
 faq:
@@ -34,7 +35,9 @@ The [Python for AI Engineering lesson](/learn/setup-and-tooling/python-for-ai-en
 
 ## 2. Choose a Copilot session in VS Code
 
-Open the lab folder in VS Code. Sign in to GitHub and open Chat. Select **New Chat**, open **Session Target**, and choose **Copilot**. Select an available model and agent.
+Open the lab folder in VS Code. Sign in to GitHub and open Chat. Select **New Chat**, open **Session Target**, and choose **Copilot**.
+
+Select an available model. Choose **Agent** in the agent picker. **Ask** cannot edit files.
 
 Send the task. Review individual permission requests. Reject commands or changes that go beyond the stated test.
 
@@ -73,6 +76,7 @@ Prepared by the AI Engineering from Scratch contributors. The local suite passed
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | VS Code session target | [Copilot harness](https://code.visualstudio.com/docs/agents/run/move-to-copilot) | Copilot harness | 2026-12-18 | Documented only. |
+| Built-in agents and edit access | [Agent picker](https://code.visualstudio.com/docs/agents/run/agent-harnesses) | Copilot harness | 2026-12-18 | Documented only. |
 | Cloud workflow | [GitHub Docs](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent) | Copilot in the cloud | 2026-12-18 | Documented only. |
 | Monthly price and AI credits | [Pricing](https://github.com/features/copilot/plans) | Copilot Pro | 2026-12-18 | Documented only. |
 

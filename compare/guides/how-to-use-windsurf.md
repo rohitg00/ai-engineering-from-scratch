@@ -11,6 +11,7 @@ lessons:
 sources:
   - https://docs.devin.ai/desktop/devin-desktop-faq
   - https://docs.devin.ai/desktop/devin-local/modes
+  - https://docs.devin.ai/desktop/devin-local/permissions
   - https://docs.windsurf.com/windsurf/cascade/cascade
   - https://devin.ai/pricing
   - https://docs.devin.ai/desktop/getting-started
@@ -38,7 +39,9 @@ The [Python for AI Engineering lesson](/learn/setup-and-tooling/python-for-ai-en
 
 Install or update to [Devin Desktop](https://docs.devin.ai/desktop/getting-started). Sign in and open the local lab folder. Select **Devin Local**, not Devin Cloud. If you used Windsurf before, check the [transition FAQ](https://docs.devin.ai/desktop/devin-desktop-faq) for settings and plan information.
 
-Select **Ask** mode. Ask which test class covers partial batches. After checking the answer, select **Code** mode and send the task.
+Select **Ask** mode. Ask which test class covers partial batches.
+
+Before switching to **Code**, add a user-level **Ask** rule for workspace file writes in [Devin Local settings](https://docs.devin.ai/desktop/devin-local/permissions). Code mode can approve workspace edits without prompting if you set only a project rule. Select **Code** mode and send the task.
 
 ```text
 In phases/00-setup-and-tooling/13-python-for-ai-engineering/code/tests/test_main.py, add test_drop_last_keeps_full_batch to BatchTests.
@@ -46,7 +49,7 @@ Assert that list(batches(range(4), 2, drop_last=True)) equals [[0, 1], [2, 3]].
 Change only this test file. Do not add dependencies or modify the implementation.
 ```
 
-Keep permission review enabled. Decline actions that leave the lab directory or change more than the requested test file.
+Approve only edits to the requested test file. Decline actions that leave the lab directory.
 
 ## 3. Verify the test and review the diff
 
@@ -75,6 +78,7 @@ Prepared by the AI Engineering from Scratch contributors. The local suite passed
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Windsurf transition and Devin Local modes | [Transition FAQ](https://docs.devin.ai/desktop/devin-desktop-faq), [Modes](https://docs.devin.ai/desktop/devin-local/modes), [Legacy Cascade](https://docs.windsurf.com/windsurf/cascade/cascade) | Devin Desktop | 2026-12-18 | Documented only. |
+| User-level rules for edit approvals | [Permissions](https://docs.devin.ai/desktop/devin-local/permissions) | Devin Desktop | 2026-12-18 | Documented only. |
 | Monthly price and legacy billing | [Pricing](https://devin.ai/pricing), [Transition FAQ](https://docs.devin.ai/desktop/devin-desktop-faq) | Devin Pro / legacy Windsurf plans | 2026-12-18 | Documented only. |
 
 {{faq}}

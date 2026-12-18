@@ -35,7 +35,7 @@ The [Python for AI Engineering lesson](/learn/setup-and-tooling/python-for-ai-en
 
 ## 2. Choose a provider and attach one file
 
-Install the current CLI from the [OpenCode docs](https://opencode.ai/docs/). Launch it from the lab directory.
+Install Node.js and npm for this installation method. Install the current CLI from the [OpenCode docs](https://opencode.ai/docs/), then launch it from the lab directory.
 
 ```bash
 npm install -g @opencode/cli

@@ -11,6 +11,7 @@ lessons:
 sources:
   - https://zed.dev/docs/ai/configuration
   - https://zed.dev/docs/ai/agent-panel
+  - https://zed.dev/docs/ai/agent-profiles
   - https://zed.dev/pricing
 faq:
   - q: "Do I need an external agent in Zed for this exercise?"
@@ -36,7 +37,7 @@ The [Python for AI Engineering lesson](/learn/setup-and-tooling/python-for-ai-en
 
 Open the lab folder in Zed. Configure a model using the [AI quick start](https://zed.dev/docs/ai/configuration). Open the Agent Panel and start a native Zed Agent thread.
 
-Use an `@` mention to attach the lesson test file. Select your model and send the task.
+Select the **Write** profile and a model that supports tool calls. Use an `@` mention to attach the lesson test file. Send the task.
 
 ```text
 In phases/00-setup-and-tooling/13-python-for-ai-engineering/code/tests/test_main.py, add test_drop_last_keeps_full_batch to BatchTests.
@@ -73,6 +74,7 @@ Prepared by the AI Engineering from Scratch contributors. The local suite passed
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Model setup, file context and diff review | [AI quick start](https://zed.dev/docs/ai/configuration), [Agent Panel](https://zed.dev/docs/ai/agent-panel) | Native Zed Agent | 2026-12-18 | Documented only. |
+| Write profile enables edits | [Agent profiles](https://zed.dev/docs/ai/agent-profiles) | Native Zed Agent | 2026-12-18 | Documented only. |
 | Monthly price and hosted model usage | [Pricing](https://zed.dev/pricing) | Zed Pro | 2026-12-18 | Documented only. |
 
 {{faq}}
