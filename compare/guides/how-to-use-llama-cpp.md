@@ -41,7 +41,7 @@ Launch `llama-server` bound to `127.0.0.1` so the unauthenticated HTTP server st
 
 ```bash
 llama-server \
-  -hf unsloth/Qwen2.5-7B-Instruct-GGUF:Q4_K_M \
+  -hf Qwen/Qwen2.5-7B-Instruct-GGUF:Q4_K_M \
   --host 127.0.0.1 \
   --port 8080 \
   -c 8192 \
