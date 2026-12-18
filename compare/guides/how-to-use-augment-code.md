@@ -9,6 +9,7 @@ lessons:
   - phases/00-setup-and-tooling/13-python-for-ai-engineering
 sources:
   - https://docs.augmentcode.com/cli/setup-auggie/install-auggie-cli
+  - https://registry.npmjs.org/@augmentcode%2Fauggie/1.3.0
   - https://docs.augmentcode.com/cli/overview
   - https://docs.augmentcode.com/cli/permissions
   - https://www.augmentcode.com/pricing
@@ -34,9 +35,10 @@ The [Python for AI Engineering lesson](/learn/setup-and-tooling/python-for-ai-en
 
 ## 2. Sign in and inspect active tool rules
 
-Install Node.js 20 or later with npm. Install Auggie and start its interactive session from the lab directory.
+Install Node.js 22.19.0 or later with npm for Auggie 1.3.0. Check your Node.js version before installing Auggie. Start its interactive session from the lab directory.
 
 ```bash
+node --version
 npm install -g @augmentcode/auggie
 auggie --version
 auggie auth login
@@ -79,7 +81,8 @@ Prepared by the AI Engineering from Scratch contributors. The reference edit inc
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| npm install and runtime | [Install](https://docs.augmentcode.com/cli/setup-auggie/install-auggie-cli) | Auggie 1.3.0 | 2026-12-18 | Firsthand: version and help. Account setup: documented only. |
+| npm install | [Install](https://docs.augmentcode.com/cli/setup-auggie/install-auggie-cli) | Auggie CLI | 2026-12-18 | Firsthand: npm install. Account setup: documented only. |
+| Minimum Node.js version | [npm package metadata](https://registry.npmjs.org/@augmentcode%2Fauggie/1.3.0) | Auggie 1.3.0 | 2026-12-18 | Firsthand: version and help work on 22.19.0. Startup fails on 20.11.1. |
 | Sign-in and project indexing | [Overview](https://docs.augmentcode.com/cli/overview) | Auggie CLI | 2026-12-18 | Documented only. |
 | Interactive rules and tool aliases | [Permissions](https://docs.augmentcode.com/cli/permissions) | Auggie CLI | 2026-12-18 | Documented only. |
 | Seats and included usage | [Pricing](https://www.augmentcode.com/pricing) | Standard | 2026-12-18 | Documented only. |
