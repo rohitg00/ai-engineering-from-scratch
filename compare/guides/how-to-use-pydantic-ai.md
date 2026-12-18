@@ -58,6 +58,7 @@ agent = Agent(
     deps_type=PolicyDeps,
     output_type=PolicyAnswer,
     instructions="Look up the refund policy with the tool before answering.",
+    defer_model_check=True,
 )
 
 @agent.tool
@@ -65,20 +66,22 @@ def get_refund_days(ctx: RunContext[PolicyDeps], plan: str) -> int:
     """Return the refund window in days for a subscription plan."""
     return ctx.deps.refund_days.get(plan.lower(), 0)
 
-deps = PolicyDeps(refund_days={"monthly": 14, "annual": 30})
-result = agent.run_sync("What is the refund window for annual plans?", deps=deps)
-print(result.output)
+if __name__ == "__main__":
+    deps = PolicyDeps(refund_days={"monthly": 14, "annual": 30})
+    result = agent.run_sync("What is the refund window for annual plans?", deps=deps)
+    print(result.output)
 ```
 
-Notice how `deps` keeps database clients, API sessions, and lookup tables injectable instead of hard-coded inside tool globals.
+Notice how `deps` keeps database clients, API sessions, and lookup tables injectable instead of hard-coded inside tool globals. Setting `defer_model_check=True` also lets keyless CI import `agent` before overriding the model in tests.
 
 ## 3. Unit-test tools and schemas with TestModel
 
-Swap in `TestModel()` inside `with agent.override(model=TestModel()):` to verify that tools execute and return valid `PolicyAnswer` schemas in CI without making network requests.
+Swap in `TestModel()` inside `with agent.override(model=TestModel()):` to verify that tools execute and return valid `PolicyAnswer` schemas in CI without making network requests or setting `OPENAI_API_KEY`.
 
 ```python
 from pydantic_ai.models.test import TestModel
 
+deps = PolicyDeps(refund_days={"monthly": 14, "annual": 30})
 with agent.override(model=TestModel()):
     test_result = agent.run_sync("Check monthly refund policy.", deps=deps)
     assert isinstance(test_result.output, PolicyAnswer)
