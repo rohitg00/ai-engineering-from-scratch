@@ -27,7 +27,7 @@ Prepend this input to either example:
 ```python
 from pathlib import Path
 
-image_path = Path("support-flow.png")
+image_path = Path(__file__).with_name("support-flow.png")
 prompt = "What is the first step shown in this support flow?"
 ```
 
