@@ -23,7 +23,7 @@ Choose NeMo Guardrails if this check belongs in a conversation's output rail. Ch
 
 ## Do the same job: enforce a ticket reply prefix
 
-Check two supplied replies: `Ticket: 123` and `Case: 123`. Accept the first and reject the second. These local validation steps are documented only. No text generation is needed.
+Check two supplied replies: `Ticket: 123` and `Case: 123`. Accept the first and reject the second. No text generation is needed.
 
 **NeMo Guardrails:** Install `nemoguardrails`. Save the following as `rails/config.yml`.
 
@@ -38,7 +38,6 @@ rails:
 Save this as `rails/tickets.co`.
 
 ```colang
-define flow check ticket prefix
 define flow check ticket prefix
   $valid = execute valid_ticket
   if not $valid
@@ -100,7 +99,7 @@ Prepared by the AI Engineering from Scratch team. Checked December 18, 2026. Ret
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| Output checks without generation | [NeMo API](https://docs.nvidia.com/nemo/guardrails/run-guardrailed-inference/using-python-apis/check-messages) | LLMRails, Colang 1 | 2026-12-18 | Documented only |
+| Output checks without generation | [NeMo API](https://docs.nvidia.com/nemo/guardrails/run-guardrailed-inference/using-python-apis/check-messages) | NeMo Guardrails 0.25.0, Colang 1 | 2026-12-18 | Tested locally: `True`, then `False` |
 | Regex and failure options | [RegexMatch](https://github.com/guardrails-ai/regex_match) | Local validator | 2026-12-18 | Documented only |
 
 {{faq}}
