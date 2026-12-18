@@ -33,12 +33,12 @@ Install the Python SDK in your environment. You can run Qdrant in memory for tes
 ```bash
 pip install qdrant-client
 docker pull qdrant/qdrant
-docker run -p 6333:6333 -p 6334:6334 \
+docker run -p 127.0.0.1:6333:6333 -p 127.0.0.1:6334:6334 \
   -v "$(pwd)/qdrant_storage:/qdrant/storage:z" \
   qdrant/qdrant
 ```
 
-The container mounts `./qdrant_storage` to `/qdrant/storage` so collections survive restarts. Port 6333 serves REST and the web dashboard at `http://localhost:6333/dashboard`. Port 6334 serves gRPC.
+The container binds to `127.0.0.1` and mounts `./qdrant_storage` to `/qdrant/storage` so collections stay local and survive restarts. Port 6333 serves REST and the web dashboard at `http://localhost:6333/dashboard`. Port 6334 serves gRPC.
 
 ## 2. Create a collection and upsert points
 
