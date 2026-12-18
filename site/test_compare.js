@@ -399,6 +399,31 @@ test('writing prunes stale pages and leaves other hub folders alone', t => {
   assert.ok(SOURCES.some(item => item.dir === 'hubs/how-to' && item.url('do-it') === '/how-to/do-it'));
 });
 
+test('AI infrastructure comparisons publish decision and evidence sections in both formats', () => {
+  const built = compare.buildCompare({ version: false });
+  const index = built.pages.find(page => page.href === '/compare');
+  for (const slug of [
+    'pgvector-vs-pinecone', 'qdrant-vs-weaviate', 'milvus-vs-qdrant', 'chroma-vs-lancedb',
+    'vllm-vs-tgi', 'vllm-vs-tensorrt-llm', 'llama-cpp-vs-ollama', 'ray-serve-vs-triton',
+    'ragas-vs-deepeval', 'promptfoo-vs-deepeval', 'inspect-ai-vs-lm-evaluation-harness',
+    'langfuse-vs-langsmith', 'arize-phoenix-vs-langfuse',
+  ]) {
+    const href = `/compare/${slug}`;
+    const page = built.pages.find(item => item.href === href);
+    assert.ok(page, href);
+    assert.equal(page.entry.data.group, 'concepts', href);
+    assert.ok(mainOf(index.html).includes(`href="${href}"`), href);
+    const html = mainOf(page.html);
+    const markdown = built.files.get(`agent-pages/compare/${slug}.md`);
+    assert.match(html, /<p class="hub-lede">Choose .* if .*Choose .* if .*Switching /, href);
+    for (const heading of ['Do the same job:', 'What changes the decision?', 'Price for the same workload', 'What switching involves', 'Research and verification']) {
+      assert.ok(html.includes(heading), `${href} HTML: ${heading}`);
+      assert.ok(markdown.includes(`## ${heading}`), `${href} Markdown: ${heading}`);
+    }
+    assert.match(markdown, /\| Claim checked \| Source \| Plan or version \| Date checked \| Evidence \|/, href);
+  }
+});
+
 test('the compare sitemap lists clean URLs with the updated date and joins the sitemap index list', t => {
   const siteDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiefs-compare-sitemap-'));
   t.after(() => fs.rmSync(siteDir, { recursive: true, force: true }));
