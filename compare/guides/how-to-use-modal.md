@@ -15,7 +15,7 @@ sources:
   - https://modal.com/docs/guide/volumes
 faq:
   - q: "How does Modal bill for GPU inference?"
-    a: "Modal bills per second while containers run, including idle time during the scaledown window and any warm containers kept alive by min_containers. Idle deployments scale down to zero once that window expires."
+    a: "Modal bills per second while containers run, including idle time during the scaledown window and any warm containers kept alive by min_containers. Idle deployments scale down to zero once that window expires when min_containers is 0 (the default)."
   - q: "How do I avoid redownloading model weights on every cold start in Modal?"
     a: "Attach a persistent modal.Volume to your function and cache Hugging Face weights there, or bake weights into the container image layer."
   - q: "What is the difference between modal run and modal deploy?"
@@ -80,7 +80,11 @@ app = modal.App("example-endpoint")
 
 @app.function(image=image, volumes={"/cache": volume})
 def seed_cache() -> str:
-    Path("/cache/model.txt").write_text("cached-weights-v1", encoding="utf-8")
+    volume.reload()
+    marker = Path("/cache/model.txt")
+    if marker.exists():
+        return "exists"
+    marker.write_text("cached-weights-v1", encoding="utf-8")
     volume.commit()
     return "committed"
 
