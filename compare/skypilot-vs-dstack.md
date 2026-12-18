@@ -12,6 +12,7 @@ sources:
   - https://docs.skypilot.ai/en/stable/reference/yaml-spec.html
   - https://docs.skypilot.ai/en/stable/getting-started/quickstart.html
   - https://dstack.ai/docs/concepts/tasks/
+  - https://dstack.ai/docs/concepts/fleets/
   - https://github.com/skypilot-org/skypilot/releases
   - https://github.com/dstackai/dstack/releases
 faq:
@@ -35,18 +36,19 @@ run: nvidia-smi -L
 
 Run `sky launch -c gpu-pilot sky-pilot.yaml`. Read the job output and run `sky down gpu-pilot` to release the cluster.
 
-**dstack:** Select a project with an eligible backend or fleet. Save as `dstack-pilot.yml`.
+**dstack:** Select a project with an H100-capable fleet, or [create one first](https://dstack.ai/docs/concepts/fleets/). Replace `gpu-fleet` with its name. Save as `pilot.dstack.yml`.
 
 ```yaml
 type: task
 name: gpu-pilot
+fleets: [gpu-fleet]
 resources:
   gpu: H100:1
 commands:
   - nvidia-smi -L
 ```
 
-Run `dstack apply -f dstack-pilot.yml` and check the attached log. Check whether any fleet capacity remains allocated.
+Run `dstack apply -f pilot.dstack.yml` and check the attached log. Check whether any fleet capacity remains allocated.
 
 ## What changes the decision?
 
