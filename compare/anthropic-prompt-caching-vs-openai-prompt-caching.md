@@ -47,7 +47,9 @@ for ticket in tickets:
                  "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": "Return one route label: " + ticket}],
     )
-    print(result.content[0].text, result.usage.cache_creation_input_tokens,
+    label = next((block.text for block in result.content if block.type == "text"),
+                 f"No text returned ({result.stop_reason})")
+    print(label, result.usage.cache_creation_input_tokens,
           result.usage.cache_read_input_tokens)
 ```
 
