@@ -30,7 +30,7 @@ Use Outlines with local open-weight models when you want token-level constrained
 Install `outlines` alongside your chosen backend (for example `transformers` and `torch` for local Hugging Face models, or `openai` for hosted APIs).
 
 ```bash
-pip install outlines transformers torch pydantic
+pip install outlines transformers torch accelerate pydantic
 ```
 
 Outlines compiles each schema once and reuses the compiled grammar across calls so per-request overhead stays low.
