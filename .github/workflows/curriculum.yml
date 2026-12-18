@@ -280,6 +280,8 @@ jobs:
         run: node site/build-credits.js --check && node --test site/test_credits.js
       - name: every sitemap lists only canonical clean URLs
         run: node --test site/test_sitemap_urls.js
+      - name: second LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_2.js
       - name: synced writing keeps full articles and canonical metadata
         run: node --test site/test_portfolio_sync.js site/test_writing_mirror.js site/test_portfolio_cache.js site/test_writing_seo.js
       - name: learning paths links and routes stay valid
