@@ -66,7 +66,11 @@ If your pipeline stores columns under different names such as `contexts_v1`, pas
 
 ## 3. Run evaluate() with explicit runtime controls
 
-Call `evaluate(dataset)` with your chosen metrics, judge LLM, embeddings, and runtime settings. Set `allow_nest_asyncio=False` in production async services to avoid event-loop conflicts.
+Export `OPENAI_API_KEY` before calling `evaluate()` with default judge models, or pass custom `llm` and `embeddings` objects. Set `allow_nest_asyncio=False` in production async services to avoid event-loop conflicts.
+
+```bash
+export OPENAI_API_KEY="sk-..."
+```
 
 ```python
 result = evaluate(
