@@ -11,6 +11,7 @@ lessons:
 sources:
   - https://kserve.github.io/website/docs/model-serving/predictive-inference/frameworks/sklearn
   - https://docs.seldon.ai/seldon-core-2/user-guide/examples/k8s-examples
+  - https://docs.seldon.ai/seldon-core-2/user-guide/models/storage-secrets
   - https://docs.seldon.ai/mlserver/examples/sklearn
   - https://github.com/kserve/kserve/releases
   - https://github.com/SeldonIO/seldon-core/releases
@@ -48,7 +49,7 @@ spec:
 {"name":"iris","implementation":"mlserver_sklearn.SKLearnModel","parameters":{"uri":"./model.joblib"}}
 ```
 
-Apply this Model in the namespace of the Seldon installation.
+Create an [Rclone storage secret](https://docs.seldon.ai/seldon-core-2/user-guide/models/storage-secrets) named `iris-s3` in the Seldon namespace. Configure a remote named `s3` with read access to your bucket. Replace the bucket placeholder and apply this Model in the same namespace.
 
 ```yaml
 apiVersion: mlops.seldon.io/v1alpha1
@@ -57,6 +58,7 @@ metadata:
   name: iris
 spec:
   storageUri: "s3://YOUR_BUCKET/seldon-iris"
+  secretName: iris-s3
   requirements:
     - sklearn
 ```
