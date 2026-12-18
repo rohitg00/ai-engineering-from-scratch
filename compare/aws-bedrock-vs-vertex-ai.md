@@ -10,7 +10,7 @@ lessons:
   - phases/17-infrastructure-and-production/27-finops-llms
 sources:
   - https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-converse-api.html
-  - https://aws.amazon.com/blogs/big-data/build-rag-ready-indexes-from-amazon-s3-with-amazon-opensearch-intelligent-ingestion/
+  - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.csv
   - https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite
   - https://cloud.google.com/model-garden/pricing
   - https://docs.cloud.google.com/gemini/platform/models/migrate/openai/migrate-code
@@ -78,7 +78,7 @@ The expected label is `billing`; neither example guarantees exact wording. The e
 
 Assume one team processes 10,000 tickets per month with 20 million uncached input tokens and 5 million billable output tokens (including billable reasoning where applicable). Compare USD inference charges before taxes, with no paid tools, caching, or batch discounts. Real token counts may differ.
 
-Bedrock Nova 2 Lite at the quoted US on-demand rates: **20 × $0.30 + 5 × $2.50 = $18.50**. Vertex AI Gemini 3.5 Flash-Lite at global Standard PayGo rates: **20 × $0.30 + 5 × $2.50 = $18.50**. No provisioned capacity is assumed. Non-global Gemini prices differ, and the models are not interchangeable.
+Bedrock Nova 2 Lite on the US geographic inference profile from `us-east-1`: **20 × $0.33 + 5 × $2.75 = $20.35**. Vertex AI Gemini 3.5 Flash-Lite at global Standard PayGo rates: **20 × $0.30 + 5 × $2.50 = $18.50**. No provisioned capacity is assumed. Non-global Gemini prices differ, and the models and routing boundaries are not interchangeable.
 
 ## What switching involves
 
@@ -91,7 +91,7 @@ Prepared by AI Engineering From Scratch. The evidence below distinguishes docume
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Bedrock Converse example and model ID | [Official reference](https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-converse-api.html) | US Nova 2 Lite profile | 2026-12-18 | Documented only |
-| Published Nova 2 Lite input and output rates | [Official reference](https://aws.amazon.com/blogs/big-data/build-rag-ready-indexes-from-amazon-s3-with-amazon-opensearch-intelligent-ingestion/) | Bedrock public rates | 2026-12-18 | Documented only |
+| Nova 2 Lite input and output rates (SKUs `FY8T82UUN7VZR55K` and `DY69Q8C3F88CHA2Q`) | [AWS Price List CSV](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.csv) | US geographic on-demand, N. Virginia | 2026-12-18 | Documented only |
 | Gemini availability and version | [Official reference](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite) | Global Standard PayGo | 2026-12-18 | Documented only |
 | Gemini model prices | [Official reference](https://cloud.google.com/model-garden/pricing) | Global Standard PayGo | 2026-12-18 | Documented only |
 | Vertex AI client construction | [Official reference](https://docs.cloud.google.com/gemini/platform/models/migrate/openai/migrate-code) | Google Gen AI SDK | 2026-12-18 | Documented only |

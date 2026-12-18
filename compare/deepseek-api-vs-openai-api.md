@@ -53,7 +53,8 @@ Install `openai` and set `OPENAI_API_KEY`.
 ```python
 from openai import OpenAI
 
-response = OpenAI().chat.completions.create(
+client = OpenAI(base_url="https://api.openai.com/v1")
+response = client.chat.completions.create(
     model="gpt-5.4-mini",
     messages=[{"role": "user", "content": prompt}],
     max_completion_tokens=256,

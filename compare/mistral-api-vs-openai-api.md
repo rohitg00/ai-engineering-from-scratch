@@ -18,7 +18,7 @@ faq:
     a: "No. The API task and modeled token workload match, not the model, tokenizer or accuracy."
 ---
 
-Choose Mistral API if its Flash model meets your quality target at the quoted rates. Choose OpenAI API if Responses workflows or your existing integration matter more than one classifier's token costs. Switching probably isn't worth it if you would have to rebuild adjacent workflows to save money on one small job.
+Choose Mistral API if your team can use a Public Preview model and Mistral 5 Flash meets your quality target at the quoted rates. Choose OpenAI API if Responses workflows or your existing integration matter more than one classifier's token costs. Switching probably isn't worth it if you would have to rebuild adjacent workflows to save money on one small job.
 
 ## Do the same job: classify a support ticket
 
@@ -52,7 +52,8 @@ Install `openai` and set `OPENAI_API_KEY`.
 ```python
 from openai import OpenAI
 
-response = OpenAI().chat.completions.create(
+client = OpenAI(base_url="https://api.openai.com/v1")
+response = client.chat.completions.create(
     model="gpt-5.4-mini",
     messages=[{"role": "user", "content": prompt}],
     max_completion_tokens=256,
@@ -86,7 +87,7 @@ Prepared by AI Engineering From Scratch. The evidence below distinguishes docume
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| Model ID and token prices | [Official reference](https://docs.mistral.ai/models/mistral-5-flash) | Mistral 5 Flash | 2026-12-18 | Documented only |
+| Model ID, launch status and token prices | [Official reference](https://docs.mistral.ai/models/mistral-5-flash) | Mistral 5 Flash, Public Preview | 2026-12-18 | Documented only |
 | Client construction and chat request | [Official reference](https://docs.mistral.ai/inference/quickstarts/send-your-first-request) | Mistral Python SDK | 2026-12-18 | Documented only |
 | Current OpenAI model and rates | [Official reference](https://developers.openai.com/api/docs/models/gpt-5.4-mini) | GPT-5.4 mini | 2026-12-18 | Documented only |
 | OpenAI chat request | [Official reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/) | Chat Completions | 2026-12-18 | Documented only |
