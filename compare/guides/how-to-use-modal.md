@@ -78,7 +78,7 @@ volume = modal.Volume.from_name("model-cache", create_if_missing=True)
 app = modal.App("example-endpoint")
 
 @app.function(image=image, volumes={"/cache": volume})
-@modal.fastapi_endpoint(method="GET")
+@modal.fastapi_endpoint(method="GET", requires_proxy_auth=True)
 def health() -> dict:
     return {"status": "ok", "cache": "/cache"}
 ```
@@ -90,7 +90,7 @@ modal volume create model-cache
 modal deploy serve_app.py
 ```
 
-Protect any public Modal web endpoint with bearer token verification or Modal proxy auth headers before sending production traffic.
+`requires_proxy_auth=True` enforces Modal proxy auth headers (`Modal-Key` and `Modal-Secret`) so unauthenticated callers cannot trigger billable compute.
 
 ## 4. Control cold starts and GPU costs
 
