@@ -78,7 +78,7 @@ Validate or size-limit any files you read back from the sandbox before passing t
 |---|---|---|
 | Hard lifetime cap | `Sandbox.create(timeout=60)` | Stops abandoned sandboxes from billing indefinitely |
 | Clean teardown | Always use `with Sandbox.create() as sbx:` | Terminates the microVM immediately after the turn |
-| Outbound egress | Pass `allow_internet_access=False` for sensitive files | Blocks untrusted code from exfiltrating uploaded data |
+| Outbound egress | Pass `allow_internet_access=False` for sensitive files | Blocks outbound network exfiltration (still inspect returned files and stdout) |
 | Secret isolation | Never copy host `.env` into the sandbox | Prevents prompt injection from exfiltrating API keys |
 | Output truncation | Cap `stdout` and `stderr` length before returning to the LLM | Stops infinite print loops from overflowing context |
 
