@@ -30,7 +30,7 @@ caption: Read left to right for a request, and top to bottom for the suspend. Th
 
 ## The program
 
-The demo is one Python file of 125 lines with no dependencies. It starts one `kubectl ate proxy actor` for each actor that you name. It listens on one port and forwards `/<actor>/<path>` to the proxy of that actor.
+The demo uses one Python file and the standard library. It starts one `kubectl ate proxy actor` for each actor that you name. It listens on one port and forwards `/<actor>/<path>` to the proxy of that actor.
 
 ```bash
 python3 suspender.py --atespace demo-idle --idle 30 --listen 8080 busy bursty rare
@@ -122,10 +122,45 @@ ts	actor	http	seconds	body
 
 After 60 seconds both places were still taken by `busy` and `bursty`, and `bursty` had been quiet for 55 seconds. The request for `rare` waited the 5 second parking budget and returned 503. [Request parking](#s-request-parking) explains that wait.
 
+## When the reply comes before the work ends
+
+Your actor returns `202` and spends 90 seconds building a report. The demo sees the connection close. At 30 seconds it can suspend the process that still owes you a report. A usage sample every minute cannot protect that first interval. A job waiting for a database can use almost no CPU.
+
+A reply of `200` or `202` tells the suspender that the actor is running, even if the request woke it. A `202` leaves the job unfinished.
+
+Give the gateway a set of unfinished jobs for each actor. Register a job before you return `202`. Remove it after the result is safe outside the actor. When the last job finishes, start a fresh quiet interval.
+
+Try this decision in a Python shell. The clock starts at the reply. The two jobs finish at different times.
+
+```python
+running = False
+jobs = {"report", "index"}
+status = 202
+if status in (200, 202):
+    running = True
+last = 0
+
+def due(now, open_requests):
+    return running and not jobs and open_requests == 0 and now - last >= 30
+
+assert not due(31, 0)
+jobs.remove("index")
+assert not due(60, 0)
+jobs.remove("report")
+last = 90
+assert not due(119, 0)
+assert not due(120, 1)
+assert due(120, 0)
+```
+
+This is a change to the decision, separate from the recorded demo. In the suspender, update the set and the timer under the same lock that marks an actor for suspend. A new job must wait while that mark is set.
+
+For a long job, let its owner renew a deadline. If the owner stops renewing, check the job record before releasing the worker. A lost heartbeat proves only that a message is missing. After a gateway restart, rebuild the set from durable job records before the first sweep. Count each job once even if its client retries.
+
 ## Limits of the design
 
 - **It sees only its own traffic.** A request that reaches the router another way does not reset the timer. Send all traffic through the suspender, or the suspender stops an actor that is in use.
-- **Idle means no request, not no work.** An actor that computes after it answers looks idle. The usage events can cover that case, at a delay of one minute.
+- **Idle means no request, not no work.** An actor that computes after it answers looks idle. Track jobs that outlive the request.
 - **One process holds the state.** A restart forgets the last request times. The demo then reads the state of each actor and starts its timers again.
 - **A request can arrive during a suspend.** The demo holds a new request until its suspend call ends, and then forwards it. Your own suspender needs the same rule for each actor. A request that reaches the router another way still gets a 503.
 - **The demo uses the CLI.** Each suspend starts one process and uses the shared identity of the CLI.
@@ -140,7 +175,7 @@ Suspend in the default asynchronous mode, as the demo does. Then read [Snapshot 
 
 ```takeaways
 - Put one component in the request path that records the last request for each actor.
-- Suspend an actor only when it has no open request and has been quiet for your idle time.
+- Wait for open requests and background jobs to finish before starting the idle timer.
 - Send all actor traffic through that component, or it suspends actors that are in use.
 - Choose the idle time from the measured resume time of your own actor.
 ```

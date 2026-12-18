@@ -20,7 +20,8 @@
     "Size a WorkerPool, and say what a client sees when the pool is full.",
     "Write an egress policy, inject a credential, and choose between the Envoy and the agentgateway dataplane.",
     "Find the cause of a 500 or a 503 from its text, and bring a crashed actor back with RevertActor.",
-    "Build the parts Substrate leaves to you: an idle suspender, a stateful agent actor, a tool sandbox, and a failure drill."
+    "Check a GKE install, read worker capacity and trace one slow restore across components.",
+    "Build an idle suspender, a stateful agent, a tool sandbox, a failure drill and a chat gateway."
   ],
   "palette": [
     {
@@ -324,7 +325,7 @@
       "number": 8,
       "title": "Operate and Debug",
       "thesis": "Postgres and ate-api-server are on every request path, so their health is the health of every actor.",
-      "summary": "Postgres and the object store, what fails when a dependency is down, symptoms and their fixes, the upgrade path, and the limits at v1.0.0.",
+      "summary": "Postgres and the object store, dependency failures, upgrades, limits, WorkerPool metrics and traces of a single request.",
       "accent": "rose",
       "sections": [
         {
@@ -346,14 +347,22 @@
         {
           "id": "8.5",
           "file": "sections/8-5-limits-at-v1-0-0.md"
+        },
+        {
+          "id": "8.6",
+          "file": "sections/8-6-workerpool-metrics.md"
+        },
+        {
+          "id": "8.7",
+          "file": "sections/8-7-actor-logs-and-traces.md"
         }
       ]
     },
     {
       "number": 9,
       "title": "Build",
-      "thesis": "Four small programs that you can run show what you must build around Substrate: an idle suspender, a stateful agent, a tool sandbox, and a failure drill.",
-      "summary": "An idle suspender, an agent actor that keeps its conversation, a sandbox for commands you do not trust, and a drill for six failures.",
+      "thesis": "Your application decides when to suspend an actor, which work to keep and how long a user should wait for a reply.",
+      "summary": "An idle suspender, an agent that keeps its conversation, a tool sandbox, a failure drill and a chat gateway.",
       "accent": "green",
       "sections": [
         {
@@ -371,6 +380,10 @@
         {
           "id": "9.4",
           "file": "sections/9-4-a-failure-drill.md"
+        },
+        {
+          "id": "9.5",
+          "file": "sections/9-5-a-chat-gateway.md"
         }
       ]
     }

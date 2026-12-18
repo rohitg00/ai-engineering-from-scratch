@@ -125,6 +125,44 @@ For a tool sandbox this is the result that you want. A busy command cannot take 
 
 That number depends on the golden snapshot. This actor holds a Python process and no data. [SuspendActor and ResumeActor](#s-suspendactor-and-resumeactor) shows how the time grows with memory.
 
+## When a tool needs a second call
+
+The six tasks above start clean. A tool that writes a file in one call and reads it in another needs a different rule. Keep one actor for the task and discard it when the task ends.
+
+The optional `ate-env` client gives you that interface {{code}}. Its API creates an actor with the environment ID as its name. A guest inside the actor runs commands and handles files. The same environment also exposes tools over the Model Context Protocol (MCP).
+
+This is a source check of the alpha client against Substrate v1.0.0. We did not deploy the environment service. The quickstart in Part 2 alone does not install it.
+
+| Before the exercise | Check |
+|---|---|
+| `ate-env-api` in the `ate-env` namespace | The API can call the router with its own identity. Keep the other clients on the ingress list. |
+| The default template in the `ate-env` atespace | The guest image and its golden snapshot are ready. A template with its own bucket needs `PerTemplateSnapshotLocation` on the server and client. |
+| A worker that fits the template | Check the CPU and memory limits of the guest before you try the first command. |
+
+The MCP handler reads the environment ID from the URL. It does not check whether the caller owns that environment {{code}}. For multiple users, put the API behind a gateway that authenticates each caller and checks access to the requested atespace and environment. Block direct access to the API.
+
+On a private workstation, forward the API in one terminal. Use the matching CLI with its default local endpoint in a second terminal. Use a new environment ID.
+
+```bash
+kubectl -n ate-env port-forward svc/ate-env-api 7777:7777
+```
+
+```bash
+ate-env create proof-42
+printf 'items=7\n' | ate-env proof-42 write /tmp/result
+ate-env proof-42 shell 'wc -c < /tmp/result'
+ate-env suspend proof-42
+kubectl ate get actor proof-42 -a ate-env
+ate-env proof-42 read /tmp/result
+kubectl ate get actor proof-42 -a ate-env
+```
+
+Check for eight bytes including the newline. The memory template should return `items=7` after the suspend. Compare the two states and the worker assignment. A file under `/tmp` is a poor test of durable storage. Repeat with a mounted durable directory before relying on files under volumes fidelity.
+
+For an MCP client, connect to `http://127.0.0.1:7777/v1alpha/envs/proof-42/mcp`. List tools, then call `read_file` on `/tmp/result`. Both clients should see the same file. Treat access to `shell` and `write_file` as permission to change that environment. Verify egress on the actor separately.
+
+Finish with `ate-env delete proof-42` and stop the port forward. Use a fresh environment for the next task.
+
 ## Limits of the demo
 
 - The actor has no authentication. A caller that can reach it can run commands. Put it behind your agent, and give the router a strict allow list.
@@ -147,4 +185,4 @@ Write the egress policy before the first command runs. An actor with no policy c
 - Count on `cpuMillicores` as a hard cap, and time sandbox work with a wall clock on a fixed task.
 ```
 
-Sources: capture/lab/N-demos/tool-sandbox/tasks.tsv, capture/lab/N-demos/tool-sandbox/egress-policy-live.yaml, capture/lab/N-demos/tool-sandbox/lifecycle.log, capture/lab/summary/demos-x86.json, capture/lab/Q-network/n-cpu-limit/40-work.tsv, capture/lab/summary/cpu-limit-x86.json, capture/demos/tool-sandbox/sandbox.py, capture/demos/tool-sandbox/template.yaml, capture/demos/tool-sandbox/run.sh; api/ateapi/v1/ateapi.proto (RevertActor, EgressRule), internal/ocispec/ocispec.go (the CPU quota), docs/reference/sandbox-classes.md and docs/guides/egress-trust-bundle.md at v1.0.0
+Sources: capture/lab/N-demos/tool-sandbox/tasks.tsv, capture/lab/N-demos/tool-sandbox/egress-policy-live.yaml, capture/lab/N-demos/tool-sandbox/lifecycle.log, capture/lab/summary/demos-x86.json, capture/lab/Q-network/n-cpu-limit/40-work.tsv, capture/lab/summary/cpu-limit-x86.json, capture/demos/tool-sandbox/sandbox.py, capture/demos/tool-sandbox/template.yaml, capture/demos/tool-sandbox/run.sh; api/ateapi/v1/ateapi.proto (RevertActor, EgressRule), internal/ocispec/ocispec.go (the CPU quota), docs/reference/sandbox-classes.md and docs/guides/egress-trust-bundle.md at v1.0.0; agent-substrate/env at 4014d5816f9cfb389256fd8cc25ae020d40162e2, go.mod, README.md, cmd/ate-env/main.go, cmd/ate-env/manifest.go, cmd/ate-env-api/main.go, internal/ate/client.go, internal/apiservice/server.go, internal/mcp/server.go and internal/mcp/server_test.go, checked 2026-12-18.

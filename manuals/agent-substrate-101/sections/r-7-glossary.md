@@ -8,6 +8,7 @@ The meanings come from the Agent Substrate source and documentation at v1.0.0 an
 |---|---|---|
 | Access policy | A list of bindings that grants roles on the API, for one atespace or for the whole install | [5.2](#s-access-policies) |
 | Actor | One isolated workload with an identity and a state that Substrate can suspend to a snapshot and resume on a fitting worker. While a node holds its last snapshot, it resumes on that node | [1.1](#s-what-substrate-does-and-what-it-leaves-to-you) |
+| Actor UID | The identifier of one actor from creation to deletion. Reusing a name gives you a new UID. | [8.7](#s-actor-logs-and-traces) |
 | Actor JWT | A signed token that states the identity of one actor, which the egress gateway can attach to an outbound request | [5.3](#s-actor-jwts) |
 | `ACTOR_STATE_CRASHED` | The state of an actor whose sandbox, worker, or restore was lost. Only a revert or a delete leaves it. | [3.5](#s-crashed-and-revertactor) |
 | ActorTemplate | The record that describes the containers, the resource limits, and the snapshot fidelity of the actors made from it | [3.1](#s-actortemplate-and-the-golden-snapshot) |
@@ -27,6 +28,7 @@ The meanings come from the Agent Substrate source and documentation at v1.0.0 an
 | Binding | One role with the identities that hold it, inside an access policy | [5.2](#s-access-policies) |
 | Bootstrap owner | A principal from the server flag `--authz-bootstrap-owners` that always holds the global owner role | [5.2](#s-access-policies) |
 | Bucket | The object store location that holds durable snapshots. In our clusters it is `ate-snapshots` on rustfs. | [8.1](#s-postgres-and-the-object-store) |
+| Chat gateway | A service that receives chat turns from clients and forwards them to an actor | [9.5](#s-a-chat-gateway) |
 | Crashed | The actor state after a sandbox or a worker is lost, or after a failed resume. Only a revert or a delete leaves it. | [3.5](#s-crashed-and-revertactor) |
 | Credential injection | The egress gateway replaces a header of an outbound request with a secret that the actor never holds | [6.5](#s-credential-injection) |
 | Credential provider | The service that returns that secret to the egress gateway | [6.5](#s-credential-injection) |
@@ -42,6 +44,7 @@ The meanings come from the Agent Substrate source and documentation at v1.0.0 an
 | Golden tag | The tag under which Substrate stores the golden snapshot of a template | [3.1](#s-actortemplate-and-the-golden-snapshot) |
 | gVisor | The sandbox class that runs an actor under a user-space kernel. The API has no default class: each WorkerPool names exactly one. The pool of the counter demo names gVisor. | [4.2](#s-sandbox-classes) |
 | Harness | The runtime that executes an agent and decides when to suspend its actor. In kagent it is also the object that names the WorkerPool and the snapshot location. | [7.1](#s-kagent-on-substrate) |
+| HorizontalPodAutoscaler | A Kubernetes controller that asks for a replica count from the metrics you select | [8.6](#s-workerpool-metrics) |
 | Ingress allowlist | The list of client identities that the router accepts | [5.1](#s-client-authentication) |
 | Installer | The program `ate-setup`, which installs and removes Agent Substrate from a checkout of the tag | [2.1](#s-install-with-ate-setup) |
 | Interception CA | The certificate authority whose key signs the certificates that the egress gateway shows to an actor for an `https` rule | [6.4](#s-tls-interception) |
@@ -59,6 +62,7 @@ The meanings come from the Agent Substrate source and documentation at v1.0.0 an
 | Placement | The choice of a worker for an actor that resumes | [4.3](#s-placement) |
 | Plugin | The binary `kubectl-ate`, which `kubectl` runs for each command that starts with `kubectl ate` | [2.2](#s-kubectl-ate) |
 | Preview feature | A feature that is off unless the server flag `--preview` and the client header both allow it | [the flags reference](#s-ref-flags-and-gates) |
+| PromQL | The query language that Prometheus uses for metrics | [8.6](#s-workerpool-metrics) |
 | Principal | The identity that `ate-api-server` derives from a credential, and the name that access policies grant roles to | [5.1](#s-client-authentication) |
 | Proxy | `kubectl ate proxy actor`: a local listener that forwards TCP to one actor through the router | [2.3](#s-your-first-actor-and-the-proxy) |
 | Request parking | The router holds a request and tries again while no worker has room | [4.4](#s-request-parking) |
@@ -75,6 +79,7 @@ The meanings come from the Agent Substrate source and documentation at v1.0.0 an
 | Snapshot | The saved state of an actor at one suspend | [3.4](#s-snapshot-fidelity-and-where-a-snapshot-lives) |
 | Snapshot cache | A directory on the node that keeps downloaded snapshot files for later resumes | [8.1](#s-postgres-and-the-object-store) |
 | Snapshot fidelity | How much a snapshot holds: volumes only, the root filesystem too, or process memory too | [3.4](#s-snapshot-fidelity-and-where-a-snapshot-lives) |
+| Span | One timed operation inside a trace | [8.7](#s-actor-logs-and-traces) |
 | SPIFFE ID | The identity in a client certificate, such as `spiffe://cluster.local/ns/ate-system/sa/atenet-client` | [5.1](#s-client-authentication) |
 | Standing port-forward | One `kubectl port-forward` that you keep open, so that parallel CLI calls do not each open their own | [7.1](#s-kagent-on-substrate) |
 | Suspend | Write a snapshot of a running actor and release its worker | [3.3](#s-suspendactor-and-resumeactor) |
@@ -83,6 +88,7 @@ The meanings come from the Agent Substrate source and documentation at v1.0.0 an
 | Tag | A named copy of the snapshot of a suspended actor, from which new actors can start | [3.4](#s-snapshot-fidelity-and-where-a-snapshot-lives), [the API reference](#s-ref-api-methods) |
 | TLS interception | The egress gateway ends the TLS connection of the actor and opens its own to the host, so that it can read the request | [6.4](#s-tls-interception) |
 | TLS pass-through | The egress gateway forwards the TLS connection unread, after it checks the server name | [6.4](#s-tls-interception) |
+| Trace ID | An identifier that connects the steps of a request across components | [8.7](#s-actor-logs-and-traces) |
 | Trust bundle | The file that holds the interception CA certificate, so that the actor can verify intercepted connections. A sandbox has it only when its template mounts a `systemInfo` volume with a `trustBundle` source. The code in the actor must also be set to trust it. | [6.4](#s-tls-interception) |
 | Turn | In kagent, one user message and the reply to it. kagent resumes the actor before the turn and suspends it after. | [7.1](#s-kagent-on-substrate) |
 | Wakeup probe | An HTTP check in a template that a resume waits for before the actor counts as running | [3.1](#s-actortemplate-and-the-golden-snapshot) |

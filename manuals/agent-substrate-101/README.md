@@ -4,10 +4,10 @@ Agent Substrate v1.0.0 on Kubernetes, from the first actor to a cluster that you
 
 ## What is in it
 
-- 40 sections in 9 parts, then ten reference sections. Part 1 puts the whole system on one page. Parts 2 to 6 cover the install, actors, workers and capacity, identity and access, and the network. Part 7 connects kagent 1.0, agentgateway v1.7.0, and Agent Executor. Part 8 covers operation, failure, and upgrade. Part 9 builds four agents that you can run.
+- 43 sections in 9 parts, then ten reference sections. Part 1 puts the whole system on one page. Parts 2 to 6 cover the install, actors, workers and capacity, identity and access, and the network. Part 7 connects kagent 1.0, agentgateway v1.7.0, and Agent Executor. Part 8 covers failures, upgrades, capacity metrics and traces. Part 9 builds five programs that you can run.
 - Each measured number names its machine and the number of runs. Pages that this edition does not measure yet say so, and section 8.5 lists the runs that come in the next edition.
-- 75 figures and a cover plate, drawn with the figure kit. The charts read the summary files, and most show each run, not only a median.
-- 177 listings. Each one is cut from a recorded file or from the source at the pinned tag, and the audit checks it line for line.
+- 78 figures and a cover plate, drawn with the figure kit. The charts read the summary files, and most show each run, not only a median.
+- 180 listings. Each one is cut from a recorded file or from the source at the pinned tag, and the audit checks it line for line.
 - Section 1.1 sets each headline claim of the project site beside the result that we measured.
 
 ## Files
@@ -21,7 +21,7 @@ Agent Substrate v1.0.0 on Kubernetes, from the first actor to a cluster that you
 | `capture/lab/summary/` | 38 summary files that the tables and charts read |
 | `capture/lab/REDACTIONS.txt` | each file that was cut, shortened, or scrubbed before it was committed, and why |
 | `capture/run.py` | rebuilds the summaries from the recordings and checks them, with no network |
-| `capture/demos/` | four demos with their recorded runs: an idle suspender, a stateful agent, a tool sandbox, and a failure drill |
+| `capture/demos/` | four recorded cluster demos and a chat gateway that can replay both recorded agent sessions |
 | `research/brief.md` | the research brief that the manual was written from |
 
 ## The pin
@@ -32,7 +32,8 @@ Agent Substrate v1.0.0 on Kubernetes, from the first actor to a cluster that you
 | kagent | v1.0.0 |
 | agentgateway | v1.7.0 |
 | Agent Executor | commit `a72b8ca4`, and release v0.3.1 for one comparison |
-| Verified | 2026-11-12 to 2026-11-13 |
+| Cluster recordings | 2026-11-12 to 2026-11-13 |
+| Deployment and monitoring examples | Checked on 2026-12-18 against the pinned source. No live GKE or autoscaler run. |
 
 ## The recording hosts
 
@@ -48,15 +49,28 @@ The clusters are kind clusters with one to three nodes. The kagent and Agent Exe
 
 Start with the front matter, "How to read this manual". It installs Agent Substrate from the release images and wakes one actor. Read Part 1 once and completely. After that, go to the page that answers your question. When something breaks, start at the symptom table in section 8.3.
 
-## Run the recordings again
+## Try it without a cluster
 
-The recordings need a Kubernetes cluster, so they cannot run in CI. The scripts of each experiment are in its folder under `capture/lab/`, and `capture/README.md` lists the machines, the versions, and the method. The four demos in `capture/demos/` each have a README and a `run.sh`.
-
-The summaries rebuild offline:
+Read the [worker bookings](sections/8-6-workerpool-metrics.md) or [match the two restore logs](sections/8-7-actor-logs-and-traces.md). The [chat gateway](sections/9-5-a-chat-gateway.md) replays the same turns under two snapshot settings. Run from the repository root.
 
 ```bash
-cd manuals/agent-substrate-101
-python3 capture/run.py --check
+capture=manuals/agent-substrate-101/capture
+gateway="$capture/demos/turn-gateway"
+python3 "$gateway/gateway.py" --replay "$capture/lab/N-demos/stateful-agent/session-memory.tsv"
+python3 "$gateway/gateway.py" --replay "$capture/lab/N-demos/stateful-agent/session-volumes.tsv"
+python3 -m unittest discover -s "$gateway" -v
+```
+
+The tests use a local HTTP server. All eight memory turns met the one second deadline. Four of eight volumes turns did.
+
+## Run the recordings again
+
+The recordings need a Kubernetes cluster, so they cannot run in CI. The scripts of each experiment are in its folder under `capture/lab/`, and `capture/README.md` lists the machines, the versions, and the method. The four cluster demos in `capture/demos/` each have a README and a `run.sh`.
+
+Rebuild the summaries offline from the repository root.
+
+```bash
+python3 manuals/agent-substrate-101/capture/run.py --check
 ```
 
 The check rebuilds every summary in a temporary folder and compares it with the committed file. It prints one `skipped:` line for the recordings, because it does not start a cluster.
