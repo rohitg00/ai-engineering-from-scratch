@@ -17,9 +17,9 @@ faq:
   - q: "Should I pick an HNSW or IVFFlat index in pgvector?"
     a: "Pick HNSW for better query speed and recall without a separate training step. Pick IVFFlat when index build time and memory budget matter more than top query speed."
   - q: "What is the dimension limit on pgvector columns?"
-    a: "Columns store up to 16,000 dimensions for vector and halfvec (or 16,000 non-zero elements for sparsevec) for exact search. HNSW and IVFFlat indexes support up to 2,000 for vector, 4,000 for halfvec, 64,000 for bit, and 1,000 non-zero elements for sparsevec."
+    a: "Columns store up to 16,000 dimensions for vector and halfvec (or 16,000 non-zero elements for sparsevec) for exact search. HNSW and IVFFlat indexes support up to 2,000 for vector, 4,000 for halfvec, and 64,000 for bit. sparsevec supports HNSW only, up to 1,000 non-zero elements."
   - q: "Why did a filtered HNSW query return fewer rows than LIMIT?"
-    a: "An HNSW scan stops after visiting hnsw.max_scan_tuples or hitting its memory limit. pgvector 1.0 enables iterative index scans by default. On 0.8.x and 0.9.x set hnsw.iterative_scan = strict_order, and on 0.7 or earlier upgrade first."
+    a: "Without iterative scans, an HNSW search stops once it exhausts its hnsw.ef_search candidate list. Iterative scans continue until hnsw.max_scan_tuples or the scan memory limit is reached. pgvector 1.0 enables them by default, 0.8.x and 0.9.x need hnsw.iterative_scan = strict_order, and 0.7 or earlier needs an upgrade."
 ---
 
 Use pgvector when your application already runs on PostgreSQL and needs vector search inside the same database as users, permissions, and transactions. Skip a separate vector database until measured query latency or cluster scale proves PostgreSQL cannot hold your workload.
@@ -93,7 +93,7 @@ ORDER BY distance;
 | `vector` | 16,000 dimensions | 2,000 dimensions | Standard 32-bit float embeddings |
 | `halfvec` | 16,000 dimensions | 4,000 dimensions | 16-bit float storage for wider models or lower RAM |
 | `bit` | No fixed 16,000 cap | 64,000 dimensions | Binary quantized vectors with Hamming or Jaccard distance |
-| `sparsevec` | 16,000 non-zero elements | 1,000 non-zero elements | Lexical or learned sparse retrieval |
+| `sparsevec` | 16,000 non-zero elements | 1,000 non-zero elements (HNSW only) | Lexical or learned sparse retrieval |
 
 Read [cosine similarity vs dot product](/compare/cosine-similarity-vs-dot-product) before choosing your distance operator. The [embeddings lesson](/learn/llm-engineering/embeddings) and [RAG lesson](/learn/llm-engineering/rag) teach how to build and verify the retrieval step from scratch.
 

@@ -13,6 +13,7 @@ sources:
   - https://docs.trychroma.com/docs/overview/getting-started
   - https://docs.trychroma.com/docs/run-chroma/clients?lang=python
   - https://docs.trychroma.com/reference/python/client
+  - https://github.com/chroma-core/chroma/blob/main/chromadb/__init__.py
 faq:
   - q: "Does Chroma embed my text automatically?"
     a: "Yes. When you pass documents to add or upsert without precomputed embeddings, Chroma runs its default embedding function. You can pass your own embedding function or vectors when needed."
@@ -99,7 +100,8 @@ Avoid calling `client.reset()` outside disposable test setups because it deletes
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 |---|---|---|---|---|
 | `pip install chromadb`, `get_or_create_collection`, `upsert`, `query` | Chroma Getting Started | Current docs | 2026-12-18 | Documented only |
-| `PersistentClient` default path `./chroma`, `heartbeat()`, `reset()` | Chroma Clients (Python) | Current docs | 2026-12-18 | Documented only |
+| `PersistentClient` default path `./chroma` | `chroma-core/chroma` `chromadb/__init__.py` | `main` source | 2026-12-18 | Documented only |
+| `heartbeat()` and `reset()` client methods | Chroma Clients (Python) | Current docs | 2026-12-18 | Documented only |
 | `PersistentClient` for local dev, server-backed for production | Chroma Python Client Reference | Current docs | 2026-12-18 | Documented only |
 | `npx chroma run --path ./getting-started` server command | Chroma Getting Started | Current docs | 2026-12-18 | Documented only |
 
