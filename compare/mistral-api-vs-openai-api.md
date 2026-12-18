@@ -10,6 +10,7 @@ lessons:
   - phases/17-infrastructure-and-production/27-finops-llms
 sources:
   - https://docs.mistral.ai/models/mistral-5-flash
+  - https://docs.mistral.ai/inference/pricing
   - https://docs.mistral.ai/inference/quickstarts/send-your-first-request
   - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/
@@ -87,7 +88,8 @@ Prepared by AI Engineering From Scratch. The evidence below distinguishes docume
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| Model ID, launch status and token prices | [Official reference](https://docs.mistral.ai/models/mistral-5-flash) | Mistral 5 Flash, Public Preview | 2026-12-18 | Documented only |
+| Model ID and launch status | [Mistral model card](https://docs.mistral.ai/models/mistral-5-flash) | Mistral 5 Flash, Public Preview | 2026-12-18 | Documented only |
+| Mistral 5 Flash token prices | [Mistral pricing](https://docs.mistral.ai/inference/pricing) | Standard global inference | 2026-12-18 | Documented only |
 | Client construction and chat request | [Official reference](https://docs.mistral.ai/inference/quickstarts/send-your-first-request) | Mistral Python SDK | 2026-12-18 | Documented only |
 | Current OpenAI model and rates | [Official reference](https://developers.openai.com/api/docs/models/gpt-5.4-mini) | GPT-5.4 mini | 2026-12-18 | Documented only |
 | OpenAI chat request | [Official reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/) | Chat Completions | 2026-12-18 | Documented only |
