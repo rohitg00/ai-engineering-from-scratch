@@ -26,12 +26,12 @@ faq:
 
 Use Milvus when you want one client API that starts locally on Milvus Lite and scales to a distributed cluster. If you want lightweight embedded storage backed directly by S3 files, compare [LanceDB](/how-to/use-lancedb).
 
-## 1. Install PyMilvus
+## 1. Install PyMilvus with Milvus Lite
 
-Install `pymilvus` in Python 3.9 or newer. On Linux and macOS, `pymilvus` includes Milvus Lite support for local file-based prototyping.
+Install `pymilvus` with the `milvus_lite` extra in Python 3.9 or newer on Linux or macOS so local `.db` files work with `MilvusClient`.
 
 ```bash
-pip install -U pymilvus
+pip install -U "pymilvus[milvus_lite]"
 ```
 
 Check the PyMilvus compatibility table against your Milvus server version when connecting to an existing standalone or cluster deployment.
