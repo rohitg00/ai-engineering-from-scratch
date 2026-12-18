@@ -13,6 +13,7 @@ sources:
   - https://platform.claude.com/docs/en/api/messages/create
   - https://ai.google.dev/gemini-api/docs/text-generation
   - https://ai.google.dev/gemini-api/docs/pricing
+  - https://github.com/googleapis/python-genai#optional-using-environment-variables
 faq:
   - q: "Can I apply the free Gemini tier estimate to production?"
     a: "This comparison prices the paid API. Check model quotas and the applicable data terms before sending customer data to any free endpoint."
@@ -48,10 +49,11 @@ print(next(block.text for block in response.content if block.type == "text").str
 Install `google-genai`, set `GEMINI_API_KEY`, and enable billing for the paid estimate.
 
 ```python
+import os
 from google import genai
 from google.genai import types
 
-client = genai.Client()
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], vertexai=False)
 response = client.models.generate_content(
     model="gemini-3.5-flash-lite",
     contents=prompt,
@@ -90,5 +92,6 @@ Prepared by AI Engineering From Scratch. The evidence below distinguishes docume
 | Messages request and response | [Official reference](https://platform.claude.com/docs/en/api/messages/create) | Claude API | 2026-12-18 | Documented only |
 | Gemini generation and paid rates | [Official reference](https://ai.google.dev/gemini-api/docs/text-generation) | Google Gen AI SDK | 2026-12-18 | Documented only |
 | Gemini free and paid terms | [Official reference](https://ai.google.dev/gemini-api/docs/pricing) | Developer API | 2026-12-18 | Documented only |
+| Gemini client backend and API key precedence | [Google Gen AI SDK](https://github.com/googleapis/python-genai#optional-using-environment-variables) | Developer API | 2026-12-18 | Documented only |
 
 {{faq}}
