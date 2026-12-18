@@ -77,6 +77,14 @@ Rows 1 to 4 sit above our own curriculum because each has something it lacks: a 
 
 ## When to choose each
 
+If you’re deciding between this curriculum and one specific course, work through the same task on both paths:
+
+- [fast.ai: adapt ResNet-18 to two labels](/compare/aiefs-vs-fastai)
+- [Hugging Face LLM Course: train a tiny tokenizer](/compare/aiefs-vs-hugging-face-llm-course)
+- [Karpathy’s Zero to Hero: check a shared-node gradient](/compare/aiefs-vs-karpathy-zero-to-hero)
+- [DeepLearning.AI: compare local practice with a graded lab](/compare/aiefs-vs-deeplearning-ai)
+- [Microsoft Generative AI for Beginners: rank transcript segments](/compare/aiefs-vs-microsoft-generative-ai-for-beginners)
+
 ### Choose LLM Zoomcamp when
 
 - You can write Python and want retrieval, vector search, agents, evaluation and monitoring in one course.

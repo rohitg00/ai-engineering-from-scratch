@@ -270,16 +270,22 @@ jobs:
         run: node --test scripts/test_agent_markdown.js
       - name: static preview routes stay navigable
         run: node --test site/test_static_preview_routes.js
+      - name: fourth LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_4.js
       - name: clean page URLs and published discovery links stay consistent
         run: node --test site/test_clean_urls.js
       - name: comparison and how-to pages follow their contract and link to real pages
         run: node --test site/test_compare.js && node site/build-compare.js --check
       - name: third LLM comparison batch publishes decisions and evidence
         run: node --test site/test_compare_llm_3.js
+      - name: LLM comparison pages follow their contract
+        run: node --test site/test_compare_llm.js
       - name: the free credits page lists only checked programs with clean links
         run: node site/build-credits.js --check && node --test site/test_credits.js
       - name: every sitemap lists only canonical clean URLs
         run: node --test site/test_sitemap_urls.js
+      - name: second LLM comparison batch publishes decisions and evidence
+        run: node --test site/test_compare_llm_2.js
       - name: synced writing keeps full articles and canonical metadata
         run: node --test site/test_portfolio_sync.js site/test_writing_mirror.js site/test_portfolio_cache.js site/test_writing_seo.js
       - name: learning paths links and routes stay valid
