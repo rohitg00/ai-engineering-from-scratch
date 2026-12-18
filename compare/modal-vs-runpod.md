@@ -16,6 +16,7 @@ sources:
   - https://modal.com/docs/reference/changelog
   - https://docs.runpod.io/serverless/endpoints/endpoint-configurations
   - https://docs.runpod.io/serverless/pricing
+  - https://www.runpod.io/pricing
   - https://docs.runpod.io/serverless/workers/handlers/overview
   - https://docs.runpod.io/serverless/endpoints/send-requests
   - https://docs.runpod.io/serverless/endpoints/operation-reference
@@ -108,7 +109,7 @@ Assume one L4-class GPU, 1 CPU core and 1 GiB where billed separately. Exclude p
 
 **Modal:** At [published rates](https://modal.com/pricing), budget **$22.13** before credits (GPU $20.60, CPU $1.31, RAM $0.22). Starter's $30 monthly credit makes it **$0** if unused elsewhere and the workload fits Starter.
 
-**Runpod:** A [24 GB Flex worker](https://docs.runpod.io/serverless/endpoints/endpoint-configurations) at $0.00019 per second costs $19.00 for compute. Assume 10 GB of [worker disk](https://docs.runpod.io/serverless/pricing) for 334 billed five-minute intervals. At about $0.10 per GB per month, that adds about $0.04 on a 30-day basis, for **$19.04** before credits. Actual compute time and billed disk intervals depend on worker lifetimes.
+**Runpod:** The [Serverless price list](https://www.runpod.io/pricing) shows $0.75 per hour for a 24 GB Flex worker. That gives $20.83 for compute. Assume 10 GB of [worker disk](https://docs.runpod.io/serverless/pricing) for 334 billed five-minute intervals. At about $0.10 per GB per month, that adds about $0.04 on a 30-day basis, for **$20.87** before credits. Actual compute time and billed disk intervals depend on worker lifetimes. The endpoint settings docs list a different rate, so confirm the current rate in your account before budgeting.
 
 ## What switching involves
 
@@ -122,6 +123,6 @@ Prepared by the AI Engineering from Scratch team. Facts checked December 18, 202
 | --- | --- | --- | --- | --- |
 | Web endpoint and GPU configuration | [Modal](https://modal.com/docs/guide/webhooks) | Starter | 2026-12-18 | Documented only |
 | Queue handler and Flex billing | [Runpod handler](https://docs.runpod.io/serverless/workers/handlers/overview), [Runpod pricing](https://docs.runpod.io/serverless/pricing) | Serverless Flex | 2026-12-18 | Documented only |
-| GPU, CPU and RAM prices | [Modal](https://modal.com/pricing), [Runpod](https://docs.runpod.io/serverless/endpoints/endpoint-configurations) | Starter, 24 GB Flex | 2026-12-18 | Documented only |
+| GPU, CPU and RAM prices | [Modal](https://modal.com/pricing), [Runpod](https://www.runpod.io/pricing) | Starter, 24 GB Flex | 2026-12-18 | Documented only |
 
 {{faq}}
