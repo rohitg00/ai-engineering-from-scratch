@@ -37,12 +37,12 @@ Inspect AI writes structured `.eval` log files locally to `./logs/` on every run
 
 ## 2. Write a reproducible @task evaluation
 
-Save the following evaluation as `refund_eval.py`. Combine a list of `Sample` records, a solver chain, and a deterministic scorer (`includes()`).
+Save the following evaluation as `refund_eval.py`. Combine a list of `Sample` records, a solver chain, and an exact deterministic scorer (`exact()`).
 
 ```python
 from inspect_ai import Task, task
 from inspect_ai.dataset import Sample
-from inspect_ai.scorer import includes
+from inspect_ai.scorer import exact
 from inspect_ai.solver import generate, system_message
 
 @task
@@ -61,15 +61,16 @@ def refund_policy_eval() -> Task:
         solver=[
             system_message(
                 "Monthly plans allow refunds within 14 days. "
-                "Annual plans allow refunds within 30 days. Answer concisely."
+                "Annual plans allow refunds within 30 days. "
+                "Reply with only the refund window, such as '14 days' or '30 days'."
             ),
             generate(),
         ],
-        scorer=includes(),
+        scorer=exact(),
     )
 ```
 
-Start with deterministic scorers (`includes()`, `exact()`, `match()`) before adding LLM-graded scorers (`model_graded_fact()`) so your core checks stay cheap and reproducible.
+Start with deterministic scorers (`exact()`, `match()`, `includes()`) before adding LLM-graded scorers (`model_graded_fact()`) so your core checks stay cheap and reproducible. Use `exact()` or `match()` instead of substring `includes()` for numbers so wrong answers like `130 days` never match `30 days`.
 
 ## 3. Run the evaluation and inspect transcripts
 
