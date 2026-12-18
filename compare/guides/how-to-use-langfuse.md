@@ -44,7 +44,7 @@ For US or self-hosted deployments, set `LANGFUSE_BASE_URL` to `https://us.cloud.
 Add `@observe()` to capture function inputs, outputs, timings, and errors automatically. Mark model calls with `as_type="generation"` so Langfuse tracks them as LLM generations.
 
 ```python
-from langfuse import observe
+from langfuse import get_client, observe
 
 @observe()
 def retrieve_policy(question: str) -> str:
@@ -58,6 +58,9 @@ def draft_answer(question: str, context: str) -> str:
 def handle_question(question: str) -> str:
     context = retrieve_policy(question)
     return draft_answer(question, context)
+
+print(handle_question("What is the monthly refund window?"))
+get_client().flush()
 ```
 
 Nested `@observe()` calls attach to the active parent trace automatically through OpenTelemetry context propagation.
