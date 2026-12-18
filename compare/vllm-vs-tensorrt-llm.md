@@ -30,10 +30,10 @@ Use the same [Qwen checkpoint](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
 
 **vLLM:** In a compatible GPU environment, install vLLM using its [quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart/) and start it with `vllm serve Qwen/Qwen2.5-1.5B-Instruct --host 127.0.0.1 --port 8000`.
 
-**TensorRT-LLM:** Start from the compatible [NVIDIA release](https://github.com/NVIDIA/TensorRT-LLM/releases) and its installation/container instructions. Inside that runtime, serve the same checkpoint with NVIDIA's [documented command](https://nvidia.github.io/TensorRT-LLM/commands/trtllm-serve.html); for a container deployment, expose the local port without opening it to your network.
+**TensorRT-LLM:** Start from the compatible [NVIDIA release](https://github.com/NVIDIA/TensorRT-LLM/releases) and its installation/container instructions. For a bridge-networked Docker container, publish the port on host loopback only with `-p 127.0.0.1:8000:8000`, then run NVIDIA's [documented command](https://nvidia.github.io/TensorRT-LLM/commands/trtllm-serve.html) inside the container. If running directly on the host, use `--host 127.0.0.1` instead.
 
 ```bash
-trtllm-serve Qwen/Qwen2.5-1.5B-Instruct --port 8000
+trtllm-serve Qwen/Qwen2.5-1.5B-Instruct --host 0.0.0.0 --port 8000
 ```
 
 **Same request:**
