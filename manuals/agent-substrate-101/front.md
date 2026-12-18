@@ -2,7 +2,7 @@
 
 > Install Agent Substrate on a kind cluster from the release images, wake one actor with a request, and then learn each part with the number we measured for it.
 
-This manual is for the engineer who runs agents on Kubernetes and must decide if Agent Substrate fits. It starts with a cluster that answers a request. It ends with a table that takes you from an error text to its cause.
+This manual is for the engineer who runs agents on Kubernetes and must decide if Agent Substrate fits. It starts with a cluster that answers a request. It ends with a gateway that measures how long each chat turn takes.
 
 These commands create a kind cluster, install Agent Substrate v1.0.0 from the release images, and create one actor:
 
@@ -45,6 +45,7 @@ Do not build from source for a first install. The command without `--image-repo`
 - Size a WorkerPool, and say what a client sees when the pool is full.
 - Write an egress policy, inject a credential, and choose between the Envoy and the agentgateway dataplane.
 - Find the cause of a 500 or a 503 from its text, and bring a crashed actor back with `RevertActor`.
+- Trace a slow restore across the worker and node, and measure the share of chat turns that meet a deadline.
 
 ## Who this manual is for
 
@@ -66,7 +67,9 @@ Each section says so where one of those limits applies. [How this manual was mad
 
 Part 1 is Substrate on one page: what it does, and one request from the client to the actor. Part 2 installs it and creates your first actor. Part 3 is the actor: its template, its states, suspend, resume, and what a snapshot keeps.
 
-Part 4 is capacity: worker pools, sandbox classes, and a full pool. Part 5 is identity, and Part 6 is the network in both directions. Part 7 connects kagent and agentgateway, and it says when Substrate is the wrong choice. Part 8 operates and debugs a cluster. The Reference holds the lookup tables:
+Part 4 is capacity: worker pools, sandbox classes, and a full pool. Part 5 is identity, and Part 6 is the network in both directions. Part 7 connects kagent and agentgateway, and it says when Substrate is the wrong choice. Part 8 operates and debugs a cluster. Part 9 builds five programs around it.
+
+For a first exercise without a cluster, [read two worker bookings](#s-workerpool-metrics), [join two logs](#s-actor-logs-and-traces) or [replay a chat session](#s-a-chat-gateway). For GKE, start with [the installer rehearsal](#s-substrate-on-gke).
 
 ```parts
 ```

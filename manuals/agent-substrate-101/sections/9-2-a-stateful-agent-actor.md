@@ -122,6 +122,8 @@ The lifecycle log of the actor shows where the time goes. Under memory fidelity 
 
 This result differs from the kagent run in [kagent 1.0 on Substrate](#s-kagent-on-substrate), where a resume under volumes fidelity took 0.38 seconds. The kagent harness is a compiled program in another image. Your own image decides this number, so measure it before you choose.
 
+Use [A chat gateway](#s-a-chat-gateway) to replay both sessions and count the turns that met a one second deadline.
+
 ## Limits of the demo
 
 - The model is a mock. A real model adds its own time to each turn.

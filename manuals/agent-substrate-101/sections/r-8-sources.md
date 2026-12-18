@@ -2,7 +2,7 @@
 
 > The manual ranks its sources by authority, with our own recorded runs first, and this page lists each kind and what the sections take from it.
 
-The ranks match [how this manual was made](#s-ref-how-this-manual-was-made). When two sources disagree, the higher one wins and the section says so. Every source was read or recorded on 2026-11-12, one week after the release of Agent Substrate v1.0.0.
+The ranks match [how this manual was made](#s-ref-how-this-manual-was-made). When two sources disagree, the higher one wins and the section says so. The cluster recordings started on 2026-11-12. We checked the additional deployment, monitoring and client examples on 2026-12-18.
 
 ## The ranked sources
 
@@ -26,12 +26,12 @@ Twenty-four experiments, each with its scripts and raw output in [the capture fo
 |---|---|---|
 | A, the quickstart from source | each install step with its seconds, and the buildx failure | Part 2, [8.3](#s-symptom-cause-fix) |
 | B, the lifecycle | 900 s with no request, then suspend, resume, crash, and revert | Part 1, Part 3 |
-| C, resume against memory | resume and suspend times for actors that hold 0 to 1,000 MiB, from the node and from the bucket, and the disk use | Part 3, [8.1](#s-postgres-and-the-object-store) |
+| C, resume against memory | resume and suspend times for actors that hold 0 to 1,000 MiB, from the node and from the bucket, and the disk use | Part 3, [8.1](#s-postgres-and-the-object-store), [8.7](#s-actor-logs-and-traces) |
 | D, durability | the snapshot timers, a lost node copy, an `atelet` restart, and a node restart | Part 3, [8.2](#s-when-a-dependency-is-down) |
 | E, dependency loss | one request each second while Postgres, `ate-api-server`, and the Kubernetes API server were away | [1.2](#s-one-request-from-client-to-actor), [8.2](#s-when-a-dependency-is-down) |
 | F, egress | default deny, allowed hosts, interception, pass-through, and credential injection on both dataplanes | Part 6 |
 | G, the dataplanes | the install from release images, and the same inventory for Envoy and for agentgateway | Part 2, Part 6, [7.2](#s-agentgateway) |
-| I, capacity | a full pool, and the request parking demo | Part 4 |
+| I, capacity | a full pool, and the request parking demo | Part 4, [8.6](#s-workerpool-metrics) |
 | J, death in a sandbox | a process that exits, and one that the kernel kills for memory | [3.5](#s-crashed-and-revertactor), [8.3](#s-symptom-cause-fix) |
 | K, kagent | the documented kagent install, 98 turns, parallel turns, and what a files-only snapshot keeps | [7.1](#s-kagent-on-substrate) |
 | L, the gaps | the microVM class on the first guest, node stops on a cluster with two worker nodes on the second guest (16 vCPU, 23 GB), and worker recovery after a node restart | [4.2](#s-sandbox-classes), [4.3](#s-placement), [3.5](#s-crashed-and-revertactor), [8.2](#s-when-a-dependency-is-down) |
@@ -72,6 +72,7 @@ The project site, ate.dev, serves the same pages at version 1.0. We read all 48 
 | the architecture page | Part 1 |
 | the API guide | Part 3, Part 4, [8.1](#s-postgres-and-the-object-store) |
 | the resource model and the glossary | Part 3, [the glossary](#s-ref-glossary) |
+| the observability guide and metric registry | [8.6](#s-workerpool-metrics), [8.7](#s-actor-logs-and-traces) |
 | the request parking page | [4.4](#s-request-parking) |
 | the sandbox classes page | [4.2](#s-sandbox-classes) |
 | the guides for authentication, authorization, and actor JWTs | Part 5 |
@@ -84,6 +85,14 @@ The project site, ate.dev, serves the same pages at version 1.0. We read all 48 
 | the `kubectl ate` reference | [2.2](#s-kubectl-ate), [the command reference](#s-ref-kubectl-ate) |
 
 Three statements in these pages do not match the release. The quickstart says that Substrate suspends an idle actor, and our run and the code show that it does not. The upgrade runbook gives an example version that does not exist. The help text of one installer flag says that a credential provider requires Envoy, and the provider worked with agentgateway.
+
+### Deployment and client checks
+
+We used the [GKE installer at v1.0.0-gke.0](https://github.com/ai-on-gke/substrate-gke/tree/v1.0.0-gke.0) and the [installation requirements](https://docs.cloud.google.com/kubernetes-engine/ai-ml/install-overview-substrate) for [7.3](#s-substrate-on-gke). We checked the probe and the autoscaler against the Kubernetes 1.37 schema. We did not start a GKE cluster.
+
+The [autoscaling reference](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) covers external metrics. The [Prometheus functions](https://prometheus.io/docs/prometheus/latest/querying/functions/), [Cloud Monitoring naming rules](https://docs.cloud.google.com/monitoring/promql/promql-mapping) and [logging query language](https://cloud.google.com/logging/docs/view/logging-query-language) support the examples in Part 8.
+
+The [environment client](https://github.com/agent-substrate/env/tree/4014d5816f9cfb389256fd8cc25ae020d40162e2) uses the v1.0.0 API. We read its code for [9.3](#s-a-tool-sandbox). The [collection guide](https://docs.cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed) and [workload identity reference](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity) cover the deployment choices in [9.5](#s-a-chat-gateway).
 
 ## Rank 4: issues
 
