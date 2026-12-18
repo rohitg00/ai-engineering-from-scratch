@@ -13,7 +13,7 @@ sources:
   - https://huggingface.co/learn/llm-course/chapter1/1
   - https://huggingface.co/learn/llm-course/chapter6/5
   - https://huggingface.co/learn/llm-course/chapter6/8
-  - https://huggingface.co/docs/tokenizers/quicktour
+  - https://huggingface.co/docs/tokenizers/v0.22.2/en/quicktour
   - https://github.com/huggingface/tokenizers/releases
 faq:
   - q: "Do I need a Hugging Face account to train the sample tokenizer?"
@@ -66,7 +66,7 @@ Both learn `ab`. The curriculum toy adds an end-of-word marker; this library con
 | --- | --- | --- |
 | Can I inspect merge logic? | Yes: the [lesson implementation](/learn/nlp-foundations-to-advanced/subword-tokenization) exposes pair counting and ordered merges. | Yes: [chapter 6.5](https://huggingface.co/learn/llm-course/chapter6/5) also walks through merge counting in Python, including tie-breaking differences. |
 | Which tools do I need? | The [Python implementation](/learn/nlp-foundations-to-advanced/subword-tokenization) uses the standard library in this exercise. | The [library exercise](https://huggingface.co/learn/llm-course/chapter6/8) uses the Python Tokenizers package; the local example needs no Hub account. |
-| What can I export? | The toy yields merge pairs and tokens; the lesson functions don't write a production tokenizer file. | The [Tokenizers quicktour](https://huggingface.co/docs/tokenizers/quicktour) shows how to save and reload a full tokenizer as JSON. |
+| What can I export? | The toy yields merge pairs and tokens; the lesson functions don't write a production tokenizer file. | The [Tokenizers quicktour](https://huggingface.co/docs/tokenizers/v0.22.2/en/quicktour) shows how to save and reload a full tokenizer as JSON. |
 | What about credentials? | Free learning access; [project completion certificates are self-attested](/projects), not evidence that this exercise was proctored. | The [LLM Course FAQ](https://huggingface.co/learn/llm-course/chapter1/1) says the course has no certification. That statement is about the LLM Course, not every Hugging Face course. |
 
 ## Price for the same four-week study block
@@ -84,6 +84,6 @@ Prepared by the AI Engineering from Scratch site team, which publishes one of th
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Shared toy corpus learns the same first merge; the outputs use different end-of-word conventions | [Curriculum lesson](/learn/nlp-foundations-to-advanced/subword-tokenization), [Hugging Face BPE walkthrough](https://huggingface.co/learn/llm-course/chapter6/8), [Tokenizers releases](https://github.com/huggingface/tokenizers/releases) | Curriculum snapshot `ef9a9968a`; Tokenizers 0.22.2 | 2026-12-18 | Firsthand, local Python fixture; not the stock GPT-2 recipe |
-| Public access, credential policy and JSON export | [Curriculum](/about), [Hugging Face course FAQ](https://huggingface.co/learn/llm-course/chapter1/1), [Tokenizers quicktour](https://huggingface.co/docs/tokenizers/quicktour) | Public LLM Course; local package | 2026-12-18 | Documented only |
+| Public access, credential policy and JSON export | [Curriculum](/about), [Hugging Face course FAQ](https://huggingface.co/learn/llm-course/chapter1/1), [Tokenizers quicktour](https://huggingface.co/docs/tokenizers/v0.22.2/en/quicktour) | Public LLM Course; local package | 2026-12-18 | Documented only |
 
 {{faq}}

@@ -13,7 +13,7 @@ sources:
   - https://www.deeplearning.ai/specializations/deep-learning
   - https://www.deeplearning.ai/membership/
   - https://www.deeplearning.ai/specializations/tensorflow-developer-professional-certificate
-  - https://www.coursera.org/learn/neural-networks-deep-learning
+  - https://www.deeplearning.ai/courses/neural-networks-deep-learning
   - https://info.deeplearning.ai/knowledge-base/whats-the-difference-between-taking-deeplearning.ai-courses-on-learn.deeplearning.ai-vs-coursera
 faq:
   - q: "Does the free curriculum replace the Deep Learning Specialization certificate?"
@@ -27,7 +27,7 @@ Choose AI Engineering from Scratch if you need editable implementations and loca
 **Input:** Two examples, `[0, 0]` with label `0` and `[1, 1]` with label `1`. Start with both weights and the bias at zero, and use learning rate `0.1`. Record the initial average log loss and the parameters after one update.
 
 1. **AI Engineering from Scratch:** In [the logistic regression lesson](/learn/ml-fundamentals/logistic-regression), open Python from `phases/02-ml-fundamentals/03-logistic-regression/code` in the [curriculum repository](https://github.com/rohitg00/ai-engineering-from-scratch). Import `LogisticRegression` from `logistic_regression` and ignore the built-in demo logs. Instantiate it with `n_features=2, learning_rate=0.1`, print `model.compute_loss(X, y)` for the two rows, then run `model.fit(X, y, epochs=1)` and inspect `model.weights` and `model.bias`.
-2. **DeepLearning.AI:** In [Neural Networks and Deep Learning, Week 2](https://www.coursera.org/learn/neural-networks-deep-learning), open “Logistic Regression with a Neural Network Mindset.” In a scratch cell after implementing gradient descent, use the same examples as columns of a NumPy matrix (shape `2 × 2`), labels as a row (shape `1 × 2`), and weight vector as a zero column (shape `2 × 1`). Measure the initial cost, then apply one step using the assignment’s vectorized gradients and inspect the weights and bias. Don't replace the assignment’s graded dataset or tests.
+2. **DeepLearning.AI:** In [DeepLearning.AI’s Neural Networks and Deep Learning course](https://www.deeplearning.ai/courses/neural-networks-deep-learning), open “Logistic Regression with a Neural Network Mindset.” In a scratch cell after implementing gradient descent, use the same examples as columns of a NumPy matrix (shape `2 × 2`), labels as a row (shape `1 × 2`), and weight vector as a zero column (shape `2 × 1`). Measure the initial cost, then apply one step using the assignment’s vectorized gradients and inspect the weights and bias. Don't replace the assignment’s graded dataset or tests.
 
 **Expected output:** Initial loss `0.693147`, new weights `[0.025, 0.025]`, bias `0.0`. Each zero-initialized prediction is `0.5`; the two bias gradients cancel and each average weight gradient is `-0.25`. The assignment route is documented, not a firsthand run of the paid lab.
 
@@ -35,7 +35,7 @@ Choose AI Engineering from Scratch if you need editable implementations and loca
 
 | Decision | AI Engineering from Scratch | Deep Learning Specialization |
 | --- | --- | --- |
-| How is the material delivered? | The [local lesson](/learn/ml-fundamentals/logistic-regression) uses written explanations and code, starting with Python loops. | [Week 2](https://www.coursera.org/learn/neural-networks-deep-learning) pairs lectures with a vectorized NumPy assignment. The [specialization](https://www.deeplearning.ai/specializations/deep-learning) goes on to use TensorFlow. |
+| How is the material delivered? | The [local lesson](/learn/ml-fundamentals/logistic-regression) uses written explanations and code, starting with Python loops. | [The course outline](https://www.deeplearning.ai/courses/neural-networks-deep-learning) pairs lectures with a vectorized NumPy assignment. The [specialization](https://www.deeplearning.ai/specializations/deep-learning) goes on to use TensorFlow. |
 | What is gated? | [The curriculum](/about) is free; this exercise runs locally without an account. | Use the [individual Pro plan](https://www.deeplearning.ai/membership/) for full labs and the certificate in this example. Coursera has [separate enrollment and billing](https://info.deeplearning.ai/knowledge-base/whats-the-difference-between-taking-deeplearning.ai-courses-on-learn.deeplearning.ai-vs-coursera). |
 | Who checks the work? | Use the lesson code and your own tests; [graded project completion certificates](/projects) are self-attested. | The [specialization outline](https://www.deeplearning.ai/specializations/deep-learning) includes quizzes and programming assignments and marks the completion certificate as Pro. |
 | What work stays with me? | Keep the [local MIT-licensed implementation](/about), data and results. | The [outline](https://www.deeplearning.ai/specializations/deep-learning) calls out the end of access to lab notebooks in several courses. Keep your own notes and only export work as the platform permits. |
@@ -55,7 +55,7 @@ Prepared by the AI Engineering from Scratch site team, which publishes one of th
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Single-step local logistic-regression check | [Curriculum lesson](/learn/ml-fundamentals/logistic-regression) | Curriculum snapshot `ef9a9968a` | 2026-12-18 | Firsthand, two examples on local Python |
-| Assignment and certificate coverage | [Week 2 syllabus](https://www.coursera.org/learn/neural-networks-deep-learning), [specialization outline](https://www.deeplearning.ai/specializations/deep-learning) | Deep Learning Specialization, outline updated September 29, 2026 | 2026-12-18 | Documented only; no paid lab or certificate accessed |
+| Assignment and certificate coverage | [Neural Networks and Deep Learning outline](https://www.deeplearning.ai/courses/neural-networks-deep-learning), [specialization outline](https://www.deeplearning.ai/specializations/deep-learning) | Deep Learning Specialization, outline updated September 29, 2026 | 2026-12-18 | Documented only; no paid lab or certificate accessed |
 | Individual one-month price and platform distinction | [Pro membership](https://www.deeplearning.ai/membership/), [published Pro pricing FAQ](https://www.deeplearning.ai/specializations/tensorflow-developer-professional-certificate), [platform comparison](https://info.deeplearning.ai/knowledge-base/whats-the-difference-between-taking-deeplearning.ai-courses-on-learn.deeplearning.ai-vs-coursera) | Individual Pro, monthly USD; Coursera excluded | 2026-12-18 | Documented only; no checkout |
 
 {{faq}}
