@@ -18,7 +18,7 @@ sources:
   - https://docs.langchain.com/oss/python/langchain/models
   - https://docs.langchain.com/oss/python/releases/changelog
   - https://github.com/langchain-ai/langchain/blob/master/LICENSE
-  - https://developers.openai.com/api/docs/models/gpt-5-mini
+  - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
 faq:
   - q: "Does using DSPy automatically improve accuracy?"
@@ -57,7 +57,7 @@ class Classify(dspy.Signature):
     label: Literal["billing", "other"] = dspy.OutputField()
 
 
-dspy.configure(lm=dspy.LM("openai/gpt-5-mini"))
+dspy.configure(lm=dspy.LM("openai/gpt-5.4-mini"))
 prediction = dspy.Predict(Classify)(ticket="I was charged twice.")
 result = Route(label=prediction.label)
 assert result.label == "billing", result
@@ -69,7 +69,7 @@ print(result.model_dump_json())
 ```python
 from langchain_openai import ChatOpenAI
 
-classifier = ChatOpenAI(model="gpt-5-mini").with_structured_output(Route)
+classifier = ChatOpenAI(model="gpt-5.4-mini").with_structured_output(Route)
 result = classifier.invoke(prompt)
 assert result.label == "billing", result
 print(result.model_dump_json())
@@ -87,7 +87,7 @@ print(result.model_dump_json())
 
 One team handles 100,000 cases in one month. Budget 200 uncached input and 50 billed output tokens per case across all calls, or 20M input and 5M output including billed reasoning. This is a fixed-volume illustration before tax, not a measurement of the snippets or a claim that each framework uses the same tokens. No cache, batch, tools, or discounts.
 
-The unoptimized DSPy and LangChain baselines use their local Python packages for this recipe, with no paid framework plan or required platform seat. Each uses **20 × $0.25 + 5 × $2 = $15** of OpenAI GPT-5 mini inference ([model rates](https://developers.openai.com/api/docs/models/gpt-5-mini)). [OpenAI prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 initial credit purchase minimum where applicable; credits fund usage rather than adding a framework fee. Optimizer experiments are an additional workload: count their trial, evaluator, and generation calls separately. Do not compare compiled DSPy against a hand-tuned baseline without counting both preparation costs.
+The unoptimized DSPy and LangChain baselines use their local Python packages for this recipe, with no paid framework plan or required platform seat. Each uses **20 × $0.75 + 5 × $4.50 = $37.50** of OpenAI GPT-5.4 mini inference ([model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini)). [OpenAI prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 initial credit purchase minimum where applicable; credits fund usage rather than adding a framework fee. Optimizer experiments are an additional workload: count their trial, evaluator, and generation calls separately. Do not compare compiled DSPy against a hand-tuned baseline without counting both preparation costs.
 
 ## What switching involves
 
@@ -101,7 +101,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 | --- | --- | --- | --- | --- |
 | Signature, baseline and optimizer | [Typed signatures](https://dspy.ai/current/getting-started/class-based-signatures/), [Predict](https://dspy.ai/current/api/modules/Predict/), [MIPROv2](https://dspy.ai/current/api/optimizers/MIPROv2/), [DSPy 3.5 upgrade](https://dspy.ai/current/community/upgrading-to-3-5/), [License](https://github.com/stanfordnlp/dspy/blob/main/LICENSE) | DSPy Python | 2026-12-18 | Documented only |
 | Manual prompt and model wrapper | [Models](https://docs.langchain.com/oss/python/langchain/models), [Changelog](https://docs.langchain.com/oss/python/releases/changelog), [License](https://github.com/langchain-ai/langchain/blob/master/LICENSE) | LangChain v1 / langchain-openai | 2026-12-18 | Documented only |
-| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) | Standard API usage | 2026-12-18 | Documented only |
+| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) | Standard API usage | 2026-12-18 | Documented only |
 
 Read the [agent framework tradeoffs lesson](/learn/llm-engineering/agent-framework-tradeoffs) for an implementation-oriented comparison, or see [Pydantic AI vs LangChain](/compare/pydantic-ai-vs-langchain).
 

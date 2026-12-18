@@ -3,7 +3,7 @@ slug: litellm-vs-openrouter
 type: comparison
 group: concepts
 title: "LiteLLM vs OpenRouter for a model gateway"
-description: "Compare self-hosted LiteLLM and managed OpenRouter on one GPT-5 mini workload, including gateway ownership and fees."
+description: "Compare self-hosted LiteLLM and managed OpenRouter on one GPT-5.4 mini workload, including gateway ownership and fees."
 updated: 2026-12-18
 lessons:
   - phases/13-tools-and-protocols/21-llm-routing-layer
@@ -16,11 +16,11 @@ sources:
   - https://docs.litellm.ai/docs/enterprise
   - https://docs.litellm.ai/release_notes/v1.113.0/v1-113-0
   - https://openrouter.ai/docs/guides/routing/provider-selection
-  - https://openrouter.ai/openai/gpt-5-mini
+  - https://openrouter.ai/openai/gpt-5.4-mini
   - https://openrouter.ai/pricing
   - https://openrouter.ai/docs/faq
   - https://openrouter.ai/docs/api_reference/limits
-  - https://developers.openai.com/api/docs/models/gpt-5-mini
+  - https://developers.openai.com/api/docs/models/gpt-5.4-mini
 faq:
   - q: "Is the self-hosted route free?"
     a: "The core proxy has no per-token license fee for this example, but the model provider, hosting, and operating the service still cost money."
@@ -44,7 +44,7 @@ prompt = "Classify this support ticket. Reply with only billing or other: I was 
 model_list:
   - model_name: ticket-classifier
     litellm_params:
-      model: openai/gpt-5-mini
+      model: openai/gpt-5.4-mini
       api_key: os.environ/OPENAI_API_KEY
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
@@ -74,11 +74,11 @@ import os
 
 client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"])
 result = client.chat.completions.create(
-    model="openai/gpt-5-mini",
+    model="openai/gpt-5.4-mini",
     messages=[{"role": "user", "content": prompt}],
     max_completion_tokens=512,
     extra_body={"provider": {"only": ["azure"], "allow_fallbacks": False,
-                             "max_price": {"prompt": 0.25, "completion": 2.00}}},
+                             "max_price": {"prompt": 0.75, "completion": 4.50}}},
 )
 print(result.choices[0].message.content)
 ```
@@ -95,7 +95,7 @@ print(result.choices[0].message.content)
 
 One team processes 100,000 tickets over one month, with 200 uncached input and 50 billed output tokens per ticket (20M input, 5M output including any billed reasoning). USD before tax, with no cache, batch discounts, retries, or tool calls. Token counts are a comparison assumption, not a tokenization or accuracy claim.
 
-**LiteLLM OSS, direct OpenAI upstream:** 20 × $0.25 + 5 × $2 = **$15** ([OpenAI rates](https://developers.openai.com/api/docs/models/gpt-5-mini)) plus your proxy operations. For the existing-host case, explicitly assume $0 of incremental hosting this month: **$15** in incremental charges, excluding staff time. A new host, database, redundant replica, or commercial license requires its own quote. **OpenRouter Standard, eligible Azure GPT-5 mini endpoint:** the same **$15** of [model credits](https://openrouter.ai/openai/gpt-5-mini) plus roughly $0.83 for one [card top-up](https://openrouter.ai/docs/faq), or **about $15.83**. Both estimates exclude provider discounts, BYOK and premium support.
+**LiteLLM OSS, direct OpenAI upstream:** 20 × $0.75 + 5 × $4.50 = **$37.50** ([OpenAI rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini)) plus your proxy operations. For the existing-host case, explicitly assume $0 of incremental hosting this month: **$37.50** in incremental charges, excluding staff time. A new host, database, redundant replica, or commercial license requires its own quote. **OpenRouter Standard, eligible Azure GPT-5.4 mini endpoint:** the same **$37.50** of [model credits](https://openrouter.ai/openai/gpt-5.4-mini) plus roughly $2.06 for one [card top-up](https://openrouter.ai/docs/faq), or **about $39.56**. Both estimates exclude provider discounts, BYOK and premium support.
 
 ## What switching involves
 
@@ -108,7 +108,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Proxy config and OSS versus Enterprise | [Quick start](https://docs.litellm.ai/docs/proxy/quick_start), [YAML config](https://docs.litellm.ai/docs/proxy/configs), [License](https://github.com/BerriAI/litellm/blob/main/LICENSE), [Enterprise](https://docs.litellm.ai/docs/enterprise), [Release notes](https://docs.litellm.ai/release_notes/v1.113.0/v1-113-0) | LiteLLM OSS Proxy | 2026-12-18 | Documented only |
-| Hosted routes, metered rates, and credit terms | [Provider filters](https://openrouter.ai/docs/guides/routing/provider-selection), [OpenRouter model](https://openrouter.ai/openai/gpt-5-mini), [OpenRouter plans](https://openrouter.ai/pricing), [Card fees](https://openrouter.ai/docs/faq), [Credit limits](https://openrouter.ai/docs/api_reference/limits), [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5-mini) | Standard / GPT-5 mini | 2026-12-18 | Documented only |
+| Hosted routes, metered rates, and credit terms | [Provider filters](https://openrouter.ai/docs/guides/routing/provider-selection), [OpenRouter model](https://openrouter.ai/openai/gpt-5.4-mini), [OpenRouter plans](https://openrouter.ai/pricing), [Card fees](https://openrouter.ai/docs/faq), [Credit limits](https://openrouter.ai/docs/api_reference/limits), [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5.4-mini) | Standard / GPT-5.4 mini | 2026-12-18 | Documented only |
 
 Practice keeping these adapters separate from application logic in the [model routing lesson](/learn/infrastructure-and-production/model-routing). See also [OpenRouter vs direct provider APIs](/compare/openrouter-vs-direct-provider-apis).
 

@@ -11,7 +11,7 @@ lessons:
   - phases/11-llm-engineering/11-caching-cost
 sources:
   - https://developers.openai.com/api/reference/resources/responses/methods/create/
-  - https://developers.openai.com/api/docs/models/gpt-5-mini
+  - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://developers.openai.com/api/docs/guides/rate-limits
   - https://platform.claude.com/docs/en/api/messages/create
   - https://platform.claude.com/docs/en/about-claude/pricing
@@ -42,7 +42,7 @@ prompt = "Classify this support ticket. Reply with only billing or other: I was 
 from openai import OpenAI
 
 r = OpenAI().responses.create(
-    model="gpt-5-mini", input=prompt, max_output_tokens=512, store=False,
+    model="gpt-5.4-mini", input=prompt, max_output_tokens=512, store=False,
 )
 print(r.output_text)
 ```
@@ -64,14 +64,14 @@ print("".join(part.text for part in r.content if part.type == "text"))
 | Decision | OpenAI API | Anthropic API |
 | --- | --- | --- |
 | Prompt and response contract | [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create/) takes a string or ordered input items; the Python SDK exposes `output_text`. | [Messages](https://platform.claude.com/docs/en/api/messages/create) takes a messages list and required output cap; read text content blocks and handle non-text blocks deliberately. |
-| Capacity and billing | [Model](https://developers.openai.com/api/docs/models/gpt-5-mini) limits depend on usage tier; [rate limits](https://developers.openai.com/api/docs/guides/rate-limits) distinguish capacity from spend. | [Claude API rate limits](https://platform.claude.com/docs/en/api/rate-limits) apply by usage tier and include independent input and output token limits. |
+| Capacity and billing | [Model](https://developers.openai.com/api/docs/models/gpt-5.4-mini) limits depend on usage tier; [rate limits](https://developers.openai.com/api/docs/guides/rate-limits) distinguish capacity from spend. | [Claude API rate limits](https://platform.claude.com/docs/en/api/rate-limits) apply by usage tier and include independent input and output token limits. |
 | Conversation state | [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create/) supports provider-managed response chaining; this example disables response storage and sends one independent prompt. | [Messages](https://platform.claude.com/docs/en/api/messages/create) is stateless for multi-turn use: supply the relevant history on each call. |
 
 ## Price for the same monthly workload
 
 One team processes 100,000 tickets over one month, with 200 uncached input and 50 billed output tokens per ticket (20M input, 5M output, including any billed reasoning). USD before tax, no cache, batch, retry, tools, free credits, or provisioned capacity. Identical billable volumes are a budgeting assumption, not a claim about tokenization.
 
-**OpenAI GPT-5 mini:** 20 × $0.25 + 5 × $2 = **$15** ([model rates](https://developers.openai.com/api/docs/models/gpt-5-mini)); the [prepaid funding](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) minimum is $5 where applicable. **Claude Haiku 5.5:** 20 × $0.10 + 5 × $0.50 = **$4.50** for prompts at or below 100,000 tokens ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)); most organizations [buy credits first](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage), and that public guide does not list a minimum. Prepayment is separate from consumption; these figures do not imply equal quality or include premium support.
+**OpenAI GPT-5.4 mini:** 20 × $0.75 + 5 × $4.50 = **$37.50** ([model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini)); the [prepaid funding](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) minimum is $5 where applicable. **Claude Haiku 5.5:** 20 × $0.10 + 5 × $0.50 = **$4.50** for prompts at or below 100,000 tokens ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)); most organizations [buy credits first](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage), and that public guide does not list a minimum. Prepayment is separate from consumption; these figures do not imply equal quality or include premium support.
 
 ## What switching involves
 
@@ -83,7 +83,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| Responses shape, usage and model rates | [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create/), [GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini), [OpenAI limits](https://developers.openai.com/api/docs/guides/rate-limits) | GPT-5 mini standard | 2026-12-18 | Documented only |
+| Responses shape, usage and model rates | [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create/), [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [OpenAI limits](https://developers.openai.com/api/docs/guides/rate-limits) | GPT-5.4 mini standard | 2026-12-18 | Documented only |
 | Messages usage and short-prompt rates | [Messages](https://platform.claude.com/docs/en/api/messages/create), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Haiku 5.5 model](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude limits](https://platform.claude.com/docs/en/api/rate-limits) | Haiku 5.5 standard | 2026-12-18 | Documented only |
 | Billing setup and lifecycle updates | [OpenAI funding](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing), [Claude billing](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage), [OpenAI changelog](https://developers.openai.com/api/docs/changelog), [Claude release notes](https://platform.claude.com/docs/en/release-notes/overview) | Direct paid APIs | 2026-12-18 | Documented only |
 

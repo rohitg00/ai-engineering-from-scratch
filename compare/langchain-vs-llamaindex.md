@@ -18,7 +18,7 @@ sources:
   - https://developers.llamaindex.ai/python/framework/integrations/llm/openai/
   - https://developers.llamaindex.ai/python/framework/changelog/
   - https://github.com/run-llama/llama_index/blob/main/LICENSE
-  - https://developers.openai.com/api/docs/models/gpt-5-mini
+  - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
 faq:
   - q: "Does either route have to use a vector database?"
@@ -48,7 +48,7 @@ prompt = f"Extract the minimum cancellation notice in days. Contract: {excerpt}"
 ```python
 from langchain_openai import ChatOpenAI
 
-model = ChatOpenAI(model="gpt-5-mini").with_structured_output(Renewal)
+model = ChatOpenAI(model="gpt-5.4-mini").with_structured_output(Renewal)
 result = model.invoke(prompt)
 assert result.notice_days == 60, result
 print(result.model_dump_json())
@@ -60,7 +60,7 @@ print(result.model_dump_json())
 from llama_index.core import PromptTemplate
 from llama_index.llms.openai import OpenAI
 
-model = OpenAI(model="gpt-5-mini")
+model = OpenAI(model="gpt-5.4-mini")
 result = model.structured_predict(Renewal, PromptTemplate("{request}"), request=prompt)
 assert result.notice_days == 60, result
 print(result.model_dump_json())
@@ -78,7 +78,7 @@ print(result.model_dump_json())
 
 One team handles 100,000 cases in one month. Budget 200 uncached input and 50 billed output tokens per case across all calls, or 20M input and 5M output including billed reasoning. This is a fixed-volume illustration before tax, not a measurement of the snippets or a claim that each framework uses the same tokens. No cache, batch, tools, or discounts.
 
-Both routes use their local Python packages for this recipe, with no paid framework plan or required platform seat. Each uses **20 × $0.25 + 5 × $2 = $15** of OpenAI GPT-5 mini inference ([model rates](https://developers.openai.com/api/docs/models/gpt-5-mini)). [OpenAI prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 initial credit purchase minimum where applicable; credits fund usage rather than adding a framework fee. Hosted parsing, storage and tracing are out of scope. Run your own invoice comparison if extraction takes multiple calls.
+Both routes use their local Python packages for this recipe, with no paid framework plan or required platform seat. Each uses **20 × $0.75 + 5 × $4.50 = $37.50** of OpenAI GPT-5.4 mini inference ([model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini)). [OpenAI prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 initial credit purchase minimum where applicable; credits fund usage rather than adding a framework fee. Hosted parsing, storage and tracing are out of scope. Run your own invoice comparison if extraction takes multiple calls.
 
 ## What switching involves
 
@@ -92,7 +92,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 | --- | --- | --- | --- | --- |
 | LangChain model wrapper and local package | [Model docs](https://docs.langchain.com/oss/python/langchain/models), [Agent output](https://docs.langchain.com/oss/python/langchain/structured-output), [Changelog](https://docs.langchain.com/oss/python/releases/changelog), [License](https://github.com/langchain-ai/langchain/blob/master/LICENSE) | LangChain v1 / langchain-openai | 2026-12-18 | Documented only |
 | LlamaIndex prediction and local package | [Structured prediction](https://developers.llamaindex.ai/python/framework/understanding/extraction/structured_prediction/), [OpenAI adapter](https://developers.llamaindex.ai/python/framework/integrations/llm/openai/), [Changelog](https://developers.llamaindex.ai/python/framework/changelog/), [License](https://github.com/run-llama/llama_index/blob/main/LICENSE) | LlamaIndex Python / OpenAI adapter | 2026-12-18 | Documented only |
-| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) | Standard API usage | 2026-12-18 | Documented only |
+| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) | Standard API usage | 2026-12-18 | Documented only |
 
 Read the [agent framework tradeoffs lesson](/learn/llm-engineering/agent-framework-tradeoffs) for an implementation-oriented comparison, or see [Pydantic AI vs LangChain](/compare/pydantic-ai-vs-langchain).
 

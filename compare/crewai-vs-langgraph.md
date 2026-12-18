@@ -19,7 +19,7 @@ sources:
   - https://docs.langchain.com/oss/python/langgraph/persistence
   - https://docs.langchain.com/oss/python/releases/changelog
   - https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/LICENSE
-  - https://developers.openai.com/api/docs/models/gpt-5-mini
+  - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
 faq:
   - q: "Does LangGraph resume this example after a process crash?"
@@ -58,7 +58,7 @@ from crewai import Agent, Crew, LLM, Task
 
 agent = Agent(
     role="Ticket triager", goal="Assign the correct label", backstory="Support desk triager.",
-    llm=LLM(model="openai/gpt-5-mini"), allow_delegation=False, verbose=False,
+    llm=LLM(model="openai/gpt-5.4-mini"), allow_delegation=False, verbose=False,
 )
 task = Task(
     description=prompt, expected_output="A Route with one valid label.",
@@ -84,7 +84,7 @@ class TicketState(TypedDict, total=False):
     route: Route
 
 
-model = ChatOpenAI(model="gpt-5-mini").with_structured_output(Route)
+model = ChatOpenAI(model="gpt-5.4-mini").with_structured_output(Route)
 
 
 def classify(state: TicketState) -> TicketState:
@@ -110,7 +110,7 @@ report(workflow.compile().invoke({"ticket": prompt})["route"])
 
 One team handles 100,000 cases in one month. Budget 200 uncached input and 50 billed output tokens per case across all calls, or 20M input and 5M output including billed reasoning. This is a fixed-volume illustration before tax, not a measurement of the snippets or a claim that each framework uses the same tokens. No cache, batch, tools, or discounts.
 
-CrewAI and LangGraph use their local Python packages for this recipe, with no paid framework plan or required platform seat. Each uses **20 × $0.25 + 5 × $2 = $15** of OpenAI GPT-5 mini inference ([model rates](https://developers.openai.com/api/docs/models/gpt-5-mini)). [OpenAI prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 initial credit purchase minimum where applicable; credits fund usage rather than adding a framework fee. No paid control plane, checkpoint database, tracing add-on or deployment fee is assumed. Multiple turns and structured-output retries can invalidate the fixed-token estimate.
+CrewAI and LangGraph use their local Python packages for this recipe, with no paid framework plan or required platform seat. Each uses **20 × $0.75 + 5 × $4.50 = $37.50** of OpenAI GPT-5.4 mini inference ([model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini)). [OpenAI prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 initial credit purchase minimum where applicable; credits fund usage rather than adding a framework fee. No paid control plane, checkpoint database, tracing add-on or deployment fee is assumed. Multiple turns and structured-output retries can invalidate the fixed-token estimate.
 
 ## What switching involves
 
@@ -124,7 +124,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 | --- | --- | --- | --- | --- |
 | Roles, tasks and typed output | [Agents](https://docs.crewai.com/edge/en/concepts/agents), [Tasks](https://docs.crewai.com/edge/en/concepts/tasks), [Model setup](https://docs.crewai.com/edge/en/concepts/llms), [Changelog](https://docs.crewai.com/v1.15.24/en/changelog), [License](https://github.com/crewAIInc/crewAI/blob/main/LICENSE) | CrewAI local Python | 2026-12-18 | Documented only |
 | Graph state, transitions and persistence | [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence), [Changelog](https://docs.langchain.com/oss/python/releases/changelog), [License](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/LICENSE) | LangGraph local Python | 2026-12-18 | Documented only |
-| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) | Standard API usage | 2026-12-18 | Documented only |
+| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) | Standard API usage | 2026-12-18 | Documented only |
 
 Read the [agent framework tradeoffs lesson](/learn/llm-engineering/agent-framework-tradeoffs) for an implementation-oriented comparison, or see [OpenAI Agents SDK vs Claude Agent SDK](/compare/openai-agents-sdk-vs-claude-agent-sdk).
 

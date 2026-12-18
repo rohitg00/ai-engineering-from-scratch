@@ -10,11 +10,11 @@ lessons:
   - phases/17-infrastructure-and-production/16-model-routing
   - phases/11-llm-engineering/10-evaluation
 sources:
-  - https://openrouter.ai/openai/gpt-5-mini
+  - https://openrouter.ai/openai/gpt-5.4-mini
   - https://openrouter.ai/docs/guides/routing/provider-selection
   - https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion
   - https://openrouter.ai/docs/changelog
-  - https://developers.openai.com/api/docs/models/gpt-5-mini
+  - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://developers.openai.com/api/docs/guides/rate-limits
   - https://openrouter.ai/pricing
   - https://openrouter.ai/docs/faq
@@ -29,7 +29,7 @@ Choose OpenRouter if a small team wants one billing account and configurable rou
 
 ## Do the same job: route a support ticket
 
-Install `openai`. Set `OPENROUTER_API_KEY` and buy Standard credits for the managed route, or set `OPENAI_API_KEY` and activate API billing for direct calls. Use the same GPT-5 mini model family, but do not assume the same serving host. To make the trial match the price scenario, the OpenRouter example allows only Azure endpoints at or below the quoted price; if no eligible endpoint serves your account, fail the test rather than silently reroute.
+Install `openai`. Set `OPENROUTER_API_KEY` and buy Standard credits for the managed route, or set `OPENAI_API_KEY` and activate API billing for direct calls. Use the same GPT-5.4 mini model family, but do not assume the same serving host. To make the trial match the price scenario, the OpenRouter example allows only Azure endpoints at or below the quoted price; if no eligible endpoint serves your account, fail the test rather than silently reroute.
 
 Save this fixture and append one of the two Python clients. The expected output is `billing` on stdout. A different label, extra words, an empty response, or a route error fails the fixture. No claim is made that either route passed a measured accuracy test.
 
@@ -45,11 +45,11 @@ import os
 
 client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"])
 result = client.chat.completions.create(
-    model="openai/gpt-5-mini",
+    model="openai/gpt-5.4-mini",
     messages=[{"role": "user", "content": prompt}],
     max_completion_tokens=512,
     extra_body={"provider": {"only": ["azure"], "allow_fallbacks": False,
-                             "max_price": {"prompt": 0.25, "completion": 2.00}}},
+                             "max_price": {"prompt": 0.75, "completion": 4.50}}},
 )
 print(result.choices[0].message.content)
 ```
@@ -60,7 +60,7 @@ print(result.choices[0].message.content)
 from openai import OpenAI
 
 result = OpenAI().chat.completions.create(
-    model="gpt-5-mini", messages=[{"role": "user", "content": prompt}],
+    model="gpt-5.4-mini", messages=[{"role": "user", "content": prompt}],
     max_completion_tokens=512,
 )
 print(result.choices[0].message.content)
@@ -78,7 +78,7 @@ print(result.choices[0].message.content)
 
 One team processes 100,000 tickets over one month, with 200 uncached input and 50 billed output tokens per ticket (20M input, 5M output including any billed reasoning). USD before tax, with no cache, batch discounts, retries, or tool calls. Token counts are a comparison assumption, not a tokenization or accuracy claim.
 
-**Direct GPT-5 mini:** 20 × $0.25 + 5 × $2 = **$15** ([direct rates](https://developers.openai.com/api/docs/models/gpt-5-mini)); the [initial prepaid credit minimum](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) is $5 where applicable. **OpenRouter Standard, Azure at the quoted GPT-5 mini rate:** the same **$15** of model credits ([listing](https://openrouter.ai/openai/gpt-5-mini)); a card purchase of exactly $15 adds `max($0.80, 5.5% × $15)`, about $0.83, for **about $15.83** ([fees](https://openrouter.ai/docs/faq)). Larger top-ups change when you pay the fee. No BYOK, premium plan, or additional routing costs are assumed.
+**Direct GPT-5.4 mini:** 20 × $0.75 + 5 × $4.50 = **$37.50** ([direct rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini)); the [initial prepaid credit minimum](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) is $5 where applicable. **OpenRouter Standard, Azure at the quoted GPT-5.4 mini rate:** the same **$37.50** of model credits ([listing](https://openrouter.ai/openai/gpt-5.4-mini)); a card purchase of exactly $37.50 adds `max($0.80, 5.5% × $37.50)`, about $2.06, for **about $39.56** ([fees](https://openrouter.ai/docs/faq)). Larger top-ups change when you pay the fee. No BYOK, premium plan, or additional routing costs are assumed.
 
 ## What switching involves
 
@@ -90,8 +90,8 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| Model and route selection, API contract | [Model listing](https://openrouter.ai/openai/gpt-5-mini), [Routing](https://openrouter.ai/docs/guides/routing/provider-selection), [Chat API](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion), [Changelog](https://openrouter.ai/docs/changelog) | OpenRouter Standard / Azure | 2026-12-18 | Documented only |
-| Direct rates and limits versus card funding | [GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini), [Direct limits](https://developers.openai.com/api/docs/guides/rate-limits), [Plans](https://openrouter.ai/pricing), [FAQ](https://openrouter.ai/docs/faq), [Credit limits](https://openrouter.ai/docs/api_reference/limits) | OpenAI standard / OpenRouter Standard | 2026-12-18 | Documented only |
+| Model and route selection, API contract | [Model listing](https://openrouter.ai/openai/gpt-5.4-mini), [Routing](https://openrouter.ai/docs/guides/routing/provider-selection), [Chat API](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion), [Changelog](https://openrouter.ai/docs/changelog) | OpenRouter Standard / Azure | 2026-12-18 | Documented only |
+| Direct rates and limits versus card funding | [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [Direct limits](https://developers.openai.com/api/docs/guides/rate-limits), [Plans](https://openrouter.ai/pricing), [FAQ](https://openrouter.ai/docs/faq), [Credit limits](https://openrouter.ai/docs/api_reference/limits) | OpenAI standard / OpenRouter Standard | 2026-12-18 | Documented only |
 
 Practice keeping these adapters separate from application logic in the [model routing lesson](/learn/infrastructure-and-production/model-routing). See also [LiteLLM vs OpenRouter](/compare/litellm-vs-openrouter).
 

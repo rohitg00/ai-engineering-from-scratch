@@ -21,7 +21,7 @@ sources:
   - https://github.com/anthropics/claude-agent-sdk-python/releases
   - https://github.com/anthropics/claude-agent-sdk-python/blob/main/LICENSE
   - https://platform.claude.com/docs/en/models/haiku-4-5/overview
-  - https://developers.openai.com/api/docs/models/gpt-5-mini
+  - https://developers.openai.com/api/docs/models/gpt-5.4-mini
   - https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
   - https://platform.claude.com/docs/en/about-claude/pricing
   - https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage
@@ -55,7 +55,7 @@ prompt = "Classify as billing or other. Ticket: I was charged twice."
 from agents import Agent, Runner, set_tracing_disabled
 
 set_tracing_disabled(True)
-agent = Agent(name="Ticket classifier", model="gpt-5-mini", output_type=Route)
+agent = Agent(name="Ticket classifier", model="gpt-5.4-mini", output_type=Route)
 result = Runner.run_sync(agent, prompt, max_turns=2).final_output
 assert isinstance(result, Route) and result.label == "billing", result
 print(result.model_dump_json())
@@ -100,7 +100,7 @@ asyncio.run(main())
 
 One team handles 100,000 cases in one month. Budget 200 uncached input and 50 billed output tokens per case across all calls, or 20M input and 5M output including billed reasoning. This is a fixed-volume illustration before tax, not a measurement of the snippets or a claim that each framework uses the same tokens. No cache, batch, tools, or discounts.
 
-**OpenAI Agents SDK with GPT-5 mini:** 20 × $0.25 + 5 × $2 = **$15** ([model rates](https://developers.openai.com/api/docs/models/gpt-5-mini)); [OpenAI prepaid](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 minimum initial purchase where applicable. **Claude Agent SDK with Haiku 4.5:** 20 × $1 + 5 × $5 = **$45** ([model rates](https://platform.claude.com/docs/en/about-claude/pricing), [API billing](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)). The examples use the local SDK packages and metered APIs, no managed tools or paid platform seats. Include system, schema, retry, and billed reasoning tokens in actual usage, rather than budgeting only the visible ticket text.
+**OpenAI Agents SDK with GPT-5.4 mini:** 20 × $0.75 + 5 × $4.50 = **$37.50** ([model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini)); [OpenAI prepaid](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing) has a $5 minimum initial purchase where applicable. **Claude Agent SDK with Haiku 4.5:** 20 × $1 + 5 × $5 = **$45** ([model rates](https://platform.claude.com/docs/en/about-claude/pricing), [API billing](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)). The examples use the local SDK packages and metered APIs, no managed tools or paid platform seats. Include system, schema, retry, and billed reasoning tokens in actual usage, rather than budgeting only the visible ticket text.
 
 ## What switching involves
 
@@ -114,7 +114,7 @@ Prepared by the AI Engineering from Scratch site team. Facts checked December 18
 | --- | --- | --- | --- | --- |
 | OpenAI runner, tool and tracing behavior | [Agents](https://openai.github.io/openai-agents-python/agents/), [Runner](https://openai.github.io/openai-agents-python/ref/run/), [Tracing](https://openai.github.io/openai-agents-python/tracing/), [Releases](https://github.com/openai/openai-agents-python/releases), [License](https://github.com/openai/openai-agents-python/blob/main/LICENSE) | OpenAI Agents SDK Python | 2026-12-18 | Documented only |
 | Claude runtime tools and structured result | [Python reference](https://code.claude.com/docs/en/agent-sdk/python), [Structured output](https://code.claude.com/docs/en/agent-sdk/structured-outputs), [Tools](https://code.claude.com/docs/en/agent-sdk/custom-tools), [Releases](https://github.com/anthropics/claude-agent-sdk-python/releases), [License](https://github.com/anthropics/claude-agent-sdk-python/blob/main/LICENSE), [Haiku 4.5 model](https://platform.claude.com/docs/en/models/haiku-4-5/overview) | Claude Agent SDK Python / Haiku 4.5 | 2026-12-18 | Documented only |
-| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing), [Claude API prices](https://platform.claude.com/docs/en/about-claude/pricing), [Claude billing](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage) | Standard API usage | 2026-12-18 | Documented only |
+| API usage rates and funding | [OpenAI model](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing), [Claude API prices](https://platform.claude.com/docs/en/about-claude/pricing), [Claude billing](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage) | Standard API usage | 2026-12-18 | Documented only |
 
 Read the [agent framework tradeoffs lesson](/learn/llm-engineering/agent-framework-tradeoffs) for an implementation-oriented comparison, or see [CrewAI vs LangGraph](/compare/crewai-vs-langgraph).
 
