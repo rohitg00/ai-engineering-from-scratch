@@ -12,6 +12,7 @@ sources:
   - https://guidance.readthedocs.io/en/stable/generated/guidance.models.Transformers.html
   - https://guidance.readthedocs.io/en/stable/generated/guidance.select.html
   - https://dottxt-ai.github.io/outlines/latest/features/models/transformers/
+  - https://dottxt-ai.github.io/outlines/latest/features/core/inputs/
   - https://dottxt-ai.github.io/outlines/latest/features/core/output_types/
   - https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
 faq:
@@ -48,18 +49,18 @@ print(lm["route"])
 ### Outlines
 
 Install `outlines`, `transformers` and `torch`. Use the same public weights.
+Pass a `Chat` object so Outlines applies the model's chat template once.
 
 ```python
 from typing import Literal
 import outlines
+from outlines.inputs import Chat
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(model_id)
 local = outlines.from_transformers(model, tokenizer)
-chat_prompt = tokenizer.apply_chat_template(
-    [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True,
-)
+chat_prompt = Chat([{"role": "user", "content": prompt}])
 print(local(chat_prompt, Literal["billing", "technical"], max_new_tokens=12))
 ```
 
@@ -90,6 +91,7 @@ Prepared by AI Engineering From Scratch. The examples use the documented interfa
 | Transformers backend and chat setup | [Official reference](https://guidance.readthedocs.io/en/stable/generated/guidance.models.Transformers.html) | Guidance | 2026-12-18 | Documented only |
 | Named select | [Official reference](https://guidance.readthedocs.io/en/stable/generated/guidance.select.html) | Guidance | 2026-12-18 | Documented only |
 | Local Transformers adapter | [Official reference](https://dottxt-ai.github.io/outlines/latest/features/models/transformers/) | Outlines | 2026-12-18 | Documented only |
+| Structured chat input | [Official reference](https://dottxt-ai.github.io/outlines/latest/features/core/inputs/) | Outlines | 2026-12-18 | Documented only |
 | Literal output type | [Official reference](https://dottxt-ai.github.io/outlines/latest/features/core/output_types/) | Outlines | 2026-12-18 | Documented only |
 | Shared local model and tokenizer | [Official reference](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) | SmolLM2 135M Instruct | 2026-12-18 | Documented only |
 
