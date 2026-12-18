@@ -14,6 +14,7 @@ sources:
   - https://docs.hopsworks.ai/latest/user_guides/fs/feature_view/training-data/
   - https://docs.hopsworks.ai/latest/user_guides/fs/feature_view/query/
   - https://docs.hopsworks.ai/latest/user_guides/fs/feature_group/create/
+  - https://docs.hopsworks.ai/latest/python-api/hsfs/feature_store/
   - https://www.hopsworks.ai/pricing
   - https://github.com/logicalclocks/hopsworks/releases
 faq:
@@ -60,13 +61,11 @@ assert frame["count"].tolist() == [3]
 print(frame[["label", "count"]])
 ```
 
-**Hopsworks:** In an authenticated project, create an `activity` feature group with primary key `user_id` and event time `event_timestamp`. Insert the same two feature rows. Create a `labels` feature group with the same key and event time settings. Insert the 10:00 label row. Wait until both writes complete. Use your project's feature store object as `fs`.
+**Hopsworks:** In an authenticated project, create an `activity` feature group with primary key `user_id` and event time `event_timestamp`. Insert the same two feature rows. Create a `labels` feature group with the same key and event time settings. Insert the 10:00 label row. Keep the two feature group objects as `activity` and `labels`. Wait until both writes complete. Use your project's feature store object as `fs`.
 
 ```python
-activity = fs.get_feature_group(name="activity", version=1)
-labels = fs.get_feature_group(name="labels", version=1)
-view = fs.get_or_create_feature_view(
-    name="activity_pilot", version=1, labels=["label"],
+view = fs.create_feature_view(
+    name="activity_pilot", labels=["label"],
     query=labels.select_all().join(activity.select(["count"]), on=["user_id"]),
 )
 features, target = view.training_data()
@@ -75,7 +74,7 @@ assert target["label"].tolist() == [1]
 print(features[["count"]])
 ```
 
-The label group is the root of the join. The later value must not leak into its training row. The Hopsworks walkthrough is documented only.
+Each call [creates a new view version](https://docs.hopsworks.ai/latest/python-api/hsfs/feature_store/) from the supplied groups. The label group is the root of the join. The later value must not leak into its training row. The Hopsworks walkthrough is documented only.
 
 ## What changes the decision?
 
