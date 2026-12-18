@@ -62,7 +62,7 @@ The SDK reads `plan: str` and the docstring to build the tool schema that MCP cl
 
 ## 3. Launch the server with MCP Inspector
 
-Run `mcp dev` to start your server and open the interactive [MCP Inspector](/how-to/use-mcp-inspector) in your browser. Ensure `uv` and `npx` are on your `PATH`, or run `mcp dev server.py` directly inside your `pip` virtual environment.
+Run `mcp dev` to start your server and open the interactive [MCP Inspector](/how-to/use-mcp-inspector) in your browser. Ensure both `uv` and `npx` are on your `PATH`, because `mcp dev` requires them even when installed with `pip`.
 
 ```bash
 uv run mcp dev server.py
