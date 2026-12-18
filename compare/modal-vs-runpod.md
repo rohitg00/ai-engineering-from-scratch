@@ -76,7 +76,10 @@ Send the same values to `/runsync` with the required `input` wrapper. Set `RUNPO
       IN_QUEUE|IN_PROGRESS)
         job_id=$(jq -er '.id' <<<"$result")
         sleep "$delay"
-        result=$(curl -fsS "$url/status/$job_id" -H "$auth")
+        if ! result=$(curl -fsS "$url/status/$job_id" -H "$auth"); then
+          printf 'Status request failed. Check /status/%s again.\n' "$job_id" >&2
+          exit 1
+        fi
         ;;
       *) break ;;
     esac
@@ -91,7 +94,7 @@ Send the same values to `/runsync` with the required `input` wrapper. Set `RUNPO
 )
 ```
 
-The script prints Runpod's `output` on completion. If it stops while the job is still pending, keep checking `/status/{job_id}` with the returned ID. A failed job prints its response to standard error. On Modal the prediction is the response body. These are documented examples. Neither billed runtime was measured.
+The script prints Runpod's `output` on completion. If it stops while the job is still pending, keep checking `/status/{job_id}` with the returned ID. If a status request fails, use the printed ID to check again. A failed job prints its response to standard error. On Modal the prediction is the response body. These are documented examples. Neither billed runtime was measured.
 
 ## What changes the decision?
 
