@@ -13,8 +13,10 @@ test('the coding-tool lab guides appear in the HTML and Markdown how-to indexes'
   assert.match(markdownIndex, /^## AI coding tools$/m);
 
   for (const tool of [
-    'aider', 'claude-code', 'cline', 'codex-cli', 'continue', 'cursor',
-    'devin', 'gemini-cli', 'github-copilot', 'opencode', 'windsurf', 'zed',
+    'aider', 'amp', 'augment-code', 'claude-code', 'cline', 'codex-cli',
+    'continue', 'crush', 'cursor', 'devin', 'factory-droid', 'gemini-cli',
+    'github-copilot', 'goose', 'jetbrains-junie', 'kilo-code', 'kiro-cli',
+    'opencode', 'warp', 'windsurf', 'zed', 'bolt-new', 'lovable', 'v0',
   ]) {
     const href = `/how-to/use-${tool}`;
     const page = pages.find(item => item.href === href);
@@ -26,7 +28,13 @@ test('the coding-tool lab guides appear in the HTML and Markdown how-to indexes'
     assert.ok(markdownIndex.includes(`https://aiengineeringfromscratch.com${href})`), href);
     assert.match(markdown, /^## Pricing and limits$/m, href);
     assert.match(markdown, /^\| Claim checked \| Source \| Plan or version \| Date checked \| Evidence \|$/m, href);
-    assert.ok(page.html.includes('test_drop_last_keeps_full_batch'), href);
-    assert.ok(markdown.includes('[[0, 1], [2, 3]]'), href);
+    if (['bolt-new', 'lovable', 'v0'].includes(tool)) {
+      assert.ok(page.html.includes('Batch Explorer'), href);
+      assert.match(markdown, /^\| `0,1,2,3` \| 2 \| On \| `\[\[0,1\],\[2,3\]\]` \|$/m, href);
+      assert.match(markdown, /^\| `0,1` \| 0 \| Off \| A validation message/m, href);
+    } else {
+      assert.ok(page.html.includes('test_drop_last_keeps_full_batch'), href);
+      assert.ok(markdown.includes('[[0, 1], [2, 3]]'), href);
+    }
   }
 });
