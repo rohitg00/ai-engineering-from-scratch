@@ -23,7 +23,7 @@ So a statement that Substrate is a managed capability of Google Cloud goes furth
 
 ## What the installer creates
 
-The installer is an interactive program that runs on your machine. It needs `git`, Go, `make`, `kubectl`, the `gcloud` CLI, and `gke-gcloud-auth-plugin`. It also needs Docker with the buildx plugin, because it builds the Substrate images from source and pushes them to your project. It cannot run in Cloud Shell, because the disk there is too small {{docs}}.
+The installer is an interactive program that runs on your machine. It needs `git`, Go, `make`, `kubectl`, the `gcloud` CLI, and `gke-gcloud-auth-plugin`. To build the images from source, you also need Docker with the buildx plugin and permission to push to your registry. It cannot run in Cloud Shell, because the disk there is too small {{docs}}.
 
 ```figure
 id: fig-7-3
@@ -71,13 +71,13 @@ cd substrate-gke
 make dry-run
 ```
 
-Use the rehearsal to check the prompts. Check account permissions and project quotas separately. Write down the project, location, cluster, bucket and repository you intend to use. Mark each resource that another workload needs.
+Use the rehearsal to check the prompts. Check account permissions and project quotas separately. Write down the project, location, cluster, bucket and image repository. Give each cluster its own snapshot bucket. For a bucket named `BUCKET`, check that both `BUCKET` and `BUCKET-assets` are unused. Mark any shared resources.
 
 Pick the first caller before the real install. A caller needs permission to reach the router even when it can already list actors.
 
 | First caller | Installer target | Check |
 |---|---|---|
-| The gVisor Counter probe | `make run-demo` | Use the demo identity for the test below. |
+| The gVisor Counter probe | `make run-demo` | Select **Build from source** at `v1.0.0`. The release images omit Counter. Use the demo identity below. |
 | Your application | `make run` | Enter the SPIFFE identity of its service account. Send a request from that workload. |
 
 Both targets can create resources that cost money. Use a separate project for a first run. Keep the exit summary. It gives you the settings for that run.
@@ -169,13 +169,15 @@ Expect `SUSPENDED` between the two calls and the memory count to increase by one
 
 The demo admits the default service account in the demo namespace. Any pod with that identity can call other actors too. Give a real client its own service account and check which user owns the requested actor before you forward the call.
 
-After a successful test, remove only the two objects you created for this check.
+After a successful test, remove the pod, suspend the actor and delete it.
 
 ```bash
 kubectl delete pod router-check -n ate-demo-counter
 kubectl ate suspend actor probe-1 -a ate-demo-counter --mode sync
 kubectl ate delete actor probe-1 -a ate-demo-counter
 ```
+
+If a step failed, save the pod events first. Run only the delete commands above for objects you created in this attempt. You can delete the disposable actor in any state {{code}}. If a create command reported `AlreadyExists`, leave that object alone. Confirm that both names are free before you try again.
 
 ## The quotas and limits that bound your scale
 
@@ -204,11 +206,17 @@ kubectl -n ate-system get pvc -o wide
 kubectl get pv
 ```
 
-Match the volume name on the claim to the first column. Run `kubectl get pv NAME -o yaml` with that name. Keep `spec.csi.volumeHandle` and the reclaim policy. Then choose the scope of cleanup from the installer summary {{code}}.
+Match the volume name on the claim to the first column. Run `kubectl get pv NAME -o yaml` with that name. Keep `spec.csi.volumeHandle` and the reclaim policy. Check the project, location and cluster against your notes.
 
-- **Keep the cluster.** Remove the Substrate installation with the printed `ate-setup delete ate-system` command. For cloud cleanup use `--keep-cluster`. Without that flag, `cleanup-gcp` can delete a cluster you brought to the install.
-- **Keep another Substrate cluster in the project.** The installer shares resources across clusters. Check `--cluster-scoped` before cleanup. That flag alone still allows deletion of the selected cluster.
-- **Retire a dedicated cluster.** Check the project, cluster, bucket and image repository against your notes. Check the database disk after cleanup. A retained disk still costs money.
+**Check both buckets first.** The installer can reuse the snapshot bucket `BUCKET` and the asset bucket `BUCKET-assets`. Even with `--keep-cluster`, `cleanup-gcp` deletes both buckets and all their contents, including any data from before the install {{code}}. If you need to keep either bucket, remove only Substrate with the printed `ate-setup delete ate-system` command. Skip `cleanup-gcp` and review the cloud resources individually.
+
+**Check the image repository.** If the installer creates a repository for a source build, it prints `--delete-repository` even with `--cluster-scoped`. If another workload needs the images, replace `--delete-repository` with `--keep-repository`.
+
+Only run `cleanup-gcp` if you can delete both buckets. Choose one scope.
+
+- **Keep the cluster.** Run the printed `ate-setup delete ate-system` command first. Use `cleanup-gcp` with `--keep-cluster`. Without that flag the command deletes the cluster and every workload on it.
+- **Retire one cluster in a shared project.** `--cluster-scoped` deletes the selected cluster and both buckets. It keeps the shared service accounts and dashboards.
+- **Retire the last cluster in a dedicated project.** Full cleanup deletes the shared service accounts and dashboards too. Check the database disk after cleanup. A retained disk still costs money.
 
 Use the disk identifier to verify ownership before deleting a leftover disk. A matching size gives you no proof.
 
@@ -239,4 +247,4 @@ Our times do not transfer. Our object store was in the cluster, on the same disk
 - Measure resume time on your own cluster, with your own bucket.
 ```
 
-Sources: Google Cloud documentation, read 2026-11-12: "About Agent Substrate on GKE", "Install Agent Substrate on GKE", "Plan and design Agent Substrate on GKE", "Plan an architecture for AI agent workloads on GKE", and the GKE release notes of 2026-09-11 and 2026-11-09; the repository ai-on-gke/substrate-gke at v1.0.0-gke.0 (README, Makefile and install.sh), checked 2026-12-18; demos/counter/counter.yaml.tmpl, cmd/atenet/internal/router/README.md, manifests/ate-install/postgres/postgres.yaml and cmd/kubectl-ate/internal/cmd/worker.go at v1.0.0; capture/lab/E-dependency-loss/prober.yaml, capture/lab/E-dependency-loss/loop.sh; Google Cloud blog posts of 2026-05-20, 2026-09-15 and 2026-11-05; Agent Substrate v1.0.0 release notes; capture/lab/B-lifecycle/10-trace.tsv, capture/lab/M-mac-arm64/80-local.tsv.
+Sources: Google Cloud documentation, read 2026-11-12: "About Agent Substrate on GKE", "Install Agent Substrate on GKE", "Plan and design Agent Substrate on GKE", "Plan an architecture for AI agent workloads on GKE", and the GKE release notes of 2026-09-11 and 2026-11-09; the repository ai-on-gke/substrate-gke at v1.0.0-gke.0 (README, Makefile, install.sh, installer/main.go, installer/internal/snapshot/snapshot.go, installer/internal/state/state.go, installer/internal/ui/screens_install.go, tools/cleanup-gcp, tools/setup-gcp/cmd/bucket.go and tools/setup-gcp/teardown.sh), checked 2026-12-18; demos/counter/counter.yaml.tmpl, cmd/ateapi/internal/controlapi/workflow_delete.go, cmd/atenet/internal/router/README.md, manifests/ate-install/postgres/postgres.yaml and cmd/kubectl-ate/internal/cmd/worker.go at v1.0.0; capture/lab/E-dependency-loss/prober.yaml, capture/lab/E-dependency-loss/loop.sh; Google Cloud blog posts of 2026-05-20, 2026-09-15 and 2026-11-05; Agent Substrate v1.0.0 release notes; capture/lab/B-lifecycle/10-trace.tsv, capture/lab/M-mac-arm64/80-local.tsv.

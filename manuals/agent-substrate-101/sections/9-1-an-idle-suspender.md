@@ -30,7 +30,7 @@ caption: Read left to right for a request, and top to bottom for the suspend. Th
 
 ## The program
 
-The demo is one Python file of 125 lines with no dependencies. It starts one `kubectl ate proxy actor` for each actor that you name. It listens on one port and forwards `/<actor>/<path>` to the proxy of that actor.
+The demo uses one Python file and the standard library. It starts one `kubectl ate proxy actor` for each actor that you name. It listens on one port and forwards `/<actor>/<path>` to the proxy of that actor.
 
 ```bash
 python3 suspender.py --atespace demo-idle --idle 30 --listen 8080 busy bursty rare
@@ -126,16 +126,22 @@ After 60 seconds both places were still taken by `busy` and `bursty`, and `burst
 
 Your actor returns `202` and spends 90 seconds building a report. The demo sees the connection close. At 30 seconds it can suspend the process that still owes you a report. A usage sample every minute cannot protect that first interval. A job waiting for a database can use almost no CPU.
 
+A reply of `200` or `202` tells the suspender that the actor is running, even if the request woke it. A `202` leaves the job unfinished.
+
 Give the gateway a set of unfinished jobs for each actor. Register a job before you return `202`. Remove it after the result is safe outside the actor. When the last job finishes, start a fresh quiet interval.
 
 Try this decision in a Python shell. The clock starts at the reply. The two jobs finish at different times.
 
 ```python
+running = False
 jobs = {"report", "index"}
+status = 202
+if status in (200, 202):
+    running = True
 last = 0
 
 def due(now, open_requests):
-    return not jobs and open_requests == 0 and now - last >= 30
+    return running and not jobs and open_requests == 0 and now - last >= 30
 
 assert not due(31, 0)
 jobs.remove("index")

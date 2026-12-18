@@ -54,10 +54,11 @@ Start with the front matter, "How to read this manual". It installs Agent Substr
 Read the [worker bookings](sections/8-6-workerpool-metrics.md) or [match the two restore logs](sections/8-7-actor-logs-and-traces.md). The [chat gateway](sections/9-5-a-chat-gateway.md) replays the same turns under two snapshot settings. Run from the repository root.
 
 ```bash
-cd manuals/agent-substrate-101/capture/demos/turn-gateway
-python3 gateway.py --replay ../../lab/N-demos/stateful-agent/session-memory.tsv
-python3 gateway.py --replay ../../lab/N-demos/stateful-agent/session-volumes.tsv
-python3 -m unittest -v
+capture=manuals/agent-substrate-101/capture
+gateway="$capture/demos/turn-gateway"
+python3 "$gateway/gateway.py" --replay "$capture/lab/N-demos/stateful-agent/session-memory.tsv"
+python3 "$gateway/gateway.py" --replay "$capture/lab/N-demos/stateful-agent/session-volumes.tsv"
+python3 -m unittest discover -s "$gateway" -v
 ```
 
 The tests use a local HTTP server. All eight memory turns met the one second deadline. Four of eight volumes turns did.
@@ -66,11 +67,10 @@ The tests use a local HTTP server. All eight memory turns met the one second dea
 
 The recordings need a Kubernetes cluster, so they cannot run in CI. The scripts of each experiment are in its folder under `capture/lab/`, and `capture/README.md` lists the machines, the versions, and the method. The four cluster demos in `capture/demos/` each have a README and a `run.sh`.
 
-The summaries rebuild offline:
+Rebuild the summaries offline from the repository root.
 
 ```bash
-cd manuals/agent-substrate-101
-python3 capture/run.py --check
+python3 manuals/agent-substrate-101/capture/run.py --check
 ```
 
 The check rebuilds every summary in a temporary folder and compares it with the committed file. It prints one `skipped:` line for the recordings, because it does not start a cluster.

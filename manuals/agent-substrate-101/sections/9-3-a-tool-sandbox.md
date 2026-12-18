@@ -139,7 +139,9 @@ This is a source check of the alpha client against Substrate v1.0.0. We did not 
 | The default template in the `ate-env` atespace | The guest image and its golden snapshot are ready. A template with its own bucket needs `PerTemplateSnapshotLocation` on the server and client. |
 | A worker that fits the template | Check the CPU and memory limits of the guest before you try the first command. |
 
-If you already run this service, forward its API in one terminal. Use the matching CLI with its default local endpoint in a second terminal. Use a new environment ID.
+The MCP handler reads the environment ID from the URL. It does not check whether the caller owns that environment {{code}}. For multiple users, put the API behind a gateway that authenticates each caller and checks access to the requested atespace and environment. Block direct access to the API.
+
+On a private workstation, forward the API in one terminal. Use the matching CLI with its default local endpoint in a second terminal. Use a new environment ID.
 
 ```bash
 kubectl -n ate-env port-forward svc/ate-env-api 7777:7777
@@ -159,7 +161,7 @@ Check for eight bytes including the newline. The memory template should return `
 
 For an MCP client, connect to `http://127.0.0.1:7777/v1alpha/envs/proof-42/mcp`. List tools, then call `read_file` on `/tmp/result`. Both clients should see the same file. Treat access to `shell` and `write_file` as permission to change that environment. Verify egress on the actor separately.
 
-Finish with `ate-env delete proof-42` and stop the port forward. Give a different user a new environment. Never share one by accepting an arbitrary ID from a caller.
+Finish with `ate-env delete proof-42` and stop the port forward. Use a fresh environment for the next task.
 
 ## Limits of the demo
 
@@ -183,4 +185,4 @@ Write the egress policy before the first command runs. An actor with no policy c
 - Count on `cpuMillicores` as a hard cap, and time sandbox work with a wall clock on a fixed task.
 ```
 
-Sources: capture/lab/N-demos/tool-sandbox/tasks.tsv, capture/lab/N-demos/tool-sandbox/egress-policy-live.yaml, capture/lab/N-demos/tool-sandbox/lifecycle.log, capture/lab/summary/demos-x86.json, capture/lab/Q-network/n-cpu-limit/40-work.tsv, capture/lab/summary/cpu-limit-x86.json, capture/demos/tool-sandbox/sandbox.py, capture/demos/tool-sandbox/template.yaml, capture/demos/tool-sandbox/run.sh; api/ateapi/v1/ateapi.proto (RevertActor, EgressRule), internal/ocispec/ocispec.go (the CPU quota), docs/reference/sandbox-classes.md and docs/guides/egress-trust-bundle.md at v1.0.0; agent-substrate/env at 4014d5816f9cfb389256fd8cc25ae020d40162e2, go.mod, README.md, cmd/ate-env/main.go, cmd/ate-env/manifest.go, internal/ate/client.go, internal/apiservice/server.go and internal/mcp/server_test.go, checked 2026-12-18.
+Sources: capture/lab/N-demos/tool-sandbox/tasks.tsv, capture/lab/N-demos/tool-sandbox/egress-policy-live.yaml, capture/lab/N-demos/tool-sandbox/lifecycle.log, capture/lab/summary/demos-x86.json, capture/lab/Q-network/n-cpu-limit/40-work.tsv, capture/lab/summary/cpu-limit-x86.json, capture/demos/tool-sandbox/sandbox.py, capture/demos/tool-sandbox/template.yaml, capture/demos/tool-sandbox/run.sh; api/ateapi/v1/ateapi.proto (RevertActor, EgressRule), internal/ocispec/ocispec.go (the CPU quota), docs/reference/sandbox-classes.md and docs/guides/egress-trust-bundle.md at v1.0.0; agent-substrate/env at 4014d5816f9cfb389256fd8cc25ae020d40162e2, go.mod, README.md, cmd/ate-env/main.go, cmd/ate-env/manifest.go, cmd/ate-env-api/main.go, internal/ate/client.go, internal/apiservice/server.go, internal/mcp/server.go and internal/mcp/server_test.go, checked 2026-12-18.

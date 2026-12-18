@@ -80,12 +80,13 @@ class Front(http.server.BaseHTTPRequestHandler):
             upstream.close()
         except (OSError, http.client.HTTPException) as error:
             status, payload = 502, str(error).encode()
+        accepted = status in (200, 202)
         with lock:
             actor["open"] -= 1
             actor["last"] = time.time()
-            if status == 200:
+            if accepted:
                 actor["running"] = True
-        log("request", name, status, f"{time.time() - started:.3f}", "resumed" if woke and status == 200 else "warm")
+        log("request", name, status, f"{time.time() - started:.3f}", "resumed" if woke and accepted else "warm")
         self.send_response(status)
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()

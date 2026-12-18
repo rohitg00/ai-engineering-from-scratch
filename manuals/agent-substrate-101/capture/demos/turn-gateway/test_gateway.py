@@ -5,6 +5,7 @@ import threading
 import unittest
 from contextlib import closing, contextmanager
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 from gateway import Gateway, Turns, replay
 
@@ -21,8 +22,12 @@ class Actor(http.server.BaseHTTPRequestHandler):
 
 
 @contextmanager
-def serve(handler):
-    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+def serve(handler, port=0):
+    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+        if handler is Gateway:
+            server.proxy = Mock()
+            server.proxy.poll.return_value = None
+            server.turns = Turns()
         thread = threading.Thread(target=server.serve_forever, args=(0.01,))
         thread.start()
         try:
@@ -58,7 +63,6 @@ class GatewayTests(unittest.TestCase):
         with serve(Actor) as actor, serve(Gateway) as gateway:
             actor.received = []
             gateway.proxy_port = actor.server_port
-            gateway.turns = Turns()
             self.assertEqual(self.request(gateway, "GET", "/history")[0], 404)
             self.assertEqual(self.request(gateway, "POST", "/chat", b"{}")[0], 400)
             actor.status = 200
@@ -66,12 +70,30 @@ class GatewayTests(unittest.TestCase):
             self.assertEqual(self.request(gateway, "POST", "/chat", data), (200, b'{"reply":"from the actor"}'))
             self.assertEqual(actor.received, [("/chat", {"message": "hello"}, None)])
 
+    def test_excessive_json_nesting_is_a_bad_request(self):
+        with serve(Gateway) as gateway, patch("gateway.json.loads", side_effect=RecursionError):
+            status, _ = self.request(gateway, "POST", "/chat", b'{"message":"hello"}')
+            self.assertEqual(status, 400)
+            self.assertEqual(sum(gateway.turns.counts.values()), 0)
+
+    def test_reused_port_gets_no_message_after_proxy_exits(self):
+        with serve(Gateway) as gateway:
+            with serve(Actor) as original:
+                gateway.proxy_port = original.server_port
+            gateway.proxy.poll.side_effect = [None, 0]
+            with serve(Actor, gateway.proxy_port) as replacement:
+                replacement.received = []
+                replacement.status = 200
+                status, _ = self.request(gateway, "POST", "/chat", b'{"message":"private"}')
+                self.assertEqual(status, 502)
+                self.assertEqual(replacement.received, [])
+                self.assertEqual(gateway.turns.counts, {"on_time": 0, "late": 0, "failed": 1})
+
     def test_count_one_failure_without_retry(self):
         with serve(Actor) as actor, serve(Gateway) as gateway:
             actor.received = []
             actor.status = 503
             gateway.proxy_port = actor.server_port
-            gateway.turns = Turns()
             status, body = self.request(gateway, "POST", "/chat", b'{"message":"busy"}')
             self.assertEqual(status, 503)
             self.assertNotIn(b"from the actor", body)

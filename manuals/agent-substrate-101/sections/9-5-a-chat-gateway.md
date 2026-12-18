@@ -60,22 +60,23 @@ caption: Read each row as the same step in two sessions. Times are in seconds. E
 
 The gateway accepts only `POST /chat` and `GET /metrics`. It forwards just the message to a fixed local proxy. A caller cannot choose an actor with a header. The gateway never retries a failed turn. A lost response can hide a write that already succeeded.
 
-For this optional run, use a disposable kind cluster after the [stateful agent setup](manuals/agent-substrate-101/capture/demos/stateful-agent). Check that the `agent-memory` template is ready. From the gateway directory, create a fresh actor, give it the model rule and start its proxy. Stop if the name is in use.
+For this optional run, use a disposable kind cluster after the [stateful agent setup](manuals/agent-substrate-101/capture/demos/stateful-agent). Check that the `agent-memory` template is ready. From the gateway directory, create a fresh actor and give it the model rule. Stop if the name is in use.
 
 ```bash
 kubectl ate create actor deadline-1 -a demo-agent --template agent-memory
 kubectl ate create egress-policy deadline-1 -a demo-agent \
   -f ../stateful-agent/egress-policy.yaml
-kubectl ate proxy actor deadline-1 -a demo-agent 8803:80
 ```
 
-In a second terminal in the gateway directory, run the server. It listens only on your machine and has no authentication. Keep it off shared hosts.
+In the same terminal, start the gateway. It runs `kubectl-ate` v1.0.0 from your path and waits for the proxy to listen on port 8803 {{code}}. Leave that port free. The gateway listens on local port 8090 and has no authentication. Keep it off shared hosts.
 
 ```bash
-python3 gateway.py --proxy-port 8803
+python3 gateway.py --actor deadline-1 --atespace demo-agent
 ```
 
-From a third terminal, send a turn, suspend the actor and send another turn.
+Another process can reuse port 8803. The gateway checks that its own proxy is still running before and after it connects. If that process exits, restart the gateway to use a new proxy.
+
+From a second terminal, send a turn, suspend the actor and send another turn.
 
 ```bash
 chat_turn() {
@@ -88,7 +89,11 @@ chat_turn '{"message":"Which build?"}'
 curl -fsS http://127.0.0.1:8090/metrics
 ```
 
-Check that the second answer includes the first message and that the three counters add up to two. Then stop the proxy. Send one more turn. The gateway should return 502 and count one failure. Stop the gateway. Suspend the actor before you delete it.
+Check that the second answer includes the first message and that the three counters add up to two.
+
+Find the proxy process ID in the gateway output. Confirm that it belongs to the proxy for `deadline-1`, then stop that process. Send one more turn. The gateway should return 502 and count one failure.
+
+Stop the gateway with Ctrl+C. Suspend the actor before you delete it.
 
 ```bash
 kubectl ate suspend actor deadline-1 -a demo-agent --mode sync
@@ -167,4 +172,4 @@ When the warning fires, check [WorkerPool metrics](#s-workerpool-metrics) for wa
 - Check traffic volume and missing scrapes before you interpret the on-time fraction.
 ```
 
-Sources: capture/demos/turn-gateway/gateway.py, capture/demos/turn-gateway/test_gateway.py, capture/demos/stateful-agent/agent.py, capture/demos/stateful-agent/mock_llm.py, capture/demos/stateful-agent/run.sh, capture/demos/stateful-agent/template.yaml, capture/demos/stateful-agent/egress-policy.yaml, capture/lab/N-demos/stateful-agent/session-memory.tsv, capture/lab/N-demos/stateful-agent/session-volumes.tsv, capture/lab/summary/demos-x86.json; docs/guides/network-egress.md and docs/guides/observability.md at v1.0.0; Workload Identity Federation for GKE, Managed Service for Prometheus managed collection and Prometheus query functions, checked 2026-12-18.
+Sources: capture/demos/turn-gateway/gateway.py, capture/demos/turn-gateway/test_gateway.py, capture/demos/stateful-agent/agent.py, capture/demos/stateful-agent/mock_llm.py, capture/demos/stateful-agent/run.sh, capture/demos/stateful-agent/template.yaml, capture/demos/stateful-agent/egress-policy.yaml, capture/lab/N-demos/stateful-agent/session-memory.tsv, capture/lab/N-demos/stateful-agent/session-volumes.tsv, capture/lab/summary/demos-x86.json; cmd/kubectl-ate/internal/cmd/proxy.go, docs/guides/network-egress.md and docs/guides/observability.md at v1.0.0; Workload Identity Federation for GKE, Managed Service for Prometheus managed collection and Prometheus query functions, checked 2026-12-18.
