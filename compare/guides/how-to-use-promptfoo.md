@@ -67,9 +67,11 @@ Keep test inputs concrete and tied to real failures from your users. Avoid testi
 
 ## 3. Run the evaluation and inspect the matrix
 
-Run `promptfoo eval` from the folder containing `promptfooconfig.yaml`. Then open the local viewer to compare outputs side by side.
+Export `OPENAI_API_KEY` and pull the local Ollama model so both providers in `promptfooconfig.yaml` are ready. Run `promptfoo eval` from that folder, then open the local viewer to compare outputs side by side.
 
 ```bash
+export OPENAI_API_KEY="sk-..."
+ollama pull qwen2.5:7b
 npx promptfoo@latest eval
 npx promptfoo@latest view
 ```
