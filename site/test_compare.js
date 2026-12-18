@@ -332,6 +332,33 @@ test('every real comparison and guide builds into a complete page', () => {
   assert.doesNotMatch(mainOf(built.pages.find(page => page.href === '/how-to').html), /id="concepts"|id="courses"/);
 });
 
+test('the curriculum head-to-head pages expose buyer decisions and evidence in HTML and Markdown', () => {
+  const built = compare.buildCompare({ version: false });
+  const overview = built.pages.find(page => page.href === '/compare/best-free-ai-engineering-courses');
+  const index = built.pages.find(page => page.href === '/compare');
+  for (const slug of [
+    'aiefs-vs-fastai',
+    'aiefs-vs-hugging-face-llm-course',
+    'aiefs-vs-karpathy-zero-to-hero',
+    'aiefs-vs-deeplearning-ai',
+    'aiefs-vs-microsoft-generative-ai-for-beginners',
+  ]) {
+    const href = `/compare/${slug}`;
+    const page = built.pages.find(item => item.href === href);
+    assert.ok(page, href);
+    assert.equal(page.entry.data.group, 'courses', href);
+    const lead = /<p class="hub-lede">([\s\S]*?)<\/p>/.exec(mainOf(page.html))[1];
+    assert.match(lead, /^Choose AI Engineering from Scratch if .*Choose .* if .*If /, href);
+    const markdown = built.files.get(`agent-pages/compare/${slug}.md`);
+    for (const section of ['Do the same job:', 'What changes the decision?', 'Price for the same four-week study block', 'What switching involves', 'Research and verification']) {
+      assert.ok(mainOf(page.html).includes(section), `${href} HTML: ${section}`);
+      assert.ok(markdown.includes(`## ${section}`), `${href} Markdown: ${section}`);
+    }
+    assert.match(markdown, /\| Claim checked \| Source \| Plan or version \| Date checked \| Evidence \|/, href);
+    for (const listing of [index, overview]) assert.ok(mainOf(listing.html).includes(`href="${href}"`), `${listing.href} links ${href}`);
+  }
+});
+
 test('the cross-link map names the lessons and glossary terms each page belongs to', t => {
   assert.deepEqual(compare.comparisonSides('RAG vs Fine-Tuning: When to Use Each'), ['RAG', 'Fine-Tuning']);
   assert.deepEqual(compare.comparisonSides('Supervised vs Unsupervised Learning: Key Differences'), ['Supervised', 'Unsupervised Learning', 'Supervised Learning']);
