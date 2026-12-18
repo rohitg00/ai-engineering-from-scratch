@@ -10,10 +10,10 @@ lessons:
   - phases/17-infrastructure-and-production/03-gpu-autoscaling-kubernetes
   - phases/17-infrastructure-and-production/28-self-hosted-serving-selection
 sources:
-  - https://docs.bentoml.org/en/latest/build-with-bentoml/services.html
+  - https://github.com/bentoml/BentoML/blob/main/docs/source/build-with-bentoml/services.rst
   - https://docs.ray.io/en/latest/serve/http-guide.html
   - https://docs.ray.io/en/latest/serve/autoscaling-guide.html
-  - https://docs.bentoml.com/en/latest/get-started/hello-world.html
+  - https://github.com/bentoml/BentoML/blob/main/docs/source/get-started/hello-world.rst
   - https://github.com/bentoml/BentoML/releases
   - https://github.com/ray-project/ray/releases
 faq:
@@ -67,7 +67,7 @@ These walkthroughs are documented only. The example does not compare error behav
 
 | Decision | BentoML | Ray Serve |
 | --- | --- | --- |
-| API wrapper | [Decorated methods](https://docs.bentoml.org/en/latest/build-with-bentoml/services.html) can infer input and output types. | [Serve HTTP](https://docs.ray.io/en/latest/serve/http-guide.html) passes a request object or uses a FastAPI ingress. |
+| API wrapper | [Decorated methods](https://github.com/bentoml/BentoML/blob/main/docs/source/build-with-bentoml/services.rst) can infer input and output types. | [Serve HTTP](https://docs.ray.io/en/latest/serve/http-guide.html) passes a request object or uses a FastAPI ingress. |
 | Deployment unit | Package a service and its dependencies as a Bento. | Deploy one or more callable deployments as a Serve application. |
 | Scaling control | Configure service workers and resources. Managed BentoCloud is separate. | Set deployment replica and [autoscaling options](https://docs.ray.io/en/latest/serve/autoscaling-guide.html) on a Ray cluster. |
 
@@ -85,7 +85,7 @@ Prepared by the AI Engineering from Scratch team. Facts checked December 18, 202
 
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
-| Typed service APIs | [BentoML](https://docs.bentoml.org/en/latest/build-with-bentoml/services.html) | Self-hosted | 2026-12-18 | Documented only |
+| Typed service APIs | [BentoML](https://github.com/bentoml/BentoML/blob/main/docs/source/build-with-bentoml/services.rst) | Self-hosted | 2026-12-18 | Documented only |
 | HTTP ingress and routing | [Ray Serve](https://docs.ray.io/en/latest/serve/http-guide.html) | Self-hosted | 2026-12-18 | Documented only |
 
 {{faq}}

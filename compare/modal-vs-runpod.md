@@ -18,6 +18,7 @@ sources:
   - https://docs.runpod.io/serverless/pricing
   - https://docs.runpod.io/serverless/workers/handlers/overview
   - https://docs.runpod.io/serverless/endpoints/send-requests
+  - https://docs.runpod.io/serverless/endpoints/operation-reference
   - https://docs.runpod.io/changelog
 faq:
   - q: "Does one GPU-hour imply the same number of requests?"
@@ -59,15 +60,37 @@ def handler(event):
 runpod.serverless.start({"handler": handler})
 ```
 
-Send the same values to `/runsync` with the required `input` wrapper. Set the endpoint ID and API key in the environment.
+Send the same values to `/runsync` with the required `input` wrapper. Set `RUNPOD_ENDPOINT_ID` and `RUNPOD_API_KEY`, and install `jq` to read the response. If the job is still pending, [check its status](https://docs.runpod.io/serverless/endpoints/operation-reference) without submitting another job.
 
 ```bash
-curl -fsS "https://api.runpod.ai/v2/$RUNPOD_ENDPOINT_ID/runsync" \
-  -H "Authorization: Bearer $RUNPOD_API_KEY" \
-  -H 'Content-Type: application/json' -d '{"input":{"x":[-2,0,3]}}'
+(
+  set -e
+  url="https://api.runpod.ai/v2/$RUNPOD_ENDPOINT_ID"
+  auth="Authorization: Bearer $RUNPOD_API_KEY"
+  result=$(curl -fsS "$url/runsync" -H "$auth" \
+    -H 'Content-Type: application/json' -d '{"input":{"x":[-2,0,3]}}')
+
+  for delay in 2 4 8 16 20 20; do
+    case $(jq -er '.status' <<<"$result") in
+      IN_QUEUE|IN_PROGRESS)
+        job_id=$(jq -er '.id' <<<"$result")
+        sleep "$delay"
+        result=$(curl -fsS "$url/status/$job_id" -H "$auth")
+        ;;
+      *) break ;;
+    esac
+  done
+
+  if [[ $(jq -er '.status' <<<"$result") == COMPLETED ]]; then
+    jq -e '.output' <<<"$result"
+  else
+    printf '%s\n' "$result" >&2
+    exit 1
+  fi
+)
 ```
 
-Read Runpod's `output` when the job completes. On Modal the prediction is the response body. These are documented examples. Neither billed runtime was measured.
+The script prints Runpod's `output` on completion. If it stops while the job is still pending, keep checking `/status/{job_id}` with the returned ID. A failed job prints its response to standard error. On Modal the prediction is the response body. These are documented examples. Neither billed runtime was measured.
 
 ## What changes the decision?
 
@@ -81,7 +104,11 @@ Read Runpod's `output` when the job completes. On Modal the prediction is the re
 
 **30 days, one operator, 10,000 requests and 100,000 billable worker seconds.**
 
-Assume one L4-class GPU, 1 CPU core and 1 GiB where billed separately. Exclude persistent storage, egress and paid support. At [Modal rates](https://modal.com/pricing), the gross total is **$22.13** (GPU $20.60, CPU $1.31, RAM $0.22). Starter's $30 monthly credit makes it **$0** if unused elsewhere and the workload fits Starter. A [Runpod 24 GB Flex worker](https://docs.runpod.io/serverless/endpoints/endpoint-configurations) at $0.00019 per second totals **$19.00** before credits. Real billable seconds can differ because scaling and startup differ.
+Assume one L4-class GPU, 1 CPU core and 1 GiB where billed separately. Exclude persistent storage, egress and paid support.
+
+**Modal:** At [published rates](https://modal.com/pricing), budget **$22.13** before credits (GPU $20.60, CPU $1.31, RAM $0.22). Starter's $30 monthly credit makes it **$0** if unused elsewhere and the workload fits Starter.
+
+**Runpod:** A [24 GB Flex worker](https://docs.runpod.io/serverless/endpoints/endpoint-configurations) at $0.00019 per second costs $19.00 for compute. Assume 10 GB of [worker disk](https://docs.runpod.io/serverless/pricing) for 334 billed five-minute intervals. At about $0.10 per GB per month, that adds about $0.04 on a 30-day basis, for **$19.04** before credits. Actual compute time and billed disk intervals depend on worker lifetimes.
 
 ## What switching involves
 

@@ -30,7 +30,7 @@ Store three vectors: ID 1 is red at `[1,0]`, ID 2 is blue at `[0.8,0.6]`, and ID
 
 **Elasticsearch:** Map an indexed cosine `dense_vector` and submit a search with a kNN prefilter.
 
-```text
+```http
 PUT pilot
 {"mappings":{"properties":{"team":{"type":"keyword"},"v":{"type":"dense_vector","dims":2,"index":true,"similarity":"cosine"}}}}
 POST pilot/_bulk?refresh=wait_for
@@ -46,7 +46,7 @@ GET pilot/_search
 
 **OpenSearch:** Set `index.knn` and map a Lucene HNSW `knn_vector`. Use the filter inside the vector query.
 
-```text
+```http
 PUT pilot
 {"settings":{"index.knn":true},"mappings":{"properties":{"team":{"type":"keyword"},"v":{"type":"knn_vector","dimension":2,"method":{"name":"hnsw","engine":"lucene","space_type":"cosinesimil"}}}}}
 POST pilot/_bulk?refresh=wait_for

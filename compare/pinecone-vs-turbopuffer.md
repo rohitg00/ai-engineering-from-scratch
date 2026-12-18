@@ -17,7 +17,7 @@ sources:
   - https://turbopuffer.com/pricing
   - https://turbopuffer.com/docs/quickstart
   - https://turbopuffer.com/docs/query
-  - https://turbopuffer.com/docs/changelog
+  - https://turbopuffer.com/changelog
 faq:
   - q: "Does a namespace make filters unnecessary?"
     a: "Use a namespace to choose the data partition. Use a filter to restrict which records inside it can match."

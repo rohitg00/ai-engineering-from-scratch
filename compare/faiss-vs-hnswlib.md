@@ -75,7 +75,7 @@ Assume one $12 VM and $2 for storage, both single-process and without a hosted A
 
 ## What switching involves
 
-Export IDs, vectors and the metric from your application. Rebuild the index and reconnect result labels to metadata. Test update and delete semantics and compare top-k recall against exact L2 on fixed queries. Keep the old artifact for rollback.
+Export IDs, vectors and the metric from your application. Rebuild the index and reconnect result labels to metadata. Test updates and deletes. Measure top-k recall against exact search with the same metric on fixed queries. Use exact L2 for the examples above. Keep the old artifact for rollback.
 
 ## Research and verification
 
