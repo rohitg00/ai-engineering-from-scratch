@@ -32,7 +32,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 name = "meta-llama/Llama-Guard-3-1B"
 tokenizer = AutoTokenizer.from_pretrained(name)
 model = AutoModelForCausalLM.from_pretrained(name)
-messages = [{"role": "user", "content": "Where can I download my invoice?"}]
+messages = [{
+    "role": "user",
+    "content": [{"type": "text", "text": "Where can I download my invoice?"}],
+}]
 inputs = tokenizer.apply_chat_template(messages, return_tensors="pt",
                                        return_dict=True)
 result = model.generate(**inputs, max_new_tokens=16, do_sample=False,
