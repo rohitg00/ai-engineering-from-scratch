@@ -44,10 +44,10 @@ Make sure your GPU drivers and CUDA or ROCm runtime match the installed vLLM whe
 Start the server with `vllm serve` and a Hugging Face model ID. By default, vLLM listens on `http://localhost:8000`.
 
 ```bash
-vllm serve Qwen/Qwen2.5-7B-Instruct --host 0.0.0.0 --port 8000
+vllm serve Qwen/Qwen2.5-7B-Instruct --host 127.0.0.1 --port 8000
 ```
 
-Wait until the logs report that the model weights loaded and the HTTP server is ready. For multi-GPU machines, pass `--tensor-parallel-size` to split one large model across GPUs.
+Binding to `127.0.0.1` keeps an unauthenticated server local. Add an API key or authenticating proxy before exposing it on a shared network. Wait until the logs report that the model weights loaded and the HTTP server is ready. For multi-GPU machines, pass `--tensor-parallel-size` to split one large model across GPUs.
 
 ## 3. Send a chat completion request
 

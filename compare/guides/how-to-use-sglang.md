@@ -46,12 +46,12 @@ Launch the server with `sglang serve`. The quickstart binds port 30000.
 
 ```bash
 sglang serve Qwen/Qwen2.5-7B-Instruct \
-  --host 0.0.0.0 \
+  --host 127.0.0.1 \
   --port 30000 \
   --schedule-policy lpm
 ```
 
-By default in SGLang v1.0.0, `--schedule-policy` is `fcfs`. Adding `--schedule-policy lpm` orders waiting requests by longest matched prefix so cached radix-tree nodes stay hot under concurrency.
+Binding to `127.0.0.1` keeps an unauthenticated server local. Add an API key or authenticating proxy before binding to a network interface. By default in SGLang v1.0.0, `--schedule-policy` is `fcfs`. Adding `--schedule-policy lpm` orders waiting requests by longest matched prefix so cached radix-tree nodes stay hot under concurrency.
 
 ## 3. Call the OpenAI-compatible endpoint
 
