@@ -66,6 +66,8 @@ result = client.messages.create(
             "input_schema": schema, "strict": True}],
     tool_choice={"type": "tool", "name": "emit_ticket"},
 )
+if result.stop_reason != "tool_use":
+    raise RuntimeError(f"No complete tool call ({result.stop_reason})")
 print(next(block.input for block in result.content if block.type == "tool_use" and block.name == "emit_ticket"))
 ```
 

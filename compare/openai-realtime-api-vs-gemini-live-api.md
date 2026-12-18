@@ -78,7 +78,9 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], vertexai=False,
-                      http_options=types.HttpOptions(base_url="https://generativelanguage.googleapis.com"))
+                      http_options=types.HttpOptions(
+                          base_url="https://generativelanguage.googleapis.com", api_version="v1beta",
+                      ))
 import asyncio
 from pathlib import Path
 

@@ -31,7 +31,9 @@ preference = "Use email for support updates."
 
 ### Letta
 
-Install `letta-client`. Set `LETTA_API_KEY` and `LETTA_PREFERENCE_BLOCK_ID` to the ID of an existing preference block attached to the intended agent. Use a disposable test block because this overwrites its value.
+This legacy example uses [`letta-client`](https://docs.letta.com/api/python), which is deprecated and unmaintained. Letta recommends its TypeScript-only Agent SDK for new development; Python users can use the [App Server WebSocket protocol](https://docs.letta.com/platform/app-server) instead.
+
+To reproduce the legacy example, install `letta-client`. Set `LETTA_API_KEY` to your API key and `LETTA_PREFERENCE_BLOCK_ID` to the ID of an existing preference block attached to the intended agent. Use a disposable test block because this overwrites its value.
 
 ```python
 import os
@@ -97,7 +99,7 @@ Prepared by AI Engineering From Scratch. The recipes follow documented interface
 | Claim checked | Source | Plan or version | Date checked | Evidence |
 | --- | --- | --- | --- | --- |
 | Block update, retrieve and context behavior | [Official reference](https://docs.letta.com/v1-sdk/memory/memory-blocks) | Letta memory blocks | 2026-12-18 | Documented only |
-| Python client | [Official reference](https://docs.letta.com/api/python) | Letta SDK | 2026-12-18 | Documented only |
+| Legacy Python client status and migration options | [Official reference](https://docs.letta.com/api/python) | Deprecated `letta-client` | 2026-12-18 | Documented only |
 | Agent plan limits | [Official reference](https://docs.letta.com/pricing) | Letta Cloud Free | 2026-12-18 | Documented only |
 | Store namespaces, data and lifecycle | [Official reference](https://docs.langchain.com/oss/python/langgraph/stores) | LangGraph OSS | 2026-12-18 | Documented only |
 | StateGraph invocation | [Official reference](https://docs.langchain.com/oss/python/langgraph/graph-api) | LangGraph OSS | 2026-12-18 | Documented only |

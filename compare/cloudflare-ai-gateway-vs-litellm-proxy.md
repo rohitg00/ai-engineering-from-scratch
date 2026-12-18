@@ -48,13 +48,20 @@ print(response.choices[0].message.content.strip())
 
 ### LiteLLM Proxy
 
-Install `litellm[proxy]` on the gateway and `openai` on the caller. Configure the proxy model alias `gpt-5.4-mini` for `openai/gpt-5.4-mini` with the direct provider key and base URL, and use a configured proxy key. Set `LITELLM_BASE_URL` to your proxy URL ending in `/v1`.
+Install `litellm[proxy]` on the gateway and `openai` on the caller. Configure the proxy model alias `gpt-5.4-mini` for `openai/gpt-5.4-mini` with the direct provider key and base URL. Set `LITELLM_API_KEY` to a configured proxy key and `LITELLM_BASE_URL` to the proxy URL ending in `/v1`. Use HTTPS for remote proxies; plain HTTP is only for local loopback testing.
 
 ```python
 import os
+from urllib.parse import urlsplit
 from openai import OpenAI
 
-client = OpenAI(api_key=os.environ["LITELLM_API_KEY"], base_url=os.environ["LITELLM_BASE_URL"])
+base_url = os.environ["LITELLM_BASE_URL"]
+endpoint = urlsplit(base_url)
+if endpoint.scheme != "https" and not (
+    endpoint.scheme == "http" and endpoint.hostname in {"localhost", "127.0.0.1", "::1"}
+):
+    raise ValueError("Use HTTPS for a remote LiteLLM proxy.")
+client = OpenAI(api_key=os.environ["LITELLM_API_KEY"], base_url=base_url)
 response = client.chat.completions.create(
     model="gpt-5.4-mini", messages=[{"role": "user", "content": prompt}],
 )
