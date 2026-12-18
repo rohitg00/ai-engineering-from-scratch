@@ -51,7 +51,7 @@ sglang serve Qwen/Qwen2.5-7B-Instruct \
   --schedule-policy lpm
 ```
 
-Binding to `127.0.0.1` keeps an unauthenticated server local. Add an API key or authenticating proxy before binding to a network interface. By default in SGLang v1.0.0, `--schedule-policy` is `fcfs`. Adding `--schedule-policy lpm` orders waiting requests by longest matched prefix so cached radix-tree nodes stay hot under concurrency.
+Binding to `127.0.0.1` keeps an unauthenticated server local. Before binding to a network interface, add an API key with TLS (`--ssl-certfile` and `--ssl-keyfile`) or place a TLS-terminating authenticating proxy in front. By default in SGLang v1.0.0, `--schedule-policy` is `fcfs`. Adding `--schedule-policy lpm` orders waiting requests by longest matched prefix so cached radix-tree nodes stay hot under concurrency.
 
 ## 3. Call the OpenAI-compatible endpoint
 

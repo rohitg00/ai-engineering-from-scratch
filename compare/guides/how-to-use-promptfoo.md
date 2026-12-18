@@ -32,6 +32,7 @@ Run `promptfoo init` with `npx` to scaffold `promptfooconfig.yaml` without a glo
 
 ```bash
 npx promptfoo@latest init --example getting-started
+cd getting-started
 ```
 
 You can also install the CLI globally with `npm install -g promptfoo` or `brew install promptfoo`.
@@ -42,7 +43,7 @@ Edit `promptfooconfig.yaml` to list your prompt templates with `{{variable}}` pl
 
 ```yaml
 prompts:
-  - "Answer from the policy only. Policy: {{policy}} Question: {{question}}"
+  - "Answer from the policy only. If the policy does not cover the question, reply: Not specified in policy. Policy: {{policy}} Question: {{question}}"
 
 providers:
   - openai:gpt-4o-mini
@@ -59,15 +60,15 @@ tests:
       policy: "Monthly plans allow refunds within 14 days."
       question: "Can I pause a monthly plan?"
     assert:
-      - type: not-icontains
-        value: "30 days"
+      - type: icontains
+        value: "Not specified in policy"
 ```
 
 Keep test inputs concrete and tied to real failures from your users. Avoid testing vague style preferences before locking down factual and format requirements.
 
 ## 3. Run the evaluation and inspect the matrix
 
-Export `OPENAI_API_KEY` and pull the local Ollama model so both providers in `promptfooconfig.yaml` are ready. Run `promptfoo eval` from that folder, then open the local viewer to compare outputs side by side.
+Export `OPENAI_API_KEY`, make sure [Ollama](/how-to/use-ollama) is installed and running, and pull the local model so both providers are ready. Run `promptfoo eval` from `getting-started`, then open the local viewer to compare outputs side by side.
 
 ```bash
 export OPENAI_API_KEY="sk-..."

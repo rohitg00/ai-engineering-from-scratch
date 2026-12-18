@@ -27,7 +27,7 @@ Use the official MCP Python SDK to expose Python functions, data, and prompts to
 
 ## 1. Install the SDK with the CLI extra
 
-Make sure you have Python 3.11 or newer. Install `mcp[cli]` so you get the `mcp` development commands (`mcp dev`, `mcp run`, and `mcp install`).
+Make sure you have Python 3.11 or newer. In an empty folder without `pyproject.toml`, run `uv init` first, then install `mcp[cli]` for `mcp dev`, `mcp run`, and `mcp install`.
 
 ```bash
 uv add "mcp[cli]"
@@ -62,7 +62,7 @@ The SDK reads `plan: str` and the docstring to build the tool schema that MCP cl
 
 ## 3. Launch the server with MCP Inspector
 
-Run `mcp dev` to start your server and open the interactive [MCP Inspector](/how-to/use-mcp-inspector) in your browser. Ensure `npx` is on your `PATH`.
+Run `mcp dev` to start your server and open the interactive [MCP Inspector](/how-to/use-mcp-inspector) in your browser. Ensure `uv` and `npx` are on your `PATH`, or run `mcp dev server.py` directly inside your `pip` virtual environment.
 
 ```bash
 uv run mcp dev server.py

@@ -12,6 +12,7 @@ lessons:
 sources:
   - https://docs.vllm.ai/en/latest/
   - https://docs.vllm.ai/en/latest/getting_started/quickstart/
+  - https://docs.vllm.ai/en/latest/getting_started/installation/gpu/
   - https://docs.vllm.ai/en/latest/cli/serve/
   - https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
 faq:
@@ -37,7 +38,7 @@ source .venv/bin/activate
 uv pip install vllm
 ```
 
-Make sure your GPU drivers and CUDA or ROCm runtime match the installed vLLM wheel before downloading large weights.
+The command above installs the default CUDA build for Linux NVIDIA GPUs. On AMD GPUs, follow the official [vLLM GPU installation guide](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/) for ROCm wheels matching your ROCm runtime.
 
 ## 2. Launch the OpenAI-compatible server
 
@@ -47,7 +48,7 @@ Start the server with `vllm serve` and a Hugging Face model ID. By default, vLLM
 vllm serve Qwen/Qwen2.5-7B-Instruct --host 127.0.0.1 --port 8000
 ```
 
-Binding to `127.0.0.1` keeps an unauthenticated server local. Add an API key or authenticating proxy before exposing it on a shared network. Wait until the logs report that the model weights loaded and the HTTP server is ready. For multi-GPU machines, pass `--tensor-parallel-size` to split one large model across GPUs.
+Binding to `127.0.0.1` keeps an unauthenticated server local. Before exposing vLLM on a shared network, place a TLS-terminating authenticating proxy ahead of it. The built-in API-key check only guards selected path prefixes and leaves endpoints such as `/invocations` open. Wait until the logs report that the model weights loaded and the HTTP server is ready. For multi-GPU machines, pass `--tensor-parallel-size` to split one large model across GPUs.
 
 ## 3. Send a chat completion request
 

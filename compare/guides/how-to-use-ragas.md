@@ -66,18 +66,21 @@ If your pipeline stores columns under different names such as `contexts_v1`, pas
 
 ## 3. Run evaluate() with explicit runtime controls
 
-Export `OPENAI_API_KEY` before calling `evaluate()` with default judge models, or pass custom `llm` and `embeddings` objects. Set `allow_nest_asyncio=False` in production async services to avoid event-loop conflicts.
+Export `OPENAI_API_KEY` and pass an explicit `embeddings` object (such as LangChain's `OpenAIEmbeddings`) so `answer_relevancy` has `embed_query` instead of returning `NaN`. In async services with a running event loop, call `await aevaluate(...)` instead of `evaluate(..., allow_nest_asyncio=False)`.
 
 ```bash
+pip install langchain-openai
 export OPENAI_API_KEY="sk-..."
 ```
 
 ```python
+from langchain_openai import OpenAIEmbeddings
+
 result = evaluate(
     dataset,
+    embeddings=OpenAIEmbeddings(),
     batch_size=10,
     raise_exceptions=False,
-    allow_nest_asyncio=False,
 )
 print(result)
 ```

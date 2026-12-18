@@ -26,13 +26,15 @@ Use Arize Phoenix when you want OpenTelemetry-native LLM tracing with OpenInfere
 
 ## 1. Install the Phoenix OpenTelemetry wrapper
 
-Install `arize-phoenix-otel` in your application environment. It re-exports OpenInference context managers and semantic conventions so you do not need to install those packages separately for manual instrumentation.
+Install `arize-phoenix-otel` and an OpenInference instrumentor for your LLM client, plus `arize-phoenix` if you plan to run the collector locally.
 
 ```bash
-pip install arize-phoenix-otel
+pip install arize-phoenix-otel openinference-instrumentation-openai
+pip install arize-phoenix
+phoenix serve
 ```
 
-Run a local Phoenix collector server (default UI on port `6006`, OTLP gRPC on port `4317`) or point your environment variables at a hosted Phoenix collector.
+`phoenix serve` starts a local collector with the UI on port `6006` and OTLP gRPC on port `4317`. For a hosted collector, skip `arize-phoenix` and set `PHOENIX_COLLECTOR_ENDPOINT` and `PHOENIX_API_KEY`.
 
 ## 2. Register the tracer provider at startup
 
@@ -43,14 +45,13 @@ from phoenix.otel import register
 
 tracer_provider = register(
     project_name="rag-service",
-    endpoint="http://localhost:6006/v1/traces",
     protocol="http/protobuf",
     batch=True,
     auto_instrument=True,
 )
 ```
 
-Passing `auto_instrument=True` attaches installed OpenInference instrumentors for supported LLM libraries. Set `batch=False` during local debugging when you want each span exported right away.
+Leaving `endpoint` unset lets `PHOENIX_COLLECTOR_ENDPOINT` take effect for hosted deployments while defaulting to `http://localhost:6006/v1/traces` locally with `protocol="http/protobuf"`. Passing `auto_instrument=True` attaches installed OpenInference instrumentors such as `openinference-instrumentation-openai`. Set `batch=False` during local debugging when you want each span exported right away.
 
 ## 3. Add manual spans around custom retrieval steps
 

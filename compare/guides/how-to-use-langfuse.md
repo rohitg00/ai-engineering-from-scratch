@@ -33,11 +33,11 @@ Install `langfuse` in Python and export your project keys and base URL. The SDK 
 pip install langfuse
 
 export LANGFUSE_SECRET_KEY="sk-lf-..."
-export LANGFUSE_PUBLIC_KEY="<your-project-id>"
+export LANGFUSE_PUBLIC_KEY="pk-lf-..."
 export LANGFUSE_BASE_URL="https://cloud.langfuse.com"
 ```
 
-For US or self-hosted deployments, set `LANGFUSE_BASE_URL` to `https://us.cloud.langfuse.com` or your own server URL.
+If you run self-hosted Langfuse v3 (`>= 3.63.0`), pin Python SDK v4 with `pip install 'langfuse>=4,<5'` instead of installing SDK v5. For US or self-hosted deployments, set `LANGFUSE_BASE_URL` to `https://us.cloud.langfuse.com` or your own server URL.
 
 ## 2. Trace functions with @observe()
 
@@ -97,7 +97,7 @@ Grouping traces by `session_id` and `user_id` lets you inspect full multi-turn c
 | Check | Documented rule | Why it matters |
 |---|---|---|
 | Python SDK v5 server minimum | Langfuse server `>= v4.59.0` (or Cloud v4) | Uses v4 Public API only |
-| Self-hosted Langfuse v3 | Use Python SDK v4 (`>= 3.63.0`) | Prevents API version mismatch errors |
+| Self-hosted Langfuse v3 | Pin Python SDK v4 (requires server `>= 3.63.0`) | Prevents API version mismatch errors |
 | Large document payloads | Set `capture_input=False` or `capture_output=False` | Avoids latency and storage bloat |
 | Short-lived scripts | Flush client before exit | Ensures buffered spans reach the server |
 

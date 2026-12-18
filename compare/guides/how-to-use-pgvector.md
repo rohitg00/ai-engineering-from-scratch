@@ -13,20 +13,20 @@ sources:
   - https://github.com/pgvector/pgvector/
 faq:
   - q: "Which operator computes cosine distance in pgvector?"
-    a: "Use <=> for cosine distance. To show cosine similarity between 0 and 1 for normalized embeddings, select 1 - (embedding <=> query_vector)."
+    a: "Use <=> for cosine distance. To compute cosine similarity between -1 and 1 for normalized embeddings, select 1 - (embedding <=> query_vector)."
   - q: "Should I pick an HNSW or IVFFlat index in pgvector?"
     a: "Pick HNSW for better query speed and recall without a separate training step. Pick IVFFlat when index build time and memory budget matter more than top query speed."
   - q: "What is the dimension limit on pgvector columns?"
-    a: "The official pgvector docs list up to 2,000 dimensions for vector, up to 4,000 for halfvec, up to 64,000 for bit, and up to 1,000 non-zero elements for sparsevec."
+    a: "Columns store up to 16,000 dimensions for vector and halfvec (or 16,000 non-zero elements for sparsevec) for exact search. HNSW and IVFFlat indexes support up to 2,000 for vector, 4,000 for halfvec, 64,000 for bit, and 1,000 non-zero elements for sparsevec."
   - q: "Why did a filtered HNSW query return fewer rows than LIMIT?"
-    a: "An HNSW scan stops after visiting hnsw.max_scan_tuples or hitting its memory limit. pgvector 1.0 enables iterative index scans by default; on older versions set hnsw.iterative_scan = strict_order."
+    a: "An HNSW scan stops after visiting hnsw.max_scan_tuples or hitting its memory limit. pgvector 1.0 enables iterative index scans by default. On 0.8.x and 0.9.x set hnsw.iterative_scan = strict_order, and on 0.7 or earlier upgrade first."
 ---
 
 Use pgvector when your application already runs on PostgreSQL and needs vector search inside the same database as users, permissions, and transactions. Skip a separate vector database until measured query latency or cluster scale proves PostgreSQL cannot hold your workload.
 
 ## 1. Enable the extension and create a table
 
-Enable `vector` once in each PostgreSQL database that will store embeddings. Define the vector column with the exact dimension count of your embedding model.
+Install the `pgvector` extension on your PostgreSQL server first via an OS package, a managed PostgreSQL service, or the `pgvector/pgvector:pg17` Docker image. Then enable `vector` once per database and define your column with the exact dimension count of your embedding model.
 
 ```sql
 CREATE EXTENSION vector;
@@ -88,12 +88,12 @@ WHERE distance < 0.35
 ORDER BY distance;
 ```
 
-| Type | Max dimensions | Use case |
-|---|---|---|
-| `vector` | 2,000 | Standard 32-bit float embeddings |
-| `halfvec` | 4,000 | 16-bit float storage for wider models or lower RAM |
-| `bit` | 64,000 | Binary quantized vectors with Hamming or Jaccard distance |
-| `sparsevec` | 1,000 non-zero elements | Lexical or learned sparse retrieval |
+| Type | Column storage limit | HNSW / IVFFlat index limit | Use case |
+|---|---|---|---|
+| `vector` | 16,000 dimensions | 2,000 dimensions | Standard 32-bit float embeddings |
+| `halfvec` | 16,000 dimensions | 4,000 dimensions | 16-bit float storage for wider models or lower RAM |
+| `bit` | No fixed 16,000 cap | 64,000 dimensions | Binary quantized vectors with Hamming or Jaccard distance |
+| `sparsevec` | 16,000 non-zero elements | 1,000 non-zero elements | Lexical or learned sparse retrieval |
 
 Read [cosine similarity vs dot product](/compare/cosine-similarity-vs-dot-product) before choosing your distance operator. The [embeddings lesson](/learn/llm-engineering/embeddings) and [RAG lesson](/learn/llm-engineering/rag) teach how to build and verify the retrieval step from scratch.
 
