@@ -67,7 +67,7 @@ for idx, chunk in enumerate(chunks):
     print(idx, len(str(chunk)), str(chunk)[:80])
 ```
 
-Setting `combine_text_under_n_chars` merges tiny standalone headings or one-line bullets into neighboring chunks so embeddings have enough context to match queries.
+Setting `combine_text_under_n_chars` merges tiny standalone headings or one-line bullets into neighboring chunks so embeddings have enough context to match queries. If you require strict page-level citations, set `multipage_sections=False` and `combine_text_under_n_chars=0` (or keep each original element's `page_number`) so chunks never span two pages.
 
 ## 4. Plan ingestion performance before scaling
 

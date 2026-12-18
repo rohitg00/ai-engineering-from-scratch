@@ -65,7 +65,7 @@ ticket = SupportTicket.model_validate_json(raw_json)
 print(ticket.category, ticket.priority, ticket.summary)
 ```
 
-Because invalid tokens are masked during decoding, `raw_json` is guaranteed to parse cleanly into `SupportTicket` without retry loops.
+Because invalid tokens are masked during decoding, `raw_json` follows the schema up to the token limit. Keep `max_new_tokens` above the longest expected object and handle `ValidationError` in case generation truncates early.
 
 ## 3. Constrain outputs with regex or explicit choices
 

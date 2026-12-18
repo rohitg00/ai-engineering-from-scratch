@@ -41,6 +41,7 @@ Use `RailsConfig.from_content()` and `Guardrails(config)` to block risky tool ca
 
 ```python
 import asyncio
+import json
 from nemoguardrails import Guardrails, RailsConfig
 from nemoguardrails.rails.llm.options import RailStatus, RailType
 
@@ -76,13 +77,24 @@ TOOLS = [
 ]
 
 async def main():
-    guardrails = Guardrails(config)
-    result = await guardrails.check_tool_call(
-        tool_name="issue_refund",
-        tool_args={"amount": 750},
-        tools=TOOLS,
-    )
-    print("Status:", result.status == RailStatus.BLOCKED, "Type:", RailType.TOOL_CALL)
+    async with Guardrails(config, require_iorails=True) as rails:
+        call = {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_1",
+                    "type": "function",
+                    "function": {
+                        "name": "issue_refund",
+                        "arguments": json.dumps({"amount": 750}),
+                    },
+                }
+            ],
+        }
+        result = await rails.check_async(
+            [call], rail_types=[RailType.TOOL_CALL], tools=TOOLS
+        )
+        print("Blocked:", result.status == RailStatus.BLOCKED, "Rail:", result.rail)
 
 asyncio.run(main())
 ```

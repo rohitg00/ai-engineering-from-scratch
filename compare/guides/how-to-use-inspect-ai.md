@@ -18,7 +18,7 @@ faq:
   - q: "What are the three core building blocks of an Inspect AI task?"
     a: "Every @task returns a Task combining a dataset of Sample objects, a solver pipeline (such as system_message and generate), and a scorer (such as match, includes, or model_graded_fact)."
   - q: "Can Inspect AI evaluate tool-using and sandboxed coding agents?"
-    a: "Yes. Inspect AI includes built-in tool calling, ReAct-style agent loops, and Docker or local sandbox environments for executing agent commands safely."
+    a: "Yes. Inspect AI includes built-in tool calling, ReAct-style agent loops, and Docker or Kubernetes sandbox environments to isolate untrusted agent commands. Avoid the local sandbox for untrusted code because it executes directly on your host."
   - q: "When should I pick Inspect AI over pytest-style eval libraries?"
     a: "Pick Inspect AI when you want reproducible benchmark suites, rich transcript logs via inspect view, multi-turn tool/sandbox evaluations, and 200+ ready-made community benchmarks."
 ---
@@ -70,7 +70,7 @@ def refund_policy_eval() -> Task:
     )
 ```
 
-Start with deterministic scorers (`exact()`, `match()`, `includes()`) before adding LLM-graded scorers (`model_graded_fact()`) so your core checks stay cheap and reproducible. Use `exact()` or `match()` instead of substring `includes()` for numbers so wrong answers like `130 days` never match `30 days`.
+Start with deterministic scorers (`exact()`, `match()`, `includes()`) before adding LLM-graded scorers (`model_graded_fact()`) so your core checks stay cheap and reproducible. Use `exact()` or `match(location="exact")` instead of substring `includes()` or default `match()` for numbers so wrong answers like `130 days` never match `30 days`.
 
 ## 3. Run the evaluation and inspect transcripts
 

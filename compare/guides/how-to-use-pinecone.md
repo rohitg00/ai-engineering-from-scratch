@@ -18,7 +18,7 @@ faq:
   - q: "Does Pinecone require me to manage servers or shards?"
     a: "No. Managed serverless indexes scale storage and read/write units automatically, billing by read units, write units, and stored gigabytes."
   - q: "Can Pinecone run asynchronous queries in Python web services?"
-    a: "Yes. Use AsyncPinecone inside an async with block so HTTP connections close cleanly when requests finish."
+    a: "Yes. Use async with AsyncPinecone() as pc:, obtain the handle with index = await pc.index(...), and wrap queries in async with index: so both connection pools close cleanly."
   - q: "When should I choose Pinecone over a local vector library like FAISS?"
     a: "Choose Pinecone when you want a managed cloud service with persistence, namespaces, metadata filtering, and zero cluster operations. Choose FAISS when you want in-memory search inside a single Python process."
 ---
@@ -102,13 +102,15 @@ for doc in results.matches:
     print(doc.id, round(doc.score, 4), doc.text)
 ```
 
-For async frameworks such as FastAPI, switch to `async with AsyncPinecone() as pc:` and `await index.documents.search(...)`.
+Pinecone applies document upserts asynchronously, so wait briefly or retry with a short backoff if you search immediately after ingesting new records.
+
+For async frameworks such as FastAPI, open both context managers: `async with AsyncPinecone() as pc:`, then `index = await pc.index("policy-search")`, then `async with index:` around `await index.documents.search(...)`.
 
 ## 4. Plan namespaces and retrieval hygiene
 
 | Concern | Recommended practice | Why it matters |
 |---|---|---|
-| Tenant isolation | Assign one namespace per customer or dataset | Prevents cross-tenant retrieval leaks |
+| Tenant isolation | Derive one namespace per authenticated tenant on the server | A project key can access any namespace unless your app enforces tenant scoping |
 | Payload size | Store chunk IDs and short metadata, not huge blobs | Keeps index storage and response latency low |
 | Async web servers | Use `AsyncPinecone` with `async with` | Avoids blocking the event loop on network I/O |
 | Quality checks | Track Recall@k on a small golden query set | Verifies chunking and embedding choices early |

@@ -79,12 +79,20 @@ Notice how `deps` keeps database clients, API sessions, and lookup tables inject
 Swap in `TestModel()` inside `with agent.override(model=TestModel()):` to verify that tools execute and return valid `PolicyAnswer` schemas in CI without making network requests or setting `OPENAI_API_KEY`.
 
 ```python
+from pydantic_ai.messages import ToolCallPart
 from pydantic_ai.models.test import TestModel
 
 deps = PolicyDeps(refund_days={"monthly": 14, "annual": 30})
 with agent.override(model=TestModel()):
     test_result = agent.run_sync("Check monthly refund policy.", deps=deps)
     assert isinstance(test_result.output, PolicyAnswer)
+    called_tools = [
+        part.tool_name
+        for msg in test_result.all_messages()
+        for part in msg.parts
+        if isinstance(part, ToolCallPart)
+    ]
+    assert "get_refund_days" in called_tools
 ```
 
 Pair `TestModel` unit tests with live end-to-end evals on a small golden set before releasing prompt or tool changes.
