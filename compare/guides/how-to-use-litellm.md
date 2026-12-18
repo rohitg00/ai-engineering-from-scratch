@@ -69,7 +69,7 @@ model_list:
       api_key: os.environ/OPENAI_API_KEY
   - model_name: fast-chat
     litellm_params:
-      model: anthropic/claude-3-5-haiku-latest
+      model: anthropic/claude-haiku-4-5-20251001
       api_key: os.environ/ANTHROPIC_API_KEY
 
 general_settings:

@@ -94,7 +94,7 @@ Calling `evaluation.evaluate()` logs every row's output and scorer result so you
 |---|---|
 | Call `weave.init()` once at app startup | Avoids duplicate client setup per request |
 | Decorate retrieval and tool helpers with `@weave.op()` | Shows whether latency came from retrieval or the LLM |
-| Redact PII before returning traced payloads | Keeps sensitive customer fields out of hosted logs |
+| Redact PII from traced inputs and outputs (`postprocess_inputs`, `postprocess_output`, or client PII redaction) | Prevents customer data in prompts or replies from reaching hosted logs |
 | Pair traces with `weave.Evaluation` | Turns production bug traces into regression datasets |
 
 Study tracing architecture in the [LLM observability lesson](/learn/infrastructure-and-production/llm-observability) and the [agent observability platforms lesson](/learn/agent-engineering/agent-observability-platforms).

@@ -74,7 +74,7 @@ with weaviate.connect_to_local() as client:
     )
 ```
 
-For bulk loads, use `policies.data.batch.dynamic()` instead of single-object inserts to stream objects over gRPC.
+For bulk loads, use `policies.batch.dynamic()` inside the active client context instead of single-object inserts to stream objects over gRPC.
 
 ## 3. Run a hybrid BM25 plus vector query
 

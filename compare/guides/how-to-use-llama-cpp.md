@@ -18,7 +18,7 @@ faq:
   - q: "Does llama-server expose an OpenAI-compatible API?"
     a: "Yes. llama-server exposes OpenAI-compatible chat completions, responses, and embeddings endpoints, plus an Anthropic Messages API compatible endpoint and a reranking endpoint."
   - q: "How do I offload model layers to my GPU in llama-server?"
-    a: "Pass -ngl (or --n-gpu-layers) with the number of layers to place on the GPU, such as -ngl 99 to offload all layers that fit in VRAM."
+    a: "Leave -ngl unset (its auto default) so llama-server fits layers to available VRAM, or pass an explicit integer such as -ngl 32 to cap GPU layers manually."
   - q: "When should I use llama.cpp instead of vLLM?"
     a: "Use llama.cpp for edge devices, laptops, CPU-only servers, or low-level control over GGUF quantization and grammars. Use vLLM for high-concurrency multi-user GPU clusters."
 ---
@@ -44,8 +44,7 @@ llama-server \
   -hf Qwen/Qwen2.5-7B-Instruct-GGUF:Q4_K_M \
   --host 127.0.0.1 \
   --port 8080 \
-  -c 8192 \
-  -ngl 99
+  -c 8192
 ```
 
 Before exposing `llama-server` on a shared network, pass `--api-key` and place a TLS-terminating authenticating proxy ahead of it. Open `http://127.0.0.1:8080` in your browser to test the built-in Llama Chat UI.
@@ -85,7 +84,7 @@ with urllib.request.urlopen(req) as resp:
 | Flag | Purpose | Practical starting point |
 |---|---|---|
 | `-c` / `--ctx-size` | Total context window across parallel slots | `8192` for single-user chat |
-| `-ngl` / `--n-gpu-layers` | Number of transformer layers placed on GPU | `99` to offload all layers that fit in VRAM |
+| `-ngl` / `--n-gpu-layers` | Maximum transformer layers placed on GPU | Leave unset (`auto`) to fit free VRAM, or pass an explicit layer count |
 | `-np` / `--parallel` | Number of concurrent request slots | `1` locally, `2` to `4` for small shared servers |
 | `-t` / `--threads` | CPU threads used during token generation | Match physical performance cores |
 

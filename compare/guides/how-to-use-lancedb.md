@@ -11,7 +11,7 @@ lessons:
   - phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag
 sources:
   - https://docs.lancedb.com/quickstart
-  - https://docs.lancedb.com/core/tables
+  - https://docs.lancedb.com/tables
   - https://docs.lancedb.com/indexing/vector-index
 faq:
   - q: "Does LanceDB require a separate database server?"
@@ -19,7 +19,7 @@ faq:
   - q: "When do I need to build a vector index in LanceDB?"
     a: "LanceDB runs exact brute-force scans by default. Add an IVF-PQ or IVF-HNSW index only after dataset size exceeds roughly 50,000 rows or query latency crosses your target."
   - q: "Can LanceDB filter results with SQL predicates alongside vector search?"
-    a: "Yes. Pass a SQL expression to .where() on a query. By default LanceDB applies filters after vector search, or you can set prefilter=True to filter before scoring."
+    a: "Yes. Pass a SQL expression to .where() on a query. LanceDB applies prefiltering before vector search by default, or you can pass prefilter=False to filter after scoring."
   - q: "When should I pick LanceDB over a client-server vector database?"
     a: "Pick LanceDB when you want zero-ops embedded storage, multimodal binary columns, or direct S3 backing. Pick a dedicated server database when many writers mutate the same index at high concurrency."
 ---
@@ -81,7 +81,7 @@ for hit in hits:
     print(hit["id"], round(hit["_distance"], 4), hit["text"])
 ```
 
-Setting `prefilter=True` applies the SQL predicate before vector scoring so `.limit(2)` returns two matching rows instead of filtering after top-k selection.
+`prefilter=True` (the default) applies the SQL predicate before vector scoring. `.limit(2)` caps results at two matching rows (one in this two-row sample).
 
 ## 4. Plan indexing and storage as data grows
 

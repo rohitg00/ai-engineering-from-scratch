@@ -15,7 +15,7 @@ sources:
   - https://modal.com/docs/guide/volumes
 faq:
   - q: "How does Modal bill for GPU inference?"
-    a: "Modal bills per second of container execution and scales containers down to zero when idle, so you pay only while requests or batch jobs run."
+    a: "Modal bills per second while containers run, including idle time during the scaledown window and any warm containers kept alive by min_containers. Idle deployments scale down to zero once that window expires."
   - q: "How do I avoid redownloading model weights on every cold start in Modal?"
     a: "Attach a persistent modal.Volume to your function and cache Hugging Face weights there, or bake weights into the container image layer."
   - q: "What is the difference between modal run and modal deploy?"
@@ -71,6 +71,7 @@ modal run gpu_check.py
 Attach a `modal.Volume` for model checkpoints so new containers mount weights instead of pulling gigabytes over the network on each cold start. Save a persistent endpoint as `serve_app.py` with `@modal.fastapi_endpoint()`.
 
 ```python
+from pathlib import Path
 import modal
 
 image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")
@@ -78,15 +79,24 @@ volume = modal.Volume.from_name("model-cache", create_if_missing=True)
 app = modal.App("example-endpoint")
 
 @app.function(image=image, volumes={"/cache": volume})
+def seed_cache() -> str:
+    Path("/cache/model.txt").write_text("cached-weights-v1", encoding="utf-8")
+    volume.commit()
+    return "committed"
+
+@app.function(image=image, volumes={"/cache": volume})
 @modal.fastapi_endpoint(method="GET", requires_proxy_auth=True)
 def health() -> dict:
-    return {"status": "ok", "cache": "/cache"}
+    volume.reload()
+    marker = Path("/cache/model.txt")
+    return {"status": "ok", "cached": marker.read_text(encoding="utf-8") if marker.exists() else None}
 ```
 
-Create the volume and publish the persistent endpoint with `modal deploy`.
+Create the volume, populate it once with `modal run`, and publish the persistent endpoint with `modal deploy`.
 
 ```bash
 modal volume create model-cache
+modal run serve_app.py::seed_cache
 modal deploy serve_app.py
 ```
 
