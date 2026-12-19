@@ -8,11 +8,57 @@ into a real optimizer.
 
 from __future__ import annotations
 
+import ast
+import operator
 import random
 import re
 from typing import Callable
 
 import numpy as np
+
+
+_ARITHMETIC_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+MAX_INT_POWER_BITS = 400
+MAX_MAGNITUDE = 1e100
+
+
+def safe_arithmetic(expression):
+    """Evaluate numbers, + - * / // % ** and parentheses without running code."""
+
+    def walk(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            value = node.value
+        elif isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC_OPS:
+            left, right = walk(node.left), walk(node.right)
+            if (
+                isinstance(node.op, ast.Pow)
+                and isinstance(left, int)
+                and isinstance(right, int)
+                and right * abs(left).bit_length() > MAX_INT_POWER_BITS
+            ):
+                raise ValueError("result is out of range")
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(left, right)
+        elif isinstance(node, ast.UnaryOp) and type(node.op) in _ARITHMETIC_OPS:
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(walk(node.operand))
+        else:
+            raise ValueError(f"not allowed in arithmetic: {type(node).__name__}")
+        if isinstance(value, complex) or abs(value) > MAX_MAGNITUDE:
+            raise ValueError("result is out of range")
+        return value
+
+    return walk(ast.parse(expression.strip(), mode="eval").body)
 
 
 CONSTITUTION = [
@@ -76,7 +122,7 @@ def cai_stage_one(prompts_and_responses: list[tuple[str, str]]) -> list[dict]:
 def reward_math(prompt: str, response: str) -> float:
     try:
         cleaned = prompt.replace("What is ", "").replace("?", "").strip()
-        expected = eval(cleaned, {"__builtins__": {}}, {})
+        expected = safe_arithmetic(cleaned)
     except Exception:
         return 0.0
     numbers = re.findall(r"-?\d+", response)
@@ -133,7 +179,7 @@ def mock_sampler(rng: random.Random) -> Callable[[str], str]:
     def sampler(prompt: str) -> str:
         try:
             cleaned = prompt.replace("What is ", "").replace("?", "").strip()
-            correct = eval(cleaned, {"__builtins__": {}}, {})
+            correct = safe_arithmetic(cleaned)
         except Exception:
             correct = 0
         mode = rng.choice(["correct", "off_by_one", "wrong", "formatted", "verbose"])

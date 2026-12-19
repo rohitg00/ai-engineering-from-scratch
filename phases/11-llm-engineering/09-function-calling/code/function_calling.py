@@ -4,8 +4,53 @@ loop, and guarded tool implementations. See docs/en.md for the walkthrough."""
 import ast
 import json
 import math
+import operator
 import re
 import time
+
+
+_ARITHMETIC_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+MAX_INT_POWER_BITS = 400
+MAX_MAGNITUDE = 1e100
+
+
+def safe_arithmetic(expression):
+    """Evaluate numbers, + - * / // % ** and parentheses without running code."""
+
+    def walk(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            value = node.value
+        elif isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC_OPS:
+            left, right = walk(node.left), walk(node.right)
+            if (
+                isinstance(node.op, ast.Pow)
+                and isinstance(left, int)
+                and isinstance(right, int)
+                and right * abs(left).bit_length() > MAX_INT_POWER_BITS
+            ):
+                raise ValueError("result is out of range")
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(left, right)
+        elif isinstance(node, ast.UnaryOp) and type(node.op) in _ARITHMETIC_OPS:
+            op = _ARITHMETIC_OPS[type(node.op)]
+            value = op(walk(node.operand))
+        else:
+            raise ValueError(f"not allowed in arithmetic: {type(node).__name__}")
+        if isinstance(value, complex) or abs(value) > MAX_MAGNITUDE:
+            raise ValueError("result is out of range")
+        return value
+
+    return walk(ast.parse(expression.strip(), mode="eval").body)
 
 
 TOOL_REGISTRY = {}
@@ -30,7 +75,7 @@ def calculator(expression, precision=2):
     if not all(c in allowed for c in expression):
         return {"error": True, "message": f"Invalid characters in expression: {expression}"}
     try:
-        result = eval(expression, {"__builtins__": {}}, {"math": math})
+        result = safe_arithmetic(expression)
         return {"result": round(float(result), precision), "expression": expression}
     except Exception as e:
         return {"error": True, "message": str(e)}
@@ -235,8 +280,11 @@ def simulate_model_decision(user_message, tools, conversation_history):
                 continue
             if not any(c in expr for c in "+-*/"):
                 continue
-            if "error" not in calculator(expr):
-                return [{"name": "calculator", "arguments": {"expression": expr}}]
+            try:
+                ast.parse(expr, mode="eval")
+            except SyntaxError:
+                continue
+            return [{"name": "calculator", "arguments": {"expression": expr}}]
         for token in msg.split():
             if any(c in token for c in "+-*/"):
                 return [{"name": "calculator", "arguments": {"expression": token}}]
