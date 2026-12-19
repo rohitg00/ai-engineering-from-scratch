@@ -58,12 +58,12 @@ class Mesh:
         if self.byte_counter is not None:
             with self.byte_counter.get_lock():
                 self.byte_counter.value += nbytes
-        self.out_queues[dst].put(payload)
+        self.out_queues[dst].put(payload.numpy())
 
     def recv(self, src: int) -> torch.Tensor:
         if src == self.rank:
             raise ValueError("rank cannot recv from itself")
-        return self.in_queues[src].get(timeout=RECV_TIMEOUT_S)
+        return torch.from_numpy(self.in_queues[src].get(timeout=RECV_TIMEOUT_S))
 
 
 def build_queue_grid(ctx, world_size: int):
@@ -227,7 +227,7 @@ def _gloo_worker(rank: int, world_size: int, op: str, tensor_bytes: bytes,
         out = recv
     else:
         raise ValueError(f"unknown op {op}")
-    out_queue.put((rank, out.clone()))
+    out_queue.put((rank, out.numpy()))
     out_queue.close()
     out_queue.join_thread()
     os._exit(0)
@@ -260,7 +260,7 @@ def gloo_reference(op: str, world_size: int,
         results = {}
         for _ in range(world_size):
             rank, tensor = out_queue.get(timeout=60)
-            results[rank] = tensor
+            results[rank] = torch.from_numpy(tensor)
         return [results[r] for r in range(world_size)]
     finally:
         for p in procs:
@@ -294,7 +294,7 @@ def _mesh_worker(rank: int, world_size: int, op: str,
         result = reduce_scatter(mesh, tensor)
     else:
         raise ValueError(f"unknown op {op}")
-    out_queue.put((rank, result))
+    out_queue.put((rank, result.numpy()))
 
 
 def run_mesh(op: str, world_size: int,
@@ -320,7 +320,7 @@ def run_mesh(op: str, world_size: int,
         results = {}
         for _ in range(world_size):
             rank, tensor = out_queue.get(timeout=60)
-            results[rank] = tensor
+            results[rank] = torch.from_numpy(tensor)
         return [results[r] for r in range(world_size)], byte_counter.value
     finally:
         for p in procs:
