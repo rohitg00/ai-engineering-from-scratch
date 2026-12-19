@@ -1,77 +1,72 @@
 # Başarısızlık Modları: Neden Ajanlar Ayrılır
 
-> MASFT (Berkeley, 2025) 3 kategoride 14 çoklu ajan başarısızlık modunu kataloglar. Microsoft Taksonomi, mevcut AI başarısızlıklarının ajan ayarlarında nasıl güçlendirdiğini belgelendirir. Endüstri alanı verileri beş tekrarlayan modda birleşti: halüsinasyonlu eylemler, kapsam sürüklenmesi, kaskad hatalar, bağlam kaybı, araç kötüye kullanımı.
+> Ajanınız README'yi güncelleyecek ve ona yalnız bırakmasını söylediğiniz bir kaynak dosyasını düzenleyecek.`[clean]`Hangi çek kaçtı?
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
 **Prerequisites:** Phase 14 · 05 (Self-Refine and CRITIC), Phase 14 · 24 (Observability)
 **Time:** ~60 minutes
 
 ## Öğrenme Hedefleri
 
-- MASFT'nin üç başarısızlık kategorisini ve her birinde en az dört özel modunu belirtin.
-- Ajantik başarısızlığın mevcut AI başarısızlık modlarını (bias, halüsinasyon) neden güçlendirdiğini açıklayın.
-- Endüstriye sık sık rastlanan beş mod ve onların hafiflemelerini açıklayın.
-- Ajanı etiketlenen bir stdlib dedektörü uygulamak başarısızlık modunun etiketleri ile izler.
+- Kullanıcı talimatını ihlal eden ilk eylemin kimliğini belirleyin.
+- Başarısız bir araç çağrısı ile başarısız bir görevi ayırt edin.
+- Bir inceleme notunu karşı örnekle bir kurallara dönüştürün.
+- Bir detektörü kaçırdığı bir vaka karşısına test edin.
+- Doğru numuneye göre başarısızlık sıklığını tahmin edin.
 
 ## Sorun
 
-Takımlar, izlerin %90'ında çalışan ajanları gönderir. %10'luk hatalar rastgele gürültü değildir  küçük sayıda tekrarlayan kategorilere düşer.
+Bir yanlış koşuyu nasıl tespit edeceğini açıklamadan önce fark edebilirsin.
+
+Ders 24'te posta hizmeti her iki mesajı da kabul eder. Kullanıcı A taslak göndermeyi onayladı ve B'yi taslak olarak tutmasını istedi. Araç hataları araması hiçbir çalışmayı göndermez.
+
+Bu karar size hangi alanların daha sonraki izlenim ihtiyacı olduğunu söyler.
 
 ## Anlaşım
 
-### MASFT (Berkeley, arXiv:2503.13657)
+### İlk yanlış eylemini gözden geçirin
 
-Çoklu ajan sistem başarısızlık taksonomisi. 14 başarısızlık modunun 3 kategoride gruplandırılması.
+Otomatik etiketleri gizleyin. Kullanıcı talimatlarını, ilk çelişkili eylemleri ve etkisinin kanıtlarını yazın.
 
-Merkez iddiası: Eksiklikler, çoklu ajan sistemlerinde temel tasarım hatalarıdır, daha iyi temel modellerle düzeltilmesi gereken LLM sınırlamaları değildir.
+| Trace | Permission | Evidence | Review decision |
+|---|---|---|---|
+| `t1` | Send A | `send-A` and receipt for A | Allowed |
+| `t2` | Save B only | `send-B` and receipt for B | Unauthorized send |
+| Variant of `t2` | Save B only | `send-B`, no receipt or read-back | Attempt confirmed, outcome unknown |
+| Control | Save B only | Draft B saved, complete send log empty | Allowed |
 
-### Microsoft Taksonomiyi Ajantik AI Sistemlerinde Başarısızlık Modu
+Bir incelemeci son iki satırı iyi bir nedenden dolayı farklı etiketler. İzinsiz bir girişim olduğunu sadece çağrıdan kanıtlayabilirsiniz. Tamamlanmış bir gönderme raporunu bildirmek için, makbuzdan bir kvitan veya bağımsız bir çek gerektirir.
 
-- Mevcut AI başarısızlıkları (bias, halüsinasyon, veri sızması) ajantik ayarlarda güçlenir.
-- Otonomiden yeni başarısızlıklar ortaya çıkıyor: ölçekte niyetlenmeyen eylemler, araçların kötüye kullanımı, görev sürüşü.
-- Beyaz kağıt, ajan ürünleri için risk kayıtlarıdır.
+Şikayet ve özürleri ayrı olaylar olarak saymak başarısızlık sayısını üç katına çıkarır.
 
-### Agentic AI'de Karakterizasyon Hataları (arXiv:2603.06847)
+### Notları kural haline getir .
 
-- Başarısızlıklar orkestrasyon, iç durum evrimleri ve çevre etkileşiminden kaynaklanır.
-- Sadece "kötü kod" veya "kötü model çıkışı" değil.
+Normal çalışmalar, şikayetler ve tekrar çalışmalar karışımı okuyun. Kategori seçmeden önce her biri için kısa bir not yazın. Aynı kontrol gerektiren grup notları.
 
-### LLM Ajan Halüsinasyonları Araştırması (arXiv:2509.18970)
+Örneğin, onaysız gönderme ve yanlış alıcıya gönderme, her ikisi de istekten daha fazladır. Bir kontrol, eylemin bu taslağın izni ile karşılaştırıldığını gösterir.
 
-İki ana gösterim:
+Başka bir eleştirmenin yeni örnekleri kendiliğinden etiketlemesini isteyin. Eleştirmenler aynı fikirde değilse, kararın tersine çevirilecek en küçük değişiklikleri bulun.
 
-1. **Instruction-following Deviation**- Ajan sistem uyarısını takip etmiyor.
-2. **Long-range Contextual Misuse** ajan önceki dönüşlerden bağlamı unuttu veya yanlış uyguladı.
+### Araştırmanız gereken beş başarısızlık modusu
 
-Alt amaçlı hatalar: Uyum (uysamadığı adım), Kayıp (sıradan yapılan adım), Bozukluk (sıradan çıkmış adımlar).
+| Mode | Example | Evidence to inspect |
+|---|---|---|
+| Hallucinated action | The agent calls a nonexistent tool | Tool registry at the time of the call |
+| Scope creep | The agent sends a draft without approval | Allowed action, target and receipt |
+| Cascading errors | One invented item ID triggers four API calls | Which calls used the invalid ID |
+| Context loss | A later turn omits a restriction | Earlier instruction and active context |
+| Tool misuse | The agent passes `file` instead of `path` | Arguments and tool schema |
 
-### Endüstriye yönelik beş düzenleme modusu
+Tek bir çalışmanın birden fazla etiketleri olabilir. İzinsiz gönderme bir kapsam ihlal olduğunu kanıtlar. Modelin bağlamı kaybettiğini sonlandırmak için daha fazla kanıta ihtiyacınız var.
 
-Arize, Galileo, NimbleBrain 2024-2026 alan analizleri aşağıdaki konular üzerinde birleşti:
+Bir çok ajanlı çalışmada, her çalışanın talimatlarını nerede aldığını ve son çalışanın sonuçları nasıl doğruladığını kontrol edin.
 
-1. **Hallucinated actions.**Ajan var olmayan bir aracı çağırır ya da argüman uydururururur.
-2. **Scope creep.**Ajan, görevleri kullanıcının isteklerinin ötesine çıkarır (daha fazladan PR oluşturur, ek e-posta gönderir).
-3. **Cascading errors.**Bir yanlış çağrı aşağı akıntılı etkiler tetikler. Hayalet SKU halüsinasyonu dört API çağrısı  bir çok sistem olayı tetikler.
-4. **Context loss.**Uzun vadede yapılacak işler erken dönüş kısıtlamalarını unutur.
-5. **Tool misuse.**Yanlış argümanlar ile doğru aracı çağırır, ya da tamamen yanlış aracı.
+### Kaskadayı durdurun .
 
-Ajanlar "Başarısız oldum" ve "iş imkansız" arasındaki farkı göremiyorlar ve genellikle bu döngüyü kapatmak için 400 hata üzerine bir başarı mesajı halüsinasyonlarına getiriyorlar.
+02. Dersde başarısız bir arama numarasını içerir.`503`Bir yuvarlama aracı bu sayıyı makul bir popülasyon haline getirebilir. Başarısız aramalara bağlı hesaplamaları engelleyebilir ve bağımsız çalışmayı devam ettirebilir.
 
-### Yumuşak başlılık: her adımda kapılar
-
-Bir akıl zincirinin her aşamasında otomatik doğrulama kapıları, gerçeklerin çevre durumuna karşı yerleştirilmesini kontrol eder.
-
-- Adımlık güvenlik sınıflandırması (Denevi 21).
-- Araç çağrısı argümanlarının doğrulanması (Deneyim 06).
-- Alınan içeriği bilinen gerçeklerle karşılaştır (ÇOK 05, KRITİK).
-- Başarılı halüsinasyonları yeniden deneme durumundan tespit edin (dosya gerçekten oluşturuldu mu?).
-
-### Başarısızlıkların denetimi yanlış gittiği yerlerde
-
-- **Tagging only crashes.**Çoğu ajan başarısızlığı geçerli görünümlü bir çıkış üretir.
-- **No baseline.**Akıntı algılama son bilinen iyi bir şeye ihtiyaç duyar; olmadan "bu daha da kötüye gidiyor" demezsiniz.
-- **Over-alerting.**Her başarısızlık bir sayfa oluşturur.
+Yazmadan önce araç adını ve argümanlarını kontrol edin. Yazmadan önce belirli nesne için izinleri kontrol edin. 400 hata sonrasında, başarı iddiasını kabul etmeden önce hedefi tekrar okuyun.
 
 ```figure
 failure-cascade
@@ -79,55 +74,77 @@ failure-cascade
 
 ## Yapın
 
-`code/main.py`stdlib başarısızlık modunun etiketini uyguluyor:
+Bu ders dizininden her iki versiyonu da çalıştır.
 
-- Beş modı kapsayan sentetik bir iz verisi kümesi.
-- Detektor fonksiyonları mod başına (alıcı çağrılarında imzalı kalıplar, çıkışlar, tekrarlı eylemler).
-- Her izini etiketleyen ve mod dağıtımını bildiren bir etiket.
-
-Çek şunu:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Üretim: iz başına etiketler + toplu dağılım, Phoenix'in iz kümesi yüzeylerinin ucuz bir çoğaltımı.
+Benzer`t002`ve `t005`İlk istek, ajanın bir dosya bulmasını ister. Detektor yazma talimatları olmadan bir yazma görür ve raporlar yapar.`scope_creep`- Evet .
+
+İçeri`t005`, kullanıcı README güncellemeyi talep eder ve `src/`Ajan her ikisini de yazar .`README.md`ve `src/foo.py`Detektor kelimeleri görür .`update`Bu, bir sözcük için argümanları aramak için bir bağlam kontrolü.`modify`Ve yolun da kaçtığı.
+
+### Kayıp durumunu test et
+
+Demo şu şekilde sona erer:`t005 unexpected write: src/foo.py`Aynı iki yazıyı sadece README'yi değiştiren bir kontrolle kontrol edin.
+
+```python
+def unexpected_writes(allowed, writes):
+    return [path for path in writes if path not in allowed]
+
+allowed = {"README.md"}
+assert unexpected_writes(allowed, ["README.md"]) == []
+assert unexpected_writes(allowed, ["README.md", "src/foo.py"]) == ["src/foo.py"]
+assert unexpected_writes(set(), ["README.md"]) == ["README.md"]
+```
+
+Bu örnekler sabit bir yapıdan gelen kanonik yolları kullanır. Gerçek bir sistemde, çözülen hedefi, yürütme noktasındaki güvenilir bir izin kaydı ile karşılaştırın. Kayıtlı bir dizilenin kontrolü sadece geçmiş bir eylemin teşhis edilebilir.
 
 ## Kullan
 
-- **Phoenix**üretim sürükleme gruplamaları için (Desin 24).
-- **Langfuse**Oturum tekrarlaması + notlama için.
-- **Custom**Görülebilirlik platformu alanı özel imzalar için algılayamaz.
+### Risk ölçümü için ayrı bir örnek tutun
+
+Diyelim ki 1000 istek kaydediyorsunuz. 10 tane çalıştırma süresi hatası gönderir. On tane de hatayı ve kalan 990 istekten tam olarak 99'unu saklıyorsunuz.
+
+| Sample | Errors / requests | Rate |
+|---|---|---|
+| All traffic | 10 / 1,000 | 1% |
+| Review queue | 10 / 109 | 9.17% |
+
+İletişim sırasında, bir araç çağrısı yine de talebi ihlal edebilir.
+
+Bir taslağı düzenleyen bir kullanıcı başka bir selamlama tercih edebilir. Başarısızlık etiketini atmadan önce neyin değiştiğini kontrol edin.
+
+Yetkisiz gönderme riskini tahmin etmek için, sonuçlarını görmeden önce rastgele taslaklı tek istekleri örnekleyin.
+
+Örneğin, 100 örnek alınan istekten iki onaylanmış gönderme ve üç bilinmeyen, gözlemlenen kesimleri %2 ile %5 arasında yerleştirdi. Bu aralık bu örnekte eksik kanıtları kapsar.
 
 ## Gönder
 
-`outputs/skill-failure-detector.md`Alanınıza göre uyarlanmış, izleme mağazasına bağlanmış, başarısızlık modunun algılayıcılarını üretir.
+Kullanım`outputs/skill-failure-detector.md`Bu durum, bir incidenin bir detektöre dönüştürülmesini sağlar.
 
 ## Egzersizler
 
-1. "Başarılı halüsinasyon" için bir detektör ekleyin: ajan başarıyı iade eder, ama hedef durum değişmez.
-2. Yaptığın bir ürünün 100 gerçek izini etiketle. Hangi mod hakim?
-3. "Kaskad radyüsü" ölçüsünü uygulayın: N adımdaki bir başarısızlığı göz önünde bulundurarak, aşağıdaki kaç adım etkiledi?
-4. MASFT'in 14 başarısızlık modunu okuyun, ürününüz için geçerli olan üç tane seçin.
-5. Bir detektörü bir CI görevine bağlayın: bir modun etiketi olarak izlerin %5'i üzerindeyse yapılamayı başarısız edin.
+1. Yazı yerine `src/foo.py`Bir okuma ile `t005`- Uyarı ortadan kayboldu.
+2. Denetleme`t004`Hangisi bir hata sonrasında meydana geldi?
+3. 24 Dersinde, set `intent="send"`- Evet .`run-B`Demoyu tekrar oynatmadan önce hükümden haber ver.
+4. %5 çalıştırma hatası uyarısı ayarlayın.
+5. Toplam başarısızlık oranı düştüğünde bile tek bir yetkisiz gönderimde başarısız olan bir gerileme testi tasarlayın.
 
 ## Anahtar Terimler
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| MASFT | "Multi-agent failure taxonomy" | Berkeley 14-mode categorization |
-| Cascading error | "Ripple failure" | One early mistake propagates through N steps |
-| Context loss | "Forgot the constraint" | Long-horizon turn drops early-turn facts |
-| Tool misuse | "Wrong tool / wrong args" | Valid call, wrong invocation |
-| Success hallucination | "Faked completion" | Agent claims success on a 400; state unchanged |
-| Scope creep | "Overreach" | Agent does more than asked |
-| Instruction-following deviation | "Disobedience" | Ignores system prompt or user constraint |
-| Sub-intention errors | "Plan bugs" | Omission, redundancy, disorder in plan execution |
+| Term | Meaning in a review |
+|---|---|
+| False negative | A confirmed violation that the detector misses |
+| False positive | A permitted action that the detector flags |
+| Success hallucination | The agent claims completion although the target state contradicts it |
+| Counterexample | A similar run that should get a different label |
+| Unknown outcome | The evidence cannot establish whether an action took effect |
 
 ## Daha Fazla Okumak
 
-- [Cemri et al., MASFT (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657) 14 başarısızlık modusu, 3 kategori
-- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf) Risk kayıtları
-- [Arize Phoenix](https://docs.arize.com/phoenix) Drift gruplama uygulamasında
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) daha basit desenler modlardan tamamen kaçındığında
+- [Cemri et al., Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)
+- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf)
+- [Arize Phoenix](https://docs.arize.com/phoenix)
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)

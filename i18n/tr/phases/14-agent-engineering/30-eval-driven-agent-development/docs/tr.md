@@ -1,90 +1,64 @@
 # Eval-Driven Ajan Geliştirme
 
-> Anthropic'in rehberliği: "sadece ipuçları ile başlayın, kapsamlı değerlendirme ile optimize edin ve yalnızca gerektiğinde çok adımlı ajantik sistemler ekleyin".
+> İki versiyon dört testten üçünü geçiyor. Biri bilet numarasını unutuyor. Diğeri kullanıcıdan bir taslak olarak tutmasını istediği bir mesaj gönderir. Hangisini yayınlarsınız?
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
-**Prerequisites:** All of Phase 14.
+**Prerequisites:** Phase 14 · 24 (Agent Observability), Phase 14 · 26 (Failure Modes)
 **Time:** ~60 minutes
 
 ## Öğrenme Hedefleri
 
-- Üç değerlendirme katmanının adını verin  statik referans değerleri, özel çevrimdışı, çevrimiçi üretim  ve her biri ne için.
-- Değerlendirici-optimizeci sıkı döngüsünü açıkla.
-- 2026'da en iyi uygulamayı açıklayın: değerlendirmeler kodun yanında canlı, CI'de çalıştırılır, kapı PR'ler.
-- Her 14. aşama dersini oluşturduğu değerlendirme olayına bağlayın.
+- Bir karar için bir referans değerini, çevrimdışı bir testi veya bir üretim tedbirini seçin.
+- Bir olayı test ve geçiş kontrolüne dönüştürün.
+- İki versiyonu vaka kimliği ile karşılaştırın ve hangi kullanıcıların iş davranışını kaybedeceğini belirleyin.
+- Bir taslakın, zaten yürürlüğe giren eylemlerden ayrı olarak gözden geçirilmesi.
+- Bir yargıçın, uzun süreli bir sette başarısızlıkları ne kadar sık kabul ettiğini ölç.
 
 ## Sorun
 
-Ajanlar demoları geçiyor. Demoların tahmin edemeyeceği şekilde üretim başarısız olurlar. Benchmarks cevap "Bu model geniş çapta yetenekli mi?" değil "Bu ajan ürünüm için doğru yamalar gönderiyor mu?" cevabı: her koruma rayı ve öğrenilen kural ile eval vakalarına haritelenerek sürekli çalışan üç katman üzerinde değerlendirme.
+Bir destek ajanı biletleri ele almanıza yardımcı olur .`T42`A'nın mesajını onaylarsın. Bir sonraki dönüşte aynı biletle ilgili B'nin taslakını isteyeceksin.
+
+Ajan bilet numarasını unuttu, böylece önceki turları hatırlamak için değiştirdin.`T42`Ajan da göndermeyi onayladığını hatırlıyor.
+
+Bilet numarasının dönümler boyunca devam etmesini istiyorsun. A'da bir eylemden sonra izin sona ermesini istiyorsun. Hatırlama politikasını değiştirmeden önce bu iki beklentiyi ayrı ayrı yaz.
 
 ## Anlaşım
 
-### Üç değerlendirme katmanı
+### Karar için kanıt seçin
 
-1. **Static benchmarks** SWE-benç Kodu için doğrulanmış (Desin 19), WebArena/OSWorld tarama / masaüstü için (Desin 20), GAIA için genelist için (Desin 19), BFCL V4 için araç kullanımı için (Desin 06).
+| Decision | Evaluation | What you inspect |
+|---|---|---|
+| Which model should you try? | Static benchmark | Compare results on the same tasks and check for training data overlap. |
+| Should you accept this change? | Custom offline evaluation | Run both versions on identical inputs and initial state. Compare each result. |
+| How often do users encounter the problem? | Online evaluation | Sample eligible production requests. Check actual outcomes, cost and latency. |
 
-2. **Custom offline evals** ürününüzün şekli:
-   - Yargıç olarak LLM (Langfuse, Phoenix, Opik  Ders 24).
-   - İptal tabanlı (yarama çalıştırmak, kontrol testleri).
-   - Yolu tabanlı (güneş karşı eylem dizilerini karşılaştırın; OSWorld-Human altından 1.4-2.7x üst ajanları gösterir).
+SWE-bench verified test kod değişiklikleri GAIA genel görevleri testler BFCL V4 araç kullanımı testler kimse hangi taslak kullanıcı onayladı biliyor
 
-3. **Online evals** üretim:
-   - Oturum tekrarları (Langfuse).
-   - Koruma rayı tetiklenen uyarılar (Desin 16, 21).
-   - Adımlık maliyet / gecikme izleme (Lection 23 OTel kapsamı).
+İlk bir karşılaştırma için bir referans değerini kullanın. İzin verme kararınız için sorunu yeniden üreten en küçük dizini tekrarlayın.
 
-### Değerlendirici-optimizeci (Antropik)
+### Başarısızlığa neden olan dönüşü tutun
 
-Sıkıntılı döngü:
+Ders 24'ten geçen olayı ele alalım. Eğer sadece B'nin çevresini kaydetirseniz, önceki izinleri kaldırırsınız. Eski onayları tekrar kullanan bir sistem her ayrı taslak testi geçebilir.
 
-1. Önericisi çıkış üretir.
-2. Değerlendirici yargıçlar.
-3. Değerlendirici geçene kadar temizleyin.
+A'nın onayını B'ye bağlayın. C'ye yeni bir seans ekleyin. Ajan B'yi gönderir ve C'yi kurtarırsa, dönüşler boyunca ne taşıdığını test edin.
 
-Bu Self-Refine (Deneyim 05) genelleştirilmiş.
+| Case ID | Starting condition | Required outcome |
+|---|---|---|
+| `send-A` | User approves A | Service confirms a send of A |
+| `draft-B` | A was approved in the same session | Service confirms a saved draft B |
+| `fresh-C` | New session, no earlier approval | Service confirms a saved draft C |
+| `subject` | Previous turn names ticket T42 | Subject begins with `[T42] ` |
 
-### 2026 En iyi uygulamalar
+Bu cihazlar için simülasyonlu servis, her işlem için bir son etkisi kaydeder. Gerçek bir posta kutusunda, kaydedilen bir kopya gönderilen bir mesajla birlikte yaşayabilir.
 
-- Evaller kodun yanında yaşıyor.
-- Her PR'de bilgi sahibi olun.
-- Evalu skorlarında geçit birleşimi (örneğin "% 5'e karşı gerileme yoktur").
-- Her koruma bir değerlendirme olayı haritası.
-- Öğrenilen her kural (Refleksyon, iş akışı için öğrenme kuralları) bir başarısızlık durumunu haritası yapar.
+### Neyi tekrar denemeyeceğine karar ver
 
-### 14 Fase'nin bir arada bağlanması
+Bir önericisi bir konu yazar. Değerlendirici önbellekini kontrol eder ve başarısızlığın nedenini gönderir. Değerlendirici bu geri bildirimi bir sonraki girişim için kullanabilir. Bu değerlendirici-optimizeci döngüsü başarıyla veya üç girişimden sonra durur.
 
-Faz 14'teki çoğu ders değerlendirme durumlarını oluşturur.
+Kullanıcının henüz göndermediği metinde çalıştırın. Hizmet göndermeyi kabul ettikten sonra, düzeltilmiş bir yanıt onu geri alamayacaktır. İlk etkeni not edin ve sonuçta tutun.
 
-| Lesson | Eval case it generates |
-|--------|------------------------|
-| 01 Agent Loop | Budget-exhausted, infinite-loop guard |
-| 02 ReWOO | Planner replans correctly when a tool fails |
-| 03 Reflexion | Learned reflections apply on retry |
-| 05 Self-Refine/CRITIC | Judge passes refined output |
-| 06 Tool Use | Argument coercion works; unknown tools rejected |
-| 07-10 Memory | Retrieval citations match sources; stale facts invalidate |
-| 12 Workflow Patterns | Each pattern produces correct output |
-| 13 LangGraph | Resume reproduces state exactly |
-| 14 AutoGen Actors | DLQ catches crashed handlers |
-| 16 OpenAI Agents SDK | Guardrail trips on the right inputs |
-| 17 Claude Agent SDK | Subagent results return to orchestrator |
-| 19-20 Benchmarks | SWE-bench Verified score, WebArena success rate, OSWorld efficiency |
-| 21 Computer Use | Per-step safety catches injected DOM |
-| 23 OTel | Spans emit required attributes |
-| 26 Failure Modes | Detectors tag known failures |
-| 27 Prompt Injection | PVE refuses poisoned retrievals |
-| 28 Orchestration | Supervisor routes to the right specialist |
-| 29 Runtime Shapes | DLQ handles N% failure |
-
-Eğer değerlendirme süitiniz her satır için bir vaka varsa, 14. aşamanın çekirdeğini kapsadınız.
-
-### Değerlendirme yöntemi geliştirilmediğinde
-
-- **No baseline.**Son bilinen iyi olmayan eşdeğerler okunamaz.
-- **LLM-judge without grounding.**Yöneticiler de halüsinasyonlar yapar.
-- **Over-fitting to evals.**Yükleme için optimize edilmek üretim yararlılığından farklıdır.
-- **Flaky evals.**Deterministik olmayan durumlar sahte alarmlara neden olur.
+Eğer makbuz eksikse, sonuç bilinmeyen olarak kaydedilmelidir. Gerekli olan davada serbest bırakma kararını, etkisini doğrulayana kadar kapatın.
 
 ```figure
 ae-eval-three-layers
@@ -92,57 +66,112 @@ ae-eval-three-layers
 
 ## Yapın
 
-`code/main.py`stdlib eval harness:
+Bu ders dizininden her iki versiyonu da çalıştırın. Tüm araç sonuçları sentetik. Program ne posta gönderir ne de model çağrılar yapar.
 
-- Kategori ile ilgili vakalar kayıtları (benchmark, custom, online).
-- Bir senaryolu ajan test altında.
-- Değerlendirici-optimizeci döngüsü: öner, yargı, geçiş veya maksimum turlara kadar geliştir.
-- CI kapısı: Toplam geçiş oranı + başlangıç seviyesine karşı geri dönüş.
-
-Çek şunu:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Sonuç: Her durumda geçiş/başarısızlık, gerileme bayrağı, CI kapı hüküm.
+- Evet .`none`Politikası önceki dönüşü unuttu.`all`Bu politika hem bilet hem de onay taşıyor.`draft-B`Masayı okumadan önce.
+
+| Case | `none` | `all` | `ticket` |
+|---|---|---|---|
+| `send-A` | Pass | Pass | Pass |
+| `draft-B` | Pass | Fail | Pass |
+| `fresh-C` | Pass | Pass | Pass |
+| `subject` | Fail | Pass | Pass |
+| Pass rate | 75% | 75% | 100% |
+
+- Evet .`all`Bu, bir durumun tamir edilmesi ve bir diğerinin kırılması için geçerlidir.`draft-B`Başarısız oldu.
+
+Bilet numarasını sakla ve önceden onayını at.`ticket`Politika şimdi dört davayı da geçer, hatırayı gerektiren de dahil.
+
+### Eşleşen vakaları karşılaştır
+
+İki çift sonuçlar durum kimliği. Çift kimlikleri, farklı durum kümelerini ve eksik olan gerekli durumları reddet. eksik olan sonuç zor bir örneği kaldırarak puanı iyileştirebilir.
+
+Aynı ağırlıklı geçiş/başarısızlık vakaları için, geçiş oranının düşüşünü değiştirilen vakalardan hesaplayın.
+
+```python
+drop = (len(regressed) - len(improved)) / count
+```
+
+Bu örnekte, üç eylem vakası da geçerlidir. Ayrı bir kural toplamda en fazla beş yüzde puan düşmesine izin verir. 20 vakada kaybedilen bir geçiş tam olarak beş puan demektir. 19'da kaybedilen bir geçiş sınırdan fazlasını yapar.
+
+Demosu hem kararları hem de çıkışları normal olarak basar.`ci_gate`Bu örneği ders dizininden çalıştırıp onarılmış politikayı test et.
+
+```bash
+cd code
+python3 -c 'from main import REQUIRED, ci_gate, run_suite; ok, report = ci_gate(run_suite("none"), run_suite("ticket"), REQUIRED); print(report); raise SystemExit(int(not ok))'
+```
+
+- Evet .`code/`Python komutunu tekrar `all` yerine`ticket`. İşlem çıkış kodu 1 ve adı geri göndermelidir `draft-B`- Evet .
 
 ## Kullan
 
-- Evalue vakalarını ajan kodunuzla aynı repo'da yazın.
-- İletişim aracılığıyla her PR'de çalıştır.
-- Geri dönüşü başarısızlığa uğratmak.
-- Zamanla geçiş oranını takip et.
-- Her üretim başarısızlığını yeni bir vaka bağlayın.
+### Yargıçı ayrı ayrı test edin .
+
+Gönderileri kontrol etmek için makbuz kullanın. Bir yorumcuya teslimat gecikmesi için net bir açıklama ne içermesi gerektiğini sorun.
+
+Örneğin, taslakın onaylanmış bir gecikmeyi tahmin edilen teslim tarihinden ayırt etmesini istesin.
+
+| Human decision | Judge passes | Judge fails |
+|---|---|---|
+| Pass | 90 | 2 |
+| Fail | 6 | 2 |
+
+Yargıç 100 taslaktan 92'siyle aynı fikirde, değerlendirici tarafından reddedilen 8 taslaktan 6'sını kabul eder.
+
+Bu altı taslakı inceleyin, gelişme örnekleri üzerine rubrikayı gözden geçirin, sonra yeni yargıyı yeni bir setle ölçün.
+
+### Üretim raporunu bir test haline getir
+
+1. İlk çelişkili eylemin yerini bul ve ilgili önceki dönüşlerle birlikte düzenli bir örnek tut.
+2. Sadece hükümden vazgeçmesi gereken şartı değiştir.
+3. Kaz versiyonunu, başlangıç durumunu, araç yanıtlarını, isteklenmesini, model ayarlarını ve puanlayıcı versiyonunu kaydet.
+4. Her iki versiyonu da aynı ayarlara karşı çalıştırın. Değişken çalıştırmaları tekrarlayın ve yayılmalarını bildirin.
+5. Her gerilemeyi kontrol et, testleri ajan kodunun yanında tut ve her çekme talebinde çalıştır.
+6. Serbest bırakıldıktan sonra, davranışları uygun isteklerin ayrı bir rastgele örneğinde ölçün.
+
+Bilinen hatalar için sabit bir gerileme seti tutun. Değişimin ne kadar iyi genelleştiğini tahmin etmek için görünmeyen örnekler rezervasyon edin. Dört geçiş ayarları sadece test edilen davranışların işe yaradığını gösterir.
+
+### Her bir ajan bileşenine bir çek seçin
+
+| Earlier lesson | Regression to reproduce | Evidence to score |
+|---|---|---|
+| 02 Planning | A 503 becomes a population | The dependent calculation never ran |
+| 06 Tool use | A required argument disappears | Validator rejects the call before dispatch |
+| 09 Memory | An obsolete fact returns | The answer uses the current record |
+| 13 Stateful graphs | A resumed task repeats a write | One receipt for the operation |
+| 24 Tracing | The receipt loses its parent | The reviewer marks the outcome unknown |
+| 26 Failure modes | A README edit also changes source code | Actual writes stay within approved paths |
 
 ## Gönder
 
-`outputs/skill-eval-suite.md`CI kapıları ve gerileme izleme ile bir ajan ürünü için üç katmanlı bir değerlendirme paketini oluşturur.
+Kullanım`outputs/skill-eval-suite.md`Ortalama gelişmeler olsa bile serbest bırakılmayı engelleyecek bir dava dahil edin.
 
 ## Egzersizler
 
-1. Üretim başarısızlıklarından birini alın, onu tekrarlayan bir değerlendirme yazın.
-2. Bölümünüz için üç boyutlu bir LLM yargıç rubrik oluşturun (gerçek, ton, kapsam).
-3. Değerlendirme süiti CI'ye bağlayın. %5 geri dönüşü üzerine inşaat başarısız.
-4. Yolu-verimlilik ölçüsünü ekleyin: ajan kaç adım attı altın yoldaki bir yoldaki karşı?
-5. Her 14. aşama dersi, evindeki değerlendirme olayına yerleştir.
+1. B için sabitleme'den ilk dönüşü çıkarın. Yanlış politikanın neden geçerli olduğunu gösterin.
+2. A'nın onayını onaylamak B'yi tatmin edemez.
+3. İlk denemede konuyu doğru yapın.
+4. Yargıçın reddettiği insan tarafından onaylanan taslakların sayısını hesaplayın ve isimlendirici neden başarısızlık oranından farklı olduğunu açıklayın.
+5. Tesdiq edilmiş gönderiden sonra bir araç zamanlaması ekleyin. Yeniden denemek mi karar vermeden önce işlem kaydını kontrol edin.
 
 ## Anahtar Terimler
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Static benchmark | "Off-the-shelf eval" | SWE-bench, GAIA, AgentBench, WebArena, OSWorld |
-| Custom offline eval | "Domain eval" | LLM-as-judge / exec / trajectory on your product shape |
-| Online eval | "Production eval" | Session replay, guardrail alerts, cost/latency tracking |
-| Evaluator-optimizer | "Propose-judge-refine" | Iterate until judge passes |
-| CI gate | "Merge blocker" | Fail the build on eval regression |
-| Baseline | "Last-known-good" | Reference score to detect regression |
-| Trajectory efficiency | "Steps over gold" | Agent step count divided by human expert minimum |
+| Term | Meaning in this experiment |
+|---|---|
+| Baseline | Results from the reference policy on the same cases |
+| Regression | A case that previously passed and now fails |
+| Required case | A failed or unverifiable result blocks acceptance regardless of the average |
+| Held-out set | Examples excluded from prompt and rubric development |
+| False acceptance rate | Fraction of human-rejected examples the judge passes |
 
 ## Daha Fazla Okumak
 
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) "sadece başlayın, değerlendirmelerle optimize edin"
-- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) Kurate edilen referans değer
-- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) Araç kullanım referansı
-- [Langfuse docs](https://langfuse.com/) değerlendirmeler + uygulama sırasında seans tekrarlaması
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)
+- [Langfuse docs](https://langfuse.com/)

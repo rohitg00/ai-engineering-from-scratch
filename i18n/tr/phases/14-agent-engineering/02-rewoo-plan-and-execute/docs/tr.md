@@ -1,6 +1,6 @@
 # ReWOO ve Planlama ve İcra: Çekilme Planlaması
 
-> ReAct, düşünce ve eylemleri bir akışta birbirine çeviriyor. ReWOO onları ayırır: bir büyük plan önceden, sonra uygulayın. 5 kat daha az token, HotpotQA'da +4% doğruluk, ve planlayıcıyı 7B modeline distill edebilirsiniz. Plan-and-Execute onu genelleştirdi; Plan-and-Act web navigasyonuna kadar ölçeklendirdi.
+> Ajanınız 503 milyon nüfusu rapor etti. Arama başarısız oldu ve bir sonraki araç hata kodunu yuvarladı.
 
 **Type:** Build
 **Languages:** Python (stdlib), TypeScript
@@ -9,62 +9,84 @@
 
 ## Öğrenme Hedefleri
 
-- ReWOO'nun Planlayıcı / İşçi / Çözücü bölünmesinin neden jetonları koruduğunu ve ReAct'in birbirine karışmış döngüsüne göre dayanıklılığını arttırdığını açıklayın.
-- Bir plan DAG, bir bağımlılık siparişinde uygulayıcı ve işçi çıkışlarını oluşturan bir çözücü uygulayın  tüm stdlib.
-- Bir görevin ne zaman plan-sonra-ürüten vs. birbirine karışmış ReAct olarak çalıştırılmasını 2026 "beş iş akışı örneği" çerçevesini kullanarak karar verin (Anthropic).
-- Plan-and-Act'in sentetik plan verilerine uzun vadede web veya mobil görevler için ne zaman ihtiyaç duyduğunu anlayın.
+- Ayrı bir planlayıcı giriş belirtilerinin sayısını ne zaman azaltır açıklayın.
+- Bir plan oluşturun ve adımlarını bağımlılık sırasıyla uygulayın.
+- Başarısız bir arama üzerine bağlı hesaplamaları bloklayın ve bağımsız sonuçlar tutun.
+- Yeni bir gözlem için farklı bir planın ne zaman gerekli olduğuna karar verin.
+- Web ajanlarının eğitimi için sentetik planların rolünü açıklayın.
 
 ## Sorun
 
-ReAct'in birbirine karışmış düşünce- eylem- gözlem döngüsü basit ve esnektir, ancak her araç çağrısı önceki düşünceler de dahil olmak üzere tüm önceki bağlamı taşımalıdır. Token kullanımı derinlik ile kat kat büyüyor. Daha da kötüsü: bir araç döngünün ortasında başarısız olduğunda, model tüm planı hata gözleminden yeniden çıkarmalıdır.
+Fransa'nın başkenti metropolitenin nüfusu en yakın milyonu ile yuvarlanmalı.
 
-ReWOO (Xu et al., arXiv:2305.18323, Mayıs 2023) bunu fark etti ve bir bahis yaptı: tüm şeyi önceden planlayın, paralel olarak kanıt alın, sonunda cevap yazın. Bir LLM planlama çağrısı, N aracı kanıt için çağrısı (parale olabilir), bir LLM çözme çağrısı. Ticaret daha az esnekliktir (plan statiktir) çok daha iyi token verimliliği ve daha net bir başarısızlık modları için.
+İkinci soruyu yaz:`population of #E1`İlk arama Paris'e dönerse, idareci modelden tekrar planlamalarını istemeyerek şehri doldurabilir.
+
+Şimdi ikinci arama döndüğünü varsayalım .`error: 503 unavailable`İlk sayıyı çıkarırken 503'i çevirecek.`503 million`Hesaplama başarılı görünüyor.
+
+İşleyici hesaplamaların hangi sonuçlara ihtiyaç duyduğunu tam olarak biliyor.
 
 ## Anlaşım
 
 ### Üç rolü
 
-```
-Planner:  user_question -> [plan_dag]
-Workers:  [plan_dag]     -> [evidence]        (tool calls, possibly parallel)
-Solver:   user_question, plan_dag, evidence -> final_answer
-```
+Bir ReWOO planlayıcısı herhangi bir gözlem görmeden önce araçları seçer. Yönlendirilmiş bir asiklik grafi (DAG) üretir. Her adım bir araç ve argümanlarını isimlendirir.
 
-Planlayıcı bir DAG üretir. Her düğüm bir aracı, argümanlarını ve hangi önceki düğümlerden bağlıdır (tıpkı `#E1`- Evet .`#E2`İşçiler düğümleri topolojik sırada yürütürler.
+| Role | Input | Output |
+|------|-------|--------|
+| Planner | User question | Plan with references such as `#E1` |
+| Workers | Tool arguments with resolved references | Evidence or a failure for each step |
+| Solver | Question, plan and worker results | Answer with any missing facts marked unavailable |
 
-### Neden 5 kat daha az token ?
+İcracı, her adımı bağımlılıklarından sonra ziyaret eder. Bağımsız adımlar paralel olarak çalıştırılabilir. Demo onları sıradan olarak çalıştırır, böylece her kararı kontrol edebilirsiniz.
 
-ReAct, adım sayısıyla birlikte hızlı uzunluk çizgisel olarak büyür. 10 adımda, uyarı 1 artı eylem 1 artı gözlem 1 artı düşünce 2 artı eylem 2 artı gözlem 2 ve benzeri şeyleri içerir. Her ara adım da orijinal uyarıyı redundant olarak içerir.
+### Token maliyeti
 
-ReWOO bir planlayıcı uyarısı (büyük), N küçük işçi uyarısı (her biri sadece araç çağrısı, zincir yok) ve bir çözücü uyarısı ödüyor. HotpotQA'da kağıt, +4 mutlak doğruluk elde ederken ~ 5 kat daha az token ölçer.
+ReAct döngüsünde, tüm tarihleri tutan bir döngüde, model her sonraki dönüşte her gözlemyi tekrar okuyor. Her adım aynı miktarda metin eklerse, tüm dönüşlerdeki toplam giriş kare olarak büyür.
 
-### Neden daha sağlam
+ReWOO planlamak için bir model çağrı kullanabilir ve bir model çağrı çözmek için kullanabilir. Bu örnekte çalışanlara model çağrı gerekmez.
 
-ReAct'te işçi 3 başarısız olursa, döngü hatanın ortasında mantık yürütmelidir. ReWOO'da işçi 3 bir hata dizisini gönderir; çözücü onu orijinal planla bağlamda görür ve zarifçe düşürebilir. Başarısızlık yerleşimi adım adım değil, düğüm başına gerçekleşir.
+[Table 2 of the ReWOO paper](https://arxiv.org/pdf/2305.18323#page=7)HotpotQA'da aşağıdaki sonuçları rapor eder.
+
+| Method | Average tokens | Accuracy |
+|--------|---------------:|---------:|
+| ReAct | 9,795.1 | 40.8% |
+| ReWOO | 1,986.2 | 42.4% |
+
+ReWOO bu deneyde simgelerin yaklaşık beşden birini kullandı. Düzgünlük 1,6 yüzde puan artmıştır.
+
+### Başarısız bir adım ve engellenmiş bir adım farklı düzeltmeler gerektirir .
+
+Popülasyon araması başarısız olursa, arama hizmetini araştırın. Eğer yuvarlanma girisi eksik olduğu için hiç çalışmadısa yuvarlama fonksiyonunu yeniden denemek yardımcı olamaz.
+
+Her sonucu depolayın `results`. Sadece başarılı değerleri kopyalayın `evidence`Bir adım sadece kullandığı her referans o haritada görünce çalıştırılabilir.
+
+Kayıp bir giriş dolaylı tüketicileri de engeller. Eğer bir rapora hem yuvarlak nüfusa hem de ikinci bir şehre ihtiyaç duyulursa, ikinci şehri bulmak tek başına raporu tamamlayamaz.
 
 ### Planer destilasyonu
 
-Kağıtın ikinci sonucu: planlayıcı gözlem görmediği için, bir planlayıcı çıkışlarına 175.B öğretmeninden 7B modelini ince ayarlayabilirsiniz. Küçük model planlama yapar; büyük model çıkarma için gerek yoktur. Bu artık standart  2026 birçok üretim ajanı küçük bir planlayıcı ve büyük bir uygulayıcı kullanır veya tersine.
+Planlayıcı, herhangi bir araç çalışmadan önce soruyu görür. Bu nedenle küçük bir modelin soruyu üzerinde eğitilmesi ve daha büyük bir modelden çift planlaması mümkündür. ReWOO kağıdı 175B öğretmeninden eğitilmiş bir 7B planlayıcısını tanımlar.
 
-### Planlama ve uygulama (2023)
+### Planlama ve uygulama
 
-LangChain ekibi'nin Ağustos 2023'te yayınladığı yayın ReWOO'yu bir örnekteki isimle genelleştirdi: Plan-and-Execute. Ön planlayıcı bir adım listesi yayınlar, uygulayıcı her adımı yürütür, bir seçmeli yeniden planlayıcı sonuçları gözlemledikten sonra gözden geçirebilir. Bu ReAct'e ReWOO'ya daha yakındır (ön planlayıcı gözlemleri tekrar planlamaya getiriyor), ancak token tasarruflarını korur.
+Bir sabit plan, yeni bir sonuç sadece bir argümanı değiştirdiğinde çalışır. Bir yeniden planlayıcı bir sonuç görevi değiştirdiğinde adımların kendisini değiştirebilir.
 
-### Plan ve Yasa (Erdogan et al., arXiv:2503.09572, ICML 2025)
+Diyelim ki şehir sınırları içinde nüfusa ihtiyacınız var ve arama bir metro alanı tahminini gönderir.
 
-Plan-and-Act, uzun uzayda web ve mobil ajanlara kalıpları ölçeklendirir. Ana katkıda sentetik plan verileri bulunur: etiketlenen bir yoldaki jeneratör, planın açık olduğu yerlerde eğitim verilerini üretir. Tek bir ReAct yoldaki tutarlılık kaybedilirken WebArena benzeri görevlerde 3050 adımdan sonra çalışmaya devam eden planlayıcı modellerini ince ayarlamak için kullanılır.
+### Plan ve eylem
+
+Plan-and-Act, web navigasyonu gibi daha uzun görevler için bir planlayıcıyı eğitir. Örnek eylem dizilerinden planlar üretir. Bir uygulayıcı daha sonra planı bireysel eylemleri seçmek için kullanır.
 
 ### Hangisini seçmek için ne zaman
 
 | Pattern | When |
 |---------|------|
-| ReAct | Short tasks, unknown environment, need reactive exception handling |
-| ReWOO | Structured tasks with known tools, token-sensitive, parallelizable evidence |
-| Plan-and-Execute | Like ReWOO but with replanning after partial execution |
-| Plan-and-Act | Long-horizon (>30 steps), web/mobile/computer-use |
-| Tree of Thoughts | Search is worth paying for (Lesson 04) |
+| ReAct | You need each observation to choose the next action |
+| ReWOO | You know the dependencies before the first tool call |
+| Plan-and-Execute | Some results require a change to the remaining steps |
+| Plan-and-Act | You can train on long web or mobile action sequences |
+| Tree of Thoughts | You can compare several candidate paths before choosing one (Lesson 04) |
 
-Anthropic'in Aralık 2024 yönergesi: En basitle başlayın. Görev bir araç çağrısı ve bir özet ise, ReWOO'yu oluşturmayın. Görev 40 adımlı bir araştırma görevi ise, ReAct'i tek başına yapmayın.
+Tek bir arama ve bir özet için doğrudan araçtan arayın.
 
 ```figure
 rewoo-plan
@@ -72,55 +94,74 @@ rewoo-plan
 
 ## Yapın
 
-`code/main.py`ReWOO oyuncak uyguluyor:
+Ders dizininden her iki uygulamayı da çalıştır.
 
-- `Planner` planı bir istekle bir plan gününü yayınlayan bir senaryo politikası.
-- `Worker` her düğümün araç çağrısını kayıt kayıtları üzerinden gönderir.
-- `Solver` Kanıtları okuyan ve son cevabı veren yazılı bir kompozisyon.
-- Bağımlılık çözümü  gibi referanslar `#E1`Daha önceki işçi üretimi ile değiştirilmiştir.
-
-Demo, "Fransa başkenti nüfusunun milyonlara yuvarlanarak ne kadar olduğunu" iki adımlı bir plan kullanarak cevaplar: (1) başkenti araştırın, (2) nüfus araştırın, sonra çözün.
-
-Çek şunu:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Trace önce tüm planı, sonra işçi sonuçlarını, sonra çözücü bileşimi gösterir. Token sayısını (kaykaynak sayısını bastırırırız) ReAct tarzı bir karıştırılmış koşuya karşılaştırın  ReWOO bu tür yapılandırılmış görevlerde kazanır.
+İlk seferde simülasyon yapan metro nüfusları kullanıldı .`11.2 million`E1 Paris'i bulur, E2 nüfusunu araştırır ve E3 sonuçları `11 million`Demo, iki uygulama stratejisi için karakter sayısını karşılaştırır. Sayılar demo'nun istekleri nasıl biçimlendirdiğine bağlıdır.
+
+İkinci girişim arama başarısızlığı ile Almanya'nın başkenti için bağımsız bir arama ekliyor.
+
+```text
+FAILED LOOKUP
+  E1 -> Paris
+  E2 -> error: 503 unavailable
+  E3 -> blocked: E2
+  E4 -> Berlin
+```
+
+Çözücü Paris'i rapor ediyor ve nüfusun bulunmadığını işaret ediyor.
+
+Demo , ön harfleri saklıyor .`error:`Bu kayıt kayıtları ve istisnaları yapılandırılmış hatalara dönüştürür. Kendi araçlarınızda, sıradan metinlerin yürütme durumunu değiştirmemesi için ayrı bir durum alanı gönderin.
+
+Yükleme işlevi ayrıca birimleri kontrol eder.`HTTP 503`E2 şimdi kayıt kayıtları tarafından kabul edilen bir dizileri geri gönderir. E3 çalışır ve yanlış biçimlendirilmiş girişleri reddeder.
+
+### Çağrıları doğrulayın
+
+Uygulama için testleri yap.
+
+```bash
+python3 -m unittest discover -s code/tests -v
+npx tsx --test code/tests/evidence.test.ts
+```
+
+Her iki başarısızlık vakaı da aynı son cevabı verir. Testler E3'in ilk durumda sıfır ve ikinci durumda bir çağrı aldığını kontrol eder. Sadece son cevabı okuyan bir test gereksiz bir araç çağrısını kaçırır.
 
 ## Kullan
 
-LangGraph, bir tarif olarak Plan-and-Execute (`create_react_agent`CrewAI'nin Akışları, kalıpı doğrudan kodlar: görevleri önceden tanımlar ve Flow DAG onları gerçekleştirir. Plan- ve-Act'in sentetik veri yaklaşımı hala çoğunlukla araştırma; çalıştırma zaman kalıpı (aşık plan DAG) LangGraph ve CrewAI Akışları aracılığıyla üretimde gemi.
+Hesaplama sırasında kullanılan her girişin kimliğini ve gözden geçirilmesini tutun. Bir kaynak E2'yi düzeltirse, E3'yi ve E3'den elde edilen herhangi bir sonucu eskisini işaretleyin. E1 ve E4'i kendi girişleri geçerli kalırsa tutun.
+
+Düzeltilmiş değeri hesaplamayı tekrarlayabilirsiniz. Daha sonraki bir adım raporunu e-posta ile göndermeye çalışıyorsanız, önce teslimat kaydını kontrol edin. Bir vakti geçince teslimat belirsiz kalır ve tekrarlanan arama ikinci bir kopya gönderebilir.
 
 ## Gönder
 
-`outputs/skill-rewoo-planner.md`Bir araç kataloğu verilen bir kullanıcı istekinden bir ReWOO plan DAG oluşturur. Bir uygulayıcıya teslim edilmeden önce planı (siklik, her referans çözüldü, her araç var) doğruluyor.
+Kullanım`outputs/skill-rewoo-planner.md`Bir arama başarısız olursa hangi adımların hala çalışılabileceğini kontrol edin.
 
 ## Egzersizler
 
-1. İki paralel grupla 6 düğümlü DAG'de ne kazanır?
-2. Bir işçi bir hata gönderirse ateşleyen bir yeniden planlama düğümünü ekleyin.
-3. Değiştir `Planner`Küçük bir modelle (7B sınıfı) ve tutmak `Solver`Sonundan sonuna kaliteyi karşılaştırın  bölünme nerede başarısız olur?
-4. Planlayıcı destilasyonu üzerine ReWOO makalesinin 4. bölümünü okuyun. 175B -> 7B sonucu konseptel olarak yeniden üretin: hangi eğitim verilerine ihtiyacınız var ve plan kalitesini nasıl puanlıyorsunuz?
-5. Oyuncakları Plan ve Eylem'in yörüngesi şekline aktarın: plan bir dizi, bir DAG değil. Hangi ödeme değişir?
+1. E3 ve E4 sonuçlarını birleştirmek için E5 ekleyin.
+2. Başarılı bir dört adımlı planla başla.`11.2 million metro`- ...`11.8 million metro`E3'yi yeniden hesaplayın ve bir daha sermaye arama işleminin yapılmadığını kontrol edin.
+3. Metro tahmininin yerine bir şehir nüfusunu talep edin ve kaynağın yanlış coğrafi bölgeyi döndüğünde yeniden planlayanın neyi değiştirmesi gerektiğine karar verin.
+4. İstifadeleri paralel olarak yapın. Geçmiş zaman ve arama sayısını sıradan sürümle karşılaştırın.
+5. Küçük bir modelin ve büyük bir öğretmenin planlarını karşılaştırın.
 
 ## Anahtar Terimler
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| ReWOO | "Reasoning without observations" | Plan, then fetch evidence in parallel, then solve — no observations in the planning prompt |
-| Plan-and-Execute | "LangChain's plan-execute pattern" | ReWOO with an optional replanner node after execution |
-| Plan-and-Act | "Scaled plan-execute" | Explicit planner/executor split with synthetic plan training data for long-horizon tasks |
-| Evidence reference | "#E1, #E2, ..." | Plan-node placeholder substituted with prior worker output at dispatch time |
-| Planner distillation | "Small planner, big executor" | Fine-tune a small model on planner traces from a large teacher |
-| Token efficiency | "Fewer round trips" | 5x fewer tokens on HotpotQA vs ReAct in the paper |
-| DAG executor | "Topological dispatcher" | Runs plan nodes in dependency order; parallel at each level |
+| Term | Meaning |
+|------|---------|
+| ReWOO | Reasoning Without Observation. The planner specifies calls before workers collect results. |
+| Plan-and-Execute | An executor runs planned steps and can request a revised plan. |
+| Plan-and-Act | A planner trained on synthetic plans guides the actions of an executor. |
+| Evidence reference | A placeholder such as `#E1` for the successful result of a named step. |
+| Planner distillation | Training a smaller planner on plans produced by a larger model. |
+| Blocked step | A step the executor skips because a required input is unavailable. |
 
 ## Daha Fazla Okumak
 
-- [Xu et al., ReWOO: Decoupling Reasoning from Observations (arXiv:2305.18323)](https://arxiv.org/abs/2305.18323) Kanonik kağıt
-- [Erdogan et al., Plan-and-Act (arXiv:2503.09572)](https://arxiv.org/abs/2503.09572) Sintitik planlarla ölçekli planlamacı-öğreticisi
-- [LangGraph Plan-and-Execute tutorial](https://docs.langchain.com/oss/python/langgraph/overview) Çerçeve tarifi
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) işe yarayan en basit örneği seçin
+- [Xu et al., ReWOO: Decoupling Reasoning from Observations (arXiv:2305.18323)](https://arxiv.org/abs/2305.18323)
+- [Erdogan et al., Plan-and-Act (arXiv:2503.09572)](https://arxiv.org/abs/2503.09572)
+- [LangGraph Plan-and-Execute tutorial](https://docs.langchain.com/oss/python/langgraph/overview)
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
