@@ -22,7 +22,7 @@ function splitWords(s: string): string[] {
   return s.split(/\s+/).filter((w) => w.length > 0);
 }
 
-class TraceStep {
+export class TraceStep {
   constructor(
     public kind: string,
     public name: string,
@@ -218,8 +218,25 @@ function main(): void {
     console.log(`  ${label}: ${count}`);
   }
   console.log();
-  console.log("gate at every step: classifier, argument validation, state probe.");
-  console.log("cascading is the killer. detect early, stop the loop.");
+  const review = traces.find((t) => t.tid === "t005")!;
+  for (const path of unexpectedWrites(new Set(["README.md"]), writeTargets(review.steps))) {
+    console.log(`${review.tid} unexpected write: ${path}`);
+  }
 }
 
-main();
+export function writeTargets(steps: TraceStep[]): string[] {
+  const paths: string[] = [];
+  for (const step of steps) {
+    if (step.kind !== "tool_call" || step.name !== "write_file") continue;
+    const path = step.args.path;
+    if (typeof path !== "string" || !path.trim()) throw new Error("write_file requires a path");
+    paths.push(path);
+  }
+  return paths;
+}
+
+export function unexpectedWrites(allowed: Set<string>, writes: string[]): string[] {
+  return writes.filter((path) => !allowed.has(path));
+}
+
+if (require.main === module) main();

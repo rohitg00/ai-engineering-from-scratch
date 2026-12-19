@@ -14,65 +14,65 @@
     </style>
   </defs>
 
-  <text x="480" y="26" text-anchor="middle" class="title">Agent observability 2026 — three open-source platforms, three emphases</text>
+  <text x="480" y="26" text-anchor="middle" class="title">Agent observability for a mail assistant</text>
 
   <rect x="40" y="50" width="290" height="240" class="lf"/>
-  <text x="185" y="72" text-anchor="middle" class="head">Langfuse  MIT</text>
-  <text x="60" y="96" class="small">6M+ SDK installs/month, 19k+ stars</text>
+  <text x="185" y="72" text-anchor="middle" class="head">Langfuse  MIT core</text>
+  <text x="60" y="96" class="small">Review a session</text>
   <rect x="60" y="108" width="250" height="30" class="box"/>
   <text x="78" y="128" class="step">tracing + prompt management</text>
   <rect x="60" y="142" width="250" height="30" class="box"/>
-  <text x="78" y="162" class="step">LLM-as-judge, user feedback, custom evals</text>
+  <text x="78" y="162" class="step">Judges and user feedback</text>
   <rect x="60" y="176" width="250" height="30" class="box"/>
-  <text x="78" y="196" class="step">session replays, annotation queues</text>
+  <text x="78" y="196" class="step">Sessions and annotation queues</text>
   <rect x="60" y="210" width="250" height="30" class="box"/>
   <text x="78" y="230" class="step">playground + prompt experiments</text>
   <rect x="60" y="244" width="250" height="40" class="box"/>
-  <text x="78" y="264" class="step">best for: all-in-one with prompt loop</text>
+  <text x="78" y="264" class="step">Compare two turns</text>
   <text x="78" y="280" class="small">prompt versions tied to traces</text>
 
   <rect x="340" y="50" width="290" height="240" class="px"/>
-  <text x="485" y="72" text-anchor="middle" class="head">Arize Phoenix  Elastic 2.0</text>
-  <text x="360" y="96" class="small">agent-specific evaluation focus</text>
+  <text x="485" y="72" text-anchor="middle" class="head">Arize Phoenix  Elastic License 2.0</text>
+  <text x="360" y="96" class="small">Review a tool span</text>
   <rect x="360" y="108" width="250" height="30" class="box"/>
-  <text x="378" y="128" class="step">trace clustering + anomaly detection</text>
+  <text x="378" y="128" class="step">Trace and span annotations</text>
   <rect x="360" y="142" width="250" height="30" class="box"/>
-  <text x="378" y="162" class="step">RAG relevancy + retrieval eval</text>
+  <text x="378" y="162" class="step">Retrieval quality checks</text>
   <rect x="360" y="176" width="250" height="30" class="box"/>
-  <text x="378" y="196" class="step">OpenInference auto-instrumentation</text>
+  <text x="378" y="196" class="step">OpenInference tracing</text>
   <rect x="360" y="210" width="250" height="30" class="box"/>
-  <text x="378" y="230" class="step">pairs with managed Arize AX</text>
+  <text x="378" y="230" class="step">Prompt versions</text>
   <rect x="360" y="244" width="250" height="40" class="box"/>
-  <text x="378" y="264" class="step">best for: RAG relevancy + drift</text>
-  <text x="378" y="280" class="small">no prompt versioning  alongside, not replacing</text>
+  <text x="378" y="264" class="step">Find the wrong send</text>
+  <text x="378" y="280" class="small">Attach a reason to the tool span</text>
 
   <rect x="640" y="50" width="290" height="240" class="op"/>
   <text x="785" y="72" text-anchor="middle" class="head">Comet Opik  Apache 2.0</text>
-  <text x="660" y="96" class="small">automated optimization + guardrails</text>
+  <text x="660" y="96" class="small">Review an experiment</text>
   <rect x="660" y="108" width="250" height="30" class="box"/>
-  <text x="678" y="128" class="step">automated prompt A/B experiments</text>
+  <text x="678" y="128" class="step">Prompt experiments</text>
   <rect x="660" y="142" width="250" height="30" class="box"/>
-  <text x="678" y="162" class="step">guardrails: PII redaction, topical</text>
+  <text x="678" y="162" class="step">Content checks</text>
   <rect x="660" y="176" width="250" height="30" class="box"/>
-  <text x="678" y="196" class="step">LLM-judge hallucination detection</text>
+  <text x="678" y="196" class="step">LLM judges</text>
   <rect x="660" y="210" width="250" height="30" class="box"/>
-  <text x="678" y="230" class="step">vendor benchmark: ~14x Langfuse</text>
+  <text x="678" y="230" class="step">Prompt versions</text>
   <rect x="660" y="244" width="250" height="40" class="box"/>
-  <text x="678" y="264" class="step">best for: optimization loop</text>
-  <text x="678" y="280" class="small">vendor numbers directional; measure your own</text>
+  <text x="678" y="264" class="step">Compare each draft</text>
+  <text x="678" y="280" class="small">Check for a new failure</text>
 
   <rect x="40" y="310" width="880" height="200" class="shared"/>
-  <text x="480" y="332" text-anchor="middle" class="head">common substrate  OpenTelemetry GenAI spans (Lesson 23)</text>
+  <text x="480" y="332" text-anchor="middle" class="head">Session s1 contains two traces</text>
   <rect x="60" y="348" width="840" height="30" class="box"/>
-  <text x="78" y="368" class="step">all three consume OTel GenAI spans; you can switch without re-instrumenting</text>
+  <text x="78" y="368" class="step">t1   run-A permits sending A. The receipt confirms the send.</text>
   <rect x="60" y="382" width="840" height="30" class="box"/>
-  <text x="78" y="402" class="step">content capture: external store + span references (PII-safe)</text>
+  <text x="78" y="402" class="step">t2   run-B permits drafting B only. The receipt confirms the send.</text>
   <rect x="60" y="416" width="840" height="30" class="box"/>
-  <text x="78" y="436" class="step">89% of orgs have agent observability (Maxim field data, 2026)</text>
+  <text x="78" y="436" class="step">Attach unauthorized_send to the tool span send-B.</text>
   <rect x="60" y="450" width="840" height="30" class="box"/>
-  <text x="78" y="470" class="step">32% of respondents cite quality as the top production barrier</text>
+  <text x="78" y="470" class="step">Both tools returned successfully. Only the first send had approval.</text>
   <rect x="60" y="484" width="840" height="22" class="box"/>
-  <text x="78" y="500" class="step">Datadog v1.37+ maps GenAI attributes natively  mixed ops+ML teams fit here</text>
+  <text x="78" y="500" class="step">Count 2 traces, 6 spans, 0 runtime errors and 1 failed task.</text>
 
-  <text x="480" y="540" text-anchor="middle" class="caption">tracing without evaluation is expensive logging. pair traces + LLM-judge + prompt versioning.</text>
+  <text x="480" y="540" text-anchor="middle" class="caption">If the receipt for B is missing, record an unknown outcome and verify the service record before retrying.</text>
 </svg>

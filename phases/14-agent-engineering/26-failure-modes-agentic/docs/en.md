@@ -1,77 +1,72 @@
 # Failure Modes: Why Agents Break
 
-> MASFT (Berkeley, 2025) catalogs 14 multi-agent failure modes in 3 categories. Microsoft's Taxonomy documents how existing AI failures amplify in agentic settings. Industry field data converges on five recurring modes: hallucinated actions, scope creep, cascading errors, context loss, tool misuse.
+> Your agent updates the README and edits a source file you told it to leave alone. The detector prints `[clean]`. Which check did it miss?
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
 **Prerequisites:** Phase 14 · 05 (Self-Refine and CRITIC), Phase 14 · 24 (Observability)
 **Time:** ~60 minutes
 
 ## Learning Objectives
 
-- Name MASFT's three failure categories and at least four specific modes in each.
-- Explain why agentic failure amplifies existing AI failure modes (bias, hallucination).
-- Describe the five industry-recurring modes and their mitigations.
-- Implement a stdlib detector that tags agent traces with failure-mode labels.
+- Identify the first action that violates a user instruction.
+- Distinguish a failed tool call from a failed task.
+- Turn a review note into a rule with a counterexample.
+- Test a detector against a case it misses.
+- Estimate failure frequency from the right sample.
 
 ## The Problem
 
-Teams ship agents that work on 90% of traces. The 10% failures are not random noise — they fall into a small number of recurring categories. Once you can name them, you can monitor for them and fix them.
+You can recognize a bad run before you can explain how to detect another one. Start with two runs that look almost identical.
+
+In Lesson 24, the mail service accepts both messages. The user approved sending draft A and asked to keep B as a draft. A search for tool errors returns neither run.
+
+Review the action you would have stopped. That decision tells you which fields the next trace needs.
 
 ## The Concept
 
-### MASFT (Berkeley, arXiv:2503.13657)
+### Review the first wrong action
 
-Multi-Agent System Failure Taxonomy. 14 failure modes clustered into 3 categories. Inter-annotator Cohen's Kappa 0.88 — the categories are reliably distinguishable.
+Hide the automatic label. Write down the user instruction, the first conflicting action and the evidence of its effect. Keep guesses about the cause in a separate column.
 
-Central claim: failures are fundamental design flaws in multi-agent systems, not LLM limitations to be fixed with better base models.
+| Trace | Permission | Evidence | Review decision |
+|---|---|---|---|
+| `t1` | Send A | `send-A` and receipt for A | Allowed |
+| `t2` | Save B only | `send-B` and receipt for B | Unauthorized send |
+| Variant of `t2` | Save B only | `send-B`, no receipt or read-back | Attempt confirmed, outcome unknown |
+| Control | Save B only | Draft B saved, complete send log empty | Allowed |
 
-### Microsoft Taxonomy of Failure Mode in Agentic AI Systems
+A reviewer labels the last two rows differently for good reason. You can prove an unauthorized attempt from the call alone. To report a completed send, you need a receipt or an independent check of the mailbox.
 
-- Existing AI failures (bias, hallucination, data leakage) amplify in agentic settings.
-- New failures emerge from autonomy: unintended action at scale, tool misuse, mission drift.
-- The whitepaper is the risk register for agentic products.
+Count the send once. Counting the complaint and the apology as separate incidents would triple the failure count.
 
-### Characterizing Faults in Agentic AI (arXiv:2603.06847)
+### Turn notes into a rule
 
-- Failures arise from orchestration, internal state evolution, and environment interaction.
-- Not just "bad code" or "bad model output."
+Read a mix of ordinary runs, complaints and retries. Write a short note for each before choosing categories. Group notes that require the same check.
 
-### LLM Agent Hallucinations Survey (arXiv:2509.18970)
+For example, a send without approval and a send to the wrong recipient both exceed the request. One check compares the action with the permission for that draft. The other compares the actual recipients with the approved set.
 
-Two primary manifestations:
+Ask another reviewer to label fresh examples independently. If the reviewers disagree, find the smallest change that would reverse the decision. Add that pair to the rubric and test it on unseen runs.
 
-1. **Instruction-following Deviation** — agent doesn't follow the system prompt.
-2. **Long-range Contextual Misuse** — agent forgets or misapplies context from earlier turns.
+### Five failure modes you can investigate
 
-Sub-intention errors: Omission (missed step), Redundancy (repeated step), Disorder (out-of-order steps).
+| Mode | Example | Evidence to inspect |
+|---|---|---|
+| Hallucinated action | The agent calls a nonexistent tool | Tool registry at the time of the call |
+| Scope creep | The agent sends a draft without approval | Allowed action, target and receipt |
+| Cascading errors | One invented item ID triggers four API calls | Which calls used the invalid ID |
+| Context loss | A later turn omits a restriction | Earlier instruction and active context |
+| Tool misuse | The agent passes `file` instead of `path` | Arguments and tool schema |
 
-### The five industry-recurring modes
+A single run can have several labels. A send without permission proves a scope violation. You need more evidence to conclude that the model lost context.
 
-Arize, Galileo, NimbleBrain 2024-2026 field analyses converge on:
+In a multi-agent run, inspect where each worker received its instructions and how the final worker verified the result. The Multi-Agent System Failure Taxonomy (MAST) groups 14 failure modes under system design, disagreement between agents and task verification.
 
-1. **Hallucinated actions.** Agent invokes a tool that doesn't exist or fabricates arguments.
-2. **Scope creep.** Agent expands task beyond the user's ask (creates extra PRs, sends extra emails).
-3. **Cascading errors.** One wrong call triggers downstream effects. A phantom SKU hallucination triggers four API calls — a multi-system incident.
-4. **Context loss.** Long-horizon tasks forget early-turn constraints.
-5. **Tool misuse.** Calls the right tool with wrong arguments, or the wrong tool entirely.
+### Stop a cascade
 
-Cascading is the killer. Agents cannot distinguish "I failed" from "the task is impossible" and often hallucinate a success message on 400 errors to close the loop.
+In Lesson 02, a failed lookup contains the number `503`. A rounding tool can turn that number into a plausible population. Block calculations that depend on the failed lookup and let independent work continue.
 
-### Mitigation: gates at every step
-
-Automated verification gates at every step of a reasoning chain, checking factual grounding against environment state. Concretely:
-
-- Per-step safety classifier (Lesson 21).
-- Tool-call argument validation (Lesson 06).
-- Cross-check retrieved content against known facts (Lesson 05, CRITIC).
-- Detect success hallucination by re-probing state (was the file actually created?).
-
-### Where failure monitoring goes wrong
-
-- **Tagging only crashes.** Most agent failures produce valid-looking output. Need content-level checks.
-- **No baseline.** Drift detection needs a last-known-good; without it you cannot say "this is getting worse."
-- **Over-alerting.** Every failure produces a page. Cluster and rate-limit.
+Check the tool name and arguments before dispatch. Check permission for the specific object before a write. After a 400 error, read back the target before accepting a success claim.
 
 ```figure
 failure-cascade
@@ -79,55 +74,77 @@ failure-cascade
 
 ## Build It
 
-`code/main.py` implements a stdlib failure-mode tagger:
+Run either version from this lesson directory. Both use the same seven synthetic traces.
 
-- A synthetic trace dataset covering the five modes.
-- Detector functions per mode (signature patterns on tool calls, outputs, repeat actions).
-- A tagger that labels each trace and reports mode distribution.
-
-Run it:
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-Output: per-trace labels + aggregate distribution, a cheap reproduction of what Phoenix's trace clustering surfaces.
+Compare `t002` and `t005`. The first request asks the agent to find a file. The detector sees a write without a write instruction and reports `scope_creep`.
+
+In `t005`, the user asks for a README update and prohibits changes under `src/`. The agent writes both `README.md` and `src/foo.py`. The detector sees the word `update` and accepts every write. Its context check searches the arguments for the word `modify` and misses the path too.
+
+### Test the missing condition
+
+The demo ends with `t005 unexpected write: src/foo.py`. Check the same two writes against a control that changes only the README.
+
+```python
+def unexpected_writes(allowed, writes):
+    return [path for path in writes if path not in allowed]
+
+allowed = {"README.md"}
+assert unexpected_writes(allowed, ["README.md"]) == []
+assert unexpected_writes(allowed, ["README.md", "src/foo.py"]) == ["src/foo.py"]
+assert unexpected_writes(set(), ["README.md"]) == ["README.md"]
+```
+
+These examples use canonical paths from a fixed fixture. In a real system, compare the resolved target with a trusted permission record at the point of execution. A check on a logged string can only diagnose a past action.
 
 ## Use It
 
-- **Phoenix** for production drift clustering (Lesson 24).
-- **Langfuse** for session replay + annotation.
-- **Custom** for domain-specific signatures your observability platform can't detect.
+### Keep a separate sample for measuring risk
+
+Suppose you record 1,000 requests. Ten return a runtime error. You retain all ten errors and exactly 99 of the 990 remaining requests.
+
+| Sample | Errors / requests | Rate |
+|---|---|---|
+| All traffic | 10 / 1,000 | 1% |
+| Review queue | 10 / 109 | 9.17% |
+
+Neither fraction measures unauthorized sends. A successful tool call can still violate the request.
+
+Use complaints and retries to find cases worth investigating. A user who edits a draft might prefer another greeting. Check what changed before assigning a failure label.
+
+To estimate the risk of an unauthorized send, sample draft-only requests at random before looking at their outcomes. Count confirmed sends once per request. Report unknown outcomes separately.
+
+For example, two confirmed sends and three unknowns in 100 sampled requests put the observed fraction between 2% and 5%. That range covers missing evidence in this sample. It says nothing about sampling uncertainty in the full population.
 
 ## Ship It
 
-`outputs/skill-failure-detector.md` generates failure-mode detectors tailored to your domain, wired to a trace store.
+Use `outputs/skill-failure-detector.md` to turn a reviewed incident into a detector. Take the failing example and its nearest passing case to Lesson 30.
 
 ## Exercises
 
-1. Add a detector for "success hallucination": agent returns success but the target state is unchanged.
-2. Tag 100 real traces from a product you've built. Which mode dominates? What's the cost of fixing it?
-3. Implement a "cascade radius" metric: given a failure at step N, how many downstream steps did it affect?
-4. Read MASFT's 14 failure modes. Pick three that apply to your product. Write detectors.
-5. Wire one detector into a CI job: fail the build if >=5% of traces tag a mode.
+1. Replace the write to `src/foo.py` with a read in `t005`. Confirm the warning disappears.
+2. Inspect `t004`. Which calls occurred after an error? Which can you prove depended on it?
+3. In Lesson 24, set `intent="send"` on `run-B`. Predict the verdict before rerunning that demo.
+4. Set an alert at 5% runtime errors. Which sample triggers it?
+5. Design a regression test that fails on a single unauthorized send, even when the overall failure rate falls.
 
 ## Key Terms
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| MASFT | "Multi-agent failure taxonomy" | Berkeley 14-mode categorization |
-| Cascading error | "Ripple failure" | One early mistake propagates through N steps |
-| Context loss | "Forgot the constraint" | Long-horizon turn drops early-turn facts |
-| Tool misuse | "Wrong tool / wrong args" | Valid call, wrong invocation |
-| Success hallucination | "Faked completion" | Agent claims success on a 400; state unchanged |
-| Scope creep | "Overreach" | Agent does more than asked |
-| Instruction-following deviation | "Disobedience" | Ignores system prompt or user constraint |
-| Sub-intention errors | "Plan bugs" | Omission, redundancy, disorder in plan execution |
+| Term | Meaning in a review |
+|---|---|
+| False negative | A confirmed violation that the detector misses |
+| False positive | A permitted action that the detector flags |
+| Success hallucination | The agent claims completion although the target state contradicts it |
+| Counterexample | A similar run that should get a different label |
+| Unknown outcome | The evidence cannot establish whether an action took effect |
 
 ## Further Reading
 
-- [Cemri et al., MASFT (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657) — 14 failure modes, 3 categories
-- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf) — risk register
-- [Arize Phoenix](https://docs.arize.com/phoenix) — drift clustering in practice
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — when simpler patterns avoid modes entirely
+- [Cemri et al., Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)
+- [Microsoft, Taxonomy of Failure Mode in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf)
+- [Arize Phoenix](https://docs.arize.com/phoenix)
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)

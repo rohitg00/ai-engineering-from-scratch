@@ -12,20 +12,20 @@ Abbreviations: L30 = phases/14-agent-engineering/30-eval-driven-agent-developmen
 - Human sign-off reads review_report.json: L39/d:30-31
 
 ## Three evaluation layers (comparison, 4 rows)
-- Examples: SWE-bench Verified, GAIA, BFCL V4: L30/d:25. LLM-as-judge, execution, trajectory: L30/d:28-30. Session replays, guardrail alerts: L30/d:33-34
-- Use for: cross-model comparison: L30/d:25. Product shape: L30/d:27. Production: L30/d:32
-- Measures: broad capability and right patches for your product: L30/d:19. Per-step cost / latency: L30/d:35
-- Watch for: contamination, 32.67% leakage: L30/d:25. Judges hallucinate too: L30/d:85. Tie every production failure to a new case: L30/d:116
+- Examples: SWE-bench Verified, GAIA, BFCL V4, offline receipt and subject checks, sampled requests: L30/d:32-36, 46-53
+- Compare models, decide on changes and measure frequency: L30/d:32-34
+- Task performance, changed cases, outcomes and cost: L30/d:32-34, 78-86
+- Training overlap, missing cases or receipts, sampling: L30/d:32, 61, 92, 135
 
 ## Evaluator-optimizer loop (flow, 5 steps)
-1. case.proposer(feedback): L30/c:37
-2. case.judge(candidate) returns ok, reason: L30/c:38, 19
-3. reason becomes feedback: L30/c:41, refine until pass: L30/d:43
-4. fails after max_rounds: L30/c:42-43
-5. ci_gate blocks when regression > regression_threshold: L30/c:46-54
+1. case.proposer(feedback) produces a candidate: L30/c:35
+2. case.judge(candidate) returns ok and a reason: L30/c:36
+3. Feedback revises unsent text only: L30/c:39, L30/d:57-59
+4. Stop at success or max_rounds: L30/c:34-40
+5. ci_gate blocks required failures or an excessive drop: L30/c:43-63
 
 ## Run the lessons and projects (command-table, 8 rows)
-- python3 code/main.py: L30/d:105, L38/d:83, L39/d:76. Lessons 38 and 39 write JSON reports: L38/c:238-243, L39/c:128-135
+- python3 code/main.py: L30/d:72, L38/d:83, L39/d:76. Lessons 38 and 39 write JSON reports: L38/c:238-243, L39/c:128-135
 - VERIFY_DEMO_MODE=1 and --strict: L38/c:33, 40, 202
 - --floor: L38/c:203
 - project_test.py --init learning-artifacts/<project>: PRT/README.md:14, RJ/README.md:14
@@ -53,8 +53,8 @@ Abbreviations: L30 = phases/14-agent-engineering/30-eval-driven-agent-developmen
 - hard_fail below 5 or any dimension 0: L39/c:94-96, L39/d:123
 
 ## Defaults and numbers (defaults, 8)
-- max_rounds 3: L30/c:20
-- regression_threshold 0.05: L30/c:47, 52
+- max_rounds 3: L30/c:18
+- regression_threshold 0.05, five percentage points: L30/c:44, 56, 63, L30/d:100
 - COVERAGE_FLOOR_DEFAULT 0.80: L38/c:26, 128-130
 - COVERAGE_REGRESSION_DELTA 0.01: L38/c:27, 132-136
 - release_gate min_pass 1.0, range [0,1]: PRT/solution/main.py:84, 90
@@ -83,10 +83,10 @@ Abbreviations: L30 = phases/14-agent-engineering/30-eval-driven-agent-developmen
 - compare(baseline, candidate) paired bootstrap: RJ/solution/compare.py:11-21
 
 ## Troubleshooting (troubleshooting, 8)
-- No baseline, store baselines: L30/d:84
-- LLM judge without grounding, ground on external tools: L30/d:85
-- Over-fitting to evals, rotate cases: L30/d:86
-- Flaky evals, pin seeds, snapshot state: L30/d:87
+- An improvement offsets a regression in the average: L30/d:78-92
+- Human failures missed despite high agreement: L30/d:119-126
+- Include prior turns to reveal missing context: L30/d:42-44
+- Preserve initial state and tool responses: L30/d:132-133
 - refused to start, VERIFY_OVERRIDE_SECRET unset, VERIFY_DEMO_MODE=1: L38/c:32-33, 47-49
 - recording does not match cases: PRT/solution/cli.py:15-16, new recordings when tested tasks change: PRT/README.md:50
 - model/settings changed; explicitly allow this experiment: PRT/solution/cli.py:40-42, flag: PRT/solution/cli.py:66
@@ -100,8 +100,8 @@ Abbreviations: L30 = phases/14-agent-engineering/30-eval-driven-agent-developmen
 - recall and coverage need labels, else unavailable: RJ/stages/03-metrics/docs/en.md:24
 
 ## Tips (tips, 6)
-- evals next to code, CI on every PR: L30/d:49-50
-- every guardrail and learned rule maps to a case: L30/d:52-53
+- evals next to code on every PR: L30/d:102, 134
+- failing example and passing control: L30/d:130-131
 - one report at outputs/verification/<task_id>.json: L38/d:61
 - --strict opt-in by branch, not global default: L38/d:100
 - 10-20 task calibration set on every prompt change: L39/d:91

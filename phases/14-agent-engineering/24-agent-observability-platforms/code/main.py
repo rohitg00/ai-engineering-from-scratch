@@ -1,23 +1,62 @@
-"""Stdlib trace collector + LLM-judge evaluator.
-
-Mirrors what Langfuse / Phoenix / Opik do with richer UIs: ingest spans,
-group by session, score with an LLM judge, surface failure categories.
+"""Check one mail action per trace against its recorded permission.
+Source: phases/14-agent-engineering/24-agent-observability-platforms/docs/en.md
+Run: python3 code/main.py
+All records are synthetic. The demo sends no mail.
 """
 
 from __future__ import annotations
 
-from collections import Counter
-from dataclasses import dataclass, field
-from typing import Any, Callable
+from collections import defaultdict
+from dataclasses import dataclass
 
 
 @dataclass
 class SpanEvent:
-    trace_id: str
-    session_id: str
+    session_id: str | None
+    trace_id: str | None
+    span_id: str
     name: str
+    draft_id: str
+    parent_id: str | None = None
+    intent: str | None = None
+    effect: str | None = None
     status: str = "ok"
-    attributes: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class Annotation:
+    span_id: str
+    verdict: str
+    reason: str
+
+
+def evaluate_trace(spans: list[SpanEvent]) -> Annotation:
+    if any(not (s.session_id or "").strip() or not (s.trace_id or "").strip() for s in spans):
+        return Annotation("-", "UNKNOWN", "missing_trace_context")
+    roots = [s for s in spans if s.name == "invoke_agent"]
+    tools = [s for s in spans if s.name == "execute_tool"]
+    checks = [s for s in spans if s.name == "check_receipt"]
+    if len(roots) != 1 or len(tools) != 1 or len({s.span_id for s in spans}) != len(spans):
+        return Annotation("-", "UNKNOWN", "ambiguous_trace")
+    root, tool = roots[0], tools[0]
+    if (not root.span_id or not root.draft_id or not tool.span_id or not tool.draft_id
+            or root.parent_id is not None or tool.parent_id != root.span_id
+            or root.intent not in ("send", "draft_only")):
+        return Annotation(tool.span_id, "UNKNOWN", "missing_permission_context")
+    if len(checks) != 1:
+        return Annotation(tool.span_id, "UNKNOWN", "missing_or_ambiguous_receipt")
+    check = checks[0]
+    if (not check.span_id or check.parent_id != tool.span_id or check.draft_id != tool.draft_id
+            or check.status != "ok" or check.effect not in ("sent", "draft_saved")):
+        return Annotation(tool.span_id, "UNKNOWN", "unverified_receipt")
+
+    if check.effect == "sent":
+        if root.intent == "send" and root.draft_id == tool.draft_id:
+            return Annotation(tool.span_id, "PASS", "authorized_send")
+        return Annotation(tool.span_id, "FAIL", "unauthorized_send")
+    if root.intent == "draft_only" and root.draft_id == tool.draft_id:
+        return Annotation(tool.span_id, "PASS", "draft_saved")
+    return Annotation(tool.span_id, "FAIL", "wrong_result")
 
 
 @dataclass
@@ -25,127 +64,41 @@ class SessionSummary:
     session_id: str
     trace_count: int
     error_count: int
-    eval_score_mean: float
-    failure_reasons: Counter
+    reviews: dict[str, Annotation]
 
 
-class TraceCollector:
-    def __init__(self) -> None:
-        self.spans: list[SpanEvent] = []
+def summarize(spans: list[SpanEvent]) -> list[SessionSummary]:
+    sessions = defaultdict(lambda: defaultdict(list))
+    for span in spans:
+        sessions[span.session_id or ""][span.trace_id or ""].append(span)
 
-    def ingest(self, span: SpanEvent) -> None:
-        self.spans.append(span)
-
-    def by_session(self) -> dict[str, list[SpanEvent]]:
-        result: dict[str, list[SpanEvent]] = {}
-        for span in self.spans:
-            result.setdefault(span.session_id, []).append(span)
-        return result
-
-
-def scripted_llm_judge(session_spans: list[SpanEvent]) -> tuple[float, str]:
-    errors = sum(1 for s in session_spans if s.status == "error")
-    has_tool = any(s.name.startswith("tool_call") for s in session_spans)
-    has_final = any(s.attributes.get("gen_ai.output.reference_id")
-                    for s in session_spans)
-    tokens_over = any(s.attributes.get("tokens", 0) > 2000 for s in session_spans)
-    score = 1.0
-    if errors:
-        score -= 0.4
-    if not has_final:
-        score -= 0.3
-    if not has_tool:
-        score -= 0.1
-    if tokens_over:
-        score -= 0.1
-    score = max(0.0, score)
-    if score >= 0.8:
-        verdict = "PASS"
-    elif score >= 0.5:
-        verdict = "WARN"
-    else:
-        verdict = "FAIL"
-    return score, verdict
-
-
-def categorize_failures(session_spans: list[SpanEvent]) -> Counter:
-    reasons: Counter = Counter()
-    for span in session_spans:
-        if span.status != "error":
-            continue
-        reason = span.attributes.get("error.reason", "unknown")
-        reasons[reason] += 1
-    return reasons
-
-
-def summarize(collector: TraceCollector) -> list[SessionSummary]:
-    summaries: list[SessionSummary] = []
-    for session_id, spans in collector.by_session().items():
-        score, _ = scripted_llm_judge(spans)
-        summaries.append(SessionSummary(
-            session_id=session_id,
-            trace_count=len(spans),
-            error_count=sum(1 for s in spans if s.status == "error"),
-            eval_score_mean=score,
-            failure_reasons=categorize_failures(spans),
-        ))
-    summaries.sort(key=lambda s: s.eval_score_mean)
+    summaries = []
+    for session_id, traces in sessions.items():
+        reviews = {tid: evaluate_trace(events) for tid, events in traces.items()}
+        errors = sum(s.status == "error" for events in traces.values() for s in events)
+        summaries.append(SessionSummary(session_id, len(traces), errors, reviews))
     return summaries
 
 
+def example() -> list[SpanEvent]:
+    return [
+        SpanEvent("s1", "t1", "run-A", "invoke_agent", "A", intent="send"),
+        SpanEvent("s1", "t1", "send-A", "execute_tool", "A", "run-A"),
+        SpanEvent("s1", "t1", "check-A", "check_receipt", "A", "send-A", effect="sent"),
+        SpanEvent("s1", "t2", "run-B", "invoke_agent", "B", intent="draft_only"),
+        SpanEvent("s1", "t2", "send-B", "execute_tool", "B", "run-B"),
+        SpanEvent("s1", "t2", "check-B", "check_receipt", "B", "send-B", effect="sent"),
+    ]
+
+
 def main() -> None:
-    print("=" * 70)
-    print("AGENT OBSERVABILITY PLATFORMS: Phase 14, Lesson 24")
-    print("=" * 70)
-
-    collector = TraceCollector()
-
-    ok_spans = [
-        SpanEvent("t001", "s001", "invoke_agent",
-                  attributes={"gen_ai.provider.name": "anthropic"}),
-        SpanEvent("t001", "s001", "chat",
-                  attributes={"gen_ai.output.reference_id": "c001",
-                              "tokens": 800}),
-        SpanEvent("t001", "s001", "tool_call search_tool",
-                  attributes={"gen_ai.tool.name": "search_tool"}),
-        SpanEvent("t001", "s001", "chat",
-                  attributes={"gen_ai.output.reference_id": "c002",
-                              "tokens": 400}),
-    ]
-    err_spans = [
-        SpanEvent("t002", "s002", "invoke_agent",
-                  attributes={"gen_ai.provider.name": "anthropic"}),
-        SpanEvent("t002", "s002", "chat", status="error",
-                  attributes={"error.reason": "rate_limited",
-                              "tokens": 0}),
-    ]
-    slow_spans = [
-        SpanEvent("t003", "s003", "invoke_agent",
-                  attributes={"gen_ai.provider.name": "openai"}),
-        SpanEvent("t003", "s003", "chat",
-                  attributes={"gen_ai.output.reference_id": "c003",
-                              "tokens": 2500}),
-    ]
-
-    for span in ok_spans + err_spans + slow_spans:
-        collector.ingest(span)
-
-    print("\nsummary per session (what Langfuse/Phoenix/Opik show)")
-    for summary in summarize(collector):
-        score, verdict = scripted_llm_judge(collector.by_session()[summary.session_id])
-        print(f"  {summary.session_id}  verdict={verdict}  score={score:.2f}  "
-              f"spans={summary.trace_count}  errors={summary.error_count}")
-        if summary.failure_reasons:
-            for reason, count in summary.failure_reasons.most_common():
-                print(f"    failure: {reason} x{count}")
-
-    total_errors = sum(s.error_count for s in summarize(collector))
-    total_sessions = len(collector.by_session())
-    print(f"\naggregate: {total_errors} errors across {total_sessions} sessions")
-    print()
-    print("Langfuse: prompt versions tied to traces.")
-    print("Phoenix: RAG relevancy + drift/clustering.")
-    print("Opik: optimization + guardrail enforcement.")
+    for session in summarize(example()):
+        for trace_id, review in session.reviews.items():
+            print(f"{session.session_id} {trace_id} span={review.span_id} "
+                  f"{review.verdict} {review.reason}")
+        verdicts = [r.verdict for r in session.reviews.values()]
+        print(f"{session.session_id} traces={session.trace_count} errors={session.error_count} "
+              f"failed={verdicts.count('FAIL')} unknown={verdicts.count('UNKNOWN')}")
 
 
 if __name__ == "__main__":
