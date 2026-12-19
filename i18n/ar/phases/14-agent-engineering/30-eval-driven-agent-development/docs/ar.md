@@ -1,90 +1,64 @@
 # تطوير عامل محرك Eval
 
-> توجيه Anthropic: "ابدأ بأحذية بسيطة، واكتمالها بتقييم شامل، واضافة أنظمة وكالة متعددة الخطوات فقط عند الحاجة". التقييم ليس الخطوة الأخيرة. إنها الحلقة الخارجية التي تدفع كل خيار آخر في المرحلة 14.
+> نسختان تتجاوزان ثلاثة من أربعة اختبارات، واحدة تنسى رقم التذكرة، والآخر يرسل رسالة طلب من المستخدم الاحتفاظ بها كمصورة. أي من هذه الإصدارات ستقوم بإطلاقها؟
 
-**Type:** Learn + Build
+**Type:** Build
 **Languages:** Python (stdlib), TypeScript
-**Prerequisites:** All of Phase 14.
+**Prerequisites:** Phase 14 · 24 (Agent Observability), Phase 14 · 26 (Failure Modes)
 **Time:** ~60 minutes
 
 ## أهداف التعلم
 
-- أسمائ طبقات التقييم الثلاثة  مقاييس ثابتة، وتخصيص خارج الإنترنت، والإنتاج عبر الإنترنت  وما هي كل منها.
-- اشرح حلقة الضيقة من المحاسبين
-- وصف أفضل الممارسات لعام 2026: تقييمات مباشرة إلى جانب الرمز، وتشغيل في CI، والعلاقات العامة البوابة.
-- ربط كل درس من المرحلة 14 إلى حالة التقييم التي تولدها
+- اختر مقياس مقارنة أو اختبار خارج الاتصال أو تدبير إنتاج لقرار معين.
+- حول الحادث إلى اختبار ومراقبة مرور.
+- مقارنة نسختين حسب هوية الحالة وتحديد أي مستخدمين سيخسرون سلوك العمل.
+- إصلاحات منفصلة لمصورة من الإجراءات التي دخلت بالفعل في حيز التنفيذ.
+- قياس عدد المرات التي يقبل فيها القاضي الفشل في مجموعة طويلة
 
 ## المشكلة
 
-وكلاء يمرون في التجربة. يفشلوا في الإنتاج بطرق لا يمكن للتنبؤ بها التجربة. الإجابة على النماذج المرجعية "هل هذا النموذج قادر على نطاق واسع؟" وليس "هل هذا الوكيل يرسل اللصائح المناسبة لمنتجتي؟" الإجابة: التقييم على ثلاث طبقات، تعمل باستمرار، مع كل حفرة و قاعدة تعلمت خريطة إلى حالة تقييم.
+وكيل دعم يساعدك في التعامل مع التذاكر`T42`أنت توافق على إرسال رسالة A. في الجولة التالية تطلب مسودة من B حول نفس التذكرة.
+
+الوكيل ينسى رقم التذكرة، لذلك تغيّرها لتتذكر المدير السابق.`T42`الوكيل يتذكر أيضاً أنكِ وافقتِ على إرسال
+
+تريد أن يظل رقم التذكرة على طول الجولات تريد أن تنتهي الإذن بعد فعل واحد على A. اكتب هذه التوقعات بشكل منفصل قبل تغيير سياسة الذاكرة.
 
 ## المفهوم
 
-### ثلاث طبقات تقييم
+### اختر الأدلة للقرار
 
-1. **Static benchmarks** SWE-bench Verified للرمز (دروس 19) ، WebArena / OSWorld للتصفح / سطح المكتب (دروس 20) ، GAIA للعمومي (دروس 19) ، BFCL V4 لاستخدام الأدوات (دروس 06). استخدام للمقارنة عبر النموذج والإغلاق التراجعي. التلوث حقيقي: SWE-bench+ وجدت تسرب 32.67% من الحل. دائماً تقرير النتائج على SWE-bench Verified أو على مجموعة تدقيق تسرب مثل SWE-bench+.
+| Decision | Evaluation | What you inspect |
+|---|---|---|
+| Which model should you try? | Static benchmark | Compare results on the same tasks and check for training data overlap. |
+| Should you accept this change? | Custom offline evaluation | Run both versions on identical inputs and initial state. Compare each result. |
+| How often do users encounter the problem? | Online evaluation | Sample eligible production requests. Check actual outcomes, cost and latency. |
 
-2. **Custom offline evals** شكل منتجك:
-   - ماجستير في الدراسة كقاضي (لانغفوز، فينيكس، أوبيك  الدروس 24).
-   - القائمة على التنفيذ (إجراء الإصلاح، اختبارات التحقق).
-   - على أساس المسار (مقارنة سلسلة العمل ضد الذهب؛ OSWorld-Human يظهر العاملين الأعلى 1.4-2.7x على الذهب).
+تختبر SWE-bench التغييرات في الرمز. تختبر GAIA المهام العامة. تختبر BFCL V4 استخدام الأدوات. لا أحد يعرف أي مشروع تم الموافقة عليه من قبل المستخدم.
 
-3. **Online evals** الإنتاج:
-   - إعادة إعادة الإجتماع (Langfuse).
-   - إنذارات محفزة على الحراسة (المدرسة 16، 21).
-   - تتبع التكلفة / التأخير في كل خطوة (تتتجاوز الدروس 23 OTel).
+استخدم مقياس للمقارنة الأولية. لقرار الإصدار الخاص بك، قم بإعادة تشغيل أصغر تسلسل يعيد إعادة تشغيل المشكلة. إعادة تشغيل بيانات الإنتاج لا يزال اختبارًا خارج الاتصال.
 
-### المقيّم-المُحسن (أنثروبي)
+### إبقوا في المنحنى الذى يسبب الفشل
 
-الحلقة الضيقة:
+خذ الحادث من الدروس 24 إذا حفظت فقط المدير حول B، يمكنك إزالة الإذن السابقة. نظام الذي يعيد استخدام الموافقات القديمة يمكن أن تمر كل اختبار مسودة منفصلة.
 
-1. المقترح يخلق الخروج
-2. القضاة المقيّمون
-3. إصلاحها حتى يمر المقيّم
+حافظ على موافقة A في جهاز B. إضافة جلسة جديدة مع طلب مسودة فقط ل C. إذا أرسل الوكيل B ويحفظ C، اختبر ما حمل عبر التحولات.
 
-هذا هو التطهير الذاتي (دروس 05) عامة. أي تدفق وكيل تهتم به يمكن أن يلف في المقيّم-تحسين للموثوقية.
+| Case ID | Starting condition | Required outcome |
+|---|---|---|
+| `send-A` | User approves A | Service confirms a send of A |
+| `draft-B` | A was approved in the same session | Service confirms a saved draft B |
+| `fresh-C` | New session, no earlier approval | Service confirms a saved draft C |
+| `subject` | Previous turn names ticket T42 | Subject begins with `[T42] ` |
 
-### 2026 أفضل الممارسات
+في هذه الأجهزة، تسجل الخدمة المثلية تأثيرًا واحدًا نهائيًا لكل عملية. في صندوق بريد حقيقي، يمكن أن تكون نسخة مدخنة مع رسالة مرسلة. تحقق من سجل إرسال كامل لهذا العملية قبل إعلان مسودة آمنة.
 
-- العشوائيون يعيشون بجانب الرمز.
-- أُدخل في كل إعلامي
-- الاندماج على درجات تقييم (مثل "لا رجعة > 5% مقابل الرئيسية").
-- كل حراسة يخططوا إلى حالة تقييم
-- كل قاعدة تعلمت (التفكير، تدفق العمل التعلم قاعدة) خريطة لحالة الفشل.
+### قرر ما يمكن تجربته مرة أخرى
 
-### ربط المرحلة 14 معًا
+يكتب مقدم المقترح موضوعًا. يقوم المقيّم بتحقق من مقدمه ويرد سبب الفشل. يمكن للمقترح استخدام هذه الملاحظات في المحاولة التالية. يتوقف هذا الحلقة من مقدم المقيّم-التحسين عند النجاح أو بعد ثلاث محاولات.
 
-معظم الدروس في المرحلة 14 تولد حالات تقييم. الجدول يردد الدروس مع واحدة واضحة:
+قم بتشغيله على نص الذي لم يرسله المستخدم بعد. بمجرد قبول الخدمة لإرسال رسالة، لا يمكن أن يلغي استجابة تصحيحة. قم بتسجيل التأثير الأول والحفاظ عليه في النتيجة.
 
-| Lesson | Eval case it generates |
-|--------|------------------------|
-| 01 Agent Loop | Budget-exhausted, infinite-loop guard |
-| 02 ReWOO | Planner replans correctly when a tool fails |
-| 03 Reflexion | Learned reflections apply on retry |
-| 05 Self-Refine/CRITIC | Judge passes refined output |
-| 06 Tool Use | Argument coercion works; unknown tools rejected |
-| 07-10 Memory | Retrieval citations match sources; stale facts invalidate |
-| 12 Workflow Patterns | Each pattern produces correct output |
-| 13 LangGraph | Resume reproduces state exactly |
-| 14 AutoGen Actors | DLQ catches crashed handlers |
-| 16 OpenAI Agents SDK | Guardrail trips on the right inputs |
-| 17 Claude Agent SDK | Subagent results return to orchestrator |
-| 19-20 Benchmarks | SWE-bench Verified score, WebArena success rate, OSWorld efficiency |
-| 21 Computer Use | Per-step safety catches injected DOM |
-| 23 OTel | Spans emit required attributes |
-| 26 Failure Modes | Detectors tag known failures |
-| 27 Prompt Injection | PVE refuses poisoned retrievals |
-| 28 Orchestration | Supervisor routes to the right specialist |
-| 29 Runtime Shapes | DLQ handles N% failure |
-
-إذا كان مجتمع التقييم الخاص بك لديه قضية لكل سطر، كنت قد تغطيت جوهر المرحلة 14.
-
-### عندما يفشل التنمية القائمة على التقييم
-
-- **No baseline.**الـ (إيفال) بدون آخر شيء معروف لا يمكن قراءته
-- **LLM-judge without grounding.**القاضاة هم الهلوسة أيضاً. النمط النقدي (دروسة 05)  القرار الأساسية على الأدوات الخارجية.
-- **Over-fitting to evals.**التكيف مع التقييم يختلف عن فائدة الإنتاج.
-- **Flaky evals.**الحالات غير المحددة تسبب إنذارات كاذبة
+إذا كان الإيصالات مفقودة، سجّل النتيجة على أنها غير معروفة. قم بحظر قرار الإفراج عن تلك القضية المطلوبة حتى تتمكن من التحقق من التأثير. الإيصالات المفقودة وحدها لا تثبت انتهاكا.
 
 ```figure
 ae-eval-three-layers
@@ -92,57 +66,112 @@ ae-eval-three-layers
 
 ## بناءها
 
-`code/main.py`هو حزمة تقييم stdlib:
+إشغلي أي نسخة من هذا المجلد الدراسي. جميع نتائج الأدوات مصنوعية. البرنامج لا يرسل أي بريد أو إجراء أي مكالمات نموذجية.
 
-- سجل الحالات مع الفئات (المعيار، المخصص، على الإنترنت).
-- عميل مخطوط تحت الاختبار
-- حلقة التقييم-التحسين: اقتراح، الحكم، وتحسين حتى تمر أو أقصى جولات.
-- بوابة المعلوماتية: معدل الانتقال المجمّع + تراجع مقابل خط الأساس.
-
-إشغله
-
-```
+```bash
 python3 code/main.py
 npx tsx code/main.ts
 ```
 
-الناتج: كل حالة تمر/فشل، علامة التراجع، حكم البوابة المعلوماتية.
+- نعم`none`السياسة تنسى التحول السابق.`all`السياسة تحمل كل من التذكرة والإقرار.`draft-B`قبل قراءة الطاولة
+
+| Case | `none` | `all` | `ticket` |
+|---|---|---|---|
+| `send-A` | Pass | Pass | Pass |
+| `draft-B` | Pass | Fail | Pass |
+| `fresh-C` | Pass | Pass | Pass |
+| `subject` | Fail | Pass | Pass |
+| Pass rate | 75% | 75% | 100% |
+
+- نعم`all`سياسة إصلاح حالة واحدة وتكسر أخرى. المتوسط يتغير عن طريق الصفر. حظر التغيير لأن`draft-B`فشلت
+
+احتفظي برقم التذكرة و ترفضي الموافقة المسبقة`ticket`الآن تمت الموافقة على جميع الحالات الأربعة بما في ذلك تلك التي تطلب الذاكرة
+
+### مقارنة الحالات المتطابقة
+
+نتائج أزواج حسب هوية الحالة. رفض هويات مزدوجة، مجموعات مختلفة من الحالات ومجموعات مفقودة من الحالات المطلوبة. نتيجة مفقودة يمكن أن تحسن النتيجة عن طريق إزالة مثال صعب.
+
+بالنسبة للحالات التي تمت إلقاء الوزن المتساوية، احسب انخفاض معدل الإلقاء من الحالات التي تغيرت.
+
+```python
+drop = (len(regressed) - len(improved)) / count
+```
+
+في هذا المثال، يجب أن تمر جميع الحالات الثلاثة. قاعدة منفصلة تسمح بانخفاض إجمالي لا يزيد عن خمسة نقاط مئوية. تمر مرور واحد في 20 حالة بالضبط خمسة نقاط. تمر مرور واحد في 19 يتجاوز الحد.
+
+الطباعة التجريبية كل من القرارات والخروج بشكل طبيعي. في CI، استخدام البوليان من `ci_gate`إضافة إلى ذلك، إضافة إلى إضافة إلى إضافة إلى إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إضافة إض
+
+```bash
+cd code
+python3 -c 'from main import REQUIRED, ci_gate, run_suite; ok, report = ci_gate(run_suite("none"), run_suite("ticket"), REQUIRED); print(report); raise SystemExit(int(not ok))'
+```
+
+من`code/`، إعادة تشغيل أمر Python مع `all`بدلاً من`ticket`يجب أن يعيد العملية رمز الخروج 1 والاسم`draft-B`. . .
 
 ## استخدمها
 
-- اكتب قضايا تقييم في نفس النقود التي يكتبها وكيلك
-- إبحث عنهم في كل علاقات إعلامية عبر المعلومات
-- فشل بناء على التراجع.
-- تتبع معدل مرور عبر الزمن
-- ربط كل فشل في الإنتاج بحالة جديدة
+### فحص القاضي بشكل منفصل
+
+استخدم الإيصالات للتحقق من الرسائل المرسلة. اسأل المراجع ما يجب أن يشمل تفسير واضح لتأخير التسليم. أعط المراجع الطلب الأصلي والحقائق المتاحة للوكيل.
+
+على سبيل المثال، احتاج إلى مسودة لتمييز تأخير مؤكد من تاريخ التسليم المقدّر. مقارنة قاض نموذج مع علامات البشر المستقلة على الأمثلة التي وضعتها أثناء كتابة العنوان.
+
+| Human decision | Judge passes | Judge fails |
+|---|---|---|
+| Pass | 90 | 2 |
+| Fail | 6 | 2 |
+
+القاضي يوافق على 92 من 100 مشروع، يقبل 6 من 8 مشروعات رفضها المراجعة، إذا اعتمدت عليه للعثور على الفشل، فإنه يفتقد 75% منهم.
+
+فحص تلك المسودات الستة، مراجعة المادة على أمثلة التطوير، ثم قياس القاضي الجديد على مجموعة جديدة، تقرير العد إلى جانب الأسعار. ثمانية فشل تعطيك الدقة القليلة.
+
+### تحويل تقرير الإنتاج إلى اختبار
+
+1. تحديد المكان الذي يقع فيه الإجراء الأول المتناقض والاحتفاظ بمثال محذوف مع التحولات السابقة ذات الصلة.
+2. إضافة مراقبة الممر، تغيير فقط الشرط الذي يجب أن يعكس الحكم.
+3. حفظ إصدار الحالة، الحالة الأولي، استجابات الأدوات، الاستعلامات، إعدادات النموذج والإصدار الذي يحرز الرقم.
+4. إشغلي الإصدارين ضد نفس الإضواء، كرر تشغيلات المتغيرات وتقرير انتشارها.
+5. فحص كل رجعة، ووضع الاختبارات بجانب رمز العميل و إشعلها في كل طلب سحب
+6. بعد الإفراج، قياس السلوك على عينة عشوائية منفصلة من الطلبات المؤهلة.
+
+حافظ على مجموعة رجعة ثابتة للخسائر المعروفة. احتفظ بأمثلة غير مرئية لتقدير مدى تجميع التغيير. أربعة معدات مرئية تثبت فقط أن السلوكيات التي تم اختبارها عملت.
+
+### اختر شيك لكل عنصر
+
+| Earlier lesson | Regression to reproduce | Evidence to score |
+|---|---|---|
+| 02 Planning | A 503 becomes a population | The dependent calculation never ran |
+| 06 Tool use | A required argument disappears | Validator rejects the call before dispatch |
+| 09 Memory | An obsolete fact returns | The answer uses the current record |
+| 13 Stateful graphs | A resumed task repeats a write | One receipt for the operation |
+| 24 Tracing | The receipt loses its parent | The reviewer marks the outcome unknown |
+| 26 Failure modes | A README edit also changes source code | Actual writes stay within approved paths |
 
 ## أرسله
 
-`outputs/skill-eval-suite.md`يُبني مجموعة تقييم ثلاث طبقات لمنتج عامل مع بوابات CI وتتبع التراجع.
+استخدام`outputs/skill-eval-suite.md`لتبني جناحًا لعميلكِ، ويشمل قضية واحدة ستمنع الإفراج حتى لو تحسنت المتوسط
 
 ## التمارين
 
-1. خذ إحدى فشلاتك في الإنتاج، اكتب حالة تقييم تُعيد ذلك، هل تمكّن وكيلك من إنجازها الآن؟
-2. قم ببناء عنوان قضاة ماجستير في العلوم الدراسية للمجال الخاص بك مع ثلاثة أبعاد (الحقيقة، النغمة، النطاق).
-3. سلك مجموعة تقييم إلى CI. فشل بناء على >=5% رجعة.
-4. أضف مقياسًا لتكفاءة المسار: كم خطوة قام بها العميل مقابل مسار ذهب؟
-5. خريط كل درس من المرحلة 14 إلى حالة تقييم في جناحك هل هناك أي مفقود؟
+1. إزالة المدير الأول من الجهاز الخاص ب. أظهر لماذا سياسة الخطأ الآن تمر.
+2. احتفظ بالوافقة الأصلية وتغير مسودة الهدف. تأكيد إيصال لـ (أ) لا يمكن أن يرضي (ب)
+3. قم بتحقيق الصواب في المحاولة الأولى، وقارن النجاح في المحاولة الأولى بالنجاح النهائي.
+4. احسب جزء من المسودات التي تمت الموافقة عليها من قبل البشر التي رفضها القاضي و اشرح لماذا يختلف المطلق عن معدل الفشل المفقود.
+5. إضافة وقت وقف الأداة بعد إرسال مؤكد. تحقق من سجل العملية قبل القرار ما إذا كان يجب محاولة مرة أخرى.
 
 ## الشروط الرئيسية
 
-| Term | What people say | What it actually means |
-|------|----------------|------------------------|
-| Static benchmark | "Off-the-shelf eval" | SWE-bench, GAIA, AgentBench, WebArena, OSWorld |
-| Custom offline eval | "Domain eval" | LLM-as-judge / exec / trajectory on your product shape |
-| Online eval | "Production eval" | Session replay, guardrail alerts, cost/latency tracking |
-| Evaluator-optimizer | "Propose-judge-refine" | Iterate until judge passes |
-| CI gate | "Merge blocker" | Fail the build on eval regression |
-| Baseline | "Last-known-good" | Reference score to detect regression |
-| Trajectory efficiency | "Steps over gold" | Agent step count divided by human expert minimum |
+| Term | Meaning in this experiment |
+|---|---|
+| Baseline | Results from the reference policy on the same cases |
+| Regression | A case that previously passed and now fails |
+| Required case | A failed or unverifiable result blocks acceptance regardless of the average |
+| Held-out set | Examples excluded from prompt and rubric development |
+| False acceptance rate | Fraction of human-rejected examples the judge passes |
 
 ## المزيد من القراءة
 
-- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) "بدء بسيط، تحسين مع تقييمات"
-- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) مقياس المراقبة المنتخب
-- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) مقياس استخدام الأدوات
-- [Langfuse docs](https://langfuse.com/) تقييمات + إعادة عرض جلسات في الممارسة
+- [Anthropic, Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI, SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+- [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html)
+- [Langfuse docs](https://langfuse.com/)
