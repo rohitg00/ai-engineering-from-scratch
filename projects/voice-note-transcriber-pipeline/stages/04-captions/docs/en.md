@@ -8,7 +8,7 @@
 
 ## The useful boundary
 
-Render segment times as WebVTT at the output boundary. Validate finite, ordered, nonoverlapping cues with nonempty text. Save the original WAV and a JSON report, then build a local review page with embedded audio and buttons that seek to each segment. The captions describe segment boundaries, not inferred word alignment.
+Render segment times as WebVTT at the output boundary. Validate finite, ordered, nonoverlapping cues with nonempty text. Save the original WAV and a JSON report, then build a local review page with embedded audio and buttons that seek to each segment. The captions describe segment boundaries, not inferred word alignment. Replace each LF, CRLF or CR line ending in cue text with a space so a blank line cannot end the cue. Keep the original text in the JSON report.
 
 ```figure
 pj-voice-note-transcriber-pipeline-4
