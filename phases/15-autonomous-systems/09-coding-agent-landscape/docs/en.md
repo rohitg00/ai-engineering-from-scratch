@@ -4,7 +4,7 @@
 
 **Type:** Learn
 **Languages:** Python, TypeScript (stdlib, CodeAct vs JSON tool-call comparison)
-**Prerequisites:** Phase 14 · 07 (Tool use), Phase 15 · 01 (Long-horizon agents)
+**Prerequisites:** Phase 14 · 06 (Tool use), Phase 15 · 01 (Long-horizon agents)
 **Time:** ~45 minutes
 
 ## The Problem
